@@ -4145,7 +4145,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Amíg a bemenete le van nyomva, a réteg hozzárendelései felváltják az Alap hozzárendeléseit.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Koppintson az aktiváláshoz. Koppintson újra a megszüntetéshez. A réteg több lenyomáson át megmarad.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Nyomja meg a réteg bereteszeléséhez és megtartásához. Nyomja meg újra az Alapra való visszatéréshez. Egy másik Retesz gomb a saját rétegére vált.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Minden lenyomás egy rendezett réteglistán lép tovább. A végén visszatér az Alapra.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Minden lenyomás egy rendezett réteglistán lép tovább.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Koppintson egyszer az aktiváláshoz. A következő hozzárendelt gomb lenyomása a rétegen aktiválódik, majd a réteg automatikusan megszűnik.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nincs saját gombja. Adja hozzá egy Léptetés vezérlő sorához, és a léptetés eléri.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Kiváltás felengedéskor</value></data>
@@ -7325,7 +7325,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nincs kijelző</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>A(z) {0} géphez nincs kijelző csatlakoztatva.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nincs kép</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>A(z) {0} nem tudta előállítani a képet. Ha N kiadású Windows fut rajta, telepítse ott a Media Feature Pack csomagot.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>A(z) {0} nem tudta kódolni a képet. Ha N kiadású Windows fut rajta, telepítse ott a Media Feature Pack csomagot.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>A kép véget ért</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ez a számítógép nem tudja megjeleníteni</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>A Windows saját H.264 videodekódere itt nem működik. N kiadású Windows esetén telepítse a Media Feature Pack csomagot.</value></data>

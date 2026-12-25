@@ -4642,7 +4642,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Iskiriiniin hin jiru</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} iskiriinii itti walqabate hin qabu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Suuraan hin jiru</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} suuraa uumuu hin dandeenye. Yoo inni maxxansa N kan Windows qabaate, achitti Media Feature Pack fe'i.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} suuraa inkoodii gochuu hin dandeenye. Yoo inni maxxansa N kan Windows qabaate, achitti Media Feature Pack fe'i.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Suuraan xumurameera</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC kun agarsiisuu hin danda'u</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dikoodariin Windows ofii isaa kan viidiyoo H.264 asitti hin hojjetu. Maxxansa N kan Windows irratti, Media Feature Pack fe'i.</value></data>

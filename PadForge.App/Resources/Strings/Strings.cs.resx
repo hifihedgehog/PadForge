@@ -4145,7 +4145,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Dokud je držen jeho vstup, mapování této vrstvy nahradí základní.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Krátkým stiskem aktivujete. Dalším uvolníte. Vrstva vydrží přes mnoho stisků.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Stiskem tuto vrstvu zapnete a zajistíte. Dalším stiskem se vrátíte k základu. Jiné tlačítko typu Západka přepne na svou vlastní vrstvu.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Každý stisk postoupí v seřazeném seznamu vrstev. Na konci se vrátí k základu.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Každý stisk postoupí v seřazeném seznamu vrstev.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Jedním krátkým stiskem aktivujete. Další stisk namapovaného tlačítka se provede ve vrstvě a pak se vrstva sama uvolní.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nemá vlastní tlačítko. Přidejte ji do fronty ovládání Cyklus a cyklus se k ní dostane.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Spustit při uvolnění</value></data>
@@ -7325,7 +7325,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Žádný monitor</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>K počítači {0} není připojen žádný monitor.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Žádný obraz</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal vytvořit obraz. Pokud má edici Windows N, nainstalujte na něm sadu Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal zakódovat obraz. Pokud má edici Windows N, nainstalujte na něm sadu Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz skončil</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tento počítač to nedokáže zobrazit</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodér videa H.264, který je součástí systému Windows, tady nefunguje. V edici Windows N nainstalujte sadu Media Feature Pack.</value></data>

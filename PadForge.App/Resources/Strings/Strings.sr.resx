@@ -4145,7 +4145,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Док је његов улаз држан, мапирања овог слоја замењују основна.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Кратко притисните за активирање. Поново кратко притисните за отпуштање. Слој остаје активан кроз многе притиске.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Притисните да бисте закључали овај слој и задржали га. Притисните поново да бисте се вратили на основни слој. Друго дугме за закључавање пребацује на свој слој.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Сваки притисак напредује кроз уређену листу слојева. Враћа се на основни слој.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Сваки притисак напредује кроз уређену листу слојева.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Кратко притисните једном за активирање. Следећи притисак мапираног дугмета активира се на слоју, а затим се слој аутоматски отпушта.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Нема сопствено дугме. Додајте га у редослед контроле „Кружење“ и кружење ће доћи до њега.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Активирај при отпуштању</value></data>
@@ -7325,7 +7325,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нема екрана</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Рачунар {0} нема прикључен екран.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Нема слике</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Рачунар {0} није могао да направи слику. Ако има N издање система Windows, тамо инсталирајте Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Рачунар {0} није могао да кодира слику. Ако има N издање система Windows, тамо инсталирајте Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Слика је завршена</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Овај рачунар не може да је прикаже</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows декодер за H.264 видео овде не ради. На N издању система Windows инсталирајте Media Feature Pack.</value></data>

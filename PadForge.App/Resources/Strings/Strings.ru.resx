@@ -4145,7 +4145,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Пока удерживается ее ввод, назначения этого слоя заменяют базовые.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Нажмите, чтобы включить. Нажмите еще раз, чтобы отключить. Слой остается активным на протяжении многих нажатий.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Нажмите, чтобы защелкнуть этот слой во включенном состоянии. Нажмите еще раз, чтобы вернуться к базовому слою. Другая кнопка-защелка переключает на свой слой.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Каждое нажатие переходит к следующему слою в упорядоченном списке. После последнего возвращается к базовому.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Каждое нажатие переходит к следующему слою в упорядоченном списке.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Нажмите один раз, чтобы включить. Следующее нажатие назначенной кнопки срабатывает в этом слое, после чего слой отключается сам.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Своей кнопки нет. Добавьте слой в очередь элемента «Цикл», и перебор до него дойдет.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Срабатывать при отпускании</value></data>
@@ -7325,7 +7325,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нет дисплея</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>К {0} не подключен ни один дисплей.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Нет изображения</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не удалось создать изображение. Если там установлена редакция N Windows, установите на том ПК Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не удалось закодировать изображение. Если там установлена редакция N Windows, установите на том ПК Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Показ изображения завершен</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Этот ПК не может это показать</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Встроенный декодер Windows для видео H.264 здесь не работает. В редакции N Windows установите Media Feature Pack.</value></data>

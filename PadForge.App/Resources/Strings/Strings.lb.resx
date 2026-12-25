@@ -4011,7 +4011,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Soulaang seng Agab gehale gëtt, ersetzen d'Zouuerdnunge vun dëser Schicht déi vun der Basis.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tippe fir z'aktivéieren. Nach eng Kéier tippe fir auszeschalten. D'Schicht bleift iwwer vill Drécker aktiv.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Drécke fir dës Schicht ze fixéieren an ze halen. Nach eng Kéier drécke fir zréck op d'Basis. En anert Knäppchen am Modus Fixéieren wiesselt op seng eege Schicht.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>All Drock geet an enger geuerdenter Lëscht vu Schichte weider. Duerno geet et erëm bei der Basis un.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>All Drock geet an enger geuerdenter Lëscht vu Schichte weider.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Eemol tippe fir z'aktivéieren. Den nächsten Drock op e zougeuerdent Knäppchen gëtt op der Schicht ausgeléist, duerno gëtt d'Schicht automatesch fräi.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Keen eegent Knäppchen. Setzt se an d'Waardeschlaang vun enger Duerchlafen-Steierung, da kënnt den Duerchlaf bei hir un.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Beim Lassloossen ausléisen</value></data>
@@ -7176,7 +7176,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kee Bildschierm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Un {0} ass kee Bildschierm ugeschloss.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kee Bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnt d'Bild net erstellen. Wann do eng N-Editioun vu Windows leeft, installéiert do de Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnt d'Bild net kodéieren. Wann do eng N-Editioun vu Windows leeft, installéiert do de Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>D'Bild ass gestoppt</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dëse PC kann et net weisen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Den agebaute Windows-Decoder fir H.264-Video funktionéiert hei net. Bei enger N-Editioun vu Windows installéiert de Media Feature Pack.</value></data>

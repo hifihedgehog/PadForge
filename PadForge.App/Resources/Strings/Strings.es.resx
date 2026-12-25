@@ -2885,7 +2885,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Mientras se mantiene su entrada, las asignaciones de esta capa reemplazan las de la base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Toca para activar. Toca de nuevo para liberar. La capa persiste a través de muchas pulsaciones.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pulsa para fijar esta capa y mantenerla. Pulsa de nuevo para volver a la Base. Otro botón de Fijar cambia a su propia capa.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Cada pulsación avanza por una lista ordenada de capas. Vuelve a Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Cada pulsación avanza por una lista ordenada de capas.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Toca una vez para activar. La siguiente pulsación de botón mapeado se dispara en la capa y luego se libera automáticamente.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Sin botón propio. Agrégala a la cola de un control de Ciclo y el ciclo la alcanza.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Activar al soltar</value></data>
@@ -7280,7 +7280,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sin monitor</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no tiene ningún monitor conectado.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sin imagen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no pudo crear la imagen. Si tiene una edición N de Windows, instala allí el Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no pudo codificar la imagen. Si tiene una edición N de Windows, instala allí el Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>La imagen ha finalizado</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Este PC no puede mostrarla</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>El descodificador de vídeo H.264 propio de Windows no funciona aquí. En una edición N de Windows, instala el Media Feature Pack.</value></data>

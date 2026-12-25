@@ -4145,7 +4145,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Додека се држи неговиот влез, мапирањата на овој слој ги заменуваат основните.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Притиснете за вклучување. Притиснете повторно за исклучување. Слојот трае низ многу притисоци.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Притиснете за да го заклучите и задржите овој слој. Притиснете повторно за враќање во основниот слој. Друго копче со „Заклучување“ префрла на својот слој.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Секој притисок преминува низ подреден список слоеви. На крајот се враќа во основниот слој.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Секој притисок преминува низ подреден список слоеви.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Притиснете еднаш за вклучување. Следниот притисок на мапирано копче се извршува во слојот, а потоа слојот автоматски се исклучува.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Нема сопствено копче. Додајте го во редицата на контрола „Циклус“ и циклусот ќе стигне до него.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Активирај при пуштање</value></data>
@@ -7325,7 +7325,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нема монитор</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>На {0} нема приклучен монитор.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Нема слика</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можеше да ја направи сликата. Ако има издание N на Windows, таму инсталирајте го Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можеше да ја кодира сликата. Ако има издание N на Windows, таму инсталирајте го Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Сликата заврши</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Овој компјутер не може да ја прикаже сликата</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Сопствениот декодер на Windows за видео H.264 не работи овде. На издание N на Windows инсталирајте го Media Feature Pack.</value></data>

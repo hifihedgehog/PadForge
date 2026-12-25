@@ -4145,7 +4145,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ขณะที่กดอินพุตของเลเยอร์นี้ค้างไว้ การแมปของเลเยอร์นี้จะแทนที่การแมปของเลเยอร์ฐาน</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>แตะเพื่อเปิดใช้ แตะอีกครั้งเพื่อเลิกใช้ เลเยอร์จะคงอยู่ตลอดการกดหลายครั้ง</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>กดเพื่อแลตช์เลเยอร์นี้ให้เปิดค้างไว้ กดอีกครั้งเพื่อกลับไปที่ฐาน ปุ่มแลตช์อื่นจะสลับไปยังเลเยอร์ของปุ่มนั้นเอง</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>การกดแต่ละครั้งจะเลื่อนไปตามรายการเลเยอร์ที่เรียงลำดับไว้ แล้ววนกลับไปที่ฐาน</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>การกดแต่ละครั้งจะเลื่อนไปตามรายการเลเยอร์ที่เรียงลำดับไว้</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>แตะหนึ่งครั้งเพื่อเปิดใช้ การกดปุ่มที่แมปไว้ครั้งถัดไปจะทำงานบนเลเยอร์นี้ แล้วเลิกใช้โดยอัตโนมัติ</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>ไม่มีปุ่มของตัวเอง เพิ่มเลเยอร์นี้ในคิวของตัวควบคุมแบบวน แล้วการวนจะไปถึงเลเยอร์นี้</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>ทำงานเมื่อปล่อย</value></data>
@@ -7325,7 +7325,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ไม่มีจอภาพ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ไม่มีจอภาพต่ออยู่</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ไม่มีภาพ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} สร้างภาพไม่ได้ หากเครื่องนั้นใช้ Windows รุ่น N ให้ติดตั้ง Media Feature Pack ที่เครื่องนั้น</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} เข้ารหัสภาพไม่ได้ หากเครื่องนั้นใช้ Windows รุ่น N ให้ติดตั้ง Media Feature Pack ที่เครื่องนั้น</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>การแสดงภาพสิ้นสุดแล้ว</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>พีซีเครื่องนี้แสดงภาพไม่ได้</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ตัวถอดรหัสวิดีโอ H.264 ของ Windows ใช้งานบนเครื่องนี้ไม่ได้ หากเป็น Windows รุ่น N ให้ติดตั้ง Media Feature Pack</value></data>

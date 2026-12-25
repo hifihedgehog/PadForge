@@ -3634,7 +3634,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Pandan y ap kenbe antre li, asiyasyon kouch sa a ranplase asiyasyon Baz yo.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tape pou aktive. Tape ankò pou lage. Kouch la rete aktif pandan anpil peze.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Peze pou bloke kouch sa a epi kenbe l aktif. Peze ankò pou retounen nan Baz. Yon lòt bouton Bloke chanje pou pwòp kouch pa li.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Chak peze avanse nan yon lis kouch an lòd. Li retounen nan Baz nan fen an.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Chak peze avanse nan yon lis kouch an lòd.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tape yon fwa pou aktive. Pwochen peze sou yon bouton ki asiyen deklanche sou kouch la, epi kouch la lage otomatikman.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Pa gen pwòp bouton li. Ajoute l nan lis yon kontwòl Sik, epi sik la ap rive sou li.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Deklanche lè w lage</value></data>
@@ -7120,7 +7120,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pa gen ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} pa gen okenn ekran ki konekte.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pa gen imaj</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} pa t ka kreye imaj la. Si li gen yon edisyon N Windows, enstale Media Feature Pack sou li.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} pa t ka ankode imaj la. Si li gen yon edisyon N Windows, enstale Media Feature Pack sou li.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imaj la fini</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC sa a pa ka montre l</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodè Windows genyen pou videyo H.264 pa mache isit la. Sou yon edisyon N Windows, enstale Media Feature Pack.</value></data>

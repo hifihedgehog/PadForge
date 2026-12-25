@@ -4145,7 +4145,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Selama inputnya ditahan, pemetaan lapisan ini menggantikan pemetaan Dasar.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Ketuk untuk mengaktifkan. Ketuk lagi untuk melepas. Lapisan bertahan melewati banyak penekanan.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Tekan untuk mengunci lapisan ini agar tetap aktif. Tekan lagi untuk melepas kembali ke Dasar. Tombol Kunci yang lain beralih ke lapisannya sendiri.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Setiap penekanan maju melalui daftar lapisan yang berurutan. Berputar kembali ke Dasar.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Setiap penekanan maju melalui daftar lapisan yang berurutan.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Ketuk sekali untuk mengaktifkan. Penekanan tombol terpetakan berikutnya dijalankan pada lapisan ini, lalu lapisan lepas otomatis.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Tidak memiliki tombol sendiri. Tambahkan ke antrean kontrol Gilir, dan giliran akan mencapainya.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Picu saat dilepas</value></data>
@@ -7325,7 +7325,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tidak ada layar</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tidak ada layar yang terhubung ke {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tidak ada gambar</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat membuat gambar. Jika PC itu memakai Windows edisi N, instal Media Feature Pack di sana.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat mengenkode gambar. Jika PC itu memakai Windows edisi N, instal Media Feature Pack di sana.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Gambar telah berakhir</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ini tidak dapat menampilkannya</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoder video H.264 bawaan Windows tidak berfungsi di sini. Pada Windows edisi N, instal Media Feature Pack.</value></data>

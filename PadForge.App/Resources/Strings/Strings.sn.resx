@@ -1714,7 +1714,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Kana input yayo ichibatwa, mapping ye-layer iyi inotsiva iyo yeBase.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Dzvanya kuti ishande. Dzvanya zvakare kuti uregedze. Layer inoramba ichishanda kuburikidza nekudzvanya kwakawanda.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Dzvanya kuti ubatidze layer iyi uye uiise. Dzvanya zvakare kuti udzokere kuBase. Bhatani reLatch rakasiyana rinochinja kuenda kune layer yaro.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kudzvanya kwega kwega kunofamba nerondedzero yemalayer yakarongwa. Kunodzokera kuBase.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kudzvanya kwega kwega kunofamba nerondedzero yemalayer yakarongwa.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Dzvanya kamwe kuti ishande. Kudzvanya bhatani rinotevera rine mapping kunoshanda pa-layer, yobva yaregedza yoga.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Hapana bhatani rayo. Iwedzere kumutsetse wecontrol yeCycle, uye kutenderera kunosvika pairi.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Shanda paunoregedza</value></data>
@@ -4491,7 +4491,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Hapana chiratidziri</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} haina chiratidziri chakabatanidzwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Hapana mufananidzo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haina kugona kugadzira mufananidzo. Kana iine shanduro ye-N ye-Windows, isa Media Feature Pack ipapo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haina kugona kuencode mufananidzo. Kana iine shanduro ye-N ye-Windows, isa Media Feature Pack ipapo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Mufananidzo wapera</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ino haigoni kuuratidza</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ye-Windows yevhidhiyo ye-H.264 haisi kushanda pano. Kana uine shanduro ye-N ye-Windows, isa Media Feature Pack.</value></data>

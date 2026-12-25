@@ -4027,7 +4027,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Tra bydd ei fewnbwn yn cael ei ddal, mae mapiadau'r haen hon yn disodli rhai'r Sylfaen.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tapiwch i ysgogi. Tapiwch eto i ryddhau. Mae'r haen yn parhau ar draws llawer o wasgiadau.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pwyswch i gloi'r haen hon ymlaen a'i dal. Pwyswch eto i ryddhau yn ôl i'r Sylfaen. Mae botwm Cloi gwahanol yn newid i'w haen ei hun.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Mae pob gwasgiad yn symud ymlaen drwy restr drefnedig o haenau. Yn lapio'n ôl i'r Sylfaen.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Mae pob gwasgiad yn symud ymlaen drwy restr drefnedig o haenau.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tapiwch unwaith i ysgogi. Mae'r gwasgiad botwm mapio nesaf yn tanio ar yr haen, yna'n rhyddhau'n awtomatig.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Dim botwm ei hun. Ychwanegwch ef at giw rheolydd Cylchu, ac mae'r cylch yn ei gyrraedd.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Tanio wrth ryddhau</value></data>
@@ -7209,7 +7209,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Dim Arddangosfa</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nid oes arddangosfa wedi'i chysylltu â {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Dim Llun</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ni allai {0} wneud y llun. Os oes ganddo rifyn N o Windows, gosodwch y Media Feature Pack yno.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ni allai {0} amgodio'r llun. Os oes ganddo rifyn N o Windows, gosodwch y Media Feature Pack yno.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Mae'r Llun wedi Dod i Ben</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ni All y PC Hwn ei Ddangos</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Nid yw datgodiwr Windows ei hun ar gyfer fideo H.264 yn gweithio yma. Ar rifyn N o Windows, gosodwch y Media Feature Pack.</value></data>

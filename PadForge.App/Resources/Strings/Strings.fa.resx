@@ -4145,7 +4145,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>تا وقتی ورودی آن نگه داشته شود، نگاشت‌های این لایه جای نگاشت‌های پایه را می‌گیرند.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>برای فعال شدن ضربه بزنید. برای آزاد کردن دوباره ضربه بزنید. لایه در طول چندین فشار باقی می‌ماند.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>برای قفل کردن و نگه داشتن این لایه فشار دهید. برای برگشتن به پایه دوباره فشار دهید. دکمه قفل دیگری به لایه خودش تعویض می‌کند.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>هر فشار در فهرست مرتب لایه‌ها یک گام جلو می‌رود و در پایان به پایه برمی‌گردد.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>هر فشار در فهرست مرتب لایه‌ها یک گام جلو می‌رود.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>برای فعال شدن یک بار ضربه بزنید. فشار بعدی دکمه نگاشت‌شده روی این لایه اجرا می‌شود و سپس لایه خودکار آزاد می‌شود.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>دکمه‌ای از آن خود ندارد. آن را به صف یک کنترل «چرخه» اضافه کنید تا چرخه به آن برسد.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>اجرا هنگام رها کردن</value></data>
@@ -7325,7 +7325,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>نمایشگری نیست</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>هیچ نمایشگری به {0} متصل نیست.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>تصویری نیست</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نتوانست تصویر را بسازد. اگر نسخه N از Windows دارد، Media Feature Pack را آنجا نصب کنید.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نتوانست تصویر را کدگذاری کند. اگر نسخه N از Windows دارد، Media Feature Pack را آنجا نصب کنید.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>تصویر پایان یافت</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>این رایانه نمی‌تواند آن را نشان دهد</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>رمزگشای خود Windows برای ویدیوی H.264 در اینجا کار نمی‌کند. در نسخه N از Windows، Media Feature Pack را نصب کنید.</value></data>

@@ -4012,7 +4012,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>එහි ආදානය ඔබාගෙන සිටින අතරතුර, මෙම ස්ථරයේ සිතියම්ගත කිරීම් මූලික ඒවා ප්‍රතිස්ථාපනය කරයි.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>සක්‍රිය කිරීමට තට්ටු කරන්න. මුදා හැරීමට නැවත තට්ටු කරන්න. ස්ථරය බොහෝ එබීම් පුරා පවතී.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>මෙම ස්ථරය අගුළු දමා රඳවා තබා ගැනීමට ඔබන්න. මූලිකයට ආපසු මුදා හැරීමට නැවත ඔබන්න. වෙනත් ලැච් බොත්තමක් එහිම ස්ථරයට මාරු වේ.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>සෑම එබීමක්ම පිළිවෙළට සකස් කළ ස්ථර ලැයිස්තුවක් හරහා ඉදිරියට යයි. අවසානයේ නැවත මූලිකයට පැමිණේ.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>සෑම එබීමක්ම පිළිවෙළට සකස් කළ ස්ථර ලැයිස්තුවක් හරහා ඉදිරියට යයි.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න. ඊළඟ සිතියම්ගත බොත්තම් එබීම ස්ථරය මත ක්‍රියාත්මක වී, පසුව ස්වයංක්‍රීයව මුදා හැරේ.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>එයටම අයත් බොත්තමක් නැත. එය චක්‍ර පාලනයක පෝලිමට එක් කරන්න, එවිට චක්‍රය එයට ළඟා වේ.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>මුදා හැරීමේදී ක්‍රියාත්මක කරන්න</value></data>
@@ -7181,7 +7181,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>සංදර්ශකයක් නැත</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} වෙත සංදර්ශකයක් සම්බන්ධ කර නැත.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>රූපයක් නැත</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} හට රූපය සෑදිය නොහැකි විය. එහි ඇත්තේ Windows හි N සංස්කරණයක් නම්, එහි Media Feature Pack ස්ථාපනය කරන්න.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} හට රූපය කේතනය කළ නොහැකි විය. එහි ඇත්තේ Windows හි N සංස්කරණයක් නම්, එහි Media Feature Pack ස්ථාපනය කරන්න.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>රූපය අවසන් විය</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>මෙම පරිගණකයට එය පෙන්විය නොහැක</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 වීඩියෝ සඳහා Windows හි ඇති විකේතකය මෙහි ක්‍රියා නොකරයි. Windows හි N සංස්කරණයක නම්, Media Feature Pack ස්ථාපනය කරන්න.</value></data>

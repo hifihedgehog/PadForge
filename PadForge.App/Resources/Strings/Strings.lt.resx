@@ -4015,7 +4015,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Kol laikoma jo įvestis, šio sluoksnio priskyrimai pakeičia bazinius.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Bakstelėkite, kad įjungtumėte. Bakstelėkite dar kartą, kad atleistumėte. Sluoksnis išlieka per daugelį paspaudimų.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Paspauskite, kad užfiksuotumėte šį sluoksnį įjungtą. Paspauskite dar kartą, kad grįžtumėte į bazinį. Kitas užfiksavimo mygtukas perjungia į savo sluoksnį.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kiekvienas paspaudimas pereina į kitą sluoksnį sąraše. Pabaigoje grįžtama į bazinį.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kiekvienas paspaudimas pereina į kitą sluoksnį sąraše.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Bakstelėkite kartą, kad įjungtumėte. Kitas priskirto mygtuko paspaudimas suveikia sluoksnyje, tada sluoksnis automatiškai atleidžiamas.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Neturi savo mygtuko. Pridėkite jį prie ciklo valdymo eilės, ir ciklas jį pasieks.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Suveikti atleidus</value></data>
@@ -7179,7 +7179,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nėra ekrano</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Prie kompiuterio {0} neprijungtas joks ekranas.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nėra vaizdo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} negalėjo sukurti vaizdo. Jei jame yra „Windows“ N leidimas, įdiekite ten „Media Feature Pack“.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} negalėjo užkoduoti vaizdo. Jei jame yra „Windows“ N leidimas, įdiekite ten „Media Feature Pack“.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Vaizdas baigėsi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis kompiuteris negali jo parodyti</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>„Windows“ H.264 vaizdo dekoderis čia neveikia. Jei naudojate „Windows“ N leidimą, įdiekite „Media Feature Pack“.</value></data>

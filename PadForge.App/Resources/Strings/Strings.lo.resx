@@ -4014,7 +4014,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ໃນຂະນະທີ່ກົດຄ້າງອິນພຸດຂອງມັນ, ການແມັບຂອງຊັ້ນນີ້ຈະແທນທີ່ການແມັບຂອງຊັ້ນພື້ນຖານ.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>ແຕະເພື່ອເປີດໃຊ້. ແຕະອີກຄັ້ງເພື່ອປ່ອຍ. ຊັ້ນຍັງຄົງຢູ່ຕະຫຼອດການກົດຫຼາຍຄັ້ງ.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>ກົດເພື່ອລັອກຊັ້ນນີ້ໃຫ້ເປີດຄ້າງໄວ້. ກົດອີກຄັ້ງເພື່ອປ່ອຍກັບໄປຊັ້ນພື້ນຖານ. ປຸ່ມລັອກຄ້າງອື່ນຈະສະຫຼັບໄປຊັ້ນຂອງມັນເອງ.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ການກົດແຕ່ລະຄັ້ງຈະເລື່ອນໄປຕາມລາຍການຊັ້ນທີ່ຈັດລຳດັບໄວ້. ວົນກັບໄປຊັ້ນພື້ນຖານ.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ການກົດແຕ່ລະຄັ້ງຈະເລື່ອນໄປຕາມລາຍການຊັ້ນທີ່ຈັດລຳດັບໄວ້.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ແຕະຄັ້ງດຽວເພື່ອເປີດໃຊ້. ການກົດປຸ່ມທີ່ແມັບໄວ້ຄັ້ງຖັດໄປຈະເຮັດວຽກໃນຊັ້ນນີ້, ແລ້ວປ່ອຍອັດຕະໂນມັດ.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>ບໍ່ມີປຸ່ມຂອງຕົວເອງ. ເພີ່ມມັນເຂົ້າໃນຄິວຂອງການຄວບຄຸມແບບວົນ, ແລ້ວການວົນຈະມາຮອດມັນ.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>ເຮັດວຽກເມື່ອປ່ອຍ</value></data>
@@ -7161,7 +7161,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ບໍ່ມີຈໍສະແດງຜົນ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ບໍ່ມີຈໍສະແດງຜົນຕໍ່ຢູ່.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ບໍ່ມີພາບ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ບໍ່ສາມາດສ້າງພາບໄດ້. ຖ້າມັນໃຊ້ Windows ລຸ້ນ N, ໃຫ້ຕິດຕັ້ງ Media Feature Pack ຢູ່ບ່ອນນັ້ນ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ບໍ່ສາມາດເຂົ້າລະຫັດພາບໄດ້. ຖ້າມັນໃຊ້ Windows ລຸ້ນ N, ໃຫ້ຕິດຕັ້ງ Media Feature Pack ຢູ່ບ່ອນນັ້ນ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ພາບສິ້ນສຸດແລ້ວ</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ນີ້ສະແດງພາບບໍ່ໄດ້</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ຕົວຖອດລະຫັດວິດີໂອ H.264 ຂອງ Windows ເອງບໍ່ເຮັດວຽກຢູ່ນີ້. ໃນ Windows ລຸ້ນ N, ໃຫ້ຕິດຕັ້ງ Media Feature Pack.</value></data>

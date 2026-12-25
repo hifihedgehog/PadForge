@@ -4145,7 +4145,7 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>यसको इनपुट थिचिराख्दा, यो लेयरका म्यापिङले आधारका म्यापिङलाई प्रतिस्थापन गर्छन्।</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>सक्रिय गर्न ट्याप गर्नुहोस्। निष्क्रिय गर्न फेरि ट्याप गर्नुहोस्। लेयर धेरै थिचाइसम्म कायम रहन्छ।</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>यो लेयर ल्याच गरेर सक्रिय राख्न थिच्नुहोस्। आधारमा फर्कन फेरि थिच्नुहोस्। अर्को ल्याच बटनले आफ्नै लेयरमा बदल्छ।</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>प्रत्येक थिचाइले क्रमबद्ध लेयर सूचीमा अगाडि बढाउँछ। अन्त्यमा आधारमा फर्किन्छ।</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>प्रत्येक थिचाइले क्रमबद्ध लेयर सूचीमा अगाडि बढाउँछ।</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>सक्रिय गर्न एक पटक ट्याप गर्नुहोस्। म्याप गरिएको अर्को बटन थिचाइ लेयरमा चल्छ, अनि लेयर आफैँ निष्क्रिय हुन्छ।</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>यसको आफ्नै बटन हुँदैन। यसलाई चक्र नियन्त्रणको लाइनमा थप्नुहोस्, र चक्र यसमा पुग्छ।</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>छोड्दा चलाउनुहोस्</value></data>
@@ -7325,7 +7325,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>डिस्प्ले छैन</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} मा कुनै डिस्प्ले जोडिएको छैन।</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>दृश्य छैन</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ले दृश्य बनाउन सकेन। त्यसमा Windows को N संस्करण छ भने, त्यहाँ Media Feature Pack स्थापना गर्नुहोस्।</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ले दृश्य एन्कोड गर्न सकेन। त्यसमा Windows को N संस्करण छ भने, त्यहाँ Media Feature Pack स्थापना गर्नुहोस्।</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>दृश्य अन्त्य भयो</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>यो PC ले दृश्य देखाउन सक्दैन</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 भिडियोका लागि Windows को आफ्नै डिकोडरले यहाँ काम गर्दैन। Windows को N संस्करणमा Media Feature Pack स्थापना गर्नुहोस्।</value></data>

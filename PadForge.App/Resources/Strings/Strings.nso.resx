@@ -4090,7 +4090,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ga go sekrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ga e na sekrini se se kgokagantšwego.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ga go seswantšho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga se ya kgona go dira seswantšho. Ge e na le kgatišo ya N ya Windows, tsenya Media Feature Pack moo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga se ya kgona go encode seswantšho. Ge e na le kgatišo ya N ya Windows, tsenya Media Feature Pack moo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Seswantšho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ye ga e kgone go se bontšha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ka boyona ya bidio ya H.264 ga e šome mo. Go kgatišo ya N ya Windows, tsenya Media Feature Pack.</value></data>

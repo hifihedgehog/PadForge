@@ -2517,7 +2517,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Shift_KindAxis_Subtitle" xml:space="preserve"><value>Ka hohe i te wā e neke atu ana tētahi tuaka analog i te uara paepae.</value></data>
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>I te wā e puritia ana tōna tāuru, ka whakakapi ngā mahere o tēnei paparanga i ō te Taketake.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Pātō kia hohe. Pātō anō kia tuku. Ka mau tonu te paparanga puta noa i ngā pēhanga maha.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ka neke ia pēhanga i tētahi rārangi paparanga kua raupapatia. Ka hoki ki te Taketake.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ka neke ia pēhanga i tētahi rārangi paparanga kua raupapatia.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Pātō kotahi kia hohe. Ka kā te pēhanga pātene kua maheretia e whai ake ana i te paparanga, kātahi ka tuku aunoa.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Kāore he pātene ake. Tāpirihia ki te tūtira o tētahi control Hurihuri, ā, ka tae te hurihanga ki a ia.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Kā ina tukuna</value></data>
@@ -5210,7 +5210,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kāore he mata</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kāore he mata e hono ana ki a {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kāore he pikitia</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Kāore i taea e {0} te hanga i te pikitia. Mēnā he putanga N o Windows tōna, tāutahia te Media Feature Pack i reira.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Kāore i taea e {0} te whakawaehere i te pikitia. Mēnā he putanga N o Windows tōna, tāutahia te Media Feature Pack i reira.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kua mutu te pikitia</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kāore e taea e tēnei PC te whakaatu</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kāore te wetewaehere ake a Windows mō te ataata H.264 e mahi i konei. Mēnā he putanga N o Windows, tāutahia te Media Feature Pack.</value></data>

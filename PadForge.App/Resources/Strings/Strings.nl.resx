@@ -2905,7 +2905,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Zolang de invoer ervan wordt vastgehouden, vervangen de toewijzingen van deze laag die van Basis.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tik om te activeren. Tik opnieuw om los te laten. Laag blijft bestaan over vele drukken.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Druk om deze laag te vergrendelen en vast te houden. Druk nogmaals om terug te keren naar de Basis. Een andere Vergrendel-knop schakelt naar zijn eigen laag.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Elke druk gaat door een geordende laaglijst; gaat terug naar Basis.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Elke druk gaat door een geordende laaglijst.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tik één keer om te activeren. De volgende toegewezen knopdruk vuurt op de laag, daarna automatische release.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Geen eigen knop. Voeg hem toe aan de wachtrij van een Cyclus-besturing, dan bereikt de cyclus hem.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Activeren bij loslaten</value></data>
@@ -7284,7 +7284,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Geen beeldscherm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Op {0} is geen beeldscherm aangesloten.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Geen beeld</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon het beeld niet maken. Als daar een N-editie van Windows op staat, installeer dan het Media Feature Pack op die pc.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon het beeld niet coderen. Als daar een N-editie van Windows op staat, installeer dan het Media Feature Pack op die pc.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Het beeld is beëindigd</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Deze pc kan het niet tonen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>De eigen decoder van Windows voor H.264-video werkt hier niet. Installeer op een N-editie van Windows het Media Feature Pack.</value></data>

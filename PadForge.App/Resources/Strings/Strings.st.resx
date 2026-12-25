@@ -2281,7 +2281,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Ha input ya yona e tshwerwe, dimmapping tsa layer ena di nka sebaka sa tsa Motheo.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tobetsa hanngwe ho bulela. Tobetsa hape ho lokolla. Layer e dula e sebetsa ha o ntse o tobetsa dikonopo tse ding.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Tobetsa ho notlela layer ena e sebetsa. Tobetsa hape ho kgutlela Motheong. Konopo e nngwe ya Notlela e fetolela layer ya yona.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Tobetso ka nngwe e tsamaela pele lethathamong le hlophisitsweng la di-layer. E kgutlela Motheong.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Tobetso ka nngwe e tsamaela pele lethathamong le hlophisitsweng la di-layer.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tobetsa hanngwe ho bulela. Konopo e latelang e hokahantsweng e sebetsa ho layer, ebe e a ikgutlisa.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ha e na konopo ya yona. E kenye moleng wa taolo ya Potoloho, mme potoloho e tla e fihlela.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Sebetsa ha o lokolla</value></data>
@@ -5272,7 +5272,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ha ho skrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ha e na skrini se hokahantsweng.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ha ho setshwantsho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ha e a kgona ho etsa setshwantsho. Haeba e na le Windows ya mofuta wa N, kenya Media Feature Pack moo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ha e a kgona ho encode setshwantsho. Haeba e na le Windows ya mofuta wa N, kenya Media Feature Pack moo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Setshwantsho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ena e ke ke ya se bontsha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya video ya H.264 ha e sebetse mona. Ho Windows ya mofuta wa N, kenya Media Feature Pack.</value></data>

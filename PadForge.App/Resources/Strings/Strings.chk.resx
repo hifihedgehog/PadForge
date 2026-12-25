@@ -1876,7 +1876,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Esor display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Esor display a riri ngeni {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Esor sasing</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ese tongeni féri ewe sasing. Ika a wor eú N edition an Windows won, install ewe Media Feature Pack ikenan.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ese tongeni encode ewe sasing. Ika a wor eú N edition an Windows won, install ewe Media Feature Pack ikenan.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ewe sasing a wes</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ei PC ese tongeni pwári</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Pwisin decoder an Windows ren H.264 video ese angang ikei. Won eú N edition an Windows, install ewe Media Feature Pack.</value></data>

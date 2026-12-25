@@ -4145,7 +4145,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Kun sen syöte on pidettynä, tämän kerroksen määritykset korvaavat peruskerroksen määritykset.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Aktivoi napauttamalla. Vapauta napauttamalla uudelleen. Kerros säilyy useiden painallusten yli.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Painamalla tämä kerros lukitaan päälle. Paina uudelleen palataksesi peruskerrokseen. Toinen Lukitus-painike vaihtaa omaan kerrokseensa.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Jokainen painallus siirtyy järjestetyssä kerrosluettelossa eteenpäin. Palaa lopuksi peruskerrokseen.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Jokainen painallus siirtyy järjestetyssä kerrosluettelossa eteenpäin.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Aktivoi napauttamalla kerran. Seuraava määritetty painikkeen painallus laukeaa kerroksessa, minkä jälkeen kerros vapautuu automaattisesti.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ei omaa painiketta. Lisää se Kierto-ohjauksen jonoon, niin kierto ulottuu siihen.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Laukaise vapautettaessa</value></data>
@@ -7325,7 +7325,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ei näyttöä</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tietokoneeseen {0} ei ole liitetty näyttöä.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ei kuvaa</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ei pystynyt muodostamaan kuvaa. Jos siinä on Windowsin N-versio, asenna sinne Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ei pystynyt koodaamaan kuvaa. Jos siinä on Windowsin N-versio, asenna sinne Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kuva on päättynyt</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tämä tietokone ei voi näyttää sitä</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsin oma H.264-videon purkaja ei toimi tässä. Jos käytössä on Windowsin N-versio, asenna Media Feature Pack.</value></data>

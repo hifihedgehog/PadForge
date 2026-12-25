@@ -2885,7 +2885,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>入力を押している間、このレイヤーのマッピングがベースのマッピングに置き換わります。</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>タップで有効化。再タップで解除。レイヤーは多くの押下を超えて持続します。</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>押すとこのレイヤーを固定して保持します。もう一度押すとベースに戻ります。別の固定ボタンはそれぞれのレイヤーに切り替えます。</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>各押下で順序付きレイヤー リストを進めます。ベースに戻ります。</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>各押下で順序付きレイヤー リストを進めます。</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>1 回タップで有効化。次にマッピング済みボタンを押すとレイヤー上で発火し、自動的に解除されます。</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>専用のボタンはありません。サイクルコントロールのキューに追加すると、サイクルがこのレイヤーに到達します。</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>離したときに発動</value></data>
@@ -7280,7 +7280,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ディスプレイがありません</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} にはディスプレイが接続されていません。</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>映像がありません</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} は映像を作成できませんでした。そちらが Windows の N エディションの場合は、Media Feature Pack をインストールしてください。</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} は映像をエンコードできませんでした。そちらが Windows の N エディションの場合は、Media Feature Pack をインストールしてください。</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>映像が終了しました</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>この PC では表示できません</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ビデオ用の Windows 標準デコーダーが、この PC では動作しません。Windows の N エディションでは、Media Feature Pack をインストールしてください。</value></data>

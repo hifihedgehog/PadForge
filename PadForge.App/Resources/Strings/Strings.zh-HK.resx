@@ -4145,7 +4145,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>按住其輸入期間，此層的對應會取代基礎層的對應。</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>輕按一下生效。再輕按一下解除。層會在多次按下之間保持生效。</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>按一下便鎖定並保持此層。再按一下便解除並返回基礎層。按另一個「鎖定」按鈕則會切換到它本身的層。</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>每按一下便在有序的層清單中前進一步。到盡頭會返回基礎層。</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>每按一下便在有序的層清單中前進一步。</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>輕按一下生效。下一次按下已對應的按鈕會在此層觸發，然後自動解除。</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>本身沒有按鈕。把它加入「循環」控制項的佇列，循環便會到達此層。</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>放開時觸發</value></data>
@@ -7325,7 +7325,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>沒有顯示器</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} 沒有連接顯示器。</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>沒有畫面</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 無法產生畫面。如果它使用 N 版本的 Windows，請在那部電腦安裝媒體功能套件。</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 無法為畫面編碼。如果它使用 N 版本的 Windows，請在那部電腦安裝媒體功能套件。</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>畫面已結束</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>這部電腦無法顯示</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows 內置的 H.264 視像解碼器在此無法運作。如果使用 N 版本的 Windows，請安裝媒體功能套件。</value></data>

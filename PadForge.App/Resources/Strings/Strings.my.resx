@@ -4024,7 +4024,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>၎င်း၏ အဝင်ကို ဖိထားစဉ် ဤအလွှာ၏ မက်ပင်းများသည် အခြေခံ မက်ပင်းများကို အစားထိုးသည်။</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>တစ်ချက်တို့၍ အသက်သွင်းပါ။ ထပ်တို့၍ ပိတ်ပါ။ နှိပ်မှုများစွာကြားတွင် အလွှာ ဆက်ရှိနေသည်။</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>နှိပ်၍ ဤအလွှာကို ချိတ်ထားပါ။ ထပ်နှိပ်၍ အခြေခံသို့ ပြန်သွားပါ။ အခြား ချိတ်ထား ခလုတ်တစ်ခုသည် ၎င်း၏ ကိုယ်ပိုင်အလွှာသို့ ပြောင်းသည်။</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>နှိပ်တိုင်း အစီအစဉ်ကျ အလွှာစာရင်းအတိုင်း ရှေ့ဆက်သည်။ အခြေခံသို့ ပြန်လှည့်လာသည်။</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>နှိပ်တိုင်း အစီအစဉ်ကျ အလွှာစာရင်းအတိုင်း ရှေ့ဆက်သည်။</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>တစ်ကြိမ်တို့၍ အသက်သွင်းပါ။ နောက်ထပ် မက်ပင်းလုပ်ထားသော ခလုတ်နှိပ်မှုသည် အလွှာပေါ်တွင် အလုပ်လုပ်ပြီး အလိုအလျောက် ပြန်ပိတ်သည်။</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>ကိုယ်ပိုင်ခလုတ် မရှိပါ။ ၎င်းကို လှည့်ပတ် ထိန်းချုပ်မှု၏ တန်းစီစာရင်းထဲ ထည့်ပါက လှည့်ပတ်မှုက ၎င်းသို့ ရောက်လာမည်။</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>လွှတ်သည့်အခါ လုပ်ဆောင်</value></data>
@@ -7178,7 +7178,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ဖန်သားပြင် မရှိပါ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} တွင် ဖန်သားပြင် ချိတ်ဆက်မထားပါ။</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ရုပ်ထွက် မရှိပါ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} က ရုပ်ထွက်ကို မဖန်တီးနိုင်ခဲ့ပါ။ ထို PC တွင် Windows N ဗားရှင်း ရှိလျှင် ထိုနေရာတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} က ရုပ်ထွက်ကို ကုဒ်မပြောင်းနိုင်ခဲ့ပါ။ ထို PC တွင် Windows N ဗားရှင်း ရှိလျှင် ထိုနေရာတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ရုပ်ထွက် ပြီးဆုံးသွားသည်</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ဤ PC က မပြသနိုင်ပါ</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows ၏ ကိုယ်ပိုင် H.264 ဗီဒီယို ဒီကုဒ်ဒါသည် ဤနေရာတွင် အလုပ်မလုပ်ပါ။ Windows N ဗားရှင်းတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>

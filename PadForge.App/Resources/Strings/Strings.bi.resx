@@ -2909,7 +2909,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Taem yu holem input blong hem, ol mapping blong layer ia oli tekem ples blong ol mapping blong Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tajem blong statem. Tajem bakegen blong stopem. Layer i stap nomata yu presem plante taem.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Presem blong lokem layer ia mo holem i stap on. Presem bakegen blong go bak long Base. Wan narafala baton Lok i jenis i go long layer blong hem.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Evri presem i go long nekis layer long wan lis we i stap long oda. Afta, i go bak long Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Evri presem i go long nekis layer long wan lis we i stap long oda.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Presem wan taem blong statem. Nekis baton we yu mapem i wok long layer ia, afta layer i stop hem wan.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>I no gat baton blong hem. Putum hem long laen blong wan kontrol Goraon, mo goraon i save kasem hem.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Wok taem yu livim</value></data>
@@ -6295,7 +6295,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>I no gat skrin</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} i no gat skrin we i konek long hem.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>I no gat pikja</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no save mekem pikja. Sapos hem i gat wan N vesen blong Windows, instolem Media Feature Pack long hem.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no save enkodem pikja. Sapos hem i gat wan N vesen blong Windows, instolem Media Feature Pack long hem.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Pikja i finis</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ia i no save soem</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoda blong Windows blong H.264 video i no wok long ples ia. Long wan N vesen blong Windows, instolem Media Feature Pack.</value></data>

@@ -4159,7 +4159,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Lo i minnad mangannen, theinas talan sen bar sennui theinas Talan Vain.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Apho an echuidad. Apho ad an leithiad. I dalan bar an nistad laew.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Nisto an tagad talan sen cui a mangad ha. Nisto ad an dammen na Dalan Vain. Sarn Tagad egel gwista na dalan în.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Il nistad pad na i dalan abor mi narth pannen. Dammen na Dalan Vain.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Il nistad pad na i dalan abor mi narth pannen.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Apho erlu an echuidad. I nistad abor o sarn ah theinas car mi dalan, a ab hen i dalan leithia im.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Pen sarn în. Goianno ha na narth echuidad Rand, a i rand raetha ha.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Car ab Leithiad</value></data>
@@ -7402,7 +7402,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pen cenedril</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ú gar cenedril iannannen.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pen em</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ú-agor i em. Pi gar Windows N, panno Media Feature Pack ennas.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ú-deithant i em. Pi gar Windows N, panno Media Feature Pack ennas.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>I em telant</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC hen ú pol tana hon</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I guru an mínem H.264 o Windows ú maetha sí. Bo Windows N, panno Media Feature Pack.</value></data>

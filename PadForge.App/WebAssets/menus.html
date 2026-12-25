@@ -318,16 +318,13 @@
             }
             slotsEl.hidden = slots.length === 0;
             slotsEl.className = 'pill slot';
-            slotsEl.textContent = (slots.length > 1 ? 'Slots ' : 'Slot ') +
-                slots.map(function (s) { return s + 1; }).join(', ');
+            slotsEl.textContent = (slots.length > 1 ? 'Slots ' : 'Slot ') + slots.join(', ');
 
             if (!pages.length) {
                 releaseAll(true);
                 renderedSig = null;
-                var where = slots.length
-                    ? 'slot ' + slots.map(function (s) { return s + 1; }).join(' or ')
-                    : 'this slot';
-                showEmpty('No menus to show', 'On the Menus tab for ' + where +
+                var where = slots.length ? 'slot ' + slots.join(' or ') : 'this slot';
+                showEmpty('No menus to show', 'Under Macros & Menus for ' + where +
                     ', turn on Show on Web Controller for an enabled Touch Grid menu. ' +
                     'A menu on a shift layer shows while that layer is on.');
                 return;
@@ -418,7 +415,7 @@
                 t.tabIndex = key === pageKey ? 0 : -1;
                 if (key === pageKey) gridEl.setAttribute('aria-labelledby', t.id);
                 var name = p.name || ('Menu ' + p.menu);
-                t.textContent = showSlot ? ('Slot ' + (p.slot + 1) + ' · ' + name) : name;
+                t.textContent = showSlot ? ('Slot ' + p.number + ' · ' + name) : name;
                 t.addEventListener('click', function () {
                     early = null;
                     if (pageKey === key) return;

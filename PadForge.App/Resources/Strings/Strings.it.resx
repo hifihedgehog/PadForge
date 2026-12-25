@@ -2905,7 +2905,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Finché il suo input è tenuto premuto, le mappature di questo livello sostituiscono quelle della Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tocca per attivare. Tocca di nuovo per rilasciare. Il livello persiste tra molte pressioni.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Premi per bloccare questo livello e mantenerlo. Premi di nuovo per tornare alla Base. Un altro pulsante Blocca passa al proprio livello.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ogni pressione avanza attraverso un elenco ordinato di livelli. Torna a Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ogni pressione avanza attraverso un elenco ordinato di livelli.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tocca una volta per attivare. La prossima pressione di pulsante mappato si attiva sul livello, quindi si rilascia automaticamente.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nessun pulsante proprio. Aggiungilo alla coda di un controllo Ciclo e il ciclo lo raggiunge.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Attiva al rilascio</value></data>
@@ -7302,7 +7302,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nessun monitor</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} non ha un monitor collegato.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nessuna immagine</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} non è riuscito a creare l'immagine. Se ha un'edizione N di Windows, installa lì il Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} non è riuscito a codificare l'immagine. Se ha un'edizione N di Windows, installa lì il Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>L'immagine è terminata</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Questo PC non può mostrarla</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Il decodificatore video H.264 di Windows qui non funziona. Su un'edizione N di Windows, installa il Media Feature Pack.</value></data>

@@ -5622,7 +5622,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsis muaj vijtsam</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tsis muaj vijtsam txuas rau.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsis muaj duab</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ua tsis tau cov duab. Yog nws siv Windows N edition, nruab Media Feature Pack rau ntawm qhov ntawd.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} encode tsis tau cov duab. Yog nws siv Windows N edition, nruab Media Feature Pack rau ntawm qhov ntawd.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Cov duab xaus lawm</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Lub PC no qhia tsis tau cov duab</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows tus kheej lub decoder rau video H.264 tsis ua haujlwm ntawm no. Ntawm Windows N edition, nruab Media Feature Pack.</value></data>

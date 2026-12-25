@@ -3203,7 +3203,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ʻIkai ha sikilini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>ʻOku ʻikai ha sikilini ʻoku fakafehokotaki ki he {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ʻIkai ha fakatātā</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe he {0} ʻo ngaohi ʻa e fakatātā. Kapau ʻoku ʻi ai ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack ʻi ai.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe he {0} ʻo encode ʻa e fakatātā. Kapau ʻoku ʻi ai ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack ʻi ai.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kuo ngata ʻa e fakatātā</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ʻOku ʻikai lava ʻe he PC ko ʻeni ʻo fakahā ia</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ʻOku ʻikai ngāue ʻi heni ʻa e decoder ʻa Windows ki he vitiō H.264. ʻI ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack.</value></data>

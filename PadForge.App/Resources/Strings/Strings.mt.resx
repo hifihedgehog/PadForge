@@ -3999,7 +3999,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Waqt li l-input tiegħu jinżamm, il-mappjar ta' dan is-saff jieħu post dawk tal-Bażi.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Agħmel tap biex tattiva. Erġa' agħmel tap biex titfi. Is-saff jibqa' attiv għal ħafna għafsiet.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Agħfas biex tiffissa dan is-saff u żżommu attiv. Erġa' agħfas biex terġa' lura għall-Bażi. Buttuna Iffissa oħra taqleb għas-saff tagħha.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kull għafsa timxi 'l quddiem f'lista ordnata ta' saffi. Fl-aħħar terġa' lura għall-Bażi.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kull għafsa timxi 'l quddiem f'lista ordnata ta' saffi.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Agħmel tap darba biex tattiva. L-għafsa li jmiss ta' buttuna mmappjata taħdem fuq is-saff, imbagħad is-saff jintefa waħdu.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>M'għandux buttuna tiegħu. Żidu mal-kju ta' kontroll Ċiklu, u ċ-ċiklu jasal għalih.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Attiva meta tħalli</value></data>
@@ -7153,7 +7153,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>L-ebda skrin</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} m'għandux skrin imqabbad.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>L-ebda immaġni</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ma setax jagħmel l-immaġni. Jekk għandu edizzjoni N ta' Windows, installa l-Media Feature Pack hemmhekk.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ma setax jikkodifika l-immaġni. Jekk għandu edizzjoni N ta' Windows, installa l-Media Feature Pack hemmhekk.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>L-immaġni ntemmet</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dan il-PC ma jistax jurih</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Id-dekowder ta' Windows stess għall-vidjo H.264 ma jaħdimx hawn. Fuq edizzjoni N ta' Windows, installa l-Media Feature Pack.</value></data>

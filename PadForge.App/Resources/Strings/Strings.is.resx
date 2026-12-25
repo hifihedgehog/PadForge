@@ -4145,7 +4145,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Á meðan inntaki þess er haldið inni koma varpanir þessa lags í stað varpana grunnsins.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Ýttu til að virkja. Ýttu aftur til að sleppa. Lagið helst í gegnum margar ýtingar.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Ýttu til að læsa þessu lagi á og halda því. Ýttu aftur til að sleppa aftur í grunninn. Annar „Læsa“-hnappur skiptir yfir í sitt eigið lag.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Hver ýting færir sig áfram eftir raðaðum lista laga. Fer aftur í grunninn í lokin.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Hver ýting færir sig áfram eftir raðaðum lista laga.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Ýttu einu sinni til að virkja. Næsta ýting á varpaðan hnapp virkjast á laginu og svo sleppir lagið sjálfkrafa.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Enginn eigin hnappur. Bættu því í röð hringrásarstýringar og hringrásin nær til þess.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Virkja þegar sleppt er</value></data>
@@ -7325,7 +7325,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enginn skjár</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Enginn skjár er tengdur við {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Engin mynd</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} gat ekki búið til myndina. Ef þar er N-útgáfa af Windows skaltu setja upp Media Feature Pack þar.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} gat ekki kóðað myndina. Ef þar er N-útgáfa af Windows skaltu setja upp Media Feature Pack þar.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Myndinni er lokið</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Þessi tölva getur ekki sýnt myndina</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Afkóðari Windows fyrir H.264-myndefni virkar ekki hér. Á N-útgáfu af Windows skaltu setja upp Media Feature Pack.</value></data>

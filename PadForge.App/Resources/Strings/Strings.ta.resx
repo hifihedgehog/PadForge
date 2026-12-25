@@ -4145,7 +4145,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>இதன் உள்ளீடு பிடிக்கப்பட்டிருக்கும்போது, இந்த அடுக்கின் மேப்பிங்குகள் அடிப்படை அடுக்கின் மேப்பிங்குகளை மாற்றும்.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>செயல்படுத்த தட்டவும். விடுவிக்க மீண்டும் தட்டவும். பல அழுத்தங்களுக்கு அடுக்கு நீடிக்கும்.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>இந்த அடுக்கைத் தாழிட்டு நிலைநிறுத்த அழுத்தவும். அடிப்படைக்குத் திரும்ப மீண்டும் அழுத்தவும். வேறொரு தாழ்ப்பாள் பொத்தான் அதற்குரிய அடுக்குக்கு மாற்றும்.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ஒவ்வொரு அழுத்தமும் வரிசைப்படுத்தப்பட்ட அடுக்குப் பட்டியலில் முன்னேறும். முடிவில் அடிப்படைக்குத் திரும்பும்.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ஒவ்வொரு அழுத்தமும் வரிசைப்படுத்தப்பட்ட அடுக்குப் பட்டியலில் முன்னேறும்.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>செயல்படுத்த ஒருமுறை தட்டவும். மேப் செய்யப்பட்ட அடுத்த பொத்தான் அழுத்தம் அந்த அடுக்கில் செயல்படும், பிறகு அடுக்கு தானாக விடுவிக்கப்படும்.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>தனக்கெனப் பொத்தான் இல்லை. இதை ஒரு சுழற்சிக் கட்டுப்பாட்டின் வரிசையில் சேர்த்தால், சுழற்சி இதை அடையும்.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>விடும்போது தூண்டு</value></data>
@@ -7325,7 +7325,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>காட்சி இல்லை</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} உடன் எந்தக் காட்சியும் இணைக்கப்படவில்லை.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>படம் இல்லை</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யால் படத்தை உருவாக்க முடியவில்லை. அதில் Windows-இன் N பதிப்பு இருந்தால், அங்கே Media Feature Pack-ஐ நிறுவவும்.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யால் படத்தை என்கோட் செய்ய முடியவில்லை. அதில் Windows-இன் N பதிப்பு இருந்தால், அங்கே Media Feature Pack-ஐ நிறுவவும்.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>படம் முடிந்தது</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>இந்த PC-யால் அதைக் காட்ட முடியாது</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 வீடியோவுக்கான Windows-இன் சொந்த டிகோடர் இங்கே வேலை செய்யவில்லை. Windows-இன் N பதிப்பில், Media Feature Pack-ஐ நிறுவவும்.</value></data>

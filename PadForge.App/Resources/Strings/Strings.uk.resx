@@ -4023,7 +4023,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Поки утримується його вхід, прив'язки цього шару замінюють базові.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Натисніть, щоб задіяти. Натисніть ще раз, щоб вимкнути. Шар зберігається протягом багатьох натискань.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Натисніть, щоб закріпити цей шар увімкненим. Натисніть ще раз, щоб повернутися до базового. Інша кнопка закріплення перемикає на свій шар.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Кожне натискання переходить далі впорядкованим списком шарів. Після останнього повертається до базового.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Кожне натискання переходить далі впорядкованим списком шарів.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Натисніть один раз, щоб задіяти. Наступне натискання прив'язаної кнопки спрацьовує на цьому шарі, після чого шар вимикається автоматично.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Власної кнопки немає. Додайте шар до черги елемента «Цикл», і цикл до нього дійде.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Спрацьовувати під час відпускання</value></data>
@@ -7196,7 +7196,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Немає дисплея</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>До {0} не підключено жодного дисплея.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Немає зображення</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не може створити зображення. Якщо там випуск N Windows, установіть на тому ПК Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не може закодувати зображення. Якщо там випуск N Windows, установіть на тому ПК Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Зображення завершилося</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Цей ПК не може це показати</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Власний декодер Windows для відео H.264 тут не працює. У випуску N Windows установіть Media Feature Pack.</value></data>

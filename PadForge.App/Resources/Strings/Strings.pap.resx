@@ -2944,7 +2944,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Miéntras su entrada ta tené primí, e asignashonnan di e kapa aki ta remplasá esnan di e kapa base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tap pa aktivá. Tap atrobe pa desaktivá. E kapa ta keda aktivá durante hopi primi.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Primi pa fiha e kapa aki aktivo. Primi atrobe pa bai bèk na Base. Un otro botòn di Fiha ta kambia pa su propio kapa.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada primi ta bai dilanti den un lista di kapa den órden. Ta bai bèk na Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada primi ta bai dilanti den un lista di kapa den órden.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tap un biaha pa aktivá. E siguiente primi di un botòn asigná ta aktivá riba e kapa, i despues e kapa ta desaktivá su so.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Sin botòn propio. Agreg'é na e kola di un kontrol di Siklo, i e siklo ta yega n'e.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Aktivá ora bo larga</value></data>
@@ -6306,7 +6306,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No tin pantaya</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no tin pantaya konektá.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>No tin imágen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no por a traha e imágen. Si e tin un edishon N di Windows, instalá Media Feature Pack einan.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no por a kodifiká e imágen. Si e tin un edishon N di Windows, instalá Media Feature Pack einan.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>E imágen a kaba</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E PC aki no por mustr'é</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E dekodifikadó di Windows mes pa video H.264 no ta funshoná aki. Riba un edishon N di Windows, instalá Media Feature Pack.</value></data>

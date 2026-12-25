@@ -143,12 +143,15 @@ namespace PadForge.Services
                 return JsonSerializer.Serialize(feed, JsonOptions);
             }
             // Named even when no page shows, so the page can say which slot
-            // needs a marked menu.
-            feed.Slots = new List<int>(slots);
+            // needs a marked menu, and named and sorted by the number PadForge
+            // shows, which is not the slot's index once a slot was moved.
+            var shown = new List<int>(slots);
+            shown.Sort((a, b) => InputService.ShownSlotNumber(a).CompareTo(InputService.ShownSlotNumber(b)));
+            feed.Slots = shown.ConvertAll(InputService.ShownSlotNumber);
 
             var sets = SettingsManager.SlotMappingSets;
             string deviceGuid = ud.InstanceGuidString;
-            foreach (int slot in slots)
+            foreach (int slot in shown)
             {
                 var set = sets != null && slot < sets.Length ? sets[slot] : null;
                 var menus = set?.Menus;
@@ -175,6 +178,7 @@ namespace PadForge.Services
             var page = new FeedPage
             {
                 Slot = slot,
+                Number = InputService.ShownSlotNumber(slot),
                 Menu = def.MenuId,
                 Name = def.Name ?? "",
                 Count = count,
@@ -319,6 +323,8 @@ namespace PadForge.Services
             public string State { get; set; }
             public FeedProfile Profile { get; set; }
             public List<FeedProfile> Profiles { get; set; }
+            /// <summary>The slots this phone is on, by the number PadForge
+            /// shows.</summary>
             public List<int> Slots { get; set; }
             public List<FeedPage> Pages { get; } = new();
         }
@@ -331,7 +337,10 @@ namespace PadForge.Services
 
         internal sealed class FeedPage
         {
+            /// <summary>The slot's index, which a press names.</summary>
             public int Slot { get; set; }
+            /// <summary>The number PadForge shows for it.</summary>
+            public int Number { get; set; }
             public int Menu { get; set; }
             public string Name { get; set; }
             public int Count { get; set; }

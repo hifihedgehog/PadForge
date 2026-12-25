@@ -2273,7 +2273,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Mgbe a na-ejide ntinye ya, mapping layer a na-anọchi nke Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Pịa iji gbanye. Pịa ọzọ iji hapụ. Layer ahụ na-adịgide n'ọtụtụ ịpị.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pịa iji gbanye layer a ma jide ya. Pịa ọzọ iji laghachi na Base. Bọtịn Latch ọzọ na-agbanwe gaa na layer nke ya.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ịpị ọ bụla na-aga n'ihu na ndepụta layer nwere usoro. Ọ na-alaghachi na Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ịpị ọ bụla na-aga n'ihu na ndepụta layer nwere usoro.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Pịa otu ugboro iji gbanye. Ịpị bọtịn ọzọ a mapụrụ na-arụ ọrụ na layer ahụ, wee hapụ onwe ya.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Enweghị bọtịn nke ya. Tinye ya n'usoro njikwa Gagharịa, usoro ahụ ga-erukwa ya.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Rụọ ọrụ mgbe a hapụrụ</value></data>
@@ -5319,7 +5319,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enweghị ihuenyo</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} enweghị ihuenyo ejikọrọ na ya.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Enweghị onyonyo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} enweghị ike imepụta onyonyo ahụ. Ọ bụrụ na o nwere mbipụta N nke Windows, wụnye Media Feature Pack ebe ahụ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} enweghị ike ime encoding onyonyo ahụ. Ọ bụrụ na o nwere mbipụta N nke Windows, wụnye Media Feature Pack ebe ahụ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Onyonyo ahụ agwụla</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC a enweghị ike igosi ya</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder nke Windows n'onwe ya maka vidiyo H.264 anaghị arụ ọrụ ebe a. Na mbipụta N nke Windows, wụnye Media Feature Pack.</value></data>

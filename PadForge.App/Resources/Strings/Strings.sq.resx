@@ -3988,7 +3988,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Sa kohë mbahet hyrja e saj, hartëzimet e kësaj shtrese zëvendësojnë ato të Bazës.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Prek për ta aktivizuar. Prek sërish për ta lëshuar. Shtresa vazhdon përmes shumë shtypjeve.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Shtyp për ta kyçur këtë shtresë aktive dhe për ta mbajtur. Shtyp sërish për t'u kthyer te Baza. Një buton tjetër Kyçje kalon te shtresa e vet.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Çdo shtypje ecën përmes një liste të renditur shtresash. Kthehet te Baza.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Çdo shtypje ecën përmes një liste të renditur shtresash.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Prek një herë për ta aktivizuar. Shtypja e ardhshme e një butoni të hartëzuar aktivizohet në shtresë, pastaj lëshohet vetë.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Pa buton të vetin. Shtoje në radhën e një kontrolli Cikël dhe cikli e arrin.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Aktivizo në lëshim</value></data>
@@ -7181,7 +7181,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nuk ka ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nuk ka asnjë ekran të lidhur.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nuk ka figurë</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nuk mundi ta krijonte figurën. Nëse ka një edicion N të Windows, instalo atje Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nuk mundi ta kodonte figurën. Nëse ka një edicion N të Windows, instalo atje Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Figura mbaroi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ky PC nuk mund ta shfaqë</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoduesi i vetë Windows për video H.264 nuk funksionon këtu. Në një edicion N të Windows, instalo Media Feature Pack.</value></data>

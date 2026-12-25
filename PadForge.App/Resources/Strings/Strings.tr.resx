@@ -4145,7 +4145,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Girişi basılı tutulduğu sürece bu katmanın eşlemeleri Temel olanların yerini alır.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Devreye almak için bir kez basın. Bırakmak için yeniden basın. Katman birçok basış boyunca devrede kalır.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Bu katmanı kilitleyip açık tutmak için basın. Temel katmana dönmek için yeniden basın. Farklı bir Kilit düğmesi kendi katmanına geçer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Her basış sıralı bir katman listesinde ilerler. Sonunda Temel katmana döner.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Her basış sıralı bir katman listesinde ilerler.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Devreye almak için bir kez basın. Sonraki eşlenmiş düğme basışı katmanda tetiklenir, ardından katman kendiliğinden bırakılır.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Kendine ait bir düğmesi yoktur. Bir Döngü denetiminin sırasına ekleyin, döngü ona ulaşır.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Bırakınca tetikle</value></data>
@@ -7325,7 +7325,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekran yok</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} bilgisayarına bağlı bir ekran yok.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Görüntü yok</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} görüntüyü oluşturamadı. Orada Windows'un bir N sürümü varsa oraya Medya Özellik Paketi'ni yükleyin.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} görüntüyü kodlayamadı. Orada Windows'un bir N sürümü varsa oraya Medya Özellik Paketi'ni yükleyin.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Görüntü sona erdi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Bu bilgisayar gösteremiyor</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows'un kendi H.264 video kod çözücüsü burada çalışmıyor. Windows'un N sürümlerinde Medya Özellik Paketi'ni yükleyin.</value></data>

@@ -5263,7 +5263,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kò sí ìbòjú</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kò sí ìbòjú tí a so mọ́ {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kò sí àwòrán</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kò lè ṣe àwòrán náà. Bí ó bá ní ẹ̀yà N ti Windows, fi Media Feature Pack sórí rẹ̀.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kò lè encode àwòrán náà. Bí ó bá ní ẹ̀yà N ti Windows, fi Media Feature Pack sórí rẹ̀.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Àwòrán náà ti parí</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC yìí kò lè fi í hàn</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Apá Windows tí ń ka fídíò H.264 kò ṣiṣẹ́ níbí. Lórí ẹ̀yà N ti Windows, fi Media Feature Pack sórí ẹ̀rọ.</value></data>

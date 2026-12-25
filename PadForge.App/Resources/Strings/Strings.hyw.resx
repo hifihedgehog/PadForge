@@ -4000,7 +4000,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Մինչ անոր մուտքը սեղմած կը պահուի, այս շերտին համապատասխանեցումները կը փոխարինեն հիմնական շերտինները։</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Հպեցէք գործարկելու համար։ Դարձեալ հպեցէք ազատելու համար։ Շերտը գործօն կը մնայ բազմաթիւ սեղմումներու ընթացքին։</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Սեղմեցէք՝ այս շերտը ամրացնելու եւ գործօն պահելու համար։ Դարձեալ սեղմեցէք՝ հիմնական շերտին վերադառնալու համար։ Ամրացման ուրիշ կոճակ մը կը փոխէ իր սեփական շերտին։</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Իւրաքանչիւր սեղմում կ'անցնի շերտերու կարգաւորուած ցանկին յաջորդին։ Վերջը կը վերադառնայ հիմնական շերտին։</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Իւրաքանչիւր սեղմում կ'անցնի շերտերու կարգաւորուած ցանկին յաջորդին։</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Մէկ անգամ հպեցէք գործարկելու համար։ Յաջորդ համապատասխանեցուած կոճակի սեղմումը կը գործէ այս շերտին վրայ, ապա շերտը ինքնաբերաբար կ'ազատուի։</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Իր սեփական կոճակը չունի։ Աւելցուցէք զայն հերթափոխի կառավարման մը հերթին մէջ, եւ հերթափոխը կը հասնի անոր։</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Գործել ազատելու պահուն</value></data>
@@ -7155,7 +7155,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Պաստառ չկայ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} համակարգիչին միացած պաստառ չկայ։</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Պատկեր չկայ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկրցաւ պատկերը պատրաստել։ Եթէ ան Windows-ի N հրատարակութիւն մը ունի, հոն տեղադրեցէք Media Feature Pack-ը։</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկրցաւ պատկերը կոդաւորել։ Եթէ ան Windows-ի N հրատարակութիւն մը ունի, հոն տեղադրեցէք Media Feature Pack-ը։</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Պատկերը վերջացաւ</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Այս համակարգիչը չի կրնար զայն ցուցադրել</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 տեսանիւթի համար Windows-ի սեփական վերծանիչը հոս չ՚աշխատիր։ Windows-ի N հրատարակութեան մը վրայ տեղադրեցէք Media Feature Pack-ը։</value></data>

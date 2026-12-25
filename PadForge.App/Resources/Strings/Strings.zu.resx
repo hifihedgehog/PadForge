@@ -3303,7 +3303,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Ngenkathi okokufaka kwalo kubanjiwe, ukumepha kwalolu ngqimba kuthatha indawo yokwesisekelo.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Thepha ukuze uvule. Thepha futhi ukuze udedele. Ungqimba luhlala kukho konke ukucindezela okuningi.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Cindezela ukuze ukhiye lolu ngqimba luvuleke futhi luhlale lunjalo. Cindezela futhi ukuze ubuyele esisekelweni. Enye inkinobho yokuthi Khiya ishintshela ongqimbeni lwayo.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ukucindezela ngakunye kudlulela phambili ohlwini lwezingqimba oluhleliwe. Kubuyela esisekelweni.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ukucindezela ngakunye kudlulela phambili ohlwini lwezingqimba oluhleliwe.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Thepha kanye ukuze uvule. Ukucindezela okulandelayo kwenkinobho emephiwe kusebenza kulolu ngqimba, bese kudedelwa ngokuzenzakalelayo.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ayinayo inkinobho yayo. Yengeze kulayini wesilawuli sokujikeleza, futhi ukujikeleza kuyofinyelela kuyo.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Sebenza uma kudedelwa</value></data>
@@ -6229,7 +6229,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Asikho isikrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ayinaso isikrini esixhunyiwe.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Asikho isithombe</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenza isithombe. Uma inenguqulo N ye-Windows, faka i-Media Feature Pack lapho.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga uku-encode isithombe. Uma inenguqulo N ye-Windows, faka i-Media Feature Pack lapho.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Isithombe siphelile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Le PC ayikwazi ukusibonisa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I-decoder ye-Windows uqobo yevidiyo ye-H.264 ayisebenzi lapha. Kunguqulo N ye-Windows, faka i-Media Feature Pack.</value></data>

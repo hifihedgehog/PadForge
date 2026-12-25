@@ -3004,7 +3004,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tewali ssirini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} terina ssirini eyungiddwako.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tewali kifaananyi</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tesobodde kukola kifaananyi. Bw'eba erina Windows N edition, teeka Media Feature Pack ku PC eyo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tesobodde ku-encode kifaananyi. Bw'eba erina Windows N edition, teeka Media Feature Pack ku PC eyo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ekifaananyi kiwedde</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC eno tesobola kukiraga</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows yennyini eya vidiyo za H.264 tekola wano. Ku Windows N edition, teekamu Media Feature Pack.</value></data>

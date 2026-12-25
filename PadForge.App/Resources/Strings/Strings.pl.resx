@@ -4145,7 +4145,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Gdy jej wejście jest przytrzymane, mapowania tej warstwy zastępują bazowe.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Naciśnij, aby aktywować. Naciśnij ponownie, aby zwolnić. Warstwa utrzymuje się przez wiele naciśnięć.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Naciśnij, aby zatrzasnąć tę warstwę i ją utrzymać. Naciśnij ponownie, aby wrócić do warstwy bazowej. Inny przycisk w trybie Zatrzask przełącza na własną warstwę.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Każde naciśnięcie przechodzi do kolejnej pozycji uporządkowanej listy warstw. Na końcu wraca do warstwy bazowej.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Każde naciśnięcie przechodzi do kolejnej pozycji uporządkowanej listy warstw.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Naciśnij raz, aby aktywować. Następne naciśnięcie zmapowanego przycisku zadziała na tej warstwie, po czym warstwa zwolni się automatycznie.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nie ma własnego przycisku. Dodaj ją do kolejki elementu Cykl, a cykl do niej dotrze.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Wyzwalaj przy zwolnieniu</value></data>
@@ -7325,7 +7325,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Brak wyświetlacza</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nie ma podłączonego wyświetlacza.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Brak obrazu</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nie może utworzyć obrazu. Jeśli ma system Windows w wersji N, zainstaluj na nim Pakiet funkcji multimedialnych.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nie może zakodować obrazu. Jeśli ma system Windows w wersji N, zainstaluj na nim Pakiet funkcji multimedialnych.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz się zakończył</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ten komputer nie może tego pokazać</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Wbudowany w system Windows dekoder wideo H.264 tutaj nie działa. W systemie Windows w wersji N zainstaluj Pakiet funkcji multimedialnych.</value></data>

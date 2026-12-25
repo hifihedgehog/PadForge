@@ -4159,7 +4159,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>While its input is held, this layer’s mappings replace the Base ones.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tap to engage. Tap again to release. Layer persists across many presses.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Press to latch this layer on and hold it. Press again to release back to Base. A different Latch button switches to its own layer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Each press advances through an ordered layer list. Wraps back to Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Each press advances through an ordered layer list.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tap once to engage. The next mapped button press fires on the layer, then auto-releases.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>No button of its own. Add it to a Cycle control’s queue, and the cycle reaches it.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Fire on Release</value></data>
@@ -7402,7 +7402,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No Display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} has no display attached.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>No Picture</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not encode the picture. If it has an N edition of Windows, install the Media Feature Pack there.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>The Picture Has Ended</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.</value></data>

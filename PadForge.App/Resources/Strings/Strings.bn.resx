@@ -4145,7 +4145,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>এর ইনপুট ধরে রাখা অবস্থায় এই লেয়ারের ম্যাপিং বেসের ম্যাপিংয়ের জায়গা নেয়।</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>সক্রিয় করতে ট্যাপ করুন। ছেড়ে দিতে আবার ট্যাপ করুন। অনেক চাপের মধ্যেও লেয়ার সক্রিয় থাকে।</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>এই লেয়ারটি ল্যাচ করে ধরে রাখতে চাপুন। ছেড়ে বেসে ফিরতে আবার চাপুন। অন্য একটি ল্যাচ বোতাম তার নিজের লেয়ারে বদলে দেয়।</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>প্রতিটি চাপে লেয়ারের সাজানো তালিকায় এক ধাপ এগোয়। শেষে ঘুরে বেসে ফেরে।</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>প্রতিটি চাপে লেয়ারের সাজানো তালিকায় এক ধাপ এগোয়।</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>সক্রিয় করতে একবার ট্যাপ করুন। পরের ম্যাপ করা বোতামের চাপ এই লেয়ারে চালু হয়, তারপর লেয়ার নিজে থেকেই ছেড়ে দেয়।</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>এর নিজস্ব কোনো বোতাম নেই। একটি পালাক্রম কন্ট্রোলের সারিতে এটি যোগ করুন, তাহলে চক্র এখানে পৌঁছাবে।</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>ছাড়লে চালু</value></data>
@@ -7325,7 +7325,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>কোনো ডিসপ্লে নেই</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} পিসিতে কোনো ডিসপ্লে লাগানো নেই।</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>কোনো ছবি নেই</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ছবি তৈরি করতে পারেনি। সেখানে Windows-এর N সংস্করণ থাকলে Media Feature Pack ইনস্টল করুন।</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ছবি এনকোড করতে পারেনি। সেখানে Windows-এর N সংস্করণ থাকলে Media Feature Pack ইনস্টল করুন।</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ছবি শেষ হয়ে গেছে</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>এই পিসি এটি দেখাতে পারছে না</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ভিডিওর জন্য Windows-এর নিজস্ব ডিকোডার এখানে কাজ করছে না। Windows-এর N সংস্করণে Media Feature Pack ইনস্টল করুন।</value></data>

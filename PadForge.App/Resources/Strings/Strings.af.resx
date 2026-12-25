@@ -3957,7 +3957,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Terwyl sy invoer vasgehou word, vervang hierdie laag se karteringe die basiskarteringe.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tik om te aktiveer. Tik weer om te los. Laag bly oor baie drukke.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Druk om hierdie laag vas te sluit en te hou. Druk weer om terug te keer na Basis. 'n Ander Vergrendel-knoppie skakel oor na sy eie laag.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Elke druk gaan voort deur 'n geordende laaglys. Loop terug na Basis.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Elke druk gaan voort deur 'n geordende laaglys.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tik een keer om te aktiveer. Die volgende toegewysde knoppie-druk vuur op die laag, en dan los dit outomaties.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Geen eie knoppie nie. Voeg dit by die tou van 'n Siklus-beheer, en die siklus bereik dit.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Vuur by los</value></data>
@@ -7008,7 +7008,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Geen skerm nie</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} het geen skerm gekoppel nie.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Geen beeld nie</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon nie die beeld maak nie. As dit 'n N-uitgawe van Windows het, installeer die Media Feature Pack daar.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon nie die beeld enkodeer nie. As dit 'n N-uitgawe van Windows het, installeer die Media Feature Pack daar.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Die beeld is beëindig</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Hierdie rekenaar kan dit nie wys nie</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows se eie dekodeerder vir H.264-video werk nie hier nie. Installeer die Media Feature Pack op 'n N-uitgawe van Windows.</value></data>

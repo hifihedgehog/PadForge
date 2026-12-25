@@ -4145,7 +4145,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>اس کا ان پٹ تھامے رکھنے تک اس لیئر کی میپنگز بیس کی میپنگز کی جگہ لے لیتی ہیں۔</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>فعال کرنے کے لیے ٹیپ کریں۔ ختم کرنے کے لیے دوبارہ ٹیپ کریں۔ لیئر کئی بار دبانے کے دوران برقرار رہتی ہے۔</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>اس لیئر کو آن کر کے قائم رکھنے کے لیے دبائیں۔ بنیادی لیئر پر واپس آنے کے لیے دوبارہ دبائیں۔ کوئی دوسرا لیچ بٹن اپنی لیئر پر لے جاتا ہے۔</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ہر بار دبانے پر لیئرز کی ترتیب وار فہرست میں آگے بڑھتا ہے۔ آخر میں واپس بنیادی لیئر پر آ جاتا ہے۔</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ہر بار دبانے پر لیئرز کی ترتیب وار فہرست میں آگے بڑھتا ہے۔</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>فعال کرنے کے لیے ایک بار ٹیپ کریں۔ اگلا میپ شدہ بٹن اسی لیئر پر چلتا ہے، پھر لیئر خود بخود ختم ہو جاتی ہے۔</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>اس کا اپنا کوئی بٹن نہیں۔ اسے کسی سائیکل کنٹرول کی قطار میں شامل کریں تو سائیکل اس تک پہنچ جاتا ہے۔</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>چھوڑنے پر چلے</value></data>
@@ -7325,7 +7325,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>کوئی ڈسپلے نہیں</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} سے کوئی ڈسپلے منسلک نہیں۔</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>کوئی تصویر نہیں</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} پر تصویر نہیں بن سکی۔ اگر وہاں Windows کا N ایڈیشن ہے تو وہاں Media Feature Pack انسٹال کریں۔</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} پر تصویر انکوڈ نہیں ہو سکی۔ اگر وہاں Windows کا N ایڈیشن ہے تو وہاں Media Feature Pack انسٹال کریں۔</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>تصویر ختم ہو گئی ہے</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>یہ PC اسے نہیں دکھا سکتا</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ویڈیو کے لیے Windows کا اپنا ڈیکوڈر یہاں کام نہیں کرتا۔ Windows کے N ایڈیشن پر Media Feature Pack انسٹال کریں۔</value></data>

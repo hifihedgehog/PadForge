@@ -2132,7 +2132,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Pamene cholowetsa chake chagwiridwa, mapping a layer iyi amalowa m’malo mwa a Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Dinani kamodzi kuyatsa. Dinaninso kuzimitsa. Layer imakhalabe yoyatsidwa ngakhale mutadina kangapo.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Dinani kuti muyatse layer iyi ndi kuisunga. Dinaninso kuti mubwerere ku Base. Batani lina la Latch limasinthira ku layer yake.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kudina kulikonse kumapita ku layer yotsatira pa mndandanda. Pamapeto pake kumabwerera ku Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kudina kulikonse kumapita ku layer yotsatira pa mndandanda.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Dinani kamodzi kuyatsa. Kudina kotsatira kwa batani lokhala ndi mapping kumagwira ntchito pa layer, kenako layer imazimitsa yokha.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ilibe batani lakelake. Iwonjezereni pa mndandanda wa Cycle, ndipo kuzungulira kudzafika pa iyo.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Yambitsani pomasula</value></data>
@@ -5337,7 +5337,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Palibe sikirini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ilibe sikirini yolumikizidwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Palibe chithunzi</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} sinathe kupanga chithunzi. Ngati ili ndi Windows ya mtundu wa N, ikani Media Feature Pack kumeneko.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} sinathe ku-encode chithunzi. Ngati ili ndi Windows ya mtundu wa N, ikani Media Feature Pack kumeneko.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Chithunzi chatha</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC iyi singathe kuchionetsa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya kanema wa H.264 sikugwira ntchito pano. Pa Windows ya mtundu wa N, ikani Media Feature Pack.</value></data>

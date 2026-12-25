@@ -67,7 +67,7 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Remote Play is off.</summary>
         Off,
 
-        /// <summary>This PC could not make the picture.</summary>
+        /// <summary>This PC could not encode the picture.</summary>
         Failed,
 
         /// <summary>The picture does not reach the device: a firewall holds it

@@ -4014,7 +4014,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>کاتێک تێخستنەکەی ڕاگیراوە، بەستنەوەکانی ئەم چینە جێگەی هی بنچینە دەگرنەوە.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>لێی بدە بۆ چالاککردن. دووبارە لێی بدە بۆ ناچالاککردن. چینەکە لە ماوەی چەندین داگرتندا دەمێنێتەوە.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>دابگرە بۆ قوفڵکردنی ئەم چینە و هێشتنەوەی. دووبارە دابگرە بۆ گەڕانەوە بۆ بنچینە. دوگمەیەکی قوفڵکردنی تر دەگۆڕێت بۆ چینی خۆی.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>هەر داگرتنێک بە لیستێکی ڕیزکراوی چینەکاندا پێش دەکەوێت. دواتر دەگەڕێتەوە بۆ بنچینە.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>هەر داگرتنێک بە لیستێکی ڕیزکراوی چینەکاندا پێش دەکەوێت.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>یەک جار لێی بدە بۆ چالاککردن. داگرتنی دواتری دوگمەیەکی بەستراو لەسەر چینەکە کار دەکات، پاشان چینەکە خۆکارانە ناچالاک دەبێت.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>دوگمەی خۆی نییە. زیادی بکە بۆ ڕیزی کۆنترۆڵێکی خولانەوە، و خولەکە پێی دەگات.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>کارکردن لە کاتی بەردان</value></data>
@@ -7180,7 +7180,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>شاشە نییە</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} هیچ شاشەیەکی پێوە نەبەستراوە.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>وێنە نییە</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نەیتوانی وێنەکە دروست بکات. ئەگەر وەشانی N ی Windows ی هەیە، Media Feature Pack لەوێ دابمەزرێنە.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نەیتوانی وێنەکە کۆد بکات. ئەگەر وەشانی N ی Windows ی هەیە، Media Feature Pack لەوێ دابمەزرێنە.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>وێنەکە کۆتایی هات</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ئەم کۆمپیوتەرە ناتوانێت پیشانی بدات</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>دیکۆدەری خودی Windows بۆ ڤیدیۆی H.264 لێرە کار ناکات. لەسەر وەشانی N ی Windows، Media Feature Pack دابمەزرێنە.</value></data>

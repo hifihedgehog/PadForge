@@ -4145,7 +4145,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Kamēr tā ievade tiek turēta, šī slāņa piesaistes aizstāj pamata slāņa piesaistes.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Nospiediet, lai aktivizētu. Nospiediet vēlreiz, lai deaktivizētu. Slānis saglabājas daudzu nospiešanu laikā.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Nospiediet, lai fiksētu šo slāni un to noturētu. Nospiediet vēlreiz, lai atgrieztos pamata slānī. Cita fiksācijas poga pārslēdz uz savu slāni.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Katra nospiešana pāriet uz nākamo slāni sakārtotā sarakstā. Pēc pēdējā atgriežas pamata slānī.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Katra nospiešana pāriet uz nākamo slāni sakārtotā sarakstā.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Nospiediet vienreiz, lai aktivizētu. Nākamā piesaistītās pogas nospiešana izpildās šajā slānī, pēc tam slānis automātiski deaktivizējas.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nav savas pogas. Pievienojiet to cikla vadīklas rindai, un cikls to sasniegs.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Izpildīt atlaižot</value></data>
@@ -7325,7 +7325,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nav displeja</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Datoram {0} nav pievienots neviens displejs.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nav attēla</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dators {0} nevarēja izveidot attēlu. Ja tajā ir Windows N izdevums, instalējiet tur Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dators {0} nevarēja kodēt attēlu. Ja tajā ir Windows N izdevums, instalējiet tur Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Attēls ir beidzies</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis dators to nevar parādīt</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows iebūvētais H.264 video dekodētājs šeit nedarbojas. Windows N izdevumā instalējiet Media Feature Pack.</value></data>

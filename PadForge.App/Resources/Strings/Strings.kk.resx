@@ -4028,7 +4028,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Кірісі ұсталып тұрғанда, бұл қабаттың сәйкестендірулері Негізгі қабатты алмастырады.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Іске қосу үшін түртіңіз. Босату үшін қайта түртіңіз. Қабат көптеген басулар бойы сақталады.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Бұл қабатты бекітіп, ұстап тұру үшін басыңыз. Негізгіге қайту үшін қайта басыңыз. Басқа «Бекіту» түймесі өз қабатына ауыстырады.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Әр басу реттелген қабаттар тізімі бойынша алға жылжиды. Соңында негізгіге оралады.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Әр басу реттелген қабаттар тізімі бойынша алға жылжиды.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Іске қосу үшін бір рет түртіңіз. Келесі тағайындалған түйме басуы қабатта орындалады, содан кейін автоматты түрде босатылады.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Өз түймесі жоқ. Оны «Цикл» басқаруының кезегіне қосыңыз, сонда цикл оған жетеді.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Жібергенде іске қосу</value></data>
@@ -7198,7 +7198,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Дисплей жоқ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} компьютеріне дисплей қосылмаған.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Кескін жоқ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} компьютері кескінді жасай алмады. Егер онда Windows жүйесінің N шығарылымы болса, сол компьютерге Media Feature Pack орнатыңыз.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} компьютері кескінді кодтай алмады. Егер онда Windows жүйесінің N шығарылымы болса, сол компьютерге Media Feature Pack орнатыңыз.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Кескін аяқталды</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Бұл компьютер оны көрсете алмайды</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows жүйесінің H.264 бейнесіне арналған өз декодері мұнда жұмыс істемейді. Windows жүйесінің N шығарылымында Media Feature Pack орнатыңыз.</value></data>

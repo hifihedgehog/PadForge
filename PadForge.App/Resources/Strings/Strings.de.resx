@@ -2885,7 +2885,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Solange die zugehörige Eingabe gehalten wird, ersetzen die Zuordnungen dieser Ebene die der Basis.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tippen zum Aktivieren. Erneut tippen zum Lösen. Ebene bleibt über viele Drücke bestehen.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Drücken, um diese Ebene einzurasten und zu halten. Erneut drücken, um zur Basis zurückzukehren. Eine andere Einrast-Taste wechselt zu ihrer eigenen Ebene.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Jeder Druck rückt durch eine geordnete Ebenenliste. Springt zurück zu Basis.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Jeder Druck rückt durch eine geordnete Ebenenliste.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Einmal tippen zum Aktivieren. Der nächste zugewiesene Tastendruck feuert auf der Ebene, dann automatisches Lösen.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Keine eigene Taste. Fügen Sie die Ebene der Warteschlange einer Steuerung im Modus Durchlaufen hinzu, dann wird sie beim Durchlaufen erreicht.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Beim Loslassen auslösen</value></data>
@@ -7280,7 +7280,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Keine Anzeige</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>An {0} ist keine Anzeige angeschlossen.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kein Bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnte das Bild nicht erzeugen. Läuft dort eine N-Edition von Windows, installieren Sie dort das Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnte das Bild nicht kodieren. Läuft dort eine N-Edition von Windows, installieren Sie dort das Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Das Bild wurde beendet</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dieser PC kann es nicht zeigen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Der Windows-eigene Decoder für H.264-Video funktioniert hier nicht. Installieren Sie auf einer N-Edition von Windows das Media Feature Pack.</value></data>

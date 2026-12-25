@@ -4026,7 +4026,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ខណៈការបញ្ចូលរបស់វាត្រូវបានសង្កត់ជាប់ ការម៉ាបរបស់ស្រទាប់នេះជំនួសការម៉ាបមូលដ្ឋាន។</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>ប៉ះដើម្បីធ្វើឱ្យសកម្ម។ ប៉ះម្ដងទៀតដើម្បីឈប់។ ស្រទាប់នៅតែសកម្មឆ្លងកាត់ការចុចជាច្រើន។</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>ចុចដើម្បីចាក់សោស្រទាប់នេះឱ្យសកម្ម ហើយរក្សាវាទុក។ ចុចម្ដងទៀតដើម្បីត្រឡប់ទៅមូលដ្ឋានវិញ។ ប៊ូតុងចាក់សោផ្សេងទៀតប្ដូរទៅស្រទាប់របស់វាផ្ទាល់។</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ការចុចនីមួយៗឆ្ពោះទៅមុខតាមបញ្ជីស្រទាប់តាមលំដាប់។ វិលត្រឡប់ទៅមូលដ្ឋានវិញ។</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ការចុចនីមួយៗឆ្ពោះទៅមុខតាមបញ្ជីស្រទាប់តាមលំដាប់។</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ប៉ះម្ដងដើម្បីធ្វើឱ្យសកម្ម។ ការចុចប៊ូតុងដែលបានម៉ាបបន្ទាប់នឹងដំណើរការលើស្រទាប់ ហើយបន្ទាប់មកឈប់សកម្មដោយស្វ័យប្រវត្តិ។</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>គ្មានប៊ូតុងផ្ទាល់ខ្លួនទេ។ បន្ថែមវាទៅក្នុងជួររង់ចាំនៃការគ្រប់គ្រងវិលជុំ ហើយការវិលជុំនឹងទៅដល់វា។</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>ដំណើរការពេលលែង</value></data>
@@ -7196,7 +7196,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>គ្មានអេក្រង់</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} មិនមានអេក្រង់ភ្ជាប់ទេ។</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>គ្មានរូបភាព</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} មិនអាចបង្កើតរូបភាពបានទេ។ បើវាមាន Windows កំណែ N សូមដំឡើង Media Feature Pack នៅទីនោះ។</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} មិនអាចអ៊ិនកូដរូបភាពបានទេ។ បើវាមាន Windows កំណែ N សូមដំឡើង Media Feature Pack នៅទីនោះ។</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>រូបភាពបានបញ្ចប់</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>កុំព្យូទ័រនេះមិនអាចបង្ហាញវាបានទេ</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>កម្មវិធីឌិកូដវីដេអូ H.264 របស់ Windows មិនដំណើរការនៅទីនេះទេ។ នៅលើ Windows កំណែ N សូមដំឡើង Media Feature Pack។</value></data>

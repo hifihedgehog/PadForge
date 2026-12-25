@@ -4145,7 +4145,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Cât timp intrarea sa este ținută, mapările acestui strat le înlocuiesc pe cele din Bază.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Apăsați scurt pentru activare. Apăsați scurt din nou pentru eliberare. Stratul persistă de-a lungul mai multor apăsări.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Apăsați pentru a reține acest strat activ. Apăsați din nou pentru a reveni la Bază. Un alt buton Reținere comută la propriul strat.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Fiecare apăsare avansează printr-o listă ordonată de straturi. Revine apoi la Bază.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Fiecare apăsare avansează printr-o listă ordonată de straturi.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Apăsați scurt o dată pentru activare. Următoarea apăsare a unui buton mapat se declanșează pe strat, apoi stratul se eliberează automat.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nu are buton propriu. Adăugați-l în coada unui control Ciclu, iar ciclul va ajunge la el.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Declanșare la eliberare</value></data>
@@ -7325,7 +7325,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Niciun afișaj</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nu are niciun afișaj conectat.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nicio imagine</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nu a putut crea imaginea. Dacă are o ediție N de Windows, instalați acolo Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nu a putut codifica imaginea. Dacă are o ediție N de Windows, instalați acolo Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imaginea s-a încheiat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Acest PC nu o poate afișa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decodorul propriu al Windows pentru video H.264 nu funcționează aici. Pe o ediție N de Windows, instalați Media Feature Pack.</value></data>

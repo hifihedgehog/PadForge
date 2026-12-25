@@ -4025,7 +4025,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>სანამ მისი შეყვანა დაჭერილია, ამ შრის მიბმები ძირითადი შრის მიბმებს ანაცვლებს.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>ჩასართავად შეეხეთ. გამოსართავად კვლავ შეეხეთ. შრე ბევრი დაჭერის განმავლობაში რჩება.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>დაჭერით ეს შრე ჩაიკეტება და ჩართული დარჩება. ხელახალი დაჭერა ძირითადზე აბრუნებს. სხვა ჩაკეტვის ღილაკი თავის შრეზე გადართავს.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>თითოეული დაჭერა დალაგებულ შრეთა სიაში წინ მიდის. ბოლოს ძირითადზე ბრუნდება.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>თითოეული დაჭერა დალაგებულ შრეთა სიაში წინ მიდის.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ერთხელ შეეხეთ ჩასართავად. შემდეგი მიბმული ღილაკის დაჭერა შრეზე ამუშავდება, ამის შემდეგ შრე ავტომატურად გამოირთვება.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>საკუთარი ღილაკი არ აქვს. დაამატეთ ციკლის კონტროლის რიგში და ციკლი მასაც მიაღწევს.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>გაშვებისას გააქტიურება</value></data>
@@ -7192,7 +7192,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ეკრანი არ არის</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>კომპიუტერთან {0} ეკრანი არ არის მიერთებული.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>გამოსახულება არ არის</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>კომპიუტერმა {0} გამოსახულების შექმნა ვერ შეძლო. თუ მასზე Windows-ის N გამოცემაა, დააყენეთ იქ Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>კომპიუტერმა {0} გამოსახულების კოდირება ვერ შეძლო. თუ მასზე Windows-ის N გამოცემაა, დააყენეთ იქ Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>გამოსახულება დასრულდა</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ეს კომპიუტერი ვერ აჩვენებს</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ის საკუთარი H.264 ვიდეოდეკოდერი აქ არ მუშაობს. Windows-ის N გამოცემაზე დააყენეთ Media Feature Pack.</value></data>

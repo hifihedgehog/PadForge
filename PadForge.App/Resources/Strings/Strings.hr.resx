@@ -4029,7 +4029,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Dok se njegov ulaz drži, mapiranja ovog sloja zamjenjuju osnovna.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Pritisnite za uključivanje. Ponovno pritisnite za isključivanje. Sloj ostaje uključen kroz mnogo pritisaka.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pritisnite da biste zaključali ovaj sloj i zadržali ga. Ponovno pritisnite za povratak na osnovni sloj. Drugi gumb za zaključavanje prebacuje na vlastiti sloj.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Svaki pritisak prelazi na sljedeći sloj s popisa. Nakon posljednjeg vraća se na osnovni sloj.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Svaki pritisak prelazi na sljedeći sloj s popisa.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Pritisnite jednom za uključivanje. Sljedeći pritisak mapiranog gumba aktivira se na sloju, a zatim se sloj automatski isključuje.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nema vlastiti gumb. Dodajte ga u red kontrole Kruženje i kruženje će doći do njega.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Aktiviraj pri otpuštanju</value></data>
@@ -7202,7 +7202,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nema zaslona</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Na računalo {0} nije priključen nijedan zaslon.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nema slike</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalo {0} nije moglo stvoriti sliku. Ako ima izdanje N sustava Windows, ondje instalirajte Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalo {0} nije moglo kodirati sliku. Ako ima izdanje N sustava Windows, ondje instalirajte Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Slika je završila</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ovo računalo ne može prikazati sliku</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Vlastiti dekoder sustava Windows za H.264 videozapise ovdje ne radi. Na izdanju N sustava Windows instalirajte Media Feature Pack.</value></data>

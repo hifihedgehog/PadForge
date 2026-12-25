@@ -4145,7 +4145,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>దీని ఇన్పుట్ పట్టుకున్నంతసేపు, ఈ లేయర్ మ్యాపింగ్‌లు బేస్ వాటిని భర్తీ చేస్తాయి.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>క్రియాశీలం చేయడానికి ట్యాప్ చేయండి. ఆపడానికి మళ్లీ ట్యాప్ చేయండి. అనేకసార్లు నొక్కినా లేయర్ కొనసాగుతుంది.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>ఈ లేయర్ను లాచ్ చేసి ఉంచడానికి నొక్కండి. బేస్కు తిరిగి రావడానికి మళ్లీ నొక్కండి. వేరే లాచ్ బటన్ దాని స్వంత లేయర్కు మారుస్తుంది.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ప్రతి నొక్కుతో క్రమబద్ధమైన లేయర్ జాబితాలో ముందుకు వెళ్తుంది. చివరికి బేస్కు తిరిగి చేరుతుంది.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ప్రతి నొక్కుతో క్రమబద్ధమైన లేయర్ జాబితాలో ముందుకు వెళ్తుంది.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ఒకసారి ట్యాప్ చేసి క్రియాశీలం చేయండి. తర్వాత మ్యాప్ చేసిన బటన్ నొక్కడం ఆ లేయర్పై పనిచేస్తుంది, ఆ తర్వాత లేయర్ తానే ఆగిపోతుంది.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>దీనికి సొంత బటన్ లేదు. సైకిల్ నియంత్రణ క్యూలో చేర్చండి, సైకిల్ దీనిని చేరుకుంటుంది.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>వదిలినప్పుడు పనిచేయి</value></data>
@@ -7325,7 +7325,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>డిస్‌ప్లే లేదు</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} కు ఏ డిస్‌ప్లే జోడించి లేదు.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>చిత్రం లేదు</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} చిత్రాన్ని తయారు చేయలేకపోయింది. దానిలో Windows యొక్క N ఎడిషన్ ఉంటే, అక్కడ Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} చిత్రాన్ని ఎన్కోడ్ చేయలేకపోయింది. దానిలో Windows యొక్క N ఎడిషన్ ఉంటే, అక్కడ Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>చిత్రం ముగిసింది</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ఈ PC దాన్ని చూపలేకపోతోంది</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 వీడియో కోసం Windows స్వంత డీకోడర్ ఇక్కడ పనిచేయడం లేదు. Windows యొక్క N ఎడిషన్‌లో, Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>

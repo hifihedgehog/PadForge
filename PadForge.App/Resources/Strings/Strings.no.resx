@@ -4145,7 +4145,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Mens inndataen holdes, erstatter tilordningene i dette laget grunnlagets.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Trykk for å aktivere. Trykk igjen for å slippe. Laget varer over mange trykk.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Trykk for å låse dette laget på og holde det. Trykk igjen for å gå tilbake til grunnlaget. En annen Lås-knapp bytter til sitt eget lag.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Hvert trykk går videre i en ordnet liste med lag. Går tilbake til grunnlaget til slutt.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Hvert trykk går videre i en ordnet liste med lag.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Trykk én gang for å aktivere. Neste trykk på en tilordnet knapp utløses på laget, og deretter slippes laget automatisk.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ingen egen knapp. Legg laget til i køen til en syklus-kontroll, så når syklusen fram til det.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Utløs ved slipp</value></data>
@@ -7325,7 +7325,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skjerm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skjerm tilkoblet.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ikke noe bilde</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunne ikke lage bildet. Hvis den har en N-utgave av Windows, installer Media Feature Pack der.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunne ikke kode bildet. Hvis den har en N-utgave av Windows, installer Media Feature Pack der.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Bildet er avsluttet</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Denne PC-en kan ikke vise det</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ egen dekoder for H.264-video fungerer ikke her. På en N-utgave av Windows må du installere Media Feature Pack.</value></data>

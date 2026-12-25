@@ -4145,7 +4145,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Пакуль утрымліваецца яго ўвод, прызначэнні гэтага слоя замяняюць базавыя.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Націсніце, каб актываваць. Націсніце яшчэ раз, каб адключыць. Слой захоўваецца на працягу многіх націскаў.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Націсніце, каб зафіксаваць гэты слой уключаным. Націсніце яшчэ раз, каб вярнуцца да базавага. Іншая кнопка фіксацыі пераключае на свой слой.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Кожны націск пераходзіць да наступнага слоя ў спісе. Пасля апошняга вяртаецца да базавага.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Кожны націск пераходзіць да наступнага слоя ў спісе.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Націсніце адзін раз, каб актываваць. Наступны націск прызначанай кнопкі спрацуе ў гэтым слоі, пасля чаго слой аўтаматычна адключыцца.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Уласнай кнопкі няма. Дадайце слой у чаргу цыклу, і цыкл будзе да яго даходзіць.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Спрацоўваць пры адпусканні</value></data>
@@ -7325,7 +7325,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Няма дысплэя</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Да {0} не падключаны ніводзін дысплэй.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Няма выявы</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не ўдалося стварыць выяву. Калі там выданне Windows N, усталюйце там Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не ўдалося закадзіраваць выяву. Калі там выданне Windows N, усталюйце там Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Паказ выявы скончыўся</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Гэты ПК не можа паказаць выяву</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Уласны дэкодар відэа H.264 у Windows тут не працуе. У выданні Windows N усталюйце Media Feature Pack.</value></data>

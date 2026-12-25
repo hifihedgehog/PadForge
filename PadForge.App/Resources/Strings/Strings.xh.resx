@@ -2398,7 +2398,7 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Pad_Shift_KindAxis_Subtitle" xml:space="preserve"><value>Kusebenza ngelixa i-axis ye-analog idlule ixabiso lomda.</value></data>
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Ngelixa igalelo lawo libanjiwe, iimephu zalo maleko zithatha indawo yezo zesiseko.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Chukumisa ukuze usebenzise. Chukumisa kwakhona ukuze ukhulule. Umaleko uhlala usebenza nangona ucinezela amaxesha amaninzi.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ukucinezela ngakunye kuya kumaleko olandelayo kuluhlu olucwangcisiweyo. Emva kowokugqibela kubuyela kwisiseko.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ukucinezela ngakunye kuya kumaleko olandelayo kuluhlu olucwangcisiweyo.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Chukumisa kanye ukuze usebenzise. Ukucinezela iqhosha elinemephu okulandelayo kusebenza kulo maleko, emva koko kukhululeka ngokuzenzekelayo.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Sebenza xa ukhulula</value></data>
   <data name="Pad_Wheel_SetRotationRange" xml:space="preserve"><value>Seta uluhlu lokujikeleza</value></data>
@@ -5301,7 +5301,7 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Akukho sikrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ayinasikrini siqhagamshelweyo.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Akukho mfanekiso</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenza umfanekiso. Ukuba inoshicilelo lwe-N lwe-Windows, faka i-Media Feature Pack apho.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga uku-encode umfanekiso. Ukuba inoshicilelo lwe-N lwe-Windows, faka i-Media Feature Pack apho.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Umfanekiso uphelile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Le PC ayikwazi ukuwubonisa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I-decoder ye-Windows yevidiyo ye-H.264 ayisebenzi apha. Kushicilelo lwe-N lwe-Windows, faka i-Media Feature Pack.</value></data>

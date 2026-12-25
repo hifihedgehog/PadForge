@@ -3075,7 +3075,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_Shift_KindAxis_Subtitle" xml:space="preserve"><value>Ta ativa timenti ki un eixu analójiku sta alén di valor di limiar.</value></data>
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Timenti ki si entrada sta siguradu, mapeamentu di es kamada ta sustitui kes di Bazi.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Toka pa ativa. Toka otu bes pa dizativa. Kamada ta fika ativu duranti txeu karga.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada karga ta avansa na un lista di kamada ordenadu. Ta volta pa bazi.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada karga ta avansa na un lista di kamada ordenadu.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Dispara óras ki bu solta</value></data>
 
   <data name="Pad_Wheel_RotationRange" xml:space="preserve"><value>Intervalu di rotason</value></data>
@@ -6313,7 +6313,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sen ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ka ten nenhun ekran konektadu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sen imajen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ka konsigi faze imajen. Si e ten un edison N di Windows, instala Media Feature Pack la.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ka konsigi kodifika imajen. Si e ten un edison N di Windows, instala Media Feature Pack la.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imajen kaba</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Es PC ka pode mostra-l</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodifikador di Windows pa vídiu H.264 ka ta funsiona li. Na un edison N di Windows, instala Media Feature Pack.</value></data>

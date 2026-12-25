@@ -2017,7 +2017,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Yaykuynin hap'isqa kachkaptin, kay capap asignacionninkuna Basepa kaqninkunata reemplazanku.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Llamiy activanapaq. Watiqmanta llamiy kacharinapaq. Capaqa achka ñit'iykunapi qhipakun.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Ñit'iy kay capata wichq'anapaq, hap'inapaqpas. Watiqmanta ñit'iy Baseman kutinapaq. Huk Wichq'ay botónqa kikin capanman t'ikran.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Sapa ñit'iy ordenasqa capakunap listanpi ñawpaqman purin. Baseman kutin.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Sapa ñit'iy ordenasqa capakunap listanpi ñawpaqman purin.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Huk kutilla llamiy activanapaq. Qatiq asignasqa botón ñit'iyqa capapi llamk'an, chaymanta kikillanmanta kacharikun.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Mana kikin botónniyuqchu. Huk Muyu controlpa filanman yapay, muyuyqa chayman chayanqa.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Kacharispa llamk'ay</value></data>
@@ -5226,7 +5226,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Mana pantalla kanchu</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} mana tinkisqa pantallayuqchu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Mana rikch'ay kanchu</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} mana rikch'ayta ruwayta atirqanchu. Windows N ediciónniyuq kaqtinqa, chaypi Media Feature Pack nisqata instalay.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} mana rikch'ayta codificayta atirqanchu. Windows N ediciónniyuq kaqtinqa, chaypi Media Feature Pack nisqata instalay.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Rikch'ay tukukunña</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kay PC mana rikuchiyta atinchu</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-pa kikin H.264 video decodificadorninqa kaypi mana llamk'anchu. Windows N ediciónpiqa, Media Feature Pack nisqata instalay.</value></data>

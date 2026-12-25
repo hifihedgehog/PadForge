@@ -4029,7 +4029,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Оролтыг нь дарж барих үед энэ давхаргын оноолт Суурийн оноолтыг орлоно.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Идэвхжүүлэхийн тулд товшино. Дахин товшиход суллагдана. Давхарга олон даралтын турш хадгалагдана.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Дарахад энэ давхарга түгжигдэн идэвхтэй үлдэнэ. Дахин дарахад Суурь руу буцна. Өөр Түгжих товч өөрийн давхарга руу шилжүүлнэ.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Даралт бүр эрэмбэлсэн давхаргын жагсаалтаар урагшилна. Төгсгөлд нь Суурь руу буцна.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Даралт бүр эрэмбэлсэн давхаргын жагсаалтаар урагшилна.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Идэвхжүүлэхийн тулд нэг товшино. Дараагийн оноосон товчны даралт давхарга дээр ажилласны дараа автоматаар суллагдана.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Өөрийн товчгүй. Үүнийг Ээлжлэх удирдлагын дараалалд нэмбэл ээлж түүнд хүрнэ.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Суллахад ажиллах</value></data>
@@ -7194,7 +7194,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Дэлгэц алга</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} компьютерт дэлгэц холбогдоогүй байна.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Дүрс алга</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} дүрсийг үүсгэж чадсангүй. Хэрэв тэр компьютер Windows-ийн N хувилбартай бол тэнд Media Feature Pack суулгана уу.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} дүрсийг кодлож чадсангүй. Хэрэв тэр компьютер Windows-ийн N хувилбартай бол тэнд Media Feature Pack суулгана уу.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Дүрс дууссан</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Энэ компьютер дүрсийг харуулж чадахгүй</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ийн өөрийн H.264 видео декодер энд ажиллахгүй байна. Windows-ийн N хувилбар дээр Media Feature Pack суулгана уу.</value></data>

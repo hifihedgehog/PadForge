@@ -4581,7 +4581,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nta ecran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nta ecran icometse kuri {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nta shusho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ntiyashoboye gukora ishusho. Niba ifite Windows yo mu bwoko bwa N, yishyiremo Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ntiyashoboye gukora encoding y'ishusho. Niba ifite Windows yo mu bwoko bwa N, yishyiremo Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ishusho yarangiye</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Iyi PC ntishobora kuyerekana</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ubwayo ya videwo ya H.264 ntikora hano. Kuri Windows yo mu bwoko bwa N, shyiramo Media Feature Pack.</value></data>

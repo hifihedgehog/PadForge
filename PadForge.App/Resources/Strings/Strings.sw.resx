@@ -4023,7 +4023,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Ingizo lake likishikiliwa, ramani za tabaka hili hubadilisha za Msingi.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Gusa ili kuwasha. Gusa tena ili kuachilia. Tabaka hudumu kupitia mibonyezo mingi.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Bonyeza ili kufunga tabaka hili likiwa limewashwa na kulishikilia. Bonyeza tena ili kuachilia na kurudi kwenye Msingi. Kitufe tofauti cha Funga hubadilisha hadi tabaka lake lenyewe.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kila kubonyeza huendelea kupitia orodha ya matabaka iliyopangwa. Hurudi kwenye Msingi mwishoni.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kila kubonyeza huendelea kupitia orodha ya matabaka iliyopangwa.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Gusa mara moja ili kuwasha. Kubonyeza kitufe kinachofuata chenye ramani hutekelezwa kwenye tabaka, kisha huachilia yenyewe.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Haina kitufe chake. Iongeze kwenye foleni ya kidhibiti cha Zungusha, na mzunguko utaifikia.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Tekeleza Wakati wa Kuachilia</value></data>
@@ -7185,7 +7185,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Hakuna Skrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} haina skrini iliyounganishwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Hakuna Picha</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haikuweza kutengeneza picha. Ikiwa ina toleo la N la Windows, sakinisha Media Feature Pack huko.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haikuweza kusimba picha. Ikiwa ina toleo la N la Windows, sakinisha Media Feature Pack huko.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Picha Imeisha</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Hii Haiwezi Kuionyesha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kisimbuzi cha Windows yenyewe cha video ya H.264 hakifanyi kazi hapa. Kwenye toleo la N la Windows, sakinisha Media Feature Pack.</value></data>

@@ -4024,7 +4024,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Kuni selle sisendit hoitakse all, asendavad selle kihi vastendused põhikihi omad.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Aktiveerimiseks vajutage. Vabastamiseks vajutage uuesti. Kiht püsib paljude vajutuste vältel.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Vajutage, et see kiht sisse lukustada ja hoida. Vajutage uuesti, et naasta põhikihti. Mõni teine lukustusnupp lülitub oma kihile.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Iga vajutus liigub edasi järjestatud kihiloendis. Pärast viimast naaseb põhikihti.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Iga vajutus liigub edasi järjestatud kihiloendis.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Aktiveerimiseks vajutage üks kord. Järgmine vastendatud nupuvajutus toimub selles kihis ja seejärel kiht vabastatakse automaatselt.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Oma nupp puudub. Lisage see tsükli juhtelemendi järjekorda ja tsükkel jõuab selleni.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Käivita vabastamisel</value></data>
@@ -7213,7 +7213,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekraan puudub</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Arvutiga {0} pole ühtegi ekraani ühendatud.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pilt puudub</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Arvuti {0} ei suutnud pilti luua. Kui selles on Windowsi N-väljaanne, installige sinna Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Arvuti {0} ei suutnud pilti kodeerida. Kui selles on Windowsi N-väljaanne, installige sinna Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Pilt on lõppenud</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>See arvuti ei saa seda näidata</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsi enda H.264-video dekooder siin ei tööta. Windowsi N-väljaande korral installige Media Feature Pack.</value></data>

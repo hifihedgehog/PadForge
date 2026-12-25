@@ -4022,7 +4022,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>તેનું ઇનપુટ પકડેલું હોય ત્યાં સુધી, આ લેયરના મેપિંગ બેઝના મેપિંગને બદલે છે.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>સક્રિય કરવા ટૅપ કરો. મુક્ત કરવા ફરી ટૅપ કરો. લેયર ઘણાં દબાણો સુધી ટકી રહે છે.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>આ લેયરને ચાલુ કરી પકડી રાખવા દબાવો. બેઝ પર પાછા જવા ફરી દબાવો. અલગ લૅચ બટન તેના પોતાના લેયર પર સ્વિચ કરે છે.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>દરેક દબાણ ક્રમબદ્ધ લેયર યાદીમાં આગળ વધે છે. અંતે બેઝ પર પાછું ફરે છે.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>દરેક દબાણ ક્રમબદ્ધ લેયર યાદીમાં આગળ વધે છે.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>સક્રિય કરવા એક વાર ટૅપ કરો. પછીનું મેપ કરેલું બટન દબાણ લેયર પર ચાલે છે, પછી આપોઆપ મુક્ત થાય છે.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>તેનું પોતાનું કોઈ બટન નથી. તેને સાયકલ નિયંત્રણની કતારમાં ઉમેરો, અને સાયકલ તેના સુધી પહોંચશે.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>છોડતી વખતે ચલાવો</value></data>
@@ -7216,7 +7216,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>કોઈ ડિસ્પ્લે નથી</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} સાથે કોઈ ડિસ્પ્લે જોડાયેલ નથી.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>કોઈ ચિત્ર નથી</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ચિત્ર બનાવી શક્યું નહીં. જો તેમાં Windows ની N આવૃત્તિ હોય, તો ત્યાં Media Feature Pack ઇન્સ્ટૉલ કરો.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ચિત્ર એન્કોડ કરી શક્યું નહીં. જો તેમાં Windows ની N આવૃત્તિ હોય, તો ત્યાં Media Feature Pack ઇન્સ્ટૉલ કરો.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ચિત્ર સમાપ્ત થયું છે</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>આ PC તે બતાવી શકતું નથી</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 વિડિયો માટેનું Windows નું પોતાનું ડીકોડર અહીં કામ કરતું નથી. Windows ની N આવૃત્તિ પર, Media Feature Pack ઇન્સ્ટૉલ કરો.</value></data>

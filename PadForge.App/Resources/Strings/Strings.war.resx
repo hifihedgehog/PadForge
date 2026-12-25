@@ -2474,7 +2474,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Samtang ginkukuptan an input hini, an mga mapping hini nga layer an ginagamit imbes han ha Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Pidlita para i-aktibo. Pidlita utro para i-release. Nagpapabilin an layer ha damu nga pagpidlit.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pidlita para i-latch ini nga layer ngan kuptan ito. Pidlita utro para mabalik ha Base. An lain nga Latch nga button nagbabalhin ha iya kalugaringon nga layer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada pidlit nag-aabante ha nahan-ay nga lista han mga layer. Nabalik ha Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Kada pidlit nag-aabante ha nahan-ay nga lista han mga layer.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Pidlita hin kausa para i-aktibo. An sunod nga pagpidlit han naka-map nga button nagamit ha layer, katapos kusa ini nare-release.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Waray kalugaringon nga button. Idugang ini ha queue han Cycle nga kontrol, ngan maaabot ini han cycle.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Mag-fire kon i-release</value></data>
@@ -5939,7 +5939,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Waray display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Waray display nga nakakonek ha {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Waray imahen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Diri nakahimo an {0} han imahen. Kun N nga edisyon han Windows an aada hito, i-install didto an Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Diri naka-encode an {0} han imahen. Kun N nga edisyon han Windows an aada hito, i-install didto an Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na an imahen</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Diri ini maipapakita hini nga PC</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Diri nagana dinhi an kalugaringon nga decoder han Windows para ha H.264 nga video. Ha N nga edisyon han Windows, i-install an Media Feature Pack.</value></data>

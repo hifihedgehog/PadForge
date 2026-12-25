@@ -2669,7 +2669,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Raha mbola tazomina ny fidirany, misolo ny an'ny layer fototra ny mapping an'ity layer ity.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tsindrio indray mandeha hampandehanana. Tsindrio indray hanafoanana. Mijanona ny layer na dia maro aza ny tsindry.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Tsindrio mba hihidy sy hitazonana ity layer ity. Tsindrio indray hiverenana amin'ny layer fototra. Ny bokotra Fihidiana hafa dia mifindra amin'ny layer azy manokana.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Isaky ny tsindry dia mandroso amin'ny lisitry ny layer voalamina. Miverina amin'ny layer fototra.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Isaky ny tsindry dia mandroso amin'ny lisitry ny layer voalamina.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tsindrio indray mandeha hampandehanana. Ny tsindry bokotra voatendry manaraka dia mandeha ao amin'ny layer, avy eo miala ho azy.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Tsy manana bokotra manokana. Ampidiro ao amin'ny filaharan'ny fanaraha Tsingerina izy, dia ho tratran'ny tsingerina.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Mandefa rehefa avela</value></data>
@@ -6119,7 +6119,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsy misy efijery</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tsy misy efijery mifandray amin'ny {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsy misy sary</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Tsy afaka namorona ny sary ny {0}. Raha édition N an'ny Windows no ao aminy, dia apetraho any ny Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Tsy afaka nanao encodage an'ny sary ny {0}. Raha édition N an'ny Windows no ao aminy, dia apetraho any ny Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Nifarana ny sary</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tsy afaka mampiseho azy ity PC ity</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Tsy mandeha eto ny décodeur an'ny Windows ho an'ny vidéo H.264. Raha édition N an'ny Windows ity, dia apetraho ny Media Feature Pack.</value></data>

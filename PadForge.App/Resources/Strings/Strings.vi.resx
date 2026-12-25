@@ -4145,7 +4145,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Khi đầu vào của nó đang được giữ, các ánh xạ của lớp này thay thế các ánh xạ Cơ sở.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Nhấn một lần để kích hoạt. Nhấn lần nữa để tắt. Lớp được giữ qua nhiều lần nhấn.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Nhấn để chốt lớp này ở trạng thái bật và giữ nó. Nhấn lần nữa để trở về Cơ sở. Một nút Chốt khác sẽ chuyển sang lớp của riêng nó.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Mỗi lần nhấn chuyển tiếp trong một danh sách lớp có thứ tự. Quay vòng về Cơ sở.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Mỗi lần nhấn chuyển tiếp trong một danh sách lớp có thứ tự.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Nhấn một lần để kích hoạt. Lần nhấn nút đã ánh xạ kế tiếp sẽ kích hoạt trên lớp, rồi lớp tự tắt.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Không có nút riêng. Hãy thêm nó vào hàng đợi của một điều khiển Xoay vòng, và vòng xoay sẽ đi đến nó.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Kích hoạt khi thả</value></data>
@@ -7325,7 +7325,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Không có màn hình hiển thị</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} không gắn màn hình hiển thị nào.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Không có hình ảnh</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} không tạo được hình ảnh. Nếu PC đó dùng phiên bản N của Windows, hãy cài Media Feature Pack trên PC đó.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} không mã hóa được hình ảnh. Nếu PC đó dùng phiên bản N của Windows, hãy cài Media Feature Pack trên PC đó.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Hình ảnh đã kết thúc</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC này không hiển thị được</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Bộ giải mã video H.264 của Windows không hoạt động trên PC này. Trên phiên bản N của Windows, hãy cài Media Feature Pack.</value></data>

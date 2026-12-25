@@ -4018,7 +4018,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ഇതിന്റെ ഇൻപുട്ട് പിടിച്ചിരിക്കുമ്പോൾ, ഈ ലെയറിന്റെ മാപ്പിംഗുകൾ ബേസിലേതിന് പകരം വരും.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>ടാപ്പ് ചെയ്താൽ സജീവമാകും. വീണ്ടും ടാപ്പ് ചെയ്താൽ വിടും. പല അമർത്തലുകളിലും ലെയർ നിലനിൽക്കും.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>ഈ ലെയർ ലാച്ച് ചെയ്ത് നിലനിർത്താൻ അമർത്തുക. ബേസിലേക്ക് മടങ്ങാൻ വീണ്ടും അമർത്തുക. മറ്റൊരു ലാച്ച് ബട്ടൺ അതിന്റെ സ്വന്തം ലെയറിലേക്ക് മാറ്റും.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ഓരോ അമർത്തലും ക്രമീകരിച്ച ലെയർ പട്ടികയിൽ അടുത്തതിലേക്ക് നീങ്ങും. ബേസിലേക്ക് തിരിച്ചുവരും.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ഓരോ അമർത്തലും ക്രമീകരിച്ച ലെയർ പട്ടികയിൽ അടുത്തതിലേക്ക് നീങ്ങും.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ഒരു തവണ ടാപ്പ് ചെയ്താൽ സജീവമാകും. മാപ്പ് ചെയ്ത അടുത്ത ബട്ടൺ അമർത്തൽ ആ ലെയറിൽ പ്രവർത്തിക്കുകയും തുടർന്ന് സ്വയം വിടുകയും ചെയ്യും.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>സ്വന്തമായി ബട്ടൺ ഇല്ല. ഒരു സൈക്കിൾ നിയന്ത്രണത്തിന്റെ ക്യൂവിൽ ചേർത്താൽ സൈക്കിൾ അതിലെത്തും.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>വിടുമ്പോൾ പ്രവർത്തിപ്പിക്കുക</value></data>
@@ -7204,7 +7204,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ഡിസ്പ്ലേ ഇല്ല</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} എന്ന PC യിൽ ഡിസ്പ്ലേ ഘടിപ്പിച്ചിട്ടില്ല.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ദൃശ്യമില്ല</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} എന്ന PC ക്ക് ദൃശ്യം ഉണ്ടാക്കാനായില്ല. അതിൽ Windows-ന്റെ N പതിപ്പാണെങ്കിൽ, അവിടെ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} എന്ന PC ക്ക് ദൃശ്യം എൻകോഡ് ചെയ്യാനായില്ല. അതിൽ Windows-ന്റെ N പതിപ്പാണെങ്കിൽ, അവിടെ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ദൃശ്യം അവസാനിച്ചു</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ഈ PC ക്ക് അത് കാണിക്കാനാവില്ല</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 വീഡിയോയ്ക്കുള്ള Windows-ന്റെ സ്വന്തം ഡീകോഡർ ഇവിടെ പ്രവർത്തിക്കുന്നില്ല. Windows-ന്റെ N പതിപ്പിൽ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>

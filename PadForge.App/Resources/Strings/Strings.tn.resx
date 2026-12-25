@@ -4648,7 +4648,7 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ga go screen</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ga e na screen e e golagantsweng.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ga go setshwantsho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga e a kgona go dira setshwantsho. Fa e na le kgatiso ya N ya Windows, tsenya Media Feature Pack koo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga e a kgona go encode setshwantsho. Fa e na le kgatiso ya N ya Windows, tsenya Media Feature Pack koo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Setshwantsho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC e ga e kgone go se bontsha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya video ya H.264 ga e dire fa. Mo kgatisong ya N ya Windows, tsenya Media Feature Pack.</value></data>

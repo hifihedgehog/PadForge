@@ -2885,7 +2885,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>입력을 누르고 있는 동안 이 레이어의 매핑이 베이스 매핑을 대체합니다.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>탭하여 활성화. 다시 탭하여 해제. 레이어는 여러 번 누르는 동안 지속됩니다.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>누르면 이 레이어를 고정하여 유지합니다. 다시 누르면 베이스로 돌아갑니다. 다른 고정 버튼은 자신의 레이어로 전환합니다.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>각 누름은 정렬된 레이어 목록을 진행합니다. 기본으로 돌아갑니다.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>각 누름은 정렬된 레이어 목록을 진행합니다.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>한 번 탭하여 활성화. 다음 매핑된 버튼 누름이 레이어에서 실행되고 자동 해제됩니다.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>자체 버튼이 없습니다. 순환 컨트롤의 대기열에 추가하면 순환이 이 레이어에 도달합니다.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>떤 때 발동</value></data>
@@ -7280,7 +7280,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>디스플레이 없음</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0}에 연결된 디스플레이가 없습니다.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>화면 없음</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0}에서 화면을 만들지 못했습니다. 그 PC가 Windows N 에디션이면 거기에 미디어 기능 팩을 설치하세요.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0}에서 화면을 인코딩하지 못했습니다. 그 PC가 Windows N 에디션이면 거기에 미디어 기능 팩을 설치하세요.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>화면이 종료됨</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>이 PC에서 표시할 수 없음</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows의 H.264 비디오 디코더가 여기에서 작동하지 않습니다. Windows N 에디션에서는 미디어 기능 팩을 설치하세요.</value></data>

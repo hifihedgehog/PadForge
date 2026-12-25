@@ -6310,7 +6310,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Écran ezali te</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ezali na écran moko te oyo ekangami na yango.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Elili ezali te</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ekokaki kosala elili te. Soki ezali na édition N ya Windows, tia Media Feature Pack kuna.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ekokaki kosala encodage ya elili te. Soki ezali na édition N ya Windows, tia Media Feature Pack kuna.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Elili esili</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC oyo ekoki kolakisa yango te</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Décodeur ya Windows moko mpo na vidéo H.264 ezali kosala te awa. Na édition N ya Windows, tia Media Feature Pack.</value></data>

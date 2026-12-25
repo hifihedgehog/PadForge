@@ -4145,7 +4145,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>इसका इनपुट दबे रहने तक, इस लेयर की मैपिंग बेस की मैपिंग की जगह ले लेती हैं।</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>सक्रिय करने के लिए टैप करें। हटाने के लिए फिर टैप करें। लेयर कई बार दबाने तक बनी रहती है।</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>इस लेयर को लैच करके चालू रखने के लिए दबाएँ। वापस बेस पर जाने के लिए फिर दबाएँ। कोई दूसरा लैच बटन अपनी लेयर पर ले जाता है।</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>हर बार दबाने पर क्रम वाली लेयर सूची में आगे बढ़ता है। घूमकर वापस बेस पर आता है।</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>हर बार दबाने पर क्रम वाली लेयर सूची में आगे बढ़ता है।</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>सक्रिय करने के लिए एक बार टैप करें। अगला मैप किया गया बटन लेयर पर चलता है, फिर लेयर अपने-आप हट जाती है।</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>इसका अपना कोई बटन नहीं। इसे किसी चक्र नियंत्रण की कतार में जोड़ें, और चक्र इस तक पहुँच जाता है।</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>छोड़ने पर चले</value></data>
@@ -7325,7 +7325,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>कोई डिस्प्ले नहीं</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} से कोई डिस्प्ले नहीं जुड़ा है।</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>कोई तस्वीर नहीं</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} तस्वीर नहीं बना सका। अगर उस पर Windows का N संस्करण है, तो वहाँ Media Feature Pack इंस्टॉल करें।</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} तस्वीर एनकोड नहीं कर सका। अगर उस पर Windows का N संस्करण है, तो वहाँ Media Feature Pack इंस्टॉल करें।</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>तस्वीर समाप्त हो गई है</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>यह PC इसे नहीं दिखा सकता</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 वीडियो के लिए Windows का अपना डिकोडर यहाँ काम नहीं करता। Windows के N संस्करण पर Media Feature Pack इंस्टॉल करें।</value></data>

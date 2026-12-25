@@ -3850,7 +3850,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Habang hawak ang input nito, pinapalitan ng mga mapping ng layer na ito ang sa Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>I-tap para i-engage. I-tap ulit para bitawan. Nananatili ang layer sa maraming pindot.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pindutin para i-latch at panatilihin ang layer na ito. Pindutin ulit para bumalik sa Base. Ang ibang Latch button ay lilipat sa sarili nitong layer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Bawat pindot ay umuusad sa isang sunud-sunod na listahan ng layer. Bumabalik sa Base sa dulo.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Bawat pindot ay umuusad sa isang sunud-sunod na listahan ng layer.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>I-tap nang isang beses para i-engage. Ang susunod na pindot ng naka-map na button ay gagana sa layer, saka kusang bibitaw.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Walang sariling button. Idagdag ito sa queue ng Cycle control, at aabutin ito ng cycle.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>I-fire sa Pagbitaw</value></data>
@@ -7027,7 +7027,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Walang Display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Walang nakakabit na display ang {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Walang Video</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Hindi nagawa ng {0} ang video. Kung N edition ng Windows ang gamit nito, i-install doon ang Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Hindi na-encode ng {0} ang video. Kung N edition ng Windows ang gamit nito, i-install doon ang Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na ang Video</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Hindi Ito Maipakita ng PC na Ito</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Hindi gumagana rito ang sariling decoder ng Windows para sa H.264 video. Sa N edition ng Windows, i-install ang Media Feature Pack.</value></data>

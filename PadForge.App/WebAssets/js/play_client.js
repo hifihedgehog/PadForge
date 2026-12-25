@@ -97,7 +97,7 @@
         lost:     ["Connection Lost", "{pc} did not come back.", "Try Again"],
         replaced: ["Playing on Another Page", "This device shows {pc} on another page.", "Play Here"],
         off:      ["Remote Play Is Not Running", "Open PadForge on {pc}, and check that its engine is started and Remote Play is on.", "Try Again"],
-        failed:   ["No Picture", "{pc} could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.", "Try Again"]
+        failed:   ["No Picture", "{pc} could not encode the picture. If it has an N edition of Windows, install the Media Feature Pack there.", "Try Again"]
     };
     // The ends that are the user's word on this phone, and so on its pad. A
     // page another one took over from gives it its pad.

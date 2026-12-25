@@ -4027,7 +4027,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Semasa inputnya ditahan, pemetaan lapisan ini menggantikan pemetaan Asas.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Ketik untuk mengaktifkan. Ketik lagi untuk melepaskan. Lapisan kekal merentas banyak tekanan.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Tekan untuk menyelak lapisan ini dan mengekalkannya. Tekan lagi untuk melepaskan kembali ke Asas. Butang Selak yang berbeza bertukar ke lapisannya sendiri.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Setiap tekanan maju melalui senarai lapisan tersusun. Berpusing kembali ke Asas.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Setiap tekanan maju melalui senarai lapisan tersusun.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Ketik sekali untuk mengaktifkan. Tekanan butang terpeta yang seterusnya dilaksanakan pada lapisan, kemudian dilepaskan secara automatik.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Tiada butang sendiri. Tambahkannya ke giliran kawalan Kitar, dan kitaran akan sampai kepadanya.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Laksana semasa Dilepas</value></data>
@@ -7221,7 +7221,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tiada Paparan</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tiada paparan yang disambungkan.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tiada Gambar</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat menghasilkan gambar. Jika ia mempunyai Windows edisi N, pasang Media Feature Pack di sana.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat mengekod gambar. Jika ia mempunyai Windows edisi N, pasang Media Feature Pack di sana.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Gambar Telah Tamat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Ini Tidak Dapat Menunjukkannya</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Penyahkod Windows sendiri untuk video H.264 tidak berfungsi di sini. Pada Windows edisi N, pasang Media Feature Pack.</value></data>

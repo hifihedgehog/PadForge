@@ -5876,7 +5876,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Mayong display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Mayong display na nakakonektar sa {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Mayong ladawan</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dai nagibo kan {0} an ladawan. Kun N edition kan Windows an yaon diyan, i-install duman an Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dai na-encode kan {0} an ladawan. Kun N edition kan Windows an yaon diyan, i-install duman an Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na an ladawan</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dai ini maipahiling kan PC na ini</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dai gumagana digdi an sadiring decoder kan Windows para sa H.264 na video. Sa N edition kan Windows, i-install an Media Feature Pack.</value></data>

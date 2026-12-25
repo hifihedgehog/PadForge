@@ -2420,7 +2420,7 @@
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Jab tak iske input dabaa hai, ii layer ke mapping Base wala mapping ke jagah le hai.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Chalu kare ke liye tap karo. Chhore ke liye fir se tap karo. Layer bahut press tak chalu rahe hai.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Ii layer ke latch kar ke on rakhe ke liye dabao. Base pe wapas jaae ke liye fir se dabao. Ek dusra Latch button apne layer pe switch kare hai.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Har press ek line se rakha layer list me aage jaawe hai. Aakhri ke baad Base pe wapas aawe hai.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Har press ek line se rakha layer list me aage jaawe hai.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Chalu kare ke liye ek dafe tap karo. Agla map karaa button ke press layer pe chale hai, phir layer apne se band hoe jaawe hai.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Iske apne koi button nai hai. Ise ek Cycle control ke queue me add karo, aur cycle iske tak pahunche hai.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Chhore pe chalao</value></data>
@@ -6495,7 +6495,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Koi display nai</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} me koi display nai laga hai.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Koi picture nai</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} picture nai banae sakis. Agar uspe Windows ke N edition hai, to wahan Media Feature Pack install karo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} picture encode nai kare sakis. Agar uspe Windows ke N edition hai, to wahan Media Feature Pack install karo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Picture khatam hoe gais</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ii PC picture nai dikhae sake hai</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 video ke liye Windows ke apan decoder yahan kaam nai kare hai. Windows ke N edition pe Media Feature Pack install karo.</value></data>

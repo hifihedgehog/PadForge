@@ -4145,7 +4145,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Medan dess inmatning hålls ned ersätter det här lagrets mappningar de i Bas.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tryck för att aktivera. Tryck igen för att släppa. Lagret består över många tryckningar.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Tryck för att låsa det här lagret och hålla kvar det. Tryck igen för att släppa tillbaka till Bas. En annan Lås-knapp byter till sitt eget lager.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Varje tryck går vidare i en ordnad lagerlista. Börjar om från Bas.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Varje tryck går vidare i en ordnad lagerlista.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tryck en gång för att aktivera. Nästa mappade knapptryckning utlöses på lagret, som sedan släpps automatiskt.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ingen egen knapp. Lägg till det i kön för en Bläddra-kontroll, så når bläddringen det.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Utlös vid släpp</value></data>
@@ -7325,7 +7325,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skärm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skärm ansluten.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ingen bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunde inte skapa bilden. Om den har en N-utgåva av Windows, installera Media Feature Pack där.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunde inte koda bilden. Om den har en N-utgåva av Windows, installera Media Feature Pack där.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Bilden har avslutats</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Den här datorn kan inte visa den</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows egen avkodare för H.264-video fungerar inte här. Installera Media Feature Pack på en N-utgåva av Windows.</value></data>

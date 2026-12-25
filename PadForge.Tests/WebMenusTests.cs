@@ -756,7 +756,53 @@ namespace PadForge.Tests
                 new List<WebMenusService.FeedProfile>(), new Dictionary<string, string>());
             Assert.Equal("empty", Parse(json).GetProperty("state").GetString());
             var slot = Assert.Single(Parse(json).GetProperty("slots").EnumerateArray());
-            Assert.Equal(Slot, slot.GetInt32());
+            Assert.Equal(Slot + 1, slot.GetInt32());
+        }
+
+        /// <summary>A slot moved ahead of another one keeps its index and takes
+        /// the smaller number. The phone reads the numbers PadForge shows, in
+        /// their order, and a page still names the index its presses need.</summary>
+        [Fact]
+        public void TheSnapshotNumbersSlotsAsPadForgeShowsThem()
+        {
+            const int Moved = 5;
+            var created = SettingsManager.SlotCreated;
+            var orders = VirtualControllerGroups.InOrder
+                .ToDictionary(t => t, t => SettingsManager.SlotOrders.GetOrderFor(t).ToArray());
+            try
+            {
+                SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
+                foreach (var type in orders.Keys) SettingsManager.SlotOrders.GetOrderFor(type).Clear();
+                foreach (int slot in new[] { Moved, Slot })
+                {
+                    SettingsManager.SlotCreated[slot] = true;
+                    SettingsManager.SlotOrders.Add(slot, VirtualControllerType.Xbox);
+                }
+                var other = new MappingSet();
+                other.Menus.Add(GridMenu());
+                SettingsManager.SlotMappingSets[Moved] = other;
+                _set.Menus.Add(GridMenu());
+                var (_, ud) = Phone();
+                var setting = new UserSetting { InstanceGuid = ud.InstanceGuid, ProductGuid = ud.InstanceGuid, MapTo = Moved };
+                setting.SetPadSetting(new PadSetting());
+                SettingsManager.UserSettings.Items.Add(setting);
+
+                var root = Parse(new WebMenusService().BuildFeed(ud, new InputManager(),
+                    new List<WebMenusService.FeedProfile>(), new Dictionary<string, string>()));
+                Assert.Equal(new[] { 1, 2 }, root.GetProperty("slots").EnumerateArray().Select(s => s.GetInt32()));
+                Assert.Equal(new[] { (Moved, 1), (Slot, 2) }, root.GetProperty("pages").EnumerateArray()
+                    .Select(p => (p.GetProperty("slot").GetInt32(), p.GetProperty("number").GetInt32())));
+            }
+            finally
+            {
+                SettingsManager.SlotCreated = created;
+                foreach (var pair in orders)
+                {
+                    var order = SettingsManager.SlotOrders.GetOrderFor(pair.Key);
+                    order.Clear();
+                    order.AddRange(pair.Value);
+                }
+            }
         }
 
         [Fact]

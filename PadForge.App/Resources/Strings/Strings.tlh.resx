@@ -4159,7 +4159,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>'elmoHghachDaj 'uylu'taHvIS, bIng patlh neltaHghachmey qa' patlhvam neltaHghachmey.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>chu'meH yIHot. chu'Ha'meH yIHotqa'. 'uylu'taHvIS ratlhtaH patlh.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>patlhvam ngaQmoHmeH 'ej 'uytaHmeH yI'uy. bIng patlhDaq cheghmeH yI'uyqa'. ngaQmoHwI' leQ pIm 'uylu'DI', patlhDaj chu'lu'.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>'uylu'DI', patlhmey tetlhDaq vebbogh patlhDaq Duv. Qavbogh patlh juSlu'DI', bIng patlhDaq chegh.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>'uylu'DI', patlhmey tetlhDaq vebbogh patlhDaq Duv.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>chu'meH wa'logh yIHot. vaj leQ nellu'bogh 'uylu'DI', patlhvamDaq Qap, 'ej chu'Ha'choH patlh.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>leQDaj ghajbe'. gho rajwI' tetlhDaq yIchel, vaj SIch gho.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>'uyHa'DI' Qap</value></data>
@@ -7402,7 +7402,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>HaSta tu'lu'be'</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>HaSta rarlu'pu'bogh ghajbe' {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>mIllogh tu'lu'be'</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>mIllogh chenmoHlaHbe'pu' {0}. Windows N Segh ghajchugh, pa' Media Feature Pack yIjom.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>mIllogh ngoqmoHlaHbe'pu' {0}. Windows N Segh ghajchugh, pa' Media Feature Pack yIjom.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>rInpu' mIllogh</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>mIllogh 'anglaHbe' De'wI'vam</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>naDev Qapbe' Windows H.264 HaSta ngoqHa'moHwI'. Windows N Segh Dalo'chugh, Media Feature Pack yIjom.</value></data>

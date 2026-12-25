@@ -2885,7 +2885,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Tant que son entrée est maintenue, les mappages de cette couche remplacent ceux de Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Appui pour activer. Appui à nouveau pour libérer. La couche persiste à travers de nombreuses pressions.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Appuyez pour verrouiller cette couche et la maintenir. Appuyez de nouveau pour revenir à la Base. Un autre bouton Verrouiller bascule vers sa propre couche.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Chaque pression avance dans une liste ordonnée de couches. Revient à Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Chaque pression avance dans une liste ordonnée de couches.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tapotez une fois pour activer. La prochaine pression de bouton mappé se déclenche sur la couche, puis se libère automatiquement.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Aucun bouton propre. Ajoutez-la à la file d'un contrôle de Cycle, et le cycle l'atteint.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Déclencher au relâchement</value></data>
@@ -7280,7 +7280,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Aucun écran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Aucun écran n'est branché à {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pas d'image</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} n'a pas pu produire l'image. S'il a une édition N de Windows, installez-y le Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} n'a pas pu encoder l'image. S'il a une édition N de Windows, installez-y le Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>L'image s'est arrêtée</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ce PC ne peut pas l'afficher</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Le décodeur de Windows pour la vidéo H.264 ne fonctionne pas ici. Sur une édition N de Windows, installez le Media Feature Pack.</value></data>

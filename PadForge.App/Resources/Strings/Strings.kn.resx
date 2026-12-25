@@ -4019,7 +4019,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ಅದರ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವವರೆಗೆ, ಈ ಲೇಯರ್‌ನ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಬೇಸ್‌ನವನ್ನು ಬದಲಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>ತೊಡಗಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಬಿಡಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಲೇಯರ್ ಹಲವು ಒತ್ತುವಿಕೆಗಳಲ್ಲೂ ಉಳಿಯುತ್ತದೆ.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>ಈ ಲೇಯರ್ ಅನ್ನು ಲ್ಯಾಚ್ ಮಾಡಿ ಹಿಡಿದಿಡಲು ಒತ್ತಿ. ಬೇಸ್‌ಗೆ ಮರಳಲು ಮತ್ತೆ ಒತ್ತಿ. ಬೇರೊಂದು ಲ್ಯಾಚ್ ಬಟನ್ ತನ್ನದೇ ಲೇಯರ್‌ಗೆ ಬದಲಾಯಿಸುತ್ತದೆ.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ಪ್ರತಿ ಒತ್ತುವಿಕೆಯು ಕ್ರಮಬದ್ಧ ಲೇಯರ್ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಂದಕ್ಕೆ ಹೋಗುತ್ತದೆ. ಕೊನೆಯಲ್ಲಿ ಬೇಸ್‌ಗೆ ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>ಪ್ರತಿ ಒತ್ತುವಿಕೆಯು ಕ್ರಮಬದ್ಧ ಲೇಯರ್ ಪಟ್ಟಿಯಲ್ಲಿ ಮುಂದಕ್ಕೆ ಹೋಗುತ್ತದೆ.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>ತೊಡಗಲು ಒಮ್ಮೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಮುಂದಿನ ಮ್ಯಾಪ್ ಆದ ಬಟನ್ ಒತ್ತುವಿಕೆ ಆ ಲೇಯರ್‌ನಲ್ಲಿ ಕಾರ್ಯಗತವಾಗಿ, ತನ್ನಿಂತಾನೇ ಬಿಡುಗಡೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>ತನ್ನದೇ ಆದ ಬಟನ್ ಇಲ್ಲ. ಇದನ್ನು ಸೈಕಲ್ ನಿಯಂತ್ರಣದ ಸರದಿಗೆ ಸೇರಿಸಿದರೆ ಸೈಕಲ್ ಇದನ್ನು ತಲುಪುತ್ತದೆ.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>ಬಿಡುವಾಗ ಕಾರ್ಯಗತಗೊಳಿಸು</value></data>
@@ -7197,7 +7197,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ ಇಲ್ಲ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಯಾವ ಡಿಸ್‌ಪ್ಲೇ ಕೂಡ ಸಂಪರ್ಕಿಸಿಲ್ಲ.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ಚಿತ್ರವಿಲ್ಲ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಚಿತ್ರವನ್ನು ತಯಾರಿಸಲು ಆಗಲಿಲ್ಲ. ಅದರಲ್ಲಿ Windows ನ N ಆವೃತ್ತಿ ಇದ್ದರೆ, ಅಲ್ಲಿ Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಚಿತ್ರವನ್ನು ಎನ್ಕೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಅದರಲ್ಲಿ Windows ನ N ಆವೃತ್ತಿ ಇದ್ದರೆ, ಅಲ್ಲಿ Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ಚಿತ್ರ ಕೊನೆಗೊಂಡಿದೆ</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ಈ PC ಅದನ್ನು ತೋರಿಸಲಾಗದು</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ವೀಡಿಯೊಗಾಗಿ Windows ನ ಸ್ವಂತ ಡಿಕೋಡರ್ ಇಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. Windows ನ N ಆವೃತ್ತಿಯಲ್ಲಿ, Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>

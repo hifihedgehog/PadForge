@@ -51,14 +51,14 @@ namespace PadForge.Tests
             };
 
             function pages(layer) {
-                var first = { slot: 0, menu: 1, name: "First", count: 2, labels: true, cells: [{ i: 0, label: "Talk" }, { i: 1, label: "More" }] };
-                var second = { slot: 0, menu: 2, name: "Second", count: 1, labels: true, cells: [{ i: 0, label: "Map" }] };
+                var first = { slot: 0, number: 1, menu: 1, name: "First", count: 2, labels: true, cells: [{ i: 0, label: "Talk" }, { i: 1, label: "More" }] };
+                var second = { slot: 0, number: 1, menu: 2, name: "Second", count: 1, labels: true, cells: [{ i: 0, label: "Map" }] };
                 if (layer) first.cells[1].open = 2;
                 return layer ? [first, second] : [first];
             }
-            function tell(pages) { sockets[0].onmessage({ data: JSON.stringify({ type: "menus", state: "ok", slots: [0], pages: pages }) }); }
+            function tell(pages) { sockets[0].onmessage({ data: JSON.stringify({ type: "menus", state: "ok", slots: [1], pages: pages }) }); }
             function hear(layer) { tell(pages(layer)); }
-            var third = { slot: 0, menu: 3, name: "Third", count: 0, labels: true, cells: [] };
+            var third = { slot: 0, number: 1, menu: 3, name: "Third", count: 0, labels: true, cells: [] };
             function tile(cell) { return nodes.grid.querySelector('[data-cell="' + cell + '"]'); }
             function press(cell, finger) { fire(tile(cell), "pointerdown", { pointerType: "touch", pointerId: finger || 1, button: 0 }); }
             function lift(node, finger) { fire(node, "pointerup", { pointerType: "touch", pointerId: finger || 1, button: 0 }); }
@@ -254,6 +254,24 @@ namespace PadForge.Tests
             page.Run("tell([changed[0], third])");
             Assert.True(page.Is("tabHasFocus()"));
             Assert.Equal("First", page.Text("shown()"));
+        }
+
+        /// <summary>The page numbers slots as the PC names them, and a press
+        /// still goes to the slot's index.</summary>
+        [Fact]
+        public void ThePageShowsTheNumbersPadForgeShows()
+        {
+            const string Feed = "function two(all) { sockets[0].onmessage({ data: JSON.stringify("
+                + "{ type: 'menus', state: all.length ? 'ok' : 'empty', slots: [1, 2], pages: all }) }); }"
+                + "var here = pages(false)[0], there = pages(false)[0]; here.slot = 5; there.slot = 3; there.number = 2;";
+            var page = Page().Run(Feed + "two([here, there]);");
+            Assert.Equal("Slots 1, 2", page.Text("nodes.slots.textContent"));
+            Assert.Equal("[\"Slot 1 \u00b7 First\",\"Slot 2 \u00b7 First\"]",
+                page.Json("nodes.tabs.children.map(function (t) { return t.textContent; })"));
+
+            page.Run("two([]);");
+            Assert.StartsWith("Under Macros & Menus for slot 1 or 2, turn on Show on Web Controller",
+                page.Text("nodes.emptyText.textContent"));
         }
 
         /// <summary>A finger's press has no focus to hand on.</summary>

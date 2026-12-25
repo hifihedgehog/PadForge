@@ -4145,7 +4145,7 @@
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Όσο κρατιέται η είσοδός του, οι αντιστοιχίσεις αυτού του επιπέδου αντικαθιστούν τις Βασικές.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Πατήστε για ενεργοποίηση. Πατήστε ξανά για αποδέσμευση. Το επίπεδο διατηρείται σε πολλά πατήματα.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Πατήστε για να κλειδώσετε αυτό το επίπεδο ως ενεργό. Πατήστε ξανά για επιστροφή στο Βασικό. Ένα διαφορετικό κουμπί «Κλείδωμα» μεταβαίνει στο δικό του επίπεδο.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Κάθε πάτημα προχωρά σε μια ταξινομημένη λίστα επιπέδων. Στο τέλος επιστρέφει στο Βασικό.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Κάθε πάτημα προχωρά σε μια ταξινομημένη λίστα επιπέδων.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Πατήστε μία φορά για ενεργοποίηση. Το επόμενο πάτημα αντιστοιχισμένου κουμπιού εκτελείται στο επίπεδο και έπειτα το επίπεδο αποδεσμεύεται αυτόματα.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Δεν έχει δικό του κουμπί. Προσθέστε το στην ουρά ενός στοιχείου «Κυκλική εναλλαγή» και ο κύκλος θα φτάνει σε αυτό.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Ενεργοποίηση στην απελευθέρωση</value></data>
@@ -7325,7 +7325,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Καμία οθόνη</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν έχει συνδεδεμένη οθόνη.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Καμία εικόνα</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν μπόρεσε να δημιουργήσει την εικόνα. Αν έχει έκδοση N των Windows, εγκαταστήστε εκεί το Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν μπόρεσε να κωδικοποιήσει την εικόνα. Αν έχει έκδοση N των Windows, εγκαταστήστε εκεί το Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Η εικόνα τερματίστηκε</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν μπορεί να την εμφανίσει</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Ο αποκωδικοποιητής των ίδιων των Windows για βίντεο H.264 δεν λειτουργεί εδώ. Σε έκδοση N των Windows, εγκαταστήστε το Media Feature Pack.</value></data>

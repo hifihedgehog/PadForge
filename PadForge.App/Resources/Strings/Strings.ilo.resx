@@ -2429,7 +2429,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Bayat a naiggaman ti inputna, sukatan dagiti mapping daytoy a layer dagiti mapping ti Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>I-tap tapno isindi. I-tap manen tapno ibulos. Agtalinaed ti layer iti adu a panangipindut.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Ipindut tapno isindi ken iggaman daytoy a layer. Ipindut manen tapno agsubli iti Base. Ti sabali a butones ti Latch ket agsukat iti bukodna a layer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Tunggal panangipindut ket umabante iti nasaruno a listaan dagiti layer. Agsubli iti Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Tunggal panangipindut ket umabante iti nasaruno a listaan dagiti layer.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>I-tap maminsan tapno isindi. Ti sumaruno a panangipindut iti namapping a butones ket agandar iti layer, sa agbulos a bukodna.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Awan ti bukodna a butones. Ikabil daytoy iti pila ti kontrol a Cycle, ket madanonto daytoy ti cycle.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Agandar inton maibulos</value></data>
@@ -5739,7 +5739,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Awan ti display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Awan ti display a nakakonekta iti {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Awan ti ladawan</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Saan a naaramid ti {0} ti ladawan. No addaan daytoy iti N edition ti Windows, ikabil ti Media Feature Pack sadiay.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Saan a na-encode ti {0} ti ladawan. No addaan daytoy iti N edition ti Windows, ikabil ti Media Feature Pack sadiay.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Nagpatingga ti ladawan</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Saan a maipakita daytoy a PC ti ladawan</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Saan nga agandar ditoy ti bukod a decoder ti Windows para iti H.264 a video. Iti N edition ti Windows, ikabil ti Media Feature Pack.</value></data>

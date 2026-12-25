@@ -4025,7 +4025,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Mentre es manté premuda la seva entrada, les assignacions d'aquesta capa substitueixen les de la Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Toca per activar-la. Torna a tocar per desactivar-la. La capa es manté al llarg de moltes pulsacions.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Prem per fixar aquesta capa i mantenir-la. Torna a prémer per tornar a la Base. Un altre botó de Fixació canvia a la seva pròpia capa.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Cada pulsació avança per una llista ordenada de capes. Torna a començar per la Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Cada pulsació avança per una llista ordenada de capes.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Toca un cop per activar-la. La pulsació següent d'un botó assignat s'activa a la capa i després la capa es desactiva automàticament.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>No té cap botó propi. Afegeix-la a la cua d'un control de Cicle, i el cicle hi arribarà.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Activa en deixar anar</value></data>
@@ -7223,7 +7223,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sense pantalla</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no té cap pantalla connectada.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sense imatge</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no ha pogut generar la imatge. Si té una edició N de Windows, instal·la-hi el Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no ha pogut codificar la imatge. Si té una edició N de Windows, instal·la-hi el Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>La imatge s'ha acabat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Aquest PC no la pot mostrar</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>El descodificador de vídeo H.264 del mateix Windows no funciona aquí. En una edició N de Windows, instal·la el Media Feature Pack.</value></data>

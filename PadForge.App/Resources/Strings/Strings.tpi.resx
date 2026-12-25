@@ -2590,7 +2590,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Taim yu holim input bilong en, ol mapin bilong dispela lea i kisim ples bilong ol mapin bilong Bes.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tap long kirapim. Tap gen long pinisim. Lea i stap on long planti presim.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Presim bilong pasim dispela lea i on na holim em. Presim gen bilong lusim na go bek long Bes. Narapela baten Pasim i senis i go long lea bilong em yet.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Olgeta presim i go long neks lea long lis. Em i go bek long Bes.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Olgeta presim i go long neks lea long lis.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Tap wanpela taim bilong kirapim. Neks presim bilong baten i gat mapin i wok long lea, na bihain lea i lus long em yet.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>I no gat baten bilong em yet. Putim em long lain bilong kontrol Raun, na cycle i kamap long en.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Wok taim yu lusim</value></data>
@@ -5771,7 +5771,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>I no gat skrin</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} i no gat skrin i konek long en.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>I no gat piksa</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no inap wokim piksa. Sapos em i gat N edition bilong Windows, instolim Media Feature Pack long hap.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no inap enkodim piksa. Sapos em i gat N edition bilong Windows, instolim Media Feature Pack long hap.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Piksa i pinis</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dispela PC i no inap soim piksa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder bilong Windows yet bilong H.264 vidio i no wok hia. Long N edition bilong Windows, instolim Media Feature Pack.</value></data>

@@ -2553,7 +2553,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Samtang ginauyatan ang iya input, ang mga mapping sini nga layer magailis sa mga sang Base.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Tap para mag-aktibo. Tap liwat para buhian. Nagapabilin ang layer sa madamo nga pindot.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pindota para i-latch ini nga layer kag ipabilin. Pindota liwat para magbalik sa Base. Ang lain nga Latch button nagabalhin sa iya kaugalingon nga layer.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ang kada pindot nagasulong sa nahanay nga listahan sang mga layer. Nagabalik ini sa Base.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Ang kada pindot nagasulong sa nahanay nga listahan sang mga layer.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Wala sang kaugalingon nga button. Idugang ini sa queue sang Cycle nga control, kag maabot ini sang cycle.</value></data>
   <data name="Pad_Shift_InheritUnmapped_Tooltip" xml:space="preserve"><value>Kon Isunod sa Base, ang mga control nga wala gin-map sini nga layer nagapabilin sang ila mga mapping sa Base. Kon Wala sing Himuon, ginailisan sang layer ang bug-os nga Base kag patay ang sina nga mga control.</value></data>
   <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Kuhaa ang tsek sini para ibilin ang range sa manibela kag sa iya kaugalingon nga software. Indi na magpadala ang PadForge sang bisan ano nga range sa manibela.</value></data>
@@ -6461,7 +6461,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wala sing display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Wala sing naka-connect nga display sa {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Wala sing laragway</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Wala makahimo ang {0} sang laragway. Kon N edition sang Windows ang ara didto, i-install didto ang Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Wala maka-encode ang {0} sang laragway. Kon N edition sang Windows ang ara didto, i-install didto ang Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na ang laragway</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Indi ini mapakita sang sini nga PC</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Wala nagagana diri ang kaugalingon nga decoder sang Windows para sa H.264 nga video. Sa N edition sang Windows, i-install ang Media Feature Pack.</value></data>

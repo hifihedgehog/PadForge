@@ -4022,7 +4022,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Ànzhù qí shūrù shí, cǐ céng de yìngshè tìdài jīchǔ céng de yìngshè.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Qīngdiǎn yǐ jīhuó. Zàicì qīngdiǎn yǐ shìfàng. Céng zài duō cì ànxià zhōng chíxù cúnzài.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Ànxià yǐ suǒdìng bìng bǎochí cǐ céng. Zàicì ànxià fǎnhuí jīchǔ céng. Lìng yí gè suǒdìng ànniǔ huì qiēhuàn dào tā zìjǐ de céng.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Měi cì ànxià dōu àn shùnxù zài céng lièbiǎo zhōng qiánjìn. Huíjuǎn dào jīchǔ céng.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Měi cì ànxià dōu àn shùnxù zài céng lièbiǎo zhōng qiánjìn.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Qīngdiǎn yí cì yǐ jīhuó. Xià yí cì yìngshè de ànniǔ ànxià zài céng shàng chùfā, ránhòu zìdòng shìfàng.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Méiyǒu zìjǐ de ànniǔ. Jiāng tā jiārù xúnhuán kòngjiàn de duìliè, xúnhuán jiù huì dádào tā.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Sōngkāi shí chùfā</value></data>
@@ -7179,7 +7179,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wú xiǎnshìqì</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} wèi liánjiē xiǎnshìqì.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Wú huàmiàn</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} wúfǎ shēngchéng huàmiàn. Rúguǒ tā shǐyòng de shì Windows N bǎn, qǐng zài nà tái diànnǎo shàng ānzhuāng méitǐ gōngnéngbāo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} wúfǎ duì huàmiàn jìnxíng biānmǎ. Rúguǒ tā shǐyòng de shì Windows N bǎn, qǐng zài nà tái diànnǎo shàng ānzhuāng méitǐ gōngnéngbāo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Huàmiàn yǐ jiéshù</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Cǐ diànnǎo wúfǎ xiǎnshì huàmiàn</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows zì dài de H.264 shìpín jiěmǎqì zài cǐ diànnǎo shàng wúfǎ gōngzuò. Rúguǒ shì Windows N bǎn, qǐng ānzhuāng méitǐ gōngnéngbāo.</value></data>

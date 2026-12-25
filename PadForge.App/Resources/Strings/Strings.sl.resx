@@ -4145,7 +4145,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Medtem ko je njen vnos pridržan, preslikave te plasti nadomestijo osnovne.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Pritisnite za vklop. Znova pritisnite za izklop. Plast ostane vklopljena čez več pritiskov.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Pritisnite, da plast zaskočite in jo ohranite. Znova pritisnite, da se vrnete na osnovo. Drug gumb z zaskokom preklopi na svojo plast.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Vsak pritisk napreduje po urejenem seznamu plasti. Na koncu se vrne na osnovo.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Vsak pritisk napreduje po urejenem seznamu plasti.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Pritisnite enkrat za vklop. Naslednji pritisk preslikanega gumba se sproži na plasti, nato se plast samodejno izklopi.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Nima svojega gumba. Dodajte jo v vrsto kontrolnika za kroženje in kroženje jo bo doseglo.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Sproži ob spustu</value></data>
@@ -7325,7 +7325,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ni zaslona</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Računalnik {0} nima priključenega zaslona.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ni slike</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalnik {0} ni mogel ustvariti slike. Če ima izdajo N sistema Windows, tam namestite Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalnik {0} ni mogel kodirati slike. Če ima izdajo N sistema Windows, tam namestite Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Slika se je končala</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ta računalnik je ne more prikazati</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Lastni dekodirnik sistema Windows za video H.264 tukaj ne deluje. V izdaji N sistema Windows namestite Media Feature Pack.</value></data>

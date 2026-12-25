@@ -4028,7 +4028,7 @@
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>ما دام مدخلها مضغوطا، تحل تعيينات هذه الطبقة محل تعيينات الأساسية.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>اضغط للتفعيل. اضغط مرة أخرى للتحرير. تبقى الطبقة عبر ضغطات كثيرة.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>اضغط لتثبيت هذه الطبقة وإبقائها. اضغط مرة أخرى للعودة إلى الطبقة الأساسية. زر تثبيت آخر يبدّل إلى طبقته الخاصة.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>كل ضغطة تتقدم في قائمة طبقات مرتبة. ثم تعود إلى الطبقة الأساسية.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>كل ضغطة تتقدم في قائمة طبقات مرتبة.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>اضغط مرة للتفعيل. ضغطة الزر المعين التالية تعمل على الطبقة، ثم تتحرر الطبقة تلقائيا.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>بلا زر خاص بها. أضفها إلى قائمة عنصر تحكم «دورة»، فتصل إليها الدورة.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>الإطلاق عند التحرير</value></data>
@@ -7209,7 +7209,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>لا توجد شاشة</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>لا توجد شاشة متصلة بالكمبيوتر {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>لا توجد صورة</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>تعذر على {0} إنشاء الصورة. إذا كان عليه إصدار N من Windows، فثبّت Media Feature Pack هناك.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>تعذر على {0} ترميز الصورة. إذا كان عليه إصدار N من Windows، فثبّت Media Feature Pack هناك.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>انتهت الصورة</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>لا يستطيع هذا الكمبيوتر عرضها</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>وحدة فك ترميز فيديو H.264 الخاصة بنظام Windows لا تعمل هنا. في إصدار N من Windows، ثبّت Media Feature Pack.</value></data>

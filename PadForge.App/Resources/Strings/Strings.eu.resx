@@ -4024,7 +4024,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Shift_ModeHold_Subtitle" xml:space="preserve"><value>Bere sarrerari eusten zaion bitartean, geruza honen esleipenek oinarrizkoak ordezten dituzte.</value></data>
   <data name="Pad_Shift_ModeToggle_Subtitle" xml:space="preserve"><value>Ukitu aktibatzeko. Ukitu berriro askatzeko. Geruzak irauten du sakatze askotan zehar.</value></data>
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Sakatu geruza hau finkatzeko eta aktibatuta mantentzeko. Sakatu berriro oinarrira itzultzeko. Beste Finkatu botoi batek bere geruzara aldatzen du.</value></data>
-  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Sakatze bakoitzak geruza-zerrenda ordenatu batean aurrera egiten du. Oinarrira itzultzen da amaieran.</value></data>
+  <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Sakatze bakoitzak geruza-zerrenda ordenatu batean aurrera egiten du.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Ukitu behin aktibatzeko. Esleitutako hurrengo botoi-sakatzea geruzan abiarazten da, eta gero automatikoki askatzen da.</value></data>
   <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Ez du bere botoirik. Gehitu Zikloa kontrol baten ilarara, eta zikloak hartara iritsiko da.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Abiarazi askatzean</value></data>
@@ -7190,7 +7190,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pantailarik ez</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez du pantailarik konektatuta.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Irudirik ez</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ezin izan du irudia sortu. Windows-en N edizio bat badu, instalatu han Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ezin izan du irudia kodetu. Windows-en N edizio bat badu, instalatu han Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Irudia amaitu da</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC honek ezin du erakutsi</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 bideorako Windows-en deskodetzailea ez dabil hemen. Windows-en N edizio batean, instalatu Media Feature Pack.</value></data>

@@ -197,6 +197,46 @@ namespace PadForge.Tests
             Assert.Equal(2, _recenters);
         }
 
+        /// <summary>A stick steered by Motion Lean has its center in the same
+        /// pose. It stayed where it was, so the stick jumped to the full lean
+        /// at the moment the gyro turned on.</summary>
+        [Theory]
+        [InlineData(true, 0.0)]
+        [InlineData(false, 0.5)]
+        public void RecenterOnEngage_TakesTheCenterOfMotionLeanToo(bool recenter, double after)
+        {
+            var gravity = SourceCoercion.GravityProvider;
+            var runtime = InputManager.GetSlotSourceKindRuntime(0);
+            runtime.Clear();
+            try
+            {
+                var pose = (0f, 9.8f, 0f);
+                SourceCoercion.GravityProvider = _ => pose;
+                string device = _device.InstanceGuid.ToString();
+                var src = new MappingSource
+                {
+                    Kind = "Direct", Descriptor = SourceCoercion.MotionLeanDescriptor, DeviceGuid = device,
+                };
+                double Lean() => Math.Abs(runtime.TickMotionLean(0, "LeftThumbAxisX", 0, src, new CustomInputState(), device));
+
+                Stamp("Base=Hold,Any,Gamepad ButtonA", recenter);
+                Settle();
+                Assert.Equal(0.0, Lean(), 2);
+                pose = (-4.9f, 8.487f, 0f);
+                Settle();
+                Assert.Equal(0.5, Lean(), 1);
+
+                _down.Add("Gamepad ButtonA");
+                Settle();
+                Assert.Equal(after, Lean(), 1);
+            }
+            finally
+            {
+                SourceCoercion.GravityProvider = gravity;
+                runtime.Clear();
+            }
+        }
+
         [Fact]
         public void WithoutTheStamp_NothingRecenters()
         {

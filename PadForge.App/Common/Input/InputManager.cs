@@ -3207,10 +3207,14 @@ namespace PadForge.Common.Input
 
                 // Re-center on each activation: the slot's resolved engage
                 // state (with the macro bit from the last macro pass) going
-                // from off to on re-takes the gyro's resting pose.
+                // from off to on re-takes the gyro's resting pose, and with
+                // it the center of a stick that Motion Lean steers.
                 bool engaged = IsGyroEngaged(slot);
                 if (cfg.RecenterOnEngage && engaged && !_prevGyroEngagedResolved[slot])
+                {
+                    GetSlotSourceKindRuntime(slot)?.ResetMotionNeutral();
                     GyroRecenterApply?.Invoke(slot);
+                }
                 _prevGyroEngagedResolved[slot] = engaged;
             }
         }

@@ -527,11 +527,8 @@ namespace PadForge.Engine.Common.Mapping
                     double forceSign = SourceCoercion.MouseTravelBipolarSign(src, out bool forceFolds) * rowSign;
                     double v = MousePosition(state, src, slotIndex, target, sourceIndex, runtime, frameDeltaSeconds,
                         evaluatedDeviceGuid, layer, out var family, forceSign, forceFolds) ?? 0;
-                    // Mouse Speed is an axis, whose read takes the source's
-                    // Acceleration before its curve (SourceCoercion's axis
-                    // tail), so it does here too.
-                    if (family == MouseSteerFamily.Speed) v = SourceCoercion.ApplyPerSourceAccel(src, (float)v);
-                    return SourceCoercion.MouseTravelAsBipolar(v, src);
+                    return family == MouseSteerFamily.Speed
+                        ? SourceCoercion.MouseSpeedAsBipolar(v, src) : SourceCoercion.MouseTravelAsBipolar(v, src);
                 }
                 case "Incremental":
                 {

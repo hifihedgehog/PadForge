@@ -11,7 +11,7 @@ namespace PadForge.Tests
     /// Force works in, a shift layer's own wheel, Mouse Speed's window over
     /// every device of a frame, the Motion rows and Rapid Trigger on a
     /// relative axis, and Mouse Speed and Mouse Position keeping the plain
-    /// read's shape on a trigger or a button.
+    /// read's shape on a trigger, a button or a stick.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public sealed class MouseSteeringAuditTests : IDisposable
@@ -309,6 +309,52 @@ namespace PadForge.Tests
             Assert.Equal(SourceEvaluator.MouseSteerFamily.Position, SourceEvaluator.MouseSteerOf(own, null, out _));
             Assert.Equal(Trigger(plain), Trigger(own), 4);
             Assert.Equal(Button(plain), Button(own));
+        }
+
+        /// <summary>A stick's row under Half: the mouse moving at half its
+        /// full speed reads the same whether the speed is the plain one or
+        /// has a Sensitivity of its own, with each setting that shapes the
+        /// answer.</summary>
+        [Theory]
+        [InlineData(2.0, 1.0, 0.0, 0.25)]
+        [InlineData(1.0, 0.8, 0.0, 0.625)]
+        [InlineData(1.0, 1.0, 0.2, 0.6)]
+        [InlineData(2.0, 0.8, 0.25, 0.54296875)]
+        public void MouseSpeed_UnderHalf_TakesTheCurveRangeAndAntiDeadzone(
+            double curve, double outer, double anti, double expected)
+        {
+            foreach (var (invert, either, flip) in new[]
+                { (false, false, false), (true, false, false), (true, true, false), (false, false, true) })
+            {
+                MappingSource Half(double sensitivity)
+                {
+                    var src = Source("Axis 0", MouseGuid);
+                    src.HalfAxis = true;
+                    src.Invert = invert;
+                    src.Bidirectional = either;
+                    src.InvertOutput = flip;
+                    src.ParamCurveExponent = curve;
+                    src.ParamRangeOuter = outer;
+                    src.ParamAntiDeadzone = anti;
+                    src.ParamMouseSpeedSensitivity = sensitivity;
+                    return src;
+                }
+
+                int way = invert ? -1 : 1;
+                var moving = Mouse(way * 4);
+                moving.Axis[0] = 32768 + way * 16384;
+                float plain = Stick(new SourceKindRuntime(), Half(1.0), moving, device: MouseGuid);
+
+                // 4 counts a millisecond at twice the speed are half of the
+                // 16,000 counts a second that reach the end of the axis.
+                var rt = new SourceKindRuntime();
+                var own = Half(2.0);
+                float steered = 0f;
+                for (int i = 0; i < 40; i++) steered = Stick(rt, own, moving, device: MouseGuid);
+
+                Assert.Equal(flip ? -expected : expected, plain, 3);
+                Assert.Equal(plain, steered, 3);
+            }
         }
     }
 }

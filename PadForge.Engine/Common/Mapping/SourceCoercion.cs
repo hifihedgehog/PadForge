@@ -2521,6 +2521,19 @@ namespace PadForge.Engine.Common.Mapping
             return src.Invert ? 1f - pull : pull;
         }
 
+        /// <summary>The stick read of <see cref="MouseSpeedAsTrigger"/>'s
+        /// source, in the plain read's shape: Acceleration comes before the
+        /// curve, and under Half the side that reads takes the curve, the
+        /// outer range and the anti-deadzone, as the whole axis does. A
+        /// wheel's position under Half has none of them
+        /// (<see cref="MouseTravelAsBipolar"/>).</summary>
+        public static float MouseSpeedAsBipolar(double speed, MappingSource src)
+        {
+            if (src == null) return 0f;
+            float v = MouseTravelAsBipolar(ApplyPerSourceAccel(src, (float)speed), src);
+            return src.HalfAxis ? ApplyCurveRangeShaping(v, src) : v;
+        }
+
         /// <summary>The button read of <see cref="MouseSpeedAsTrigger"/>'s
         /// source: the plain read of the axis it stands for
         /// (<see cref="AxisPressed"/>), which spends Invert inside.</summary>

@@ -4248,7 +4248,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ne jamais autoriser</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>La Lecture à distance utilise le port du contrôleur Web : TCP pour la page, UDP pour l'image.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Manette virtuelle automatique</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quand un appareil qui regarde joue avec son pad à l'écran ou avec une manette, PadForge ajoute pour lui une manette Xbox 360, sauf si l'une de vos manettes virtuelles l'utilise déjà.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quand un appareil qui regarde joue avec son pad à l'écran ou avec une manette, PadForge ajoute pour lui une manette Xbox Series X|S, sauf si l'une de vos manettes virtuelles l'utilise déjà.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Couper le son de ce PC pendant la diffusion</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>La sortie par défaut de ce PC est muette pendant qu'un appareil regarde, et l'appareil entend toujours tout. Quand plus personne ne regarde, le son revient comme avant. Sur Windows 10 avant la version 2004, les sorties HDMI et de nombreuses sorties USB continuent de jouer.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Votre chaîne</value></data>

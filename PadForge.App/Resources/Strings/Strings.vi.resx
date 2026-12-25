@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Không bao giờ cho phép</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Chơi từ xa dùng cổng của tay cầm web: TCP cho trang, UDP cho hình ảnh.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Tay cầm ảo tự động</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Khi một thiết bị đang xem chơi bằng bảng nút trên màn hình hoặc bằng tay cầm, PadForge thêm một tay cầm Xbox 360 cho nó, trừ khi một trong các tay cầm ảo của bạn đã dùng nó.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Khi một thiết bị đang xem chơi bằng bảng nút trên màn hình hoặc bằng tay cầm, PadForge thêm một tay cầm Xbox Series X|S cho nó, trừ khi một trong các tay cầm ảo của bạn đã dùng nó.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tắt tiếng PC này khi phát trực tuyến</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Đầu ra mặc định của PC này im lặng khi có thiết bị đang xem, còn thiết bị đó vẫn nghe được mọi thứ. Khi không còn ai xem, âm thanh trở lại như trước. Trên Windows 10 trước phiên bản 2004, HDMI và nhiều đầu ra USB vẫn tiếp tục phát.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kênh của bạn</value></data>

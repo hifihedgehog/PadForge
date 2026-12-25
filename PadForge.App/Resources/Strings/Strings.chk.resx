@@ -1993,7 +1993,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Esap fókkun mwútátá</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play a áeá ewe port an ewe web controller: TCP ren ewe page, UDP ren ewe sasing.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller mi pwisin apachaatá</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Lupwen eú device mi katon a urumwot ren ewe pad won an screen are eú controller, PadForge a apachaatá eú Xbox 360 controller fán itan, nge esap féri ika eú me lein om kewe virtual controller a fen áeá.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Lupwen eú device mi katon a urumwot ren ewe pad won an screen are eú controller, PadForge a apachaatá eú Xbox Series X|S controller fán itan, nge esap féri ika eú me lein om kewe virtual controller a fen áeá.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Aúkú sound won ei PC lupwen eú device a katon</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Esor sound won ewe default output an ei PC lupwen eú device a katon, nge ewe device a chúen rongorong meinisin. Lupwen esor emén a chúen katon, ewe sound a liwinsefál usun me mwan. Won Windows 10 me mwen version 2004, HDMI me chómmóng USB output ra chúen wor ar sound.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Mi katon ei PC: {0}. Click pwe kopwe suuki Remote Play.</value></data>

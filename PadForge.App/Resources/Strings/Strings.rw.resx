@@ -3311,7 +3311,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ntukemere na rimwe</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Gukinira kure gukoresha port ya kontorola yo kuri web: TCP ku rupapuro, UDP ku ishusho.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontorola y'ikoranabuhanga yikora</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Iyo igikoresho kireba gikinishije pad yo kuri ecran yacyo cyangwa kontorola, PadForge icyongereraho kontorola ya Xbox 360, keretse imwe muri kontorola zawe z'ikoranabuhanga isanzwe igikoresha.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Iyo igikoresho kireba gikinishije pad yo kuri ecran yacyo cyangwa kontorola, PadForge icyongereraho kontorola ya Xbox Series X|S, keretse imwe muri kontorola zawe z'ikoranabuhanga isanzwe igikoresha.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Funga ijwi ry'iyi PC mu gihe cyo kohereza ishusho</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Aho ijwi risohokera ha mburabuzi kuri iyi PC haraceceka mu gihe igikoresho kireba, kandi icyo gikoresho gikomeza kumva byose. Iyo nta gikoresho kikireba, ijwi risubira uko ryari riri. Kuri Windows 10 itaragera kuri verisiyo 2004, HDMI n'ibisohora ijwi byinshi bya USB bikomeza kuvuga.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Umuyoboro wawe</value></data>

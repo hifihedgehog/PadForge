@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mos lejo kurrë</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Luajtja në distancë përdor portën e kontrolluesit në web: TCP për faqen, UDP për figurën.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrollues virtual automatik</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kur një pajisje që shikon luan me padin e saj në ekran ose me një kontrollues, PadForge shton për të një kontrollues Xbox 360, përveç nëse një nga kontrolluesit e tu virtualë e përdor tashmë.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kur një pajisje që shikon luan me padin e saj në ekran ose me një kontrollues, PadForge shton për të një kontrollues Xbox Series X|S, përveç nëse një nga kontrolluesit e tu virtualë e përdor tashmë.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Hesht këtë PC gjatë transmetimit</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Dalja e parazgjedhur e këtij PC hesht ndërsa një pajisje shikon, dhe pajisja vazhdon të dëgjojë gjithçka. Kur nuk shikon më askush, zëri kthehet siç ishte. Në Windows 10 para versionit 2004, HDMI dhe shumë dalje USB vazhdojnë të luajnë.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanali yt</value></data>

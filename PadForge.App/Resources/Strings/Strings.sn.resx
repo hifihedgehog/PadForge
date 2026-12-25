@@ -3126,7 +3126,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Usambobvumira</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play inoshandisa pota yekontiroura yewebhu: TCP yepeji, UDP yemufananidzo.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontiroura yenhema inozvigadzira yega</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kana mudziyo uri kutarisa uchitamba nepad iri pachidzitiro chawo kana nekontiroura, PadForge inowedzera kontiroura ye-Xbox 360 yawo, kunze kwekunge imwe yekontiroura dzako dzenhema yatoushandisa.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kana mudziyo uri kutarisa uchitamba nepad iri pachidzitiro chawo kana nekontiroura, PadForge inowedzera kontiroura ye-Xbox Series X|S yawo, kunze kwekunge imwe yekontiroura dzako dzenhema yatoushandisa.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Nyararidza PC ino pairi kutumira mufananidzo nenzwi</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output yePC ino yakajairwa inonyarara mudziyo pauri kutarisa, asi mudziyo wacho unoramba uchinzwa zvese. Kana pasisina ari kutarisa, inzwi rinodzoka sezvaraiva. PaWindows 10 iri pasi peshanduro 2004, HDMI neoutput dzakawanda dze-USB dzinoramba dzichirira.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chiteshi chako</value></data>

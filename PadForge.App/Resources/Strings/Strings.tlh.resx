@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>reH yIchaw'Qo'</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>SIr'o' SeHjan vergh lo' Remote Play: tenwalvaD TCP, mIlloghvaD UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>nIteb chellu'bogh SeHjan velqa'</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>jIH 'echletDaj SeHjan ghap lo'taHvIS QujDI' bejbogh jan, janvaD Xbox 360 SeHjan chel PadForge. DaH jan lo'taHchugh wa' SeHjan velqa'lIj, chelbe'.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>jIH 'echletDaj SeHjan ghap lo'taHvIS QujDI' bejbogh jan, janvaD Xbox Series X|S SeHjan chel PadForge. DaH jan lo'taHchugh wa' SeHjan velqa'lIj, chelbe'.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>bejlu'taHvIS, De'wI'vam yItammoH</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>bejtaHvIS jan, tam De'wI'vam mejmoHghach motlh, 'ach Hoch QoytaH jan. bejbe'choHDI' Hoch jan, wab ngo' cheghmoH PadForge. 2004 nungbogh Windows 10 nIqHom mI' lo'lu'chugh, wab luchu'taH HDMI mejmoHghach, USB mejmoHghachmey law' je.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Se'lIj</value></data>

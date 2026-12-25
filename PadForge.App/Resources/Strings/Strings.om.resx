@@ -3312,7 +3312,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Gonkumaa hin hayyamin</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Taphni fagoo poortii kontirolaa weebii fayyadama: TCP fuulichaaf, UDP suuraaf.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontirolaa fakkeessaa ofumaan ida'amu</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Yeroo meeshaan daawwachaa jiru paadii iskiriinii isaatiin ykn kontirolaadhaan taphatu, PadForge kontirolaa Xbox 360 isaaf ida'a, yoo kontirolaawwan fakkeessaa kee keessaa tokko duraanuu isa fayyadame malee.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Yeroo meeshaan daawwachaa jiru paadii iskiriinii isaatiin ykn kontirolaadhaan taphatu, PadForge kontirolaa Xbox Series X|S isaaf ida'a, yoo kontirolaawwan fakkeessaa kee keessaa tokko duraanuu isa fayyadame malee.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Yeroo suuraan ergamu PC kana callisi</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Yeroo meeshaan tokko daawwatu bahaan sagalee durtii PC kanaa ni callisa, meeshichi garuu ammas hunda dhaga'a. Yeroo namni daawwatu hin jirretti, sagaleen akka duraan turetti deebi'a. Windows 10 veershinii 2004 dura ture irratti, HDMI fi bahaawwan USB baay'een sagalee dhageessisuu itti fufu.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaanaalii kee</value></data>

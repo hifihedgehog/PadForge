@@ -2686,7 +2686,7 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mma kwan da</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play de web controller no port di dwuma: TCP ma page no, UDP ma mfonini no.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller a ɛba n'ankasa</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Sɛ device a ɛrehwɛ de pad a ɛwɔ ne screen so anaa controller bi di agorɔ a, PadForge de Xbox 360 controller ka ho ma no, gye sɛ wo virtual controllers no mu baako de device no redi dwuma dedaw.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Sɛ device a ɛrehwɛ de pad a ɛwɔ ne screen so anaa controller bi di agorɔ a, PadForge de Xbox Series X|S controller ka ho ma no, gye sɛ wo virtual controllers no mu baako de device no redi dwuma dedaw.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Dum PC yi nnyegyeɛ bere a wɔrehwɛ</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>PC yi default output no yɛ komm bere a device bi rehwɛ, na device no da so te biribiara. Sɛ obiara nhwɛ bio a, nnyegyeɛ no san ba sɛnea na ɛte. Wɔ Windows 10 a ɛdi version 2004 anim so no, HDMI ne USB outputs pii kɔ so bɔ nnyegyeɛ.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ɛrehwɛ PC yi: {0}. Mia so na bue Remote Play.</value></data>

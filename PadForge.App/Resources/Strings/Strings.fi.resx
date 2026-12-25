@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Älä salli koskaan</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Etäpeli käyttää web-ohjaimen porttia: TCP sivulle, UDP kuvalle.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automaattinen virtuaaliohjain</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kun katseleva laite pelaa näytöllä näkyvällä ohjaimellaan tai peliohjaimella, PadForge lisää sille Xbox 360 -ohjaimen, ellei jokin virtuaaliohjaimistasi jo käytä sitä.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kun katseleva laite pelaa näytöllä näkyvällä ohjaimellaan tai peliohjaimella, PadForge lisää sille Xbox Series X|S -ohjaimen, ellei jokin virtuaaliohjaimistasi jo käytä sitä.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mykistä tämä tietokone suoratoiston ajaksi</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Tämän tietokoneen oletuslähtö on hiljaa, kun jokin laite katselee, ja laite kuulee silti kaiken. Kun kukaan ei enää katsele, ääni palaa ennalleen. Windows 10:ssä ennen versiota 2004 HDMI-lähtö ja monet USB-lähdöt jatkavat toistoa.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanavasi</value></data>

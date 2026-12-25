@@ -554,7 +554,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Niekada neleisti</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Nuotolinis žaidimas naudoja žiniatinklio valdiklio prievadą: TCP puslapiui, UDP vaizdui.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatinis virtualus valdiklis</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kai stebintis įrenginys žaidžia ekrane rodomu valdikliu arba žaidimų pultu, „PadForge“ prideda jam „Xbox 360“ valdiklį, nebent vienas iš jūsų virtualių valdiklių jį jau naudoja.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kai stebintis įrenginys žaidžia ekrane rodomu valdikliu arba žaidimų pultu, „PadForge“ prideda jam „Xbox Series X|S“ valdiklį, nebent vienas iš jūsų virtualių valdiklių jį jau naudoja.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Nutildyti šį kompiuterį transliuojant</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Kol įrenginys stebi, numatytoji šio kompiuterio garso išvestis tyli, o įrenginys vis tiek girdi viską. Kai niekas nebestebi, garsas vėl toks, koks buvo. „Windows 10“ sistemoje, senesnėje nei 2004 versija, HDMI ir daugelis USB išvesčių toliau groja.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jūsų kanalas</value></data>

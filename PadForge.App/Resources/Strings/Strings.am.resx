@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>በጭራሽ አትፍቀድ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>የርቀት ጨዋታ የድር መቆጣጠሪያውን ወደብ ይጠቀማል፦ TCP ለገጹ፣ UDP ለምስሉ።</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ራስ-ሰር ምናባዊ መቆጣጠሪያ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>እየተመለከተ ያለ መሣሪያ በማያ ገጹ ላይ ባለው ፓድ ወይም በመቆጣጠሪያ ሲጫወት፣ ከምናባዊ መቆጣጠሪያዎችዎ አንዱ አስቀድሞ መሣሪያውን ካልተጠቀመበት በስተቀር PadForge ለመሣሪያው የXbox 360 መቆጣጠሪያ ያክላል።</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>እየተመለከተ ያለ መሣሪያ በማያ ገጹ ላይ ባለው ፓድ ወይም በመቆጣጠሪያ ሲጫወት፣ ከምናባዊ መቆጣጠሪያዎችዎ አንዱ አስቀድሞ መሣሪያውን ካልተጠቀመበት በስተቀር PadForge ለመሣሪያው የXbox Series X|S መቆጣጠሪያ ያክላል።</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ምስል በሚተላለፍበት ጊዜ የዚህን ፒሲ ድምጽ አጥፋ</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>አንድ መሣሪያ በሚመለከትበት ጊዜ የዚህ ፒሲ ነባሪ ውጽዓት ድምጽ አይሰጥም፣ መሣሪያው ግን ሁሉንም ነገር ይሰማል። ከዚያ በኋላ ማንም በማይመለከትበት ጊዜ ድምጹ እንደነበረው ይመለሳል። ከስሪት 2004 በፊት ባሉ የWindows 10 ስሪቶች ላይ፣ HDMI እና ብዙ የUSB ውጽዓቶች ማጫወታቸውን ይቀጥላሉ።</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>የእርስዎ ቻናል</value></data>

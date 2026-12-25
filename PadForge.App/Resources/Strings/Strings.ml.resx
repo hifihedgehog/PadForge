@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ഒരിക്കലും അനുവദിക്കരുത്</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>റിമോട്ട് പ്ലേ വെബ് കൺട്രോളറിന്റെ പോർട്ട് ഉപയോഗിക്കുന്നു: പേജിന് TCP, ദൃശ്യത്തിന് UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>സ്വയമേവയുള്ള വെർച്വൽ കൺട്രോളർ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>സ്ക്രീൻ കാണുന്ന ഒരു ഉപകരണം അതിന്റെ സ്ക്രീനിലെ പാഡോ ഒരു കൺട്രോളറോ ഉപയോഗിച്ച് കളിക്കുമ്പോൾ, PadForge അതിനായി ഒരു Xbox 360 കൺട്രോളർ ചേർക്കും, നിങ്ങളുടെ വെർച്വൽ കൺട്രോളറുകളിൽ ഒന്ന് ആ ഉപകരണത്തെ ഇതിനകം ഉപയോഗിക്കുന്നില്ലെങ്കിൽ.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>സ്ക്രീൻ കാണുന്ന ഒരു ഉപകരണം അതിന്റെ സ്ക്രീനിലെ പാഡോ ഒരു കൺട്രോളറോ ഉപയോഗിച്ച് കളിക്കുമ്പോൾ, PadForge അതിനായി ഒരു Xbox Series X|S കൺട്രോളർ ചേർക്കും, നിങ്ങളുടെ വെർച്വൽ കൺട്രോളറുകളിൽ ഒന്ന് ആ ഉപകരണത്തെ ഇതിനകം ഉപയോഗിക്കുന്നില്ലെങ്കിൽ.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>സ്ട്രീം ചെയ്യുമ്പോൾ ഈ PC നിശബ്ദമാക്കുക</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ഒരു ഉപകരണം സ്ക്രീൻ കാണുമ്പോൾ ഈ PC യുടെ ഡിഫോൾട്ട് ഔട്ട്പുട്ട് നിശബ്ദമായിരിക്കും, എന്നാൽ ഉപകരണം എല്ലാം കേൾക്കും. ആരും സ്ക്രീൻ കാണാത്തപ്പോൾ ശബ്ദം പഴയപടിയാകും. 2004 പതിപ്പിന് മുമ്പുള്ള Windows 10-ൽ HDMI-യും പല USB ഔട്ട്പുട്ടുകളും ശബ്ദം കേൾപ്പിച്ചുകൊണ്ടിരിക്കും.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>നിങ്ങളുടെ ചാനൽ</value></data>

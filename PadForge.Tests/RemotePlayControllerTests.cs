@@ -12,7 +12,7 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// Automatic Virtual Controller: each controller of a device that starts to
-    /// watch gets an Xbox 360 controller of its own, unless a virtual
+    /// watch gets an Xbox Series X|S controller of its own, unless a virtual
     /// controller uses it already. That happens once in a visit, so what the
     /// user changes after it stays.
     /// </summary>

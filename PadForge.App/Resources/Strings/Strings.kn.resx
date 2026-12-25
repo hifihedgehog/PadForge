@@ -554,7 +554,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ಎಂದಿಗೂ ಅನುಮತಿಸಬೇಡಿ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ಪೋರ್ಟ್ ಅನ್ನು ಬಳಸುತ್ತದೆ: ಪುಟಕ್ಕೆ TCP, ಚಿತ್ರಕ್ಕೆ UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ಸ್ವಯಂಚಾಲಿತ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ವೀಕ್ಷಿಸುತ್ತಿರುವ ಸಾಧನವು ತನ್ನ ಪರದೆಯ ಮೇಲಿನ ಪ್ಯಾಡ್ ಅಥವಾ ಕಂಟ್ರೋಲರ್‌ನಿಂದ ಆಡಿದಾಗ, ನಿಮ್ಮ ಯಾವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಕೂಡ ಅದನ್ನು ಈಗಾಗಲೇ ಬಳಸುತ್ತಿಲ್ಲದಿದ್ದರೆ, PadForge ಅದಕ್ಕಾಗಿ Xbox 360 ಕಂಟ್ರೋಲರ್ ಸೇರಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ವೀಕ್ಷಿಸುತ್ತಿರುವ ಸಾಧನವು ತನ್ನ ಪರದೆಯ ಮೇಲಿನ ಪ್ಯಾಡ್ ಅಥವಾ ಕಂಟ್ರೋಲರ್‌ನಿಂದ ಆಡಿದಾಗ, ನಿಮ್ಮ ಯಾವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಕೂಡ ಅದನ್ನು ಈಗಾಗಲೇ ಬಳಸುತ್ತಿಲ್ಲದಿದ್ದರೆ, PadForge ಅದಕ್ಕಾಗಿ Xbox Series X|S ಕಂಟ್ರೋಲರ್ ಸೇರಿಸುತ್ತದೆ.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ಸ್ಟ್ರೀಮ್ ಮಾಡುವಾಗ ಈ PC ಮ್ಯೂಟ್ ಮಾಡಿ</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ಸಾಧನವೊಂದು ವೀಕ್ಷಿಸುತ್ತಿರುವಾಗ ಈ PC ಯ ಡೀಫಾಲ್ಟ್ ಔಟ್‌ಪುಟ್ ನಿಶ್ಶಬ್ದವಾಗಿರುತ್ತದೆ, ಮತ್ತು ಆ ಸಾಧನಕ್ಕೆ ಇನ್ನೂ ಎಲ್ಲವೂ ಕೇಳಿಸುತ್ತದೆ. ಯಾರೂ ವೀಕ್ಷಿಸದಿದ್ದಾಗ, ಧ್ವನಿ ಮೊದಲಿನಂತೆ ಮರಳುತ್ತದೆ. ಆವೃತ್ತಿ 2004 ಕ್ಕಿಂತ ಹಿಂದಿನ Windows 10 ನಲ್ಲಿ, HDMI ಮತ್ತು ಅನೇಕ USB ಔಟ್‌ಪುಟ್‌ಗಳು ಪ್ಲೇ ಆಗುತ್ತಲೇ ಇರುತ್ತವೆ.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ನಿಮ್ಮ ಚಾನಲ್</value></data>

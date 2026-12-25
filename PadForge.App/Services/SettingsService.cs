@@ -8274,7 +8274,7 @@ namespace PadForge.Services
         [XmlElement]
         public bool EnableRemotePlay { get; set; }
 
-        /// <summary>Whether a device that starts to watch gets an Xbox 360
+        /// <summary>Whether a device that starts to watch gets an Xbox Series X|S
         /// controller of its own. On in a file that does not say.</summary>
         [XmlElement]
         public bool RemotePlayNewController { get; set; } = true;

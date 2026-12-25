@@ -4248,7 +4248,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>常に拒否</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>リモートプレイは Web コントローラーのポートを使用します。ページには TCP、映像には UDP を使います。</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>仮想コントローラーの自動追加</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>画面を表示しているデバイスが画面上のパッドかコントローラーでプレイすると、PadForge はそのデバイス用に Xbox 360 コントローラーを追加します。そのデバイスをすでに使用している仮想コントローラーがある場合は追加しません。</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>画面を表示しているデバイスが画面上のパッドかコントローラーでプレイすると、PadForge はそのデバイス用に Xbox Series X|S コントローラーを追加します。そのデバイスをすでに使用している仮想コントローラーがある場合は追加しません。</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ストリーミング中はこの PC をミュート</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>デバイスが画面を表示している間、この PC の既定の出力は無音になりますが、デバイスではすべての音声が聞こえます。どのデバイスも表示しなくなると、サウンドは元の状態に戻ります。バージョン 2004 より前の Windows 10 では、HDMI と多くの USB 出力は鳴り続けます。</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>あなたのチャンネル</value></data>

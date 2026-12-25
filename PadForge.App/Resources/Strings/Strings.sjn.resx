@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Allu davo</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play maetha i fen maethas lhing: TCP an i balt, UDP an i em.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Maethas nem erui</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ir carf i tíra maetha i blad bo genedril dîn egor maethas, PadForge goianna maethas Xbox 360 an hon, pi maethas nem lín ú maetha hon eno.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ir carf i tíra maetha i blad bo genedril dîn egor maethas, PadForge goianna maethas Xbox Series X|S an hon, pi maethas nem lín ú maetha hon eno.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Caro PC hen dîn lo tírad</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>I etholad senu PC hen dîn lo carf tíra, a i garf lhassa ilnad eno. Ir alphen tíra, i lhôn dandol sui nui. Bo Windows 10 nui noth 2004, HDMI a etholad USB laew leniar eno.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Celf lín</value></data>

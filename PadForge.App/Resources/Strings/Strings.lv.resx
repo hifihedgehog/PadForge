@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nekad neatļaut</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Attālā spēlēšana izmanto tīmekļa kontrollera portu: TCP lapai, UDP attēlam.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automātisks virtuālais kontrolleris</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kad ierīce, kas skatās, spēlē ar savu ekrāna paneli vai kontrolleri, PadForge tai pievieno Xbox 360 kontrolleri, ja vien kāds no jūsu virtuālajiem kontrolleriem to jau neizmanto.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kad ierīce, kas skatās, spēlē ar savu ekrāna paneli vai kontrolleri, PadForge tai pievieno Xbox Series X|S kontrolleri, ja vien kāds no jūsu virtuālajiem kontrolleriem to jau neizmanto.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Izslēgt šī datora skaņu straumēšanas laikā</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Kamēr ierīce skatās, šī datora noklusējuma izvade klusē, bet ierīce joprojām dzird visu. Kad vairs neviens neskatās, skaņa ir tāda pati kā iepriekš. Windows 10 versijās pirms 2004 HDMI un daudzas USB izvades turpina atskaņot.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jūsu kanāls</value></data>

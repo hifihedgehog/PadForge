@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Хэзээ ч зөвшөөрөхгүй</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Алсаас тоглох нь веб контроллерийн портыг ашиглана: хуудсанд TCP, дүрсэд UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автомат виртуал контроллер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Үзэж буй төхөөрөмж дэлгэц дээрх самбараараа эсвэл контроллероор тоглоход PadForge түүнд зориулж Xbox 360 контроллер нэмнэ. Таны виртуал контроллеруудын аль нэг нь тэр төхөөрөмжийг аль хэдийн ашиглаж байвал нэмэхгүй.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Үзэж буй төхөөрөмж дэлгэц дээрх самбараараа эсвэл контроллероор тоглоход PadForge түүнд зориулж Xbox Series X|S контроллер нэмнэ. Таны виртуал контроллеруудын аль нэг нь тэр төхөөрөмжийг аль хэдийн ашиглаж байвал нэмэхгүй.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Дамжуулах үед энэ компьютерийн дууг хаах</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Төхөөрөмж үзэж байх үед энэ компьютерийн үндсэн гаралт дуугүй байх ба тэр төхөөрөмжид бүх дуу сонсогдсон хэвээр байна. Үзэж байгаа төхөөрөмж үлдээгүй үед дуу өмнөх байдалдаа буцна. Windows 10-ын 2004-өөс өмнөх хувилбарт HDMI болон олон USB гаралт дуугарсаар байна.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Таны суваг</value></data>

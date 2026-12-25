@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aldrei leyfa</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Fjarspilun notar gátt vefstýringarinnar: TCP fyrir síðuna, UDP fyrir myndina.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Sjálfvirk sýndarstýring</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Þegar tæki sem horfir spilar með stýriborðinu á skjánum eða með leikjastýringu bætir PadForge við Xbox 360-stýringu fyrir það, nema ein af sýndarstýringunum þínum noti það nú þegar.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Þegar tæki sem horfir spilar með stýriborðinu á skjánum eða með leikjastýringu bætir PadForge við Xbox Series X|S-stýringu fyrir það, nema ein af sýndarstýringunum þínum noti það nú þegar.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Þagga þessa tölvu meðan streymt er</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sjálfgefið úttak þessarar tölvu er hljótt á meðan tæki horfir og tækið heyrir samt allt. Þegar enginn horfir lengur verður hljóðið eins og það var. Á Windows 10 fyrir útgáfu 2004 halda HDMI og mörg USB-úttök áfram að spila.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Rásin þín</value></data>

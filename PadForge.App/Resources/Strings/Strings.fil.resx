@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Huwag Kailanman Payagan</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ginagamit ng Remote Play ang port ng web controller: TCP para sa page, UDP para sa video.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Awtomatikong Virtual Controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kapag naglaro ang nanonood na device gamit ang on-screen pad nito o isang controller, nagdaragdag ang PadForge ng Xbox 360 controller para rito, maliban kung ginagamit na ito ng isa sa iyong mga virtual controller.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kapag naglaro ang nanonood na device gamit ang on-screen pad nito o isang controller, nagdaragdag ang PadForge ng Xbox Series X|S controller para rito, maliban kung ginagamit na ito ng isa sa iyong mga virtual controller.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>I-mute ang PC na Ito Habang Nagsi-stream</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Tahimik ang default na output ng PC na ito habang may device na nanonood, at naririnig pa rin ng device ang lahat. Kapag wala nang nanonood, babalik ang tunog sa dati. Sa Windows 10 na mas luma sa version 2004, patuloy na tumutunog ang HDMI at maraming USB output.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ang channel mo</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ไม่อนุญาตเลย</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>การเล่นระยะไกลใช้พอร์ตของคอนโทรลเลอร์บนเว็บ โดยใช้ TCP สำหรับหน้าเว็บ และ UDP สำหรับภาพ</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>คอนโทรลเลอร์เสมือนอัตโนมัติ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>เมื่ออุปกรณ์ที่กำลังดูเล่นด้วยแพดบนหน้าจอหรือคอนโทรลเลอร์ PadForge จะเพิ่มคอนโทรลเลอร์ Xbox 360 ให้ ยกเว้นเมื่อคอนโทรลเลอร์เสมือนตัวใดของคุณใช้อุปกรณ์นั้นอยู่แล้ว</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>เมื่ออุปกรณ์ที่กำลังดูเล่นด้วยแพดบนหน้าจอหรือคอนโทรลเลอร์ PadForge จะเพิ่มคอนโทรลเลอร์ Xbox Series X|S ให้ ยกเว้นเมื่อคอนโทรลเลอร์เสมือนตัวใดของคุณใช้อุปกรณ์นั้นอยู่แล้ว</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ปิดเสียงพีซีเครื่องนี้ขณะสตรีม</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>เอาต์พุตเริ่มต้นของพีซีเครื่องนี้จะเงียบขณะที่มีอุปกรณ์ดูอยู่ และอุปกรณ์นั้นยังได้ยินทุกอย่าง เมื่อไม่มีใครดูแล้ว เสียงจะกลับเป็นเหมือนเดิม บน Windows 10 ก่อนเวอร์ชัน 2004 เอาต์พุต HDMI และเอาต์พุต USB หลายรุ่นจะยังเล่นเสียงต่อไป</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>แชนเนลของคุณ</value></data>

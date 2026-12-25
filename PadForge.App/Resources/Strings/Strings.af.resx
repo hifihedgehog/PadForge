@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Moet nooit toelaat nie</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Afstandspel gebruik die webcontroller se poort: TCP vir die bladsy, UDP vir die beeld.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Outomatiese virtuele controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wanneer 'n toestel wat kyk met sy skermbeheerder of 'n controller speel, voeg PadForge 'n Xbox 360-controller daarvoor by, tensy een van jou virtuele controllers dit reeds gebruik.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wanneer 'n toestel wat kyk met sy skermbeheerder of 'n controller speel, voeg PadForge 'n Xbox Series X|S-controller daarvoor by, tensy een van jou virtuele controllers dit reeds gebruik.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Demp hierdie rekenaar tydens stroming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Hierdie rekenaar se verstekuitvoer is stil terwyl 'n toestel kyk, en die toestel hoor steeds alles. Wanneer niemand meer kyk nie, is die klank terug soos dit was. Op Windows 10 voor weergawe 2004 bly HDMI en baie USB-uitvoere speel.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jou kanaal</value></data>

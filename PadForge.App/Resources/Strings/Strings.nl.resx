@@ -4268,7 +4268,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nooit toestaan</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play gebruikt de poort van de webcontroller: TCP voor de pagina, UDP voor het beeld.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatische virtuele controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wanneer een kijkend apparaat speelt met de gamepad op het scherm of met een controller, voegt PadForge er een Xbox 360-controller voor toe, tenzij een van je virtuele controllers het apparaat al gebruikt.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wanneer een kijkend apparaat speelt met de gamepad op het scherm of met een controller, voegt PadForge er een Xbox Series X|S-controller voor toe, tenzij een van je virtuele controllers het apparaat al gebruikt.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Deze pc dempen tijdens het streamen</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>De standaarduitvoer van deze pc is stil terwijl een apparaat kijkt, en het apparaat hoort nog steeds alles. Wanneer niemand meer kijkt, is het geluid weer zoals het was. Op Windows 10 vóór versie 2004 blijven HDMI en veel USB-uitgangen doorspelen.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Je kanaal</value></data>

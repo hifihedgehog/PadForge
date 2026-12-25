@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ဘယ်တော့မှ ခွင့်မပြုပါ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းသည် ဝဘ်ကွန်ထရိုလာ၏ ပေါ့တ်ကို အသုံးပြုသည်။ စာမျက်နှာအတွက် TCP နှင့် ရုပ်ထွက်အတွက် UDP ဖြစ်သည်။</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>အလိုအလျောက် ဗာချွယ်ကွန်ထရိုလာ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ကြည့်ရှုနေသော စက်ပစ္စည်းက ၎င်း၏ မျက်နှာပြင်ပေါ်ရှိ ပက် သို့မဟုတ် ကွန်ထရိုလာတစ်ခုဖြင့် ကစားသည့်အခါ PadForge သည် ၎င်းအတွက် Xbox 360 ကွန်ထရိုလာတစ်ခု ထည့်ပေးသည်။ သင့် ဗာချွယ်ကွန်ထရိုလာတစ်ခုက ထိုစက်ပစ္စည်းကို အသုံးပြုနေပြီးဖြစ်လျှင် မထည့်ပါ။</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ကြည့်ရှုနေသော စက်ပစ္စည်းက ၎င်း၏ မျက်နှာပြင်ပေါ်ရှိ ပက် သို့မဟုတ် ကွန်ထရိုလာတစ်ခုဖြင့် ကစားသည့်အခါ PadForge သည် ၎င်းအတွက် Xbox Series X|S ကွန်ထရိုလာတစ်ခု ထည့်ပေးသည်။ သင့် ဗာချွယ်ကွန်ထရိုလာတစ်ခုက ထိုစက်ပစ္စည်းကို အသုံးပြုနေပြီးဖြစ်လျှင် မထည့်ပါ။</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ထုတ်လွှင့်နေစဉ် ဤ PC ကို အသံပိတ်ရန်</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>စက်ပစ္စည်းတစ်ခုက ကြည့်ရှုနေစဉ် ဤ PC ၏ မူလ အထွက်သည် အသံတိတ်နေပြီး ထိုစက်ပစ္စည်းကမူ အသံအားလုံးကို ဆက်ကြားရသည်။ မည်သူမျှ မကြည့်ရှုတော့သည့်အခါ အသံသည် မူလအတိုင်း ပြန်ဖြစ်သည်။ ဗားရှင်း 2004 မတိုင်မီ Windows 10 တွင် HDMI နှင့် USB အထွက်အများအပြားက အသံ ဆက်ထွက်နေသည်။</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>သင့်ချန်နယ်</value></data>

@@ -3871,7 +3871,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ekwela ma ọlị</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Egwuregwu dị anya na-eji port nke Controller weebụ: TCP maka peeji ahụ, UDP maka onyonyo.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual na-akpaghị aka</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Mgbe ngwaọrụ na-ele ji pad dị na ihuenyo ya ma ọ bụ controller na-egwu egwu, PadForge na-agbakwunyere ya controller Xbox 360, ma ọ bụrụ na otu n'ime controller virtual gị ejibeghị ya.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Mgbe ngwaọrụ na-ele ji pad dị na ihuenyo ya ma ọ bụ controller na-egwu egwu, PadForge na-agbakwunyere ya controller Xbox Series X|S, ma ọ bụrụ na otu n'ime controller virtual gị ejibeghị ya.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mechie ụda PC a mgbe a na-ele ya</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output ndabara nke PC a na-anọ jụụ mgbe ngwaọrụ na-ele, ngwaọrụ ahụ ka na-anụkwa ihe niile. Mgbe ọ na-enweghịzi onye na-ele, ụda na-alọghachi otú ọ dị na mbụ. Na Windows 10 nke dị tupu ụdị 2004, HDMI na ọtụtụ output USB na-aga n'ihu na-akpọ ụda.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Channel gị</value></data>

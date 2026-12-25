@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Asla izin verme</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Uzaktan Oynama, web kontrolcüsünün portunu kullanır: sayfa için TCP, görüntü için UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Otomatik sanal kontrolcü</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>İzleyen bir cihaz ekrandaki pad veya bir kontrolcü ile oynadığında PadForge onun için bir Xbox 360 kontrolcüsü ekler. Sanal kontrolcülerinizden biri o cihazı zaten kullanıyorsa eklemez.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>İzleyen bir cihaz ekrandaki pad veya bir kontrolcü ile oynadığında PadForge onun için bir Xbox Series X|S kontrolcüsü ekler. Sanal kontrolcülerinizden biri o cihazı zaten kullanıyorsa eklemez.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Yayın sırasında bu bilgisayarın sesini kapat</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Bir cihaz izlerken bu bilgisayarın varsayılan çıkışı sessizdir ve cihaz yine de her şeyi duyar. Artık kimse izlemediğinde ses eski haline döner. 2004 sürümünden önceki Windows 10'da HDMI ve birçok USB çıkışı çalmaya devam eder.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanalınız</value></data>

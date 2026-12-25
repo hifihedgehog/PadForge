@@ -1506,7 +1506,7 @@ namespace PadForge.ViewModels
 
         private bool _remotePlayNewController = true;
 
-        /// <summary>Whether a device that starts to watch gets an Xbox 360
+        /// <summary>Whether a device that starts to watch gets an Xbox Series X|S
         /// controller of its own, unless a virtual controller uses it
         /// already.</summary>
         public bool RemotePlayNewController

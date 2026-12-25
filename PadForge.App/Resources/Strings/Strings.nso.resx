@@ -2802,7 +2802,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>O se dumelele le gatee</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play e šomiša port ya khontroulara ya wepe: TCP bakeng sa letlakala, UDP bakeng sa seswantšho.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Khontroulara ya virtual ya go itiragalela</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ge sedirišwa seo se bogelago se bapala ka phedi ya sona ya sekirining goba ka khontroulara, PadForge e se okeletša khontroulara ya Xbox 360, ntle le ge ye nngwe ya dikhontroulara tša gago tša virtual e šetše e se šomiša.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ge sedirišwa seo se bogelago se bapala ka phedi ya sona ya sekirining goba ka khontroulara, PadForge e se okeletša khontroulara ya Xbox Series X|S, ntle le ge ye nngwe ya dikhontroulara tša gago tša virtual e šetše e se šomiša.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Homotša PC ye ge e romela seswantšho le modumo</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Tšweletšo ya tlwaelo ya modumo ya PC ye e homotše ge sedirišwa se bogela, gomme sedirišwa se sa kwa tšohle. Ge go se sa na yo a bogelago, modumo o boela ka mo o bego o le ka gona. Go Windows 10 ya pele ga phetolelo ya 2004, HDMI le ditšweletšo tše ntši tša USB di tšwela pele go lla.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Mantšu ao babogedi ba ka a ngwalago</value></data>

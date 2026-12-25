@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Никогаш не дозволувај</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Далечинското играње ја користи портата на веб-контролерот: TCP за страницата, UDP за сликата.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматски виртуелен контролер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Кога уред што гледа игра со својот пад на екранот или со контролер, PadForge додава контролер Xbox 360 за него, освен ако некој од вашите виртуелни контролери веќе не го користи.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Кога уред што гледа игра со својот пад на екранот или со контролер, PadForge додава контролер Xbox Series X|S за него, освен ако некој од вашите виртуелни контролери веќе не го користи.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Исклучи го звукот на овој компјутер при стримување</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Стандардниот излез на овој компјутер молчи додека некој уред гледа, а уредот сепак слуша сѐ. Кога веќе никој не гледа, звукот се враќа како што бил. На Windows 10 пред верзија 2004, HDMI и многу USB-излези продолжуваат да пуштаат звук.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Вашиот канал</value></data>

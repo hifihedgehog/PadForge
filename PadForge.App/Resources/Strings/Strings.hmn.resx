@@ -3939,7 +3939,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Yeej tsis tso cai</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play siv lub port ntawm web controller: TCP rau nplooj ntawv, UDP rau duab.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual tshwm nws tus kheej</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Thaum ib lub khoom siv uas tab tom saib ua si nrog lub pad ntawm nws lub vijtsam los sis ib lub controller, PadForge ntxiv ib lub controller Xbox 360 rau nws, tshwj tsis yog ib lub ntawm koj cov controller virtual twb siv nws lawm.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Thaum ib lub khoom siv uas tab tom saib ua si nrog lub pad ntawm nws lub vijtsam los sis ib lub controller, PadForge ntxiv ib lub controller Xbox Series X|S rau nws, tshwj tsis yog ib lub ntawm koj cov controller virtual twb siv nws lawm.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kaw suab ntawm lub PC no thaum tab tom xa duab thiab suab</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Qhov tso suab default ntawm lub PC no ntsiag to thaum ib lub khoom siv tab tom saib, thiab lub khoom siv tseem hnov txhua yam. Thaum tsis muaj leej twg saib lawm, lub suab rov qab zoo li qub. Ntawm Windows 10 ua ntej version 2004, HDMI thiab ntau qhov tso suab USB tseem muaj suab.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Koj lub channel</value></data>

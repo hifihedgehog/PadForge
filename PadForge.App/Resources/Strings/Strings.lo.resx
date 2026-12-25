@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ບໍ່ອະນຸຍາດເລີຍ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກໃຊ້ພອດຂອງຕົວຄວບຄຸມເວັບ: TCP ສຳລັບໜ້າເວັບ, UDP ສຳລັບພາບ.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນອັດຕະໂນມັດ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ເມື່ອອຸປະກອນທີ່ກຳລັງເບິ່ງຫຼິ້ນດ້ວຍແພດເທິງໜ້າຈໍຂອງມັນ ຫຼື ດ້ວຍຕົວຄວບຄຸມ, PadForge ຈະເພີ່ມຕົວຄວບຄຸມ Xbox 360 ໃຫ້ອຸປະກອນນັ້ນ, ຍົກເວັ້ນເມື່ອຕົວຄວບຄຸມສະເໝືອນຂອງທ່ານໃຊ້ອຸປະກອນນັ້ນຢູ່ແລ້ວ.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ເມື່ອອຸປະກອນທີ່ກຳລັງເບິ່ງຫຼິ້ນດ້ວຍແພດເທິງໜ້າຈໍຂອງມັນ ຫຼື ດ້ວຍຕົວຄວບຄຸມ, PadForge ຈະເພີ່ມຕົວຄວບຄຸມ Xbox Series X|S ໃຫ້ອຸປະກອນນັ້ນ, ຍົກເວັ້ນເມື່ອຕົວຄວບຄຸມສະເໝືອນຂອງທ່ານໃຊ້ອຸປະກອນນັ້ນຢູ່ແລ້ວ.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ປິດສຽງ PC ນີ້ໃນຂະນະທີ່ສະຕຣີມ</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ຂາອອກຄ່າເລີ່ມຕົ້ນຂອງ PC ນີ້ຈະງຽບໃນຂະນະທີ່ມີອຸປະກອນເບິ່ງ, ແລະ ອຸປະກອນນັ້ນຍັງໄດ້ຍິນທຸກຢ່າງ. ເມື່ອບໍ່ມີໃຜເບິ່ງແລ້ວ, ສຽງຈະກັບມາຄືເກົ່າ. ໃນ Windows 10 ກ່ອນເວີຊັນ 2004, ຂາອອກ HDMI ແລະ ຂາອອກ USB ຫຼາຍອັນຍັງມີສຽງຢູ່.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ຊ່ອງຂອງທ່ານ</value></data>

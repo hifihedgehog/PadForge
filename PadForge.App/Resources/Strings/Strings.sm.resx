@@ -2869,7 +2869,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aua lava le faʻatagaina</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>E faʻaaogā e le Taʻalo Mamao le port o le controller web: TCP mo le itulau, UDP mo le ata.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Masini taʻalo faʻafoliga otometi</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pe a taʻalo se masini o loʻo matamata i lana pad i luga o le lau poʻo se controller, e faʻaopoopo e PadForge se controller Xbox 360 mo lena masini, seʻi vagana ua faʻaaogā e se tasi o au masini taʻalo faʻafoliga.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pe a taʻalo se masini o loʻo matamata i lana pad i luga o le lau poʻo se controller, e faʻaopoopo e PadForge se controller Xbox Series X|S mo lena masini, seʻi vagana ua faʻaaogā e se tasi o au masini taʻalo faʻafoliga.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tapuni le leo o lenei PC aʻo auina atu le ata</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E leai se leo o le output masani a lenei PC aʻo matamata se masini, ae faʻalogo pea le masini i mea uma. A leai se tasi o loʻo toe matamata, e toe foʻi le leo i lona tulaga muamua. I le Windows 10 aʻo leʻi oʻo i le lomiga 2004, e faʻaauau pea ona taina le leo i le HDMI ma le tele o output USB.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Upu e Mafai ona Tusi e Tagata Matamata</value></data>

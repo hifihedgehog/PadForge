@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nikoli ne dovoli</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Igranje na daljavo uporablja vrata spletnega krmilnika: TCP za stran, UDP za sliko.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Samodejni navidezni krmilnik</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ko naprava, ki gleda, igra s svojo zaslonsko ploščo ali krmilnikom, PadForge zanjo doda krmilnik Xbox 360, razen če jo že uporablja kateri od vaših navideznih krmilnikov.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ko naprava, ki gleda, igra s svojo zaslonsko ploščo ali krmilnikom, PadForge zanjo doda krmilnik Xbox Series X|S, razen če jo že uporablja kateri od vaših navideznih krmilnikov.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Utišaj ta računalnik med pretakanjem</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Privzeti izhod tega računalnika je tih, dokler naprava gleda, naprava pa še vedno sliši vse. Ko nihče več ne gleda, je zvok spet tak kot prej. V sistemu Windows 10 pred različico 2004 HDMI in številni izhodi USB še naprej predvajajo.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Vaš kanal</value></data>

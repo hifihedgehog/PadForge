@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Jangan pernah izinkan</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play menggunakan port kontroler web: TCP untuk halaman, UDP untuk gambar.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontroler virtual otomatis</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Saat perangkat yang menonton bermain dengan pad di layarnya atau dengan kontroler, PadForge menambahkan kontroler Xbox 360 untuknya, kecuali salah satu kontroler virtual Anda sudah menggunakan perangkat itu.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Saat perangkat yang menonton bermain dengan pad di layarnya atau dengan kontroler, PadForge menambahkan kontroler Xbox Series X|S untuknya, kecuali salah satu kontroler virtual Anda sudah menggunakan perangkat itu.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Bisukan PC ini selama streaming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output default PC ini senyap selama ada perangkat yang menonton, sedangkan perangkat itu tetap mendengar semuanya. Saat tidak ada lagi yang menonton, suara kembali seperti semula. Di Windows 10 sebelum versi 2004, HDMI dan banyak output USB tetap berbunyi.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanal Anda</value></data>

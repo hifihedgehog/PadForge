@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Να μην επιτρέπεται ποτέ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Το Απομακρυσμένο παιχνίδι χρησιμοποιεί τη θύρα του χειριστηρίου web: TCP για τη σελίδα, UDP για την εικόνα.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Αυτόματο εικονικό χειριστήριο</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Όταν μια συσκευή που παρακολουθεί παίζει με τη διάταξη στην οθόνη της ή με χειριστήριο, το PadForge προσθέτει για αυτήν ένα χειριστήριο Xbox 360, εκτός αν τη χρησιμοποιεί ήδη ένα από τα εικονικά χειριστήριά σας.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Όταν μια συσκευή που παρακολουθεί παίζει με τη διάταξη στην οθόνη της ή με χειριστήριο, το PadForge προσθέτει για αυτήν ένα χειριστήριο Xbox Series X|S, εκτός αν τη χρησιμοποιεί ήδη ένα από τα εικονικά χειριστήριά σας.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Σίγαση αυτού του υπολογιστή κατά τη ροή</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Η προεπιλεγμένη έξοδος αυτού του υπολογιστή δεν ακούγεται όσο παρακολουθεί μια συσκευή, ενώ η συσκευή εξακολουθεί να ακούει τα πάντα. Όταν δεν παρακολουθεί πια κανείς, ο ήχος επανέρχεται όπως ήταν. Στα Windows 10 πριν από την έκδοση 2004, το HDMI και πολλές έξοδοι USB συνεχίζουν να παίζουν.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Το κανάλι σας</value></data>

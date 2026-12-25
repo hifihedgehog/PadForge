@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Jangan Sekali-kali Benarkan</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Main Jarak Jauh menggunakan port pengawal web: TCP untuk halaman, UDP untuk gambar.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Pengawal Maya Automatik</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Apabila peranti yang menonton bermain dengan pad pada skrinnya atau pengawal, PadForge menambah pengawal Xbox 360 untuknya, melainkan salah satu pengawal maya anda sudah menggunakannya.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Apabila peranti yang menonton bermain dengan pad pada skrinnya atau pengawal, PadForge menambah pengawal Xbox Series X|S untuknya, melainkan salah satu pengawal maya anda sudah menggunakannya.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Bisukan PC Ini Semasa Penstriman</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output lalai PC ini senyap semasa peranti menonton, dan peranti itu masih mendengar semuanya. Apabila tiada sesiapa menonton lagi, bunyi kembali seperti sedia kala. Pada Windows 10 sebelum versi 2004, HDMI dan banyak output USB terus berbunyi.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Saluran anda</value></data>

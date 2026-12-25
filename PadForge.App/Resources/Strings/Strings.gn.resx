@@ -2328,7 +2328,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ani emoneĩ araka'eve</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play oipuru mando web puerto: TCP kuatiarogue peg̃uarã, UDP ta'ãnga peg̃uarã.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Mando virtual ijeheguíva</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Peteĩ mba'e'oka ohecháva oñembosarái vove pad ipantállape oĩva térã peteĩ mando reheve, PadForge ombojoapy chupe g̃uarã peteĩ mando Xbox 360, ndaha'éiramo peteĩ nde mando virtual oipurúma upe mba'e'oka.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Peteĩ mba'e'oka ohecháva oñembosarái vove pad ipantállape oĩva térã peteĩ mando reheve, PadForge ombojoapy chupe g̃uarã peteĩ mando Xbox Series X|S, ndaha'éiramo peteĩ nde mando virtual oipurúma upe mba'e'oka.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Emokirirĩ ko PC ojehecha aja</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ko PC ñesẽ predeterminado okirirĩ peteĩ mba'e'oka ohecha aja, ha upe mba'e'oka ohendu gueteri opa mba'e. Avave ndohechavéima vove, pu oiko jey yma oikoháicha. Windows 10 versión 2004 mboyvépe, HDMI ha heta ñesẽ USB ombopu gueteri.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nde canal</value></data>

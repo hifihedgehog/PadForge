@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>არასდროს დაიშვას</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>დისტანციური თამაში ვებ-კონტროლერის პორტს იყენებს: TCP გვერდისთვის, UDP გამოსახულებისთვის.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ავტომატური ვირტუალური კონტროლერი</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>როცა მაყურებელი მოწყობილობა ეკრანული პედით ან კონტროლერით თამაშობს, PadForge მისთვის ამატებს Xbox 360 კონტროლერს, თუ რომელიმე თქვენი ვირტუალური კონტროლერი მას უკვე არ იყენებს.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>როცა მაყურებელი მოწყობილობა ეკრანული პედით ან კონტროლერით თამაშობს, PadForge მისთვის ამატებს Xbox Series X|S კონტროლერს, თუ რომელიმე თქვენი ვირტუალური კონტროლერი მას უკვე არ იყენებს.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ამ კომპიუტერის დადუმება სტრიმინგისას</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>სანამ მოწყობილობა უყურებს, ამ კომპიუტერის ნაგულისხმევი გამოსავალი დადუმებულია, მოწყობილობას კი ისევ ყველაფერი ესმის. როცა აღარავინ უყურებს, ხმა ისეთივე ხდება, როგორიც იყო. Windows 10-ზე, 2004 ვერსიამდე, HDMI და ბევრი USB გამოსავალი კვლავ უკრავს.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>თქვენი არხი</value></data>

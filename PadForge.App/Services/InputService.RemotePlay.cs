@@ -172,7 +172,7 @@ namespace PadForge.Services
         }
 
         /// <summary>Whoever watches can play at once: each of its controllers
-        /// that no virtual controller uses gets an Xbox 360 controller of its
+        /// that no virtual controller uses gets an Xbox Series X|S controller of its
         /// own. One that connected to the linked PC by itself can be a
         /// neighbor's, so it gets none until the user has assigned it in one
         /// profile. From then on it plays at once in every other.</summary>

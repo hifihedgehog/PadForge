@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Никада не дозволи</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Играње на даљину користи порт веб контролера: TCP за страницу, UDP за слику.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Аутоматски виртуелни контролер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Када уређај који гледа игра помоћу пада на свом екрану или контролера, PadForge додаје Xbox 360 контролер за њега, осим ако га неки од ваших виртуелних контролера већ користи.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Када уређај који гледа игра помоћу пада на свом екрану или контролера, PadForge додаје Xbox Series X|S контролер за њега, осим ако га неки од ваших виртуелних контролера већ користи.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Искључи звук овог рачунара током стримовања</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Подразумевани излаз овог рачунара је нем док уређај гледа, а уређај и даље чује све. Када више нико не гледа, звук се враћа у претходно стање. На Windows 10 пре верзије 2004, HDMI и многи USB излази настављају да репродукују звук.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ваш канал</value></data>

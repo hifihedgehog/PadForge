@@ -3993,7 +3993,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kaua rawa e whakaae</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ka whakamahi te Pūrei mamao i te port o te controller tukutuku: ko TCP mō te whārangi, ko UDP mō te pikitia.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller mariko aunoa</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ina pūrei tētahi pūrere e mātakitaki ana ki te pad i tōna mata, ki tētahi controller rānei, ka tāpiri a PadForge i tētahi controller Xbox 360 mōna, ki te kore tētahi o ō controller mariko e whakamahi kē ana i a ia.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ina pūrei tētahi pūrere e mātakitaki ana ki te pad i tōna mata, ki tētahi controller rānei, ka tāpiri a PadForge i tētahi controller Xbox Series X|S mōna, ki te kore tētahi o ō controller mariko e whakamahi kē ana i a ia.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Wahangūtia tēnei PC i te wā e tuku ana</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ka wahangū te putanga taunoa o tēnei PC i te wā e mātakitaki ana tētahi pūrere, ā, ka rongo tonu te pūrere i ngā mea katoa. Ina kore tētahi e mātakitaki ana, ka hoki te oro ki tōna āhua o mua. I Windows 10 i mua i te putanga 2004, ka pūrei tonu a HDMI me te maha o ngā putanga USB.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Tō hongere</value></data>

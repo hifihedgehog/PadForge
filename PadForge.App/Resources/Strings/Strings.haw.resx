@@ -2169,7 +2169,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mai ʻae iki</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Hoʻohana ka Pāʻani mamao i ka port o ka controller pūnaewele: TCP no ka ʻaoʻao, UDP no ke kiʻi.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual ʻakomi</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ke pāʻani kekahi hāmeʻa e nānā ana me kona pad ma ka pale a i ʻole me kekahi controller, hoʻohui ʻo PadForge i kekahi controller Xbox 360 nona, ke ʻole kekahi o kāu mau controller virtual e hoʻohana mua ana iā ia.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ke pāʻani kekahi hāmeʻa e nānā ana me kona pad ma ka pale a i ʻole me kekahi controller, hoʻohui ʻo PadForge i kekahi controller Xbox Series X|S nona, ke ʻole kekahi o kāu mau controller virtual e hoʻohana mua ana iā ia.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Hoʻohāmau i kēia PC i ka wā e hoʻouna ana</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Hāmau ka puka kani paʻamau o kēia PC i ka wā e nānā ana kekahi hāmeʻa, a lohe mau nō ka hāmeʻa i nā mea a pau. Ke pau ka nānā ʻana o nā mea a pau, hoʻi ke kani e like me ma mua. Ma Windows 10 ma mua o ka mana 2004, hoʻomau ke kani o ka HDMI a me nā puka kani USB he nui.</value></data>
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Pōʻai</value></data>

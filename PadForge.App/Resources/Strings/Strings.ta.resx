@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ஒருபோதும் அனுமதிக்காதே</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>தொலை விளையாட்டு வலைக் கட்டுப்படுத்தியின் போர்ட்டைப் பயன்படுத்துகிறது: பக்கத்திற்கு TCP, படத்திற்கு UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>தானியங்கி மெய்நிகர் கட்டுப்படுத்தி</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>பார்க்கும் சாதனம் அதன் திரைப் பேட் அல்லது ஒரு கட்டுப்படுத்தியால் விளையாடும்போது, PadForge அதற்காக ஒரு Xbox 360 கட்டுப்படுத்தியைச் சேர்க்கும், உங்கள் மெய்நிகர் கட்டுப்படுத்திகளில் ஒன்று ஏற்கனவே அந்தச் சாதனத்தைப் பயன்படுத்தினால் தவிர.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>பார்க்கும் சாதனம் அதன் திரைப் பேட் அல்லது ஒரு கட்டுப்படுத்தியால் விளையாடும்போது, PadForge அதற்காக ஒரு Xbox Series X|S கட்டுப்படுத்தியைச் சேர்க்கும், உங்கள் மெய்நிகர் கட்டுப்படுத்திகளில் ஒன்று ஏற்கனவே அந்தச் சாதனத்தைப் பயன்படுத்தினால் தவிர.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ஸ்ட்ரீம் செய்யும்போது இந்த PC-யை ஒலியடக்கு</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ஒரு சாதனம் பார்க்கும்போது இந்த PC-யின் இயல்புநிலை வெளியீடு அமைதியாக இருக்கும், சாதனத்தில் ஒலி முழுவதும் தொடர்ந்து கேட்கும். யாரும் பார்க்காதபோது ஒலி முன்பு இருந்தபடியே திரும்பும். பதிப்பு 2004-க்கு முந்தைய Windows 10-இல், HDMI மற்றும் பல USB வெளியீடுகள் தொடர்ந்து ஒலிக்கும்.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>உங்கள் சேனல்</value></data>

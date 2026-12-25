@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>عدم السماح أبدا</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>يستخدم اللعب عن بعد منفذ وحدة تحكم الويب: TCP للصفحة وUDP للصورة.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>وحدة تحكم ظاهرية تلقائية</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>عندما يلعب جهاز يشاهد هذا الكمبيوتر بلوحة التحكم على شاشته أو بذراع تحكم، يضيف PadForge له وحدة تحكم Xbox 360، ما لم تكن إحدى وحدات التحكم الظاهرية لديك تستخدمه بالفعل.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>عندما يلعب جهاز يشاهد هذا الكمبيوتر بلوحة التحكم على شاشته أو بذراع تحكم، يضيف PadForge له وحدة تحكم Xbox Series X|S، ما لم تكن إحدى وحدات التحكم الظاهرية لديك تستخدمه بالفعل.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>كتم صوت هذا الكمبيوتر أثناء البث</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>يصمت إخراج الصوت الافتراضي لهذا الكمبيوتر ما دام جهاز يشاهد، ويظل الجهاز يسمع كل شيء. عندما لا يبقى من يشاهد، يعود الصوت كما كان. في Windows 10 قبل الإصدار 2004، يستمر التشغيل عبر HDMI وكثير من مخارج USB.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>قناتك</value></data>

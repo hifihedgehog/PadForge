@@ -4894,7 +4894,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Neva letem</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play i yusum pot blong Web kontrola: TCP blong pej, UDP blong pikja.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Otomatik virtual kontrola</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Taem wan divaes we i stap lukluk i plei wetem pad long skrin blong hem o wan kontrola, PadForge i ademap wan Xbox 360 kontrola blong hem, be i no mekem sapos wan long ol virtual kontrola blong yu i yusum divaes ia finis.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Taem wan divaes we i stap lukluk i plei wetem pad long skrin blong hem o wan kontrola, PadForge i ademap wan Xbox Series X|S kontrola blong hem, be i no mekem sapos wan long ol virtual kontrola blong yu i yusum divaes ia finis.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Ofem saon blong PC ia taem i stap strim</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Mein aotput blong saon blong PC ia i kwaet taem wan divaes i stap lukluk, mo divaes ia i harem evri samting yet. Taem i no gat wan i lukluk moa, saon i kambak olsem bifo. Long Windows 10 bifo long vesen 2004, HDMI mo plante USB aotput oli gohed blong plei.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Janel blong yu</value></data>

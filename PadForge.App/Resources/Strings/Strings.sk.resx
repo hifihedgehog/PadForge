@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nikdy nepovoliť</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Hranie na diaľku používa port webového ovládača: TCP pre stránku, UDP pre obraz.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatický virtuálny ovládač</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Keď sledujúce zariadenie hrá pomocou padu na obrazovke alebo ovládača, PadForge preň pridá ovládač Xbox 360, ak ho už nepoužíva niektorý z vašich virtuálnych ovládačov.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Keď sledujúce zariadenie hrá pomocou padu na obrazovke alebo ovládača, PadForge preň pridá ovládač Xbox Series X|S, ak ho už nepoužíva niektorý z vašich virtuálnych ovládačov.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Stlmiť tento počítač počas streamovania</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Kým zariadenie sleduje, predvolený výstup tohto počítača je tichý a zariadenie stále počuje všetko. Keď už nikto nesleduje, zvuk sa vráti do pôvodného stavu. V systéme Windows 10 pred verziou 2004 hrá HDMI a mnoho výstupov USB ďalej.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Váš kanál</value></data>

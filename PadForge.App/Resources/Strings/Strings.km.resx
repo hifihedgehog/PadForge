@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>មិនអនុញ្ញាតជាដាច់ខាត</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>ការលេងពីចម្ងាយប្រើច្រករបស់ឧបករណ៍បញ្ជាតាមវេប៖ TCP សម្រាប់ទំព័រ និង UDP សម្រាប់រូបភាព។</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតស្វ័យប្រវត្តិ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>នៅពេលឧបករណ៍ដែលកំពុងមើលលេងដោយប្រើផេតនៅលើអេក្រង់របស់វា ឬឧបករណ៍បញ្ជា PadForge បន្ថែមឧបករណ៍បញ្ជា Xbox 360 មួយសម្រាប់វា លើកលែងតែឧបករណ៍បញ្ជានិម្មិតណាមួយរបស់អ្នកប្រើវារួចហើយ។</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>នៅពេលឧបករណ៍ដែលកំពុងមើលលេងដោយប្រើផេតនៅលើអេក្រង់របស់វា ឬឧបករណ៍បញ្ជា PadForge បន្ថែមឧបករណ៍បញ្ជា Xbox Series X|S មួយសម្រាប់វា លើកលែងតែឧបករណ៍បញ្ជានិម្មិតណាមួយរបស់អ្នកប្រើវារួចហើយ។</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>បិទសំឡេងកុំព្យូទ័រនេះ ពេលកំពុងបញ្ជូន</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>លទ្ធផលសំឡេងលំនាំដើមរបស់កុំព្យូទ័រនេះស្ងាត់ ខណៈឧបករណ៍ណាមួយកំពុងមើល ហើយឧបករណ៍នោះនៅតែឮអ្វីៗទាំងអស់។ នៅពេលគ្មាននរណាមើលទៀត សំឡេងត្រឡប់ដូចដើមវិញ។ នៅលើ Windows 10 មុនកំណែ 2004 លទ្ធផលសំឡេង HDMI និង USB ជាច្រើននៅតែបន្តចាក់សំឡេង។</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ឆានែលរបស់អ្នក</value></data>

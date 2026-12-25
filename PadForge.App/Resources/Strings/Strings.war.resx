@@ -4516,7 +4516,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ayaw gud pagtugoti</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ginagamit han Remote Play an port han Web Controller: TCP para ha pahina, UDP para ha imahen.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Awtomatiko nga virtual nga controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kun nagdudula an nagtatan-aw nga device gamit an pad ha screen hini o usa nga controller, nagdudugang an PadForge hin Xbox 360 nga controller para hini, gawas kun ginagamit na ini han usa han imo mga virtual nga controller.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kun nagdudula an nagtatan-aw nga device gamit an pad ha screen hini o usa nga controller, nagdudugang an PadForge hin Xbox Series X|S nga controller para hini, gawas kun ginagamit na ini han usa han imo mga virtual nga controller.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>I-mute ini nga PC samtang nag-i-stream</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Waray tingog an default nga output hini nga PC samtang may nagtatan-aw nga device, ngan nababatian gihapon han device an ngatanan. Kun waray na nagtatan-aw, mabalik an tingog ha dati. Ha Windows 10 antes han bersyon 2004, padayon nga natingog an HDMI ngan damo nga USB nga output.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>An imo channel</value></data>

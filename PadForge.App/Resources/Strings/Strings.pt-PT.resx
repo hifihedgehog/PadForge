@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nunca permitir</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>A Reprodução Remota usa a porta do comando web: TCP para a página, UDP para a imagem.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Comando virtual automático</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quando um dispositivo que está a ver joga com o painel no ecrã ou com um comando, o PadForge adiciona um comando Xbox 360 para ele, a menos que um dos seus comandos virtuais já o utilize.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quando um dispositivo que está a ver joga com o painel no ecrã ou com um comando, o PadForge adiciona um comando Xbox Series X|S para ele, a menos que um dos seus comandos virtuais já o utilize.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silenciar este PC durante a transmissão</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>A saída predefinida deste PC fica em silêncio enquanto um dispositivo está a ver, e o dispositivo continua a ouvir tudo. Quando já ninguém estiver a ver, o som volta a ficar como estava. No Windows 10 anterior à versão 2004, o HDMI e muitas saídas USB continuam a reproduzir.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>O seu canal</value></data>

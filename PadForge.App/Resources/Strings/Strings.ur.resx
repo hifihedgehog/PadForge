@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>کبھی اجازت نہ دیں</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>ریموٹ پلے ویب کنٹرولر کی پورٹ استعمال کرتا ہے: صفحے کے لیے TCP، تصویر کے لیے UDP۔</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>خودکار ورچوئل کنٹرولر</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>جب کوئی دیکھنے والا آلہ اپنے آن اسکرین پیڈ یا کسی کنٹرولر سے کھیلتا ہے تو PadForge اس کے لیے ایک Xbox 360 کنٹرولر شامل کرتا ہے، الا یہ کہ آپ کا کوئی ورچوئل کنٹرولر اسے پہلے ہی استعمال کر رہا ہو۔</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>جب کوئی دیکھنے والا آلہ اپنے آن اسکرین پیڈ یا کسی کنٹرولر سے کھیلتا ہے تو PadForge اس کے لیے ایک Xbox Series X|S کنٹرولر شامل کرتا ہے، الا یہ کہ آپ کا کوئی ورچوئل کنٹرولر اسے پہلے ہی استعمال کر رہا ہو۔</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>اسٹریمنگ کے دوران اس PC کو خاموش کریں</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>کسی آلے کے دیکھتے وقت اس PC کا ڈیفالٹ آؤٹ پٹ خاموش رہتا ہے، اور وہ آلہ پھر بھی سب کچھ سنتا ہے۔ جب کوئی نہیں دیکھ رہا ہوتا تو آواز پہلے جیسی ہو جاتی ہے۔ ورژن 2004 سے پہلے کے Windows 10 پر HDMI اور بہت سے USB آؤٹ پٹ بجتے رہتے ہیں۔</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>آپ کا چینل</value></data>

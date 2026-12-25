@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Soha nem engedélyezett</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>A Távoli játék a webes kontroller portját használja: TCP az oldalhoz, UDP a képhez.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatikus virtuális kontroller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Amikor egy néző eszköz a képernyőn lévő paddal vagy egy kontrollerrel játszik, a PadForge hozzáad neki egy Xbox 360 kontrollert, kivéve, ha valamelyik virtuális kontrollere már használja az eszközt.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Amikor egy néző eszköz a képernyőn lévő paddal vagy egy kontrollerrel játszik, a PadForge hozzáad neki egy Xbox Series X|S kontrollert, kivéve, ha valamelyik virtuális kontrollere már használja az eszközt.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Számítógép némítása közvetítés közben</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Amíg egy eszköz nézi, ennek a számítógépnek az alapértelmezett kimenete néma, az eszköz pedig továbbra is mindent hall. Amikor már senki sem nézi, a hang visszaáll az eredeti állapotába. A 2004-es verzió előtti Windows 10 rendszeren a HDMI és sok USB-kimenet tovább szól.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Az Ön csatornája</value></data>

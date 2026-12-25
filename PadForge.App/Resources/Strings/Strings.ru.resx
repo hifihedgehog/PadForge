@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Никогда не разрешать</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Дистанционная игра использует порт веб-контроллера: TCP для страницы, UDP для изображения.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматический виртуальный контроллер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Когда смотрящее устройство играет с помощью экранной панели или контроллера, PadForge добавляет для него контроллер Xbox 360, если это устройство еще не назначено одному из ваших виртуальных контроллеров.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Когда смотрящее устройство играет с помощью экранной панели или контроллера, PadForge добавляет для него контроллер Xbox Series X|S, если это устройство еще не назначено одному из ваших виртуальных контроллеров.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Отключать звук этого ПК при трансляции</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Пока устройство смотрит, устройство вывода по умолчанию на этом ПК молчит, а смотрящее устройство по-прежнему слышит все. Когда никто больше не смотрит, звук возвращается в прежнее состояние. В Windows 10 до версии 2004 HDMI и многие USB-выходы продолжают воспроизводить звук.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ваш канал</value></data>

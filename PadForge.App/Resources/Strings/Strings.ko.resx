@@ -4248,7 +4248,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>항상 거부</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>리모트 플레이는 웹 컨트롤러의 포트를 사용합니다. 페이지에는 TCP, 화면에는 UDP를 씁니다.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>자동 가상 컨트롤러</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>보고 있는 장치가 화면의 패드나 컨트롤러로 플레이하면 PadForge가 그 장치용 Xbox 360 컨트롤러를 추가합니다. 단, 내 가상 컨트롤러 중 하나가 이미 그 장치를 사용하면 추가하지 않습니다.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>보고 있는 장치가 화면의 패드나 컨트롤러로 플레이하면 PadForge가 그 장치용 Xbox Series X|S 컨트롤러를 추가합니다. 단, 내 가상 컨트롤러 중 하나가 이미 그 장치를 사용하면 추가하지 않습니다.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>스트리밍 중 이 PC 음소거</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>장치가 보는 동안 이 PC의 기본 출력은 소리가 나지 않으며, 장치에서는 모든 소리가 들립니다. 보는 장치가 더 이상 없으면 소리가 이전 상태로 돌아옵니다. 2004 버전 이전의 Windows 10에서는 HDMI와 여러 USB 출력에서 소리가 계속 재생됩니다.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>내 채널</value></data>

@@ -5214,7 +5214,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ungalokothi uvumele</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ukudlala ukude kusebenzisa imbobo yesilawuli sewebhu: i-TCP yekhasi, i-UDP yesithombe.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Isilawuli esibonakalayo esizenzakalelayo</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Uma idivayisi ebukayo idlala ngephedi yayo esesikrinini noma ngesilawuli, i-PadForge iyengezela isilawuli se-Xbox 360, ngaphandle uma esinye sezilawuli zakho ezibonakalayo sesivele siyisebenzisa.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Uma idivayisi ebukayo idlala ngephedi yayo esesikrinini noma ngesilawuli, i-PadForge iyengezela isilawuli se-Xbox Series X|S, ngaphandle uma esinye sezilawuli zakho ezibonakalayo sesivele siyisebenzisa.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Thulisa le PC ngenkathi isakaza</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Okukhiphayo okuzenzakalelayo kwale PC kuthule ngenkathi idivayisi ibuka, kodwa idivayisi isazwa konke. Uma kungasekho obukayo, umsindo ubuyela kulokho obuyikho. Ku-Windows 10 engaphambi kwenguqulo 2004, i-HDMI nokuningi okukhiphayo kwe-USB kuyaqhubeka kudlala.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Isiteshi sakho</value></data>

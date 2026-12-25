@@ -4065,7 +4065,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Má ṣe gbà á láàyè rárá</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ń lo pọ́ọ̀tì ẹ̀rọ ìdarí wẹ́ẹ̀bù: TCP fún ojú ìwé náà, UDP fún àwòrán náà.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé aládàáṣe</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Nígbà tí ẹ̀rọ tí ń wo PC yìí bá ń fi pádì orí ìbòjú rẹ̀ tàbí ẹ̀rọ ìdarí ṣeré, PadForge máa ń fi ẹ̀rọ ìdarí Xbox 360 kan kún un fún un, àyàfi tí ọ̀kan nínú àwọn ẹ̀rọ ìdarí àfarawé rẹ bá ti ń lò ó tẹ́lẹ̀.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Nígbà tí ẹ̀rọ tí ń wo PC yìí bá ń fi pádì orí ìbòjú rẹ̀ tàbí ẹ̀rọ ìdarí ṣeré, PadForge máa ń fi ẹ̀rọ ìdarí Xbox Series X|S kan kún un fún un, àyàfi tí ọ̀kan nínú àwọn ẹ̀rọ ìdarí àfarawé rẹ bá ti ń lò ó tẹ́lẹ̀.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Pa ohùn PC yìí nígbà tí a bá ń wò ó</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ìjáde ohùn àìyípadà PC yìí máa ń dákẹ́ nígbà tí ẹ̀rọ kan bá ń wò ó, ẹ̀rọ náà sì ń gbọ́ gbogbo ohùn síbẹ̀. Nígbà tí kò bá sí ẹni tí ń wò ó mọ́, ohùn náà yóò padà sí bí ó ṣe wà. Lórí Windows 10 tí ó ṣáájú ẹ̀yà 2004, HDMI àti ọ̀pọ̀ ìjáde ohùn USB kì í dákẹ́.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ìkànnì rẹ</value></data>

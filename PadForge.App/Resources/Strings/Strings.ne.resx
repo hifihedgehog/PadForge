@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>कहिल्यै अनुमति नदिनुहोस्</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>रिमोट प्लेले वेब कन्ट्रोलरको पोर्ट प्रयोग गर्छ: पृष्ठका लागि TCP, दृश्यका लागि UDP।</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>स्वचालित भर्चुअल कन्ट्रोलर</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>हेरिरहेको यन्त्रले आफ्नो स्क्रिनको प्याड वा कन्ट्रोलरबाट खेल्दा, PadForge ले त्यसका लागि एउटा Xbox 360 कन्ट्रोलर थप्छ। तपाईंको कुनै भर्चुअल कन्ट्रोलरले त्यो यन्त्र पहिल्यै प्रयोग गरिरहेको भए थप्दैन।</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>हेरिरहेको यन्त्रले आफ्नो स्क्रिनको प्याड वा कन्ट्रोलरबाट खेल्दा, PadForge ले त्यसका लागि एउटा Xbox Series X|S कन्ट्रोलर थप्छ। तपाईंको कुनै भर्चुअल कन्ट्रोलरले त्यो यन्त्र पहिल्यै प्रयोग गरिरहेको भए थप्दैन।</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>स्ट्रिमिङ हुँदा यो PC म्युट गर्नुहोस्</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>यन्त्रले हेरिरहेको बेला यो PC को पूर्वनिर्धारित आउटपुट मौन रहन्छ, र यन्त्रले भने सबै कुरा सुनिरहन्छ। कसैले पनि नहेरेपछि आवाज पहिलेजस्तै फर्कन्छ। संस्करण 2004 भन्दा अघिको Windows 10 मा HDMI र धेरै USB आउटपुटहरू बजिरहन्छन्।</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>तपाईंको च्यानल</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nigdy nie zezwalaj</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Gra zdalna używa portu kontrolera webowego: TCP dla strony, UDP dla obrazu.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatyczny wirtualny kontroler</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Gdy oglądające urządzenie gra padem na ekranie lub kontrolerem, PadForge dodaje dla niego kontroler Xbox 360, chyba że któryś z twoich wirtualnych kontrolerów już go używa.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Gdy oglądające urządzenie gra padem na ekranie lub kontrolerem, PadForge dodaje dla niego kontroler Xbox Series X|S, chyba że któryś z twoich wirtualnych kontrolerów już go używa.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Wycisz ten komputer podczas strumieniowania</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Domyślne wyjście tego komputera milczy, gdy urządzenie ogląda, a ono nadal słyszy wszystko. Gdy nikt już nie ogląda, dźwięk wraca do poprzedniego stanu. W systemie Windows 10 starszym niż wersja 2004 HDMI i wiele wyjść USB nadal gra.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Twój kanał</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ez baimendu inoiz</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Urruneko jokoak web-kontrolagailuaren ataka erabiltzen du: TCP orrirako, UDP irudirako.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrolagailu birtual automatikoa</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ikusten ari den gailu bat bere pantailako panelarekin edo kontrolagailu batekin jokatzen ari denean, PadForge-k Xbox 360 kontrolagailu bat gehitzen du harentzat, zure kontrolagailu birtualetako batek jada gailu hori erabiltzen ez badu.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ikusten ari den gailu bat bere pantailako panelarekin edo kontrolagailu batekin jokatzen ari denean, PadForge-k Xbox Series X|S kontrolagailu bat gehitzen du harentzat, zure kontrolagailu birtualetako batek jada gailu hori erabiltzen ez badu.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Isilarazi PC hau transmititu bitartean</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>PC honen irteera lehenetsia isilik dago gailu bat ikusten ari den bitartean, eta gailuak dena entzuten jarraitzen du. Inor ikusten ari ez denean, soinua lehen bezala itzultzen da. 2004 bertsioa baino lehenagoko Windows 10-en, HDMI eta USB irteera askok jotzen jarraitzen dute.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Zure kanala</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>一律不允許</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>遠端暢玩使用網頁控制器的連接埠：網頁使用 TCP，畫面使用 UDP。</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>自動虛擬控制器</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>當觀看中的裝置使用其螢幕控制板或控制器遊玩時，PadForge 會為它新增一個 Xbox 360 控制器，除非您的某個虛擬控制器已經在使用該裝置。</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>當觀看中的裝置使用其螢幕控制板或控制器遊玩時，PadForge 會為它新增一個 Xbox Series X|S 控制器，除非您的某個虛擬控制器已經在使用該裝置。</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>串流時將這部電腦靜音</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>有裝置觀看時，這部電腦的預設輸出會靜音，而該裝置仍能聽到所有聲音。沒有人觀看後，聲音會恢復原狀。在版本 2004 之前的 Windows 10 上，HDMI 和許多 USB 輸出仍會繼續播放。</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>您的頻道</value></data>

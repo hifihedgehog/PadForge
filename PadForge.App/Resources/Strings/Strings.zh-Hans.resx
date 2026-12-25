@@ -4248,7 +4248,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>从不允许</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>远程畅玩使用网页控制器的端口：TCP 用于页面，UDP 用于画面。</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>自动虚拟控制器</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>当观看中的设备用其屏幕手柄或控制器游玩时，PadForge 会为它添加一个 Xbox 360 控制器，除非你的某个虚拟控制器已在使用该设备。</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>当观看中的设备用其屏幕手柄或控制器游玩时，PadForge 会为它添加一个 Xbox Series X|S 控制器，除非你的某个虚拟控制器已在使用该设备。</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>串流时将此电脑静音</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>设备观看期间，此电脑的默认输出保持静音，而该设备仍能听到所有声音。无人观看后，声音恢复原状。在 2004 版之前的 Windows 10 上，HDMI 和许多 USB 输出仍会继续播放。</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>你的频道</value></data>

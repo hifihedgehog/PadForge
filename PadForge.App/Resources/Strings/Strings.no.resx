@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tillat aldri</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play bruker porten til nettkontrolleren: TCP for siden, UDP for bildet.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatisk virtuell kontroller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Når en enhet som ser på, spiller med kontrolleren på skjermen eller en kontroller, legger PadForge til en Xbox 360-kontroller for den, med mindre en av de virtuelle kontrollerne dine allerede bruker enheten.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Når en enhet som ser på, spiller med kontrolleren på skjermen eller en kontroller, legger PadForge til en Xbox Series X|S-kontroller for den, med mindre en av de virtuelle kontrollerne dine allerede bruker enheten.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Demp denne PC-en under strømming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Standardutgangen på denne PC-en er stille mens en enhet ser på, og enheten hører fortsatt alt. Når ingen ser på lenger, blir lyden som den var. På Windows 10 før versjon 2004 fortsetter HDMI og mange USB-utganger å spille.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanalen din</value></data>

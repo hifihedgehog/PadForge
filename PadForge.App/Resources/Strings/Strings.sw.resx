@@ -554,7 +554,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Usiruhusu Kamwe</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play hutumia mlango wa kidhibiti cha wavuti: TCP kwa ukurasa, UDP kwa picha.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kidhibiti Pepe cha Kiotomatiki</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kifaa kinachotazama kinapocheza kwa padi yake ya kwenye skrini au kwa kidhibiti, PadForge hukiongezea kidhibiti cha Xbox 360, isipokuwa kimoja cha vidhibiti vyako pepe kinakitumia tayari.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kifaa kinachotazama kinapocheza kwa padi yake ya kwenye skrini au kwa kidhibiti, PadForge hukiongezea kidhibiti cha Xbox Series X|S, isipokuwa kimoja cha vidhibiti vyako pepe kinakitumia tayari.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Nyamazisha PC Hii Wakati wa Kutiririsha</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Towe chaguomsingi la PC hii hukaa kimya kifaa kinapotazama, na kifaa bado husikia kila kitu. Hakuna anayetazama tena, sauti hurudi kama ilivyokuwa. Kwenye Windows 10 kabla ya toleo la 2004, HDMI na matoe mengi ya USB huendelea kucheza.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaneli yako</value></data>

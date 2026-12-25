@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ешқашан рұқсат бермеу</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Қашықтан ойнау веб-контроллер портын пайдаланады: бет үшін TCP, кескін үшін UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматты виртуалды контроллер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Көріп жатқан құрылғы экрандағы падпен немесе контроллермен ойнағанда, PadForge оған Xbox 360 контроллерін қосады, егер виртуалды контроллерлеріңіздің бірі оны әлдеқашан пайдаланып тұрмаса.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Көріп жатқан құрылғы экрандағы падпен немесе контроллермен ойнағанда, PadForge оған Xbox Series X|S контроллерін қосады, егер виртуалды контроллерлеріңіздің бірі оны әлдеқашан пайдаланып тұрмаса.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Трансляция кезінде бұл компьютердің дыбысын өшіру</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Құрылғы көріп жатқанда осы компьютердің әдепкі дыбыс шығысы үнсіз болады, ал құрылғы бәрін бұрынғыдай естиді. Ешкім көрмей қалғанда дыбыс бұрынғы қалпына келеді. 2004 нұсқасынан бұрынғы Windows 10 жүйесінде HDMI және көптеген USB шығыстары ойната береді.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Сіздің арнаңыз</value></data>

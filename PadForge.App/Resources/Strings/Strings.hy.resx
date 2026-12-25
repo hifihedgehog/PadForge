@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Երբեք չթույլատրել</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Հեռակա խաղն օգտագործում է վեբ կառավարչի պորտը՝ TCP էջի համար, UDP պատկերի համար։</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Ինքնաշխատ վիրտուալ կառավարիչ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Երբ դիտող սարքը խաղում է իր էկրանային վահանակով կամ կառավարիչով, PadForge-ը դրա համար ավելացնում է Xbox 360 կառավարիչ, եթե ձեր վիրտուալ կառավարիչներից որևէ մեկն արդեն չի օգտագործում այն։</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Երբ դիտող սարքը խաղում է իր էկրանային վահանակով կամ կառավարիչով, PadForge-ը դրա համար ավելացնում է Xbox Series X|S կառավարիչ, եթե ձեր վիրտուալ կառավարիչներից որևէ մեկն արդեն չի օգտագործում այն։</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Խլացնել այս համակարգիչը հեռարձակման ընթացքում</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Այս համակարգչի լռելյայն ելքը լուռ է, քանի դեռ սարքը դիտում է, իսկ սարքը շարունակում է լսել ամեն ինչ։ Երբ այլևս ոչ ոք չի դիտում, ձայնը վերադառնում է նախկին վիճակին։ Windows 10-ի մինչև 2004 տարբերակներում HDMI և շատ USB ելքեր շարունակում են նվագարկել։</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ձեր ալիքը</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nu se permite niciodată</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play folosește portul controlerului web: TCP pentru pagină, UDP pentru imagine.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controler virtual automat</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Când un dispozitiv care urmărește joacă folosind panoul de pe ecran sau un controler, PadForge adaugă un controler Xbox 360 pentru el, cu excepția cazului în care unul dintre controlerele dvs. virtuale îl folosește deja.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Când un dispozitiv care urmărește joacă folosind panoul de pe ecran sau un controler, PadForge adaugă un controler Xbox Series X|S pentru el, cu excepția cazului în care unul dintre controlerele dvs. virtuale îl folosește deja.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Fără sunet pe acest PC în timpul transmisiei</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ieșirea implicită a acestui PC nu redă sunet cât timp un dispozitiv urmărește, iar dispozitivul aude în continuare tot. Când nu mai urmărește nimeni, sunetul revine cum era. Pe Windows 10 anterior versiunii 2004, ieșirile HDMI și multe ieșiri USB continuă să redea.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Canalul dumneavoastră</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Cóng bù yǔnxǔ</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Yuǎnchéng chàngwán shǐyòng wǎngyè kòngzhìqì de duānkǒu: TCP yòngyú yèmiàn, UDP yòngyú huàmiàn.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Zìdòng xūnǐ kòngzhìqì</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Dāng zhèngzài guānkàn de shèbèi yòng qí píngmù shàng de shǒubǐng huò kòngzhìqì yóuwán shí, PadForge huì wèi tā tiānjiā yí gè Xbox 360 kòngzhìqì, chúfēi nín de mǒu gè xūnǐ kòngzhìqì yǐ zài shǐyòng gāi shèbèi.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Dāng zhèngzài guānkàn de shèbèi yòng qí píngmù shàng de shǒubǐng huò kòngzhìqì yóuwán shí, PadForge huì wèi tā tiānjiā yí gè Xbox Series X|S kòngzhìqì, chúfēi nín de mǒu gè xūnǐ kòngzhìqì yǐ zài shǐyòng gāi shèbèi.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Chuànliú shí jiāng cǐ diànnǎo jìngyīn</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Shèbèi guānkàn qījiān, cǐ diànnǎo de mòrèn shūchū bǎochí jìngyīn, ér gāi shèbèi réng néng tīngdào suǒyǒu shēngyīn. Wúrén guānkàn hòu, shēngyīn huīfù yuánzhuàng. Zài 2004 bǎn zhīqián de Windows 10 shàng, HDMI hé xǔduō USB shūchū réng huì jìxù bōfàng.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nín de píndào</value></data>

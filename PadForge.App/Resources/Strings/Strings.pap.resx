@@ -5153,7 +5153,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nunka permití</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ta usa e pòrt di e kontrol web: TCP pa e página, UDP pa e imágen.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrol virtual outomátiko</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora un aparato ku ta wak hunga ku su pad riba pantaya òf ku un kontrol, PadForge ta agregá un kontrol di Xbox 360 p'e, a ménos ku un di bo kontrolnan virtual ta us'é kaba.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora un aparato ku ta wak hunga ku su pad riba pantaya òf ku un kontrol, PadForge ta agregá un kontrol di Xbox Series X|S p'e, a ménos ku un di bo kontrolnan virtual ta us'é kaba.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silensiá e PC aki durante transmishon</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E output standard di e PC aki ta keda ketu miéntras un aparato ta wak, i e aparato ta sigui tende tur kos. Ora ningun hende no ta wak mas, e zonido ta bolbe manera e tabata. Riba Windows 10 promé ku vershon 2004, HDMI i hopi output USB ta sigui toka.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Bo kanal</value></data>

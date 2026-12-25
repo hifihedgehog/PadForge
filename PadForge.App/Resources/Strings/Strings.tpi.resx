@@ -4625,7 +4625,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>No ken tru</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Pilai longwe i yusim pot bilong web kontrola: TCP bilong pes, UDP bilong piksa.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Otomatik virtual kontrola</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Taim wanpela masin i lukim dispela PC na i pilai wantaim kontrola long skrin bilong en o wantaim narapela kontrola, PadForge i putim wanpela Xbox 360 kontrola bilong en. Em i no mekim olsem sapos wanpela virtual kontrola bilong yu i yusim dispela masin pinis.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Taim wanpela masin i lukim dispela PC na i pilai wantaim kontrola long skrin bilong en o wantaim narapela kontrola, PadForge i putim wanpela Xbox Series X|S kontrola bilong en. Em i no mekim olsem sapos wanpela virtual kontrola bilong yu i yusim dispela masin pinis.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Pasim nois bilong dispela PC taim em i salim piksa</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Default autput bilong dispela PC i no gat nois taim wanpela masin i lukim, na masin i harim olgeta samting yet. Taim i no gat man i lukim moa, saun i kam bek olsem bipo. Long Windows 10 bipo long vesen 2004, HDMI na planti USB autput i pilai yet.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Sanel bilong yu</value></data>

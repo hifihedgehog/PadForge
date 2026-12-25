@@ -3681,7 +3681,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ama hayk'aqpas saqiychu</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play nisqaqa web controlpa puertonta llamk'achin: TCP paginapaq, UDP rikch'aypaq.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kikillanmanta control virtual</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Qhawaq dispositivo pantallanpi kaq padwan utaq huk controlwan pukllaqtin, PadForge chaypaq huk Xbox 360 controlta yapan, mana mayqin control virtualniykipas chay dispositivota llamk'achichkaqtinña.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Qhawaq dispositivo pantallanpi kaq padwan utaq huk controlwan pukllaqtin, PadForge chaypaq huk Xbox Series X|S controlta yapan, mana mayqin control virtualniykipas chay dispositivota llamk'achichkaqtinña.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kachachkaspa kay PC-ta upallachiy</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Huk dispositivo qhawachkaqtin, kay PC-pa predeterminado salidanqa upalla kachkan, dispositivotaq tukuyta uyarillanpuni. Manaña pipas qhawaqtin, sonidoqa ñawpaq hina kutimun. Windows 10 nisqapi, 2004 versiónmanta ñawpaqpi, HDMI, achka USB salidakunapas uyarikullankupuni.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Canalniyki</value></data>

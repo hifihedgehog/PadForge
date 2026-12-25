@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tillåt aldrig</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Fjärrspel använder webbhandkontrollens port: TCP för sidan, UDP för bilden.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatisk virtuell handkontroll</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>När en enhet som tittar spelar med sin skärmpad eller en handkontroll lägger PadForge till en Xbox 360-handkontroll för den, om inte en av dina virtuella handkontroller redan använder den.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>När en enhet som tittar spelar med sin skärmpad eller en handkontroll lägger PadForge till en Xbox Series X|S-handkontroll för den, om inte en av dina virtuella handkontroller redan använder den.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Stäng av ljudet på den här datorn under strömning</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Den här datorns standardutdata är tyst medan en enhet tittar, och enheten hör ändå allt. När ingen längre tittar är ljudet som det var. På Windows 10 före version 2004 fortsätter HDMI och många USB-utgångar att spela.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Din kanal</value></data>

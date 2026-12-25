@@ -4530,7 +4530,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aza avela mihitsy</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Mampiasa ny port an'ny contrôleur web ny Remote Play: TCP ho an'ny pejy, UDP ho an'ny sary.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Contrôleur virtoaly mandeha ho azy</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Rehefa milalao amin'ny contrôleur eo amin'ny efijeriny na amin'ny contrôleur hafa ny fitaovana mijery, dia manampy contrôleur Xbox 360 ho azy i PadForge, raha tsy efa misy contrôleur virtoalinao mampiasa azy.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Rehefa milalao amin'ny contrôleur eo amin'ny efijeriny na amin'ny contrôleur hafa ny fitaovana mijery, dia manampy contrôleur Xbox Series X|S ho azy i PadForge, raha tsy efa misy contrôleur virtoalinao mampiasa azy.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vonoy ny feon'ity PC ity mandritra ny stream</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Mangina ny fivoahana par défaut an'ity PC ity rehefa misy fitaovana mijery, nefa mbola mandre ny zava-drehetra ilay fitaovana. Rehefa tsy misy mijery intsony, dia miverina toy ny teo aloha ny feo. Amin'ny Windows 10 talohan'ny version 2004, dia mbola mamoaka feo ny HDMI sy ny fivoahana USB maro.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ny fantsonao</value></data>

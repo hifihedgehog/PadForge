@@ -4270,7 +4270,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Non consentire mai</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Riproduzione remota usa la porta del controller web: TCP per la pagina, UDP per l'immagine.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtuale automatico</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quando un dispositivo che guarda gioca con il pad sullo schermo o con un controller, PadForge aggiunge per lui un controller Xbox 360, a meno che uno dei tuoi controller virtuali non lo usi già.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quando un dispositivo che guarda gioca con il pad sullo schermo o con un controller, PadForge aggiunge per lui un controller Xbox Series X|S, a meno che uno dei tuoi controller virtuali non lo usi già.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silenzia questo PC durante lo streaming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>L'uscita predefinita di questo PC resta muta mentre un dispositivo guarda, e il dispositivo sente comunque tutto. Quando nessuno guarda più, l'audio torna com'era. Su Windows 10 precedente alla versione 2004, HDMI e molte uscite USB continuano a riprodurre.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Il tuo canale</value></data>

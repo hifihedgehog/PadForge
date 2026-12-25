@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Qatt tippermetti</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play juża l-port tal-web controller: TCP għall-paġna, UDP għall-immaġni.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrollur virtwali awtomatiku</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Meta apparat li qed jara jilgħab bil-pad fuq l-iskrin tiegħu jew b'kontrollur, PadForge iżid kontrollur Xbox 360 għalih, sakemm wieħed mill-kontrolluri virtwali tiegħek ma jkunx diġà jużah.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Meta apparat li qed jara jilgħab bil-pad fuq l-iskrin tiegħu jew b'kontrollur, PadForge iżid kontrollur Xbox Series X|S għalih, sakemm wieħed mill-kontrolluri virtwali tiegħek ma jkunx diġà jużah.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Sikket dan il-PC waqt l-istreaming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Il-ħruġ default ta' dan il-PC ikun sieket waqt li apparat qed jara, u l-apparat xorta jisma' kollox. Meta ħadd ma jibqa' jara, il-ħoss jerġa' kif kien. Fuq Windows 10 qabel il-verżjoni 2004, HDMI u ħafna outputs USB jibqgħu jdoqqu.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Il-kanal tiegħek</value></data>

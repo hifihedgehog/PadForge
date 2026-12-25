@@ -3290,7 +3290,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Se letle le ka motlha</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Motshameko wa kgakala o dirisa port ya Controller ya Web: TCP ya tsebe, UDP ya setshwantsho.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller ya virtual e e itirisang</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Fa sedirisiwa se se lebelelang se tshameka ka pad ya sone ya mo sekirining kgotsa ka controller, PadForge e se okeletsa controller ya Xbox 360, ntle le fa nngwe ya dicontroller tsa gago tsa virtual e setse e se dirisa.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Fa sedirisiwa se se lebelelang se tshameka ka pad ya sone ya mo sekirining kgotsa ka controller, PadForge e se okeletsa controller ya Xbox Series X|S, ntle le fa nngwe ya dicontroller tsa gago tsa virtual e setse e se dirisa.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Didimatsa PC e fa e lebelelwa</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output ya default ya PC e e a didimala fa sedirisiwa se lebelela, mme sedirisiwa se sa ntse se utlwa sengwe le sengwe. Fa go se na ope yo o tlholang a lebelela, modumo o boela mo seemong sa one sa pele. Mo Windows 10 ya pele ga phetolelo ya 2004, HDMI le di-output tse dintsi tsa USB di tswelela di tshameka.</value></data>
   <data name="Extras_Crosshair_Style_Cross" xml:space="preserve"><value>Sefapano</value></data>

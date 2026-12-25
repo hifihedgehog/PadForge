@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ніколі не дазваляць</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Аддаленая гульня выкарыстоўвае порт вэб-кантролера: TCP для старонкі, UDP для выявы.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Аўтаматычны віртуальны кантролер</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Калі прылада, якая глядзіць, гуляе з экранным пультам або кантролерам, PadForge дадае для яе кантролер Xbox 360, калі толькі адзін з вашых віртуальных кантролераў яе ўжо не выкарыстоўвае.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Калі прылада, якая глядзіць, гуляе з экранным пультам або кантролерам, PadForge дадае для яе кантролер Xbox Series X|S, калі толькі адзін з вашых віртуальных кантролераў яе ўжо не выкарыстоўвае.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Выключаць гук гэтага ПК падчас трансляцыі</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Пакуль прылада глядзіць, прылада вываду гэтага ПК па змаўчанні маўчыць, а прылада, якая глядзіць, чуе ўсё. Калі больш ніхто не глядзіць, гук вяртаецца да ранейшага стану. У Windows 10 да версіі 2004 HDMI і многія USB-выхады працягваюць іграць.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ваш канал</value></data>

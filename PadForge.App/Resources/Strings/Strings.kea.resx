@@ -5019,7 +5019,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nunka ka dexa</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ta uza porta di komandu web: TCP pa pájina, UDP pa imajen.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Komandu virtual automátiku</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora ki un dispozitivu ki sta ta odja ta joga ku se pad na ekran o ku un komandu, PadForge ta djunta un komandu Xbox 360 pa el, si nenhun di bu komandus virtual ka sta ta uza-l dja.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora ki un dispozitivu ki sta ta odja ta joga ku se pad na ekran o ku un komandu, PadForge ta djunta un komandu Xbox Series X|S pa el, si nenhun di bu komandus virtual ka sta ta uza-l dja.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silensia es PC timenti ta transmiti</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Saída padron di es PC ta fika silensiadu timenti un dispozitivu sta ta odja, i dispozitivu ta kontinua ta obi tudu. Ora ki ninguen dja ka sta ta odja, son ta volta suma e staba. Na Windows 10 antis di verson 2004, HDMI i txeu saída USB ta kontinua ta toka.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Bu kanal</value></data>

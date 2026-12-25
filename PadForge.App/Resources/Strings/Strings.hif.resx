@@ -4581,7 +4581,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kabhi allow mat karo</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play web controller ke port use kare hai: page ke liye TCP, picture ke liye UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatic virtual controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Jab dekhe wala device apan screen wala pad ya controller se khele hai, PadForge uske liye ek Xbox 360 controller add kare hai, agar aap ke koi virtual controller uske pahile se use nai kare hai.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Jab dekhe wala device apan screen wala pad ya controller se khele hai, PadForge uske liye ek Xbox Series X|S controller add kare hai, agar aap ke koi virtual controller uske pahile se use nai kare hai.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Streaming ke time ii PC ke awaaz band karo</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Jab tak koi device dekhe hai, ii PC ke default output se awaaz nai aawe hai, aur device tab bhi sab kuch sune hai. Jab koi nai dekhe hai, awaaz pahile ke rakam wapas aae jaawe hai. Version 2004 se pahile wala Windows 10 pe, HDMI aur bahut USB output bajte rahe hai.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Aap ke channel</value></data>

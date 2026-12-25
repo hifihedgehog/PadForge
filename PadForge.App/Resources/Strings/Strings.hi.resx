@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>कभी अनुमति न दें</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>रिमोट प्ले वेब कंट्रोलर का पोर्ट इस्तेमाल करता है: पेज के लिए TCP, तस्वीर के लिए UDP।</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>स्वचालित वर्चुअल कंट्रोलर</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>जब कोई देखने वाला डिवाइस अपने ऑन-स्क्रीन पैड या किसी कंट्रोलर से खेलता है, तो PadForge उसके लिए एक Xbox 360 कंट्रोलर जोड़ता है, जब तक कि आपका कोई वर्चुअल कंट्रोलर उसका पहले से उपयोग न कर रहा हो।</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>जब कोई देखने वाला डिवाइस अपने ऑन-स्क्रीन पैड या किसी कंट्रोलर से खेलता है, तो PadForge उसके लिए एक Xbox Series X|S कंट्रोलर जोड़ता है, जब तक कि आपका कोई वर्चुअल कंट्रोलर उसका पहले से उपयोग न कर रहा हो।</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>स्ट्रीमिंग के दौरान इस PC को म्यूट करें</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>किसी डिवाइस के देखते समय इस PC का डिफ़ॉल्ट आउटपुट शांत रहता है, और डिवाइस पर सब कुछ सुनाई देता रहता है। जब कोई नहीं देखता, तो ध्वनि पहले जैसी हो जाती है। Windows 10 के 2004 से पहले के संस्करणों पर HDMI और कई USB आउटपुट बजते रहते हैं।</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>आपका चैनल</value></data>

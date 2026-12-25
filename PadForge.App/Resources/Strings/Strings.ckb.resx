@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>هەرگیز ڕێگە نەدان</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>«یاریکردن لە دوورەوە» پۆرتی کۆنترۆڵەری وێب بەکاردەهێنێت: TCP بۆ پەڕەکە، UDP بۆ وێنەکە.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>کۆنترۆڵەری مەجازیی خۆکار</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>کاتێک ئامێرێکی سەیرکەر بە پادی سەر شاشەکەی یان بە کۆنترۆڵەرێک یاری دەکات، PadForge کۆنترۆڵەرێکی Xbox 360 ی بۆ زیاد دەکات، مەگەر یەکێک لە کۆنترۆڵەرە مەجازییەکانت پێشتر ئەو ئامێرە بەکاربهێنێت.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>کاتێک ئامێرێکی سەیرکەر بە پادی سەر شاشەکەی یان بە کۆنترۆڵەرێک یاری دەکات، PadForge کۆنترۆڵەرێکی Xbox Series X|S ی بۆ زیاد دەکات، مەگەر یەکێک لە کۆنترۆڵەرە مەجازییەکانت پێشتر ئەو ئامێرە بەکاربهێنێت.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>بێدەنگکردنی ئەم کۆمپیوتەرە لە کاتی پەخشکردندا</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>دەرچوونی بنەڕەتیی ئەم کۆمپیوتەرە بێدەنگە کاتێک ئامێرێک سەیر دەکات، و ئامێرەکە هێشتا گوێی لە هەموو شتێک دەبێت. کاتێک چیتر کەس سەیر ناکات، دەنگەکە دەگەڕێتەوە وەک خۆی. لە Windows 10 ی پێش وەشانی 2004، HDMI و زۆرێک لە دەرچوونەکانی USB هەر دەنگ لێدەدەن.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>کەناڵەکەت</value></data>

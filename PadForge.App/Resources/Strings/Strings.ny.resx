@@ -3720,7 +3720,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Musalole konse</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kusewera patali kumagwiritsa ntchito poti ya Kontrola ya pa webusaiti: TCP ya tsamba, UDP ya chithunzi.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Onjezani kontrola ya pakompyuta zokha</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Chipangizo chomwe chikuonera chikamasewera ndi pad ya pa sikirini yake kapena kontrola, PadForge imachiwonjezera kontrola ya Xbox 360, pokhapokha ngati imodzi mwa makontrola anu a pakompyuta ikuchigwiritsa ntchito kale.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Chipangizo chomwe chikuonera chikamasewera ndi pad ya pa sikirini yake kapena kontrola, PadForge imachiwonjezera kontrola ya Xbox Series X|S, pokhapokha ngati imodzi mwa makontrola anu a pakompyuta ikuchigwiritsa ntchito kale.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tsekani mawu a PC iyi potumiza chithunzi</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Chotulutsa mawu chokhazikika cha PC iyi chimakhala chete pamene chipangizo chikuonera, ndipo chipangizocho chimamvabe zonse. Ngati palibenso amene akuonera, mawu amabwerera monga analili. Pa Windows 10 ya mtundu wakale kuposa 2004, HDMI ndi zotulutsa mawu zambiri za USB zimapitiriza kuimba.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaneli yanu</value></data>

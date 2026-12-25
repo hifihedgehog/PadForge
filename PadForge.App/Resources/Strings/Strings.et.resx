@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ära luba kunagi</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kaugmäng kasutab veebikontrolleri porti: TCP lehe jaoks, UDP pildi jaoks.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automaatne virtuaalne kontroller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kui vaatav seade mängib ekraanil oleva puldiga või kontrolleriga, lisab PadForge sellele Xbox 360 kontrolleri, välja arvatud juhul, kui mõni teie virtuaalne kontroller seda seadet juba kasutab.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kui vaatav seade mängib ekraanil oleva puldiga või kontrolleriga, lisab PadForge sellele Xbox Series X|S kontrolleri, välja arvatud juhul, kui mõni teie virtuaalne kontroller seda seadet juba kasutab.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vaigista see arvuti voogesituse ajal</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sel ajal, kui seade vaatab, on selle arvuti vaikeväljund vaikne, kuid seade kuuleb endiselt kõike. Kui keegi enam ei vaata, on heli jälle nagu enne. Windows 10 versioonides enne 2004 mängivad HDMI ja paljud USB-väljundid edasi.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Teie kanal</value></data>

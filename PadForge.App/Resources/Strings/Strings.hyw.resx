@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Երբեք չթոյլատրել</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Հեռակայ խաղը կը գործածէ ցանցային կառավարիչին փորթը՝ TCP էջին համար, UDP պատկերին համար։</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Ինքնաշխատ վիրթուալ կառավարիչ</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Երբ դիտող սարք մը խաղայ իր պաստառի վահանակով կամ կառավարիչով մը, PadForge-ը անոր համար Xbox 360 կառավարիչ մը կ՚աւելցնէ, բացի եթէ ձեր վիրթուալ կառավարիչներէն մէկը արդէն կը գործածէ այդ սարքը։</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Երբ դիտող սարք մը խաղայ իր պաստառի վահանակով կամ կառավարիչով մը, PadForge-ը անոր համար Xbox Series X|S կառավարիչ մը կ՚աւելցնէ, բացի եթէ ձեր վիրթուալ կառավարիչներէն մէկը արդէն կը գործածէ այդ սարքը։</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Լռեցնել այս համակարգիչը հեռարձակման ատեն</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Այս համակարգիչին լռելեայն ելքը լուռ է, մինչ սարք մը կը դիտէ, իսկ սարքը կը շարունակէ լսել ամէն ինչ։ Երբ այլեւս ոչ ոք դիտէ, ձայնը կը վերադառնայ իր նախկին վիճակին։ Windows 10-ի վրայ, 2004 տարբերակէն առաջ, HDMI ելքերը եւ շատ մը USB ելքեր կը շարունակեն հնչել։</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ձեր ալիքը</value></data>

@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Byth Caniatáu</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Mae Chwarae o Bell yn defnyddio porth y rheolydd gwe: TCP ar gyfer y dudalen, UDP ar gyfer y llun.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Rheolydd Rhithwir Awtomatig</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pan fydd dyfais sy'n gwylio yn chwarae gyda'i phad ar y sgrin neu gyda rheolydd, mae PadForge yn ychwanegu rheolydd Xbox 360 ar ei chyfer, oni bai bod un o'ch rheolyddion rhithwir yn ei defnyddio eisoes.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pan fydd dyfais sy'n gwylio yn chwarae gyda'i phad ar y sgrin neu gyda rheolydd, mae PadForge yn ychwanegu rheolydd Xbox Series X|S ar ei chyfer, oni bai bod un o'ch rheolyddion rhithwir yn ei defnyddio eisoes.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tewi'r PC Hwn Wrth Ffrydio</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Mae allbwn rhagosodedig y PC hwn yn dawel tra bo dyfais yn gwylio, ac mae'r ddyfais yn dal i glywed popeth. Pan nad oes neb yn gwylio mwyach, mae'r sain yn ôl fel yr oedd. Ar Windows 10 cyn fersiwn 2004, mae HDMI a llawer o allbynnau USB yn dal i chwarae.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Eich sianel</value></data>

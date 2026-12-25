@@ -1819,7 +1819,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tokkirizanga</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ekozesa port ya controller ey'oku mukutu: TCP y'olupapula, UDP y'ekifaananyi.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller egattibwako yokka</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ekyuma ekiraba bwe kizannya ne pad yaakyo ey'oku ssirini oba ne controller, PadForge ekigattirako controller ya Xbox 360, okuggyako ng'emu ku virtual controller zo ekikozesa dda.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ekyuma ekiraba bwe kizannya ne pad yaakyo ey'oku ssirini oba ne controller, PadForge ekigattirako controller ya Xbox Series X|S, okuggyako ng'emu ku virtual controller zo ekikozesa dda.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Siriikiriza PC eno ng'esindika ekifaananyi n'eddoboozi</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ekifulumya eddoboozi ekya bulijjo ekya PC eno kisirika ng'ekyuma kiraba, naye ekyuma kisigala kiwulira byonna. Bwe wataba akyalaba, eddoboozi lidda nga bwe lyabadde. Ku Windows 10 ey'enkyusa ezaasooka 2004, HDMI n'ebifulumya eddoboozi bingi ebya USB bisigala bivuga.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ebigambo abalabi bye basobola okuwandiika</value></data>

@@ -4765,7 +4765,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kondima ata mokolo te</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kosakana na mosika esalelaka port ya manette web: TCP mpo na lokasa, UDP mpo na elili.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Manette virtuelle oyo eyaka yango moko</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ntango appareil oyo ezali kotala esakanaka na manette ya écran na yango to na manette mosusu, PadForge ebakisaka manette Xbox 360 mpo na yango, longola kaka soki moko ya ba manette virtuelle na yo esili kosalela yango.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ntango appareil oyo ezali kotala esakanaka na manette ya écran na yango to na manette mosusu, PadForge ebakisaka manette Xbox Series X|S mpo na yango, longola kaka soki moko ya ba manette virtuelle na yo esili kosalela yango.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kozimisa son ya PC oyo ntango ya stream</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sortie par défaut ya PC oyo ebetaka son te ntango appareil ezali kotala, mpe appareil yango eyokaka kaka nyonso. Ntango moto moko te azali kotala lisusu, son ezongaka ndenge ezalaki. Na Windows 10 liboso ya version 2004, HDMI mpe ba sortie USB mingi ekobaka kobeta son.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaîne na yo</value></data>

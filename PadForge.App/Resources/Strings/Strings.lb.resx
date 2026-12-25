@@ -553,7 +553,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ni erlaben</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play benotzt de Port vum Web-Controller: TCP fir d'Säit, UDP fir d'Bild.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatesche virtuelle Controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wann en Apparat, dee kuckt, mat sengem Pad um Schierm oder mat engem Controller spillt, setzt PadForge en Xbox 360-Controller dofir derbäi, ausser ee vun Äre virtuelle Controller benotzt en Apparat schonn.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wann en Apparat, dee kuckt, mat sengem Pad um Schierm oder mat engem Controller spillt, setzt PadForge en Xbox Series X|S-Controller dofir derbäi, ausser ee vun Äre virtuelle Controller benotzt en Apparat schonn.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Toun vun dësem PC beim Streamen ausschalten</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>D'Standardausgab vun dësem PC ass stomm, soulaang en Apparat kuckt, an den Apparat héiert trotzdeem alles. Wa kee méi kuckt, ass den Toun nees wéi virdrun. Op Windows 10 virun der Versioun 2004 spillen HDMI a vill USB-Ausgabe weider.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Äre Kanal</value></data>

@@ -5943,7 +5943,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Pa janm pèmèt</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play sèvi ak pò kontwolè web la: TCP pou paj la, UDP pou imaj la.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontwolè vityèl otomatik</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Lè yon aparèy k ap gade jwe ak pad ki sou ekran li oswa ak yon kontwolè, PadForge ajoute yon kontwolè Xbox 360 pou li, sof si youn nan kontwolè vityèl ou yo deja itilize li.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Lè yon aparèy k ap gade jwe ak pad ki sou ekran li oswa ak yon kontwolè, PadForge ajoute yon kontwolè Xbox Series X|S pou li, sof si youn nan kontwolè vityèl ou yo deja itilize li.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Koupe son PC sa a pandan difizyon an</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sòti pa defo PC sa a rete an silans pandan yon aparèy ap gade, epi aparèy la toujou tande tout bagay. Lè pèsonn pa ap gade ankò, son an retounen jan li te ye a. Sou Windows 10 anvan vèsyon 2004, HDMI ak anpil sòti USB kontinye jwe.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chanèl ou</value></data>

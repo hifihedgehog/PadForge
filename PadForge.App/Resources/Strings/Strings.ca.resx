@@ -554,7 +554,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>No permetis mai</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>El Joc remot fa servir el port del comandament web: TCP per a la pàgina, UDP per a la imatge.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Comandament virtual automàtic</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quan un dispositiu que està veient aquest PC juga amb el seu comandament en pantalla o amb un comandament, PadForge hi afegeix un comandament Xbox 360, tret que un dels teus comandaments virtuals ja utilitzi aquest dispositiu.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quan un dispositiu que està veient aquest PC juga amb el seu comandament en pantalla o amb un comandament, PadForge hi afegeix un comandament Xbox Series X|S, tret que un dels teus comandaments virtuals ja utilitzi aquest dispositiu.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silencia aquest PC durant la transmissió</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>La sortida per defecte d'aquest PC queda en silenci mentre un dispositiu el veu, i el dispositiu continua sentint-ho tot. Quan ja ningú no el veu, el so torna a ser com abans. Al Windows 10 anterior a la versió 2004, les sortides HDMI i moltes sortides USB continuen sonant.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>El teu canal</value></data>

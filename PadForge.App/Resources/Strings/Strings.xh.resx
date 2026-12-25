@@ -3938,7 +3938,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ungaze uvumele</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ukudlala okukude kusebenzisa izibuko lesilawuli sewebhu: i-TCP yephepha, i-UDP yomfanekiso.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Isilawuli esibonakalayo esizenzekelayo</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Xa isixhobo esibukelayo sidlala ngephedi yaso esesikrinini okanye ngesilawuli, i-PadForge yongeza isilawuli se-Xbox 360 saso, ngaphandle kokuba esinye sezilawuli zakho ezibonakalayo sele sisisebenzisa.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Xa isixhobo esibukelayo sidlala ngephedi yaso esesikrinini okanye ngesilawuli, i-PadForge yongeza isilawuli se-Xbox Series X|S saso, ngaphandle kokuba esinye sezilawuli zakho ezibonakalayo sele sisisebenzisa.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Thulisa le PC xa isasaza</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Isixhobo sokuphuma esingagqibekanga sale PC sithule ngelixa isixhobo sibukela, kwaye isixhobo esibukelayo sisava yonke into. Xa kungasekho mntu ubukelayo, isandi sibuyela kwindlela ebesiyiyo. Kwi-Windows 10 engaphambi kwenguqulelo 2004, i-HDMI nezixhobo ezininzi zokuphuma ze-USB ziyaqhubeka zidlala.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Itshaneli yakho</value></data>

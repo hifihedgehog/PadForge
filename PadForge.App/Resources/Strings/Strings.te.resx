@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ఎప్పుడూ అనుమతించవద్దు</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>రిమోట్ ప్లే వెబ్ కంట్రోలర్ పోర్ట్‌ను వాడుతుంది: పేజీ కోసం TCP, చిత్రం కోసం UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ఆటోమేటిక్ వర్చువల్ కంట్రోలర్</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>చూస్తున్న పరికరం తన స్క్రీన్‌పై ఉన్న ప్యాడ్‌తో లేదా కంట్రోలర్‌తో ఆడినప్పుడు, PadForge దాని కోసం ఒక Xbox 360 కంట్రోలర్‌ను జోడిస్తుంది, మీ వర్చువల్ కంట్రోలర్లలో ఒకటి ఇప్పటికే దాన్ని ఉపయోగిస్తుంటే తప్ప.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>చూస్తున్న పరికరం తన స్క్రీన్‌పై ఉన్న ప్యాడ్‌తో లేదా కంట్రోలర్‌తో ఆడినప్పుడు, PadForge దాని కోసం ఒక Xbox Series X|S కంట్రోలర్‌ను జోడిస్తుంది, మీ వర్చువల్ కంట్రోలర్లలో ఒకటి ఇప్పటికే దాన్ని ఉపయోగిస్తుంటే తప్ప.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>స్ట్రీమింగ్ సమయంలో ఈ PCని మ్యూట్ చేయి</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ఒక పరికరం చూస్తున్నప్పుడు ఈ PC డిఫాల్ట్ అవుట్పుట్ నిశ్శబ్దంగా ఉంటుంది, ఆ పరికరానికి మాత్రం అంతా వినిపిస్తుంది. ఇక ఎవరూ చూడనప్పుడు, ధ్వని మునుపటిలా తిరిగి వస్తుంది. 2004 వెర్షన్‌కు ముందున్న Windows 10 లో, HDMI, అనేక USB అవుట్పుట్లు ప్లే అవుతూనే ఉంటాయి.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>మీ ఛానెల్</value></data>

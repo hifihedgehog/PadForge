@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>කිසිවිටෙක ඉඩ නොදෙන්න</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව වෙබ් පාලකයේ තොට භාවිත කරයි: පිටුව සඳහා TCP, රූපය සඳහා UDP.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ස්වයංක්‍රීය අතථ්‍ය පාලකය</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>නරඹන උපාංගයක් එහි තිරයේ ඇති පෑඩ් එකෙන් හෝ පාලකයකින් ක්‍රීඩා කරන විට, ඔබේ අතථ්‍ය පාලකයක් දැනටමත් එම උපාංගය භාවිත නොකරන්නේ නම්, PadForge ඒ සඳහා Xbox 360 පාලකයක් එක් කරයි.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>නරඹන උපාංගයක් එහි තිරයේ ඇති පෑඩ් එකෙන් හෝ පාලකයකින් ක්‍රීඩා කරන විට, ඔබේ අතථ්‍ය පාලකයක් දැනටමත් එම උපාංගය භාවිත නොකරන්නේ නම්, PadForge ඒ සඳහා Xbox Series X|S පාලකයක් එක් කරයි.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ප්‍රවාහය අතරතුර මෙම පරිගණකය නිහඬ කරන්න</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>උපාංගයක් නරඹන අතරතුර මෙම පරිගණකයේ පෙරනිමි ප්‍රතිදානය නිහඬව පවතින අතර, උපාංගයට තවමත් සියල්ල ඇසේ. තවදුරටත් කිසිවෙක් නොනරඹන විට, ශබ්දය පෙර තිබූ පරිදිම නැවත පැමිණේ. 2004 අනුවාදයට පෙර Windows 10 හි, HDMI සහ බොහෝ USB ප්‍රතිදාන දිගටම වාදනය වේ.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ඔබේ නාලිකාව</value></data>

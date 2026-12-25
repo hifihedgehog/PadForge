@@ -79,6 +79,8 @@ namespace PadForge.Tests
             "PadForge.Engine.OwnDrops.Every();", "WriteHintUnderJoystickLock(SDL_HINT_JOYSTICK_HIDAPI_XBOX_360")]
         [InlineData("PadForge.App/Common/Input/InputManager.cs", "internal static void AdvanceUsioReopen(long owner) =>",
             "PadForge.Engine.OwnDrops.Every();", "WriteHintUnderJoystickLock(SDL_HINT_JOYSTICK_HIDAPI_USIO, value)")]
+        [InlineData("PadForge.App/Common/Input/InputManager.Step1.CycledControllers.cs", "private bool OpenCycledAgain(uint[] joysticks)",
+            "OwnDrops.Every();", "WriteHintUnderJoystickLock(SDL_HINT_JOYSTICK_BLACKLIST_DEVICES, value)")]
         [InlineData("PadForge.App/Common/Input/InputManager.Step1.UpdateDevices.cs", "public void ShutdownMidiInputs()",
             "PadForge.Engine.OwnDrops.Row(ud.InstanceGuid);", "ud.IsOnline = false;")]
         [InlineData("PadForge.App/Common/Input/InputManager.Step1.UpdateDevices.cs", "private void DropMidiInputsForNewBackend()",

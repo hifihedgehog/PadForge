@@ -102,6 +102,13 @@ namespace PadForge.Services
             CycleHubPort(usb);
         };
 
+        /// <summary>Hears of each cycle right before it: the controller's
+        /// HID ids and the time the cycle is stamped with. InputService hands
+        /// them to the engine, whose device sweep sees to it that SDL has the
+        /// controller open again
+        /// (<see cref="PadForge.Common.Input.InputManager.WatchCycled"/>).</summary>
+        internal Action<IReadOnlyCollection<string>, DateTime> Cycling { get; set; } = (_, _) => { };
+
         /// <summary>The hub port cycle itself, IOCTL_USB_HUB_CYCLE_PORT
         /// through Nefarius.</summary>
         private static void CycleHubPort(string usb)
@@ -388,12 +395,13 @@ namespace PadForge.Services
                     // Stamped before the cycle, so the arrival that follows
                     // it is later than the stamp.
                     DateTime cycledUtc = UtcNow();
+                    string[] hidIds = usbIds.Select(entry => entry.id)
+                        .Where(id => id.StartsWith(@"HID\", StringComparison.OrdinalIgnoreCase)).ToArray();
+                    Cycling(hidIds, cycledUtc);
                     CyclePort(usb);
                     lock (_lock)
                     {
-                        foreach (var (id, _) in usbIds)
-                            if (id.StartsWith(@"HID\", StringComparison.OrdinalIgnoreCase))
-                                _cycledIds[id] = cycledUtc;
+                        foreach (string id in hidIds) _cycledIds[id] = cycledUtc;
                     }
                     Log($"HIDHIDE released {usb}: cycled its USB port, so programs that opened it before the hide lose it");
                 }

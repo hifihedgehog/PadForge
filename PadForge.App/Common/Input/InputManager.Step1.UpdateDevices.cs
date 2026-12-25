@@ -360,6 +360,10 @@ namespace PadForge.Common.Input
             // SDL3: Get array of instance IDs for all connected joysticks.
             uint[] joystickIds = SDL_GetJoysticks();
 
+            // A controller the release cycled and SDL lost over it is opened
+            // again here, and this sweep takes it up.
+            if (OpenCycledAgain(joystickIds)) joystickIds = SDL_GetJoysticks();
+
             // Build a set of instance IDs currently visible to SDL.
             var currentInstanceIds = new HashSet<uint>(joystickIds);
 

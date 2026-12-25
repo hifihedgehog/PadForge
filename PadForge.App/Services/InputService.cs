@@ -610,6 +610,7 @@ namespace PadForge.Services
             _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
             _dispatcher = Dispatcher.CurrentDispatcher;
             _controllerRelease.RowsPending = EngineIsListing;
+            _controllerRelease.Cycling = (hidIds, cycledUtc) => _inputManager?.WatchCycled(hidIds, cycledUtc);
             _deviceOverlays.Silenced = LogDeviceOverlaySilence;
             // RivaTuner's one entry for both flyouts, and the Overlays page's
             // question whether RivaTuner runs, asked when it shows and when

@@ -13260,7 +13260,7 @@ namespace PadForge.Services
 
             if (!_remoteLinkConnectWired)
             {
-                _mainVm.Dashboard.ConnectToPeerRequested += OnConnectToPeerRequested;
+                _mainVm.Dashboard.ConnectToPeerRequested += OnUserCallsPeer;
                 _remoteLinkConnectWired = true;
             }
 
@@ -13855,7 +13855,7 @@ namespace PadForge.Services
                         reachable[p.FingerprintHex] = hostPort;
                     else
                         // Not yet paired — list it under the paired manager with a Pair button.
-                        nearbyUnpaired.Add(new ViewModels.RemoteLinkNearbyPeer(p.Name, hostPort, p.FingerprintHex, false, connected, OnConnectToPeerRequested));
+                        nearbyUnpaired.Add(new ViewModels.RemoteLinkNearbyPeer(p.Name, hostPort, p.FingerprintHex, false, connected, OnUserCallsPeer));
                 }
                 _mainVm.Settings.SetNearbyUnpaired(nearbyUnpaired);
                 _mainVm.Settings.UpdatePeerOnlineStatus(connectedFps);
@@ -14027,10 +14027,15 @@ namespace PadForge.Services
         /// key (preserving the fingerprint) without reloading. Null until first loaded.</summary>
         private PeerIdentity _remoteLinkIdentity;
 
+        /// <summary>Declines for the user while other PCs ask too often.</summary>
+        private readonly PairingQuestions _pairingQuestions = new();
+
+        private PairingApproval ApprovePairing(PendingPairing pending) => _pairingQuestions.Ask(() => AskToPair(pending));
+
         /// <summary>Show the SAS pairing dialog on the UI thread and block the socket
         /// thread until the user decides. First contact only; trusted peers reconnect
         /// without prompting.</summary>
-        private PairingApproval ApprovePairing(PendingPairing pending)
+        private PairingApproval AskToPair(PendingPairing pending)
         {
             (bool approved, bool gamepadOnly, bool assignments) r;
             // CRITICAL: if the handshake resumed on the UI thread (an outbound pair
@@ -14045,18 +14050,24 @@ namespace PadForge.Services
             else
             {
                 (bool approved, bool gamepadOnly, bool assignments) captured = (false, false, false);
+                Views.RemoteLinkPairDialog open = null;     // the UI thread's own
                 var done = new System.Threading.ManualResetEventSlim(false);
                 _dispatcher.BeginInvoke(() =>
                 {
-                    try { captured = ShowPairDialog(pending); }
+                    try { captured = ShowPairDialog(pending, dialog => open = dialog); }
                     // Guard: on a wait timeout below we deliberately leak `done`
-                    // rather than dispose it, so this late Set (when the user finally
-                    // dismisses the orphaned dialog) is a harmless no-op instead of an
+                    // rather than dispose it, so this late Set (once the dialog is
+                    // closed there) is a harmless no-op instead of an
                     // ObjectDisposedException on the UI thread.
                     finally { try { done.Set(); } catch (ObjectDisposedException) { } }
                 });
                 if (!done.Wait(TimeSpan.FromMinutes(2)))
+                {
+                    // The dialog ends with the wait. Its Pair would pair nobody any
+                    // more, and callers would leave one window over the other.
+                    _dispatcher.BeginInvoke(() => open?.Close());
                     return false;   // do NOT dispose: the queued delegate still holds it
+                }
                 done.Dispose();     // ManualResetEventSlim supports Dispose right after Wait, while Set finishes
                 r = captured;
             }
@@ -14064,11 +14075,13 @@ namespace PadForge.Services
             return new PairingApproval { Approved = r.approved, GamepadOnly = r.gamepadOnly, AllowRemoteAssignments = r.assignments };
         }
 
-        private (bool approved, bool gamepadOnly, bool assignments) ShowPairDialog(PendingPairing pending)
+        private (bool approved, bool gamepadOnly, bool assignments) ShowPairDialog(PendingPairing pending,
+            Action<Views.RemoteLinkPairDialog> opening = null)
         {
             try
             {
                 var dlg = new Views.RemoteLinkPairDialog(pending.Sas, pending.PeerFingerprintHex);
+                opening?.Invoke(dlg);
                 var owner = System.Windows.Application.Current?.MainWindow;
                 if (owner != null && owner.IsLoaded) dlg.Owner = owner;
                 bool ok = dlg.ShowDialog() == true;
@@ -14077,13 +14090,26 @@ namespace PadForge.Services
             catch { return (false, false, false); }
         }
 
+        /// <summary>The user calls another PC, by its address, its code or its
+        /// Pair button, and the question this brings is always shown. The link
+        /// starts before the call does, so that what listens for other PCs is
+        /// not taken for a part of it.</summary>
+        private void OnUserCallsPeer(string hostPort)
+        {
+            StartLinkForACall();
+            if (_linkServer != null) PairingQuestions.FromHere(() => OnConnectToPeerRequested(hostPort));
+        }
+
+        private void StartLinkForACall()
+        {
+            if (_linkServer != null) return;
+            _mainVm.Dashboard.EnableRemoteLink = true;
+            StartRemoteLinkIfEnabled();
+        }
+
         private async void OnConnectToPeerRequested(string hostPort)
         {
-            if (_linkServer == null)
-            {
-                _mainVm.Dashboard.EnableRemoteLink = true;
-                StartRemoteLinkIfEnabled();
-            }
+            StartLinkForACall();
             var server = _linkServer;
             if (server == null || string.IsNullOrWhiteSpace(hostPort)) return;
 

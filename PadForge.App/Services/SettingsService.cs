@@ -5384,17 +5384,15 @@ namespace PadForge.Services
         /// the settings file, and only for the milliseconds of a save or until
         /// the next one. A folder that takes no new file, or a volume that
         /// cannot swap files, gets the bytes written straight into the settings
-        /// file, as a save always did before.</summary>
-        private static void WriteWhole(string filePath, byte[] bytes)
+        /// file, as a save always did before. On a full disk the save fails and
+        /// the settings file stays as it is: writing into it empties it first,
+        /// with no room for what follows.</summary>
+        internal static void WriteWhole(string filePath, byte[] bytes, Action<string, byte[]> writeNew = null)
         {
             string temp = filePath + ".tmp";
             try
             {
-                using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-                {
-                    stream.Write(bytes, 0, bytes.Length);
-                    stream.Flush(flushToDisk: true);
-                }
+                (writeNew ?? WriteFlushed)(temp, bytes);
                 for (int tried = 1; ; tried++)
                 {
                     try
@@ -5412,9 +5410,22 @@ namespace PadForge.Services
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 try { File.Delete(temp); } catch { }
+                if (DiskIsFull(ex)) throw;
                 File.WriteAllBytes(filePath, bytes);
             }
         }
+
+        private static void WriteFlushed(string path, byte[] bytes)
+        {
+            using var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None);
+            stream.Write(bytes, 0, bytes.Length);
+            stream.Flush(flushToDisk: true);
+        }
+
+        /// <summary>ERROR_HANDLE_DISK_FULL, ERROR_DISK_FULL and
+        /// ERROR_DISK_QUOTA_EXCEEDED.</summary>
+        internal static bool DiskIsFull(Exception ex)
+            => ex.HResult is unchecked((int)0x80070027) or unchecked((int)0x80070070) or unchecked((int)0x8007050F);
 
         /// <summary>The access code last read or written with its encrypted
         /// form. DPAPI output differs on every call, so reusing it keeps an

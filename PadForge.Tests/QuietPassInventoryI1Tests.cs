@@ -171,6 +171,10 @@ namespace PadForge.Tests
             new("Step2.UpdateInputStates", "ApplyForceFeedback", "long atNowMs = Environment.TickCount64;", 1, "FF-12"),
             new("Step2.UpdateInputStates", "ApplyForceFeedback", "bool blinkOn = (Environment.TickCount / 60) % 2 == 0;", 2, "FF-21"),
             new("Step2.UpdateInputStates", "StepWheelCentering", "WheelCenteringRuntime.NowMs(), out testing);", 1, "FF-20"),
+            // A peer's wheel frame waits while its wheel rests. A pass reads the clock only when one waits.
+            new("Step2.UpdateInputStates", "RemoteWheelRests", "WheelRests(devicePath, Environment.TickCount64);", 1, "FF-22"),
+            new("Step2.UpdateInputStates", "OweRemoteWheel", "if (refused) WheelRefused(devicePath, Environment.TickCount64);", 1, "FF-22"),
+            new("Step2.UpdateInputStates", "SendOwedRemoteWheel", "WheelRests(path, Environment.TickCount64)", 1, "FF-22"),
             new("Step2.UpdateInputStates", "ComputeFinalVibrationStates", "long meterNow = Environment.TickCount64;", 1, "S2-3"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "long readStart = QuietPassCount.Armed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;", 1, "Q-1"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "_quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);", 1, "Q-1"),

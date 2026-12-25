@@ -3923,16 +3923,16 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Le port de l'écran ne s'est pas ouvert. Fermez Flydigi Space Station et envoyez de nouveau.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>L'écran ne répond plus. Éteignez et rallumez la manette avec son propre interrupteur, puis envoyez de nouveau.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>L'écran a refusé l'image. Envoyez de nouveau.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>La manette n'est pas revenue en manette Xbox 360, donc rien n'a été envoyé. Repassez-la en mode DInput avec son propre interrupteur, puis envoyez de nouveau.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Débranchez toutes les autres manettes Xbox 360 et envoyez de nouveau. Le changement de pilote les déplacerait aussi. Une manette restée en mode Xbox repasse en mode DInput avec son propre interrupteur.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>La manette en mode Xbox n'a pas répondu comme une Apex 4, donc rien n'a été envoyé et Windows l'a récupérée. Repassez-la en mode DInput avec son propre interrupteur.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows n'a pas fait passer la manette à WinUSB, donc rien n'a été envoyé. Repassez-la en mode DInput avec son propre interrupteur.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>La manette n'est pas revenue en manette Xbox 360, donc rien n'a été envoyé.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Débranchez toutes les autres manettes Xbox 360 et envoyez de nouveau. Le changement de pilote les déplacerait aussi.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>La manette en mode Xbox n'a pas répondu comme une Apex 4, donc rien n'a été envoyé et Windows l'a récupérée.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows n'a pas fait passer la manette à WinUSB, donc rien n'a été envoyé.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Interrompu. Éteignez et rallumez la manette avec son propre interrupteur avant d'envoyer de nouveau.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Le port de l'écran ne s'est pas ouvert, donc rien n'a été envoyé. Éteignez et rallumez la manette avec son propre interrupteur, puis envoyez de nouveau.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>L'image contient plus de trames que l'écran de cette manette ne peut en contenir.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Une image est déjà en cours d'envoi vers cette manette. Attendez qu'elle soit terminée.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>L'écran a demandé l'image à une adresse où PadForge n'écrit pas, donc rien n'a été envoyé. Éteignez et rallumez la manette avec son propre interrupteur, puis envoyez de nouveau.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L'image a été envoyée, mais la manette n'est pas repassée en mode DInput. Remettez-la en mode DInput avec son propre interrupteur.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L'image a été envoyée, mais la manette n'est pas repassée en mode DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>La manette n'a pas pris la commande qui la prépare, donc rien n'a été envoyé. Vérifiez qu'elle est connectée, puis envoyez de nouveau.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>L'envoi s'est arrêté sur une erreur dans PadForge. Le fichier journal contient les détails.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Une image est encore en route vers la manette. Interrompre l'envoi ?</value></data>

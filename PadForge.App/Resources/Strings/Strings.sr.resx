@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Порт екрана се није отворио. Затворите Flydigi Space Station и пошаљите поново.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Екран је престао да одговара. Искључите и укључите контролер његовим прекидачем и пошаљите поново.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Екран је одбио слику. Пошаљите поново.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контролер се није вратио као Xbox 360 контролер, па ништа није послато. Вратите га у DInput режим његовим прекидачем и пошаљите поново.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Искључите сваки други Xbox 360 контролер и пошаљите поново. Промена драјвера би пребацила и њих. Контролер који остане у Xbox режиму враћа се у DInput режим својим прекидачем.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контролер у Xbox режиму није одговорио као Apex 4, па ништа није послато и Windows га је добио назад. Вратите га у DInput режим његовим прекидачем.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows није преместио контролер на WinUSB, па ништа није послато. Вратите га у DInput режим његовим прекидачем.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контролер се није вратио као Xbox 360 контролер, па ништа није послато.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Искључите сваки други Xbox 360 контролер и пошаљите поново. Промена драјвера би пребацила и њих.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контролер у Xbox режиму није одговорио као Apex 4, па ништа није послато и Windows га је добио назад.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows није преместио контролер на WinUSB, па ништа није послато.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Заустављено. Искључите и укључите контролер његовим прекидачем пре новог слања.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Порт екрана се није отворио, па ништа није послато. Искључите и укључите контролер његовим прекидачем и пошаљите поново.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Слика има више кадрова него што екран овог контролера може да прими.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Слика се већ шаље на овај контролер. Сачекајте да се заврши.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Екран је затражио слику на адреси на коју PadForge не уписује, па ништа није послато. Искључите и укључите контролер његовим прекидачем и пошаљите поново.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Слика је послата, али се контролер није вратио у DInput режим. Вратите га његовим прекидачем.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Слика је послата, али се контролер није вратио у DInput режим.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контролер није примио команду која га припрема, па ништа није послато. Проверите да ли је повезан и пошаљите поново.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Слање је заустављено због грешке у PadForge. Детаљи се налазе у датотеци евиденције.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Слика још иде на контролер. Зауставити слање?</value></data>

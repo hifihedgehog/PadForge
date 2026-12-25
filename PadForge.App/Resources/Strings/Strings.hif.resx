@@ -5063,16 +5063,16 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Screen ke port nai khulis. Flydigi Space Station band karo aur fir se bhejo.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Screen jawaab dewe band kar dees. Controller ke uske apan switch se Off aur On karo aur fir se bhejo.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Screen picture ke mana karis. Fir se bhejo.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controller Xbox 360 controller ke rakam wapas nai aais, isliye kuch nai bheja gaya. Ise uske apan switch se DInput mode me wapas switch karo aur fir se bhejo.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Har dusra Xbox 360 controller ke unplug karo aur fir se bhejo. Driver ke badlaw unke bhi le jaai. Xbox mode me chhoda controller uske apan switch se DInput mode me wapas jaawe hai.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox mode me controller Apex 4 ke rakam jawaab nai dees, isliye kuch nai bheja gaya aur Windows ke paas ii wapas hai. Ise uske apan switch se DInput mode me wapas switch karo.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows controller ke WinUSB pe nai le gaya, isliye kuch nai bheja gaya. Ise uske apan switch se DInput mode me wapas switch karo.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controller Xbox 360 controller ke rakam wapas nai aais, isliye kuch nai bheja gaya.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Har dusra Xbox 360 controller ke unplug karo aur fir se bhejo. Driver ke badlaw unke bhi le jaai.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox mode me controller Apex 4 ke rakam jawaab nai dees, isliye kuch nai bheja gaya aur Windows ke paas ii wapas hai.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows controller ke WinUSB pe nai le gaya, isliye kuch nai bheja gaya.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Ruk gaya. Fir se bheje se pahile controller ke uske apan switch se Off aur On karo.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Screen ke port nai khulis, isliye kuch nai bheja gaya. Controller ke uske apan switch se Off aur On karo aur fir se bhejo.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Ii controller ke screen jitna frame rakhe sake hai, picture me usse jaada hai.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Ii controller ke paas ek picture pahile se jaae rahaa hai. Iske khatam hoe ke intezaar karo.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Screen picture ke aisan address pe mangis jahan PadForge nai likhe hai, isliye kuch nai bheja gaya. Controller ke uske apan switch se Off aur On karo aur fir se bhejo.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Picture bheja gaya, lekin controller DInput mode me wapas switch nai bhais. Ise uske apan switch se wapas switch karo.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Picture bheja gaya, lekin controller DInput mode me wapas switch nai bhais.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Controller uu command nai lees jon ise taiyaar kare hai, isliye kuch nai bheja gaya. Check karo ki ii connect hai aur fir se bhejo.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge me ek error se bhejna ruk gaya. Log file me detail hai.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Controller ke paas ek picture abhi bhi jaae rahaa hai. Bhejna roke?</value></data>

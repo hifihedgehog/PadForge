@@ -1710,16 +1710,16 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Ekrāna ports neatvērās. Aizveriet Flydigi Space Station un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekrāns pārstāja atbildēt. Izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekrāns noraidīja attēlu. Nosūtiet vēlreiz.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleris neatgriezās kā Xbox 360 kontrolleris, tāpēc nekas netika nosūtīts. Pārslēdziet to atpakaļ DInput režīmā ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Atvienojiet visus citus Xbox 360 kontrollerus un nosūtiet vēlreiz. Draivera maiņa pārvietotu arī tos. Kontrolleri, kas palicis Xbox režīmā, atpakaļ DInput režīmā pārslēdz ar tā paša slēdzi.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox režīmā esošais kontrolleris neatbildēja kā Apex 4, tāpēc nekas netika nosūtīts un Windows to ir saņēmis atpakaļ. Pārslēdziet to atpakaļ DInput režīmā ar tā paša slēdzi.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nepārvietoja kontrolleri uz WinUSB, tāpēc nekas netika nosūtīts. Pārslēdziet to atpakaļ DInput režīmā ar tā paša slēdzi.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleris neatgriezās kā Xbox 360 kontrolleris, tāpēc nekas netika nosūtīts.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Atvienojiet visus citus Xbox 360 kontrollerus un nosūtiet vēlreiz. Draivera maiņa pārvietotu arī tos.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox režīmā esošais kontrolleris neatbildēja kā Apex 4, tāpēc nekas netika nosūtīts un Windows to ir saņēmis atpakaļ.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nepārvietoja kontrolleri uz WinUSB, tāpēc nekas netika nosūtīts.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Apturēts. Pirms nosūtāt vēlreiz, izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ekrāna ports neatvērās, tāpēc nekas netika nosūtīts. Izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Attēlā ir vairāk kadru, nekā var ietilpt šī kontrollera ekrānā.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Attēls šim kontrollerim jau tiek sūtīts. Pagaidiet, līdz tas beidzas.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekrāns pieprasīja attēlu adresē, uz kuru PadForge neraksta, tāpēc nekas netika nosūtīts. Izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Attēls tika nosūtīts, bet kontrolleris nepārslēdzās atpakaļ DInput režīmā. Pārslēdziet to atpakaļ ar tā paša slēdzi.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Attēls tika nosūtīts, bet kontrolleris nepārslēdzās atpakaļ DInput režīmā.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolleris nepieņēma komandu, kas to sagatavo, tāpēc nekas netika nosūtīts. Pārbaudiet, vai tas ir pievienots, un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Sūtīšana apstājās PadForge kļūdas dēļ. Informācija ir žurnāla failā.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Attēls vēl tiek sūtīts uz kontrolleri. Vai apturēt nosūtīšanu?</value></data>

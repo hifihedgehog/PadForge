@@ -1605,16 +1605,16 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Ekrano prievadas neatsidarė. Uždarykite „Flydigi Space Station“ ir siųskite dar kartą.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekranas nebeatsako. Išjunkite ir vėl įjunkite valdiklį jo paties jungikliu ir siųskite dar kartą.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekranas atmetė paveikslėlį. Siųskite dar kartą.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Valdiklis negrįžo kaip „Xbox 360“ valdiklis, todėl nieko nenusiųsta. Perjunkite jį atgal į „DInput“ režimą jo paties jungikliu ir siųskite dar kartą.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Atjunkite visus kitus „Xbox 360“ valdiklius ir siųskite dar kartą. Tvarkyklės pakeitimas paveiktų ir juos. Valdiklis, likęs „Xbox“ režimu, į „DInput“ režimą grąžinamas jo paties jungikliu.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Valdiklis „Xbox“ režimu neatsakė kaip „Apex 4“, todėl nieko nenusiųsta, o „Windows“ jį atgavo. Perjunkite jį atgal į „DInput“ režimą jo paties jungikliu.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>„Windows“ neperkėlė valdiklio į „WinUSB“, todėl nieko nenusiųsta. Perjunkite jį atgal į „DInput“ režimą jo paties jungikliu.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Valdiklis negrįžo kaip „Xbox 360“ valdiklis, todėl nieko nenusiųsta.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Atjunkite visus kitus „Xbox 360“ valdiklius ir siųskite dar kartą. Tvarkyklės pakeitimas paveiktų ir juos.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Valdiklis „Xbox“ režimu neatsakė kaip „Apex 4“, todėl nieko nenusiųsta, o „Windows“ jį atgavo.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>„Windows“ neperkėlė valdiklio į „WinUSB“, todėl nieko nenusiųsta.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Sustabdyta. Prieš siųsdami dar kartą, išjunkite ir vėl įjunkite valdiklį jo paties jungikliu.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ekrano prievadas neatsidarė, todėl nieko nebuvo išsiųsta. Išjunkite ir vėl įjunkite valdiklį jo paties jungikliu ir siųskite dar kartą.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Paveikslėlyje yra daugiau kadrų, nei telpa šio valdiklio ekrane.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Paveikslėlis į šį valdiklį jau siunčiamas. Palaukite, kol baigsis.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekranas paprašė paveikslėlio adresu, į kurį „PadForge“ nerašo, todėl nieko nebuvo išsiųsta. Išjunkite ir vėl įjunkite valdiklį jo paties jungikliu ir siųskite dar kartą.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Paveikslėlis išsiųstas, bet valdiklis negrįžo į „DInput“ režimą. Perjunkite jį atgal jo paties jungikliu.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Paveikslėlis išsiųstas, bet valdiklis negrįžo į „DInput“ režimą.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Valdiklis nepriėmė komandos, kuri jį paruošia, todėl nieko nebuvo išsiųsta. Patikrinkite, ar jis prijungtas, ir siųskite dar kartą.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Siuntimas sustojo dėl „PadForge“ klaidos. Išsami informacija yra žurnalo faile.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Paveikslėlis dar siunčiamas į valdiklį. Sustabdyti siuntimą?</value></data>

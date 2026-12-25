@@ -1607,16 +1607,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Պաստառին փորթը չբացուեցաւ։ Գոցեցէք Flydigi Space Station-ը եւ նորէն ղրկեցէք։</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Պաստառը դադրեցաւ պատասխանելէ։ Կառավարիչը իր սեփական անջատիչով մարեցէք ու վառեցէք եւ նորէն ղրկեցէք։</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Պաստառը մերժեց պատկերը։ Նորէն ղրկեցէք։</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Կառավարիչը չվերադարձաւ որպէս Xbox 360 կառավարիչ, ուստի ոչինչ ղրկուեցաւ։ Իր սեփական անջատիչով զայն վերադարձուցէք DInput ռեժիմի եւ նորէն ղրկեցէք։</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Անջատեցէք միւս բոլոր Xbox 360 կառավարիչները եւ նորէն ղրկեցէք։ Վարիչի փոփոխութիւնը զանոնք ալ պիտի փոխադրէր։ Xbox ռեժիմի մէջ մնացած կառավարիչը իր սեփական անջատիչով կը վերադառնայ DInput ռեժիմի։</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ռեժիմի մէջ եղող կառավարիչը չպատասխանեց որպէս Apex 4, ուստի ոչինչ ղրկուեցաւ եւ Windows զայն ետ ստացաւ։ Իր սեփական անջատիչով զայն վերադարձուցէք DInput ռեժիմի։</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows կառավարիչը չփոխադրեց WinUSB-ի, ուստի ոչինչ ղրկուեցաւ։ Իր սեփական անջատիչով զայն վերադարձուցէք DInput ռեժիմի։</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Կառավարիչը չվերադարձաւ որպէս Xbox 360 կառավարիչ, ուստի ոչինչ ղրկուեցաւ։</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Անջատեցէք միւս բոլոր Xbox 360 կառավարիչները եւ նորէն ղրկեցէք։ Վարիչի փոփոխութիւնը զանոնք ալ պիտի փոխադրէր։</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ռեժիմի մէջ եղող կառավարիչը չպատասխանեց որպէս Apex 4, ուստի ոչինչ ղրկուեցաւ եւ Windows զայն ետ ստացաւ։</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows կառավարիչը չփոխադրեց WinUSB-ի, ուստի ոչինչ ղրկուեցաւ։</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Կասեցուեցաւ։ Նորէն ղրկելէ առաջ կառավարիչը իր սեփական անջատիչով մարեցէք ու վառեցէք։</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Պաստառին փորթը չբացուեցաւ, ուստի ոչինչ ղրկուեցաւ։ Կառավարիչը իր սեփական անջատիչով մարեցէք ու վառեցէք եւ նորէն ղրկեցէք։</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Պատկերը աւելի շատ կադր ունի, քան այս կառավարիչին պաստառը կրնայ պահել։</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Պատկեր մը արդէն կը ղրկուի այս կառավարիչին։ Սպասեցէք, որ աւարտի։</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Պաստառը պատկերը խնդրեց հասցէի մը վրայ, ուր PadForge-ը չի գրեր, ուստի ոչինչ ղրկուեցաւ։ Կառավարիչը իր սեփական անջատիչով մարեցէք ու վառեցէք եւ նորէն ղրկեցէք։</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Պատկերը ղրկուեցաւ, բայց կառավարիչը DInput կերպին չվերադարձաւ։ Զայն իր սեփական անջատիչով վերադարձուցէք։</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Պատկերը ղրկուեցաւ, բայց կառավարիչը DInput կերպին չվերադարձաւ։</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Կառավարիչը չընդունեց զայն պատրաստող հրահանգը, ուստի ոչինչ ղրկուեցաւ։ Ստուգեցէք, որ ան միացուած է, եւ նորէն ղրկեցէք։</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Ղրկումը կասեցաւ PadForge-ի մէջ սխալի մը պատճառով։ Մանրամասնութիւնները արձանագրութեան ֆայլին մէջ են։</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Պատկեր մը տակաւին կառավարիչին կը ղրկուի։ Կասեցնե՞լ ղրկումը։</value></data>

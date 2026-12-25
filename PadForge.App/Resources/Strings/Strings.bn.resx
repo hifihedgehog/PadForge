@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>স্ক্রিনের পোর্ট খোলেনি। Flydigi Space Station বন্ধ করুন এবং আবার পাঠান।</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>স্ক্রিন সাড়া দেওয়া বন্ধ করেছে। কন্ট্রোলারের নিজস্ব সুইচে এটি বন্ধ করে আবার চালু করুন এবং আবার পাঠান।</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>স্ক্রিন ছবিটি নেয়নি। আবার পাঠান।</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>কন্ট্রোলারটি Xbox 360 কন্ট্রোলার হিসেবে ফিরে আসেনি, তাই কিছু পাঠানো হয়নি। নিজস্ব সুইচে এটিকে আবার DInput মোডে নিন এবং আবার পাঠান।</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>অন্য সব Xbox 360 কন্ট্রোলার খুলে নিন এবং আবার পাঠান। ড্রাইভার বদলালে সেগুলোও সরে যাবে। Xbox মোডে থেকে যাওয়া কন্ট্রোলার নিজস্ব সুইচে আবার DInput মোডে ফেরে।</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox মোডে থাকা কন্ট্রোলার Apex 4 হিসেবে সাড়া দেয়নি, তাই কিছু পাঠানো হয়নি এবং Windows এটি ফিরে পেয়েছে। নিজস্ব সুইচে এটিকে আবার DInput মোডে নিন।</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows কন্ট্রোলারটিকে WinUSB-তে সরায়নি, তাই কিছু পাঠানো হয়নি। নিজস্ব সুইচে এটিকে আবার DInput মোডে নিন।</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>কন্ট্রোলারটি Xbox 360 কন্ট্রোলার হিসেবে ফিরে আসেনি, তাই কিছু পাঠানো হয়নি।</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>অন্য সব Xbox 360 কন্ট্রোলার খুলে নিন এবং আবার পাঠান। ড্রাইভার বদলালে সেগুলোও সরে যাবে।</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox মোডে থাকা কন্ট্রোলার Apex 4 হিসেবে সাড়া দেয়নি, তাই কিছু পাঠানো হয়নি এবং Windows এটি ফিরে পেয়েছে।</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows কন্ট্রোলারটিকে WinUSB-তে সরায়নি, তাই কিছু পাঠানো হয়নি।</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>থামানো হয়েছে। আবার পাঠানোর আগে কন্ট্রোলারের নিজস্ব সুইচে এটি বন্ধ করে আবার চালু করুন।</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>স্ক্রিনের পোর্ট খোলেনি, তাই কিছু পাঠানো হয়নি। কন্ট্রোলারের নিজস্ব সুইচে এটি বন্ধ করে আবার চালু করুন এবং আবার পাঠান।</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ছবিটিতে এই কন্ট্রোলারের স্ক্রিনের ধারণক্ষমতার চেয়ে বেশি ফ্রেম আছে।</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>এই কন্ট্রোলারে আগে থেকেই একটি ছবি যাচ্ছে। সেটি শেষ হওয়া পর্যন্ত অপেক্ষা করুন।</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>স্ক্রিন এমন একটি ঠিকানায় ছবিটি চেয়েছে, যেখানে PadForge লেখে না, তাই কিছু পাঠানো হয়নি। কন্ট্রোলারের নিজস্ব সুইচে এটি বন্ধ করে আবার চালু করুন এবং আবার পাঠান।</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ছবিটি পাঠানো হয়েছে, কিন্তু কন্ট্রোলার DInput মোডে ফিরে যায়নি। কন্ট্রোলারের নিজস্ব সুইচে সেটিকে ফিরিয়ে আনুন।</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ছবিটি পাঠানো হয়েছে, কিন্তু কন্ট্রোলার DInput মোডে ফিরে যায়নি।</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>কন্ট্রোলার তাকে প্রস্তুত করার কমান্ডটি নেয়নি, তাই কিছু পাঠানো হয়নি। এটি সংযুক্ত আছে কি না দেখুন এবং আবার পাঠান।</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge-এর একটি ত্রুটিতে পাঠানো থেমে গেছে। বিস্তারিত লগ ফাইলে আছে।</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>একটি ছবি এখনও কন্ট্রোলারে যাচ্ছে। পাঠানো থামাবেন?</value></data>

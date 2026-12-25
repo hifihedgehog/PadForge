@@ -1710,16 +1710,16 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>A képernyő portja nem nyílt meg. Zárja be a Flydigi Space Station programot, és küldje újra.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>A képernyő nem válaszol többé. Kapcsolja ki és be a kontrollert a saját kapcsolójával, és küldje újra.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>A képernyő visszautasította a képet. Küldje újra.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>A kontroller nem Xbox 360 kontrollerként jött vissza, ezért nem ment el semmi. Kapcsolja vissza DInput módba a saját kapcsolójával, és küldje újra.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Húzza ki az összes többi Xbox 360 kontrollert, és küldje újra. Az illesztőprogram cseréje őket is áthelyezné. Az Xbox módban maradt kontrollert a saját kapcsolójával kapcsolhatja vissza DInput módba.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Az Xbox módban lévő kontroller nem Apex 4 kontrollerként válaszolt, ezért nem ment el semmi, és a Windows visszakapta. Kapcsolja vissza DInput módba a saját kapcsolójával.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>A Windows nem helyezte át a kontrollert WinUSB-re, ezért nem ment el semmi. Kapcsolja vissza DInput módba a saját kapcsolójával.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>A kontroller nem Xbox 360 kontrollerként jött vissza, ezért nem ment el semmi.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Húzza ki az összes többi Xbox 360 kontrollert, és küldje újra. Az illesztőprogram cseréje őket is áthelyezné.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Az Xbox módban lévő kontroller nem Apex 4 kontrollerként válaszolt, ezért nem ment el semmi, és a Windows visszakapta.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>A Windows nem helyezte át a kontrollert WinUSB-re, ezért nem ment el semmi.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Leállítva. Kapcsolja ki és be a kontrollert a saját kapcsolójával, mielőtt újra küldene.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>A képernyő portja nem nyílt meg, ezért semmi sem lett elküldve. Kapcsolja ki és be a kontrollert a saját kapcsolójával, és küldje újra.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>A képnek több képkockája van, mint amennyit a kontroller képernyője elfogad.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Már küldés alatt van egy kép ennek a kontrollernek. Várja meg, amíg befejeződik.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>A képernyő a képet olyan címre kérte, amelyre a PadForge nem ír, ezért semmi sem lett elküldve. Kapcsolja ki és be a kontrollert a saját kapcsolójával, és küldje újra.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A kép elküldve, de a kontroller nem váltott vissza DInput módba. Váltson vissza a saját kapcsolójával.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A kép elküldve, de a kontroller nem váltott vissza DInput módba.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>A kontroller nem fogadta el az előkészítő parancsot, ezért semmi sem lett elküldve. Ellenőrizze, hogy csatlakoztatva van-e, és küldje újra.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>A küldést a PadForge egyik hibája állította le. A naplófájl tartalmazza a részleteket.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Még folyamatban van egy kép küldése a kontrollerre. Leállítja a küldést?</value></data>

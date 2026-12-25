@@ -3945,16 +3945,16 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>La porta dello schermo non si è aperta. Chiudi Flydigi Space Station e invia di nuovo.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Lo schermo ha smesso di rispondere. Spegni e riaccendi il controller con il suo interruttore e invia di nuovo.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Lo schermo ha rifiutato l'immagine. Invia di nuovo.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il controller non è tornato come controller Xbox 360, quindi non è stato inviato nulla. Riportalo in modalità DInput con il suo interruttore e invia di nuovo.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Scollega ogni altro controller Xbox 360 e invia di nuovo. Il cambio di driver sposterebbe anche quelli. Un controller rimasto in modalità Xbox torna in modalità DInput con il suo interruttore.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il controller in modalità Xbox non ha risposto come un Apex 4, quindi non è stato inviato nulla e Windows lo ha riavuto. Riportalo in modalità DInput con il suo interruttore.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows non ha spostato il controller su WinUSB, quindi non è stato inviato nulla. Riportalo in modalità DInput con il suo interruttore.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il controller non è tornato come controller Xbox 360, quindi non è stato inviato nulla.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Scollega ogni altro controller Xbox 360 e invia di nuovo. Il cambio di driver sposterebbe anche quelli.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il controller in modalità Xbox non ha risposto come un Apex 4, quindi non è stato inviato nulla e Windows lo ha riavuto.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows non ha spostato il controller su WinUSB, quindi non è stato inviato nulla.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Interrotto. Spegni e riaccendi il controller con il suo interruttore prima di inviare di nuovo.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>La porta dello schermo non si è aperta, quindi non è stato inviato nulla. Spegni e riaccendi il controller con il suo interruttore e invia di nuovo.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>L'immagine ha più fotogrammi di quanti ne contenga lo schermo di questo controller.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Un'immagine è già in invio a questo controller. Attendi che finisca.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Lo schermo ha chiesto l'immagine a un indirizzo in cui PadForge non scrive, quindi non è stato inviato nulla. Spegni e riaccendi il controller con il suo interruttore e invia di nuovo.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L'immagine è stata inviata, ma il controller non è tornato alla modalità DInput. Riportalo alla modalità DInput con il suo interruttore.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L'immagine è stata inviata, ma il controller non è tornato alla modalità DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Il controller non ha accettato il comando che lo prepara, quindi non è stato inviato nulla. Controlla che sia connesso e invia di nuovo.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>L'invio si è interrotto per un errore in PadForge. Il file di log contiene i dettagli.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Un'immagine sta ancora arrivando al controller. Interrompere l'invio?</value></data>

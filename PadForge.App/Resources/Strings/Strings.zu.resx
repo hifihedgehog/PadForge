@@ -5472,16 +5472,16 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Imbobo yesikrini ayivulekanga. Vala i-Flydigi Space Station bese uthumela futhi.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Isikrini siyekile ukuphendula. Cisha bese uvula isilawuli ngeswishi yaso bese uthumela futhi.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Isikrini senqabile isithombe. Thumela futhi.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Isilawuli asibuyanga njengesilawuli se-Xbox 360, ngakho akukho okuthunyelwe. Sibuyisele kumodi ye-DInput ngeswishi yaso bese uthumela futhi.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Khipha zonke ezinye izilawuli ze-Xbox 360 bese uthumela futhi. Ukushintsha kwedrayiva kungazisusa nazo. Isilawuli esisele kumodi ye-Xbox sibuyela kumodi ye-DInput ngeswishi yaso.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Isilawuli esikumodi ye-Xbox asiphendulanga njenge-Apex 4, ngakho akukho okuthunyelwe futhi i-Windows isiphinde yasithola. Sibuyisele kumodi ye-DInput ngeswishi yaso.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>I-Windows ayisisusanga isilawuli ukusiyisa ku-WinUSB, ngakho akukho okuthunyelwe. Sibuyisele kumodi ye-DInput ngeswishi yaso.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Isilawuli asibuyanga njengesilawuli se-Xbox 360, ngakho akukho okuthunyelwe.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Khipha zonke ezinye izilawuli ze-Xbox 360 bese uthumela futhi. Ukushintsha kwedrayiva kungazisusa nazo.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Isilawuli esikumodi ye-Xbox asiphendulanga njenge-Apex 4, ngakho akukho okuthunyelwe futhi i-Windows isiphinde yasithola.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>I-Windows ayisisusanga isilawuli ukusiyisa ku-WinUSB, ngakho akukho okuthunyelwe.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Kumisiwe. Cisha bese uvula isilawuli ngeswishi yaso ngaphambi kokuthi uthumele futhi.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Imbobo yesikrini ayivulekanga, ngakho akukho okuthunyelwe. Cisha bese uvula isilawuli ngeswishi yaso bese uthumela futhi.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Isithombe sinamafreyimu amaningi kunalawo isikrini salesi silawuli esingawagcina.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Kukhona isithombe esivele sithunyelwa kulesi silawuli. Linda size siqede.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Isikrini sicele isithombe ekhelini i-PadForge engabhali kulo, ngakho akukho okuthunyelwe. Cisha bese uvula isilawuli ngeswishi yaso bese uthumela futhi.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Isithombe sithunyelwe, kodwa isilawuli asibuyelanga kumodi ye-DInput. Sibuyisele ngeswishi yaso.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Isithombe sithunyelwe, kodwa isilawuli asibuyelanga kumodi ye-DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Isilawuli asamukelanga umyalo osilungiselelayo, ngakho akukho okuthunyelwe. Hlola ukuthi sixhunyiwe bese uthumela futhi.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Ukuthumela kumiswe yiphutha ku-PadForge. Ifayela lelogi linemininingwane.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Isithombe sisathunyelwa esilawulini. Misa ukuthumela?</value></data>

@@ -1602,16 +1602,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>ಪರದೆಯ ಪೋರ್ಟ್ ತೆರೆಯಲಿಲ್ಲ. Flydigi Space Station ಅನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>ಪರದೆ ಪ್ರತಿಕ್ರಿಯಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. ಕಂಟ್ರೋಲರ್‌ನ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>ಪರದೆ ಚಿತ್ರವನ್ನು ತಿರಸ್ಕರಿಸಿತು. ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ Xbox 360 ಕಂಟ್ರೋಲರ್ ಆಗಿ ಮರಳಿ ಬರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ. ಅದರ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ DInput ಮೋಡ್‌ಗೆ ಮತ್ತೆ ಬದಲಾಯಿಸಿ ಮತ್ತು ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ಇತರ ಎಲ್ಲಾ Xbox 360 ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ತೆಗೆದು ಮತ್ತೆ ಕಳುಹಿಸಿ. ಡ್ರೈವರ್ ಬದಲಾವಣೆ ಅವನ್ನೂ ಸರಿಸುತ್ತದೆ. Xbox ಮೋಡ್‌ನಲ್ಲಿ ಉಳಿದ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಅದರ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ DInput ಮೋಡ್‌ಗೆ ಹಿಂತಿರುಗಿಸಿ.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ಮೋಡ್‌ನಲ್ಲಿದ್ದ ಕಂಟ್ರೋಲರ್ Apex 4 ಆಗಿ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ ಮತ್ತು Windows ಗೆ ಅದು ಮರಳಿ ಸಿಕ್ಕಿದೆ. ಅದರ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ DInput ಮೋಡ್‌ಗೆ ಮತ್ತೆ ಬದಲಾಯಿಸಿ.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ಕಂಟ್ರೋಲರ್ ಅನ್ನು WinUSB ಗೆ ಸರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ. ಅದರ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ DInput ಮೋಡ್‌ಗೆ ಮತ್ತೆ ಬದಲಾಯಿಸಿ.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ Xbox 360 ಕಂಟ್ರೋಲರ್ ಆಗಿ ಮರಳಿ ಬರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ಇತರ ಎಲ್ಲಾ Xbox 360 ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ತೆಗೆದು ಮತ್ತೆ ಕಳುಹಿಸಿ. ಡ್ರೈವರ್ ಬದಲಾವಣೆ ಅವನ್ನೂ ಸರಿಸುತ್ತದೆ.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ಮೋಡ್‌ನಲ್ಲಿದ್ದ ಕಂಟ್ರೋಲರ್ Apex 4 ಆಗಿ ಪ್ರತಿಕ್ರಿಯಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ ಮತ್ತು Windows ಗೆ ಅದು ಮರಳಿ ಸಿಕ್ಕಿದೆ.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ಕಂಟ್ರೋಲರ್ ಅನ್ನು WinUSB ಗೆ ಸರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಿಲ್ಲ.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಮತ್ತೆ ಕಳುಹಿಸುವ ಮೊದಲು ಕಂಟ್ರೋಲರ್‌ನ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>ಪರದೆಯ ಪೋರ್ಟ್ ತೆರೆಯಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಕಂಟ್ರೋಲರ್‌ನ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ಚಿತ್ರದಲ್ಲಿ ಈ ಕಂಟ್ರೋಲರ್‌ನ ಪರದೆ ಹಿಡಿಯಬಲ್ಲುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಫ್ರೇಮ್‌ಗಳಿವೆ.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ಗೆ ಈಗಾಗಲೇ ಒಂದು ಚಿತ್ರ ಹೋಗುತ್ತಿದೆ. ಅದು ಮುಗಿಯುವವರೆಗೆ ಕಾಯಿರಿ.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge ಬರೆಯದ ವಿಳಾಸದಲ್ಲಿ ಪರದೆ ಚಿತ್ರವನ್ನು ಕೇಳಿತು, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಕಂಟ್ರೋಲರ್‌ನ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ ಅದನ್ನು ಆಫ್ ಮಾಡಿ ಆನ್ ಮಾಡಿ, ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ಚಿತ್ರವನ್ನು ಕಳುಹಿಸಲಾಯಿತು, ಆದರೆ ಕಂಟ್ರೋಲರ್ ಮತ್ತೆ DInput ಮೋಡ್‌ಗೆ ಬದಲಾಗಲಿಲ್ಲ. ಅದರ ಸ್ವಂತ ಸ್ವಿಚ್‌ನಿಂದ ಅದನ್ನು ಮತ್ತೆ ಬದಲಾಯಿಸಿ.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ಚಿತ್ರವನ್ನು ಕಳುಹಿಸಲಾಯಿತು, ಆದರೆ ಕಂಟ್ರೋಲರ್ ಮತ್ತೆ DInput ಮೋಡ್‌ಗೆ ಬದಲಾಗಲಿಲ್ಲ.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಸಿದ್ಧಗೊಳಿಸುವ ಆಜ್ಞೆಯನ್ನು ಅದು ಸ್ವೀಕರಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಅದು ಸಂಪರ್ಕದಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಕಳುಹಿಸಿ.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge ನಲ್ಲಿನ ದೋಷದಿಂದ ಕಳುಹಿಸುವಿಕೆ ನಿಂತಿತು. ಲಾಗ್ ಫೈಲ್‌ನಲ್ಲಿ ವಿವರಗಳಿವೆ.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ಚಿತ್ರ ಇನ್ನೂ ಕಂಟ್ರೋಲರ್‌ಗೆ ಹೋಗುತ್ತಿದೆ. ಕಳುಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ?</value></data>

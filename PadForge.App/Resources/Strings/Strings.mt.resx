@@ -1609,16 +1609,16 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Il-port tal-iskrin ma nfetaħx. Agħlaq Flydigi Space Station u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>L-iskrin waqaf iwieġeb. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>L-iskrin irrifjuta l-istampa. Ibgħat mill-ġdid.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il-kontrollur ma reġax deher bħala kontrollur Xbox 360, għalhekk ma nbagħat xejn. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Aqla' kull kontrollur ieħor Xbox 360 u ibgħat mill-ġdid. Il-bidla tad-driver tmexxihom ukoll. Kontrollur li jibqa' fil-modalità Xbox jerġa' għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il-kontrollur fil-modalità Xbox ma wieġebx bħala Apex 4, għalhekk ma nbagħat xejn u Windows reġa' ħadu. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ma mexxiex il-kontrollur għal WinUSB, għalhekk ma nbagħat xejn. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il-kontrollur ma reġax deher bħala kontrollur Xbox 360, għalhekk ma nbagħat xejn.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Aqla' kull kontrollur ieħor Xbox 360 u ibgħat mill-ġdid. Il-bidla tad-driver tmexxihom ukoll.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il-kontrollur fil-modalità Xbox ma wieġebx bħala Apex 4, għalhekk ma nbagħat xejn u Windows reġa' ħadu.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ma mexxiex il-kontrollur għal WinUSB, għalhekk ma nbagħat xejn.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Twaqqaf. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu qabel ma tibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Il-port tal-iskrin ma nfetaħx, allura ma ntbagħat xejn. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>L-istampa fiha aktar frejms milli jesa' l-iskrin ta' dan il-kontrollur.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Stampa diġà qed tintbagħat lil dan il-kontrollur. Stenna li tispiċċa.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>L-iskrin talab l-istampa f'indirizz li PadForge ma jikteb fih, allura ma ntbagħat xejn. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L-istampa ntbagħtet, imma l-kontrollur ma reġax għal modalità DInput. Erġa' biddlu bl-iswiċċ tiegħu.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>L-istampa ntbagħtet, imma l-kontrollur ma reġax għal modalità DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Il-kontrollur ma aċċettax il-kmand li jipprepara, allura ma ntbagħat xejn. Iċċekkja li huwa konness u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>L-ibgħat waqaf minħabba żball ġewwa PadForge. Il-fajl tal-log fih id-dettalji.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Stampa għadha sejra lejn il-kontrollur. Twaqqaf l-ibgħat?</value></data>

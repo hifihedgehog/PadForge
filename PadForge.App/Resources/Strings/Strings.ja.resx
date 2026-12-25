@@ -3923,16 +3923,16 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>画面のポートを開けませんでした。Flydigi Space Station を閉じて、もう一度送信してください。</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>画面が応答しなくなりました。コントローラー本体のスイッチでオフにしてからオンにし、もう一度送信してください。</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>画面が画像を受け付けませんでした。もう一度送信してください。</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>コントローラーが Xbox 360 コントローラーとして戻らなかったため、何も送信されていません。本体のスイッチで DInput モードに戻してから、もう一度送信してください。</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ほかの Xbox 360 コントローラーをすべて取り外してから、もう一度送信してください。ドライバーの変更はそれらにも及ぶためです。Xbox モードのままのコントローラーは、本体のスイッチで DInput モードに戻せます。</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox モードのコントローラーが Apex 4 として応答しなかったため、何も送信されず、Windows に戻っています。本体のスイッチで DInput モードに戻してください。</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows がコントローラーを WinUSB に移せなかったため、何も送信されていません。本体のスイッチで DInput モードに戻してください。</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>コントローラーが Xbox 360 コントローラーとして戻らなかったため、何も送信されていません。</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ほかの Xbox 360 コントローラーをすべて取り外してから、もう一度送信してください。ドライバーの変更はそれらにも及ぶためです。</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox モードのコントローラーが Apex 4 として応答しなかったため、何も送信されず、Windows に戻っています。</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows がコントローラーを WinUSB に移せなかったため、何も送信されていません。</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>停止しました。もう一度送信する前に、コントローラー本体のスイッチでオフにしてからオンにしてください。</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>画面のポートを開けなかったため、何も送信されませんでした。コントローラー本体のスイッチでオフにしてからオンにし、もう一度送信してください。</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>画像のフレーム数が、このコントローラーの画面に保存できる数を超えています。</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>このコントローラーにはすでに画像を送信中です。完了するまでお待ちください。</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>画面が、PadForge が書き込まないアドレスへの画像の書き込みを要求したため、何も送信されませんでした。コントローラー本体のスイッチでオフにしてからオンにし、もう一度送信してください。</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>画像は送信されましたが、コントローラーが DInput モードに戻りませんでした。コントローラー本体のスイッチで戻してください。</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>画像は送信されましたが、コントローラーが DInput モードに戻りませんでした。</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>コントローラーが準備のコマンドを受け付けなかったため、何も送信されませんでした。接続されていることを確認して、もう一度送信してください。</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge のエラーにより送信が停止しました。詳細はログファイルを確認してください。</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>コントローラーへ画像を送信中です。送信を中止しますか？</value></data>

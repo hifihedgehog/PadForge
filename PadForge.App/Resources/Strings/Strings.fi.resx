@@ -1710,16 +1710,16 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Näytön portti ei avautunut. Sulje Flydigi Space Station ja lähetä uudelleen.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Näyttö lakkasi vastaamasta. Katkaise ohjaimesta virta ja kytke se takaisin ohjaimen omalla kytkimellä ja lähetä uudelleen.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Näyttö hylkäsi kuvan. Lähetä uudelleen.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ohjain ei palannut Xbox 360 -ohjaimena, joten mitään ei lähetetty. Vaihda se takaisin DInput-tilaan ohjaimen omalla kytkimellä ja lähetä uudelleen.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Irrota kaikki muut Xbox 360 -ohjaimet ja lähetä uudelleen. Ajurin vaihto siirtäisi nekin. Xbox-tilaan jäänyt ohjain palaa DInput-tilaan ohjaimen omalla kytkimellä.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox-tilassa ollut ohjain ei vastannut Apex 4 -ohjaimena, joten mitään ei lähetetty ja Windows sai sen takaisin. Vaihda se takaisin DInput-tilaan ohjaimen omalla kytkimellä.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ei siirtänyt ohjainta WinUSB:hen, joten mitään ei lähetetty. Vaihda se takaisin DInput-tilaan ohjaimen omalla kytkimellä.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ohjain ei palannut Xbox 360 -ohjaimena, joten mitään ei lähetetty.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Irrota kaikki muut Xbox 360 -ohjaimet ja lähetä uudelleen. Ajurin vaihto siirtäisi nekin.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox-tilassa ollut ohjain ei vastannut Apex 4 -ohjaimena, joten mitään ei lähetetty ja Windows sai sen takaisin.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ei siirtänyt ohjainta WinUSB:hen, joten mitään ei lähetetty.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Pysäytetty. Katkaise ohjaimesta virta ja kytke se takaisin ohjaimen omalla kytkimellä ennen kuin lähetät uudelleen.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Näytön portti ei avautunut, joten mitään ei lähetetty. Katkaise ohjaimesta virta ja kytke se takaisin ohjaimen omalla kytkimellä ja lähetä uudelleen.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Kuvassa on enemmän ruutuja kuin tämän ohjaimen näyttöön mahtuu.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Tälle ohjaimelle lähetetään jo kuvaa. Odota, että se valmistuu.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Näyttö pyysi kuvaa osoitteeseen, johon PadForge ei kirjoita, joten mitään ei lähetetty. Katkaise ohjaimesta virta ja kytke se takaisin ohjaimen omalla kytkimellä ja lähetä uudelleen.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Kuva lähetettiin, mutta ohjain ei palannut DInput-tilaan. Palauta se takaisin ohjaimen omalla kytkimellä.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Kuva lähetettiin, mutta ohjain ei palannut DInput-tilaan.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Ohjain ei ottanut vastaan komentoa, joka valmistelee sen, joten mitään ei lähetetty. Tarkista, että se on yhdistetty, ja lähetä uudelleen.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Lähetys pysähtyi PadForge-sovelluksen virheeseen. Lokitiedostossa on tarkemmat tiedot.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Kuvaa lähetetään vielä ohjaimeen. Pysäytetäänkö lähetys?</value></data>

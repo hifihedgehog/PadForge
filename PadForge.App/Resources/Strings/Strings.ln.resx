@@ -5144,16 +5144,16 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port ya écran efungwamaki te. Kanga Flydigi Space Station mpe tinda lisusu.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Écran etiki koyanola. Kufisa mpe pelisa manette na interrupteur na yango moko mpe tinda lisusu.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Écran eboyi elili. Tinda lisusu.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Manette ezongaki te lokola manette ya Xbox 360, yango wana eloko moko te etindamaki. Zongisa yango na mode DInput na interrupteur na yango moko mpe tinda lisusu.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Longola ba manette mosusu nyonso ya Xbox 360 mpe tinda lisusu. Mbongwana ya driver ekobongola mpe yango. Mpo na manette oyo etikali na mode Xbox, zongisa yango na mode DInput na interrupteur na yango moko.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Manette na mode Xbox eyanolaki te lokola Apex 4, yango wana eloko moko te etindamaki mpe Windows ezwi yango lisusu. Zongisa yango na mode DInput na interrupteur na yango moko.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows etyaki manette na WinUSB te, yango wana eloko moko te etindamaki. Zongisa yango na mode DInput na interrupteur na yango moko.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Manette ezongaki te lokola manette ya Xbox 360, yango wana eloko moko te etindamaki.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Longola ba manette mosusu nyonso ya Xbox 360 mpe tinda lisusu. Mbongwana ya driver ekobongola mpe yango.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Manette na mode Xbox eyanolaki te lokola Apex 4, yango wana eloko moko te etindamaki mpe Windows ezwi yango lisusu.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows etyaki manette na WinUSB te, yango wana eloko moko te etindamaki.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Etelemi. Kufisa mpe pelisa manette na interrupteur na yango moko liboso otinda lisusu.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port ya écran efungwamaki te, yango wana eloko moko etindamaki te. Kufisa mpe pelisa manette na interrupteur na yango moko mpe tinda lisusu.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Elili ezali na ba frame ebele koleka oyo écran ya manette oyo ekoki kobomba.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Elili moko ezali kokende na manette oyo. Zela ete esila.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Écran esengaki elili na adresse oyo PadForge ekomaka te, yango wana eloko moko etindamaki te. Kufisa mpe pelisa manette na interrupteur na yango moko mpe tinda lisusu.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Elili etindamaki, kasi manette ezongaki na mode DInput te. Zongisa yango na interrupteur na yango moko.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Elili etindamaki, kasi manette ezongaki na mode DInput te.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Manette endimaki te commande oyo ebongisaka yango, yango wana eloko moko etindamaki te. Tala soki ekangisami mpe tinda lisusu.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Botindi etelemi mpo na libunga moko kati na PadForge. Fichier ya log ezali na ba détail.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Elili ezali kaka kokende na manette. Kotelemisa kotinda?</value></data>

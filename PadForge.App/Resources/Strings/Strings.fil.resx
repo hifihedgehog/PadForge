@@ -1609,16 +1609,16 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Hindi nabuksan ang port ng screen. Isara ang Flydigi Space Station at magpadala ulit.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Tumigil sa pagsagot ang screen. I-off at i-on ang controller gamit ang sarili nitong switch at magpadala ulit.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Tinanggihan ng screen ang larawan. Magpadala ulit.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Hindi bumalik ang controller bilang Xbox 360 controller, kaya walang naipadala. Ibalik ito sa DInput mode gamit ang sarili nitong switch at magpadala ulit.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tanggalin sa saksakan ang bawat ibang Xbox 360 controller at magpadala ulit. Madadamay rin sila sa pagpapalit ng driver. Ang controller na naiwan sa Xbox mode ay ibinabalik sa DInput mode gamit ang sarili nitong switch.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Hindi sumagot bilang Apex 4 ang controller sa Xbox mode, kaya walang naipadala at nasa Windows na ulit ito. Ibalik ito sa DInput mode gamit ang sarili nitong switch.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Hindi nailipat ng Windows ang controller sa WinUSB, kaya walang naipadala. Ibalik ito sa DInput mode gamit ang sarili nitong switch.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Hindi bumalik ang controller bilang Xbox 360 controller, kaya walang naipadala.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tanggalin sa saksakan ang bawat ibang Xbox 360 controller at magpadala ulit. Madadamay rin sila sa pagpapalit ng driver.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Hindi sumagot bilang Apex 4 ang controller sa Xbox mode, kaya walang naipadala at nasa Windows na ulit ito.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Hindi nailipat ng Windows ang controller sa WinUSB, kaya walang naipadala.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Itinigil. I-off at i-on ang controller gamit ang sarili nitong switch bago magpadala ulit.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Hindi nabuksan ang port ng screen, kaya walang naipadala. I-off at i-on ang controller gamit ang sarili nitong switch at magpadala ulit.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Mas maraming frame ang larawan kaysa sa kayang hawakan ng screen ng controller na ito.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>May larawang ipinapadala na sa controller na ito. Hintaying matapos ito.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Humiling ang screen ng larawan sa address na hindi sinusulatan ng PadForge, kaya walang naipadala. I-off at i-on ang controller gamit ang sarili nitong switch at magpadala ulit.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Naipadala ang larawan, pero hindi bumalik ang controller sa DInput mode. Ibalik ito gamit ang sarili nitong switch.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Naipadala ang larawan, pero hindi bumalik ang controller sa DInput mode.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Hindi tinanggap ng controller ang command na naghahanda rito, kaya walang naipadala. Tiyaking nakakonekta ito at magpadala ulit.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Huminto ang pagpapadala dahil sa error sa PadForge. Nasa log file ang mga detalye.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>May larawang ipinapadala pa sa controller. Ihinto ang pagpapadala?</value></data>

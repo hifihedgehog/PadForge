@@ -1609,16 +1609,16 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pantailaren atakak ez du ireki. Itxi Flydigi Space Station eta bidali berriro.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Pantailak erantzuteari utzi dio. Itzali eta piztu kontrolagailua bere etengailuarekin eta bidali berriro.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Pantailak irudia baztertu du. Bidali berriro.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolagailua ez da Xbox 360 kontrolagailu gisa itzuli, beraz ez da ezer bidali. Aldatu berriro DInput modura bere etengailuarekin eta bidali berriro.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deskonektatu beste Xbox 360 kontrolagailu guztiak eta bidali berriro. Kontrolatzailearen aldaketak horiek ere mugituko lituzke. Xbox moduan geratu den kontrolagailua DInput modura itzultzen da bere etengailuarekin.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox moduko kontrolagailuak ez du Apex 4 gisa erantzun, beraz ez da ezer bidali eta Windows-ek berreskuratu du. Aldatu berriro DInput modura bere etengailuarekin.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-ek ez du kontrolagailua WinUSB-ra mugitu, beraz ez da ezer bidali. Aldatu berriro DInput modura bere etengailuarekin.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolagailua ez da Xbox 360 kontrolagailu gisa itzuli, beraz ez da ezer bidali.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deskonektatu beste Xbox 360 kontrolagailu guztiak eta bidali berriro. Kontrolatzailearen aldaketak horiek ere mugituko lituzke.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox moduko kontrolagailuak ez du Apex 4 gisa erantzun, beraz ez da ezer bidali eta Windows-ek berreskuratu du.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-ek ez du kontrolagailua WinUSB-ra mugitu, beraz ez da ezer bidali.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Geldituta. Itzali eta piztu kontrolagailua bere etengailuarekin berriro bidali aurretik.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pantailaren atakak ez du ireki, beraz ez da ezer bidali. Itzali eta piztu kontrolagailua bere etengailuarekin eta bidali berriro.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Irudiak kontrolagailu honen pantailak har dezakeena baino fotograma gehiago ditu.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Irudi bat jada bidaltzen ari da kontrolagailu honetara. Itxaron amaitu arte.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Pantailak irudia PadForge-k idazten ez duen helbide batean eskatu du, beraz ez da ezer bidali. Itzali eta piztu kontrolagailua bere etengailuarekin eta bidali berriro.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Irudia bidali da, baina kontrolagailua ez da DInput modura itzuli. Itzuli ezazu bere etengailuarekin.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Irudia bidali da, baina kontrolagailua ez da DInput modura itzuli.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolagailuak ez du prestatzen duen agindua hartu, beraz ez da ezer bidali. Egiaztatu konektatuta dagoela eta bidali berriro.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Bidalketa PadForge-ren errore batean gelditu da. Log fitxategian dago xehetasunen berri.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Irudi bat oraindik kontrolagailura doa. Bidalketa gelditu?</value></data>

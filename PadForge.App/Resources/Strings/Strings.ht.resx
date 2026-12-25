@@ -1256,16 +1256,16 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pò ekran an pa louvri. Fèmen Flydigi Space Station epi voye ankò.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekran an sispann reponn. Etenn kontwolè a epi limen l ak pwòp entèriptè li, epi voye ankò.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekran an refize imaj la. Voye ankò.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontwolè a pa retounen kòm yon kontwolè Xbox 360, kidonk anyen pa t voye. Remete l nan mòd DInput ak pwòp entèriptè li epi voye ankò.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Debranche tout lòt kontwolè Xbox 360 epi voye ankò. Chanjman drayvè a ta deplase yo tou. Yon kontwolè ki rete nan mòd Xbox retounen nan mòd DInput ak pwòp entèriptè li.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontwolè ki nan mòd Xbox la pa reponn kòm yon Apex 4, kidonk anyen pa t voye epi Windows reprann li. Remete l nan mòd DInput ak pwòp entèriptè li.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows pa t fè kontwolè a pase sou WinUSB, kidonk anyen pa t voye. Remete l nan mòd DInput ak pwòp entèriptè li.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontwolè a pa retounen kòm yon kontwolè Xbox 360, kidonk anyen pa t voye.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Debranche tout lòt kontwolè Xbox 360 epi voye ankò. Chanjman drayvè a ta deplase yo tou.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontwolè ki nan mòd Xbox la pa reponn kòm yon Apex 4, kidonk anyen pa t voye epi Windows reprann li.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows pa t fè kontwolè a pase sou WinUSB, kidonk anyen pa t voye.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Kanpe. Etenn kontwolè a epi limen l ak pwòp entèriptè li anvan ou voye ankò.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pò ekran an pa louvri, kidonk anyen pa t voye. Etenn kontwolè a epi limen l ak pwòp entèriptè li, epi voye ankò.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Imaj la gen plis ankadreman pase sa ekran kontwolè sa a ka kenbe.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Gen yon imaj k ap voye nan kontwolè sa a deja. Tann li fini.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekran an mande imaj la nan yon adrès kote PadForge pa ekri, kidonk anyen pa t voye. Etenn kontwolè a epi limen l ak pwòp entèriptè li, epi voye ankò.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imaj la voye, men kontwolè a pa t retounen nan mòd DInput. Remete l ak pwòp entèriptè li.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imaj la voye, men kontwolè a pa t retounen nan mòd DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontwolè a pa t pran kòmand ki prepare l la, kidonk anyen pa t voye. Verifye li konekte epi voye ankò.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Voye a kanpe sou yon erè nan PadForge. Fichye jounal la gen detay yo.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Yon imaj toujou ap ale nan kontwolè a. Kanpe voye a?</value></data>

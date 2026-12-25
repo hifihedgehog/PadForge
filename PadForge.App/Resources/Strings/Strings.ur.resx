@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>اسکرین کا پورٹ نہیں کھلا۔ Flydigi Space Station بند کریں اور دوبارہ بھیجیں۔</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>اسکرین نے جواب دینا بند کر دیا۔ کنٹرولر کو اس کے اپنے سوئچ سے بند کر کے دوبارہ چالو کریں اور دوبارہ بھیجیں۔</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>اسکرین نے تصویر قبول نہیں کی۔ دوبارہ بھیجیں۔</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کنٹرولر Xbox 360 کنٹرولر کے طور پر واپس نہیں آیا، اس لیے کچھ نہیں بھیجا گیا۔ اسے اس کے اپنے سوئچ سے واپس DInput موڈ میں کریں اور دوبارہ بھیجیں۔</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>باقی تمام Xbox 360 کنٹرولرز نکال دیں اور دوبارہ بھیجیں۔ ڈرائیور کی تبدیلی انہیں بھی لے جاتی۔ Xbox موڈ میں رہ جانے والا کنٹرولر اپنے سوئچ سے واپس DInput موڈ میں جاتا ہے۔</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox موڈ میں کنٹرولر نے Apex 4 کے طور پر جواب نہیں دیا، اس لیے کچھ نہیں بھیجا گیا اور Windows کو وہ واپس مل گیا ہے۔ اسے اس کے اپنے سوئچ سے واپس DInput موڈ میں کریں۔</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows نے کنٹرولر کو WinUSB پر نہیں لے جایا، اس لیے کچھ نہیں بھیجا گیا۔ اسے اس کے اپنے سوئچ سے واپس DInput موڈ میں کریں۔</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کنٹرولر Xbox 360 کنٹرولر کے طور پر واپس نہیں آیا، اس لیے کچھ نہیں بھیجا گیا۔</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>باقی تمام Xbox 360 کنٹرولرز نکال دیں اور دوبارہ بھیجیں۔ ڈرائیور کی تبدیلی انہیں بھی لے جاتی۔</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox موڈ میں کنٹرولر نے Apex 4 کے طور پر جواب نہیں دیا، اس لیے کچھ نہیں بھیجا گیا اور Windows کو وہ واپس مل گیا ہے۔</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows نے کنٹرولر کو WinUSB پر نہیں لے جایا، اس لیے کچھ نہیں بھیجا گیا۔</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>روک دیا گیا۔ دوبارہ بھیجنے سے پہلے کنٹرولر کو اس کے اپنے سوئچ سے بند کر کے دوبارہ چالو کریں۔</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>اسکرین کا پورٹ نہیں کھلا، اس لیے کچھ نہیں بھیجا گیا۔ کنٹرولر کو اس کے اپنے سوئچ سے بند کر کے دوبارہ چالو کریں اور دوبارہ بھیجیں۔</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>تصویر میں اس کنٹرولر کی اسکرین کی گنجائش سے زیادہ فریم ہیں۔</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>اس کنٹرولر کو پہلے سے ایک تصویر بھیجی جا رہی ہے۔ اس کے مکمل ہونے کا انتظار کریں۔</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>اسکرین نے تصویر ایسے ایڈریس پر مانگی جس پر PadForge نہیں لکھتا، اس لیے کچھ نہیں بھیجا گیا۔ کنٹرولر کو اس کے اپنے سوئچ سے بند کر کے دوبارہ چالو کریں اور دوبارہ بھیجیں۔</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>تصویر بھیج دی گئی، لیکن کنٹرولر واپس DInput موڈ میں نہیں گیا۔ اسے اس کے اپنے سوئچ سے واپس کریں۔</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>تصویر بھیج دی گئی، لیکن کنٹرولر واپس DInput موڈ میں نہیں گیا۔</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>کنٹرولر نے اسے تیار کرنے والی کمانڈ قبول نہیں کی، اس لیے کچھ نہیں بھیجا گیا۔ دیکھیں کہ وہ جڑا ہوا ہے اور دوبارہ بھیجیں۔</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge میں ایک خرابی کی وجہ سے بھیجنا رک گیا۔ تفصیل لاگ فائل میں ہے۔</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ابھی کنٹرولر کو تصویر بھیجی جا رہی ہے۔ بھیجنا روک دیں؟</value></data>

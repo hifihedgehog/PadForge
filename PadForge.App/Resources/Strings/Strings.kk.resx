@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Экран порты ашылмады. Flydigi Space Station бағдарламасын жауып, қайта жіберіңіз.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Экран жауап беруді тоқтатты. Контроллерді өз қосқышымен өшіріп, қайта қосыңыз да, қайта жіберіңіз.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Экран суретті қабылдамады. Қайта жіберіңіз.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер Xbox 360 контроллері ретінде қайта көрінбеді, сондықтан ештеңе жіберілмеді. Оны өз қосқышымен DInput режиміне қайтарып, қайта жіберіңіз.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Басқа Xbox 360 контроллерлерінің бәрін ажыратып, қайта жіберіңіз. Драйверді ауыстыру оларды да көшірер еді. Xbox режимінде қалған контроллерді өз қосқышымен DInput режиміне қайтарады.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox режиміндегі контроллер Apex 4 ретінде жауап бермеді, сондықтан ештеңе жіберілмеді, ал Windows оны қайта алды. Оны өз қосқышымен DInput режиміне қайтарыңыз.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows контроллерді WinUSB драйверіне көшіре алмады, сондықтан ештеңе жіберілмеді. Оны өз қосқышымен DInput режиміне қайтарыңыз.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер Xbox 360 контроллері ретінде қайта көрінбеді, сондықтан ештеңе жіберілмеді.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Басқа Xbox 360 контроллерлерінің бәрін ажыратып, қайта жіберіңіз. Драйверді ауыстыру оларды да көшірер еді.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox режиміндегі контроллер Apex 4 ретінде жауап бермеді, сондықтан ештеңе жіберілмеді, ал Windows оны қайта алды.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows контроллерді WinUSB драйверіне көшіре алмады, сондықтан ештеңе жіберілмеді.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Тоқтатылды. Қайта жіберер алдында контроллерді өз қосқышымен өшіріп, қайта қосыңыз.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Экран порты ашылмады, сондықтан ештеңе жіберілмеді. Контроллерді өз қосқышымен өшіріп, қайта қосыңыз да, қайта жіберіңіз.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Суреттегі кадрлар саны осы контроллер экранына сыятыннан көп.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Бұл контроллерге сурет жіберіліп жатыр. Оның аяқталуын күтіңіз.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Экран суретті PadForge жазбайтын мекенжай бойынша сұрады, сондықтан ештеңе жіберілмеді. Контроллерді өз қосқышымен өшіріп, қайта қосыңыз да, қайта жіберіңіз.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Сурет жіберілді, бірақ контроллер DInput режиміне қайта ауыспады. Оны өз қосқышымен қайта ауыстырыңыз.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Сурет жіберілді, бірақ контроллер DInput режиміне қайта ауыспады.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контроллер өзін дайындайтын пәрменді қабылдамады, сондықтан ештеңе жіберілмеді. Оның қосылғанын тексеріп, қайта жіберіңіз.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Жіберу PadForge ішіндегі қатеге байланысты тоқтады. Мәліметтер журнал файлында.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Контроллерге сурет әлі жіберіліп жатыр. Жіберуді тоқтату керек пе?</value></data>

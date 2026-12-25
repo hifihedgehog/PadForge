@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>لم يُفتح منفذ الشاشة. أغلق Flydigi Space Station ثم أرسل مجددا.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>توقفت الشاشة عن الرد. أطفئ وحدة التحكم وشغّلها بمفتاحها الخاص ثم أرسل مجددا.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>رفضت الشاشة الصورة. أرسل مجددا.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>لم تعد وحدة التحكم كوحدة Xbox 360، لذلك لم يُرسل شيء. أعدها إلى وضع DInput بمفتاحها الخاص ثم أرسل مجددا.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>افصل كل وحدة تحكم Xbox 360 أخرى ثم أرسل مجددا. فتغيير برنامج التشغيل سيشملها أيضا. وحدة التحكم التي تبقى في وضع Xbox تعود إلى وضع DInput بمفتاحها الخاص.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>لم ترد وحدة التحكم في وضع Xbox بوصفها Apex 4، لذلك لم يُرسل شيء وقد استعادها Windows. أعدها إلى وضع DInput بمفتاحها الخاص.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>لم ينقل Windows وحدة التحكم إلى WinUSB، لذلك لم يُرسل شيء. أعدها إلى وضع DInput بمفتاحها الخاص.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>لم تعد وحدة التحكم كوحدة Xbox 360، لذلك لم يُرسل شيء.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>افصل كل وحدة تحكم Xbox 360 أخرى ثم أرسل مجددا. فتغيير برنامج التشغيل سيشملها أيضا.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>لم ترد وحدة التحكم في وضع Xbox بوصفها Apex 4، لذلك لم يُرسل شيء وقد استعادها Windows.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>لم ينقل Windows وحدة التحكم إلى WinUSB، لذلك لم يُرسل شيء.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>تم الإيقاف. أطفئ وحدة التحكم وشغّلها بمفتاحها الخاص قبل أن ترسل مجددا.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>لم يُفتح منفذ الشاشة، لذا لم يُرسل شيء. أطفئ وحدة التحكم وشغّلها بمفتاحها الخاص ثم أرسل مجددا.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>عدد إطارات الصورة أكبر مما تتسع له شاشة وحدة التحكم هذه.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>هناك صورة قيد الإرسال إلى وحدة التحكم هذه. انتظر حتى تنتهي.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>طلبت الشاشة الصورة في عنوان لا يكتب PadForge إليه، لذا لم يُرسل شيء. أطفئ وحدة التحكم وشغّلها بمفتاحها الخاص ثم أرسل مجددا.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>أُرسلت الصورة، لكن وحدة التحكم لم تعد إلى وضع DInput. أعدها إليه بمفتاحها الخاص.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>أُرسلت الصورة، لكن وحدة التحكم لم تعد إلى وضع DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>لم تقبل وحدة التحكم الأمر الذي يجهزها، لذا لم يُرسل شيء. تأكد من اتصالها ثم أرسل مجددا.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>توقف الإرسال بسبب خطأ في PadForge. تجد التفاصيل في ملف السجل.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>لا تزال صورة في طريقها إلى وحدة التحكم. هل توقف الإرسال؟</value></data>

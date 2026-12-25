@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Портата на екранот не се отвори. Затворете го Flydigi Space Station и испратете повторно.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Екранот престана да одговара. Исклучете го и вклучете го контролерот со неговиот прекинувач и испратете повторно.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Екранот ја одби сликата. Испратете повторно.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контролерот не се врати како контролер Xbox 360, па ништо не е испратено. Вратете го во режим DInput со неговиот прекинувач и испратете повторно.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Исклучете го секој друг контролер Xbox 360 и испратете повторно. Промената на драјверот би ги преместила и нив. Контролер оставен во режим Xbox се враќа во режим DInput со неговиот прекинувач.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контролерот во режим Xbox не одговори како Apex 4, па ништо не е испратено и Windows го има назад. Вратете го во режим DInput со неговиот прекинувач.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не го премести контролерот на WinUSB, па ништо не е испратено. Вратете го во режим DInput со неговиот прекинувач.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контролерот не се врати како контролер Xbox 360, па ништо не е испратено.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Исклучете го секој друг контролер Xbox 360 и испратете повторно. Промената на драјверот би ги преместила и нив.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контролерот во режим Xbox не одговори како Apex 4, па ништо не е испратено и Windows го има назад.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не го премести контролерот на WinUSB, па ништо не е испратено.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Запрено. Исклучете го и вклучете го контролерот со неговиот прекинувач пред повторно да испратите.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Портата на екранот не се отвори, па ништо не беше испратено. Исклучете го и вклучете го контролерот со неговиот прекинувач и испратете повторно.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Сликата има повеќе кадри отколку што собира екранот на овој контролер.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Една слика веќе се испраќа до овој контролер. Почекајте да заврши.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Екранот ја побара сликата на адреса на која PadForge не запишува, па ништо не беше испратено. Исклучете го и вклучете го контролерот со неговиот прекинувач и испратете повторно.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Сликата беше испратена, но контролерот не се врати во режимот DInput. Вратете го со неговиот прекинувач.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Сликата беше испратена, но контролерот не се врати во режимот DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контролерот не ја прими командата што го подготвува, па ништо не беше испратено. Проверете дали е поврзан и испратете повторно.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Испраќањето запре поради грешка во PadForge. Подробностите се во датотеката за дневник.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Сликата сѐ уште оди кон контролерот. Да се запре испраќањето?</value></data>

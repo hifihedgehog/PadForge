@@ -1608,16 +1608,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>ພອດຂອງໜ້າຈໍບໍ່ເປີດ. ປິດ Flydigi Space Station ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>ໜ້າຈໍຢຸດຕອບສະໜອງ. ປິດ ແລະ ເປີດຕົວຄວບຄຸມດ້ວຍສະວິດຂອງມັນເອງ ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>ໜ້າຈໍປະຕິເສດຮູບ. ສົ່ງອີກຄັ້ງ.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ຕົວຄວບຄຸມບໍ່ໄດ້ກັບມາເປັນຕົວຄວບຄຸມ Xbox 360 ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ. ສະຫຼັບມັນກັບເປັນໂໝດ DInput ດ້ວຍສະວິດຂອງມັນເອງ ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ຖອດຕົວຄວບຄຸມ Xbox 360 ອື່ນທັງໝົດອອກ ແລ້ວສົ່ງອີກຄັ້ງ. ການປ່ຽນໄດຣເວີຈະຍ້າຍພວກມັນໄປນຳ. ຕົວຄວບຄຸມທີ່ຍັງຢູ່ໃນໂໝດ Xbox ຈະກັບເປັນໂໝດ DInput ດ້ວຍສະວິດຂອງມັນເອງ.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>ຕົວຄວບຄຸມໃນໂໝດ Xbox ບໍ່ໄດ້ຕອບເປັນ Apex 4 ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ ແລະ Windows ໄດ້ມັນຄືນແລ້ວ. ສະຫຼັບມັນກັບເປັນໂໝດ DInput ດ້ວຍສະວິດຂອງມັນເອງ.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ບໍ່ໄດ້ຍ້າຍຕົວຄວບຄຸມໄປ WinUSB ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ. ສະຫຼັບມັນກັບເປັນໂໝດ DInput ດ້ວຍສະວິດຂອງມັນເອງ.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ຕົວຄວບຄຸມບໍ່ໄດ້ກັບມາເປັນຕົວຄວບຄຸມ Xbox 360 ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ຖອດຕົວຄວບຄຸມ Xbox 360 ອື່ນທັງໝົດອອກ ແລ້ວສົ່ງອີກຄັ້ງ. ການປ່ຽນໄດຣເວີຈະຍ້າຍພວກມັນໄປນຳ.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>ຕົວຄວບຄຸມໃນໂໝດ Xbox ບໍ່ໄດ້ຕອບເປັນ Apex 4 ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ ແລະ Windows ໄດ້ມັນຄືນແລ້ວ.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ບໍ່ໄດ້ຍ້າຍຕົວຄວບຄຸມໄປ WinUSB ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ຢຸດແລ້ວ. ປິດ ແລະ ເປີດຕົວຄວບຄຸມດ້ວຍສະວິດຂອງມັນເອງ ກ່ອນທີ່ທ່ານຈະສົ່ງອີກຄັ້ງ.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>ພອດຂອງໜ້າຈໍບໍ່ເປີດ, ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ. ປິດ ແລະ ເປີດຕົວຄວບຄຸມດ້ວຍສະວິດຂອງມັນເອງ ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ຮູບນີ້ມີເຟຣມຫຼາຍກວ່າທີ່ໜ້າຈໍຂອງຕົວຄວບຄຸມນີ້ເກັບໄດ້.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ມີຮູບໜຶ່ງກຳລັງສົ່ງໄປຫາຕົວຄວບຄຸມນີ້ຢູ່ແລ້ວ. ລໍຖ້າໃຫ້ມັນສຳເລັດກ່ອນ.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>ໜ້າຈໍຂໍຮູບຢູ່ທີ່ຢູ່ທີ່ PadForge ບໍ່ໄດ້ຂຽນລົງ, ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ. ປິດ ແລະ ເປີດຕົວຄວບຄຸມດ້ວຍສະວິດຂອງມັນເອງ ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ສົ່ງຮູບແລ້ວ, ແຕ່ຕົວຄວບຄຸມບໍ່ໄດ້ປ່ຽນກັບໄປໂໝດ DInput. ປ່ຽນມັນກັບຄືນດ້ວຍສະວິດຂອງມັນເອງ.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ສົ່ງຮູບແລ້ວ, ແຕ່ຕົວຄວບຄຸມບໍ່ໄດ້ປ່ຽນກັບໄປໂໝດ DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>ຕົວຄວບຄຸມບໍ່ຮັບຄຳສັ່ງທີ່ກຽມມັນໃຫ້ພ້ອມ, ຈຶ່ງບໍ່ມີຫຍັງຖືກສົ່ງ. ກວດເບິ່ງວ່າມັນເຊື່ອມຕໍ່ຢູ່ ແລ້ວສົ່ງອີກຄັ້ງ.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>ການສົ່ງຢຸດລົງຍ້ອນຂໍ້ຜິດພາດໃນ PadForge. ໄຟລ໌ບັນທຶກມີລາຍລະອຽດ.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ຮູບຍັງກຳລັງສົ່ງໄປຫາຕົວຄວບຄຸມ. ຢຸດການສົ່ງບໍ?</value></data>

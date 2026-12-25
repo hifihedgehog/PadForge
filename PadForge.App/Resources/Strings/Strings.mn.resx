@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Дэлгэцийн порт нээгдсэнгүй. Flydigi Space Station-ийг хаагаад дахин илгээнэ үү.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Дэлгэц хариу өгөхөө больсон. Контроллерыг өөрийн унтраалгаар нь унтрааж асаагаад дахин илгээнэ үү.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Дэлгэц зургийг хүлээж авсангүй. Дахин илгээнэ үү.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер Xbox 360 контроллер болж буцаж ирээгүй тул юу ч илгээгдсэнгүй. Түүнийг өөрийн шилжүүлэгчээр нь DInput горимд буцааж шилжүүлээд дахин илгээнэ үү.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Бусад бүх Xbox 360 контроллерыг салгаад дахин илгээнэ үү. Драйвер солиход тэд мөн шилжинэ. Xbox горимд үлдсэн контроллерыг өөрийн шилжүүлэгчээр нь DInput горимд буцаана.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox горимд байгаа контроллер Apex 4 гэж хариулсангүй тул юу ч илгээгдээгүй бөгөөд Windows түүнийг буцааж авлаа. Түүнийг өөрийн шилжүүлэгчээр нь DInput горимд буцааж шилжүүлнэ үү.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows контроллерыг WinUSB руу шилжүүлсэнгүй тул юу ч илгээгдсэнгүй. Түүнийг өөрийн шилжүүлэгчээр нь DInput горимд буцааж шилжүүлнэ үү.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер Xbox 360 контроллер болж буцаж ирээгүй тул юу ч илгээгдсэнгүй.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Бусад бүх Xbox 360 контроллерыг салгаад дахин илгээнэ үү. Драйвер солиход тэд мөн шилжинэ.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox горимд байгаа контроллер Apex 4 гэж хариулсангүй тул юу ч илгээгдээгүй бөгөөд Windows түүнийг буцааж авлаа.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows контроллерыг WinUSB руу шилжүүлсэнгүй тул юу ч илгээгдсэнгүй.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Зогсоолоо. Дахин илгээхийн өмнө контроллерыг өөрийн унтраалгаар нь унтрааж асаана уу.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Дэлгэцийн порт нээгдээгүй тул юу ч илгээгдсэнгүй. Контроллерыг өөрийн унтраалгаар нь унтрааж асаагаад дахин илгээнэ үү.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Зураг энэ контроллерын дэлгэцэд багтахаас олон кадртай байна.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Энэ контроллер руу зураг аль хэдийн илгээгдэж байна. Дуустал нь хүлээнэ үү.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Дэлгэц зургийг PadForge бичдэггүй хаягаар хүссэн тул юу ч илгээгдсэнгүй. Контроллерыг өөрийн унтраалгаар нь унтрааж асаагаад дахин илгээнэ үү.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Зураг илгээгдсэн боловч контроллер DInput горим руу буцаж шилжсэнгүй. Түүнийг өөрийн унтраалгаар нь буцааж шилжүүлнэ үү.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Зураг илгээгдсэн боловч контроллер DInput горим руу буцаж шилжсэнгүй.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контроллер өөрийг нь бэлтгэх тушаалыг хүлээж аваагүй тул юу ч илгээгдсэнгүй. Холбогдсон эсэхийг нь шалгаад дахин илгээнэ үү.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge дотор гарсан алдааны улмаас илгээлт зогслоо. Дэлгэрэнгүйг лог файлаас харна уу.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Зураг контроллер руу илгээгдсээр байна. Илгээхийг зогсоох уу?</value></data>

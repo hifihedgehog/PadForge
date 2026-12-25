@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>เปิดพอร์ตของหน้าจอไม่ได้ ปิด Flydigi Space Station แล้วส่งอีกครั้ง</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>หน้าจอหยุดตอบสนอง ปิดแล้วเปิดคอนโทรลเลอร์ใหม่ด้วยสวิตช์ของตัวเอง แล้วส่งอีกครั้ง</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>หน้าจอปฏิเสธรูปภาพ ส่งอีกครั้ง</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>คอนโทรลเลอร์ไม่กลับมาเป็นคอนโทรลเลอร์ Xbox 360 จึงไม่ได้ส่งอะไร สลับกลับเป็นโหมด DInput ด้วยสวิตช์ของตัวเอง แล้วส่งอีกครั้ง</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ถอดคอนโทรลเลอร์ Xbox 360 ตัวอื่นทั้งหมดออกแล้วส่งอีกครั้ง การเปลี่ยนไดรเวอร์จะย้ายตัวเหล่านั้นไปด้วย คอนโทรลเลอร์ที่ค้างในโหมด Xbox ให้สลับกลับเป็นโหมด DInput ด้วยสวิตช์ของตัวเอง</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>คอนโทรลเลอร์ในโหมด Xbox ไม่ตอบสนองเหมือน Apex 4 จึงไม่ได้ส่งอะไร และ Windows ได้คอนโทรลเลอร์คืนแล้ว สลับกลับเป็นโหมด DInput ด้วยสวิตช์ของตัวเอง</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ย้ายคอนโทรลเลอร์ไปเป็น WinUSB ไม่สำเร็จ จึงไม่ได้ส่งอะไร สลับกลับเป็นโหมด DInput ด้วยสวิตช์ของตัวเอง</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>คอนโทรลเลอร์ไม่กลับมาเป็นคอนโทรลเลอร์ Xbox 360 จึงไม่ได้ส่งอะไร</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ถอดคอนโทรลเลอร์ Xbox 360 ตัวอื่นทั้งหมดออกแล้วส่งอีกครั้ง การเปลี่ยนไดรเวอร์จะย้ายตัวเหล่านั้นไปด้วย</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>คอนโทรลเลอร์ในโหมด Xbox ไม่ตอบสนองเหมือน Apex 4 จึงไม่ได้ส่งอะไร และ Windows ได้คอนโทรลเลอร์คืนแล้ว</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ย้ายคอนโทรลเลอร์ไปเป็น WinUSB ไม่สำเร็จ จึงไม่ได้ส่งอะไร</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>หยุดแล้ว ปิดแล้วเปิดคอนโทรลเลอร์ใหม่ด้วยสวิตช์ของตัวเองก่อนส่งอีกครั้ง</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>เปิดพอร์ตของหน้าจอไม่ได้ จึงยังไม่ได้ส่งอะไรไป ปิดแล้วเปิดคอนโทรลเลอร์ใหม่ด้วยสวิตช์ของตัวเอง แล้วส่งอีกครั้ง</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>รูปภาพมีจำนวนเฟรมมากกว่าที่หน้าจอของคอนโทรลเลอร์นี้รองรับได้</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>มีรูปภาพกำลังถูกส่งไปยังคอนโทรลเลอร์นี้อยู่แล้ว รอให้ส่งเสร็จก่อน</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>หน้าจอขอรูปภาพที่ตำแหน่งซึ่ง PadForge ไม่เขียนข้อมูลลงไป จึงยังไม่ได้ส่งอะไรไป ปิดแล้วเปิดคอนโทรลเลอร์ใหม่ด้วยสวิตช์ของตัวเอง แล้วส่งอีกครั้ง</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ส่งรูปภาพแล้ว แต่คอนโทรลเลอร์ไม่ได้สลับกลับเป็นโหมด DInput ให้สลับกลับด้วยสวิตช์ของตัวเอง</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ส่งรูปภาพแล้ว แต่คอนโทรลเลอร์ไม่ได้สลับกลับเป็นโหมด DInput</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>คอนโทรลเลอร์ไม่รับคำสั่งที่ใช้เตรียมความพร้อม จึงยังไม่ได้ส่งอะไรไป ตรวจสอบว่าเชื่อมต่ออยู่ แล้วส่งอีกครั้ง</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>การส่งหยุดลงเพราะเกิดข้อผิดพลาดใน PadForge ดูรายละเอียดได้ในไฟล์บันทึก</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>รูปภาพยังส่งไปยังคอนโทรลเลอร์อยู่ หยุดการส่งหรือไม่?</value></data>

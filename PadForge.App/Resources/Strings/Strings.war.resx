@@ -4969,16 +4969,16 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Diri nabuksan an port han screen. Isara an Flydigi Space Station ngan ipadara utro.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Naundang pagbaton an screen. I-off ngan i-on an controller gamit an kalugaringon nga switch hini ngan ipadara utro.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ginbalibaran han screen an litrato. Ipadara utro.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Waray mabalik an controller sugad nga Xbox 360 controller, salit waray napadara. Ibalik ini ha DInput mode gamit an kalugaringon nga switch hini ngan ipadara utro.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>I-unplug an kada iba nga Xbox 360 controller ngan ipadara utro. Mabalhin liwat hira han pagbag-o han driver. An controller nga nabilin ha Xbox mode nabalik ha DInput mode gamit an kalugaringon nga switch hini.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Waray bumaton sugad nga Apex 4 an controller ha Xbox mode, salit waray napadara ngan nabalik na ini ha Windows. Ibalik ini ha DInput mode gamit an kalugaringon nga switch hini.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Waray ibalhin han Windows an controller ngadto ha WinUSB, salit waray napadara. Ibalik ini ha DInput mode gamit an kalugaringon nga switch hini.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Waray mabalik an controller sugad nga Xbox 360 controller, salit waray napadara.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>I-unplug an kada iba nga Xbox 360 controller ngan ipadara utro. Mabalhin liwat hira han pagbag-o han driver.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Waray bumaton sugad nga Apex 4 an controller ha Xbox mode, salit waray napadara ngan nabalik na ini ha Windows.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Waray ibalhin han Windows an controller ngadto ha WinUSB, salit waray napadara.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Naundang. I-off ngan i-on an controller gamit an kalugaringon nga switch hini antes ka magpadara utro.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Diri nabuksan an port han screen, salit waray napadara. I-off ngan i-on an controller gamit an kalugaringon nga switch hini ngan ipadara utro.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Mas damo an frame han litrato kay han nadadawat han screen hini nga controller.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>May litrato nga ginpapadara na ha ini nga controller. Hulata nga matapos ini.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ginpangayo han screen an litrato ha adres nga diri ginsusuratan han PadForge, salit waray napadara. I-off ngan i-on an controller gamit an kalugaringon nga switch hini ngan ipadara utro.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Napadara an litrato, kundi waray mabalik an controller ha DInput mode. Ibalik ini gamit an kalugaringon nga switch hini.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Napadara an litrato, kundi waray mabalik an controller ha DInput mode.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Waray dawata han controller an command nga nag-aandam hini, salit waray napadara. Tan-awa kun nakakonek ini ngan ipadara utro.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Naundang an pagpadara tungod han error ha PadForge. Aada ha log file an mga detalye.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>May litrato nga ginpapadara pa ha controller. Undangon an pagpadara?</value></data>

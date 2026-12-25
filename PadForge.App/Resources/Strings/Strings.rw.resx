@@ -3759,15 +3759,15 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port ya ecran ntiyafunguye. Funga Flydigi Space Station hanyuma wongere wohereze.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ecran yaretse gusubiza. Zimya kontorola wongere uyifungure ukoresheje switch yayo hanyuma wongere wohereze.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ecran yanze ifoto. Ongera wohereze.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontorola ntiyagarutse nka kontorola ya Xbox 360, bityo nta cyoherejwe. Yisubize mu buryo bwa DInput ukoresheje switch yayo hanyuma wongere wohereze.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontorola iri mu buryo bwa Xbox ntiyasubije nka Apex 4, bityo nta cyoherejwe kandi Windows yayisubiranye. Yisubize mu buryo bwa DInput ukoresheje switch yayo.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ntiyimuriye kontorola kuri WinUSB, bityo nta cyoherejwe. Yisubize mu buryo bwa DInput ukoresheje switch yayo.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontorola ntiyagarutse nka kontorola ya Xbox 360, bityo nta cyoherejwe.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontorola iri mu buryo bwa Xbox ntiyasubije nka Apex 4, bityo nta cyoherejwe kandi Windows yayisubiranye.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ntiyimuriye kontorola kuri WinUSB, bityo nta cyoherejwe.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Byahagaritswe. Zimya kontorola wongere uyifungure ukoresheje switch yayo mbere yo kongera kohereza.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port ya ecran ntiyafunguye, bityo nta cyoherejwe. Zimya kontorola wongere uyifungure ukoresheje switch yayo hanyuma wongere wohereze.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Ifoto ifite amashusho menshi kuruta ayo ecran y'iyi kontorola ishobora kubika.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Hari ifoto isanzwe yoherezwa kuri iyi kontorola. Tegereza irangire.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ecran yasabye ifoto kuri aderesi PadForge itandikaho, bityo nta cyoherejwe. Zimya kontorola wongere uyifungure ukoresheje switch yayo hanyuma wongere wohereze.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Ifoto yoherejwe, ariko kontorola ntiyasubiye mu buryo bwa DInput. Yisubizeyo ukoresheje switch yayo.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Ifoto yoherejwe, ariko kontorola ntiyasubiye mu buryo bwa DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontorola ntiyakiriye itegeko riyitegura, bityo nta cyoherejwe. Genzura ko ihujwe hanyuma wongere wohereze.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Kohereza byahagaze kubera ikosa muri PadForge. Inyandiko y'ibikorwa irimo ibisobanuro.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Ifoto iracyoherezwa kuri kontorola. Uhagarike kohereza?</value></data>

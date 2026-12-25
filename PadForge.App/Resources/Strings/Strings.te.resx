@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>స్క్రీన్ పోర్ట్ తెరుచుకోలేదు. Flydigi Space Station మూసివేసి మళ్లీ పంపండి.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>స్క్రీన్ స్పందించడం ఆగిపోయింది. కంట్రోలర్‌ను దాని స్వంత స్విచ్‌తో ఆఫ్ చేసి ఆన్ చేసి మళ్లీ పంపండి.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>స్క్రీన్ చిత్రాన్ని తిరస్కరించింది. మళ్లీ పంపండి.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>కంట్రోలర్ Xbox 360 కంట్రోలర్‌గా తిరిగి రాలేదు, కాబట్టి ఏదీ పంపబడలేదు. దాన్ని దాని స్వంత స్విచ్‌తో DInput మోడ్‌కు మార్చి మళ్లీ పంపండి.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ఇతర ప్రతి Xbox 360 కంట్రోలర్‌ను తీసివేసి మళ్లీ పంపండి. డ్రైవర్ మార్పు వాటినీ మారుస్తుంది. Xbox మోడ్‌లో మిగిలిన కంట్రోలర్ దాని స్వంత స్విచ్‌తో DInput మోడ్‌కు తిరిగి వెళ్తుంది.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox మోడ్‌లోని కంట్రోలర్ Apex 4గా స్పందించలేదు, కాబట్టి ఏదీ పంపబడలేదు మరియు Windowsకు అది తిరిగి వచ్చింది. దాన్ని దాని స్వంత స్విచ్‌తో DInput మోడ్‌కు మార్చండి.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows కంట్రోలర్‌ను WinUSBకి మార్చలేదు, కాబట్టి ఏదీ పంపబడలేదు. దాన్ని దాని స్వంత స్విచ్‌తో DInput మోడ్‌కు మార్చండి.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>కంట్రోలర్ Xbox 360 కంట్రోలర్‌గా తిరిగి రాలేదు, కాబట్టి ఏదీ పంపబడలేదు.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ఇతర ప్రతి Xbox 360 కంట్రోలర్‌ను తీసివేసి మళ్లీ పంపండి. డ్రైవర్ మార్పు వాటినీ మారుస్తుంది.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox మోడ్‌లోని కంట్రోలర్ Apex 4గా స్పందించలేదు, కాబట్టి ఏదీ పంపబడలేదు మరియు Windowsకు అది తిరిగి వచ్చింది.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows కంట్రోలర్‌ను WinUSBకి మార్చలేదు, కాబట్టి ఏదీ పంపబడలేదు.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ఆపబడింది. మళ్లీ పంపే ముందు కంట్రోలర్‌ను దాని స్వంత స్విచ్‌తో ఆఫ్ చేసి ఆన్ చేయండి.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>స్క్రీన్ పోర్ట్ తెరుచుకోలేదు, కాబట్టి ఏదీ పంపబడలేదు. కంట్రోలర్‌ను దాని స్వంత స్విచ్‌తో ఆఫ్ చేసి ఆన్ చేసి మళ్లీ పంపండి.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ఈ కంట్రోలర్ స్క్రీన్ ఉంచగలిగే దానికంటే చిత్రంలో ఎక్కువ ఫ్రేమ్‌లు ఉన్నాయి.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ఈ కంట్రోలర్‌కు ఇప్పటికే ఒక చిత్రం వెళ్తోంది. అది పూర్తయ్యే వరకు వేచి ఉండండి.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge రాయని చిరునామాలో చిత్రాన్ని స్క్రీన్ అడిగింది, కాబట్టి ఏదీ పంపబడలేదు. కంట్రోలర్‌ను దాని స్వంత స్విచ్‌తో ఆఫ్ చేసి ఆన్ చేసి మళ్లీ పంపండి.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>చిత్రం పంపబడింది, కానీ కంట్రోలర్ DInput మోడ్‌కు తిరిగి మారలేదు. దాని స్వంత స్విచ్‌తో దాన్ని తిరిగి మార్చండి.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>చిత్రం పంపబడింది, కానీ కంట్రోలర్ DInput మోడ్‌కు తిరిగి మారలేదు.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>కంట్రోలర్‌ను సిద్ధం చేసే కమాండ్‌ను అది తీసుకోలేదు, కాబట్టి ఏదీ పంపబడలేదు. అది కనెక్ట్ అయి ఉందో లేదో చూసి మళ్లీ పంపండి.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge లోని ఒక లోపం వల్ల పంపడం ఆగిపోయింది. వివరాలు లాగ్ ఫైల్‌లో ఉన్నాయి.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>చిత్రం ఇంకా కంట్రోలర్‌కు వెళ్తోంది. పంపడం ఆపాలా?</value></data>

@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>螢幕的連接埠無法開啟。請關閉 Flydigi Space Station，然後再傳送一次。</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>螢幕已停止回應。請用控制器自己的開關將它關閉再開啟，然後再傳送一次。</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>螢幕拒絕了這張圖片。請再傳送一次。</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>控制器沒有以 Xbox 360 控制器的身分回來，因此沒有傳送任何內容。請用控制器自己的開關將它切換回 DInput 模式，然後再傳送一次。</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>請拔除其他所有 Xbox 360 控制器，然後再傳送一次。驅動程式的變更也會影響它們。留在 Xbox 模式的控制器，可用它自己的開關切換回 DInput 模式。</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>處於 Xbox 模式的控制器沒有以 Apex 4 的身分回應，因此沒有傳送任何內容，Windows 已取回它。請用控制器自己的開關將它切換回 DInput 模式。</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows 沒有將控制器改用 WinUSB，因此沒有傳送任何內容。請用控制器自己的開關將它切換回 DInput 模式。</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>控制器沒有以 Xbox 360 控制器的身分回來，因此沒有傳送任何內容。</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>請拔除其他所有 Xbox 360 控制器，然後再傳送一次。驅動程式的變更也會影響它們。</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>處於 Xbox 模式的控制器沒有以 Apex 4 的身分回應，因此沒有傳送任何內容，Windows 已取回它。</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows 沒有將控制器改用 WinUSB，因此沒有傳送任何內容。</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>已停止。再次傳送之前，請先用控制器自己的開關將它關閉再開啟。</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>螢幕的連接埠無法開啟，因此沒有傳送任何內容。請用控制器自己的開關將它關閉再開啟，然後再傳送一次。</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>這張圖片的影格數超過此控制器螢幕可容納的數量。</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>已有一張圖片正在傳送到此控制器。請等它完成。</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>螢幕要求把圖片寫入 PadForge 不會寫入的位址，因此沒有傳送任何內容。請用控制器自己的開關將它關閉再開啟，然後再傳送一次。</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>圖片已傳送，但控制器沒有切換回 DInput 模式。請用它自己的開關切換回來。</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>圖片已傳送，但控制器沒有切換回 DInput 模式。</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>控制器沒有接受讓它做好準備的指令，因此沒有傳送任何內容。請確認它已連線，然後再傳送一次。</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>傳送因 PadForge 發生錯誤而停止。記錄檔中有詳細資料。</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>仍有圖片正在傳送到控制器。要停止傳送嗎？</value></data>

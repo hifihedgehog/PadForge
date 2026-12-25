@@ -1609,16 +1609,16 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Priključak zaslona nije se otvorio. Zatvorite Flydigi Space Station i pošaljite ponovno.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Zaslon više ne odgovara. Isključite i uključite kontroler njegovim vlastitim prekidačem i pošaljite ponovno.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Zaslon je odbio sliku. Pošaljite ponovno.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler se nije vratio kao Xbox 360 kontroler, pa ništa nije poslano. Njegovim vlastitim prekidačem prebacite ga natrag u DInput način rada i pošaljite ponovno.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Iskopčajte sve ostale Xbox 360 kontrolere i pošaljite ponovno. Promjena upravljačkog programa premjestila bi i njih. Kontroler koji ostane u Xbox načinu rada vraća se u DInput način rada njegovim vlastitim prekidačem.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler u Xbox načinu rada nije odgovorio kao Apex 4, pa ništa nije poslano, a Windows ga je dobio natrag. Njegovim vlastitim prekidačem prebacite ga natrag u DInput način rada.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nije premjestio kontroler na WinUSB, pa ništa nije poslano. Njegovim vlastitim prekidačem prebacite ga natrag u DInput način rada.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler se nije vratio kao Xbox 360 kontroler, pa ništa nije poslano.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Iskopčajte sve ostale Xbox 360 kontrolere i pošaljite ponovno. Promjena upravljačkog programa premjestila bi i njih.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler u Xbox načinu rada nije odgovorio kao Apex 4, pa ništa nije poslano, a Windows ga je dobio natrag.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nije premjestio kontroler na WinUSB, pa ništa nije poslano.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Zaustavljeno. Prije ponovnog slanja isključite i uključite kontroler njegovim vlastitim prekidačem.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Priključak zaslona nije se otvorio, pa ništa nije poslano. Isključite i uključite kontroler njegovim vlastitim prekidačem i pošaljite ponovno.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Slika ima više sličica nego što ih zaslon ovog kontrolera može primiti.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Slika se već šalje na ovaj kontroler. Pričekajte da završi.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Zaslon je zatražio sliku na adresi na koju PadForge ne zapisuje, pa ništa nije poslano. Isključite i uključite kontroler njegovim vlastitim prekidačem i pošaljite ponovno.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Slika je poslana, ali se kontroler nije vratio u način DInput. Vratite ga njegovim vlastitim prekidačem.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Slika je poslana, ali se kontroler nije vratio u način DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontroler nije prihvatio naredbu koja ga priprema, pa ništa nije poslano. Provjerite je li povezan i pošaljite ponovno.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Slanje je zaustavljeno zbog pogreške u programu PadForge. Pojedinosti su u datoteci dnevnika.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Slika se još šalje na kontroler. Zaustaviti slanje?</value></data>

@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Порт экрана не открылся. Закройте Flydigi Space Station и отправьте еще раз.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Экран перестал отвечать. Выключите и снова включите контроллер его собственным переключателем и отправьте еще раз.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Экран отклонил картинку. Отправьте еще раз.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер не вернулся как контроллер Xbox 360, поэтому ничего не отправлено. Переключите его обратно в режим DInput его собственным переключателем и отправьте еще раз.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Отключите все остальные контроллеры Xbox 360 и отправьте еще раз. Смена драйвера затронула бы и их. Контроллер, оставшийся в режиме Xbox, возвращается в режим DInput его собственным переключателем.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контроллер в режиме Xbox не ответил как Apex 4, поэтому ничего не отправлено, а Windows получила его обратно. Переключите его обратно в режим DInput его собственным переключателем.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перевела контроллер на WinUSB, поэтому ничего не отправлено. Переключите его обратно в режим DInput его собственным переключателем.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Контроллер не вернулся как контроллер Xbox 360, поэтому ничего не отправлено.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Отключите все остальные контроллеры Xbox 360 и отправьте еще раз. Смена драйвера затронула бы и их.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Контроллер в режиме Xbox не ответил как Apex 4, поэтому ничего не отправлено, а Windows получила его обратно.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перевела контроллер на WinUSB, поэтому ничего не отправлено.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Остановлено. Прежде чем отправлять снова, выключите и включите контроллер его собственным переключателем.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Порт экрана не открылся, поэтому ничего не отправлено. Выключите и снова включите контроллер его собственным переключателем и отправьте еще раз.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>В картинке больше кадров, чем помещается на экран этого контроллера.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Картинка уже отправляется на этот контроллер. Дождитесь окончания.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Экран запросил картинку по адресу, в который PadForge не пишет, поэтому ничего не отправлено. Выключите и снова включите контроллер его собственным переключателем и отправьте еще раз.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Картинка отправлена, но контроллер не вернулся в режим DInput. Верните его собственным переключателем.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Картинка отправлена, но контроллер не вернулся в режим DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контроллер не принял команду, которая его подготавливает, поэтому ничего не отправлено. Проверьте, что он подключен, и отправьте еще раз.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Отправка остановлена из-за ошибки в PadForge. Подробности есть в файле журнала.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Картинка еще передается на контроллер. Остановить отправку?</value></data>

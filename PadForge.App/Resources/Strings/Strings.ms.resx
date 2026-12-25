@@ -1609,16 +1609,16 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port skrin tidak dapat dibuka. Tutup Flydigi Space Station dan hantar semula.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skrin berhenti menjawab. Matikan dan hidupkan pengawal dengan suisnya sendiri dan hantar semula.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skrin menolak gambar itu. Hantar semula.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Pengawal tidak kembali sebagai pengawal Xbox 360, jadi tiada apa-apa dihantar. Tukar semula ke mod DInput dengan suisnya sendiri dan hantar semula.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Cabut setiap pengawal Xbox 360 yang lain dan hantar semula. Perubahan pemacu akan memindahkannya juga. Pengawal yang ditinggalkan dalam mod Xbox kembali ke mod DInput dengan suisnya sendiri.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Pengawal dalam mod Xbox tidak menjawab sebagai Apex 4, jadi tiada apa-apa dihantar dan Windows telah mendapatnya semula. Tukar semula ke mod DInput dengan suisnya sendiri.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tidak memindahkan pengawal ke WinUSB, jadi tiada apa-apa dihantar. Tukar semula ke mod DInput dengan suisnya sendiri.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Pengawal tidak kembali sebagai pengawal Xbox 360, jadi tiada apa-apa dihantar.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Cabut setiap pengawal Xbox 360 yang lain dan hantar semula. Perubahan pemacu akan memindahkannya juga.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Pengawal dalam mod Xbox tidak menjawab sebagai Apex 4, jadi tiada apa-apa dihantar dan Windows telah mendapatnya semula.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tidak memindahkan pengawal ke WinUSB, jadi tiada apa-apa dihantar.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Dihentikan. Matikan dan hidupkan pengawal dengan suisnya sendiri sebelum anda menghantar semula.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port skrin tidak dapat dibuka, jadi tiada apa yang dihantar. Matikan dan hidupkan pengawal dengan suisnya sendiri dan hantar semula.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Gambar itu mempunyai lebih banyak bingkai daripada yang dimuatkan oleh skrin pengawal ini.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Sebuah gambar sedang dihantar ke pengawal ini. Tunggu sehingga selesai.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skrin meminta gambar pada alamat yang tidak ditulis oleh PadForge, jadi tiada apa yang dihantar. Matikan dan hidupkan pengawal dengan suisnya sendiri dan hantar semula.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Gambar telah dihantar, tetapi pengawal tidak bertukar kembali ke mod DInput. Tukarkannya kembali dengan suisnya sendiri.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Gambar telah dihantar, tetapi pengawal tidak bertukar kembali ke mod DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Pengawal tidak menerima arahan yang menyediakannya, jadi tiada apa yang dihantar. Semak bahawa ia disambungkan dan hantar semula.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Penghantaran terhenti kerana ralat dalam PadForge. Fail log mempunyai butirannya.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Gambar masih sedang dihantar ke pengawal. Hentikan penghantaran?</value></data>

@@ -4353,16 +4353,16 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Lub vijtsam lub port tsis qhib. Kaw Flydigi Space Station thiab xa dua.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Lub vijtsam tsis teb lawm. Kaw thiab qhib lub controller nrog nws lub switch thiab xa dua.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Lub vijtsam tsis kam txais daim duab. Xa dua.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Lub controller tsis rov los ua ib lub controller Xbox 360, yog li tsis muaj dab tsi xa. Hloov nws rov qab mus rau hom DInput nrog nws lub switch thiab xa dua.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tshem tag nrho lwm lub controller Xbox 360 tawm thiab xa dua. Kev hloov driver yuav txav lawv thiab. Ib lub controller uas tseem nyob hom Xbox rov mus rau hom DInput nrog nws lub switch.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Lub controller hauv hom Xbox tsis teb ua ib lub Apex 4, yog li tsis muaj dab tsi xa thiab Windows tau nws rov qab lawm. Hloov nws rov qab mus rau hom DInput nrog nws lub switch.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tsis tau txav lub controller mus rau WinUSB, yog li tsis muaj dab tsi xa. Hloov nws rov qab mus rau hom DInput nrog nws lub switch.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Lub controller tsis rov los ua ib lub controller Xbox 360, yog li tsis muaj dab tsi xa.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tshem tag nrho lwm lub controller Xbox 360 tawm thiab xa dua. Kev hloov driver yuav txav lawv thiab.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Lub controller hauv hom Xbox tsis teb ua ib lub Apex 4, yog li tsis muaj dab tsi xa thiab Windows tau nws rov qab lawm.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tsis tau txav lub controller mus rau WinUSB, yog li tsis muaj dab tsi xa.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Nres lawm. Kaw thiab qhib lub controller nrog nws lub switch ua ntej koj xa dua.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Lub vijtsam lub port tsis qhib, yog li tsis muaj dab tsi xa. Kaw thiab qhib lub controller nrog nws lub switch thiab xa dua.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Daim duab muaj frame ntau dua li lub vijtsam ntawm lub controller no tuav tau.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Ib daim duab twb tab tom mus rau lub controller no. Tos kom nws tiav.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Lub vijtsam thov daim duab ntawm ib qho chaw nyob uas PadForge tsis sau rau, yog li tsis muaj dab tsi xa. Kaw thiab qhib lub controller nrog nws lub switch thiab xa dua.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Daim duab xa lawm, tab sis lub controller tsis hloov rov qab mus rau hom DInput. Hloov nws rov qab nrog nws lub switch.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Daim duab xa lawm, tab sis lub controller tsis hloov rov qab mus rau hom DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Lub controller tsis txais cov lus txib uas npaj nws, yog li tsis muaj dab tsi xa. Kuaj seb nws puas txuas thiab xa dua.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Kev xa nres vim muaj ib qho yuam kev hauv PadForge. Daim log muaj cov ntsiab lus.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Ib daim duab tseem tab tom mus rau lub controller. Nres kev xa?</value></data>

@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>ច្រករបស់អេក្រង់មិនបានបើកទេ។ បិទ Flydigi Space Station ហើយផ្ញើម្ដងទៀត។</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>អេក្រង់បានឈប់ឆ្លើយតប។ បិទ ហើយបើកឧបករណ៍បញ្ជាវិញដោយកុងតាក់ផ្ទាល់របស់វា ហើយផ្ញើម្ដងទៀត។</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>អេក្រង់បានបដិសេធរូបភាព។ ផ្ញើម្ដងទៀត។</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ឧបករណ៍បញ្ជាមិនបានត្រឡប់មកវិញជាឧបករណ៍បញ្ជា Xbox 360 ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។ ប្ដូរវាត្រឡប់ទៅរបៀប DInput វិញដោយកុងតាក់ផ្ទាល់របស់វា ហើយផ្ញើម្ដងទៀត។</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ដកឧបករណ៍បញ្ជា Xbox 360 ផ្សេងទៀតទាំងអស់ចេញ ហើយផ្ញើម្ដងទៀត។ ការប្ដូរកម្មវិធីបញ្ជានឹងផ្លាស់ពួកវាផងដែរ។ ឧបករណ៍បញ្ជាដែលនៅក្នុងរបៀប Xbox ត្រឡប់ទៅរបៀប DInput វិញដោយកុងតាក់ផ្ទាល់របស់វា។</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>ឧបករណ៍បញ្ជាក្នុងរបៀប Xbox មិនបានឆ្លើយតបជា Apex 4 ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ ហើយ Windows បានទទួលវាវិញហើយ។ ប្ដូរវាត្រឡប់ទៅរបៀប DInput វិញដោយកុងតាក់ផ្ទាល់របស់វា។</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows មិនបានផ្លាស់ឧបករណ៍បញ្ជាទៅ WinUSB ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។ ប្ដូរវាត្រឡប់ទៅរបៀប DInput វិញដោយកុងតាក់ផ្ទាល់របស់វា។</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ឧបករណ៍បញ្ជាមិនបានត្រឡប់មកវិញជាឧបករណ៍បញ្ជា Xbox 360 ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ដកឧបករណ៍បញ្ជា Xbox 360 ផ្សេងទៀតទាំងអស់ចេញ ហើយផ្ញើម្ដងទៀត។ ការប្ដូរកម្មវិធីបញ្ជានឹងផ្លាស់ពួកវាផងដែរ។</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>ឧបករណ៍បញ្ជាក្នុងរបៀប Xbox មិនបានឆ្លើយតបជា Apex 4 ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ ហើយ Windows បានទទួលវាវិញហើយ។</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows មិនបានផ្លាស់ឧបករណ៍បញ្ជាទៅ WinUSB ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>បានបញ្ឈប់។ បិទ ហើយបើកឧបករណ៍បញ្ជាវិញដោយកុងតាក់ផ្ទាល់របស់វា មុនពេលអ្នកផ្ញើម្ដងទៀត។</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>ច្រករបស់អេក្រង់មិនបានបើកទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ ហើយបើកឧបករណ៍បញ្ជាវិញដោយកុងតាក់ផ្ទាល់របស់វា ហើយផ្ញើម្ដងទៀត។</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>រូបភាពមានស៊ុមច្រើនជាងអេក្រង់របស់ឧបករណ៍បញ្ជានេះអាចផ្ទុកបាន។</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>រូបភាពមួយកំពុងផ្ញើទៅឧបករណ៍បញ្ជានេះរួចហើយ។ សូមរង់ចាំឱ្យវាបញ្ចប់។</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>អេក្រង់បានស្នើរូបភាពនៅអាសយដ្ឋានដែល PadForge មិនសរសេរទៅ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ ហើយបើកឧបករណ៍បញ្ជាវិញដោយកុងតាក់ផ្ទាល់របស់វា ហើយផ្ញើម្ដងទៀត។</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>រូបភាពត្រូវបានផ្ញើហើយ ប៉ុន្តែឧបករណ៍បញ្ជាមិនបានប្ដូរត្រឡប់ទៅរបៀប DInput វិញទេ។ ប្ដូរវាត្រឡប់វិញដោយកុងតាក់ផ្ទាល់របស់វា។</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>រូបភាពត្រូវបានផ្ញើហើយ ប៉ុន្តែឧបករណ៍បញ្ជាមិនបានប្ដូរត្រឡប់ទៅរបៀប DInput វិញទេ។</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>ឧបករណ៍បញ្ជាមិនបានទទួលពាក្យបញ្ជាដែលរៀបចំវាឱ្យរួចរាល់ទេ ដូច្នេះគ្មានអ្វីត្រូវបានផ្ញើទេ។ ពិនិត្យថាវាបានភ្ជាប់ ហើយផ្ញើម្ដងទៀត។</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>ការផ្ញើបានឈប់ដោយសារកំហុសក្នុង PadForge។ ឯកសារកំណត់ហេតុមានព័ត៌មានលម្អិត។</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>រូបភាពមួយនៅតែកំពុងទៅឧបករណ៍បញ្ជា។ បញ្ឈប់ការផ្ញើ?</value></data>

@@ -1710,16 +1710,16 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Không mở được cổng của màn hình. Hãy đóng Flydigi Space Station và gửi lại.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Màn hình không còn phản hồi. Hãy tắt rồi bật tay cầm bằng công tắc riêng của nó và gửi lại.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Màn hình đã từ chối hình. Hãy gửi lại.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Tay cầm không trở lại thành tay cầm Xbox 360 nên chưa có gì được gửi. Hãy chuyển nó về chế độ DInput bằng công tắc riêng của nó và gửi lại.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Hãy rút mọi tay cầm Xbox 360 khác và gửi lại. Việc đổi trình điều khiển cũng sẽ chuyển cả chúng. Tay cầm còn ở chế độ Xbox thì chuyển về chế độ DInput bằng công tắc riêng của nó.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Tay cầm ở chế độ Xbox không phản hồi như một Apex 4 nên chưa có gì được gửi và Windows đã nhận lại nó. Hãy chuyển nó về chế độ DInput bằng công tắc riêng của nó.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows không chuyển được tay cầm sang WinUSB nên chưa có gì được gửi. Hãy chuyển nó về chế độ DInput bằng công tắc riêng của nó.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Tay cầm không trở lại thành tay cầm Xbox 360 nên chưa có gì được gửi.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Hãy rút mọi tay cầm Xbox 360 khác và gửi lại. Việc đổi trình điều khiển cũng sẽ chuyển cả chúng.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Tay cầm ở chế độ Xbox không phản hồi như một Apex 4 nên chưa có gì được gửi và Windows đã nhận lại nó.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows không chuyển được tay cầm sang WinUSB nên chưa có gì được gửi.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Đã dừng. Hãy tắt rồi bật tay cầm bằng công tắc riêng của nó trước khi gửi lại.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Không mở được cổng của màn hình nên chưa có gì được gửi. Hãy tắt rồi bật tay cầm bằng công tắc riêng của nó và gửi lại.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Hình có nhiều khung hơn mức màn hình của tay cầm này chứa được.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Một hình đang được gửi đến tay cầm này. Hãy chờ cho đến khi gửi xong.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Màn hình yêu cầu hình tại một địa chỉ mà PadForge không ghi vào, nên chưa có gì được gửi. Hãy tắt rồi bật tay cầm bằng công tắc riêng của nó và gửi lại.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Hình đã được gửi, nhưng tay cầm chưa chuyển lại chế độ DInput. Hãy chuyển lại bằng công tắc riêng của nó.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Hình đã được gửi, nhưng tay cầm chưa chuyển lại chế độ DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Tay cầm không nhận lệnh chuẩn bị, nên chưa có gì được gửi. Hãy kiểm tra tay cầm đã được kết nối chưa và gửi lại.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Việc gửi đã dừng vì một lỗi trong PadForge. Tệp nhật ký có chi tiết.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Một hình vẫn đang được gửi đến tay cầm. Dừng việc gửi?</value></data>

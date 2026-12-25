@@ -1710,16 +1710,16 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Tengi skjásins opnaðist ekki. Lokaðu Flydigi Space Station og sendu aftur.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skjárinn hætti að svara. Slökktu og kveiktu á leikjastýringunni með eigin rofa hennar og sendu aftur.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skjárinn hafnaði myndinni. Sendu aftur.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Leikjastýringin kom ekki aftur sem Xbox 360 leikjastýring, svo ekkert var sent. Skiptu henni aftur í DInput-ham með eigin rofa hennar og sendu aftur.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Taktu úr sambandi allar aðrar leikjastýringar af gerðinni Xbox 360 og sendu aftur. Breyting á rekli myndi færa þær líka. Leikjastýring sem verður eftir í Xbox-ham fer aftur í DInput-ham með eigin rofa sínum.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Leikjastýringin í Xbox-ham svaraði ekki sem Apex 4, svo ekkert var sent og Windows hefur hana aftur. Skiptu henni aftur í DInput-ham með eigin rofa hennar.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flutti leikjastýringuna ekki yfir í WinUSB, svo ekkert var sent. Skiptu henni aftur í DInput-ham með eigin rofa hennar.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Leikjastýringin kom ekki aftur sem Xbox 360 leikjastýring, svo ekkert var sent.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Taktu úr sambandi allar aðrar leikjastýringar af gerðinni Xbox 360 og sendu aftur. Breyting á rekli myndi færa þær líka.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Leikjastýringin í Xbox-ham svaraði ekki sem Apex 4, svo ekkert var sent og Windows hefur hana aftur.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flutti leikjastýringuna ekki yfir í WinUSB, svo ekkert var sent.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stöðvað. Slökktu og kveiktu á leikjastýringunni með eigin rofa hennar áður en þú sendir aftur.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Tengi skjásins opnaðist ekki, svo ekkert var sent. Slökktu og kveiktu á leikjastýringunni með eigin rofa hennar og sendu aftur.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Myndin hefur fleiri ramma en skjár þessarar leikjastýringar rúmar.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Mynd er þegar á leið til þessarar leikjastýringar. Bíddu þar til henni lýkur.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skjárinn bað um myndina á heimilisfangi sem PadForge skrifar ekki á, svo ekkert var sent. Slökktu og kveiktu á leikjastýringunni með eigin rofa hennar og sendu aftur.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Myndin var send, en leikjastýringin skipti ekki aftur yfir í DInput-ham. Skiptu henni aftur með eigin rofa hennar.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Myndin var send, en leikjastýringin skipti ekki aftur yfir í DInput-ham.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Leikjastýringin tók ekki við skipuninni sem undirbýr hana, svo ekkert var sent. Athugaðu að hún sé tengd og sendu aftur.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Sendingin stöðvaðist vegna villu í PadForge. Annálsskráin geymir nánari upplýsingar.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Mynd er enn á leið til leikjastýringarinnar. Stöðva sendinguna?</value></data>

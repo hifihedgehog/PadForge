@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>پورت صفحه‌نمایش باز نشد. Flydigi Space Station را ببندید و دوباره بفرستید.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>صفحه‌نمایش دیگر پاسخ نمی‌دهد. کنترلر را با کلید خودش خاموش و روشن کنید و دوباره بفرستید.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>صفحه‌نمایش تصویر را نپذیرفت. دوباره بفرستید.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کنترلر به‌صورت کنترلر Xbox 360 برنگشت، پس چیزی فرستاده نشد. آن را با کلید خودش به حالت DInput برگردانید و دوباره بفرستید.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>هر کنترلر Xbox 360 دیگر را جدا کنید و دوباره بفرستید. تغییر درایور آن‌ها را هم جابه‌جا می‌کرد. کنترلری که در حالت Xbox مانده با کلید خودش به حالت DInput برمی‌گردد.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>کنترلر در حالت Xbox مثل Apex 4 پاسخ نداد، پس چیزی فرستاده نشد و ویندوز آن را پس گرفته است. آن را با کلید خودش به حالت DInput برگردانید.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>ویندوز کنترلر را به WinUSB منتقل نکرد، پس چیزی فرستاده نشد. آن را با کلید خودش به حالت DInput برگردانید.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کنترلر به‌صورت کنترلر Xbox 360 برنگشت، پس چیزی فرستاده نشد.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>هر کنترلر Xbox 360 دیگر را جدا کنید و دوباره بفرستید. تغییر درایور آن‌ها را هم جابه‌جا می‌کرد.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>کنترلر در حالت Xbox مثل Apex 4 پاسخ نداد، پس چیزی فرستاده نشد و ویندوز آن را پس گرفته است.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>ویندوز کنترلر را به WinUSB منتقل نکرد، پس چیزی فرستاده نشد.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>متوقف شد. پیش از ارسال دوباره، کنترلر را با کلید خودش خاموش و روشن کنید.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>پورت صفحه‌نمایش باز نشد، پس چیزی ارسال نشد. کنترلر را با کلید خودش خاموش و روشن کنید و دوباره بفرستید.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>تعداد فریم‌های تصویر از ظرفیت صفحه‌نمایش این کنترلر بیشتر است.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>یک تصویر هم‌اکنون به این کنترلر ارسال می‌شود. صبر کنید تا تمام شود.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>صفحه‌نمایش تصویر را در نشانی‌ای خواست که PadForge در آن نمی‌نویسد، پس چیزی ارسال نشد. کنترلر را با کلید خودش خاموش و روشن کنید و دوباره بفرستید.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>تصویر ارسال شد، اما کنترلر به حالت DInput برنگشت. آن را با کلید خودش برگردانید.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>تصویر ارسال شد، اما کنترلر به حالت DInput برنگشت.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>کنترلر فرمانی را که آن را آماده می‌کند نپذیرفت، پس چیزی ارسال نشد. بررسی کنید که وصل باشد و دوباره بفرستید.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>ارسال با خطایی در PadForge متوقف شد. جزئیات در فایل گزارش است.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>تصویر هنوز در حال رفتن به کنترلر است. ارسال متوقف شود؟</value></data>

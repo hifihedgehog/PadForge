@@ -1710,16 +1710,16 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port obrazovky se nepodařilo otevřít. Zavřete Flydigi Space Station a odešlete znovu.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Obrazovka přestala odpovídat. Vypněte a znovu zapněte ovladač jeho vlastním přepínačem a odešlete znovu.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Obrazovka obrázek odmítla. Odešlete znovu.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ovladač se nevrátil jako ovladač Xbox 360, proto se nic neodeslalo. Přepněte ho zpět do režimu DInput jeho vlastním přepínačem a odešlete znovu.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odpojte všechny ostatní ovladače Xbox 360 a odešlete znovu. Změna ovladače by přesunula i je. Ovladač ponechaný v režimu Xbox se vrátí do režimu DInput jeho vlastním přepínačem.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ovladač v režimu Xbox neodpověděl jako Apex 4, proto se nic neodeslalo a Windows ho má zpět. Přepněte ho zpět do režimu DInput jeho vlastním přepínačem.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ovladač nepřesunul na WinUSB, proto se nic neodeslalo. Přepněte ho zpět do režimu DInput jeho vlastním přepínačem.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ovladač se nevrátil jako ovladač Xbox 360, proto se nic neodeslalo.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odpojte všechny ostatní ovladače Xbox 360 a odešlete znovu. Změna ovladače by přesunula i je.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ovladač v režimu Xbox neodpověděl jako Apex 4, proto se nic neodeslalo a Windows ho má zpět.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ovladač nepřesunul na WinUSB, proto se nic neodeslalo.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Zastaveno. Před dalším odesláním ovladač vypněte a znovu zapněte jeho vlastním přepínačem.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port obrazovky se nepodařilo otevřít, takže nebylo nic odesláno. Vypněte a znovu zapněte ovladač jeho vlastním přepínačem a odešlete znovu.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Obrázek má více snímků, než kolik se vejde na obrazovku tohoto ovladače.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>K tomuto ovladači už se odesílá obrázek. Počkejte, až skončí.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Obrazovka si vyžádala obrázek na adrese, na kterou PadForge nezapisuje, takže nebylo nic odesláno. Vypněte a znovu zapněte ovladač jeho vlastním přepínačem a odešlete znovu.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obrázek byl odeslán, ale ovladač se nepřepnul zpět do režimu DInput. Přepněte jej zpět jeho vlastním přepínačem.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obrázek byl odeslán, ale ovladač se nepřepnul zpět do režimu DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Ovladač nepřijal příkaz, který ho připravuje, takže nebylo nic odesláno. Zkontrolujte, že je připojený, a odešlete znovu.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Odesílání se zastavilo kvůli chybě v programu PadForge. Podrobnosti najdete v souboru protokolu.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Obrázek se stále odesílá do ovladače. Zastavit odesílání?</value></data>

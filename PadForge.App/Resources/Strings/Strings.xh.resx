@@ -4310,16 +4310,16 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Izibuko lesikrini alivulekanga. Vala i-Flydigi Space Station uthumele kwakhona.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Isikrini siyekile ukuphendula. Cima uvule isilawuli ngeswitshi yaso uthumele kwakhona.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Isikrini siwalile umfanekiso. Thumela kwakhona.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Isilawuli asibuyanga njengesilawuli se-Xbox 360, ngoko akukho nto ithunyelweyo. Sibuyisele kwimowudi ye-DInput ngeswitshi yaso uthumele kwakhona.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Khupha zonke ezinye izilawuli ze-Xbox 360 uthumele kwakhona. Utshintsho lwedrayiva luya kuzihambisa nazo. Isilawuli esishiywe kwimowudi ye-Xbox sibuyela kwimowudi ye-DInput ngeswitshi yaso.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Isilawuli esikwimowudi ye-Xbox asiphendulanga njenge-Apex 4, ngoko akukho nto ithunyelweyo kwaye i-Windows inaso kwakhona. Sibuyisele kwimowudi ye-DInput ngeswitshi yaso.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>I-Windows ayisihambisanga isilawuli kwi-WinUSB, ngoko akukho nto ithunyelweyo. Sibuyisele kwimowudi ye-DInput ngeswitshi yaso.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Isilawuli asibuyanga njengesilawuli se-Xbox 360, ngoko akukho nto ithunyelweyo.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Khupha zonke ezinye izilawuli ze-Xbox 360 uthumele kwakhona. Utshintsho lwedrayiva luya kuzihambisa nazo.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Isilawuli esikwimowudi ye-Xbox asiphendulanga njenge-Apex 4, ngoko akukho nto ithunyelweyo kwaye i-Windows inaso kwakhona.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>I-Windows ayisihambisanga isilawuli kwi-WinUSB, ngoko akukho nto ithunyelweyo.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Kumisiwe. Cima uvule isilawuli ngeswitshi yaso phambi kokuba uthumele kwakhona.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Izibuko lesikrini alivulekanga, ngoko akukho nto ithunyelweyo. Cima uvule isilawuli ngeswitshi yaso uthumele kwakhona.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Umfanekiso unezakhelo ezininzi kunezo isikrini sesi silawuli sinokuzigcina.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Umfanekiso sele usiya kwesi silawuli. Linda ude ugqitywe.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Isikrini sicele umfanekiso kwidilesi i-PadForge engabhali kuyo, ngoko akukho nto ithunyelweyo. Cima uvule isilawuli ngeswitshi yaso uthumele kwakhona.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Umfanekiso uthunyelwe, kodwa isilawuli asibuyelanga kwimowudi ye-DInput. Sibuyisele ngeswitshi yaso.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Umfanekiso uthunyelwe, kodwa isilawuli asibuyelanga kwimowudi ye-DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Isilawuli asamkelanga umyalelo osilungiselelayo, ngoko akukho nto ithunyelweyo. Jonga ukuba siqhagamshelwe uthumele kwakhona.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Ukuthumela kumiswe yimpazamo kwi-PadForge. Ifayile yelog ineenkcukacha.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Umfanekiso usaya kwisilawuli. Misa ukuthumela?</value></data>

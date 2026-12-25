@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Ekranın portu açılmadı. Flydigi Space Station'ı kapatın ve yeniden gönderin.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekran yanıt vermeyi bıraktı. Kontrolcüyü kendi anahtarıyla kapatıp açın ve yeniden gönderin.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekran resmi reddetti. Yeniden gönderin.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolcü Xbox 360 kontrolcüsü olarak geri gelmedi, bu yüzden hiçbir şey gönderilmedi. Onu kendi anahtarıyla DInput moduna geri alın ve yeniden gönderin.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Diğer tüm Xbox 360 kontrolcülerini çıkarın ve yeniden gönderin. Sürücü değişikliği onları da taşırdı. Xbox modunda kalan bir kontrolcü, kendi anahtarıyla DInput moduna geri alınır.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox modundaki kontrolcü Apex 4 olarak yanıt vermedi, bu yüzden hiçbir şey gönderilmedi ve Windows onu geri aldı. Onu kendi anahtarıyla DInput moduna geri alın.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows kontrolcüyü WinUSB'ye geçirmedi, bu yüzden hiçbir şey gönderilmedi. Onu kendi anahtarıyla DInput moduna geri alın.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolcü Xbox 360 kontrolcüsü olarak geri gelmedi, bu yüzden hiçbir şey gönderilmedi.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Diğer tüm Xbox 360 kontrolcülerini çıkarın ve yeniden gönderin. Sürücü değişikliği onları da taşırdı.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox modundaki kontrolcü Apex 4 olarak yanıt vermedi, bu yüzden hiçbir şey gönderilmedi ve Windows onu geri aldı.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows kontrolcüyü WinUSB'ye geçirmedi, bu yüzden hiçbir şey gönderilmedi.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Durduruldu. Yeniden göndermeden önce kontrolcüyü kendi anahtarıyla kapatıp açın.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ekranın portu açılmadı, bu yüzden hiçbir şey gönderilmedi. Kontrolcüyü kendi anahtarıyla kapatıp açın ve yeniden gönderin.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Resim, bu kontrolcünün ekranının alabileceğinden daha fazla kare içeriyor.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Bu kontrolcüye zaten bir resim gönderiliyor. Bitmesini bekleyin.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekran, resmi PadForge'un yazmadığı bir adreste istedi, bu yüzden hiçbir şey gönderilmedi. Kontrolcüyü kendi anahtarıyla kapatıp açın ve yeniden gönderin.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Resim gönderildi, ancak kontrolcü DInput moduna geri dönmedi. Kendi anahtarıyla geri alın.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Resim gönderildi, ancak kontrolcü DInput moduna geri dönmedi.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolcü, onu hazırlayan komutu almadı, bu yüzden hiçbir şey gönderilmedi. Bağlı olduğundan emin olun ve yeniden gönderin.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Gönderim, PadForge'daki bir hata yüzünden durdu. Ayrıntılar günlük dosyasında.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Kontrolcüye hâlâ bir resim gidiyor. Gönderme durdurulsun mu?</value></data>

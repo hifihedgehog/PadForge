@@ -1608,16 +1608,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Die skerm se poort het nie oopgegaan nie. Maak Flydigi Space Station toe en stuur weer.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Die skerm het opgehou antwoord. Skakel die controller met sy eie skakelaar af en aan en stuur weer.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Die skerm het die prent geweier. Stuur weer.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Die controller het nie as 'n Xbox 360-controller teruggekom nie, so niks is gestuur nie. Skakel dit met sy eie skakelaar terug na DInput-modus en stuur weer.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Trek elke ander Xbox 360-controller uit en stuur weer. Die drywerverandering sou hulle ook skuif. 'n Controller wat in Xbox-modus gelaat is, gaan met sy eie skakelaar terug na DInput-modus.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Die controller in Xbox-modus het nie as 'n Apex 4 geantwoord nie, so niks is gestuur nie en Windows het dit terug. Skakel dit met sy eie skakelaar terug na DInput-modus.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows het die controller nie na WinUSB geskuif nie, so niks is gestuur nie. Skakel dit met sy eie skakelaar terug na DInput-modus.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Die controller het nie as 'n Xbox 360-controller teruggekom nie, so niks is gestuur nie.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Trek elke ander Xbox 360-controller uit en stuur weer. Die drywerverandering sou hulle ook skuif.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Die controller in Xbox-modus het nie as 'n Apex 4 geantwoord nie, so niks is gestuur nie en Windows het dit terug.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows het die controller nie na WinUSB geskuif nie, so niks is gestuur nie.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Gestop. Skakel die controller met sy eie skakelaar af en aan voordat jy weer stuur.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Die skerm se poort het nie oopgegaan nie, so niks is gestuur nie. Skakel die controller met sy eie skakelaar af en aan en stuur weer.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Die prent het meer raampies as wat hierdie controller se skerm kan hou.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>'n Prent word reeds na hierdie controller gestuur. Wag totdat dit klaar is.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Die skerm het die prent gevra by 'n adres waarheen PadForge nie skryf nie, so niks is gestuur nie. Skakel die controller met sy eie skakelaar af en aan en stuur weer.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Die prent is gestuur, maar die controller het nie teruggeskakel na DInput-modus nie. Skakel dit met sy eie skakelaar terug.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Die prent is gestuur, maar die controller het nie teruggeskakel na DInput-modus nie.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Die controller het nie die opdrag aanvaar wat dit gereed maak nie, so niks is gestuur nie. Maak seker dit is gekoppel en stuur weer.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Die stuur het gestop weens 'n fout in PadForge. Die loglêer bevat die besonderhede.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>'n Prent is nog op pad na die controller. Stop die stuur?</value></data>

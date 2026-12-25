@@ -1605,16 +1605,16 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Mlango wa skrini haukufunguka. Funga Flydigi Space Station kisha utume tena.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skrini iliacha kujibu. Zima kidhibiti na uwashe kwa swichi yake kisha utume tena.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skrini ilikataa picha. Tuma tena.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kidhibiti hakikurudi kama kidhibiti cha Xbox 360, kwa hiyo hakuna kilichotumwa. Kirudishe kwenye hali ya DInput kwa swichi yake kisha utume tena.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Chomoa kila kidhibiti kingine cha Xbox 360 kisha utume tena. Mabadiliko ya kiendeshi yangevihamisha pia. Kidhibiti kilichobaki katika hali ya Xbox hurudi kwenye hali ya DInput kwa swichi yake.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kidhibiti katika hali ya Xbox hakikujibu kama Apex 4, kwa hiyo hakuna kilichotumwa na Windows imekirudisha. Kirudishe kwenye hali ya DInput kwa swichi yake.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows haikuhamisha kidhibiti hadi WinUSB, kwa hiyo hakuna kilichotumwa. Kirudishe kwenye hali ya DInput kwa swichi yake.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kidhibiti hakikurudi kama kidhibiti cha Xbox 360, kwa hiyo hakuna kilichotumwa.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Chomoa kila kidhibiti kingine cha Xbox 360 kisha utume tena. Mabadiliko ya kiendeshi yangevihamisha pia.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kidhibiti katika hali ya Xbox hakikujibu kama Apex 4, kwa hiyo hakuna kilichotumwa na Windows imekirudisha.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows haikuhamisha kidhibiti hadi WinUSB, kwa hiyo hakuna kilichotumwa.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Imesimamishwa. Zima kidhibiti na uwashe kwa swichi yake kabla ya kutuma tena.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Mlango wa skrini haukufunguka, kwa hiyo hakuna kilichotumwa. Zima kidhibiti na uwashe kwa swichi yake kisha utume tena.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Picha ina fremu nyingi kuliko skrini ya kidhibiti hiki inavyoweza kushikilia.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Picha tayari inatumwa kwa kidhibiti hiki. Subiri ikamilike.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skrini iliomba picha kwenye anwani ambayo PadForge haiandiki, kwa hiyo hakuna kilichotumwa. Zima kidhibiti na uwashe kwa swichi yake kisha utume tena.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Picha ilitumwa, lakini kidhibiti hakikurudi kwenye hali ya DInput. Kirudishe kwa swichi yake.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Picha ilitumwa, lakini kidhibiti hakikurudi kwenye hali ya DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kidhibiti hakikupokea amri inayokiandaa, kwa hiyo hakuna kilichotumwa. Hakikisha kimeunganishwa kisha utume tena.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Utumaji ulisimama kwa hitilafu ndani ya PadForge. Faili ya kumbukumbu ina maelezo.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Picha bado inaelekea kwenye kidhibiti. Simamisha kutuma?</value></data>

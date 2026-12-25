@@ -4433,16 +4433,16 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pọ́ọ̀tì ìbòjú náà kò ṣí. Pa Flydigi Space Station dé kí o sì tún fi ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ìbòjú náà dẹ́kun ìdáhùn. Pa ẹ̀rọ ìdarí náà kí o sì tàn án pẹ̀lú ìyípadà tí ó wà lára rẹ̀, kí o sì tún fi ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ìbòjú náà kọ àwòrán náà. Tún fi ránṣẹ́.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ẹ̀rọ ìdarí náà kò padà bí ẹ̀rọ ìdarí Xbox 360, nítorí náà a kò fi nǹkan kan ránṣẹ́. Yí i padà sí ipò DInput pẹ̀lú ìyípadà tí ó wà lára rẹ̀, kí o sì tún fi ránṣẹ́.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Yọ gbogbo ẹ̀rọ ìdarí Xbox 360 míràn kí o sì tún fi ránṣẹ́. Ìyípadà awakọ̀ náà yóò gbé wọn pẹ̀lú. Ẹ̀rọ ìdarí tí ó bá wà ní ipò Xbox máa padà sí ipò DInput pẹ̀lú ìyípadà tí ó wà lára rẹ̀.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ẹ̀rọ ìdarí tí ó wà ní ipò Xbox kò dáhùn bí Apex 4, nítorí náà a kò fi nǹkan kan ránṣẹ́, Windows sì ti gbà á padà. Yí i padà sí ipò DInput pẹ̀lú ìyípadà tí ó wà lára rẹ̀.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows kò gbé ẹ̀rọ ìdarí náà sí WinUSB, nítorí náà a kò fi nǹkan kan ránṣẹ́. Yí i padà sí ipò DInput pẹ̀lú ìyípadà tí ó wà lára rẹ̀.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ẹ̀rọ ìdarí náà kò padà bí ẹ̀rọ ìdarí Xbox 360, nítorí náà a kò fi nǹkan kan ránṣẹ́.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Yọ gbogbo ẹ̀rọ ìdarí Xbox 360 míràn kí o sì tún fi ránṣẹ́. Ìyípadà awakọ̀ náà yóò gbé wọn pẹ̀lú.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ẹ̀rọ ìdarí tí ó wà ní ipò Xbox kò dáhùn bí Apex 4, nítorí náà a kò fi nǹkan kan ránṣẹ́, Windows sì ti gbà á padà.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows kò gbé ẹ̀rọ ìdarí náà sí WinUSB, nítorí náà a kò fi nǹkan kan ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Ó ti dúró. Pa ẹ̀rọ ìdarí náà kí o sì tàn án pẹ̀lú ìyípadà tí ó wà lára rẹ̀ kí o tó tún fi ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pọ́ọ̀tì ìbòjú náà kò ṣí, nítorí náà a kò fi nǹkan kan ránṣẹ́. Pa ẹ̀rọ ìdarí náà kí o sì tàn án pẹ̀lú ìyípadà tí ó wà lára rẹ̀, kí o sì tún fi ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Àwòrán náà ní férémù tí ó ju èyí tí ìbòjú ẹ̀rọ ìdarí yìí lè gbà lọ.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Àwòrán kan ti ń lọ sí ẹ̀rọ ìdarí yìí. Dúró kí ó parí.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ìbòjú náà béèrè àwòrán náà ní àdírẹ́sì kan tí PadForge kì í kọ sí, nítorí náà a kò fi nǹkan kan ránṣẹ́. Pa ẹ̀rọ ìdarí náà kí o sì tàn án pẹ̀lú ìyípadà tí ó wà lára rẹ̀, kí o sì tún fi ránṣẹ́.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A ti fi àwòrán náà ránṣẹ́, ṣùgbọ́n ẹ̀rọ ìdarí náà kò padà sí ipò DInput. Yí i padà pẹ̀lú ìyípadà tí ó wà lára rẹ̀.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A ti fi àwòrán náà ránṣẹ́, ṣùgbọ́n ẹ̀rọ ìdarí náà kò padà sí ipò DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Ẹ̀rọ ìdarí náà kò gba àṣẹ tí ó ń múra rẹ̀ sílẹ̀, nítorí náà a kò fi nǹkan kan ránṣẹ́. Ṣàyẹ̀wò pé ó ti sopọ̀ kí o sì tún fi ránṣẹ́.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Fífiránṣẹ́ náà dúró nítorí àṣìṣe kan nínú PadForge. Fáìlì àkójọ ní àwọn àlàyé.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Àwòrán kan ṣì ń lọ sí ẹ̀rọ ìdarí náà. Ṣé kí a dá fífiránṣẹ́ náà dúró?</value></data>

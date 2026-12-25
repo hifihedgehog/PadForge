@@ -4208,16 +4208,16 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port ihuenyo ahụ emegheghị. Mechie Flydigi Space Station ma zipu ọzọ.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ihuenyo ahụ akwụsịla ịza. Jiri mgba ọkụ nke ya gbanyụọ njikwa ahụ ma gbanwuo ya, ma zipu ọzọ.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ihuenyo ahụ jụrụ foto ahụ. Zipu ọzọ.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Njikwa ahụ alọghachighị dịka njikwa Xbox 360, ya mere ọ dịghị ihe e zigara. Jiri mgba nke ya gbanwee ya laghachi na ọnọdụ DInput ma zipu ọzọ.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Wepụ njikwa Xbox 360 ọ bụla ọzọ ma zipu ọzọ. Mgbanwe draịva ahụ ga-ebufekwa ha. Jiri mgba nke ya weghachi njikwa ọ bụla fọdụrụ na ọnọdụ Xbox na ọnọdụ DInput.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Njikwa ahụ nọ na ọnọdụ Xbox azaghị dịka Apex 4, ya mere ọ dịghị ihe e zigara, Windows enwetaghachikwala ya. Jiri mgba nke ya gbanwee ya laghachi na ọnọdụ DInput.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ebufeghị njikwa ahụ na WinUSB, ya mere ọ dịghị ihe e zigara. Jiri mgba nke ya gbanwee ya laghachi na ọnọdụ DInput.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Njikwa ahụ alọghachighị dịka njikwa Xbox 360, ya mere ọ dịghị ihe e zigara.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Wepụ njikwa Xbox 360 ọ bụla ọzọ ma zipu ọzọ. Mgbanwe draịva ahụ ga-ebufekwa ha.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Njikwa ahụ nọ na ọnọdụ Xbox azaghị dịka Apex 4, ya mere ọ dịghị ihe e zigara, Windows enwetaghachikwala ya.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ebufeghị njikwa ahụ na WinUSB, ya mere ọ dịghị ihe e zigara.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Akwụsịla. Jiri mgba ọkụ nke ya gbanyụọ njikwa ahụ ma gbanwuo ya tupu i zipu ọzọ.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port ihuenyo ahụ emegheghị, ya mere o nweghị ihe e zipuru. Jiri mgba ọkụ nke ya gbanyụọ njikwa ahụ ma gbanwuo ya, ma zipu ọzọ.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Foto ahụ nwere frame karịa ihe ihuenyo njikwa a nwere ike ijide.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>A na-eziga foto na njikwa a ugbu a. Chere ka ọ gwụchaa.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ihuenyo ahụ rịọrọ foto ahụ n'adreesị PadForge anaghị ede na ya, ya mere o nweghị ihe e zipuru. Jiri mgba ọkụ nke ya gbanyụọ njikwa ahụ ma gbanwuo ya, ma zipu ọzọ.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E zipuru foto ahụ, mana njikwa ahụ alaghachighị n'ọnọdụ DInput. Jiri mgba nke ya laghachi ya.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E zipuru foto ahụ, mana njikwa ahụ alaghachighị n'ọnọdụ DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Njikwa ahụ anabataghị iwu na-akwado ya, ya mere o nweghị ihe e zipuru. Lelee na ejikọrọ ya ma zipu ọzọ.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Iziga ahụ kwụsịrị n'ihi njehie dị na PadForge. Faịlụ log nwere nkọwa ya.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>A ka na-ezipu foto gaa na njikwa ahụ. Kwụsị izipu ahụ?</value></data>

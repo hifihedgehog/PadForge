@@ -1607,16 +1607,16 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Ni agorodd porth y sgrin. Caewch Flydigi Space Station ac anfonwch eto.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Peidiodd y sgrin ag ateb. Diffoddwch y rheolydd a'i droi ymlaen eto gyda'i switsh ei hun ac anfonwch eto.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Gwrthododd y sgrin y llun. Anfonwch eto.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ni ddychwelodd y rheolydd fel rheolydd Xbox 360, felly ni anfonwyd dim. Newidiwch ef yn ôl i fodd DInput gyda'i switsh ei hun ac anfonwch eto.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Datgysylltwch bob rheolydd Xbox 360 arall ac anfonwch eto. Byddai newid y gyrrwr yn symud y rheini hefyd. Mae rheolydd a adawyd yn y modd Xbox yn mynd yn ôl i fodd DInput gyda'i switsh ei hun.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Nid atebodd y rheolydd yn y modd Xbox fel Apex 4, felly ni anfonwyd dim ac mae Windows wedi ei gael yn ôl. Newidiwch ef yn ôl i fodd DInput gyda'i switsh ei hun.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Ni symudodd Windows y rheolydd i WinUSB, felly ni anfonwyd dim. Newidiwch ef yn ôl i fodd DInput gyda'i switsh ei hun.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ni ddychwelodd y rheolydd fel rheolydd Xbox 360, felly ni anfonwyd dim.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Datgysylltwch bob rheolydd Xbox 360 arall ac anfonwch eto. Byddai newid y gyrrwr yn symud y rheini hefyd.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Nid atebodd y rheolydd yn y modd Xbox fel Apex 4, felly ni anfonwyd dim ac mae Windows wedi ei gael yn ôl.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Ni symudodd Windows y rheolydd i WinUSB, felly ni anfonwyd dim.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Wedi stopio. Diffoddwch y rheolydd a'i droi ymlaen eto gyda'i switsh ei hun cyn i chi anfon eto.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ni agorodd porth y sgrin, felly ni anfonwyd dim. Diffoddwch y rheolydd a'i droi ymlaen eto gyda'i switsh ei hun ac anfonwch eto.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Mae gan y llun fwy o fframiau nag y gall sgrin y rheolydd hwn eu dal.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Mae llun eisoes yn mynd i'r rheolydd hwn. Arhoswch iddo orffen.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Gofynnodd y sgrin am y llun ar gyfeiriad nad yw PadForge yn ysgrifennu iddo, felly ni anfonwyd dim. Diffoddwch y rheolydd a'i droi ymlaen eto gyda'i switsh ei hun ac anfonwch eto.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Anfonwyd y llun, ond ni newidiodd y rheolydd yn ôl i fodd DInput. Newidiwch ef yn ôl gyda'i switsh ei hun.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Anfonwyd y llun, ond ni newidiodd y rheolydd yn ôl i fodd DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Ni dderbyniodd y rheolydd y gorchymyn sy'n ei baratoi, felly ni anfonwyd dim. Gwiriwch ei fod wedi'i gysylltu ac anfonwch eto.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Stopiodd yr anfon oherwydd gwall yn PadForge. Mae'r manylion yn y ffeil log.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Mae llun yn dal i fynd i'r rheolydd. Stopio'r anfon?</value></data>

@@ -1609,16 +1609,16 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Porta e ekranit nuk u hap. Mbyll Flydigi Space Station dhe dërgo përsëri.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekrani pushoi së përgjigjuri. Fike dhe ndize kontrolluesin me çelësin e tij dhe dërgo përsëri.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekrani e refuzoi imazhin. Dërgo përsëri.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolluesi nuk u kthye si kontrollues Xbox 360, ndaj nuk u dërgua asgjë. Ktheje në modalitetin DInput me çelësin e tij dhe dërgo përsëri.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Shkëput çdo kontrollues tjetër Xbox 360 dhe dërgo përsëri. Ndryshimi i drejtuesit do t’i lëvizte edhe ata. Një kontrollues i lënë në modalitetin Xbox kthehet në modalitetin DInput me çelësin e tij.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolluesi në modalitetin Xbox nuk u përgjigj si Apex 4, ndaj nuk u dërgua asgjë dhe Windows e ka përsëri. Ktheje në modalitetin DInput me çelësin e tij.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nuk e lëvizi kontrolluesin te WinUSB, ndaj nuk u dërgua asgjë. Ktheje në modalitetin DInput me çelësin e tij.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolluesi nuk u kthye si kontrollues Xbox 360, ndaj nuk u dërgua asgjë.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Shkëput çdo kontrollues tjetër Xbox 360 dhe dërgo përsëri. Ndryshimi i drejtuesit do t’i lëvizte edhe ata.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolluesi në modalitetin Xbox nuk u përgjigj si Apex 4, ndaj nuk u dërgua asgjë dhe Windows e ka përsëri.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nuk e lëvizi kontrolluesin te WinUSB, ndaj nuk u dërgua asgjë.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>U ndal. Fike dhe ndize kontrolluesin me çelësin e tij para se të dërgosh përsëri.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Porta e ekranit nuk u hap, ndaj nuk u dërgua asgjë. Fike dhe ndize kontrolluesin me çelësin e tij dhe dërgo përsëri.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Imazhi ka më shumë kuadro sesa mban ekrani i këtij kontrolluesi.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Një imazh po dërgohet tashmë te ky kontrollues. Prit të përfundojë.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekrani kërkoi imazhin në një adresë ku PadForge nuk shkruan, ndaj nuk u dërgua asgjë. Fike dhe ndize kontrolluesin me çelësin e tij dhe dërgo përsëri.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imazhi u dërgua, por kontrolluesi nuk u kthye në mënyrën DInput. Ktheje me çelësin e tij.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imazhi u dërgua, por kontrolluesi nuk u kthye në mënyrën DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolluesi nuk e pranoi komandën që e përgatit, ndaj nuk u dërgua asgjë. Kontrollo që është i lidhur dhe dërgo përsëri.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Dërgimi u ndal nga një gabim në PadForge. Skedari i regjistrit ka detajet.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Një imazh po shkon ende te kontrolluesi. Të ndalohet dërgimi?</value></data>

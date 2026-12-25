@@ -4244,16 +4244,16 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Kāore te port o te mata i tuwhera. Katia a Flydigi Space Station, ā, tukua anō.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Kua mutu te whakautu a te mata. Whakawetohia, whakakāngia te pūwhakahaere mā tōna ake pana, ā, tukua anō.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>I whakakāhoretia te pikitia e te mata. Tukua anō.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kāore te pūwhakahaere i hoki mai hei pūwhakahaere Xbox 360, nā reira kāore he mea i tukuna. Whakahokia ki te aratau DInput mā tōna ake pana, ā, tukua anō.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tangohia ia pūwhakahaere Xbox 360 kē atu, ā, tukua anō. Ka nukuhia anō rātou e te huringa taraiwa. Ka hoki tētahi pūwhakahaere i mahue ki te aratau Xbox ki te aratau DInput mā tōna ake pana.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kāore te pūwhakahaere i te aratau Xbox i whakautu hei Apex 4, nā reira kāore he mea i tukuna, ā, kua whakahokia ki Windows. Whakahokia ki te aratau DInput mā tōna ake pana.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Kāore a Windows i nuku i te pūwhakahaere ki WinUSB, nā reira kāore he mea i tukuna. Whakahokia ki te aratau DInput mā tōna ake pana.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kāore te pūwhakahaere i hoki mai hei pūwhakahaere Xbox 360, nā reira kāore he mea i tukuna.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tangohia ia pūwhakahaere Xbox 360 kē atu, ā, tukua anō. Ka nukuhia anō rātou e te huringa taraiwa.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kāore te pūwhakahaere i te aratau Xbox i whakautu hei Apex 4, nā reira kāore he mea i tukuna, ā, kua whakahokia ki Windows.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Kāore a Windows i nuku i te pūwhakahaere ki WinUSB, nā reira kāore he mea i tukuna.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Kua mutu. Whakawetohia, whakakāngia te pūwhakahaere mā tōna ake pana i mua i tō tuku anō.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Kāore te port o te mata i tuwhera, nō reira kāore he mea i tukuna. Whakawetohia, whakakāngia te pūwhakahaere mā tōna ake pana, ā, tukua anō.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>He maha ake ngā anga o te pikitia i tā te mata o tēnei pūwhakahaere e pupuri ai.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Kei te tukuna kētia he pikitia ki tēnei pūwhakahaere. Tatari kia oti.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>I tono te mata i te pikitia ki tētahi wāhitau kāore a PadForge e tuhi ki reira, nō reira kāore he mea i tukuna. Whakawetohia, whakakāngia te pūwhakahaere mā tōna ake pana, ā, tukua anō.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>I tukuna te pikitia, engari kāore te pūwhakahaere i hoki ki te aratau DInput. Whakahokia mā tōna ake pana.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>I tukuna te pikitia, engari kāore te pūwhakahaere i hoki ki te aratau DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kāore te pūwhakahaere i whakaae ki te tohutohu e whakareri ana i a ia, nō reira kāore he mea i tukuna. Tirohia kua hono, ā, tukua anō.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>I mutu te tuku i tētahi hapa i roto i a PadForge. Kei te kōnae rangitaki ngā taipitopito.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Kei te haere tonu tētahi pikitia ki te pūwhakahaere. Me whakamutu te tuku?</value></data>

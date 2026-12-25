@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Η θύρα της οθόνης δεν άνοιξε. Κλείστε το Flydigi Space Station και στείλτε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Η οθόνη σταμάτησε να απαντά. Απενεργοποιήστε και ενεργοποιήστε το χειριστήριο με τον δικό του διακόπτη και στείλτε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Η οθόνη απέρριψε την εικόνα. Στείλτε ξανά.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Το χειριστήριο δεν επανήλθε ως χειριστήριο Xbox 360, οπότε δεν στάλθηκε τίποτα. Επαναφέρετέ το σε λειτουργία DInput με τον δικό του διακόπτη και στείλτε ξανά.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Αποσυνδέστε κάθε άλλο χειριστήριο Xbox 360 και στείλτε ξανά. Η αλλαγή του προγράμματος οδήγησης θα μετακινούσε και αυτά. Ένα χειριστήριο που έμεινε σε λειτουργία Xbox επιστρέφει σε λειτουργία DInput με τον δικό του διακόπτη.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Το χειριστήριο σε λειτουργία Xbox δεν απάντησε ως Apex 4, οπότε δεν στάλθηκε τίποτα και τα Windows το έχουν ξανά. Επαναφέρετέ το σε λειτουργία DInput με τον δικό του διακόπτη.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Τα Windows δεν μετακίνησαν το χειριστήριο στο WinUSB, οπότε δεν στάλθηκε τίποτα. Επαναφέρετέ το σε λειτουργία DInput με τον δικό του διακόπτη.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Το χειριστήριο δεν επανήλθε ως χειριστήριο Xbox 360, οπότε δεν στάλθηκε τίποτα.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Αποσυνδέστε κάθε άλλο χειριστήριο Xbox 360 και στείλτε ξανά. Η αλλαγή του προγράμματος οδήγησης θα μετακινούσε και αυτά.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Το χειριστήριο σε λειτουργία Xbox δεν απάντησε ως Apex 4, οπότε δεν στάλθηκε τίποτα και τα Windows το έχουν ξανά.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Τα Windows δεν μετακίνησαν το χειριστήριο στο WinUSB, οπότε δεν στάλθηκε τίποτα.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Διακόπηκε. Απενεργοποιήστε και ενεργοποιήστε το χειριστήριο με τον δικό του διακόπτη πριν στείλετε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Η θύρα της οθόνης δεν άνοιξε, γι' αυτό δεν στάλθηκε τίποτα. Απενεργοποιήστε και ενεργοποιήστε το χειριστήριο με τον δικό του διακόπτη και στείλτε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Η εικόνα έχει περισσότερα καρέ από όσα χωρά η οθόνη αυτού του χειριστηρίου.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Μια εικόνα στέλνεται ήδη σε αυτό το χειριστήριο. Περιμένετε να ολοκληρωθεί.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Η οθόνη ζήτησε την εικόνα σε διεύθυνση στην οποία το PadForge δεν γράφει, γι' αυτό δεν στάλθηκε τίποτα. Απενεργοποιήστε και ενεργοποιήστε το χειριστήριο με τον δικό του διακόπτη και στείλτε ξανά.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Η εικόνα στάλθηκε, αλλά το χειριστήριο δεν επανήλθε στη λειτουργία DInput. Επαναφέρετέ το με τον δικό του διακόπτη.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Η εικόνα στάλθηκε, αλλά το χειριστήριο δεν επανήλθε στη λειτουργία DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Το χειριστήριο δεν δέχτηκε την εντολή που το προετοιμάζει, γι' αυτό δεν στάλθηκε τίποτα. Ελέγξτε ότι είναι συνδεδεμένο και στείλτε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Η αποστολή σταμάτησε από ένα σφάλμα στο PadForge. Το αρχείο καταγραφής έχει τις λεπτομέρειες.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Μια εικόνα εξακολουθεί να στέλνεται στο χειριστήριο. Να διακοπεί η αποστολή;</value></data>

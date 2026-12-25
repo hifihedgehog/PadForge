@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Էկրանի պորտը չբացվեց։ Փակեք Flydigi Space Station-ը և նորից ուղարկեք։</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Էկրանը դադարեց պատասխանել։ Անջատեք և նորից միացրեք կառավարիչը իր անջատիչով և նորից ուղարկեք։</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Էկրանը մերժեց պատկերը։ Նորից ուղարկեք։</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Կառավարիչը չվերադարձավ որպես Xbox 360 կառավարիչ, ուստի ոչինչ չուղարկվեց։ Իր անջատիչով նորից անցկացրեք այն DInput ռեժիմի և նորից ուղարկեք։</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Անջատեք մյուս բոլոր Xbox 360 կառավարիչները և նորից ուղարկեք։ Դրայվերի փոփոխությունը դրանք էլ կտեղափոխեր։ Xbox ռեժիմում մնացած կառավարիչը DInput ռեժիմ է վերադառնում իր անջատիչով։</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ռեժիմի կառավարիչը չպատասխանեց որպես Apex 4, ուստի ոչինչ չուղարկվեց, և Windows-ը այն հետ ստացավ։ Իր անջատիչով նորից անցկացրեք այն DInput ռեժիմի։</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-ը կառավարիչը չտեղափոխեց WinUSB, ուստի ոչինչ չուղարկվեց։ Իր անջատիչով նորից անցկացրեք այն DInput ռեժիմի։</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Կառավարիչը չվերադարձավ որպես Xbox 360 կառավարիչ, ուստի ոչինչ չուղարկվեց։</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Անջատեք մյուս բոլոր Xbox 360 կառավարիչները և նորից ուղարկեք։ Դրայվերի փոփոխությունը դրանք էլ կտեղափոխեր։</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ռեժիմի կառավարիչը չպատասխանեց որպես Apex 4, ուստի ոչինչ չուղարկվեց, և Windows-ը այն հետ ստացավ։</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-ը կառավարիչը չտեղափոխեց WinUSB, ուստի ոչինչ չուղարկվեց։</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Կանգնեցվեց։ Նորից ուղարկելուց առաջ անջատեք և նորից միացրեք կառավարիչը իր անջատիչով։</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Էկրանի պորտը չբացվեց, ուստի ոչինչ չուղարկվեց։ Անջատեք և նորից միացրեք կառավարիչը իր անջատիչով և նորից ուղարկեք։</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Պատկերն ավելի շատ կադր ունի, քան տեղավորվում է այս կառավարչի էկրանում։</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Այս կառավարչին պատկեր արդեն ուղարկվում է։ Սպասեք, մինչև ավարտվի։</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Էկրանը պատկերը պահանջեց մի հասցեով, որտեղ PadForge-ը չի գրում, ուստի ոչինչ չուղարկվեց։ Անջատեք և նորից միացրեք կառավարիչը իր անջատիչով և նորից ուղարկեք։</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Պատկերն ուղարկվեց, բայց կառավարիչը չանցավ նորից DInput ռեժիմի։ Այն նորից փոխեք իր անջատիչով։</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Պատկերն ուղարկվեց, բայց կառավարիչը չանցավ նորից DInput ռեժիմի։</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Կառավարիչը չընդունեց այն պատրաստող հրամանը, ուստի ոչինչ չուղարկվեց։ Ստուգեք, որ այն միացված է, և նորից ուղարկեք։</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Ուղարկումը կանգ առավ PadForge-ի սխալի պատճառով։ Մանրամասները գրանցամատյանի ֆայլում են։</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Պատկերը դեռ ուղարկվում է կառավարչին։ Կանգնեցնե՞լ ուղարկումը։</value></data>

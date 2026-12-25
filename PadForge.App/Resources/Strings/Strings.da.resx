@@ -1710,16 +1710,16 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Skærmens port kunne ikke åbnes. Luk Flydigi Space Station, og send igen.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skærmen svarer ikke længere. Sluk og tænd controlleren med dens egen kontakt, og send igen.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skærmen afviste billedet. Send igen.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controlleren kom ikke tilbage som en Xbox 360-controller, så intet blev sendt. Skift den tilbage til DInput-tilstand med dens egen kontakt, og send igen.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Træk stikket ud på alle andre Xbox 360-controllere, og send igen. Driverskiftet ville flytte dem med. En controller, der er efterladt i Xbox-tilstand, går tilbage til DInput-tilstand med dens egen kontakt.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Controlleren i Xbox-tilstand svarede ikke som en Apex 4, så intet blev sendt, og Windows har den tilbage. Skift den tilbage til DInput-tilstand med dens egen kontakt.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttede ikke controlleren til WinUSB, så intet blev sendt. Skift den tilbage til DInput-tilstand med dens egen kontakt.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controlleren kom ikke tilbage som en Xbox 360-controller, så intet blev sendt.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Træk stikket ud på alle andre Xbox 360-controllere, og send igen. Driverskiftet ville flytte dem med.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Controlleren i Xbox-tilstand svarede ikke som en Apex 4, så intet blev sendt, og Windows har den tilbage.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttede ikke controlleren til WinUSB, så intet blev sendt.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stoppet. Sluk og tænd controlleren med dens egen kontakt, før du sender igen.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Skærmens port kunne ikke åbnes, så intet blev sendt. Sluk og tænd controlleren med dens egen kontakt, og send igen.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Billedet har flere billedruder, end denne controllers skærm kan rumme.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Et billede er allerede på vej til denne controller. Vent, til det er færdigt.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skærmen bad om billedet på en adresse, som PadForge ikke skriver til, så intet blev sendt. Sluk og tænd controlleren med dens egen kontakt, og send igen.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Billedet blev sendt, men controlleren skiftede ikke tilbage til DInput-tilstand. Skift den tilbage med dens egen kontakt.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Billedet blev sendt, men controlleren skiftede ikke tilbage til DInput-tilstand.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Controlleren modtog ikke den kommando, der gør den klar, så intet blev sendt. Kontrollér, at den er tilsluttet, og send igen.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Afsendelsen stoppede på grund af en fejl i PadForge. Logfilen har detaljerne.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Et billede er stadig på vej til controlleren. Stop afsendelsen?</value></data>

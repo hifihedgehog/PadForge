@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>jIH vergh poSbe'. Flydigi Space Station yISoQmoH 'ej yIngeHqa'.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>jangbe'choH jIH. SeHjan leQ yIlo'taHvIS SeHjan yIchu'Ha' 'ej yIchu'qa', 'ej yIngeHqa'.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>mIllogh lajQo' jIH. yIngeHqa'.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Xbox 360 SeHjan rurtaHvIS cheghbe' SeHjan, vaj pagh ngeHlu'. SeHjan leQ yIlo'taHvIS DInput lo'Daq yIchoHqa' 'ej yIngeHqa'.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Xbox 360 SeHjanmey latlh Hoch tIrarHa' 'ej yIngeHqa'. SeHwI' nIqHom choHlu'chugh, chaH je lanlu'. Xbox lo'Daq SeHjan ratlhchugh, SeHjan leQ lo'lu'DI' DInput lo'Daq chegh.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox lo'Daq SeHjan jangbe' Apex 4 rur, vaj pagh ngeHlu' 'ej SeHjan Hevqa' Windows. SeHjan leQ yIlo'taHvIS DInput lo'Daq yIchoHqa'.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>WinUSB SeHwI' nIqHomDaq SeHjan lanbe' Windows, vaj pagh ngeHlu'. SeHjan leQ yIlo'taHvIS DInput lo'Daq yIchoHqa'.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Xbox 360 SeHjan rurtaHvIS cheghbe' SeHjan, vaj pagh ngeHlu'.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Xbox 360 SeHjanmey latlh Hoch tIrarHa' 'ej yIngeHqa'. SeHwI' nIqHom choHlu'chugh, chaH je lanlu'.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox lo'Daq SeHjan jangbe' Apex 4 rur, vaj pagh ngeHlu' 'ej SeHjan Hevqa' Windows.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>WinUSB SeHwI' nIqHomDaq SeHjan lanbe' Windows, vaj pagh ngeHlu'.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>mevlu'pu'. DangeHqa'pa', SeHjan leQ yIlo'taHvIS SeHjan yIchu'Ha' 'ej yIchu'qa'.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>jIH vergh poSbe', vaj pagh ngeHlu'. SeHjan leQ yIlo'taHvIS SeHjan yIchu'Ha' 'ej yIchu'qa', 'ej yIngeHqa'.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>tlhoy law' mIllogh qal'aqmey. SeHjanvam jIH ngaSlaHbe'.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>SeHjanvamDaq mIllogh ngeHlu'taH. rInpa' yIloS.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge ghItlhbe'bogh Daq mIllogh tlhob jIH, vaj pagh ngeHlu'. SeHjan leQ yIlo'taHvIS SeHjan yIchu'Ha' 'ej yIchu'qa', 'ej yIngeHqa'.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>mIllogh ngeHlu'pu', 'ach DInput lo'Daq choHqa'be' SeHjan. SeHjan leQ yIlo'taHvIS yIchoHqa'.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>mIllogh ngeHlu'pu', 'ach DInput lo'Daq choHqa'be' SeHjan.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>SeHjan ghuHmoHbogh ra' Hevbe' SeHjan, vaj pagh ngeHlu'. SeHjan rarlu' 'e' yI'ol 'ej yIngeHqa'.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge Qagh mevmoH ngeHlu'ghach. De'mey ngaS ta 'a'baqa'.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>SeHjanDaq mIllogh ngeHlu'taH. ngeHlu'ghach DamevmoH'a'?</value></data>

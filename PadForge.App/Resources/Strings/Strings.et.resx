@@ -1609,16 +1609,16 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Ekraani port ei avanenud. Sulgege Flydigi Space Station ja saatke uuesti.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekraan lakkas vastamast. Lülitage kontroller selle enda lülitiga välja ja uuesti sisse ning saatke uuesti.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekraan keeldus pildist. Saatke uuesti.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroller ei tulnud tagasi Xbox 360 kontrollerina, seega ei saadetud midagi. Lülitage see selle enda lülitiga tagasi DInputi režiimi ja saatke uuesti.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Eemaldage kõik muud Xbox 360 kontrollerid ja saatke uuesti. Draiverimuudatus viiks needki ümber. Xboxi režiimi jäänud kontrolleri saab selle enda lülitiga tagasi DInputi režiimi viia.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xboxi režiimis kontroller ei vastanud Apex 4-na, seega ei saadetud midagi ja Windows sai selle tagasi. Lülitage see selle enda lülitiga tagasi DInputi režiimi.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ei viinud kontrollerit WinUSB-le, seega ei saadetud midagi. Lülitage see selle enda lülitiga tagasi DInputi režiimi.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroller ei tulnud tagasi Xbox 360 kontrollerina, seega ei saadetud midagi.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Eemaldage kõik muud Xbox 360 kontrollerid ja saatke uuesti. Draiverimuudatus viiks needki ümber.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xboxi režiimis kontroller ei vastanud Apex 4-na, seega ei saadetud midagi ja Windows sai selle tagasi.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ei viinud kontrollerit WinUSB-le, seega ei saadetud midagi.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Peatatud. Lülitage kontroller selle enda lülitiga välja ja uuesti sisse enne uuesti saatmist.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ekraani port ei avanenud, seega ei saadetud midagi. Lülitage kontroller selle enda lülitiga välja ja uuesti sisse ning saatke uuesti.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Pildil on rohkem kaadreid, kui selle kontrolleri ekraan mahutab.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Sellele kontrollerile saadetakse juba pilti. Oodake, kuni see lõpeb.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekraan küsis pilti aadressilt, kuhu PadForge ei kirjuta, seega ei saadetud midagi. Lülitage kontroller selle enda lülitiga välja ja uuesti sisse ning saatke uuesti.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Pilt saadeti, kuid kontroller ei lülitunud tagasi DInput režiimi. Lülitage see tagasi selle enda lülitiga.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Pilt saadeti, kuid kontroller ei lülitunud tagasi DInput režiimi.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontroller ei võtnud vastu käsku, mis selle ette valmistab, seega ei saadetud midagi. Kontrollige, et see on ühendatud, ja saatke uuesti.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Saatmine peatus PadForge veateate tõttu. Üksikasjad on logifailis.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Kontrollerisse on pilt veel teel. Kas peatada saatmine?</value></data>

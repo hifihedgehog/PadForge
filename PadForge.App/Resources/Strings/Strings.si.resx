@@ -1608,16 +1608,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>තිරයේ තොට විවෘත නොවීය. Flydigi Space Station වසා නැවත යවන්න.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>තිරය පිළිතුරු දීම නැවැත්වීය. පාලකය එහිම ස්විචයෙන් අක්‍රිය කර නැවත සක්‍රිය කර නැවත යවන්න.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>තිරය පින්තූරය ප්‍රතික්ෂේප කළේය. නැවත යවන්න.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>පාලකය Xbox 360 පාලකයක් ලෙස නැවත නොපැමිණි බැවින් කිසිවක් යවා නැත. එහිම ස්විචයෙන් එය නැවත DInput ප්‍රකාරයට මාරු කර නැවත යවන්න.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>අනෙක් සෑම Xbox 360 පාලකයක්ම ගලවා නැවත යවන්න. ධාවක වෙනස ඒවාද ගෙන යනු ඇත. Xbox ප්‍රකාරයේ ඉතිරි වූ පාලකයක් එහිම ස්විචයෙන් නැවත DInput ප්‍රකාරයට යයි.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ප්‍රකාරයේ පාලකය Apex 4 එකක් ලෙස පිළිතුරු නොදුන් බැවින් කිසිවක් යවා නැත, Windows එය නැවත ලබාගෙන ඇත. එහිම ස්විචයෙන් එය නැවත DInput ප්‍රකාරයට මාරු කරන්න.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows පාලකය WinUSB වෙත ගෙන නොගිය බැවින් කිසිවක් යවා නැත. එහිම ස්විචයෙන් එය නැවත DInput ප්‍රකාරයට මාරු කරන්න.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>පාලකය Xbox 360 පාලකයක් ලෙස නැවත නොපැමිණි බැවින් කිසිවක් යවා නැත.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>අනෙක් සෑම Xbox 360 පාලකයක්ම ගලවා නැවත යවන්න. ධාවක වෙනස ඒවාද ගෙන යනු ඇත.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox ප්‍රකාරයේ පාලකය Apex 4 එකක් ලෙස පිළිතුරු නොදුන් බැවින් කිසිවක් යවා නැත, Windows එය නැවත ලබාගෙන ඇත.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows පාලකය WinUSB වෙත ගෙන නොගිය බැවින් කිසිවක් යවා නැත.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>නවත්වන ලදී. නැවත යැවීමට පෙර පාලකය එහිම ස්විචයෙන් අක්‍රිය කර නැවත සක්‍රිය කරන්න.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>තිරයේ තොට විවෘත නොවූ බැවින් කිසිවක් යවා නැත. පාලකය එහිම ස්විචයෙන් අක්‍රිය කර නැවත සක්‍රිය කර නැවත යවන්න.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>මෙම පාලකයේ තිරයට දරාගත හැකි ප්‍රමාණයට වඩා රාමු පින්තූරයේ ඇත.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>පින්තූරයක් දැනටමත් මෙම පාලකයට යවමින් පවතී. එය අවසන් වන තෙක් රැඳී සිටින්න.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge නොලියන ලිපිනයක පින්තූරය තිරය ඉල්ලූ බැවින් කිසිවක් යවා නැත. පාලකය එහිම ස්විචයෙන් අක්‍රිය කර නැවත සක්‍රිය කර නැවත යවන්න.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>පින්තූරය යවන ලදී, නමුත් පාලකය නැවත DInput ප්‍රකාරයට මාරු නොවීය. එය එහිම ස්විචයෙන් නැවත මාරු කරන්න.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>පින්තූරය යවන ලදී, නමුත් පාලකය නැවත DInput ප්‍රකාරයට මාරු නොවීය.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>පාලකය සූදානම් කරන විධානය එය භාර නොගත් බැවින් කිසිවක් යවා නැත. එය සම්බන්ධ වී ඇත්දැයි පරීක්ෂා කර නැවත යවන්න.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge තුළ ඇති වූ දෝෂයක් නිසා යැවීම නතර විය. විස්තර ලොග් ගොනුවේ ඇත.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>පින්තූරයක් තවමත් පාලකය වෙත යමින් පවතී. යැවීම නවත්වන්නද?</value></data>

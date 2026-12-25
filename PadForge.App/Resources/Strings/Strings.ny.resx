@@ -4073,16 +4073,16 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Poti ya sikirini sinatseguke. Tsekani Flydigi Space Station ndipo tumizaninso.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Sikirini yasiya kuyankha. Zimitsani ndi kuyatsa chowongolera ndi switchi yake ndipo tumizaninso.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Sikirini yakana chithunzi. Tumizaninso.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Chowongolera sichinabwerere ngati chowongolera cha Xbox 360, choncho palibe chomwe chatumizidwa. Chibwezereni ku DInput mode ndi switchi yake ndipo tumizaninso.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Chotsani chowongolera china chilichonse cha Xbox 360 ndipo tumizaninso. Kusintha dalaivala kukanazisamutsanso. Chowongolera chotsala mu Xbox mode chimabwerera ku DInput mode ndi switchi yake.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Chowongolera chili mu Xbox mode sichinayankhe ngati Apex 4, choncho palibe chomwe chatumizidwa ndipo Windows yachibwezeretsa. Chibwezereni ku DInput mode ndi switchi yake.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows sinasamutsire chowongolera ku WinUSB, choncho palibe chomwe chatumizidwa. Chibwezereni ku DInput mode ndi switchi yake.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Chowongolera sichinabwerere ngati chowongolera cha Xbox 360, choncho palibe chomwe chatumizidwa.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Chotsani chowongolera china chilichonse cha Xbox 360 ndipo tumizaninso. Kusintha dalaivala kukanazisamutsanso.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Chowongolera chili mu Xbox mode sichinayankhe ngati Apex 4, choncho palibe chomwe chatumizidwa ndipo Windows yachibwezeretsa.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows sinasamutsire chowongolera ku WinUSB, choncho palibe chomwe chatumizidwa.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Kwaimitsidwa. Zimitsani ndi kuyatsa chowongolera ndi switchi yake musanatumizenso.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Poti ya sikirini sinatseguke, choncho palibe chomwe chatumizidwa. Zimitsani ndi kuyatsa chowongolera ndi switchi yake ndipo tumizaninso.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Chithunzi chili ndi mafelemu ambiri kuposa omwe sikirini ya chowongolerachi ingasunge.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Chithunzi chikutumizidwa kale ku chowongolerachi. Dikirani kuti chimalize.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Sikirini yapempha chithunzi pa adiresi yomwe PadForge sililembapo, choncho palibe chomwe chatumizidwa. Zimitsani ndi kuyatsa chowongolera ndi switchi yake ndipo tumizaninso.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Chithunzi chatumizidwa, koma chowongolera sichinabwerere ku njira ya DInput. Chibwezeretseni ndi switchi yake.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Chithunzi chatumizidwa, koma chowongolera sichinabwerere ku njira ya DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Chowongolera sichinalandire lamulo loti chikonzekere, choncho palibe chomwe chatumizidwa. Onetsetsani kuti chalumikizidwa ndipo tumizaninso.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Kutumiza kwaima chifukwa cha vuto mu PadForge. Fayilo ya log ili ndi tsatanetsatane.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Chithunzi chikutumizidwabe ku chowongolera. Muimitse kutumiza?</value></data>

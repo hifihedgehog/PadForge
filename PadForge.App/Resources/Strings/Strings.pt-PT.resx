@@ -1609,16 +1609,16 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>A porta do ecrã não abriu. Feche o Flydigi Space Station e envie de novo.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>O ecrã deixou de responder. Desligue e volte a ligar o comando com o seu próprio interruptor e envie de novo.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>O ecrã recusou a imagem. Envie de novo.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>O comando não voltou como um comando Xbox 360, por isso não foi enviado nada. Volte a pô-lo no modo DInput com o seu próprio interruptor e envie de novo.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Desligue todos os outros comandos Xbox 360 e envie de novo. A mudança de controlador moveria também esses comandos. Um comando que fique no modo Xbox volta ao modo DInput com o seu próprio interruptor.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>O comando no modo Xbox não respondeu como um Apex 4, por isso não foi enviado nada e o Windows já o tem de volta. Volte a pô-lo no modo DInput com o seu próprio interruptor.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>O Windows não passou o comando para o WinUSB, por isso não foi enviado nada. Volte a pô-lo no modo DInput com o seu próprio interruptor.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>O comando não voltou como um comando Xbox 360, por isso não foi enviado nada.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Desligue todos os outros comandos Xbox 360 e envie de novo. A mudança de controlador moveria também esses comandos.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>O comando no modo Xbox não respondeu como um Apex 4, por isso não foi enviado nada e o Windows já o tem de volta.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>O Windows não passou o comando para o WinUSB, por isso não foi enviado nada.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Interrompido. Desligue e volte a ligar o comando com o seu próprio interruptor antes de enviar de novo.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>A porta do ecrã não abriu, por isso nada foi enviado. Desligue e volte a ligar o comando com o seu próprio interruptor e envie de novo.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>A imagem tem mais fotogramas do que o ecrã deste comando comporta.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Já está a ser enviada uma imagem para este comando. Aguarde que termine.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>O ecrã pediu a imagem num endereço em que o PadForge não escreve, por isso nada foi enviado. Desligue e volte a ligar o comando com o seu próprio interruptor e envie de novo.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A imagem foi enviada, mas o comando não voltou ao modo DInput. Volte a mudá-lo com o seu próprio interruptor.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>A imagem foi enviada, mas o comando não voltou ao modo DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>O comando não aceitou a instrução que o prepara, por isso nada foi enviado. Verifique se está ligado e envie de novo.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>O envio parou devido a um erro no PadForge. O ficheiro de registo tem os detalhes.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Ainda está a ser enviada uma imagem para o comando. Interromper o envio?</value></data>

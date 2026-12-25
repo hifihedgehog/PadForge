@@ -1605,16 +1605,16 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>El port de la pantalla no s'ha pogut obrir. Tanca Flydigi Space Station i torna a enviar.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>La pantalla ha deixat de respondre. Apaga i torna a encendre el comandament amb el seu interruptor i torna a enviar.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>La pantalla ha rebutjat la imatge. Torna a enviar.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>El comandament no ha tornat com a comandament Xbox 360, de manera que no s'ha enviat res. Torna'l al mode DInput amb el seu interruptor i torna a enviar.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Desconnecta qualsevol altre comandament Xbox 360 i torna a enviar. El canvi de controlador també els afectaria. Un comandament que hagi quedat al mode Xbox torna al mode DInput amb el seu interruptor.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>El comandament al mode Xbox no ha respost com un Apex 4, de manera que no s'ha enviat res i Windows el té de nou. Torna'l al mode DInput amb el seu interruptor.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no ha passat el comandament a WinUSB, de manera que no s'ha enviat res. Torna'l al mode DInput amb el seu interruptor.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>El comandament no ha tornat com a comandament Xbox 360, de manera que no s'ha enviat res.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Desconnecta qualsevol altre comandament Xbox 360 i torna a enviar. El canvi de controlador també els afectaria.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>El comandament al mode Xbox no ha respost com un Apex 4, de manera que no s'ha enviat res i Windows el té de nou.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no ha passat el comandament a WinUSB, de manera que no s'ha enviat res.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Aturat. Apaga i torna a encendre el comandament amb el seu interruptor abans de tornar a enviar.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>El port de la pantalla no s'ha pogut obrir, així que no s'ha enviat res. Apaga i torna a encendre el comandament amb el seu interruptor i torna a enviar.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>La imatge té més fotogrames dels que cap a la pantalla d'aquest comandament.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Ja s'està enviant una imatge a aquest comandament. Espera que acabi.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>La pantalla ha demanat la imatge en una adreça on PadForge no escriu, així que no s'ha enviat res. Apaga i torna a encendre el comandament amb el seu interruptor i torna a enviar.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>La imatge s'ha enviat, però el comandament no ha tornat al mode DInput. Torna'l a posar-hi amb el seu interruptor.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>La imatge s'ha enviat, però el comandament no ha tornat al mode DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>El comandament no ha acceptat l'ordre que el prepara, així que no s'ha enviat res. Comprova que estigui connectat i torna a enviar.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>L'enviament s'ha aturat per un error de PadForge. El fitxer de registre en té els detalls.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Encara s'està enviant una imatge al comandament. Vols aturar l'enviament?</value></data>

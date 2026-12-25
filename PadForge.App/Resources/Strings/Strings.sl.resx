@@ -1710,16 +1710,16 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Vrata zaslona se niso odprla. Zaprite Flydigi Space Station in znova pošljite.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Zaslon se je prenehal odzivati. Krmilnik izklopite in vklopite z njegovim stikalom ter znova pošljite.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Zaslon je sliko zavrnil. Pošljite znova.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Krmilnik se ni vrnil kot krmilnik Xbox 360, zato ni bilo poslano nič. Z njegovim stikalom ga preklopite nazaj v način DInput in znova pošljite.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odklopite vse druge krmilnike Xbox 360 in znova pošljite. Sprememba gonilnika bi premaknila tudi njih. Krmilnik, ki ostane v načinu Xbox, se z njegovim stikalom vrne v način DInput.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Krmilnik v načinu Xbox se ni odzval kot Apex 4, zato ni bilo poslano nič in ga ima Windows nazaj. Z njegovim stikalom ga preklopite nazaj v način DInput.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows krmilnika ni premaknil na WinUSB, zato ni bilo poslano nič. Z njegovim stikalom ga preklopite nazaj v način DInput.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Krmilnik se ni vrnil kot krmilnik Xbox 360, zato ni bilo poslano nič.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odklopite vse druge krmilnike Xbox 360 in znova pošljite. Sprememba gonilnika bi premaknila tudi njih.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Krmilnik v načinu Xbox se ni odzval kot Apex 4, zato ni bilo poslano nič in ga ima Windows nazaj.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows krmilnika ni premaknil na WinUSB, zato ni bilo poslano nič.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Ustavljeno. Preden znova pošljete, krmilnik izklopite in vklopite z njegovim stikalom.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Vrata zaslona se niso odprla, zato ni bilo poslano nič. Krmilnik izklopite in vklopite z njegovim stikalom ter znova pošljite.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Slika ima več sličic, kot jih zaslon tega krmilnika sprejme.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Slika se že pošilja temu krmilniku. Počakajte, da se konča.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Zaslon je zahteval sliko na naslovu, na katerega PadForge ne piše, zato ni bilo poslano nič. Krmilnik izklopite in vklopite z njegovim stikalom ter znova pošljite.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Slika je bila poslana, a se krmilnik ni vrnil v način DInput. Vrnite ga z njegovim stikalom.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Slika je bila poslana, a se krmilnik ni vrnil v način DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Krmilnik ni sprejel ukaza, ki ga pripravi, zato ni bilo poslano nič. Preverite, ali je povezan, in znova pošljite.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Pošiljanje se je ustavilo zaradi napake v programu PadForge. Podrobnosti so v dnevniški datoteki.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Slika se še pošilja na krmilnik. Želite ustaviti pošiljanje?</value></data>

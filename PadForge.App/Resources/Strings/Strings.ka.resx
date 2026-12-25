@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>ეკრანის პორტი არ გაიხსნა. დახურეთ Flydigi Space Station და თავიდან გააგზავნეთ.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>ეკრანმა პასუხი შეწყვიტა. გამორთეთ და ჩართეთ კონტროლერი მისივე გადამრთველით და თავიდან გააგზავნეთ.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>ეკრანმა სურათი არ მიიღო. თავიდან გააგზავნეთ.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>კონტროლერი Xbox 360 კონტროლერად არ დაბრუნდა, ამიტომ არაფერი გაიგზავნა. მისივე გადამრთველით დააბრუნეთ DInput რეჟიმზე და თავიდან გააგზავნეთ.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>გამორთეთ ყველა სხვა Xbox 360 კონტროლერი და თავიდან გააგზავნეთ. დრაივერის ცვლილება მათაც გადაიყვანდა. Xbox რეჟიმში დარჩენილი კონტროლერი DInput რეჟიმზე მისივე გადამრთველით ბრუნდება.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox რეჟიმში კონტროლერმა Apex 4-ის სახით არ უპასუხა, ამიტომ არაფერი გაიგზავნა და Windows-ს დაუბრუნდა. მისივე გადამრთველით დააბრუნეთ DInput რეჟიმზე.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-მა კონტროლერი WinUSB-ზე არ გადაიყვანა, ამიტომ არაფერი გაიგზავნა. მისივე გადამრთველით დააბრუნეთ DInput რეჟიმზე.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>კონტროლერი Xbox 360 კონტროლერად არ დაბრუნდა, ამიტომ არაფერი გაიგზავნა.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>გამორთეთ ყველა სხვა Xbox 360 კონტროლერი და თავიდან გააგზავნეთ. დრაივერის ცვლილება მათაც გადაიყვანდა.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox რეჟიმში კონტროლერმა Apex 4-ის სახით არ უპასუხა, ამიტომ არაფერი გაიგზავნა და Windows-ს დაუბრუნდა.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows-მა კონტროლერი WinUSB-ზე არ გადაიყვანა, ამიტომ არაფერი გაიგზავნა.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>შეჩერდა. თავიდან გაგზავნამდე გამორთეთ და ჩართეთ კონტროლერი მისივე გადამრთველით.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>ეკრანის პორტი არ გაიხსნა, ამიტომ არაფერი გაიგზავნა. გამორთეთ და ჩართეთ კონტროლერი მისივე გადამრთველით და თავიდან გააგზავნეთ.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>სურათს მეტი კადრი აქვს, ვიდრე ამ კონტროლერის ეკრანს ეტევა.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ამ კონტროლერზე სურათი უკვე იგზავნება. დაელოდეთ დასრულებას.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>ეკრანმა სურათი ისეთ მისამართზე მოითხოვა, სადაც PadForge არ წერს, ამიტომ არაფერი გაიგზავნა. გამორთეთ და ჩართეთ კონტროლერი მისივე გადამრთველით და თავიდან გააგზავნეთ.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>სურათი გაიგზავნა, მაგრამ კონტროლერი DInput რეჟიმში არ დაბრუნდა. დააბრუნეთ იგი მისივე გადამრთველით.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>სურათი გაიგზავნა, მაგრამ კონტროლერი DInput რეჟიმში არ დაბრუნდა.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>კონტროლერმა მისი მომზადების ბრძანება არ მიიღო, ამიტომ არაფერი გაიგზავნა. შეამოწმეთ, რომ ის დაკავშირებულია, და თავიდან გააგზავნეთ.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>გაგზავნა შეჩერდა PadForge-ის შეცდომის გამო. დეტალები ჟურნალის ფაილშია.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>სურათი ჯერ კიდევ იგზავნება კონტროლერზე. შეწყდეს გაგზავნა?</value></data>

@@ -1710,16 +1710,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Порт экрана не адкрыўся. Закрыйце Flydigi Space Station і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Экран перастаў адказваць. Выключыце і ўключыце кантролер яго ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Экран адхіліў выяву. Адпраўце яшчэ раз.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Кантролер не вярнуўся як кантролер Xbox 360, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput уласным пераключальнікам і адпраўце яшчэ раз.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Адключыце ўсе іншыя кантролеры Xbox 360 і адпраўце яшчэ раз. Змена драйвера закранула б і іх. Кантролер, які застаўся ў рэжыме Xbox, вяртаецца ў рэжым DInput уласным пераключальнікам.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Кантролер у рэжыме Xbox не адказаў як Apex 4, таму нічога не адпраўлена, і Windows атрымала яго назад. Вярніце яго ў рэжым DInput уласным пераключальнікам.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перанесла кантролер на WinUSB, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput уласным пераключальнікам.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Кантролер не вярнуўся як кантролер Xbox 360, таму нічога не адпраўлена.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Адключыце ўсе іншыя кантролеры Xbox 360 і адпраўце яшчэ раз. Змена драйвера закранула б і іх.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Кантролер у рэжыме Xbox не адказаў як Apex 4, таму нічога не адпраўлена, і Windows атрымала яго назад.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перанесла кантролер на WinUSB, таму нічога не адпраўлена.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Спынена. Перад новай адпраўкай выключыце і ўключыце кантролер яго ўласным пераключальнікам.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Порт экрана не адкрыўся, таму нічога не адпраўлена. Выключыце і ўключыце кантролер яго ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>У выяве больш кадраў, чым змяшчае экран гэтага кантролера.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Выява ўжо адпраўляецца на гэты кантролер. Дачакайцеся завяршэння.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Экран запатрабаваў выяву па адрасе, па якім PadForge не піша, таму нічога не адпраўлена. Выключыце і ўключыце кантролер яго ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Выява адпраўлена, але кантролер не вярнуўся ў рэжым DInput. Вярніце яго ўласным пераключальнікам.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Выява адпраўлена, але кантролер не вярнуўся ў рэжым DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Кантролер не прыняў каманду, якая рыхтуе яго да адпраўкі, таму нічога не адпраўлена. Праверце, ці падключаны ён, і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Адпраўка спынілася праз памылку ў PadForge. Падрабязнасці ёсць у файле журнала.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Выява яшчэ ідзе на кантролер. Спыніць адпраўку?</value></data>

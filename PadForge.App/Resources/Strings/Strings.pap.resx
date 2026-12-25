@@ -5394,16 +5394,16 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>E pòrt di e pantaya no a habri. Sera Flydigi Space Station i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>E pantaya a stòp di kontestá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>E pantaya a refusá e potrèt. Manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>E kontrol no a bolbe komo un kontrol Xbox 360, pues nada no a wòrdu mandá. Pone e bèk na modo DInput ku su propio switch i manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deskonektá tur otro kontrol Xbox 360 i manda atrobe. E kambio di driver lo move nan tambe. Un kontrol ku a keda na modo Xbox ta bai bèk na modo DInput ku su propio switch.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>E kontrol na modo Xbox no a kontestá komo un Apex 4, pues nada no a wòrdu mandá i Windows tin e bèk. Pone e bèk na modo DInput ku su propio switch.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no a move e kontrol pa WinUSB, pues nada no a wòrdu mandá. Pone e bèk na modo DInput ku su propio switch.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>E kontrol no a bolbe komo un kontrol Xbox 360, pues nada no a wòrdu mandá.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deskonektá tur otro kontrol Xbox 360 i manda atrobe. E kambio di driver lo move nan tambe.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>E kontrol na modo Xbox no a kontestá komo un Apex 4, pues nada no a wòrdu mandá i Windows tin e bèk.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no a move e kontrol pa WinUSB, pues nada no a wòrdu mandá.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>A stòp. Paga e kontrol i sende e atrobe ku su propio switch promé ku bo manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>E pòrt di e pantaya no a habri, p'esei nada no a wòrdu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>E potrèt tin mas frame ku e pantaya di e kontrol aki por tene.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Un potrèt ta bayendo e kontrol aki kaba. Warda te ora e kaba.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>E pantaya a pidi e potrèt na un adrès kaminda PadForge no ta skirbi, p'esei nada no a wòrdu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E potrèt a wòrdu mandá, pero e kontrol no a bolbe na modo DInput. Pon'é bèk ku su propio switch.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E potrèt a wòrdu mandá, pero e kontrol no a bolbe na modo DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>E kontrol no a aseptá e komando ku ta prepar'é, p'esei nada no a wòrdu mandá. Kontrolá ku e ta konektá i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>E manda a stòp pa motibu di un eror den PadForge. E archivo di log tin e detayenan.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Ainda un potrèt ta bayendo pa e kontrol. Stòp e envio?</value></data>

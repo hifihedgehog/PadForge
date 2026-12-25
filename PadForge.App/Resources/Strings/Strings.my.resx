@@ -1609,16 +1609,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>မျက်နှာပြင်၏ ပေါ့တ် မပွင့်ပါ။ Flydigi Space Station ကို ပိတ်ပြီး ထပ်ပို့ပါ။</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>မျက်နှာပြင်က တုံ့ပြန်မှု ရပ်သွားသည်။ ကွန်ထရိုလာကို ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် ပိတ်ပြီး ပြန်ဖွင့်ကာ ထပ်ပို့ပါ။</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>မျက်နှာပြင်က ပုံကို ငြင်းပယ်သည်။ ထပ်ပို့ပါ။</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ကွန်ထရိုလာသည် Xbox 360 ကွန်ထရိုလာအဖြစ် ပြန်မပေါ်လာသဖြင့် ဘာမှ မပို့ခဲ့ပါ။ ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် DInput မုဒ်သို့ ပြန်ပြောင်းပြီး ထပ်ပို့ပါ။</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>အခြား Xbox 360 ကွန်ထရိုလာအားလုံးကို ဖြုတ်ပြီး ထပ်ပို့ပါ။ ဒရိုက်ဘာပြောင်းခြင်းက ၎င်းတို့ကိုပါ ရွှေ့သွားမည်ဖြစ်သည်။ Xbox မုဒ်တွင် ကျန်နေသော ကွန်ထရိုလာကို ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် DInput မုဒ်သို့ ပြန်ပြောင်းနိုင်သည်။</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox မုဒ်ရှိ ကွန်ထရိုလာသည် Apex 4 အဖြစ် မတုံ့ပြန်သဖြင့် ဘာမှ မပို့ခဲ့ဘဲ Windows သို့ ပြန်ပေးထားပြီးဖြစ်သည်။ ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် DInput မုဒ်သို့ ပြန်ပြောင်းပါ။</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows က ကွန်ထရိုလာကို WinUSB သို့ မရွှေ့ပေးသဖြင့် ဘာမှ မပို့ခဲ့ပါ။ ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် DInput မုဒ်သို့ ပြန်ပြောင်းပါ။</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>ကွန်ထရိုလာသည် Xbox 360 ကွန်ထရိုလာအဖြစ် ပြန်မပေါ်လာသဖြင့် ဘာမှ မပို့ခဲ့ပါ။</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>အခြား Xbox 360 ကွန်ထရိုလာအားလုံးကို ဖြုတ်ပြီး ထပ်ပို့ပါ။ ဒရိုက်ဘာပြောင်းခြင်းက ၎င်းတို့ကိုပါ ရွှေ့သွားမည်ဖြစ်သည်။</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox မုဒ်ရှိ ကွန်ထရိုလာသည် Apex 4 အဖြစ် မတုံ့ပြန်သဖြင့် ဘာမှ မပို့ခဲ့ဘဲ Windows သို့ ပြန်ပေးထားပြီးဖြစ်သည်။</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows က ကွန်ထရိုလာကို WinUSB သို့ မရွှေ့ပေးသဖြင့် ဘာမှ မပို့ခဲ့ပါ။</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ရပ်လိုက်ပါပြီ။ ထပ်မပို့မီ ကွန်ထရိုလာကို ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် ပိတ်ပြီး ပြန်ဖွင့်ပါ။</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>မျက်နှာပြင်၏ ပေါ့တ် မပွင့်သောကြောင့် ဘာမှ မပို့ခဲ့ပါ။ ကွန်ထရိုလာကို ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် ပိတ်ပြီး ပြန်ဖွင့်ကာ ထပ်ပို့ပါ။</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ပုံတွင် ဤကွန်ထရိုလာ၏ မျက်နှာပြင် သိမ်းနိုင်သည်ထက် ဖရိမ်များ ပိုများသည်။</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ဤကွန်ထရိုလာသို့ ပုံတစ်ပုံ ပို့နေဆဲ ဖြစ်သည်။ ၎င်း ပြီးဆုံးသည်အထိ စောင့်ပါ။</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>မျက်နှာပြင်က PadForge မရေးသော လိပ်စာတစ်ခုတွင် ပုံကို တောင်းဆိုသောကြောင့် ဘာမှ မပို့ခဲ့ပါ။ ကွန်ထရိုလာကို ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် ပိတ်ပြီး ပြန်ဖွင့်ကာ ထပ်ပို့ပါ။</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ပုံကို ပို့ပြီးပါပြီ၊ သို့သော် ကွန်ထရိုလာသည် DInput မုဒ်သို့ ပြန်မပြောင်းပါ။ ၎င်း၏ ကိုယ်ပိုင်ခလုတ်ဖြင့် ပြန်ပြောင်းပါ။</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ပုံကို ပို့ပြီးပါပြီ၊ သို့သော် ကွန်ထရိုလာသည် DInput မုဒ်သို့ ပြန်မပြောင်းပါ။</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>ကွန်ထရိုလာက ၎င်းကို အသင့်ပြင်ပေးသော အမိန့်ကို လက်မခံသောကြောင့် ဘာမှ မပို့ခဲ့ပါ။ ချိတ်ဆက်ထားကြောင်း စစ်ဆေးပြီး ထပ်ပို့ပါ။</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge အတွင်း အမှားတစ်ခုကြောင့် ပို့ခြင်း ရပ်သွားသည်။ လော့ဂ်ဖိုင်တွင် အသေးစိတ် ပါရှိသည်။</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ပုံတစ်ပုံကို ကွန်ထရိုလာသို့ ပို့နေဆဲ ဖြစ်သည်။ ပို့ခြင်းကို ရပ်မလား?</value></data>

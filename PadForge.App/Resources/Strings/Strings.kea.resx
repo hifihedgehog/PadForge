@@ -5281,16 +5281,16 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Porta di ekran ka abri. Fitxa Flydigi Space Station i torna manda.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekran para di responde. Disliga i liga komandu ku se propi botãu i torna manda.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekran rekuza imajen. Torna manda.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Komandu ka volta suma un komandu Xbox 360, pur isu nada ka foi mandadu. Torna pasa-l pa modu DInput ku se propi botãu i torna manda.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tira kabu di tudu otu komandu Xbox 360 i torna manda. Mudansa di driver ta move es tanbe. Un komandu ki fika na modu Xbox ta volta pa modu DInput ku se propi botãu.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Komandu na modu Xbox ka responde suma un Apex 4, pur isu nada ka foi mandadu i Windows ten-l di volta. Torna pasa-l pa modu DInput ku se propi botãu.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ka move komandu pa WinUSB, pur isu nada ka foi mandadu. Torna pasa-l pa modu DInput ku se propi botãu.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Komandu ka volta suma un komandu Xbox 360, pur isu nada ka foi mandadu.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tira kabu di tudu otu komandu Xbox 360 i torna manda. Mudansa di driver ta move es tanbe.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Komandu na modu Xbox ka responde suma un Apex 4, pur isu nada ka foi mandadu i Windows ten-l di volta.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ka move komandu pa WinUSB, pur isu nada ka foi mandadu.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Paradu. Disliga i liga komandu ku se propi botãu antis di bu torna manda.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Porta di ekran ka abri, pur isu nada ka foi mandadu. Disliga i liga komandu ku se propi botãu i torna manda.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Imajen ten más kuadru ki ekran di es komandu ta aseita.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Un imajen dja sta ta bai pa es komandu. Spera e akaba.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekran pidi imajen na un enderesu undi PadForge ka ta skrebe, pur isu nada ka foi mandadu. Disliga i liga komandu ku se propi botãu i torna manda.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imajen foi mandadu, ma komandu ka volta pa modu DInput. Torna pasa-l ku se propi botãu.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imajen foi mandadu, ma komandu ka volta pa modu DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Komandu ka aseita kumandu ki ta prepara-l, pur isu nada ka foi mandadu. Verifika si e sta konektadu i torna manda.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Envio para ku un eru na PadForge. Fixeru di rejistu ten detalhis.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Un imajen inda sta ta bai pa komandu. Para envio?</value></data>

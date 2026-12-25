@@ -1710,16 +1710,16 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Portul ecranului nu a putut fi deschis. Închideți Flydigi Space Station și trimiteți din nou.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ecranul nu a mai răspuns. Opriți și porniți controlerul din comutatorul său și trimiteți din nou.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ecranul a refuzat imaginea. Trimiteți din nou.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controlerul nu a revenit ca Xbox 360, așa că nu a fost trimis nimic. Treceți controlerul înapoi în modul DInput din comutatorul său și trimiteți din nou.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deconectați orice alt controler Xbox 360 și trimiteți din nou. Schimbarea driverului ar muta și celelalte controlere. Un controler rămas în modul Xbox revine în modul DInput din comutatorul său.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Controlerul aflat în modul Xbox nu a răspuns ca Apex 4, așa că nu a fost trimis nimic și Windows a primit controlerul înapoi. Treceți controlerul înapoi în modul DInput din comutatorul său.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nu a mutat controlerul la WinUSB, așa că nu a fost trimis nimic. Treceți controlerul înapoi în modul DInput din comutatorul său.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Controlerul nu a revenit ca Xbox 360, așa că nu a fost trimis nimic.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deconectați orice alt controler Xbox 360 și trimiteți din nou. Schimbarea driverului ar muta și celelalte controlere.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Controlerul aflat în modul Xbox nu a răspuns ca Apex 4, așa că nu a fost trimis nimic și Windows a primit controlerul înapoi.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nu a mutat controlerul la WinUSB, așa că nu a fost trimis nimic.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Oprit. Opriți și porniți controlerul din comutatorul său înainte de a trimite din nou.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Portul ecranului nu a putut fi deschis, deci nu s-a trimis nimic. Opriți și porniți controlerul din comutatorul său și trimiteți din nou.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Imaginea are mai multe cadre decât poate păstra ecranul acestui controler.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>O imagine este deja în curs de trimitere către acest controler. Așteptați să se termine.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ecranul a cerut imaginea la o adresă în care PadForge nu scrie, deci nu s-a trimis nimic. Opriți și porniți controlerul din comutatorul său și trimiteți din nou.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imaginea a fost trimisă, dar controlerul nu a revenit la modul DInput. Readuceți-l din comutatorul său.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Imaginea a fost trimisă, dar controlerul nu a revenit la modul DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Controlerul nu a primit comanda care îl pregătește, deci nu s-a trimis nimic. Verificați dacă este conectat și trimiteți din nou.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Trimiterea s-a oprit din cauza unei erori în PadForge. Fișierul jurnal conține detaliile.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>O imagine încă se trimite la controler. Opriți trimiterea?</value></data>

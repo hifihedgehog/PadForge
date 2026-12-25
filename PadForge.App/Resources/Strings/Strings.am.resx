@@ -1608,16 +1608,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>የማያ ገጹ ወደብ አልተከፈተም። Flydigi Space Stationን ዝጋና እንደገና ላክ።</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>ማያ ገጹ መመለስ አቁሟል። መቆጣጠሪያውን በራሱ ማብሪያ አጥፍተህ አብራውና እንደገና ላክ።</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>ማያ ገጹ ምስሉን አልተቀበለም። እንደገና ላክ።</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>መቆጣጠሪያው እንደ Xbox 360 መቆጣጠሪያ አልተመለሰም፣ ስለዚህ ምንም አልተላከም። በራሱ ማብሪያ ወደ DInput ሁነታ መልሰህ ቀይረውና እንደገና ላክ።</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ሌሎች Xbox 360 መቆጣጠሪያዎችን ሁሉ ነቅለህ እንደገና ላክ። የሾፌሩ ለውጥ እነሱንም ያዛውራቸዋል። በXbox ሁነታ የቀረ መቆጣጠሪያ በራሱ ማብሪያ ወደ DInput ሁነታ ይመለሳል።</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>በXbox ሁነታ ያለው መቆጣጠሪያ እንደ Apex 4 አልመለሰም፣ ስለዚህ ምንም አልተላከም፣ Windowsም መልሶ ይዞታል። በራሱ ማብሪያ ወደ DInput ሁነታ መልሰህ ቀይረው።</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows መቆጣጠሪያውን ወደ WinUSB አላዛወረውም፣ ስለዚህ ምንም አልተላከም። በራሱ ማብሪያ ወደ DInput ሁነታ መልሰህ ቀይረው።</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>መቆጣጠሪያው እንደ Xbox 360 መቆጣጠሪያ አልተመለሰም፣ ስለዚህ ምንም አልተላከም።</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>ሌሎች Xbox 360 መቆጣጠሪያዎችን ሁሉ ነቅለህ እንደገና ላክ። የሾፌሩ ለውጥ እነሱንም ያዛውራቸዋል።</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>በXbox ሁነታ ያለው መቆጣጠሪያ እንደ Apex 4 አልመለሰም፣ ስለዚህ ምንም አልተላከም፣ Windowsም መልሶ ይዞታል።</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows መቆጣጠሪያውን ወደ WinUSB አላዛወረውም፣ ስለዚህ ምንም አልተላከም።</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ቆሟል። እንደገና ከመላክህ በፊት መቆጣጠሪያውን በራሱ ማብሪያ አጥፍተህ አብራው።</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>የማያ ገጹ ወደብ አልተከፈተም፣ ስለዚህ ምንም አልተላከም። መቆጣጠሪያውን በራሱ ማብሪያ አጥፍተህ አብራውና እንደገና ላክ።</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ምስሉ የዚህ መቆጣጠሪያ ማያ ገጽ ከሚይዘው በላይ ፍሬሞች አሉት።</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ወደዚህ መቆጣጠሪያ አንድ ምስል አስቀድሞ እየተላከ ነው። እስኪጨርስ ድረስ ጠብቅ።</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>ማያ ገጹ ምስሉን PadForge በማይጽፍበት አድራሻ ላይ ጠየቀ፣ ስለዚህ ምንም አልተላከም። መቆጣጠሪያውን በራሱ ማብሪያ አጥፍተህ አብራውና እንደገና ላክ።</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ምስሉ ተልኳል፣ ነገር ግን መቆጣጠሪያው ወደ DInput ሁነታ አልተመለሰም። በራሱ ማብሪያ መልሰህ ቀይረው።</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ምስሉ ተልኳል፣ ነገር ግን መቆጣጠሪያው ወደ DInput ሁነታ አልተመለሰም።</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>መቆጣጠሪያው እሱን የሚያዘጋጀውን ትዕዛዝ አልተቀበለም፣ ስለዚህ ምንም አልተላከም። መገናኘቱን አረጋግጥና እንደገና ላክ።</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>መላኩ PadForge ውስጥ በተፈጠረ ስህተት ቆሟል። ዝርዝሩ በምዝግብ ፋይሉ ውስጥ አለ።</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ምስል አሁንም ወደ መቆጣጠሪያው እየሄደ ነው። መላኩ ይቁም?</value></data>

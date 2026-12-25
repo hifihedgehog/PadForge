@@ -1710,16 +1710,16 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Skärmens port öppnades inte. Stäng Flydigi Space Station och skicka igen.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skärmen slutade svara. Stäng av och slå på handkontrollen med dess egen strömbrytare och skicka igen.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skärmen avvisade bilden. Skicka igen.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Handkontrollen kom inte tillbaka som en Xbox 360-handkontroll, så ingenting skickades. Växla tillbaka den till DInput-läge med dess egen omkopplare och skicka igen.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koppla ur alla andra Xbox 360-handkontroller och skicka igen. Drivrutinsbytet skulle flytta dem också. En handkontroll som lämnats i Xbox-läge växlas tillbaka till DInput-läge med dess egen omkopplare.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Handkontrollen i Xbox-läge svarade inte som en Apex 4, så ingenting skickades och Windows har fått tillbaka den. Växla tillbaka den till DInput-läge med dess egen omkopplare.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttade inte handkontrollen till WinUSB, så ingenting skickades. Växla tillbaka den till DInput-läge med dess egen omkopplare.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Handkontrollen kom inte tillbaka som en Xbox 360-handkontroll, så ingenting skickades.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koppla ur alla andra Xbox 360-handkontroller och skicka igen. Drivrutinsbytet skulle flytta dem också.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Handkontrollen i Xbox-läge svarade inte som en Apex 4, så ingenting skickades och Windows har fått tillbaka den.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttade inte handkontrollen till WinUSB, så ingenting skickades.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stoppad. Stäng av och slå på handkontrollen med dess egen strömbrytare innan du skickar igen.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Skärmens port öppnades inte, så ingenting skickades. Stäng av och slå på handkontrollen med dess egen strömbrytare och skicka igen.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Bilden har fler bildrutor än den här handkontrollens skärm rymmer.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>En bild skickas redan till den här handkontrollen. Vänta tills den är klar.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skärmen bad om bilden på en adress som PadForge inte skriver till, så ingenting skickades. Stäng av och slå på handkontrollen med dess egen strömbrytare och skicka igen.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Bilden skickades, men handkontrollen växlade inte tillbaka till DInput-läge. Växla tillbaka den med dess egen strömbrytare.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Bilden skickades, men handkontrollen växlade inte tillbaka till DInput-läge.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Handkontrollen tog inte emot kommandot som gör den redo, så ingenting skickades. Kontrollera att den är ansluten och skicka igen.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Sändningen stoppades av ett fel i PadForge. Loggfilen innehåller detaljerna.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>En bild är fortfarande på väg till handkontrollen. Stoppa sändningen?</value></data>

@@ -5286,16 +5286,16 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pot blong skrin i no open. Klosem Flydigi Space Station mo sendem bakegen.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skrin i stop blong ansa. Tanem kontrola i of mo i on wetem swij blong hem mo sendem bakegen.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skrin i no tekem pikja. Sendem bakegen.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrola i no kambak olsem wan Xbox 360 kontrola, ale i no sendem samting. Jenisim i go bak long DInput mod wetem swij blong hem mo sendem bakegen.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tekemaot plag blong evri narafala Xbox 360 kontrola mo sendem bakegen. Jenis blong draeva bambae i muvum olgeta tu. Wan kontrola we i stap long Xbox mod i go bak long DInput mod wetem swij blong hem.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrola long Xbox mod i no ansa olsem wan Apex 4, ale i no sendem samting mo Windows i tekem bak. Jenisim i go bak long DInput mod wetem swij blong hem.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows i no muvum kontrola i go long WinUSB, ale i no sendem samting. Jenisim i go bak long DInput mod wetem swij blong hem.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrola i no kambak olsem wan Xbox 360 kontrola, ale i no sendem samting.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Tekemaot plag blong evri narafala Xbox 360 kontrola mo sendem bakegen. Jenis blong draeva bambae i muvum olgeta tu.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrola long Xbox mod i no ansa olsem wan Apex 4, ale i no sendem samting mo Windows i tekem bak.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows i no muvum kontrola i go long WinUSB, ale i no sendem samting.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>I stop. Tanem kontrola i of mo i on wetem swij blong hem bifo we yu sendem bakegen.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pot blong skrin i no open, ale i no sendem samting. Tanem kontrola i of mo i on wetem swij blong hem mo sendem bakegen.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Pikja i gat moa frem i bitim we skrin blong kontrola ia i save holem.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Wan pikja i stap go long kontrola ia finis. Wet kasem we i finis.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skrin i askem pikja long wan adres we PadForge i no raet long hem, ale i no sendem samting. Tanem kontrola i of mo i on wetem swij blong hem mo sendem bakegen.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Pikja i go finis, be kontrola i no jenis i go bak long DInput mod. Jenisim i go bak wetem swij blong hem.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Pikja i go finis, be kontrola i no jenis i go bak long DInput mod.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrola i no tekem komand we i mekem i redi, ale i no sendem samting. Jekem se i konek mo sendem bakegen.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Sendem i stop from wan eror long PadForge. Fael blong log i gat ol detel.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Wan pikja i stap go yet long kontrola. Stopem sendem?</value></data>

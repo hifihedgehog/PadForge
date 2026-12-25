@@ -1710,16 +1710,16 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>The screen’s port did not open. Close Flydigi Space Station and send again.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>The screen stopped answering. Switch the controller off and on with its own switch and send again.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>The screen refused the picture. Send again.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>The controller did not come back as an Xbox 360 controller, so nothing was sent. Switch it back to DInput mode with its own switch and send again.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Unplug every other Xbox 360 controller and send again. The driver change would move them too. A controller left in Xbox mode goes back to DInput mode with its own switch.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>The controller in Xbox mode did not answer as an Apex 4, so nothing was sent and Windows has it back. Switch it back to DInput mode with its own switch.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows did not move the controller to WinUSB, so nothing was sent. Switch it back to DInput mode with its own switch.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>The controller did not come back as an Xbox 360 controller, so nothing was sent.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Unplug every other Xbox 360 controller and send again. The driver change would move them too.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>The controller in Xbox mode did not answer as an Apex 4, so nothing was sent and Windows has it back.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows did not move the controller to WinUSB, so nothing was sent.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stopped. Switch the controller off and on with its own switch before you send again.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>The screen’s port did not open, so nothing was sent. Switch the controller off and on with its own switch and send again.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>The picture has more frames than this controller’s screen holds.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>A picture is already going to this controller. Wait for it to finish.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>The screen asked for the picture at an address PadForge does not write to, so nothing was sent. Switch the controller off and on with its own switch and send again.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>The picture was sent, but the controller did not switch back to DInput mode. Switch it back with its own switch.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>The picture was sent, but the controller did not switch back to DInput mode.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>The controller did not take the command that readies it, so nothing was sent. Check that it is connected and send again.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>The send stopped on an error in PadForge. The log file has the details.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>A picture is still going to the controller. Stop the send?</value></data>

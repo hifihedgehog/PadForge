@@ -1607,16 +1607,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>സ്ക്രീനിന്റെ പോർട്ട് തുറന്നില്ല. Flydigi Space Station അടച്ച് വീണ്ടും അയയ്ക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>സ്ക്രീൻ പ്രതികരിക്കുന്നത് നിർത്തി. കൺട്രോളറിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് ഓഫാക്കി വീണ്ടും ഓണാക്കി വീണ്ടും അയയ്ക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>സ്ക്രീൻ ചിത്രം നിരസിച്ചു. വീണ്ടും അയയ്ക്കുക.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>കൺട്രോളർ Xbox 360 കൺട്രോളറായി തിരിച്ചുവന്നില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല. അതിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് DInput മോഡിലേക്ക് മാറ്റി വീണ്ടും അയയ്ക്കുക.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>മറ്റെല്ലാ Xbox 360 കൺട്രോളറുകളും അൺപ്ലഗ് ചെയ്ത് വീണ്ടും അയയ്ക്കുക. ഡ്രൈവർ മാറ്റം അവയെയും മാറ്റും. Xbox മോഡിൽ അവശേഷിച്ച കൺട്രോളർ അതിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് DInput മോഡിലേക്ക് തിരികെ പോകും.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox മോഡിലെ കൺട്രോളർ Apex 4 ആയി പ്രതികരിച്ചില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല, Windows-ന് അത് തിരികെ ലഭിച്ചു. അതിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് DInput മോഡിലേക്ക് മാറ്റുക.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows കൺട്രോളറിനെ WinUSB-യിലേക്ക് മാറ്റിയില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല. അതിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് DInput മോഡിലേക്ക് മാറ്റുക.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>കൺട്രോളർ Xbox 360 കൺട്രോളറായി തിരിച്ചുവന്നില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>മറ്റെല്ലാ Xbox 360 കൺട്രോളറുകളും അൺപ്ലഗ് ചെയ്ത് വീണ്ടും അയയ്ക്കുക. ഡ്രൈവർ മാറ്റം അവയെയും മാറ്റും.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Xbox മോഡിലെ കൺട്രോളർ Apex 4 ആയി പ്രതികരിച്ചില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല, Windows-ന് അത് തിരികെ ലഭിച്ചു.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows കൺട്രോളറിനെ WinUSB-യിലേക്ക് മാറ്റിയില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>നിർത്തി. വീണ്ടും അയയ്ക്കുന്നതിനു മുമ്പ് കൺട്രോളറിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് ഓഫാക്കി വീണ്ടും ഓണാക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>സ്ക്രീനിന്റെ പോർട്ട് തുറന്നില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല. കൺട്രോളറിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് ഓഫാക്കി വീണ്ടും ഓണാക്കി വീണ്ടും അയയ്ക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>ഈ കൺട്രോളറിന്റെ സ്ക്രീനിന് ഉൾക്കൊള്ളാവുന്നതിലും കൂടുതൽ ഫ്രെയിമുകൾ ചിത്രത്തിനുണ്ട്.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ഒരു ചിത്രം ഇതിനകം ഈ കൺട്രോളറിലേക്ക് പോകുന്നുണ്ട്. അത് തീരുന്നതുവരെ കാത്തിരിക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge എഴുതാത്ത ഒരു വിലാസത്തിൽ ചിത്രം വേണമെന്ന് സ്ക്രീൻ ആവശ്യപ്പെട്ടു, അതിനാൽ ഒന്നും അയച്ചില്ല. കൺട്രോളറിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് ഓഫാക്കി വീണ്ടും ഓണാക്കി വീണ്ടും അയയ്ക്കുക.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ചിത്രം അയച്ചു, പക്ഷേ കൺട്രോളർ DInput മോഡിലേക്ക് തിരികെ മാറിയില്ല. അതിന്റെ സ്വന്തം സ്വിച്ച് ഉപയോഗിച്ച് തിരികെ മാറ്റുക.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>ചിത്രം അയച്ചു, പക്ഷേ കൺട്രോളർ DInput മോഡിലേക്ക് തിരികെ മാറിയില്ല.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>കൺട്രോളറിനെ തയ്യാറാക്കുന്ന കമാൻഡ് അത് സ്വീകരിച്ചില്ല, അതിനാൽ ഒന്നും അയച്ചില്ല. അത് കണക്റ്റ് ചെയ്തിട്ടുണ്ടോ എന്ന് പരിശോധിച്ച് വീണ്ടും അയയ്ക്കുക.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>PadForge ലെ ഒരു പിശക് കാരണം അയയ്ക്കൽ നിലച്ചു. വിശദാംശങ്ങൾ ലോഗ് ഫയലിലുണ്ട്.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>ഒരു ചിത്രം ഇപ്പോഴും കൺട്രോളറിലേക്ക് പോകുന്നു. അയയ്ക്കൽ നിർത്തട്ടേ?</value></data>

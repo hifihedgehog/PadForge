@@ -1606,16 +1606,16 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>پۆرتی شاشەکە نەکرایەوە. Flydigi Space Station دابخە و دووبارە بنێرەوە.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>شاشەکە وەڵامدانەوەی ڕاگرت. کۆنترۆڵەرەکە بە سویچی خۆی بکوژێنەوە و دایبگیرسێنەوە و دووبارە بنێرەوە.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>شاشەکە وێنەکەی ڕەتکردەوە. دووبارە بنێرەوە.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کۆنترۆڵەرەکە وەک کۆنترۆڵەرێکی Xbox 360 نەگەڕایەوە، بۆیە هیچ شتێک نەنێردرا. بە سویچی خۆی بیگەڕێنەوە بۆ دۆخی DInput و دووبارە بنێرەوە.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>هەموو کۆنترۆڵەرەکانی تری Xbox 360 جیا بکەرەوە و دووبارە بنێرەوە. گۆڕینی درایڤەر ئەوانیش دەگوازێتەوە. کۆنترۆڵەرێک کە لە دۆخی Xbox ماوەتەوە بە سویچی خۆی دەگەڕێتەوە بۆ دۆخی DInput.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>کۆنترۆڵەرەکە لە دۆخی Xbox دا وەک Apex 4 وەڵامی نەدایەوە، بۆیە هیچ شتێک نەنێردرا و Windows وەریگرتەوە. بە سویچی خۆی بیگەڕێنەوە بۆ دۆخی DInput.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows کۆنترۆڵەرەکەی نەگواستەوە بۆ WinUSB، بۆیە هیچ شتێک نەنێردرا. بە سویچی خۆی بیگەڕێنەوە بۆ دۆخی DInput.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>کۆنترۆڵەرەکە وەک کۆنترۆڵەرێکی Xbox 360 نەگەڕایەوە، بۆیە هیچ شتێک نەنێردرا.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>هەموو کۆنترۆڵەرەکانی تری Xbox 360 جیا بکەرەوە و دووبارە بنێرەوە. گۆڕینی درایڤەر ئەوانیش دەگوازێتەوە.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>کۆنترۆڵەرەکە لە دۆخی Xbox دا وەک Apex 4 وەڵامی نەدایەوە، بۆیە هیچ شتێک نەنێردرا و Windows وەریگرتەوە.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows کۆنترۆڵەرەکەی نەگواستەوە بۆ WinUSB، بۆیە هیچ شتێک نەنێردرا.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>ڕاگیرا. پێش ئەوەی دووبارە بنێریتەوە، کۆنترۆڵەرەکە بە سویچی خۆی بکوژێنەوە و دایبگیرسێنەوە.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>پۆرتی شاشەکە نەکرایەوە، بۆیە هیچ نەنێردرا. کۆنترۆڵەرەکە بە سویچی خۆی بکوژێنەوە و دایبگیرسێنەوە و دووبارە بنێرەوە.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>وێنەکە فرەیمی زیاتری تێدایە لەوەی شاشەی ئەم کۆنترۆڵەرە جێی دەکاتەوە.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>وێنەیەک ئێستا بۆ ئەم کۆنترۆڵەرە دەنێردرێت. چاوەڕێ بکە تا تەواو دەبێت.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>شاشەکە داوای وێنەکەی لە ناونیشانێک کرد کە PadForge تێیدا نانووسێت، بۆیە هیچ نەنێردرا. کۆنترۆڵەرەکە بە سویچی خۆی بکوژێنەوە و دایبگیرسێنەوە و دووبارە بنێرەوە.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>وێنەکە نێردرا، بەڵام کۆنترۆڵەرەکە نەگەڕایەوە بۆ دۆخی DInput. بە سویچی خۆی بیگەڕێنەوە.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>وێنەکە نێردرا، بەڵام کۆنترۆڵەرەکە نەگەڕایەوە بۆ دۆخی DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>کۆنترۆڵەرەکە ئەو فەرمانەی وەرنەگرت کە ئامادەی دەکات، بۆیە هیچ نەنێردرا. دڵنیابە کە پەیوەستە و دووبارە بنێرەوە.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>ناردنەکە بەهۆی هەڵەیەک لە PadForge ڕاگیرا. فایلی لۆگ وردەکارییەکانی تێدایە.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>وێنەیەک هێشتا دەچێت بۆ کۆنترۆڵەرەکە. ناردنەکە ڕابگیرێت؟</value></data>

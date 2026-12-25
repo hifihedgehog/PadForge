@@ -4922,16 +4922,16 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pot bilong skrin i no op. Pasim Flydigi Space Station na salim gen.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skrin i no bekim moa. Ofim kontrola na onim gen long swis bilong en yet na salim gen.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skrin i no laik kisim piksa. Salim gen.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrola i no kam bek olsem Xbox 360 kontrola, olsem na i no gat samting i go. Senisim em i go bek long DInput mod long swis bilong en yet na salim gen.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Rausim plak bilong olgeta narapela Xbox 360 kontrola na salim gen. Senis bilong draiva bai muvim ol tu. Kontrola i stap yet long Xbox mod i go bek long DInput mod long swis bilong en yet.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrola long Xbox mod i no bekim olsem Apex 4, olsem na i no gat samting i go na Windows i kisim em bek. Senisim em i go bek long DInput mod long swis bilong en yet.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows i no muvim kontrola i go long WinUSB, olsem na i no gat samting i go. Senisim em i go bek long DInput mod long swis bilong en yet.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrola i no kam bek olsem Xbox 360 kontrola, olsem na i no gat samting i go.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Rausim plak bilong olgeta narapela Xbox 360 kontrola na salim gen. Senis bilong draiva bai muvim ol tu.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrola long Xbox mod i no bekim olsem Apex 4, olsem na i no gat samting i go na Windows i kisim em bek.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows i no muvim kontrola i go long WinUSB, olsem na i no gat samting i go.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Em i stop. Ofim kontrola na onim gen long swis bilong en yet bipo yu salim gen.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pot bilong skrin i no op, olsem na i no salim wanpela samting. Ofim kontrola na onim gen long swis bilong en yet na salim gen.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Piksa i gat planti frem moa long ol frem skrin bilong dispela kontrola inap holim.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Wanpela piksa i wok long i go long dispela kontrola pinis. Wet inap em i pinis.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skrin i askim piksa long wanpela adres PadForge i no save raitim, olsem na i no salim wanpela samting. Ofim kontrola na onim gen long swis bilong en yet na salim gen.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Piksa i go pinis, tasol kontrola i no go bek long DInput mod. Senisim em i go bek long swis bilong en yet.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Piksa i go pinis, tasol kontrola i no go bek long DInput mod.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrola i no kisim tok we i redim em, olsem na i no salim wanpela samting. Lukim sapos em i konek na salim gen.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Salim i stop long wanpela rong insait long PadForge. Fail bilong log i gat ol liklik toktok.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Wanpela piksa i go yet long kontrola. Stopim salim?</value></data>

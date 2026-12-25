@@ -324,6 +324,29 @@ namespace PadForge.Tests
             Assert.Equal(s.FlydigiScreen_Fail_Fault, PadForge.Views.FlydigiScreenDialog.FailureText(FlydigiScreenFailure.Fault));
         }
 
+        /// <summary>An Apex 4 goes back to DInput mode with FN and A held, and it
+        /// has no switch for that. No message names one, in any
+        /// language.</summary>
+        [Fact]
+        public void NoScreenFailureNamesASwitchForTheMode()
+        {
+            int languages = 0;
+            foreach (var language in PadForge.Common.LanguageCatalog.All)
+            {
+                var texts = LocaleFiles.Read(LocaleFiles.FileOf(language));
+                if (!texts.TryGetValue("FlydigiScreen_Fail_NotApex4", out string noApex4)) continue;
+                languages++;
+                Assert.DoesNotContain("DInput", noApex4);
+                Assert.DoesNotContain("DInput", texts["FlydigiScreen_Fail_NoXboxPad"]);
+                Assert.DoesNotContain("DInput", texts["FlydigiScreen_Fail_BindFailed"]);
+                Assert.DoesNotContain("DInput", texts.GetValueOrDefault("FlydigiScreen_Fail_OtherXboxPads", ""));
+                Assert.Equal(1, System.Text.RegularExpressions.Regex.Count(texts["FlydigiScreen_Fail_NotSwitchedBack"], "DInput"));
+            }
+            Assert.True(languages > 90, languages + " languages have the messages");
+            var english = LocaleFiles.Read("Strings.resx");
+            Assert.Equal("The picture was sent, but the controller did not switch back to DInput mode.", english["FlydigiScreen_Fail_NotSwitchedBack"]);
+        }
+
         /// <summary>The screen dialog's Send follows the pad's session, and a
         /// Send takes the session the pad has then. The dialog kept the one
         /// it opened with, which a finished send closes as the pad leaves

@@ -1710,16 +1710,16 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port obrazovky sa nepodarilo otvoriť. Zavrite Flydigi Space Station a odošlite znova.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Obrazovka prestala odpovedať. Vypnite a zapnite ovládač jeho vlastným vypínačom a odošlite znova.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Obrazovka obrázok odmietla. Odošlite znova.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ovládač sa nevrátil ako ovládač Xbox 360, preto sa nič neodoslalo. Prepnite ho späť do režimu DInput jeho vlastným prepínačom a odošlite znova.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odpojte všetky ostatné ovládače Xbox 360 a odošlite znova. Zmena ovládača by presunula aj ich. Ovládač ponechaný v režime Xbox sa vráti do režimu DInput jeho vlastným prepínačom.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ovládač v režime Xbox neodpovedal ako Apex 4, preto sa nič neodoslalo a Windows ho má späť. Prepnite ho späť do režimu DInput jeho vlastným prepínačom.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nepresunul ovládač na WinUSB, preto sa nič neodoslalo. Prepnite ho späť do režimu DInput jeho vlastným prepínačom.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Ovládač sa nevrátil ako ovládač Xbox 360, preto sa nič neodoslalo.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odpojte všetky ostatné ovládače Xbox 360 a odošlite znova. Zmena ovládača by presunula aj ich.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Ovládač v režime Xbox neodpovedal ako Apex 4, preto sa nič neodoslalo a Windows ho má späť.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows nepresunul ovládač na WinUSB, preto sa nič neodoslalo.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Zastavené. Pred ďalším odoslaním ovládač vypnite a zapnite jeho vlastným vypínačom.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port obrazovky sa nepodarilo otvoriť, preto sa nič neodoslalo. Vypnite a zapnite ovládač jeho vlastným vypínačom a odošlite znova.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Obrázok má viac snímok, než sa zmestí na obrazovku tohto ovládača.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Tento ovládač už dostáva obrázok. Počkajte, kým sa dokončí.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Obrazovka si vyžiadala obrázok na adrese, na ktorú PadForge nezapisuje, preto sa nič neodoslalo. Vypnite a zapnite ovládač jeho vlastným vypínačom a odošlite znova.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obrázok sa odoslal, ale ovládač sa neprepol späť do režimu DInput. Prepnite ho späť jeho vlastným vypínačom.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obrázok sa odoslal, ale ovládač sa neprepol späť do režimu DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Ovládač neprijal príkaz, ktorý ho pripraví, preto sa nič neodoslalo. Skontrolujte, či je pripojený, a odošlite znova.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Odosielanie sa zastavilo kvôli chybe v programe PadForge. Podrobnosti sú v súbore denníka.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Obrázok sa stále odosiela do ovládača. Zastaviť odosielanie?</value></data>

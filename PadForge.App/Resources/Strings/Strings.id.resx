@@ -1710,16 +1710,16 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port layar tidak dapat dibuka. Tutup Flydigi Space Station lalu kirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Layar berhenti merespons. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri, lalu kirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Layar menolak gambar itu. Kirim lagi.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler tidak kembali sebagai kontroler Xbox 360, jadi tidak ada yang terkirim. Alihkan kembali ke mode DInput dengan sakelarnya sendiri lalu kirim lagi.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Cabut semua kontroler Xbox 360 lainnya lalu kirim lagi. Perubahan driver akan ikut memindahkannya. Kontroler yang tertinggal di mode Xbox kembali ke mode DInput dengan sakelarnya sendiri.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler dalam mode Xbox tidak merespons sebagai Apex 4, jadi tidak ada yang terkirim dan Windows sudah mendapatkannya kembali. Alihkan kembali ke mode DInput dengan sakelarnya sendiri.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tidak berhasil memindahkan kontroler ke WinUSB, jadi tidak ada yang terkirim. Alihkan kembali ke mode DInput dengan sakelarnya sendiri.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler tidak kembali sebagai kontroler Xbox 360, jadi tidak ada yang terkirim.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Cabut semua kontroler Xbox 360 lainnya lalu kirim lagi. Perubahan driver akan ikut memindahkannya.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler dalam mode Xbox tidak merespons sebagai Apex 4, jadi tidak ada yang terkirim dan Windows sudah mendapatkannya kembali.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tidak berhasil memindahkan kontroler ke WinUSB, jadi tidak ada yang terkirim.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Dihentikan. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri sebelum mengirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port layar tidak dapat dibuka, jadi tidak ada yang terkirim. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri, lalu kirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Gambar ini memiliki lebih banyak frame daripada yang dapat ditampung layar kontroler ini.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Sebuah gambar sedang dikirim ke kontroler ini. Tunggu sampai selesai.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Layar meminta gambar di alamat yang tidak ditulisi PadForge, jadi tidak ada yang terkirim. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri, lalu kirim lagi.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Gambar sudah terkirim, tetapi kontroler tidak kembali ke mode DInput. Kembalikan dengan sakelarnya sendiri.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Gambar sudah terkirim, tetapi kontroler tidak kembali ke mode DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontroler tidak menerima perintah yang menyiapkannya, jadi tidak ada yang terkirim. Pastikan kontroler tersambung, lalu kirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Pengiriman berhenti karena galat di PadForge. Berkas log berisi rinciannya.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Gambar masih dikirim ke kontroler. Hentikan pengiriman?</value></data>

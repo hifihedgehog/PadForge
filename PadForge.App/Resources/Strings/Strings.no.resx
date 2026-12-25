@@ -1710,16 +1710,16 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Skjermens port ble ikke åpnet. Lukk Flydigi Space Station og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skjermen sluttet å svare. Slå kontrolleren av og på med dens egen bryter og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skjermen avviste bildet. Send på nytt.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleren kom ikke tilbake som en Xbox 360-kontroller, så ingenting ble sendt. Sett den tilbake i DInput-modus med dens egen bryter og send på nytt.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koble fra alle andre Xbox 360-kontrollere og send på nytt. Driverbyttet ville flyttet dem også. En kontroller som står igjen i Xbox-modus settes tilbake i DInput-modus med dens egen bryter.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolleren i Xbox-modus svarte ikke som en Apex 4, så ingenting ble sendt og Windows har den tilbake. Sett den tilbake i DInput-modus med dens egen bryter.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttet ikke kontrolleren til WinUSB, så ingenting ble sendt. Sett den tilbake i DInput-modus med dens egen bryter.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleren kom ikke tilbake som en Xbox 360-kontroller, så ingenting ble sendt.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koble fra alle andre Xbox 360-kontrollere og send på nytt. Driverbyttet ville flyttet dem også.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolleren i Xbox-modus svarte ikke som en Apex 4, så ingenting ble sendt og Windows har den tilbake.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttet ikke kontrolleren til WinUSB, så ingenting ble sendt.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stoppet. Slå kontrolleren av og på med dens egen bryter før du sender på nytt.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Skjermens port ble ikke åpnet, så ingenting ble sendt. Slå kontrolleren av og på med dens egen bryter og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Bildet har flere ruter enn skjermen på denne kontrolleren rommer.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Et bilde er allerede på vei til denne kontrolleren. Vent til det er ferdig.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Skjermen ba om bildet på en adresse PadForge ikke skriver til, så ingenting ble sendt. Slå kontrolleren av og på med dens egen bryter og send på nytt.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Bildet ble sendt, men kontrolleren byttet ikke tilbake til DInput-modus. Bytt den tilbake med dens egen bryter.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Bildet ble sendt, men kontrolleren byttet ikke tilbake til DInput-modus.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolleren tok ikke imot kommandoen som gjør den klar, så ingenting ble sendt. Sjekk at den er tilkoblet og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Sendingen stoppet på grunn av en feil i PadForge. Loggfilen har detaljene.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Et bilde er fortsatt på vei til kontrolleren. Stoppe sendingen?</value></data>

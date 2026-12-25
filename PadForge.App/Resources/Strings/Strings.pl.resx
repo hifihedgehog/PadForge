@@ -1710,16 +1710,16 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Port ekranu nie otworzył się. Zamknij Flydigi Space Station i wyślij ponownie.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Ekran przestał odpowiadać. Wyłącz i włącz kontroler jego własnym przełącznikiem i wyślij ponownie.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Ekran odrzucił obraz. Wyślij ponownie.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler nie wrócił jako kontroler Xbox 360, więc nic nie wysłano. Przełącz go z powrotem w tryb DInput jego własnym przełącznikiem i wyślij ponownie.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odłącz każdy inny kontroler Xbox 360 i wyślij ponownie. Zmiana sterownika dotknęłaby także ich. Kontroler pozostawiony w trybie Xbox wraca do trybu DInput za pomocą własnego przełącznika.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler w trybie Xbox nie odpowiedział jako Apex 4, więc nic nie wysłano, a system Windows ma go z powrotem. Przełącz go z powrotem w tryb DInput jego własnym przełącznikiem.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>System Windows nie przeniósł kontrolera na WinUSB, więc nic nie wysłano. Przełącz go z powrotem w tryb DInput jego własnym przełącznikiem.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontroler nie wrócił jako kontroler Xbox 360, więc nic nie wysłano.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Odłącz każdy inny kontroler Xbox 360 i wyślij ponownie. Zmiana sterownika dotknęłaby także ich.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontroler w trybie Xbox nie odpowiedział jako Apex 4, więc nic nie wysłano, a system Windows ma go z powrotem.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>System Windows nie przeniósł kontrolera na WinUSB, więc nic nie wysłano.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Zatrzymano. Zanim wyślesz ponownie, wyłącz i włącz kontroler jego własnym przełącznikiem.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port ekranu nie otworzył się, więc nic nie wysłano. Wyłącz i włącz kontroler jego własnym przełącznikiem i wyślij ponownie.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Obraz ma więcej klatek, niż mieści ekran tego kontrolera.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Obraz jest już wysyłany do tego kontrolera. Poczekaj, aż się skończy.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekran zażądał obrazu pod adresem, do którego PadForge nie zapisuje, więc nic nie wysłano. Wyłącz i włącz kontroler jego własnym przełącznikiem i wyślij ponownie.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obraz wysłano, ale kontroler nie wrócił do trybu DInput. Przełącz go z powrotem jego własnym przełącznikiem.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Obraz wysłano, ale kontroler nie wrócił do trybu DInput.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontroler nie przyjął polecenia, które go przygotowuje, więc nic nie wysłano. Sprawdź, czy jest połączony, i wyślij ponownie.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Wysyłanie zatrzymał błąd w programie PadForge. Szczegóły są w pliku dziennika.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Obraz nadal jest wysyłany do kontrolera. Zatrzymać wysyłanie?</value></data>

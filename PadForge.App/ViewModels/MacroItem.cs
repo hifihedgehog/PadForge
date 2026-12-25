@@ -1171,6 +1171,11 @@ namespace PadForge.ViewModels
                         4 => MacroAxisTarget.RightStickY,
                         _ => MacroAxisTarget.RightTrigger,
                     },
+                    // A stick rests in the middle, half the way along the
+                    // whole axis, so the whole axis counts while nobody
+                    // touches it. The recorder takes a stick's half too.
+                    HalfAxis = !InputManager.AxisRestsAtZero(choice.Descriptor,
+                        g == Guid.Empty ? null : SettingsManager.FindDeviceByInstanceGuid(g)),
                 };
                 return true;
             }

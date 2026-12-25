@@ -105,6 +105,46 @@ namespace PadForge.Tests
             Assert.False(e.Invert);
         }
 
+        /// <summary>Add from List takes the same half. It wrote the whole axis
+        /// with the 50% threshold, which a stick at rest is past.</summary>
+        [Theory]
+        [InlineData("Axis 0", 0, 32768, true)]
+        [InlineData("Gamepad LeftStickX", 0, 32768, true)]
+        [InlineData("Axis 2", 2, 0, false)]
+        [InlineData("Gamepad LeftTrigger", 2, 0, false)]
+        public void AnAxisFromTheList_IsOffWhileItRests(string descriptor, int axis, int rest, bool half)
+        {
+            var state = new CustomInputState();
+            state.Axis[axis] = rest;
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices.Items.Add(new UserDevice
+            {
+                InstanceGuid = DevGuid, IsOnline = true, CapType = InputDeviceType.Gamepad, InputState = state,
+            });
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = DevGuid, MapTo = 0 });
+
+            // The list names a device's axis, or a gamepad input of any device.
+            string device = descriptor.StartsWith("Axis", StringComparison.Ordinal) ? DevGuid.ToString() : "";
+            Assert.True(MacroItem.TryBuildTriggerEntry(new InputChoice { Descriptor = descriptor, DeviceGuid = device }, out var entry));
+            Assert.Equal((half, false, 50), (entry.HalfAxis, entry.Invert, entry.DeadZone));
+
+            var macro = new MacroItem
+            {
+                IsEnabled = true, PadIndex = 0, TriggerMode = MacroTriggerMode.WhileHeld,
+                RepeatMode = MacroRepeatMode.UntilRelease, TriggerSource = MacroTriggerSource.InputDevice,
+            };
+            macro.SetTriggerInputEntries(new List<MacroItem.TriggerInputEntry> { entry });
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay, DurationMs = 60000 });
+            var im = new InputManager();
+            var gp = new Gamepad();
+            im.EvaluateSlotMacros(ref gp, new[] { macro });
+            Assert.False(macro.IsExecuting);
+            state.Axis[axis] = 60000;
+            im.EvaluateSlotMacros(ref gp, new[] { macro });
+            Assert.True(macro.IsExecuting);
+        }
+
         private static UserDevice Device(int cap, bool forceRaw = false)
             => new UserDevice { InstanceGuid = DevGuid, CapType = cap, ForceRawJoystickMode = forceRaw };
 

@@ -857,7 +857,8 @@ namespace PadForge.Services
                     DeviceGuid = string.Empty,
                 };
                 if (!MacroItem.TryBuildTriggerEntry(choice, out var entry)) return false;
-                // Axis-shaped entries read the FULL axis by default. A
+                // By default a stick's entry reads the half above its rest
+                // and a trigger's the whole pull (TryBuildTriggerEntry). A
                 // wedge-hosted trigger (v12: a stick-as-dpad member, a
                 // trigger-pull click) carries the hosting read's half-axis
                 // shape on the translated macro, so the entry keeps the

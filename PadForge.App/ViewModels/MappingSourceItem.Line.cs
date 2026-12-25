@@ -177,6 +177,7 @@ namespace PadForge.ViewModels
                 ClearCommand.Execute(null);
                 return;
             }
+            StopRecording();
             SetParamKey(ParamRecordTarget.Up, string.Empty, null);
             SetParamKey(ParamRecordTarget.Down, string.Empty, null);
             SetParamKey(ParamRecordTarget.Modifier, string.Empty, null);

@@ -576,6 +576,7 @@ namespace PadForge.ViewModels
         /// <summary>Reset All: every control back to its layout's default.</summary>
         public RelayCommand ResetKeyboardControlsCommand => _resetKeyboardControls ??= new RelayCommand(() =>
         {
+            foreach (var row in KeyboardControlRows) StopRecording(row);
             var layout = Entry.KeyboardLayout;
             var next = new List<KeyboardControlEntry>();
             if (Entry.KeyboardControls != null)
@@ -848,6 +849,13 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>Ends a recording into the row, as a pick or a reset by
+        /// hand does.</summary>
+        internal void StopRecording(KeyboardInputRow row)
+        {
+            if (row.IsRecording) Views.PadPage.Recorder?.CancelRecording();
+        }
+
         private bool _keyboardMapAll;
 
         /// <summary>True while Map All records the controls in order.</summary>
@@ -947,6 +955,7 @@ namespace PadForge.ViewModels
                         {
                             // The press point stays with the row, as a
                             // Mappings row's deadzone stays with its source.
+                            _owner.StopRecording(this);
                             _owner.SetKeyboardInput(this, c.Input with { Threshold = Input.Threshold });
                             return;
                         }
@@ -986,7 +995,11 @@ namespace PadForge.ViewModels
 
         public string RecordText => IsRecording ? Strings.Instance.Common_Recording : Strings.Instance.Common_Record;
 
-        public RelayCommand ResetInputCommand => _reset ??= new RelayCommand(() => _owner.SetKeyboardInput(this, Default));
+        public RelayCommand ResetInputCommand => _reset ??= new RelayCommand(() =>
+        {
+            _owner.StopRecording(this);
+            _owner.SetKeyboardInput(this, Default);
+        });
         private RelayCommand _reset;
 
         // ── The press point ──────────────────────────────────────

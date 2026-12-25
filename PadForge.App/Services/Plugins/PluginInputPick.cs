@@ -96,6 +96,9 @@ namespace PadForge.Services.Plugins
             return null;
         }
 
+        /// <summary>Ends a pick with nothing pressed.</summary>
+        internal static void Cancel() => Stop(null, null);
+
         private static void Stop(string device, string control)
         {
             _timer?.Stop();

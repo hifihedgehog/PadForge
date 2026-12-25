@@ -77,7 +77,11 @@ namespace PadForge.ViewModels
         {
             _host = host;
             Declaration = declaration;
-            ResetCommand = new RelayCommand(() => _host.Set.Reset(_host.Device, Key));
+            ResetCommand = new RelayCommand(() =>
+            {
+                StopPick();
+                _host.Set.Reset(_host.Device, Key);
+            });
             PressCommand = new RelayCommand(() => _host.Set.Press(_host.Device, Key));
             PickCommand = new RelayCommand(Pick);
             _choices = Convert(declaration.Choices);
@@ -293,6 +297,13 @@ namespace PadForge.ViewModels
             });
         }
 
+        /// <summary>Ends the wait for a press, which would replace what a
+        /// reset puts here.</summary>
+        internal void StopPick()
+        {
+            if (_picking) PluginInputPick.Cancel();
+        }
+
         private static IReadOnlyList<PluginChoiceItem> Convert(IReadOnlyList<PluginChoice> choices)
             => choices.Select(c => new PluginChoiceItem(c.Value, c.Words)).ToList();
 
@@ -329,7 +340,11 @@ namespace PadForge.ViewModels
             IdPrefix = idPrefix;
             DeviceGuid = deviceGuid;
             _ui = ui ?? Dispatcher.CurrentDispatcher;
-            ResetAllCommand = new RelayCommand(() => Set.ResetAll(Device));
+            ResetAllCommand = new RelayCommand(() =>
+            {
+                foreach (var item in _items.Values) item.StopPick();
+                Set.ResetAll(Device);
+            });
             // Held weakly: the device panel makes a host each time it shows
             // a plugin's device, and one it let go stops listening.
             var weak = new WeakReference<PluginSettingsHost>(this);

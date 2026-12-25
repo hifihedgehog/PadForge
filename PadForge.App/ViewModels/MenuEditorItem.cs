@@ -818,6 +818,7 @@ namespace PadForge.ViewModels
             set
             {
                 if (value == null || Entry.HostDescriptor == value.Descriptor) return;
+                StopRecording(MenuRecordTarget.Host);
                 Entry.HostDescriptor = value.Descriptor;
                 if (!value.IsTouchpad) Entry.HostHalf = 0;
                 OnPropertyChanged();
@@ -1165,6 +1166,7 @@ namespace PadForge.ViewModels
             if (IsHotbarTarget(target))
             {
                 if (!WriteHotbarDescriptor(target, v)) return;
+                StopRecording(target);
                 RaiseCustomInput(target);
                 OnEdited();
                 return;
@@ -1184,8 +1186,18 @@ namespace PadForge.ViewModels
                     Entry.ClickDescriptor = v;
                     break;
             }
+            StopRecording(target);
             RaiseCustomInput(target);
             OnEdited();
+        }
+
+        /// <summary>Ends a recording for <paramref name="target"/>. What the
+        /// user picked or reset there stays, and the next press no longer
+        /// replaces it. The recorder's own result comes after its recording
+        /// has ended.</summary>
+        private void StopRecording(MenuRecordTarget target)
+        {
+            if (_recordingTarget == target) Views.PadPage.Recorder?.CancelRecording();
         }
 
         /// <summary>Re-raises one input row's selection, choices (the

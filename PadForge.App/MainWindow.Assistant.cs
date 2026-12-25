@@ -754,6 +754,9 @@ namespace PadForge
                 }
                 foreach (var (row, edit, device) in plan)
                 {
+                    // A press the row still waited for would replace the input
+                    // given here.
+                    if (!string.IsNullOrWhiteSpace(edit.Source) || edit.NegativeSource != null) row.StopRecording();
                     if (edit.Source != null)
                     {
                         string source = edit.Source.Trim();

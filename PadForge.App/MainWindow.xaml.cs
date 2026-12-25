@@ -2012,6 +2012,7 @@ namespace PadForge
                         // for the neg that phase one just promoted into extras.
                         _savedPosDescriptor = null;
                         _negChainCompletedMapping = negMapping;
+                        CommitRecordedMappingSet();
                         _recorderService.StartFollowUpRecording(negMapping, activePad.PadIndex);
                         return;
                     }
@@ -2087,7 +2088,9 @@ namespace PadForge
 
                     // Start recording again for the neg direction, on the
                     // devices the positive half listened to. It waits for the
-                    // previous POV/button press to be let go.
+                    // previous POV/button press to be let go. The first half is
+                    // stored now, so a reload meanwhile reads it back.
+                    CommitRecordedMappingSet();
                     _recorderService.StartFollowUpRecording(result.Mapping, activePad.PadIndex, negRecording: true);
                     return;
                 }
@@ -2127,12 +2130,7 @@ namespace PadForge
             // Recording timeout clears flash + advances Map All.
             _recorderService.RecordingTimedOut += (s, e) =>
             {
-                // If we were waiting for neg, restore the positive descriptor.
-                if (_pendingNegMapping != null && _savedPosDescriptor != null)
-                    _pendingNegMapping.SourceDescriptor = _savedPosDescriptor;
-                _pendingNegMapping = null;
-                _savedPosDescriptor = null;
-                _negChainCompletedMapping = null;
+                DropOtherDirection();
 
                 // #111 kind recording (Ramp / Incremental / Invert-On-Hold):
                 // the row's IsRecording is set by hand at the start site
@@ -2184,15 +2182,12 @@ namespace PadForge
                 if (padVm == null) return;
 
                 // Any new click abandons a half-finished quadrant chain.
-                _negChainCompletedMapping = null;
+                DropOtherDirection();
 
                 // Toggle: if already recording this element, cancel.
                 if (padVm.CurrentRecordingTarget == targetName)
                 {
-                    _recorderService.CancelRecording();
-                    padVm.CurrentRecordingTarget = null;
-                    _pendingNegMapping = null;
-                    _savedPosDescriptor = null;
+                    StopRowRecording(padVm);
                     return;
                 }
 
@@ -2280,19 +2275,10 @@ namespace PadForge
                 var padVm = _viewModel.SelectedPad;
                 var row = cell.Row;
                 if (padVm == null || row == null) return;
-                _negChainCompletedMapping = null;
+                DropOtherDirection();
                 if (_recorderService.IsRecording && row.IsRowRecording)
                 {
-                    _recorderService.CancelRecording();
-                    padVm.CurrentRecordingTarget = null;
-                    _pendingNegMapping = null;
-                    _savedPosDescriptor = null;
-                    if (_kindRecordMapping != null)
-                    {
-                        _kindRecordMapping.IsRecording = false;
-                        _kindRecordMapping = null;
-                        _kindRecordStage = KindRecStage.None;
-                    }
+                    StopRowRecording(padVm);
                     return;
                 }
                 _recorderService.ListenOnly = cell.Device;
@@ -2344,7 +2330,7 @@ namespace PadForge
                             || mapping.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
                             || mapping.TargetSettingName == Engine.Data.MappingSetMigrator.MotionPitchTarget);
                     bool isYFirstPhase = isYAxis && !capturedPad.MapAllRecordingNeg;
-                    _negChainCompletedMapping = null;
+                    DropOtherDirection();
                     if (isYFirstPhase)
                         _pendingNegMapping = mapping;
 
@@ -2357,8 +2343,7 @@ namespace PadForge
                     _recorderService.StartRecording(mapping, capturedPad.PadIndex,
                         negRecording: isYFirstPhase);
                 };
-                pad.MapAllCancelRequested += (s, e) =>
-                    _recorderService.CancelRecording();
+                pad.MapAllCancelRequested += (s, e) => StopRowRecording(capturedPad);
             }
 
             // Wire macro trigger recording for each pad.
@@ -7654,6 +7639,43 @@ namespace PadForge
             _settingsService.MarkDirty();
         }
 
+        /// <summary>Ends a row's recording at the user's word, with all it
+        /// had still to record: a stick's other direction, a mode's next key.
+        /// Map All goes on with its next row, as it does when a row's time
+        /// runs out.</summary>
+        private void StopRowRecording(PadViewModel pad)
+        {
+            _recorderService.CancelRecording();
+            DropOtherDirection();
+            // #111 clear any in-flight single-button kind recording so a
+            // re-click starts fresh and the row button leaves its Stop state.
+            if (_kindRecordMapping != null)
+            {
+                _kindRecordMapping.IsRecording = false;
+                _kindRecordMapping = null;
+                _kindRecordStage = KindRecStage.None;
+            }
+            if (pad.IsMapAllActive)
+            {
+                pad.MapAllRecordingNeg = false;
+                pad.OnMapAllItemCompleted();
+            }
+            else
+                pad.CurrentRecordingTarget = null;
+        }
+
+        /// <summary>Forgets the direction a stick's axis was still to record.
+        /// Kept past the recording it belongs to, it would send the next
+        /// press of another row into the axis.</summary>
+        private void DropOtherDirection()
+        {
+            _pendingNegMapping = null;
+            _savedPosDescriptor = null;
+            _savedPosDeviceGuid = null;
+            _savedPosDeviceLabel = null;
+            _negChainCompletedMapping = null;
+        }
+
         /// <summary>
         /// Wires StartRecordingRequested, StopRecordingRequested, and PropertyChanged
         /// for a single MappingItem. Called both on initial setup and when Mappings
@@ -7665,6 +7687,7 @@ namespace PadForge
             {
                 if (s is MappingItem mi)
                 {
+                    DropOtherDirection();
                     // #111 audit fix B. A fresh recording supersedes any in-flight
                     // kind recording on another row. Clear that row's stuck Stop
                     // state so its button does not linger showing "recording".
@@ -7734,19 +7757,7 @@ namespace PadForge
                         capturedPad.CurrentRecordingTarget = isYAxis ? mi.NegSettingName : mi.TargetSettingName;
                 }
             };
-            mapping.StopRecordingRequested += (s, e) =>
-            {
-                _recorderService.CancelRecording();
-                capturedPad.CurrentRecordingTarget = null;
-                // #111 clear any in-flight single-button kind recording so a
-                // re-click starts fresh and the row button leaves its Stop state.
-                if (_kindRecordMapping != null)
-                {
-                    _kindRecordMapping.IsRecording = false;
-                    _kindRecordMapping = null;
-                    _kindRecordStage = KindRecStage.None;
-                }
-            };
+            mapping.StopRecordingRequested += (s, e) => StopRowRecording(capturedPad);
 
             // Mapping descriptor changes (inversion, half-axis, source) trigger autosave.
             mapping.PropertyChanged += (s, e) =>
@@ -7856,6 +7867,7 @@ namespace PadForge
             {
                 msi.StartRecordingRequested += (s, e) =>
                 {
+                    DropOtherDirection();
                     bool isYAxisExtra = mapping.HasNegDirection
                         && (mapping.TargetSettingName.Contains("AxisY")
                             || mapping.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
@@ -7863,8 +7875,7 @@ namespace PadForge
                     _recorderService.StartRecordingExtraSource(mapping, msi, capturedPad.PadIndex,
                         negRecording: isYAxisExtra);
                 };
-                msi.StopRecordingRequested += (s, e) =>
-                    _recorderService.CancelRecording();
+                msi.StopRecordingRequested += (s, e) => StopRowRecording(capturedPad);
                 // Record on an added source whose mode reads keys takes them
                 // in turn, Up and then Down, or the modifier: the sequence the
                 // first source's Record runs, here for this source. The
@@ -7872,6 +7883,7 @@ namespace PadForge
                 // key landed on, so it needs no word of which source began it.
                 msi.StartKeysRecordingRequested += (s, e) =>
                 {
+                    DropOtherDirection();
                     if (_kindRecordMapping != null && !ReferenceEquals(_kindRecordMapping, mapping))
                         _kindRecordMapping.IsRecording = false;
                     _kindRecordMapping = mapping;
@@ -7886,6 +7898,7 @@ namespace PadForge
                 };
                 msi.StartParamRecordingRequested += (s, e) =>
                 {
+                    DropOtherDirection();
                     // One key alone ends a sequence that was waiting for its
                     // next key, or its completion would run on to that key.
                     if (_kindRecordMapping != null)

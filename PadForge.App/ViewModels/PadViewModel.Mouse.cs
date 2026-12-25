@@ -150,6 +150,7 @@ namespace PadForge.ViewModels
             set
             {
                 if (value == null) return;
+                if (MouseGestureCustomEngageRecording) FireMouseGestureCustomEngageRecord();
                 MouseGestureCustomEngageButton = value.Descriptor ?? "";
                 MouseGestureCustomEngageDeviceGuid = value.DeviceGuid ?? "";
             }
@@ -193,6 +194,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetMouseGestureCustomEngageCommand =>
             _resetMouseGestureCustomEngageCommand ??= new RelayCommand(() =>
             {
+                if (MouseGestureCustomEngageRecording) FireMouseGestureCustomEngageRecord();
                 MouseGestureCustomEngageButton = "";
                 MouseGestureCustomEngageDeviceGuid = "";
             });
@@ -231,6 +233,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetMouseGesturesCardCommand =>
             _resetMouseGesturesCardCommand ??= new RelayCommand(() =>
             {
+                if (MouseGestureCustomEngageRecording) FireMouseGestureCustomEngageRecord();
                 MouseGesturesEnabled = false;
                 MouseGestureButtons = 1 << 3;
                 MouseGestureCustomEngageButton = "";

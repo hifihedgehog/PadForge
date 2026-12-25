@@ -1712,10 +1712,11 @@ namespace PadForge.ViewModels
             return !string.IsNullOrEmpty(deviceName) ? $"{deviceName}: {input}" : input;
         }
 
-        /// <summary>Stops an active trigger recording so a removal isn't
-        /// immediately rewritten by the recorder on the next polling tick
+        /// <summary>Stops an active trigger recording so a removal, or an
+        /// input picked from the list, isn't immediately rewritten by the
+        /// recorder on the next polling tick
         /// (the same guard <see cref="ClearTriggerCommand"/> uses).</summary>
-        private void StopRecordingBeforeTriggerEdit()
+        internal void StopRecordingBeforeTriggerEdit()
         {
             if (IsRecordingTrigger)
             {

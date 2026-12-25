@@ -4206,6 +4206,9 @@ namespace PadForge.ViewModels
                 // device switch / restart. The Reset button (Pad page
                 // convention) is the only sanctioned clear path.
                 if (value == null) return;
+                // A recording under way ends, as at a second press of Record,
+                // or the next press would replace the pick.
+                if (GyroAimEngageRecording) FireGyroAimEngageRecord();
                 GyroAimEngageButton = value.Descriptor ?? "";
                 GyroAimEngageDeviceGuid = value.DeviceGuid ?? "";
             }
@@ -4475,6 +4478,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetGyroAimEngageButtonCommand =>
             _resetGyroAimEngageButtonCommand ??= new RelayCommand(() =>
             {
+                if (GyroAimEngageRecording) FireGyroAimEngageRecord();
                 GyroAimEngageButton = "";
                 GyroAimEngageDeviceGuid = "";
             });
@@ -4573,6 +4577,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetGyroEngageCardCommand =>
             _resetGyroEngageCardCommand ??= new RelayCommand(() =>
             {
+                if (GyroAimEngageRecording) FireGyroAimEngageRecord();
                 GyroEasyAimStickThreshold = 0;
                 GyroEngageStickSide = "Right";
                 GyroEngageStickDirection = "Full";
@@ -4659,6 +4664,7 @@ namespace PadForge.ViewModels
             set
             {
                 if (value == null) return;
+                if (LeftTriggerRouteActivatorRecording) FireLeftTriggerRouteActivatorRecord();
                 LeftTriggerRouteActivator = value.Descriptor ?? "";
                 LeftTriggerRouteActivatorDeviceGuid = value.DeviceGuid ?? "";
             }
@@ -4694,6 +4700,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetLeftTriggerRouteActivatorCommand =>
             _resetLeftTriggerRouteActivatorCommand ??= new RelayCommand(() =>
             {
+                if (LeftTriggerRouteActivatorRecording) FireLeftTriggerRouteActivatorRecord();
                 LeftTriggerRouteActivator = "";
                 LeftTriggerRouteActivatorDeviceGuid = "";
             });
@@ -4758,6 +4765,7 @@ namespace PadForge.ViewModels
             set
             {
                 if (value == null) return;
+                if (RightTriggerRouteActivatorRecording) FireRightTriggerRouteActivatorRecord();
                 RightTriggerRouteActivator = value.Descriptor ?? "";
                 RightTriggerRouteActivatorDeviceGuid = value.DeviceGuid ?? "";
             }
@@ -4792,6 +4800,7 @@ namespace PadForge.ViewModels
         public RelayCommand ResetRightTriggerRouteActivatorCommand =>
             _resetRightTriggerRouteActivatorCommand ??= new RelayCommand(() =>
             {
+                if (RightTriggerRouteActivatorRecording) FireRightTriggerRouteActivatorRecord();
                 RightTriggerRouteActivator = "";
                 RightTriggerRouteActivatorDeviceGuid = "";
             });
@@ -4801,6 +4810,8 @@ namespace PadForge.ViewModels
         public RelayCommand ResetTriggerRouteCardCommand =>
             _resetTriggerRouteCardCommand ??= new RelayCommand(() =>
             {
+                if (LeftTriggerRouteActivatorRecording) FireLeftTriggerRouteActivatorRecord();
+                if (RightTriggerRouteActivatorRecording) FireRightTriggerRouteActivatorRecord();
                 LeftTriggerRouteSource = "None";
                 LeftTriggerRouteMode = "Duplicate";
                 LeftTriggerRouteScale = 100;
@@ -6983,6 +6994,7 @@ namespace PadForge.ViewModels
                 if (value == null) return;
                 var cfg = DeviceConfig;
                 if (cfg == null) return;
+                if (MirrorEngageRecording) FireMirrorEngageRecord();
                 cfg.AudioMirrorEngageButton = value.Descriptor ?? "";
                 cfg.AudioMirrorEngageDeviceGuid = value.DeviceGuid ?? "";
                 OnPropertyChanged(nameof(MirrorEngageSelectedInput));
@@ -7048,6 +7060,7 @@ namespace PadForge.ViewModels
             _resetMirrorEngageInputCommand ??= new RelayCommand(() =>
             {
                 if (DeviceConfig == null) return;
+                if (MirrorEngageRecording) FireMirrorEngageRecord();
                 DeviceConfig.AudioMirrorEngageButton = string.Empty;
                 DeviceConfig.AudioMirrorEngageDeviceGuid = string.Empty;
                 OnPropertyChanged(nameof(MirrorEngageSelectedInput));
@@ -7478,6 +7491,7 @@ namespace PadForge.ViewModels
             _resetSoundOutputAllCommand ??= new RelayCommand(() =>
             {
                 SoundMasterVolume = 100;
+                if (MirrorEngageRecording) FireMirrorEngageRecord();
                 if (DeviceConfig != null)
                 {
                     DeviceConfig.AudioPassthroughEnabled = false;
@@ -8983,7 +8997,7 @@ namespace PadForge.ViewModels
             bool every = cleared.Count >= Mappings.Count && Mappings.All(cleared.Contains);
             if (every || cleared.Any(m => IsRecordTargetOf(m, CurrentRecordingTarget)))
             {
-                if (IsMapAllActive)
+                if (IsMapAllActive || !string.IsNullOrEmpty(CurrentRecordingTarget))
                 {
                     IsMapAllActive = false;
                     MapAllCancelRequested?.Invoke(this, EventArgs.Empty);
@@ -8993,6 +9007,7 @@ namespace PadForge.ViewModels
 
             foreach (var m in cleared)
             {
+                m.StopRecording(anySource: true);
                 m.SourceDescriptor = string.Empty;
                 m.NegSourceDescriptor = string.Empty;
                 m.IsInverted = false;
@@ -9097,7 +9112,8 @@ namespace PadForge.ViewModels
         /// <summary>Raised to request recording for the current Map All item.</summary>
         public event EventHandler<MappingItem> MapAllRecordRequested;
 
-        /// <summary>Raised to cancel an in-progress Map All recording.</summary>
+        /// <summary>Raised to cancel a row's recording in progress, Map All's
+        /// or a single one.</summary>
         public event EventHandler MapAllCancelRequested;
 
         private bool _isMapAllActive;

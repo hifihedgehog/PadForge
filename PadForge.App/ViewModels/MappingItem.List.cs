@@ -336,7 +336,9 @@ namespace PadForge.ViewModels
                 else ClearCommand.Execute(null);
                 return;
             }
+            StopRecording();
             var next = ExtraSources[0];
+            next.StopRecording();
             var source = next.ToDomain();
             string label = next.DeviceLabel;
             // The row is between two states while the source moves. The

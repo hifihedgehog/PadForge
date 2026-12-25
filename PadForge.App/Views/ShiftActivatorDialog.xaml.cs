@@ -618,7 +618,22 @@ namespace PadForge.Views
         /// <summary>An input picker says Choose an Input until it has a
         /// pick, and its tooltip names the device the pick is on, or says
         /// Unassigned with none.</summary>
-        private void InputPicker_SelectionChanged(object sender, SelectionChangedEventArgs e) => ShowInputPicks();
+        private void InputPicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            // A pick from the list ends the recording that would replace it.
+            // The recorder's own pick comes after its recording has ended.
+            if (e.AddedItems.Count > 0 && _recordingPrimary && ReferenceEquals(sender, InputCombo))
+            {
+                _recorder?.CancelRecording();
+                SetPrimaryRecording(false);
+            }
+            if (e.AddedItems.Count > 0 && _recordingChord && ReferenceEquals(sender, ChordSecondCombo))
+            {
+                _recorder?.CancelRecording();
+                SetChordRecording(false);
+            }
+            ShowInputPicks();
+        }
 
         private void ShowInputPicks()
         {

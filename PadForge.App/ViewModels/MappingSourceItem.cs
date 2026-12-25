@@ -649,6 +649,7 @@ namespace PadForge.ViewModels
                 // Up/Down key on every refresh (#160). Preserve the descriptor; only
                 // a real choice (incl. an explicit empty-descriptor "none") changes it.
                 if (value == null || IsStoredKey(value, _paramUp, _paramUpDeviceGuid)) return;
+                StopRecording();
                 SetParamKey(ParamRecordTarget.Up, value.Descriptor, value.DeviceGuid ?? "");
             }
         }
@@ -660,6 +661,7 @@ namespace PadForge.ViewModels
             {
                 // See ParamUpInputChoice: don't let an unresolved picker wipe the key (#160).
                 if (value == null || IsStoredKey(value, _paramDown, _paramDownDeviceGuid)) return;
+                StopRecording();
                 SetParamKey(ParamRecordTarget.Down, value.Descriptor, value.DeviceGuid ?? "");
             }
         }
@@ -671,6 +673,7 @@ namespace PadForge.ViewModels
             {
                 // See ParamUpInputChoice: don't let an unresolved picker wipe the key (#160).
                 if (value == null || IsStoredKey(value, _paramModifier, _paramModifierDeviceGuid)) return;
+                StopRecording();
                 SetParamKey(ParamRecordTarget.Modifier, value.Descriptor, value.DeviceGuid ?? "");
             }
         }
@@ -1355,6 +1358,7 @@ namespace PadForge.ViewModels
                 if (_suppressSelectionSync) return;
                 if (SetProperty(ref _selectedInput, value) && value != null)
                 {
+                    StopRecording();
                     // A pick names the input and its controller afresh.
                     ForgetDescriptorController();
                     // The input is in before anyone hears of the controller.
@@ -1514,6 +1518,29 @@ namespace PadForge.ViewModels
             StartParamRecordingRequested?.Invoke(this, new ParamRecordEventArgs(target));
         }
 
+        /// <summary>Ends a recording into the source, or into one of its
+        /// keys. What the user picks, clears or removes stays that way, and
+        /// the next press no longer replaces it. The recorder's own write
+        /// comes after its recording has ended.</summary>
+        internal void StopRecording()
+        {
+            if (IsRecording) StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>The input the source reads, or its keys, as one text.
+        /// Empty while it reads none.</summary>
+        internal string InputKey
+        {
+            get
+            {
+                (string Device, string Input)[] inputs = PadForge.Engine.Common.Mapping.SourceEvaluator.IsDescriptorKind(Kind)
+                    ? new[] { (DeviceGuid, Descriptor) }
+                    : new[] { (ParamUpDeviceGuid ?? DeviceGuid, ParamUp), (ParamDownDeviceGuid ?? DeviceGuid, ParamDown),
+                        (ParamModifierDeviceGuid ?? DeviceGuid, ParamModifier) };
+                return string.Join(" ", inputs.Where(i => !string.IsNullOrEmpty(i.Input)).Select(i => i.Device + " " + i.Input));
+            }
+        }
+
         private RelayCommand _clearCommand;
         /// <summary>Mirrors <see cref="MappingItem.ClearCommand"/>:
         /// resets descriptor + flags + deadzone to defaults but keeps
@@ -1523,6 +1550,7 @@ namespace PadForge.ViewModels
         public RelayCommand ClearCommand =>
             _clearCommand ??= new RelayCommand(() =>
             {
+                StopRecording();
                 Descriptor = "";
                 DeviceGuid = "";
                 DeviceLabel = "";

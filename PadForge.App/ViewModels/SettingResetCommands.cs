@@ -1109,16 +1109,19 @@ namespace PadForge.ViewModels
                 }
                 case nameof(ParamUpInputChoice):
                 {
+                    StopRecording();
                     SetParamKey(ParamRecordTarget.Up, "", null);
                     break;
                 }
                 case nameof(ParamDownInputChoice):
                 {
+                    StopRecording();
                     SetParamKey(ParamRecordTarget.Down, "", null);
                     break;
                 }
                 case nameof(ParamModifierInputChoice):
                 {
+                    StopRecording();
                     SetParamKey(ParamRecordTarget.Modifier, "", null);
                     break;
                 }

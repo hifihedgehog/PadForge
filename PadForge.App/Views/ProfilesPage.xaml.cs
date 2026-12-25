@@ -404,6 +404,13 @@ namespace PadForge.Views
                 return;
             }
 
+            // Clear ended the recording.
+            if (!_recordingShortcut.IsRecording)
+            {
+                CancelRecording();
+                return;
+            }
+
             // Auto-stop after timeout — saves last-held combo.
             double elapsed = (DateTime.UtcNow - _recordStartTime).TotalSeconds;
             if (elapsed >= RecordTimeoutSeconds)
@@ -546,7 +553,8 @@ namespace PadForge.Views
             // Put back what Learn cleared. Both exits from a recording that
             // captured nothing, the explicit cancel and the timeout, land
             // here, and neither restored the combo the user already had.
-            if (_recordingShortcut != null
+            // What the user cleared meanwhile stays cleared.
+            if (_recordingShortcut is { IsRecording: true }
                 && (_recordingShortcut.Data.TriggerEntries == null
                     || _recordingShortcut.Data.TriggerEntries.Length == 0))
             {

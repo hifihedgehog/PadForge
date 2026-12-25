@@ -1040,6 +1040,7 @@ namespace PadForge.ViewModels
                     }
                     else
                     {
+                        StopRecording();
                         // Tag the row's primary source with the picked
                         // device BEFORE LoadDescriptor so any downstream
                         // notify-listeners see the new device + descriptor
@@ -1887,12 +1888,35 @@ namespace PadForge.ViewModels
                     StartRecordingRequested?.Invoke(this, EventArgs.Empty);
             });
 
+        /// <summary>Ends a recording into the row's first source, or into
+        /// whichever of its sources records. An input the user picks, clears
+        /// or removes stays that way, and the next press no longer replaces
+        /// it. The recorder's own write comes after its recording has
+        /// ended.</summary>
+        internal void StopRecording(bool anySource = false)
+        {
+            if (anySource ? RecordsAnySource : IsRecording || PrimaryKindSource?.IsRecording == true)
+                StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        /// <summary>Whether a press is waited for by the first source, by an
+        /// added one, or by one that joins the row with it.</summary>
+        internal bool RecordsAnySource => IsRowRecording || PrimaryKindSource?.IsRecording == true
+            || ExtraSources.Any(s => s?.IsRecording == true);
+
+        /// <summary>The inputs the row reads, its first source's and those of
+        /// its added ones, as one text.</summary>
+        internal string InputsKey => string.Join("|", ExtraSources.Select(s => s?.InputKey).Where(key => !string.IsNullOrEmpty(key))
+            .Prepend(!IsPrimaryDescriptor ? PrimaryKindSource.InputKey
+                : string.IsNullOrEmpty(SourceDescriptor) ? string.Empty : PrimarySourceDeviceGuid + " " + SourceDescriptor)).ToLowerInvariant();
+
         private RelayCommand _clearCommand;
 
         /// <summary>Command to clear the source assignment.</summary>
         public RelayCommand ClearCommand =>
             _clearCommand ??= new RelayCommand(() =>
             {
+                StopRecording();
                 SourceDescriptor = string.Empty;
                 NegSourceDescriptor = string.Empty;
                 IsInverted = false;
@@ -2666,6 +2690,7 @@ namespace PadForge.ViewModels
             _removeExtraSourceCommand ??= new RelayCommand<MappingSourceItem>(item =>
             {
                 if (item == null) return;
+                item.StopRecording();
                 ExtraSources.Remove(item);
                 OnPropertyChanged(nameof(IsMultiSource));
             });

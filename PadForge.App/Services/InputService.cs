@@ -8639,6 +8639,10 @@ namespace PadForge.Services
                 }
             }
 
+            // A press is waited for to replace the input its row holds now.
+            var recording = padVm.Mappings.FirstOrDefault(m => m.RecordsAnySource);
+            string recorded = recording?.InputsKey;
+
             foreach (var mapping in padVm.Mappings)
             {
                 // The primary kind loads before ExtraSources is refilled, so
@@ -8745,6 +8749,10 @@ namespace PadForge.Services
                 }
                 finally { mapping.EndLoadRow(); }
             }
+
+            // Other inputs came with a paste, a profile or a layer, and the
+            // press would replace those.
+            if (recording != null && recording.InputsKey != recorded) recording.StopRecording(anySource: true);
 
             // Mappings now mirror the slot's authoritative MappingSet. Clears the
             // stale flag so SaveViewModelToPadSetting may persist mappings again
@@ -20575,6 +20583,9 @@ namespace PadForge.Services
         private int _recordingAxisSourcePadIndex;
         private DateTime _recordingAxisSourceStart;
         private Dictionary<Guid, int[]> _recordingAxisSourceBaseline;
+        /// <summary>The device axis the action read when its recording
+        /// began.</summary>
+        private (Guid Device, int Axis) _recordingAxisSourceBefore;
 
         /// <summary>Starts capturing the next axis deflection on any device
         /// assigned to the slot into the action's device-axis source pair.</summary>
@@ -20588,6 +20599,7 @@ namespace PadForge.Services
             _recordingAxisSourcePadIndex = padIndex;
             _recordingAxisSourceStart = DateTime.UtcNow;
             _recordingAxisSourceBaseline = new Dictionary<Guid, int[]>();
+            _recordingAxisSourceBefore = (action.SourceDeviceGuid, action.SourceDeviceAxisIndex);
             action.IsRecordingSource = true;
 
             var slotSettings = SettingsManager.GetSettingsForSlot(padIndex);
@@ -20618,7 +20630,9 @@ namespace PadForge.Services
         private void UpdateMacroActionAxisRecording()
         {
             if (_recordingAxisSourceAction == null) return;
-            if ((DateTime.UtcNow - _recordingAxisSourceStart).TotalSeconds >= ExpressionVariableRecordTimeoutSeconds)
+            // An axis the user picked from the list meanwhile stays.
+            if ((DateTime.UtcNow - _recordingAxisSourceStart).TotalSeconds >= ExpressionVariableRecordTimeoutSeconds
+                || (_recordingAxisSourceAction.SourceDeviceGuid, _recordingAxisSourceAction.SourceDeviceAxisIndex) != _recordingAxisSourceBefore)
             {
                 StopMacroActionAxisRecording();
                 return;

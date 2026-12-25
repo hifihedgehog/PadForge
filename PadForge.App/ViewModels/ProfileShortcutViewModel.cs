@@ -29,6 +29,9 @@ namespace PadForge.ViewModels
             DeleteCommand = new RelayCommand(() => _deleteCallback?.Invoke(this));
             ClearCommand = new RelayCommand(() =>
             {
+                // A recording under way ends with it, and the page puts
+                // nothing back (ProfilesPage.CancelRecording).
+                IsRecording = false;
                 Data.TriggerEntries = null;
                 RaiseCombo();
                 _saveCallback?.Invoke(this);

@@ -3427,6 +3427,7 @@ namespace PadForge.Views
             if (combo.DataContext is not PadForge.ViewModels.MacroItem macro) return;
             if (!PadForge.ViewModels.MacroItem.TryBuildTriggerEntry(choice, out var entry)) return;
 
+            macro.StopRecordingBeforeTriggerEdit();
             var entries = new System.Collections.Generic.List<PadForge.ViewModels.MacroItem.TriggerInputEntry>(
                 macro.GetTriggerInputEntries());
             foreach (var ex in entries)

@@ -58,7 +58,7 @@ namespace PadForge.Tests
                 "Jc2Mouse", "JoyShockMapper", "Libinput", "MidiServices", "MvvmToolkit", "NAudio", "NefariusDevMgmt",
                 "DotNet", "Nipplejs", "QrCodeGen", "TriggerEffectGenerator", "TwitchChatRefs", "ViGEmClient",
                 "WiimoteLib", "ModernWpf", "X1nput", "Xbledctl", "MouseArt", "ZstdSharp", "MsExtensions",
-                "FlydigiSpaceStationMac", "FlydigiApex4Linux", "SignerRefs",
+                "FlydigiSpaceStationMac", "FlydigiApex4Linux", "SignerRefs", "RawInputDemo",
             }),
             ("About_License_MitSdkLoader", new[] { "GameInput" }),
             ("About_License_Apache2", new[] { "Bluepad32", "McpSdk", "ProtobufNet", "Vosk" }),
@@ -73,7 +73,7 @@ namespace PadForge.Tests
             ("About_License_Isc", new[] { "ForgePlay", "Opentrack" }),
             ("About_License_Mpl2", new[] { "SAxense" }),
             ("About_License_Unlicense", new[] { "CemuhookProtocol" }),
-            ("About_License_Zlib", new[] { "SDL3", "GameControllerDb" }),
+            ("About_License_Zlib", new[] { "SDL3", "GameControllerDb", "Glfw" }),
             ("About_License_Gpl2", new[] { "Ds4Mac", "GestureSign" }),
             ("About_License_Gpl2OrLater", new[]
             {
@@ -806,6 +806,7 @@ namespace PadForge.Tests
             var cited = new (string File, string InSource, string Credit)[]
             {
                 ("PadForge.App/WebAssets/js/play_touchpad.js", "ViewConfiguration", "Android"),
+                ("PadForge.Engine/Common/InputCapture.cs", "AutoHotkey", "AutoHotkey"),
                 ("PadForge.Engine/RemotePlay/Rtc/DtlsPipe.cs", "BoringSSL", "BoringSSL"),
                 ("PadForge.App/Services/RemotePlay/Picture/MediaFoundation.cs", "Chromium", "Chromium"),
                 ("PadForge.App/Services/RemotePlay/Picture/HardwareEncoder.cs", "displayrecorder", "displayrecorder"),
@@ -852,6 +853,99 @@ namespace PadForge.Tests
                 foreach (var (where, text) in entries)
                     Assert.True(text.Contains(credit, StringComparison.Ordinal), $"{where} does not credit {credit}");
             }
+
+            // No source file cites these three. How an iPhone is told from an
+            // iPad was read from the first, and that Windows swaps the left
+            // and right buttons ahead of the mouse hook from the other two.
+            foreach (string credit in new[] { "FingerprintJS", "Input Leap", "ReactOS" })
+                foreach (var (where, text) in entries)
+                    Assert.True(text.Contains(credit, StringComparison.Ordinal), $"{where} does not credit {credit}");
+        }
+
+        /// <summary>
+        /// The names in Remote Play's credit are the same in every language,
+        /// in the English order, each with its license. A language keeps its
+        /// own comma and its own words between them.
+        /// </summary>
+        [Fact]
+        public void TheRemotePlayReferencesAreTheSameInEveryLanguage()
+        {
+            // A name's license is the next one in parentheses.
+            const string License = @"[(\uFF08]([A-Z]+[A-Za-z0-9.\-]*)[)\uFF09]";
+            string english = ResxValue(Text("PadForge.App", "Resources", "Strings", "Strings.resx"), "About_RemotePlayRefsDesc");
+            string[] names = Regex.Matches(english, @"(?<=from |, |and |its )([A-Za-z][A-Za-z\-]*(?: [A-Z][A-Za-z]*)*) \(").Select(m => m.Groups[1].Value).ToArray();
+            string[] licenses = Regex.Matches(english, License).Select(m => m.Groups[1].Value).ToArray();
+            Assert.Equal(30, names.Length);
+            Assert.Equal(names.Length, licenses.Length);
+            Assert.Equal(names.Where(n => n != "nICEr").OrderBy(n => n.ToLowerInvariant(), StringComparer.Ordinal), names.Where(n => n != "nICEr"));
+
+            int languages = 0;
+            foreach (string locale in LocaleParityTests.Locales)
+            {
+                if (!LocaleFiles.Read(LocaleFiles.FileOfTag(locale)).TryGetValue("About_RemotePlayRefsDesc", out string text)) continue;
+                int at = 0;
+                for (int i = 0; i < names.Length; i++)
+                {
+                    int name = text.IndexOf(names[i], at, StringComparison.Ordinal);
+                    Assert.True(name >= 0, $"{locale} does not name {names[i]} where English does");
+                    Match license = new Regex(License).Match(text, name);
+                    Assert.True(license.Success && license.Groups[1].Value == licenses[i], $"{locale} gives {names[i]} the license {license.Groups[1].Value}");
+                    at = license.Index + license.Length;
+                }
+                Assert.Equal(licenses.Length, Regex.Matches(text, License).Count);
+                languages++;
+            }
+            Assert.True(languages > 100, "only " + languages + " languages have the credit");
+        }
+
+        /// <summary>
+        /// Two projects outside Remote Play that the sources cite, each with
+        /// its own row on the About page and its own entry in the README's two
+        /// lists and in LICENSE.
+        /// </summary>
+        [Theory]
+        [InlineData("PadForge.Engine/Common/RawInputListener.cs", "RawInputDemo", "RawInputDemo", "MIT", "Dimitriy Ryazantcev", "Remote Play references:")]
+        [InlineData("PadForge.App/Views/ShellDrop.cs", "GLFW", "Glfw", "zlib", "Marcus Geelnard", "GunCon references:")]
+        public void AProjectTheSourcesCiteIsCredited(string file, string name, string key, string license, string author, string nextEntry)
+        {
+            Assert.Contains(name, Text(file.Split('/')), StringComparison.Ordinal);
+            Assert.EndsWith("| " + license + " |", Entry("README.md", @"^\| \[" + name + @"\]\(https://github\.com/.*$").TrimEnd());
+            Assert.Contains($"({license}, Copyright", Entry("README.md", @"^- \*\*" + name + @"\*\*.*$"), StringComparison.Ordinal);
+            string entry = Entry("LICENSE", @"^  " + name + @" \(https://github\.com/.*?(?=^  " + nextEntry + ")");
+            Assert.Contains(", " + license + ", Copyright", entry, StringComparison.Ordinal);
+            Assert.Contains(author, entry, StringComparison.Ordinal);
+            Assert.Equal(name, ResxValue(Text("PadForge.App", "Resources", "Strings", "Strings.resx"), "About_" + key));
+        }
+
+        /// <summary>
+        /// The DSX profile format's sources (#589) stand in the Profile
+        /// import entry of every surface. Only the About page had them. DSX's
+        /// mod system has the Apache-2.0 license since Nov. 3, 2026, which
+        /// no surface said of its game mod examples.
+        /// </summary>
+        [Fact]
+        public void TheDsxSourcesAreCredited()
+        {
+            string code = Text("PadForge.App", "Common", "ConfigImport", "DsxTranslator.cs");
+            string resx = Text("PadForge.App", "Resources", "Strings", "Strings.resx");
+            var profile = new[]
+            {
+                Entry("README.md", @"^\| Profile import references \|.*$"),
+                Entry("README.md", @"^- \*\*Profile import references\*\*.*$"),
+                Entry("LICENSE", @"^  Profile import references:.*?(?=^  Program signer references)"),
+                ResxValue(resx, "About_ProfileImportRefsDesc"),
+            };
+            foreach (string name in new[] { "winkywong1998", "DSX-profile-share", "RAIZ-Zzz", "Mod System" })
+            {
+                Assert.Contains(name, code, StringComparison.Ordinal);
+                Assert.All(profile, text => Assert.Contains(name, text, StringComparison.Ordinal));
+            }
+            Assert.All(profile, text => Assert.Contains("Apache-2.0", text, StringComparison.Ordinal));
+
+            Assert.Contains("| Apache-2.0 (the DSX examples), no license published (the DualSenseX examples,", Entry("README.md", @"^\| DSX game mod references \|.*$"), StringComparison.Ordinal);
+            Assert.Contains("v3.1 (Apache-2.0, Copyright 2022-2026 Paliverse)", Entry("README.md", @"^- \*\*DSX game mod references\*\*.*$"), StringComparison.Ordinal);
+            Assert.Contains("https://github.com/Paliverse/DSX, Apache-2.0,", Entry("LICENSE", @"^  DSX game mod references:.*?(?=^  DualSense-Windows)"), StringComparison.Ordinal);
+            Assert.Contains("DSX v3.1 (Apache-2.0) and DualSenseX v2", ResxValue(resx, "About_GameModRefsDesc"), StringComparison.Ordinal);
         }
 
         /// <summary>
@@ -1103,7 +1197,7 @@ namespace PadForge.Tests
             string license = Text("LICENSE");
             foreach (var (url, bare, count) in new[]
                      {
-                         ("AntiMicroX/antimicrox", "GPL-3.0", 1), ("AutoHotkey/AutoHotkey", "GPL-2.0", 1),
+                         ("AntiMicroX/antimicrox", "GPL-3.0", 1), ("AutoHotkey/AutoHotkey", "GPL-2.0", 2),
                          ("peppapighs/libhmk", "GPL-3.0", 1), ("peppapighs/hmkconf", "GPL-3.0", 1),
                          ("kenkendk/android-bluez-ime", "LGPL-2.1", 1), ("dafugg/zeemoted", "GPL-3.0", 1),
                          ("o-gs/dji-firmware-tools", "GPL-3.0", 1), ("eden-emu/eden", "GPL-3.0", 2),

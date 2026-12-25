@@ -1987,6 +1987,10 @@ public class Strings : INotifyPropertyChanged
     public string About_MsExtensionsDesc => Get("About_MsExtensionsDesc");
     public string About_RemotePlayRefs => Get("About_RemotePlayRefs");
     public string About_RemotePlayRefsDesc => Get("About_RemotePlayRefsDesc");
+    public string About_RawInputDemo => Get("About_RawInputDemo");
+    public string About_RawInputDemoDesc => Get("About_RawInputDemoDesc");
+    public string About_Glfw => Get("About_Glfw");
+    public string About_GlfwDesc => Get("About_GlfwDesc");
     public string About_RivaTunerRefs => Get("About_RivaTunerRefs");
     public string About_RivaTunerRefsDesc => Get("About_RivaTunerRefsDesc");
     public string About_SignerRefs => Get("About_SignerRefs");

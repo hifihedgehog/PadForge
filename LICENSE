@@ -760,11 +760,13 @@ Protocol documentation references (no code from these projects ships)
   floor of the DualSense Bluetooth audio buffer length.
   DSX game mod references: the UDP instructions, replies, port files and
   trigger effect bytes behind Game Mods, read from Paliverse's official mod
-  examples for DSX v3.1 (https://github.com/Paliverse/DSX) and DualSenseX v2
-  (https://github.com/Paliverse/DualSenseX), WujekFoliarz's DualSenseY
-  (https://github.com/WujekFoliarz/DualSenseY) and tommargar's
-  DualSense4Rockstar (https://github.com/tommargar/DualSense4Rockstar), none
-  of which publishes a license, WujekFoliarz's DualSenseY-v2
+  examples for DSX v3.1 (https://github.com/Paliverse/DSX, Apache-2.0,
+  Copyright 2022-2026 Paliverse) and DualSenseX v2
+  (https://github.com/Paliverse/DualSenseX, no license published),
+  WujekFoliarz's DualSenseY (https://github.com/WujekFoliarz/DualSenseY, no
+  license published), tommargar's DualSense4Rockstar
+  (https://github.com/tommargar/DualSense4Rockstar, no license published),
+  WujekFoliarz's DualSenseY-v2
   (https://github.com/WujekFoliarz/DualSenseY-v2, MIT), DSZ
   (https://github.com/MaximumFreak/dsz, MIT), pydualsense
   (https://github.com/flok/pydualsense, MIT), the Wujek Dualsense API
@@ -813,6 +815,10 @@ Protocol documentation references (no code from these projects ships)
   The Apex 4 dongle's name, from flydigi-apex4-linux.
   Gamepad Battery Monitor (https://github.com/fruel/GamepadBatteryMonitor,
   MIT): the low-battery notification rule and the Identify rumble pattern.
+  GLFW (https://github.com/glfw/glfw, zlib, Copyright (c) 2002-2006 Marcus
+  Geelnard, Copyright (c) 2006-2019 Camilla Löwy): how a window with
+  administrator rights takes a file dropped from Explorer: the shell's older
+  drop, and the three messages the window lets through for it.
   GunCon references: the GunCon 2 reports behind the SDL fork's driver and
   PadForge's screen scaling, read from guncon2 by beardypig
   (https://github.com/beardypig/guncon2, GPL-2.0), guncon2 by psakhis
@@ -1046,7 +1052,7 @@ Protocol documentation references (no code from these projects ships)
   OpenRGB (https://gitlab.com/CalcProgrammer1/OpenRGB, GPL-2.0-or-later):
   detection rules, report frames, LED tables and key layouts for the lighting
   families PadForge drives directly, ported and generated from OpenRGB at commit
-  252dbed4, DualSense and DualShock 4 lightbar output-report byte usage, and the
+  a4d6ce27, DualSense and DualShock 4 lightbar output-report byte usage, and the
   Logitech HID++ 0x8070 lighting frames and collection layout.
   The generated tables, whose header comments name OpenRGB, and the family
   classes that cite OpenRGB source lines are GPL-2.0-or-later. PadForge's
@@ -1143,9 +1149,16 @@ Protocol documentation references (no code from these projects ships)
   shunt schema dump (https://github.com/hcn1z1/shunt, MIT by its README, which
   ships no license file), DatMoshu's reWASD-Powertools docs
   (https://github.com/DatMoshu/Claude-Code-reWASD-Powertools, MIT) and
-  reWASD's help (https://help.rewasd.com/, no license published), and the
+  reWASD's help (https://help.rewasd.com/, no license published), the
   DS4Windows profile format, read from Schmaldeo's DS4Windows fork
-  (https://github.com/schmaldeo/DS4Windows, GPL-3.0-or-later).
+  (https://github.com/schmaldeo/DS4Windows, GPL-3.0-or-later), and the DSX
+  profile format, read from the profiles in winkywong1998's DSX-profile-share
+  (https://github.com/winkywong1998/DSX-profile-share, no license published),
+  RAIZ-Zzz's DualSense project
+  (https://github.com/RAIZ-Zzz/Experience-Your-DualSense-Controller-in-ANY-Video-Games,
+  MIT, Copyright (c) 2026 YH Z) and the Mod System of DSX by Paliverse
+  (https://github.com/Paliverse/DSX, Apache-2.0, Copyright 2022-2026
+  Paliverse).
   Program signer references: who signed a program that asks Automation for
   access, or a plugin, checked in the steps of System Informer's
   phlib/verify.c (https://github.com/winsiderss/systeminformer, MIT,
@@ -1185,17 +1198,25 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/vazhure/vAzhureRacingHub, GPL-3.0). The RPM lights'
   Assetto Corsa layout comes from assettocorsasharedmemory, credited in its
   own entry above.
+  RawInputDemo (https://github.com/DJm00n/RawInputDemo, MIT, Copyright (c)
+  2020 Dimitriy Ryazantcev): how a keyboard's Raw Input records are read: an
+  overrun and a record with no key code are no key, and the On-Screen
+  Keyboard sets the break bit on a make code.
   Remote Play references: how Remote Play sends the picture and the sound,
   takes input and connects, read from Android
   (https://github.com/aosp-mirror/platform_frameworks_base, Apache-2.0),
+  AutoHotkey (https://github.com/AutoHotkey/AutoHotkey, GPL-2.0-or-later),
   BoringSSL (https://github.com/google/boringssl, Apache-2.0, Copyright
   2005-2016 The OpenSSL Project Authors), Chromium
   (https://github.com/chromium/chromium, BSD-3-Clause), displayrecorder
   (https://github.com/robmikh/displayrecorder, MIT), FFmpeg
-  (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later), Firefox
-  (https://github.com/mozilla-firefox/firefox, MPL-2.0) and its nICEr
-  (BSD-3-Clause), Intel Media Driver (https://github.com/intel/media-driver,
-  MIT), libdatachannel
+  (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later), FingerprintJS
+  (https://github.com/fingerprintjs/fingerprintjs, MIT, Copyright (c) 2025
+  FingerprintJS, Inc), Firefox (https://github.com/mozilla-firefox/firefox,
+  MPL-2.0) and its nICEr (BSD-3-Clause), Input Leap
+  (https://github.com/input-leap/input-leap, GPL-2.0, Copyright (c)
+  2021-2023 The InputLeap Developers), Intel Media Driver
+  (https://github.com/intel/media-driver, MIT), libdatachannel
   (https://github.com/paullouisageneau/libdatachannel, MPL-2.0), libinput
   (https://gitlab.freedesktop.org/libinput/libinput, MIT), libjuice
   (https://github.com/paullouisageneau/libjuice, MPL-2.0), libpeer
@@ -1208,9 +1229,9 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/obsproject/obs-studio, GPL-2.0-or-later), Pion
   Interceptor (https://github.com/pion/interceptor, MIT), QEMU
   (https://gitlab.com/qemu-project/qemu, GPL-2.0, its ps2.c MIT, Copyright
-  (c) 2003 Fabrice Bellard), Selkies
-  (https://github.com/selkies-project/selkies, MPL-2.0), SharpSRTP
-  (https://github.com/jimm98y/SharpSRTP, MIT), spice-gtk
+  (c) 2003 Fabrice Bellard), ReactOS (https://github.com/reactos/reactos,
+  GPL-2.0), Selkies (https://github.com/selkies-project/selkies, MPL-2.0),
+  SharpSRTP (https://github.com/jimm98y/SharpSRTP, MIT), spice-gtk
   (https://gitlab.freedesktop.org/spice/spice-gtk, LGPL-2.1-or-later,
   Copyright (C) 2010 Red Hat, Inc.), Sunshine
   (https://github.com/LizardByte/Sunshine, GPL-3.0), WebKit

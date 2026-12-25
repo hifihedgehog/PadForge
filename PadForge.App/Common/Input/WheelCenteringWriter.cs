@@ -169,10 +169,11 @@ namespace PadForge.Common.Input
         /// whether the wheel took every report, and sends none after one it
         /// refused.</para></summary>
         /// <param name="wave">The waveform a Thrustmaster runs itself
-        /// (FfbEffectTypes) with <paramref name="peak"/> and
-        /// <paramref name="period"/>, or 0 for <paramref name="force"/>.</param>
+        /// (FfbEffectTypes) with <paramref name="peak"/>,
+        /// <paramref name="period"/> and <paramref name="phase"/>, or 0 for
+        /// <paramref name="force"/>.</param>
         public static bool WriteGameForce(string devicePath, ushort vendorId, ushort productId, ConditionSet conditions,
-            int conditionGain, short force, uint wave, int peak, int period, bool forceChanged)
+            int conditionGain, short force, uint wave, int peak, int period, bool forceChanged, int phase = 0)
         {
             if (string.IsNullOrEmpty(devicePath)) return false;
             bool logitech = LogitechRawHidWriter.IsLogitechWheel(vendorId, productId);
@@ -188,7 +189,7 @@ namespace PadForge.Common.Input
             if (logitech)
                 return force == 0 ? LogitechRawHidWriter.WriteStopEffect(devicePath, 0)
                     : LogitechRawHidWriter.WriteConstantForce(devicePath, 0, force);
-            return wave != 0 ? ThrustmasterRawHidWriter.WritePeriodic(devicePath, wave, peak, period)
+            return wave != 0 ? ThrustmasterRawHidWriter.WritePeriodic(devicePath, wave, peak, period, phase)
                 : ThrustmasterRawHidWriter.WriteConstantForce(devicePath, force);
 
             bool Write(uint kind, ConditionAxisData wanted, ConditionAxisData holds)

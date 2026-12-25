@@ -1417,6 +1417,7 @@ namespace PadForge.Common.Input
                     dcap.SignedMagnitude = effective.SignedMagnitude;
                     dcap.Direction = effective.Direction;
                     dcap.Period = effective.Period;
+                    dcap.WaveStart = effective.WaveStart;
                     dcap.DeviceGain = effective.DeviceGain;
                     dcap.HasConditionData = effective.HasConditionData;
                     dcap.ConditionAxisCount = effective.ConditionAxisCount;
@@ -1468,6 +1469,7 @@ namespace PadForge.Common.Input
                 _combinedVibration.SignedMagnitude = directionalSource.SignedMagnitude;
                 _combinedVibration.Direction = directionalSource.Direction;
                 _combinedVibration.Period = directionalSource.Period;
+                _combinedVibration.WaveStart = directionalSource.WaveStart;
                 _combinedVibration.DeviceGain = directionalSource.DeviceGain;
                 _combinedVibration.HasConditionData = directionalSource.HasConditionData;
                 _combinedVibration.ConditionAxisCount = directionalSource.ConditionAxisCount;
@@ -1491,6 +1493,7 @@ namespace PadForge.Common.Input
                 _combinedVibration.SignedMagnitude = 0;
                 _combinedVibration.Direction = 0;
                 _combinedVibration.Period = 0;
+                _combinedVibration.WaveStart = default;
                 _combinedVibration.ConditionAxisCount = 0;
                 _combinedVibration.Beside = default;
             }
@@ -1784,7 +1787,7 @@ namespace PadForge.Common.Input
                     int periodicPeak = gamePeriodic ? ForceFeedbackState.ComputeWheelSteeringPeak(fv, overallGain) : 0;
                     var ffbSig = new WheelFfbSig(hasCond, fv.HasDirectionalData,
                         WheelCenteringWriter.WireForce(ud.VendorId, ud.ProdId, wheelForce), periodicPeak, acMag,
-                        (int)fv.EffectType, (int)fv.Period, (int)condType, conditions,
+                        (int)fv.EffectType, (int)fv.Period, gamePeriodic ? fv.WaveStart.Phase : 0, (int)condType, conditions,
                         hasCond ? (int)ca.PositiveCoefficient : 0, hasCond ? (int)ca.NegativeCoefficient : 0,
                         hasCond ? (int)ca.Offset : 0, hasCond ? (int)ca.DeadBand : 0,
                         hasCond ? (int)ca.PositiveSaturation : 0, hasCond ? (int)ca.NegativeSaturation : 0, condGain);
@@ -1856,7 +1859,7 @@ namespace PadForge.Common.Input
                         // neither of the two sends the other again.
                         taken = WheelCenteringWriter.WriteGameForce(ud.DevicePath, ud.VendorId, ud.ProdId, conditions, condGain,
                             wheelForce, gamePeriodic ? fv.EffectType : 0, periodicPeak, (int)System.Math.Min(fv.Period, ushort.MaxValue),
-                            forceChanged: !knownFfb || !(hasCond || prevFfb.HasCond) || !prevFfb.SameForce(ffbSig));
+                            forceChanged: !knownFfb || !(hasCond || prevFfb.HasCond) || !prevFfb.SameForce(ffbSig), fv.WaveStart.Phase);
                     }
                     // The wheel holds the force only once it took the report.
                     if (!taken)
@@ -2082,6 +2085,7 @@ namespace PadForge.Common.Input
             scratch.SignedMagnitude = force.SignedMagnitude;
             scratch.Direction = force.Direction;
             scratch.Period = force.Period;
+            scratch.WaveStart = force.WaveStart;
             scratch.DeviceGain = v.DeviceGain;
             return scratch;
         }
@@ -2263,21 +2267,21 @@ namespace PadForge.Common.Input
             /// <summary>The force as it goes on the wire
             /// (WheelCenteringWriter.WireForce).</summary>
             public readonly int Force;
-            public readonly int Peak, Ac, Effect, Period, Cond, Pc, Nc, Off, Db, Ps, Ns, CondGain;
+            public readonly int Peak, Ac, Effect, Period, Phase, Cond, Pc, Nc, Off, Db, Ps, Ns, CondGain;
             public readonly ConditionSet Conditions;
-            public WheelFfbSig(bool hasCond, bool dir, int force, int peak, int ac, int effect, int period,
+            public WheelFfbSig(bool hasCond, bool dir, int force, int peak, int ac, int effect, int period, int phase,
                 int cond, in ConditionSet conditions, int pc, int nc, int off, int db, int ps, int ns, int condGain)
-            { HasCond = hasCond; Dir = dir; Force = force; Peak = peak; Ac = ac; Effect = effect; Period = period;
+            { HasCond = hasCond; Dir = dir; Force = force; Peak = peak; Ac = ac; Effect = effect; Period = period; Phase = phase;
               Cond = cond; Conditions = conditions;
               Pc = pc; Nc = nc; Off = off; Db = db; Ps = ps; Ns = ns; CondGain = condGain; }
             /// <summary>What a wheel holds after a writer other than this
             /// pass wrote to it, or after it refused a report: no force this
             /// pass sends compares equal.</summary>
-            public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, default, 0, 0, 0, 0, 0, 0, 0);
+            public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, 0, default, 0, 0, 0, 0, 0, 0, 0);
             /// <summary>The force alone, without the condition effects
             /// beside it.</summary>
             public bool SameForce(in WheelFfbSig o)
-                => Force == o.Force && Peak == o.Peak && Effect == o.Effect && Period == o.Period;
+                => Force == o.Force && Peak == o.Peak && Effect == o.Effect && Period == o.Period && Phase == o.Phase;
             public bool Equals(WheelFfbSig o) => HasCond == o.HasCond && Dir == o.Dir && SameForce(o)
                 && Ac == o.Ac && Cond == o.Cond && Pc == o.Pc && Nc == o.Nc && Off == o.Off
                 && Db == o.Db && Ps == o.Ps && Ns == o.Ns && CondGain == o.CondGain && Conditions == o.Conditions;

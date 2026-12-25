@@ -134,7 +134,7 @@ namespace PadForge.Engine
 
         private readonly record struct DirectionalSnapshot(bool HasDirectionalData,
             bool HasConditionData, uint EffectType, short SignedMagnitude,
-            ushort Direction, uint Period, byte DeviceGain, int OverallGain,
+            ushort Direction, uint Period, ushort Phase, byte DeviceGain, int OverallGain,
             ushort LeftMotorSpeed, ushort RightMotorSpeed, int ConditionAxisCount,
             ConditionSnapshot Axis0, ConditionSnapshot Axis1, uint ConditionType, ForceEffect Beside)
         {
@@ -143,7 +143,7 @@ namespace PadForge.Engine
                 int count = value.HasConditionData
                     ? Math.Clamp(value.ConditionAxisCount, 0, Math.Min(value.ConditionAxes?.Length ?? 0, 2)) : 0;
                 return new(value.HasDirectionalData, value.HasConditionData, value.EffectType,
-                    value.SignedMagnitude, value.Direction, value.Period, value.DeviceGain,
+                    value.SignedMagnitude, value.Direction, value.Period, value.WaveStart.Phase, value.DeviceGain,
                     overallGain, value.LeftMotorSpeed, value.RightMotorSpeed, count,
                     count > 0 ? ConditionSnapshot.Capture(value.ConditionAxes[0]) : default,
                     count > 1 ? ConditionSnapshot.Capture(value.ConditionAxes[1]) : default,
@@ -159,15 +159,15 @@ namespace PadForge.Engine
             {
                 var force = ConditionType != 0 ? Beside
                     : IsConditionEffect(EffectType) ? default
-                    : new ForceEffect(EffectType, SignedMagnitude, Direction, Period);
+                    : new ForceEffect(EffectType, SignedMagnitude, Direction, Period, new WaveStart(Phase, 0));
                 return new(force.SignedMagnitude != 0, false, force.EffectType, force.SignedMagnitude, force.Direction,
-                    force.Period, DeviceGain, OverallGain, 0, 0, 0, default, default, 0, default);
+                    force.Period, force.WaveStart.Phase, DeviceGain, OverallGain, 0, 0, 0, default, default, 0, default);
             }
 
             /// <summary>The condition effect by itself, with its own
             /// kind.</summary>
             internal DirectionalSnapshot Condition()
-                => new(false, true, ConditionType != 0 ? ConditionType : EffectType, 0, 0, 0, DeviceGain, OverallGain,
+                => new(false, true, ConditionType != 0 ? ConditionType : EffectType, 0, 0, 0, 0, DeviceGain, OverallGain,
                     0, 0, ConditionAxisCount, Axis0, Axis1, 0, default);
         }
 
@@ -709,7 +709,7 @@ namespace PadForge.Engine
             // effect as an oscillating constant force. Constant / ramp keep the peak.
             short peak = ComputeWheelSteeringPeak(v, overallGain);
             if (peak == 0) return 0;
-            double level = peak * PeriodicWaveform(v.EffectType, v.Period);
+            double level = peak * PeriodicWaveform(v.EffectType, v.Period, v.WaveStart);
             return (short)Math.Clamp(level, -32767, 32767);
         }
 
@@ -742,8 +742,10 @@ namespace PadForge.Engine
 
         /// <summary>Instantaneous -1..+1 multiplier for a periodic effect type at the
         /// current time, so a native wheel reproduces the waveform by sampling it each
-        /// frame. Returns 1.0 for constant/ramp or a missing period (steady magnitude).</summary>
-        private static double PeriodicWaveform(uint effectType, uint periodMs)
+        /// frame. Returns 1.0 for constant/ramp or a missing period (steady magnitude).
+        /// A wave with a phase begins there and runs from its own start
+        /// (hid-lg4ff.c lg4ff_update_state). One without runs by the clock.</summary>
+        private static double PeriodicWaveform(uint effectType, uint periodMs, WaveStart start)
         {
             if (periodMs == 0 || effectType < FfbEffectTypes.Square || effectType > FfbEffectTypes.SawDown)
                 return 1.0;
@@ -755,7 +757,8 @@ namespace PadForge.Engine
             // force until the caller's clamp saturated it, and square stopped
             // alternating and held +1. A wheel that had been buzzing started
             // pulling to one side, and only a reboot fixed it.
-            double phase = (Environment.TickCount64 % (long)periodMs) / (double)periodMs; // 0..1
+            double phase = ((Environment.TickCount64 - start.At) % (long)periodMs) / (double)periodMs; // 0..1
+            if (start.Phase != 0) phase = (phase + start.Phase / 36000.0) % 1.0;
             return PeriodicWaveformAtPhase(effectType, phase);
         }
 
@@ -875,6 +878,7 @@ namespace PadForge.Engine
                 effect.periodic.length = SDL_HAPTIC_INFINITY;
                 effect.periodic.magnitude = (short)Math.Clamp(Math.Abs(scaledMag) * 32767 / 10000, 0, 32767);
                 effect.periodic.period = (ushort)Math.Clamp(v.Period, 1, 65535);
+                effect.periodic.phase = v.Phase;
 
                 if (isSingleAxis)
                 {
@@ -1778,6 +1782,9 @@ namespace PadForge.Engine
         /// <summary>Period in ms for periodic effects (sine, square, triangle, sawtooth).</summary>
         public uint Period { get; set; }
 
+        /// <summary>Where in its cycle a periodic effect begins.</summary>
+        public WaveStart WaveStart { get; set; }
+
         /// <summary>Device-level gain (0–255). Applied on top of per-effect gain.</summary>
         public byte DeviceGain { get; set; } = 255;
 
@@ -1827,7 +1834,16 @@ namespace PadForge.Engine
 
     /// <summary>A constant, ramp or periodic effect, in the units of
     /// <see cref="Vibration"/>. A magnitude of 0 is no force.</summary>
-    public readonly record struct ForceEffect(uint EffectType, short SignedMagnitude, ushort Direction, uint Period);
+    public readonly record struct ForceEffect(uint EffectType, short SignedMagnitude, ushort Direction, uint Period,
+        WaveStart WaveStart = default);
+
+    /// <summary>Where in its cycle a periodic effect begins, and when. A
+    /// device that runs the wave itself takes the phase, and a wave that is
+    /// sampled here needs both.</summary>
+    /// <param name="Phase">In hundredths of a degree, 0 to 35999.</param>
+    /// <param name="At">Environment.TickCount64 at the beginning, or 0 for a
+    /// wave without a phase, which is sampled by the clock.</param>
+    public readonly record struct WaveStart(ushort Phase, long At);
 
     /// <summary>The condition effects a game plays at once, the steering axis
     /// of one of each kind. Inertia resists as a damper does and has the

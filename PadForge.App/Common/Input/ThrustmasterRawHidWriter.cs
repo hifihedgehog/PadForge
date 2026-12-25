@@ -312,10 +312,8 @@ namespace PadForge.Common.Input
             _ => 0,
         };
 
-        // 180-degree phase in the wheel's 0..32677 phase space (Linux phase 0x8000
-        // mapped via *32677/0x10000), used to invert a negative projected magnitude
-        // since the wheel takes positive magnitudes only (t300rs_calculate_periodic_values).
-        private const ushort PeriodicPhase180 = 16338;
+        // A whole turn in the wheel's phase space (t300rs_calculate_periodic_values).
+        private const int PhaseTurn = 32677;
 
         /// <summary>Native firmware periodic effect (square/sine/triangle/sawtooth). The
         /// T300 runs the waveform onboard from {waveform, magnitude, period}, so this is
@@ -324,18 +322,21 @@ namespace PadForge.Common.Input
         /// t300rs_upload_periodic (code 0x6b) + play. <paramref name="steeringPeakS16"/>
         /// is the projected steering amplitude (-0x7fff..0x7fff), NOT halved — unlike
         /// constant force, t300rs_calculate_periodic_values applies no /2.
-        /// <paramref name="periodMs"/> is the waveform period in ms.</summary>
-        public static bool WritePeriodic(string devicePath, uint ffbType, int steeringPeakS16, int periodMs)
+        /// <paramref name="periodMs"/> is the waveform period in ms, and
+        /// <paramref name="phase"/> where the wave begins, in hundredths of a
+        /// degree.</summary>
+        public static bool WritePeriodic(string devicePath, uint ffbType, int steeringPeakS16, int periodMs, int phase = 0)
         {
             if (string.IsNullOrEmpty(devicePath)) return false;
             int waveform = WaveformCode(ffbType);
             if (waveform == 0 || periodMs <= 0) return false;   // not a periodic effect
 
             int signed = Math.Clamp(steeringPeakS16, -0x7fff, 0x7fff);
-            ushort phase = 0;
-            if (signed < 0) { signed = -signed; phase = PeriodicPhase180; }
+            // The wheel takes positive magnitudes only, so a negative one is half a turn.
+            if (signed < 0) { signed = -signed; phase += 18000; }
             if (signed == 0) return WriteStop(devicePath);
             ushort mag = (ushort)signed;
+            ushort begin = (ushort)(phase % 36000 * PhaseTurn / 36000);
             ushort period = (ushort)Math.Clamp(periodMs, 1, 0xffff);
 
             int kind = _armedKind.TryGetValue(Key(devicePath, GameEffect), out int v) ? v : KindNone;
@@ -344,12 +345,12 @@ namespace PadForge.Common.Input
                 // First arm (or switching from another kind): upload + play. Re-uploading
                 // every frame would restart the waveform phase, so subsequent frames
                 // UPDATE instead (the wheel keeps advancing the onboard waveform).
-                if (!Send(devicePath, BuildPeriodicUpload(mag, phase, period, (byte)waveform))) return false;
+                if (!Send(devicePath, BuildPeriodicUpload(mag, begin, period, (byte)waveform))) return false;
                 if (!Send(devicePath, BuildPlay())) return false;
                 _armedKind[Key(devicePath, GameEffect)] = KindPeriodic;
                 return true;
             }
-            return Send(devicePath, BuildPeriodicUpdate(mag, phase, period, (byte)waveform));
+            return Send(devicePath, BuildPeriodicUpdate(mag, begin, period, (byte)waveform));
         }
 
         // Periodic upload (t300rs_packet_periodic, code 0x6b): header(3) + magnitude(2) +

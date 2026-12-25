@@ -242,6 +242,33 @@ namespace PadForge.Tests
             Assert.Equal(new[] { Stop(false, 0) }, rig.Pass());
         }
 
+        /// <summary>A Thrustmaster is told where in its cycle a wave begins,
+        /// 32677 for a whole turn (t300rs_calculate_periodic_values), and a new
+        /// phase changes the wave that plays (t300rs_update_periodic).</summary>
+        [Fact]
+        public void AWaveformsPhase_ReachesTheWheelThatRunsIt()
+        {
+            var rig = Wheel(Thrustmaster, T300);
+            rig.Sine(5000, phase: 9000);
+            Assert.Equal(new[] { "6000016BFF3F0000E91F640000800000000000000000034FFFFF0000000000FFFF", TmPlay }, rig.Pass().Take(2));
+            Assert.Empty(rig.Pass());
+            rig.Sine(5000, phase: 27000);
+            Assert.Equal(new[] { "6000016E0FFF3F0000BB5F640000000000000000000345FFFF0000" }, rig.Pass());
+        }
+
+        /// <summary>A wave to the other side is half a turn further, since the
+        /// wheel takes positive magnitudes only.</summary>
+        [Theory]
+        [InlineData(0, "D23F")]
+        [InlineData(9000, "BB5F")]
+        [InlineData(27000, "E91F")]
+        public void AWaveformToTheOtherSide_IsHalfATurnFurther(int phase, string onTheWire)
+        {
+            var rig = Wheel(Thrustmaster, T300);
+            rig.Sine(5000, (ushort)phase, direction: 24576);
+            Assert.Equal("6000016BFF3F0000" + onTheWire + "640000800000000000000000034FFFFF0000000000FFFF", rig.Pass()[0]);
+        }
+
         /// <summary>A spring starts, changes and ends beside the force, and
         /// the force changes and ends beside the spring. Each is written on its
         /// own, whichever of the two is the stronger, and nothing is written
@@ -464,14 +491,14 @@ namespace PadForge.Tests
 
         /// <summary>An effect without an end, at full gain and to the
         /// side.</summary>
-        private void Effect(byte block, byte type)
+        private void Effect(byte block, byte type, ushort direction = 8192)
         {
             var report = new byte[21];
             report[0] = block;
             report[1] = type;
             report[2] = report[3] = 0xFF;
             report[10] = 255;
-            BitConverter.GetBytes((ushort)8192).CopyTo(report, 13);
+            BitConverter.GetBytes(direction).CopyTo(report, 13);
             _game.OnHidOutput(0x11, report);
         }
 
@@ -507,12 +534,13 @@ namespace PadForge.Tests
         }
 
         /// <summary>A waveform of 100 ms.</summary>
-        public void Sine(short magnitude)
+        public void Sine(short magnitude, ushort phase = 0, ushort direction = 8192)
         {
-            Effect(1, 0x04);
+            Effect(1, 0x04, direction);
             var report = new byte[11];
             report[0] = 1;
             BitConverter.GetBytes(magnitude).CopyTo(report, 1);
+            BitConverter.GetBytes(phase).CopyTo(report, 5);
             BitConverter.GetBytes(100u).CopyTo(report, 7);
             _game.OnHidOutput(0x14, report);
             Start(1);

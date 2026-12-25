@@ -1,0 +1,361 @@
+using System;
+using System.Collections;
+using System.Reflection;
+using System.Threading;
+using PadForge.Common.Input;
+using PadForge.Engine;
+using Xunit;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// What a game sets for one effect beside its strength: the effect's own
+    /// gain, its start delay, and where in its cycle a wave begins. Gain and
+    /// delay ride in Set Effect, at bytes 10 and 8..9 of the layout
+    /// HIDMaestro's descriptor declares, and the phase in Set Periodic, at
+    /// 5..6 (HidDescriptorBuilder.cs, usages 0x52, 0xA7 and 0x71). A game that
+    /// set its forces' strength with the gain got them in full, a delayed
+    /// force started at once, and a wave began anywhere.
+    /// </summary>
+    public class FfbEffectParametersTests
+    {
+        private const byte Constant = 0x01, Ramp = 0x02, Sine = 0x04, Spring = 0x08, Damper = 0x09;
+        private const int Endless = 0xFFFF;
+
+        /// <summary>Set Effect in the 21-byte layout, to the side.</summary>
+        private static byte[] SetEffect(byte type, byte gain = 255, int delay = 0, int duration = Endless, byte block = 1)
+        {
+            var report = new byte[21];
+            report[0] = block;
+            report[1] = type;
+            BitConverter.GetBytes((ushort)duration).CopyTo(report, 2);
+            BitConverter.GetBytes((ushort)delay).CopyTo(report, 8);
+            report[10] = gain;
+            BitConverter.GetBytes((ushort)8192).CopyTo(report, 13);
+            return report;
+        }
+
+        /// <summary>An effect's own report: 8000 of 10000 for each kind, and
+        /// for a condition effect a limit of 10000 on one side and none on
+        /// the other.</summary>
+        private static (byte Id, byte[] Data) Strength(byte type, byte block)
+        {
+            byte[] of(short value) => BitConverter.GetBytes(value);
+            byte[] Join(params byte[][] parts)
+            {
+                var bytes = new System.Collections.Generic.List<byte> { block };
+                foreach (var part in parts) bytes.AddRange(part);
+                return bytes.ToArray();
+            }
+            return type switch
+            {
+                Constant => (0x15, Join(of(-8000))),
+                Ramp => (0x16, Join(of(-8000), of(-8000))),
+                Sine => (0x14, Join(of(8000), of(0), of(0), BitConverter.GetBytes(100u))),
+                _ => (0x13, Join(new byte[1], of(500), of(8000), of(6000), of(10000), of(0), of(700))),
+            };
+        }
+
+        private static HMaestroFfbDecoder Playing(byte type, byte[] setEffect, HMaestroFfbDecoder decoder = null)
+        {
+            decoder ??= new HMaestroFfbDecoder(null);
+            decoder.OnHidOutput(0x11, setEffect);
+            var (id, data) = Strength(type, setEffect[0]);
+            decoder.OnHidOutput(id, data);
+            decoder.OnHidOutput(0x1A, new byte[] { setEffect[0], 1, 1 });
+            return decoder;
+        }
+
+        private static Vibration Now(HMaestroFfbDecoder decoder)
+        {
+            var vibration = new Vibration();
+            decoder.Apply(vibration);
+            return vibration;
+        }
+
+        private static FieldInfo Field(object of, string name)
+            => of.GetType().GetField(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+
+        /// <summary>The frame this many ms after the start: the start is
+        /// moved back by that much.</summary>
+        private static Vibration After(HMaestroFfbDecoder decoder, int ms)
+        {
+            var effect = ((IDictionary)Field(decoder, "_effects").GetValue(decoder))[(byte)1];
+            Field(effect, "StartTicks").SetValue(effect, Environment.TickCount64 - ms);
+            return Now(decoder);
+        }
+
+        [Theory]
+        [InlineData(Constant, 255, -8000)]
+        [InlineData(Constant, 128, -4015)]
+        [InlineData(Constant, 1, -31)]
+        [InlineData(Ramp, 128, -4015)]
+        [InlineData(Sine, 255, 8000)]
+        [InlineData(Sine, 128, 4015)]
+        public void TheGainOfAForceScalesIt(byte type, byte gain, int expected)
+        {
+            var alone = Now(Playing(type, SetEffect(type, gain)));
+            Assert.True(alone.HasDirectionalData);
+            Assert.Equal(expected, alone.SignedMagnitude);
+
+            // Beside a condition effect the wheel is told the force by itself.
+            var beside = Now(Playing(Spring, SetEffect(Spring, block: 2), Playing(type, SetEffect(type, gain))));
+            Assert.Equal(expected, beside.Beside.Force.SignedMagnitude);
+        }
+
+        /// <summary>The device's gain and the Overall Gain setting are not in
+        /// the frame's magnitude. They multiply on top, where the force goes
+        /// out.</summary>
+        [Fact]
+        public void TheDevicesGainAndTheOverallGainMultiplyOnTop()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant, gain: 128));
+            decoder.OnHidOutput(0x1D, new byte[] { 128 });
+            var frame = Now(decoder);
+            Assert.Equal(-4015, frame.SignedMagnitude);
+            Assert.Equal(128, frame.DeviceGain);
+            // 8000 x 128/255 x 128/255 x 50 percent, of 32767.
+            Assert.InRange(ForceFeedbackState.ComputeWheelSteeringPeak(frame, 50), -3310, -3295);
+        }
+
+        [Theory]
+        [InlineData(255, 8000, 6000, 10000)]
+        [InlineData(128, 4015, 3011, 5020)]
+        public void TheGainOfASpringScalesItsStrengthAndItsLimit(byte gain, int positive, int negative, int limit)
+        {
+            var frame = Now(Playing(Spring, SetEffect(Spring, gain)));
+            Assert.Equal(positive, frame.SignedMagnitude);
+            foreach (var axis in new[] { frame.ConditionAxes[0], frame.Beside.Conditions.Spring })
+            {
+                Assert.Equal((positive, negative), (axis.PositiveCoefficient, axis.NegativeCoefficient));
+                Assert.Equal((uint)limit, axis.PositiveSaturation);
+                // No limit stays none, and a place is no strength.
+                Assert.Equal(0u, axis.NegativeSaturation);
+                Assert.Equal((500, 700u), (axis.Offset, axis.DeadBand));
+            }
+        }
+
+        /// <summary>A gain of 0 is an effect of no strength. The next one
+        /// plays, and the wheel gets no empty spring.</summary>
+        [Fact]
+        public void AnEffectWithAGainOfZeroDoesNotPlay()
+        {
+            var silent = Now(Playing(Constant, SetEffect(Constant, gain: 0)));
+            Assert.False(silent.HasDirectionalData);
+            Assert.Equal((0, 0), (silent.LeftMotorSpeed, silent.RightMotorSpeed));
+
+            var spring = Now(Playing(Spring, SetEffect(Spring, gain: 0)));
+            Assert.False(spring.HasConditionData);
+
+            var next = Now(Playing(Constant, SetEffect(Constant, gain: 1, block: 2), Playing(Sine, SetEffect(Sine, gain: 0))));
+            Assert.Equal((uint)FfbEffectTypes.Const, next.EffectType);
+        }
+
+        /// <summary>What a game sends that leaves its strength to the
+        /// magnitude: a gain of 10000, which arrives as 255. Then the gain
+        /// changes nothing, and a report without the field is the same.</summary>
+        [Theory]
+        [InlineData(Constant)]
+        [InlineData(Ramp)]
+        [InlineData(Sine)]
+        [InlineData(Spring)]
+        [InlineData(Damper)]
+        public void AnEffectAtFullGainAndWithoutADelayPlaysAsBefore(byte type)
+        {
+            var frame = Now(Playing(type, SetEffect(type)));
+            bool force = type is Constant or Ramp;
+            Assert.Equal(force ? -8000 : 8000, frame.SignedMagnitude);
+            Assert.Equal((uint)type, frame.EffectType);
+            Assert.Equal(8192, frame.Direction);
+            Assert.Equal(type == Sine ? 100u : 0u, frame.Period);
+            Assert.Equal((52427, 0), (frame.LeftMotorSpeed, frame.RightMotorSpeed));
+
+            var narrow = Now(Playing(type, SetEffect(type)[..4]));
+            Assert.Equal(frame.SignedMagnitude, narrow.SignedMagnitude);
+        }
+
+        /// <summary>The SideWinder Force Feedback 2's own report has 15 bytes,
+        /// with the gain at 8 and the delay at 13..14
+        /// (sidewinder-force-feedback-2.json).</summary>
+        [Fact]
+        public void TheSideWindersReportSaysTheSame()
+        {
+            var report = new byte[15];
+            report[0] = 1;
+            report[1] = Constant;
+            report[2] = report[3] = 0xFF;
+            report[8] = 128;
+            report[10] = 4;
+            BitConverter.GetBytes((ushort)30000).CopyTo(report, 13);
+            var decoder = Playing(Constant, report);
+            Assert.False(Now(decoder).HasDirectionalData);
+            Assert.Equal(-4015, After(decoder, 31000).SignedMagnitude);
+        }
+
+        /// <summary>The delay is silence, and the duration runs from its
+        /// end.</summary>
+        [Theory]
+        [InlineData(0, false)]
+        [InlineData(29000, false)]
+        [InlineData(31000, true)]
+        [InlineData(39000, true)]
+        [InlineData(41000, false)]
+        public void AForceStartsAfterItsDelay(int ms, bool plays)
+        {
+            foreach (byte type in new[] { Constant, Sine, Spring })
+            {
+                var frame = After(Playing(type, SetEffect(type, delay: 30000, duration: 10000)), ms);
+                Assert.Equal(plays, frame.HasDirectionalData);
+                Assert.Equal(plays && type == Spring, frame.HasConditionData);
+                Assert.Equal(plays, frame.LeftMotorSpeed > 0);
+            }
+        }
+
+        /// <summary>The envelope and a ramp start with the force, not with
+        /// the delay.</summary>
+        [Fact]
+        public void AFadeInStartsAfterTheDelay()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant, delay: 30000, duration: 40000));
+            decoder.OnHidOutput(0x12, new byte[] { 1, 0, 0, 0, 0, 0x10, 0x27, 0, 0, 0, 0, 0, 0 });   // ten seconds in
+            Assert.InRange(After(decoder, 35000).SignedMagnitude, -4400, -3600);
+        }
+
+        /// <summary>The force comes with the passing time and no further
+        /// report.</summary>
+        [Fact]
+        public void ADelayedForceComesByItself()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant, delay: 60));
+            var frame = new Vibration();
+            decoder.ApplyIfDue(frame);
+            Assert.False(frame.HasDirectionalData);
+            Thread.Sleep(120);
+            decoder.ApplyIfDue(frame);
+            Assert.Equal(-8000, frame.SignedMagnitude);
+        }
+
+        /// <summary>A pause holds the delay too: what was left of it is left
+        /// after it.</summary>
+        [Fact]
+        public void APauseHoldsTheDelay()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant, delay: 30000));
+            After(decoder, 10000);
+            decoder.OnHidOutput(0x1C, new byte[] { 5 });
+            Field(decoder, "_pauseStartTicks").SetValue(decoder, Environment.TickCount64 - 8000);
+            decoder.OnHidOutput(0x1C, new byte[] { 6 });
+            var effect = ((IDictionary)Field(decoder, "_effects").GetValue(decoder))[(byte)1];
+            Assert.InRange(Environment.TickCount64 - (long)Field(effect, "StartTicks").GetValue(effect), 2000, 3000);
+            Assert.False(Now(decoder).HasDirectionalData);
+        }
+
+        /// <summary>The delay counts from the start command. One that is sent
+        /// while the force plays waits for the next start.</summary>
+        [Fact]
+        public void ANewDelayDoesNotInterruptAPlayingForce()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant));
+            decoder.OnHidOutput(0x11, SetEffect(Constant, delay: 30000));
+            Assert.True(Now(decoder).HasDirectionalData);
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            Assert.False(Now(decoder).HasDirectionalData);
+        }
+
+        /// <summary>A sine of 8000 with a phase, its parameters sent under
+        /// block 0 as pid.dll sends them.</summary>
+        private static HMaestroFfbDecoder Wave(ushort phase, uint period = 20000, int delay = 0)
+        {
+            var decoder = new HMaestroFfbDecoder(null);
+            var report = new byte[11];
+            BitConverter.GetBytes((ushort)8000).CopyTo(report, 1);
+            BitConverter.GetBytes(phase).CopyTo(report, 5);
+            BitConverter.GetBytes(period).CopyTo(report, 7);
+            decoder.OnHidOutput(0x14, report);
+            decoder.OnHidOutput(0x11, SetEffect(Sine, delay: delay));
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            return decoder;
+        }
+
+        private const int Peak = 26213;   // 8000 of 10000, of 32767
+
+        private static short OnAWheel(Vibration frame) => ForceFeedbackState.ComputeWheelSteeringLevel(frame, 100);
+
+        /// <summary>A Logitech or a Fanatec wheel has its waves made for it,
+        /// from the start of the effect and at the phase. The wave takes
+        /// twenty seconds, so a busy PC moves it by a hair.</summary>
+        [Theory]
+        [InlineData(9000, 0, 0, Peak)]
+        [InlineData(27000, 0, 0, -Peak)]
+        [InlineData(18000, 5000, 0, -Peak)]
+        [InlineData(9000, 10000, 0, -Peak)]
+        [InlineData(9000, 40000, 30000, -Peak)]
+        public void AWaveBeginsAtItsPhase(ushort phase, int ms, int delay, int expected)
+            => Assert.InRange(OnAWheel(After(Wave(phase, delay: delay), ms)), expected - 1300, expected + 1300);
+
+        /// <summary>A device that runs the wave itself is told the phase
+        /// (SDL_haptic.h, SDL_HapticPeriodic).</summary>
+        [Fact]
+        public void ADeviceThatRunsTheWaveIsToldThePhase()
+        {
+            using var device = new HapticEffectFixture();
+            device.Apply(Now(Wave(9000, 100)));
+            Assert.Equal(9000, device.Writes[0].periodic.phase);
+            device.Apply(Now(Wave(27000, 100)));
+            Assert.Equal(27000, device.Writes[1].periodic.phase);
+        }
+
+        /// <summary>A field that is all ones is past its range and says
+        /// nothing: the force starts at once, and the wave at its
+        /// beginning.</summary>
+        [Fact]
+        public void AValuePastItsRangeIsNone()
+        {
+            var frame = Now(Wave(0xFFFF, delay: 0xFFFF));
+            Assert.True(frame.HasDirectionalData);
+            Assert.Equal(default, frame.WaveStart);
+        }
+
+        /// <summary>The SideWinder's phase is one byte for the whole
+        /// turn.</summary>
+        [Fact]
+        public void TheSideWindersPhaseIsOneByte()
+        {
+            using var device = new HapticEffectFixture();
+            var decoder = new HMaestroFfbDecoder(null);
+            decoder.OnHidOutput(0x14, new byte[] { 0, 0x40, 0x1F, 85, 100, 0 });
+            decoder.OnHidOutput(0x11, SetEffect(Sine));
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            device.Apply(Now(decoder));
+            Assert.Equal((12000, 100), (device.Writes[0].periodic.phase, device.Writes[0].periodic.period));
+        }
+
+        /// <summary>A wave without a phase is sampled by the clock, as it
+        /// always was, and nothing of it changes when it starts again.</summary>
+        [Fact]
+        public void AWaveWithoutAPhasePlaysAsBefore()
+        {
+            var frame = Now(Wave(0, 100));
+            for (int i = 0; i < 50; i++)
+            {
+                short level;
+                long tick;
+                do
+                {
+                    tick = Environment.TickCount64;
+                    level = OnAWheel(frame);
+                }
+                while (tick != Environment.TickCount64);
+                Assert.Equal((short)(ForceFeedbackState.ComputeWheelSteeringPeak(frame, 100)
+                    * Math.Sin(tick % 100 / 100.0 * 2.0 * Math.PI)), level);
+                Thread.Sleep(3);
+            }
+
+            using var device = new HapticEffectFixture();
+            device.Apply(frame);
+            Assert.Equal(0, device.Writes[0].periodic.phase);
+            device.Apply(Now(Wave(0, 100)));
+            Assert.Single(device.Writes);
+        }
+    }
+}

@@ -249,8 +249,9 @@ namespace PadForge.Common.Input
         /// Mirrors the v2 ApplyMotorOutput polar-split + dominant-effect-passthrough.</summary>
         // Recompute gate: game packets mark dirty (OnHidFeature/OnHidOutput
         // mutate effect state), and finite-duration effects need one apply
-        // at their earliest expiry. A ramp or a fade needs one at each step
-        // of its way. Between those points, re-running Apply
+        // at their earliest expiry. A delayed effect needs one at its first
+        // force, and a ramp or a fade one at each step of its way. Between
+        // those points, re-running Apply
         // recomputed the identical projection under the lock at poll rate.
         // x64: aligned long reads/writes are atomic; Volatile pairs the
         // publish with the poll-thread read.
@@ -258,8 +259,8 @@ namespace PadForge.Common.Input
         private long _nextDueTick;   // 0 = none pending
 
         /// <summary>Poll-tick entry: runs the full Apply only when effect
-        /// state changed, or when a finite effect's expiry or the next step
-        /// of a moving strength is due. Skipping is
+        /// state changed, or when a finite effect's expiry, the end of a
+        /// start delay or the next step of a moving strength is due. Skipping is
         /// byte-identical: vib retains the last computed values and
         /// LastComputedMotors is unchanged.</summary>
         public void ApplyIfDue(Vibration vib)
@@ -284,6 +285,7 @@ namespace PadForge.Common.Input
             short dominantSignedMag = 0;
             ushort dominantDir = 0;
             uint dominantPeriod = 0;
+            WaveStart dominantWave = default;
             EffectState conditionEffect = null;
             double forceMag = 0;
             ForceEffect force = default;
@@ -315,6 +317,16 @@ namespace PadForge.Common.Input
                     var es = kv.Value;
                     if (!es.Running) continue;
 
+                    // A start delay is silence first, and the duration runs
+                    // from its end (PID 1.0, Start Delay).
+                    long playsFrom = es.StartTicks + es.StartsAfter;
+                    if (now < playsFrom)
+                    {
+                        if (nextDue == 0 || playsFrom < nextDue)
+                            nextDue = playsFrom;
+                        continue;
+                    }
+
                     // PID duration expiry. dinput does NOT send Effect
                     // Operation Stop for duration-bounded effects — the
                     // device ends them itself, and without this every finite
@@ -324,7 +336,7 @@ namespace PadForge.Common.Input
                     if (es.HasEnd && es.LoopCount != 0xFF)
                     {
                         long totalMs = (long)es.Duration * Math.Max((byte)1, es.LoopCount);
-                        long expiresAt = es.StartTicks + totalMs;
+                        long expiresAt = playsFrom + totalMs;
                         if (now >= expiresAt)
                         {
                             es.Running = false;
@@ -343,34 +355,37 @@ namespace PadForge.Common.Input
                     // also from a moment at which it is zero.
                     long changesIn = 0;
                     int strength = isCondition
-                        ? es.Magnitude : StrengthAt(es, now - es.StartTicks, out changesIn);
+                        ? es.Magnitude : StrengthAt(es, now - playsFrom, out changesIn);
                     if (changesIn > 0 && (nextDue == 0 || now + changesIn < nextDue))
                         nextDue = now + changesIn;
 
-                    double absMag = Math.Abs(strength);
-                    if (absMag == 0) continue;
-
-                    double mag = absMag * (es.Gain / 255.0);
+                    // The effect's own gain scales whatever it plays. The
+                    // device's gain and the Overall Gain setting come on top,
+                    // where the force goes out.
+                    double mag = Math.Abs(strength) * (es.Gain / 255.0);
+                    if (mag == 0) continue;
+                    short level = (short)(Math.Clamp(strength, -10000, 10000) * es.Gain / 255);
+                    var wave = es.Phase == 0 ? default : new WaveStart(es.Phase, playsFrom);
 
                     if (mag > dominantMag)
                     {
                         dominantMag = mag;
                         dominantType = (uint)es.Type;
-                        dominantSignedMag = (short)Math.Clamp(strength, -10000, 10000);
+                        dominantSignedMag = level;
                         dominantDir = es.Direction;
                         dominantPeriod = es.Period;
+                        dominantWave = wave;
                     }
 
                     if (isCondition && es.ConditionAxisCount > 0)
                     {
                         conditionEffect = es;
-                        conditions = conditions.With((uint)es.Type, AxisData(es.ConditionAxes[0]));
+                        conditions = conditions.With((uint)es.Type, AxisData(es.ConditionAxes[0], es.Gain));
                     }
                     else if (!isCondition && mag > forceMag)
                     {
                         forceMag = mag;
-                        force = new ForceEffect((uint)es.Type, (short)Math.Clamp(strength, -10000, 10000),
-                            es.Direction, es.Period);
+                        force = new ForceEffect((uint)es.Type, level, es.Direction, es.Period, wave);
                     }
 
                     // HID polar direction: where force COMES FROM. Adding 180° converts
@@ -395,7 +410,7 @@ namespace PadForge.Common.Input
                     // Enable Actuators resumes mid-effect.
                     leftSum = 0; rightSum = 0;
                     dominantMag = 0; dominantType = 0; dominantSignedMag = 0;
-                    dominantDir = 0; dominantPeriod = 0;
+                    dominantDir = 0; dominantPeriod = 0; dominantWave = default;
                     conditionEffect = null;
                 }
 
@@ -424,6 +439,7 @@ namespace PadForge.Common.Input
                     vib.SignedMagnitude = dominantSignedMag;
                     vib.Direction = dominantDir;
                     vib.Period = dominantPeriod;
+                    vib.WaveStart = dominantWave;
                     vib.DeviceGain = _deviceGain;
                 }
                 else
@@ -432,6 +448,7 @@ namespace PadForge.Common.Input
                     vib.SignedMagnitude = 0;
                     vib.Direction = 0;
                     vib.Period = 0;
+                    vib.WaveStart = default;
                 }
 
                 if (conditionEffect != null)
@@ -442,7 +459,7 @@ namespace PadForge.Common.Input
                         vib.ConditionAxes = new ConditionAxisData[conditionEffect.ConditionAxisCount];
                     vib.ConditionAxisCount = conditionEffect.ConditionAxisCount;
                     for (int i = 0; i < conditionEffect.ConditionAxisCount; i++)
-                        vib.ConditionAxes[i] = AxisData(conditionEffect.ConditionAxes[i]);
+                        vib.ConditionAxes[i] = AxisData(conditionEffect.ConditionAxes[i], conditionEffect.Gain);
                 }
                 else
                 {
@@ -516,10 +533,10 @@ namespace PadForge.Common.Input
         // report-specific fields.
 
         // Set Effect: [EBI][EffectType][Duration:2][TriggerRpt:2][SamplePeriod:2][StartDelay:2][Gain][TriggerButton][AxesEnable+DirEnable bits][Direction[0]:2][Direction[1]:2][TypeSpecific[0]:2][TypeSpecific[1]:2]
-        // Canonical layout is 21 bytes. Some hand-authored descriptors
-        // (Microsoft SideWinder Force Feedback 2: 15 bytes) drop StartDelay
-        // / Direction[1] / TypeSpecific[1] to save report space. Read EBI
-        // + Type + Duration unconditionally; everything else is optional.
+        // Canonical layout is 21 bytes. The SideWinder Force Feedback 2's own
+        // descriptor makes it 15: [EBI][EffectType][Duration:2][TriggerRpt:2][SamplePeriod:2][Gain][TriggerButton][AxesEnable+DirEnable bits][Direction[0]][Direction[1]][StartDelay:2].
+        // Read EBI + Type + Duration unconditionally. Everything else is
+        // optional.
         private void DecodeSetEffect(ReadOnlySpan<byte> d)
         {
             if (d.Length < 4) return;
@@ -540,29 +557,34 @@ namespace PadForge.Common.Input
                 es.Type = MapEffectType(effectType);
                 es.Duration = duration;
                 // Gain at d[10] and Direction[0] at d[13..14] hold ONLY for
-                // the canonical 21-byte layout. SideWinder's 15-byte report
-                // (no StartDelay / Direction[1] / TypeSpecific[1]) shifts
-                // fields earlier — d[10] becomes AxesEnable+DirEnable bits
-                // (0x04 = DirEnable) and d[13..14] are TypeSpecific[0].
+                // the canonical 21-byte layout. In the SideWinder's 15-byte
+                // report d[10] is the AxesEnable+DirEnable bits
+                // (0x04 = DirEnable) and d[13..14] the start delay.
                 // Reading them at canonical offsets on a short report is
                 // wrong AND silently attenuates force: byte 0x04 read as
                 // Gain produces a 4/255 ≈ 1.6% scaling that crushes all
                 // rumble to near-zero (observed postL=3..13 in capture).
-                // Default to full gain + centered direction for any
-                // non-canonical length; the per-effect magnitude rides
+                // Default to full gain, no delay and centered direction for
+                // any other length. The per-effect magnitude rides
                 // through Set Constant / Set Periodic separately, so
                 // defaulting here doesn't suppress force, just routes it
                 // centrally with no attenuation.
+                es.Gain = 255;
+                es.Direction = 0;
+                int delay = 0;
                 if (d.Length >= 21)
                 {
+                    delay = ReadU16(d, 8);
                     es.Gain = d[10];
                     es.Direction = ReadU16(d, 13);
                 }
-                else
+                else if (d.Length == 15)
                 {
-                    es.Gain = 255;
-                    es.Direction = 0;
+                    es.Gain = d[8];
+                    delay = ReadU16(d, 13);
                 }
+                // A value past the field's range (0..32767) is none.
+                es.StartDelay = (ushort)(delay > 32767 ? 0 : delay);
             }
         }
 
@@ -588,7 +610,11 @@ namespace PadForge.Common.Input
                 es.FadeTime = _pending.FadeTime;
                 es.EnvelopeSet = true;
             }
-            if (_pending.Period != 0) es.Period = _pending.Period;
+            if (_pending.Period != 0)
+            {
+                es.Period = _pending.Period;
+                es.Phase = _pending.Phase;
+            }
             if (_pending.ConditionAxisCount > 0)
             {
                 for (int i = 0; i < _pending.ConditionAxisCount && i < es.ConditionAxes.Length; i++)
@@ -664,17 +690,21 @@ namespace PadForge.Common.Input
             int canonicalMag = (int)Math.Round(Math.Abs(wireMag) * scale);
             canonicalMag = Math.Clamp(canonicalMag, 0, 10000);
 
-            // Period: canonical Set Periodic carries 32-bit ms at d[7..10].
-            // SideWinder's 6-byte report carries 16-bit ms at d[4..5].
-            // Read whichever is in range.
+            // Period and phase: canonical Set Periodic carries 32-bit ms at
+            // d[7..10] and hundredths of a degree at d[5..6]. SideWinder's
+            // 6-byte report carries 16-bit ms at d[4..5] and 0..255 for
+            // 0..360 degrees at d[3]. Read whichever is in range.
             uint period = 0;
-            if (d.Length >= 11) period = ReadU32(d, 7);
-            else if (d.Length >= 6) period = ReadU16(d, 4);
+            int phase = 0;
+            if (d.Length >= 11) { period = ReadU32(d, 7); phase = ReadU16(d, 5); }
+            else if (d.Length >= 6) { period = ReadU16(d, 4); phase = d[3] * 36000 / 255; }
 
             var es = GetOrCreateForUpdate(ebi);
             es.Magnitude = canonicalMag;
             es.MagnitudeSet = true;
             es.Period = period;
+            // A whole turn is no phase, and a value past it is none.
+            es.Phase = (ushort)(phase < 36000 ? phase : 0);
         }
 
         // Set Constant Force: [EBI][Magnitude:2 signed]. Wire magnitude
@@ -809,6 +839,7 @@ namespace PadForge.Common.Input
                 // zero per PID semantics. LoopCount rides byte 2 of Effect
                 // Operation (0xFF = infinite repeat).
                 es.StartTicks = Environment.TickCount64;
+                es.StartsAfter = es.StartDelay;
                 es.LoopCount = d.Length >= 3 ? d[2] : (byte)1;
                 _lastEbi = ebi;
                 _stateFlags |= PidStateFlags.EffectPlaying;
@@ -1148,7 +1179,9 @@ namespace PadForge.Common.Input
             /// <summary>The game sent an envelope, so the EBI-0 pending
             /// drain hands it on.</summary>
             public bool EnvelopeSet;
-            public byte Gain = 255;
+            public byte Gain = 255;      // of 255, beside the device's gain
+            public ushort StartDelay;    // ms from a start to the first force, as last sent
+            public ushort StartsAfter;   // the start delay of the start that runs
             public ushort Duration;      // ms; 0 / 0xFFFF = infinite (PID null)
             public bool HasEnd => Duration != 0 && Duration != 0xFFFF;
             /// <summary>Magnitude was explicitly written (including zero).
@@ -1164,18 +1197,23 @@ namespace PadForge.Common.Input
             public byte LoopCount = 1;   // from Effect Operation; 0xFF = infinite repeat
             public ushort Direction;     // HID logical 0..32767 → 0..360°
             public uint Period;
+            public ushort Phase;         // where the wave begins, in hundredths of a degree
             public ConditionAxis[] ConditionAxes = new ConditionAxis[2];
             public int ConditionAxisCount;
         }
 
-        private static ConditionAxisData AxisData(in ConditionAxis src) => new()
+        /// <summary>A condition effect's axis with the effect's own gain on
+        /// its strength and on its limit, as hid-lg4ff.c lg4ff_timer has it. A
+        /// limit of 0 is no limit to the writers, so a scaled one is rounded
+        /// up.</summary>
+        private static ConditionAxisData AxisData(in ConditionAxis src, byte gain) => new()
         {
-            PositiveCoefficient = src.PosCoeff,
-            NegativeCoefficient = src.NegCoeff,
+            PositiveCoefficient = (short)(src.PosCoeff * gain / 255),
+            NegativeCoefficient = (short)(src.NegCoeff * gain / 255),
             Offset = src.CenterPointOffset,
             DeadBand = src.DeadBand,
-            PositiveSaturation = src.PosSatur,
-            NegativeSaturation = src.NegSatur,
+            PositiveSaturation = (uint)((src.PosSatur * gain + 254) / 255),
+            NegativeSaturation = (uint)((src.NegSatur * gain + 254) / 255),
         };
 
         private struct ConditionAxis

@@ -75,11 +75,19 @@ public sealed class EasyAimStickGateTests : IDisposable
     /// pad with its right stick held at each of the
     /// <paramref name="stick"/> places in turn.</summary>
     private static int[] Sends(VirtualControllerType type, string target, List<MappingRow> rows, float threshold, int sticks, params int[] stick)
+        => Sends(type, target, rows, threshold, sticks, "Right", 3, 1, stick);
+
+    /// <summary>The same with the stick that Engage Stick names, the pad's
+    /// axis that is pushed, how many pads share the slot, and which of them is
+    /// pushed and turned. Of the pads' values the larger counts, as on the
+    /// controller PadForge makes.</summary>
+    private static int[] Sends(VirtualControllerType type, string target, List<MappingRow> rows, float threshold, int sticks,
+        string side, int pushed, int pads, int[] stick, int hand = 0)
     {
         SourceCoercion.GyroTuningProvider = (_, _) => new SourceCoercion.GyroTuning
         {
             SensH = 1, SensV = 1, OutputCurve = "Linear", Space = "Local", Grip = "Pointing",
-            EasyAimStickThreshold01 = threshold, EasyAimStickSide = "Right", EasyAimStickDirection = "Full",
+            EasyAimStickThreshold01 = threshold, EasyAimStickSide = side, EasyAimStickDirection = "Full",
         };
         SettingsManager.SlotMappingSets[Slot] = new MappingSet { Rows = rows };
         var manager = new InputManager();
@@ -90,38 +98,51 @@ public sealed class EasyAimStickGateTests : IDisposable
             manager.SlotCustomLayouts[Slot] = LayoutOf(type, sticks);
         }
         SourceCoercion.SlotStickDeflectionProvider = manager.SlotStickDeflection;
-        var state = new CustomInputState();
-        Array.Fill(state.Axis, 32768);
-        Array.Fill(state.Povs, -1);
-        state.Gyro[1] = 3f;
-        var device = new UserDevice
+        var states = new CustomInputState[pads];
+        var settings = new UserSetting[pads];
+        for (int pad = 0; pad < pads; pad++)
         {
-            InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state,
-            CapType = InputDeviceType.Gamepad, CapAxeCount = 6,
-        };
-        SettingsManager.UserDevices.Items.Add(device);
-        var setting = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = Slot };
-        setting.SetPadSetting(new PadSetting());
-        SettingsManager.UserSettings.Items.Add(setting);
+            var state = states[pad] = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            Array.Fill(state.Povs, -1);
+            var device = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state,
+                CapType = InputDeviceType.Gamepad, CapAxeCount = 6,
+            };
+            SettingsManager.UserDevices.Items.Add(device);
+            settings[pad] = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = Slot };
+            settings[pad].SetPadSetting(new PadSetting());
+            SettingsManager.UserSettings.Items.Add(settings[pad]);
+        }
+        states[hand].Gyro[1] = 3f;
         return Array.ConvertAll(stick, Pass);
 
         // The gate reads the stick of the pass before.
         int Pass(int at)
         {
-            state.Axis[3] = at;
+            states[hand].Axis[pushed] = at;
             for (int i = 0; i < 2; i++)
                 typeof(InputManager).GetMethod("UpdateOutputStates", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(manager, null);
-            return target switch
+            int most = 0;
+            foreach (var setting in settings)
             {
-                "LeftThumbAxisX" => setting.OutputState.ThumbLX,
-                "RightThumbAxisX" => setting.OutputState.ThumbRX,
-                "VrLStickX" => setting.VrRawOutputState.Left.StickX,
-                "VrRStickX" => setting.VrRawOutputState.Right.StickX,
-                "KbmMouseX" => (int)Math.Ceiling(Math.Abs(setting.KbmRawOutputState.MouseGyroX)),
-                "KbmScroll" => setting.KbmRawOutputState.ScrollDelta,
-                _ => setting.RawHidOutputState.Axes[target[^1] - '0'],
-            };
+                int value = Of(setting);
+                if (Math.Abs(value) > Math.Abs(most)) most = value;
+            }
+            return most;
         }
+
+        int Of(UserSetting setting) => target switch
+        {
+            "LeftThumbAxisX" => setting.OutputState.ThumbLX,
+            "RightThumbAxisX" => setting.OutputState.ThumbRX,
+            "VrLStickX" => setting.VrRawOutputState.Left.StickX,
+            "VrRStickX" => setting.VrRawOutputState.Right.StickX,
+            "KbmMouseX" => (int)Math.Ceiling(Math.Abs(setting.KbmRawOutputState.MouseGyroX)),
+            "KbmScroll" => setting.KbmRawOutputState.ScrollDelta,
+            _ => setting.RawHidOutputState.Axes[target[^1] - '0'],
+        };
     }
 
     private static MappingRow Row(string target, string descriptor) => new()
@@ -167,6 +188,68 @@ public sealed class EasyAimStickGateTests : IDisposable
         Assert.NotInRange(sent[1], 6000, 7000);
         Assert.Equal(0, sent[2]);
         Assert.Equal(sent[1], sent[3]);
+    }
+
+    /// <summary>A gyro on the right stick that the left one engages. A
+    /// Nintendo or Extended slot reads its rows as buttons before it reads its
+    /// sticks. The gyro read there counted for the left stick's row, which
+    /// then looked let go, and the gyro never came on.</summary>
+    [Theory]
+    [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", "RightThumbAxisX", "Left")]
+    [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", "RightThumbAxisX", "Either")]
+    [InlineData(VirtualControllerType.Nintendo, "RawAxis0", "RawAxis2", "Left")]
+    [InlineData(VirtualControllerType.Nintendo, "RawAxis0", "RawAxis2", "Either")]
+    [InlineData(VirtualControllerType.Extended, "RawAxis0", "RawAxis3", "Left")]
+    [InlineData(VirtualControllerType.Extended, "RawAxis0", "RawAxis3", "Either")]
+    [InlineData(VirtualControllerType.Vr, "VrLStickX", "VrRStickX", "Left")]
+    public void TheLeftStickTurnsOnAGyroOnTheRightOne(VirtualControllerType type, string stickTarget, string target, string side)
+    {
+        var rows = new List<MappingRow> { Row(stickTarget, "Axis 0"), Row(target, "Gyro Yaw") };
+        var sent = Sends(type, target, rows, 0.10f, 2, side, 0, 1, new[] { 32768, 65535, 65535, 32768 });
+        Assert.Equal((0, true, 0), (sent[0], sent[1] != 0, sent[3]));
+        Assert.Equal(sent[1], sent[2]);
+    }
+
+    /// <summary>A button and a trigger may read the gyro too, before the
+    /// sticks do.</summary>
+    [Theory]
+    [InlineData("ButtonA")]
+    [InlineData("LeftTrigger")]
+    public void AGyroOnAButtonLetsNoStickGo(string other)
+    {
+        var rows = new List<MappingRow>
+        {
+            Row(other, "Gyro Yaw"), Row("LeftThumbAxisX", "Axis 0"), Row("RightThumbAxisX", "Gyro Yaw"),
+        };
+        var sent = Sends(VirtualControllerType.Xbox, "RightThumbAxisX", rows, 0.10f, 2, "Left", 0, 1, new[] { 32768, 65535, 65535 });
+        Assert.Equal(0, sent[0]);
+        Assert.NotEqual(0, sent[1]);
+        Assert.Equal(sent[1], sent[2]);
+    }
+
+    /// <summary>Two pads on a slot, whose rows read any of them. The one that
+    /// is pushed turns its gyro on, whatever the other one does.</summary>
+    [Theory]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", 0)]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", 1)]
+    [InlineData(VirtualControllerType.Nintendo, "RawAxis2", 0)]
+    [InlineData(VirtualControllerType.Nintendo, "RawAxis2", 1)]
+    [InlineData(VirtualControllerType.Extended, "RawAxis3", 0)]
+    [InlineData(VirtualControllerType.Extended, "RawAxis3", 1)]
+    [InlineData(VirtualControllerType.Vr, "VrRStickX", 0)]
+    [InlineData(VirtualControllerType.Vr, "VrRStickX", 1)]
+    public void APadAtRestLetsNoStickGo(VirtualControllerType type, string target, int hand)
+    {
+        var row = Row(target, "Axis 3");
+        row.Sources.Add(new MappingSource { Kind = "Direct", Descriptor = "Gyro Yaw" });
+        row.CombineMode = "Sum";
+        var one = Sends(type, target, new List<MappingRow> { row }, 0.10f, 2, "Right", 3, 1, new[] { 32768, 39321, 39321, 32768 });
+        SettingsManager.UserSettings.Items.Clear();
+        SettingsManager.UserDevices.Items.Clear();
+        InputManager.GetSlotSourceKindRuntime(Slot).Clear();
+        var two = Sends(type, target, new List<MappingRow> { row }, 0.10f, 2, "Right", 3, 2, new[] { 32768, 39321, 39321, 32768 }, hand);
+        Assert.NotInRange(one[1], 6000, 7000);
+        Assert.Equal(one, two);
     }
 
     /// <summary>A gyro alone on the stick that turns it on has nobody to push

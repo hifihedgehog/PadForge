@@ -342,7 +342,9 @@ namespace PadForge.Engine.Common.Mapping
 
         /// <summary>Set when a source's gyro passes an open Easy Aim gate, for
         /// the row that reads it: on the stick the gate looks at, the gyro's
-        /// own turn is no push. The row's evaluator takes it back.</summary>
+        /// own turn is no push. A stick's row takes it back before it reads
+        /// its sources, since buttons, triggers and the mouse read the gyro
+        /// too.</summary>
         [ThreadStatic] public static bool PassedEasyAim;
 
         /// <summary>Synthetic touchpad pressure hook (#239). Pads without

@@ -2862,6 +2862,7 @@ namespace PadForge.Common.Input
                 }
                 else if (kind == TargetKind.BipolarAxis)
                 {
+                    SourceCoercion.PassedEasyAim = false;
                     if (isMultiSource)
                     {
                         // Read before the sources: From the Game's Force on a
@@ -5609,6 +5610,7 @@ namespace PadForge.Common.Input
             bool isMultiSource = contribCount > 1;
             bool isCustom = row.CombineMode == "Custom";
             float combined;
+            SourceCoercion.PassedEasyAim = false;
             // Read before the sources, for From the Game's Force on a travel
             // source. The axis takes the value unnegated.
             bool invertHeld = IsInvertOnHoldActive(row, state, thisDeviceGuid, slotIndex, isMultiSource || RowValueIgnoresThePass(row));

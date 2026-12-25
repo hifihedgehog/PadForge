@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using PadForge.Common.Themes;
 using PadForge.Controls;
 using PadForge.Resources.Strings;
 using PadForge.ViewModels;
@@ -49,6 +50,36 @@ namespace PadForge.Views
             IsVisibleChanged += OnIsVisibleChanged;
             // Held weakly by Strings, so no unsubscribe is owed.
             Strings.CultureChanged += OnCultureChanged;
+            SettingsScroll.SizeChanged += (_, _) => PlaceSearchBox();
+            // Loaded can come again with no Unloaded between.
+            Loaded += (_, _) =>
+            {
+                ThemeManager.Applied -= OnLookApplied;
+                ThemeManager.Applied += OnLookApplied;
+                PlaceSearchBox();
+            };
+            Unloaded += (_, _) => ThemeManager.Applied -= OnLookApplied;
+        }
+
+        private void OnLookApplied(object sender, EventArgs e)
+        {
+            // A page of another thread belongs to a window that closed
+            // without unloading it, as ThemeBackdrop has it.
+            if (CheckAccess()) PlaceSearchBox();
+            else ThemeManager.Applied -= OnLookApplied;
+        }
+
+        /// <summary>The search box ends where the cards do. While a theme's
+        /// picture lies behind the page's top it stands at the page's end
+        /// instead, where the other pages have their buttons: on a wide
+        /// window the picture's logo and its subject lie where the column
+        /// ends, and the box covered them.</summary>
+        private void PlaceSearchBox()
+        {
+            var column = PageColumn;
+            double past = ThemeManager.Picture == null ? 0
+                : Math.Max(0, SettingsScroll.ActualWidth - column.Margin.Left - column.Margin.Right - column.MaxWidth);
+            SettingsHead.Margin = new Thickness(0, 0, -past, 0);
         }
 
         /// <summary>The five groups in their order: each group's panel, its

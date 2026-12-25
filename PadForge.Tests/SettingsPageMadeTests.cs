@@ -158,6 +158,57 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "the Settings layout test timed out");
         }
 
+        /// <summary>A theme's picture is the page area's right 1176 units,
+        /// with its logo and its subject from 200 to 804 of them in the
+        /// starters. The search box at the column's end covered them on a
+        /// wide window (a full HD display at 100 percent, 2560 pixels at
+        /// 150), so with a picture up it stands at the page's end. The cards
+        /// stay where they are, and without a picture the box ends where
+        /// they do.</summary>
+        [Fact]
+        public void WithAThemesPicture_TheSearchBoxLeavesItsLogoFree()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var look = new PadForge.Common.Themes.ThemeDefinition
+                {
+                    Kind = PadForge.Common.Themes.ThemeKind.File, Name = "Test", Dark = true,
+                    Background = Color.FromRgb(0x10, 0x14, 0x18), Accent = Color.FromRgb(0x22, 0xCC, 0x88),
+                    PictureName = "picture.png",
+                    PictureBytes = PadForge.Common.Themes.ThemePicture.EncodePng(
+                        System.Windows.Media.Imaging.BitmapSource.Create(1176, 240, 96, 96, PixelFormats.Bgr24, null, new byte[1176 * 240 * 3], 1176 * 3)),
+                };
+                try
+                {
+                    PadForge.Common.Themes.ThemeManager.SetGameLook(look);
+                    Assert.NotNull(PadForge.Common.Themes.ThemeManager.Picture);
+                    var page = new SettingsPage { DataContext = new SettingsViewModel() };
+                    var search = (FrameworkElement)page.FindName("SettingsSearchBox");
+                    var host = (FrameworkElement)page.FindName("GroupsHost");
+                    foreach (double width in new[] { 1176, 1292, 1443, 1656, 2052, 2296 })
+                    {
+                        Lay(page, width);
+                        Rect box = On(page, search);
+                        Assert.Equal(width - 36, box.Right, 3);
+                        Assert.Equal(300, box.Width, 3);
+                        Assert.True(box.X > width - 1176 + 804, "the box covers the picture at " + width);
+                        Assert.Equal(36 + 190 + 28, On(page, host).X, 3);
+                        Assert.Equal(822, host.ActualWidth, 3);
+                    }
+
+                    // The column is as wide as the page inside its gutters.
+                    Lay(page, 1000);
+                    Assert.Equal(1000 - 36, On(page, search).Right, 3);
+                    Assert.Equal(1000 - 36, On(page, host).Right, 3);
+
+                    PadForge.Common.Themes.ThemeManager.SetGameLook(null);
+                    Lay(page, 1656);
+                    Assert.Equal(36 + 1040, On(page, search).Right, 3);
+                }
+                finally { PadForge.Common.Themes.ThemeManager.SetGameLook(null); }
+            }, TimeSpan.FromMinutes(2), "the Settings search box test timed out");
+        }
+
         /// <summary>The lines a laid-out text block draws.</summary>
         private static List<string> Lines(TextBlock block)
         {

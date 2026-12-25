@@ -236,7 +236,9 @@
          shows the groups (ApplyView). The page reads in one column, as its
          board draws it, at the page's start however wide the window: 1040
          at most, the group list 190 of it and the cards the 822 that a gap
-         of 28 leaves, so the cards end where the search box does. -->
+         of 28 leaves, so the cards end where the search box does. With a
+         theme's picture behind the page's top the box stands at the page's
+         end (PlaceSearchBox). -->
     <ScrollViewer x:Name="SettingsScroll" AutomationProperties.Name="{Binding Settings_Title, Source={x:Static strings:Strings.Instance}}">
         <ScrollViewer.Resources>
             <!-- A card as the board draws one: no padding of its own, since
@@ -252,7 +254,7 @@
              the grid is wider and the window rounds its layout, and the
              search box then ended a pixel past the cards. -->
         <StackPanel x:Name="PageColumn" Margin="36,26,36,36" MaxWidth="1040" HorizontalAlignment="Left">
-            <controls:FlexLinePanel Gap="16" LineGap="12">
+            <controls:FlexLinePanel x:Name="SettingsHead" Gap="16" LineGap="12">
                 <TextBlock x:Name="SettingsTitle" AutomationProperties.HeadingLevel="Level1"
                            controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center"
                            Text="{Binding Settings_Title, Source={x:Static strings:Strings.Instance}}"

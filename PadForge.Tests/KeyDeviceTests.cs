@@ -1484,6 +1484,78 @@ namespace PadForge.Tests
             Assert.False(extra.Invert);
         }
 
+        public static IEnumerable<object[]> YRows => new[]
+        {
+            new object[] { VirtualControllerType.Xbox, "LeftThumbAxisY" },
+            new object[] { VirtualControllerType.PlayStation, "RightThumbAxisY" },
+            new object[] { VirtualControllerType.PlayStation, MappingSetMigrator.MotionPitchTarget },
+            new object[] { VirtualControllerType.Nintendo, "RawAxis1" },
+            new object[] { VirtualControllerType.Extended, "RawAxis4" },
+            new object[] { VirtualControllerType.Vr, "VrLStickY" },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmMouseY" },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmScroll" },
+        };
+
+        /// <summary>The Up key of a Ramp or Incremental source goes the way
+        /// the stick does that its picker asks for. A stick's Y, Mouse Y, the
+        /// scroll wheel and Motion Pitch take a positive value as down, so
+        /// Up pushed them down. A source put on one of the two kinds there
+        /// starts with Invert on, with its checkbox showing, and one that
+        /// was saved without it keeps its direction until the box is
+        /// checked.</summary>
+        [Theory]
+        [MemberData(nameof(YRows))]
+        public void TheUpKeyOfAYRowGoesUp(VirtualControllerType type, string target)
+        {
+            var pad = new MainViewModel().Pads[Slot];
+            pad.OutputType = type;
+            var row = pad.Mappings.Single(m => m.TargetSettingName == target);
+            foreach (string kind in new[] { "Ramped", "Incremental" })
+            {
+                var src = row.PrimaryKindSource;
+                src.Kind = "Direct";
+                Assert.False(src.Invert);
+                src.Kind = kind;
+                Assert.True(src.Invert);
+                Assert.True(src.IsKeyInvertShown);
+                src.ParamUp = "Button 0";
+                src.ParamAttackTime = 0;
+                Assert.True(UpKeyOn(target, src.ToDomain()) < 0, $"{kind} on {target}: Up goes down");
+
+                // Saved before, without the flag: loaded, it goes the way it
+                // went, and its checkbox turns it.
+                var saved = src.ToDomain();
+                saved.Invert = false;
+                row.LoadPrimaryKind(saved);
+                Assert.False(row.PrimaryKindSource.Invert);
+                Assert.True(row.PrimaryKindSource.IsKeyInvertShown);
+                Assert.True(UpKeyOn(target, row.PrimaryKindSource.ToDomain()) > 0);
+            }
+
+            // A stick's X has no such switch.
+            if (type != VirtualControllerType.Xbox) return;
+            var x = pad.Mappings.Single(m => m.TargetSettingName == "LeftThumbAxisX").PrimaryKindSource;
+            x.Kind = "Ramped";
+            Assert.False(x.Invert);
+            Assert.False(x.IsKeyInvertShown);
+        }
+
+        /// <summary>The row's value after its Up key was held for a
+        /// moment.</summary>
+        private static float UpKeyOn(string target, MappingSource src)
+        {
+            var runtime = new SourceKindRuntime();
+            var state = new CustomInputState();
+            state.Buttons[0] = true;
+            float value = 0;
+            for (int i = 1; i <= 3; i++)
+            {
+                runtime.FrameSeq = i;
+                value = SourceEvaluator.EvaluateForBipolarAxisTarget(state, src, Slot, target, 0, runtime, 0.016, "");
+            }
+            return value;
+        }
+
         /// <summary>A switch between the two key kinds keeps Invert. The
         /// only source that has it there was saved with it, and its checkbox
         /// is showing and checked at that moment. The engine applies the

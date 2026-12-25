@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
@@ -1985,6 +1988,14 @@ namespace PadForge.ViewModels
          || string.Equals(TargetSettingName, "RightThumbAxisX", StringComparison.Ordinal)
          || string.Equals(TargetSettingName, "RightThumbAxisY", StringComparison.Ordinal)
          || Engine.Data.MappingSetMigrator.IsMotionAxisTarget(TargetSettingName);
+
+        /// <summary>True on a row whose positive value points down: a stick's
+        /// Y on every controller type, Mouse Y, the scroll wheel, and Motion
+        /// Pitch, which takes a stick's Y. The slot's own layout says which
+        /// raw axis is one.</summary>
+        internal bool PositivePointsDown
+            => TargetSettingName is VrLayout.LStickY or VrLayout.RStickY or MappingSetMigrator.MotionPitchTarget
+            || Owner?.GetSteerableSticks().Any(stick => stick.YTarget == TargetSettingName) == true;
 
         /// <summary>True when this row's Target is one of the touchpad
         /// X/Y position axes (TouchpadX1/Y1/X2/Y2). The Custom formula

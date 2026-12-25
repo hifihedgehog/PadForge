@@ -88,7 +88,11 @@ namespace PadForge.ViewModels
                             // there is that saved one, with its checkbox
                             // showing and checked, and dropping it turned
                             // an axis row around on a change of kind.
-                            if (!fromKeyKind) Invert = false;
+                            //
+                            // On a row whose positive value points down it
+                            // starts on, or the Up key pushed the stick
+                            // down. A row saved before keeps its own.
+                            if (!fromKeyKind) Invert = IsOnRowPointingDown;
                             FollowKeysDevice();
                         }
                     }
@@ -104,6 +108,9 @@ namespace PadForge.ViewModels
                         // nothing here either.
                         FollowKeysDevice();
                     }
+                    // That Invert is the keys' own. A kind that reads the
+                    // Descriptor starts without it.
+                    if (fromKeyKind && !UsesUpDownKeys && !LoadingKeys && IsOnRowPointingDown) Invert = false;
                 }
             }
         }
@@ -213,18 +220,23 @@ namespace PadForge.ViewModels
         /// kind-specific row below. Invert is collapsed with them and is
         /// not unread: the engine applies it to an Incremental source and
         /// to a Ramp source on an axis (SourceEvaluator), so a source that
-        /// comes to one of those two kinds from any other drops it in the
-        /// editor (<see cref="Kind"/>), and one saved with it shows it
-        /// (<see cref="IsKeyInvertShown"/>).</summary>
+        /// comes to one of those two kinds from any other takes the one its
+        /// row wants in the editor (<see cref="Kind"/>), and one saved with
+        /// it shows it (<see cref="IsKeyInvertShown"/>).</summary>
         public bool IsKindDescriptorless => IsIncrementalKind || IsInvertOnHoldKind || IsRampedKind;
 
-        /// <summary>True for an Incremental or Ramp source whose Invert is
-        /// on, which shows a checkbox for it. Only a source saved that way
-        /// has it, from before the editor dropped Invert on the way into
-        /// the kind. The engine has turned that row's output around all
-        /// along, so the flag stays, and the checkbox is the control that
-        /// turns it off. Unchecked, the checkbox goes with it.</summary>
-        public bool IsKeyInvertShown => UsesUpDownKeys && _invert;
+        /// <summary>True for an Incremental or Ramp source that shows a
+        /// checkbox for its Invert. On a row whose positive value points
+        /// down it always does: there the flag makes the Up key go up, and
+        /// a row saved without it can turn it on. On any other row only a
+        /// source saved with the flag has it, from before the editor
+        /// dropped Invert on the way into the kind. The engine has turned
+        /// that row's output around all along, so the flag stays, and the
+        /// checkbox is the control that turns it off. Unchecked, the
+        /// checkbox goes with it.</summary>
+        public bool IsKeyInvertShown => UsesUpDownKeys && (_invert || IsOnRowPointingDown);
+
+        private bool IsOnRowPointingDown => ParentMappingItem?.PositivePointsDown == true;
 
         /// <summary>Whether any input actually feeds this source, per kind.
         /// Mirrors the engine's dispatch (the collect-descriptors switch in
@@ -395,6 +407,7 @@ namespace PadForge.ViewModels
             {
                 if (ReferenceEquals(_parentMappingItem, value)) return;
                 _parentMappingItem = value;
+                OnPropertyChanged(nameof(IsKeyInvertShown));
                 RaiseLineFacts();
             }
         }

@@ -906,10 +906,11 @@
                               ToolTip="{Binding Pad_Mapping_Ramp_Autocenter_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetSettingCommand}" CommandParameter="ParamAutocenter" SettingLabel="{Binding Pad_Mapping_Ramp_Autocenter, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MappingSourceItem_ParamAutocenter_4299"/>
                 </StackPanel>
-                <!-- An Incremental or Ramp source saved with Invert on. The engine
-                     has turned its output around all along, so the flag stays, and
-                     this is the switch that turns it off. Off, it goes: the mode
-                     offers no Invert. -->
+                <!-- An Incremental or Ramp source on a row that points down, where
+                     Invert makes the Up key go up, or one saved with Invert on
+                     another row. The engine has turned that one's output around all
+                     along, so the flag stays, and this is the switch that turns it
+                     off. Off, it goes there: the mode offers no Invert. -->
                 <StackPanel Style="{StaticResource LineGroup}"
                             Visibility="{Binding IsKeyInvertShown, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LineLabel}" Text="{Binding Pad_Invert, Source={x:Static strings:Strings.Instance}}"/>

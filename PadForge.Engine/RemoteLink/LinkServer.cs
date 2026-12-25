@@ -1186,7 +1186,7 @@ namespace PadForge.Engine.RemoteLink
 
         /// <summary>Whether the session of a linked PC runs over the listening
         /// client of the code with this relay key.</summary>
-        internal bool ListenRelayInUse(byte[] relayKey)
+        public bool ListenRelayInUse(byte[] relayKey)
         {
             if (relayKey == null || !_relayListen.TryGetValue(Convert.ToHexString(relayKey), out var client)) return false;
             lock (_lock) return _connections.Any(c => ReferenceEquals(c.RelayClient, client));

@@ -936,7 +936,8 @@ namespace PadForge.Common.Input
                 }
 
                 // For WhileHeld + UntilRelease: stop when trigger is released.
-                // Always mode never stops via trigger release.
+                // An Always macro has no trigger to release. Its layer is
+                // what holds it, and it stops when that closes.
                 // Release linger (translator v22, Steam delay_end on
                 // autofire): the pulse train keeps running ReleaseLingerMs
                 // past the release; a re-press inside the window clears the
@@ -950,7 +951,6 @@ namespace PadForge.Common.Input
                 else
                     ReleaseHeldTriggerEffects(macro);
                 if (macro.IsExecuting &&
-                    macro.TriggerMode != MacroTriggerMode.Always &&
                     // #238: Toggle and Turbo carry until-release semantics
                     // regardless of the authored RepeatMode; for Toggle,
                     // triggerActive is the latch, so this fires on unlatch.
@@ -5937,7 +5937,7 @@ namespace PadForge.Common.Input
                     ResetMouseAccumulators(macro);
                 }
 
-                // Always mode never stops via trigger release. Release
+                // An Always macro stops when its layer closes. Release
                 // linger mirrors the Gamepad-path block (translator v22).
                 if (triggerActive)
                     macro.ReleaseLingerStartUtc = DateTime.MinValue;
@@ -5947,7 +5947,6 @@ namespace PadForge.Common.Input
                 else
                     ReleaseHeldTriggerEffects(macro);
                 if (macro.IsExecuting &&
-                    macro.TriggerMode != MacroTriggerMode.Always &&
                     // #238: Toggle and Turbo carry until-release semantics
                     // regardless of the authored RepeatMode; for Toggle,
                     // triggerActive is the latch, so this fires on unlatch.

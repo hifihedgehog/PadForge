@@ -325,6 +325,66 @@ namespace PadForge.Tests
             Assert.Equal((ushort)FirePull, Tick(im, macros, held: true));
         }
 
+        /// <summary>An Always macro on a layer is on while the layer is. Its
+        /// run had no other end when its steps are all continuous or it
+        /// repeats until the release, so a stick went on moving the mouse on
+        /// Base, and a key it held stayed down.</summary>
+        [Theory]
+        [InlineData(MacroRepeatMode.Once, false)]
+        [InlineData(MacroRepeatMode.Once, true)]
+        [InlineData(MacroRepeatMode.UntilRelease, false)]
+        [InlineData(MacroRepeatMode.UntilRelease, true)]
+        public void AnAlwaysMacro_EndsWhenItsLayerCloses(MacroRepeatMode repeat, bool extended)
+        {
+            var set = SetWithLayer("Aim");
+            using var _ = WithSlotSets((0, set));
+            var im = new InputManager();
+            var macro = Macro(MacroTriggerMode.Always, layerMask: "Aim");
+            macro.RepeatMode = repeat;
+            macro.Actions.Clear();
+            bool key = repeat == MacroRepeatMode.UntilRelease;
+            macro.Actions.Add(key
+                ? new MacroAction { Type = MacroActionType.KeyPress, KeyCode = 0xFC, DurationMs = 60000 }
+                : new MacroAction { Type = MacroActionType.MouseMove, AxisTarget = MacroAxisTarget.RightStickX, MouseSensitivity = 10 });
+            var macros = new[] { macro };
+
+            int Pass(bool open)
+            {
+                var pad = new CustomInputState();
+                pad.Buttons[9] = open;
+                InputManager.ResolveActiveLayerMask(0, set, pad, "");
+                if (extended)
+                {
+                    var raw = RawHidState.Create(8, 32, 1);
+                    raw.Axes[3] = short.MaxValue;
+                    im.EvaluateSlotMacrosExtended(ref raw, macros);
+                }
+                else
+                {
+                    var gp = new Gamepad { ThumbRX = short.MaxValue };
+                    im.EvaluateSlotMacros(ref gp, macros);
+                }
+                return InputManager.DrainPendingMouseMoveForTests().Dx;
+            }
+
+            InputManager.DrainPendingMouseMoveForTests();
+            Pass(open: false);
+            Assert.False(macro.IsExecuting);
+            int moved = Pass(open: true) + Pass(open: true);
+            Assert.True(macro.IsExecuting);
+            if (key) Assert.Single(im._pressDownSent);
+            else Assert.InRange(moved, 19, 20);
+
+            Assert.Equal(0, Pass(open: false));
+            Assert.False(macro.IsExecuting);
+            Assert.Empty(im._pressDownSent);
+
+            // It starts again with its layer.
+            Pass(open: true);
+            Assert.True(macro.IsExecuting);
+            Pass(open: false);
+        }
+
         [Fact]
         public void LayerMask_SurvivesTheMacroDataRoundTrip()
         {

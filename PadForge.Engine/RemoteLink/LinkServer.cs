@@ -977,6 +977,15 @@ namespace PadForge.Engine.RemoteLink
                 // a paired peer's capability nonce (the DHT lane).
                 if (AutoRespondRole(senderPrefix, nonce) is not bool asInitiator) return;
 
+                // A probe proves nothing about its sender, so one of an unknown PC
+                // begins a session only while fewer run than callers over TCP
+                // have places. One with a paired PC's prefix always gets its own.
+                if (_autoResponding.Count >= MaxPendingHandshakes)
+                {
+                    string sender = Convert.ToHexString(senderPrefix);
+                    if (!_trust.Peers.Any(p => p.FingerprintHex.StartsWith(sender, StringComparison.OrdinalIgnoreCase))) return;
+                }
+
                 string key = Convert.ToHexString(nonce);
                 TaskCompletionSource<bool> answered;
                 lock (_punchNoncesLock)

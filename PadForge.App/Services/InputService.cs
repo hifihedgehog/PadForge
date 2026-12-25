@@ -13370,7 +13370,7 @@ namespace PadForge.Services
 
             // LAN auto-discovery so peers appear by name — no IP typing.
             _linkDiscovery = new LinkDiscovery();
-            _linkDiscovery.PeersChanged += OnLinkPeersChanged;
+            _linkDiscovery.PeersChanged += OnNearbyPcsChanged;
             _linkDiscovery.Start(port, Environment.MachineName, identity.FingerprintHex);
 
             // Stream exposed devices at ~125 Hz off the hot path, while a PC is connected.
@@ -13793,6 +13793,23 @@ namespace PadForge.Services
             return list;
         }
 
+        /// <summary>1 while a pass over the PCs near by is due.</summary>
+        private int _nearbyPcsPassDue;
+
+        /// <summary>Discovery has heard a change. Any program on the network can
+        /// send beacons, thousands in a second and each with another name, and a
+        /// pass builds the page's list anew. All that comes within a quarter
+        /// second is one pass.</summary>
+        private void OnNearbyPcsChanged()
+        {
+            if (System.Threading.Interlocked.Exchange(ref _nearbyPcsPassDue, 1) != 0) return;
+            _ = System.Threading.Tasks.Task.Delay(250).ContinueWith(_ =>
+            {
+                System.Threading.Volatile.Write(ref _nearbyPcsPassDue, 0);
+                OnLinkPeersChanged();
+            }, System.Threading.Tasks.TaskScheduler.Default);
+        }
+
         private void OnLinkPeersChanged()
         {
             var disc = _linkDiscovery;
@@ -13826,9 +13843,10 @@ namespace PadForge.Services
                 }
             }
 
-            // Keep each paired peer's machine (NetBIOS) name current from discovery (#138):
-            // it's the default friendly name and the always-shown host label. Persist + a
-            // one-time list refresh only when it actually changes (not every 2 s tick).
+            // A paired peer that has no machine (NetBIOS) name yet gets it from discovery
+            // (#138): it's the default friendly name and the always-shown host label. A
+            // beacon holds no proof of who sent it, so it renames nobody. The name that
+            // comes sealed with every link does (LinkConnection.RunAsync).
             bool trustDirty = false;
             if (trust?.Peers != null)
             {
@@ -13836,7 +13854,7 @@ namespace PadForge.Services
                 {
                     if (string.IsNullOrWhiteSpace(p.Name)) continue;
                     var e = trust.Peers.FirstOrDefault(t => string.Equals(t.FingerprintHex, p.FingerprintHex, StringComparison.OrdinalIgnoreCase));
-                    if (e != null && !string.Equals(e.HostName, p.Name, StringComparison.Ordinal)) { e.HostName = p.Name; trustDirty = true; }
+                    if (e != null && string.IsNullOrWhiteSpace(e.HostName)) { e.HostName = p.Name; trustDirty = true; }
                 }
             }
 
@@ -13860,7 +13878,7 @@ namespace PadForge.Services
                 _mainVm.Settings.SetNearbyUnpaired(nearbyUnpaired);
                 _mainVm.Settings.UpdatePeerOnlineStatus(connectedFps);
                 _mainVm.Settings.UpdatePeerReachability(reachable);
-                // A host name just changed -> persist it + rebuild so the new name + default
+                // A host name was just learned -> persist it + rebuild so the new name + default
                 // show. The Save runs here on the UI thread, not on the background discovery
                 // thread (an off-thread Save races the UI-thread save and reads VM
                 // collections off-thread) (#138 F09).
@@ -13938,7 +13956,7 @@ namespace PadForge.Services
             _remoteWheelOneShot.Clear();
             if (_linkDiscovery != null)
             {
-                _linkDiscovery.PeersChanged -= OnLinkPeersChanged;
+                _linkDiscovery.PeersChanged -= OnNearbyPcsChanged;
                 _linkDiscovery.Dispose();
                 _linkDiscovery = null;
             }

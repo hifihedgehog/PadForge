@@ -96,6 +96,20 @@ namespace PadForge.Tests
             Assert.Equal((1, 0), (said, discovery.Peers.Count));
         }
 
+        /// <summary>One program that made up fingerprints filled the list of
+        /// 256, and a PC that was new to it got no place.</summary>
+        [Fact]
+        public void OneAddress_HoldsFourPlacesOnTheList()
+        {
+            using var discovery = new LinkDiscovery(() => 1_000_000);
+            void Hear(string name, byte at) =>
+                discovery.Hear(LinkDiscovery.BuildBeacon(27500, name, name.ToLowerInvariant()), new System.Net.IPAddress([192, 168, 1, at]));
+
+            for (int i = 0; i < 300; i++) Hear("Made up " + i, 66);
+            Hear("Den", 10);
+            Assert.Equal(["Den", "Made up 0", "Made up 1", "Made up 2", "Made up 3"], discovery.Peers.Select(p => p.Name).ToList());
+        }
+
         [Fact]
         public void Beacon_RejectsTruncatedNameLength()
         {

@@ -140,6 +140,10 @@ namespace PadForge.Engine.RemoteLink
         // Cap the discovered-peer table so a LAN beacon flood (rotating fingerprints) can't
         // grow it without bound; known peers keep refreshing and are never evicted by the cap (#138 F24).
         private const int MaxPeers = 256;
+        /// <summary>How many of them one address may hold. A PC announces one
+        /// fingerprint, and without this a single program could keep a new PC
+        /// off the list.</summary>
+        private const int MaxPeersFromOneAddress = 4;
 
         private void Announce()
         {
@@ -180,7 +184,7 @@ namespace PadForge.Engine.RemoteLink
                     changed = existing.Name != name || !existing.Endpoint.Equals(endpoint);
                     if (changed) _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
                 }
-                else if (_peers.Count < MaxPeers)
+                else if (_peers.Count < MaxPeers && _peers.Values.Count(p => p.Endpoint.Address.Equals(from)) < MaxPeersFromOneAddress)
                 {
                     _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
                     changed = true;

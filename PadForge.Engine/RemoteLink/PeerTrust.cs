@@ -17,10 +17,10 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>User's friendly name shown in the peer manager (editable).</summary>
         [XmlAttribute] public string Name { get; set; } = "";
 
-        /// <summary>The peer's reported machine (NetBIOS/host) name, learned from LAN
-        /// discovery and kept current. Shown next to the friendly name and used as the
-        /// default friendly name until the user renames it. Self-asserted, not the
-        /// authenticated identity (that's the fingerprint).</summary>
+        /// <summary>The peer's reported machine (NetBIOS/host) name. It comes sealed with
+        /// each link, and from LAN discovery only while there is none. Shown next to the
+        /// friendly name and used as the default friendly name until the user renames it.
+        /// Self-asserted, not the authenticated identity (that's the fingerprint).</summary>
         [XmlAttribute] public string HostName { get; set; } = "";
 
         /// <summary>When the one-time pairing grant happened (ISO-8601 UTC string).</summary>

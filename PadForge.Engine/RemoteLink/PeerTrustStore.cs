@@ -54,7 +54,7 @@ namespace PadForge.Engine.RemoteLink
         public bool IsTrusted(byte[] publicKey) => Find(publicKey) != null;
 
         /// <summary>The label to suffix onto a peer's shared device names: the custom name the
-        /// user set, else the discovery-learned host name, else null when neither is known yet.
+        /// user set, else the machine name it reported, else null when neither is known yet.
         /// Matched by fingerprint, case-insensitive. Lets a remote peer's devices read e.g.
         /// "DualSense Wireless Controller (John's PC)" in the device list.</summary>
         public string ResolvePeerLabel(string peerFingerprintHex)

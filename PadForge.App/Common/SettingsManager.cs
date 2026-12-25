@@ -1788,12 +1788,15 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Re-automaps all devices assigned to a slot for the given output type.
         /// Called when switching virtual controller type so mappings match the new type.
+        /// What else is set on each device stays (PadSetting.KeepSettingsOf).
         /// </summary>
         /// <param name="extended">The slot's Extended layout, threaded through
         /// so an unlettered Extended slot gets a raw automap rather than the
         /// standard gamepad fields its surface never reads.</param>
+        /// <param name="newType">Whether the slot's type changes, which starts
+        /// the dead zones over.</param>
         public static void ReAutoMapSlot(int padIndex, Engine.VirtualControllerType outputType,
-            string profileId = null, ViewModels.ExtendedSlotConfig extended = null)
+            string profileId = null, ViewModels.ExtendedSlotConfig extended = null, bool newType = true)
         {
             var settings = UserSettings;
             if (settings == null) return;
@@ -1825,9 +1828,6 @@ namespace PadForge.Common.Input
             {
                 var ud = FindDeviceByInstanceGuid(us.InstanceGuid);
                 var ps = CreateDefaultPadSetting(ud, outputType, profileId, extended);
-                us.SetPadSetting(ps);
-                us.PadSettingChecksum = ps.PadSettingChecksum;
-                Common.Input.BlissBoxRuntime.NoteOwedDefault(us, ud, fresh: true);
                 // Permanent automap-decision diagnostics (2026-07-22): a
                 // type switch that authors an EMPTY PadSetting is silent
                 // and latent until the user notices dead inputs. Name the
@@ -1835,11 +1835,16 @@ namespace PadForge.Common.Input
                 // All three dictionary siblings, not raw alone: a MIDI or
                 // KBM slot's automap logged rawRows=0 with rows authored,
                 // defeating this line's own purpose (audit 2026-07-24,
-                // lens 1r).
+                // lens 1r). Counted before the kept tuning joins the raw
+                // entries.
                 int rawCount = (ps.RawMappingEntries?.Length ?? 0)
                     + (ps.MidiMappingEntries?.Length ?? 0)
                     + (ps.KbmMappingEntries?.Length ?? 0)
                     + (ps.VrMappingEntries?.Length ?? 0);
+                ps.KeepSettingsOf(us.GetPadSetting(), newType);
+                us.SetPadSetting(ps);
+                us.PadSettingChecksum = ps.PadSettingChecksum;
+                Common.Input.BlissBoxRuntime.NoteOwedDefault(us, ud, fresh: true);
                 Engine.SdlDiagLog.WriteLine(
                     $"AUTOMAP slot={padIndex} type={outputType} guid={us.InstanceGuid.ToString().Substring(0, 8)}"
                     + (ud == null

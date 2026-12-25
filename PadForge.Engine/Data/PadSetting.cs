@@ -3237,6 +3237,80 @@ namespace PadForge.Engine.Data
             FlushMappingBidirectional();
         }
 
+        /// <summary>The touchpad and motion rows. They are mappings as well,
+        /// and <see cref="MappingPropertyNames"/> does not list them.</summary>
+        private static readonly HashSet<string> TouchpadAndMotionRowNames = new()
+        {
+            nameof(TouchpadX1), nameof(TouchpadY1), nameof(TouchpadX2), nameof(TouchpadY2),
+            nameof(TouchpadContact1), nameof(TouchpadContact2), nameof(TouchpadClick),
+            nameof(MotionGyro), nameof(MotionAccel),
+        };
+
+        /// <summary>The stick and trigger settings that start over with a new
+        /// type of the virtual controller (PadViewModel.ResetDeadZoneSettings).</summary>
+        private static readonly HashSet<string> DeadZonePropertyNames = new()
+        {
+            nameof(LeftTriggerDeadZone), nameof(RightTriggerDeadZone),
+            nameof(LeftTriggerAntiDeadZone), nameof(RightTriggerAntiDeadZone),
+            nameof(LeftTriggerMaxRange), nameof(RightTriggerMaxRange),
+            nameof(LeftThumbDeadZoneX), nameof(LeftThumbDeadZoneY),
+            nameof(RightThumbDeadZoneX), nameof(RightThumbDeadZoneY),
+            nameof(LeftThumbDeadZoneShape), nameof(RightThumbDeadZoneShape),
+            nameof(LeftThumbAntiDeadZone), nameof(RightThumbAntiDeadZone),
+            nameof(LeftThumbAntiDeadZoneX), nameof(LeftThumbAntiDeadZoneY),
+            nameof(RightThumbAntiDeadZoneX), nameof(RightThumbAntiDeadZoneY),
+            nameof(LeftThumbLinear), nameof(RightThumbLinear),
+            nameof(LeftThumbSensitivity), nameof(RightThumbSensitivity),
+            nameof(LeftThumbMaxRangeX), nameof(LeftThumbMaxRangeY),
+            nameof(RightThumbMaxRangeX), nameof(RightThumbMaxRangeY),
+            nameof(LeftThumbMaxRangeXNeg), nameof(LeftThumbMaxRangeYNeg),
+            nameof(RightThumbMaxRangeXNeg), nameof(RightThumbMaxRangeYNeg),
+            nameof(LeftThumbCenterOffsetX), nameof(LeftThumbCenterOffsetY),
+            nameof(RightThumbCenterOffsetX), nameof(RightThumbCenterOffsetY),
+            nameof(LeftThumbBoundaryMap), nameof(RightThumbBoundaryMap),
+        };
+
+        /// <summary>
+        /// Takes along what was set on a device when its rows are mapped
+        /// again (SettingsManager.ReAutoMapSlot). This setting is the fresh
+        /// default with the new rows. The settings a copy between two types
+        /// carries (<see cref="CopyFromTranslated"/>) come over from
+        /// <paramref name="old"/>, and so does the tuning kept with the raw
+        /// mappings. With a new type of the virtual controller the dead zones
+        /// start over.
+        /// </summary>
+        public void KeepSettingsOf(PadSetting old, bool newType)
+        {
+            if (old == null) return;
+            var type = GetType();
+            foreach (string name in CopyablePropertyNames)
+            {
+                if (MappingPropertyNames.Contains(name) || TouchpadAndMotionRowNames.Contains(name)
+                    || (newType && DeadZonePropertyNames.Contains(name)))
+                    continue;
+                var prop = type.GetProperty(name);
+                if (prop != null && prop.CanWrite)
+                    prop.SetValue(this, prop.GetValue(old) ?? "");
+            }
+            TouchpadSettings = DeepCopyTouchpadSettings(old.TouchpadSettings);
+            MouseGestureSettings = DeepCopyMouseGestureSettings(old.MouseGestureSettings);
+
+            // The raw mappings also hold the dead zones of the sticks and
+            // triggers past the second and a mouse stick's momentum.
+            old.FlushRawMappings();
+            foreach (var e in old.RawMappingEntries ?? Array.Empty<RawMappingEntry>())
+            {
+                if (!IsPerDeviceTuningKey(e?.Key)
+                    || (newType && (e.Key.StartsWith("RawStick", StringComparison.Ordinal)
+                        || e.Key.StartsWith("RawTrigger", StringComparison.Ordinal)
+                        || e.Key.StartsWith("KbmMouseMomentum", StringComparison.Ordinal))))
+                    continue;
+                SetRawMapping(e.Key, e.Value);
+            }
+            FlushRawMappings();
+            UpdateChecksum();
+        }
+
         /// <summary>
         /// Copies all copyable properties from another PadSetting into this one.
         /// </summary>

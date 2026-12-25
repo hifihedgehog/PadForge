@@ -78,6 +78,40 @@ namespace PadForge.Tests
             Assert.Equal(("", "Button 3"), (anyDevice.DeviceGuid, anyDevice.Descriptor));
         }
 
+        /// <summary>Only the rows are made again. The type stays, so what is
+        /// set on the device stays with it, the dead zones too.</summary>
+        [Fact]
+        public void WhatIsSetOnADeviceStays()
+        {
+            SettingsService.AfterMappingSetsRefreshed = null;
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            SettingsManager.UserDevices.Items.Add(new UserDevice
+            {
+                InstanceGuid = Pad, ProductName = "Wireless Controller", CapType = InputDeviceType.Gamepad,
+                CapAxeCount = 6, CapButtonCount = 11, CapPovCount = 1, IsOnline = true,
+            });
+            var us = new UserSetting { InstanceGuid = Pad, MapTo = 0 };
+            var tuned = new PadSetting
+            {
+                ButtonA = "Button 7", LeftThumbDeadZoneX = "20", RightTriggerDeadZone = "15",
+                ForceOverall = "60", GyroBiasPitch = "0.5",
+            };
+            tuned.SetRawMapping("Stick0SteerKind", "WindingStick");
+            tuned.SetRawMapping("RawStick2DzX", "25");
+            us.SetPadSetting(tuned);
+            SettingsManager.UserSettings.Items.Add(us);
+
+            SettingsService.MapSlotAgain(0, VirtualControllerType.Xbox, null, null);
+
+            var ps = us.GetPadSetting();
+            Assert.Equal("Button 0", ps.ButtonA);
+            Assert.Equal("20, 15, 60, 0.5, WindingStick, 25", string.Join(", ", ps.LeftThumbDeadZoneX, ps.RightTriggerDeadZone,
+                ps.ForceOverall, ps.GyroBiasPitch, ps.GetRawMapping("Stick0SteerKind"), ps.GetRawMapping("RawStick2DzX")));
+            Assert.Equal(ps.PadSettingChecksum, us.PadSettingChecksum);
+        }
+
         /// <summary>The assistants' auto_map takes this path.</summary>
         [Fact]
         public void AutoMap_MapsTheSlotAgain()

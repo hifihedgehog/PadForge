@@ -2181,7 +2181,8 @@ namespace PadForge.Services
         /// already has a source on (MergeMappingSetsFromLegacy's
         /// device-present gate), so each device's sources leave the slot
         /// first, as an unassign strips them. Rows that read any device
-        /// stay.</summary>
+        /// stay, and so does what is set on each device, the dead zones
+        /// too.</summary>
         public static void MapSlotAgain(int slotIndex, VirtualControllerType type, string profileId, ExtendedSlotConfig extended)
         {
             var devices = new List<Guid>();
@@ -2189,7 +2190,7 @@ namespace PadForge.Services
                 foreach (var us in SettingsManager.UserSettings.Items)
                     if (us.MapTo == slotIndex && !devices.Contains(us.InstanceGuid)) devices.Add(us.InstanceGuid);
             foreach (var device in devices) StripDeviceFromSlot(device, slotIndex);
-            SettingsManager.ReAutoMapSlot(slotIndex, type, profileId, extended);
+            SettingsManager.ReAutoMapSlot(slotIndex, type, profileId, extended, newType: false);
             RefreshMappingSetsFromLegacy();
         }
 

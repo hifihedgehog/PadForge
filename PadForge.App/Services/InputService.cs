@@ -11386,8 +11386,8 @@ namespace PadForge.Services
         /// <summary>
         /// Called when a pad's mappings are rebuilt (e.g., OutputType or Extended preset changed).
         /// Reloads mapping descriptors from the PadSetting so auto-mapped inputs are preserved.
-        /// Does NOT reload deadzone / force feedback settings — those are intentionally reset
-        /// by PadViewModel.ResetDeadZoneSettings() when the OutputType or Extended preset changes.
+        /// Does NOT reload the dead zones, which PadViewModel.ResetDeadZoneSettings() starts over
+        /// on purpose when the OutputType or Extended preset changes, or any other tuning.
         /// </summary>
         private void OnMappingsRebuilt(object sender, EventArgs e)
         {

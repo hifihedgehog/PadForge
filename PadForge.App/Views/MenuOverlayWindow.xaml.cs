@@ -527,7 +527,7 @@ namespace PadForge.Views
         private TextBlock MakeLabel(string text, double maxWidth, double fontSize)
             => PadForge.Common.TextFaces.Body(new TextBlock
             {
-                Text = text,
+                Text = PadForge.Common.TextFaces.Shown(text),
                 Foreground = _labelBrush,
                 FontSize = fontSize,
                 TextAlignment = TextAlignment.Center,

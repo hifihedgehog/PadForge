@@ -58,33 +58,46 @@ namespace PadForge.Common.Input.KeyboardScreens
         /// <summary>The device screens' text in the screen face, bold, as
         /// large as fits a box of <paramref name="maxWidth"/> by
         /// <paramref name="maxHeight"/>, from the box's height down to 6, on
-        /// as many lines as its words need, centered. Text too long for the
-        /// box at 6 keeps the lines that fit and ends in an ellipsis. The
-        /// keyboard screens, the VMU and the Flydigi screen draw with
-        /// it.</summary>
+        /// as many lines as its words need, centered. The sizes lie one
+        /// apart. A smaller one never needs more room, so the largest that
+        /// fits is found by halving. Text too long for the box at 6 keeps the
+        /// lines that fit and ends in an ellipsis. The keyboard screens, the
+        /// VMU and the Flydigi screen draw with it.</summary>
         internal static FormattedText FitText(string text, Brush foreground, double maxWidth, double maxHeight)
         {
+            if (!(maxHeight >= 6)) return null;
+            text = TextFaces.Shown(text) ?? string.Empty;
             var typeface = new Typeface(TextFaces.Screen, FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);
-            FormattedText fitted = null;
-            for (double size = maxHeight; size >= 6; size -= 1)
+            FormattedText Below(int steps) => new(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                typeface, maxHeight - steps, foreground, 1.0)
             {
-                var candidate = new FormattedText(text ?? string.Empty, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-                    typeface, size, foreground, 1.0)
-                {
-                    MaxTextWidth = maxWidth,
-                    TextAlignment = TextAlignment.Center,
-                };
-                fitted = candidate;
-                if (candidate.MinWidth <= maxWidth && candidate.Height <= maxHeight) break;
-            }
-            // No size fits: the smallest keeps the lines the box holds, and
-            // the last line, or a word wider than a line, ends in an
-            // ellipsis. FormattedText draws whole lines up to MaxTextHeight
-            // and trims the last one it draws.
-            if (fitted != null && (fitted.MinWidth > maxWidth || fitted.Height > maxHeight))
+                MaxTextWidth = maxWidth,
+                TextAlignment = TextAlignment.Center,
+            };
+            bool Fits(FormattedText candidate) => candidate.MinWidth <= maxWidth && candidate.Height <= maxHeight;
+
+            int low = 0, high = (int)Math.Floor(maxHeight - 6);
+            FormattedText fitted = Below(high);
+            if (!Fits(fitted))
             {
+                // No size fits: the smallest keeps the lines the box holds,
+                // and the last line, or a word wider than a line, ends in an
+                // ellipsis. FormattedText draws whole lines up to
+                // MaxTextHeight and trims the last one it draws.
                 fitted.Trimming = TextTrimming.CharacterEllipsis;
                 fitted.MaxTextHeight = Math.Max(1, maxHeight);
+                return fitted;
+            }
+            while (low < high)
+            {
+                int middle = (low + high) / 2;
+                var candidate = Below(middle);
+                if (Fits(candidate))
+                {
+                    fitted = candidate;
+                    high = middle;
+                }
+                else low = middle + 1;
             }
             return fitted;
         }

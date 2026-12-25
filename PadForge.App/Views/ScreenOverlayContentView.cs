@@ -75,11 +75,11 @@ namespace PadForge.Views
         }
 
         /// <summary>The text at the largest size that fits inside a margin of a
-        /// twentieth, RenderText's margin. RenderText counts down one size at a
-        /// time on a screen of a few hundred pixels. This window can fill a
-        /// display, so the size is found by halving.</summary>
+        /// twentieth, RenderText's margin. The size is found by halving, as
+        /// there, to half a pixel.</summary>
         internal static (FormattedText Text, Point At) FitText(string text, Size bounds, double pixelsPerDip)
         {
+            text = PadForge.Common.TextFaces.Shown(text);
             double margin = Math.Max(4, bounds.Width / 20);
             double maxWidth = Math.Max(1, bounds.Width - 2 * margin), maxHeight = Math.Max(1, bounds.Height - 2 * margin);
             var face = new Typeface(PadForge.Common.TextFaces.Screen, FontStyles.Normal, FontWeights.Bold, FontStretches.Normal);

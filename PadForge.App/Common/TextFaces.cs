@@ -78,6 +78,20 @@ namespace PadForge.Common
         /// it each time they draw.</summary>
         internal static FontFamily Screen => ScreenFace(CultureInfo.CurrentUICulture);
 
+        /// <summary>The most characters of a text that a device screen, the
+        /// Screen Overlay or a menu's label lays out. WPF makes every line of
+        /// a text before it cuts the text at its height, about a second for a
+        /// million characters, and a profile made by somebody else can hold a
+        /// name of any length.</summary>
+        internal const int MostShown = 1000;
+
+        /// <summary><paramref name="text"/> as far as it is laid out: one
+        /// longer than <see cref="MostShown"/> characters ends there in an
+        /// ellipsis, never inside a pair.</summary>
+        internal static string Shown(string text)
+            => text == null || text.Length <= MostShown ? text
+                : text.Substring(0, char.IsHighSurrogate(text[MostShown - 2]) ? MostShown - 2 : MostShown - 1) + "\u2026";
+
         /// <summary>The face a language's own name is drawn in, in the
         /// language picker: the Aurebesh font for Galactic Basic, the standard
         /// body face for every other language.</summary>

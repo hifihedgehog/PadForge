@@ -191,11 +191,12 @@ namespace PadForge.ViewModels
 
         private string _testControllerLine;
 
-        /// <summary>The Test Controller card's line: off, waiting, moving or
-        /// by hand.</summary>
+        /// <summary>The Test Controller card's line: off, stopped with
+        /// Plugins, waiting for the engine, moving or by hand.</summary>
         public string TestControllerLine
         {
-            get => _testControllerLine ?? (_testControllerOn ? Strings.Instance.Plugins_State_Waiting : Strings.Instance.Common_Off);
+            get => _testControllerLine ?? (!_testControllerOn ? Strings.Instance.Common_Off
+                : EnablePlugins ? Strings.Instance.Plugins_State_Waiting : Strings.Instance.Common_Stopped);
             set => SetProperty(ref _testControllerLine, value);
         }
 

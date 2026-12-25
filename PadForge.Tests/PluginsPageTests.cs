@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Threading;
 using System.Xml.Linq;
+using PadForge.Engine;
 using PadForge.Resources.Strings;
 using PadForge.Search;
 using PadForge.Services.Automation;
@@ -342,10 +343,46 @@ namespace PadForge.Tests
             Assert.EndsWith("line 19999", rig.Vm.PluginLogLines[^1]);
         }
 
+        /// <summary>An engine that takes every device and does
+        /// nothing.</summary>
+        private sealed class QuietEngine : IAutomationEngine
+        {
+            public void Register(ProgramDevice device) { }
+            public void Unregister(ProgramDevice device) { }
+            public string Outputs(int number) => null;
+        }
+
+        /// <summary>The Test Controller's line says that it starts with the
+        /// engine where the engine's start will start it. It said so while
+        /// Plugins was off, and that it runs while the engine was
+        /// stopped.</summary>
+        [Fact]
+        public void TheTestControllersLine_WaitsForTheEngine_OnlyWhilePluginsIsOn()
+        {
+            using var rig = new Rig();
+            var s = Strings.Instance;
+            Assert.Equal(s.Common_Off, rig.Vm.TestControllerLine);
+            rig.Vm.TestControllerOn = true;
+            Pump();
+            Assert.Equal(s.Common_Stopped, rig.Vm.TestControllerLine);
+            rig.Vm.EnablePlugins = true;
+            Pump();
+            Assert.Equal(s.Plugins_State_Waiting, rig.Vm.TestControllerLine);
+            Assert.Equal(s.Extras_Plugins_Status_None, rig.Vm.PluginsStatus);
+            rig.Host.AttachEngine(new QuietEngine());
+            Pump();
+            Assert.Equal(s.Plugins_TC_State_Moving, rig.Vm.TestControllerLine);
+            Assert.Equal(string.Format(s.Plugins_Status_Format, 1, 1), rig.Vm.PluginsStatus);
+            rig.Vm.EnablePlugins = false;
+            Pump();
+            Assert.Equal(s.Common_Stopped, rig.Vm.TestControllerLine);
+        }
+
         [Fact]
         public void TheBuiltInPlugins_FollowTheirSwitches_AndReplaysLinesShowTheOpenFile()
         {
             using var rig = new Rig();
+            rig.Host.AttachEngine(new QuietEngine());
             var s = Strings.Instance;
             rig.Vm.EnablePlugins = true;
             rig.Vm.TestControllerOn = true;

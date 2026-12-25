@@ -314,7 +314,9 @@ namespace PadForge.Services.Plugins
 
             // The status line: how many plugins run and how many devices they
             // added, the two built in among them, and each plugin that
-            // stopped. Home's Plugins tile shows the same line.
+            // stopped. Home's Plugins tile shows the same line. The two built
+            // in run while the engine does, as every plugin.
+            bool engine = _host.EngineAttached;
             if (!_vm.EnablePlugins)
             {
                 _vm.PluginsStatus = null;
@@ -322,8 +324,8 @@ namespace PadForge.Services.Plugins
             }
             else
             {
-                int running = Manager.RunningCount + (BuiltIns.TestControllerLive ? 1 : 0) + (BuiltIns.ReplayDeviceCount > 0 ? 1 : 0);
-                int devices = PluginDevices() + BuiltIns.TestControllerCount + BuiltIns.ReplayDeviceCount;
+                int running = Manager.RunningCount + (engine && BuiltIns.TestControllerLive ? 1 : 0) + (engine && BuiltIns.ReplayDeviceCount > 0 ? 1 : 0);
+                int devices = PluginDevices() + (engine ? BuiltIns.TestControllerCount + BuiltIns.ReplayDeviceCount : 0);
                 string line = running == 0
                     ? s.Extras_Plugins_Status_None
                     : string.Format(CultureInfo.CurrentCulture, s.Plugins_Status_Format, running, devices);
@@ -336,9 +338,12 @@ namespace PadForge.Services.Plugins
                 _vm.IsPluginsRunning = running > 0;
             }
 
-            // The Test Controller's header line.
+            // The Test Controller's header line. It waits for the engine only
+            // while Plugins is on: with the page's switch off the engine's
+            // start does not start it.
             _vm.TestControllerLine = !_vm.TestControllerOn ? s.Common_Off
-                : !_vm.EnablePlugins || !BuiltIns.TestControllerLive ? s.Plugins_State_Waiting
+                : !_vm.EnablePlugins ? s.Common_Stopped
+                : !engine || !BuiltIns.TestControllerLive ? s.Plugins_State_Waiting
                 : BuiltIns.TestConfig.ByHand ? s.Plugins_TC_State_ByHand : s.Plugins_TC_State_Moving;
 
             // Replay.

@@ -14591,14 +14591,11 @@
                                             <TextBox Style="{StaticResource FieldValueEdit}" Margin="0" Text="{Binding MouseY, Mode=TwoWay, StringFormat=F0, UpdateSourceTrigger=LostFocus}"/>
                                             <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="MouseY" SettingLabel="{Binding Macro_MouseY_Label, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_MouseY_2245"/>
                                         </controls:FlexLinePanel>
-                                        <!-- Pick on Screen and its note stand in the control
-                                             column, under the boxes they fill. -->
+                                        <!-- Pick on Screen stands in the control column, under
+                                             the boxes it fills. -->
                                         <Button Content="{Binding MousePickButtonText}" Command="{Binding PickMousePositionCommand}"
                                                 HorizontalAlignment="Left" Padding="8,4" Margin="202,0,0,4"
                                                 ToolTip="{Binding Macro_PickOnScreen_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
-                                        <TextBlock Text="{Binding Macro_CursorWrite_Caveat, Source={x:Static strings:Strings.Instance}}"
-                                                   FontSize="12" TextWrapping="Wrap" Margin="202,0,0,0"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
                                                         </DataTemplate>
                                     <!-- Nudge Cursor editor (v16): signed dx / dy pixel deltas.
@@ -14616,9 +14613,6 @@
                                             <TextBox Style="{StaticResource FieldValueEdit}" Margin="0" Text="{Binding NudgeDy, Mode=TwoWay, StringFormat=F0, UpdateSourceTrigger=LostFocus}"/>
                                             <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="NudgeDy" SettingLabel="{Binding Macro_NudgeDy_Label, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_NudgeDy_2270"/>
                                         </controls:FlexLinePanel>
-                                        <TextBlock Text="{Binding Macro_CursorWrite_Caveat, Source={x:Static strings:Strings.Instance}}"
-                                                   FontSize="12" TextWrapping="Wrap"
-                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     </StackPanel>
                                                         </DataTemplate>
                                     <!-- Cycle Tap List editor (v16): the step CSV plus the wrap

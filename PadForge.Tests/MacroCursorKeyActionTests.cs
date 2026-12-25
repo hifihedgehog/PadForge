@@ -1,3 +1,5 @@
+using System.Linq;
+using System.Xml.Linq;
 using PadForge.Engine;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -142,6 +144,19 @@ namespace PadForge.Tests
             // token stands as written.
             Assert.Equal("Bogus+A", MacroAction.KeyStringDisplay("{Bogus}{A}"));
             Assert.Equal("plain", MacroAction.KeyStringDisplay("plain"));
+        }
+
+        /// <summary>The note that PadForge writes the cursor's position every
+        /// frame stands under the two steps that do, the pin and the clamp. A
+        /// nudge and a move to a position write it once per fire.</summary>
+        [Fact]
+        public void TheEveryFrameNoteStandsUnderThePinAndTheClampAlone()
+        {
+            XName key = XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml");
+            var noted = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml")).Descendants()
+                .Where(e => ((string)e.Attribute("Text"))?.Contains("Macro_CursorWrite_Caveat") == true)
+                .Select(e => (string)e.Ancestors().First(a => a.Attribute(key) != null).Attribute(key));
+            Assert.Equal(new[] { "StepFieldsMouseFixPosition", "StepFieldsMouseLimitRegion" }, noted);
         }
     }
 }

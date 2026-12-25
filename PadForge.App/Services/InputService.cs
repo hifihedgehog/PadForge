@@ -345,11 +345,9 @@ namespace PadForge.Services
         // its slot while shared, so a device hot-plugged after connect routes by a slot
         // that never shifts. Freed when the device stops being shared. Under the lock above.
         private readonly Dictionary<string, byte> _exposedSlots = new();
-        // Auto-reconnect throttle (#138): last auto-dial per peer fingerprint, so a failing
-        // attempt doesn't spam ConnectAsync on every ~2s discovery tick. Concurrent because
-        // OnLinkPeersChanged fires from the discovery, UDP-reconcile, reaper and handshake threads.
-        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> _autoReconnectCooldown = new(StringComparer.OrdinalIgnoreCase);
-        private const long AutoReconnectCooldownMs = 5000;
+        // Auto-reconnect throttle (#138), so a failing attempt doesn't spam ReconnectAsync on
+        // every ~2s discovery tick.
+        private readonly ReconnectPause _reconnectPause = new();
         // How long an NFC tag row stays lit in the Devices preview after a tap
         // (issue #150). Longer than the ~175 ms button pulse so the highlight is
         // clearly visible, then it clears on its own.
@@ -665,7 +663,7 @@ namespace PadForge.Services
             _mainVm.Settings.PeerRevokeRequested += OnPeerRevokeRequested;
             _mainVm.Settings.PeerRevokeAllRequested += OnPeerRevokeAllRequested;
             _mainVm.Settings.PeerRenameRequested += OnPeerRenameRequested;
-            _mainVm.Settings.PeerConnectRequested += OnConnectToPeerRequested;
+            _mainVm.Settings.PeerConnectRequested += OnPeerConnectRequested;
             _mainVm.Settings.PeerAssignmentPermissionChanged += (fp, allowed) =>
             {
                 if (_settingsService?.RemoteLink.Trust.SetRemoteAssignmentsAllowed(fp, allowed) == true)
@@ -13586,7 +13584,7 @@ namespace PadForge.Services
                 byte selfDir = PadForge.Engine.RemoteLink.Dht.PresenceRecord.DirectionFor(_remoteLinkIdentity.Fingerprint, PeerCrypto.Fingerprint(peerKey));
                 byte peerDir = selfDir == 0 ? (byte)1 : (byte)0;
                 // Both reconnect switches gate the DIAL here exactly as they gate
-                // the LAN dial in OnLinkPeersChanged. The internet lane read
+                // the LAN dial in CallPairedPcsNearBy. The internet lane read
                 // neither, so a peer the user had told PadForge not to reconnect to
                 // was still dialed through the identity relay every minute.
                 // IsConnected is what suppresses the dial inside TryReconnectAsync,
@@ -13796,52 +13794,64 @@ namespace PadForge.Services
         /// <summary>1 while a pass over the PCs near by is due.</summary>
         private int _nearbyPcsPassDue;
 
-        /// <summary>Discovery has heard a change. Any program on the network can
-        /// send beacons, thousands in a second and each with another name, and a
-        /// pass builds the page's list anew. All that comes within a quarter
-        /// second is one pass.</summary>
+        /// <summary>Discovery has heard a change. The address of a paired PC is
+        /// taken at once, since the next beacon can put another in its place. Any
+        /// program on the network can send beacons, thousands in a second and each
+        /// with another name, and a pass over the list builds the page's rows anew.
+        /// All that comes within a quarter second is one pass.</summary>
         private void OnNearbyPcsChanged()
         {
+            CallPairedPcsNearBy();
             if (System.Threading.Interlocked.Exchange(ref _nearbyPcsPassDue, 1) != 0) return;
             _ = System.Threading.Tasks.Task.Delay(250).ContinueWith(_ =>
             {
                 System.Threading.Volatile.Write(ref _nearbyPcsPassDue, 0);
-                OnLinkPeersChanged();
+                ShowPcsNearBy();
             }, System.Threading.Tasks.TaskScheduler.Default);
         }
 
         private void OnLinkPeersChanged()
         {
+            CallPairedPcsNearBy();
+            ShowPcsNearBy();
+        }
+
+        /// <summary>Auto-reconnect (#138): when a paired PC appears on the LAN and we aren't
+        /// linked, dial it without a click. Only ONE side initiates (the lower fingerprint)
+        /// so two PCs that both see each other don't both connect. The other just listens.
+        /// A pause (ReconnectPause) keeps a failing dial from spamming every discovery tick.</summary>
+        private void CallPairedPcsNearBy()
+        {
+            var disc = _linkDiscovery;
+            var link = _linkServer;                                    // the link may be turned off meanwhile
+            var trust = _settingsService?.RemoteLink?.Trust;
+            if (disc == null || link == null || trust == null || _remoteLinkIdentity == null || !_mainVm.Dashboard.AutoReconnect) return;
+
+            var connectedFps = link.ConnectedFingerprints();
+            string myFp = _remoteLinkIdentity.FingerprintHex;
+            long now = Environment.TickCount64;
+            foreach (var entry in trust.Peers)
+            {
+                string fp = entry.FingerprintHex;
+                if (!entry.ReconnectEnabled) continue;
+                if (string.CompareOrdinal(myFp, fp) >= 0) continue;                                          // the lower fingerprint dials, the other listens
+                if (connectedFps.Any(f => string.Equals(f, fp, StringComparison.OrdinalIgnoreCase))) continue; // already linked
+                if (link.IsPeerConnecting(fp)) continue;                                                     // on its way
+                if (disc.Find(fp) is not { } heard) continue;
+                if (_reconnectPause.Begin(fp, heard.Endpoint.Address, now) is not { } wait) continue;
+                // Marshal the dial to the UI thread: ReconnectToPeer mutates VM state, while
+                // this runs on background (discovery / UDP / reaper / handshake) threads (#138 F09).
+                _dispatcher.BeginInvoke(() => ReconnectToPeer(heard.Endpoint, entry, wait));
+            }
+        }
+
+        private void ShowPcsNearBy()
+        {
             var disc = _linkDiscovery;
             if (disc == null) return;
             var peers = disc.Peers;
             var trust = _settingsService?.RemoteLink?.Trust;
-            var link = _linkServer;                                    // the link may be turned off meanwhile
-            var connectedFps = link?.ConnectedFingerprints() ?? (IReadOnlyList<string>)System.Array.Empty<string>();
-
-            // Auto-reconnect (#138): when a paired PC appears on the LAN and we aren't linked,
-            // dial it automatically — no click. Only ONE side initiates (the lower fingerprint)
-            // so two PCs that both see each other don't both connect; the other just listens.
-            // Per-peer cooldown keeps a failing dial from spamming every discovery tick.
-            if (_mainVm.Dashboard.AutoReconnect && _remoteLinkIdentity != null)
-            {
-                string myFp = _remoteLinkIdentity.FingerprintHex;
-                long now = Environment.TickCount64;
-                foreach (var p in peers)
-                {
-                    var entry = trust?.Peers?.FirstOrDefault(t => string.Equals(t.FingerprintHex, p.FingerprintHex, StringComparison.OrdinalIgnoreCase));
-                    if (entry == null || !entry.ReconnectEnabled) continue;                                  // not a trusted auto-reconnect peer
-                    if (connectedFps.Any(f => string.Equals(f, p.FingerprintHex, StringComparison.OrdinalIgnoreCase))) continue; // already linked
-                    if (string.CompareOrdinal(myFp, p.FingerprintHex) >= 0) continue;                        // the lower fingerprint dials; the other listens
-                    if (link?.IsPeerConnecting(p.FingerprintHex) != false) continue;                         // on its way, or no link to dial with
-                    if (_autoReconnectCooldown.TryGetValue(p.FingerprintHex, out var last) && now - last < AutoReconnectCooldownMs) continue;
-                    _autoReconnectCooldown[p.FingerprintHex] = now;
-                    // Marshal the dial to the UI thread: OnConnectToPeerRequested mutates VM
-                    // state and starts the server, while OnLinkPeersChanged runs on background
-                    // (discovery / UDP / reaper / handshake) threads (#138 F09).
-                    _dispatcher.BeginInvoke(() => OnConnectToPeerRequested($"{p.Endpoint.Address}:{p.Endpoint.Port}"));
-                }
-            }
+            var connectedFps = _linkServer?.ConnectedFingerprints() ?? (IReadOnlyList<string>)System.Array.Empty<string>();
 
             // A paired peer that has no machine (NetBIOS) name yet gets it from discovery
             // (#138): it's the default friendly name and the always-shown host label. A
@@ -13888,6 +13898,28 @@ namespace PadForge.Services
                     _mainVm.Settings.RefreshTrustedPeers(trust?.Peers, connectedFps);
                 }
             });
+        }
+
+        /// <summary>Connect on the row of a paired peer. The address is the one its last
+        /// beacon came from.</summary>
+        private void OnPeerConnectRequested(string fingerprintHex, string hostPort)
+        {
+            StartLinkForACall();
+            var peer = _settingsService?.RemoteLink?.Trust?.Peers.FirstOrDefault(p => string.Equals(p.FingerprintHex, fingerprintHex, StringComparison.OrdinalIgnoreCase));
+            if (peer != null && System.Net.IPEndPoint.TryParse(hostPort, out var at)) ReconnectToPeer(at, peer);
+        }
+
+        /// <summary>Calls a paired peer near by. Nobody but that peer can answer
+        /// (<see cref="LinkServer.ReconnectAsync"/>). After a wait the call goes out only if
+        /// no other one has reached the peer meanwhile.</summary>
+        private async void ReconnectToPeer(System.Net.IPEndPoint at, PeerTrust peer, int wait = 0)
+        {
+            if (wait > 0) await System.Threading.Tasks.Task.Delay(wait);
+            var server = _linkServer;
+            if (server == null) return;
+            if (wait > 0 && (server.IsPeerConnected(peer.FingerprintHex) || server.IsPeerConnecting(peer.FingerprintHex))) return;
+            _mainVm.Dashboard.RemoteLinkStatus = string.Format(Strings.Instance.RemoteLink_StatusConnecting, at.Address, at.Port);
+            await server.ReconnectAsync(at.Address.ToString(), at.Port, peer.PublicKey, BuildExposedDevices());
         }
 
         internal bool TryRegisterRemotePeer(LinkServer origin, RemotePeerDevice device)
@@ -14127,7 +14159,6 @@ namespace PadForge.Services
 
         private async void OnConnectToPeerRequested(string hostPort)
         {
-            StartLinkForACall();
             var server = _linkServer;
             if (server == null || string.IsNullOrWhiteSpace(hostPort)) return;
 

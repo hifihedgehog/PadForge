@@ -120,6 +120,14 @@ namespace PadForge.Engine.RemoteLink
             }
         }
 
+        /// <summary>The PC with this fingerprint, or null while it cannot be heard.</summary>
+        public DiscoveredPeer Find(string fingerprintHex)
+        {
+            long now = _nowTicks();
+            lock (_lock)
+                return _peers.TryGetValue(fingerprintHex, out var peer) && !IsSilent(peer, now) ? peer : null;
+        }
+
         private bool IsSilent(DiscoveredPeer peer, long now) => now - peer.LastSeenTicks > _staleTicks;
 
         /// <summary>Lets go of the PCs that have been silent for too long and

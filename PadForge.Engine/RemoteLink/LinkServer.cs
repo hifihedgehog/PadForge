@@ -791,6 +791,17 @@ namespace PadForge.Engine.RemoteLink
             }
         }
 
+        /// <summary>Calls a paired peer at the address its beacon came from. Any
+        /// PC can send that beacon, so the paired peer's key has to answer there.
+        /// Another PC gets no link and brings no pairing question.</summary>
+        public Task<bool> ReconnectAsync(string host, int port, byte[] peerPublicKey,
+            IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, CancellationToken ct = default)
+        {
+            var exposure = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+            exposure.Reconnect = new LinkReconnectAuthorization(peerPublicKey, () => _trust.IsTrusted(peerPublicKey));
+            return ConnectAsync(host, port, exposure, ct);
+        }
+
         // ── Internet lane: punch + handshake over the shared UDP socket (#294) ──
         //
         // Additive to ConnectAsync (TCP/LAN). The socket adapters send on _udp
@@ -1458,7 +1469,9 @@ namespace PadForge.Engine.RemoteLink
 
         /// <summary>Dials a PAIRED peer at its stable identity relay, on the
         /// channel their shared capability derives. This is the reconnect path
-        /// that needs neither a DHT lookup nor a successful punch.</summary>
+        /// that needs neither a DHT lookup nor a successful punch. The address
+        /// follows from the peer's public key, which is no secret, so the peer
+        /// has to prove that key there, as in <see cref="ReconnectAsync"/>.</summary>
         public async Task<bool> ConnectByIdentityRelayAsync(
             byte[] peerIdentityPublicKey, byte[] capability,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, TimeSpan? timeout = null, CancellationToken ct = default)
@@ -1506,6 +1519,8 @@ namespace PadForge.Engine.RemoteLink
                 try
                 {
                     var expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                    // A re-key brings a condition of its own.
+                    expose.Reconnect ??= new LinkReconnectAuthorization(peerIdentityPublicKey, () => _trust.IsTrusted(peerIdentityPublicKey));
                     var result = await PunchedConnection.ConnectRelayOnChannelAsync(
                         adapter, chan, asInitiator,
                         _identity, _trust, expose, _caps, _approve, _nowUtc(), linked.Token).ConfigureAwait(false);

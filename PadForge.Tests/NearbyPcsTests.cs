@@ -22,8 +22,9 @@ namespace PadForge.Tests
         private static readonly IPAddress Den = new([192, 168, 1, 10]);
 
         /// <summary>Runs a test on an interface thread of its own, with the
-        /// discovery wired as the start of Remote Link wires it.</summary>
-        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body)
+        /// discovery wired as the start of Remote Link wires it. A test that has
+        /// PadForge call other PCs says who this PC is.</summary>
+        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body, PeerIdentity self = null)
         {
             Exception failure = null;
             string file = Path.Combine(Path.GetTempPath(), $"PadForge-{Guid.NewGuid():N}.xml");
@@ -37,7 +38,10 @@ namespace PadForge.Tests
                     typeof(SettingsService).GetField("_settingsFilePath", Inside).SetValue(settings, file);
                     using var service = new InputService(vm) { SettingsService = settings };
                     using var discovery = new LinkDiscovery(() => 1_000_000);
+                    using var link = self == null ? null : new LinkServer(self, settings.RemoteLink.Trust, _ => false);
                     typeof(InputService).GetField("_linkDiscovery", Inside).SetValue(service, discovery);
+                    typeof(InputService).GetField("_linkServer", Inside).SetValue(service, link);
+                    typeof(InputService).GetField("_remoteLinkIdentity", Inside).SetValue(service, self);
                     discovery.PeersChanged += typeof(InputService).GetMethod("OnNearbyPcsChanged", Inside).CreateDelegate<Action>(service);
                     body(vm, settings, discovery, met => Until(dispatcher, met));
                 }
@@ -99,6 +103,26 @@ namespace PadForge.Tests
                 Assert.True(until(() => vm.Settings.TrustedPeers.Any(p => p.HostName == "ATTIC")), "the PC without a name got none");
                 Assert.Equal("DEN", trust.Find(den.PublicKey).HostName);
             });
+        }
+
+        /// <summary>Discovery holds the address of a PC's last beacon alone. It is
+        /// read as soon as the PC is heard, so what comes after that beacon does
+        /// not lead the call elsewhere.</summary>
+        [Fact]
+        public void APairedPc_IsCalledWhereItWasHeard()
+        {
+            PeerIdentity self = PeerIdentity.Generate(), den = PeerIdentity.Generate();
+            if (string.CompareOrdinal(self.FingerprintHex, den.FingerprintHex) > 0) (self, den) = (den, self);     // the lower one calls
+            Run((vm, settings, discovery, until) =>
+            {
+                settings.RemoteLink.Trust.Grant(den.PublicKey, "Den", "t", reconnect: true, gamepadOnly: false);
+                string said = "";
+                vm.Dashboard.PropertyChanged += (_, _) => said += vm.Dashboard.RemoteLinkStatus;
+                byte[] beacon = LinkDiscovery.BuildBeacon(27500, "DEN", den.FingerprintHex);
+                IPAddress elsewhere = new([192, 168, 1, 66]);
+                foreach (var address in new[] { elsewhere, Den, elsewhere }) discovery.Hear(beacon, address);
+                Assert.True(until(() => said.Contains(Den.ToString())), "the paired PC was not called: " + said);
+            }, self);
         }
     }
 }

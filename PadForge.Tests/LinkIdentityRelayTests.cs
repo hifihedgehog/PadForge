@@ -52,9 +52,10 @@ namespace PadForge.Tests
             Assert.True(server.TakesIdentityCall(paired));
         }
 
-        /// <summary>A relay cannot run in a test, so this reads the source. The
-        /// lane of the connection code is where a new PC pairs over a relay, and
-        /// it still asks.</summary>
+        /// <summary>A relay cannot run in a test, so this reads the source. Who
+        /// calls a paired PC there takes that PC's key alone. The lane of the
+        /// connection code is where a new PC pairs over a relay, and it still
+        /// asks.</summary>
         [Fact]
         public void TheIdentityRelay_AsksNobodyWhetherToPair()
         {
@@ -64,12 +65,13 @@ namespace PadForge.Tests
             string source = File.ReadAllText(Path.Combine(folder.FullName, "PadForge.Engine", "RemoteLink", "LinkServer.cs"));
             string Method(string name)
             {
-                int start = source.IndexOf($"private async Task {name}(", StringComparison.Ordinal);
+                int start = source.IndexOf($" async {name}(", StringComparison.Ordinal);
                 Assert.True(start > 0, name);
                 return source[start..source.IndexOf("/// <summary>", start, StringComparison.Ordinal)];
             }
-            Assert.Contains("_identity, _trust, expose, _caps, _ => false,", Method("AcceptRelayCallAsync"));
-            Assert.Contains("_identity, _trust, expose, _caps, _approve,", Method("AcceptCodeRelayCallAsync"));
+            Assert.Contains("_identity, _trust, expose, _caps, _ => false,", Method("Task AcceptRelayCallAsync"));
+            Assert.Contains("expose.Reconnect ??= new LinkReconnectAuthorization(peerIdentityPublicKey,", Method("Task<bool> ConnectByIdentityRelayAsync"));
+            Assert.Contains("_identity, _trust, expose, _caps, _approve,", Method("Task AcceptCodeRelayCallAsync"));
         }
     }
 }

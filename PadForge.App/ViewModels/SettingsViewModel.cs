@@ -496,8 +496,8 @@ namespace PadForge.ViewModels
         /// <summary>Raised when the user renames a peer (fingerprint, new name) — persisted.</summary>
         public event Action<string, string> PeerRenameRequested;
 
-        /// <summary>Raised when the user clicks Connect on a paired-but-offline peer (host:port).</summary>
-        public event Action<string> PeerConnectRequested;
+        /// <summary>Raised when the user clicks Connect on a paired-but-offline peer (fingerprint, host:port).</summary>
+        public event Action<string, string> PeerConnectRequested;
         public event Action<string, bool> PeerAssignmentPermissionChanged;
         public event Action<string> PeerAssignmentsRequested;
 
@@ -547,7 +547,7 @@ namespace PadForge.ViewModels
             new(p.Name, p.HostName, p.FingerprintHex, p.PairedUtc, p.GamepadOnly, isOnline: false,
                 fp => PeerRevokeRequested?.Invoke(fp),
                 (fp, name) => PeerRenameRequested?.Invoke(fp, name),
-                hostPort => PeerConnectRequested?.Invoke(hostPort),
+                hostPort => PeerConnectRequested?.Invoke(p.FingerprintHex, hostPort),
                 p.AllowRemoteAssignments,
                 (fp, allowed) => PeerAssignmentPermissionChanged?.Invoke(fp, allowed),
                 fp => PeerAssignmentsRequested?.Invoke(fp),

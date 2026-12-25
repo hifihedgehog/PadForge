@@ -167,6 +167,10 @@ namespace PadForge.Engine.RemoteLink
                 if (attempt.Ended) return;
                 attempt.Ended = true;
                 _attempts.Remove(attempt);
+                // Every attempt that holds the peer's lock or waits for it is in
+                // the set, so the lock goes with the last of them.
+                if (attempt.Peer != null && !_attempts.Any(other => string.Equals(other.Peer, attempt.Peer, StringComparison.OrdinalIgnoreCase)))
+                    _initiators.Remove(attempt.Peer);
                 if (attempt.Peer != null && _pending.TryGetValue(attempt.Peer, out var current) && ReferenceEquals(current, attempt))
                     _pending.Remove(attempt.Peer);
                 serial = attempt.InitiatorLease;

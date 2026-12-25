@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -128,6 +129,44 @@ namespace PadForge.Tests
             var m = typeof(InputManager).GetMethod("ReadAxisFromDeviceAsMouse",
                 BindingFlags.NonPublic | BindingFlags.Instance);
             Assert.Equal(0f, (float)m.Invoke(im, new object[] { action }), 4);
+        }
+
+        /// <summary>A trigger rests at 0 and not in the middle of its range.
+        /// Read as a stick, one nobody touched pushed the cursor or the wheel
+        /// the other way at full rate. A stick, and an axis of a device whose
+        /// triggers are not known, keep the middle.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.Gamepad, 2, 0, 0f)]
+        [InlineData(InputDeviceType.Gamepad, 5, 0, 0f)]
+        [InlineData(InputDeviceType.Gamepad, 5, 65535, 1f)]
+        [InlineData(InputDeviceType.Gamepad, 0, 32768, 0f)]
+        [InlineData(InputDeviceType.Gamepad, 0, 0, -1f)]
+        [InlineData(InputDeviceType.Joystick, 2, 0, -1f)]
+        public void ATriggerOfADevice_PushesNothingWhileItRests(int cap, int axis, int value, float expected)
+        {
+            var id = Guid.NewGuid();
+            var state = new CustomInputState();
+            state.Axis[axis] = value;
+            var saved = SettingsManager.UserDevices;
+            try
+            {
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserDevices.Items.Add(new UserDevice
+                {
+                    InstanceGuid = id, IsOnline = true, CapType = cap, InputState = state,
+                });
+                var action = new MacroAction
+                {
+                    Type = MacroActionType.MouseMove,
+                    AxisSource = MacroAxisSource.InputDevice,
+                    SourceDeviceGuid = id,
+                    SourceDeviceAxisIndex = axis,
+                };
+                var m = typeof(InputManager).GetMethod("ReadAxisFromDeviceAsMouse",
+                    BindingFlags.NonPublic | BindingFlags.Instance);
+                Assert.Equal(expected, (float)m.Invoke(new InputManager(), new object[] { action }), 3);
+            }
+            finally { SettingsManager.UserDevices = saved; }
         }
 
         // C177: injected keys lost the extended-key prefix.

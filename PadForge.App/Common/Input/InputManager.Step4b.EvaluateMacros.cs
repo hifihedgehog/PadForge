@@ -7523,35 +7523,49 @@ namespace PadForge.Common.Input
         private float ReadAxisFromDevice(MacroAction action)
             => ReadAxisFromDevice(action, out _);
 
-        /// <summary>The same read, reporting whether a source answered at all.
-        /// Absence and a real zero are the same number on this scale, so a
-        /// caller that maps the value onto a signed range has to know which
-        /// it got.</summary>
-        private float ReadAxisFromDevice(MacroAction action, out bool available)
+        /// <summary>The same read, giving the device that answered, or null
+        /// when none did. Absence and a real zero are the same number on this
+        /// scale, so a caller that maps the value onto a signed range has to
+        /// know which it got.</summary>
+        private float ReadAxisFromDevice(MacroAction action, out UserDevice source)
         {
-            available = false;
+            source = null;
             if (action.SourceDeviceGuid == Guid.Empty || action.SourceDeviceAxisIndex < 0)
                 return 0f;
             var device = FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid);
             if (device == null || device.InputState == null || device.InputState.Axis == null
                 || action.SourceDeviceAxisIndex >= device.InputState.Axis.Length)
                 return 0f;
-            available = true;
+            source = device;
             return device.InputState.Axis[action.SourceDeviceAxisIndex] / 65535f;
+        }
+
+        // "Axis 0", "Axis 1"...: the names the rest rule takes, made once.
+        private static readonly string[] s_axisNames = MakeAxisNames();
+
+        private static string[] MakeAxisNames()
+        {
+            var names = new string[CustomInputState.MaxAxis];
+            for (int i = 0; i < names.Length; i++) names[i] = "Axis " + i;
+            return names;
         }
 
         /// <summary>
         /// Reads an axis value from a physical input device as a -1..+1 deflection for mouse movement.
+        /// An axis that rests at one end, a trigger's, pushes one way: 0 at rest, +1 pulled all the way.
         /// </summary>
         private float ReadAxisFromDeviceAsMouse(MacroAction action)
         {
-            float vol = ReadAxisFromDevice(action, out bool available);
+            float vol = ReadAxisFromDevice(action, out var device);
             // An unavailable source rests, it does not deflect. The volume
             // scale puts rest at 0.5 and absence at 0, and mapping that to
             // the symmetric range turned "the device is gone" into full
             // negative. Mouse move and scroll are continuous, so an offline
             // or unbound source pushed the cursor at full rate every frame.
-            if (!available) return 0f;
+            if (device == null) return 0f;
+            // A trigger's middle is not its rest: read as one, a trigger
+            // nobody touches pushed the cursor the other way at full rate.
+            if (AxisRestsAtZero(s_axisNames[action.SourceDeviceAxisIndex], device)) return vol;
             // Convert 0..1 to -1..+1 for symmetric deflection
             return (vol - 0.5f) * 2f;
         }

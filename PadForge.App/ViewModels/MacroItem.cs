@@ -467,9 +467,19 @@ namespace PadForge.ViewModels
         /// text: for a device-free entry the name Add from List's "(Any
         /// device)" group gave the input it was picked as
         /// (<see cref="AnyDeviceChoiceName"/>), else the device's own name
-        /// (<see cref="ButtonLabel"/>, <see cref="FormatPovTrigger"/>).</summary>
-        private static string ButtonOrPovLabel(TriggerInputEntry entry, DeviceObjectItem[] objects)
+        /// (<see cref="ButtonLabel"/>, <see cref="FormatPovTrigger"/>). The
+        /// virtual controller's D-pad has the names of its mapping
+        /// rows.</summary>
+        internal static string ButtonOrPovLabel(TriggerInputEntry entry, DeviceObjectItem[] objects)
         {
+            if (entry.DeviceGuid == TriggerInputEntry.VirtualController)
+                switch (entry.Pov)
+                {
+                    case "0:0": return Strings.Instance.Btn_DPadUp;
+                    case "0:9000": return Strings.Instance.Btn_DPadRight;
+                    case "0:18000": return Strings.Instance.Btn_DPadDown;
+                    case "0:27000": return Strings.Instance.Btn_DPadLeft;
+                }
             if (entry.DeviceGuid == Guid.Empty && AnyDeviceChoiceName(entry) is { } picked)
                 return picked;
             if (entry.RawButton >= 0)
@@ -676,6 +686,11 @@ namespace PadForge.ViewModels
         /// these three knobs).</summary>
         public sealed partial class TriggerInputEntry : ObservableObject
         {
+            /// <summary>Stands in <see cref="DeviceGuid"/> for the macro's own
+            /// virtual controller. The recorder names a D-pad direction this
+            /// way on a controller that sends its D-pad as a hat.</summary>
+            public static readonly Guid VirtualController = new("ffffffff-ffff-ffff-ffff-ffffffffffff");
+
             private Guid _deviceGuid;
             public Guid DeviceGuid
             {

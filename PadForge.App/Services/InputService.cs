@@ -20971,6 +20971,15 @@ namespace PadForge.Services
             macro.IsRecordingTrigger = true;
         }
 
+        /// <summary>Recorded directions of the virtual controller's hats as
+        /// entries of a trigger.</summary>
+        private static IEnumerable<MacroItem.TriggerInputEntry> OutputHatEntries(HashSet<string> directions)
+            => (directions ?? new HashSet<string>()).Select(pov => new MacroItem.TriggerInputEntry
+            {
+                DeviceGuid = MacroItem.TriggerInputEntry.VirtualController,
+                Pov = pov,
+            });
+
         /// <summary>
         /// Stops the current macro trigger recording session and writes the
         /// accumulated trigger data to the MacroItem.
@@ -21015,6 +21024,9 @@ namespace PadForge.Services
             foreach (var prior in _recordingMacro.GetTriggerInputEntries())
                 if (prior != null && !string.IsNullOrEmpty(prior.GestureDescriptor))
                     priorGestures.Add(prior);
+            // A hat of the virtual controller is an entry beside its buttons.
+            var outputEntries = new List<MacroItem.TriggerInputEntry>(priorGestures);
+            outputEntries.AddRange(OutputHatEntries(_recordedPovs));
 
             // InputDevice triggers always serialize through the multi-device
             // TriggerInputEntries list. This unifies the single-device and
@@ -21072,7 +21084,7 @@ namespace PadForge.Services
                 _recordingMacro.TriggerButtons = 0;
                 _recordingMacro.TriggerDeviceGuid = Guid.Empty;
                 _recordingMacro.TriggerRawButtons = Array.Empty<int>();
-                _recordingMacro.SetTriggerInputEntries(priorGestures);
+                _recordingMacro.SetTriggerInputEntries(outputEntries);
             }
             else
             {
@@ -21082,7 +21094,7 @@ namespace PadForge.Services
                 _recordingMacro.TriggerDeviceGuid = Guid.Empty;
                 _recordingMacro.TriggerRawButtons = Array.Empty<int>();
                 _recordingMacro.TriggerCustomButtonWords = new uint[4];
-                _recordingMacro.SetTriggerInputEntries(priorGestures);
+                _recordingMacro.SetTriggerInputEntries(outputEntries);
             }
 
             _recordingMacro.RecordingLiveText = "";
@@ -21120,13 +21132,19 @@ namespace PadForge.Services
 
         /// <summary>The slot's own buttons that the recording holds, one bit
         /// each, by the same rule as a device's inputs.</summary>
-        private uint[] RecordedBits(uint[] held)
+        /// <param name="hats">The directions of its hats that are held.
+        /// Leaves as those the recording holds.</param>
+        private uint[] RecordedBits(uint[] held, HashSet<string> hats = null)
         {
             var bits = new List<MacroItem.TriggerInputEntry>();
             for (int b = 0; b < held.Length * 32; b++)
                 if ((held[b >> 5] & (1u << (b & 31))) != 0) bits.Add(new MacroItem.TriggerInputEntry { RawButton = b });
+            bits.AddRange(OutputHatEntries(hats));
+            hats?.Clear();
             var kept = new uint[held.Length];
-            foreach (var bit in _recordedCombo.Look(bits)) kept[bit.RawButton >> 5] |= 1u << (bit.RawButton & 31);
+            foreach (var bit in _recordedCombo.Look(bits))
+                if (string.IsNullOrEmpty(bit.Pov)) kept[bit.RawButton >> 5] |= 1u << (bit.RawButton & 31);
+                else hats?.Add(bit.Pov);
             return kept;
         }
 
@@ -21548,14 +21566,24 @@ namespace PadForge.Services
                 // Custom Extended: the buttons held together.
                 var rawState = _inputManager.CombinedRawHidStates[_recordingPadIndex];
                 if (rawState.Buttons != null && _recordedCustomButtons != null)
-                    Array.Copy(RecordedBits(rawState.Buttons), _recordedCustomButtons,
+                {
+                    // The D-pad of these controllers is a hat beside the
+                    // buttons. A diagonal is two directions held together.
+                    _recordedPovs.Clear();
+                    for (int p = 0; p < (rawState.Povs?.Length ?? 0); p++)
+                        for (int direction = 0; direction < 36000; direction += 9000)
+                            if (InputManager.HatValue(rawState.Povs, p, direction) > 0f) _recordedPovs.Add($"{p}:{direction}");
+                    Array.Copy(RecordedBits(rawState.Buttons, _recordedPovs), _recordedCustomButtons,
                         Math.Min(rawState.Buttons.Length, _recordedCustomButtons.Length));
+                }
 
                 // Update live display (buttons + axes combined).
                 {
                     var parts = new List<string>();
                     if (_recordedCustomButtons != null && _recordedCustomButtons.Any(w => w != 0))
                         parts.Add(MacroButtonNames.FormatCustomButtons(_recordedCustomButtons, _recordingMacro.RawProfileId));
+                    foreach (var hat in OutputHatEntries(_recordedPovs))
+                        parts.Add(MacroItem.ButtonOrPovLabel(hat, null));
                     foreach (var ax in _recordedAxisTargets)
                         parts.Add($"{ax.DisplayName()} > {_recordingMacro.TriggerAxisThreshold}%");
                     _recordingMacro.RecordingLiveText = parts.Count > 0

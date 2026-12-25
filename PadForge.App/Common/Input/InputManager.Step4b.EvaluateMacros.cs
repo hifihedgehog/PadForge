@@ -568,6 +568,7 @@ namespace PadForge.Common.Input
         // the previous 8 was copied from the axis convention).
         private readonly uint[] _macroPassConsumedWords = new uint[4];
         private readonly uint[] _macroPassOutputWords = new uint[4];
+        private uint _macroPassConsumedHats;   // OutputHatDirections
 
         internal void EvaluateSlotMacros(ref Gamepad gp, MacroItem[] macros)
         {
@@ -2629,9 +2630,13 @@ namespace PadForge.Common.Input
         /// directions, matching the two D-pad bits an Xbox-shape diagonal
         /// sets.</summary>
         private static float RawPovValue(in RawHidState raw, int targetCd)
+            => HatValue(raw.Povs, 0, targetCd);
+
+        /// <summary><see cref="RawPovValue"/> for any of the hats.</summary>
+        internal static float HatValue(int[] hats, int index, int targetCd)
         {
-            if (raw.Povs == null || raw.Povs.Length == 0) return 0f;
-            int held = raw.Povs[0];
+            if (hats == null || (uint)index >= (uint)hats.Length) return 0f;
+            int held = hats[index];
             if (held < 0) return 0f;
             int diff = Math.Abs(held - targetCd);
             if (diff > 18000) diff = 36000 - diff;
@@ -3019,8 +3024,12 @@ namespace PadForge.Common.Input
         /// reads in the held frame (#392), the same rotation the mapping
         /// rows and the recorder apply, so a stored Up fires from the press
         /// that points up on a sideways remote.
+        ///
+        /// <para>An entry recorded from the virtual controller reads
+        /// <paramref name="outputHats"/>. The Gamepad evaluator has none: its
+        /// D-pad is among the buttons.</para>
         /// </summary>
-        private bool CheckRawPovTrigger(MacroItem macro)
+        private bool CheckRawPovTrigger(MacroItem macro, int[] outputHats = null)
         {
             var entries = macro.GetTriggerInputEntries();
             if (entries.Count > 0)
@@ -3030,6 +3039,11 @@ namespace PadForge.Common.Input
                     var e = entries[i];
                     if (string.IsNullOrEmpty(e.Pov)) continue; // button entries handled separately
                     if (!MacroItem.ParsePovTrigger(e.Pov, out int idx, out int targetCd)) return false;
+                    if (e.DeviceGuid == MacroItem.TriggerInputEntry.VirtualController)
+                    {
+                        if (HatValue(outputHats, idx, targetCd) == 0f) return false;
+                        continue;
+                    }
                     if (e.DeviceGuid == Guid.Empty)
                     {
                         // Device-free entry (#9 B-9): ANY online device on
@@ -5779,6 +5793,7 @@ namespace PadForge.Common.Input
         internal void EvaluateSlotMacrosExtended(ref RawHidState raw, MacroItem[] macros)
         {
             System.Array.Clear(_macroPassConsumedWords, 0, _macroPassConsumedWords.Length);
+            _macroPassConsumedHats = 0;
             System.Array.Clear(_macroPassOutputWords, 0, _macroPassOutputWords.Length);
             _evalMacros = macros;   // #251 cross-macro latch release, see above
             var chainCause = MacroChainCause(macros);
@@ -5916,7 +5931,7 @@ namespace PadForge.Common.Input
                             buttonOk = false; // Xbox bitmask triggers don't apply to custom Extended
                     }
                     if (macro.UsesPovTrigger)
-                        povOk = CheckRawPovTrigger(macro);
+                        povOk = CheckRawPovTrigger(macro, raw.Povs);
                     if (macro.UsesGestureTrigger)
                         gestureOk = CheckGestureTrigger(macro);
                     if (macro.UsesDescriptorTrigger)
@@ -6214,6 +6229,8 @@ namespace PadForge.Common.Input
                              && w < tw.Length && w < _macroPassConsumedWords.Length; w++)
                             _macroPassConsumedWords[w] |= tw[w];
                 }
+                if (macro.ConsumeTriggerButtons && consumeNowExtended && modeReadsTriggerExtended)
+                    _macroPassConsumedHats |= OutputHatDirections(macro);
 
                 // Toggle latches apply every frame while the macro is enabled
                 // (issue #9 wave 1b). As on the Gamepad path, the consume is
@@ -6230,7 +6247,41 @@ namespace PadForge.Common.Input
                     if (_macroPassConsumedWords[w] != 0)
                         raw.Buttons[w] = (raw.Buttons[w] & ~_macroPassConsumedWords[w])
                                          | _macroPassOutputWords[w];
+            if (_macroPassConsumedHats != 0 && raw.Povs != null)
+                ReleaseHatDirections(raw.Povs, _macroPassConsumedHats);
             FlushChromaColors();
+        }
+
+        /// <summary>The D-pad directions of its own virtual controller that a
+        /// macro's trigger names, four bits for each hat: up, right, down and
+        /// left.</summary>
+        private static uint OutputHatDirections(MacroItem macro)
+        {
+            uint directions = 0;
+            var entries = macro.GetTriggerInputEntries();
+            for (int i = 0; i < entries.Count; i++)
+                if (entries[i].DeviceGuid == MacroItem.TriggerInputEntry.VirtualController
+                    && MacroItem.ParsePovTrigger(entries[i].Pov, out int hat, out int cd)
+                    && hat is >= 0 and < 4 && cd is >= 0 and < 36000)
+                    directions |= 1u << (hat * 4 + cd / 9000);
+            return directions;
+        }
+
+        /// <summary>Takes these directions out of the hats. Of a diagonal the
+        /// other direction stays, as the other D-pad button does on an Xbox
+        /// controller.</summary>
+        private static void ReleaseHatDirections(int[] hats, uint directions)
+        {
+            for (int i = 0; i < hats.Length && i < 4; i++)
+            {
+                uint taken = (directions >> (i * 4)) & 15;
+                if (taken == 0) continue;
+                hats[i] = DirectionToContinuousPov(
+                    up: (taken & 1) == 0 && HatValue(hats, i, 0) > 0f,
+                    down: (taken & 4) == 0 && HatValue(hats, i, 18000) > 0f,
+                    left: (taken & 8) == 0 && HatValue(hats, i, 27000) > 0f,
+                    right: (taken & 2) == 0 && HatValue(hats, i, 9000) > 0f);
+            }
         }
 
         /// <summary>Extended twin of <see cref="ApplyMacroLatches"/> (issue #9

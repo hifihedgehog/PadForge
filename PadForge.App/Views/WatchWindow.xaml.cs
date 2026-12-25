@@ -12,6 +12,7 @@ using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Watch;
 using PadForge.Services.TouchController;
+using Wpf.Ui.Appearance;
 using Wpf.Ui.Controls;
 
 namespace PadForge.Views
@@ -41,6 +42,7 @@ namespace PadForge.Views
 
         private const int WM_SYSCOMMAND = 0x0112, SC_SCREENSAVE = 0xF140;
         private const uint SWP_NOZORDER = 0x0004, SWP_NOACTIVATE = 0x0010;
+        private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct RECT { public int Left, Top, Right, Bottom; }
@@ -52,6 +54,9 @@ namespace PadForge.Views
         [DllImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int size);
 
         private readonly Func<LinkWatch, WatchPlayer> _play;
         private readonly WatchCapture _capture;
@@ -323,11 +328,22 @@ namespace PadForge.Views
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
+            if (ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Dark) SayDark();
             HwndSource.FromHwnd(Handle)?.AddHook((IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled) =>
             {
                 handled |= HoldsOff(message, wParam);
                 return IntPtr.Zero;
             });
+        }
+
+        /// <summary>Windows fills what a window has not drawn yet, at its start
+        /// and for a frame or two at a new size, with white, or with black once
+        /// the window has said that it is dark. The main window's backdrop says
+        /// so for it, and this window has none.</summary>
+        private void SayDark()
+        {
+            int dark = 1;
+            _ = DwmSetWindowAttribute(Handle, DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int));
         }
 
         /// <summary>Windows asks the window in front before it starts the screen
@@ -419,6 +435,8 @@ namespace PadForge.Views
                 if (value == _fullScreen) return;
                 if (value)
                 {
+                    // The picture lies on black in a light theme too.
+                    SayDark();
                     _before = WindowState;
                     WindowStyle = WindowStyle.None;
                     foreach (var state in MainWindow.FullScreenEnterPath(WindowState)) WindowState = state;

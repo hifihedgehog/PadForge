@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -19,6 +20,7 @@ using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Watch;
 using PadForge.Views;
+using Wpf.Ui.Appearance;
 
 namespace PadForge.Tests
 {
@@ -97,6 +99,44 @@ namespace PadForge.Tests
             Is(true, WindowStyle.None, WindowState.Maximized);
             Click(window.Bar, "Watch_LeaveFullScreen");
             Is(false, WindowStyle.SingleBorderWindow, before);
+        });
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+
+        private static bool SaysItIsDark(WatchWindow window)
+        {
+            const int DarkMode = 20;
+            Assert.Equal(0, DwmGetWindowAttribute(new WindowInteropHelper(window).Handle, DarkMode, out int dark, sizeof(int)));
+            return dark != 0;
+        }
+
+        /// <summary>Windows fills what a window has not drawn yet with white, or
+        /// with black once the window has said that it is dark. A white frame
+        /// showed around the picture on the way into full screen. The window
+        /// says it before it changes, in a light theme too, and in a dark one
+        /// from its start.</summary>
+        [Theory]
+        [InlineData(ApplicationTheme.Dark)]
+        [InlineData(ApplicationTheme.Light)]
+        public void FullScreen_HasNoWhiteFrame(ApplicationTheme theme) => Run((window, _) =>
+        {
+            PageRenderDump.ApplyTheme(theme);
+            try
+            {
+                // It has a handle now, and nobody sees it, because it is never shown.
+                new WindowInteropHelper(window).EnsureHandle();
+                Assert.Equal(theme == ApplicationTheme.Dark, SaysItIsDark(window));
+                var said = new List<bool>();
+                void Changes(object sender, EventArgs e) => said.Add(SaysItIsDark(window));
+                var style = DependencyPropertyDescriptor.FromProperty(Window.WindowStyleProperty, typeof(WatchWindow));
+                style.AddValueChanged(window, Changes);
+                window.IsFullScreen = true;
+                window.IsFullScreen = false;
+                style.RemoveValueChanged(window, Changes);
+                Assert.Equal([true, true], said);
+            }
+            finally { PageRenderDump.ApplyTheme(ApplicationTheme.Dark); }
         });
 
         /// <summary>The Windows key with Down takes the window out of full

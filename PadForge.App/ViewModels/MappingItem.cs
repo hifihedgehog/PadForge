@@ -2353,7 +2353,7 @@ namespace PadForge.ViewModels
                 if (string.IsNullOrWhiteSpace(_combineExpression))
                     return s.Pad_Formula_Status_Empty;
                 var c = Engine.Common.Mapping.MappingExpression.Compile(_combineExpression);
-                if (!c.IsValid)
+                if (c.HasError)
                     return "✗ " + (c.Error ?? s.Pad_Formula_Status_ParseError);
 
                 var refs = c.ReferencedSingleLetterVars ?? "";
@@ -2413,7 +2413,7 @@ namespace PadForge.ViewModels
             get
             {
                 if (string.IsNullOrWhiteSpace(_combineExpression)) return true;
-                return Engine.Common.Mapping.MappingExpression.Compile(_combineExpression).IsValid;
+                return !Engine.Common.Mapping.MappingExpression.Compile(_combineExpression).HasError;
             }
         }
 
@@ -2599,7 +2599,7 @@ namespace PadForge.ViewModels
             {
                 if (string.IsNullOrWhiteSpace(_combineExpression)) return false;
                 var c = Engine.Common.Mapping.MappingExpression.Compile(_combineExpression);
-                if (!c.IsValid) return false;
+                if (c.HasError) return false;
                 int sourceCount = PositionalSourceCount;
                 foreach (char letter in c.ReferencedSingleLetterVars ?? "")
                 {

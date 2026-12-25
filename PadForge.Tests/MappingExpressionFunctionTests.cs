@@ -68,6 +68,41 @@ namespace PadForge.Tests
             Assert.Equal(0.5f, Eval("deadzone(s[0],0.9,0.2)", 0.5f), 4);
         }
 
+        /// <summary>A call with the wrong number of values gives 0, and the
+        /// formula editors called it valid. They refuse it now and name the
+        /// place, a comma too many or the bracket that closes too early. The
+        /// formula still compiles and gives what it gave, for the rows and
+        /// macros saved with one.</summary>
+        [Theory]
+        [InlineData("clamp(a, -1)", 0f, ")", 11)]
+        [InlineData("abs(a, b)", 0f, ",", 5)]
+        [InlineData("1 + abs(a, b)", 1f, ",", 9)]
+        [InlineData("min()", 0f, ")", 4)]
+        public void ACallWithTheWrongNumberOfValues_IsRefusedByTheEditors(string formula, float gives, string at, int position)
+        {
+            Assert.Equal(gives, Eval(formula, 0.5f, 0.25f), 4);
+            string error = MappingExpression.Compile(formula).Error;
+            Assert.Contains(at, error);
+            Assert.Contains(position.ToString(), error);
+
+            var row = new PadForge.ViewModels.MappingItem("Left Trigger", "LeftTrigger", PadForge.ViewModels.MappingCategory.Triggers)
+                { CombineExpression = formula };
+            Assert.True(row.IsCombineExpressionInvalid);
+            Assert.False(row.IsCombineExpressionWarning);
+            Assert.StartsWith("\u2717 ", row.CombineExpressionStatus);
+            var macro = new PadForge.ViewModels.MacroItem { TriggerExpression = formula };
+            Assert.True(macro.IsCustomExpressionInvalid);
+            Assert.StartsWith("\u2717 ", macro.CustomExpressionStatus);
+        }
+
+        [Theory]
+        [InlineData("clamp(a, -1, 1)")]
+        [InlineData("min(a)")]
+        [InlineData("max(a, b, 0.5)")]
+        [InlineData("deadzone(a, 0.2, 0.9)")]
+        public void ACallWithTheRightNumberOfValues_IsNot(string formula)
+            => Assert.False(MappingExpression.Compile(formula).HasError);
+
         [Fact]
         public void PositiveControl_TheHarnessActuallyDrivesTheSources()
         {

@@ -2573,7 +2573,7 @@ namespace PadForge.ViewModels
                 if (string.IsNullOrWhiteSpace(_triggerExpression))
                     return s.Pad_Formula_Status_Empty;
                 var c = TriggerExpressionCompiled;
-                if (!c.IsValid)
+                if (c.HasError)
                     return "✗ " + (c.Error ?? s.Pad_Formula_Status_ParseError);
 
                 FindExpressionRefsWithoutSource(c, out var outOfRange, out bool indexedOutOfRange);
@@ -2593,9 +2593,10 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>True when the expression failed to parse.</summary>
+        /// <summary>True when the expression failed to parse or calls a
+        /// function with the wrong number of values.</summary>
         [System.Xml.Serialization.XmlIgnore]
-        public bool IsCustomExpressionInvalid => !TriggerExpressionCompiled.IsValid;
+        public bool IsCustomExpressionInvalid => TriggerExpressionCompiled.HasError;
 
         /// <summary>Which referenced variables have no source behind them: the
         /// single letters whose position is past the defined count, and whether
@@ -2627,7 +2628,7 @@ namespace PadForge.ViewModels
             get
             {
                 var c = TriggerExpressionCompiled;
-                if (!c.IsValid) return false;
+                if (c.HasError) return false;
                 FindExpressionRefsWithoutSource(c, out var outOfRange, out bool indexedOutOfRange);
                 return outOfRange.Count > 0 || indexedOutOfRange;
             }

@@ -143,7 +143,16 @@ namespace PadForge.Engine.Common.Mapping
         {
             internal Node Root;
             public bool IsValid { get; internal set; }
+
+            /// <summary>What is wrong with the formula, for the UI to show.
+            /// A formula that calls a function with the wrong number of
+            /// values has one and is valid all the same: the call gives 0,
+            /// as it always has, so a saved formula goes on giving what it
+            /// gave.</summary>
             public string Error { get; internal set; } = "";
+
+            /// <summary>True for a formula the editors refuse.</summary>
+            public bool HasError => !IsValid || !string.IsNullOrEmpty(Error);
 
             /// <summary>Names referenced by single-letter variables (e.g.
             /// <c>"abc"</c> means a, b, c are referenced). Useful for the
@@ -476,12 +485,20 @@ namespace PadForge.Engine.Common.Mapping
                         {
                             Advance();
                             var args = new List<Node>();
+                            // Where the call has a value too many, the comma
+                            // before it, or one too few, the closing bracket.
+                            Token wrong = default;
+                            int takes = CallNode.Takes(t.Text);
                             if (Peek().Kind != TokenKind.RParen)
                             {
                                 args.Add(ParseExpression());
                                 while (Peek().Kind == TokenKind.Comma)
-                                { Advance(); args.Add(ParseExpression()); }
+                                {
+                                    if (args.Count == takes) wrong = Peek();
+                                    Advance(); args.Add(ParseExpression());
+                                }
                             }
+                            if (args.Count < Math.Max(takes, 1)) wrong = Peek();
                             Expect(TokenKind.RParen, FormatError(ParseError.ExpectedRParenAfterArgs));
                             // Reject an unknown function name HERE rather than
                             // letting CallNode.Eval's `default: return 0` swallow
@@ -494,7 +511,7 @@ namespace PadForge.Engine.Common.Mapping
                             // the bare-identifier arm below.
                             if (!CallNode.IsKnownFunction(t.Text))
                                 throw new ParseException(FormatError(ParseError.UnknownIdentifier, t.Text, t.Position));
-                            return Over(new CallNode { Name = t.Text, Args = args }, args.ToArray());
+                            return Over(new CallNode { Name = t.Text, Args = args, Wrong = wrong }, args.ToArray());
                         }
                         // Indexed source `s[i]`
                         if (t.Text == "s" && Peek().Kind == TokenKind.LBracket)
@@ -668,6 +685,10 @@ namespace PadForge.Engine.Common.Mapping
         {
             public string Name;
             public List<Node> Args;
+
+            /// <summary>Where the number of values goes wrong. No text on a
+            /// call with as many as the function takes.</summary>
+            public Token Wrong;
             public override double Eval(IList<float> sources, IList<float> activeFlags)
             {
                 int n = Args.Count;
@@ -733,24 +754,31 @@ namespace PadForge.Engine.Common.Mapping
             }
             private static bool Need(int n, int expected) => n == expected;
 
-            /// <summary>Every name the Eval switch above answers. Kept beside
+            /// <summary>Every name the Eval switch above answers, with the
+            /// number of values it needs there, 0 for one or more. Kept beside
             /// that switch on purpose: a function added there and not here
             /// stops parsing, which is a loud failure, while the reverse
             /// (here but not there) is the silent constant-0 this guards
             /// against.</summary>
-            private static readonly System.Collections.Generic.HashSet<string> KnownFunctions =
+            private static readonly System.Collections.Generic.Dictionary<string, int> KnownFunctions =
                 new(System.StringComparer.Ordinal)
                 {
-                    "abs", "min", "max", "clamp", "sign", "floor", "ceil",
-                    "round", "sqrt", "sin", "cos", "tan", "atan2", "lerp",
-                    "pow", "hypot", "deadzone",
+                    ["abs"] = 1, ["min"] = 0, ["max"] = 0, ["clamp"] = 3, ["sign"] = 1, ["floor"] = 1, ["ceil"] = 1,
+                    ["round"] = 1, ["sqrt"] = 1, ["sin"] = 1, ["cos"] = 1, ["tan"] = 1, ["atan2"] = 2, ["lerp"] = 3,
+                    ["pow"] = 2, ["hypot"] = 2, ["deadzone"] = 3,
                 };
 
             internal static bool IsKnownFunction(string name)
-                => !string.IsNullOrEmpty(name) && KnownFunctions.Contains(name);
+                => !string.IsNullOrEmpty(name) && KnownFunctions.ContainsKey(name);
+
+            /// <summary>The number of values the function takes, 0 for one or
+            /// more and for a name that is no function.</summary>
+            internal static int Takes(string name) => KnownFunctions.GetValueOrDefault(name);
             public override void Walk(ref Compiled c)
             {
                 if (Args != null) foreach (var a in Args) a?.Walk(ref c);
+                if (Wrong.Text != null && c.Error.Length == 0)
+                    c.Error = FormatError(ParseError.UnexpectedToken, Wrong.Text, Wrong.Position);
             }
         }
     }

@@ -111,6 +111,17 @@ namespace PadForge.Engine.RemoteLink
             public static readonly FalconTail Unassigned = default;
         }
 
+        /// <summary>
+        /// The force a game plays beside its condition effect, a tail behind
+        /// the condition axes and a Falcon's settings. The frame's own effect
+        /// is the strongest one, which can be either of the two. The tag, the
+        /// condition effect's kind, and the force's type, magnitude, direction
+        /// and period. An owner from before the tail stops reading in front of
+        /// it.
+        /// </summary>
+        private const byte BesideTag = 0xF0;
+        private const int BesideLength = 11;
+
         public static byte[] EncodeVibration(Vibration v) => EncodeVibration(v, null);
 
         public static byte[] EncodeVibration(Vibration v, FalconTail? falcon)
@@ -156,6 +167,16 @@ namespace PadForge.Engine.RemoteLink
                 w.U8(f.Gravity);
                 w.U16(f.ForceCapTenths);
                 w.U8(f.Overall);
+            }
+            if (axes > 0 && v.Beside.ConditionType != 0)
+            {
+                var force = v.Beside.Force;
+                w.U8(BesideTag);
+                w.U8((byte)v.Beside.ConditionType);
+                w.U8((byte)force.EffectType);
+                w.I16(force.SignedMagnitude);
+                w.U16(force.Direction);
+                w.U32(force.Period);
             }
             return w.ToArray();
         }
@@ -405,6 +426,11 @@ namespace PadForge.Engine.RemoteLink
                             r.U8();
                             falcon = new FalconTail(r.U8() != 0, r.U8(), r.U8(), r.U8(), r.U8(), r.U8(),
                                 r.U8(), r.U8(), r.U8(), r.U16(), r.U8());
+                        }
+                        if (axes > 0 && r.Remaining >= BesideLength && r.Peek() == BesideTag)
+                        {
+                            r.U8();
+                            v.Beside = new WheelEffects(r.U8(), default, new ForceEffect(r.U8(), r.I16(), r.U16(), r.U32()));
                         }
                         effect = new OutputEffect(kind, null, v, default, falcon: falcon);
                         return true;

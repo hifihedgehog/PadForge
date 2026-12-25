@@ -58,14 +58,13 @@ namespace PadForge.Tests
         }
 
         /// <summary>A wheel on an Extended controller, and the game that
-        /// plays on it through the reports of the controller's driver.</summary>
-        private sealed class Rig : IDisposable
+        /// plays on it.</summary>
+        private sealed class Rig : FfbGame, IDisposable
         {
             private static readonly BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
 
             private readonly InputManager _manager = new();
             private readonly InputService _link = (InputService)RuntimeHelpers.GetUninitializedObject(typeof(InputService));
-            private readonly HMaestroFfbDecoder _game = new(null);
             private readonly UserDevice _wheel;
             private readonly ISdlInputDevice _shared;
             private readonly List<string> _sent = new();
@@ -116,72 +115,6 @@ namespace PadForge.Tests
                 ThrustmasterRawHidWriter.ResetDevice(_wheel.DevicePath);
             }
 
-            // ── The game ──
-
-            /// <summary>An effect without an end, at full gain and to the
-            /// side.</summary>
-            private void Effect(byte block, byte type)
-            {
-                var report = new byte[21];
-                report[0] = block;
-                report[1] = type;
-                report[2] = report[3] = 0xFF;
-                report[10] = 255;
-                BitConverter.GetBytes((ushort)8192).CopyTo(report, 13);
-                _game.OnHidOutput(0x11, report);
-            }
-
-            private void Condition(byte block, byte type, short coefficient)
-            {
-                Effect(block, type);
-                var report = new byte[14];
-                report[0] = block;
-                BitConverter.GetBytes(coefficient).CopyTo(report, 4);
-                BitConverter.GetBytes(coefficient).CopyTo(report, 6);
-                BitConverter.GetBytes((ushort)10000).CopyTo(report, 8);
-                BitConverter.GetBytes((ushort)10000).CopyTo(report, 10);
-                _game.OnHidOutput(0x13, report);
-                Start(block);
-            }
-
-            private void Start(byte block) => _game.OnHidOutput(0x1A, new byte[] { block, 1, 1 });
-            private void End(byte block) => _game.OnHidOutput(0x1A, new byte[] { block, 3, 0 });
-
-            public void Force(short magnitude)
-            {
-                Effect(1, 0x01);
-                var level = BitConverter.GetBytes(magnitude);
-                _game.OnHidOutput(0x15, new byte[] { 1, level[0], level[1] });
-                Start(1);
-            }
-
-            /// <summary>A waveform of 100 ms.</summary>
-            public void Sine(short magnitude)
-            {
-                Effect(1, 0x04);
-                var report = new byte[11];
-                report[0] = 1;
-                BitConverter.GetBytes(magnitude).CopyTo(report, 1);
-                BitConverter.GetBytes(100u).CopyTo(report, 7);
-                _game.OnHidOutput(0x14, report);
-                Start(1);
-            }
-
-            public void Spring(short coefficient) => Condition(2, 0x08, coefficient);
-            public void Damper(short coefficient) => Condition(3, 0x09, coefficient);
-            public void Friction(short coefficient) => Condition(4, 0x0B, coefficient);
-            public void Inertia(short coefficient) => Condition(5, 0x0A, coefficient);
-            public void EndForce() => End(1);
-            public void EndSpring() => End(2);
-            public void EndDamper() => End(3);
-            public void EndFriction() => End(4);
-
-            /// <summary>The game closes: the driver resets the
-            /// controller's effects.</summary>
-            public void Close() => _game.OnHidOutput(0x1C, new byte[] { 4 });
-
-            // ── PadForge ──
-
             private List<string> Sent(Action act)
             {
                 _sent.Clear();
@@ -199,7 +132,7 @@ namespace PadForge.Tests
             /// wheel.</summary>
             public List<string> Pass() => Sent(() =>
             {
-                _game.Apply(_manager.VibrationStates[0]);
+                Play(_manager.VibrationStates[0]);
                 typeof(InputManager).GetMethod("ApplyForceFeedback", Private)!.Invoke(_manager, new object[] { _wheel });
             });
 
@@ -514,5 +447,89 @@ namespace PadForge.Tests
             var older = Wheel(vendor, product).FromPeer(Frame(true, saysForce: false));
             Assert.Equal(Join(SpringStarts(lg, 6000), Stop(lg, 0)), older.Take(lg ? 2 : 3));
         }
+    }
+
+    /// <summary>A game that plays effects on an Extended controller through the
+    /// reports of the controller's driver.</summary>
+    internal class FfbGame
+    {
+        private readonly HMaestroFfbDecoder _game = new(null);
+
+        /// <summary>What a pass takes from the game.</summary>
+        public Vibration Play(Vibration into)
+        {
+            _game.Apply(into);
+            return into;
+        }
+
+        /// <summary>An effect without an end, at full gain and to the
+        /// side.</summary>
+        private void Effect(byte block, byte type)
+        {
+            var report = new byte[21];
+            report[0] = block;
+            report[1] = type;
+            report[2] = report[3] = 0xFF;
+            report[10] = 255;
+            BitConverter.GetBytes((ushort)8192).CopyTo(report, 13);
+            _game.OnHidOutput(0x11, report);
+        }
+
+        /// <summary>A spring (8), a damper (9), an inertia (10) or a friction
+        /// (11), in the block of its kind.</summary>
+        public void Condition(byte type, short coefficient, int axes = 1)
+        {
+            byte block = (byte)(type - 6);
+            Effect(block, type);
+            for (int axis = 0; axis < axes; axis++)
+            {
+                var report = new byte[14];
+                report[0] = block;
+                report[1] = (byte)(axis << 4);
+                BitConverter.GetBytes(coefficient).CopyTo(report, 4);
+                BitConverter.GetBytes(coefficient).CopyTo(report, 6);
+                BitConverter.GetBytes((ushort)10000).CopyTo(report, 8);
+                BitConverter.GetBytes((ushort)10000).CopyTo(report, 10);
+                _game.OnHidOutput(0x13, report);
+            }
+            Start(block);
+        }
+
+        private void Start(byte block) => _game.OnHidOutput(0x1A, new byte[] { block, 1, 1 });
+        private void End(byte block) => _game.OnHidOutput(0x1A, new byte[] { block, 3, 0 });
+
+        public void Force(short magnitude)
+        {
+            Effect(1, 0x01);
+            var level = BitConverter.GetBytes(magnitude);
+            _game.OnHidOutput(0x15, new byte[] { 1, level[0], level[1] });
+            Start(1);
+        }
+
+        /// <summary>A waveform of 100 ms.</summary>
+        public void Sine(short magnitude)
+        {
+            Effect(1, 0x04);
+            var report = new byte[11];
+            report[0] = 1;
+            BitConverter.GetBytes(magnitude).CopyTo(report, 1);
+            BitConverter.GetBytes(100u).CopyTo(report, 7);
+            _game.OnHidOutput(0x14, report);
+            Start(1);
+        }
+
+        public void Spring(short coefficient) => Condition(8, coefficient);
+        public void Damper(short coefficient) => Condition(9, coefficient);
+        public void Inertia(short coefficient) => Condition(10, coefficient);
+        public void Friction(short coefficient) => Condition(11, coefficient);
+        public void EndForce() => End(1);
+        public void EndCondition(byte type) => End((byte)(type - 6));
+        public void EndSpring() => EndCondition(8);
+        public void EndDamper() => EndCondition(9);
+        public void EndFriction() => EndCondition(11);
+
+        /// <summary>The game closes: the driver resets the controller's
+        /// effects.</summary>
+        public void Close() => _game.OnHidOutput(0x1C, new byte[] { 4 });
     }
 }

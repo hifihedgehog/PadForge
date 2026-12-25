@@ -42,7 +42,8 @@ namespace PadForge.Engine
     /// plays on top of centering (#572), as FFBTestTool runs its background
     /// spring beside a second effect (FfbDevice.cs, the main and spring
     /// slots). A device that turns out to hold one effect keeps the spring
-    /// and rumble waits, as before.</para>
+    /// and rumble waits, as before. A game's spring, damper, inertia or
+    /// friction has an effect of its own too, beside the game's force.</para>
     /// </summary>
     public class ForceFeedbackState
     {
@@ -82,6 +83,9 @@ namespace PadForge.Engine
 
         /// <summary>The main effect: game force, Constant Force and rumble.</summary>
         private readonly EffectSlot _main = new();
+        /// <summary>The game's spring, damper, inertia or friction, which
+        /// plays beside the force in the main effect.</summary>
+        private readonly EffectSlot _condition = new();
         /// <summary>The auto-center spring's own effect (#572).</summary>
         private readonly EffectSlot _spring = new();
         /// <summary>Vehicle mode's centering (#588): its force, and the
@@ -110,6 +114,14 @@ namespace PadForge.Engine
 
         // Copy mutable condition axes before delivery and acknowledge only success.
         private DirectionalSnapshot? _cachedDirectional;
+        /// <summary>The force the main effect was last given.</summary>
+        private DirectionalSnapshot? _forceSent;
+        /// <summary>The condition effect the device was last asked for. Beside
+        /// a force it is asked for when it changed, taken or not.</summary>
+        private DirectionalSnapshot? _conditionAsked;
+        /// <summary>The device refused the force with no condition effect in
+        /// its way, so none is let go for it again.</summary>
+        private bool _forceRefused;
 
         private readonly record struct ConditionSnapshot(short PositiveCoefficient,
             short NegativeCoefficient, short Offset, uint DeadBand,
@@ -124,7 +136,7 @@ namespace PadForge.Engine
             bool HasConditionData, uint EffectType, short SignedMagnitude,
             ushort Direction, uint Period, byte DeviceGain, int OverallGain,
             ushort LeftMotorSpeed, ushort RightMotorSpeed, int ConditionAxisCount,
-            ConditionSnapshot Axis0, ConditionSnapshot Axis1)
+            ConditionSnapshot Axis0, ConditionSnapshot Axis1, uint ConditionType, ForceEffect Beside)
         {
             internal static DirectionalSnapshot Capture(Vibration value, int overallGain)
             {
@@ -134,8 +146,29 @@ namespace PadForge.Engine
                     value.SignedMagnitude, value.Direction, value.Period, value.DeviceGain,
                     overallGain, value.LeftMotorSpeed, value.RightMotorSpeed, count,
                     count > 0 ? ConditionSnapshot.Capture(value.ConditionAxes[0]) : default,
-                    count > 1 ? ConditionSnapshot.Capture(value.ConditionAxes[1]) : default);
+                    count > 1 ? ConditionSnapshot.Capture(value.ConditionAxes[1]) : default,
+                    count > 0 ? value.Beside.ConditionType : 0, count > 0 ? value.Beside.Force : default);
             }
+
+            /// <summary>The force by itself, without the motor levels, which
+            /// follow the condition effect too. A frame without the condition
+            /// effect's kind is from a PC of an earlier version
+            /// (OutputEffectCodec). It has the strongest effect alone, which is
+            /// the force unless it is of a condition's kind.</summary>
+            internal DirectionalSnapshot Force()
+            {
+                var force = ConditionType != 0 ? Beside
+                    : IsConditionEffect(EffectType) ? default
+                    : new ForceEffect(EffectType, SignedMagnitude, Direction, Period);
+                return new(force.SignedMagnitude != 0, false, force.EffectType, force.SignedMagnitude, force.Direction,
+                    force.Period, DeviceGain, OverallGain, 0, 0, 0, default, default, 0, default);
+            }
+
+            /// <summary>The condition effect by itself, with its own
+            /// kind.</summary>
+            internal DirectionalSnapshot Condition()
+                => new(false, true, ConditionType != 0 ? ConditionType : EffectType, 0, 0, 0, DeviceGain, OverallGain,
+                    0, 0, ConditionAxisCount, Axis0, Axis1, 0, default);
         }
 
         // Software auto-center spring (generic SDL wheels) change detection
@@ -315,7 +348,7 @@ namespace PadForge.Engine
             if (device.HasHaptic)
             {
                 StopAndDestroySpring(device);
-                StopAndDestroyHapticEffect(device);
+                StopAndDestroyGameEffects(device);
                 ReleaseCentering(device);
             }
             else if (device.HasRumble)
@@ -424,8 +457,8 @@ namespace PadForge.Engine
             // rule the auto-center spring keeps with rumble (HoldsOnlyTheSpring).
             if (device.HasHaptic && CenteringHoldsAnEffect && RoomOf(device.HapticHandle) == EffectRoom.One)
             {
-                if (_main.Created)
-                    StopAndDestroyHapticEffect(device);
+                if (GameHoldsAnEffect)
+                    StopAndDestroyGameEffects(device);
                 LeftMotorSpeed = 0;
                 RightMotorSpeed = 0;
                 IsActive = true;
@@ -463,11 +496,17 @@ namespace PadForge.Engine
                 bool success;
                 if (snapshot.HasConditionData && snapshot.ConditionAxisCount > 0)
                 {
-                    success = SetConditionHapticForces(device, snapshot, overallGain);
+                    success = SetForceAndCondition(device, snapshot, overallGain);
+                }
+                else if (EndCondition(device) && _forceSent == snapshot.Force())
+                {
+                    // The condition effect ended, and the force goes on as it is.
+                    success = true;
                 }
                 else if (snapshot.HasDirectionalData)
                 {
                     success = SetDirectionalHapticForces(device, snapshot, overallGain);
+                    if (success) _forceSent = snapshot.Force();
                 }
                 else
                 {
@@ -521,6 +560,8 @@ namespace PadForge.Engine
             {
                 _cachedDirectional = null;
             }
+            EndCondition(device);
+            _forceSent = null;
 
             // ── Path 1b: Software auto-center spring (generic FFB wheels) ──
             // Non-vendor wheels routed through SDL get no firmware centering. When
@@ -768,9 +809,7 @@ namespace PadForge.Engine
         /// </summary>
         private bool SetDirectionalHapticForces(ISdlInputDevice device, DirectionalSnapshot v, int overallGain)
         {
-            // Apply device-level and overall gains to magnitude.
-            double gainScale = (v.DeviceGain / 255.0) * (overallGain / 100.0);
-            short scaledMag = (short)Math.Clamp(v.SignedMagnitude * gainScale, -10000, 10000);
+            short scaledMag = ScaledMagnitude(v, overallGain);
 
             if (scaledMag == 0)
             {
@@ -856,31 +895,136 @@ namespace PadForge.Engine
             return ApplyHapticEffect(device, ref effect);
         }
 
+        /// <summary>The magnitude with the device-level and overall
+        /// gains.</summary>
+        private static short ScaledMagnitude(in DirectionalSnapshot v, int overallGain)
+        {
+            double gainScale = (v.DeviceGain / 255.0) * (overallGain / 100.0);
+            return (short)Math.Clamp(v.SignedMagnitude * gainScale, -10000, 10000);
+        }
+
+        /// <summary>
+        /// Plays a game's condition effect and, beside it, the game's force. SDL
+        /// gives each an id of its own, and the device plays them at once. Each
+        /// is updated when it changed. The condition effect used to take the
+        /// force's place, so a wheel had no steering force while a game played
+        /// a spring or a damper.
+        /// <para>A device without room for both refuses the one it is asked
+        /// for last and goes on with the other (SDL_dinputhaptic.c
+        /// SDL_DINPUT_HapticNewEffect, SDL_syshaptic.c
+        /// SDL_SYS_HapticNewEffect). The refused one is tried alone, once per
+        /// device, to learn whether it is about room, as centering does it
+        /// (<see cref="ApplyCenteringEffect"/>). A device that holds one effect
+        /// has the force, and the condition effect while no force
+        /// plays.</para>
+        /// <para>A device that does not list the condition effect plays the
+        /// force, or rumbles while there is none.</para>
+        /// </summary>
+        private bool SetForceAndCondition(ISdlInputDevice device, DirectionalSnapshot v, int overallGain)
+        {
+            var force = v.Force();
+            var condition = v.Condition();
+            bool listed = SdlConditionType(device, condition.EffectType) != 0;
+            if (!listed)
+                ReleaseCondition(device);
+
+            if (ScaledMagnitude(force, overallGain) == 0)
+            {
+                if (!listed)
+                    return SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
+                if (_main.Created)
+                    StopAndDestroyHapticEffect(device);
+                return (_condition.Created && _conditionAsked == condition) || AskForCondition(device, condition, overallGain);
+            }
+
+            IntPtr haptic = device.HapticHandle;
+            // Centering's effect counts as one the device holds.
+            bool learns = RoomOf(haptic) == EffectRoom.Unknown && !CenteringHoldsAnEffect;
+            if (RoomOf(haptic) == EffectRoom.One)
+            {
+                ReleaseCondition(device);
+                _conditionAsked = condition;
+            }
+
+            bool pushes = SetForceBesideCondition(device, force, v, overallGain);
+            if (!pushes && _condition.Created && !_forceRefused)
+            {
+                // The force goes first: the condition effect makes room for it.
+                ReleaseCondition(device);
+                pushes = SetForceBesideCondition(device, force, v, overallGain);
+                if (pushes) _conditionAsked = condition;
+                if (learns)
+                    NoteRoom(device, pushes ? EffectRoom.One : EffectRoom.Enough, pushes
+                        ? "holds one effect: a game's force has it and the condition effect waits"
+                        : "refused a game's force even alone");
+            }
+            if (pushes) _forceRefused = false;
+            else if (!_condition.Created) _forceRefused = true;
+
+            if (!listed || _conditionAsked == condition)
+                return pushes || _condition.Created;
+            bool resists = AskForCondition(device, condition, overallGain);
+            if (pushes && resists)
+                NoteRoom(device, EffectRoom.Enough, "runs a game's condition effect beside its force");
+            else if (pushes && learns)
+            {
+                StopAndDestroyHapticEffect(device);
+                if (AskForCondition(device, condition, overallGain))
+                {
+                    NoteRoom(device, EffectRoom.One, "holds one effect: a game's force has it and the condition effect waits");
+                    ReleaseCondition(device);
+                }
+                else NoteRoom(device, EffectRoom.Enough, "refused a game's condition effect even alone");
+                pushes = SetForceBesideCondition(device, force, v, overallGain);
+            }
+            // Refused beside a force that plays, it is asked for again when it
+            // changed. With neither of the two on the device, both are.
+            _conditionAsked = pushes || resists ? condition : null;
+            return pushes || resists;
+        }
+
+        private bool SetForceBesideCondition(ISdlInputDevice device, in DirectionalSnapshot force, in DirectionalSnapshot v, int overallGain)
+        {
+            if (_forceSent == force) return true;
+            if (!SetDirectionalHapticForces(device,
+                    force with { LeftMotorSpeed = v.LeftMotorSpeed, RightMotorSpeed = v.RightMotorSpeed }, overallGain))
+                return false;
+            _forceSent = force;
+            return true;
+        }
+
+        private bool AskForCondition(ISdlInputDevice device, in DirectionalSnapshot condition, int overallGain)
+        {
+            bool taken = SetConditionHapticForces(device, condition, overallGain);
+            _conditionAsked = condition;
+            return taken;
+        }
+
+        /// <summary>SDL's type of a condition effect, or 0 when the device does
+        /// not list it.</summary>
+        private static ushort SdlConditionType(ISdlInputDevice device, uint effectType)
+        {
+            uint type = effectType switch
+            {
+                FfbEffectTypes.Spring   => SDL_HAPTIC_SPRING,
+                FfbEffectTypes.Damper   => SDL_HAPTIC_DAMPER,
+                FfbEffectTypes.Inertia  => SDL_HAPTIC_INERTIA,
+                FfbEffectTypes.Friction => SDL_HAPTIC_FRICTION,
+                _ => 0
+            };
+            return (ushort)(device.HapticFeatures & type);
+        }
+
         /// <summary>
         /// Sends a condition effect (spring/damper/friction/inertia) to an SDL haptic device
-        /// with full per-axis coefficients. Falls back to scalar rumble if unsupported.
+        /// with full per-axis coefficients.
         /// </summary>
         private bool SetConditionHapticForces(ISdlInputDevice device, DirectionalSnapshot v, int overallGain)
         {
-            uint features = device.HapticFeatures;
-            uint effectType = v.EffectType;
-
-            ushort sdlCondType = effectType switch
-            {
-                FfbEffectTypes.Spring   => (ushort)SDL_HAPTIC_SPRING,
-                FfbEffectTypes.Damper   => (ushort)SDL_HAPTIC_DAMPER,
-                FfbEffectTypes.Inertia  => (ushort)SDL_HAPTIC_INERTIA,
-                FfbEffectTypes.Friction => (ushort)SDL_HAPTIC_FRICTION,
-                _ => 0
-            };
-
-            if (sdlCondType == 0 || (features & sdlCondType) == 0)
-                return SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
-
             double gainScale = (v.DeviceGain / 255.0) * (overallGain / 100.0);
 
             var effect = new SDL_HapticEffect();
-            effect.condition.type = sdlCondType;
+            effect.condition.type = SdlConditionType(device, v.EffectType);
             effect.condition.direction.type = SDL_HAPTIC_CARTESIAN;
             effect.condition.direction.dir0 = 1;
             effect.condition.length = SDL_HAPTIC_INFINITY;
@@ -918,7 +1062,7 @@ namespace PadForge.Engine
                 }
             }
 
-            return ApplyHapticEffect(device, ref effect);
+            return ApplyEffect(device, ref effect, _condition);
         }
 
         /// <summary>The one predicate for "this device may hold the software
@@ -1299,19 +1443,19 @@ namespace PadForge.Engine
         private bool ApplyCenteringEffect(ISdlInputDevice device, ref SDL_HapticEffect effect, EffectSlot slot)
         {
             IntPtr haptic = device.HapticHandle;
-            if (RoomOf(haptic) == EffectRoom.One && _main.Created)
-                StopAndDestroyHapticEffect(device);
+            if (RoomOf(haptic) == EffectRoom.One && GameHoldsAnEffect)
+                StopAndDestroyGameEffects(device);
             if (ApplyEffect(device, ref effect, slot))
             {
-                if (_main.Created)
+                if (GameHoldsAnEffect)
                     NoteRoom(device, EffectRoom.Enough, "runs Vehicle mode's centering beside the game's effect");
                 else if (CenteringEffectsCreated() > 1)
                     NoteRoom(device, EffectRoom.Enough, "runs two of Vehicle mode's centering effects at once");
                 return true;
             }
-            if (!_main.Created || RoomOf(haptic) != EffectRoom.Unknown)
+            if (!GameHoldsAnEffect || RoomOf(haptic) != EffectRoom.Unknown)
                 return false;
-            StopAndDestroyHapticEffect(device);
+            StopAndDestroyGameEffects(device);
             if (ApplyEffect(device, ref effect, slot))
             {
                 NoteRoom(device, EffectRoom.One, "holds one effect: Vehicle mode's centering keeps it and the game waits");
@@ -1334,12 +1478,12 @@ namespace PadForge.Engine
         {
             ReleaseCentering(device);
             bool alone = snapshot.HasConditionData && snapshot.ConditionAxisCount > 0
-                ? SetConditionHapticForces(device, snapshot, overallGain)
+                ? SetForceAndCondition(device, snapshot, overallGain)
                 : SetDirectionalHapticForces(device, snapshot, overallGain);
             if (alone)
             {
                 NoteRoom(device, EffectRoom.One, "holds one effect: Vehicle mode's centering keeps it and the game waits");
-                StopAndDestroyHapticEffect(device);
+                StopAndDestroyGameEffects(device);
                 return true;
             }
             NoteRoom(device, EffectRoom.Enough, "refused the game's effect even alone");
@@ -1484,18 +1628,49 @@ namespace PadForge.Engine
         {
             if (slot == _spring) StopAndDestroySpring(device);
             else if (slot == _main) StopAndDestroyHapticEffect(device);
+            else if (slot == _condition) ReleaseCondition(device);
             else DestroyEffectIn(device, slot);
         }
 
         /// <summary>
         /// Stops and destroys the main haptic effect if one is active. The
-        /// auto-center spring is not touched.
+        /// game's condition effect and the auto-center spring are not touched.
         /// </summary>
         private void StopAndDestroyHapticEffect(ISdlInputDevice device)
         {
             _cachedDirectional = null;
+            _forceSent = null;
             _scalarNeedsWrite = true;
             DestroyEffectIn(device, _main);
+        }
+
+        /// <summary>The device holds an effect of the game's, or
+        /// rumble.</summary>
+        private bool GameHoldsAnEffect => _main.Created || _condition.Created;
+
+        private void StopAndDestroyGameEffects(ISdlInputDevice device)
+        {
+            StopAndDestroyHapticEffect(device);
+            EndCondition(device);
+        }
+
+        /// <summary>Takes the game's condition effect off the device. The
+        /// game can still play it.</summary>
+        private void ReleaseCondition(ISdlInputDevice device)
+        {
+            _cachedDirectional = null;
+            _conditionAsked = null;
+            DestroyEffectIn(device, _condition);
+        }
+
+        /// <summary>The game plays no condition effect any more. True when it
+        /// did until now.</summary>
+        private bool EndCondition(ISdlInputDevice device)
+        {
+            bool played = _conditionAsked.HasValue;
+            ReleaseCondition(device);
+            _forceRefused = false;
+            return played;
         }
 
         /// <summary>Stops and destroys the auto-center spring if one is held.</summary>

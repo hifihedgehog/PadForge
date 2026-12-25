@@ -929,7 +929,8 @@ namespace PadForge.Common.Input
                     // until the pass completes.
                     macro.RunReleasedFireToCompletion =
                         (macro.TriggerMode == MacroTriggerMode.SinglePress
-                         || macro.TriggerMode == MacroTriggerMode.ShortPress)
+                         || macro.TriggerMode == MacroTriggerMode.ShortPress
+                         || (macro.TriggerMode == MacroTriggerMode.OnRelease && StopsAtTheRelease(macro)))
                         && !triggerActive;
                     // #237: resume from a combo-break park (0 = the top).
                     macro.CurrentActionIndex = macro.ComboResumeIndex;
@@ -3143,6 +3144,14 @@ namespace PadForge.Common.Input
                 if (!IsContinuousAction(acts[i].Type)) return false;
             return true;
         }
+
+        /// <summary>Whether the stop at the release is this run's end: its
+        /// repeat is Until Release, or its steps are all continuous and no
+        /// next press ends them. An On Release run starts with the trigger
+        /// up, so that stop would end it before its first step.</summary>
+        private static bool StopsAtTheRelease(MacroItem macro)
+            => macro.RepeatMode == MacroRepeatMode.UntilRelease
+                || (macro.RepeatMode != MacroRepeatMode.UntilNextPress && AllActionsContinuous(macro));
 
         /// <summary>
         /// Advances and executes the macro's action sequence.
@@ -6079,7 +6088,8 @@ namespace PadForge.Common.Input
                     // until the pass completes.
                     macro.RunReleasedFireToCompletion =
                         (macro.TriggerMode == MacroTriggerMode.SinglePress
-                         || macro.TriggerMode == MacroTriggerMode.ShortPress)
+                         || macro.TriggerMode == MacroTriggerMode.ShortPress
+                         || (macro.TriggerMode == MacroTriggerMode.OnRelease && StopsAtTheRelease(macro)))
                         && !triggerActive;
                     // #237: resume from a combo-break park (0 = the top).
                     macro.CurrentActionIndex = macro.ComboResumeIndex;

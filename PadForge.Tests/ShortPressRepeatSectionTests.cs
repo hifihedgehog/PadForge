@@ -118,6 +118,70 @@ namespace PadForge.Tests
             Assert.Equal(0, Tick(im, macros, held: false));
         }
 
+        /// <summary>An On Release run begins after the release too, and with
+        /// Until Release, or with continuous steps alone, it was ended on the
+        /// pass it began: the macro did nothing. It runs its steps once at
+        /// each release, and the picker closes Until Release off here as
+        /// well.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void OnRelease_WithNothingToEndIt_RunsOnePassAtEachRelease(bool continuous, bool extended)
+        {
+            var im = new InputManager();
+            var m = Macro(continuous ? MacroRepeatMode.Once : MacroRepeatMode.UntilRelease, count: 5, repeatDelayMs: 0);
+            m.TriggerMode = MacroTriggerMode.OnRelease;
+            Assert.False(m.SupportsUntilReleaseRepeat);
+            if (extended)
+            {
+                m.TriggerButtons = 0;
+                m.TriggerCustomButtons = "00000001,00000000,00000000,00000000";
+            }
+            if (continuous)
+            {
+                m.Actions.Clear();
+                m.Actions.Add(new MacroAction
+                {
+                    Type = MacroActionType.MouseMove, AxisTarget = MacroAxisTarget.RightStickX, MouseSensitivity = 10,
+                });
+            }
+            var macros = new[] { m };
+
+            // What a pass did: the pointer's way, or the axis the step writes.
+            int Did(bool held)
+            {
+                int axis;
+                if (extended)
+                {
+                    var raw = RawHidState.Create(8, 32, 1);
+                    if (held) raw.Buttons[0] = 1;
+                    raw.Axes[3] = short.MaxValue;
+                    im.EvaluateSlotMacrosExtended(ref raw, macros);
+                    axis = raw.Axes[2];
+                }
+                else
+                {
+                    var gp = new Gamepad { Buttons = held ? Gamepad.A : (ushort)0, ThumbRX = short.MaxValue };
+                    im.EvaluateSlotMacros(ref gp, macros);
+                    axis = gp.LeftTrigger;
+                }
+                int moved = InputManager.DrainPendingMouseMoveForTests().Dx;
+                return continuous ? moved : axis;
+            }
+
+            InputManager.DrainPendingMouseMoveForTests();
+            for (int press = 0; press < 2; press++)
+            {
+                Assert.Equal(0, Did(held: false));
+                Assert.Equal(0, Did(held: true));
+                Assert.NotEqual(0, Did(held: false));
+                for (int i = 0; i < 3; i++) Assert.Equal(0, Did(held: false));
+                Assert.False(m.IsExecuting);
+            }
+        }
+
         /// <summary>The editor matches the engine: the section shows, and
         /// only the dead option is closed off.</summary>
         [Fact]

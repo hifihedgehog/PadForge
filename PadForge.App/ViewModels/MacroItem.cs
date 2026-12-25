@@ -2035,20 +2035,21 @@ namespace PadForge.ViewModels
             _triggerMode != MacroTriggerMode.Turbo &&
             _triggerMode != MacroTriggerMode.Toggle;
 
-        /// <summary>False for ShortPress, where Until Release is the one
-        /// repeat setting the engine ignores.
+        /// <summary>False for ShortPress and OnRelease, where Until Release
+        /// is the one repeat setting the engine ignores.
         ///
-        /// <para>A ShortPress run starts with the trigger ALREADY released, so
-        /// the deferred-completion flag is set and the until-release branch
-        /// can never run. That is true of Until Release only. A fixed count
-        /// works there exactly as it does elsewhere, because the executor arms
-        /// RemainingRepeats from RepeatCount for every mode and decrements it
-        /// independently of that flag. Hiding the whole section for ShortPress
-        /// therefore hid a live setting: a loaded or mode-switched fixed
-        /// repeat kept running with no way to see or edit it.</para></summary>
+        /// <para>Their run starts with the trigger ALREADY released, so the
+        /// deferred-completion flag is set and the until-release branch can
+        /// never run: a macro with the pair runs its steps once. That is true
+        /// of Until Release only. A fixed count works there exactly as it does
+        /// elsewhere, because the executor arms RemainingRepeats from
+        /// RepeatCount for every mode and decrements it independently of that
+        /// flag. Hiding the whole section for ShortPress therefore hid a live
+        /// setting: a loaded or mode-switched fixed repeat kept running with
+        /// no way to see or edit it.</para></summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool SupportsUntilReleaseRepeat =>
-            _triggerMode != MacroTriggerMode.ShortPress;
+            _triggerMode is not (MacroTriggerMode.ShortPress or MacroTriggerMode.OnRelease);
 
         /// <summary>Tooltip for the inline interval row, following the
         /// active mode (the TriggerPressWindowToolTip idiom): the turbo

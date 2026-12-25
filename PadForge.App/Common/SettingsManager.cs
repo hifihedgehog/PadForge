@@ -1093,6 +1093,19 @@ namespace PadForge.Common.Input
                     return ps;
                 }
 
+                // A Wii Balance Board has no sticks. SDL hands its four
+                // corner load cells over on the stick axes (SDL_gamepad.c,
+                // the board's mapping), and a cell counts up from a zero of
+                // its own, so every default below held both sticks down and
+                // to the right, with nobody on the board as well. The sources
+                // made of the cells, Balance Total Weight and the two leans,
+                // are the user's to place.
+                if (ud.IsBalanceBoard)
+                {
+                    ps.UpdateChecksum();
+                    return ps;
+                }
+
                 if (outputType == Engine.VirtualControllerType.Vr)
                 {
                     // VR auto-mapping (issue #49): one gamepad drives both VR

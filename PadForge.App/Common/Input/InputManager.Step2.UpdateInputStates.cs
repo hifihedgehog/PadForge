@@ -1551,7 +1551,10 @@ namespace PadForge.Common.Input
                         _combinedVibration.SignedMagnitude = Share(_combinedVibration.SignedMagnitude);
                         _combinedVibration.WavePlacement = ShareOf(_combinedVibration.WavePlacement);
                         var beside = _combinedVibration.Beside.Force;
-                        _combinedVibration.Beside = _combinedVibration.Beside with { Force = beside with { WavePlacement = ShareOf(beside.WavePlacement) } };
+                        _combinedVibration.Beside = _combinedVibration.Beside with
+                        {
+                            Force = beside with { SignedMagnitude = Share(beside.SignedMagnitude), WavePlacement = ShareOf(beside.WavePlacement) },
+                        };
                         var axes = _combinedVibration.ConditionAxes;
                         if (_combinedVibration.HasConditionData && axes != null && _combinedVibration.ConditionAxisCount > 0)
                         {

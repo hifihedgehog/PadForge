@@ -105,7 +105,7 @@ namespace PadForge.Tests
                 var (strength, placement) = spring ? (sent.Beside.Force.SignedMagnitude, sent.Beside.Force.WavePlacement)
                     : (sent.SignedMagnitude, sent.WavePlacement);
                 Assert.Equal(1000, placement.Offset);
-                if (!spring) Assert.Equal(3000, strength);
+                Assert.Equal(3000, strength);
             });
         }
 

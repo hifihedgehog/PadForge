@@ -430,10 +430,9 @@ namespace PadForge.Tests
         }
 
         /// <summary>A controller switched off sends nothing, so its keys, its
-        /// buttons and the mouse are given back, and so is what a macro with
-        /// no actions held for it, as an import makes one for each input its
-        /// file unmaps. Its other macros go on running and keep their
-        /// triggers.</summary>
+        /// buttons and the mouse are given back, and so is what its macros
+        /// held, since they rest. One that can turn a controller on again goes
+        /// on running and keeps its trigger.</summary>
         [Fact]
         public void ASwitchedOffController_HoldsOnlyWhatItsMacrosActOn()
         {
@@ -441,9 +440,10 @@ namespace PadForge.Tests
             Row("ButtonA", "Button 0");
             Macro(null, e => e.RawButton = 3);
             Macro(null, e => { e.SourceDescriptor = "Axis 2"; e.HalfAxis = true; e.Invert = true; });
-            foreach (var act in new Action<MacroItem.TriggerInputEntry>[]
-                     { e => e.RawButton = 4, e => { e.SourceDescriptor = "Axis 2"; e.HalfAxis = true; } })
-                Macro(null, act).Actions.Add(new MacroAction { Type = MacroActionType.Delay });
+            Macro(null, e => { e.SourceDescriptor = "Axis 2"; e.HalfAxis = true; }).Actions
+                .Add(new MacroAction { Type = MacroActionType.Delay });
+            Macro(null, e => e.RawButton = 4).Actions
+                .Add(new MacroAction { Type = MacroActionType.ProfileShortcut, ProfileShortcutMode = SwitchProfileMode.ToggleVCsDisabled });
             var (buttons, mouse) = Collect(_mouse);
             Assert.Equal(new[] { 0, 3, 4 }, buttons.Order());
             Assert.Equal(MouseParts.Movement | MouseParts.UprightWheel, mouse.Always);
@@ -451,7 +451,7 @@ namespace PadForge.Tests
             SettingsManager.SlotEnabled[Slot] = false;
             (buttons, mouse) = Collect(_mouse);
             Assert.Equal(new[] { 4 }, buttons);
-            Assert.Equal(MouseParts.WheelUp, mouse.Always);
+            Assert.Equal(MouseParts.None, mouse.Always);
         }
 
         /// <summary>A Mouse Position mapping reads the pointer, so the

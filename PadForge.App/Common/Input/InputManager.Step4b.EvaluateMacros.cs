@@ -2384,19 +2384,24 @@ namespace PadForge.Common.Input
         /// virtual controller on: Turn Virtual Controllers On or Off, or a
         /// switch to another profile, whose controllers may be on. Only Show
         /// or Hide the Window cannot.</summary>
+        internal static bool CanTurnAControllerOn(MacroItem macro)
+        {
+            if (macro == null || !macro.IsEnabled) return false;
+            for (int i = 0; i < macro.Actions.Count; i++)
+                if (macro.Actions[i] is { Type: MacroActionType.ProfileShortcut } step
+                    && step.ProfileShortcutMode != SwitchProfileMode.ToggleWindow)
+                    return true;
+            return false;
+        }
+
+        /// <summary>Whether a macro of any slot can (<see cref="CanTurnAControllerOn"/>).</summary>
         internal static bool AnyMacroCanTurnAControllerOn(MacroItem[][] slots)
         {
             foreach (var macros in slots)
             {
                 if (macros == null) continue;
                 foreach (var macro in macros)
-                {
-                    if (macro == null || !macro.IsEnabled) continue;
-                    for (int i = 0; i < macro.Actions.Count; i++)
-                        if (macro.Actions[i] is { Type: MacroActionType.ProfileShortcut } step
-                            && step.ProfileShortcutMode != SwitchProfileMode.ToggleWindow)
-                            return true;
-                }
+                    if (CanTurnAControllerOn(macro)) return true;
             }
             return false;
         }

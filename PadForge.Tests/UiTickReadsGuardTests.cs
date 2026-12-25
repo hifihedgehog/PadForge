@@ -119,6 +119,7 @@ namespace PadForge.Tests
             ["engine.MacroSnapshots"] = (TickWrite, null),
             // Looks through the macros that the same tick has just handed over.
             ["engine.AnyMacroCanTurnAControllerOn"] = (TickWrite, null),
+            ["engine.CanTurnAControllerOn"] = (TickWrite, null),
             ["engine._deviceSlotConfigs"] = (TickWrite, null),
             ["engine._kbmConfigs"] = (TickWrite, null),
             ["engine._midiConfigs"] = (TickWrite, null),

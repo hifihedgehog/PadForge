@@ -983,39 +983,7 @@ namespace PadForge.Services
             foreach (var pad in _mainVm.Pads)
             {
                 if (pad?.Macros == null) continue;
-                foreach (var mac in pad.Macros)
-                {
-                    if (mac == null) continue;
-                    mac.WasTriggerActive = false;
-                    mac.TriggerHoldStartUtc = DateTime.MinValue;
-                    mac.TriggerHoldFired = false;
-                    mac.TriggerPressStreak = 0;
-                    mac.TriggerLastPressUtc = DateTime.MinValue;
-                    mac.ToggleTriggerLatched = false;
-                    mac.ToggleRawWasActive = false;
-                    mac.IsExecuting = false;
-                    mac.CurrentActionIndex = 0;
-                    mac.ComboResumeIndex = 0;
-                    mac.AwaitReleaseAfterBreak = false;
-                    mac.RunReleasedFireToCompletion = false;
-                    // ACTION-level latches too (round five, X11). Toggle
-                    // latches live on the MacroAction, survive a stop
-                    // exactly like the trigger fields above, and
-                    // ApplyMacroLatches re-asserts them on the first pass
-                    // after a restart: a latched button, key, mouse button,
-                    // axis, or wheel came back with no user input. Disabling
-                    // a macro already clears the same five.
-                    if (mac.Actions == null) continue;
-                    foreach (var act in mac.Actions)
-                    {
-                        if (act == null) continue;
-                        act.VcToggleLatched = false;
-                        act.KeyToggleLatched = false;
-                        act.MouseToggleLatched = false;
-                        act.VcAxisToggleLatched = false;
-                        act.WheelToggleLatched = false;
-                    }
-                }
+                foreach (var mac in pad.Macros) mac?.ForgetRun();
             }
 
             // Create engine with the configured polling interval.
@@ -11499,12 +11467,38 @@ namespace PadForge.Services
             return true;
         }
 
+        private readonly List<MacroItem> _macrosOfOffSlot = new();
+
+        /// <summary>The macros of <paramref name="slot"/> the engine runs: all
+        /// of them, or while the controller is turned off those that can turn
+        /// one on again.</summary>
+        internal System.Collections.Generic.IList<MacroItem> MacrosThatRun(int slot, System.Collections.Generic.IList<MacroItem> macros)
+        {
+            if (SlotIsOn(slot)) return macros;
+            _macrosOfOffSlot.Clear();
+            for (int i = 0; i < macros.Count; i++)
+                if (InputManager.CanTurnAControllerOn(macros[i])) _macrosOfOffSlot.Add(macros[i]);
+            return _macrosOfOffSlot;
+        }
+
+        /// <summary>A macro the engine did not read until now starts anew: one
+        /// whose controller was off meanwhile still holds the place its run
+        /// was cut off at.</summary>
+        internal static void ForgetRunsOfNewcomers(MacroItem[] before, MacroItem[] now)
+        {
+            if (now == null) return;
+            foreach (var macro in now)
+                if (macro != null && (before == null || Array.IndexOf(before, macro) < 0)) macro.ForgetRun();
+        }
+
         /// <summary>
         /// Pushes the current macro lists from PadViewModels to the engine's
         /// MacroSnapshots array. The engine reads these atomically each cycle.
         /// Called on each UI pass: 30 Hz while the window can render or a duty
         /// needs that rate, else the parked tick once a second and each requested
-        /// pass.
+        /// pass. Of a controller that is turned off only the macros run that can
+        /// turn one on again, as the engine idles while every controller is off
+        /// and none has such a macro (UpdateIdleState).
         /// </summary>
         private void SyncMacroSnapshots()
         {
@@ -11521,11 +11515,14 @@ namespace PadForge.Services
                 // (IsExecuting, CurrentActionIndex, etc.) is read/written by
                 // the engine thread, but the properties themselves are simple
                 // fields that don't need locking for this use case.
-                MacroItem[] snapshot = SameMacros(_inputManager.MacroSnapshots[i], padVm.Macros)
-                    ? _inputManager.MacroSnapshots[i]
-                    : TakeMacroSnapshot(padVm.Macros);
-                if (!ReferenceEquals(_inputManager.MacroSnapshots[i], snapshot))
+                var macros = MacrosThatRun(i, padVm.Macros);
+                MacroItem[] before = _inputManager.MacroSnapshots[i];
+                MacroItem[] snapshot = SameMacros(before, macros) ? before : TakeMacroSnapshot(macros);
+                if (!ReferenceEquals(before, snapshot))
+                {
+                    ForgetRunsOfNewcomers(before, snapshot);
                     _inputManager.MacroSnapshots[i] = snapshot;
+                }
 
                 bool wants = SoundMacroService.SnapshotWantsControllerAudio(snapshot);
                 if (wants != _lastSlotWantsMacroAudio[i])
@@ -17689,10 +17686,9 @@ namespace PadForge.Services
         /// layer ate its key on every layer, and the key typed nowhere where
         /// the macro could not fire.</para>
         ///
-        /// <para>The macros of a slot switched off go on running and keep
-        /// their triggers. One with no actions only holds its input back for
-        /// the slot, as an import makes one for each input its file unmaps,
-        /// and a slot that is off holds nothing back.</para></summary>
+        /// <para>A slot switched off holds nothing back but the triggers of
+        /// the macros that go on running there, those that can turn a
+        /// controller on again (<see cref="MacrosThatRun"/>).</para></summary>
         internal static void CollectMacroTriggerKeys(UserDevice ud, Func<int, IEnumerable<MacroItem>> macrosOfSlot,
             HashSet<int> keys, HashSet<int> mouseButtons, List<InputManager.HookTriggerKey> layerGated,
             ConsumedMouse mouse = null)
@@ -17707,7 +17703,7 @@ namespace PadForge.Services
                 bool off = !SlotIsOn(slot);
                 foreach (var macro in macros)
                 {
-                    if (off && macro?.Actions.Count == 0) continue;
+                    if (off && !InputManager.CanTurnAControllerOn(macro)) continue;
                     var parts = mouse != null ? MacroTriggerMouse(macro, ud.InstanceGuid) : MouseParts.None;
                     if (parts != MouseParts.None)
                     {

@@ -185,6 +185,33 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>Forgets what the engine keeps in a macro while it reads
+        /// it: the trigger's last state, the run and the latches of its steps.
+        /// A macro read again after a stop would otherwise go on where it was
+        /// cut off, with no press.</summary>
+        internal void ForgetRun()
+        {
+            WasTriggerActive = false;
+            TriggerHoldStartUtc = DateTime.MinValue;
+            TriggerHoldFired = false;
+            TriggerPressStreak = 0;
+            TriggerLastPressUtc = DateTime.MinValue;
+            ToggleTriggerLatched = false;
+            ToggleRawWasActive = false;
+            IsExecuting = false;
+            CurrentActionIndex = 0;
+            ComboResumeIndex = 0;
+            AwaitReleaseAfterBreak = false;
+            RunReleasedFireToCompletion = false;
+            // The Toggle latches live on the steps, survive a stop as the
+            // fields above do, and ApplyMacroLatches sends them again on the
+            // first pass: a latched button, key, mouse button, axis or wheel
+            // came back with no input. Turning a macro off clears the same
+            // five.
+            if (Actions == null) return;
+            foreach (var action in Actions) action?.ClearVolatileLatches();
+        }
+
         // ─────────────────────────────────────────────
         //  Trigger condition
         //  A combination of buttons that must ALL be pressed

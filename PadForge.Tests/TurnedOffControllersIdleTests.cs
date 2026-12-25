@@ -72,4 +72,61 @@ public sealed class TurnedOffControllersIdleTests : IDisposable
         tick.Invoke(service, null);
         Assert.Equal(!padOnline, im.IsIdle);
     }
+
+    /// <summary>Of a controller that is turned off only the macros run that
+    /// can turn one on again, whatever else keeps the engine going. One cut
+    /// off in the middle of its run starts anew when its controller is on
+    /// again, and one that was read all along goes on.</summary>
+    [Fact]
+    public void ATurnedOffControllersMacros_RestUntilItIsOnAgain()
+    {
+        var vm = new MainViewModel();
+        MacroItem Add(MacroAction step)
+        {
+            var macro = new MacroItem { PadIndex = Slot };
+            macro.Actions.Add(step);
+            vm.Pads[Slot].Macros.Add(macro);
+            return macro;
+        }
+        var types = Add(new MacroAction { Type = MacroActionType.ToggleKey });
+        var turnsOn = Add(new MacroAction { Type = MacroActionType.ProfileShortcut, ProfileShortcutMode = SwitchProfileMode.ToggleVCsDisabled });
+
+        var im = new InputManager();
+        var service = new InputService(vm);
+        typeof(InputService).GetField("_inputManager", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(service, im);
+        var sync = typeof(InputService).GetMethod("SyncMacroSnapshots", BindingFlags.Instance | BindingFlags.NonPublic);
+        try
+        {
+            SettingsManager.SlotEnabled[Slot] = true;
+            sync.Invoke(service, null);
+            Assert.Equal(new[] { types, turnsOn }, im.MacroSnapshots[Slot]);
+
+            foreach (var macro in new[] { types, turnsOn })
+            {
+                macro.IsExecuting = true;
+                macro.CurrentActionIndex = 1;
+                macro.WasTriggerActive = true;
+            }
+            types.Actions[0].KeyToggleLatched = true;
+            SettingsManager.SlotEnabled[Slot] = false;
+            sync.Invoke(service, null);
+            Assert.Equal(new[] { turnsOn }, im.MacroSnapshots[Slot]);
+            var kept = im.MacroSnapshots[Slot];
+            sync.Invoke(service, null);
+            Assert.Same(kept, im.MacroSnapshots[Slot]);
+
+            SettingsManager.SlotEnabled[Slot] = true;
+            sync.Invoke(service, null);
+            Assert.Equal(new[] { types, turnsOn }, im.MacroSnapshots[Slot]);
+            Assert.False(types.IsExecuting);
+            Assert.Equal(0, types.CurrentActionIndex);
+            Assert.False(types.WasTriggerActive);
+            Assert.False(types.Actions[0].KeyToggleLatched);
+            Assert.True(turnsOn.IsExecuting);
+        }
+        finally
+        {
+            typeof(InputService).GetField("_inputManager", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(service, null);
+        }
+    }
 }

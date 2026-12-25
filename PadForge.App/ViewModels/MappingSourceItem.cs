@@ -1529,6 +1529,8 @@ namespace PadForge.ViewModels
                 Invert = false;
                 HalfAxis = false;
                 Bidirectional = false;
+                InvertOutput = false;
+                ParamAxisRelative = false;
                 DeadZone = 50;
                 _selectedInput = null;
                 OnPropertyChanged(nameof(SelectedInput));

@@ -126,6 +126,33 @@ namespace PadForge.Tests
             Assert.True(back.IsMouseTravelSource);
         }
 
+        /// <summary>Clear takes Moves Relatively off with the axis it was set
+        /// for. It stayed on, and a stick recorded next held its place like a
+        /// wheel (2026-12-25).</summary>
+        [Fact]
+        public void Clear_TakesMovesRelativelyOff_OnTheFirstLine()
+        {
+            var row = Row("Axis 3", _spinner);
+            row.ParamAxisRelative = true;
+            row.ClearCommand.Execute(null);
+            row.LoadDescriptor("Axis 0");
+            row.PrimarySourceDeviceGuid = _spinner.ToString();
+            var saved = new MappingSource();
+            row.StoreMouseTravel(saved);
+            Assert.Equal((false, false, false), (row.ParamAxisRelative, row.IsMouseTravelSource, saved.ParamAxisRelative));
+        }
+
+        [Fact]
+        public void Clear_TakesMovesRelativelyOff_OnAnAddedLine()
+        {
+            var added = Added("Axis 3", _spinner);
+            added.ParamAxisRelative = true;
+            added.ClearCommand.Execute(null);
+            added.Descriptor = "Axis 0";
+            added.DeviceGuid = _spinner.ToString();
+            Assert.Equal((false, false, false), (added.ParamAxisRelative, added.IsMouseTravelSource, added.ToDomain().ParamAxisRelative));
+        }
+
         [Fact]
         public void TheWheelsTakeTheTravelLine()
         {

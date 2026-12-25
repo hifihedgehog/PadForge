@@ -1898,6 +1898,10 @@ namespace PadForge.ViewModels
                 IsInverted = false;
                 IsHalfAxis = false;
                 IsBidirectional = false;
+                // Two more marks on how the axis is read, as the three above.
+                // The next axis on the row starts without them.
+                InvertOutput = false;
+                ParamAxisRelative = false;
                 MappingDeadZone = 50;
                 PrimarySourceDeviceGuid = "";
                 PrimarySourceDeviceLabel = "";

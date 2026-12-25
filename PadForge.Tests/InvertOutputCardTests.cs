@@ -212,6 +212,23 @@ namespace PadForge.Tests
                 m.PrimaryKindSource?.ParamRapidTriggerDistance);
         }
 
+        /// <summary>A row's own Clear takes Flip Output off with the half axis
+        /// it was set for. It stayed on, and the next half axis recorded on the
+        /// row pressed its button at rest (2026-12-25).</summary>
+        [Fact]
+        public void Clear_TakesFlipOutputOff()
+        {
+            var row = new MappingItem("A", "ButtonA", MappingCategory.Buttons);
+            row.LoadDescriptor("HAxis 2");
+            row.InvertOutput = true;
+            row.ClearCommand.Execute(null);
+
+            var added = new MappingSourceItem { Kind = "Direct", Descriptor = "Axis 2", HalfAxis = true, InvertOutput = true };
+            added.ClearCommand.Execute(null);
+
+            Assert.Equal((false, false), (row.InvertOutput, added.InvertOutput));
+        }
+
         [Fact]
         public void TheSourcesLineOffersTheSwitchGatedOnApplicability()
         {

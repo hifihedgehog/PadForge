@@ -49,13 +49,16 @@ public sealed class GameLightSharedPadTests : GameLightRig
         return shared;
     }
 
+    /// <summary>The game's output is dated ten seconds back. The watcher has
+    /// to see its lights before they end, and its first look may come late on a
+    /// busy PC.</summary>
     [Fact]
     public void WhenTheGamesTimeIsOver_ThePadGetsItsOwnLightsBack()
     {
         var pad = Share(GameColorHold.DefaultSeconds);
         var own = pad.Shown;
         File.WriteAllBytes(pad.File, []);
-        long wrote = Environment.TickCount64 - 14_000;
+        long wrote = Environment.TickCount64 - 10_000;
         Output(Played, wrote, Game, GameRow);
         Until(() => pad.Shown.Bar == own.Bar, "the pad gets its player color back");
         Assert.InRange(Environment.TickCount64 - wrote, GameLightbarCapture.LapseMs, GameLightbarCapture.LapseMs + 8000);

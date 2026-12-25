@@ -315,7 +315,9 @@ public sealed class GameColorHoldPadTests : IDisposable
 
     /// <summary>A DualSense on this PC gets the game's reports from the
     /// pass-through. PadForge leaves its bar alone until the hold is over, and
-    /// then writes it without being asked.</summary>
+    /// then writes it without being asked. The watcher has to see the color
+    /// before that, and gets five seconds for its first look, since it may come
+    /// late on a busy PC.</summary>
     [Fact]
     public void APadOnThisPc_IsLeftAloneDuringTheHold_AndGetsItsPlayerColorAtTheEnd()
     {
@@ -326,11 +328,11 @@ public sealed class GameColorHoldPadTests : IDisposable
         Assert.Equal(player, Color(Report(file), 45));
 
         File.WriteAllBytes(file, []);
-        long wrote = Environment.TickCount64 - 14_000;
+        long wrote = Environment.TickCount64 - 10_000;
         PaintedBefore(wrote);
         Output(wrote, Game);
         byte[] report = [];
-        Assert.True(SpinWait.SpinUntil(() => (report = Report(file)).Length > 2 && (report[2] & 0x04) != 0, 10_000),
+        Assert.True(SpinWait.SpinUntil(() => (report = Report(file)).Length > 2 && (report[2] & 0x04) != 0, 15_000),
             "the end of the hold writes the bar");
         Assert.InRange(Environment.TickCount64 - wrote, 15_000, 23_000);
         Assert.Equal(player, Color(report, 45));

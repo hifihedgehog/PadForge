@@ -61,12 +61,12 @@ namespace PadForge.Common.Input
         /// <summary>The effects PadForge keeps on the wheel, by id. The wheel
         /// holds sixteen at once and plays them together (hid-tmt300rs.c
         /// T300RS_MAX_EFFECTS, with the kernel handing each uploaded effect
-        /// its own id). The game's force has the first. Vehicle mode's
-        /// centering (#588) has the four after it: its spring, its damper,
-        /// its friction and its own constant force, so the wheel adds it to
-        /// whatever the game plays.</summary>
-        public const int GameEffect = 0, CenteringSpring = 1, CenteringDamper = 2, CenteringFriction = 3,
-            CenteringForce = 4;
+        /// its own id). The game's force has the first. The spring, the
+        /// damper and the friction have the three after it, a game's own
+        /// while it plays and Vehicle mode's (#588) otherwise, and the
+        /// centering force has the last, so the wheel adds it to whatever
+        /// the game plays.</summary>
+        public const int GameEffect = 0, Spring = 1, Damper = 2, Friction = 3, CenteringForce = 4;
 
         /// <summary>The ids in use, for <see cref="ResetDevice"/>.</summary>
         private const int EffectIds = 5;

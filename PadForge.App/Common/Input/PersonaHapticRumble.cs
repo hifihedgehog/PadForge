@@ -111,6 +111,7 @@ namespace PadForge.Common.Input
             scratch.Period = raw.Period;
             scratch.DeviceGain = raw.DeviceGain;
             scratch.ConditionAxisCount = raw.ConditionAxisCount;
+            scratch.Beside = raw.Beside;
             scratch.ConditionAxes = raw.ConditionAxes;
             return scratch;
         }

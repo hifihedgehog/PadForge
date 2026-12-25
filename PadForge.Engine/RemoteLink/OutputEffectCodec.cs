@@ -196,16 +196,19 @@ namespace PadForge.Engine.RemoteLink
         /// <paramref name="rangeLeftToWheel"/> is flag bit 3: the owner sends the wheel
         /// no range (#512). The range still rides the frame, so an owner from before
         /// the bit, whose decode reads bits 0 to 2 only, sets the range it always did.
-        /// <paramref name="centering"/> rides last, and only when it is not empty.</summary>
+        /// <paramref name="centering"/> rides last, and only when it is not empty.
+        /// <paramref name="forceBeside"/> is flag bit 4, with a condition effect: the
+        /// force is what plays beside it. Without the bit it is from a consumer that
+        /// sent the strongest effect's, which can be the condition's own strength.</summary>
         public static byte[] EncodeWheel(
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default)
+            CenteringTail centering = default, bool forceBeside = false)
         {
             Span<byte> frame = stackalloc byte[WheelFrameMax];
             int length = EncodeWheel(frame, hasCond, dir, force, peak, ac, effect, period, pc, nc, off, db, ps, ns,
-                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering);
+                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside);
             return frame[..length].ToArray();
         }
 
@@ -221,11 +224,12 @@ namespace PadForge.Engine.RemoteLink
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default)
+            CenteringTail centering = default, bool forceBeside = false)
         {
             int n = 0;
             into[n++] = (byte)Kind.Wheel;
-            into[n++] = (byte)((hasCond ? 1 : 0) | (dir ? 2 : 0) | (ledValid ? 4 : 0) | (rangeLeftToWheel ? 8 : 0));
+            into[n++] = (byte)((hasCond ? 1 : 0) | (dir ? 2 : 0) | (ledValid ? 4 : 0) | (rangeLeftToWheel ? 8 : 0)
+                | (forceBeside ? 16 : 0));
             BinaryPrimitives.WriteInt16LittleEndian(into[n..], force); n += 2;
             BinaryPrimitives.WriteInt16LittleEndian(into[n..], peak); n += 2;
             BinaryPrimitives.WriteInt32LittleEndian(into[n..], ac); n += 4;
@@ -299,16 +303,20 @@ namespace PadForge.Engine.RemoteLink
             /// <summary>Vehicle mode's centering (#588), empty from a consumer
             /// that sent none.</summary>
             public readonly CenteringTail Centering;
+            /// <summary>With a condition effect: <see cref="Force"/> plays
+            /// beside it.</summary>
+            public readonly bool ForceBeside;
             public WheelFrame(bool hasCond, bool dir, bool ledValid, short force, short peak,
                 short pc, short nc, short off, int ac, int period, int db, int ps, int ns,
                 int condGain, uint effect, ushort rangeDeg, ushort ledMask, bool rangeLeftToWheel = false,
-                CenteringTail centering = default)
+                CenteringTail centering = default, bool forceBeside = false)
             {
                 HasCond = hasCond; Dir = dir; LedValid = ledValid; Force = force; Peak = peak;
                 Pc = pc; Nc = nc; Off = off; Ac = ac; Period = period; Db = db; Ps = ps; Ns = ns;
                 CondGain = condGain; Effect = effect; RangeDeg = rangeDeg; LedMask = ledMask;
                 RangeLeftToWheel = rangeLeftToWheel;
                 Centering = centering;
+                ForceBeside = forceBeside;
             }
         }
 
@@ -432,7 +440,7 @@ namespace PadForge.Engine.RemoteLink
                         var wf = new WheelFrame(
                             (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0,
                             force, peak, pc, nc, off, ac, period, db, ps, ns, cg, eff, range, led,
-                            (flags & 8) != 0, centering);
+                            (flags & 8) != 0, centering, (flags & 16) != 0);
                         effect = new OutputEffect(kind, null, null, wf);
                         return true;
                     }

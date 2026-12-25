@@ -693,6 +693,12 @@ namespace PadForge.Engine
         public static bool IsPeriodicEffect(uint effectType) =>
             effectType >= FfbEffectTypes.Square && effectType <= FfbEffectTypes.SawDown;
 
+        /// <summary>True for the condition effect types
+        /// (spring/damper/inertia/friction), which answer the wheel's
+        /// position or speed and push nothing of their own.</summary>
+        public static bool IsConditionEffect(uint effectType) =>
+            effectType >= FfbEffectTypes.Spring && effectType <= FfbEffectTypes.Friction;
+
         /// <summary>Instantaneous -1..+1 multiplier for a periodic effect type at the
         /// current time, so a native wheel reproduces the waveform by sampling it each
         /// frame. Returns 1.0 for constant/ramp or a missing period (steady magnitude).</summary>
@@ -1616,6 +1622,12 @@ namespace PadForge.Engine
         /// <summary>Number of valid entries in ConditionAxes (1 for wheels, 2 for joysticks).</summary>
         public int ConditionAxisCount { get; set; }
 
+        /// <summary>The game's effects by kind while a condition effect plays,
+        /// for a wheel, which runs them side by side. The members above hold
+        /// the strongest effect of all and one condition effect, for a device
+        /// that plays one of the two.</summary>
+        public WheelEffects Beside { get; set; }
+
         public Vibration() { }
 
         public Vibration(ushort leftMotor, ushort rightMotor)
@@ -1625,11 +1637,43 @@ namespace PadForge.Engine
         }
     }
 
+    /// <summary>What a game plays on a wheel while a condition effect
+    /// plays.</summary>
+    /// <param name="ConditionType">The kind (FfbEffectTypes) of the effect in
+    /// <see cref="Vibration.ConditionAxes"/>. <see cref="Vibration.EffectType"/>
+    /// is the strongest effect's, which can be a force.</param>
+    /// <param name="Conditions">One condition effect of each kind.</param>
+    /// <param name="Force">The strongest constant, ramp or periodic effect.</param>
+    public readonly record struct WheelEffects(uint ConditionType, ConditionSet Conditions, ForceEffect Force);
+
+    /// <summary>A constant, ramp or periodic effect, in the units of
+    /// <see cref="Vibration"/>. A magnitude of 0 is no force.</summary>
+    public readonly record struct ForceEffect(uint EffectType, short SignedMagnitude, ushort Direction, uint Period);
+
+    /// <summary>The condition effects a game plays at once, the steering axis
+    /// of one of each kind. Inertia resists as a damper does and has the
+    /// damper's place where no damper plays: both wheels take it as one
+    /// (hid-lg4ff.c lg4ff_calculate_resistance, hid-tmt300rs.c
+    /// t300rs_condition_effect_type).</summary>
+    public readonly record struct ConditionSet(ConditionAxisData Spring, ConditionAxisData Damper, ConditionAxisData Friction)
+    {
+        public ConditionSet With(uint kind, ConditionAxisData axis) => kind switch
+        {
+            FfbEffectTypes.Spring => this with { Spring = axis },
+            FfbEffectTypes.Damper => this with { Damper = axis },
+            FfbEffectTypes.Inertia when !Damper.Plays => this with { Damper = axis },
+            FfbEffectTypes.Friction => this with { Friction = axis },
+            _ => this,
+        };
+    }
+
     /// <summary>
     /// Per-axis condition effect parameters (spring/damper/friction/inertia).
     /// </summary>
-    public struct ConditionAxisData
+    public record struct ConditionAxisData
     {
+        /// <summary>Whether it resists at all: no coefficient is no effect.</summary>
+        public readonly bool Plays => PositiveCoefficient != 0 || NegativeCoefficient != 0;
         /// <summary>Positive coefficient (0–10000). Force when displacement > center.</summary>
         public short PositiveCoefficient;
         /// <summary>Negative coefficient (0–10000). Force when displacement &lt; center.</summary>

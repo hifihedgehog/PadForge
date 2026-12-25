@@ -15106,18 +15106,23 @@ namespace PadForge.Services
                 DamperSaturation = w.Centering.DamperSaturation,
                 FrictionSaturation = w.Centering.FrictionSaturation,
             };
-            short force = WheelCenteringWriter.MergedForce(vid, pid, w.HasCond, w.Force, centering.Level);
+            // The game's condition effect, and the force beside it. A consumer from before marks no such
+            // force: with a condition effect its force can be that effect's own strength, which pushes nothing.
+            ConditionSet conditions = !w.HasCond ? default : default(ConditionSet).With(w.Effect, new ConditionAxisData
+            {
+                PositiveCoefficient = w.Pc,
+                NegativeCoefficient = w.Nc,
+                Offset = w.Off,
+                DeadBand = (uint)w.Db,
+                PositiveSaturation = (uint)w.Ps,
+                NegativeSaturation = (uint)w.Ns,
+            });
+            short gameForce = w.HasCond && !w.ForceBeside && ForceFeedbackState.IsConditionEffect(w.Effect) ? (short)0 : w.Force;
+            short force = WheelCenteringWriter.MergedForce(vid, pid, gameForce, centering.Level);
 
             // Per-frame FFB (force / condition / periodic).
             bool taken;
-            if (isLogi)
-            {
-                if (w.HasCond)
-                    taken = LogitechRawHidWriter.WriteCondition(path, 0, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain, LogitechRawHidWriter.HasFrictionCap(pid));
-                else if (force == 0) taken = LogitechRawHidWriter.WriteStopEffect(path, 0);
-                else taken = LogitechRawHidWriter.WriteConstantForce(path, 0, force);
-            }
-            else if (isFan)
+            if (isFan)
             {
                 // A peer's frame comes when something in it changed, so the force
                 // goes out with each one. The game's condition goes out when it
@@ -15125,13 +15130,11 @@ namespace PadForge.Services
                 taken = WheelCenteringWriter.WriteFanatecGameForce(path, pid, w.HasCond, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns,
                     w.CondGain, force, w.Ac, forceChanged: true);
             }
-            else // Thrustmaster
+            else // Logitech or Thrustmaster
             {
-                if (w.HasCond)
-                    taken = ThrustmasterRawHidWriter.WriteCondition(path, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain);
-                else if (w.Peak != 0)
-                    taken = ThrustmasterRawHidWriter.WritePeriodic(path, w.Effect, w.Peak, w.Period);
-                else taken = ThrustmasterRawHidWriter.WriteConstantForce(path, w.Force);
+                // A waveform comes with a peak, and never beside a condition effect.
+                taken = WheelCenteringWriter.WriteGameForce(path, vid, pid, conditions, w.CondGain, force,
+                    w.HasCond || w.Peak == 0 ? 0 : w.Effect, w.Peak, w.Period, forceChanged: true);
             }
             // The wheel now holds a peer's force, this one or the one before
             // it. Once the peer lets go, the local pass ends it, as it ends
@@ -15174,7 +15177,8 @@ namespace PadForge.Services
             // Centering's effects go after the auto-center above, which on a
             // Fanatec base is a spring in the slot Vehicle mode's spring uses
             // (WheelCenteringWriter.Apply).
-            taken = WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0);
+            taken = WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0,
+                conditions);
             if (!taken) return false;
             if (prev.Item3 != w.LedMask || prev.Item4 != w.LedValid || prev.Item5 != local)
             {

@@ -187,65 +187,74 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
         LogitechRawHidWriter.ResetDevice(path);
     }
 
-    /// <summary>A game's own spring, damper or friction effect plays in a
-    /// Logitech wheel's first slot, where the centering force cannot join
-    /// the game's as it joins a constant force. While that effect plays,
-    /// the force is a constant of its own in the fourth slot, and
-    /// friction, whose slot that is, rests. Its level is at every slot's
-    /// byte: new-lg4ff puts a slot's constant at byte 2 plus the slot
-    /// (lg4ff_update_slot) and runs one in the first slot only, so no
-    /// reference shows which byte a wheel reads for the fourth, and it
-    /// reads the level whichever that is. The slot is stopped
-    /// between the two. When the game's effect ends, friction comes back.
-    /// The centering curve used to stop for as long as the game's effect
-    /// played.</summary>
-    [Fact]
-    public void ALogitechWheelsCenteringForceHasTheFourthSlotWhileAGamesEffectHasTheFirst()
+    /// <summary>A game's own spring, damper or friction has its kind's
+    /// place on a Logitech or a Thrustmaster wheel while it plays, beside
+    /// the game's force and the centering force. Centering's effect of that
+    /// kind rests and comes back when the game's ends. The place holds the
+    /// same kind of effect all the while, so each takes over with a
+    /// refresh (lg4ff_update_slot, op 0x0C) or an upload without another
+    /// start (t300rs_upload_condition). An end of both stops the
+    /// place.</summary>
+    [Theory]
+    [InlineData(Logitech, G29)]
+    [InlineData(Thrustmaster, T300)]
+    public void AGamesConditionHasItsKindsPlace_AndCenteringsComesBackWhenItEnds(ushort vendor, ushort product)
     {
+        bool lg = vendor == Logitech;
         string path = Path();
-        Assert.Equal(3, Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: 8000), 0)).Count);
+        var game = default(ConditionSet).With(FfbEffectTypes.Damper, new ConditionAxisData
+            { PositiveCoefficient = 5000, NegativeCoefficient = 5000, PositiveSaturation = 10000, NegativeSaturation = 10000 });
+        bool Force(ConditionSet conditions, bool changed)
+            => WheelCenteringWriter.WriteGameForce(path, vendor, product, conditions, 100, 8000, 0, 0, 0, changed);
+        var first = Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000), 0)).Select(Hex).ToArray();
+        string centerings = lg ? "004C" + first[1][4..] : first[2];
 
-        // The game's damper starts: friction's slot is stopped and the force is downloaded there (op 1).
-        var whileGame = Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: 8000, friction: 0), FfbEffectTypes.Damper));
-        Assert.Equal(new[] { "0083000000000000", "0081009F9F9F9F00" }, whileGame.Select(Hex));
-        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: 8000, friction: 0), FfbEffectTypes.Damper)));
-        // A frame that still asks for friction changes nothing: the slot is the force's.
-        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: 8000), FfbEffectTypes.Damper)));
+        Assert.Equal(lg ? new[] { "004C0C07000700FF", "0011009F00000000" }
+            : new[] { "60000364FF3FFF3F00000000FC7FFC7FFEFFFEFFFEFFFEFFFC7FFC7F074FFFFF0000000000FFFF",
+                "6000016AA00F0000000000000000004FFFFF0000000000FFFF", "60000189410000" },
+            Sent(() => Assert.True(Force(game, true))).Select(Hex));
+        // A frame that still asks for a damper changes nothing: the place is the game's.
+        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000, damper: 0), FfbEffectTypes.Damper, conditions: game)));
+        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000), FfbEffectTypes.Damper, conditions: game)));
+        Assert.Empty(Sent(() => Assert.True(Force(game, false))));
 
-        // The force moves: refreshed in place (op 0x0c). A level that gives the same byte writes nothing.
-        var moved = Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: -8000, friction: 0), FfbEffectTypes.Damper));
-        Assert.Equal(new[] { "008C006060606000" }, moved.Select(Hex));
-        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: -7990, friction: 0), FfbEffectTypes.Damper)));
+        // The game's damper ends, and centering's is back. Then nothing changes any more.
+        Assert.Empty(Sent(() => Assert.True(Force(default, false))));
+        Assert.Equal(new[] { centerings }, Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000), 0)).Select(Hex));
+        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000), 0)));
 
-        // The game's effect ends: the force leaves the slot and friction comes back, downloaded afresh.
-        var after = Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: -8000), 0));
-        Assert.Equal(new[] { "0083000000000000", "00810C0F000F0023" }, after.Select(Hex));
-        Assert.Empty(Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: -8000), 0)));
-
-        // A stop while the force has the slot lets go of it with the rest.
-        Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, Frame(level: 8000, friction: 0), FfbEffectTypes.Spring));
-        var released = Sent(() => WheelCenteringWriter.Apply(path, Logitech, G29, default, 0));
-        Assert.Equal(new[] { "0023000000000000", "0043000000000000", "0083000000000000" }, released.Select(Hex));
+        // A stop while the game's has the place lets go of it with the rest.
+        Sent(() => Force(game, false));
+        Sent(() => WheelCenteringWriter.Apply(path, vendor, product, Frame(level: 8000), FfbEffectTypes.Damper, conditions: game));
+        var released = Sent(() => WheelCenteringWriter.Apply(path, vendor, product, default, 0));
+        Assert.Equal(lg ? new[] { "0023000000000000", "0043000000000000", "0083000000000000" }
+            : new[] { "6000028900", "6000038900", "6000048900", "6000058900" }, released.Select(Hex));
         WheelCenteringWriter.ResetDevice(path);
         LogitechRawHidWriter.ResetDevice(path);
+        ThrustmasterRawHidWriter.ResetDevice(path);
     }
 
     /// <summary>The frame is composed for the effects the wheel will run
-    /// beside a game's own condition effect. A Fanatec base gives the
-    /// game's effect its kind's slot, so centering's effect of that kind
-    /// rests, and a game's inertia has a slot centering never uses. A
-    /// Logitech wheel gives the centering force friction's slot. A
-    /// Thrustmaster holds every effect at once.</summary>
+    /// beside a game's own condition effects. The wheel gives a game's
+    /// effect its kind's place, so centering's effect of that kind rests. A
+    /// Fanatec base has a slot for inertia centering never uses. On the
+    /// other two a game's inertia has the damper's place.</summary>
     [Fact]
     public void TheFrameIsComposedForTheEffectsTheWheelRunsBesideAGamesOwn()
     {
         var all = CenteringEffects.All;
         foreach (ushort vendor in new[] { Logitech, Fanatec, Thrustmaster })
             Assert.Equal(all, WheelCenteringWriter.EffectsBeside(vendor, vendor == Logitech ? G29 : vendor == Fanatec ? CslDd : T300, 0));
-        foreach (uint kind in new[] { FfbEffectTypes.Spring, FfbEffectTypes.Damper, FfbEffectTypes.Inertia, FfbEffectTypes.Friction })
+        var axis = new ConditionAxisData { PositiveCoefficient = 5000, NegativeCoefficient = 5000 };
+        foreach (var (vendor, product) in new[] { (Logitech, G29), (Thrustmaster, T300) })
         {
-            Assert.Equal(all & ~CenteringEffects.Friction, WheelCenteringWriter.EffectsBeside(Logitech, G29, kind));
-            Assert.Equal(all, WheelCenteringWriter.EffectsBeside(Thrustmaster, T300, kind));
+            CenteringEffects Beside(params uint[] kinds)
+                => WheelCenteringWriter.EffectsBeside(vendor, product, kinds[^1], kinds.Aggregate(default(ConditionSet), (set, kind) => set.With(kind, axis)));
+            Assert.Equal(all & ~CenteringEffects.Spring, Beside(FfbEffectTypes.Spring));
+            Assert.Equal(all & ~CenteringEffects.Damper, Beside(FfbEffectTypes.Damper));
+            Assert.Equal(all & ~CenteringEffects.Damper, Beside(FfbEffectTypes.Inertia));
+            Assert.Equal(all & ~CenteringEffects.Friction, Beside(FfbEffectTypes.Friction));
+            Assert.Equal(CenteringEffects.Spring, Beside(FfbEffectTypes.Damper, FfbEffectTypes.Friction));
         }
         Assert.Equal(all & ~CenteringEffects.Spring, WheelCenteringWriter.EffectsBeside(Fanatec, CslDd, FfbEffectTypes.Spring));
         Assert.Equal(all & ~CenteringEffects.Damper, WheelCenteringWriter.EffectsBeside(Fanatec, CslDd, FfbEffectTypes.Damper));
@@ -253,7 +262,7 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
         Assert.Equal(all, WheelCenteringWriter.EffectsBeside(Fanatec, CslDd, FfbEffectTypes.Inertia));
 
         string pass = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "InputManager.Step2.UpdateInputStates.cs");
-        Assert.Contains("WheelCenteringWriter.EffectsBeside(ud.VendorId, ud.ProdId, hasCond ? cv.EffectType : 0),", pass);
+        Assert.Contains("WheelCenteringWriter.EffectsBeside(ud.VendorId, ud.ProdId, condType, conditions),", pass);
     }
 
     // ── Fanatec ──
@@ -308,12 +317,6 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
         var inertiaEnded = Sent(() => WheelCenteringWriter.Apply(plain, Fanatec, ClubSportV25, default, 0));
         Assert.Equal(new[] { "01330C00000000FF" }, inertiaEnded.Select(Hex));
         WheelCenteringWriter.ResetDevice(plain);
-
-        // A Logitech wheel's slots are centering's own: a game's condition plays in the first.
-        string logitech = Path();
-        Assert.Equal(3, Sent(() => WheelCenteringWriter.Apply(logitech, Logitech, G29, Frame(), FfbEffectTypes.Spring)).Count);
-        WheelCenteringWriter.ResetDevice(logitech);
-        LogitechRawHidWriter.ResetDevice(logitech);
     }
 
     /// <summary>A Fanatec base plays every slot at once: hid-fanatecff
@@ -428,15 +431,15 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
         int settings = pass.IndexOf("_appliedWheelSettings[ud.DevicePath] = (desRange, desAc);", StringComparison.Ordinal);
         int centering = pass.IndexOf("WheelCenteringWriter.Apply(ud.DevicePath, ud.VendorId, ud.ProdId, centeringFrame,", StringComparison.Ordinal);
         Assert.True(settings > 0 && centering > settings, "the pass writes centering before the wheel's settings");
-        Assert.Contains("hasCond ? cv.EffectType : 0, autoCenterSpring: isFanatecWheel && acMag > 0);", pass);
+        Assert.Contains("condType, autoCenterSpring: isFanatecWheel && acMag > 0, conditions);", pass);
         Assert.Equal(1, CountOf(pass, "WheelCenteringWriter.SpringSlotWritten(ud.DevicePath);"));
-        Assert.Contains("WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, cv.EffectType,", pass);
+        Assert.Contains("WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, condType,", pass);
         Assert.Contains("bool autoCenter = fanatec && _appliedWheelSettings.TryGetValue(path, out var held) && held.ac > 0;", pass);
         Assert.Contains("WheelCenteringWriter.Apply(path, ud.VendorId, ud.ProdId, default, 0, autoCenter);", pass);
 
         string owner = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
         int ownerSettings = owner.IndexOf("FanatecRawHidWriter.WriteAutocenter(path, acMag); WheelCenteringWriter.SpringSlotWritten(path);", StringComparison.Ordinal);
-        int ownerCentering = owner.IndexOf("WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0);", StringComparison.Ordinal);
+        int ownerCentering = owner.IndexOf("WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0,", StringComparison.Ordinal);
         Assert.True(ownerSettings > 0 && ownerCentering > ownerSettings, "the owner writes centering before the wheel's settings");
         Assert.Equal(1, CountOf(owner, "WheelCenteringWriter.SpringSlotWritten(path);"));
         Assert.Contains("WheelCenteringWriter.WriteFanatecGameForce(path, pid, w.HasCond, w.Effect,", owner);
@@ -609,27 +612,24 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
         }
         Assert.Equal(new[] { 0, 1, 2, 3, 4 }, new[]
         {
-            ThrustmasterRawHidWriter.GameEffect, ThrustmasterRawHidWriter.CenteringSpring, ThrustmasterRawHidWriter.CenteringDamper,
-            ThrustmasterRawHidWriter.CenteringFriction, ThrustmasterRawHidWriter.CenteringForce,
+            ThrustmasterRawHidWriter.GameEffect, ThrustmasterRawHidWriter.Spring, ThrustmasterRawHidWriter.Damper,
+            ThrustmasterRawHidWriter.Friction, ThrustmasterRawHidWriter.CenteringForce,
         });
     }
 
     // ── The force ──
 
     /// <summary>The centering force joins the game's where the wheel's
-    /// constant force has one slot. A Thrustmaster keeps them apart, and
-    /// a game's condition effect holds a Logitech's first slot.</summary>
+    /// constant force has one slot. A Thrustmaster keeps them
+    /// apart.</summary>
     [Fact]
     public void TheCenteringForceJoinsTheGamesWhereTheWheelHasOneSlot()
     {
-        Assert.Equal(7000, WheelCenteringWriter.MergedForce(Logitech, G29, false, 4000, 3000));
-        Assert.Equal(-1000, WheelCenteringWriter.MergedForce(Fanatec, CslDd, false, 4000, -5000));
-        Assert.Equal(32767, WheelCenteringWriter.MergedForce(Logitech, G29, false, 30000, 30000));
-        Assert.Equal(-32767, WheelCenteringWriter.MergedForce(Fanatec, CslDd, false, -30000, -30000));
-        Assert.Equal(4000, WheelCenteringWriter.MergedForce(Thrustmaster, T300, false, 4000, 3000));
-        Assert.Equal(4000, WheelCenteringWriter.MergedForce(Logitech, G29, true, 4000, 3000));
-        // A Fanatec base keeps a game's condition in a slot of its own, so the force still joins.
-        Assert.Equal(7000, WheelCenteringWriter.MergedForce(Fanatec, CslDd, true, 4000, 3000));
+        Assert.Equal(7000, WheelCenteringWriter.MergedForce(Logitech, G29, 4000, 3000));
+        Assert.Equal(-1000, WheelCenteringWriter.MergedForce(Fanatec, CslDd, 4000, -5000));
+        Assert.Equal(32767, WheelCenteringWriter.MergedForce(Logitech, G29, 30000, 30000));
+        Assert.Equal(-32767, WheelCenteringWriter.MergedForce(Fanatec, CslDd, -30000, -30000));
+        Assert.Equal(4000, WheelCenteringWriter.MergedForce(Thrustmaster, T300, 4000, 3000));
     }
 
     /// <summary>The force is compared as the wheel is sent it: a

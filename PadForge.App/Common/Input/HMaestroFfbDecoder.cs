@@ -285,6 +285,9 @@ namespace PadForge.Common.Input
             ushort dominantDir = 0;
             uint dominantPeriod = 0;
             EffectState conditionEffect = null;
+            double forceMag = 0;
+            ForceEffect force = default;
+            ConditionSet conditions = default;
 
             lock (_lock)
             {
@@ -359,7 +362,16 @@ namespace PadForge.Common.Input
                     }
 
                     if (isCondition && es.ConditionAxisCount > 0)
+                    {
                         conditionEffect = es;
+                        conditions = conditions.With((uint)es.Type, AxisData(es.ConditionAxes[0]));
+                    }
+                    else if (!isCondition && mag > forceMag)
+                    {
+                        forceMag = mag;
+                        force = new ForceEffect((uint)es.Type, (short)Math.Clamp(strength, -10000, 10000),
+                            es.Direction, es.Period);
+                    }
 
                     // HID polar direction: where force COMES FROM. Adding 180° converts
                     // "from" to "toward" so a force coming from East (90°) → push West
@@ -425,27 +437,18 @@ namespace PadForge.Common.Input
                 if (conditionEffect != null)
                 {
                     vib.HasConditionData = true;
+                    vib.Beside = new WheelEffects((uint)conditionEffect.Type, conditions, force);
                     if (vib.ConditionAxes == null || vib.ConditionAxes.Length < conditionEffect.ConditionAxisCount)
                         vib.ConditionAxes = new ConditionAxisData[conditionEffect.ConditionAxisCount];
                     vib.ConditionAxisCount = conditionEffect.ConditionAxisCount;
                     for (int i = 0; i < conditionEffect.ConditionAxisCount; i++)
-                    {
-                        var src = conditionEffect.ConditionAxes[i];
-                        vib.ConditionAxes[i] = new ConditionAxisData
-                        {
-                            PositiveCoefficient = src.PosCoeff,
-                            NegativeCoefficient = src.NegCoeff,
-                            Offset = src.CenterPointOffset,
-                            DeadBand = (uint)src.DeadBand,
-                            PositiveSaturation = src.PosSatur,
-                            NegativeSaturation = src.NegSatur,
-                        };
-                    }
+                        vib.ConditionAxes[i] = AxisData(conditionEffect.ConditionAxes[i]);
                 }
                 else
                 {
                     vib.HasConditionData = false;
                     vib.ConditionAxisCount = 0;
+                    vib.Beside = default;
                 }
 
                 System.Threading.Volatile.Write(ref _nextDueTick, nextDue);
@@ -1164,6 +1167,16 @@ namespace PadForge.Common.Input
             public ConditionAxis[] ConditionAxes = new ConditionAxis[2];
             public int ConditionAxisCount;
         }
+
+        private static ConditionAxisData AxisData(in ConditionAxis src) => new()
+        {
+            PositiveCoefficient = src.PosCoeff,
+            NegativeCoefficient = src.NegCoeff,
+            Offset = src.CenterPointOffset,
+            DeadBand = src.DeadBand,
+            PositiveSaturation = src.PosSatur,
+            NegativeSaturation = src.NegSatur,
+        };
 
         private struct ConditionAxis
         {

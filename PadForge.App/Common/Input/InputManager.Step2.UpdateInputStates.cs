@@ -1421,6 +1421,7 @@ namespace PadForge.Common.Input
                     dcap.HasConditionData = effective.HasConditionData;
                     dcap.ConditionAxisCount = effective.ConditionAxisCount;
                     dcap.ConditionAxes = effective.ConditionAxes;
+                    dcap.Beside = effective.Beside;
                     directionalSource = dcap;
                     // The gain belongs with the force. Reading it from the
                     // first device PROCESSED rather than the first device with
@@ -1471,6 +1472,7 @@ namespace PadForge.Common.Input
                 _combinedVibration.HasConditionData = directionalSource.HasConditionData;
                 _combinedVibration.ConditionAxisCount = directionalSource.ConditionAxisCount;
                 _combinedVibration.ConditionAxes = directionalSource.ConditionAxes;
+                _combinedVibration.Beside = directionalSource.Beside;
             }
             else
             {
@@ -1490,6 +1492,7 @@ namespace PadForge.Common.Input
                 _combinedVibration.Direction = 0;
                 _combinedVibration.Period = 0;
                 _combinedVibration.ConditionAxisCount = 0;
+                _combinedVibration.Beside = default;
             }
 
             // A Falcon (#521) takes the first slot's settings and the whole
@@ -1699,11 +1702,14 @@ namespace PadForge.Common.Input
                     // problem recording (#600).
                     Recording.RecordingCapture.Active?.CallIs(PadForge.Engine.Recording.RecordingCodec.CallKind.Force);
                     var cv = _combinedVibration;
-                    // Spring / damper / friction (game-driven condition effect) when
-                    // present, else a constant force from the projected steering level.
+                    // A game's spring / damper / friction, and beside it a constant
+                    // force from the projected steering level. The wheel plays both.
                     bool hasCond = cv.HasConditionData && cv.ConditionAxisCount > 0 && cv.ConditionAxes != null;
                     var ca = hasCond ? cv.ConditionAxes[0] : default; // axis 0 = steering
-                    short level = ForceFeedbackState.ComputeWheelSteeringLevel(cv, overallGain);
+                    uint condType = hasCond ? cv.Beside.ConditionType : 0;
+                    ConditionSet conditions = hasCond ? cv.Beside.Conditions : default;
+                    var fv = hasCond ? ForceBesideCondition(cv) : cv;
+                    short level = ForceFeedbackState.ComputeWheelSteeringLevel(fv, overallGain);
                     // Condition coefficients + clip scale by device gain too, matching the
                     // constant-force helper (ComputeWheelSteeringLevel) and the SDL path.
                     int condGain = overallGain * cv.DeviceGain / 255;
@@ -1722,7 +1728,7 @@ namespace PadForge.Common.Input
                     // touches, so its gain is the first and only application.
                     // A setting of zero still silences, since the scale
                     // already zeroed the motors.
-                    short wheelForce = level != 0 ? level : ForceFeedbackState.ComputeWheelRumbleLevel(cv, 100);
+                    short wheelForce = level != 0 ? level : ForceFeedbackState.ComputeWheelRumbleLevel(fv, 100);
                     // Auto-center strength (Wheel group slider). Fanatec has no firmware
                     // autocenter and ftec_set_range's f5 disables its stock spring, so
                     // Fanatec centering is a per-frame software spring (slot 1); Logitech
@@ -1743,13 +1749,15 @@ namespace PadForge.Common.Input
                         if (limits.HasValue) centeringRange = System.Math.Clamp(centeringRange, limits.Value.Min, limits.Value.Max);
                     }
                     var centeringFrame = StepWheelCentering(ud, firstPadSetting, centeringSlot && !IsIdle, centeringRange,
-                        WheelCenteringWriter.EffectsBeside(ud.VendorId, ud.ProdId, hasCond ? cv.EffectType : 0),
+                        WheelCenteringWriter.EffectsBeside(ud.VendorId, ud.ProdId, condType, conditions),
                         WheelCenteringWriter.DamperSteps(ud.VendorId, ud.ProdId), out bool vehicleCentering, out bool wheelTest);
                     if (wheelTest)
                     {
                         // The test owns the wheel while it measures: no game's
                         // force pushes it, and the test's level is the force.
                         hasCond = false;
+                        condType = 0;
+                        conditions = default;
                         wheelForce = 0;
                     }
                     // The wheel's own centering spring would add to the car's, so
@@ -1760,9 +1768,12 @@ namespace PadForge.Common.Input
                         acMag = 0;
                     }
                     short gameForce = wheelForce;
-                    wheelForce = WheelCenteringWriter.MergedForce(ud.VendorId, ud.ProdId, hasCond, gameForce, centeringFrame.Level);
-                    bool gamePeriodic = !wheelTest && isThrustmasterWheel && !hasCond && cv.HasDirectionalData && cv.Period > 0
-                        && ForceFeedbackState.IsPeriodicEffect(cv.EffectType);
+                    wheelForce = WheelCenteringWriter.MergedForce(ud.VendorId, ud.ProdId, gameForce, centeringFrame.Level);
+                    // A peer's frame names one effect, the condition while one plays, so
+                    // the waveform beside it goes there as its level.
+                    bool peerWheel = RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath);
+                    bool gamePeriodic = !wheelTest && isThrustmasterWheel && !(hasCond && peerWheel) && fv.HasDirectionalData && fv.Period > 0
+                        && ForceFeedbackState.IsPeriodicEffect(fv.EffectType);
 
                     // Skip the HID write when the force/condition is identical to last poll.
                     // The wheel holds it, so re-sending is pure per-poll churn (the 1000->500 Hz
@@ -1770,10 +1781,10 @@ namespace PadForge.Common.Input
                     // and still writes; only a steady force (idle, held spring) is throttled.
                     // The force is compared as it goes on the wire: a wheel that keeps eight
                     // bits of it takes the same report for 256 levels in a row.
-                    int periodicPeak = gamePeriodic ? ForceFeedbackState.ComputeWheelSteeringPeak(cv, overallGain) : 0;
-                    var ffbSig = new WheelFfbSig(hasCond, cv.HasDirectionalData,
+                    int periodicPeak = gamePeriodic ? ForceFeedbackState.ComputeWheelSteeringPeak(fv, overallGain) : 0;
+                    var ffbSig = new WheelFfbSig(hasCond, fv.HasDirectionalData,
                         WheelCenteringWriter.WireForce(ud.VendorId, ud.ProdId, wheelForce), periodicPeak, acMag,
-                        (int)cv.EffectType, (int)cv.Period,
+                        (int)fv.EffectType, (int)fv.Period, (int)condType, conditions,
                         hasCond ? (int)ca.PositiveCoefficient : 0, hasCond ? (int)ca.NegativeCoefficient : 0,
                         hasCond ? (int)ca.Offset : 0, hasCond ? (int)ca.DeadBand : 0,
                         hasCond ? (int)ca.PositiveSaturation : 0, hasCond ? (int)ca.NegativeSaturation : 0, condGain);
@@ -1782,7 +1793,7 @@ namespace PadForge.Common.Input
                     // Ship the semantic steering frame (force/condition/periodic + range +
                     // RPM LEDs) and let the owner re-encode for ITS wheel's vendor/PID; the
                     // vendor writers' stateful upload/play caches must stay on the owner.
-                    if (RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath))
+                    if (peerWheel)
                     {
                         int peerRange = System.Math.Clamp(
                             TryParseIntStatic(firstPadSetting.RotationRange, 900), 40, 2520);
@@ -1803,13 +1814,13 @@ namespace PadForge.Common.Input
                         // The owner adds the centering force to the game's with its own
                         // writers, so the two ride apart (#588).
                         RemoteLinkOutputRouter.ShipWheel(ud.DevicePath,
-                            hasCond, cv.HasDirectionalData && !wheelTest, gameForce, (short)periodicPeak, acMag,
-                            cv.EffectType, (int)cv.Period,
+                            hasCond, fv.HasDirectionalData && !wheelTest, gameForce, (short)periodicPeak, acMag,
+                            hasCond ? condType : fv.EffectType, (int)fv.Period,
                             hasCond ? ca.PositiveCoefficient : (short)0, hasCond ? ca.NegativeCoefficient : (short)0,
                             hasCond ? ca.Offset : (short)0, hasCond ? (int)ca.DeadBand : 0,
                             hasCond ? (int)ca.PositiveSaturation : 0, hasCond ? (int)ca.NegativeSaturation : 0, condGain,
                             (ushort)peerRange, (ushort)ledMask, ledsOn,
-                            rangeLeftToWheel: !WheelRangeLimits.SendsRange(firstPadSetting),
+                            rangeLeftToWheel: !WheelRangeLimits.SendsRange(firstPadSetting), forceBeside: hasCond,
                             centering: PadForge.Engine.RemoteLink.OutputEffectCodec.CenteringTail.From(centeringFrame));
                         // Recorded, so a slot that lets the wheel go and an engine
                         // that stops send it the stop frame (StopNativeWheel).
@@ -1826,39 +1837,26 @@ namespace PadForge.Common.Input
                     {
                         // Unchanged — the wheel already holds this force; skip the HID write.
                     }
-                    else if (isLogitechWheel)
-                    {
-                        if (hasCond)
-                            taken = LogitechRawHidWriter.WriteCondition(ud.DevicePath, 0, cv.EffectType,
-                                ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
-                                (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
-                                LogitechRawHidWriter.HasFrictionCap(ud.ProdId));
-                        else if (wheelForce == 0) taken = LogitechRawHidWriter.WriteStopEffect(ud.DevicePath, 0);
-                        else taken = LogitechRawHidWriter.WriteConstantForce(ud.DevicePath, 0, wheelForce);
-                    }
                     else if (isFanatecWheel)
                     {
                         // The game's condition and the constant force play at once, each
                         // in its own slot (WriteFanatecGameForce).
-                        taken = WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, cv.EffectType,
+                        taken = WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, condType,
                             ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                             (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
                             wheelForce, acMag, forceChanged: !knownFfb || !prevFfb.HasCond || prevFfb.Force != ffbSig.Force);
                     }
-                    else // Thrustmaster wheel
+                    else // Logitech or Thrustmaster wheel
                     {
-                        if (hasCond)
-                            taken = ThrustmasterRawHidWriter.WriteCondition(ud.DevicePath, cv.EffectType,
-                                ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
-                                (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain);
-                        else if (gamePeriodic)
-                            // T300 firmware runs the waveform onboard (higher fidelity than
-                            // host sampling). Pass the un-sampled steering peak as the amplitude,
-                            // not the sampled level, which crosses zero mid-waveform.
-                            // The writer's longest period is the wheel's, 65535 ms.
-                            taken = ThrustmasterRawHidWriter.WritePeriodic(ud.DevicePath, cv.EffectType,
-                                ForceFeedbackState.ComputeWheelSteeringPeak(cv, overallGain), (int)System.Math.Min(cv.Period, ushort.MaxValue));
-                        else taken = ThrustmasterRawHidWriter.WriteConstantForce(ud.DevicePath, wheelForce);
+                        // T300 firmware runs a waveform onboard (higher fidelity than
+                        // host sampling). It takes the un-sampled steering peak as the
+                        // amplitude, not the sampled level, which crosses zero mid-waveform.
+                        // The writer's longest period is the wheel's, 65535 ms.
+                        // Beside a condition effect the force goes out when it changed, so
+                        // neither of the two sends the other again.
+                        taken = WheelCenteringWriter.WriteGameForce(ud.DevicePath, ud.VendorId, ud.ProdId, conditions, condGain,
+                            wheelForce, gamePeriodic ? fv.EffectType : 0, periodicPeak, (int)System.Math.Min(fv.Period, ushort.MaxValue),
+                            forceChanged: !knownFfb || !(hasCond || prevFfb.HasCond) || !prevFfb.SameForce(ffbSig));
                     }
                     // The wheel holds the force only once it took the report.
                     if (!taken)
@@ -1892,7 +1890,7 @@ namespace PadForge.Common.Input
                             // A game's spring had the slot: it goes back in. The pass skips
                             // an unchanged frame, so the next one would not write it.
                             if (hasCond)
-                                applied &= WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, true, cv.EffectType,
+                                applied &= WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, true, condType,
                                     ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                                     (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
                                     wheelForce, acMag, forceChanged: false);
@@ -1923,7 +1921,7 @@ namespace PadForge.Common.Input
                     // a Fanatec base's spring slot: turned off there, Vehicle mode's
                     // spring goes in after it, and left on, the slot stays its own.
                     bool centered = WheelCenteringWriter.Apply(ud.DevicePath, ud.VendorId, ud.ProdId, centeringFrame,
-                        hasCond ? cv.EffectType : 0, autoCenterSpring: isFanatecWheel && acMag > 0);
+                        condType, autoCenterSpring: isFanatecWheel && acMag > 0, conditions);
                     if (!centered)
                     {
                         WheelRefused(ud.DevicePath, hapticNow);
@@ -2067,6 +2065,25 @@ namespace PadForge.Common.Input
             var axes = state?.Axis;
             if (axes == null || axes.Length == 0) return 0.0;
             return System.Math.Clamp((axes[0] - 32768) / 32767.0, -1.0, 1.0);
+        }
+
+        private Vibration _wheelForceScratch;
+
+        /// <summary>The force a game plays beside its condition effect, by
+        /// itself. The vibration's own magnitude and motor levels can be the
+        /// condition's, which pushes the wheel nowhere, so the motors stay at
+        /// 0 here.</summary>
+        private Vibration ForceBesideCondition(Vibration v)
+        {
+            var scratch = _wheelForceScratch ??= new Vibration();
+            var force = v.Beside.Force;
+            scratch.HasDirectionalData = force.SignedMagnitude != 0;
+            scratch.EffectType = force.EffectType;
+            scratch.SignedMagnitude = force.SignedMagnitude;
+            scratch.Direction = force.Direction;
+            scratch.Period = force.Period;
+            scratch.DeviceGain = v.DeviceGain;
+            return scratch;
         }
 
         /// <summary>
@@ -2246,18 +2263,24 @@ namespace PadForge.Common.Input
             /// <summary>The force as it goes on the wire
             /// (WheelCenteringWriter.WireForce).</summary>
             public readonly int Force;
-            public readonly int Peak, Ac, Effect, Period, Pc, Nc, Off, Db, Ps, Ns, CondGain;
+            public readonly int Peak, Ac, Effect, Period, Cond, Pc, Nc, Off, Db, Ps, Ns, CondGain;
+            public readonly ConditionSet Conditions;
             public WheelFfbSig(bool hasCond, bool dir, int force, int peak, int ac, int effect, int period,
-                int pc, int nc, int off, int db, int ps, int ns, int condGain)
+                int cond, in ConditionSet conditions, int pc, int nc, int off, int db, int ps, int ns, int condGain)
             { HasCond = hasCond; Dir = dir; Force = force; Peak = peak; Ac = ac; Effect = effect; Period = period;
+              Cond = cond; Conditions = conditions;
               Pc = pc; Nc = nc; Off = off; Db = db; Ps = ps; Ns = ns; CondGain = condGain; }
             /// <summary>What a wheel holds after a writer other than this
             /// pass wrote to it, or after it refused a report: no force this
             /// pass sends compares equal.</summary>
-            public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-            public bool Equals(WheelFfbSig o) => HasCond == o.HasCond && Dir == o.Dir && Force == o.Force && Peak == o.Peak
-                && Ac == o.Ac && Effect == o.Effect && Period == o.Period && Pc == o.Pc && Nc == o.Nc && Off == o.Off
-                && Db == o.Db && Ps == o.Ps && Ns == o.Ns && CondGain == o.CondGain;
+            public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, default, 0, 0, 0, 0, 0, 0, 0);
+            /// <summary>The force alone, without the condition effects
+            /// beside it.</summary>
+            public bool SameForce(in WheelFfbSig o)
+                => Force == o.Force && Peak == o.Peak && Effect == o.Effect && Period == o.Period;
+            public bool Equals(WheelFfbSig o) => HasCond == o.HasCond && Dir == o.Dir && SameForce(o)
+                && Ac == o.Ac && Cond == o.Cond && Pc == o.Pc && Nc == o.Nc && Off == o.Off
+                && Db == o.Db && Ps == o.Ps && Ns == o.Ns && CondGain == o.CondGain && Conditions == o.Conditions;
             public override bool Equals(object o) => o is WheelFfbSig w && Equals(w);
             public override int GetHashCode() => System.HashCode.Combine(Force, Effect, Period, Pc, Nc, Off, CondGain, Ac);
         }
@@ -2314,6 +2337,7 @@ namespace PadForge.Common.Input
             scratch.DeviceGain = src.DeviceGain;
             scratch.ConditionAxisCount = src.ConditionAxisCount;
             scratch.ConditionAxes = src.ConditionAxes;
+            scratch.Beside = src.Beside;
             return scratch;
         }
 

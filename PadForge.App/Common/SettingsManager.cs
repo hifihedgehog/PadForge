@@ -863,6 +863,15 @@ namespace PadForge.Common.Input
             return result;
         }
 
+        /// <summary>Whether a virtual controller uses the device, in the profile
+        /// in use or in a saved one. The default profile's entries are in its
+        /// snapshot while another profile is active. For the window's thread,
+        /// where the profiles change.</summary>
+        internal static bool IsAssignedInAnyProfile(Guid instanceGuid)
+            => GetAssignedSlots(instanceGuid).Count > 0
+                || Profiles.Append(PendingDefaultSnapshot).Any(profile => profile?.Entries != null
+                    && profile.Entries.Any(entry => entry != null && entry.InstanceGuid == instanceGuid && entry.MapTo >= 0));
+
         /// <summary>
         /// Returns a snapshot of all UserSettings assigned to a pad slot.
         /// Thread-safe.

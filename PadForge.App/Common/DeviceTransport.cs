@@ -115,6 +115,22 @@ namespace PadForge.Common
             return Input.BluetoothLinkHelper.IsSwitch2(vendorId, productId);
         }
 
+        /// <summary>Whether one of SDL's Bluetooth LE drivers connected this
+        /// controller. They take every controller of the kinds they know that
+        /// advertises in range. Only a Daydream or an Oculus Go controller has
+        /// to be paired in Windows first, so any other can be a neighbor's.
+        /// SDL's GUID tells, which a linked PC sends for its controllers too:
+        /// the GATT driver signs with 'l' (SDL_blegattjoystick.c:1339), and a
+        /// Switch 2 controller on the Bluetooth bus came through its own driver
+        /// (SDL_ble_switch2joystick.c:1599), since a cabled one is on
+        /// USB.</summary>
+        internal static bool ConnectsByItself(string sdlGuid, ushort vendorId, ushort productId)
+            => Recording.RecorderReaderPlan.Signature(sdlGuid) == 'l'
+                || (Input.BluetoothLinkHelper.IsSwitch2(vendorId, productId) && Recording.RecorderReaderPlan.Bus(sdlGuid) == SdlBusBluetooth);
+
+        /// <summary>SDL_HARDWARE_BUS_BLUETOOTH.</summary>
+        private const int SdlBusBluetooth = 0x05;
+
         /// <summary>The device's link, from its path and ids: Bluetooth where
         /// <see cref="IsBluetooth"/> says so, and otherwise what the device
         /// tree shows (<see cref="LinkOf(IEnumerable{AncestryHop})"/>), read

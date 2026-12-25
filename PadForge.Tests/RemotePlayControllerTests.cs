@@ -155,6 +155,57 @@ namespace PadForge.Tests
             Assert.Equal(3, Room.Made);
         });
 
+        /// <summary>SDL connects to every Switch 2 controller in Bluetooth
+        /// range, and to a few other kinds, so a linked PC can share a
+        /// neighbor's. Such a one gets no virtual controller by itself, plays
+        /// on the one the user assigns it to, and keeps that. A Switch 2
+        /// controller on its cable plays at once.</summary>
+        [Fact]
+        public void AControllerThatConnectedByItself_WaitsForTheUser() => Play(room =>
+        {
+            room.Asks(peer: "AB12");
+            room.Allows();
+            Guid air = room.Connects("AB12", "p1", 0x057E, 0x2069, "050000007e0500006920000000006800");
+            Guid ball = room.Connects("AB12", "p2", 0, 0, "05000000506f6b652042616c6c006c00");
+            Assert.Equal(0, Room.Made);
+            Guid cable = room.Connects("AB12", "p3", 0x057E, 0x2069, "030000007e0500006920000000006800");
+            Assert.Equal(new[] { 0, 0, 1 }, new[] { air, ball, cable }.Select(d => SettingsManager.GetAssignedSlots(d).Count));
+
+            int slot = room.Devices.CreateSlot(VirtualControllerType.PlayStation);
+            room.Devices.AssignDeviceToSlot(air, slot);
+            room.Walks();
+            Assert.Equal((2, slot), (Room.Made, Assert.Single(SettingsManager.GetAssignedSlots(air))));
+        });
+
+        /// <summary>One that the user assigned once is no neighbor's. It plays on
+        /// after a switch to a profile without it, as every other controller
+        /// does. One of the same model that nobody assigned still gets
+        /// none.</summary>
+        [Fact]
+        public void OneTheUserAssigned_PlaysOnAfterAProfileSwitch() => Play(room =>
+        {
+            const string air = "050000007e0500006920000000006800";
+            room.Asks(peer: "AB12");
+            room.Allows();
+            Guid own = room.Connects("AB12", "p1", 0x057E, 0x2069, air), other = room.Connects("AB12", "p2", 0x057E, 0x2069, air);
+            room.Devices.AssignDeviceToSlot(own, room.Devices.CreateSlot(VirtualControllerType.PlayStation));
+            room.Walks();
+            Assert.Equal((1, 0), (Room.Made, SettingsManager.GetAssignedSlots(other).Count));
+
+            var created = new bool[InputManager.MaxPads];
+            created[0] = true;
+            room.Rig.Service.SaveActiveProfileState();
+            room.Rig.Service.ApplyProfile(new ProfileData
+            {
+                Id = "game", Name = "Game", SlotCreated = created, SlotEnabled = (bool[])created.Clone(),
+                SlotControllerTypes = Enumerable.Repeat((int)VirtualControllerType.PlayStation, InputManager.MaxPads).ToArray(),
+            });
+            room.Walks();
+            Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(own));
+            Assert.Equal((2, VirtualControllerType.Xbox), (Room.Made, room.Vm.Pads[1].OutputType));
+            Assert.Empty(SettingsManager.GetAssignedSlots(other));
+        });
+
         /// <summary>A linked PC can say that its controllers do not play here.
         /// Another of its places that does not say so brings them.</summary>
         [Fact]
@@ -261,11 +312,13 @@ namespace PadForge.Tests
             }
 
             /// <summary>A linked PC shares one of its devices.</summary>
-            public Guid Connects(string peer, string id, int type = InputDeviceType.Gamepad)
+            public Guid Connects(string peer, string id, int type = InputDeviceType.Gamepad) => Connects(peer, id, 0x045E, 0x028E, null, type);
+
+            public Guid Connects(string peer, string id, ushort vendor, ushort product, string sdlGuid, int type = InputDeviceType.Gamepad)
             {
                 var device = new RemotePeerDevice(new RemotePeerDeviceInfo
                 {
-                    PeerFingerprintHex = peer, PeerLocalDeviceId = id, Name = id, VendorId = 0x045E, ProductId = 0x028E,
+                    PeerFingerprintHex = peer, PeerLocalDeviceId = id, Name = id, VendorId = vendor, ProductId = product, SdlGuid = sdlGuid,
                     NumAxes = 6, NumButtons = 11, NumHats = 1, InputDeviceType = type,
                 });
                 _engine.RegisterPeerDevice(device);

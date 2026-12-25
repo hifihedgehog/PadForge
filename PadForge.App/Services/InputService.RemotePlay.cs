@@ -173,7 +173,9 @@ namespace PadForge.Services
 
         /// <summary>Whoever watches can play at once: each of its controllers
         /// that no virtual controller uses gets an Xbox 360 controller of its
-        /// own.</summary>
+        /// own. One that connected to the linked PC by itself can be a
+        /// neighbor's, so it gets none until the user has assigned it in one
+        /// profile. From then on it plays at once in every other.</summary>
         /// <param name="again">Everyone has a new turn, since the virtual
         /// controllers are another profile's now or the setting came
         /// on.</param>
@@ -191,6 +193,9 @@ namespace PadForge.Services
             {
                 // A device without a row on the Devices page yet comes with the walk that makes it.
                 if (ud is not { IsOnline: true } || !IsHomeOfferEligible(ud) || _mainVm.Devices.FindByGuid(ud.InstanceGuid) == null) continue;
+                if (ud.Device is RemotePeerDevice shared
+                    && PadForge.Common.DeviceTransport.ConnectsByItself(shared.SdlGuid, shared.VendorId, shared.ProductId)
+                    && !SettingsManager.IsAssignedInAnyProfile(ud.InstanceGuid)) continue;
                 var device = ud.InstanceGuid;
                 var turns = watching.Where(w => w.Controllers && IsPadOf(ud, w)).Select(w => (w.Id, device)).ToArray();
                 if (turns.All(_playControllers.Contains)) continue;

@@ -3111,6 +3111,101 @@ namespace PadForge.Common.Input
             return IsSourceSuppressedPostpone(slotIndex, deviceGuid, descriptor);
         }
 
+        /// <summary>The app's <see cref="SourceCoercion.SlotStickDeflectionProvider"/>:
+        /// the stick the Easy Aim gate of a slot looks at. Reads the slot's
+        /// PRE-DEADZONE mapped stick (each device's, combined per axis by
+        /// largest magnitude like Step 4), NOT the post-deadzone combined
+        /// output: the requester's headline QoL is a gyro threshold BELOW
+        /// the stick's own deadzone, so a micro-deflection activates gyro
+        /// without moving the camera. Steam gates on physical deflection
+        /// the same way. XInput frame: x&gt;0 right, x&lt;0 left, y&gt;0 up,
+        /// y&lt;0 down (HMaestroVirtualController: ThumbLY +32767 = up). A
+        /// raw stick and a VR stick are mapped with +Y down. A slot without
+        /// that stick (Keyboard + Mouse, MIDI, a raw layout with fewer) looks
+        /// at the one on its controllers.</summary>
+        internal (float x, float y)? SlotStickDeflection(int slotIndex, bool isLeft)
+        {
+            var settings = SettingsManager.UserSettings;
+            if (slotIndex < 0 || slotIndex >= MaxPads || settings == null) return (0f, 0f);
+            var type = SlotControllerTypes[slotIndex];
+            bool raw = type is VirtualControllerType.Nintendo or VirtualControllerType.Extended;
+            int xi = raw
+                ? MacroAxisTargetToRawIndex(isLeft ? ViewModels.MacroAxisTarget.LeftStickX : ViewModels.MacroAxisTarget.RightStickX,
+                    SlotCustomLayouts[slotIndex])
+                : -1;
+            if (type is VirtualControllerType.KeyboardMouse or VirtualControllerType.Midi || (raw && xi < 0))
+                return ControllerStickDeflection(settings, slotIndex, isLeft);
+            int x = 0, y = 0;
+            lock (settings.SyncRoot)
+            {
+                for (int i = 0; i < settings.Items.Count; i++)
+                {
+                    var us = settings.Items[i];
+                    if (us == null || us.MapTo != slotIndex) continue;
+                    if (raw)
+                    {
+                        var axes = us.RawHidOutputState.HardwareAxes;
+                        if (axes != null && xi + 1 < axes.Length) TakeLarger(ref x, ref y, axes[xi], -axes[xi + 1]);
+                    }
+                    else if (type == VirtualControllerType.Vr)
+                    {
+                        var vr = us.VrRawOutputState;
+                        var hand = isLeft ? vr.Left : vr.Right;
+                        TakeLarger(ref x, ref y, hand.StickX, -hand.StickY);
+                    }
+                    else
+                    {
+                        var rm = us.RawMappedState;
+                        TakeLarger(ref x, ref y, isLeft ? rm.ThumbLX : rm.ThumbRX, isLeft ? rm.ThumbLY : rm.ThumbRY);
+                    }
+                }
+            }
+            return (DeflectionOf(x), DeflectionOf(y));
+        }
+
+        // The slot's devices for the Easy Aim gate. A buffer of its own: a
+        // gyro row is read inside the walks over the other two.
+        [System.ThreadStatic] private static List<string> _aimStickGuidsBuf;
+
+        /// <summary>The stick on the slot's own controllers, the ones in SDL's
+        /// gamepad layout that have it: a mouse's first two axes are its
+        /// motion. Null when none has it.</summary>
+        private static (float x, float y)? ControllerStickDeflection(SettingsCollection settings, int slotIndex, bool isLeft)
+        {
+            var guids = _aimStickGuidsBuf ??= new List<string>(4);
+            guids.Clear();
+            // GetSlotDeviceStates's lock order: the guids under
+            // UserSettings.SyncRoot, the devices after it is released.
+            lock (settings.SyncRoot)
+            {
+                for (int i = 0; i < settings.Items.Count; i++)
+                {
+                    var us = settings.Items[i];
+                    if (us != null && us.MapTo == slotIndex) guids.Add(us.InstanceGuidString);
+                }
+            }
+            int axis = isLeft ? 0 : 3, x = 0, y = 0;
+            bool found = false;
+            for (int i = 0; i < guids.Count; i++)
+            {
+                var dev = LookupUserDevice(guids[i]);
+                var state = dev != null && dev.IsOnline ? dev.InputState : null;
+                if (state == null || !SpeaksGamepadLayout(dev) || PlacementOf(dev) != null
+                    || !(dev.HasAxis(axis) || PeerStickAxis(dev, axis))) continue;
+                found = true;
+                TakeLarger(ref x, ref y, state.Axis[axis] - 32768, 32767 - state.Axis[axis + 1]);
+            }
+            return found ? (DeflectionOf(x), DeflectionOf(y)) : null;
+        }
+
+        private static void TakeLarger(ref int x, ref int y, int sx, int sy)
+        {
+            if (System.Math.Abs(sx) > System.Math.Abs(x)) x = sx;
+            if (System.Math.Abs(sy) > System.Math.Abs(y)) y = sy;
+        }
+
+        private static float DeflectionOf(int value) => (value - (float)short.MinValue) / 65535f * 2f - 1f;
+
         /// <summary>True when a row reads the same sources whichever device's
         /// pass evaluates it: every contributing source is pinned to a
         /// device, or reads only keys, which read the controllers they name

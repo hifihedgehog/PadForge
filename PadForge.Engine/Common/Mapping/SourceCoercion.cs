@@ -329,15 +329,16 @@ namespace PadForge.Engine.Common.Mapping
         /// <summary>Reads the slot's stick as signed (x, y) in -1..+1 so
         /// Easy Aim can gate on radial magnitude OR one direction (issue
         /// #120). App wires this against the slot's PRE-DEADZONE mapped
-        /// thumbs (per-device RawMappedState, combined per axis), so the
+        /// sticks (per device, combined per axis), so the
         /// engage threshold can sit BELOW the stick's own deadzone and a
         /// micro-deflection activates gyro without moving the camera (the
         /// requester's dual-deadzone QoL; Steam gates on physical deflection
         /// the same way). XInput frame: x&gt;0 = right, x&lt;0 = left,
         /// y&gt;0 = up, y&lt;0 = down. Returns (0, 0) when slot is empty /
-        /// state unavailable. The bool argument selects the stick:
+        /// state unavailable, and null when there is no such stick to push.
+        /// The bool argument selects the stick:
         /// true = left, false = right.</summary>
-        public static Func<int, bool, (float x, float y)> SlotStickDeflectionProvider { get; set; }
+        public static Func<int, bool, (float x, float y)?> SlotStickDeflectionProvider { get; set; }
 
         /// <summary>Synthetic touchpad pressure hook (#239). Pads without
         /// true analog pressure (DualShock 4, DualSense, Steam Controller
@@ -412,22 +413,21 @@ namespace PadForge.Engine.Common.Mapping
         /// existed keep their original right-stick behavior. "Either"
         /// applies the direction gate to each stick independently, then
         /// takes the larger. Returns 1f (gate fully open) when the provider
-        /// is unwired, matching the prior <c>?? 1f</c> fallback.</summary>
+        /// is unwired, matching the prior <c>?? 1f</c> fallback, and when
+        /// there is no such stick: a gate nothing can open would keep the
+        /// gyro off for good.</summary>
         private static float ResolveStickDeflection(int slotIndex, string side, string direction)
         {
             var p = SlotStickDeflectionProvider;
             if (p == null) return 1f;
-            if (string.Equals(side, "Either", StringComparison.OrdinalIgnoreCase))
-            {
-                var (lx, ly) = p(slotIndex, true);
-                var (rx, ry) = p(slotIndex, false);
-                float l = ApplyDirectionGate(lx, ly, direction);
-                float r = ApplyDirectionGate(rx, ry, direction);
-                return l > r ? l : r;
-            }
+            bool either = string.Equals(side, "Either", StringComparison.OrdinalIgnoreCase);
             bool isLeft = string.Equals(side, "Left", StringComparison.OrdinalIgnoreCase);
-            var (x, y) = p(slotIndex, isLeft);
-            return ApplyDirectionGate(x, y, direction);
+            var left = either || isLeft ? p(slotIndex, true) : null;
+            var right = either || !isLeft ? p(slotIndex, false) : null;
+            if (left == null && right == null) return 1f;
+            float l = left is { } ls ? ApplyDirectionGate(ls.x, ls.y, direction) : 0f;
+            float r = right is { } rs ? ApplyDirectionGate(rs.x, rs.y, direction) : 0f;
+            return l > r ? l : r;
         }
 
         /// <summary>— per-device gravity vector estimator. The app

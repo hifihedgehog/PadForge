@@ -1795,8 +1795,8 @@ namespace PadForge.Services
             // Wii Balance Board (#146): per-board kg calibration. The
             // calibration arrives as the SDL "balance_board_calibration" hex
             // property once the driver has read the board's EEPROM; parse it once
-            // and cache. SourceCoercion's Total-Weight reader interpolates each raw
-            // corner to kg through this.
+            // and cache. SourceCoercion reads the board's weight and its two leans
+            // from the kg each raw corner comes to through this.
             PadForge.Engine.Common.Mapping.SourceCoercion.BalanceCalibrationProvider = deviceGuid =>
             {
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return null;

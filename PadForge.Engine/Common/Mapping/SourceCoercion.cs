@@ -618,8 +618,8 @@ namespace PadForge.Engine.Common.Mapping
         /// when the board has not reported its calibration yet. The App layer reads
         /// the SDL "SDL.joystick.wii.balance_board_calibration" hex property once
         /// and parses it here. <see cref="ReadTunedBalanceBoard"/> interpolates each
-        /// raw corner to kg through this; without it, lean still works (a pure
-        /// ratio) but Total Weight reports raw-proportional, not kg.</summary>
+        /// raw corner to kg through this. Without it, both leans and Total Weight
+        /// are made of the raw counts, each corner's own zero among them.</summary>
         public static Func<string, float[]> BalanceCalibrationProvider { get; set; }
 
         /// <summary>Per-(device, slot) Wii IR pointer tuning (issue #146 Pointer
@@ -2802,9 +2802,13 @@ namespace PadForge.Engine.Common.Mapping
         ///   "Balance Lean Y"  → CoG offset back↔front, bipolar [-1..+1]
         ///   "Balance Total Weight" → unipolar [0..1] of the kg sum over
         ///       <see cref="BalanceMaxKg"/>.
-        /// Lean is a pure ratio and needs no calibration; Total Weight uses
-        /// <see cref="BalanceCalibrationProvider"/> per-corner kg interpolation when
-        /// available, else a raw-proportional fallback.</summary>
+        /// All three are made of kilograms, each corner's count interpolated by
+        /// <see cref="BalanceCalibrationProvider"/>. A corner's count at 0 kg is its
+        /// own, 1,164 to 19,881 on the five boards WiiBrew lists, where 17 kg add
+        /// about 1,700. A ratio of the counts leaned with nobody on the board, and
+        /// moved a tenth to a fifth of its range when 68 kg went from one side to the
+        /// other. The raw counts are the fallback while no calibration is
+        /// known.</summary>
         private static float ReadTunedBalanceBoard(CustomInputState state, MappingSource src, string deviceGuid)
         {
             if (src == null || state == null || state.Axis == null) return 0f;
@@ -2817,48 +2821,55 @@ namespace PadForge.Engine.Common.Mapping
             float tr = Math.Max(0, state.Axis[3] - 32768);
             float br = Math.Max(0, state.Axis[4] - 32768);
 
+            // Caller-resolved guid (EffectiveDeviceGuid), not the bare
+            // src.DeviceGuid: an empty source guid is the documented
+            // "the device on this slot" form and the provider returns
+            // null (uncalibrated) for it, same trap as the gesture
+            // providers above.
+            var cal = BalanceCalibrationProvider?.Invoke(deviceGuid ?? "");
+            bool inKg = cal != null && cal.Length >= 12;
+            if (inKg)
+            {
+                tl = RawCornerToKg(tl, cal, 0);
+                bl = RawCornerToKg(bl, cal, 1);
+                tr = RawCornerToKg(tr, cal, 2);
+                br = RawCornerToKg(br, cal, 3);
+            }
+
             string s = src.Descriptor ?? "";
 
             if (s.EndsWith("Lean X", StringComparison.Ordinal))
-            {
-                float left = tl + bl, right = tr + br;
-                float total = left + right;
-                if (total <= 1f) return 0f;
-                return Math.Max(-1f, Math.Min(1f, (right - left) / total));
-            }
+                return BalanceLean(tr, br, tl, bl, inKg);
             if (s.EndsWith("Lean Y", StringComparison.Ordinal))
-            {
-                float top = tl + tr, bottom = bl + br;
-                float total = top + bottom;
-                if (total <= 1f) return 0f;
-                return Math.Max(-1f, Math.Min(1f, (top - bottom) / total));
-            }
+                return BalanceLean(tl, tr, bl, br, inKg);
             if (s.EndsWith("Total Weight", StringComparison.Ordinal))
             {
-                float kg;
-                // Caller-resolved guid (EffectiveDeviceGuid), not the bare
-                // src.DeviceGuid: an empty source guid is the documented
-                // "the device on this slot" form and the provider returns
-                // null (uncalibrated) for it, same trap as the gesture
-                // providers above.
-                var cal = BalanceCalibrationProvider?.Invoke(deviceGuid ?? "");
-                if (cal != null && cal.Length >= 12)
-                {
-                    kg = RawCornerToKg(tl, cal, 0) + RawCornerToKg(bl, cal, 1)
-                       + RawCornerToKg(tr, cal, 2) + RawCornerToKg(br, cal, 3);
-                }
-                else
-                {
-                    // No calibration yet: approximate kg from the raw sum so the
-                    // source is still monotonic and usable (the 17 kg reference is
-                    // ~roughly a few thousand raw units; this is intentionally a
-                    // coarse fallback, replaced the moment calibration arrives).
-                    kg = (tl + bl + tr + br) / 200f;
-                }
+                float kg = tl + bl + tr + br;
+                // No calibration yet: a coarse kg from the raw sum, replaced the
+                // moment the calibration arrives. It still grows with the weight,
+                // with each corner's own zero on top.
+                if (!inKg) kg /= 200f;
                 if (kg < 0f) kg = 0f;
                 return Math.Min(1f, kg / BalanceMaxKg);
             }
             return 0f;
+        }
+
+        /// <summary>The weight a board has to carry before it leans, in kg. The
+        /// ratio of less is the ratio of what the sensors drift, so a board with
+        /// nobody on it reads the middle (WiiBalanceWalker FormMain.cs:312,
+        /// "minimal weight of 5kg").</summary>
+        private const float BalanceLeanMinKg = 5f;
+
+        /// <summary>How far the weight on a board has shifted to one side, from
+        /// the two corners there and the two across from them: -1 to 1, 0 in the
+        /// middle. A corner below its own zero carries nothing.</summary>
+        private static float BalanceLean(float side1, float side2, float across1, float across2, bool inKg)
+        {
+            float side = Math.Max(0f, side1) + Math.Max(0f, side2);
+            float across = Math.Max(0f, across1) + Math.Max(0f, across2);
+            float total = side + across;
+            return total <= (inKg ? BalanceLeanMinKg : 1f) ? 0f : (side - across) / total;
         }
 
         /// <summary>Interpolates one raw corner load-cell reading to kilograms using

@@ -32,6 +32,7 @@ namespace PadForge.Tests
             4 => OutputEffectCodec.EncodeHapticTone(100, active ? 0.5f : 0f),
             5 => OutputEffectCodec.EncodePlayerIndex(active ? 2 : 0),
             6 => OutputEffectCodec.EncodeGuideLed(active ? 50 : 0),
+            7 => OutputEffectCodec.EncodeLight((byte)(active ? 255 : 0), 0, 0),
             _ => throw new ArgumentOutOfRangeException(nameof(family))
         };
     }
@@ -40,7 +41,7 @@ namespace PadForge.Tests
     {
         [Theory]
         [InlineData(1)] [InlineData(2)] [InlineData(3)]
-        [InlineData(4)] [InlineData(5)] [InlineData(6)]
+        [InlineData(4)] [InlineData(5)] [InlineData(6)] [InlineData(7)]
         public void EachDeviceAndEffectFamilyHasItsOwnWatermark(int family)
         {
             var lifetime = LinkLifetimeFixtures.Lifetime(new[]
@@ -50,7 +51,7 @@ namespace PadForge.Tests
             var key = PeerIdentity.Generate().PublicKey;
             var sender = new LinkSession(key, true);
             var receiver = new LinkSession(key, false);
-            int otherFamily = family == 6 ? 1 : family + 1;
+            int otherFamily = family == 7 ? 1 : family + 1;
             byte[] old = sender.Seal(LinkMessageType.Output, 3, 1, LinkLifetimeFixtures.Effect(family, true));
             byte[] other = sender.Seal(LinkMessageType.Output, 3, 2, LinkLifetimeFixtures.Effect(otherFamily, true));
             byte[] sibling = sender.Seal(LinkMessageType.Output, 201, 3, LinkLifetimeFixtures.Effect(family, true));

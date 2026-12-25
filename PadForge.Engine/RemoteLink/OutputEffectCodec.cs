@@ -11,7 +11,7 @@ namespace PadForge.Engine.RemoteLink
     /// plugged into (owner) re-encodes it for the real hardware and writes it. The
     /// owner synthesizes nothing — it is a pure transport transcoder.
     ///
-    /// <para>Six kinds cover the effect-output channels:</para>
+    /// <para>Seven kinds cover the effect-output channels:</para>
     /// <list type="bullet">
     /// <item>SonyEffect carries the transport-normalized DualSense effect report body
     ///   (47 B DS5 / 31 B DS4): rumble + adaptive triggers + lightbar + mic/player
@@ -45,6 +45,9 @@ namespace PadForge.Engine.RemoteLink
     ///   (XboxGipGuideLedWriter / SteamHomeLedSetter / SwitchHomeLedSetter).
     ///   Addressed to one peer device by the ship's device path, exactly as
     ///   PlayerIndex.</item>
+    /// <item>Light carries the color the consumer's Lighting card gives the
+    ///   sphere of a shared PS Move. A Sony pad's bar rides in its SonyEffect
+    ///   body, so the wand is the only device that gets this kind.</item>
     /// </list>
     /// Audio (the speaker sample stream) is carried out of band on its own
     /// <see cref="LinkMessageType.Audio"/> datagrams, not here.
@@ -76,6 +79,10 @@ namespace PadForge.Engine.RemoteLink
             // SteamHomeLedSetter.TrySet / SwitchHomeLedSetter.TrySet).
             // One byte, PlayerIndex's exact shape.
             GuideLed = 6,
+            // The color of a shared PS Move's sphere: red, green, blue. An
+            // owner from before this kind refuses the frame, and its wand
+            // keeps the color of the player number.
+            Light = 7,
         }
 
         // ── Sony effect body ────────────────────────────────────────────────
@@ -310,6 +317,11 @@ namespace PadForge.Engine.RemoteLink
             return new byte[] { (byte)Kind.GuideLed, (byte)n };
         }
 
+        // ── A shared PS Move's sphere ───────────────────────────────────────
+
+        public static byte[] EncodeLight(byte red, byte green, byte blue)
+            => new byte[] { (byte)Kind.Light, red, green, blue };
+
         // ── Decode ──────────────────────────────────────────────────────────
 
         public readonly struct WheelFrame
@@ -351,16 +363,17 @@ namespace PadForge.Engine.RemoteLink
             public readonly float HapticToneAmp; // HapticTone
             public readonly int PlayerIndex;     // PlayerIndex (1-based, 0 = unmapped)
             public readonly int GuideLedPercent; // GuideLed (0-100 percent)
+            public readonly (byte R, byte G, byte B) Light; // Light
             /// <summary>Vibration: a shared Falcon's settings, null from a
             /// consumer that sent none.</summary>
             public readonly FalconTail? Falcon;
             public OutputEffect(Kind kind, byte[] sonyBody, Vibration vibration, WheelFrame wheel,
                 float hapticToneHz = 0f, float hapticToneAmp = 0f, int playerIndex = 0, int guideLedPercent = 0,
-                FalconTail? falcon = null)
+                FalconTail? falcon = null, (byte R, byte G, byte B) light = default)
             {
                 Kind = kind; SonyBody = sonyBody; Vibration = vibration; Wheel = wheel;
                 HapticToneHz = hapticToneHz; HapticToneAmp = hapticToneAmp; PlayerIndex = playerIndex;
-                GuideLedPercent = guideLedPercent; Falcon = falcon;
+                GuideLedPercent = guideLedPercent; Falcon = falcon; Light = light;
             }
         }
 
@@ -494,6 +507,13 @@ namespace PadForge.Engine.RemoteLink
                         if (payload.Length < 2) return false;
                         int pct = payload[1] > 100 ? 100 : payload[1];
                         effect = new OutputEffect(kind, null, null, default, guideLedPercent: pct);
+                        return true;
+                    }
+
+                    case Kind.Light:
+                    {
+                        if (payload.Length < 4) return false;
+                        effect = new OutputEffect(kind, null, null, default, light: (payload[1], payload[2], payload[3]));
                         return true;
                     }
 

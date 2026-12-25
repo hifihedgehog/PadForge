@@ -207,6 +207,15 @@ namespace PadForge.Tests
             Assert.Equal(100, e.GuideLedPercent);
         }
 
+        [Fact]
+        public void LightRoundTrips()
+        {
+            byte[] wire = OutputEffectCodec.EncodeLight(10, 20, 30);
+            Assert.True(OutputEffectCodec.TryDecode(wire, out var e));
+            Assert.Equal(OutputEffectCodec.Kind.Light, e.Kind);
+            Assert.Equal(((byte)10, (byte)20, (byte)30), e.Light);
+        }
+
         [Theory]
         [InlineData(new byte[0])]               // empty
         [InlineData(new byte[] { 99 })]         // unknown kind
@@ -215,6 +224,7 @@ namespace PadForge.Tests
         [InlineData(new byte[] { 3, 0, 0 })]    // Wheel truncated
         [InlineData(new byte[] { 5 })]          // PlayerIndex with no number
         [InlineData(new byte[] { 6 })]          // GuideLed with no percent byte
+        [InlineData(new byte[] { 7, 1, 2 })]    // Light with no blue
         public void MalformedFramesFailClosed(byte[] wire)
         {
             Assert.False(OutputEffectCodec.TryDecode(wire, out var e));

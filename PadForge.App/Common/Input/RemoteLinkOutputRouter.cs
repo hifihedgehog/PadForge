@@ -25,6 +25,7 @@ namespace PadForge.Common.Input
             internal (float Hz, float Amp)? Tone;
             internal int? Player;
             internal int? Guide;
+            internal (byte, byte, byte)? Light;
             internal long NfcDemandMs;
             internal long RingConDemandMs;
             internal long IrDemandMs;
@@ -265,6 +266,9 @@ namespace PadForge.Common.Input
                 if (target.Player == number) return true;
                 if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodePlayerIndex(number))) return false;
                 target.Player = number;
+                // The number paints a PS Move's sphere, so its color goes out
+                // again behind it.
+                target.Light = null;
                 return true;
             }
         }
@@ -278,6 +282,19 @@ namespace PadForge.Common.Input
                 if (target.Guide == percent) return true;
                 if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeGuideLed(percent))) return false;
                 target.Guide = percent;
+                return true;
+            }
+        }
+
+        /// <summary>The color of a PS Move's sphere on another PC.</summary>
+        public static bool ShipLight(string path, byte red, byte green, byte blue)
+        {
+            if (!_byPath.TryGetValue(path, out var target)) return false;
+            lock (target.Gate)
+            {
+                if (target.Light == (red, green, blue)) return true;
+                if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeLight(red, green, blue))) return false;
+                target.Light = (red, green, blue);
                 return true;
             }
         }

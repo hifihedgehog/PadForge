@@ -320,7 +320,7 @@ namespace PadForge.Engine.RemoteLink
                 lock (_commitGate)
                 {
                     if (!IsCurrent || !IsCurrentBinding(binding)) return false;
-                    if (family is >= 1 and <= 6)
+                    if (family is >= 1 and <= (int)OutputEffectCodec.Kind.Light)
                     {
                         var key = (binding.Slot, family);
                         if (_effects.TryGetValue(key, out uint previous) && !AntiReplayWindow.IsAfter(sequence, previous)) return false;

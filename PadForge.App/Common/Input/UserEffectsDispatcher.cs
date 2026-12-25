@@ -4667,6 +4667,8 @@ namespace PadForge.Common.Input
                     // audio / battery / input-reactive all ride through),
                     // delivered via the Move service's writer instead of a
                     // HID effect packet. The service is the pad's sole writer.
+                    // A wand on another PC gets the color over the link, and
+                    // that PC's service writes it.
                     if (ud.VendorId == SonyVid && ud.ProdId == 0x03D5)
                     {
                         t_unsettled = true;
@@ -4681,7 +4683,8 @@ namespace PadForge.Common.Input
                             && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolvedMove))
                             moveCfg = resolvedMove;
                         moveCfg ??= cfg;
-                        if (moveCfg != null && ud.Device is PadForge.Engine.SdlDeviceWrapper moveWrap)
+                        var moveWrap = ud.Device as PadForge.Engine.SdlDeviceWrapper;
+                        if (moveCfg != null && (moveWrap != null || RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath)))
                         {
                             int movePlayer = SettingsManager.SlotOrders.GetIdentityPlayerNumber(ud.InstanceGuid);
                             if (movePlayer <= 0) movePlayer = _padIndex + 1;
@@ -4689,7 +4692,7 @@ namespace PadForge.Common.Input
                             bool moveOverride = moveCfg.ComputeMacroOverrideIntensity() > 0f;
                             bool moveOverlay = moveCfg.InputReactiveMode != InputReactiveMode.Off
                                 && movePulseIntensity > 0f;
-                            if (moveCfg.LightbarMode == LightbarMode.PlayerNumber && !moveOverride && !moveOverlay)
+                            if (moveWrap != null && moveCfg.LightbarMode == LightbarMode.PlayerNumber && !moveOverride && !moveOverlay)
                             {
                                 // Release the composed color when the overlay
                                 // or macro ends, then restore the service's floor.
@@ -4709,19 +4712,21 @@ namespace PadForge.Common.Input
                                     rawAudioPeak * (float)moveCfg.AudioLightbarSensitivity, 0f, 1f);
                                 var moveState = _deviceStates.TryGetValue(ud.InstanceGuid, out var mds) ? mds : null;
                                 uint movePulse = moveState?.PulseColor ?? 0;
-                                var power = Common.Input.PsMoveDirectService.GetPowerInfo(moveWrap.SdlInstanceId);
                                 // Unknown / charging reports Percent = -1;
                                 // Battery mode must read that as full, not
                                 // empty (2026-08-18 audit).
-                                int rawPct = power?.Percent ?? 100;
+                                int rawPct = moveWrap != null
+                                    ? Common.Input.PsMoveDirectService.GetPowerInfo(moveWrap.SdlInstanceId)?.Percent ?? 100
+                                    : SlotBatteryPercentProvider?.Invoke(_padIndex, ud.InstanceGuid) ?? 100;
                                 byte movePct = (byte)Math.Clamp(rawPct < 0 ? 100 : rawPct, 0, 100);
                                 Ds4EffectSynthesizer.ResolveLightbarRgb(moveCfg, movePeak, nowMs,
                                     _randomColor, movePulse, movePulseIntensity, movePct, movePlayer,
                                     out byte sr, out byte sg, out byte sb,
                                     PsMoveDirectService.DefaultSphereColor(movePlayer));
                                 var sphere = (r: sr, g: sg, b: sb);
-                                bool sphereOk = Common.Input.PsMoveDirectService.TrySetLed(
-                                    moveWrap.SdlInstanceId, sphere.r, sphere.g, sphere.b);
+                                bool sphereOk = moveWrap != null
+                                    ? Common.Input.PsMoveDirectService.TrySetLed(moveWrap.SdlInstanceId, sphere.r, sphere.g, sphere.b)
+                                    : RemoteLinkOutputRouter.ShipLight(ud.DevicePath, sphere.r, sphere.g, sphere.b);
                                 // Evidence line, change-gated AND rate-limited
                                 // (2026-08-18 audit): an animated mode
                                 // (Rainbow, AudioVisualizer) changes the color

@@ -14906,11 +14906,12 @@ namespace PadForge.Services
             // Sole-writer guard (#138): this frame means a remote game is driving the
             // shared device. Refresh the output lease so the owner's LOCAL output pipeline
             // yields. The apply below is the sole hardware writer (no two-writer stutter).
-            // PlayerIndex and GuideLed are exempt: both are cosmetic LED updates, not
-            // effect claims, so they must not blank a locally-mapped device's
-            // rumble/lightbar for OutputLeaseMs.
+            // PlayerIndex, GuideLed and Light are exempt: they are cosmetic LED
+            // updates, not effect claims, so they must not blank a locally-mapped
+            // device's rumble/lightbar for OutputLeaseMs.
             if (effect.Kind != OutputEffectCodec.Kind.PlayerIndex
-                && effect.Kind != OutputEffectCodec.Kind.GuideLed)
+                && effect.Kind != OutputEffectCodec.Kind.GuideLed
+                && effect.Kind != OutputEffectCodec.Kind.Light)
             {
                 // A refused claim means this peer's last session dropped after
                 // the frame was decoded (#402). Its output is not applied: nothing
@@ -15110,6 +15111,13 @@ namespace PadForge.Services
                         }
                         break;
                     }
+
+                    case OutputEffectCodec.Kind.Light:
+                        // The peer's Lighting card on a PS Move's sphere (#277).
+                        if (source.VendorId == 0x054C && source.ProductId == 0x03D5)
+                            PadForge.Common.Input.PsMoveDirectService.TrySetPeerLed(source.SdlInstanceId,
+                                effect.Light.R, effect.Light.G, effect.Light.B);
+                        break;
                 }
             }
             catch { /* a malformed frame must never take down the receive thread */ }

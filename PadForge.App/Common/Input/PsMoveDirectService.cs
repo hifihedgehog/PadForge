@@ -259,6 +259,9 @@ namespace PadForge.Common.Input
         private byte _rumble;
         private bool _ledExplicit;
         private bool _outDirty;
+        // When a slot on this PC last lit the sphere, which it does about 30
+        // times a second while it holds the wand.
+        private long? _slotLitMs;
         private volatile bool _everGotInput;
 
         // Session model: true once the stream proves ZCM2-sized frames. Sticky
@@ -361,6 +364,7 @@ namespace PadForge.Common.Input
             lock (svc._outLock)
             {
                 svc._ledExplicit = true;
+                svc._slotLitMs = Environment.TickCount64;
                 if (svc._r != r || svc._g != g || svc._b != b)
                 {
                     svc._r = r; svc._g = g; svc._b = b; svc._outDirty = true; changed = true;
@@ -370,13 +374,32 @@ namespace PadForge.Common.Input
             return true;
         }
 
+        /// <summary>Sphere color from the slot of a linked PC that holds the
+        /// wand. A slot on this PC that lights the sphere keeps it. The color
+        /// claims nothing, so the number of the PC that takes the wand next
+        /// paints over it.</summary>
+        public static bool TrySetPeerLed(uint sdlInstanceId, byte r, byte g, byte b)
+        {
+            var svc = _current;
+            if (svc == null || !svc.IsConnected || svc.InstanceId != sdlInstanceId) return false;
+            lock (svc._outLock)
+            {
+                if (Environment.TickCount64 - svc._slotLitMs < 1000) return false;
+                svc._ledExplicit = false;
+                if (svc._r == r && svc._g == g && svc._b == b) return true;
+                svc._r = r; svc._g = g; svc._b = b; svc._outDirty = true;
+            }
+            svc._writeSignal.Set();
+            return true;
+        }
+
         /// <summary>Returns the sphere to the player-color idle floor after
         /// the last active overlay or macro releases its color claim.</summary>
         public static bool ReleaseLedClaim(uint sdlInstanceId)
         {
             var svc = _current;
             if (svc == null || !svc.IsConnected || svc.InstanceId != sdlInstanceId) return false;
-            lock (svc._outLock) { svc._ledExplicit = false; }
+            lock (svc._outLock) { svc._ledExplicit = false; svc._slotLitMs = Environment.TickCount64; }
             // The 500 ms player-number walk re-asserts the floor color on its
             // next pass via SetPlayerNumber's change detection.
             return true;

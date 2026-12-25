@@ -51,12 +51,13 @@ namespace PadForge.Tests
                 Assert.True(RemoteLinkOutputRouter.ShipHapticTone(path, 100, 0.5f));
                 Assert.True(RemoteLinkOutputRouter.ShipPlayerIndex(path, 2));
                 Assert.True(RemoteLinkOutputRouter.ShipGuideLed(path, 50));
+                Assert.True(RemoteLinkOutputRouter.ShipLight(path, 1, 2, 3));
             }
             try
             {
                 RemoteLinkOutputRouter.Register(path, "owner", 12, old, oldPeer);
                 ShipFamilies();
-                Assert.Equal(6, packets.Count);
+                Assert.Equal(7, packets.Count);
                 var map = (System.Collections.Concurrent.ConcurrentDictionary<string, RemoteLinkOutputRouter.Target>)typeof(RemoteLinkOutputRouter)
                     .GetField("_byPath", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
                 var captured = map[path];
@@ -71,10 +72,10 @@ namespace PadForge.Tests
                     Assert.False((bool)dispatch.Invoke(null, new object[] { captured, type, new byte[] { 1 } }));
                 Assert.Empty(packets);
                 ShipFamilies();
-                Assert.Equal(6, packets.Count);
+                Assert.Equal(7, packets.Count);
                 Assert.True(RemoteLinkOutputRouter.ShipAudio(path, new byte[] { 1, 2, 3, 4 }));
                 RemoteLinkOutputRouter.ShipNfcDemand(path);
-                Assert.Equal(8, packets.Count);
+                Assert.Equal(9, packets.Count);
                 Assert.All(packets, packet => Assert.Same(current, packet.Connection));
                 Assert.False(current.Send(LinkMessageType.Output, 12, new byte[] { 1 }, deviceId: "someone else"));
             }

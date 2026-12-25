@@ -37,6 +37,7 @@ namespace PadForge.Tests
         private readonly DeviceCollection _devices = SettingsManager.UserDevices;
         private readonly MappingSet[] _sets = (MappingSet[])SettingsManager.SlotMappingSets.Clone();
         private readonly bool[] _created = SettingsManager.SlotCreated;
+        private readonly bool[] _enabled = (bool[])SettingsManager.SlotEnabled.Clone();
         private readonly InputManager _im = new();
         private readonly OnScreenKeyboardEngineTests.Record _out = new();
         private readonly MenuDefinitionEntry _menu;
@@ -63,6 +64,7 @@ namespace PadForge.Tests
             SettingsManager.UserSettings = _settings;
             SettingsManager.UserDevices = _devices;
             SettingsManager.SlotCreated = _created;
+            Array.Copy(_enabled, SettingsManager.SlotEnabled, _enabled.Length);
             for (int i = 0; i < _sets.Length; i++) SettingsManager.SlotMappingSets[i] = _sets[i];
             InputManager.ClearAllShiftRuntime();
             OwnHidOutput.ResetForTests();
@@ -406,6 +408,69 @@ namespace PadForge.Tests
             Poll((ud, Rest(GuideButton)), (peer, Rest()));
             Assert.False(IsOpen);
             Assert.Empty(_im.OnScreenKeyboardOwners);
+        }
+
+        /// <summary>A controller that is turned off sends nothing, so nothing
+        /// of its own opens its keyboard, and the controller reads as it is
+        /// for what else it feeds. One that was open already goes on: it
+        /// types, and it closes.</summary>
+        [Theory]
+        [InlineData("Opens With")]
+        [InlineData("its layer")]
+        [InlineData("a text box")]
+        public void AControllerThatIsTurnedOff_CannotOpenItsKeyboard(string by)
+        {
+            var ud = AddPad();
+            if (by == "its layer") { _menu.LayerMask = "L1"; _menu.LayerHoldsOpen = true; }
+            _menu.OpenOnTextFocus = by == "a text box";
+            void Ask()
+            {
+                Poll(ud, Rest());
+                switch (by)
+                {
+                    case "Opens With": Poll(ud, Rest(GuideButton)); break;
+                    case "its layer": InputManager.ApplyMacroLayerSwitch(Slot, "L1"); break;
+                    default: _im.NoteTextFocus(true); break;
+                }
+                Poll(ud, Rest());
+            }
+
+            SettingsManager.SlotEnabled[Slot] = false;
+            Ask();
+            Assert.False(IsOpen);
+            Assert.True(Poll(ud, Rest(A)).Buttons[A]);
+            if (by == "its layer") InputManager.ApplyMacroLayerSwitch(Slot, "");
+            if (by == "a text box") _im.NoteTextFocus(false);
+            Poll(ud, Rest());
+
+            QIsQ();
+            SettingsManager.SlotEnabled[Slot] = true;
+            Ask();
+            Assert.True(IsOpen);
+
+            SettingsManager.SlotEnabled[Slot] = false;
+            Tap(ud, A);
+            Assert.Equal(new[] { "tap 0010 None" }, _out.Sent);
+            Tap(ud, B);
+            Assert.False(IsOpen);
+        }
+
+        /// <summary>The first keyboard in slot order that asks for text boxes
+        /// takes one, and a controller that is turned off is passed
+        /// over.</summary>
+        [Fact]
+        public void ATextBox_OpensTheKeyboardOfTheFirstControllerThatIsOn()
+        {
+            var off = AddPad();
+            var on = AddPad(Slot + 1);
+            _menu.OpenOnTextFocus = true;
+            AddMenu(Slot + 1, Guide).OpenOnTextFocus = true;
+            SettingsManager.SlotEnabled[Slot] = false;
+            Poll((off, Rest()), (on, Rest()));
+            _im.NoteTextFocus(true);
+            Poll((off, Rest()), (on, Rest()));
+            Assert.True(IsOpen);
+            Assert.Equal((Slot + 1, 1), _im.OnScreenKeyboardOwner);
         }
 
         [Fact]

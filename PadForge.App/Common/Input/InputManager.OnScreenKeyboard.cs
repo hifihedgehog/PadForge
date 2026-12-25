@@ -1189,12 +1189,19 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Whether a slot cannot open the keyboard: one whose
+        /// controller is turned off, which sends nothing, and one a restricted
+        /// Remote Link peer feeds, since the keyboard types on this PC. A
+        /// keyboard that is open when its controller is turned off goes
+        /// on.</summary>
+        private bool CannotOpenKeyboard(int slot) => !SettingsManager.SlotEnabled[slot] || IsSlotRestricted(slot);
+
         /// <summary>Opens the keyboard for a keyboard menu, or hands it over
-        /// from the menu that has it. A slot fed by a restricted Remote Link
-        /// peer cannot open it, since the keyboard types on this PC.</summary>
+        /// from the menu that has it, unless the slot cannot open one
+        /// (<see cref="CannotOpenKeyboard"/>).</summary>
         private void OpenKeyboard(int slot, int menuId, OskOpenReason reason, long now)
         {
-            if (slot < 0 || slot >= MaxPads || IsSlotRestricted(slot)) return;
+            if (slot < 0 || slot >= MaxPads || CannotOpenKeyboard(slot)) return;
             var sets = SettingsManager.SlotMappingSets;
             var def = sets != null && slot < sets.Length ? FindMenu(sets[slot], menuId) : null;
             if (def == null || !def.Enabled || def.Kind != MenuKind.Keyboard) return;

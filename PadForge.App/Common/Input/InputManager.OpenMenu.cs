@@ -45,8 +45,7 @@ namespace PadForge.Common.Input
 
             // The controller that shows it, of those that can steer it: the
             // one in use, else one it is open on, else the first. A keyboard
-            // needs none, but a slot a restricted Remote Link peer feeds
-            // cannot open one.
+            // needs none, but not every slot can open one.
             bool keyboard = target.Kind == MenuKind.Keyboard, open = false;
             Guid on = Guid.Empty;
             var contexts = MenuContextsSnapshot();
@@ -61,7 +60,7 @@ namespace PadForge.Common.Input
                 open = kv.Value.Open;
                 if (inUse) break;
             }
-            if (keyboard ? IsSlotRestricted(slot) : on == Guid.Empty) return false;
+            if (keyboard ? CannotOpenKeyboard(slot) : on == Guid.Empty) return false;
 
             // A menu that its layer holds counts as open before its first poll
             // in that layer, where a macro's Switch Layer step came just before.

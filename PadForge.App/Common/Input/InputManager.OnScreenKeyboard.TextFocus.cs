@@ -72,7 +72,7 @@ namespace PadForge.Common.Input
                 {
                     if (!m.Def.OpenOnTextFocus || !m.Def.Enabled) continue;
                     MappingSet set = sets != null && m.Slot < sets.Length ? sets[m.Slot] : null;
-                    if (!IsMenuLayerOpen(m.Slot, set, m.Def) || IsSlotRestricted(m.Slot)) continue;
+                    if (!IsMenuLayerOpen(m.Slot, set, m.Def) || CannotOpenKeyboard(m.Slot)) continue;
                     _oskRequests.Add(new OskRequest(m.Slot, m.Def.MenuId, OskRequestKind.Open, OskOpenReason.TextFocus));
                     return;
                 }

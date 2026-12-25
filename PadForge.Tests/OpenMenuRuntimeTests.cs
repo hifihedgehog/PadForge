@@ -40,6 +40,7 @@ namespace PadForge.Tests
         private readonly SettingsCollection _settings = SettingsManager.UserSettings;
         private readonly MappingSet[] _sets = (MappingSet[])SettingsManager.SlotMappingSets.Clone();
         private readonly bool[] _created = SettingsManager.SlotCreated;
+        private readonly bool _enabled = SettingsManager.SlotEnabled[Slot];
         private readonly Func<int, string, int, int, bool> _menuProvider = SourceCoercion.MenuItemFiredProvider;
         private readonly InputManager _im = new();
         private readonly MappingSet _set = new();
@@ -77,6 +78,7 @@ namespace PadForge.Tests
             SettingsManager.UserDevices = _devices;
             SettingsManager.UserSettings = _settings;
             SettingsManager.SlotCreated = _created;
+            SettingsManager.SlotEnabled[Slot] = _enabled;
             for (int i = 0; i < _sets.Length; i++) SettingsManager.SlotMappingSets[i] = _sets[i];
             InputManager.ClearAllShiftRuntime();
             InputManager.ClearSourceKindRuntime();
@@ -1460,12 +1462,13 @@ namespace PadForge.Tests
         [InlineData("run by no controller")]
         [InlineData("steered by a pad no controller has")]
         [InlineData("may not type")]
+        [InlineData("types for a controller that is turned off")]
         public void ACellWhoseTargetCannotOpen_DoesNothing_AndItsMenuStaysOpen(string target)
         {
             var pad = AddPad();
             var holder = Ring(1, MenuFireType.Always);
             OpensWith(holder);
-            bool keys = target == "may not type";
+            bool keys = target is "may not type" or "types for a controller that is turned off";
             var other = keys ? Keyboard(2) : Ring(2, MenuFireType.Always);
             Opens(holder, Right, 2);
             switch (target)
@@ -1476,6 +1479,7 @@ namespace PadForge.Tests
                 case "run by no controller": other.DeviceGuid = Guid.NewGuid().ToString(); break;
                 case "steered by a pad no controller has": other.HostDescriptor = "Touchpad 1"; break;
                 case "may not type": _im.SetDeviceRestricted(pad.Ud.InstanceGuid, true); break;
+                case "types for a controller that is turned off": SettingsManager.SlotEnabled[Slot] = false; break;
             }
             Poll();
             Act(pad);
@@ -1498,6 +1502,7 @@ namespace PadForge.Tests
                 case "run by no controller": other.DeviceGuid = ""; break;
                 case "steered by a pad no controller has": other.HostDescriptor = "Gamepad RightStick"; break;
                 case "may not type": _im.SetDeviceRestricted(pad.Ud.InstanceGuid, false); break;
+                case "types for a controller that is turned off": SettingsManager.SlotEnabled[Slot] = true; break;
             }
             Poll();
             Push(pad, Right);

@@ -285,7 +285,7 @@ namespace PadForge.Common.Input
             short dominantSignedMag = 0;
             ushort dominantDir = 0;
             uint dominantPeriod = 0;
-            WaveStart dominantWave = default;
+            WavePlacement dominantWave = default;
             EffectState conditionEffect = null;
             double forceMag = 0;
             ForceEffect force = default;
@@ -363,14 +363,28 @@ namespace PadForge.Common.Input
                     // device's gain and the Overall Gain setting come on top,
                     // where the force goes out.
                     double mag = Math.Abs(strength) * (es.Gain / 255.0);
-                    if (mag == 0) continue;
                     short level = (short)(Math.Clamp(strength, -10000, 10000) * es.Gain / 255);
-                    var wave = ForceFeedbackState.IsPeriodicEffect((uint)es.Type) ? new WaveStart(es.Phase, playsFrom) : default;
-
-                    if (mag > dominantMag)
+                    uint type = (uint)es.Type;
+                    // What an effect pushes at the most: a wave's strength and
+                    // the offset it swings around.
+                    double most = mag;
+                    WavePlacement wave = default;
+                    if (ForceFeedbackState.IsPeriodicEffect(type))
                     {
-                        dominantMag = mag;
-                        dominantType = (uint)es.Type;
+                        short offset = (short)(es.Offset * es.Gain / 255);
+                        most += Math.Abs((int)offset);
+                        // A wave of no strength is its offset alone, a steady
+                        // force. Some games send one so (hid-ftec.c
+                        // handle_pid_set_periodic).
+                        if (level == 0 && offset != 0) (type, level) = ((uint)FfbEffectTypes.Const, offset);
+                        else wave = new WavePlacement(es.Phase, playsFrom, offset);
+                    }
+                    if (most == 0) continue;
+
+                    if (most > dominantMag)
+                    {
+                        dominantMag = most;
+                        dominantType = type;
                         dominantSignedMag = level;
                         dominantDir = es.Direction;
                         dominantPeriod = es.Period;
@@ -382,10 +396,10 @@ namespace PadForge.Common.Input
                         conditionEffect = es;
                         conditions = conditions.With((uint)es.Type, AxisData(es.ConditionAxes[0], es.Gain));
                     }
-                    else if (!isCondition && mag > forceMag)
+                    else if (!isCondition && most > forceMag)
                     {
-                        forceMag = mag;
-                        force = new ForceEffect((uint)es.Type, level, es.Direction, es.Period, wave);
+                        forceMag = most;
+                        force = new ForceEffect(type, level, es.Direction, es.Period, wave);
                     }
 
                     // HID polar direction: where force COMES FROM. Adding 180° converts
@@ -439,7 +453,7 @@ namespace PadForge.Common.Input
                     vib.SignedMagnitude = dominantSignedMag;
                     vib.Direction = dominantDir;
                     vib.Period = dominantPeriod;
-                    vib.WaveStart = dominantWave;
+                    vib.WavePlacement = dominantWave;
                     vib.DeviceGain = _deviceGain;
                 }
                 else
@@ -448,7 +462,7 @@ namespace PadForge.Common.Input
                     vib.SignedMagnitude = 0;
                     vib.Direction = 0;
                     vib.Period = 0;
-                    vib.WaveStart = default;
+                    vib.WavePlacement = default;
                 }
 
                 if (conditionEffect != null)
@@ -602,6 +616,7 @@ namespace PadForge.Common.Input
                 es.Magnitude = _pending.Magnitude;
                 es.RampStart = _pending.RampStart;
                 es.RampEnd = _pending.RampEnd;
+                es.Offset = _pending.Offset;
                 es.MagnitudeSet = true;
             }
             if (_pending.EnvelopeSet)
@@ -692,14 +707,21 @@ namespace PadForge.Common.Input
             int canonicalMag = (int)Math.Round(Math.Abs(wireMag) * scale);
             canonicalMag = Math.Clamp(canonicalMag, 0, 10000);
 
-            // Period and phase: canonical Set Periodic carries 32-bit ms at
-            // d[7..10] and hundredths of a degree at d[5..6]. SideWinder's
-            // 6-byte report carries 16-bit ms at d[4..5] and 0..255 for
-            // 0..360 degrees at d[3]. Read whichever is in range.
+            // Period, phase and offset: canonical Set Periodic carries 32-bit
+            // ms at d[7..10], hundredths of a degree at d[5..6] and the offset
+            // at d[3..4], -10000..10000. SideWinder's 6-byte report carries
+            // 16-bit ms at d[4..5], 0..255 for 0..360 degrees at d[3] and
+            // -128..127 for the offset at d[2], where none lies between -1 and
+            // 0. Read whichever is in range.
             uint period = 0;
-            int phase = 0;
-            if (d.Length >= 11) { period = ReadU32(d, 7); phase = ReadU16(d, 5); }
-            else if (d.Length >= 6) { period = ReadU16(d, 4); phase = d[3] * 36000 / 255; }
+            int phase = 0, offset = 0;
+            if (d.Length >= 11) { period = ReadU32(d, 7); phase = ReadU16(d, 5); offset = ReadI16(d, 3); }
+            else if (d.Length >= 6)
+            {
+                period = ReadU16(d, 4);
+                phase = d[3] * 36000 / 255;
+                if (mag8Bit) offset = ((sbyte)d[2] < 0 ? (sbyte)d[2] + 1 : d[2]) * 10000 / 127;
+            }
 
             var es = GetOrCreateForUpdate(ebi);
             es.Magnitude = canonicalMag;
@@ -707,6 +729,7 @@ namespace PadForge.Common.Input
             es.Period = period;
             // A whole turn is no phase, and a value past it is none.
             es.Phase = (ushort)(phase < 36000 ? phase : 0);
+            es.Offset = Math.Clamp(offset, -10000, 10000);
         }
 
         // Set Constant Force: [EBI][Magnitude:2 signed]. Wire magnitude
@@ -1200,6 +1223,7 @@ namespace PadForge.Common.Input
             public ushort Direction;     // HID logical 0..32767 → 0..360°
             public uint Period;
             public ushort Phase;         // where the wave begins, in hundredths of a degree
+            public int Offset;           // the steady force a wave swings around, signed, -10000..+10000
             public ConditionAxis[] ConditionAxes = new ConditionAxis[2];
             public int ConditionAxisCount;
         }

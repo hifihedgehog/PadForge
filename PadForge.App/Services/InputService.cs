@@ -15196,7 +15196,7 @@ namespace PadForge.Services
             {
                 // A waveform comes with a peak, and never beside a condition effect.
                 taken = WheelCenteringWriter.WriteGameForce(path, vid, pid, conditions, w.CondGain, force,
-                    w.HasCond || w.Peak == 0 ? 0 : w.Effect, w.Peak, w.Period, forceChanged: true);
+                    w.HasCond || w.Peak == 0 ? 0 : w.Effect, w.Peak, w.Period, forceChanged: true, w.Placement);
             }
             // The wheel now holds a peer's force, this one or the one before
             // it. Once the peer lets go, the local pass ends it, as it ends

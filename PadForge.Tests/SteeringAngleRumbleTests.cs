@@ -100,7 +100,7 @@ public class SteeringAngleRumbleTests
         {
             LeftTriggerMotorSpeed = 333, RightTriggerMotorSpeed = 444,
             HasDirectionalData = true, HasConditionData = true, EffectType = 8,
-            SignedMagnitude = -3000, Direction = 4000, Period = 5000, WaveStart = new WaveStart(600, 700), DeviceGain = 70,
+            SignedMagnitude = -3000, Direction = 4000, Period = 5000, WavePlacement = new WavePlacement(600, 700), DeviceGain = 70,
             ConditionAxisCount = 1, ConditionAxes = new[] { new ConditionAxisData { Offset = 77 } },
         };
         var scratch = new Vibration();

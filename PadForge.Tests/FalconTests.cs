@@ -313,7 +313,7 @@ namespace PadForge.Tests
                 falcon.Publish(new PadSetting(), new Vibration
                 {
                     HasDirectionalData = true, EffectType = FfbEffectTypes.Square, SignedMagnitude = 10000,
-                    Direction = 8192, Period = 20000, WaveStart = new WaveStart(phase, Environment.TickCount64 - ms),
+                    Direction = 8192, Period = 20000, WavePlacement = new WavePlacement(phase, Environment.TickCount64 - ms),
                 }, 0, 0);
                 Assert.True(SpinWait.SpinUntil(() => Math.Abs(link.LastForce.Item2) > 1, 3000), "nothing pushed the handle");
                 Assert.Equal(side, Math.Sign(link.LastForce.Item2));
@@ -322,6 +322,23 @@ namespace PadForge.Tests
             {
                 falcon.Dispose();
             }
+        }
+
+        /// <summary>A wave on the handle swings around its offset. Half a
+        /// cycle apart a sine is its own opposite, which leaves the steady
+        /// force.</summary>
+        [Fact]
+        public void AWave_SwingsAroundItsOffset()
+        {
+            var game = new FfbGame();
+            game.Sine(2500, offset: 5000);
+            var v = game.Play(new Vibration());
+            v.DeviceGain = 128;
+            var force = FalconGameForce.From(v, 0, 0, 1);
+            double now = Environment.TickCount64;
+            double Push(double ms) => FalconEffects.Render(force, 0, 0, 0, 0, 0, 0, 8.0, ms).Fy;
+            // Half of 8 N, at half the device's gain, and from the east it pushes left.
+            Assert.Equal(-4.0 * 128 / 255, (Push(now) + Push(now + 50)) / 2, 2);
         }
 
         // ── The controller: unassigned, the fade, the caps ──

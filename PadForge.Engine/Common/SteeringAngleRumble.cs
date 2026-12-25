@@ -50,7 +50,7 @@ namespace PadForge.Engine
             scratch.SignedMagnitude = raw.SignedMagnitude;
             scratch.Direction = raw.Direction;
             scratch.Period = raw.Period;
-            scratch.WaveStart = raw.WaveStart;
+            scratch.WavePlacement = raw.WavePlacement;
             scratch.DeviceGain = raw.DeviceGain;
             scratch.ConditionAxisCount = raw.ConditionAxisCount;
             scratch.Beside = raw.Beside;

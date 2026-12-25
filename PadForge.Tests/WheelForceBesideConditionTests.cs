@@ -271,6 +271,42 @@ namespace PadForge.Tests
             Assert.Equal("6000016BFF3F0000" + onTheWire + "640000800000000000000000034FFFFF0000000000FFFF", rig.Pass()[0]);
         }
 
+        /// <summary>The steady force a wave swings around goes in the same
+        /// report (t300rs_packet_periodic, periodic_offset). It gets the room
+        /// the wave leaves it, since the wheel misbehaves past its range
+        /// (t300rs_calculate_periodic_values). A new offset changes the wave
+        /// that plays.</summary>
+        [Theory]
+        [InlineData(3000, 8192, "6626", "0000")]
+        [InlineData(-3000, 8192, "9AD9", "0000")]
+        [InlineData(3000, 24576, "9AD9", "D23F")]
+        [InlineData(9000, 8192, "0040", "0000")]
+        public void AWaveformsOffset_ReachesTheWheelThatRunsIt(int offset, int direction, string onTheWire, string begin)
+        {
+            var rig = Wheel(Thrustmaster, T300);
+            rig.Sine(5000, direction: (ushort)direction);
+            rig.Pass();
+            rig.Sine(5000, direction: (ushort)direction, offset: (short)offset);
+            Assert.Equal(new[] { "6000016E0FFF3F" + onTheWire + begin + "640000000000000000000345FFFF0000" }, rig.Pass());
+            for (long end = Environment.TickCount64 + 60; Environment.TickCount64 < end; Thread.Sleep(5))
+                Assert.Empty(rig.Pass());
+            rig.EndForce();
+            rig.Pass();
+            rig.Sine(5000, direction: (ushort)direction, offset: (short)offset);
+            Assert.Equal("6000016BFF3F" + onTheWire + begin + "640000800000000000000000034FFFFF0000000000FFFF", rig.Pass()[0]);
+        }
+
+        /// <summary>A Thrustmaster plays the wave of a game on another PC with
+        /// the same phase and offset.</summary>
+        [Fact]
+        public void AWaveOnAnotherPc_KeepsItsPhaseAndItsOffset()
+        {
+            byte[] frame = OutputEffectCodec.EncodeWheel(false, true, 0, 16383, 0, FfbEffectTypes.Sine, 100, 0, 0, 0, 0, 0, 0, 100, 540, 0,
+                false, placement: new WavePlacement(9000, 0, 9830));
+            Assert.Equal(new[] { "6000016BFF3F6626E91F640000800000000000000000034FFFFF0000000000FFFF", TmPlay },
+                Wheel(Thrustmaster, T300).FromPeer(frame).Take(2));
+        }
+
         /// <summary>A spring starts, changes and ends beside the force, and
         /// the force changes and ends beside the spring. Each is written on its
         /// own, whichever of the two is the stronger, and nothing is written
@@ -536,12 +572,13 @@ namespace PadForge.Tests
         }
 
         /// <summary>A waveform of 100 ms.</summary>
-        public void Sine(short magnitude, ushort phase = 0, ushort direction = 8192)
+        public void Sine(short magnitude, ushort phase = 0, ushort direction = 8192, short offset = 0)
         {
             Effect(1, 0x04, direction);
             var report = new byte[11];
             report[0] = 1;
             BitConverter.GetBytes(magnitude).CopyTo(report, 1);
+            BitConverter.GetBytes(offset).CopyTo(report, 3);
             BitConverter.GetBytes(phase).CopyTo(report, 5);
             BitConverter.GetBytes(100u).CopyTo(report, 7);
             _game.OnHidOutput(0x14, report);

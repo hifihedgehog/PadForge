@@ -153,7 +153,7 @@ namespace PadForge.Common.Input.Falcon
         private double _gameOverall;
         private bool _gameDirectional, _gameCondition;
         private uint _gameType, _gamePeriod;
-        private WaveStart _gameWaveStart;
+        private WavePlacement _gameWavePlacement;
         private short _gameMagnitude;
         private ushort _gameDirection;
         private byte _gameGain;
@@ -216,7 +216,7 @@ namespace PadForge.Common.Input.Falcon
             bool same = _gameValid && left == _gameLeft && right == _gameRight && overall == _gameOverall
                 && v.HasDirectionalData == _gameDirectional && v.HasConditionData == _gameCondition
                 && v.EffectType == _gameType && v.SignedMagnitude == _gameMagnitude && v.Direction == _gameDirection
-                && v.Period == _gamePeriod && v.WaveStart == _gameWaveStart && v.DeviceGain == _gameGain && count == _gameAxes.Length;
+                && v.Period == _gamePeriod && v.WavePlacement == _gameWavePlacement && v.DeviceGain == _gameGain && count == _gameAxes.Length;
             for (int i = 0; same && i < count; i++)
                 same = SameAxis(v.ConditionAxes[i], _gameAxes[i]);
             if (same) return _game;
@@ -230,7 +230,7 @@ namespace PadForge.Common.Input.Falcon
             _gameMagnitude = v.SignedMagnitude;
             _gameDirection = v.Direction;
             _gamePeriod = v.Period;
-            _gameWaveStart = v.WaveStart;
+            _gameWavePlacement = v.WavePlacement;
             _gameGain = v.DeviceGain;
             _gameAxes = count == 0 ? Array.Empty<ConditionAxisData>() : v.ConditionAxes.AsSpan(0, count).ToArray();
             _game = FalconGameForce.From(v, left, right, overall);

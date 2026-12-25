@@ -92,7 +92,7 @@ namespace PadForge.Engine
             scratch.SignedMagnitude = signedMag;
             scratch.Direction = direction;
             scratch.Period = 0;
-            scratch.WaveStart = default;
+            scratch.WavePlacement = default;
             scratch.DeviceGain = 255;
             return scratch;
         }

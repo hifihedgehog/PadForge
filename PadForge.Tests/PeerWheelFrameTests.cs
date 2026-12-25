@@ -59,45 +59,15 @@ namespace PadForge.Tests
         [Fact]
         public void AWaveGoesToTheWheelsPcOnce()
         {
-            const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
-            string path = "peer://wheel-wave/" + Guid.NewGuid().ToString("N");
-            var (sender, settings, devices, created, enabled) = (RemoteLinkOutputRouter.SendOutput, SettingsManager.UserSettings,
-                SettingsManager.UserDevices, SettingsManager.SlotCreated, SettingsManager.SlotEnabled);
-            var manager = new InputManager();
             var frames = new List<OutputEffectCodec.WheelFrame>();
-            try
+            OnAnotherPc(new UserDevice { VendorId = 0x044F, ProdId = 0xB66E },
+                new PadSetting { RotationRange = "540", AutoCenterStrength = "0", WheelRpmLeds = "0" },
+                effect => { if (effect.Wheel.Period != 0) frames.Add(effect.Wheel); },
+                (game, pass) =>
             {
-                RemoteLinkOutputRouter.Register(path, "wheel-wave", 0);
-                RemoteLinkOutputRouter.SendOutput = (_, _, bytes) =>
-                {
-                    if (OutputEffectCodec.TryDecode(bytes, out var effect) && effect.Wheel.Period != 0) frames.Add(effect.Wheel);
-                };
-                var wheel = new UserDevice
-                {
-                    InstanceGuid = Guid.NewGuid(), DevicePath = path, IsOnline = true, VendorId = 0x044F, ProdId = 0xB66E,
-                    ForceFeedbackState = new ForceFeedbackState(), InputState = new CustomInputState(),
-                };
-                SettingsManager.UserDevices = new DeviceCollection();
-                SettingsManager.UserDevices.Items.Add(wheel);
-                var setting = new UserSetting { InstanceGuid = wheel.InstanceGuid, MapTo = 0 };
-                setting.SetPadSetting(new PadSetting { RotationRange = "540", AutoCenterStrength = "0", WheelRpmLeds = "0" });
-                SettingsManager.UserSettings = new SettingsCollection();
-                SettingsManager.UserSettings.Items.Add(setting);
-                SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
-                SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
-                SettingsManager.SlotCreated[0] = SettingsManager.SlotEnabled[0] = true;
-                typeof(InputManager).GetField("_running", Private)!.SetValue(manager, true);
-                manager.SlotControllerTypes[0] = VirtualControllerType.Extended;
-                manager.VibrationStates[0] = new Vibration();
-
-                var game = new FfbGame();
                 void PlayOn()
                 {
-                    for (long end = Environment.TickCount64 + 60; Environment.TickCount64 < end; Thread.Sleep(5))
-                    {
-                        game.Play(manager.VibrationStates[0]);
-                        typeof(InputManager).GetMethod("ApplyForceFeedback", Private)!.Invoke(manager, new object[] { wheel });
-                    }
+                    for (long end = Environment.TickCount64 + 60; Environment.TickCount64 < end; Thread.Sleep(5)) pass();
                 }
                 game.Sine(5000);
                 PlayOn();
@@ -108,6 +78,74 @@ namespace PadForge.Tests
                 PlayOn();
                 Assert.Equal(2, frames.Count);
                 Assert.Equal(8191, frames[1].Peak);
+
+                game.Sine(2500, 9000, offset: 3000);
+                PlayOn();
+                Assert.Equal(3, frames.Count);
+                Assert.Equal((8191, new WavePlacement(9000, 0, 9830)), (frames[2].Peak, frames[2].Placement));
+            });
+        }
+
+        /// <summary>The PC a stick is on plays a frame at full gain, so this
+        /// PC's Overall Gain is in it: in a wave's strength and in the offset
+        /// the wave swings around, alone and beside a spring.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AWaveGoesToAnotherPcWithTheOverallGain(bool spring)
+        {
+            Vibration sent = null;
+            var info = new RemotePeerDeviceInfo { HasHaptic = true, InputDeviceType = InputDeviceType.Joystick };
+            OnAnotherPc(new UserDevice { Device = new RemotePeerDevice(info) }, new PadSetting { ForceOverall = "50" },
+                effect => sent = effect.Vibration, (game, pass) =>
+            {
+                game.Sine(6000, offset: 2000);
+                if (spring) game.Spring(4000);
+                pass();
+                var (strength, placement) = spring ? (sent.Beside.Force.SignedMagnitude, sent.Beside.Force.WavePlacement)
+                    : (sent.SignedMagnitude, sent.WavePlacement);
+                Assert.Equal(1000, placement.Offset);
+                if (!spring) Assert.Equal(3000, strength);
+            });
+        }
+
+        /// <summary>Plays a game on the first slot, which holds a device of
+        /// another PC, and hands over each frame that goes to that PC.</summary>
+        private static void OnAnotherPc(UserDevice device, PadSetting slot, Action<OutputEffectCodec.OutputEffect> sent,
+            Action<FfbGame, Action> test)
+        {
+            const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+            string path = "peer://plays-here/" + Guid.NewGuid().ToString("N");
+            var (sender, settings, devices, created, enabled) = (RemoteLinkOutputRouter.SendOutput, SettingsManager.UserSettings,
+                SettingsManager.UserDevices, SettingsManager.SlotCreated, SettingsManager.SlotEnabled);
+            var manager = new InputManager();
+            try
+            {
+                RemoteLinkOutputRouter.Register(path, "plays-here", 0);
+                RemoteLinkOutputRouter.SendOutput = (_, _, bytes) =>
+                {
+                    if (OutputEffectCodec.TryDecode(bytes, out var effect)) sent(effect);
+                };
+                (device.InstanceGuid, device.DevicePath, device.IsOnline) = (Guid.NewGuid(), path, true);
+                (device.ForceFeedbackState, device.InputState) = (new ForceFeedbackState(), new CustomInputState());
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserDevices.Items.Add(device);
+                var setting = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = 0 };
+                setting.SetPadSetting(slot);
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserSettings.Items.Add(setting);
+                SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
+                SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
+                SettingsManager.SlotCreated[0] = SettingsManager.SlotEnabled[0] = true;
+                typeof(InputManager).GetField("_running", Private)!.SetValue(manager, true);
+                manager.SlotControllerTypes[0] = VirtualControllerType.Extended;
+                manager.VibrationStates[0] = new Vibration();
+                var game = new FfbGame();
+                test(game, () =>
+                {
+                    game.Play(manager.VibrationStates[0]);
+                    typeof(InputManager).GetMethod("ApplyForceFeedback", Private)!.Invoke(manager, new object[] { device });
+                });
             }
             finally
             {

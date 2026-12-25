@@ -411,6 +411,45 @@ public sealed class HapticForceBesideConditionTests
         }
     }
 
+    /// <summary>A device that runs a wave itself is told its offset, the
+    /// steady force it swings around (SDL_haptic.h, SDL_HapticPeriodic). A
+    /// wheel gets the part on its one axis, where a wave from the other side
+    /// begins half a turn later. A new offset is a new wave.</summary>
+    [Theory]
+    [InlineData(true, 8192, 9830, 4000)]
+    [InlineData(true, 24576, 9830, 4000)]
+    [InlineData(false, 8192, 9826, 4000)]
+    [InlineData(false, 24576, -9826, 22000)]
+    public void AWave_IsToldWithItsOffset(bool stick, int direction, int offset, int phase)
+    {
+        using var h = Device(stick);
+        var game = new FfbGame();
+        game.Sine(5000, 4000, (ushort)direction, 3000);
+        Assert.Equal(Start, Pass(h, game));
+        Assert.Equal((16383, offset, phase), ((int)h.Writes[^1].periodic.magnitude, (int)h.Writes[^1].periodic.offset, (int)h.Writes[^1].periodic.phase));
+        Assert.Equal(Nothing, Pass(h, game));
+        game.Sine(5000, 4000, (ushort)direction, -3000);
+        Assert.Equal(Update, Pass(h, game));
+        Assert.Equal(-offset, h.Writes[^1].periodic.offset);
+    }
+
+    /// <summary>A wave keeps its phase and its offset on the way to another
+    /// PC, alone and beside a spring.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AWaveOnAnotherPc_KeepsItsPhaseAndItsOffset(bool spring)
+    {
+        var game = new FfbGame();
+        game.Sine(5000, 4000, offset: 3000);
+        if (spring) game.Spring(6000);
+        Assert.True(OutputEffectCodec.TryDecode(OutputEffectCodec.EncodeVibration(game.Play(new Vibration())), out var effect));
+        using var h = Device(stick: true);
+        Pass(h, effect.Vibration);
+        var wave = h.Writes.Single(w => w.type == SDL_HAPTIC_SINE).periodic;
+        Assert.Equal((16383, 9830, 4000), ((int)wave.magnitude, (int)wave.offset, (int)wave.phase));
+    }
+
     /// <summary>A Novint Falcon's settings keep their place in the frame, in
     /// front of the force.</summary>
     [Fact]

@@ -129,6 +129,16 @@ namespace PadForge.Engine.RemoteLink
         private const byte BesideTag = 0xF0;
         private const int BesideLength = 11;
 
+        /// <summary>
+        /// Where the wave the frame plays begins in its cycle and the steady
+        /// force it swings around, the last tail of a Vibration and of a Wheel
+        /// frame. The tag, the phase and the offset, there when one of the two
+        /// is not 0. An owner from before the tail stops reading in front of
+        /// it and plays the wave without the two.
+        /// </summary>
+        private const byte PlacementTag = 0xF1;
+        private const int PlacementLength = 5;
+
         public static byte[] EncodeVibration(Vibration v) => EncodeVibration(v, null);
 
         public static byte[] EncodeVibration(Vibration v, FalconTail? falcon)
@@ -175,15 +185,23 @@ namespace PadForge.Engine.RemoteLink
                 w.U16(f.ForceCapTenths);
                 w.U8(f.Overall);
             }
+            var placement = v.WavePlacement;
             if (axes > 0 && v.Beside.ConditionType != 0)
             {
                 var force = v.Beside.Force;
+                placement = force.WavePlacement;
                 w.U8(BesideTag);
                 w.U8((byte)v.Beside.ConditionType);
                 w.U8((byte)force.EffectType);
                 w.I16(force.SignedMagnitude);
                 w.U16(force.Direction);
                 w.U32(force.Period);
+            }
+            if (placement.Phase != 0 || placement.Offset != 0)
+            {
+                w.U8(PlacementTag);
+                w.U16(placement.Phase);
+                w.I16(placement.Offset);
             }
             return w.ToArray();
         }
@@ -224,7 +242,9 @@ namespace PadForge.Engine.RemoteLink
         /// <paramref name="rangeLeftToWheel"/> is flag bit 3: the owner sends the wheel
         /// no range (#512). The range still rides the frame, so an owner from before
         /// the bit, whose decode reads bits 0 to 2 only, sets the range it always did.
-        /// <paramref name="centering"/> rides last, and only when it is not empty.
+        /// <paramref name="centering"/> rides behind the rest, and only when it is not empty.
+        /// So does <paramref name="placement"/>, last of all, with the offset on the
+        /// steering axis as <paramref name="peak"/> is.
         /// <paramref name="forceBeside"/> is flag bit 4, with a condition effect: the
         /// force is what plays beside it. Without the bit it is from a consumer that
         /// sent the strongest effect's, which can be the condition's own strength.</summary>
@@ -232,17 +252,17 @@ namespace PadForge.Engine.RemoteLink
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default, bool forceBeside = false)
+            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
         {
             Span<byte> frame = stackalloc byte[WheelFrameMax];
             int length = EncodeWheel(frame, hasCond, dir, force, peak, ac, effect, period, pc, nc, off, db, ps, ns,
-                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside);
+                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement);
             return frame[..length].ToArray();
         }
 
-        /// <summary>The most a wheel frame takes: 44 bytes, and 13 more for
-        /// the centering tail.</summary>
-        public const int WheelFrameMax = 57;
+        /// <summary>The most a wheel frame takes: 44 bytes, 13 more for the
+        /// centering tail and 5 for a wave's.</summary>
+        public const int WheelFrameMax = 62;
 
         /// <summary>The wheel frame written into <paramref name="into"/>, which
         /// holds <see cref="WheelFrameMax"/> bytes. Answers its length. The
@@ -252,7 +272,7 @@ namespace PadForge.Engine.RemoteLink
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default, bool forceBeside = false)
+            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
         {
             int n = 0;
             into[n++] = (byte)Kind.Wheel;
@@ -281,6 +301,12 @@ namespace PadForge.Engine.RemoteLink
                 BinaryPrimitives.WriteUInt16LittleEndian(into[n..], centering.DamperCoefficient); n += 2;
                 BinaryPrimitives.WriteUInt16LittleEndian(into[n..], centering.DamperSaturation); n += 2;
                 BinaryPrimitives.WriteUInt16LittleEndian(into[n..], centering.FrictionSaturation); n += 2;
+            }
+            if (placement.Phase != 0 || placement.Offset != 0)
+            {
+                into[n++] = PlacementTag;
+                BinaryPrimitives.WriteUInt16LittleEndian(into[n..], placement.Phase); n += 2;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], placement.Offset); n += 2;
             }
             return n;
         }
@@ -339,10 +365,13 @@ namespace PadForge.Engine.RemoteLink
             /// <summary>With a condition effect: <see cref="Force"/> plays
             /// beside it.</summary>
             public readonly bool ForceBeside;
+            /// <summary>The wave's phase, and its offset on the steering axis.
+            /// Empty from a consumer that sent none.</summary>
+            public readonly WavePlacement Placement;
             public WheelFrame(bool hasCond, bool dir, bool ledValid, short force, short peak,
                 short pc, short nc, short off, int ac, int period, int db, int ps, int ns,
                 int condGain, uint effect, ushort rangeDeg, ushort ledMask, bool rangeLeftToWheel = false,
-                CenteringTail centering = default, bool forceBeside = false)
+                CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
             {
                 HasCond = hasCond; Dir = dir; LedValid = ledValid; Force = force; Peak = peak;
                 Pc = pc; Nc = nc; Off = off; Ac = ac; Period = period; Db = db; Ps = ps; Ns = ns;
@@ -350,6 +379,7 @@ namespace PadForge.Engine.RemoteLink
                 RangeLeftToWheel = rangeLeftToWheel;
                 Centering = centering;
                 ForceBeside = forceBeside;
+                Placement = placement;
             }
         }
 
@@ -445,6 +475,9 @@ namespace PadForge.Engine.RemoteLink
                             r.U8();
                             v.Beside = new WheelEffects(r.U8(), default, new ForceEffect(r.U8(), r.I16(), r.U16(), r.U32()));
                         }
+                        var placement = ReadPlacement(ref r);
+                        if (ForceFeedbackState.IsPeriodicEffect(v.EffectType)) v.WavePlacement = placement;
+                        if (v.Beside.ConditionType != 0) v.Beside = v.Beside with { Force = v.Beside.Force with { WavePlacement = placement } };
                         effect = new OutputEffect(kind, null, v, default, falcon: falcon);
                         return true;
                     }
@@ -479,7 +512,7 @@ namespace PadForge.Engine.RemoteLink
                         var wf = new WheelFrame(
                             (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0,
                             force, peak, pc, nc, off, ac, period, db, ps, ns, cg, eff, range, led,
-                            (flags & 8) != 0, centering, (flags & 16) != 0);
+                            (flags & 8) != 0, centering, (flags & 16) != 0, ReadPlacement(ref r));
                         effect = new OutputEffect(kind, null, null, wf);
                         return true;
                     }
@@ -526,6 +559,15 @@ namespace PadForge.Engine.RemoteLink
                 effect = default;
                 return false;
             }
+        }
+
+        /// <summary>A wave's tail, or none where the bytes left are no such
+        /// tail. The start's own time is this PC's to know, so it is 0.</summary>
+        private static WavePlacement ReadPlacement(ref Reader r)
+        {
+            if (r.Remaining < PlacementLength || r.Peek() != PlacementTag) return default;
+            r.U8();
+            return new WavePlacement(r.U16(), 0, r.I16());
         }
 
         // ── tiny LE serializers (bounds-checked decode) ─────────────────────

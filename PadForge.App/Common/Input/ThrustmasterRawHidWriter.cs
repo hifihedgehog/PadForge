@@ -324,8 +324,10 @@ namespace PadForge.Common.Input
         /// constant force, t300rs_calculate_periodic_values applies no /2.
         /// <paramref name="periodMs"/> is the waveform period in ms, and
         /// <paramref name="phase"/> where the wave begins, in hundredths of a
-        /// degree.</summary>
-        public static bool WritePeriodic(string devicePath, uint ffbType, int steeringPeakS16, int periodMs, int phase = 0)
+        /// degree. <paramref name="steeringOffsetS16"/> is the steady force it
+        /// swings around, projected as the amplitude is.</summary>
+        public static bool WritePeriodic(string devicePath, uint ffbType, int steeringPeakS16, int periodMs, int phase = 0,
+            int steeringOffsetS16 = 0)
         {
             if (string.IsNullOrEmpty(devicePath)) return false;
             int waveform = WaveformCode(ffbType);
@@ -334,8 +336,12 @@ namespace PadForge.Common.Input
             int signed = Math.Clamp(steeringPeakS16, -0x7fff, 0x7fff);
             // The wheel takes positive magnitudes only, so a negative one is half a turn.
             if (signed < 0) { signed = -signed; phase += 18000; }
-            if (signed == 0) return WriteStop(devicePath);
+            if (signed == 0 && steeringOffsetS16 == 0) return WriteStop(devicePath);
             ushort mag = (ushort)signed;
+            // Past its range with the wave on top, the wheel misbehaves
+            // (t300rs_calculate_periodic_values).
+            int room = 0x7fff - signed;
+            short offset = (short)Math.Clamp(steeringOffsetS16, -room, room);
             ushort begin = (ushort)(phase % 36000 * PhaseTurn / 36000);
             ushort period = (ushort)Math.Clamp(periodMs, 1, 0xffff);
 
@@ -345,25 +351,25 @@ namespace PadForge.Common.Input
                 // First arm (or switching from another kind): upload + play. Re-uploading
                 // every frame would restart the waveform phase, so subsequent frames
                 // UPDATE instead (the wheel keeps advancing the onboard waveform).
-                if (!Send(devicePath, BuildPeriodicUpload(mag, begin, period, (byte)waveform))) return false;
+                if (!Send(devicePath, BuildPeriodicUpload(mag, offset, begin, period, (byte)waveform))) return false;
                 if (!Send(devicePath, BuildPlay())) return false;
                 _armedKind[Key(devicePath, GameEffect)] = KindPeriodic;
                 return true;
             }
-            return Send(devicePath, BuildPeriodicUpdate(mag, begin, period, (byte)waveform));
+            return Send(devicePath, BuildPeriodicUpdate(mag, offset, begin, period, (byte)waveform));
         }
 
         // Periodic upload (t300rs_packet_periodic, code 0x6b): header(3) + magnitude(2) +
-        // periodic_offset(2)=0 + phase(2) + period(2) + marker(2)=0x8000 + envelope(8)=0 +
+        // periodic_offset(2) + phase(2) + period(2) + marker(2)=0x8000 + envelope(8)=0 +
         // waveform(1) + timing(10) = 32 bytes, all little-endian.
-        private static byte[] BuildPeriodicUpload(ushort magnitude, ushort phase, ushort period, byte waveform)
+        private static byte[] BuildPeriodicUpload(ushort magnitude, short offset, ushort phase, ushort period, byte waveform)
         {
             var p = new byte[32];
             int i = 0;
             p[i++] = 0x00; p[i++] = HeaderIdOf(GameEffect); p[i++] = 0x6b;   // header: zero1, id (effect.id+1), code
             void W16(int x) { p[i++] = (byte)(x & 0xff); p[i++] = (byte)((x >> 8) & 0xff); }
             W16(magnitude);
-            W16(0);             // periodic_offset (DC offset) = 0
+            W16(offset);        // periodic_offset
             W16(phase);
             W16(period);
             W16(0x8000);        // marker
@@ -375,10 +381,10 @@ namespace PadForge.Common.Input
         }
 
         // Periodic update (t300rs_packet_mod_periodic, code 0x6e): header(3) + type(1)=0x0f +
-        // magnitude(2) + offset(2)=0 + phase(2) + period(2) + envelope(8)=0 + effect_type(1) +
+        // magnitude(2) + offset(2) + phase(2) + period(2) + envelope(8)=0 + effect_type(1) +
         // update_type(1)=0x45 + duration(2)=0xffff + play_offset(2)=0 = 26 bytes. Modifies the
         // live waveform without restarting its phase.
-        private static byte[] BuildPeriodicUpdate(ushort magnitude, ushort phase, ushort period, byte waveform)
+        private static byte[] BuildPeriodicUpdate(ushort magnitude, short offset, ushort phase, ushort period, byte waveform)
         {
             var p = new byte[26];
             int i = 0;
@@ -386,7 +392,7 @@ namespace PadForge.Common.Input
             p[i++] = 0x0f;                                     // type
             void W16(int x) { p[i++] = (byte)(x & 0xff); p[i++] = (byte)((x >> 8) & 0xff); }
             W16(magnitude);
-            W16(0);             // offset (DC) = 0
+            W16(offset);
             W16(phase);
             W16(period);
             i += 8;             // envelope = 0

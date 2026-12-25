@@ -290,15 +290,17 @@ namespace PadForge.Tests
 
         /// <summary>A sine of 8000 with a phase, its parameters sent under
         /// block 0 as pid.dll sends them.</summary>
-        private static HMaestroFfbDecoder Wave(ushort phase, uint period = 20000, int delay = 0)
+        private static HMaestroFfbDecoder Wave(ushort phase, uint period = 20000, int delay = 0, ushort strength = 8000,
+            short offset = 0, byte gain = 255)
         {
             var decoder = new HMaestroFfbDecoder(null);
             var report = new byte[11];
-            BitConverter.GetBytes((ushort)8000).CopyTo(report, 1);
+            BitConverter.GetBytes(strength).CopyTo(report, 1);
+            BitConverter.GetBytes(offset).CopyTo(report, 3);
             BitConverter.GetBytes(phase).CopyTo(report, 5);
             BitConverter.GetBytes(period).CopyTo(report, 7);
             decoder.OnHidOutput(0x14, report);
-            decoder.OnHidOutput(0x11, SetEffect(Sine, delay: delay));
+            decoder.OnHidOutput(0x11, SetEffect(Sine, gain, delay));
             decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
             return decoder;
         }
@@ -339,7 +341,7 @@ namespace PadForge.Tests
         {
             var frame = Now(Wave(0xFFFF, delay: 0xFFFF));
             Assert.True(frame.HasDirectionalData);
-            Assert.Equal(0, frame.WaveStart.Phase);
+            Assert.Equal(0, frame.WavePlacement.Phase);
         }
 
         /// <summary>The SideWinder's phase is one byte for the whole
@@ -367,6 +369,79 @@ namespace PadForge.Tests
         {
             Assert.InRange(OnAWheel(After(Wave(0, delay: delay), delay + 5000)), Peak - 1300, Peak + 1300);
             Assert.InRange(OnAWheel(After(Wave(0, delay: delay), delay + 15000)), -Peak - 1300, -Peak + 1300);
+        }
+
+        /// <summary>A wave swings around its offset, a steady force the
+        /// effect's gain scales as well (DIPERIODIC.lOffset, bytes 3..4 of Set
+        /// Periodic, usage 0x6F). The two together go no further than a force
+        /// can. PadForge read the offset nowhere, and the steady part of such
+        /// a force was missing.</summary>
+        [Theory]
+        [InlineData(4000, 3000, 255, 22936, -3276)]
+        [InlineData(4000, -3000, 255, 3276, -22936)]
+        [InlineData(4000, 3000, 128, 11508, -1645)]
+        [InlineData(4000, 8000, 255, 32767, 13106)]
+        public void AWaveSwingsAroundItsOffset(ushort strength, short offset, byte gain, int quarter, int threeQuarters)
+        {
+            int At(int ms) => OnAWheel(After(Wave(0, strength: strength, offset: offset, gain: gain), ms));
+            Assert.InRange(At(5000), quarter - 1300, quarter + 1300);
+            Assert.InRange(At(15000), threeQuarters - 1300, threeQuarters + 1300);
+        }
+
+        /// <summary>A wave of no strength is its offset alone, a steady force,
+        /// which some games send so (hid-ftec.c handle_pid_set_periodic). The
+        /// motors of a pad follow a wave's strength, as before.</summary>
+        [Fact]
+        public void AWaveWithoutStrengthIsASteadyForce()
+        {
+            var frame = Now(Wave(0, strength: 0, offset: 5000));
+            Assert.Equal((FfbEffectTypes.Const, (short)5000), (frame.EffectType, frame.SignedMagnitude));
+            Assert.Equal((0, 0), (frame.LeftMotorSpeed, frame.RightMotorSpeed));
+            Assert.False(Now(Wave(0, strength: 0)).HasDirectionalData);
+        }
+
+        /// <summary>An envelope moves the wave alone, and the offset is the
+        /// line it fades in from.</summary>
+        [Fact]
+        public void AFadeInLeavesTheOffsetWhereItIs()
+        {
+            var decoder = Wave(0, strength: 4000, offset: 3000);
+            decoder.OnHidOutput(0x12, new byte[] { 1, 0, 0, 0, 0, 0x10, 0x27, 0, 0, 0, 0, 0, 0 });   // ten seconds in
+            Assert.InRange(OnAWheel(After(decoder, 5000)), 16383 - 1300, 16383 + 1300);
+        }
+
+        /// <summary>The device plays the strongest effect, and a wave pushes
+        /// as hard as its strength and its offset together.</summary>
+        [Fact]
+        public void AWavesOffsetCountsForWhichEffectIsTheStrongest()
+        {
+            var decoder = Playing(Constant, SetEffect(Constant, block: 2), Wave(0, strength: 5000, offset: 4000));
+            Assert.Equal((uint)Sine, Now(decoder).EffectType);
+            decoder = Playing(Constant, SetEffect(Constant, block: 2), Wave(0, strength: 5000, offset: 2000));
+            Assert.Equal((uint)Constant, Now(decoder).EffectType);
+        }
+
+        /// <summary>The SideWinder's offset is one byte, -128 to 127 for the
+        /// whole of a force to either side. None lies between -1 and
+        /// 0.</summary>
+        [Theory]
+        [InlineData(0, 0)]
+        [InlineData(0xFF, 0)]
+        [InlineData(127, 10000)]
+        [InlineData(0x80, -10000)]
+        [InlineData(64, 5039)]
+        public void TheSideWindersOffsetIsOneByte(byte offset, int expected)
+        {
+            const string periodic = "050F" + "096E" + "A102" + "8514"   // Set Periodic Report, Report ID 0x14
+                + "0970" + "1500" + "26FF00" + "7508" + "9501" + "9102" + "C0";   // Magnitude, 0..255, one byte
+            var decoder = new HMaestroFfbDecoder(null, periodic);
+            // Block, magnitude, offset, phase and a period of 16 bits
+            // (sidewinder-force-feedback-2.json).
+            decoder.OnHidOutput(0x14, new byte[] { 0, 0, offset, 0, 100, 0 });
+            decoder.OnHidOutput(0x11, SetEffect(Sine));
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            var frame = Now(decoder);
+            Assert.Equal(expected, frame.HasDirectionalData ? frame.SignedMagnitude : 0);
         }
 
         /// <summary>A device that runs the wave itself hears of it once. A

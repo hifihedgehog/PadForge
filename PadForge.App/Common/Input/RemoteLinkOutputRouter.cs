@@ -226,7 +226,7 @@ namespace PadForge.Common.Input
         public static bool ShipWheel(string path, bool hasCond, bool dir, short force, short peak,
             int ac, uint effect, int period, short pc, short nc, short off, int db, int ps, int ns,
             int condGain, ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            OutputEffectCodec.CenteringTail centering = default, bool forceBeside = false)
+            OutputEffectCodec.CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
         {
             if (!_byPath.TryGetValue(path, out var target)) return false;
             // The poll ships the frame on every pass. It is written into a
@@ -234,7 +234,7 @@ namespace PadForge.Common.Input
             // only for a frame that goes out.
             Span<byte> frame = stackalloc byte[OutputEffectCodec.WheelFrameMax];
             int length = OutputEffectCodec.EncodeWheel(frame, hasCond, dir, force, peak, ac, effect,
-                period, pc, nc, off, db, ps, ns, condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside);
+                period, pc, nc, off, db, ps, ns, condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement);
             ReadOnlySpan<byte> payload = frame[..length];
             lock (target.Gate)
             {

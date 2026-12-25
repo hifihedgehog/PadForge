@@ -175,6 +175,59 @@ namespace PadForge.Tests
             Assert.Equal(8192, d.Direction);
         }
 
+        /// <summary>A wave's phase and its offset ride behind everything else
+        /// in both frames. The frame up to them is the one an owner from
+        /// before reads, and a wave with neither makes that frame
+        /// alone.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AWavesPhaseAndOffsetAreTheLastTail(bool behindTheOthers)
+        {
+            WavePlacement sent = new(35999, 123456, -10000), got = new(35999, 0, -10000), none = new(0, 123456);
+            var falcon = behindTheOthers ? new OutputEffectCodec.FalconTail(true, 1, 2, 3, 4, 5, 6, 7, 8, 90, 100) : (OutputEffectCodec.FalconTail?)null;
+            var centering = behindTheOthers ? new OutputEffectCodec.CenteringTail(100, 200, 300, 400, 500, 600) : default;
+            byte[] Vibrates(WavePlacement placement)
+            {
+                var wave = new ForceEffect(FfbEffectTypes.Sine, 5000, 8192, 100, placement);
+                var v = new Vibration
+                {
+                    HasDirectionalData = true, EffectType = wave.EffectType, SignedMagnitude = wave.SignedMagnitude,
+                    Direction = wave.Direction, Period = wave.Period, WavePlacement = placement, HasConditionData = behindTheOthers,
+                };
+                if (behindTheOthers)
+                {
+                    v.ConditionAxisCount = 1;
+                    v.ConditionAxes = new[] { new ConditionAxisData { PositiveCoefficient = 4000 } };
+                    v.Beside = new WheelEffects(FfbEffectTypes.Spring, default, wave);
+                }
+                return OutputEffectCodec.EncodeVibration(v, falcon);
+            }
+            byte[] Steers(WavePlacement placement) => OutputEffectCodec.EncodeWheel(false, true, 0, 16383, 0, FfbEffectTypes.Sine, 100,
+                0, 0, 0, 0, 0, 0, 100, 540, 0, false, centering: centering, placement: placement);
+            static OutputEffectCodec.OutputEffect Read(byte[] bytes)
+            {
+                Assert.True(OutputEffectCodec.TryDecode(bytes, out var effect));
+                return effect;
+            }
+
+            byte[] with = Vibrates(sent), plain = Vibrates(none);
+            Assert.Equal(plain, with[..^5]);
+            Assert.Equal(got, Read(with).Vibration.WavePlacement);
+            Assert.Equal(behindTheOthers ? got : default, Read(with).Vibration.Beside.Force.WavePlacement);
+            Assert.Equal(falcon, Read(with).Falcon);
+            Assert.Equal(default, Read(plain).Vibration.WavePlacement);
+            Assert.Equal(default, Read(with[..^1]).Vibration.WavePlacement);
+
+            (with, plain) = (Steers(sent), Steers(none));
+            Assert.Equal(plain, with[..^5]);
+            Assert.Equal(got, Read(with).Wheel.Placement);
+            Assert.Equal(centering, Read(with).Wheel.Centering);
+            Assert.Equal(default, Read(plain).Wheel.Placement);
+            Assert.Equal(default, Read(with[..^1]).Wheel.Placement);
+            if (behindTheOthers) Assert.Equal(OutputEffectCodec.WheelFrameMax, with.Length);
+        }
+
         [Fact]
         public void GuideLedRoundTrips()
         {

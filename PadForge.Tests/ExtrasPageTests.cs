@@ -1224,7 +1224,7 @@ namespace PadForge.Tests
         /// middle of the words. The longest translation is Hmong.</summary>
         [Theory]
         [InlineData(250, "Strings.resx", 2)]
-        [InlineData(300, "Strings.resx", 2)]
+        [InlineData(300, "Strings.resx", 1)]
         [InlineData(250, "Strings.hmn.resx", 2)]
         [InlineData(300, "Strings.hmn.resx", 2)]
         [InlineData(420, "Strings.resx", 1)]

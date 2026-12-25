@@ -137,12 +137,15 @@ namespace PadForge.Tests
             Assert.Equal(new[] { ("Direct", "Axis 2", "") }, Held("KbmScrollH"));
             Assert.Equal(new[] { ("Direct", "Axis 3", "") }, Held("KbmScroll"));
 
-            // Turned to the right, the wheel moves the mouse to the right,
-            // and it stays there while the stick is held at the top.
+            // Three quarters of a turn to the right leave the stick pointing
+            // to the left, where its own axis would move the mouse left. The
+            // wheel is past its lock on the right and moves the mouse right.
+            // The mouse's other row reads the stick too and rests there.
             pad.StickConfigs[0].WindRangeDeg = 360;
             _service.PushUiExtraSourcesIntoSlotMappingSets();
-            for (int i = 0; i <= 24; i++) Sent(Math.Sin(i * Math.PI / 12), -Math.Cos(i * Math.PI / 12));
-            Assert.True(Sent(0, -1).MouseDeltaX > 30000, "a full turn did not wind the mouse to the right");
+            for (int i = 0; i <= 18; i++) Sent(Math.Sin(i * Math.PI / 12), -Math.Cos(i * Math.PI / 12));
+            int wound = Sent(-1, 0).MouseDeltaX;
+            Assert.True(wound > 30000, $"three quarters of a turn to the right sent {wound}");
         }
 
         /// <summary>The scroll wheel's sideways row is its X and its up and

@@ -297,13 +297,6 @@ namespace PadForge.Services
                 Row(Key(VkE), Src(PadB), Src("Gamepad Paddle3")),       // Use
                 Row(Key(VkR), Src(PadX), Src("Gamepad Paddle1")),       // Reload
                 Row(Key(VkF), Src(PadY), Src("Gamepad Paddle2")),       // Flashlight
-                // Valve labels these Previous / Next Weapon and binds them to
-                // the wheel rather than letter keys, which is what makes them
-                // work in games that number their slots differently. Previous
-                // is the wheel's step down and Next its step up. Both are
-                // sources of the one scroll row, where a press scrolls down
-                // and an inverted press up.
-                Row(Scroll, Src(PadLB), Src(PadRB, invert: true)),
                 Row(Key(VkShift), Src(PadLS)),  // Sprint
 
                 Row(Key(Vk1), Src(PadUp)),
@@ -319,6 +312,18 @@ namespace PadForge.Services
             AddQuietLayer(set);
             return set;
         }
+
+        /// <summary>WASD and Mouse's bumpers. Valve labels them Previous /
+        /// Next Weapon and binds them to the wheel rather than letter keys,
+        /// which is what makes them work in games that number their slots
+        /// differently. A press is one notch: down for Previous, up for Next.
+        /// A row on the scroll target would turn the wheel for as long as the
+        /// button is held, and a tap would go several weapons on.</summary>
+        private static IEnumerable<MacroData> WasdMacros() => new[]
+        {
+            WheelStep("Previous Weapon", PadLB, -1),
+            WheelStep("Next Weapon", PadRB, 1),
+        };
 
         /// <summary>Hotbar: thirty-two abilities behind two triggers. This is
         /// Final Fantasy XIV's Cross Hotbar, which Square Enix documents
@@ -1311,6 +1316,30 @@ namespace PadForge.Services
             };
         }
 
+        /// <summary>The mouse wheel turned by <paramref name="notches"/>
+        /// each time the button goes down, up when positive.</summary>
+        private static MacroData WheelStep(string name, string descriptor, short notches)
+        {
+            var entry = new MacroItem.TriggerInputEntry
+            {
+                DeviceGuid = Guid.Empty,
+                SourceDescriptor = descriptor,
+            };
+            string spec = entry.Spec;
+            if (string.IsNullOrEmpty(spec)) return null;
+            return new MacroData
+            {
+                PadIndex = 0, Name = name, IsEnabled = true,
+                TriggerSource = MacroTriggerSource.InputDevice,
+                TriggerInputs = spec, TriggerButtons = 0, TriggerAxisTargets = null,
+                ConsumeTriggerButtons = false,
+                // Base scope, same reason as the key macro.
+                LayerMask = "Base",
+                TriggerMode = MacroTriggerMode.OnPress,
+                Actions = new[] { new ActionData { Type = MacroActionType.MouseWheelTap, AxisValue = notches } },
+            };
+        }
+
         /// <summary>A plain tap: fires the moment the button goes down.</summary>
         private static MacroData Tap(string name, string descriptor, params byte[] keys)
             => KeyMacro(name, descriptor, MacroTriggerMode.OnPress, keys);
@@ -1558,7 +1587,7 @@ namespace PadForge.Services
 
             new("wasd", VirtualControllerType.KeyboardMouse,
                 () => Wrap(Strings.Instance.Starter_Wasd_Name,
-                    VirtualControllerType.KeyboardMouse, BuildWasdAndMouse()),
+                    VirtualControllerType.KeyboardMouse, BuildWasdAndMouse(), WasdMacros()),
                 s => s.Starter_Wasd_Name, s => s.Starter_Wasd_Description),
 
             new("hotbar", VirtualControllerType.KeyboardMouse,

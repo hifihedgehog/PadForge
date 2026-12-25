@@ -907,10 +907,17 @@ namespace PadForge.Tests
             // True whether middle click is bound elsewhere or not bound at all.
             Assert.DoesNotContain(SetOf("wasd").Rows, r => r.Target == "KbmMBtn2"      // MMB
                 && r.Sources.Any(s => s.Descriptor == "Gamepad RightStick"));
-            // Valve: SCROLL_DOWN on the left bumper, SCROLL_UP on the right. On
-            // the scroll row a press scrolls down and an inverted one up.
-            Assert.Equal(new[] { ("Gamepad LeftShoulder", false), ("Gamepad RightShoulder", true) },
-                RowOf("wasd", "KbmScroll").Sources.Select(s => (s.Descriptor, s.Invert)));
+            // Valve: SCROLL_DOWN on the left bumper, SCROLL_UP on the right, a
+            // notch a press. No row reads the bumpers beside the macros.
+            Assert.Equal(new[] { ("sd:Gamepad LeftShoulder", (short)-1), ("sd:Gamepad RightShoulder", (short)1) },
+                StarterProfileCatalog.Find("wasd").Build().Macros.Select(m =>
+                {
+                    var step = Assert.Single(m.Actions);
+                    Assert.Equal(MacroActionType.MouseWheelTap, step.Type);
+                    return (m.TriggerInputs.Substring(m.TriggerInputs.IndexOf("sd:", StringComparison.Ordinal)), step.AxisValue);
+                }));
+            Assert.DoesNotContain(SetOf("wasd").Rows, r => r.Sources.Any(s =>
+                s.Descriptor is "Gamepad LeftShoulder" or "Gamepad RightShoulder"));
         }
 
         /// <summary>The cursor-driven genres host the cursor on the LEFT

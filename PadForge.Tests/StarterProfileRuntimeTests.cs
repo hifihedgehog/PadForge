@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -286,6 +287,49 @@ namespace PadForge.Tests
                 goes &= !Sent(rig.Im, slot, target);
             }
             return goes;
+        }
+
+        /// <summary>
+        /// WASD and Mouse: a press of a bumper turns the mouse wheel one
+        /// notch, down on the left one and up on the right one, however long
+        /// it is held.
+        ///
+        /// <para>A row on the scroll target turns the wheel for as long as
+        /// the button is held, about 33 notches a second. A tap of 60 ms was
+        /// two notches, and a game that changes weapons with the wheel went
+        /// two weapons on.</para>
+        /// </summary>
+        [Theory]
+        [InlineData("Gamepad LeftShoulder", -120)]
+        [InlineData("Gamepad RightShoulder", 120)]
+        public void Wasd_APressOfABumper_TurnsTheWheelOneNotch(string bumper, int wheel)
+        {
+            var profile = StarterProfileCatalog.Find("wasd").Build();
+            using var rig = new SlotQuietTests.Rig(new[] { DevGuid },
+                InputService.CloneMappingSetDeep(profile.SlotMappingSets[0]), () => new PadSetting()) { MsPerPass = 20 };
+            rig.Im.SlotControllerTypes[0] = VirtualControllerType.KeyboardMouse;
+            rig.Im.MacroSnapshots[0] = profile.Macros
+                .Select(m => SettingsService.LoadMacroFromData(m, VirtualControllerType.KeyboardMouse, null)).ToArray();
+            var runMacros = typeof(InputManager).GetMethod("EvaluateMacros", BindingFlags.Instance | BindingFlags.NonPublic);
+            InputManager.DrainPendingScrollForTests();
+
+            var state = new CustomInputState();
+            foreach (int ms in new[] { 60, 500 })
+            {
+                float turned = 0;
+                for (int t = 0; t <= ms; t += rig.MsPerPass)
+                {
+                    Reset(state);
+                    if (t < ms) Assert.True(Press(state, bumper, false));
+                    Put(rig.Pads[0].Pad, state);
+                    rig.Pass();
+                    runMacros.Invoke(rig.Im, null);
+                    turned += InputManager.DrainPendingScrollForTests().Vertical
+                        + 120 * KeyboardMouseVirtualController.ScrollStickNotches(
+                            rig.Im.CombinedKbmRawStates[0].ScrollDelta, rig.MsPerPass / 1000f);
+                }
+                Assert.Equal(wheel, turned);
+            }
         }
 
         private static void Put(WebControllerDevice pad, CustomInputState state)

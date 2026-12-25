@@ -1211,7 +1211,9 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/jimm98y/SharpSRTP, MIT), spice-gtk
   (https://gitlab.freedesktop.org/spice/spice-gtk, LGPL-2.1-or-later,
   Copyright (C) 2010 Red Hat, Inc.), Sunshine
-  (https://github.com/LizardByte/Sunshine, GPL-3.0) and ZeroTier
+  (https://github.com/LizardByte/Sunshine, GPL-3.0), WebKit
+  (https://github.com/WebKit/WebKit, BSD-2-Clause, its
+  RTCVideoDecoderH265.mm BSD-3-Clause) and ZeroTier
   (https://github.com/zerotier/ZeroTierOne, MPL-2.0).
   RetroArch (https://github.com/libretro/RetroArch, GPL-3.0-or-later): a
   custom web pad keeping each cluster's distance from the nearer edge of a

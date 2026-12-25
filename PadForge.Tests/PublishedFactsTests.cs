@@ -827,6 +827,7 @@ namespace PadForge.Tests
                 ("PadForge.Engine/RemotePlay/Rtc/SrtpContext.cs", "SharpSRTP", "SharpSRTP"),
                 ("PadForge.Engine/Common/InputCapture.cs", "spice-gtk", "spice-gtk"),
                 ("PadForge.App/Services/RemotePlay/Picture/PictureFeed.cs", "Sunshine", "Sunshine"),
+                ("PadForge.App/Services/RemotePlay/Picture/HevcHeaders.cs", "WebKit", "WebKit"),
                 ("PadForge.App/Services/PcAddresses.cs", "ZeroTier", "ZeroTier"),
             };
             var entries = new List<(string Where, string Text)>

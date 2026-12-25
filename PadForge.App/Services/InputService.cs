@@ -20739,8 +20739,10 @@ namespace PadForge.Services
                                     && b == PadForge.Engine.Common.Mapping.SourceCoercion.VoicePhraseButtonBase)
                                 || (ud.CapType == PadForge.Engine.InputDeviceType.Microphone && b == 0)
                                 // The Twitch Chat row holds Any Command (0)
-                                // with the word's own button (#555).
-                                || (ud.CapType == PadForge.Engine.InputDeviceType.TwitchChat && b == 0))
+                                // with the word's own button (#555), and an
+                                // NFC reader Any NFC Tag with the tag's.
+                                || (ud.CapType is PadForge.Engine.InputDeviceType.TwitchChat
+                                    or PadForge.Engine.InputDeviceType.Nfc && b == 0))
                             {
                                 for (int j = buttons.Length - 1; j > b; j--)
                                     if (buttons[j]) { b = j; break; }
@@ -21308,10 +21310,12 @@ namespace PadForge.Services
                             // stamps the Any Phrase button (0) and the phrase's
                             // own button in the same tick. Record the specific
                             // phrase, not Any, when both are held. The Twitch
-                            // Chat row holds Any Command the same way (#555).
+                            // Chat row holds Any Command the same way (#555),
+                            // and an NFC reader Any NFC Tag.
                             bool skipMicAny = false;
-                            if (ud.CapType == PadForge.Engine.InputDeviceType.Microphone
-                                || ud.CapType == PadForge.Engine.InputDeviceType.TwitchChat)
+                            if (ud.CapType is PadForge.Engine.InputDeviceType.Microphone
+                                or PadForge.Engine.InputDeviceType.TwitchChat
+                                or PadForge.Engine.InputDeviceType.Nfc)
                                 for (int i = 1; i < count && !skipMicAny; i++)
                                     if (buttons[i]) skipMicAny = true;
                             for (int i = 0; i < count; i++)

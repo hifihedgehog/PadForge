@@ -1038,9 +1038,11 @@ namespace PadForge.Services
                 //     record Any (index 0) every time; prefer the specific
                 //     phrase button. ──
                 // The Twitch Chat row holds Any Command (0) with the word's
-                // own button the same way (#555).
-                if (digital && (ud.CapType == PadForge.Engine.InputDeviceType.Microphone
-                                || ud.CapType == PadForge.Engine.InputDeviceType.TwitchChat))
+                // own button the same way (#555), and an NFC reader Any NFC
+                // Tag with the tag's.
+                if (digital && ud.CapType is PadForge.Engine.InputDeviceType.Microphone
+                                or PadForge.Engine.InputDeviceType.TwitchChat
+                                or PadForge.Engine.InputDeviceType.Nfc)
                 {
                     int bestMic = -1;
                     for (int i = 0; i < CustomInputState.MaxButtons; i++)

@@ -1802,10 +1802,12 @@ namespace PadForge.Common.Input
                     // drop with a wheel connected). Active FFB changes the signature each tick
                     // and still writes; only a steady force (idle, held spring) is throttled.
                     // The force is compared as it goes on the wire: a wheel that keeps eight
-                    // bits of it takes the same report for 256 levels in a row.
+                    // bits of it takes the same report for 256 levels in a row. A waveform that
+                    // the wheel runs itself is told by its peak, period and phase, so its level
+                    // of the moment counts for nothing (t300rs_update_periodic compares the same).
                     int periodicPeak = gamePeriodic ? ForceFeedbackState.ComputeWheelSteeringPeak(fv, overallGain) : 0;
                     var ffbSig = new WheelFfbSig(hasCond, fv.HasDirectionalData,
-                        WheelCenteringWriter.WireForce(ud.VendorId, ud.ProdId, wheelForce), periodicPeak, acMag,
+                        WheelCenteringWriter.WireForce(ud.VendorId, ud.ProdId, gamePeriodic ? (short)0 : wheelForce), periodicPeak, acMag,
                         (int)fv.EffectType, (int)fv.Period, gamePeriodic ? fv.WaveStart.Phase : 0, (int)condType, conditions,
                         hasCond ? (int)ca.PositiveCoefficient : 0, hasCond ? (int)ca.NegativeCoefficient : 0,
                         hasCond ? (int)ca.Offset : 0, hasCond ? (int)ca.DeadBand : 0,
@@ -1836,7 +1838,7 @@ namespace PadForge.Common.Input
                         // The owner adds the centering force to the game's with its own
                         // writers, so the two ride apart (#588).
                         RemoteLinkOutputRouter.ShipWheel(ud.DevicePath,
-                            hasCond, fv.HasDirectionalData && !wheelTest, gameForce, (short)periodicPeak, acMag,
+                            hasCond, fv.HasDirectionalData && !wheelTest, periodicPeak != 0 ? (short)0 : gameForce, (short)periodicPeak, acMag,
                             hasCond ? condType : fv.EffectType, (int)fv.Period,
                             hasCond ? ca.PositiveCoefficient : (short)0, hasCond ? ca.NegativeCoefficient : (short)0,
                             hasCond ? ca.Offset : (short)0, hasCond ? (int)ca.DeadBand : 0,

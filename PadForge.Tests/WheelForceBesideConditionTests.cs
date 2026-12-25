@@ -251,7 +251,9 @@ namespace PadForge.Tests
             var rig = Wheel(Thrustmaster, T300);
             rig.Sine(5000, phase: 9000);
             Assert.Equal(new[] { "6000016BFF3F0000E91F640000800000000000000000034FFFFF0000000000FFFF", TmPlay }, rig.Pass().Take(2));
-            Assert.Empty(rig.Pass());
+            // The wheel runs the wave, so nothing goes out while it goes on.
+            for (long end = Environment.TickCount64 + 60; Environment.TickCount64 < end; Thread.Sleep(5))
+                Assert.Empty(rig.Pass());
             rig.Sine(5000, phase: 27000);
             Assert.Equal(new[] { "6000016E0FFF3F0000BB5F640000000000000000000345FFFF0000" }, rig.Pass());
         }

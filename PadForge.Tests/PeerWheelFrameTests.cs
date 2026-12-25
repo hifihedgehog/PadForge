@@ -1,5 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Threading;
 using PadForge.Common.Input;
+using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
 using PadForge.Engine.Steering;
 using Xunit;
@@ -44,6 +49,72 @@ namespace PadForge.Tests
             {
                 RemoteLinkOutputRouter.Unregister(path);
                 RemoteLinkOutputRouter.SendOutput = sender;
+            }
+        }
+
+        /// <summary>A Thrustmaster runs a waveform itself, so the PC it is on
+        /// hears of the wave when the game starts it or changes it, and of
+        /// nothing while it goes on. Every step of the wave's level was a
+        /// frame, and a report to the wheel.</summary>
+        [Fact]
+        public void AWaveGoesToTheWheelsPcOnce()
+        {
+            const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+            string path = "peer://wheel-wave/" + Guid.NewGuid().ToString("N");
+            var (sender, settings, devices, created, enabled) = (RemoteLinkOutputRouter.SendOutput, SettingsManager.UserSettings,
+                SettingsManager.UserDevices, SettingsManager.SlotCreated, SettingsManager.SlotEnabled);
+            var manager = new InputManager();
+            var frames = new List<OutputEffectCodec.WheelFrame>();
+            try
+            {
+                RemoteLinkOutputRouter.Register(path, "wheel-wave", 0);
+                RemoteLinkOutputRouter.SendOutput = (_, _, bytes) =>
+                {
+                    if (OutputEffectCodec.TryDecode(bytes, out var effect) && effect.Wheel.Period != 0) frames.Add(effect.Wheel);
+                };
+                var wheel = new UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), DevicePath = path, IsOnline = true, VendorId = 0x044F, ProdId = 0xB66E,
+                    ForceFeedbackState = new ForceFeedbackState(), InputState = new CustomInputState(),
+                };
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserDevices.Items.Add(wheel);
+                var setting = new UserSetting { InstanceGuid = wheel.InstanceGuid, MapTo = 0 };
+                setting.SetPadSetting(new PadSetting { RotationRange = "540", AutoCenterStrength = "0", WheelRpmLeds = "0" });
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserSettings.Items.Add(setting);
+                SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
+                SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
+                SettingsManager.SlotCreated[0] = SettingsManager.SlotEnabled[0] = true;
+                typeof(InputManager).GetField("_running", Private)!.SetValue(manager, true);
+                manager.SlotControllerTypes[0] = VirtualControllerType.Extended;
+                manager.VibrationStates[0] = new Vibration();
+
+                var game = new FfbGame();
+                void PlayOn()
+                {
+                    for (long end = Environment.TickCount64 + 60; Environment.TickCount64 < end; Thread.Sleep(5))
+                    {
+                        game.Play(manager.VibrationStates[0]);
+                        typeof(InputManager).GetMethod("ApplyForceFeedback", Private)!.Invoke(manager, new object[] { wheel });
+                    }
+                }
+                game.Sine(5000);
+                PlayOn();
+                var wave = Assert.Single(frames);
+                Assert.Equal((FfbEffectTypes.Sine, (short)16383, 100), (wave.Effect, wave.Peak, wave.Period));
+
+                game.Sine(2500);
+                PlayOn();
+                Assert.Equal(2, frames.Count);
+                Assert.Equal(8191, frames[1].Peak);
+            }
+            finally
+            {
+                typeof(InputManager).GetField("_running", Private)!.SetValue(manager, false);
+                RemoteLinkOutputRouter.Unregister(path);
+                (RemoteLinkOutputRouter.SendOutput, SettingsManager.UserSettings, SettingsManager.UserDevices,
+                    SettingsManager.SlotCreated, SettingsManager.SlotEnabled) = (sender, settings, devices, created, enabled);
             }
         }
 

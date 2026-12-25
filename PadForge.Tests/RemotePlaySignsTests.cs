@@ -126,7 +126,7 @@ namespace PadForge.Tests
             Assert.Equal(S.Common_PadForge + "\n" + string.Format(S.Main_Watched_Format, "Pixel 9"), MainWindow.TrayText(new[] { "Pixel 9" }));
             Assert.Equal(S.Common_PadForge + "\n" + string.Format(S.Main_Watched_Format, Two), MainWindow.TrayText(new[] { "Pixel 9", "iPad" }));
 
-            string longest = MainWindow.TrayText(Enumerable.Repeat(new string('W', 64), 4).ToArray());
+            string longest = MainWindow.TrayText(Enumerable.Range(1, 4).Select(i => i + new string('W', 63)).ToArray());
             Assert.Equal(127, longest.Length);
             Assert.EndsWith("W…", longest);
             using var icon = new System.Windows.Forms.NotifyIcon();

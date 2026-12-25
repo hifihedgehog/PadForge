@@ -190,10 +190,12 @@ namespace PadForge
         }
 
         /// <summary>Names as a sentence lists them: A, A and B, A, B and
-        /// C, with the language's own words between.</summary>
+        /// C, with the language's own words between. A name comes once, so a
+        /// PC that watches in its window and in a browser is not listed twice.</summary>
         internal static string JoinNames(IReadOnlyList<string> names)
         {
             var s = Strings.Instance;
+            names = names?.Distinct().ToArray();
             if (names == null || names.Count == 0) return string.Empty;
             string joined = names[names.Count - 1];
             if (names.Count >= 2) joined = string.Format(s.Automation_Names_Two_Format, names[names.Count - 2], joined);

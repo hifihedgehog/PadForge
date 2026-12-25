@@ -178,6 +178,21 @@ namespace PadForge.Tests
             Assert.Equal(string.Format(S.Extras_RemotePlay_Status_Watching_Format, MainWindow.JoinNames(new[] { "Pixel 9", "iPad" })), rig.Page.StatusLine);
         }
 
+        /// <summary>One PC that watches in its window and in a browser is two
+        /// watchers with one name. The words name it once, and the count beside
+        /// the mark stays two.</summary>
+        [Fact]
+        public void APcThatWatchesTwice_IsNamedOnce()
+        {
+            var rig = new Rig();
+            rig.Watch(null, "living-room", peer: new string('A', 64));
+            rig.Watch(rig.Key, "living-room");
+            Assert.Equal(string.Format(S.Extras_RemotePlay_Status_Watching_Format, "living-room"), rig.Page.StatusLine);
+            Assert.Equal(S.Common_PadForge + "\n" + string.Format(S.Main_Watched_Format, "living-room"), MainWindow.TrayText(rig.Page.Watchers));
+            var mark = MainWindow.WatchedMarkState(rig.Page.Watchers, "Devices", null);
+            Assert.Equal((2, string.Format(S.Main_Watched_Format, "living-room")), (mark.Count, mark.Words));
+        }
+
         /// <summary>A port another program held counts while it is the port in
         /// use. Another port, or the switch turned off and on, starts with
         /// nothing known against it.</summary>

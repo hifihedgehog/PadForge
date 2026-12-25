@@ -2379,6 +2379,27 @@ namespace PadForge.Common.Input
             _evalMacros = null;
         }
 
+        /// <summary>Whether an enabled macro has a step that can turn a
+        /// virtual controller on: Turn Virtual Controllers On or Off, or a
+        /// switch to another profile, whose controllers may be on. Only Show
+        /// or Hide the Window cannot.</summary>
+        internal static bool AnyMacroCanTurnAControllerOn(MacroItem[][] slots)
+        {
+            foreach (var macros in slots)
+            {
+                if (macros == null) continue;
+                foreach (var macro in macros)
+                {
+                    if (macro == null || !macro.IsEnabled) continue;
+                    for (int i = 0; i < macro.Actions.Count; i++)
+                        if (macro.Actions[i] is { Type: MacroActionType.ProfileShortcut } step
+                            && step.ProfileShortcutMode != SwitchProfileMode.ToggleWindow)
+                            return true;
+                }
+            }
+            return false;
+        }
+
         /// <summary>Whether a device PadForge knows is connected now (#600
         /// item 43): its row is online.</summary>
         internal bool DeviceConnected(Guid device)

@@ -3807,6 +3807,7 @@ namespace PadForge.Services
             if (_inputManager == null) return;
 
             bool anyActive = false;
+            bool anyTurnedOff = false;
             var devsForIdle = SettingsManager.UserDevices;
             var setsForIdle = SettingsManager.UserSettings;
             if (devsForIdle != null && setsForIdle != null)
@@ -3819,17 +3820,25 @@ namespace PadForge.Services
                         if (us == null) continue;
                         int slot = us.MapTo;
                         if (slot < 0 || slot >= InputManager.MaxPads) continue;
-                        if (!SettingsManager.SlotCreated[slot]
-                            || !SettingsManager.SlotEnabled[slot]) continue;
+                        if (!SettingsManager.SlotCreated[slot]) continue;
+                        bool on = SettingsManager.SlotEnabled[slot];
+                        if (!on && anyTurnedOff) continue;
                         if (us.InstanceGuid == Guid.Empty) continue;
                         if (AnyOnlineMatch(devArr, us.InstanceGuid))
                         {
+                            if (!on) { anyTurnedOff = true; continue; }
                             anyActive = true;
                             break;
                         }
                     }
                 }
             }
+
+            // With every controller off, a macro that can turn one on again
+            // needs its trigger read, and an idle engine reads none. Without
+            // such a macro the engine idles as before.
+            if (!anyActive && anyTurnedOff)
+                anyActive = InputManager.AnyMacroCanTurnAControllerOn(_inputManager.MacroSnapshots);
 
             // Stay at full poll rate while a paired peer is connected: this PC may be
             // sharing its physical devices, and idling to ~20 Hz would sample that

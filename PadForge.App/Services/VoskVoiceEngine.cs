@@ -80,6 +80,19 @@ namespace PadForge.Services
         /// across recognizers; recognizer instances are not.</summary>
         public static Vosk.Model Model => IsReady ? _model : null;
 
+        /// <summary>The first word of a phrase that the model does not know, or
+        /// null when it knows every one or is not loaded. Vosk leaves such a
+        /// word out of its grammar, so the phrase is never heard as it was
+        /// typed. The model knows "two" and no "2".</summary>
+        internal static string UnknownWord(string phrase)
+        {
+            var model = Model;
+            if (model == null) return null;
+            foreach (string word in Common.Input.VoicePhraseRegistry.NormalizePhrase(phrase).Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                if (model.FindWord(word) < 0) return word;
+            return null;
+        }
+
         /// <summary>True once a load showed that Vosk cannot be used in this
         /// process at all: libvosk would not load, or the binding no longer
         /// has the field the null-model check reads. Nothing retries after

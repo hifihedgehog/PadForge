@@ -58,6 +58,11 @@ namespace PadForge.Views
         private bool _loading = true;
         private bool _listening;
 
+        /// <summary>Loads the speech model, and names the word of a phrase
+        /// that it does not know. A test gives its own.</summary>
+        internal Action LoadModel = VoskModelStore.EnsureStarted;
+        internal Func<string, string> UnknownWord = VoskModelStore.UnknownWord;
+
         public RegisterVoicePhraseDialog()
         {
             InitializeComponent();
@@ -85,6 +90,15 @@ namespace PadForge.Views
 
             Loaded += (_, _) => PhraseBox.Focus();
             Closed += (s, e) => Unsubscribe();
+            PhraseBox.TextChanged += PhraseBox_FirstLetter;
+        }
+
+        /// <summary>The speech model says which words it knows, so it loads,
+        /// off this thread, at the first letter of a phrase.</summary>
+        private void PhraseBox_FirstLetter(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            PhraseBox.TextChanged -= PhraseBox_FirstLetter;
+            System.Threading.Tasks.Task.Run(LoadModel);
         }
 
         private void Unsubscribe()
@@ -196,8 +210,22 @@ namespace PadForge.Views
         {
             string phrase = PhraseBox.Text;
             if (string.IsNullOrWhiteSpace(phrase)) return;
+            // A phrase with a word that the model does not know never fires,
+            // so it is refused with that word named, and the boxes keep what
+            // was typed.
+            string unknown = UnknownWord(phrase);
+            if (unknown != null)
+            {
+                ShowLine(string.Format(Strings.Instance.Import_Tr_UnknownInput, unknown));
+                PhraseBox.Focus();
+                return;
+            }
             string name = VoicePhraseRegistry.Register(phrase, NameBox.Text);
-            if (name == null) return;
+            if (name == null)
+            {
+                ShowLine(string.Format(Strings.Instance.SdlMapping_Full_Format, VoicePhraseRegistry.MaxButton));
+                return;
+            }
             ShowLine(string.Format(Strings.Instance.Voice_Registered_Format, name));
             PhraseBox.Text = string.Empty;
             NameBox.Text = string.Empty;

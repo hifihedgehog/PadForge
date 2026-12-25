@@ -845,6 +845,51 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Register says why a phrase is not taken: a word that the
+        /// speech model does not know, by name, and a list that is full. The
+        /// boxes keep what was typed. A digit was registered and never fired,
+        /// and with a full list the button did nothing.</summary>
+        [Fact]
+        public void TheVoiceLineSaysWhyAPhraseIsNotRegistered()
+        {
+            var held = VoicePhraseRegistry.SaveRegistry();
+            try
+            {
+                VoicePhraseRegistry.LoadRegistry(Enumerable.Range(1, VoicePhraseRegistry.MaxButton - 1).Select(i => ("phrase " + i, "Phrase " + i, i)));
+                DialogTestHost.Run(() =>
+                {
+                    var dialog = new RegisterVoicePhraseDialog { LoadModel = () => { }, UnknownWord = phrase => phrase.Contains('2') ? "2" : null };
+                    try
+                    {
+                        var line = Part<TextBlock>(dialog, "HeardText");
+                        var phrase = Part<TextBox>(dialog, "PhraseBox");
+                        void Register(string text)
+                        {
+                            phrase.Text = text;
+                            Part<Button>(dialog, "RegisterBtn").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                        }
+
+                        Register("layer 2");
+                        Assert.Equal(string.Format(Strings.Instance.Import_Tr_UnknownInput, "2"), line.Text);
+                        Assert.Equal("layer 2", phrase.Text);
+                        Assert.Equal(-1, VoicePhraseRegistry.ButtonForPhrase("layer 2"));
+
+                        Register("layer two");
+                        Assert.Equal(string.Format(Strings.Instance.Voice_Registered_Format, "layer two"), line.Text);
+                        Assert.Equal(string.Empty, phrase.Text);
+                        Assert.Equal(VoicePhraseRegistry.MaxButton, VoicePhraseRegistry.ButtonForPhrase("layer two"));
+
+                        Register("layer three");
+                        Assert.Equal(string.Format(Strings.Instance.SdlMapping_Full_Format, VoicePhraseRegistry.MaxButton), line.Text);
+                        Assert.Equal("layer three", phrase.Text);
+                        Assert.Equal(-1, VoicePhraseRegistry.ButtonForPhrase("layer three"));
+                    }
+                    finally { dialog.Close(); }
+                });
+            }
+            finally { VoicePhraseRegistry.LoadRegistry(held); }
+        }
+
         // ── Chat Commands ──
 
         /// <summary>The line under the Word box takes no room until it has

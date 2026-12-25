@@ -47,7 +47,7 @@ namespace PadForge.Common.Input
         // caps there too: every registered phrase stays expressible on
         // BOTH surfaces. A phrase that registers fine and silently cannot
         // fire on a pad is a trap, not capacity.
-        private const int MaxButton =
+        internal const int MaxButton =
             PadForge.Engine.CustomInputState.MaxButtons
             - PadForge.Engine.Common.Mapping.SourceCoercion.VoicePhraseButtonBase - 1;
 

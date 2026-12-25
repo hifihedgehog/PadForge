@@ -357,6 +357,22 @@ namespace PadForge.Tests
             Assert.True(File.Exists(Path.Combine(final, "am", "final.mdl")), "the acoustic model did not reach the cache");
         }
 
+        /// <summary>The model that ships says which word of a phrase it does
+        /// not know. A digit is one, and so is a word with a mark at its end.
+        /// With no model loaded there is nothing to say.</summary>
+        [Fact]
+        public void TheModel_NamesTheWordItDoesNotKnow()
+        {
+            if (!PlatformSupport.VoskAvailable) return;
+            Assert.Null(VoskModelStore.UnknownWord("layer 2"));
+            VoskModelStore.UnpackNow();
+            Assert.True(VoskModelStore.IsReady, "the model did not load. " + VoiceLines());
+            using var model = VoskModelStore.Model;
+            Assert.Equal("2", VoskModelStore.UnknownWord("Layer 2"));
+            Assert.Equal("reload!", VoskModelStore.UnknownWord("reload!"));
+            Assert.Null(VoskModelStore.UnknownWord("  Layer   two "));
+        }
+
         /// <summary>A staged model folder with one file in it, the way the
         /// unpack leaves the model just before it moves it into place.</summary>
         private string StagedFolder(out string file)

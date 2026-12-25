@@ -8,6 +8,7 @@ using System.Windows.Data;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 
@@ -259,6 +260,37 @@ namespace PadForge.ViewModels
             return true;
         }
 
+        /// <summary>What the row makes of its sources, which decides the
+        /// switches they offer.</summary>
+        internal RowRead Reads =>
+            IsTriggerTarget || TargetSettingName is VrLayout.LTrigger or VrLayout.LGrip or VrLayout.RTrigger or VrLayout.RGrip ? RowRead.Pull
+            : IsTargetDiscrete && !IsTouchpadAxisTarget ? RowRead.Press
+            : RowRead.Axis;
+
+        /// <summary>Whether the row reads the setting of its first source that
+        /// <paramref name="setting"/> asks about (SourceSwitches).</summary>
+        private bool RowReads(Func<MappingSource, RowRead, string, bool> setting)
+            => setting(new MappingSource
+            {
+                Descriptor = LineInput,
+                HalfAxis = _isHalfAxis,
+                ParamAxisRelative = _paramAxisRelative,
+                Kind = PrimaryKindSource?.Kind,
+            }, Reads, TargetSettingName);
+
+        /// <summary>What the first source's input, its mode and Half decide of
+        /// its switches.</summary>
+        private void RaiseSwitchFacts()
+        {
+            OnPropertyChanged(nameof(IsHalfAxisApplicable));
+            OnPropertyChanged(nameof(IsBidirectionalApplicable));
+            OnPropertyChanged(nameof(IsInvertApplicable));
+            OnPropertyChanged(nameof(IsInvertOutputApplicable));
+            OnPropertyChanged(nameof(IsParamAccelApplicable));
+            OnPropertyChanged(nameof(IsShapingShown));
+            OnPropertyChanged(nameof(IsDeadZoneShapingShown));
+        }
+
         /// <summary>True on the virtual controller's two trigger rows. Rapid
         /// Trigger (#482) acts there as well as on button-class rows: a
         /// controller game fires on the trigger, so the row sends a full pull
@@ -453,7 +485,7 @@ namespace PadForge.ViewModels
             {
                 OnPropertyChanged(nameof(IsPrimaryDirect));
                 OnPropertyChanged(nameof(IsPrimaryDescriptor));
-                OnPropertyChanged(nameof(IsInvertApplicable));
+                RaiseSwitchFacts();
                 // A trigger row shows its deadzone only in Rapid Trigger (#482).
                 OnPropertyChanged(nameof(IsDeadZoneApplicable));
                 OnPropertyChanged(nameof(IsMultiSource));
@@ -664,11 +696,9 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(IsMapped));
                     OnPropertyChanged(nameof(HasAnySource));
                     OnPropertyChanged(nameof(IsDeadZoneApplicable));
-                    OnPropertyChanged(nameof(IsHalfAxisApplicable));
+                    RaiseSwitchFacts();
                     OnPropertyChanged(nameof(IsGyroSource));
                     OnPropertyChanged(nameof(IsGyroLeanSource));
-                    OnPropertyChanged(nameof(IsParamAccelApplicable));
-                    OnPropertyChanged(nameof(IsShapingShown));
                     OnPropertyChanged(nameof(IsMouseCursorSource));
                     OnPropertyChanged(nameof(IsIrPointerSource));
                     OnPropertyChanged(nameof(IsMouseMotionSource));
@@ -1457,8 +1487,7 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _isHalfAxis, value))
                 {
                     RebuildDescriptor();
-                    OnPropertyChanged(nameof(IsInvertApplicable));
-                    OnPropertyChanged(nameof(IsInvertOutputApplicable));
+                    RaiseSwitchFacts();
                 }
             }
         }
@@ -1472,8 +1501,17 @@ namespace PadForge.ViewModels
         /// goes for a primary of a key kind (Incremental, Ramp, Invert on
         /// Hold): the save writes that kind's own holder and leaves the row's
         /// flag out, so the switch would change nothing a reload keeps. The
-        /// kind's own Invert shows above it.</summary>
-        public bool IsInvertApplicable => IsPrimaryDescriptor && !(_isHalfAxis && _isBidirectional);
+        /// kind's own Invert shows above it. A row that does not read the
+        /// source's Half reads its Invert whatever the other two
+        /// say.</summary>
+        public bool IsInvertApplicable => IsPrimaryDescriptor && !(_isBidirectional && IsBidirectionalApplicable);
+
+        /// <summary>Bidirectional can be set while Half is on and the row
+        /// reads both.</summary>
+        public bool IsBidirectionalApplicable => RowReads(SourceSwitches.ReadsBidirectional);
+
+        /// <summary>The row reads Half of the input it has.</summary>
+        internal bool ReadsHalf => RowReads(SourceSwitches.ReadsHalf);
 
         private double _paramAccel;
 
@@ -1507,17 +1545,11 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>True when the engine would actually read
-        /// <see cref="InvertOutput"/> for the current primary. Delegates to
-        /// the engine's own predicate (the ONE definition of "Invert is
-        /// spoken for"), probing with the prefix-stripped descriptor body
-        /// because the raw primary keeps its legacy I/H encoding.</summary>
-        public bool IsInvertOutputApplicable =>
-            PadForge.Engine.Common.Mapping.SourceCoercion.InvertConsumedByHalfAxisRead(
-                new PadForge.Engine.Data.MappingSource
-                {
-                    Descriptor = StripLegacyPrefix(SourceDescriptor),
-                    HalfAxis = _isHalfAxis,
-                });
+        /// <see cref="InvertOutput"/> for the current primary on this row: the
+        /// engine's own answer (SourceSwitches), asked with the
+        /// prefix-stripped descriptor body because the raw primary keeps its
+        /// legacy I/H encoding.</summary>
+        public bool IsInvertOutputApplicable => RowReads(SourceSwitches.ReadsInvertOutput);
 
         private bool _isBidirectional;
 
@@ -1645,11 +1677,10 @@ namespace PadForge.ViewModels
 
         /// <summary>Mirrors <see cref="MappingSourceItem.IsParamAccelApplicable"/>:
         /// the Acceleration slider hides on gravity-tilt primaries because
-        /// the engine's lean/tilt path never applies ParamAccel (#292), and
-        /// on a "Mouse Travel" primary, whose wheel takes none (#600).</summary>
-        public bool IsParamAccelApplicable => IsHalfAxisApplicable
-            && !PadForge.Engine.Common.Mapping.SourceCoercion.IsGravityTiltFamilyDescriptor(StripLegacyPrefix(_sourceDescriptor ?? ""))
-            && !IsMouseTravelSource;
+        /// the engine's lean/tilt path never applies ParamAccel (#292), on
+        /// a "Mouse Travel" primary, whose wheel takes none (#600), and on a
+        /// row that does not read it.</summary>
+        public bool IsParamAccelApplicable => IsContinuousSource && RowReads(SourceSwitches.ReadsAcceleration);
 
         /// <summary>
         /// True when the deadzone column is applicable for this row:
@@ -1763,15 +1794,18 @@ namespace PadForge.ViewModels
             => PadForge.Engine.Common.Mapping.SourceCoercion.IsTouchpadFingerAxisDescriptor(
                 PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix((descriptor ?? "").Trim(), out _, out _));
 
+        /// <summary>True when the Half checkbox (and the dependent Either) is
+        /// meaningful for this row's source: a continuous one, on a row that
+        /// reads its Half.</summary>
+        public bool IsHalfAxisApplicable => IsContinuousSource && ReadsHalf;
+
         /// <summary>
-        /// True when the Half checkbox (and the dependent Either) is
-        /// meaningful for this row's source. Half-axis only applies to
-        /// continuous-range sources: Axis, Slider, Touchpad X/Y/Pressure,
-        /// and Gyro Pitch/Yaw/Roll. Discrete sources (Button, POV
-        /// direction, Touchpad Click / Finger Down) have no upper or
-        /// lower half to pick.
+        /// True for a continuous-range source: Axis, Slider, Touchpad
+        /// X/Y/Pressure, and Gyro Pitch/Yaw/Roll. Discrete sources (Button,
+        /// POV direction, Touchpad Click / Finger Down) have no upper or
+        /// lower half to pick, and nothing to shape.
         /// </summary>
-        public bool IsHalfAxisApplicable
+        private bool IsContinuousSource
         {
             get
             {
@@ -1788,7 +1822,7 @@ namespace PadForge.ViewModels
 
                 // Joy-Con 2 mouse motion is a signed velocity: Half picks one
                 // direction, Invert chooses which (#154, mirrors the grid's
-                // MappingSourceItem.IsHalfAxisApplicable).
+                // MappingSourceItem.IsContinuousSource).
                 if (desc.StartsWith("Mouse Motion ", StringComparison.Ordinal))
                     return true;
 

@@ -1,6 +1,8 @@
 ﻿using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PadForge.Engine.Common.Mapping;
+using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
@@ -56,8 +58,10 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(IsRampedKind));
                     OnPropertyChanged(nameof(IsToggleKind));
                     OnPropertyChanged(nameof(IsRapidTriggerKind));
-                    // A trigger row shows the deadzone only for Rapid Trigger.
+                    // A trigger row shows the deadzone only for Rapid Trigger,
+                    // and a press reads the depth there alone.
                     OnPropertyChanged(nameof(IsDeadZoneApplicable));
+                    RaiseSwitchFacts();
                     OnPropertyChanged(nameof(UsesUpDownKeys));
                     OnPropertyChanged(nameof(IsKindDescriptorless));
                     OnPropertyChanged(nameof(IsKeyInvertShown));
@@ -408,6 +412,7 @@ namespace PadForge.ViewModels
                 if (ReferenceEquals(_parentMappingItem, value)) return;
                 _parentMappingItem = value;
                 OnPropertyChanged(nameof(IsKeyInvertShown));
+                RaiseSwitchFacts();
                 RaiseLineFacts();
             }
         }
@@ -766,12 +771,9 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(IsButtonClassDescriptor));
             OnPropertyChanged(nameof(DirectionBadge));
             OnPropertyChanged(nameof(IsDeadZoneApplicable));
-            OnPropertyChanged(nameof(IsHalfAxisApplicable));
-            OnPropertyChanged(nameof(IsInvertOutputApplicable));
+            RaiseSwitchFacts();
             OnPropertyChanged(nameof(IsGyroSource));
             OnPropertyChanged(nameof(IsGyroLeanSource));
-            OnPropertyChanged(nameof(IsParamAccelApplicable));
-            OnPropertyChanged(nameof(IsShapingShown));
             OnPropertyChanged(nameof(IsMouseCursorSource));
             OnPropertyChanged(nameof(IsIrPointerSource));
             OnPropertyChanged(nameof(IsMouseMotionSource));
@@ -784,6 +786,31 @@ namespace PadForge.ViewModels
             if (IsRapidTriggerKind && !string.IsNullOrEmpty(_descriptor)
                 && !PadForge.Engine.Common.Mapping.SourceCoercion.IsRapidTriggerSource(StripFlagPrefix(_descriptor)))
                 Kind = "Direct";
+        }
+
+        /// <summary>Whether the row reads the setting of the source that
+        /// <paramref name="setting"/> asks about (SourceSwitches). A source on
+        /// no row is asked by none.</summary>
+        private bool RowReads(Func<MappingSource, RowRead, string, bool> setting)
+            => ParentMappingItem is not { } row || setting(new MappingSource
+            {
+                Descriptor = StripFlagPrefix(_descriptor),
+                HalfAxis = _halfAxis,
+                ParamAxisRelative = _paramAxisRelative,
+                Kind = _kind,
+            }, row.Reads, row.TargetSettingName);
+
+        /// <summary>What the source's row, its input, its mode and Half decide
+        /// of its switches.</summary>
+        private void RaiseSwitchFacts()
+        {
+            OnPropertyChanged(nameof(IsHalfAxisApplicable));
+            OnPropertyChanged(nameof(IsBidirectionalApplicable));
+            OnPropertyChanged(nameof(IsInvertApplicable));
+            OnPropertyChanged(nameof(IsInvertOutputApplicable));
+            OnPropertyChanged(nameof(IsParamAccelApplicable));
+            OnPropertyChanged(nameof(IsShapingShown));
+            OnPropertyChanged(nameof(IsDeadZoneShapingShown));
         }
 
         /// <summary>True when this source's descriptor names a gyro RATE
@@ -807,16 +834,16 @@ namespace PadForge.ViewModels
             PadForge.Engine.Common.Mapping.SourceCoercion.IsGyroLeanDescriptor(_descriptor);
 
         /// <summary>Gates the per-source Acceleration slider (#292). The
-        /// continuous-source family (IsHalfAxisApplicable) is the base, but
+        /// continuous-source family (IsContinuousSource) is the base, but
         /// the gravity-tilt pairs are POSITION reads whose engine path
         /// applies only the curve/range channel, never ParamAccel, so the
         /// slider would be a dead control there. Gyro Tilt's gain is its
         /// range card; Gyro Lean's is its Sensitivity dial. A "Mouse
         /// Travel" input is a position too, and its wheel takes no
-        /// acceleration (#600).</summary>
-        public bool IsParamAccelApplicable => IsHalfAxisApplicable
+        /// acceleration (#600). Some rows read it of no input.</summary>
+        public bool IsParamAccelApplicable => IsContinuousSource
             && !PadForge.Engine.Common.Mapping.SourceCoercion.IsGravityTiltFamilyDescriptor(_descriptor)
-            && !IsMouseTravelSource;
+            && !IsMouseTravelSource && RowReads(SourceSwitches.ReadsAcceleration);
 
         /// <summary>True when this source's descriptor is an absolute cursor axis
         /// ("Mouse Position X" / "Mouse Position Y", issue #107). Drives the
@@ -875,11 +902,7 @@ namespace PadForge.ViewModels
             get => _halfAxis;
             set
             {
-                if (SetProperty(ref _halfAxis, value))
-                {
-                    OnPropertyChanged(nameof(IsInvertApplicable));
-                    OnPropertyChanged(nameof(IsInvertOutputApplicable));
-                }
+                if (SetProperty(ref _halfAxis, value)) RaiseSwitchFacts();
             }
         }
 
@@ -888,7 +911,11 @@ namespace PadForge.ViewModels
         /// both on, the engine reads absolute deflection and Invert is
         /// documented inert. Mirrors MappingItem.IsInvertApplicable on
         /// the grid-row twin.</summary>
-        public bool IsInvertApplicable => !(_halfAxis && _bidirectional);
+        public bool IsInvertApplicable => !(_bidirectional && IsBidirectionalApplicable);
+
+        /// <summary>Bidirectional can be set while Half is on and the row
+        /// reads both.</summary>
+        public bool IsBidirectionalApplicable => _halfAxis && RowReads(SourceSwitches.ReadsBidirectional);
 
         /// <summary><para>Output flip for a source whose Invert flag is spoken
         /// for. On a half-axis read of a centered axis the engine consumes
@@ -907,26 +934,30 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>True when the engine would actually read
-        /// <see cref="InvertOutput"/> for this source. Asks the engine's own
-        /// predicate rather than re-deriving the family rules: that predicate
-        /// is documented as the ONE definition of "Invert is spoken for on
-        /// this source", and a drifting copy here is exactly the failure it
-        /// warns about.</summary>
+        /// <see cref="InvertOutput"/> for this source on its row. Asks the
+        /// engine's own predicate rather than re-deriving the family rules:
+        /// that predicate is documented as the ONE definition of "Invert is
+        /// spoken for on this source", and a drifting copy here is exactly the
+        /// failure it warns about.</summary>
         public bool IsInvertOutputApplicable =>
             PadForge.Engine.Common.Mapping.SourceCoercion.InvertConsumedByHalfAxisRead(
                 new PadForge.Engine.Data.MappingSource
                 {
                     Descriptor = _descriptor ?? "",
                     HalfAxis = _halfAxis,
-                });
+                })
+            && RowReads(SourceSwitches.ReadsInvertOutput);
 
         /// <summary>True when the Half checkbox (and the dependent Either)
-        /// is meaningful for this source. Half-axis only applies to
-        /// continuous-range sources: Axis, Slider, Touchpad X/Y/Pressure,
-        /// and Gyro Pitch/Yaw/Roll. Discrete sources (Button, POV
-        /// direction, Touchpad Click / Finger Down) have no upper or
-        /// lower half to pick.</summary>
-        public bool IsHalfAxisApplicable
+        /// is meaningful for this source: a continuous one, on a row that
+        /// reads its Half.</summary>
+        public bool IsHalfAxisApplicable => IsContinuousSource && RowReads(SourceSwitches.ReadsHalf);
+
+        /// <summary>True for a continuous-range source: Axis, Slider, Touchpad
+        /// X/Y/Pressure, and Gyro Pitch/Yaw/Roll. Discrete sources (Button,
+        /// POV direction, Touchpad Click / Finger Down) have no upper or
+        /// lower half to pick, and nothing to shape.</summary>
+        private bool IsContinuousSource
         {
             get
             {

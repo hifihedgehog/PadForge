@@ -349,6 +349,8 @@ namespace PadForge.ViewModels
 
         bool IsHalfAxisApplicable { get; }
 
+        bool IsBidirectionalApplicable { get; }
+
         bool IsDeadZoneApplicable { get; }
 
         /// <summary>The mode reads keys of its own, so the source has no

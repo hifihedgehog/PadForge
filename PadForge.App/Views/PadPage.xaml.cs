@@ -1865,7 +1865,7 @@ namespace PadForge.Views
             => row != null && row.ExtraSources.Count == 0 && row.IsPrimaryDirect
                && !row.IsDeadZoneApplicable && !row.ShouldShowCustomExpression && !row.IsMotionAxisRow
                && !row.IsInvertOutputApplicable && !row.IsGyroSource && !row.IsGyroLeanSource
-               && !row.IsParamAccelApplicable && !row.IsMouseCursorSource && !row.IsIrPointerSource
+               && !row.IsParamAccelApplicable && !row.IsShapingShown && !row.IsMouseCursorSource && !row.IsIrPointerSource
                && !row.IsMouseMotionSource && !row.ShouldShowEmptyDirectionHint;
 
         /// <summary>The folded height, or the bar's plain height, to

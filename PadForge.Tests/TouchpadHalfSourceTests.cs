@@ -220,10 +220,9 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void VmGates_HalfAxisApplicable_DeadZoneHidden()
+        public void VmGates_HalfAxisAndDeadZoneHidden()
         {
             var msi = new MappingSourceItem { Descriptor = "Touchpad 0 Finger 0 X Left" };
-            Assert.True(msi.IsHalfAxisApplicable);
             msi.ParentTargetIsDiscrete = true;
             Assert.False(msi.IsDeadZoneApplicable);
 
@@ -232,9 +231,13 @@ namespace PadForge.Tests
             Assert.False(down.IsHalfAxisApplicable);
             Assert.False(down.IsDeadZoneApplicable);
 
+            // A half of the pad is in the input's own name, and no row reads
+            // the Half switch for a finger.
             var mi = new MappingItem("A", "ButtonA", MappingCategory.Buttons);
             mi.LoadDescriptor("Touchpad 0 Finger 0 Y Right");
-            Assert.True(mi.IsHalfAxisApplicable);
+            mi.ExtraSources.Add(msi);
+            Assert.False(mi.IsHalfAxisApplicable);
+            Assert.False(msi.IsHalfAxisApplicable);
         }
 
         // ── Display strings (chips, picker, report surfaces) ──

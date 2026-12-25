@@ -143,7 +143,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheDials_ShowWhereNoCardShapes_AndHideOnACardOutputWithNone()
         {
-            var mouse = new MappingItem("Mouse X", "MouseX", MappingCategory.Buttons) { SourceDescriptor = "Axis 0" };
+            var mouse = new MappingItem("Mouse X", "KbmMouseX", MappingCategory.LeftStick) { SourceDescriptor = "Axis 0" };
             Assert.True(mouse.IsParamAccelApplicable);
             Assert.True(mouse.IsShapingShown);
 

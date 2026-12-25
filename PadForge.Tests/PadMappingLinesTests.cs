@@ -200,7 +200,7 @@ namespace PadForge.Tests
             {
                 (4, "InvertPart", "Pad_Invert", "LineInvert", "{Binding IsInvertApplicable}", "Reset_MappingSourceItem_LineInvert_6001"),
                 (5, "HalfPart", "Pad_Half", "LineHalf", "{Binding IsHalfAxisApplicable}", "Reset_MappingSourceItem_LineHalf_6002"),
-                (6, "EitherPart", "Pad_Either", "LineBidirectional", "{Binding LineHalf}", "Reset_MappingSourceItem_LineBidirectional_6003"),
+                (6, "EitherPart", "Pad_Either", "LineBidirectional", "{Binding IsBidirectionalApplicable}", "Reset_MappingSourceItem_LineBidirectional_6003"),
             })
             {
                 Assert.Equal(name, Name(parts[at]));

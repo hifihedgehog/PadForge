@@ -773,13 +773,16 @@ namespace PadForge
                             row.PrimarySourceDeviceLabel = DeviceLabel(device);
                             string prefix = (edit.Inverted == true ? "I" : string.Empty) + (edit.HalfAxis == true ? "H" : string.Empty);
                             row.LoadDescriptor(prefix + source);
+                            // Half stays off an input the row reads whole,
+                            // which the page dims it for.
+                            if (row.IsHalfAxis && !row.ReadsHalf) row.IsHalfAxis = false;
                             row.ApplyScrollUpAuthoringDefault(source);
                         }
                     }
                     else
                     {
                         if (edit.Inverted is bool inv) row.IsInverted = inv;
-                        if (edit.HalfAxis is bool half) row.IsHalfAxis = half;
+                        if (edit.HalfAxis is bool half) row.IsHalfAxis = half && row.ReadsHalf;
                     }
                     if (edit.NegativeSource != null) row.LoadNegDescriptor(edit.NegativeSource.Trim());
                     if (edit.DeadZone is int dead) row.MappingDeadZone = dead;

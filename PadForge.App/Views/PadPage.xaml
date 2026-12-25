@@ -1245,7 +1245,7 @@
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetParamAntiDeadzoneCommand}" SettingLabel="{Binding Mapping_SourceAntiDeadzone, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_Mapping_ParamAntiDeadzone"/>
                 </StackPanel>
                 <StackPanel Style="{StaticResource LineGroup}" ToolTip="{Binding Mapping_SourceDeadZoneShape_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                            Visibility="{Binding IsShapingShown, Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="{Binding IsDeadZoneShapingShown, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LineLabel}" Text="{Binding Mapping_SourceDeadZoneShape, Source={x:Static strings:Strings.Instance}}"/>
                     <ComboBox ItemsSource="{Binding ParamStickDeadZoneShapeChoices}" SelectedValuePath="Value" DisplayMemberPath="Display"
                               SelectedValue="{Binding ParamStickDeadZoneShape, Mode=TwoWay}" MinWidth="110" VerticalAlignment="Center" Padding="4,2"
@@ -1253,7 +1253,7 @@
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetParamStickDeadZoneShapeCommand}" SettingLabel="{Binding Mapping_SourceDeadZoneShape, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_Mapping_ParamStickDeadZoneShape"/>
                 </StackPanel>
                 <StackPanel Style="{StaticResource LineGroup}" ToolTip="{Binding Mapping_SourceInnerDeadzone_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                            Visibility="{Binding IsShapingShown, Converter={StaticResource BoolToVisibilityConverter}}">
+                            Visibility="{Binding IsDeadZoneShapingShown, Converter={StaticResource BoolToVisibilityConverter}}">
                     <TextBlock Style="{StaticResource LineLabel}" Text="{Binding Mapping_SourceInnerDeadzone, Source={x:Static strings:Strings.Instance}}"/>
                     <Slider AutomationProperties.Name="{Binding Mapping_SourceInnerDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource LineSlider}"
                             Value="{Binding ParamStickDeadZoneInnerPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -1467,7 +1467,7 @@
                         <TextBlock Style="{StaticResource LineSwitchName}" Text="{Binding Pad_Either, Source={x:Static strings:Strings.Instance}}"/>
                         <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Pad_Either, Source={x:Static strings:Strings.Instance}}"
                                   IsChecked="{Binding LineBidirectional, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                  IsEnabled="{Binding LineHalf}"/>
+                                  IsEnabled="{Binding IsBidirectionalApplicable}"/>
                         <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetSettingCommand}" CommandParameter="LineBidirectional" SettingLabel="{Binding Pad_Either, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MappingSourceItem_LineBidirectional_6003"/>
                     </StackPanel>
 

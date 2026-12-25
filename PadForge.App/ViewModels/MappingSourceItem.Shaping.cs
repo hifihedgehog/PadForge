@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.Input;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
@@ -116,13 +117,19 @@ namespace PadForge.ViewModels
             || _paramStickDeadZoneShape != 0
             || (_paramStickDeadZoneInner > 0.0 && _paramStickDeadZoneInner < 1.0);
 
-        /// <summary>The five shaping dials show where the source holds a
-        /// value, and on a continuous source of a row whose output has no
-        /// device card (a mouse axis, a raw axis), where they are the only
-        /// shaping there is. A stick or trigger output's shaping lives on
-        /// the device's own card, which takes an import's at assignment.</summary>
-        public bool IsShapingShown => HasShaping
-            || ((IsParamAccelApplicable || IsMouseTravelSource) && !TargetHasDeviceCard);
+        /// <summary>The five shaping dials show where the row reads them and
+        /// the source holds a value, and on a continuous source of a row
+        /// whose output has no device card (a mouse axis, a raw axis), where
+        /// they are the only shaping there is. A stick or trigger output's
+        /// shaping lives on the device's own card, which takes an import's at
+        /// assignment. A value on a row that does not read it stays saved and
+        /// shows again on one that does.</summary>
+        public bool IsShapingShown => RowReads(SourceSwitches.ReadsCurve)
+            && (HasShaping || (IsContinuousSource && !SourceCoercion.IsGravityTiltFamilyDescriptor(_descriptor) && !TargetHasDeviceCard));
+
+        /// <summary>The two of the five that shape a deadzone show where the
+        /// others do, for an input whose deadzone the row shapes.</summary>
+        public bool IsDeadZoneShapingShown => IsShapingShown && RowReads(SourceSwitches.ReadsDeadZoneShape);
 
         /// <summary>True when the row's output is one of the six a device
         /// card shapes.</summary>
@@ -132,6 +139,7 @@ namespace PadForge.ViewModels
         {
             OnPropertyChanged(nameof(HasShaping));
             OnPropertyChanged(nameof(IsShapingShown));
+            OnPropertyChanged(nameof(IsDeadZoneShapingShown));
         }
 
         private string _gateDescriptor = string.Empty;

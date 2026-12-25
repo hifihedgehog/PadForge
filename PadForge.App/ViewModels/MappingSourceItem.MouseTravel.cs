@@ -329,8 +329,7 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(IsTravelLockAtSpeedShown));
             OnPropertyChanged(nameof(IsMousePositionAnchorShown));
             OnPropertyChanged(nameof(TravelCountsUnit));
-            OnPropertyChanged(nameof(IsShapingShown));
-            OnPropertyChanged(nameof(IsParamAccelApplicable));
+            RaiseSwitchFacts();
             RaiseTravelSteerInput();
         }
 

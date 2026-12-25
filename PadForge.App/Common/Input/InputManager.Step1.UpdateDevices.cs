@@ -1437,6 +1437,7 @@ namespace PadForge.Common.Input
                         InstanceGuid = Guid.NewGuid(), ProductGuid = productGuid,
                         HomeOfferPending = productGuid != Guid.Empty,
                     };
+                    TakeForeignAssignment(devices, productGuid, twin.InstanceGuid);
                     devices.Items.Add(twin);
                     return twin;
                 }
@@ -1558,10 +1559,45 @@ namespace PadForge.Common.Input
                 //    is set here and at the twin above and nowhere else: a
                 //    row a settings file brings, or one an adoption re-keys,
                 //    is a device already known.
+                TakeForeignAssignment(devices, productGuid, instanceGuid);
                 var ud = new UserDevice { InstanceGuid = instanceGuid, HomeOfferPending = true };
                 devices.Items.Add(ud);
                 return ud;
             }
+        }
+
+        /// <summary>Gives a device this PC meets for the first time the
+        /// assignments of its model that belong to no device here. A profile
+        /// from another PC leaves them when it is loaded before its controller
+        /// was ever connected (InputService.ApplyProfile): they stand under the
+        /// other PC's identity, which nothing here will ever have. The first
+        /// unit of the model that connects takes them, by the connection order
+        /// of the fallback above. The caller holds the device list's lock and
+        /// has not listed the new device yet.</summary>
+        private static void TakeForeignAssignment(DeviceCollection devices, Guid productGuid, Guid instanceGuid)
+        {
+            var settings = SettingsManager.UserSettings;
+            if (settings == null || productGuid == Guid.Empty) return;
+            Guid foreign = Guid.Empty;
+            lock (settings.SyncRoot)
+            {
+                foreach (var us in settings.Items)
+                {
+                    if (us == null || us.MapTo < 0 || us.ProductGuid != productGuid
+                        || us.InstanceGuid == Guid.Empty || us.InstanceGuid == instanceGuid
+                        || devices.Items.Exists(d => d != null && d.InstanceGuid == us.InstanceGuid)) continue;
+                    foreign = us.InstanceGuid;
+                    break;
+                }
+            }
+            if (foreign == Guid.Empty) return;
+            MigrateUserSettingGuid(foreign, instanceGuid);
+            // The device-pinned rows follow on the window's thread, as they do
+            // for the fallback above.
+            lock (PendingDeviceGuidMigrationsLock)
+                PendingDeviceGuidMigrations.Add((foreign, instanceGuid));
+            NoteConfigurationEdited();
+            NoteNamesMoved();
         }
 
         /// <summary>Adoption re-keys queued by the poll thread for the UI

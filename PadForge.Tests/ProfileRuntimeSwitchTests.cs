@@ -559,6 +559,211 @@ namespace PadForge.Tests
             Assert.Equal("", Assert.Single(SettingsManager.SlotMappingSets[0].ShiftActivators).DeviceGuid);
         }
 
+        // ── A profile from another PC ──
+
+        private static readonly Guid ForeignProduct = new("eeeeeeee-0000-0000-0000-000000000009");
+
+        /// <summary>A controller this PC knows and that was never assigned,
+        /// so no setting holds a row of it.</summary>
+        private static UserDevice NeverAssigned(int capType = InputDeviceType.Gamepad, bool online = true)
+        {
+            var ud = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductGuid = ForeignProduct, ProductName = "Pad", CapType = capType, IsOnline = online,
+            };
+            lock (SettingsManager.UserDevices.SyncRoot)
+                SettingsManager.UserDevices.Items.Add(ud);
+            return ud;
+        }
+
+        /// <summary>A profile whose entries each name a controller by the
+        /// identity it had on the PC the profile was made on, with a row and a
+        /// layer button on slot 0 pinned to the first of them.</summary>
+        private static ProfileData ProfileOfAnotherPc(params (Guid Instance, int MapTo)[] entries)
+        {
+            var ps = new PadSetting();
+            var incoming = IncomingProfile();
+            incoming.SlotCreated[1] = incoming.SlotEnabled[1] = true;
+            incoming.PadSettings = new[] { ps };
+            incoming.Entries = entries.Select(e => new ProfileEntry
+            {
+                InstanceGuid = e.Instance, ProductGuid = ForeignProduct, MapTo = e.MapTo, PadSettingChecksum = ps.PadSettingChecksum,
+            }).ToArray();
+            string pin = entries[0].Instance.ToString().ToLowerInvariant();
+            var ms = new MappingSet();
+            ms.Rows.Add(new MappingRow { Target = "ButtonA", Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = pin } } });
+            ms.ShiftActivators.Add(new ShiftActivator { LayerMask = "Shift1", DeviceGuid = pin });
+            incoming.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            incoming.SlotMappingSets[0] = ms;
+            return incoming;
+        }
+
+        /// <summary>A profile from another PC names its controller by an
+        /// identity nothing here has. The controller of the same model that is
+        /// connected here takes the entry although it was never assigned, and
+        /// the rows pinned to the other identity follow. Before, the entry
+        /// stood under that identity and the controller drove nothing.</summary>
+        [Fact]
+        public void ApplyProfile_FromAnotherPc_TakesTheControllerOfItsModel_NeverAssignedHere()
+        {
+            var (_, svc, _) = Arrange();
+            NeverAssigned(online: false);
+            var here = NeverAssigned();
+            Guid there = Guid.NewGuid();
+
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0)));
+
+            // The connected one, though the other stands first in the list.
+            Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(here.InstanceGuid));
+            Assert.Empty(SettingsManager.GetAssignedSlots(there));
+            Assert.Single(SettingsManager.UserSettings.Items);
+            var live = SettingsManager.SlotMappingSets[0];
+            Assert.DoesNotContain(live.Rows.SelectMany(r => r.Sources),
+                s => string.Equals(s.DeviceGuid, there.ToString(), StringComparison.OrdinalIgnoreCase));
+            Assert.Equal(here.InstanceGuid.ToString(), Assert.Single(live.ShiftActivators).DeviceGuid, ignoreCase: true);
+        }
+
+        /// <summary>One controller on two virtual controllers of the other PC
+        /// is one controller here too.</summary>
+        [Fact]
+        public void ApplyProfile_FromAnotherPc_KeepsOneControllerOnBothItsSlots()
+        {
+            var (_, svc, _) = Arrange();
+            var here = NeverAssigned();
+            NeverAssigned();
+            Guid there = Guid.NewGuid();
+
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0), (there, 1)));
+
+            Assert.Equal(new[] { 0, 1 }, SettingsManager.GetAssignedSlots(here.InstanceGuid).OrderBy(s => s));
+            Assert.Equal(2, SettingsManager.UserSettings.Items.Count);
+        }
+
+        /// <summary>A controller an entry names itself stays that entry's,
+        /// connected or not, wherever it stands in the list.</summary>
+        [Fact]
+        public void ApplyProfile_FromAnotherPc_LeavesTheControllerAnEntryNames()
+        {
+            var (_, svc, _) = Arrange();
+            var own = NeverAssigned(online: false);
+            Guid there = Guid.NewGuid();
+
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0), (own.InstanceGuid, 1)));
+            Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(own.InstanceGuid));
+            Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(there));
+        }
+
+        /// <summary>A controller that was parked on the other PC stands in the
+        /// profile ahead of the assigned one of the same model. The one
+        /// controller here goes to the assigned entry, whether or not it holds
+        /// a setting already.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ApplyProfile_FromAnotherPc_AssignsBeforeItParks(bool assignedBefore)
+        {
+            var (_, svc, _) = Arrange();
+            var here = NeverAssigned();
+            if (assignedBefore)
+            {
+                var us = new UserSetting { InstanceGuid = here.InstanceGuid, ProductGuid = ForeignProduct, MapTo = 0 };
+                us.SetPadSetting(new PadSetting());
+                lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
+            }
+
+            svc.ApplyProfile(ProfileOfAnotherPc((Guid.NewGuid(), -1), (Guid.NewGuid(), 1)));
+
+            Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(here.InstanceGuid));
+        }
+
+        /// <summary>All keyboards share one product, so it names no model:
+        /// which keyboard is meant stays the user's to say.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.Keyboard)]
+        [InlineData(InputDeviceType.Mouse)]
+        [InlineData(InputDeviceType.ConsumerControl)]
+        public void ApplyProfile_FromAnotherPc_TakesNoKeyboardOrMouse(int capType)
+        {
+            var (_, svc, _) = Arrange();
+            var here = NeverAssigned(capType);
+            Guid there = Guid.NewGuid();
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0)));
+            Assert.Empty(SettingsManager.GetAssignedSlots(here.InstanceGuid));
+            Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(there));
+        }
+
+        /// <summary>A controller that is connected for the first time after such
+        /// a profile was loaded takes the entry no device here holds, and the
+        /// pinned rows are queued to follow. A second one of the model takes the
+        /// next entry, and a third finds none.</summary>
+        [Fact]
+        public void AControllerMetForTheFirstTime_TakesTheEntryOfAProfileFromAnotherPc()
+        {
+            var (_, svc, _) = Arrange();
+            Guid there = Guid.NewGuid(), second = Guid.NewGuid(), parked = Guid.NewGuid();
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0), (second, 1), (parked, -1)));
+            Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(there));
+
+            lock (InputManager.PendingDeviceGuidMigrationsLock)
+                InputManager.PendingDeviceGuidMigrations.Clear();
+            try
+            {
+                var im = new InputManager();
+                // Another model takes nothing.
+                Guid other = Guid.NewGuid();
+                im.FindOrCreateUserDevice(other, Guid.NewGuid());
+                Assert.Empty(SettingsManager.GetAssignedSlots(other));
+
+                Guid one = Guid.NewGuid(), two = Guid.NewGuid(), three = Guid.NewGuid();
+                im.FindOrCreateUserDevice(one, ForeignProduct).IsOnline = true;
+                Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one));
+                Assert.Empty(SettingsManager.GetAssignedSlots(there));
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    Assert.Equal((there, one), Assert.Single(InputManager.PendingDeviceGuidMigrations));
+
+                im.FindOrCreateUserDevice(two, ForeignProduct).IsOnline = true;
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(two));
+
+                im.FindOrCreateUserDevice(three, ForeignProduct).IsOnline = true;
+                Assert.Empty(SettingsManager.GetAssignedSlots(three));
+                Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one));
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(two));
+            }
+            finally
+            {
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    InputManager.PendingDeviceGuidMigrations.Clear();
+            }
+        }
+
+        /// <summary>Two units with one serial: the second one arrives under
+        /// the first one's identity and gets one of its own, and the entry of
+        /// the profile that is still free with it.</summary>
+        [Fact]
+        public void ATwinMetForTheFirstTime_TakesTheEntryOfAProfileFromAnotherPc()
+        {
+            var (_, svc, _) = Arrange();
+            Guid there = Guid.NewGuid(), second = Guid.NewGuid(), shared = Guid.NewGuid();
+            svc.ApplyProfile(ProfileOfAnotherPc((there, 0), (second, 1)));
+            try
+            {
+                var im = new InputManager();
+                var one = im.FindOrCreateUserDevice(shared, ForeignProduct);
+                one.ProductGuid = ForeignProduct;
+                one.IsOnline = true;
+                one.Device = new SdlDeviceWrapper { SdlInstanceId = 7 };
+                var twin = im.FindOrCreateUserDevice(shared, ForeignProduct, new HashSet<uint> { 7, 9 });
+                Assert.NotSame(one, twin);
+                Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one.InstanceGuid));
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(twin.InstanceGuid));
+            }
+            finally
+            {
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    InputManager.PendingDeviceGuidMigrations.Clear();
+            }
+        }
+
         // ── Audit 2026-07-14: cold-start gesture catalog ──
 
         [Fact]

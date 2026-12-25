@@ -22496,6 +22496,32 @@ namespace PadForge.Services
             InputManager.NoteNamesMoved();
         }
 
+        /// <summary>For <see cref="ApplyProfile"/>, the devices of this PC that
+        /// the profile's entries name (Own) and the others that may take an
+        /// entry of their model (Free), a connected one first. Keyboards, mice
+        /// and touchpads are left out: all of one kind share a product, so it
+        /// names no model, and which one is meant is the user's to say.</summary>
+        private static (HashSet<Guid> Own, List<(Guid Instance, Guid Product)> Free) DevicesForForeignEntries(ProfileData profile)
+        {
+            var own = new HashSet<Guid>();
+            var free = new List<(Guid Instance, Guid Product)>();
+            var devices = SettingsManager.UserDevices;
+            if (devices == null || profile.Entries == null) return (own, free);
+            var named = new HashSet<Guid>(profile.Entries.Where(e => e != null).Select(e => e.InstanceGuid));
+            lock (devices.SyncRoot)
+            {
+                foreach (var ud in devices.Items.Where(d => d != null).OrderByDescending(d => d.IsOnline))
+                {
+                    if (named.Contains(ud.InstanceGuid)) own.Add(ud.InstanceGuid);
+                    else if (ud.InstanceGuid != Guid.Empty && ud.ProductGuid != Guid.Empty
+                        && ud.CapType is not (InputDeviceType.Keyboard or InputDeviceType.Mouse
+                            or InputDeviceType.ConsumerControl or InputDeviceType.Touchpad))
+                        free.Add((ud.InstanceGuid, ud.ProductGuid));
+                }
+            }
+            return (own, free);
+        }
+
         /// <summary>
         /// Loads a profile's PadSettings and slot assignments into the runtime state.
         /// For each ProfileEntry, finds the matching UserSetting and swaps its
@@ -22650,6 +22676,11 @@ namespace PadForge.Services
             var deviceGuidRemap = new System.Collections.Generic.Dictionary<string, string>(
                 StringComparer.OrdinalIgnoreCase);
 
+            // The devices an entry of another PC may take, read ahead of the
+            // settings' lock: a connecting device takes the two locks in the
+            // other order (InputManager.FindOrCreateUserDevice).
+            var known = DevicesForForeignEntries(profile);
+
             lock (SettingsManager.UserSettings.SyncRoot)
             {
                 var assignments = new System.Collections.Generic.Dictionary<UserSetting,
@@ -22659,7 +22690,10 @@ namespace PadForge.Services
                 if (profile.Entries != null && profile.Entries.Length > 0 &&
                     profile.PadSettings != null && profile.PadSettings.Length > 0)
                 {
-                    foreach (var entry in profile.Entries)
+                    // The assigned entries first. A parked one of the same
+                    // model would otherwise take the only controller of that
+                    // model here, and the assigned one would find none.
+                    foreach (var entry in profile.Entries.OrderBy(e => e.MapTo < 0))
                     {
                         var template = profile.PadSettings
                             .FirstOrDefault(p => p.PadSettingChecksum == entry.PadSettingChecksum);
@@ -22720,6 +22754,29 @@ namespace PadForge.Services
                             {
                                 deviceGuidRemap[entry.InstanceGuid.ToString().ToLowerInvariant()] =
                                     us.InstanceGuid.ToString().ToLowerInvariant();
+                            }
+                        }
+
+                        // A profile from another PC, whose controller is
+                        // known here and was never assigned: the settings hold
+                        // no row of its model, so the controller itself takes
+                        // the entry. Without this the entry stood under the
+                        // other PC's identity, and the controller of the same
+                        // model that was connected here drove nothing.
+                        if (us == null && entry.MapTo >= 0 && entry.ProductGuid != Guid.Empty
+                            && !known.Own.Contains(entry.InstanceGuid))
+                        {
+                            Guid free = known.Free
+                                .Where(d => d.Product == entry.ProductGuid && !consumed.Any(c => c.InstanceGuid == d.Instance))
+                                .Select(d => d.Instance)
+                                .FirstOrDefault();
+                            if (free != Guid.Empty)
+                            {
+                                us = new UserSetting { InstanceGuid = free, ProductGuid = entry.ProductGuid };
+                                SettingsManager.UserSettings.Items.Add(us);
+                                if (entry.InstanceGuid != Guid.Empty)
+                                    deviceGuidRemap[entry.InstanceGuid.ToString().ToLowerInvariant()] =
+                                        free.ToString().ToLowerInvariant();
                             }
                         }
 

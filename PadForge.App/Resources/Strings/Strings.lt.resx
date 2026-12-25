@@ -1871,7 +1871,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Nustatyti dešinįjį gaiduką iš naujo</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Gaidukų vibracija pagal žemuosius dažnius</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Gaidukų vibracija pagal garso žemuosius dažnius</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Valdykite gaidukų variklius pagal sistemos garso žemuosius dažnius. Kol žaidimo valdoma gaidukų jėga aktyvi, ji turi pirmenybę.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Valdykite gaidukų variklius pagal sistemos garso žemuosius dažnius.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Valdyti gaidukų variklius pagal garsą</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Jautrumas</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Žemųjų dažnių riba (Hz)</value></data>

@@ -2011,7 +2011,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Atur ulang pelatuk kanan</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Getaran pelatuk dari bass audio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pelatuk dari bass audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gerakkan motor pelatuk dari bass audio sistem. Gaya pelatuk yang dikendalikan game mengambil alih selama aktif.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gerakkan motor pelatuk dari bass audio sistem.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gerakkan motor pelatuk dari audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivitas</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Frekuensi potong bass (Hz)</value></data>

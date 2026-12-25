@@ -1880,7 +1880,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Վերակայել աջ ձգանը</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ձայնի պասով ձգանի թրթռում</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ձայնի պասով ձգանի թրթռում</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ձգանի մոթորները վարել համակարգի ձայնի պասով։ Խաղէն եկող ձգանի ուժը գործօն եղած ատեն կը գերակայէ։</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ձգանի մոթորները վարել համակարգի ձայնի պասով։</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ձգանի մոթորները վարել ձայնով</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Զգայնութիւն</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Պասի սահման (Hz)</value></data>

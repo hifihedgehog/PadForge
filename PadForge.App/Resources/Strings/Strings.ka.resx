@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>მარჯვენა ტრიგერის საწყისზე დაბრუნება</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ტრიგერის ვიბრაცია აუდიოს ბასით</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ტრიგერის ვიბრაცია ხმის ბასიდან</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ტრიგერის ძრავებს სისტემური აუდიოს ბასით მართავს. თამაშის მიერ მართული ტრიგერის ძალა აქტიურობისას ამას გადაფარავს.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ტრიგერის ძრავებს სისტემური აუდიოს ბასით მართავს.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ტრიგერის ძრავების მართვა აუდიოთი</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>მგრძნობელობა</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ბასის ზღვარი (ჰც)</value></data>

@@ -2951,7 +2951,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Réinitialiser la gâchette droite</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibration de gâchette par basses audio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration des gâchettes selon les basses audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilote les moteurs de gâchette à partir des basses du son système. La force de gâchette émise par un jeu prend le dessus tant qu'elle est active.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilote les moteurs de gâchette à partir des basses du son système.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Piloter les moteurs de gâchette depuis l'audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilité</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Fréquence de coupure basses (Hz)</value></data>

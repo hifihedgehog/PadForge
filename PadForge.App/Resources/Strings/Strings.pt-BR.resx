@@ -2951,7 +2951,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Restaurar Gatilho Direito</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibração de Gatilho por Graves de Áudio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibração dos gatilhos pelos graves do áudio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Aciona os motores de gatilho a partir dos graves do áudio do sistema. A força de gatilho gerada por um jogo prevalece enquanto está ativa.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Aciona os motores de gatilho a partir dos graves do áudio do sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acionar Motores de Gatilho a Partir do Áudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilidade</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Corte de Graves (Hz)</value></data>

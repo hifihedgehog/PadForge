@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>รีเซ็ตทริกเกอร์ขวา</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>การสั่นทริกเกอร์ตามเสียงเบส</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>สั่นทริกเกอร์ตามเสียงเบส</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ขับมอเตอร์ทริกเกอร์ด้วยเสียงเบสจากเสียงของระบบ แรงทริกเกอร์ที่เกมสั่งจะมีผลแทนขณะที่ทำงานอยู่</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ขับมอเตอร์ทริกเกอร์ด้วยเสียงเบสจากเสียงของระบบ</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ขับมอเตอร์ทริกเกอร์ด้วยเสียง</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ความไว</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ความถี่ตัดเบส (Hz)</value></data>

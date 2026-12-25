@@ -4560,7 +4560,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Ipadala ang rumble sang main motor sa channel sang trigger, isa ka trigger kada higayon. Nagagana sa XInput rumble kag force feedback. Ang activator mahimo magkontrol sini agud magauyog lang ang trigger samtang ginakaptan mo ang button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset ang routing sang trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble sang trigger halin sa bass sang audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ipagana ang mga trigger motor halin sa bass sang audio sang sistema. Ang kusog sang trigger halin sa game nagauna samtang aktibo ini.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ipagana ang mga trigger motor halin sa bass sang audio sang sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ipagana ang mga trigger motor halin sa audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone sang pagkiling, Orientasyon sang controller</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Button sang pag-engage sang aim, Mode sang pag-engage, Pag-on sang gyro, Re-Center, Threshold sang Easy Aim</value></data>

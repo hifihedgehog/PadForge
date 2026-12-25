@@ -2971,7 +2971,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Reimposta grilletto destro</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrazione grilletti da bassi audio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrazione dei grilletti dai bassi audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilota i motori dei grilletti dai bassi dell'audio di sistema. La forza di grilletto generata da un gioco ha la priorità mentre è attiva.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pilota i motori dei grilletti dai bassi dell'audio di sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Pilota i motori dei grilletti dall'audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilità</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Taglio bassi (Hz)</value></data>

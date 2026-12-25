@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Оң триггерді қалпына келтіру</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Аудио басс бойынша триггер дірілі</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Дыбыс бассынан триггер дірілі</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Триггер моторларын жүйелік дыбыстың басс жиіліктерімен басқару. Ойын басқаратын триггер күші белсенді кезде басымдыққа ие болады.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Триггер моторларын жүйелік дыбыстың басс жиіліктерімен басқару.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Триггер моторларын дыбыспен басқару</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Сезімталдық</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Басс шегі (Гц)</value></data>

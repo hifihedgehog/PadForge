@@ -2011,7 +2011,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetuj prawy spust</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Wibracje spustów z basów dźwięku</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Wibracje spustów z basów dźwięku</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steruje silnikami spustów na podstawie basów dźwięku systemowego. Siła spustów sterowana przez grę ma pierwszeństwo, gdy jest aktywna.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steruje silnikami spustów na podstawie basów dźwięku systemowego.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Steruj silnikami spustów na podstawie dźwięku</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Czułość</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Odcięcie basów (Hz)</value></data>

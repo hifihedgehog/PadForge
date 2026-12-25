@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>दायाँ ट्रिगर रिसेट गर्नुहोस्</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>अडियो बास ट्रिगर कम्पन</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>अडियो बासबाट ट्रिगर कम्पन</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>प्रणाली अडियोको बासबाट ट्रिगर मोटरहरू चलाउनुहोस्। गेमले चलाउने ट्रिगर बल सक्रिय रहँदा यसलाई ओभरराइड गर्छ।</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>प्रणाली अडियोको बासबाट ट्रिगर मोटरहरू चलाउनुहोस्।</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>अडियोबाट ट्रिगर मोटरहरू चलाउनुहोस्</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>संवेदनशीलता</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>बास कटअफ (Hz)</value></data>

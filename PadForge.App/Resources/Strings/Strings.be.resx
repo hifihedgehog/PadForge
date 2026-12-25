@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Скінуць правы курок</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вібрацыя куркоў ад басоў гуку</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вібрацыя куркоў ад басоў гуку</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Кіруе маторамі куркоў па басах сістэмнага гуку. Сіла куркоў ад гульні мае перавагу, пакуль яна актыўная.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Кіруе маторамі куркоў па басах сістэмнага гуку.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Кіраваць маторамі куркоў ад гуку</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Адчувальнасць</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Зрэз басоў (Гц)</value></data>

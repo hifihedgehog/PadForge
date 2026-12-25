@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Сбросить правый триггер</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрация триггеров от басов</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрация триггеров от басов звука</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Управляет моторами триггеров по басам системного звука. Усилие на триггерах, заданное игрой, имеет приоритет, пока оно действует.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Управляет моторами триггеров по басам системного звука.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Управлять моторами триггеров от звука</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Чувствительность</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Частота среза басов (Гц)</value></data>

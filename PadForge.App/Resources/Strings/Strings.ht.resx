@@ -1529,7 +1529,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Reyinisyalize gachèt dwat</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrasyon gachèt ak bas odyo</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrasyon gachèt ak bas odyo</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontwole motè gachèt yo ak bas odyo sistèm nan. Fòs gachèt jwèt la voye pran plas li pandan l aktif.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontwole motè gachèt yo ak bas odyo sistèm nan.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kontwole motè gachèt yo ak odyo</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sansiblite</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Limit bas (Hz)</value></data>

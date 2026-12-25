@@ -861,7 +861,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Right trigger reset karo</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio bass trigger rumble</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Audio bass se trigger rumble</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>System audio ke bass se trigger motor chalao. Game ke trigger force active rahe samay iske upar chale hai.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>System audio ke bass se trigger motor chalao.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Audio se trigger motor chalao</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bass cutoff (Hz)</value></data>

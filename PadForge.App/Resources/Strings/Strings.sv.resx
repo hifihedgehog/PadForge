@@ -2011,7 +2011,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Återställ höger avtryckare</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Avtryckarvibration från ljudbas</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Avtryckarvibration från ljudbasen</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Driv avtryckarmotorerna med basen i systemljudet. Avtryckarkraft som styrs av ett spel tar över medan den är aktiv.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Driv avtryckarmotorerna med basen i systemljudet.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Driv avtryckarmotorerna med ljud</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Känslighet</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Brytfrekvens för bas (Hz)</value></data>

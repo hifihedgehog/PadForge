@@ -1875,7 +1875,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ಬಲ ಟ್ರಿಗರ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ಆಡಿಯೊ ಬಾಸ್ ಟ್ರಿಗರ್ ಕಂಪನ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ಆಡಿಯೊ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಕಂಪನ</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಆಡಿಯೊ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ನಡೆಸಿ. ಇದು ಸಕ್ರಿಯವಾಗಿರುವಾಗ ಆಟ ಚಾಲಿತ ಟ್ರಿಗರ್ ಬಲ ಇದನ್ನು ಮೀರಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಆಡಿಯೊ ಬಾಸ್‌ನಿಂದ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ನಡೆಸಿ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ಆಡಿಯೊದಿಂದ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳನ್ನು ನಡೆಸಿ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆ</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ಬಾಸ್ ಕಟ್‌ಆಫ್ (Hz)</value></data>

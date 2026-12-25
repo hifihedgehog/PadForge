@@ -1882,7 +1882,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Vrati desni okidač na zadano</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibracija okidača prema basu zvuka</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibracija okidača prema basu zvuka</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pokreće motore okidača prema basu zvuka sustava. Sila okidača koju pokreće igra ima prednost dok je aktivna.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pokreće motore okidača prema basu zvuka sustava.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Pokreći motore okidača zvukom</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Osjetljivost</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Granica basa (Hz)</value></data>

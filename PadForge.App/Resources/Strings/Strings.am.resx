@@ -1881,7 +1881,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ቀኝ ትሪገርን ዳግም አስጀምር</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>የድምጽ ባስ ትሪገር ንዝረት</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ከድምጽ ባስ የትሪገር ንዝረት</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>የትሪገር ሞተሮችን በስርዓቱ ድምጽ ባስ አንቀሳቅስ። በጨዋታ የሚነዳ የትሪገር ኃይል ንቁ ሆኖ ሳለ ይሽረዋል።</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>የትሪገር ሞተሮችን በስርዓቱ ድምጽ ባስ አንቀሳቅስ።</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>የትሪገር ሞተሮችን በድምጽ አንቀሳቅስ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ትብነት</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>የባስ መቁረጫ (Hz)</value></data>

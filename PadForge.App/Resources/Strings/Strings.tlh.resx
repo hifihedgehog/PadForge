@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>nIH chu'wI' yImotlhmoH</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>wab pun chu'wI' jelmoHghach</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>wab punvo' chu'wI' jelmoHghach</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>De'wI' wab punvo' chu'wI' nguSDI'mey yIwalmoH. Quj ngeHbogh chu'wI' Surma' QaptaHvIS, 'oH neH Qap.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>De'wI' wab punvo' chu'wI' nguSDI'mey yIwalmoH.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>wabvo' chu'wI' nguSDI'mey yIwalmoH</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>jemlaHghach</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>wab pun veH (Hz)</value></data>

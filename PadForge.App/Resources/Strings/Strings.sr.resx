@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ресетуј десни окидач</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрација окидача по басу звука</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрација окидача по басу звука</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Покреће моторе окидача басом системског звука. Сила окидача коју покреће игра има предност док је активна.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Покреће моторе окидача басом системског звука.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Покрећи моторе окидача звуком</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Осетљивост</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Гранична фреквенција баса (Hz)</value></data>

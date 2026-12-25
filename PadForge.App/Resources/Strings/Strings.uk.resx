@@ -1877,7 +1877,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Скинути правий тригер</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вібрація тригерів від басів</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вібрація тригерів за басами звуку</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Керує моторами тригерів за басами системного звуку. Сила тригерів, якою керує гра, має пріоритет, поки вона активна.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Керує моторами тригерів за басами системного звуку.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Керувати моторами тригерів за звуком</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Чутливість</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Зріз басів (Гц)</value></data>

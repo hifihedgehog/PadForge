@@ -1881,7 +1881,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Chóngzhì yòu bānjī</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Yīnpín dīyīn bānjī zhèndòng</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yòng yīnpín dīyīn qūdòng bānjī zhèndòng</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yòng xìtǒng yīnpín de dīyīn qūdòng bānjī mǎdá. Yóuxì chǎnshēng de bānjī lì zài tā shēngxiào qījiān yōuxiān.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yòng xìtǒng yīnpín de dīyīn qūdòng bānjī mǎdá.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Yòng yīnpín qūdòng bānjī mǎdá</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Língmǐndù</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Dīyīn jiézhǐ (Hz)</value></data>

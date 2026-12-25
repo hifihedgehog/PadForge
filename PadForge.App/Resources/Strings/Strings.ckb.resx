@@ -1879,7 +1879,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>گەڕاندنەوەی تریگەری ڕاست</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>لەرزینی تریگەر بە بەیسی دەنگ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لەرزینی تریگەر لە بەیسی دەنگەوە</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>مۆتۆرەکانی تریگەر بە بەیسی دەنگی سیستەم بجووڵێنە. هێزی تریگەر کە یارییەکە دەینێرێت لە کاتی چالاکبوونیدا جێگەی دەگرێتەوە.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>مۆتۆرەکانی تریگەر بە بەیسی دەنگی سیستەم بجووڵێنە.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>جووڵاندنی مۆتۆرەکانی تریگەر بە دەنگ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>هەستیاری</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>بڕینی بەیس (Hz)</value></data>

@@ -1264,7 +1264,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>I-reset ang tuo nga trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger rumble gikan sa bass sa audio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble gikan sa bass sa audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padaganon ang mga motor sa trigger gikan sa bass sa audio sa sistema. Ang pwersa sa trigger gikan sa dula mopuli samtang aktibo kini.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padaganon ang mga motor sa trigger gikan sa bass sa audio sa sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Padaganon ang mga motor sa trigger gikan sa audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Cutoff sa bass (Hz)</value></data>

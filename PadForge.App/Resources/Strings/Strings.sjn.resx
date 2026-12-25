@@ -2011,7 +2011,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Redhio tas fuir</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Pothad tasath o lhôn tovn</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Pothad tasath o lhôn tovn</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Maetho carf pothad tasath o lhôn tovn i garf nediad. Balt tasath o i delias ortha ir cui.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Maetho carf pothad tasath o lhôn tovn i garf nediad.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Maetho carf pothad tasath o lhôn</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Felf</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Taeg lhôn tovn (Hz)</value></data>

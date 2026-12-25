@@ -3911,7 +3911,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Darí àwọn mọ́tò ìmìtìtì pàtàkì sínú ìkànnì tírígà, tírígà kan ní ìgbà kan. Ó ń ṣiṣẹ́ pẹ̀lú ìmìtìtì XInput àti force feedback. Olùmúṣiṣẹ́ kan lè dí i mọ́ kí tírígà máa mì kìkì nígbà tí o bá di bọ́tìnnì kan mú.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Tún ìtọ́sọ́nà tírígà tò</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ìmìtìtì tírígà láti inú baasi ohùn</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darí àwọn mọ́tò tírígà láti inú baasi ohùn ètò. Agbára tírígà tí eré ń darí máa borí nígbà tí ó bá ń ṣiṣẹ́.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darí àwọn mọ́tò tírígà láti inú baasi ohùn ètò.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Darí àwọn mọ́tò tírígà láti inú ohùn</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Àwọn deadzone ìtẹ̀sí, Ìdojúkọ adarí</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Deadzone, ìmúdẹ̀rọ, Ìmúyára, Ìtẹ̀ ìjáde</value></data>

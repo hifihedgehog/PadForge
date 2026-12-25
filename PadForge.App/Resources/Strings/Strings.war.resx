@@ -4347,7 +4347,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>I-route an mga main nga rumble motor ngadto ha channel han trigger, usa nga trigger kada higayon. Nagana upod an XInput rumble ngan force feedback. Puydi ini pugngan han activator salit nabibibrate la an trigger samtang ginkakapotan mo an button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset an pag-route han trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble han trigger tikang ha bass han audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha bass han audio han sistema. An pwersa han trigger tikang ha dula nauuna samtang aktibo ini.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha bass han audio han sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone han pagkiling, oryentasyon han controller</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Mga setting para han input nga Kiling han lihok: ikiling an controller sugad hin manibela. I-map an “Kiling han lihok” ngadto ha axis han stick ha Mga mapping.</value></data>

@@ -4601,7 +4601,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Tinda ba moteur monene ya vibration na canal ya gâchette, gâchette moko na mbala moko. Esalaka na vibration ya XInput mpe na retour de force. Activateur moko ekoki kokanga yango mpo gâchette eningana kaka ntango ozali kosimba bouton moko.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Kozongisa nzela ya vibration ya gâchette</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration ya gâchette uta na basse ya audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tambwisa ba moteur ya gâchette na basse ya audio ya système. Makasi ya gâchette oyo lisano etindaka ezwaka esika na yango ntango ezali kosala.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tambwisa ba moteur ya gâchette na basse ya audio ya système.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kotambwisa ba moteur ya gâchette na audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ba zone morte ya kogumbama, Orientation ya manette</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Kozongisa kotambwisa na mouvement</value></data>

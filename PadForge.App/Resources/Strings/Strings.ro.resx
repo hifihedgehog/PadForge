@@ -2011,7 +2011,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetare trăgaci drept</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrații de bas pe trăgace</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrații în trăgace din basul audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acționează motoarele trăgacelor pe baza frecvențelor joase din sunetul sistemului. Forța pe trăgace comandată de joc are prioritate cât timp este activă.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acționează motoarele trăgacelor pe baza frecvențelor joase din sunetul sistemului.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acționare motoare trăgace din audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilitate</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Frecvență de tăiere bas (Hz)</value></data>

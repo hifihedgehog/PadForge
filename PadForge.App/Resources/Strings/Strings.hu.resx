@@ -2011,7 +2011,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Jobb ravasz visszaállítása</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ravaszrezgés a hang basszusából</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ravaszrezgés a hang basszusából</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>A ravaszmotorok hajtása a rendszerhang basszusából. A játék által vezérelt ravaszerő felülbírálja, amíg aktív.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>A ravaszmotorok hajtása a rendszerhang basszusából.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ravaszmotorok hajtása hangból</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Érzékenység</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Basszus vágási frekvenciája (Hz)</value></data>

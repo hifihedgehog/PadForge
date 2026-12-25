@@ -2011,7 +2011,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Resetovat pravou spoušť</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibrace spouští podle basů zvuku</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrace spouští podle basů zvuku</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Řídí motory spouští podle basů systémového zvuku. Síla spouští řízená hrou má přednost, dokud je aktivní.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Řídí motory spouští podle basů systémového zvuku.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Řídit motory spouští zvukem</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Citlivost</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Mezní frekvence basů (Hz)</value></data>

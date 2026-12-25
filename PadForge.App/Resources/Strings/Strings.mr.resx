@@ -1879,7 +1879,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>उजवा ट्रिगर रीसेट करा</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ऑडिओ बास ट्रिगर कंपन</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ऑडिओ बासवरून ट्रिगर कंपन</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>सिस्टीम ऑडिओच्या बासवरून ट्रिगर मोटर चालवा. गेमने चालवलेला ट्रिगर फोर्स तो सक्रिय असताना प्राधान्य घेतो.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>सिस्टीम ऑडिओच्या बासवरून ट्रिगर मोटर चालवा.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ऑडिओवरून ट्रिगर मोटर चालवा</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>संवेदनशीलता</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>बास कटऑफ (Hz)</value></data>

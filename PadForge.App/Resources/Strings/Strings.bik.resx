@@ -3826,7 +3826,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Ipaagi an mga pangenot na rumble motor sa channel kan trigger, sarong trigger kada beses. Naghihiro sa XInput rumble asin force feedback. Puedeng pugulan ini kan activator tanganing mag-buzz sana an trigger mientras kapot mo an sarong button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset an routing kan trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble hale sa bass kan audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Paandaron an mga motor kan trigger gamit an bass kan audio kan sistema. An trigger force na hale sa game an nasusunod mientras aktibo ini.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Paandaron an mga motor kan trigger gamit an bass kan audio kan sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Paandaron an mga motor kan trigger hale sa audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone kan pagkiling, Oryentasyon kan controller</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>I-reset an pagmanibela gamit an hiro</value></data>

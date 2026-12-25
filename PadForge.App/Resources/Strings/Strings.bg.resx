@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Нулиране на десния спусък</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрация на спусъците от басите в звука</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрация на спусъците от басите на звука</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Управлява моторите на спусъците според басите в системния звук. Силата на спусъците, управлявана от играта, има предимство, докато е активна.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Управлява моторите на спусъците според басите в системния звук.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Управление на моторите на спусъците от звука</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Чувствителност</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Граница на басите (Hz)</value></data>

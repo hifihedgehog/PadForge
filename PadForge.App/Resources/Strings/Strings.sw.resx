@@ -1878,7 +1878,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Weka Upya Kichochezi cha Kulia</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Mtetemo wa Kichochezi kwa Besi ya Sauti</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mtetemo wa kichochezi kutokana na besi ya sauti</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Endesha motor za vichochezi kwa besi ya sauti ya mfumo. Nguvu ya kichochezi inayoendeshwa na mchezo hutangulia ikiwa hai.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Endesha motor za vichochezi kwa besi ya sauti ya mfumo.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Endesha Motor za Vichochezi kwa Sauti</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Unyeti</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Kikomo cha Besi (Hz)</value></data>

@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>重設右扳機</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>音訊低音扳機震動</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>依音訊低音產生扳機震動</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>以系統音訊的低音驅動扳機馬達。遊戲驅動的扳機力作用時會取而代之。</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>以系統音訊的低音驅動扳機馬達。</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>以音訊驅動扳機馬達</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>靈敏度</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>低音截止頻率（Hz）</value></data>

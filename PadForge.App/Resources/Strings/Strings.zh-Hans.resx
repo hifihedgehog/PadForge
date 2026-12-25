@@ -2950,7 +2950,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>重置右扳机</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>音频低音扳机振动</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>扳机随音频低音振动</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>用系统音频的低音驱动扳机马达。游戏产生的扳机力在生效期间优先。</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>用系统音频的低音驱动扳机马达。</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>用音频驱动扳机马达</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>灵敏度</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>低音截止 (Hz)</value></data>

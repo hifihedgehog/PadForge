@@ -2011,7 +2011,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Tilbakestill høyre avtrekker</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Avtrekkervibrasjon fra bassen i lyden</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Avtrekkervibrasjon fra lydbassen</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Styr avtrekkermotorene med bassen i systemlyden. Avtrekkerkraft fra spillet overstyrer mens den er aktiv.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Styr avtrekkermotorene med bassen i systemlyden.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Styr avtrekkermotorene med lyd</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Følsomhet</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bassgrense (Hz)</value></data>

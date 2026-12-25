@@ -2011,7 +2011,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Nulstil højre trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Triggervibration fra lydens bas</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggervibration fra lydbassen</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Styr triggermotorerne med bassen fra systemlyden. Triggerkraft styret af et spil tilsidesætter det, mens den er aktiv.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Styr triggermotorerne med bassen fra systemlyden.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Styr triggermotorer med lyd</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Følsomhed</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Basafskæring (Hz)</value></data>

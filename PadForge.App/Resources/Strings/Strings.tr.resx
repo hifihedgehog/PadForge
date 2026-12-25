@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Sağ tetiği sıfırla</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Ses basından tetik titreşimi</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ses basından tetik titreşimi</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tetik motorlarını sistem sesinin baslarıyla sürer. Oyunun yönettiği tetik kuvveti, etkin olduğu sürece bunu geçersiz kılar.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tetik motorlarını sistem sesinin baslarıyla sürer.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tetik motorlarını sesle sür</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Hassasiyet</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bas kesim frekansı (Hz)</value></data>

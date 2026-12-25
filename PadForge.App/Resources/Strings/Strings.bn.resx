@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ডান ট্রিগার রিসেট করুন</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>অডিও বেস ট্রিগার রাম্বল</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>অডিওর বেস থেকে ট্রিগার রাম্বল</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>সিস্টেম অডিওর বেস দিয়ে ট্রিগার মোটর চালান। গেমের ট্রিগার ফোর্স সক্রিয় থাকা অবস্থায় এটিকে ওভাররাইড করে।</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>সিস্টেম অডিওর বেস দিয়ে ট্রিগার মোটর চালান।</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>অডিও দিয়ে ট্রিগার মোটর চালান</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>সংবেদনশীলতা</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>বেস কাটঅফ (Hz)</value></data>

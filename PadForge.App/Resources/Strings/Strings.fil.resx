@@ -1882,7 +1882,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>I-reset ang Kanang Trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio Bass Trigger Rumble</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble mula sa bass ng audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Patakbuhin ang mga trigger motor mula sa bass ng audio ng system. Nangingibabaw ang puwersa ng trigger na galing sa laro habang aktibo ito.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Patakbuhin ang mga trigger motor mula sa bass ng audio ng system.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Patakbuhin ang Trigger Motor mula sa Audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bass Cutoff (Hz)</value></data>

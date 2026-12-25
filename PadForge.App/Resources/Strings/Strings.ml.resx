@@ -1880,7 +1880,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>വലത് ട്രിഗർ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ഓഡിയോ ബാസ് ട്രിഗർ റംബിൾ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ഓഡിയോ ബാസിൽ നിന്നുള്ള ട്രിഗർ റംബിൾ</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>സിസ്റ്റം ഓഡിയോയുടെ ബാസിൽ നിന്ന് ട്രിഗർ മോട്ടോറുകളെ പ്രവർത്തിപ്പിക്കുക. ഗെയിം നിയന്ത്രിത ട്രിഗർ ഫോഴ്സ് സജീവമായിരിക്കുമ്പോൾ അതിന് മുൻഗണന ലഭിക്കും.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>സിസ്റ്റം ഓഡിയോയുടെ ബാസിൽ നിന്ന് ട്രിഗർ മോട്ടോറുകളെ പ്രവർത്തിപ്പിക്കുക.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ഓഡിയോയിൽ നിന്ന് ട്രിഗർ മോട്ടോറുകൾ പ്രവർത്തിപ്പിക്കുക</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>സെൻസിറ്റിവിറ്റി</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ബാസ് കട്ട്ഓഫ് (Hz)</value></data>

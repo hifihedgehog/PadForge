@@ -2951,7 +2951,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>오른쪽 트리거 재설정</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>오디오 베이스 트리거 진동</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>오디오 저음으로 트리거 진동</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>시스템 오디오의 저음으로 트리거 모터를 구동합니다. 게임이 보내는 트리거 힘이 활성화된 동안에는 우선합니다.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>시스템 오디오의 저음으로 트리거 모터를 구동합니다.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>오디오로 트리거 모터 구동</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>감도</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>베이스 컷오프(Hz)</value></data>

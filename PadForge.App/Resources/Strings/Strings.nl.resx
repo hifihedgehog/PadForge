@@ -2971,7 +2971,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rechtertrigger resetten</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger-trillen op audiobas</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Triggertrilling op basis van audiobas</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Stuurt de triggermotoren aan vanuit de bas van het systeemgeluid. Door games gestuurde triggerkracht heeft tijdens de uitvoering voorrang.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Stuurt de triggermotoren aan vanuit de bas van het systeemgeluid.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Triggermotoren aansturen vanuit audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Gevoeligheid</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bas-afkapfrequentie (Hz)</value></data>

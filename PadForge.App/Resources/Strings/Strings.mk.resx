@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ресетирај го десниот тригер</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Вибрации на тригерите од басот на звукот</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Вибрации на тригерите од аудио басот</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ги управува моторите на тригерите со басот од системскиот звук. Силата на тригерите што ја управува играта има предност додека е активна.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ги управува моторите на тригерите со басот од системскиот звук.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Управувај ги моторите на тригерите со звукот</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Осетливост</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Гранична фреквенција на басот (Hz)</value></data>

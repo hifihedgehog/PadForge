@@ -1882,7 +1882,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rivendos këmbëzën e djathtë</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Dridhja e këmbëzave nga basi i audios</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dridhje e këmbëzave nga basi i audios</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Drejton motorët e këmbëzave nga basi i audios së sistemit. Forca e këmbëzës e drejtuar nga loja e mbivendos ndërsa është aktive.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Drejton motorët e këmbëzave nga basi i audios së sistemit.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Drejto motorët e këmbëzave nga audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Ndjeshmëria</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Prerja e basit (Hz)</value></data>

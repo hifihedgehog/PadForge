@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Վերականգնել աջ ձգանը</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Աուդիո բասով ձգանի թրթռոց</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ձգանների թրթռոց աուդիոյի բասից</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Վարում է ձգանի շարժիչները համակարգի աուդիոյի բասից։ Խաղի կողմից կառավարվող ձգանի ուժը գերակայում է այն ակտիվ լինելու ընթացքում։</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Վարում է ձգանի շարժիչները համակարգի աուդիոյի բասից։</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Վարել ձգանի շարժիչները աուդիոյից</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Զգայունություն</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Բասի կտրվածք (Hz)</value></data>

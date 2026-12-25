@@ -1880,7 +1880,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ailosod y Sbardun De</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Dirgryniad Sbardun o Fas Sain</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Dirgryniad sbardun o fas sain</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gyrru'r moduron sbardun o fas sain y system. Mae grym sbardun a yrrir gan gêm yn ei drechu tra bo'n weithredol.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gyrru'r moduron sbardun o fas sain y system.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gyrru Moduron Sbardun o'r Sain</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitifrwydd</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Terfyn Bas (Hz)</value></data>

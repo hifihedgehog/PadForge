@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>بازنشانی ماشه راست</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>لرزش ماشه با بیس صدا</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>لرزش ماشه از بیس صدا</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>موتورهای ماشه را با بیس صدای سیستم به کار می‌اندازد. نیروی ماشه‌ای که بازی می‌فرستد تا وقتی فعال است جای آن را می‌گیرد.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>موتورهای ماشه را با بیس صدای سیستم به کار می‌اندازد.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>به کار انداختن موتورهای ماشه با صدا</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>حساسیت</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>فرکانس قطع بیس (Hz)</value></data>

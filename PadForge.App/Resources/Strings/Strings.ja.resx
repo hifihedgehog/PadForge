@@ -2951,7 +2951,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>右トリガーをリセット</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>オーディオ低音トリガー振動</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>オーディオの低音によるトリガー振動</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>システム音声の低音でトリガーモーターを駆動します。ゲームが発するトリガー力が動作中はそちらが優先されます。</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>システム音声の低音でトリガーモーターを駆動します。</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>オーディオでトリガーモーターを駆動する</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>感度</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>バスカットオフ (Hz)</value></data>

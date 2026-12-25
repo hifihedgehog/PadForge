@@ -3685,7 +3685,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Duzie motor rumble ndị isi gaa na channel trigger, otu trigger n'otu oge. Ọ na-arụ ọrụ na rumble XInput na force feedback. Activator nwere ike ịchịkwa ya ka trigger ahụ na-ama jijiji naanị mgbe ị jidere bọtịn.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Tọgharịa nduzi trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble trigger site na bass ụda</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Jiri bass ụda sistemụ chụọ motor trigger. Ike trigger egwuregwu na-eme na-ewere ọnọdụ mgbe ọ na-arụ ọrụ.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Jiri bass ụda sistemụ chụọ motor trigger.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Jiri ụda chụọ motor trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Oke bass (Hz)</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone ịdabere, Ọnọdụ controller</value></data>

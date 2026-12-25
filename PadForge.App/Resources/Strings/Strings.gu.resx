@@ -1879,7 +1879,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>જમણું ટ્રિગર રીસેટ કરો</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ઑડિયો બાસ ટ્રિગર રમ્બલ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ઑડિયો બાસથી ટ્રિગર રમ્બલ</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>સિસ્ટમ ઑડિયોના બાસથી ટ્રિગર મોટર ચલાવો. રમત દ્વારા ચાલતો ટ્રિગર ફોર્સ તે ચાલુ હોય ત્યારે તેને ઓવરરાઇડ કરે છે.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>સિસ્ટમ ઑડિયોના બાસથી ટ્રિગર મોટર ચલાવો.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ઑડિયોથી ટ્રિગર મોટર ચલાવો</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>સંવેદનશીલતા</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>બાસ કટઓફ (Hz)</value></data>

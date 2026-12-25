@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>కుడి ట్రిగ్గర్ను రీసెట్ చేయి</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ఆడియో బాస్ ట్రిగ్గర్ రంబుల్</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ఆడియో బాస్ నుండి ట్రిగ్గర్ రంబుల్</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>సిస్టమ్ ఆడియో బాస్తో ట్రిగ్గర్ మోటార్లను నడపండి. ఇది చురుకుగా ఉన్నప్పుడు గేమ్ నడిపే ట్రిగ్గర్ బలం దీన్ని అధిగమిస్తుంది.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>సిస్టమ్ ఆడియో బాస్తో ట్రిగ్గర్ మోటార్లను నడపండి.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ఆడియో నుండి ట్రిగ్గర్ మోటార్లను నడపండి</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>సున్నితత్వం</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>బాస్ కటాఫ్ (Hz)</value></data>

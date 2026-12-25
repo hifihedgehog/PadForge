@@ -3778,7 +3778,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Hambisa iimoto eziphambili zokungcangcazela kwijelo le-trigger, i-trigger enye ngexesha. Isebenza nokungcangcazela kwe-XInput ne-force feedback. Isiqalisi singayilawula ukuze i-trigger ingcangcazele kuphela ngelixa ubambe iqhosha.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Seta kwakhona ukuhanjiswa kwe-trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ukungcangcazela kwe-trigger okuvela kwi-bass yesandi</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Qhuba iimoto ze-trigger nge-bass yesandi senkqubo. Amandla e-trigger aqhutywa ngumdlalo athatha indawo ngelixa esebenza.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Qhuba iimoto ze-trigger nge-bass yesandi senkqubo.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Qhuba iimoto ze-trigger ngesandi</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ii-deadzone zokuthambeka, Ukuma kwesilawuli</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Iisetingi zegalelo loKuthambeka kwentshukumo: thambekisa isilawuli njengevili. Faka “Ukuthambeka kwentshukumo” kwi-axis yentonga kwiimephu.</value></data>

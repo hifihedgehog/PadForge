@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>إعادة ضبط الزناد الأيمن</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>اهتزاز الأزندة بجهير الصوت</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>اهتزاز الأزندة من جهير الصوت</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>تشغيل محركات الأزندة بجهير صوت النظام. قوة الزناد التي تشغّلها اللعبة تتجاوزه ما دامت نشطة.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>تشغيل محركات الأزندة بجهير صوت النظام.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>تشغيل محركات الأزندة من الصوت</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>الحساسية</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>تردد قطع الجهير (هرتز)</value></data>

@@ -1881,7 +1881,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Stel regtersneller terug</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Oudiobas-snellervibrasie</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Snellervibrasie vanaf oudiobas</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Dryf die snellermotors aan vanaf die bas van stelseloudio. Snellerkrag wat deur 'n speletjie aangedryf word, geld bó dit terwyl dit aktief is.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Dryf die snellermotors aan vanaf die bas van stelseloudio.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Dryf snellermotors aan vanaf oudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensitiwiteit</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Basafsnyding (Hz)</value></data>

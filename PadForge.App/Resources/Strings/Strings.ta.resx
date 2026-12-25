@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>வலது டிரிகரை மீட்டமை</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ஆடியோ பாஸ் டிரிகர் அதிர்வு</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ஆடியோ பாஸிலிருந்து டிரிகர் அதிர்வு</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>கணினி ஆடியோவின் பாஸைக் கொண்டு டிரிகர் மோட்டார்களை இயக்கும். கேம் இயக்கும் டிரிகர் ஃபோர்ஸ், அது செயலில் இருக்கும்போது இதை மேலெழுதும்.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>கணினி ஆடியோவின் பாஸைக் கொண்டு டிரிகர் மோட்டார்களை இயக்கும்.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ஆடியோவைக் கொண்டு டிரிகர் மோட்டார்களை இயக்கு</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>உணர்திறன்</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>பாஸ் கட்ஆஃப் (Hz)</value></data>

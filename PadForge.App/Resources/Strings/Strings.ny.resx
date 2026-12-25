@@ -3507,7 +3507,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Tumizani mota zazikulu za kunjenjemera ku trigger, trigger imodzi pa nthawi. Imagwira ntchito ndi kunjenjemera kwa XInput ndi force feedback. Activator ikhoza kuiletsa kuti trigger injenjemere pokhapokha mukugwira batani.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Bwezeretsani kutumiza kwa trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kunjenjemera kwa trigger kochokera ku bass ya mawu</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yendetsani mota za trigger ndi bass ya mawu a kompyuta. Mphamvu ya trigger yochokera ku masewera imaposa izi ikugwira ntchito.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Yendetsani mota za trigger ndi bass ya mawu a kompyuta.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Yendetsani mota za trigger ndi mawu</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Malire a bass (Hz)</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Ma deadzone opendekera, Kayang’anidwe ka kontrola</value></data>

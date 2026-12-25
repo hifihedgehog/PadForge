@@ -2011,7 +2011,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Đặt lại cò phải</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rung cò theo âm trầm</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rung cò theo âm trầm của âm thanh</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Điều khiển mô-tơ cò theo âm trầm của âm thanh hệ thống. Lực cò do trò chơi điều khiển sẽ ghi đè khi đang hoạt động.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Điều khiển mô-tơ cò theo âm trầm của âm thanh hệ thống.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Điều khiển mô-tơ cò theo âm thanh</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Độ nhạy</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Tần số cắt âm trầm (Hz)</value></data>

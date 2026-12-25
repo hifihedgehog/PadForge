@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Επαναφορά δεξιάς σκανδάλης</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Δόνηση σκανδαλών από τα μπάσα του ήχου</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Δόνηση σκανδαλών από τα μπάσα του ήχου</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Οδηγεί τους κινητήρες των σκανδαλών από τα μπάσα του ήχου του συστήματος. Η δύναμη σκανδάλης που προκαλεί το παιχνίδι υπερισχύει όσο είναι ενεργή.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Οδηγεί τους κινητήρες των σκανδαλών από τα μπάσα του ήχου του συστήματος.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Οδήγηση κινητήρων σκανδαλών από τον ήχο</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Ευαισθησία</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Συχνότητα αποκοπής μπάσων (Hz)</value></data>

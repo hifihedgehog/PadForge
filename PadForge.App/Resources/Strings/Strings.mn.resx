@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Баруун гохыг дахин тохируулах</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Аудионы бассаас гохны чичиргээ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Аудионы бассаас гохны чичиргээ</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Гохны моторуудыг системийн аудионы бассаар ажиллуулна. Тоглоомын гохны хүч идэвхтэй үедээ давамгайлна.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Гохны моторуудыг системийн аудионы бассаар ажиллуулна.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Гохны моторуудыг аудиогоор ажиллуулах</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Мэдрэмж</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Бассын таслах давтамж (Гц)</value></data>

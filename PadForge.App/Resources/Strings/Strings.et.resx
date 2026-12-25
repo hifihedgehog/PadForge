@@ -1877,7 +1877,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Lähtesta parem päästik</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Helibassi päästikuvibratsioon</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Päästikuvibratsioon heli bassist</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Juhib päästikumootoreid süsteemi heli bassi järgi. Mängu juhitud päästikujõud alistab selle, kuni see on aktiivne.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Juhib päästikumootoreid süsteemi heli bassi järgi.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Juhi päästikumootoreid heli järgi</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Tundlikkus</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bassi lõikesagedus (Hz)</value></data>

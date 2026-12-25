@@ -4920,7 +4920,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Enkaminha motoris prinsipal di vibrason pa kanal di gatilhu, un gatilhu di kada bês. Ta funsiona ku vibrason XInput i force feedback. Un ativador pode kontrola-l pa gatilhu vibra só enkuantu bu sigura un boton.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Ripoi enkaminhamentu di gatilhu</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrason di gatilhu ku baxu di áudiu</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontrola motoris di gatilhu ku baxu di áudiu di sistema. Forsa di gatilhu di jogu ta toma lugar enkuantu e sta ativu.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kontrola motoris di gatilhu ku baxu di áudiu di sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kontrola motoris di gatilhu ku áudiu</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Zona morta di inklinason, Orientason di komandu</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Konfigurason pa entrada Inklinason di muvimentu: inklina komandu sima un volanti. Mapia “Inklinason di muvimentu” pa un eixu di stick na Mapiamentu.</value></data>

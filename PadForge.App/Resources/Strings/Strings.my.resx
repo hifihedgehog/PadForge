@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ညာ ထရီဂါကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>အသံ ဘေ့စ် ထရီဂါ တုန်ခါမှု</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>အသံ ဘေ့စ်မှ ထရီဂါ တုန်ခါမှု</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>စနစ်အသံ၏ ဘေ့စ်ဖြင့် ထရီဂါ မော်တာများကို မောင်းနှင်သည်။ ဂိမ်းမောင်းနှင်သော ထရီဂါအားသည် အသက်ဝင်နေစဉ် ဤအရာကို အစားထိုးသည်။</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>စနစ်အသံ၏ ဘေ့စ်ဖြင့် ထရီဂါ မော်တာများကို မောင်းနှင်သည်။</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>အသံဖြင့် ထရီဂါ မော်တာများကို မောင်းနှင်ရန်</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>အာရုံခံနိုင်စွမ်း</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ဘေ့စ် ဖြတ်မှတ် (Hz)</value></data>

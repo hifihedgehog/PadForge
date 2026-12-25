@@ -1882,7 +1882,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>កំណត់ទ្រីហ្គឺស្ដាំឡើងវិញ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ការញ័រទ្រីហ្គឺតាមសំឡេងបាស</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ការញ័រទ្រីហ្គឺតាមសំឡេងបាស</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>បញ្ជាម៉ូទ័រទ្រីហ្គឺពីសំឡេងបាសរបស់ប្រព័ន្ធ។ កម្លាំងទ្រីហ្គឺដែលហ្គេមបញ្ជា មានអាទិភាពខណៈវាសកម្ម។</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>បញ្ជាម៉ូទ័រទ្រីហ្គឺពីសំឡេងបាសរបស់ប្រព័ន្ធ។</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>បញ្ជាម៉ូទ័រទ្រីហ្គឺពីសំឡេង</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ភាពរសើប</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>កម្រិតកាត់បាស (Hz)</value></data>

@@ -1882,7 +1882,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Berrezarri eskuineko katua</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Katuen bibrazioa audioaren baxuekin</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Katuen bibrazioa audioaren baxuekin</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Eragin katuen motorrak sistemaren audioko baxuekin. Jokoak eragindako katu-indarrak lehentasuna du aktibo dagoen bitartean.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Eragin katuen motorrak sistemaren audioko baxuekin.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Eragin katuen motorrak audioarekin</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sentikortasuna</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Baxuen ebaketa (Hz)</value></data>

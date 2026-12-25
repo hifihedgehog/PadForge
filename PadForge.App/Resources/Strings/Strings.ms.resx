@@ -1882,7 +1882,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Tetap Semula Pencetus Kanan</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Getaran Pencetus Bass Audio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Getaran pencetus daripada bass audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pacu motor pencetus daripada bass audio sistem. Daya pencetus yang dipacu permainan mengatasinya semasa ia aktif.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Pacu motor pencetus daripada bass audio sistem.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Pacu Motor Pencetus daripada Audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Kepekaan</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Potongan Bass (Hz)</value></data>

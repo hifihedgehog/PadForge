@@ -2011,7 +2011,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Palauta oikea liipaisin</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Liipaisintärinä äänen bassosta</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Liipaisintärinä äänen bassosta</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ohjaa liipaisinmoottoreita järjestelmän äänen bassotaajuuksilla. Pelin ohjaama liipaisinvoima ohittaa tämän niin kauan kuin se on aktiivinen.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ohjaa liipaisinmoottoreita järjestelmän äänen bassotaajuuksilla.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ohjaa liipaisinmoottoreita äänellä</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Herkkyys</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bassorajataajuus (Hz)</value></data>

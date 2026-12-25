@@ -2011,7 +2011,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Atiestatīt labo mēlīti</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Mēlīšu vibrācija no audio basiem</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Mēlīšu vibrācija no audio basiem</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darbina mēlīšu motorus no sistēmas audio basiem. Spēles radīts mēlīšu spēks to aizstāj, kamēr ir aktīvs.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Darbina mēlīšu motorus no sistēmas audio basiem.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Darbināt mēlīšu motorus no audio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Jutība</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Basu nogriešanas frekvence (Hz)</value></data>

@@ -1882,7 +1882,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Irrisettja t-trigger tal-lemin</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rumble tat-triggers mill-bass tal-awdjo</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Rumble tat-triggers mill-bass tal-awdjo</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ħaddem il-muturi tat-triggers mill-bass tal-awdjo tas-sistema. Il-forza tat-triggers li tibgħat il-logħba għandha l-prijorità waqt li tkun attiva.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ħaddem il-muturi tat-triggers mill-bass tal-awdjo tas-sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ħaddem il-muturi tat-triggers mill-awdjo</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensittività</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Qtugħ tal-bass (Hz)</value></data>

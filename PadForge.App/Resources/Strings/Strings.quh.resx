@@ -3532,7 +3532,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Hatun vibración motorkunata gatillo canalman apachiy, sapa kutipi huk gatillolla. XInput vibracionwan force feedbackwan llamk'an. Huk activadorqa chayta hark'anman, chhaynapi gatilloqa huk botonta hap'ichkaqtiykilla khatatan.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Gatillokunaman apachiyta ñawpaqman kutichiy</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Audiopa bajonmanta gatillo vibración</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gatillo motorkunata sistema audiopa bajonwan kuyuchiy. Pukllaypa gatillo kallpan llamk'achkaqtinqa chayta atipan.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Gatillo motorkunata sistema audiopa bajonwan kuyuchiy.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Gatillo motorkunata audiowan kuyuchiy</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kinrayaypa zona muertankuna, controlpa orientacionnin</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Motion Lean yaykuypaq configuracionkuna: controlta volante hina k'umuchiy. “Motion Lean” nisqata palancap ejenman asignay Asignacionkuna nisqapi.</value></data>

@@ -3102,7 +3102,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Bulela rumble ya modumo</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>E romela thothomelo ya dimotoro tse dikgolo kwa ditrigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Thothomelo ya trigger go tswa mo bass ya modumo</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kgweetsa dimotoro tsa trigger ka bass ya modumo wa sistimi. Maatla a trigger a a tswang mo motshamekong a a gaisa fa a dira.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Kgweetsa dimotoro tsa trigger ka bass ya modumo wa sistimi.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Kgweetsa dimotoro tsa trigger ka modumo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone tsa go sekama, Ntlha ya controller</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Mokgwa wa go tshuba, Gyro On, Busetsa bogareng, Easy Aim Threshold</value></data>

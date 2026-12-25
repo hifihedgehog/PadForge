@@ -5014,7 +5014,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Manda vibrashon di e motornan prinsipal na e kanal di trigger, un trigger a la bes. Ta funshoná ku vibrashon di XInput i force feedback. Un aktivadó por limitá e pa e trigger vibra solamente miéntras bo ta tene un botòn.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Reset ruta di trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibrashon di trigger for di bas di audio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Manehá e motornan di trigger ku e bass di audio di sistema. Forsa di trigger guiá pa e wega tin preferensia miéntras e ta aktivo.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Manehá e motornan di trigger ku e bass di audio di sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Manehá motornan di trigger ku audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Zona morto di inklinashon, Orientashon di kontrol</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Ahustenan pa e input Inklinashon di movementu: inkliná e kontrol manera un stür. Asigná “Inklinashon di movementu” na un eje di stick bou di Asignashonnan.</value></data>

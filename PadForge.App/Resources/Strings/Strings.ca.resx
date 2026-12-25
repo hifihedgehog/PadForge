@@ -1878,7 +1878,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Restableix el gallet dret</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibració dels gallets amb els greus de l'àudio</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibració dels gallets amb els greus de l'àudio</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acciona els motors dels gallets amb els greus de l'àudio del sistema. La força dels gallets que genera el joc té prioritat mentre està activa.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Acciona els motors dels gallets amb els greus de l'àudio del sistema.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Acciona els motors dels gallets amb l'àudio</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilitat</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Tall de greus (Hz)</value></data>

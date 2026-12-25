@@ -53,6 +53,26 @@ namespace PadForge.Tests
             vm.AudioRumbleTriggersCutoffHz = 2500; Assert.Equal(2000.0, vm.AudioRumbleTriggersCutoffHz);
         }
 
+        /// <summary>The stronger of the two drives a trigger motor: the bass
+        /// where it is stronger than the game's trigger rumble, and the game's
+        /// where it is not. The card said that the game's takes over while it
+        /// is active.</summary>
+        [Fact]
+        public void ATriggerMotor_PlaysTheStrongerOfTheGameAndTheBass()
+        {
+            var im = (InputManager)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(InputManager));
+            var detector = (AudioBassDetector)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(AudioBassDetector));
+            GC.SuppressFinalize(detector);
+            typeof(AudioBassDetector).GetField("_triggerBassEnergy", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(detector, 0.8f);
+            im.AudioBassDetector = detector;
+
+            im.ScaleTriggerRumbleForDevice(10000, 60000, new PadForge.Engine.Data.PadSetting { AudioRumbleTriggersEnabled = "1" },
+                out ushort left, out ushort right);
+            Assert.InRange(left, 52000, 52500);
+            Assert.Equal(60000, right);
+            Assert.DoesNotContain("Game-driven trigger force overrides", RepoText("PadForge.App", "Resources", "Strings", "Strings.resx"));
+        }
+
         /// <summary>The detector the poll thread hands those settings to takes
         /// the same tops, on both chains.</summary>
         [Fact]

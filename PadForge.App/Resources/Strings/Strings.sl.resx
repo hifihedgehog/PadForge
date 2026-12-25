@@ -2011,7 +2011,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Ponastavi desni sprožilec</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Vibriranje sprožilcev po basih</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibriranje sprožilcev z basi zvoka</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Motorje sprožilcev poganjajte z basi sistemskega zvoka. Sila sprožilcev, ki jo upravlja igra, ima prednost, dokler je dejavna.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Motorje sprožilcev poganjajte z basi sistemskega zvoka.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Poganjaj motorje sprožilcev z zvokom</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Občutljivost</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Mejna frekvenca basov (Hz)</value></data>

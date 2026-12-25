@@ -3777,7 +3777,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Xa cov motor co loj mus rau channel trigger, ib lub trigger ib zaug. Siv tau nrog XInput kev co thiab force feedback. Ib lub activator thaiv tau nws kom lub trigger tsuas co thaum koj tuav ib lub khawm.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Rov teeb tsa dua kev xa trigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kev co trigger los ntawm suab bass</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tswj cov motor trigger los ntawm suab bass ntawm lub computer. Lub zog trigger los ntawm game siv ua ntej thaum nws ua haujlwm.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tswj cov motor trigger los ntawm suab bass ntawm lub computer.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tswj cov motor trigger los ntawm suab</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone thaum qaij, Kev taw ntawm lub controller</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick stick (stick sab xis)</value></data>

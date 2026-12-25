@@ -2011,7 +2011,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>دایاں ٹرگر ری سیٹ کریں</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>آڈیو بیس ٹرگر رمبل</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>آڈیو بیس سے ٹرگر رمبل</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ٹرگر موٹروں کو سسٹم آڈیو کے بیس سے چلائیں۔ گیم کی ٹرگر فورس، جب تک وہ فعال ہو، اس پر حاوی رہتی ہے۔</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ٹرگر موٹروں کو سسٹم آڈیو کے بیس سے چلائیں۔</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ٹرگر موٹروں کو آڈیو سے چلائیں</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>حساسیت</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>بیس کٹ آف (Hz)</value></data>

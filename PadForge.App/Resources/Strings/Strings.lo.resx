@@ -1881,7 +1881,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>ຄືນຄ່າທຣິກເກີຂວາ</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>ການສັ່ນທຣິກເກີຕາມສຽງເບສ</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>ການສັ່ນທຣິກເກີຕາມສຽງເບສ</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ຂັບມໍເຕີທຣິກເກີດ້ວຍສຽງເບສຂອງລະບົບ. ແຮງທຣິກເກີທີ່ເກມສັ່ງຈະມີຜົນກ່ອນໃນຂະນະທີ່ມັນເຮັດວຽກ.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>ຂັບມໍເຕີທຣິກເກີດ້ວຍສຽງເບສຂອງລະບົບ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>ຂັບມໍເຕີທຣິກເກີດ້ວຍສຽງ</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>ຄວາມອ່ອນໄຫວ</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>ຈຸດຕັດເບສ (Hz)</value></data>

@@ -4321,7 +4321,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Alefaso ao amin'ny lalan'ny gâchette ny motera vibration lehibe, gâchette iray isaky ny fotoana. Miasa amin'ny vibration XInput sy ny force feedback. Afaka mifehy azy ny activateur mba tsy hangovitra ny gâchette raha tsy mitazona bokotra ianao.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>Averina ny fandefasana amin'ny gâchette</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Vibration gâchette avy amin'ny bass an'ny feo</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ampandehano amin'ny bass an'ny feon'ny rafitra ny motera gâchette. Ny herin'ny gâchette alefan'ny lalao no manjaka rehefa mandeha izy.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Ampandehano amin'ny bass an'ny feon'ny rafitra ny motera gâchette.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Ampandehano amin'ny feo ny motera gâchette</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone amin'ny fitongilanana, fironan'ny contrôleur</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Fandrindrana ho an'ny fidirana Fitongilanana fihetsehana: atongilano toy ny familiana ny contrôleur. Ampifandraiso amin'ny axe stick ao amin'ny mapping ny “Fitongilanana fihetsehana”.</value></data>

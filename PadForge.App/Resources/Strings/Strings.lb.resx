@@ -1873,7 +1873,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Rietsen Trigger zrécksetzen</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Trigger-Vibratioun vum Audio-Bass</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger-Vibratioun vum Audio-Bass</value></data>
-  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steiert d'Trigger-Motoren iwwer de Bass vum Systemaudio. Trigger-Kraaft, déi e Spill steiert, huet Virrang, soulaang se aktiv ass.</value></data>
+  <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Steiert d'Trigger-Motoren iwwer de Bass vum Systemaudio.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Trigger-Motoren iwwer Audio steieren</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Empfindlechkeet</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bass-Grenzfrequenz (Hz)</value></data>

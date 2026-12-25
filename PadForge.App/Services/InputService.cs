@@ -14640,6 +14640,17 @@ namespace PadForge.Services
                 _ => false,
             };
 
+        /// <summary>Whether a relayed frame is one this device can take: Sony's
+        /// effect bytes reach Sony's pads alone, and any other frame reaches any
+        /// device. A PC sends the bytes for those pads only
+        /// (UserEffectsDispatcher). SDL_SendGamepadEffect would hand them to
+        /// another pad as that pad's own command. SDL's Switch driver reads the
+        /// first byte as a subcommand, and some of those erase the pad's memory
+        /// or its pairings.</summary>
+        internal static bool TakesRemoteSonyFrame(ISdlInputDevice source, OutputEffectCodec.OutputEffect effect)
+            => effect.Kind != OutputEffectCodec.Kind.SonyEffect
+               || GameModEffects.IsSonyPad(source.VendorId, source.ProductId);
+
         private void ApplyRemoteOutput(OutputEffectCodec.OutputEffect effect, ISdlInputDevice source, UserDevice ud,
             string peerFingerprint, LinkEffectTicket toneTicket = null)
         {
@@ -14653,6 +14664,8 @@ namespace PadForge.Services
             // settings (#521). A peer from before them sends none, and the
             // Falcon stays as this PC's slots leave it, unclaimed.
             if (!TakesRemoteFalconFrame(source, effect)) return;
+            // And only a Sony pad takes a Sony pad's effect bytes.
+            if (!TakesRemoteSonyFrame(source, effect)) return;
             // Sole-writer guard (#138): this frame means a remote game is driving the
             // shared device. Refresh the output lease so the owner's LOCAL output pipeline
             // yields. The apply below is the sole hardware writer (no two-writer stutter).

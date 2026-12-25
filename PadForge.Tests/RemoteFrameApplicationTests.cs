@@ -44,6 +44,15 @@ namespace PadForge.Tests
             _devices.Add(device);
             return (device, writes);
         }
+
+        /// <summary>A pad on this PC with the numbers of a real one.</summary>
+        private sealed class PadOf(ushort vendorId, ushort productId)
+            : WebControllerDevice(Guid.NewGuid().ToString("N"), "Pad"), ISdlInputDevice
+        {
+            ushort ISdlInputDevice.VendorId => vendorId;
+            ushort ISdlInputDevice.ProductId => productId;
+        }
+
         private LinkDeviceInventory Rebuild() => (LinkDeviceInventory)Inventory.Invoke(_input, null);
         private void Deliver(LinkIncomingFrame frame, LinkServer origin = null)
             => Receive.Invoke(_input, new object[] { origin ?? _server, frame });
@@ -191,6 +200,42 @@ namespace PadForge.Tests
             Deliver(new LinkIncomingFrame(lifetime, LinkMessageType.SourceDemand, 0, 6, new byte[] { 1 }));
             Deliver(VibrationFrame(lifetime, 0, 4, 30000));
             Assert.Equal(3, writes.Count);
+        }
+
+        /// <summary>A linked PC sends a Sony pad's effects as the bytes of that
+        /// pad's own report. SDL would hand them to a Switch Pro Controller as
+        /// a command of the controller's own, and one of those erases its
+        /// memory. Only a pad that a PC sends them for may take them.</summary>
+        [Theory]
+        [InlineData(0x054C, 0x0CE6, true)]  // DualSense
+        [InlineData(0x054C, 0x0DF2, true)]  // DualSense Edge
+        [InlineData(0x054C, 0x05C4, true)]  // DualShock 4
+        [InlineData(0x054C, 0x09CC, true)]  // DualShock 4, the second model
+        [InlineData(0x054C, 0x0BA0, true)]  // Sony's wireless adapter
+        [InlineData(0x054C, 0x0268, false)] // DualShock 3
+        [InlineData(0x057E, 0x2009, false)] // Switch Pro Controller
+        [InlineData(0x057E, 0x2007, false)] // Joy-Con
+        [InlineData(0x28DE, 0x1142, false)] // Steam Controller
+        public void SonyEffectBytesReachSonyPadsAlone(int vendorId, int productId, bool takes)
+        {
+            var pad = new PadOf((ushort)vendorId, (ushort)productId);
+            var device = new UserDevice();
+            device.LoadFromWebDevice(pad);
+            device.IsOnline = true;
+            var motors = new List<(ushort, ushort)>();
+            pad.RumbleRequested += (left, right) => motors.Add((left, right));
+            SettingsManager.UserDevices.Items.Add(device);
+            _devices.Add(device);
+            var lifetime = new LinkConnectionLifetime("owner", new LinkExposureSnapshot(Rebuild()), () => true, (_, _, _, _) => true);
+
+            Deliver(new LinkIncomingFrame(lifetime, LinkMessageType.Output, 0, 1, OutputEffectCodec.EncodeSonyEffect(new byte[47])));
+            // A frame that is applied claims the pad for the PC that sent it.
+            Assert.Equal(takes, RemoteLinkOutputRouter.IsClaimedByPeer(device.DevicePath));
+
+            // The same pad takes that PC's rumble.
+            Deliver(VibrationFrame(lifetime, 0, 2, 10000));
+            Assert.True(RemoteLinkOutputRouter.IsClaimedByPeer(device.DevicePath));
+            Assert.Single(motors);
         }
 
         [Fact]

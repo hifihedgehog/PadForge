@@ -40,6 +40,17 @@ namespace PadForge.Services
         /// </summary>
         private const int AxisThreshold = 16384;
 
+        /// <summary>The axis of a mouse that its wheel turns.</summary>
+        private const int MouseWheelAxis = 2;
+
+        /// <summary>How far a mouse's wheel turns, in percent of its axis' way
+        /// from rest, before it is recorded, and before the button it is
+        /// recorded on is pressed: a little over half a notch. A notch moves
+        /// the axis 15,360, which is less than <see cref="AxisThreshold"/> and
+        /// less than the 50 percent a row starts with. A wheel at rest reads
+        /// its middle exactly.</summary>
+        private const int WheelPercent = 25;
+
         /// <summary>
         /// Minimum number of poll cycles an axis must be held past the threshold
         /// before being accepted. Prevents accidental detection from noise.
@@ -1192,12 +1203,14 @@ namespace PadForge.Services
                 MapType bestAxisType = MapType.None;
                 int bestAxisDelta = 0;
                 int bestAxisSignedDelta = 0;
+                bool isMouse = _isMouseByDevice.TryGetValue(dg, out var m) && m;
 
                 for (int i = 0; i < CustomInputState.MaxAxis; i++)
                 {
                     int signedDelta = current.Axis[i] - baseline.Axis[i];
                     int delta = Math.Abs(signedDelta);
-                    if (delta > AxisThreshold && delta > bestAxisDelta)
+                    int threshold = isMouse && i == MouseWheelAxis ? 32767 * WheelPercent / 100 : AxisThreshold;
+                    if (delta > threshold && delta > bestAxisDelta)
                     {
                         bestAxisDelta = delta;
                         bestAxisIndex = i;
@@ -1227,7 +1240,6 @@ namespace PadForge.Services
 
                 if (bestAxisIndex >= 0)
                 {
-                    bool isMouse = _isMouseByDevice.TryGetValue(dg, out var m) && m;
                     if (isMouse)
                     {
                         CompleteRecording(bestAxisType, bestAxisIndex, null,
@@ -1417,6 +1429,8 @@ namespace PadForge.Services
                     // Same half rule as the primary path.
                     extraSource.HalfAxis = RecordsAHalf(mapping, descriptor, type,
                         winningUserDevice, winningIsMouse, shouldInvert, extraSource.Kind);
+                    if (extraSource.HalfAxis && winningIsMouse && index == MouseWheelAxis && extraSource.DeadZone == 50)
+                        extraSource.DeadZone = WheelPercent;
                 }
                 else
                 {
@@ -1454,6 +1468,12 @@ namespace PadForge.Services
                     bool half = RecordsAHalf(mapping, descriptor, type,
                         winningUserDevice, winningIsMouse, shouldInvert, mapping.PrimaryKindSource?.Kind);
                     descriptor = (shouldInvert ? "I" : "") + (half ? "H" : "") + descriptor;
+                    // Turned toward the user, the wheel is read as the half
+                    // below its middle, and one notch does not reach the 50
+                    // percent a row starts with. A dead zone that was set
+                    // stays.
+                    if (half && winningIsMouse && index == MouseWheelAxis && mapping.MappingDeadZone == 50)
+                        mapping.MappingDeadZone = WheelPercent;
                 }
                 if (!string.IsNullOrEmpty(winningGuidStr))
                 {

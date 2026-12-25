@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -51,6 +52,9 @@ namespace PadForge.Tests
         /// <summary>Records a mapping row: a tick at rest, then one after each
         /// step until Record has its input.</summary>
         private static string RecordRow(string target, UserDevice device, params Action[] steps)
+            => RecordedRow(target, device, steps).SourceDescriptor;
+
+        private static MappingItem RecordedRow(string target, UserDevice device, params Action[] steps)
         {
             var vm = new MainViewModel();
             var pad = vm.Pads[0];
@@ -67,7 +71,46 @@ namespace PadForge.Tests
                 if (recorder.IsRecording) tick.Invoke(recorder, new object[] { null, EventArgs.Empty });
             }
             if (recorder.IsRecording) recorder.CancelRecording();
-            return row.SourceDescriptor;
+            return row;
+        }
+
+        /// <summary>A mouse's wheel turned one notch is recorded. A notch moves
+        /// its axis less than Record asks of a stick, so only a fast turn was
+        /// heard (2026-12-25). The button it lands on is pressed by a notch
+        /// that way, and neither at rest nor by a notch the other
+        /// way.</summary>
+        [Theory]
+        [InlineData(1, "Axis 2")]
+        [InlineData(-1, "IHAxis 2")]
+        public void OneNotchOfTheWheel_IsRecorded_AndPressesTheButton(int way, string expected)
+        {
+            const int Rest = SdlMouseWrapper.AxisCenter, Notch = 120 * 128;
+            var mouse = Device(InputDeviceType.Mouse);
+            Array.Fill(mouse.InputState.Axis, Rest);
+            var row = RecordedRow("ButtonA", mouse, () => mouse.InputState.Axis[2] = Rest + way * Notch);
+            Assert.Equal(expected, row.SourceDescriptor);
+
+            var source = new MappingSource
+            {
+                Kind = "Direct", Descriptor = "Axis 2", Invert = row.IsInverted, HalfAxis = row.IsHalfAxis, DeadZone = row.MappingDeadZone,
+            };
+            bool Pressed(int notches)
+            {
+                mouse.InputState.Axis[2] = Rest + notches * Notch;
+                return SourceCoercion.EvaluateForButtonTarget(mouse.InputState, source, 50);
+            }
+            Assert.Equal((true, false, false), (Pressed(way), Pressed(0), Pressed(-way)));
+        }
+
+        /// <summary>A few counts of a fine-scrolling wheel, as a press on the
+        /// wheel makes them, are no turn.</summary>
+        [Fact]
+        public void ATouchOfTheWheel_IsNotRecorded()
+        {
+            var mouse = Device(InputDeviceType.Mouse);
+            Array.Fill(mouse.InputState.Axis, SdlMouseWrapper.AxisCenter);
+            Assert.Equal("Button 1", RecordRow("ButtonA", mouse,
+                () => mouse.InputState.Axis[2] += 30 * 128, () => mouse.InputState.Buttons[1] = true));
         }
 
         private static InputService Service()

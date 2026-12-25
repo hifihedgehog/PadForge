@@ -164,6 +164,7 @@ namespace PadForge.Tests
             ["engine.CombinedPressureStates"] = (Display, null),
             ["engine.MotionSnapshots"] = (Display, null),
             ["engine.EvaluatePerDeviceTriggerPreview"] = (Display, null),
+            ["engine.EvaluatePerDeviceStickPreview"] = (Display, null),
             ["engine.DsuServer"] = (Second, null),
             ["engine.RegisterExternalDevice"] = (Second, null),
             ["engine.UnregisterExternalDevice"] = (Second, null),
@@ -187,7 +188,7 @@ namespace PadForge.Tests
             ["SourceCoercion.PovMatches"] = (Constant, null),
             ["SourceCoercion.AnalogKeyDescriptor"] = (Constant, null),
             ["SourceCoercion.VoicePhraseDescriptorForButton"] = (Constant, null),
-            // The Pad page preview's mouse-cursor stick (BuildPerDeviceSticksFromInputState).
+            // The Pad page preview's mouse-cursor stick (BuildPerDevicePreview).
             ["SourceCoercion.MouseCursorProvider"] = (Display, null),
             ["engine.IsSourceSuppressedPostpone"] = (Display, null),
             ["SourceCoercion.IsMouseCursorDescriptor"] = (Constant, null),

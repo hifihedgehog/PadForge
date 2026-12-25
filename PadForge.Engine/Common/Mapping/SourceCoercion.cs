@@ -709,18 +709,20 @@ namespace PadForge.Engine.Common.Mapping
             (string Dev, int Slot, char Axis), float> _irHeld = new();
 
         /// <summary>Set on a thread that reads sources for a display off the
-        /// poll thread. The IR pointer read then writes neither its held aim
-        /// nor its smoothing, which the poll thread owns: the Triggers group's
-        /// live preview reads its rows on the UI thread.</summary>
-        [ThreadStatic] private static bool _irReadOnly;
+        /// poll thread. A read then steps nothing the poll thread owns: the
+        /// IR pointer's held aim and smoothing, the gyro's two filters and
+        /// the Joy-Con 2 mouse's velocity stay as the last pass left them.
+        /// The live previews of the Sticks and Triggers groups read their
+        /// rows on the UI thread.</summary>
+        [ThreadStatic] private static bool _previewRead;
 
-        /// <summary>Scopes <see cref="_irReadOnly"/> around a preview read, the
+        /// <summary>Scopes <see cref="_previewRead"/> around a preview read, the
         /// <see cref="GyroMouseLaneScope"/> pattern.</summary>
-        public readonly struct IrReadOnlyScope : IDisposable
+        public readonly struct PreviewReadScope : IDisposable
         {
             private readonly bool _prev;
-            public IrReadOnlyScope(bool readOnly) { _prev = _irReadOnly; _irReadOnly = readOnly; }
-            public void Dispose() => _irReadOnly = _prev;
+            public PreviewReadScope(bool preview) { _prev = _previewRead; _previewRead = preview; }
+            public void Dispose() => _previewRead = _prev;
         }
 
         /// <summary>Full-scale weight (kg) that maps Total Weight to 1.0. A normal
@@ -905,6 +907,12 @@ namespace PadForge.Engine.Common.Mapping
             // consume the other's window and its once-per-poll advance.
             // aux rides the key tuple, zero-alloc (audit 2026-07-25, C5).
             var key = (deviceGuid ?? "", slotIndex, aux, channel);
+            // A preview off the poll thread reads the window and adds no
+            // sample (PreviewReadScope).
+            if (_previewRead)
+                return _gyroRings.TryGetValue(key, out var seen) && seen.Samples?.Length == N
+                    ? ((float)(seen.SumX / N) + yaw * immediate, (float)(seen.SumY / N) + pitch * immediate)
+                    : (yaw, pitch);
             if (!_gyroRings.TryGetValue(key, out var ring))
                 _gyroRings[key] = ring = new GyroRing();
             if (ring.Samples == null || ring.Samples.Length != N)
@@ -1080,6 +1088,11 @@ namespace PadForge.Engine.Common.Mapping
             if (alpha <= 0f) return rawRate;
             if (alpha > 0.99f) alpha = 0.99f; // pinning at 1 freezes the output
             var key = (deviceGuid ?? "", slotIndex, channel);
+            // A preview off the poll thread reads the filter and takes no
+            // step (PreviewReadScope).
+            if (_previewRead)
+                return _gyroSmoothingState.TryGetValue(key, out var seen) && (uint)axis < (uint)seen.Values.Length
+                    ? seen.Values[axis] : rawRate;
             if (!_gyroSmoothingState.TryGetValue(key, out var st))
             {
                 st = new GyroEmaState();
@@ -2571,8 +2584,8 @@ namespace PadForge.Engine.Common.Mapping
             else return 0f;
 
             string dev = deviceGuid ?? "";
-            // A preview off the poll thread reads without writing (IrReadOnlyScope).
-            bool readOnly = _irReadOnly;
+            // A preview off the poll thread reads without writing (PreviewReadScope).
+            bool readOnly = _previewRead;
             if (!state.Ir.Detected)
             {
                 // Sight lost: hold the last aim, and drop the smoothing state
@@ -2759,7 +2772,8 @@ namespace PadForge.Engine.Common.Mapping
 
             var vel = _jc2MouseVelocity.GetOrAdd(deviceGuid ?? string.Empty,
                 static _ => new Jc2MouseVelocityState());
-            if (vel.FrameSeq != _pollFrameSeq)
+            // A preview off the poll thread adds no sample (PreviewReadScope).
+            if (!_previewRead && vel.FrameSeq != _pollFrameSeq)
             {
                 vel.FrameSeq = _pollFrameSeq;
                 vel.Window.Add(System.Diagnostics.Stopwatch.GetTimestamp(),

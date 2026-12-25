@@ -3289,18 +3289,10 @@ namespace PadForge.Services
                             padVm.UpdateFromRawDeviceState(us.RawHidOutputState);
                         else
                         {
-                            // Per-device Sticks/Triggers preview reads the
-                            // PHYSICAL device's raw stick/trigger axes, NOT
-                            // the post-MappingSet intermediate. Multi-device
-                            // slots use MappingSet rows whose sources are
-                            // bound to a specific InstanceGuid, so a row
-                            // sourcing from Device A produces zero output
-                            // when Device B's UserSetting is evaluated —
-                            // which is correct for output mapping but wrong
-                            // for a per-device input preview. Reading
-                            // ud.InputState directly shows each physical
-                            // device's actual stick/trigger position.
-                            padVm.UpdateDeviceState(BuildPerDeviceSticksFromInputState(selected.InstanceGuid, us));
+                            // The selected device's share of what the
+                            // mappings send, before tuning.
+                            padVm.UpdateDeviceState(BuildPerDevicePreview(selected.InstanceGuid, us,
+                                onlyDevice: padVm.MappedDevices.Count == 1));
                         }
                     }
                     else if (_inputManager.SlotRawHidSurface[i])
@@ -23969,16 +23961,18 @@ namespace PadForge.Services
             GC.SuppressFinalize(this);
         }
 
-        /// <summary>Builds a <see cref="Gamepad"/> for the per-device
-        /// Sticks/Triggers group preview. Triggers come from the engine's
-        /// per-device <see cref="UserSetting.RawMappedState"/> (descriptor-
-        /// resolved + inverted, pre-tuning); sticks come from the physical
-        /// device's raw <see cref="UserDevice.InputState"/> axes. Bypasses
-        /// the post-tuning output so each physical device shows its own
-        /// stick/trigger position in a multi-device slot.
-        /// Stick layout per <see cref="SdlDeviceWrapper.GetGamepadState"/>:
-        /// Axis[0]=LX, [1]=LY, [3]=RX, [4]=RY (unsigned 0..65535).</summary>
-        private Gamepad BuildPerDeviceSticksFromInputState(Guid instanceGuid, UserSetting us = null)
+        /// <summary>Builds a <see cref="Gamepad"/> for the Sticks and Triggers
+        /// groups' preview of one device: what the slot's mappings take from
+        /// it, before the groups' tuning, so each device of a slot shows its
+        /// own share. A stick or trigger that takes nothing from it rests.
+        ///
+        /// <para>Calibrate Center and Calibrate Boundary measure these values,
+        /// and the engine applies what they find to the same ones. The sticks
+        /// were read off the device's axes 0, 1, 3 and 4 before, so with
+        /// swapped sticks, a wheel or a joystick the card showed and measured
+        /// another control than the one the stick sends.</para></summary>
+        /// <param name="onlyDevice">Whether the slot has no other device.</param>
+        internal static Gamepad BuildPerDevicePreview(Guid instanceGuid, UserSetting us, bool onlyDevice)
         {
             var ud = FindUserDevice(instanceGuid);
             var devState = ud?.InputState;
@@ -24044,20 +24038,27 @@ namespace PadForge.Services
                 return gp;
             }
 
-            if (devState?.Axis == null || devState.Axis.Length < 6)
-                return gp;
+            if (us == null) return gp;
 
-            // Sticks: 0..65535 → signed -32768..32767. Y axes are negated: SDL
-            // convention is positive-down (screen coords); Gamepad/XInput convention
-            // is positive-up. The standard SDL→Gamepad path applies the same negation
-            // (SdlDeviceWrapper -> MapToThumbAxisWithNeg via PadSetting).
-            // NOTE: this still assumes the XInput stick-axis layout, so a wheel/
-            // joystick with remapped stick axes can mis-preview sticks; triggers
-            // were the reported case and are fixed above.
-            gp.ThumbLX = (short)(devState.Axis[0] + short.MinValue);
-            gp.ThumbLY = (short)Math.Clamp(-(devState.Axis[1] + short.MinValue), short.MinValue, short.MaxValue);
-            gp.ThumbRX = (short)(devState.Axis[3] + short.MinValue);
-            gp.ThumbRY = (short)Math.Clamp(-(devState.Axis[4] + short.MinValue), short.MinValue, short.MaxValue);
+            // Sticks: the engine's own values before tuning. With one device
+            // on the slot they are the whole answer. With several, a row that
+            // takes several inputs is evaluated once for the slot and lands on
+            // one device's pass, so this device's share is evaluated here.
+            var mapped = us.RawMappedState;
+            gp.ThumbLX = mapped.ThumbLX;
+            gp.ThumbLY = mapped.ThumbLY;
+            gp.ThumbRX = mapped.ThumbRX;
+            gp.ThumbRY = mapped.ThumbRY;
+            MappingSet stickSet = !onlyDevice && us.MapTo >= 0 && us.MapTo < SettingsManager.SlotMappingSets.Length
+                ? SettingsManager.SlotMappingSets[us.MapTo] : null;
+            if (stickSet != null && devState != null)
+            {
+                string g = GuidString(instanceGuid);
+                gp.ThumbLX = InputManager.EvaluatePerDeviceStickPreview(devState, stickSet, g, "LeftThumbAxisX", us.MapTo, mapped.ThumbLX);
+                gp.ThumbLY = InputManager.EvaluatePerDeviceStickPreview(devState, stickSet, g, "LeftThumbAxisY", us.MapTo, mapped.ThumbLY);
+                gp.ThumbRX = InputManager.EvaluatePerDeviceStickPreview(devState, stickSet, g, "RightThumbAxisX", us.MapTo, mapped.ThumbRX);
+                gp.ThumbRY = InputManager.EvaluatePerDeviceStickPreview(devState, stickSet, g, "RightThumbAxisY", us.MapTo, mapped.ThumbRY);
+            }
             return gp;
         }
 

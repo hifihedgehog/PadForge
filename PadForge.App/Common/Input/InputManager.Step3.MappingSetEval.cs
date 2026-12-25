@@ -3473,15 +3473,16 @@ namespace PadForge.Common.Input
         /// mutation-guarded, and the two suppression key sets this consults are
         /// published as immutable snapshots (see PublishKeySetIfChanged) rather
         /// than cleared and refilled in place, so reading them here cannot race
-        /// the poll thread's rebuild. An IR Pointer source reads without writing
-        /// its held aim or smoothing (SourceCoercion.IrReadOnlyScope), which the
-        /// polling thread owns. Safe to call off the polling thread.</para>
+        /// the poll thread's rebuild. The held aim and the filters the polling
+        /// thread owns are read and not stepped
+        /// (SourceCoercion.PreviewReadScope). Safe to call off the polling
+        /// thread.</para>
         /// </summary>
         internal static ushort EvaluatePerDeviceTriggerPreview(
             CustomInputState state, MappingSet mappingSet, string deviceGuid, string target, int slotIndex)
         {
             if (state == null || mappingSet == null) return 0;
-            using var irReadOnly = new SourceCoercion.IrReadOnlyScope(true);
+            using var preview = new SourceCoercion.PreviewReadScope(true);
             try
             {
                 var rows = mappingSet.Rows;
@@ -3589,6 +3590,95 @@ namespace PadForge.Common.Input
                 // Sources resolves on the next frame; never throw into the UI update.
             }
             return 0;
+        }
+
+        /// <summary>
+        /// One stick axis of one device, before tuning, for the live preview of
+        /// the stick cards: the sticks' twin of
+        /// <see cref="EvaluatePerDeviceTriggerPreview"/>, under the same rules.
+        /// A row of one input has its value from the engine's own pass over this
+        /// device (<paramref name="mapped"/>). A row of several is evaluated once
+        /// for the slot and lands on one device's pass, so this device's share
+        /// of it is evaluated here.
+        /// </summary>
+        /// <param name="mapped">The axis as the last pass left it on this
+        /// device's <c>RawMappedState</c>.</param>
+        internal static short EvaluatePerDeviceStickPreview(
+            CustomInputState state, MappingSet mappingSet, string deviceGuid, string target, int slotIndex, short mapped)
+        {
+            if (state == null || mappingSet == null) return mapped;
+            using var preview = new SourceCoercion.PreviewReadScope(true);
+            try
+            {
+                var rows = mappingSet.Rows;
+                if (rows == null) return mapped;
+                string activeMask = GetEngagedLayerMask(slotIndex, mappingSet);
+                for (int r = 0; r < rows.Count; r++)
+                {
+                    var row = rows[r];
+                    var rowSources = row?.Sources; // captured once, as for the triggers
+                    if (rowSources == null) continue;
+                    if (!string.Equals(row.Target, target, System.StringComparison.Ordinal)) continue;
+                    if (!PreviewRowIsEffective(mappingSet, row, activeMask, target)) continue;
+                    if (CountContributingSources(row) <= 1) return mapped;
+
+                    // The pairing, the places a formula reads by letter and a
+                    // held-back source at rest are the live row's
+                    // (BuildCustomContribsForBipolarAxis).
+                    bool isCustom = string.Equals(row.CombineMode, "Custom", System.StringComparison.Ordinal);
+                    bool paired = !(isCustom && row.SuppressBipolarPair) && rowSources.Count >= 2
+                        && IsBipolarNegPair(rowSources[0], rowSources[1]);
+                    bool invertHeld = IsInvertOnHoldActive(row, state, deviceGuid, slotIndex, slotWide: true);
+                    double rowSign = GamepadAxisRowSign(target, invertHeld);
+                    float Read(int place) => SourceEvaluator.EvaluateForBipolarAxisTarget(
+                        state, rowSources[place], slotIndex, target, place, null, 0,
+                        evaluatedDeviceGuid: deviceGuid, layer: row.LayerMask, rowSign: rowSign);
+
+                    bool own = false;
+                    var contribs = new List<float>(rowSources.Count);
+                    for (int i = 0; i < rowSources.Count; i++)
+                    {
+                        if (paired && i == 1) continue;
+                        var src = rowSources[i];
+                        if (IsRowModifierSource(src)) continue;
+                        if (!SourceMatchesDevice(src, deviceGuid, slotIndex, state, stickRead: true))
+                        {
+                            if (isCustom) contribs.Add(0f);
+                            continue;
+                        }
+                        own = true;
+                        if (IsSourceSuppressedPostpone(slotIndex, src, stickRead: true))
+                        {
+                            contribs.Add(0f);
+                            continue;
+                        }
+                        float value = Read(i);
+                        if (paired && i == 0 && !IsSourceSuppressedPostpone(slotIndex, rowSources[1], stickRead: true))
+                            value += Read(1);
+                        contribs.Add(value);
+                    }
+                    if (!own) return 0; // the row takes nothing from this device
+
+                    float combined = ClampBipolar(isCustom
+                        ? EvaluateCustomFloat(row, contribs)
+                        : CombineHelper.CombineAxis(row.CombineMode, contribs));
+                    if (invertHeld) combined = -combined;
+                    Gamepad axis = default;
+                    WriteBipolarAxisTarget(target, combined, ref axis);
+                    return target switch
+                    {
+                        "LeftThumbAxisX" => axis.ThumbLX,
+                        "LeftThumbAxisY" => axis.ThumbLY,
+                        "RightThumbAxisX" => axis.ThumbRX,
+                        _ => axis.ThumbRY,
+                    };
+                }
+            }
+            catch
+            {
+                // Best-effort preview, as for the triggers.
+            }
+            return mapped;
         }
 
         /// <summary>Preview twin of the runtime's layer-row picking. Base

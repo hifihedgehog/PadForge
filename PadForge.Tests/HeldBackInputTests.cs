@@ -271,7 +271,7 @@ namespace PadForge.Tests
                 foreach (string kind in everyLane) data.Add(lane, kind);
                 foreach (string kind in notOnAStick) data.Add(lane, kind);
             }
-            foreach (string lane in new[] { "stick loop", "stick builder", "stick pair leg", "stick row", "touchpad row", "trim stick" })
+            foreach (string lane in new[] { "stick loop", "stick builder", "stick pair leg", "stick row", "stick preview", "touchpad row", "trim stick" })
                 foreach (string kind in everyLane) data.Add(lane, kind);
             return data;
         }
@@ -287,9 +287,10 @@ namespace PadForge.Tests
         /// covers them (TheHoldBackWeighsTheDescriptorWhereTheKindReadsIt).
         /// The lanes are every site the rule reads: the gamepad loops, the
         /// builders and the pair's second leg, the per-target rows, the
-        /// touchpad row, the Triggers group preview, and the stick trim's gate
-        /// and trim stick. The preview reads a Toggle source with no latch,
-        /// at rest, so there the press shows nothing either way.</summary>
+        /// touchpad row, the previews of the Triggers and Sticks groups, and the
+        /// stick trim's gate and trim stick. A preview reads a Toggle source
+        /// with no latch, at rest, so there the press shows nothing either
+        /// way.</summary>
         [Theory]
         [MemberData(nameof(KindsThatReadTheirInput))]
         public void AKindThatReadsItsInputIsHeldBackAsBefore(string lane, string kind)
@@ -299,7 +300,7 @@ namespace PadForge.Tests
             string direct = ReadLane(lane, "Direct", a, alsoFire: false);
             string fired = ReadLane(lane, kind, a, alsoFire: true);
             Assert.Equal(direct, heldBack);
-            if (lane != "trigger preview" || kind != "Toggle")
+            if (lane is not ("trigger preview" or "stick preview") || kind != "Toggle")
                 Assert.NotEqual(fired, heldBack);
         }
 
@@ -334,6 +335,7 @@ namespace PadForge.Tests
                 "stick pair leg" => Row("LeftThumbAxisX", Direct(Button(Free)), Invert(src)),
                 "touchpad row" => Row("TouchpadX1", src),
                 "trigger preview" => Row("LeftTrigger", "Average", src, Direct(Button(Free))),
+                "stick preview" => Row("LeftThumbAxisX", "Average", src, Direct(Button(Free))),
                 "trim gate" => Row("LeftTrigger", "StickTrim", src, Direct("Axis 0")),
                 "trim stick" => Row("LeftTrigger", "StickTrim", Direct(Button(3)), src),
                 _ => throw new ArgumentException(lane),
@@ -360,6 +362,9 @@ namespace PadForge.Tests
                     Begin(set, a);
                     return InputManager.TryEvaluateMappingSetTouchpadAxis(a.InputState, set, A, Slot, "TouchpadX1", 0, out short x)
                         + " " + x;
+                case "stick preview":
+                    Begin(set, a);
+                    return InputManager.EvaluatePerDeviceStickPreview(a.InputState, set, A, "LeftThumbAxisX", Slot, mapped: 0).ToString();
                 case "trigger preview":
                     Begin(set, a);
                     return InputManager.EvaluatePerDeviceTriggerPreview(a.InputState, set, A, "LeftTrigger", Slot).ToString();

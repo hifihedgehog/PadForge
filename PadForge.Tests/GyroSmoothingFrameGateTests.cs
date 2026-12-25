@@ -35,6 +35,54 @@ namespace PadForge.Tests
             Assert.Equal(10f * (1f - 0.9f), slot1, 3);
         }
 
+        /// <summary>A card on screen reads a gyro row between the engine's
+        /// passes. It sees both filters as the last pass left them and moves
+        /// neither: the passes after it read what they read with no card
+        /// open.</summary>
+        [Fact]
+        public void APreviewReadsTheFiltersAndStepsNeither()
+        {
+            SourceCoercion.PollHzProvider = () => 100f;
+            try
+            {
+                var tuning = new SourceCoercion.GyroTuning
+                {
+                    TighteningRadPerSec = 100f, SmoothingThresholdRadPerSec = 200f, SmoothingWindowSeconds = 0.05f,
+                };
+                float Ema(string dev, float rate) => SourceCoercion.ApplyGyroSmoothing(dev, 0, 0, rate, 0.5f);
+                float Ring(string dev, float rate) => SourceCoercion.ApplyDualThresholdSmoothing(dev, 0, rate, 0f, tuning).Item1;
+
+                // A device no pass has read: its rate as it is, and no filter made.
+                using (new SourceCoercion.PreviewReadScope(true))
+                {
+                    Assert.Equal(3f, Ema("card-ema-seen", 3f));
+                    Assert.Equal(3f, Ring("card-ring-seen", 3f));
+                }
+                for (int frame = 0; frame < 12; frame++)
+                {
+                    float rate = 1f + frame;
+                    SourceCoercion.BeginPollFrame();
+                    float ema = Ema("card-ema-seen", rate), ring = Ring("card-ring-seen", rate);
+                    Assert.Equal(Ema("card-ema-alone", rate), ema);
+                    Assert.Equal(Ring("card-ring-alone", rate), ring);
+
+                    // The next pass has begun and has not read the row yet.
+                    SourceCoercion.BeginPollFrame();
+                    using (new SourceCoercion.PreviewReadScope(true))
+                    {
+                        Assert.Equal(ema, Ema("card-ema-seen", 500f));
+                        Assert.Equal(ring, Ring("card-ring-seen", 50f), 5);
+                    }
+                    Assert.Equal(Ema("card-ema-alone", rate), Ema("card-ema-seen", rate));
+                    Assert.Equal(Ring("card-ring-alone", rate), Ring("card-ring-seen", rate));
+                }
+            }
+            finally
+            {
+                SourceCoercion.PollHzProvider = null;
+            }
+        }
+
         [Fact]
         public void DualThreshold_TwoRowsPerPoll_MatchesOneRowPerPoll()
         {

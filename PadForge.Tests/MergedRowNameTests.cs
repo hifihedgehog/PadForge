@@ -1,6 +1,11 @@
+using System;
+using System.Globalization;
+using System.Windows.Threading;
+using PadForge.Common.Input;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests
@@ -30,6 +35,26 @@ namespace PadForge.Tests
             Assert.Equal(s.Dashboard_TouchpadOverlay, NameFor("overlay://touchpad"));
         }
 
+        /// <summary>The Twitch Chat and Game Telemetry rows are PadForge's
+        /// own too. Each has the name of its tile on Extras.</summary>
+        [Theory]
+        [InlineData("twitch://chat", nameof(Strings.Dashboard_TwitchChat))]
+        [InlineData("telemetry://game", nameof(Strings.Dashboard_GameTelemetry))]
+        public void ARowWithATileOnExtras_HasTheTilesName(string devicePath, string tile)
+        {
+            Assert.Equal(Strings.Get(tile), NameFor(devicePath));
+        }
+
+        /// <summary>A name the user gave one of the two stands.</summary>
+        [Theory]
+        [InlineData("twitch://chat")]
+        [InlineData("telemetry://game")]
+        public void ANameTheUserGave_Stands(string devicePath)
+        {
+            var ud = new UserDevice { DevicePath = devicePath, InstanceName = EngineName, DisplayName = "My stream" };
+            Assert.Equal("My stream", InputService.LocalizedDeviceName(ud));
+        }
+
         /// <summary>A real device keeps the name it reported. Without this the
         /// test above would pass against a method that ignored the path.</summary>
         [Fact]
@@ -46,6 +71,85 @@ namespace PadForge.Tests
         {
             var ud = new UserDevice { DevicePath = devicePath, InstanceName = EngineName };
             return InputService.LocalizedDeviceName(ud);
+        }
+    }
+
+    /// <summary>A change of language names PadForge's own rows on the Devices
+    /// page again at once, a row that is offline included.</summary>
+    [Collection("CultureSwitching")]
+    public sealed class MergedRowNameLanguageTests : IDisposable
+    {
+        private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+        private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+
+        public void Dispose()
+        {
+            SettingsManager.UserDevices = _devices;
+            SettingsManager.UserSettings = _settings;
+        }
+
+        [Theory]
+        [InlineData("aggregate://keyboards", "All Keyboards (Merged)", nameof(Strings.Devices_AllKeyboardsMerged))]
+        [InlineData("twitch://chat", "Twitch Chat", nameof(Strings.Dashboard_TwitchChat))]
+        [InlineData("telemetry://game", "Game Telemetry", nameof(Strings.Dashboard_GameTelemetry))]
+        public void ALanguageChange_NamesTheRowAgain(string devicePath, string english, string key)
+        {
+            var ud = Row(devicePath, english);
+            InEnglishThenGerman(ud,
+                name => Assert.Equal(english, name),
+                name =>
+                {
+                    Assert.NotEqual(english, name);
+                    Assert.Equal(Strings.Get(key), name);
+                });
+        }
+
+        /// <summary>A row the user named keeps that name.</summary>
+        [Theory]
+        [InlineData("twitch://chat", "Twitch Chat")]
+        [InlineData("telemetry://game", "Game Telemetry")]
+        public void ALanguageChange_LeavesANameTheUserGave(string devicePath, string english)
+        {
+            var ud = Row(devicePath, english);
+            ud.DisplayName = "My stream";
+            InEnglishThenGerman(ud, name => Assert.Equal("My stream", name), name => Assert.Equal("My stream", name));
+        }
+
+        /// <summary>The name the Devices page shows for the one row there is,
+        /// in English and after the change to German.</summary>
+        private static void InEnglishThenGerman(UserDevice ud, Action<string> english, Action<string> german)
+        {
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices.Items.Add(ud);
+            var vm = new MainViewModel();
+            var input = new InputService(vm);
+            var before = CultureInfo.CurrentUICulture;
+            try
+            {
+                Change("en");
+                english(Assert.Single(vm.Devices.Devices).DeviceName);
+                Change("de");
+                german(Assert.Single(vm.Devices.Devices).DeviceName);
+            }
+            finally
+            {
+                Strings.ChangeCulture(before);
+                GC.KeepAlive(input);
+            }
+        }
+
+        // The device carries its English name, and so does PadForge.xml.
+        private static UserDevice Row(string devicePath, string english)
+            => new() { InstanceGuid = Guid.NewGuid(), DevicePath = devicePath, InstanceName = english, ProductName = english };
+
+        // The service names the rows on the dispatcher's next turn.
+        private static void Change(string language)
+        {
+            Strings.ChangeCulture(CultureInfo.GetCultureInfo(language));
+            var frame = new DispatcherFrame();
+            Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => frame.Continue = false));
+            Dispatcher.PushFrame(frame);
         }
     }
 }

@@ -8816,13 +8816,20 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>A built-in plugin's device in the language in use
-        /// (#600), unless the user named it: by the name this run gave it,
-        /// or, for a Replay row left offline by an earlier run, made from
-        /// the recorded name the row keeps as its product's.</summary>
+        /// <summary>A row PadForge names itself, in the language in use,
+        /// unless the user named it. The Twitch Chat and Game Telemetry rows
+        /// have the names of their tiles on Extras. A built-in plugin's
+        /// device (#600) goes by the name this run gave it, or, for a Replay
+        /// row left offline by an earlier run, one made from the recorded
+        /// name the row keeps as its product's.</summary>
         private static string BuiltInName(UserDevice ud)
         {
             if (!string.IsNullOrEmpty(ud.DisplayName)) return null;
+            switch (ud.DevicePath)
+            {
+                case "twitch://chat":    return Strings.Instance.Dashboard_TwitchChat;
+                case "telemetry://game": return Strings.Instance.Dashboard_GameTelemetry;
+            }
             if (Plugins.BuiltInDeviceNames.TryName(ud.InstanceGuid, out string name)) return name;
             if (ud.DevicePath != null && ud.DevicePath.StartsWith(Plugins.BuiltInPlugins.ReplayPathPrefix, StringComparison.Ordinal)
                 && !string.IsNullOrEmpty(ud.ProductName))

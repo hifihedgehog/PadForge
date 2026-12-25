@@ -423,6 +423,32 @@ namespace PadForge.Tests
             Assert.Equal((0, 0), (Volatile.Read(ref changes), run.Sessions.Entries.Count));
         }
 
+        /// <summary>The same when the thread pool is busy, so that the ask comes
+        /// before the new code has cut the line.</summary>
+        [Fact]
+        public async Task AReplacedCode_PutsUpNoCard_AlsoWhenThePcIsBusy()
+        {
+            var sessions = new RemotePlaySessions(new RemotePlayStore()) { On = true };
+            int changes = 0;
+            sessions.Changed += (_, _) => changes++;
+            using var replaced = new CancellationTokenSource();
+            using var busy = new ManualResetEventSlim();
+            var cut = Task.CompletedTask;
+            var page = new AskingPage
+            {
+                Asks = () =>
+                {
+                    // What was registered last runs first, and the rest waits for it.
+                    replaced.Token.Register(() => busy.Wait());
+                    cut = replaced.CancelAsync();
+                },
+            };
+            try { await Talk(sessions, page, replaced.Token); }
+            finally { busy.Set(); }
+            await cut;
+            Assert.Equal((0, 0), (page.Heard.Count, changes));
+        }
+
         /// <summary>The code can be replaced while an ask is taken, after the
         /// stop that goes with the new one looked for whom to stop. That ask's
         /// card goes again, and its page hears so.</summary>
@@ -433,12 +459,17 @@ namespace PadForge.Tests
             using var replaced = new CancellationTokenSource();
             sessions.Changed += (_, _) => replaced.Cancel();
             var page = new AskingPage();
-            await new RemotePlayWeb(sessions, new RemotePlayHost(sessions, () => [], (_, _) => { })).TalkAsync(page,
-                new RemotePlayRequest("GET", RemotePlayWeb.TalkPath, "pc", null, null, Socket: true, Secure: false, Plain: true),
-                new IPEndPoint(IPAddress.Loopback, 1), IPAddress.Loopback, CancellationToken.None, replaced.Token).WaitAsync(Soon);
+            await Talk(sessions, page, replaced.Token);
             Assert.Equal(new[] { "waiting", "ended stopped" }, page.Heard);
             Assert.Empty(sessions.Entries);
         }
+
+        /// <summary>One talk with a page that came in by the plain
+        /// address.</summary>
+        private static Task Talk(RemotePlaySessions sessions, AskingPage page, CancellationToken codeReplaced)
+            => new RemotePlayWeb(sessions, new RemotePlayHost(sessions, () => [], (_, _) => { })).TalkAsync(page,
+                new RemotePlayRequest("GET", RemotePlayWeb.TalkPath, "pc", null, null, Socket: true, Secure: false, Plain: true),
+                new IPEndPoint(IPAddress.Loopback, 1), IPAddress.Loopback, CancellationToken.None, codeReplaced).WaitAsync(Soon);
 
         /// <summary>A page that asks, hears, and closes when the PC
         /// does.</summary>
@@ -447,6 +478,8 @@ namespace PadForge.Tests
             private readonly TaskCompletionSource _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
             private bool _asked;
             public readonly List<string> Heard = new();
+            /// <summary>Runs as its ask arrives.</summary>
+            public Action Asks;
 
             public override async Task<WebSocketReceiveResult> ReceiveAsync(ArraySegment<byte> buffer, CancellationToken stop)
             {
@@ -456,6 +489,7 @@ namespace PadForge.Tests
                     return new WebSocketReceiveResult(0, WebSocketMessageType.Close, true);
                 }
                 _asked = true;
+                Asks?.Invoke();
                 return new WebSocketReceiveResult(Encoding.UTF8.GetBytes("""{"type":"ask"}""", buffer), WebSocketMessageType.Text, true);
             }
 

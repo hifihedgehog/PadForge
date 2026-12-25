@@ -171,6 +171,8 @@ namespace PadForge.Services.RemotePlay
                 over.CancelAfter(Patience);
                 using var asking = CancellationTokenSource.CreateLinkedTokenSource(over.Token, codeReplaced);
                 if (await HearAsync(socket, buffer, asking.Token).ConfigureAwait(false) is not { } ask || RemotePlayTalk.Text(ask, "type") != "ask") return;
+                // A new code cancels its own token at once, and the other one when the thread pool comes to it.
+                codeReplaced.ThrowIfCancellationRequested();
                 asking.Token.ThrowIfCancellationRequested();
                 over.CancelAfter(Timeout.InfiniteTimeSpan);
                 line = _words.Ask(ask, Written(remote), KeyOf(request), plain: request.Plain);

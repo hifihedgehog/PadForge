@@ -2058,14 +2058,18 @@ namespace PadForge.Services
                     if (root.TryGetProperty("vibrate", out var vp)
                         && vp.ValueKind is JsonValueKind.True or JsonValueKind.False)
                         device.HasRumble = vp.GetBoolean();
-                    if (root.TryGetProperty("mapping", out var mp))
+                    if (freshness is { CapsLogged: false } && root.TryGetProperty("mapping", out var mp))
                     {
                         // A forwarded pad (#402) says how the browser mapped it
-                        // and how big it is, for the diagnostics log.
+                        // and how big it is, for the diagnostics log: once in a
+                        // session, as its page does. The text is the client's
+                        // own, so it is cleaned and cut as a viewer's name is.
+                        string mapping = CleanViewerName(mp.GetString());
+                        freshness.CapsLogged = true;
                         int nb = root.TryGetProperty("buttons", out var nbp) && nbp.TryGetInt32(out int nbv) ? nbv : -1;
                         int na = root.TryGetProperty("axes", out var nap) && nap.TryGetInt32(out int nav) ? nav : -1;
                         PadForge.Engine.SdlDiagLog.WriteLine(
-                            $"WEBGP caps {device.Name} mapping=\"{mp.GetString()}\" buttons={nb} axes={na} vibrate={device.HasRumble}");
+                            $"WEBGP caps {device.Name} mapping=\"{mapping}\" buttons={nb} axes={na} vibrate={device.HasRumble}");
                     }
                     // A raw pad's axes at the moment it connected (#402): where
                     // each one rests, as far as the page can tell. The device
@@ -2600,6 +2604,9 @@ namespace PadForge.Services
             public long FreshTicks { get; private set; }
             /// <summary>True from expiry until the next fresh echo.</summary>
             public bool Expired { get; set; }
+            /// <summary>Whether the log has the line about this session's
+            /// pad.</summary>
+            public bool CapsLogged { get; set; }
 
             public GamepadFreshness(long nowTicks) { FreshTicks = nowTicks; }
 

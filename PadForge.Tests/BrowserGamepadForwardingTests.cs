@@ -408,6 +408,38 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void ProcessMessage_WritesOneShortLineAboutAPad_HoweverOftenAndLongItsCapsAre()
+        {
+            // Any client on the network opens a pad, and the text is its own.
+            var pad = new WebControllerDevice("log", "Browser Gamepad " + Guid.NewGuid().ToString("N"), false, "gamepad");
+            string caps = "{\"type\":\"caps\",\"vibrate\":true,\"mapping\":\"standard\\n12:00:00.000 a line of its own"
+                + new string('x', 9000) + "\",\"buttons\":17,\"axes\":4}";
+            string[] Lines() => SdlDiagLog.Snapshot().Split(Environment.NewLine).Where(l => l.Contains(pad.Name)).ToArray();
+            var session = new WebControllerServer.GamepadFreshness(Environment.TickCount64);
+            for (int i = 0; i < 100; i++) Apply(pad, caps, f: session);
+            string line = Assert.Single(Lines());
+            Assert.InRange(line.Length, 1, 200);
+            Assert.EndsWith("\" buttons=17 axes=4 vibrate=True", line);
+
+            // The pad's next session has a line of its own.
+            Apply(pad, caps, f: new WebControllerServer.GamepadFreshness(Environment.TickCount64));
+            Assert.Equal(2, Lines().Length);
+        }
+
+        /// <summary>The name of a custom pad comes from its layout, which any
+        /// client on the network can store, and that of a Remote Play pad from
+        /// its page. The log names the pad when it leaves.</summary>
+        [Fact]
+        public void APadsName_IsOneLine_AndAnOrdinaryOneIsAsItCame()
+        {
+            string Name(string text) => new WebControllerDevice("log", text, false, "custom:a1").Name;
+            Assert.Equal("Racing 12:00:00.000 a line of its own next and last: Ana",
+                Name("Racing\r\n12:00:00.000 a line of its own\nnext\rand" + (char)0x2028 + "last: Ana"));
+            string ordinary = "Racing " + char.ConvertFromUtf32(0x1F3CE) + "  Pad: Ana";
+            Assert.Equal(ordinary, Name(ordinary));
+        }
+
+        [Fact]
         public void ThePage_SpeaksTheFreshnessAndResyncWire()
         {
             // The translator is not executed here (no JavaScript host). These pin

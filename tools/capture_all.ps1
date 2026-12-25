@@ -4277,12 +4277,13 @@ Write-Host "  Backed up and deleted PadForge.xml for clean start. A copy of it i
 # Launch PadForge briefly to regenerate default XML, then kill it.
 # Poll for the file rather than wait a fixed interval — first-time launch
 # on a stock system can take 15-20s for the SDL3 enumeration + initial
-# settings flush to complete. Cap at 30s so we don't hang forever if
+# settings flush to complete, and more than 30s on a PC whose processor is
+# full. Cap at 120s so we don't hang forever if
 # something's broken.
 Start-Process $PadForgeExe
 $xmlAppeared = $false
 $regenClock = [System.Diagnostics.Stopwatch]::StartNew()
-while ($regenClock.Elapsed.TotalSeconds -lt 30) {
+while ($regenClock.Elapsed.TotalSeconds -lt 120) {
     if (Test-Path $PadForgeXml) { $xmlAppeared = $true; break }
     Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 100
 }
@@ -4292,7 +4293,7 @@ if ($xmlAppeared) {
     # It is done when it has held still for a second.
     Wait-FileQuiet -Path $PadForgeXml
 } else {
-    Write-Host "  !! PadForge.xml never appeared (waited 30s)" -ForegroundColor Yellow
+    Write-Host "  !! PadForge.xml never appeared (waited 120s)" -ForegroundColor Yellow
 }
 Get-Process PadForge -EA SilentlyContinue | Stop-Process -Force
 Wait-PadForgeGone
@@ -7931,10 +7932,10 @@ function Capture-WebShots {
 #
 # The PC at the other end is a stand-in ($script:PlayStandIns). In that
 # browser alone it takes the place of the page's two sockets and of its video
-# connection: it lets the device in at once, or asks first, and sends a scene
-# the script draws itself. One scene is a small racing game. The other is a
-# desktop with this run's own dashboard.png on it, so no game and nobody's
-# desktop is in a frame. PadForge never sees a device, so Remote Play's list,
+# connection: it lets the device in at once, or asks first, and sends a scene.
+# One scene is a race, a picture of our own beside this script (Get-PlayRace).
+# The other is a desktop with this run's own dashboard.png on it, so nobody's
+# game and nobody's desktop is in a frame. PadForge never sees a device, so Remote Play's list,
 # its card and the rail stay as they are.
 #   On      the shape of the device, a row of $script:PlayDevices
 #   Scene   drive or desk
@@ -8005,66 +8006,6 @@ $script:PlayStandIns = @'
         s.fillStyle = color; s.fillText(text, x, y);
     }
 
-    // The game: a drive toward an evening sun, every part of it drawn here.
-    function drive() {
-        var sky = 560, i, g;
-        s.fillStyle = down(0, sky, [[0, '#16306f'], [0.5, '#4a7bd4'], [0.85, '#f4b98a'], [1, '#ffd9a6']]); s.fillRect(0, 0, W, sky + 2);
-        g = s.createRadialGradient(1330, 346, 8, 1330, 346, 460);
-        g.addColorStop(0, 'rgba(255,250,228,1)'); g.addColorStop(0.13, 'rgba(255,240,196,0.96)');
-        g.addColorStop(0.2, 'rgba(255,222,160,0.5)'); g.addColorStop(1, 'rgba(255,214,150,0)');
-        s.fillStyle = g; s.fillRect(0, 0, W, sky + 2);
-        s.fillStyle = 'rgba(255,255,255,0.5)';
-        [[420, 190, 150, 18], [520, 172, 110, 24], [610, 196, 170, 16], [1480, 150, 140, 16], [1590, 132, 100, 22], [1680, 156, 160, 14]].forEach(function (e) {
-            s.beginPath(); s.ellipse(e[0], e[1], e[2], e[3], 0, 0, 7); s.fill();
-        });
-        fill('#8a8fc4', [[0, sky], [0, 420], [180, 330], [330, 420], [520, 300], [700, 430], [860, 370], [1040, 450], [1300, 380], [1500, 440], [1700, 330], [1920, 430], [1920, sky]]);
-        fill('#5a6aa6', [[0, sky], [0, 480], [260, 420], [480, 490], [760, 430], [980, 500], [1240, 455], [1500, 505], [1760, 440], [1920, 490], [1920, sky]]);
-        fill('#3c7a5e', [[0, sky + 2], [0, 520], [300, 500], [640, 532], [1000, 510], [1400, 536], [1700, 506], [1920, 528], [1920, sky + 2]]);
-        // The road and its ground in bands that narrow toward the horizon.
-        function at(k) {
-            var y = sky + (H - sky) * 2.4 / (2.4 + k), t = (y - sky) / (H - sky);
-            return { y: y, t: t, half: 14 + 760 * t, mid: 960 + 250 * (1 - t) * (1 - t) };
-        }
-        function strip(n, f, a, b, color) {
-            fill(color, [[n.mid + a * n.half, n.y + 1], [n.mid + b * n.half, n.y + 1], [f.mid + b * f.half, f.y], [f.mid + a * f.half, f.y]]);
-        }
-        var far = at(36.4), end = at(1e6);
-        s.fillStyle = '#4aa35c'; s.fillRect(0, sky, W, far.y - sky + 2);
-        strip(far, end, -1, 1, '#575d6b');
-        for (i = 90; i >= 0; i--) {
-            var n = at(i * 0.4), f = at(i * 0.4 + 0.4), odd = i % 2;
-            s.fillStyle = odd ? '#4aa35c' : '#419553'; s.fillRect(0, f.y, W, n.y - f.y + 1);
-            strip(n, f, -1.12, 1.12, odd ? '#f3f4f6' : '#d23a3c');
-            strip(n, f, -1, 1, odd ? '#575d6b' : '#525866');
-            if (odd) strip(n, f, -0.016, 0.016, '#eceef2');
-        }
-        function pine(p, out) {
-            var x = p.mid + out * p.half, u = 560 * p.t;
-            box(x - u * 0.03, p.y - u * 0.16, u * 0.06, u * 0.17, 2, '#5b4331');
-            [[0.12, 0.62, 0.25], [0.36, 0.82, 0.2], [0.58, 1, 0.14]].forEach(function (l) {
-                fill('#1f6a43', [[x - u * l[2], p.y - u * l[0]], [x + u * l[2], p.y - u * l[0]], [x, p.y - u * l[1]]]);
-                fill('#2c8354', [[x - u * l[2], p.y - u * l[0]], [x, p.y - u * l[0]], [x, p.y - u * l[1]]]);
-            });
-        }
-        [16, 11.5, 8.4, 6, 4.2, 2.8, 1.7].forEach(function (k, j) {
-            pine(at(k), -(1.42 + (j % 3) * 0.26)); pine(at(k + 0.4), 1.42 + ((j + 1) % 3) * 0.26);
-        });
-        // The car from behind.
-        var x = 960, y = 965;
-        s.fillStyle = 'rgba(10,14,24,0.45)'; s.beginPath(); s.ellipse(x, y + 4, 240, 24, 0, 0, 7); s.fill();
-        box(x - 205, y - 96, 78, 100, 22, '#14171f'); box(x + 127, y - 96, 78, 100, 22, '#14171f');
-        fill('#1d4fc4', [[x - 134, y - 150], [x - 94, y - 238], [x + 94, y - 238], [x + 134, y - 150]]);
-        fill('#101a30', [[x - 112, y - 152], [x - 80, y - 224], [x + 80, y - 224], [x + 112, y - 152]]);
-        box(x - 150, y - 194, 14, 44, 4, '#12328a'); box(x + 136, y - 194, 14, 44, 4, '#12328a');
-        box(x - 205, y - 165, 410, 120, 40, down(y - 165, y - 45, [[0, '#4a8dff'], [1, '#163da2']]));
-        box(x - 230, y - 208, 460, 18, 9, '#1b45b5');
-        box(x - 188, y - 62, 376, 44, 16, '#0f1830');
-        box(x - 180, y - 138, 98, 28, 12, '#ff4a3d'); box(x + 82, y - 138, 98, 28, 12, '#ff4a3d');
-        box(x - 62, y - 118, 124, 42, 8, '#f3f5f9'); word('PF 7', x, y - 96, 28, '#1a2235');
-        box(632, 88, 190, 62, 31, 'rgba(9,15,30,0.62)'); word('LAP 2/3', 727, 120, 34, '#ffffff');
-        box(1098, 88, 190, 62, 31, 'rgba(9,15,30,0.62)'); word('1:12.48', 1193, 120, 34, '#ffffff');
-    }
-
     // The desktop: PadForge's own window over it, as this run took it, or a
     // plain window where the run has no frame yet.
     function desk(picture) {
@@ -8086,7 +8027,9 @@ $script:PlayStandIns = @'
         desk(null);
         if (how.picture) { var own = new Image(); own.onload = function () { desk(own); window.sceneReady = true; }; own.src = how.picture; }
         else window.sceneReady = true;
-    } else { drive(); window.sceneReady = true; }
+    } else if (how.scene === 'drive') {
+        var race = new Image(); race.onload = function () { s.drawImage(race, 0, 0, W, H); window.sceneReady = true; }; race.src = how.picture;
+    } else window.sceneReady = true;
     window.sceneAsPng = function () { return still.toDataURL('image/png'); };
     // One pixel changes at each turn, so the stream goes on.
     function show() { c.drawImage(still, 0, 0); c.fillStyle = 'rgba(255,255,255,0.02)'; c.fillRect((frame++) % W, 0, 1, 1); }
@@ -8313,6 +8256,14 @@ function Get-PlayDesktop {
     } finally { $whole.Dispose() }
 }
 
+# The race on the other PC. In the second picture the game's own display keeps
+# out of the way of the pad that a phone or a tablet lays over the picture.
+function Get-PlayRace {
+    param([bool]$UnderPad)
+    $file = Join-Path $PSScriptRoot $(if ($UnderPad) { 'capture-race-pad.jpg' } else { 'capture-race.jpg' })
+    return 'data:image/jpeg;base64,' + [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($file))
+}
+
 # Gives a page its stand-in and opens /play in it. How is what the stand-in
 # reads: the scene, the PC's first answer and what the browser kept.
 function Open-PlayScene {
@@ -8322,6 +8273,7 @@ function Open-PlayScene {
         $How['picture'] = $desk.Picture
         $How['tall'] = $desk.Tall
     }
+    if ($How['scene'] -eq 'drive') { $How['picture'] = Get-PlayRace ([bool]$How['underPad']) }
     [void](Invoke-PlayPage $Page 'Page.addScriptToEvaluateOnNewDocument' @{ source = $script:PlayStandIns.Replace('__HOW__', ($How | ConvertTo-Json -Depth 6 -Compress)) })
     [void](Invoke-PlayPage $Page 'Page.navigate' @{ url = "$Base/play" })
 }
@@ -8348,6 +8300,7 @@ function Capture-PlayPageShots {
             $device = $script:PlayDevices[$s.On]
             $how = @{ computer = (-not $device.Phone) }
             foreach ($k in @('Scene', 'First', 'Kept')) { if ($s.ContainsKey($k)) { $how[$k.ToLowerInvariant()] = $s[$k] } }
+            $how['underPad'] = $s.On -in @('sideways', 'tablet')
             $state = if ($s.ContainsKey('State')) { $s.State } else { 'playing' }
             $page = $null
             try {

@@ -322,6 +322,60 @@ namespace PadForge.Tests
             finally { KeyboardScreenService.DropRequests(); }
         }
 
+        /// <summary>A macro on Always asks again while a pass decodes its pictures. A
+        /// pass takes what waited as it began and ends, so the window has its turn.
+        /// Each show here asks for the next as it starts, up to a hundred.</summary>
+        [Fact]
+        public void APass_TakesWhatWaitedAsItBegan()
+            => OnSta(() => WithQueue(() =>
+            {
+                string frame = Convert.ToBase64String(Png(Bitmap(4, 2, Opaque)));
+                void Ask() => KeyboardScreenService.RequestShow(0, KeyboardScreenKind.Overlay, 0, frame, 1000, 1);
+                int started = 0;
+                var service = new KeyboardScreenService(new SettingsViewModel(), null)
+                {
+                    OverlayNumbers = () =>
+                    {
+                        if (++started < 100) Ask();
+                        return new[] { 1 };
+                    },
+                };
+                Ask();
+                service.TickWithNothingUp();
+                Assert.Equal(1, started);
+                service.Tick(hardware: false);
+                Assert.Equal(2, started);
+            }));
+
+        /// <summary>Of the shows that wait for one target only the last is decoded. A
+        /// show for another overlay lands beside it.</summary>
+        [Fact]
+        public void OfTheShowsForOneTarget_OnlyTheLastIsDecoded()
+            => OnSta(() => WithQueue(() =>
+            {
+                string first = Convert.ToBase64String(Png(Bitmap(4, 2, Opaque)));
+                string last = Convert.ToBase64String(Png(Bitmap(6, 2, Opaque)));
+                int started = 0;
+                var service = new KeyboardScreenService(new SettingsViewModel(), null)
+                {
+                    OverlayNumbers = () =>
+                    {
+                        started++;
+                        return new[] { 1 };
+                    },
+                };
+                var one = Attach(service, 1);
+                var two = Attach(service, 2);
+                for (int slot = 0; slot < 16; slot++)
+                    KeyboardScreenService.RequestShow(slot, KeyboardScreenKind.Overlay, 0, first, 60000, 1);
+                KeyboardScreenService.RequestShow(0, KeyboardScreenKind.Overlay, 2, first, 60000, 1);
+                KeyboardScreenService.RequestShow(0, KeyboardScreenKind.Overlay, 0, last, 60000, 1);
+                service.Tick(hardware: false);
+                Assert.Equal(1, started);
+                Assert.Equal(6, one[^1].Picture.PixelWidth);
+                Assert.Equal(4, two[^1].Picture.PixelWidth);
+            }));
+
         /// <summary>A macro for a keyboard's screen waits on the Keyboard Screens
         /// switch. One for an overlay needs no switch and no window up.</summary>
         [Fact]
@@ -948,6 +1002,27 @@ namespace PadForge.Tests
                 var color = new MacroAction { ScreenKind = KeyboardScreenKind.Color, ScreenFrames = frame };
                 var (width, _) = KeyboardScreenFormats.SizeOf(KeyboardScreenKind.Color);
                 Assert.Equal(width, Assert.IsAssignableFrom<BitmapSource>(Assert.Single(color.ScreenFrameImages)).PixelWidth);
+            });
+
+        /// <summary>The editor writes eight entries at most, and no picture larger
+        /// than the overlay's. A text from elsewhere can hold millions of entries and
+        /// pictures of any size, and it is read no further than that.</summary>
+        [Fact]
+        public void AFramesText_HasItsBounds()
+            => OnSta(() =>
+            {
+                string Picture(int width, int height) => Convert.ToBase64String(Png(Bitmap(width, height, Opaque)));
+                string late = string.Concat(Enumerable.Repeat("A,", 20)) + Picture(6, 3);
+                Assert.Empty(KeyboardScreenService.OverlayFrames(late));
+                Assert.Empty(KeyboardScreenService.DecodeFrames(KeyboardScreenKind.Color, late));
+
+                const int side = KeyboardScreenFormats.OverlayFrameSide;
+                foreach (var kind in new[] { KeyboardScreenKind.Overlay, KeyboardScreenKind.Color })
+                {
+                    Assert.NotNull(KeyboardScreenService.FramePicture(kind, Picture(side, 1)));
+                    Assert.Null(KeyboardScreenService.FramePicture(kind, Picture(side + 1, 1)));
+                    Assert.Null(KeyboardScreenService.FramePicture(kind, Picture(1, side + 1)));
+                }
             });
 
         // ── Fitting to the boundaries ──

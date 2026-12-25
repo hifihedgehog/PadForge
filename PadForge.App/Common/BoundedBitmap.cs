@@ -36,8 +36,11 @@ namespace PadForge.Common
         /// <paramref name="maxHeight"/>, and frozen. Null when the bytes hold
         /// no picture WPF decodes. Never throws for a bad picture. A picture
         /// smaller than the box scales up to it, unless
-        /// <paramref name="scaleUp"/> is false, which keeps its own size.</summary>
-        internal static BitmapSource FromBytes(byte[] bytes, int maxWidth, int maxHeight, bool scaleUp = true)
+        /// <paramref name="scaleUp"/> is false, which keeps its own size. One with
+        /// a side longer than <paramref name="maxSide"/> is refused by its header,
+        /// since every pixel is decoded before the picture is scaled
+        /// down.</summary>
+        internal static BitmapSource FromBytes(byte[] bytes, int maxWidth, int maxHeight, bool scaleUp = true, int maxSide = int.MaxValue)
         {
             if (bytes == null || bytes.Length == 0 || maxWidth <= 0 || maxHeight <= 0) return null;
             try
@@ -51,7 +54,7 @@ namespace PadForge.Common
                     width = frames[0].PixelWidth;
                     height = frames[0].PixelHeight;
                 }
-                if (width <= 0 || height <= 0) return null;
+                if (width <= 0 || height <= 0 || width > maxSide || height > maxSide) return null;
                 if (!scaleUp && width <= maxWidth && height <= maxHeight)
                 {
                     maxWidth = (int)width;

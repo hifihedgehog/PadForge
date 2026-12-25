@@ -621,6 +621,38 @@ namespace PadForge.Tests
             Assert.Single(DreamcastScreenService.DecodeFrames("not base64," + Convert.ToBase64String(frames[1])));
             Assert.Empty(DreamcastScreenService.DecodeFrames(Convert.ToBase64String(new byte[10])));
             Assert.Empty(DreamcastScreenService.DecodeFrames(null));
+            // A text is read no further than the entries the editor can write.
+            Assert.Empty(DreamcastScreenService.DecodeFrames(string.Concat(Enumerable.Repeat("A,", 20)) + encoded));
+        }
+
+        [Fact]
+        public void APassEndsWhileAMacroKeepsAsking()
+        {
+            // A macro on Always asks again while a pass starts its shows, and a
+            // pass that took shows until none waited went on for as long as
+            // they came.
+            const string path = @"\\?\hid#padforge-test-no-such-device-always";
+            string frames = DreamcastScreenService.EncodeFrames(Enumerable.Repeat(new byte[192], 8));
+            using var asking = new CancellationTokenSource(5000);
+            var macro = new Thread(() =>
+            {
+                while (!asking.IsCancellationRequested) DreamcastScreenService.RequestShow(0, frames, 1000, 1);
+            }) { IsBackground = true };
+            try
+            {
+                BlissBoxRuntime.Sync(new[] { new BlissBoxRuntime.Row(path, 0x0D04, Guid.NewGuid(), 7) });
+                macro.Start();
+                Assert.True(SpinWait.SpinUntil(() => DreamcastScreenService.PendingShows > 1, 5000));
+                new DreamcastScreenService(new SettingsViewModel(), null).Tick();
+                Assert.False(asking.IsCancellationRequested);
+            }
+            finally
+            {
+                asking.Cancel();
+                if (macro.IsAlive) macro.Join();
+                BlissBoxRuntime.Shutdown();
+                DreamcastScreenService.DropRequests();
+            }
         }
 
         [Fact]

@@ -248,7 +248,10 @@ namespace PadForge.Services
             if (now < _nextTick) return;
             _nextTick = now + TickMs;
 
-            while (_requests.TryDequeue(out var request)) StartShow(request, now);
+            // The shows that wait as the pass begins, and none that come later: a
+            // macro on Always asks again while these start.
+            for (int left = _requests.Count; left > 0 && _requests.TryDequeue(out var request); left--)
+                StartShow(request, now);
 
             var ports = BlissBoxRuntime.Ports;
             Prune(ports);
@@ -528,7 +531,9 @@ namespace PadForge.Services
         {
             var list = new List<byte[]>();
             if (string.IsNullOrEmpty(frames)) return list;
-            foreach (var part in frames.Split(','))
+            // The editor writes eight entries at most, so a longer text stays in one
+            // piece behind them. Each entry that is no picture costs an exception.
+            foreach (var part in frames.Split(',', MaxFrames + 1))
             {
                 if (list.Count == MaxFrames) break;
                 if (TryDecode(part.Trim(), out var image)) list.Add(image);

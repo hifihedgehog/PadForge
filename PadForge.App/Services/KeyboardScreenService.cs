@@ -438,7 +438,7 @@ namespace PadForge.Services
 
             if (hardware) EnsureHost();
             var screens = _host?.Screens ?? Array.Empty<KeyboardScreenInfo>();
-            while (_requests.TryDequeue(out var request)) Apply(request, screens, now);
+            TakeRequests(screens, now);
             TrackPlayTime(now);
             if (hardware) TickScreens(screens, now);
             bool playing = false;
@@ -467,7 +467,7 @@ namespace PadForge.Services
         {
             long now = Environment.TickCount64;
             TrackPlayTime(now);
-            while (_requests.TryDequeue(out var request)) Apply(request, Array.Empty<KeyboardScreenInfo>(), now);
+            TakeRequests(Array.Empty<KeyboardScreenInfo>(), now);
             foreach (var overlay in _overlays.Values)
                 if (overlay.Show?.Frame(now) == null) overlay.Show = null;
         }
@@ -692,6 +692,29 @@ namespace PadForge.Services
             var numbers = OverlayNumbers?.Invoke();
             return numbers != null ? numbers.Select(OverlayOf).ToList() : _overlays.Values.Where(o => o.Sink != null).ToList();
         }
+
+        /// <summary>The requests that wait as a pass begins, and none that come
+        /// later. A macro on Always or While Held can ask hundreds of times a second,
+        /// and a show's pictures are decoded here on the UI thread, so a pass that
+        /// went on until the queue was empty would never end. Of the shows that wait
+        /// for one target only the last is decoded, since it takes the place of the
+        /// others.</summary>
+        private void TakeRequests(KeyboardScreenInfo[] screens, long now)
+        {
+            var taken = new List<Request>();
+            for (int left = _requests.Count; left > 0 && _requests.TryDequeue(out var request); left--)
+            {
+                if (request is ShowRequest { Frames.Length: > 0 } show)
+                    taken.RemoveAll(r => r is ShowRequest earlier && SameTarget(earlier, show));
+                taken.Add(request);
+            }
+            foreach (var request in taken) Apply(request, screens, now);
+        }
+
+        /// <summary>An overlay takes a show from any slot, so its number is the
+        /// target.</summary>
+        private static bool SameTarget(ShowRequest a, ShowRequest b)
+            => a.Kind == b.Kind && (a.Kind == KeyboardScreenKind.Overlay ? a.Overlay == b.Overlay : a.PadIndex == b.PadIndex);
 
         private void Apply(Request request, KeyboardScreenInfo[] screens, long now)
         {
@@ -1243,7 +1266,10 @@ namespace PadForge.Services
         {
             var list = new List<byte[]>();
             if (string.IsNullOrEmpty(frames)) return list;
-            foreach (var part in frames.Split(','))
+            // The editor writes eight entries at most, so a longer text stays in one
+            // piece behind them. An entry that is no picture costs an exception, and a
+            // text that came with a profile can hold millions of them.
+            foreach (var part in frames.Split(',', MaxFrames + 1))
             {
                 if (list.Count == MaxFrames) break;
                 var picture = FramePicture(kind, part);
@@ -1259,7 +1285,7 @@ namespace PadForge.Services
         {
             var list = new List<BitmapSource>();
             if (string.IsNullOrEmpty(frames)) return list;
-            foreach (var part in frames.Split(','))
+            foreach (var part in frames.Split(',', MaxFrames + 1))
             {
                 if (list.Count == MaxFrames) break;
                 var picture = FramePicture(KeyboardScreenKind.Overlay, part);
@@ -1283,14 +1309,17 @@ namespace PadForge.Services
 
         /// <summary>One entry of a Show Keyboard Screen action's pictures,
         /// decoded no larger than the kind's screen, or null when it holds no
-        /// picture. <see cref="DecodeFrames"/> skips such an entry.</summary>
+        /// picture. <see cref="DecodeFrames"/> skips such an entry. A picture
+        /// larger than any that <see cref="ImportFrame"/> makes counts as
+        /// none.</summary>
         internal static BitmapSource FramePicture(KeyboardScreenKind kind, string part)
         {
             byte[] png;
             try { png = Convert.FromBase64String((part ?? string.Empty).Trim()); }
             catch (FormatException) { return null; }
             var (width, height) = KeyboardScreenFormats.SizeOf(kind);
-            return BoundedBitmap.FromBytes(png, width, height, scaleUp: kind != KeyboardScreenKind.Overlay);
+            return BoundedBitmap.FromBytes(png, width, height, scaleUp: kind != KeyboardScreenKind.Overlay,
+                maxSide: KeyboardScreenFormats.OverlayFrameSide);
         }
 
         /// <summary>A picture file as one Show Keyboard Screen frame: fitted to

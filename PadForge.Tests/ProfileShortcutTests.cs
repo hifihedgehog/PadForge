@@ -331,5 +331,30 @@ namespace PadForge.Tests
             var held = Record(Guid.Empty, () => Push(32768));
             Assert.False(Held(held));
         }
+
+        /// <summary>A shortcut to a profile that has been deleted does
+        /// nothing, as a macro's does. One to a profile there is, and one to
+        /// Default, ask for it.</summary>
+        [Theory]
+        [InlineData("gone", "\0")]
+        [InlineData("p1", "p1")]
+        [InlineData(null, null)]
+        public void AShortcutToADeletedProfile_DoesNothing(string target, string asked)
+        {
+            var saved = SettingsManager.Profiles;
+            try
+            {
+                SettingsManager.Profiles = new() { new ProfileData { Id = "p1", Name = "Racing" } };
+                var engine = new InputManager();
+                typeof(InputManager).GetMethod("HandleGlobalMacroAction", Any)!.Invoke(engine,
+                    new object[] { new GlobalMacroData { SwitchMode = SwitchProfileMode.Specific, TargetProfileId = target } });
+                Assert.Equal(asked, engine.PendingProfileSwitchId);
+                Assert.Equal(asked != "\0", engine.PendingProfileSwitchIsManual);
+            }
+            finally
+            {
+                SettingsManager.Profiles = saved;
+            }
+        }
     }
 }

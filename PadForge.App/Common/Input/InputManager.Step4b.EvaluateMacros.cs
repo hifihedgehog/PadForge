@@ -9004,8 +9004,16 @@ namespace PadForge.Common.Input
                 : normalized <= threshold;
         }
 
+        /// <summary>A shortcut of the Profiles page. One whose profile has been
+        /// deleted does nothing, as the action below: asked for all the same,
+        /// it ended a script's hold, kept the games' own switches off and
+        /// announced Default.</summary>
         private void HandleGlobalMacroAction(GlobalMacroData gm)
-            => RunProfileShortcut(gm.SwitchMode, gm.TargetProfileId);
+        {
+            if (gm.SwitchMode == SwitchProfileMode.Specific && gm.TargetProfileId != null
+                && !Array.Exists(ProfilesSnapshot(), p => p.Id == gm.TargetProfileId)) return;
+            RunProfileShortcut(gm.SwitchMode, gm.TargetProfileId);
+        }
 
         /// <summary>A Profile Shortcut action (#561), shared by both dispatch
         /// switches. One that names a profile switches only when a profile

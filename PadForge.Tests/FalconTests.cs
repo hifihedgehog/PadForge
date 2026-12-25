@@ -1324,6 +1324,108 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A force fills the motor levels too, for pads that have no
+        /// force feedback. A Falcon plays the force, on this PC and on another
+        /// one, so only rumble shakes and kicks its handle.</summary>
+        [Theory]
+        [InlineData(FfbEffectTypes.Const)]
+        [InlineData(FfbEffectTypes.Sine)]
+        [InlineData(FfbEffectTypes.Spring)]
+        public void AForceMovesTheHandle_AndOnlyRumbleShakesIt(uint type)
+        {
+            var savedSettings = SettingsManager.UserSettings;
+            var savedSend = RemoteLinkOutputRouter.SendOutput;
+            var falcon = new FalconDevice(new ScriptedFalcon(), 0, 0, 82);
+            var local = new UserDevice();
+            local.LoadFromExternalDevice(falcon);
+            local.IsOnline = true;
+            var peer = new RemotePeerDevice(new RemotePeerDeviceInfo
+            {
+                PeerFingerprintHex = "owner", PeerLocalDeviceId = Guid.NewGuid().ToString("N"), HasRumble = true,
+                VendorId = falcon.VendorId, ProductId = falcon.ProductId, NumAxes = 3, NumButtons = 4,
+                InputDeviceType = InputDeviceType.NovintFalcon,
+            });
+            var remote = new UserDevice();
+            remote.LoadFromExternalDevice(peer);
+            Vibration shipped = null;
+            RemoteLinkOutputRouter.Register(peer.DevicePath, "owner", 0);
+            RemoteLinkOutputRouter.SendOutput = (_, _, bytes) =>
+            {
+                Assert.True(OutputEffectCodec.TryDecode(bytes, out var effect));
+                shipped = effect.Vibration;
+            };
+            try
+            {
+                var ps = new PadSetting { ForceOverall = "100" };
+                SettingsManager.UserSettings = new SettingsCollection();
+                foreach (var device in new[] { local, remote })
+                {
+                    var setting = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = 0 };
+                    setting.SetPadSetting(ps);
+                    SettingsManager.UserSettings.Items.Add(setting);
+                }
+                var manager = new InputManager();
+                (double Heavy, double Light, bool Effect) Handle()
+                {
+                    PollFeedback(manager, local);
+                    PollFeedback(manager, remote);
+                    var game = falcon.Handoff.Game;
+                    // The other PC's Falcon gets the same.
+                    Assert.Equal(game.Heavy > 0, shipped.LeftMotorSpeed > 0);
+                    Assert.Equal(game.Light > 0, shipped.RightMotorSpeed > 0);
+                    Assert.Equal(game.HasEffect, shipped.HasDirectionalData || shipped.HasConditionData);
+                    return (game.Heavy, game.Light, game.HasEffect);
+                }
+
+                // What the decoder writes for one effect at 80%.
+                var state = manager.VibrationStates[0];
+                state.LeftMotorSpeed = state.RightMotorSpeed = 26214;
+                state.HasDirectionalData = true;
+                state.EffectType = type;
+                state.SignedMagnitude = 8000;
+                state.Period = 40;
+                state.DeviceGain = 255;
+                if (type == FfbEffectTypes.Spring)
+                {
+                    state.HasConditionData = true;
+                    state.ConditionAxisCount = 1;
+                    state.ConditionAxes = new[] { new ConditionAxisData
+                    {
+                        PositiveCoefficient = 8000, NegativeCoefficient = 8000,
+                        PositiveSaturation = 10000, NegativeSaturation = 10000,
+                    } };
+                }
+                Assert.Equal((0.0, 0.0, true), Handle());
+
+                // A macro's rumble joins the force.
+                manager.MacroRumbleOverrides[0].FireSticky(50, 0);
+                var joined = Handle();
+                Assert.Equal(0.5, joined.Heavy, 2);
+                Assert.Equal((0.0, true), (joined.Light, joined.Effect));
+                manager.MacroRumbleOverrides[0].Clear();
+
+                // The user's own constant force pushes the handle alone too.
+                state.HasDirectionalData = state.HasConditionData = false;
+                state.LeftMotorSpeed = state.RightMotorSpeed = 0;
+                ps.ConstantForceEnabled = "1";
+                ps.ConstantForceX = "1";
+                Assert.Equal((0.0, 0.0, true), Handle());
+                ps.ConstantForceEnabled = "0";
+
+                // Rumble with no force shakes the handle as before.
+                state.LeftMotorSpeed = 65535;
+                Assert.Equal((1.0, 0.0, false), Handle());
+            }
+            finally
+            {
+                SettingsManager.UserSettings = savedSettings;
+                RemoteLinkOutputRouter.SendOutput = savedSend;
+                RemoteLinkOutputRouter.Unregister(peer.DevicePath);
+                RemoteLinkOutputRouter.ReleaseDevice(local.DevicePath);
+                falcon.Dispose();
+            }
+        }
+
         // ── A scripted Falcon ──
 
         private sealed class ScriptedFalcon : IFalconLink

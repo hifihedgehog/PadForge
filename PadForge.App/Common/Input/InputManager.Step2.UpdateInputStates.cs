@@ -1033,6 +1033,8 @@ namespace PadForge.Common.Input
             // passes the SDL gate with no SDL rumble of its own.
             var falcon = ud.Device as PadForge.Common.Input.Falcon.FalconDevice;
             bool isFalcon = falcon != null;
+            // This PC's Falcon or one on another PC.
+            bool forceOnHandle = isFalcon || ud.Device?.GetInputDeviceType() == InputDeviceType.NovintFalcon;
             if (!isXboxImpulse && !isVendorFfb && !isPadixConverter && !isBlissBox && !isPeripheralHaptic)
             {
                 if (ud.Device == null || (!isFalcon && !ud.Device.HasRumble && !ud.Device.HasHaptic))
@@ -1261,6 +1263,18 @@ namespace PadForge.Common.Input
                 var raw = VibrationStates[padIndex];
                 if (raw == null) continue;
 
+                // A game's force reaches the motor levels too, for pads that
+                // have no force feedback. A Falcon plays the force itself, so
+                // those levels neither shake nor kick its handle. Rumble that
+                // joins below still does.
+                if (forceOnHandle && (raw.HasDirectionalData || raw.HasConditionData))
+                {
+                    var force = CaptureDirectional(raw, ref _falconForceScratch);
+                    force.LeftTriggerMotorSpeed = raw.LeftTriggerMotorSpeed;
+                    force.RightTriggerMotorSpeed = raw.RightTriggerMotorSpeed;
+                    raw = force;
+                }
+
                 // Haptics a game plays as audio on the slot's DualSense
                 // persona join as rumble, unless this device plays the haptic
                 // track itself (discussion #522, PersonaHapticRumble). They
@@ -1284,6 +1298,12 @@ namespace PadForge.Common.Input
 
                 if (_constantForceScratch == null) _constantForceScratch = new Vibration();
                 var effective = ConstantForceEvaluator.Resolve(withMacro, devicePs, _constantForceScratch);
+                // The user's constant force comes with such levels as well.
+                if (forceOnHandle && ReferenceEquals(effective, _constantForceScratch))
+                {
+                    effective.LeftMotorSpeed = 0;
+                    effective.RightMotorSpeed = 0;
+                }
 
                 // Constant-trigger-force evaluator: trigger-motor analogue
                 // of ConstantForceEvaluator. When game/macro trigger
@@ -2296,6 +2316,9 @@ namespace PadForge.Common.Input
             scratch.ConditionAxes = src.ConditionAxes;
             return scratch;
         }
+
+        // A slot's force without its main motor levels, for a Falcon.
+        private Vibration _falconForceScratch;
 
         // Same shape as _constantForceScratch but for the macro rumble
         // merge layer that runs ahead of constant-force resolution.

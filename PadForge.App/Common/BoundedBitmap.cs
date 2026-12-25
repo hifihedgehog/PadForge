@@ -17,7 +17,7 @@ namespace PadForge.Common
     /// calculation of the missing one multiplies in 32 bits. The bound is on
     /// the bitmap returned: reading the header still sets up the decoder,
     /// which lists every frame of a multi-frame picture, and the callers'
-    /// 16 MB read bound is what limits that.</para>
+    /// bound on the file is what limits that.</para>
     ///
     /// <para>A picture wider than the box's shape decodes as a width bound
     /// always decoded it. A taller one now fits the box's height instead: in a

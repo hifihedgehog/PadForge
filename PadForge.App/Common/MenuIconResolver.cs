@@ -194,16 +194,17 @@ namespace PadForge.Common
         }
 
         /// <summary>A file's bytes, or null when it is empty, past
-        /// <see cref="MaxIconFileBytes"/>, or not there. One open handle gives
-        /// both the length and the bytes, so a file replaced after its size was
-        /// looked at cannot bring a larger one in, and a file that grows while
-        /// it is read is read to the length the handle gave.</summary>
-        internal static byte[] ReadCapped(string path)
+        /// <paramref name="most"/> bytes, an icon's unless the caller says
+        /// otherwise, or not there. One open handle gives both the length and
+        /// the bytes, so a file replaced after its size was looked at cannot
+        /// bring a larger one in, and a file that grows while it is read is
+        /// read to the length the handle gave.</summary>
+        internal static byte[] ReadCapped(string path, long most = MaxIconFileBytes)
         {
             if (string.IsNullOrEmpty(path)) return null;
             using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             long length = file.Length;
-            if (length == 0 || length > MaxIconFileBytes) return null;
+            if (length == 0 || length > most) return null;
             var bytes = new byte[length];
             int read = 0;
             while (read < bytes.Length)

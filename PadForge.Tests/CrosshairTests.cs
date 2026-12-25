@@ -208,6 +208,18 @@ namespace PadForge.Tests
             return stream.ToArray();
         }
 
+        /// <summary>A black picture in a format of few bits, for the sizes
+        /// that would take long to draw.</summary>
+        private static byte[] BlackPng(PixelFormat format, int width, int height)
+        {
+            int stride = (width * format.BitsPerPixel + 7) / 8;
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, format, null, new byte[stride * height], stride)));
+            using var stream = new MemoryStream();
+            encoder.Save(stream);
+            return stream.ToArray();
+        }
+
         /// <summary>A picture file, deleted when the test ends.</summary>
         private static void WithPicture(int width, int height, Func<int, int, (byte B, byte G, byte R, byte A)> pixel, Action<string> test)
         {
@@ -537,6 +549,41 @@ namespace PadForge.Tests
                 File.WriteAllText(path, "not a picture");
                 File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddMinutes(2));
                 Assert.Null(CrosshairPictures.Load(path));
+            }));
+
+        /// <summary>A profile names the picture, and a small file can hold one
+        /// that fills the memory once it is decoded. So one past the largest
+        /// size a crosshair is drawn at is decoded to fit it, and one far past
+        /// it, or in a file past its bound, is no picture.</summary>
+        [Fact]
+        public void ALargePicture_IsDecodedToFit_AndOnePastTheBoundsIsNone()
+            => OnSta(() => WithPicture(2, 2, (_, _) => (0, 0, 255, 255), path =>
+            {
+                int minutes = 0;
+                BitmapSource Read(byte[] bytes)
+                {
+                    File.WriteAllBytes(path, bytes);
+                    File.SetLastWriteTimeUtc(path, DateTime.UtcNow.AddMinutes(++minutes));
+                    return CrosshairPictures.Load(path);
+                }
+
+                // The largest size a crosshair is drawn at, 68 million pixels,
+                // and 260 million. The second is wide, so it takes little
+                // memory once it is decoded to fit.
+                int most = (int)CrosshairData.MaxImageSize;
+                Assert.Equal(most, Read(BlackPng(PixelFormats.BlackWhite, most, most)).PixelWidth);
+                var fitted = Read(BlackPng(PixelFormats.Gray8, 40_000, 1_700));
+                Assert.Equal((most, 340), (fitted.PixelWidth, fitted.PixelHeight));
+                Assert.True(fitted.IsFrozen);
+                Assert.Null(Read(BlackPng(PixelFormats.BlackWhite, 40_000, 6_500)));
+
+                // A file as large as a 4K screen without compression, and one
+                // past the bound.
+                byte[] file = Png(2, 2, (_, _) => (0, 0, 255, 255));
+                Array.Resize(ref file, 3840 * 2160 * 4);
+                Assert.Equal(2, Read(file).PixelWidth);
+                Array.Resize(ref file, most * most + 1);
+                Assert.Null(Read(file));
             }));
 
         /// <summary>The cache keeps the pictures read last, one for each

@@ -25,6 +25,10 @@ namespace PadForge.Common.Crosshairs
         /// longest ago.</summary>
         private static long s_reads;
 
+        /// <summary>The most pixels a picture is kept with, the largest size
+        /// a crosshair is drawn at. Its file has as many bytes at most.</summary>
+        private const long MostPixels = (long)PadForge.Services.CrosshairData.MaxImageSize * (long)PadForge.Services.CrosshairData.MaxImageSize;
+
         /// <summary>The picture in a file, or null when there is none or it
         /// cannot be read. The path is stored as PadForge stores a picked
         /// file (IconPackageManager.MakeStoredPath): relative to PadForge's
@@ -43,12 +47,31 @@ namespace PadForge.Common.Crosshairs
                         s_cache[path] = (hit.Written, hit.Picture, ++s_reads);
                         return hit.Picture;
                     }
-                using var stream = new MemoryStream(File.ReadAllBytes(path));
-                var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                // The path comes with a profile, and a file of any size can be
+                // there, or a small one that fills the memory once decoded. So
+                // the file has a bound, the frames are only listed, and the
+                // largest alone is decoded. Where that would take more memory
+                // than MostPixels at 32 bits each, as for a phone's photo of
+                // 108 megapixels, the file's first picture is decoded to fit
+                // the largest size a crosshair is drawn at. One past four
+                // times that number is no picture, since the window waits
+                // while it is read.
+                byte[] file = MenuIconResolver.ReadCapped(path, MostPixels);
+                if (file == null) return null;
+                using var stream = new MemoryStream(file, writable: false);
+                var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.DelayCreation,
+                    BitmapCacheOption.None);
                 BitmapSource largest = null;
                 foreach (var frame in decoder.Frames)
                     if (largest == null || (long)frame.PixelWidth * frame.PixelHeight > (long)largest.PixelWidth * largest.PixelHeight)
                         largest = frame;
+                if (largest == null) return null;
+                long pixels = (long)largest.PixelWidth * largest.PixelHeight;
+                if (pixels > 4 * MostPixels) return null;
+                const int side = (int)PadForge.Services.CrosshairData.MaxImageSize;
+                largest = pixels * Math.Max(32, largest.Format.BitsPerPixel) > 32 * MostPixels
+                    ? BoundedBitmap.FromBytes(file, side, side, scaleUp: false)
+                    : new CachedBitmap(largest, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
                 if (largest == null) return null;
                 if (largest.CanFreeze) largest.Freeze();
                 lock (s_cache)
@@ -60,7 +83,8 @@ namespace PadForge.Common.Crosshairs
                 return largest;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException
-                or FormatException or ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException)
+                or FormatException or ArgumentException or InvalidOperationException or OverflowException or OutOfMemoryException
+                or System.Runtime.InteropServices.COMException)
             {
                 return null;
             }

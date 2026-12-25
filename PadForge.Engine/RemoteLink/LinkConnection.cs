@@ -19,6 +19,10 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>Whether each message is one datagram. The network cuts up
         /// a long one, and some routers pass no part of it on.</summary>
         bool SendsDatagrams => false;
+
+        /// <summary>Whether the other side has left. What it sent before that is
+        /// still there to read.</summary>
+        bool OtherSideLeft => false;
     }
 
     /// <summary>What a first-contact peer presents for the human grant.</summary>
@@ -167,6 +171,8 @@ namespace PadForge.Engine.RemoteLink
                 }) ?? false;
                 if (!approval.Approved)
                     throw new LinkConnectionException("Pairing rejected by the user.");
+                // The peer can have been revoked while the question was open.
+                UpdateTrust(() => { });
             }
             // KnownAutoSelect / KnownManual: already pinned, the signature proved possession.
 
@@ -205,8 +211,15 @@ namespace PadForge.Engine.RemoteLink
             // side says no, closes the question or goes away, this side keeps
             // nothing, and the next try asks both again.
             if (approval != null)
+            {
+                // The peer can have said yes and left while the question was still
+                // open here. Its list is there then, and it has pinned nothing. On a
+                // datagram channel nobody confirms this side's list then, so that
+                // one never gets this far.
+                if (channel.OtherSideLeft) throw new LinkConnectionException("Control channel closed.");
                 UpdateTrust(() => trust.Grant(result.PeerStaticPublicKey, name: "", pairedUtc: nowUtc, reconnect: true,
                     gamepadOnly: approval.GamepadOnly, allowRemoteAssignments: approval.AllowRemoteAssignments));
+            }
 
             // Derive and persist the pairwise DHT rendezvous capability (#294)
             // on the FIRST handshake that lacks one. Both peers run this in the

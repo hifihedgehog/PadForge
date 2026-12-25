@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
@@ -34,6 +36,46 @@ namespace PadForge.Tests
         };
 
         private static readonly byte[] Caps = { 1, 0 };
+
+        /// <summary>One PC says yes, sends its list and leaves while the question
+        /// is still open on the other. Its list waits there. The late yes must not
+        /// keep a PC that has kept nothing itself.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task AYesAfterTheOtherPcLeft_KeepsNothing(bool initiatorLeaves)
+        {
+            using var door = new TcpListener(IPAddress.Loopback, 0);
+            door.Start();
+            using var one = new TcpClient();
+            Task<TcpClient> comes = door.AcceptTcpClientAsync();
+            await one.ConnectAsync((IPEndPoint)door.LocalEndpoint);
+            using var two = await comes;
+            using var left = new ManualResetEventSlim();
+            using var gone = new CancellationTokenSource();
+            var trust = new PeerTrustStore();
+            Task<LinkConnectionResult> Pairs(TcpClient client, bool leaves) => Task.Run(() =>
+            {
+                var channel = new TcpControlChannel(client.GetStream());
+                var self = PeerIdentity.Generate();
+                var store = leaves ? new PeerTrustStore() : trust;
+                Func<PendingPairing, PairingApproval> answer = _ => leaves || left.Wait(10_000);
+                var ct = leaves ? gone.Token : CancellationToken.None;
+                return leaves == initiatorLeaves
+                    ? LinkConnection.RunInitiatorAsync(channel, self, store, new[] { PadInfo() }, Caps, answer, "2026-12-25T00:00:00Z", ct)
+                    : LinkConnection.RunResponderAsync(channel, self, store, new[] { PadInfo() }, Caps, answer, "2026-12-25T00:00:00Z", ct);
+            });
+            Task<LinkConnectionResult> leaving = Pairs(one, leaves: true), staying = Pairs(two, leaves: false);
+            await Task.Delay(300); // the list of the PC that leaves has gone out
+            // On a network the word of the end is there before the answer to a
+            // later write, so the end alone is sent here.
+            one.Client.Shutdown(SocketShutdown.Send);
+            gone.Cancel();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => leaving);
+            left.Set();
+            await Assert.ThrowsAsync<LinkConnectionException>(() => staying);
+            Assert.Empty(trust.Peers);
+        }
 
         [Fact]
         public async Task Pairing_EstablishesExchangesDevicesAndKeysCarryInput()

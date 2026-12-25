@@ -1334,6 +1334,7 @@ namespace PadForge.Engine.RemoteLink
         /// relay the code names, HELLO the host's code-derived key until it
         /// acknowledges, then run the UNMODIFIED handshake on the code's
         /// channel. No lookup, so this works wherever the relay is reachable.
+        /// The timeout is for reaching the host.
         /// </summary>
         public async Task<bool> ConnectByCodeRelayAsync(
             Dht.CodeRendezvous.RelayRendezvous rdv, IReadOnlyList<RemotePeerDeviceInfo> exposeLocal,
@@ -1373,6 +1374,9 @@ namespace PadForge.Engine.RemoteLink
                 catch (OperationCanceledException) { SdlDiagLog.WriteLine("RELAY dial: host never answered"); return false; }
                 finally { helloCts.Cancel(); }
                 SdlDiagLog.WriteLine("RELAY dial: host answered, handshaking");
+                // First contact waits for a person on each side from here on, and
+                // the host gives them as long.
+                linked.CancelAfter(TimeSpan.FromSeconds(HandshakeTimeoutSeconds));
 
                 bool asInitiator = CompareKeys(relay.PublicKey, rdv.PublicKey) < 0;
                 var adapter = new RelayControlAdapter(relay, rdv.PublicKey);

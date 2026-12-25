@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Buffers.Binary;
 using System.IO;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -26,6 +27,18 @@ namespace PadForge.Engine.RemoteLink
         private readonly byte[] _recvLenBuf = new byte[4];
 
         public TcpControlChannel(Stream stream) => _stream = stream ?? throw new ArgumentNullException(nameof(stream));
+
+        /// <summary>A connection the other side has ended reads as ready with
+        /// nothing in it.</summary>
+        public bool OtherSideLeft
+        {
+            get
+            {
+                if (_stream is not NetworkStream { Socket: var socket }) return false;
+                try { return socket.Poll(0, SelectMode.SelectRead) && socket.Available == 0; }
+                catch (Exception gone) when (gone is SocketException or ObjectDisposedException) { return true; }
+            }
+        }
 
         public async Task SendAsync(byte[] message, CancellationToken ct)
         {

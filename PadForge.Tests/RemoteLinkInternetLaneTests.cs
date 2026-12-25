@@ -244,11 +244,13 @@ namespace PadForge.Tests
         }
 
         /// <summary>A code that was copied before its renewal reaches this PC over
-        /// the relay afterward, while the new one is listened on as well. The call
-        /// keeps that relay open past the end of the code's time and past the next
-        /// renewal. Once the call has ended, the code ends too and the new ones
-        /// stay. Turned off during the call, Remote Link tells its end while
-        /// everything that hears it is still there, and nothing afterward.</summary>
+        /// the relay afterward, while the new one is listened on as well. The person
+        /// who calls takes longer over the digits than the call had to get through,
+        /// and the host waits. The call keeps that relay open past the end of the
+        /// code's time and past the next renewal. Once the call has ended, the code
+        /// ends too and the new ones stay. Turned off during the call, Remote Link
+        /// tells its end while everything that hears it is still there, and nothing
+        /// afterward.</summary>
         [Theory]
         [InlineData(false)]
         [InlineData(true)]
@@ -258,7 +260,7 @@ namespace PadForge.Tests
             var now = start;
             using var relay = new LocalRelay();
             var other = PeerIdentity.Generate();
-            using var caller = new LinkServer(other, new PeerTrustStore(), _ => true);
+            using var caller = new LinkServer(other, new PeerTrustStore(), _ => { Thread.Sleep(2300); return true; });
             Assert.True(caller.Start(0, IPAddress.Loopback));
             Run((vm, service, link, self, until) =>
             {
@@ -285,7 +287,7 @@ namespace PadForge.Tests
                 var dial = new IrohRelayClient();
                 Ends(Task.Run(() => relay.Connect(dial, copied.Host, caller)));
                 typeof(LinkServer).GetField("_relayDial", Inside).SetValue(caller, dial);
-                Task<bool> call = caller.ConnectByCodeRelayAsync(copied, Array.Empty<RemotePeerDeviceInfo>(), TimeSpan.FromSeconds(9));
+                Task<bool> call = caller.ConnectByCodeRelayAsync(copied, Array.Empty<RemotePeerDeviceInfo>(), TimeSpan.FromSeconds(2));
                 Ends(call);
                 Assert.True(call.Result);
                 Assert.True(until(() => link.IsPeerConnected(other.FingerprintHex)));

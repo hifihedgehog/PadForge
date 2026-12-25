@@ -291,6 +291,37 @@ namespace PadForge.Tests
             Assert.Equal(0.0, set.Rows[0].Sources[0].ParamRangeOuter);
         }
 
+        /// <summary>A stick's range has a field for each half of its travel. A
+        /// setting that was on a controller before has 100 written out in both,
+        /// and an imported range is for the whole stick, so it lands in both.
+        /// A half the user set is theirs.</summary>
+        [Theory]
+        [InlineData("LeftThumbAxisX", nameof(PadSetting.LeftThumbMaxRangeX), nameof(PadSetting.LeftThumbMaxRangeXNeg))]
+        [InlineData("LeftThumbAxisY", nameof(PadSetting.LeftThumbMaxRangeY), nameof(PadSetting.LeftThumbMaxRangeYNeg))]
+        [InlineData("RightThumbAxisX", nameof(PadSetting.RightThumbMaxRangeX), nameof(PadSetting.RightThumbMaxRangeXNeg))]
+        [InlineData("RightThumbAxisY", nameof(PadSetting.RightThumbMaxRangeY), nameof(PadSetting.RightThumbMaxRangeYNeg))]
+        public void AnOuterRangeLandsOnBothHalvesOfTheTravel(string target, string positive, string negative)
+        {
+            string Get(PadSetting ps, string name) => (string)typeof(PadSetting).GetProperty(name).GetValue(ps);
+            void Set(PadSetting ps, string name, string value) => typeof(PadSetting).GetProperty(name).SetValue(ps, value);
+
+            foreach (string before in new[] { null, "", "100" })
+            {
+                ArrangeRow(target, s => s.ParamRangeOuter = 0.80);
+                var ps = new PadSetting();
+                Set(ps, positive, "100");
+                Set(ps, negative, before);
+                Assert.True(WorkshopTuningApplier.ApplyToAssignedDevice(Slot, ps));
+                Assert.Equal(("80", "80"), (Get(ps, positive), Get(ps, negative)));
+            }
+
+            ArrangeRow(target, s => s.ParamRangeOuter = 0.80);
+            var own = new PadSetting();
+            Set(own, negative, "60");
+            Assert.True(WorkshopTuningApplier.ApplyToAssignedDevice(Slot, own));
+            Assert.Equal(("80", "60"), (Get(own, positive), Get(own, negative)));
+        }
+
         [Fact]
         public void AStampedGeometryMovesAsOneUnit()
         {

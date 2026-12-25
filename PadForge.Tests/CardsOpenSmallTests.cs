@@ -88,7 +88,7 @@ namespace PadForge.Tests
             ("Pad_More_Stick", "{Binding MoreStateKey}", "Pad_More_Stick",
                 new[] { "{Binding DeadZoneBoth, Mode=TwoWay}", "PresetNameBoth", "ResetSensitivityBothCommand", "CalibrateCenter_Click", "ResetStickSensitivityCommand" },
                 new[] { "CenterOffsetX", "{Binding DeadZoneShapeIndex, Mode=TwoWay", "{Binding DeadZoneX, Mode=TwoWay}", "AntiDeadZoneY", "{Binding Linear, Mode=TwoWay}", "MomentumGlide",
-                        "PresetNameX", "PresetNameY", "CalibrateBoundaryCommand", "MaxRangeYNeg", "Pad_Steering_Header" }),
+                        "PresetNameX", "PresetNameY", "CalibrateBoundaryCommand", "{Binding MaxRangeDown, Mode=TwoWay}", "{Binding MaxRangeUp, Mode=TwoWay}", "Pad_Steering_Header" }),
             // A trigger's typed range and raw values (the world-class pass).
             ("Pad_More_Trigger", "{Binding MoreStateKey}", "Pad_More_Trigger",
                 new[] { "LowerValue=\"{Binding DeadZone, Mode=TwoWay}\"", "{Binding AntiDeadZone, Mode=TwoWay}", "TriggerPresetCombo",

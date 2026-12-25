@@ -464,19 +464,24 @@ namespace PadForge.Common.Input
                 Common.CurveLut.GetOrBuild(ps.RightTriggerSensitivityCurve));
 
             // ── Center offsets (applied before deadzone) ──
-            gp.ThumbLX = ApplyCenterOffset(gp.ThumbLX, TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0));
-            gp.ThumbLY = ApplyCenterOffset(gp.ThumbLY, TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0));
-            gp.ThumbRX = ApplyCenterOffset(gp.ThumbRX, TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0));
-            gp.ThumbRY = ApplyCenterOffset(gp.ThumbRY, TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0));
+            int offLX = CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0));
+            int offLY = CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0));
+            int offRX = CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0));
+            int offRY = CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0));
+            gp.ThumbLX = ApplyCenterOffset(gp.ThumbLX, offLX);
+            gp.ThumbLY = ApplyCenterOffset(gp.ThumbLY, offLY);
+            gp.ThumbRX = ApplyCenterOffset(gp.ThumbRX, offRX);
+            gp.ThumbRY = ApplyCenterOffset(gp.ThumbRY, offRY);
 
-            // ── Circular reshaping (#174): warp the measured boundary onto a
-            //    unit circle BEFORE the dead zone, so the dead-zone and curve
-            //    chain below operates on circle-true values at every angle.
-            //    Null LUT (no calibration) is a no-op. ──
+            // ── Circular reshaping (#174): warp the measured boundary, seen
+            //    from the offset center, onto a unit circle BEFORE the dead
+            //    zone, so the dead-zone and curve chain below operates on
+            //    circle-true values at every angle. Null LUT (no calibration)
+            //    is a no-op. ──
             Common.StickBoundary.Reshape(ref gp.ThumbLX, ref gp.ThumbLY,
-                Common.StickBoundary.GetOrBuild(ps.LeftThumbBoundaryMap));
+                Common.StickBoundary.GetOrBuild(ps.LeftThumbBoundaryMap, offLX, offLY));
             Common.StickBoundary.Reshape(ref gp.ThumbRX, ref gp.ThumbRY,
-                Common.StickBoundary.GetOrBuild(ps.RightThumbBoundaryMap));
+                Common.StickBoundary.GetOrBuild(ps.RightThumbBoundaryMap, offRX, offRY));
 
 
             // ── Dead zones ──
@@ -2233,15 +2238,17 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>
-        /// Applies a center offset correction to a single axis. The offset is a percentage
-        /// of the full axis range (-100 to 100). Applied before deadzone processing.
+        /// A center offset in raw axis counts. The setting is a percentage of the
+        /// full axis range (-100 to 100). The live view asks here too.
         /// </summary>
-        private static short ApplyCenterOffset(short value, double offsetPercent)
-        {
-            if (offsetPercent == 0) return value;
-            int offsetRaw = (int)(offsetPercent / 100.0 * 32768);
-            return (short)Math.Clamp(value + offsetRaw, short.MinValue, short.MaxValue);
-        }
+        internal static int CenterOffsetRaw(double offsetPercent) => (int)(offsetPercent / 100.0 * 32768);
+
+        /// <summary>
+        /// Applies a center offset, from <see cref="CenterOffsetRaw"/>, to a single axis.
+        /// Applied before deadzone processing.
+        /// </summary>
+        private static short ApplyCenterOffset(short value, int offsetRaw)
+            => (short)Math.Clamp(value + offsetRaw, short.MinValue, short.MaxValue);
 
         /// <summary>
         /// Applies deadzone processing to a single axis.
@@ -2613,12 +2620,13 @@ namespace PadForge.Common.Input
                         mrYN = TryParseDoubleStatic(ps.GetRawMapping(sk[13]), mrY);
                         break;
                 }
-                raw.Axes[xi] = ApplyCenterOffset(raw.Axes[xi], cofX);
-                raw.Axes[yi] = ApplyCenterOffset(raw.Axes[yi], cofY);
+                int offX = CenterOffsetRaw(cofX), offY = CenterOffsetRaw(cofY);
+                raw.Axes[xi] = ApplyCenterOffset(raw.Axes[xi], offX);
+                raw.Axes[yi] = ApplyCenterOffset(raw.Axes[yi], offY);
                 // #174: circular reshape before the dead zone, same order and
                 // no-op-when-null semantics as the main gamepad path above.
                 Common.StickBoundary.Reshape(ref raw.Axes[xi], ref raw.Axes[yi],
-                    Common.StickBoundary.GetOrBuild(boundaryMap));
+                    Common.StickBoundary.GetOrBuild(boundaryMap, offX, offY));
                 ApplyDeadZone(ref raw.Axes[xi], ref raw.Axes[yi],
                     dzX, dzY, adzX, adzY, lin, mrX, mrY, mrXN, mrYN, lutX, lutY, dzShape);
                 // NO speed multiplier here. This function serves Extended and
@@ -3191,8 +3199,8 @@ namespace PadForge.Common.Input
             raw.PreDzMouseDeltaY = raw.MouseDeltaY;
 
             // ── Center offsets (applied before deadzone, same as gamepad path) ──
-            raw.MouseDeltaX = ApplyCenterOffset(raw.MouseDeltaX, TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0));
-            raw.MouseDeltaY = ApplyCenterOffset(raw.MouseDeltaY, TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0));
+            raw.MouseDeltaX = ApplyCenterOffset(raw.MouseDeltaX, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0)));
+            raw.MouseDeltaY = ApplyCenterOffset(raw.MouseDeltaY, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0)));
 
             // ── Mouse movement deadzone + sensitivity (uses Left Thumb settings) ──
             // SAFETY FLOOR. The stored default for these is "0", and a stick

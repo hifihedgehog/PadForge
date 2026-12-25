@@ -253,13 +253,19 @@ namespace PadForge.Engine.Data
         /// <summary>Left stick X negative direction (left) max range (1–100%).</summary>
         [XmlElement] public string LeftThumbMaxRangeXNeg { get; set; }
 
-        /// <summary>Left stick Y negative direction (down) max range (1–100%).</summary>
+        /// <summary>Left stick Y max range (1–100%) where the engine's axis
+        /// is negative: the push down on Xbox, PlayStation and Keyboard + Mouse,
+        /// the push up on Nintendo and Extended, whose axis is positive
+        /// downward.</summary>
         [XmlElement] public string LeftThumbMaxRangeYNeg { get; set; }
 
         /// <summary>Right stick X negative direction (left) max range (1–100%).</summary>
         [XmlElement] public string RightThumbMaxRangeXNeg { get; set; }
 
-        /// <summary>Right stick Y negative direction (down) max range (1–100%).</summary>
+        /// <summary>Right stick Y max range (1–100%) where the engine's axis
+        /// is negative: the push down on Xbox, PlayStation and Keyboard + Mouse,
+        /// the push up on Nintendo and Extended, whose axis is positive
+        /// downward.</summary>
         [XmlElement] public string RightThumbMaxRangeYNeg { get; set; }
 
         // ─────────────────────────────────────────────

@@ -1229,7 +1229,7 @@ namespace PadForge.Tests
         [Theory]
         [InlineData("https:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
         [InlineData("http:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
-        [InlineData("http:", false, "To use touch here, open this page again and tick Let It Control This PC Too on the card that STUDY shows.")]
+        [InlineData("http:", false, "To use touch here, open this page again and turn on Let It Control This PC Too on the card that STUDY shows.")]
         public void WithoutTheRight_ATapSaysWhy(string protocol, bool kept, string why)
         {
             var page = Playing(new Page(width: 800, height: 450, protocol: protocol), kept: kept);

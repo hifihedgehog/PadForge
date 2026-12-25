@@ -514,7 +514,7 @@
             : "A finger on the picture does nothing on the PC. Two fingers zoom it.";
         return (TOUCH ? "To use touch here, " : "To use the mouse and the keyboard here, ")
             + (listed ? "turn on Control This PC on PadForge’s Remote Play page on " + pc + "."
-                : "open this page again and tick Let It Control This PC Too on the card that " + pc + " shows.");
+                : "open this page again and turn on Let It Control This PC Too on the card that " + pc + " shows.");
     }
 
     // A tap or a click did nothing. The page says why, once for each time the

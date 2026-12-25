@@ -3901,9 +3901,10 @@ namespace PadForge.ViewModels
 
         /// <summary>The stick X axes this slot's output exposes, as (label, X target, Y target).
         /// Per-stick steering (Winding / Angle) resolves its target against this
-        /// one list, so a standard gamepad (Left/Right) and an Extended custom layout (one entry
+        /// one list, so a standard gamepad (Left/Right), an Extended custom layout (one entry
         /// per thumbstick, using the same interleaved axis layout the rest of the Extended
-        /// pipeline uses) go through the same code.</summary>
+        /// pipeline uses) and Keyboard + Mouse (the mouse, then the scroll wheel) go through
+        /// the same code. An entry's place in it is the index of its stick card.</summary>
         public IReadOnlyList<(string Label, string XTarget, string YTarget)> GetSteerableSticks()
         {
             var list = new List<(string, string, string)>();
@@ -3917,6 +3918,11 @@ namespace PadForge.ViewModels
                         ?? string.Format(Strings.Instance.Extended_Stick_Format, g + 1);
                     list.Add((label, $"RawAxis{sx[g]}", $"RawAxis{sy[g]}"));
                 }
+            }
+            else if (OutputType == VirtualControllerType.KeyboardMouse)
+            {
+                list.Add((Strings.Instance.Pad_MouseMovement, "KbmMouseX", "KbmMouseY"));
+                list.Add((Strings.Instance.Stick_ScrollWheel, "KbmScrollH", "KbmScroll"));
             }
             else
             {
@@ -5927,6 +5933,8 @@ namespace PadForge.ViewModels
                 SyncStickItemFromVm(scroll);
                 scroll.PropertyChanged += OnStickConfigPropertyChanged;
                 StickConfigs.Add(scroll);
+                // The device's steering, as for the sticks below.
+                SteeringReloadCallback?.Invoke();
                 return;
             }
 
@@ -5957,7 +5965,8 @@ namespace PadForge.ViewModels
                 // (#174): gamepad L/R and Extended sticks 0/1, which the Step 3
                 // warp covers. Extended custom sticks 2+ are deferred.
                 var item = new StickConfigItem(i, title, xiIdx, yiIdx, iconLabel,
-                    supportsBoundaryCalibration: i <= 1);
+                    supportsBoundaryCalibration: i <= 1)
+                    { IsYDownPositive = isExtended };
                 SyncStickItemFromVm(item);
                 item.PropertyChanged += OnStickConfigPropertyChanged;
                 StickConfigs.Add(item);
@@ -9419,7 +9428,7 @@ namespace PadForge.ViewModels
                     LeftMaxRangeXNeg, LeftMaxRangeYNeg,
                     LeftSensitivityCurveX, LeftSensitivityCurveY,
                     (DeadZoneShape)LeftDeadZoneShape,
-                    Common.StickBoundary.GetOrBuild(LeftThumbBoundaryMap));
+                    BoundaryFromOffsetCenter(LeftThumbBoundaryMap, LeftCenterOffsetX, LeftCenterOffsetY));
                 StickConfigs[0].LiveX = lvx;
                 StickConfigs[0].LiveY = lvy;
                 StickConfigs[0].RawX = (short)Math.Clamp((lox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
@@ -9446,7 +9455,7 @@ namespace PadForge.ViewModels
                     RightMaxRangeXNeg, RightMaxRangeYNeg,
                     RightSensitivityCurveX, RightSensitivityCurveY,
                     (DeadZoneShape)RightDeadZoneShape,
-                    Common.StickBoundary.GetOrBuild(RightThumbBoundaryMap));
+                    BoundaryFromOffsetCenter(RightThumbBoundaryMap, RightCenterOffsetX, RightCenterOffsetY));
                 StickConfigs[1].LiveX = rvx;
                 StickConfigs[1].LiveY = rvy;
                 StickConfigs[1].RawX = (short)Math.Clamp((rox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
@@ -9476,6 +9485,13 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>The boundary as Step 3 reads it, seen from the stick's
+        /// offset center. The offsets are the page's percentages, in the frame
+        /// the map was captured in.</summary>
+        private static double[] BoundaryFromOffsetCenter(string map, double offsetX, double offsetY)
+            => Common.StickBoundary.GetOrBuild(map,
+                Common.Input.InputManager.CenterOffsetRaw(offsetX), Common.Input.InputManager.CenterOffsetRaw(offsetY));
+
         /// <summary>
         /// Processes both stick axes together through the shape-aware deadzone pipeline.
         /// Uses the same algorithms as Step3's ApplyDeadZone for preview consistency.
@@ -9492,9 +9508,10 @@ namespace PadForge.ViewModels
                 double[] boundaryLut = null,
                 bool boundaryMapInInputFrame = false)
         {
-            // Convert to signed [-1, 1]
-            double sx = (adjNormX - 0.5) * 2.0;
-            double sy = (adjNormY - 0.5) * 2.0;
+            // Convert to signed [-1, 1]. Step 3 clamps the axis after its
+            // center offset, so the preview does as well.
+            double sx = Math.Clamp((adjNormX - 0.5) * 2.0, -1.0, 1.0);
+            double sy = Math.Clamp((adjNormY - 0.5) * 2.0, -1.0, 1.0);
             // #174: circular reshape BEFORE the dead zone, matching Step 3's
             // order, so the preview OUT dot shows the same warp the game gets.
             // The gamepad preview's sy is screen-down; the boundary map is
@@ -9523,16 +9540,16 @@ namespace PadForge.ViewModels
             // Pick max range based on direction of input (mirrors Step3 pipeline).
             double mrXn = (sx >= 0 ? maxRangeX : maxRangeXNeg) / 100.0;
             // Max-range selection must ask the ENGINE's question. Step 3
-            // picks on ny = axisY / 32768, which is raw SDL Y where POSITIVE
-            // IS DOWN. The two gamepad callers hand us screen-up-positive Y
-            // (DeviceThumbLY = 1 - norm), so their sy is inverted relative to
-            // that, and selecting on the bare sy applied MaxRangeY to up and
-            // MaxRangeYNeg to down: the preview's OUT dot disagreed with the
-            // game whenever the two Y ranges differed (round 34). The
-            // Extended caller already previews in the raw.Axes frame and
-            // says so via boundaryMapInInputFrame, the same flag the
-            // boundary-map warp below uses to decide whether to flip. X
-            // needs no equivalent: DeviceThumbLX carries no flip.
+            // picks on ny = axisY / 32768. On a gamepad that axis is negated,
+            // so positive is up, and the two gamepad callers hand us
+            // screen-down-positive Y (DeviceThumbLY = 1 - norm): their sy is
+            // inverted relative to the engine's, and selecting on the bare sy
+            // drew the OUT dot off the game's position whenever the two Y
+            // ranges differed. The Extended caller previews in the raw.Axes
+            // frame, positive down in both places, and says so via
+            // boundaryMapInInputFrame, the same flag the boundary-map warp
+            // above uses to decide whether to flip. X needs no equivalent:
+            // DeviceThumbLX carries no flip.
             double engineSy = boundaryMapInInputFrame ? sy : -sy;
             double mrYn = (engineSy >= 0 ? maxRangeY : maxRangeYNeg) / 100.0;
             if (mrXn <= dzXn) mrXn = Math.Min(dzXn + 0.01, 1.0);
@@ -10105,7 +10122,9 @@ namespace PadForge.ViewModels
 
                 var (vx, ox, vy, oy) = ProcessStickForPreview(
                     normX + stick.CenterOffsetX / 200.0,
-                    normY - stick.CenterOffsetY / 200.0,
+                    // Added, where the gamepad path takes it away: this axis is
+                    // positive downward, and Step 3 adds the offset to it.
+                    normY + stick.CenterOffsetY / 200.0,
                     stick.DeadZoneX, stick.DeadZoneY,
                     stick.AntiDeadZoneX, stick.AntiDeadZoneY,
                     stick.Linear, stick.MaxRangeX, stick.MaxRangeY,
@@ -10114,7 +10133,7 @@ namespace PadForge.ViewModels
                     stick.DeadZoneShape,
                     // Empty for custom sticks 2+ (never calibrated), so this is a
                     // no-op there, matching the runtime's sticks-0/1-only warp.
-                    Common.StickBoundary.GetOrBuild(stick.BoundaryMap),
+                    BoundaryFromOffsetCenter(stick.BoundaryMap, stick.CenterOffsetX, stick.CenterOffsetY),
                     // Extended capture (HardwareRawX/Y) and this preview input
                     // share the raw.Axes frame; no screen-down flip applies.
                     boundaryMapInInputFrame: true);

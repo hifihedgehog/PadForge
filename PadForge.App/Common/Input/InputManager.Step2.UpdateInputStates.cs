@@ -1091,6 +1091,7 @@ namespace PadForge.Common.Input
             if (settings == null) return;
 
             int slotCount = settings.FindByInstanceGuid(ud.InstanceGuid, _instanceGuidBuffer);
+            long hapticNow = Environment.TickCount64;
             if (slotCount == 0)
             {
                 // A Flydigi Apex pad no slot is assigned (#586): its
@@ -1181,6 +1182,7 @@ namespace PadForge.Common.Input
                 }
                 else if (isVendorFfb && !string.IsNullOrEmpty(ud.DevicePath)
                     && _appliedWheelFfb.ContainsKey(ud.DevicePath)
+                    && !WheelRests(ud.DevicePath, hapticNow)
                     && System.Threading.Monitor.TryEnter(ud.OutputSync))
                 {
                     // A vendor wheel or pedal holds its last force in firmware
@@ -1189,7 +1191,9 @@ namespace PadForge.Common.Input
                     // kept pulling for the life of the process. Stop the
                     // family's own force and drop the signature, or a
                     // reassignment would match the stale entry and skip the
-                    // write that re-establishes the force.
+                    // write that re-establishes the force. A wheel that
+                    // refuses its stop keeps its entry and gets another after
+                    // a pause.
                     try
                     {
                         if (!RemoteLinkOutputRouter.IsClaimedByPeer(ud.DevicePath)
@@ -1200,7 +1204,7 @@ namespace PadForge.Common.Input
                                 FanatecRawHidWriter.WritePedalRumble(ud.DevicePath, 0, 0);
                                 _appliedWheelFfb.TryRemove(ud.DevicePath, out _);
                             }
-                            else StopNativeWheel(ud);
+                            else if (!StopNativeWheel(ud)) WheelRefused(ud.DevicePath, hapticNow);
                         }
                     }
                     finally { System.Threading.Monitor.Exit(ud.OutputSync); }
@@ -1237,7 +1241,6 @@ namespace PadForge.Common.Input
             // a loop accumulates stack per iteration).
             Span<byte> atLeftBlock = stackalloc byte[11];
             Span<byte> atRightBlock = stackalloc byte[11];
-            long hapticNow = Environment.TickCount64;
             for (int i = 0; i < slotCount; i++)
             {
                 var us = _instanceGuidBuffer[i];
@@ -1794,6 +1797,10 @@ namespace PadForge.Common.Input
                     }
 
                     bool knownFfb = _appliedWheelFfb.TryGetValue(ud.DevicePath, out var prevFfb);
+                    // A wheel that refused a report gets nothing for a pause, and
+                    // its whole state after it (WheelRefused).
+                    if (knownFfb && prevFfb.Equals(WheelFfbSig.Unknown) && WheelRests(ud.DevicePath, hapticNow)) return;
+                    bool taken = true;
                     if (knownFfb && prevFfb.Equals(ffbSig))
                     {
                         // Unchanged — the wheel already holds this force; skip the HID write.
@@ -1801,18 +1808,18 @@ namespace PadForge.Common.Input
                     else if (isLogitechWheel)
                     {
                         if (hasCond)
-                            LogitechRawHidWriter.WriteCondition(ud.DevicePath, 0, cv.EffectType,
+                            taken = LogitechRawHidWriter.WriteCondition(ud.DevicePath, 0, cv.EffectType,
                                 ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                                 (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
                                 LogitechRawHidWriter.HasFrictionCap(ud.ProdId));
-                        else if (wheelForce == 0) LogitechRawHidWriter.WriteStopEffect(ud.DevicePath, 0);
-                        else LogitechRawHidWriter.WriteConstantForce(ud.DevicePath, 0, wheelForce);
+                        else if (wheelForce == 0) taken = LogitechRawHidWriter.WriteStopEffect(ud.DevicePath, 0);
+                        else taken = LogitechRawHidWriter.WriteConstantForce(ud.DevicePath, 0, wheelForce);
                     }
                     else if (isFanatecWheel)
                     {
                         // The game's condition and the constant force play at once, each
                         // in its own slot (WriteFanatecGameForce).
-                        WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, cv.EffectType,
+                        taken = WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, hasCond, cv.EffectType,
                             ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                             (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
                             wheelForce, acMag, forceChanged: !knownFfb || !prevFfb.HasCond || prevFfb.Force != ffbSig.Force);
@@ -1820,16 +1827,23 @@ namespace PadForge.Common.Input
                     else // Thrustmaster wheel
                     {
                         if (hasCond)
-                            ThrustmasterRawHidWriter.WriteCondition(ud.DevicePath, cv.EffectType,
+                            taken = ThrustmasterRawHidWriter.WriteCondition(ud.DevicePath, cv.EffectType,
                                 ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                                 (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain);
                         else if (gamePeriodic)
                             // T300 firmware runs the waveform onboard (higher fidelity than
                             // host sampling). Pass the un-sampled steering peak as the amplitude,
                             // not the sampled level, which crosses zero mid-waveform.
-                            ThrustmasterRawHidWriter.WritePeriodic(ud.DevicePath, cv.EffectType,
-                                ForceFeedbackState.ComputeWheelSteeringPeak(cv, overallGain), (int)cv.Period);
-                        else ThrustmasterRawHidWriter.WriteConstantForce(ud.DevicePath, wheelForce);
+                            // The writer's longest period is the wheel's, 65535 ms.
+                            taken = ThrustmasterRawHidWriter.WritePeriodic(ud.DevicePath, cv.EffectType,
+                                ForceFeedbackState.ComputeWheelSteeringPeak(cv, overallGain), (int)System.Math.Min(cv.Period, ushort.MaxValue));
+                        else taken = ThrustmasterRawHidWriter.WriteConstantForce(ud.DevicePath, wheelForce);
+                    }
+                    // The wheel holds the force only once it took the report.
+                    if (!taken)
+                    {
+                        WheelRefused(ud.DevicePath, hapticNow);
+                        return;
                     }
                     _appliedWheelFfb[ud.DevicePath] = ffbSig;
 
@@ -1857,7 +1871,7 @@ namespace PadForge.Common.Input
                             // A game's spring had the slot: it goes back in. The pass skips
                             // an unchanged frame, so the next one would not write it.
                             if (hasCond)
-                                WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, true, cv.EffectType,
+                                applied &= WheelCenteringWriter.WriteFanatecGameForce(ud.DevicePath, ud.ProdId, true, cv.EffectType,
                                     ca.PositiveCoefficient, ca.NegativeCoefficient, ca.Offset,
                                     (int)ca.DeadBand, (int)ca.PositiveSaturation, (int)ca.NegativeSaturation, condGain,
                                     wheelForce, acMag, forceChanged: false);
@@ -1874,6 +1888,11 @@ namespace PadForge.Common.Input
                         if (applied) _appliedWheelSettings[ud.DevicePath] = (desRange, desAc);
                         // A peer that drives this wheel later sends its own settings again.
                         RemoteLinkOutputRouter.NoteLocalWheelSettings(ud.DevicePath);
+                        if (!applied)
+                        {
+                            WheelRefused(ud.DevicePath, hapticNow);
+                            return;
+                        }
                     }
 
                     // Centering's own effects (#588): the spring, the damper and the
@@ -1882,8 +1901,13 @@ namespace PadForge.Common.Input
                     // comes after the settings above, whose auto-center is a spring in
                     // a Fanatec base's spring slot: turned off there, Vehicle mode's
                     // spring goes in after it, and left on, the slot stays its own.
-                    WheelCenteringWriter.Apply(ud.DevicePath, ud.VendorId, ud.ProdId, centeringFrame,
+                    bool centered = WheelCenteringWriter.Apply(ud.DevicePath, ud.VendorId, ud.ProdId, centeringFrame,
                         hasCond ? cv.EffectType : 0, autoCenterSpring: isFanatecWheel && acMag > 0);
+                    if (!centered)
+                    {
+                        WheelRefused(ud.DevicePath, hapticNow);
+                        return;
+                    }
 
                     // RPM / shift LEDs from the running game's telemetry (Logitech
                     // 5-LED, Fanatec 9-LED rim, Thrustmaster 15-LED rim). Demand-
@@ -1906,20 +1930,22 @@ namespace PadForge.Common.Input
                         }
                         if (!_appliedLeds.TryGetValue(ud.DevicePath, out int prevMask) || prevMask != mask)
                         {
-                            if (isLogitechWheel) LogitechRawHidWriter.WriteRpmLeds(ud.DevicePath, (byte)mask);
-                            else if (isFanatecWheel) FanatecRawHidWriter.WriteRpmLeds(ud.DevicePath, mask);
-                            else ThrustmasterRawHidWriter.WriteRpmLeds(ud.DevicePath, mask);
+                            bool lit = isLogitechWheel ? LogitechRawHidWriter.WriteRpmLeds(ud.DevicePath, (byte)mask)
+                                : isFanatecWheel ? FanatecRawHidWriter.WriteRpmLeds(ud.DevicePath, mask)
+                                : ThrustmasterRawHidWriter.WriteRpmLeds(ud.DevicePath, mask);
                             _appliedLeds[ud.DevicePath] = mask;
                             RemoteLinkOutputRouter.NoteLocalWheelSettings(ud.DevicePath);
+                            if (!lit) WheelRefused(ud.DevicePath, hapticNow);
                         }
                     }
                     else if (_appliedLeds.TryGetValue(ud.DevicePath, out int litMask) && litMask != 0)
                     {
                         // Feature turned off — clear the strip once.
-                        if (isLogitechWheel) LogitechRawHidWriter.WriteRpmLeds(ud.DevicePath, 0);
-                        else if (isFanatecWheel) FanatecRawHidWriter.WriteRpmLeds(ud.DevicePath, 0);
-                        else if (isThrustmasterWheel) ThrustmasterRawHidWriter.WriteRpmLeds(ud.DevicePath, 0);
+                        bool dark = isLogitechWheel ? LogitechRawHidWriter.WriteRpmLeds(ud.DevicePath, 0)
+                            : isFanatecWheel ? FanatecRawHidWriter.WriteRpmLeds(ud.DevicePath, 0)
+                            : ThrustmasterRawHidWriter.WriteRpmLeds(ud.DevicePath, 0);
                         _appliedLeds[ud.DevicePath] = 0;
+                        if (!dark) WheelRefused(ud.DevicePath, hapticNow);
                     }
                 }
                 return;
@@ -2029,17 +2055,20 @@ namespace PadForge.Common.Input
         /// otherwise, so a slot that lets the wheel go, an engine that stops
         /// and a process that dies all end here. A wheel on another PC is sent
         /// a frame with no force and no centering. The caller holds the
-        /// device's output gate.
+        /// device's output gate. Returns false when the wheel refused one of
+        /// the reports: it may hold its force still, so it stays noted for
+        /// another stop.
         /// </summary>
-        private void StopNativeWheel(UserDevice ud)
+        private bool StopNativeWheel(UserDevice ud)
         {
             string path = ud.DevicePath;
-            if (string.IsNullOrEmpty(path)) return;
+            if (string.IsNullOrEmpty(path)) return true;
             bool logitech = LogitechRawHidWriter.IsLogitechWheel(ud.VendorId, ud.ProdId);
             bool fanatec = FanatecRawHidWriter.IsFanatecWheel(ud.VendorId, ud.ProdId);
             bool thrustmaster = ThrustmasterRawHidWriter.IsThrustmasterWheel(ud.VendorId, ud.ProdId);
-            if (!logitech && !fanatec && !thrustmaster) return;
+            if (!logitech && !fanatec && !thrustmaster) return true;
 
+            bool taken = true;
             if (RemoteLinkOutputRouter.IsPeerPath(path))
             {
                 // The auto-center level last shipped rides on, so the stop
@@ -2050,17 +2079,43 @@ namespace PadForge.Common.Input
             }
             else
             {
-                if (logitech) LogitechRawHidWriter.WriteStopEffect(path, 0);
-                else if (fanatec) FanatecRawHidWriter.WriteWheelConstantForce(path, 0, ud.ProdId);
-                else ThrustmasterRawHidWriter.WriteStop(path);
+                taken = logitech ? LogitechRawHidWriter.WriteStopEffect(path, 0)
+                    : fanatec ? FanatecRawHidWriter.WriteWheelConstantForce(path, 0, ud.ProdId)
+                    : ThrustmasterRawHidWriter.WriteStop(path);
                 // Spring mode's centering spring stays on a Fanatec base, as it
                 // stays in a Logitech's or a Thrustmaster's firmware.
                 bool autoCenter = fanatec && _appliedWheelSettings.TryGetValue(path, out var held) && held.ac > 0;
-                WheelCenteringWriter.Apply(path, ud.VendorId, ud.ProdId, default, 0, autoCenter);
+                taken &= WheelCenteringWriter.Apply(path, ud.VendorId, ud.ProdId, default, 0, autoCenter);
             }
             WheelCenteringWriter.ResetDevice(path);
-            _appliedWheelFfb.TryRemove(path, out _);
+            if (taken) _appliedWheelFfb.TryRemove(path, out _);
+            else _appliedWheelFfb[path] = WheelFfbSig.Unknown;
             ud.Centering.Reset();
+            return taken;
+        }
+
+        /// <summary>True while a wheel that refused a report is left alone
+        /// (<see cref="WheelRefused"/>).</summary>
+        private bool WheelRests(string devicePath, long now)
+            => _wheelRefusedAt.TryGetValue(devicePath, out long at) && now - at < WheelRefusedPauseMs;
+
+        /// <summary>A wheel on this PC refused a report, so what it holds is
+        /// not what it was sent last. It gets no report for
+        /// <see cref="WheelRefusedPauseMs"/>, and then its whole state, as at
+        /// the first pass that has it: the force, the range and auto-center,
+        /// centering's effects and the lights. It is still noted as holding a
+        /// force, so it gets its stop when its slot lets it go and when the
+        /// engine stops.</summary>
+        private void WheelRefused(string devicePath, long now)
+        {
+            _appliedWheelFfb[devicePath] = WheelFfbSig.Unknown;
+            // The auto-center stays readable for StopNativeWheel.
+            if (_appliedWheelSettings.TryGetValue(devicePath, out var held)) _appliedWheelSettings[devicePath] = (-1, held.ac);
+            if (_appliedLeds.ContainsKey(devicePath)) _appliedLeds[devicePath] = -1;
+            LogitechRawHidWriter.ResetDevice(devicePath);
+            ThrustmasterRawHidWriter.ResetDevice(devicePath);
+            WheelCenteringWriter.ResetDevice(devicePath);
+            _wheelRefusedAt[devicePath] = now;
         }
 
         /// <summary>A Remote Link peer's wheel frame was just written to a
@@ -2140,7 +2195,8 @@ namespace PadForge.Common.Input
             { HasCond = hasCond; Dir = dir; Force = force; Peak = peak; Ac = ac; Effect = effect; Period = period;
               Pc = pc; Nc = nc; Off = off; Db = db; Ps = ps; Ns = ns; CondGain = condGain; }
             /// <summary>What a wheel holds after a writer other than this
-            /// pass wrote to it: no force this pass sends compares equal.</summary>
+            /// pass wrote to it, or after it refused a report: no force this
+            /// pass sends compares equal.</summary>
             public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             public bool Equals(WheelFfbSig o) => HasCond == o.HasCond && Dir == o.Dir && Force == o.Force && Peak == o.Peak
                 && Ac == o.Ac && Effect == o.Effect && Period == o.Period && Pc == o.Pc && Nc == o.Nc && Off == o.Off
@@ -2148,6 +2204,12 @@ namespace PadForge.Common.Input
             public override bool Equals(object o) => o is WheelFfbSig w && Equals(w);
             public override int GetHashCode() => System.HashCode.Combine(Force, Effect, Period, Pc, Nc, Off, CondGain, Ac);
         }
+
+        // When a wheel last refused a report, and how long it is left alone
+        // after that. A wheel that takes none then costs a blocking write in
+        // each pause and not one on every pass.
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> _wheelRefusedAt = new();
+        private const int WheelRefusedPauseMs = 100;
 
         // Per-slot scratch buffer reused across iterations of the
         // ApplyForceFeedback per-slot loop — the evaluator only writes

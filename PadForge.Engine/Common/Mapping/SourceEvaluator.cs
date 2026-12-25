@@ -626,7 +626,7 @@ namespace PadForge.Engine.Common.Mapping
         /// scroll. Stick axes, touchpad output passthrough, and
         /// extended-config axes are absolute-position; for them a
         /// touchpad source should read raw pad position, not deltas.</summary>
-        internal static bool IsRelativeMotionTarget(string target)
+        public static bool IsRelativeMotionTarget(string target)
         {
             if (string.IsNullOrEmpty(target)) return false;
             return target == "KbmMouseX"

@@ -108,13 +108,13 @@ namespace PadForge.Common.Input
         /// stopped first: new-lg4ff never refreshes a slot into another type,
         /// and downloads a slot's effect afresh after a stop (lg4ff_update_slot,
         /// op 3 and then 1). The first slot switched between a game's constant
-        /// force and a game's spring with a refresh.</summary>
+        /// force and a game's spring with a refresh. 0 when the wheel refused
+        /// that stop, and the write goes no further.</summary>
         private static int OpFor(string devicePath, string key, int slot, byte type)
         {
             if (!_loaded.TryGetValue(key, out int held) || held == NoEffect) return 0x1;
             if (held == type) return 0xc;
-            WriteStopEffect(devicePath, slot);
-            return 0x1;
+            return WriteStopEffect(devicePath, slot) ? 0x1 : 0;
         }
 
         /// <summary>Clears the per-slot download/refresh state for a device. Called on
@@ -144,6 +144,7 @@ namespace PadForge.Common.Input
             if (string.IsNullOrEmpty(devicePath)) return false;
             string key = devicePath + "#" + slot;
             int op = OpFor(devicePath, key, slot, 0x00);    // refresh : download
+            if (op == 0) return false;
             byte[] cmd = new byte[7];
             cmd[0] = (byte)((0x10 << slot) | op);
             cmd[1] = 0x00;                                  // FF_CONSTANT effect type
@@ -395,6 +396,7 @@ namespace PadForge.Common.Input
             string key = devicePath + "#" + slot;
             byte type = ffbType == 8 ? (byte)EffSpring : ffbType == 11 && capFriction ? (byte)EffFriction : (byte)EffDamper;
             int op = OpFor(devicePath, key, slot, type);
+            if (op == 0) return false;
 
             // lg4ff: k1 = left_coeff = negative, k2 = right_coeff = positive,
             // clip = right_saturation = positive (calculate_spring/resistance +

@@ -1518,21 +1518,22 @@ namespace PadForge.Services
         // source's steering mode + tunables come from ITS OWN device's PadSetting, and it
         // reads that device's OWN stick axes (so two devices on one slot each get their own
         // wheel with the right axes). A source whose device isn't steering on this channel
-        // is reverted to a plain Direct mapping on its own axis. Returns true if any source
+        // is reverted to a plain Direct mapping on its own axis. An input beside the stick
+        // that is no plain axis is left as it is (TakesSteering). Returns true if any source
         // on the row received a steering kind.
         private static bool ApplySteeringKindToRow(MappingRow row, string target, PadViewModel padVm, int slot)
         {
             if (row?.Sources == null || row.Sources.Count == 0 || padVm == null) return false;
-            // Resolve this row's target to a stick index + its X/Y axis targets, covering both
-            // the standard gamepad pair and an Extended custom layout's numbered sticks.
+            // Resolve this row's target to a stick index + its X/Y axis targets, covering
+            // the standard gamepad pair, an Extended custom layout's numbered sticks and
+            // Keyboard + Mouse's mouse and scroll wheel.
             if (!ResolveSteerTarget(padVm, target, out int stickIdx, out bool rowIsY, out string xTarget, out string yTarget))
                 return false;
             bool any = false;
 
             foreach (var src in row.Sources)
             {
-                if (src == null || Engine.Common.Mapping.SourceEvaluator.IsUnmappedDirect(src)
-                    || src.Kind == "InvertOnHold") continue;
+                if (!TakesSteering(src)) continue;
                 var cfg = ReadDeviceSteering(slot, src.DeviceGuid, stickIdx, padVm);
                 // Motion Lean is NOT stamped here. It's a first-class input descriptor
                 // ("Motion Lean" in the picker) the user maps to an axis like any gyro
@@ -1579,6 +1580,14 @@ namespace PadForge.Services
             }
             return any;
         }
+
+        // The sources a steering mode acts on: one that steers already, and a plain read of an
+        // axis. A button, a flick stick, a pointer, a gyro or a source of another kind on the
+        // same row has no stick to steer with and keeps doing what it does.
+        private static bool TakesSteering(MappingSource src)
+            => src != null && (IsSteeringKind(src.Kind)
+                || ((string.IsNullOrEmpty(src.Kind) || src.Kind == "Direct")
+                    && Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(StripSourcePrefix(src.Descriptor)) >= 0));
 
         private static bool IsSteeringKind(string k)
             => k == "WindingStick" || k == "AngleToAxisX" || k == "AngleToAxisY" || k == "MotionLeanX";
@@ -1629,7 +1638,7 @@ namespace PadForge.Services
                 D($"Stick{stickIdx}SteerDeadZone", 15));
         }
 
-        // Resolves a stick-axis target (standard Left/Right or Extended RawAxis{n}) to a
+        // Resolves a stick-axis target (standard Left/Right, Extended RawAxis{n} or Kbm*) to a
         // stick index + whether it's the Y axis, plus that stick's X/Y targets. One code path
         // for both layouts, driven by the slot's actual sticks (PadViewModel.GetSteerableSticks).
         private static bool ResolveSteerTarget(PadViewModel padVm, string target,
@@ -2000,18 +2009,28 @@ namespace PadForge.Services
         }
 
         // The bare stick-axis descriptor a given device reads for <paramref name="target"/>
-        // (e.g. "Axis 2"), from the UI mappings' primary source or the matching ExtraSource.
-        // Empty when the device has no source on that target.
+        // (e.g. "Axis 2"), from the UI mappings' primary source or its ExtraSources: the
+        // device's first axis there, before a button or a flick stick that shares the row.
+        // Its first input when it has no axis on that target, and empty when it has none.
         private static string GetDeviceAxisDescriptor(PadViewModel padVm, string target, string deviceGuid)
         {
             var m = padVm?.Mappings?.FirstOrDefault(x => x.TargetSettingName == target);
             if (m == null) return "";
-            if (!string.IsNullOrEmpty(m.SourceDescriptor)
-                && string.Equals(m.PrimarySourceDeviceGuid ?? "", deviceGuid ?? "", StringComparison.OrdinalIgnoreCase))
-                return StripSourcePrefix(m.SourceDescriptor);
-            var extra = m.ExtraSources?.FirstOrDefault(e => e != null && !string.IsNullOrEmpty(e.Descriptor)
-                && string.Equals(e.DeviceGuid ?? "", deviceGuid ?? "", StringComparison.OrdinalIgnoreCase));
-            return extra != null ? StripSourcePrefix(extra.Descriptor) : "";
+            string first = "";
+            // True once the device's axis is found.
+            bool Read(string descriptor, string owner)
+            {
+                if (string.IsNullOrEmpty(descriptor)
+                    || !string.Equals(owner ?? "", deviceGuid ?? "", StringComparison.OrdinalIgnoreCase)) return false;
+                string bare = StripSourcePrefix(descriptor);
+                bool axis = Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(bare) >= 0;
+                if (axis || first.Length == 0) first = bare;
+                return axis;
+            }
+            if (Read(m.SourceDescriptor, m.PrimarySourceDeviceGuid) || m.ExtraSources == null) return first;
+            foreach (var e in m.ExtraSources)
+                if (e != null && Read(e.Descriptor, e.DeviceGuid)) break;
+            return first;
         }
 
         // Reverts ONE source to a plain Direct read of its row's own device axis — but only

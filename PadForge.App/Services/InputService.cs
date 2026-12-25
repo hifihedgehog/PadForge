@@ -4850,7 +4850,8 @@ namespace PadForge.Services
                 if (ps != null && capSticks)
                 {
                     var parts = new List<string>();
-                    AppendStickStageTokens(parts, ps, isKbm);
+                    AppendStickStageTokens(parts, ps, isKbm,
+                        padVm.OutputType is VirtualControllerType.Nintendo or VirtualControllerType.Extended);
                     AddLine(stickLines, ref stickHot, guid, parts);
                 }
                 if (ps != null && capTriggers)
@@ -5118,7 +5119,7 @@ namespace PadForge.Services
         /// deadzone / anti-deadzone / linear / center offset "0", max range
         /// "100" (Neg variants empty = default), deadzone shape "2"
         /// (ScaledRadial), sensitivity curves "0" (linear), inverts "0".</summary>
-        private static void AppendStickStageTokens(List<string> parts, PadSetting ps, bool pointerSticks)
+        private static void AppendStickStageTokens(List<string> parts, PadSetting ps, bool pointerSticks, bool yDownPositive)
         {
             // Speed multiplier, default 1. A POINTER-stick knob only (keyboard
             // and mouse stick 0 is the cursor, stick 1 the wheel; owner ruling
@@ -5136,7 +5137,7 @@ namespace PadForge.Services
                 if (Math.Abs(rspd - 1f) > 0.0001f)
                     AddToken(parts, StageOn(s.Home_Stage_RightStick, StageValue(s.Pad_Stick_Speed, StageNumber(rspd, "0.##") + "×")));
             }
-            AppendStickSideTokens(parts, left: true,
+            AppendStickSideTokens(parts, left: true, yDownPositive,
                 ps.LeftThumbDeadZoneX, ps.LeftThumbDeadZoneY,
                 ps.LeftThumbAntiDeadZoneX, ps.LeftThumbAntiDeadZoneY, ps.LeftThumbAntiDeadZone,
                 ps.LeftThumbLinear,
@@ -5146,7 +5147,7 @@ namespace PadForge.Services
                 ps.LeftThumbMaxRangeX, ps.LeftThumbMaxRangeY,
                 ps.LeftThumbMaxRangeXNeg, ps.LeftThumbMaxRangeYNeg,
                 ps.LeftThumbCenterOffsetX, ps.LeftThumbCenterOffsetY);
-            AppendStickSideTokens(parts, left: false,
+            AppendStickSideTokens(parts, left: false, yDownPositive,
                 ps.RightThumbDeadZoneX, ps.RightThumbDeadZoneY,
                 ps.RightThumbAntiDeadZoneX, ps.RightThumbAntiDeadZoneY, ps.RightThumbAntiDeadZone,
                 ps.RightThumbLinear,
@@ -5158,7 +5159,7 @@ namespace PadForge.Services
                 ps.RightThumbCenterOffsetX, ps.RightThumbCenterOffsetY);
         }
 
-        private static void AppendStickSideTokens(List<string> parts, bool left,
+        private static void AppendStickSideTokens(List<string> parts, bool left, bool yDownPositive,
             string dzX, string dzY, string adzX, string adzY, string adzLegacy,
             string linear, string curveX, string curveY, string shape,
             string invX, string invY, string maxX, string maxY,
@@ -5188,9 +5189,10 @@ namespace PadForge.Services
             AddPctToken(parts, ax, s.Pad_Range, maxX, 100f);
             AddPctToken(parts, ay, s.Pad_Range, maxY, 100f);
             // Neg ranges default to null (unset = mirror of positive). The
-            // range editor's rows name each axis's negative direction.
+            // range editor's rows name each axis's negative direction, which
+            // on a raw vertical axis is up (StickConfigItem.IsYDownPositive).
             if (!string.IsNullOrEmpty(maxXNeg)) AddPctToken(parts, stick, s.Pad_MinRangeXLeft, maxXNeg, 100f);
-            if (!string.IsNullOrEmpty(maxYNeg)) AddPctToken(parts, stick, s.Pad_MinRangeYDown, maxYNeg, 100f);
+            if (!string.IsNullOrEmpty(maxYNeg)) AddPctToken(parts, stick, yDownPositive ? s.Pad_MaxRangeYUp : s.Pad_MinRangeYDown, maxYNeg, 100f);
             if (PsFlagSet(offX) || PsFlagSet(offY)) AddToken(parts, StageOn(stick, s.Pad_Sticks_Section_CenterPoint));
         }
 
@@ -19740,8 +19742,9 @@ namespace PadForge.Services
         /// triggers, pressed buttons): the device's state is in SDL's gamepad
         /// layout. The rule of InputManager.SpeaksGamepadLayout without its
         /// Bliss-Box placement: a placed port's state stays raw, so the fixed
-        /// slots would read the wrong axes.</summary>
-        private static bool ShowsGamepadTest(UserDevice ud)
+        /// slots would read the wrong axes. The page's mapping card asks here
+        /// too, for a device that SDL does not map.</summary>
+        internal static bool ShowsGamepadTest(UserDevice ud)
             => ud.Device is PadForge.Engine.RemoteLink.RemotePeerDevice { Info.GamepadLayout: bool layout }
                 ? layout && !ud.ForceRawJoystickMode
                 : InputManager.InSdlGamepadLayout(ud.ForceRawJoystickMode, ud.Device, ud.CapType);

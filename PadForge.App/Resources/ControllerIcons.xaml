@@ -1068,9 +1068,10 @@
          extra's glyph on a square, its name, its switch at the head's end,
          one line on what it is for, and at its foot one line that reads Off,
          or a dot and the extra's live status (the word On while it reports
-         none), cut short at the tile's width with the whole status as the
-         face's tooltip. A tile that names an action has a small button at the
-         foot's end while the extra runs (Show QR on the Web Controller's).
+         none). A status longer than the tile is wide takes a second line, and
+         one longer than two is cut short, with the whole status as the face's
+         tooltip. A tile that names an action has a small button at the foot's
+         end while the extra runs (Show QR on the Web Controller's).
 
          The face is one button under everything else, and it opens the
          extra's page. The words and the square over it take no click, so a
@@ -1161,8 +1162,11 @@
                                     <TextBlock x:Name="StateWord" Grid.Column="1" FontSize="13" VerticalAlignment="Center" IsHitTestVisible="False"
                                                Text="{Binding Common_Off, Source={x:Static strings:Strings.Instance}}"
                                                Foreground="{DynamicResource TextFillColorTertiaryBrush}"/>
+                                    <!-- Two lines at most: MaxHeight holds two and no third.
+                                         The margin lets the second into the space over and
+                                         under the foot, which keeps its height. -->
                                     <TextBlock x:Name="StatusText" Grid.Column="2" Visibility="Collapsed" IsHitTestVisible="False"
-                                               Text="{TemplateBinding Status}"
+                                               Text="{TemplateBinding Status}" TextWrapping="Wrap" MaxHeight="40" Margin="0,-10"
                                                FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
                                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                                     <Button x:Name="PART_Action" Grid.Column="3" Margin="10,0,0,0" MinHeight="30" Padding="11,0" FontSize="13"

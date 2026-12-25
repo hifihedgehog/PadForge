@@ -5693,27 +5693,27 @@
                                             </controls:SettingRow>
                                             <controls:SettingRow Grow="True" MinHeight="44">
                                                 <TextBlock Text="{Binding Pad_MinRangeYDown, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <Slider Value="{Binding MaxRangeY, Mode=TwoWay}"
+                                                <Slider Value="{Binding MaxRangeDown, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeDown, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <TextBox Text="{Binding MaxRangeYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeDownDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          Style="{StaticResource DzDigitEdit}"/>
-                                                <ui:Button Command="{Binding ResetMaxRangeYCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetMinRangeY, Source={x:Static strings:Strings.Instance}}"/>
+                                                <ui:Button Command="{Binding ResetMaxRangeDownCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetMinRangeY, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                             <controls:SettingRow Grow="True" MinHeight="44">
                                                 <TextBlock Text="{Binding Pad_MaxRangeYUp, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <Slider Value="{Binding MaxRangeYNeg, Mode=TwoWay}"
+                                                <Slider Value="{Binding MaxRangeUp, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeYNeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeUp, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                                <TextBox Text="{Binding MaxRangeYNegDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeUpDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          Style="{StaticResource DzDigitEdit}"/>
-                                                <ui:Button Command="{Binding ResetMaxRangeYNegCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetMaxRangeY, Source={x:Static strings:Strings.Instance}}"/>
+                                                <ui:Button Command="{Binding ResetMaxRangeUpCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetMaxRangeY, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                     <StackPanel>
                                             <!-- ─── Steering ─── -->
@@ -5843,8 +5843,8 @@
                                             <controls:CurveEditor
                                                 CurveString="{Binding SensitivityCurveY, Mode=TwoWay}"
                                                 DeadZone="{Binding DeadZoneY}"
-                                                MaxRange="{Binding MaxRangeYNeg}"
-                                                MaxRangeNeg="{Binding MaxRangeY}"
+                                                MaxRange="{Binding MaxRangeUp}"
+                                                MaxRangeNeg="{Binding MaxRangeDown}"
                                                 LiveInput="{Binding LiveInputY}"
                                                 IsSigned="True" IsFullWidth="True" ChartHeight="150" MaxWidth="560"/>
                                                 </StackPanel>

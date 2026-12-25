@@ -286,18 +286,19 @@ namespace PadForge.Common
 
         /// <summary>Boundary polygon vertices in the 200x200 radar's plot space
         /// (center 100,100, 100% ring radius 100), for the card overlay. Empty
-        /// when the map is off. Y is screen-down, matching the radar's dots.</summary>
-        public static System.Windows.Media.PointCollection PlotPolygon(double[] data, double size = 200.0)
+        /// when the map is off. Y is screen-down, matching the radar's dots, so
+        /// a map captured on an axis that is positive upward is turned over.</summary>
+        public static System.Windows.Media.PointCollection PlotPolygon(double[] data, bool yDownPositive, double size = 200.0)
         {
             var pts = new System.Windows.Media.PointCollection();
             if (data == null) return pts;
-            double c = size / 2.0, scale = size / 2.0;
+            double c = size / 2.0, scale = size / 2.0, down = yDownPositive ? scale : -scale;
             for (int i = 0; i < data.Length; i++)
             {
                 double a = i * Tau / data.Length;
                 pts.Add(new System.Windows.Point(
                     c + Math.Cos(a) * data[i] * scale,
-                    c - Math.Sin(a) * data[i] * scale));
+                    c + Math.Sin(a) * data[i] * down));
             }
             return pts;
         }
@@ -346,6 +347,76 @@ namespace PadForge.Common
             _memoVals[slot] = lut;
             _memoNext = (slot + 1) % MemoSlots;
             return lut;
+        }
+
+        // The same memo for an outline seen from an offset center, keyed by the
+        // outline's own LUT and the two offsets. A drag of an offset slider
+        // leaves a table for each position it passes, so the cache behind the
+        // memo starts over when it is full.
+        private const int MovedCacheLimit = 256;
+        private static readonly ConcurrentDictionary<(double[] Lut, int X, int Y), double[]> _movedCache = new();
+        [ThreadStatic] private static (double[] Lut, int X, int Y)[] _movedKeys;
+        [ThreadStatic] private static double[][] _movedVals;
+        [ThreadStatic] private static int _movedNext;
+
+        /// <summary>Returns the radius LUT for a boundary string as it is seen
+        /// from an offset center, or null when the feature is off. The stored
+        /// outline is in the stick's own raw frame, whichever of the two was
+        /// calibrated first, and the warp reads a stick that already has its
+        /// center offset, so the outline moves along with it. The offsets are
+        /// in raw counts, in the frame the outline was captured in. With both
+        /// at 0 this is the LUT of <see cref="GetOrBuild(string)"/>.</summary>
+        public static double[] GetOrBuild(string boundary, int offsetX, int offsetY)
+        {
+            var lut = GetOrBuild(boundary);
+            if (lut == null || (offsetX == 0 && offsetY == 0)) return lut;
+
+            var keys = _movedKeys;
+            if (keys == null) { keys = _movedKeys = new (double[], int, int)[MemoSlots]; _movedVals = new double[MemoSlots][]; }
+            for (int i = 0; i < MemoSlots; i++)
+                if (ReferenceEquals(keys[i].Lut, lut) && keys[i].X == offsetX && keys[i].Y == offsetY) return _movedVals[i];
+
+            if (_movedCache.Count >= MovedCacheLimit) _movedCache.Clear();
+            var moved = _movedCache.GetOrAdd((lut, offsetX, offsetY), static key => BuildMovedLut(key.Lut, key.X, key.Y));
+            int slot = _movedNext;
+            keys[slot] = (lut, offsetX, offsetY);
+            _movedVals[slot] = moved;
+            _movedNext = (slot + 1) % MemoSlots;
+            return moved;
+        }
+
+        /// <summary>The radii of an outline that a center offset has moved,
+        /// measured from the offset center. The outline is clamped to the axis
+        /// range the way ApplyCenterOffset clamps the stick, so a push to the
+        /// rim lies on it on every side. A direction that never meets it (the
+        /// center was moved out of the outline) keeps radius 0, which the warp
+        /// passes through as it is.</summary>
+        private static double[] BuildMovedLut(double[] lut, int offsetX, int offsetY)
+        {
+            double[] px = new double[LutSize], py = new double[LutSize], moved = new double[LutSize];
+            for (int b = 0; b < LutSize; b++)
+            {
+                double a = b * Tau / LutSize;
+                px[b] = Math.Clamp(Math.Cos(a) * lut[b] * ShortScale + offsetX, short.MinValue, short.MaxValue) / ShortScale;
+                py[b] = Math.Clamp(Math.Sin(a) * lut[b] * ShortScale + offsetY, short.MinValue, short.MaxValue) / ShortScale;
+            }
+            for (int i = 0; i < LutSize; i++)
+            {
+                // Only the rays between an edge's two ends can meet it. In
+                // buckets, and the shorter way around.
+                int j = (i + 1) & (LutSize - 1);
+                double from = Math.Atan2(py[i], px[i]) / Tau * LutSize;
+                double to = from + Math.IEEERemainder(Math.Atan2(py[j], px[j]) / Tau * LutSize - from, LutSize);
+                int last = (int)Math.Ceiling(Math.Max(from, to));
+                for (int b = (int)Math.Floor(Math.Min(from, to)); b <= last; b++)
+                {
+                    double a = b * Tau / LutSize;
+                    if (TryRaySegment(Math.Cos(a), Math.Sin(a), px[i], py[i], px[j], py[j], out double r)
+                        && r > moved[b & (LutSize - 1)])
+                        moved[b & (LutSize - 1)] = r;
+                }
+            }
+            return moved;
         }
 
         private static double[] BuildLut(string boundary)

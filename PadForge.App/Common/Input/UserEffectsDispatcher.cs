@@ -444,6 +444,10 @@ namespace PadForge.Common.Input
         // The same for a macro's trigger effect (#531).
         private readonly Dictionary<Guid, bool> _prevMacroRightTrig = new();
         private readonly Dictionary<Guid, bool> _prevMacroLeftTrig = new();
+        // And for what the pass puts on a trigger itself: a game's trigger
+        // rumble as a vibration, and the steering lock's two cues (#94).
+        private readonly Dictionary<Guid, bool> _prevInjectedRightTrig = new();
+        private readonly Dictionary<Guid, bool> _prevInjectedLeftTrig = new();
 
         /// <summary>TickCount64 of the last change to what a game mod holds
         /// on this slot (#529), 0 before any.</summary>
@@ -1718,6 +1722,8 @@ namespace PadForge.Common.Input
                     _prevModPips.Remove(g);
                     _prevMacroRightTrig.Remove(g);
                     _prevMacroLeftTrig.Remove(g);
+                    _prevInjectedRightTrig.Remove(g);
+                    _prevInjectedLeftTrig.Remove(g);
                     _flydigiSides.Remove(g);
                     _audioMuteBurstLeft.Remove(g);
                     _barPainted.TryRemove(g, out _);
@@ -3134,8 +3140,9 @@ namespace PadForge.Common.Input
             }, inst, preferLocal: false);
         }
 
-        /// <summary>Whether a mod's hold on a subsystem ended since the last
-        /// pass, recording this pass's state. True once, so the pass asserts
+        /// <summary>Whether a hold on a subsystem ended since the last pass,
+        /// recording this pass's state. The hold is a mod's, a macro's, or an
+        /// effect the pass put on a trigger itself. True once, so the pass asserts
         /// the subsystem one more time with PadForge's own value: Off for a
         /// trigger or a mute light the pad page leaves unset, PadForge's pips
         /// for the player row.</summary>
@@ -4980,6 +4987,8 @@ namespace PadForge.Common.Input
                     // every assigned Sony pad with the per-device scaling
                     // already baked into the provider's returned byte.
                     int steeringWritten = -1;
+                    bool rightFree = devOverrides.RightTriggerEffect == null;
+                    bool leftFree = devOverrides.LeftTriggerEffect == null;
                     if (isDs5 && (testTarget == Guid.Empty || ud.InstanceGuid == testTarget))
                     {
                         var (impR, impL) = SlotImpulseTriggerForDeviceProvider?.Invoke(_padIndex, ud.InstanceGuid)
@@ -5099,13 +5108,15 @@ namespace PadForge.Common.Input
                         padForgeWantsRightAt, devOverrides.RightTriggerEffect != null, prevPadForgeWantsRightAt);
                     var leftTrigGate = GateMirroredSubsystem(
                         padForgeWantsLeftAt, devOverrides.LeftTriggerEffect != null, prevPadForgeWantsLeftAt);
-                    // One more write of PadForge's own value when a mod's hold
-                    // ends (#529). | rather than ||, so every pass records
-                    // what it wrote.
+                    // One more write of PadForge's own value when the hold of a
+                    // mod (#529), a macro (#531) or an effect injected above ends.
+                    // | rather than ||, so every pass records what it wrote.
                     bool assertRightTrig = rightTrigGate.Assert
+                        | ModHoldEnded(_prevInjectedRightTrig, ud.InstanceGuid, rightFree && devOverrides.RightTriggerEffect != null)
                         | ModHoldEnded(_prevModRightTrig, ud.InstanceGuid, modFill.RightTrigger)
                         | ModHoldEnded(_prevMacroRightTrig, ud.InstanceGuid, macroFill.RightTrigger);
                     bool assertLeftTrig  = leftTrigGate.Assert
+                        | ModHoldEnded(_prevInjectedLeftTrig, ud.InstanceGuid, leftFree && devOverrides.LeftTriggerEffect != null)
                         | ModHoldEnded(_prevModLeftTrig, ud.InstanceGuid, modFill.LeftTrigger)
                         | ModHoldEnded(_prevMacroLeftTrig, ud.InstanceGuid, macroFill.LeftTrigger);
 
@@ -5218,16 +5229,12 @@ namespace PadForge.Common.Input
                     if (ds4UsbRoute < 0) _usbRouteRetryAt.TryRemove(ud.InstanceGuid, out _);
                     else if (!UsbRouteRetryDue(ud.InstanceGuid, nowMs)) ds4UsbRoute = -1;
                     if (hpChanged || pathChanged || ds4MicArmed || ds4UsbRoute >= 0) t_unsettled = true;
-                    // Track whether THIS tick wrote a trigger effect for
-                    // either source — PadForge cfg OR a dispatcher-injected
-                    // override (external mirror, impulse-trigger → AT
-                    // Vibration auto-route). The next-tick drop-frame logic
-                    // needs both: when the override drops AND cfg is Off,
-                    // we still owe the firmware one final write with the
-                    // cfg-or-Off block so it leaves Vibration mode.
-                    // Without this, the DS5 firmware latches whatever
-                    // trigger effect was last asserted (Vibration with
-                    // impulse-trigger amplitude) and never disengages.
+                    // Only PadForge's own mode is kept here. A game's effect
+                    // stays in the firmware on purpose once its mirror ends.
+                    // The effect of a mod, a macro or this pass ends with its
+                    // source, and ModHoldEnded above writes the cfg-or-Off
+                    // block once more for it. Without that write the DS5
+                    // firmware keeps the last vibration or resistance it got.
                     _prevPadForgeWantsRightTrig[ud.InstanceGuid] = rightTrigGate.NextPrev;
                     _prevPadForgeWantsLeftTrig[ud.InstanceGuid]  = leftTrigGate.NextPrev;
 

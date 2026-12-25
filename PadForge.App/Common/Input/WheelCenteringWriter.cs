@@ -165,12 +165,13 @@ namespace PadForge.Common.Input
         /// condition is written when it is not the one the base holds, and
         /// the force when <paramref name="forceChanged"/> says so, so a
         /// centering force that moves does not send the game's effect
-        /// again.</summary>
-        public static void WriteFanatecGameForce(string devicePath, ushort productId, bool gameCondition, uint effect,
+        /// again. Returns whether the base took every report, and sends none
+        /// after one it refused.</summary>
+        public static bool WriteFanatecGameForce(string devicePath, ushort productId, bool gameCondition, uint effect,
             int positiveCoefficient, int negativeCoefficient, int offset, int deadBand, int positiveSaturation,
             int negativeSaturation, int conditionGain, short force, int autoCenter, bool forceChanged)
         {
-            if (string.IsNullOrEmpty(devicePath)) return;
+            if (string.IsNullOrEmpty(devicePath)) return false;
             if (gameCondition)
             {
                 var game = new GameCondition(effect, positiveCoefficient, negativeCoefficient, offset, deadBand,
@@ -178,24 +179,25 @@ namespace PadForge.Common.Input
                 if (!_fanatecCondition.TryGetValue(devicePath, out var held) || held != game)
                 {
                     // A refused write leaves no record, so the next frame tries again.
-                    if (FanatecRawHidWriter.WriteWheelCondition(devicePath, effect, positiveCoefficient, negativeCoefficient,
+                    if (!FanatecRawHidWriter.WriteWheelCondition(devicePath, effect, positiveCoefficient, negativeCoefficient,
                             offset, deadBand, positiveSaturation, negativeSaturation, conditionGain))
-                        _fanatecCondition[devicePath] = game;
-                    else _fanatecCondition.TryRemove(devicePath, out _);
+                    {
+                        _fanatecCondition.TryRemove(devicePath, out _);
+                        return false;
+                    }
+                    _fanatecCondition[devicePath] = game;
                 }
-                if (forceChanged) FanatecRawHidWriter.WriteWheelConstantForce(devicePath, force, productId);
-                return;
+                return !forceChanged || FanatecRawHidWriter.WriteWheelConstantForce(devicePath, force, productId);
             }
             // The game's condition ended. Its slot is centering's again (Apply).
             _fanatecCondition.TryRemove(devicePath, out _);
-            FanatecRawHidWriter.WriteWheelConstantForce(devicePath, force, productId);
+            if (!FanatecRawHidWriter.WriteWheelConstantForce(devicePath, force, productId)) return false;
             // Re-assert the software centering spring each frame so it
             // survives a game-driven condition overwriting slot 1.
-            if (autoCenter > 0)
-            {
-                FanatecRawHidWriter.WriteAutocenter(devicePath, autoCenter);
-                SpringSlotWritten(devicePath);
-            }
+            if (autoCenter <= 0) return true;
+            bool taken = FanatecRawHidWriter.WriteAutocenter(devicePath, autoCenter);
+            SpringSlotWritten(devicePath);
+            return taken;
         }
 
         /// <summary>The constant force as it goes on the wire, so two levels
@@ -219,16 +221,19 @@ namespace PadForge.Common.Input
         /// <paramref name="gameCondition"/> is the kind of a game's own
         /// condition effect playing this poll (FfbEffectTypes), or 0.
         /// <paramref name="autoCenterSpring"/> says Spring mode's centering
-        /// spring is on, which on a Fanatec base has the spring slot.</summary>
-        public static void Apply(string devicePath, ushort vendorId, ushort productId, in CenteringFrame frame, uint gameCondition,
+        /// spring is on, which on a Fanatec base has the spring slot. Returns
+        /// whether the wheel took every report. The part of one it refused is
+        /// written again at the next frame.</summary>
+        public static bool Apply(string devicePath, ushort vendorId, ushort productId, in CenteringFrame frame, uint gameCondition,
             bool autoCenterSpring = false)
         {
-            if (string.IsNullOrEmpty(devicePath)) return;
+            if (string.IsNullOrEmpty(devicePath)) return true;
             int vendor = LogitechRawHidWriter.IsLogitechWheel(vendorId, productId) ? Logitech
                 : FanatecRawHidWriter.IsFanatecWheel(vendorId, productId) ? Fanatec
                 : ThrustmasterRawHidWriter.IsThrustmasterWheel(vendorId, productId) ? Thrustmaster : 0;
-            if (vendor == 0) return;
+            if (vendor == 0) return true;
 
+            bool taken = true;
             bool had = _applied.TryGetValue(devicePath, out var prev);
             // A limit of 0 is the writers' word for no limit at all, so an effect with none is off, and an
             // effect that is off has no limit to compare.
@@ -261,6 +266,7 @@ namespace PadForge.Common.Input
             else if (prev.SpringCoefficient != springC || prev.SpringSaturation != springS)
             {
                 bool ok = WriteCondition(vendor, devicePath, FfbEffectTypes.Spring, springC, springS, capFriction);
+                taken &= ok;
                 next = ok ? next with { SpringCoefficient = springC, SpringSaturation = springS }
                     : next with { SpringCoefficient = Unknown };
             }
@@ -270,6 +276,7 @@ namespace PadForge.Common.Input
             else if (prev.DamperCoefficient != damperC || prev.DamperSaturation != damperS)
             {
                 bool ok = WriteCondition(vendor, devicePath, FfbEffectTypes.Damper, damperC, damperS, capFriction);
+                taken &= ok;
                 next = ok ? next with { DamperCoefficient = damperC, DamperSaturation = damperS }
                     : next with { DamperCoefficient = Unknown };
             }
@@ -288,6 +295,7 @@ namespace PadForge.Common.Input
                 if (!free)
                 {
                     free = LogitechRawHidWriter.WriteStopEffect(devicePath, FrictionSlot);
+                    taken &= free;
                     next = next with { FrictionSaturation = free ? 0 : Unknown };
                 }
                 int wanted = frame.Level == 0 ? 0 : ((frame.Level + 0x8000) >> 8) + 1;
@@ -296,6 +304,7 @@ namespace PadForge.Common.Input
                     bool ok = wanted == 0
                         ? LogitechRawHidWriter.WriteStopEffect(devicePath, FrictionSlot)
                         : LogitechRawHidWriter.WriteConstantForce(devicePath, FrictionSlot, frame.Level, levelAtEverySlot: true);
+                    taken &= ok;
                     next = next with { SlotForce = ok ? wanted : Unknown };
                 }
             }
@@ -305,11 +314,13 @@ namespace PadForge.Common.Input
                 if (!free)
                 {
                     free = LogitechRawHidWriter.WriteStopEffect(devicePath, FrictionSlot);
+                    taken &= free;
                     next = next with { SlotForce = free ? 0 : Unknown };
                 }
                 if (free && prev.FrictionSaturation != frictionS)
                 {
                     bool ok = WriteCondition(vendor, devicePath, FfbEffectTypes.Friction, frictionS > 0 ? 10000 : 0, frictionS, capFriction);
+                    taken &= ok;
                     next = next with { FrictionSaturation = ok ? frictionS : Unknown };
                 }
             }
@@ -321,6 +332,7 @@ namespace PadForge.Common.Input
                 else if (prev.GameInertia)
                 {
                     bool ok = FanatecRawHidWriter.WriteWheelCondition(devicePath, FfbEffectTypes.Inertia, 0, 0, 0, 0, 0, 0, 100);
+                    taken &= ok;
                     next = next with { GameInertia = !ok };
                 }
             }
@@ -332,11 +344,13 @@ namespace PadForge.Common.Input
                 if (prev.Force != wire)
                 {
                     bool ok = ThrustmasterRawHidWriter.WriteConstantForce(devicePath, frame.Level, ThrustmasterRawHidWriter.CenteringForce);
+                    taken &= ok;
                     next = next with { Force = ok ? wire : UnknownForce };
                 }
             }
 
             if (!had || next != prev) _applied[devicePath] = next;
+            return taken;
         }
 
         /// <summary>One condition effect in centering's own place on the

@@ -1102,11 +1102,11 @@ namespace PadForge.Tests
                 Assert.False(part.IsHitTestVisible);
             Assert.True(toggle.IsHitTestVisible && action.IsHitTestVisible && open.IsHitTestVisible);
 
-            // The foot is one line: a status too long for the tile is cut
-            // short, and the face's tooltip holds all of it while the
-            // extra is on.
+            // A status too long for one line takes a second one, a longer
+            // one is cut short there, and the face's tooltip holds all of
+            // it while the extra is on.
             Assert.Equal(TextTrimming.CharacterEllipsis, status.TextTrimming);
-            Assert.Equal(TextWrapping.NoWrap, status.TextWrapping);
+            Assert.Equal(TextWrapping.Wrap, status.TextWrapping);
 
             // Off: the word alone, with no dot, no status and no light,
             // whatever the status holds.
@@ -1214,6 +1214,89 @@ namespace PadForge.Tests
             tile.Key = "RemoteLink";
             Assert.Equal("Extras_Open_RemoteLink", AutomationProperties.GetAutomationId(open));
             Assert.Equal("Extras_Switch_RemoteLink", AutomationProperties.GetAutomationId(toggle));
+        });
+
+        /// <summary>The Remote Play tile at the widths the catalog gives it,
+        /// ready to be watched, with Show QR beside its status. A status too
+        /// long for one line goes on to a second one, and only one too long
+        /// for two ends in an ellipsis. The tile keeps its height, the button
+        /// and the dot keep their places, and the dot stays level with the
+        /// middle of the words. The longest translation is Hmong.</summary>
+        [Theory]
+        [InlineData(250, "Strings.resx", 2)]
+        [InlineData(300, "Strings.resx", 2)]
+        [InlineData(250, "Strings.hmn.resx", 2)]
+        [InlineData(300, "Strings.hmn.resx", 2)]
+        [InlineData(420, "Strings.resx", 1)]
+        public void ATilesStatus_TakesASecondLine_AndMovesNothingElse(double width, string language, int lines) => RunSta(() =>
+        {
+            var words = System.Xml.Linq.XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Resources", "Strings", language)).Root!
+                .Elements("data").ToDictionary(d => (string)d.Attribute("name"), d => (string)d.Element("value"));
+            string ready = words["Extras_RemotePlay_Status_Ready"];
+            var styles = ShippedStyles();
+            var font = new System.Windows.Media.FontFamily("Segoe UI");
+
+            (ExtraTile Tile, TextBlock Status, Rect Words, Rect Button, Rect Dot) Draw(string text)
+            {
+                var tile = new ExtraTile
+                {
+                    Key = "RemotePlay", Glyph = "\uEA6C", Title = words["Extras_RemotePlay_Title"], Line = "One line.",
+                    SwitchLabel = words["Extras_RemotePlay_Enable"], ActionText = words["Home_ShowQr"],
+                    Status = text, IsOn = true, Resources = styles, FontFamily = font,
+                };
+                tile.Style = (Style)styles[typeof(ExtraTile)];
+                tile.Measure(new Size(width, double.PositiveInfinity));
+                tile.Arrange(new Rect(0, 0, width, tile.DesiredSize.Height));
+                tile.UpdateLayout();
+                Rect Of(string name)
+                {
+                    var part = Assert.IsAssignableFrom<FrameworkElement>(tile.Template.FindName(name, tile));
+                    Assert.Equal(Visibility.Visible, part.Visibility);
+                    return part.TransformToAncestor(tile).TransformBounds(new Rect(part.RenderSize));
+                }
+                return (tile, (TextBlock)tile.Template.FindName("StatusText", tile), Of("StatusText"), Of(ExtraTile.ActionPartName), Of("Dot"));
+            }
+
+            // What the words need at a width, with nothing cut.
+            Size Needs(string text, TextBlock like, double within)
+            {
+                var plain = new TextBlock
+                {
+                    Text = text, FontFamily = font, FontSize = like.FontSize, FontWeight = like.FontWeight, TextWrapping = TextWrapping.Wrap,
+                };
+                plain.Measure(new Size(within, double.PositiveInfinity));
+                return plain.DesiredSize;
+            }
+
+            var one = Draw("OK");
+            var drawn = Draw(ready);
+            Assert.Equal(13.0, drawn.Status.FontSize);
+            double line = Needs("OK", one.Status, double.PositiveInfinity).Height;
+            Assert.Equal(line, one.Status.ActualHeight, 2);
+            Assert.Equal(lines * line, drawn.Status.ActualHeight, 2);
+            if (language == "Strings.resx")
+            {
+                double room = drawn.Status.ActualWidth;
+                Assert.True(Needs(ready, drawn.Status, room).Height <= drawn.Status.ActualHeight + 0.5,
+                    "'" + ready + "' is cut at " + width + ": it has " + room.ToString("F1") + " wide and " + drawn.Status.ActualHeight.ToString("F1") + " high.");
+                foreach (string word in ready.Split(' '))
+                    Assert.True(Needs(word, drawn.Status, double.PositiveInfinity).Width <= room + 0.5, "'" + word + "' is wider than its line.");
+            }
+
+            Assert.Equal(one.Tile.DesiredSize.Height, drawn.Tile.DesiredSize.Height, 2);
+            Assert.Equal(one.Button, drawn.Button);
+            Assert.Equal(one.Dot, drawn.Dot);
+            foreach (var (_, _, text, button, dot) in new[] { one, drawn })
+            {
+                Assert.Equal(dot.Top + dot.Height / 2, text.Top + text.Height / 2, 0.6);
+                Assert.Equal(button.Top + button.Height / 2, text.Top + text.Height / 2, 0.6);
+                Assert.True(text.Right <= button.Left - 9.5, "The status runs under the button.");
+                Assert.True(text.Bottom <= drawn.Tile.DesiredSize.Height - 8, "The status leaves the tile.");
+            }
+            var above = Assert.IsType<TextBlock>(drawn.Tile.Template.FindName("LineText", drawn.Tile));
+            Assert.True(above.TransformToAncestor(drawn.Tile).TransformBounds(new Rect(above.RenderSize)).Bottom < drawn.Words.Top,
+                "The status runs into the line above it.");
+            Assert.Equal(ready, Assert.IsType<Button>(drawn.Tile.Template.FindName(ExtraTile.OpenPartName, drawn.Tile)).ToolTip);
         });
 
         /// <summary>A tile's switch carries the class the tile gives it

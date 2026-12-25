@@ -228,15 +228,15 @@ namespace PadForge.ViewModels
         }
 
         private double _maxRangeY = 100;
+        /// <summary>The range of the half of the travel where the engine's
+        /// vertical axis is positive. That is the push up, and the push down
+        /// where <see cref="IsYDownPositive"/> is true. The page shows it by
+        /// its direction, as <see cref="MaxRangeUp"/> or
+        /// <see cref="MaxRangeDown"/>.</summary>
         public double MaxRangeY
         {
             get => _maxRangeY;
-            set { if (SetProperty(ref _maxRangeY, Math.Clamp(value, 1, 100))) { OnPropertyChanged(nameof(MaxRangeYDigit)); RebuildCurvePoints(); } }
-        }
-        public int MaxRangeYDigit
-        {
-            get => PctToDigit(_maxRangeY);
-            set => MaxRangeY = DigitToPct(value);
+            set { if (SetProperty(ref _maxRangeY, Math.Clamp(value, 1, 100))) { RaiseVerticalRange(down: IsYDownPositive); RebuildCurvePoints(); } }
         }
 
         private double _maxRangeXNeg = 100;
@@ -252,23 +252,49 @@ namespace PadForge.ViewModels
         }
 
         private double _maxRangeYNeg = 100;
+        /// <summary>The range of the other half, where the engine's vertical
+        /// axis is negative.</summary>
         public double MaxRangeYNeg
         {
             get => _maxRangeYNeg;
-            set
-            {
-                var clamped = Math.Clamp(value, 1, 100);
-                if (SetProperty(ref _maxRangeYNeg, clamped))
-                {
-                    OnPropertyChanged(nameof(MaxRangeYNegDigit));
-                    RebuildCurvePoints();
-                }
-            }
+            set { if (SetProperty(ref _maxRangeYNeg, Math.Clamp(value, 1, 100))) { RaiseVerticalRange(down: !IsYDownPositive); RebuildCurvePoints(); } }
         }
-        public int MaxRangeYNegDigit
+
+        /// <summary>True where the engine maps this stick on the raw vertical
+        /// axis, which is positive downward: on Nintendo and Extended
+        /// controllers. On Xbox, PlayStation and Keyboard + Mouse the axis is
+        /// positive upward. It says which of the two stored vertical ranges is
+        /// the push down's.</summary>
+        public bool IsYDownPositive { get; init; }
+
+        /// <summary>The range of the push down.</summary>
+        public double MaxRangeDown
         {
-            get => PctToDigit(_maxRangeYNeg);
-            set => MaxRangeYNeg = DigitToPct(value);
+            get => IsYDownPositive ? _maxRangeY : _maxRangeYNeg;
+            set { if (IsYDownPositive) MaxRangeY = value; else MaxRangeYNeg = value; }
+        }
+        public int MaxRangeDownDigit
+        {
+            get => PctToDigit(MaxRangeDown);
+            set => MaxRangeDown = DigitToPct(value);
+        }
+
+        /// <summary>The range of the push up.</summary>
+        public double MaxRangeUp
+        {
+            get => IsYDownPositive ? _maxRangeYNeg : _maxRangeY;
+            set { if (IsYDownPositive) MaxRangeYNeg = value; else MaxRangeY = value; }
+        }
+        public int MaxRangeUpDigit
+        {
+            get => PctToDigit(MaxRangeUp);
+            set => MaxRangeUp = DigitToPct(value);
+        }
+
+        private void RaiseVerticalRange(bool down)
+        {
+            OnPropertyChanged(down ? nameof(MaxRangeDown) : nameof(MaxRangeUp));
+            OnPropertyChanged(down ? nameof(MaxRangeDownDigit) : nameof(MaxRangeUpDigit));
         }
 
         private double _centerOffsetX;
@@ -708,12 +734,12 @@ namespace PadForge.ViewModels
         private ICommand _resetDeadZoneBothCommand, _resetSensitivityBothCommand;
         public ICommand ResetDeadZoneBothCommand => _resetDeadZoneBothCommand ??= new RelayCommand(() => DeadZoneBoth = 0);
         public ICommand ResetSensitivityBothCommand => _resetSensitivityBothCommand ??= new RelayCommand(() => SensitivityCurveBoth = "0,0;1,1");
-        private ICommand _resetMaxRangeXCommand, _resetMaxRangeYCommand;
+        private ICommand _resetMaxRangeXCommand, _resetMaxRangeXNegCommand;
         public ICommand ResetMaxRangeXCommand => _resetMaxRangeXCommand ??= new RelayCommand(() => MaxRangeX = 100);
-        public ICommand ResetMaxRangeYCommand => _resetMaxRangeYCommand ??= new RelayCommand(() => MaxRangeY = 100);
-        private ICommand _resetMaxRangeXNegCommand, _resetMaxRangeYNegCommand;
         public ICommand ResetMaxRangeXNegCommand => _resetMaxRangeXNegCommand ??= new RelayCommand(() => MaxRangeXNeg = 100);
-        public ICommand ResetMaxRangeYNegCommand => _resetMaxRangeYNegCommand ??= new RelayCommand(() => MaxRangeYNeg = 100);
+        private ICommand _resetMaxRangeDownCommand, _resetMaxRangeUpCommand;
+        public ICommand ResetMaxRangeDownCommand => _resetMaxRangeDownCommand ??= new RelayCommand(() => MaxRangeDown = 100);
+        public ICommand ResetMaxRangeUpCommand => _resetMaxRangeUpCommand ??= new RelayCommand(() => MaxRangeUp = 100);
 
         /// <summary>
         /// Starts center calibration by sampling RawX/RawY over ~0.5s (15 frames)
@@ -859,7 +885,7 @@ namespace PadForge.ViewModels
             // Convex outline so the radar overlay and the circularity readout
             // reflect the same wedge-free boundary the warp uses.
             var data = StickBoundary.Convexify(StickBoundary.Parse(_boundaryMap));
-            BoundaryPolygonPoints = StickBoundary.PlotPolygon(data);
+            BoundaryPolygonPoints = StickBoundary.PlotPolygon(data, IsYDownPositive);
             BoundaryCircularityText = data == null
                 ? string.Empty
                 : string.Format(Resources.Strings.Strings.Instance.Pad_Sticks_Boundary_Circularity,
@@ -932,7 +958,7 @@ namespace PadForge.ViewModels
                     // Show the convex outline live, so the notch a fast transit
                     // paints never appears and snaps out; the user sees a clean
                     // boundary grow.
-                    BoundaryPolygonPoints = StickBoundary.PlotPolygon(StickBoundary.Convexify(_boundaryCapture));
+                    BoundaryPolygonPoints = StickBoundary.PlotPolygon(StickBoundary.Convexify(_boundaryCapture), IsYDownPositive);
                     BoundarySectorsRemaining = StickBoundary.RemainingSectors(_boundaryCapture);
 
                     _boundaryElapsedTicks++;

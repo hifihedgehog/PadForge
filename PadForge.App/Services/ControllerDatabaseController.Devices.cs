@@ -198,7 +198,11 @@ namespace PadForge.Services
         //  The card's facts
         // ─────────────────────────────────────────────
 
-        /// <summary>What the card shows for a device now.</summary>
+        /// <summary>What the card shows for a device now. A device SDL does
+        /// not map has no card while no row of the user's own is for it and a
+        /// row would do nothing: its inputs are in the gamepad layout already
+        /// (a phone's page, a pad of Build Your Own), or it is a linked PC's,
+        /// where that PC's own rows count.</summary>
         internal async Task<SdlCardFacts> ReadAsync(Guid instance)
         {
             var ud = DeviceOf(instance);
@@ -208,6 +212,7 @@ namespace PadForge.Services
             if (string.IsNullOrEmpty(ud.SdlGuid))
             {
                 var own = mine.ForPadForgeDevice(instance);
+                if (own == null && InputService.ShowsGamepadTest(ud)) return SdlCardFacts.Nothing;
                 string id = instance.ToString("N");
                 return Build(SdlReading.PadForgeDevice, ud.ProductName ?? ud.ResolvedName, id, own == null ? SdlMappingSource.None : SdlMappingSource.YoursPadForge,
                     own, own?.Row, own?.Row.TextUnder(id), instance, readAsGamepad: false);
@@ -219,6 +224,7 @@ namespace PadForge.Services
                 // Away, the engine stopped, or no answer from SDL: each says
                 // so, and the user's row is still known by the device's ID.
                 var known = mine.ForSdlDevice(ud.SdlGuid);
+                if (known == null && RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath)) return SdlCardFacts.Nothing;
                 var why = !ud.IsOnline ? SdlReading.Away : !EngineRuns() ? SdlReading.Stopped : SdlReading.NoAnswer;
                 return Build(why, null, ud.SdlGuid, known == null ? SdlMappingSource.None : SdlMappingSource.Yours,
                     known, known?.Row, known?.Text, instance, readAsGamepad: false);

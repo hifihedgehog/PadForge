@@ -13,9 +13,20 @@ namespace PadForge.Common.Input
     // MappingSet eval has updated this frame's lock state in SourceKindRuntime.
     public partial class InputManager
     {
-        private static bool IsSteeringTarget(string t)
-            => t == "LeftThumbAxisX" || t == "LeftThumbAxisY"
-            || t == "RightThumbAxisX" || t == "RightThumbAxisY";
+        /// <summary>True for a row that a steering source steers on the slot's
+        /// controller: a stick axis of a gamepad, of a Nintendo or Extended
+        /// controller, whose rows are numbered and whose layout tells the
+        /// triggers apart, or a mouse or scroll row of Keyboard + Mouse. The
+        /// motion rows are signed too and are no sticks.</summary>
+        private bool IsSteeringTarget(string target, int slotIndex)
+        {
+            if (string.IsNullOrEmpty(target)) return false;
+            if (target.StartsWith("RawAxis", StringComparison.Ordinal))
+                return int.TryParse(target.AsSpan(7), NumberStyles.None, CultureInfo.InvariantCulture, out int axis)
+                    && !SlotCustomLayouts[slotIndex].IsTriggerSlot(axis);
+            return SourceEvaluator.IsRelativeMotionTarget(target)
+                || (TargetIsBipolarAxis(target) && !MappingSetMigrator.IsMotionAxisTarget(target));
+        }
 
         // "MotionLeanAuxX" joined the family with the #199 aux lean (audit
         // 2026-07-25, C9): the aux row runs the SAME TickMotionLean and
@@ -141,7 +152,7 @@ namespace PadForge.Common.Input
             foreach (var row in ms.Rows)
             {
                 if (row?.Sources == null) continue;
-                bool stickRow = IsSteeringTarget(row.Target);
+                bool stickRow = IsSteeringTarget(row.Target, slotIndex);
                 for (int si = 0; si < row.Sources.Count; si++)
                 {
                     var src = row.Sources[si];

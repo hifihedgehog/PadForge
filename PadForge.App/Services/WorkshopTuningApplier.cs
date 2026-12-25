@@ -852,30 +852,34 @@ namespace PadForge.Services
         /// <summary>The card fields for a row target, or null when the
         /// target is not one of the six shaped inputs. Named targets only:
         /// a RawAxis{n} target's stick is resolved from the slot's own axis
-        /// layout, which lives on the view model, not here.</summary>
+        /// layout, which lives on the view model, not here. A stick's range
+        /// has a field for each half of its travel, and an imported range is
+        /// for both. A setting that was on a controller before has 100 written
+        /// out in each, so the other half takes the range unless the user
+        /// gave it one of its own.</summary>
         private static ShapingCard ShapingCardFor(string target, PadSetting ps) => target switch
         {
             "LeftThumbAxisX" => new ShapingCard(
                 () => ps.LeftThumbSensitivityCurveX, v => ps.LeftThumbSensitivityCurveX = v,
-                () => ps.LeftThumbMaxRangeX, v => ps.LeftThumbMaxRangeX = v,
+                () => ps.LeftThumbMaxRangeX, v => { ps.LeftThumbMaxRangeX = v; if (IsPercent(ps.LeftThumbMaxRangeXNeg, 100)) ps.LeftThumbMaxRangeXNeg = v; },
                 () => ps.LeftThumbAntiDeadZoneX, v => ps.LeftThumbAntiDeadZoneX = v,
                 () => ps.LeftThumbDeadZoneX, v => ps.LeftThumbDeadZoneX = v,
                 () => ps.LeftThumbDeadZoneShape, v => ps.LeftThumbDeadZoneShape = v),
             "LeftThumbAxisY" => new ShapingCard(
                 () => ps.LeftThumbSensitivityCurveY, v => ps.LeftThumbSensitivityCurveY = v,
-                () => ps.LeftThumbMaxRangeY, v => ps.LeftThumbMaxRangeY = v,
+                () => ps.LeftThumbMaxRangeY, v => { ps.LeftThumbMaxRangeY = v; if (IsPercent(ps.LeftThumbMaxRangeYNeg, 100)) ps.LeftThumbMaxRangeYNeg = v; },
                 () => ps.LeftThumbAntiDeadZoneY, v => ps.LeftThumbAntiDeadZoneY = v,
                 () => ps.LeftThumbDeadZoneY, v => ps.LeftThumbDeadZoneY = v,
                 () => ps.LeftThumbDeadZoneShape, v => ps.LeftThumbDeadZoneShape = v),
             "RightThumbAxisX" => new ShapingCard(
                 () => ps.RightThumbSensitivityCurveX, v => ps.RightThumbSensitivityCurveX = v,
-                () => ps.RightThumbMaxRangeX, v => ps.RightThumbMaxRangeX = v,
+                () => ps.RightThumbMaxRangeX, v => { ps.RightThumbMaxRangeX = v; if (IsPercent(ps.RightThumbMaxRangeXNeg, 100)) ps.RightThumbMaxRangeXNeg = v; },
                 () => ps.RightThumbAntiDeadZoneX, v => ps.RightThumbAntiDeadZoneX = v,
                 () => ps.RightThumbDeadZoneX, v => ps.RightThumbDeadZoneX = v,
                 () => ps.RightThumbDeadZoneShape, v => ps.RightThumbDeadZoneShape = v),
             "RightThumbAxisY" => new ShapingCard(
                 () => ps.RightThumbSensitivityCurveY, v => ps.RightThumbSensitivityCurveY = v,
-                () => ps.RightThumbMaxRangeY, v => ps.RightThumbMaxRangeY = v,
+                () => ps.RightThumbMaxRangeY, v => { ps.RightThumbMaxRangeY = v; if (IsPercent(ps.RightThumbMaxRangeYNeg, 100)) ps.RightThumbMaxRangeYNeg = v; },
                 () => ps.RightThumbAntiDeadZoneY, v => ps.RightThumbAntiDeadZoneY = v,
                 () => ps.RightThumbDeadZoneY, v => ps.RightThumbDeadZoneY = v,
                 () => ps.RightThumbDeadZoneShape, v => ps.RightThumbDeadZoneShape = v),

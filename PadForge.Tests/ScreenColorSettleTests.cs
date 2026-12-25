@@ -486,6 +486,12 @@ public sealed class ScreenColorSettleTests : IDisposable
         Assert.False(Holds(now[1], block), "the first pass held a resistance");
         Assert.True(Holds(now[10], block), "tick 10 wrote no resistance");
         Assert.True(now[20].Length > 0 && !Holds(now[20], block), "tick 20 did not release the resistance");
+        // The pad keeps the last block it was sent, so the release is an Off
+        // block to each trigger, sent once.
+        Assert.Equal(0x0C, now[20][1] & 0x0C);
+        Assert.All(now[20][11..33], b => Assert.Equal(0, b));
+        for (int t = 21; t < now.Count; t++)
+            Assert.True(now[t].Length == 0 || (now[t][1] & 0x0C) == 0, $"tick {t} wrote the triggers again");
         Assert.True(runsWhileMoving, "the timer was not running while the force moved");
         Assert.True(stopped, "the timer kept running with the force still");
         Assert.True(now[35].Length == 0, "a tick wrote with nothing owed");

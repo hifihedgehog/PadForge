@@ -418,6 +418,78 @@ namespace PadForge.Tests
             Assert.Equal("Button 2", SettingsManager.FindSettingByInstanceGuidAndSlot(Pad, 0).GetPadSetting().ButtonA);
         }
 
+        /// <summary>A phone's controller, and any other device that arrives
+        /// in the gamepad layout from PadForge itself, has every place
+        /// already, so its panel shows no mapping card. A row the user gave it
+        /// keeps the card, where the row can be removed. A device whose layout
+        /// nobody knows keeps the card and its Guess a Layout.</summary>
+        [Fact]
+        public async Task ADevicePadForgeLaysOut_HasACardOnlyForARowOfTheUsersOwn()
+        {
+            Arrange(string.Empty, InputDeviceType.Gamepad);
+            using var h = new Harness();
+            Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+
+            var row = Read(Pad.ToString("N") + ",Phone,a:b5,platform:Windows,");
+            Assert.Equal(SdlApplyResult.InPadForge, await h.Controller.ApplyMineAsync(Pad, row));
+            var facts = await h.Controller.ReadAsync(Pad);
+            Assert.Equal((SdlReading.PadForgeDevice, SdlMappingSource.YoursPadForge), (facts.Reading, facts.Source));
+
+            await h.Controller.RemoveMineAsync(Pad);
+            Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+
+            Arrange(string.Empty);
+            Assert.Equal(SdlReading.PadForgeDevice, (await h.Controller.ReadAsync(Pad)).Reading);
+        }
+
+        /// <summary>Another PC's SDL reads a linked controller, so a row here
+        /// reaches nothing and its panel shows no mapping card, whether the
+        /// controller is here or away. A row the user already has for its ID
+        /// keeps the card. A linked device that comes without an ID follows
+        /// the layout its own PC sends for it.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ALinkedController_HasACardOnlyForARowOfTheUsersOwn(bool online)
+        {
+            UserDevice Linked(string sdlGuid, int type, bool? layout)
+            {
+                var ud = Arrange(sdlGuid, type);
+                var copy = new PadForge.Engine.RemoteLink.RemotePeerDevice(new PadForge.Engine.RemoteLink.RemotePeerDeviceInfo
+                {
+                    PeerFingerprintHex = "0123456789abcdef0123456789abcdef", PeerLocalDeviceId = Pad.ToString("N"),
+                    InputDeviceType = type, GamepadLayout = layout,
+                });
+                ud.DevicePath = copy.DevicePath;
+                if (online) ud.Device = copy;
+                ud.IsOnline = online;
+                return ud;
+            }
+
+            using var h = new Harness();
+            h.Controller.EngineRuns = () => true;
+            h.Controller.ReadFacts = _ => Task.FromResult<SdlDeviceFacts>(null);
+            foreach (int type in new[] { InputDeviceType.Gamepad, InputDeviceType.Joystick })
+            {
+                Linked(PadSdlGuid, type, null);
+                Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+            }
+
+            await h.Controller.ApplyMineAsync(Pad, Read("050000004c050000e60c000000006800,Pasted,a:b1,platform:Windows,"));
+            var facts = await h.Controller.ReadAsync(Pad);
+            Assert.Equal((online ? SdlReading.NoAnswer : SdlReading.Away, SdlMappingSource.Yours), (facts.Reading, facts.Source));
+            await h.Controller.RemoveMineAsync(Pad);
+            Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+
+            Linked(string.Empty, InputDeviceType.Gamepad, null);
+            Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+            Linked(string.Empty, InputDeviceType.Joystick, null);
+            Assert.Equal(SdlReading.PadForgeDevice, (await h.Controller.ReadAsync(Pad)).Reading);
+            if (!online) return;
+            Linked(string.Empty, InputDeviceType.Driving, true);
+            Assert.Equal(SdlReading.None, (await h.Controller.ReadAsync(Pad)).Reading);
+        }
+
         /// <summary>The user's rows are catalog entries through wave 1's
         /// one seam: each a free setting with its row as its value and Remove
         /// Mine in its menu, gone with the controller.</summary>

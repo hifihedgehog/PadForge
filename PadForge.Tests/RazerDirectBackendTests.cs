@@ -489,6 +489,22 @@ namespace PadForge.Tests
             Assert.All(bench.Devices, d => Assert.Equal(0, d.Opens));
         }
 
+        /// <summary>A product with no frame rows is painted by the effect
+        /// report, once a color has held, so a color cycle never reaches it.
+        /// It is published as such, and its Lighting group says so.</summary>
+        [Theory]
+        [InlineData(0x0048, true)]  // Orochi (Wired)
+        [InlineData(0x0201, true)]  // the first Tartarus
+        [InlineData(0x0044, false)] // Mamba Chroma, the same family with rows
+        [InlineData(DeathAdderV2, false)]
+        public void AProductPaintedByTheEffectReport_IsPublishedAsTakingSteadyColorsOnly(int productId, bool steadyOnly)
+        {
+            using var bench = new Bench();
+            bench.Add((ushort)productId);
+            bench.StartAndWalk();
+            Assert.Equal(steadyOnly, Assert.Single(bench.Backend.Snapshot.Units).SteadyColorsOnly);
+        }
+
         /// <summary>A unit whose container is not known yet matches no row,
         /// so it is not listed until the lookup answers. The lookup is made
         /// again on the worker's own interval, from the list in hand, and
@@ -3956,12 +3972,16 @@ namespace PadForge.Tests
             laptop.Answer = request => Is(request, 0x03, 0x0B) ? Reply(request, P.StatusNotSupported) : Answers(request);
             bench.StartAndWalk();
             bench.Link(laptop);
+            // Its rows take a color that keeps changing.
+            Assert.False(bench.Unit(laptop).SteadyColorsOnly);
             bench.Light(laptop, Red);
             bench.Passes();
             Assert.Equal(Lines(P.LaptopBrightnessRead(0xFF), P.StandardRow(0xFF, 0, 16, Red)), laptop.Sent());
             Assert.Empty(bench.Backend.Claimed);
             Assert.False(laptop.Open);
             Assert.False(bench.Unit(laptop).Asleep);
+            // Its fallback does not, and the page reads it off the list.
+            Assert.True(bench.Unit(laptop).SteadyColorsOnly);
             long refused = bench.Mark;
             bench.Advance(P.EffectHoldMs - 1);
             bench.Passes();

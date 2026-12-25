@@ -1026,7 +1026,12 @@ namespace PadForge.Common.Input.Peripherals
             foreach (var unit in work.Units.Values)
             {
                 if (unit.Gone) continue;
-                if (unit.Listed.Asleep != unit.Asleep) unit.Listed = unit.Listed with { Asleep = unit.Asleep };
+                // One painted by the effect report is sent a color once it
+                // has held, so no color that keeps changing reaches it, and
+                // its Lighting group says so.
+                bool steady = Held(unit);
+                if (unit.Listed.Asleep != unit.Asleep || unit.Listed.SteadyColorsOnly != steady)
+                    unit.Listed = unit.Listed with { Asleep = unit.Asleep, SteadyColorsOnly = steady };
                 units.Add(unit.Listed);
             }
             // One order whatever the dictionary's, so a list that holds the
@@ -1820,6 +1825,7 @@ namespace PadForge.Common.Input.Peripherals
                 // The product's own family is not the device's, so what was
                 // read for its hand-back does not apply either.
                 unit.Plan++;
+                work.Dirty = true;
                 unit.HandBack = Array.Empty<byte[]>();
                 if (Held(unit))
                 {

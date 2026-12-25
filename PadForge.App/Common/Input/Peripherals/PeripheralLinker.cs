@@ -527,7 +527,9 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>The device is sent no color that keeps changing, and no
         /// reference says it stores what it is sent: a SteelSeries family with a
-        /// hold (<see cref="SteelSeriesFamilyInfo.HoldMs"/>).</summary>
+        /// hold (<see cref="SteelSeriesFamilyInfo.HoldMs"/>), or a Razer product
+        /// painted by the effect report
+        /// (<see cref="RazerDirectProtocol.EffectHoldMs"/>).</summary>
         public bool SteadyColorsOnly { get; init; }
 
         /// <summary>The first picture replaces effects stored on the device

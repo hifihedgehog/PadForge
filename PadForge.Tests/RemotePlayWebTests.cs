@@ -822,8 +822,9 @@ namespace PadForge.Tests
         }
 
         /// <summary>When the user stops a phone, its pad leaves the PC at once,
-        /// before its page has answered, and the page is told it was
-        /// ended.</summary>
+        /// before its page has answered, and the page is told it was ended. What
+        /// the page still sends before it reads that does not cut the
+        /// line.</summary>
         [Fact]
         public async Task AStoppedPad_LeavesAtOnce_AndItsPageIsTold()
         {
@@ -838,6 +839,11 @@ namespace PadForge.Tests
             // The page has not read its close yet.
             await Until(() => run.Disconnected.Count == 1);
             Assert.False(device.IsAttached);
+            for (int i = 0; i < 5; i++)
+            {
+                await Say(page, """{"type":"input","kind":"button","code":0,"value":1}""");
+                await Task.Delay(10);
+            }
             Assert.Equal("ended", await Closed(page));
         }
 

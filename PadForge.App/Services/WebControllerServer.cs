@@ -1781,7 +1781,11 @@ namespace PadForge.Services
                     byte[] assembled = null;
                     int assembledLen = 0;
                     bool overflowed = false;
-                    while (ws.State == WebSocketState.Open && IsServing(generation) && !cts.Token.IsCancellationRequested)
+                    // A Remote Play page that was told its end still has to close
+                    // its side. What it sent before it knew comes first and no
+                    // longer counts. A socket disposed before that cuts the
+                    // connection, and the page takes its end for a dropped line.
+                    while (ws.State is WebSocketState.Open or WebSocketState.CloseSent && IsServing(generation) && !cts.Token.IsCancellationRequested)
                     {
                         WebSocketReceiveResult result;
                         try
@@ -1801,7 +1805,7 @@ namespace PadForge.Services
                         if (result.MessageType == WebSocketMessageType.Close)
                             break;
 
-                        if (result.MessageType != WebSocketMessageType.Text)
+                        if (result.MessageType != WebSocketMessageType.Text || ws.State != WebSocketState.Open)
                             continue;
 
                         if (result.EndOfMessage && assembledLen == 0 && !overflowed)

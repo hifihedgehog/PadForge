@@ -12,6 +12,7 @@ namespace PadForge.Common.Input
         public static class OutputReportId
         {
             public const byte SetEffect       = 0x11;
+            public const byte SetEnvelope     = 0x12;
             public const byte SetCondition    = 0x13;
             public const byte SetPeriodic     = 0x14;
             public const byte SetConstantForce = 0x15;

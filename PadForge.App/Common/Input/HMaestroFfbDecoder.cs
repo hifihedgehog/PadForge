@@ -18,9 +18,9 @@ namespace PadForge.Common.Input
     /// pass through to <see cref="Vibration.ConditionAxes"/>.
     ///
     /// Report IDs match the layout in <see cref="HMaestroFfbDescriptor"/>:
-    /// 0x11 Set Effect, 0x13 Set Condition, 0x14 Set Periodic, 0x15 Set Constant,
-    /// 0x16 Set Ramp, 0x1A Effect Operation, 0x1B Block Free, 0x1C Device Control,
-    /// 0x1D Device Gain.
+    /// 0x11 Set Effect, 0x12 Set Envelope, 0x13 Set Condition, 0x14 Set Periodic,
+    /// 0x15 Set Constant, 0x16 Set Ramp, 0x1A Effect Operation, 0x1B Block Free,
+    /// 0x1C Device Control, 0x1D Device Gain.
     /// </summary>
     internal sealed class HMaestroFfbDecoder
     {
@@ -61,7 +61,7 @@ namespace PadForge.Common.Input
         // LogicalMin/Max = ±10000 (matches PhysicalMin/Max). Hand-authored
         // descriptors (Microsoft SideWinder Force Feedback 2) shrink the field:
         //   Set Constant — 16-bit signed, Logical ±255   (PhysicalMax/LogicalMax = 39.2x)
-        //   Set Periodic — 8-bit  signed, Logical ±127   (78.7x), Offset packed at d[2]
+        //   Set Periodic — 8-bit unsigned, Logical 0..255 (39.2x), Offset packed at d[2]
         // Apply expects EffectState.Magnitude in canonical units, so we scale
         // wire magnitudes into that range here. Without this, SideWinder's
         // small-range constants produce ~1.6 % force, and its 8-bit periodic
@@ -69,13 +69,12 @@ namespace PadForge.Common.Input
         // offset bytes) and saturate Apply's clamp at +10000 regardless of the
         // game's intended amplitude.
         private readonly double _constantMagScale;
-        private readonly double _rampMagScale;
-        // Per-RID magnitude format for periodic-style reports (Set Periodic
-        // OR Set Envelope, depending on the descriptor). Different RIDs
-        // can have completely different field shapes:
-        //   SideWinder RID 0x14 (Set Envelope AttackLevel): 8-bit, unsigned,
+        // Per-RID magnitude format for Set Periodic (0x6E) and Set Ramp
+        // Force (0x74). Different RIDs can have completely different field
+        // shapes:
+        //   SideWinder RID 0x14 (Set Periodic Magnitude):    8-bit, unsigned,
         //                                                    LogMax=255 → scale ≈ 39.2
-        //   SideWinder RID 0x16 (Set Periodic Magnitude):    8-bit, signed,
+        //   SideWinder RID 0x16 (Set Ramp Start and End):    8-bit, signed,
         //                                                    LogMax=127 → scale ≈ 78.7
         //   Canonical  RID 0x14 (Set Periodic Magnitude):    16-bit unsigned,
         //                                                    LogMax=10000 → scale 1.0
@@ -84,11 +83,12 @@ namespace PadForge.Common.Input
         // which inverted the SideWinder intense-sine magnitude.
         private readonly struct PeriodicFmt
         {
-            public PeriodicFmt(bool mag8Bit, bool magSigned, double scale)
-            { Mag8Bit = mag8Bit; MagSigned = magSigned; Scale = scale; }
+            public PeriodicFmt(bool mag8Bit, bool magSigned, double scale, bool isRamp)
+            { Mag8Bit = mag8Bit; MagSigned = magSigned; Scale = scale; IsRamp = isRamp; }
             public bool Mag8Bit { get; }
             public bool MagSigned { get; }
             public double Scale { get; }
+            public bool IsRamp { get; }
         }
         private readonly Dictionary<byte, PeriodicFmt> _periodicFormats = new();
 
@@ -98,7 +98,7 @@ namespace PadForge.Common.Input
         public HMaestroFfbDecoder(HMController controller, string descriptorHex)
         {
             _controller = controller;
-            ParseFfbScales(descriptorHex, out _constantMagScale, out _rampMagScale);
+            ParseFfbScales(descriptorHex, out _constantMagScale);
         }
 
         /// <summary>Publish initial PID state. Call from HMaestroVirtualController.Connect()
@@ -210,26 +210,13 @@ namespace PadForge.Common.Input
             {
                 lock (_lock)
                 {
-                    // Periodic-style RIDs (Set Periodic OR Set Envelope —
-                    // per-profile via descriptor parse) take priority over
-                    // canonical hardcoded IDs. SideWinder places Set
-                    // Envelope at canonical 0x14, so we must dispatch with
-                    // the parsed per-RID format before falling into the
-                    // canonical switch.
-                    //
-                    // Exception: pid.dll empirically writes canonical Set
-                    // Ramp Force (5-byte EBI+Start:2+End:2) to RID 0x16
-                    // even when SideWinder's descriptor declares 0x16 as
-                    // Set Periodic (Usage 0x74). Length-disambiguate:
-                    // SideWinder Set Periodic is 3 bytes (EBI+Mag1+Off1)
-                    // and any descriptor-canonical Set Periodic is 11 bytes
-                    // (EBI+Mag2+Off2+Phase2+Period4); only canonical Set
-                    // Ramp Force lands at exactly 5. Route those to
-                    // DecodeSetRamp regardless of the periodic RID claim.
-                    if (_periodicFormats.ContainsKey(reportId))
+                    // The RIDs whose format the descriptor gave (Set
+                    // Periodic and Set Ramp Force) take priority over the
+                    // canonical hardcoded IDs.
+                    if (_periodicFormats.TryGetValue(reportId, out var fmt))
                     {
-                        if (data.Length == 5)
-                            DecodeSetRamp(data);
+                        if (fmt.IsRamp)
+                            DecodeSetRamp(reportId, data);
                         else
                             DecodeSetPeriodic(reportId, data);
                         return;
@@ -238,10 +225,11 @@ namespace PadForge.Common.Input
                     switch (reportId)
                     {
                         case HMaestroFfbDescriptor.OutputReportId.SetEffect:        DecodeSetEffect(data); break;
+                        case HMaestroFfbDescriptor.OutputReportId.SetEnvelope:      DecodeSetEnvelope(data); break;
                         case HMaestroFfbDescriptor.OutputReportId.SetCondition:     DecodeSetCondition(data); break;
                         case HMaestroFfbDescriptor.OutputReportId.SetPeriodic:      DecodeSetPeriodic(reportId, data); break;
                         case HMaestroFfbDescriptor.OutputReportId.SetConstantForce: DecodeSetConstant(data); break;
-                        case HMaestroFfbDescriptor.OutputReportId.SetRampForce:     DecodeSetRamp(data); break;
+                        case HMaestroFfbDescriptor.OutputReportId.SetRampForce:     DecodeSetRamp(reportId, data); break;
                         case HMaestroFfbDescriptor.OutputReportId.EffectOperation:  DecodeEffectOperation(data); break;
                         case HMaestroFfbDescriptor.OutputReportId.BlockFree:        DecodeBlockFree(data); break;
                         case HMaestroFfbDescriptor.OutputReportId.DeviceControl:    DecodeDeviceControl(data); break;
@@ -261,23 +249,25 @@ namespace PadForge.Common.Input
         /// Mirrors the v2 ApplyMotorOutput polar-split + dominant-effect-passthrough.</summary>
         // Recompute gate: game packets mark dirty (OnHidFeature/OnHidOutput
         // mutate effect state), and finite-duration effects need one apply
-        // at their earliest expiry. Between those points, re-running Apply
+        // at their earliest expiry. A ramp or a fade needs one at each step
+        // of its way. Between those points, re-running Apply
         // recomputed the identical projection under the lock at poll rate.
         // x64: aligned long reads/writes are atomic; Volatile pairs the
         // publish with the poll-thread read.
         private volatile bool _applyDirty = true;
-        private long _nextExpiryTick;   // 0 = none pending
+        private long _nextDueTick;   // 0 = none pending
 
         /// <summary>Poll-tick entry: runs the full Apply only when effect
-        /// state changed or a finite effect's expiry is due. Skipping is
+        /// state changed, or when a finite effect's expiry or the next step
+        /// of a moving strength is due. Skipping is
         /// byte-identical: vib retains the last computed values and
         /// LastComputedMotors is unchanged.</summary>
         public void ApplyIfDue(Vibration vib)
         {
             if (!_applyDirty)
             {
-                long exp = System.Threading.Volatile.Read(ref _nextExpiryTick);
-                if (exp == 0 || Environment.TickCount64 < exp) return;
+                long due = System.Threading.Volatile.Read(ref _nextDueTick);
+                if (due == 0 || Environment.TickCount64 < due) return;
             }
             Apply(vib);
         }
@@ -286,7 +276,7 @@ namespace PadForge.Common.Input
         {
             if (vib == null) return;
             _applyDirty = false;
-            long earliestExpiry = 0;
+            long nextDue = 0;
 
             double leftSum = 0, rightSum = 0;
             uint dominantType = 0;
@@ -314,6 +304,7 @@ namespace PadForge.Common.Input
                 // governed by their own settings.
                 bool actuatorsOff = (_stateFlags & PidStateFlags.ActuatorsEnabled) == 0;
 
+                long now = Environment.TickCount64;
                 bool anyExpired = false;
                 foreach (var kv in _effects)
                 {
@@ -327,21 +318,33 @@ namespace PadForge.Common.Input
                     // effect latched into endless rumble (discussion #125,
                     // Jedi Outcast). Duration 0 / 0xFFFF is the PID null
                     // (infinite); LoopCount 0xFF repeats forever.
-                    if (es.Duration != 0 && es.Duration != 0xFFFF && es.LoopCount != 0xFF)
+                    if (es.HasEnd && es.LoopCount != 0xFF)
                     {
                         long totalMs = (long)es.Duration * Math.Max((byte)1, es.LoopCount);
                         long expiresAt = es.StartTicks + totalMs;
-                        if (Environment.TickCount64 >= expiresAt)
+                        if (now >= expiresAt)
                         {
                             es.Running = false;
                             anyExpired = true;
                             continue;
                         }
-                        if (earliestExpiry == 0 || expiresAt < earliestExpiry)
-                            earliestExpiry = expiresAt;
+                        if (nextDue == 0 || expiresAt < nextDue)
+                            nextDue = expiresAt;
                     }
 
-                    double absMag = Math.Abs(es.Magnitude);
+                    bool isCondition =
+                        es.Type == FfbEffectTypes.Spring  || es.Type == FfbEffectTypes.Damper ||
+                        es.Type == FfbEffectTypes.Inertia || es.Type == FfbEffectTypes.Friction;
+
+                    // A strength that moves asks for its next step here,
+                    // also from a moment at which it is zero.
+                    long changesIn = 0;
+                    int strength = isCondition
+                        ? es.Magnitude : StrengthAt(es, now - es.StartTicks, out changesIn);
+                    if (changesIn > 0 && (nextDue == 0 || now + changesIn < nextDue))
+                        nextDue = now + changesIn;
+
+                    double absMag = Math.Abs(strength);
                     if (absMag == 0) continue;
 
                     double mag = absMag * (es.Gain / 255.0);
@@ -350,14 +353,11 @@ namespace PadForge.Common.Input
                     {
                         dominantMag = mag;
                         dominantType = (uint)es.Type;
-                        dominantSignedMag = (short)Math.Clamp(es.Magnitude, -10000, 10000);
+                        dominantSignedMag = (short)Math.Clamp(strength, -10000, 10000);
                         dominantDir = es.Direction;
                         dominantPeriod = es.Period;
                     }
 
-                    bool isCondition =
-                        es.Type == FfbEffectTypes.Spring  || es.Type == FfbEffectTypes.Damper ||
-                        es.Type == FfbEffectTypes.Inertia || es.Type == FfbEffectTypes.Friction;
                     if (isCondition && es.ConditionAxisCount > 0)
                         conditionEffect = es;
 
@@ -448,13 +448,62 @@ namespace PadForge.Common.Input
                     vib.ConditionAxisCount = 0;
                 }
 
-                System.Threading.Volatile.Write(ref _nextExpiryTick, earliestExpiry);
+                System.Threading.Volatile.Write(ref _nextDueTick, nextDue);
                 if (anyExpired && !AnyEffectRunningLocked())
                 {
                     _stateFlags &= ~PidStateFlags.EffectPlaying;
                     _controller?.PublishPidState(_lastEbi, _stateFlags);
                 }
             }
+        }
+
+        /// <summary>How long a moving strength holds one value, in ms.</summary>
+        private const int StrengthStepMs = 10;
+
+        /// <summary>What an effect plays <paramref name="elapsed"/> ms after
+        /// its start. A ramp goes in a straight line from its start to its
+        /// end over the duration. An envelope takes the strength from the
+        /// attack level up to full, and at the end from full to the fade
+        /// level, with the sign kept (apply_envelope in ff-memless.c). Each
+        /// repetition starts over (IDirectInputEffect::Start). An effect
+        /// without an end has an attack and then holds (PID 1.0, Duration).</summary>
+        /// <param name="changesIn">The ms until the strength moves again, 0
+        /// when it holds until the game sends something.</param>
+        private static int StrengthAt(EffectState es, long elapsed, out long changesIn)
+        {
+            changesIn = 0;
+            long at = es.HasEnd ? elapsed % es.Duration : elapsed;
+
+            double value = es.Magnitude;
+            if (es.Type == FfbEffectTypes.Ramp && es.HasEnd && es.RampStart != es.RampEnd)
+            {
+                value = es.RampStart + (es.RampEnd - es.RampStart) * (double)at / es.Duration;
+                changesIn = StrengthStepMs;
+            }
+
+            double level, part;
+            if (at < es.AttackTime)
+            {
+                level = es.AttackLevel;
+                part = (double)at / es.AttackTime;
+            }
+            else if (es.HasEnd && at >= es.Duration - (long)es.FadeTime)
+            {
+                level = es.FadeLevel;
+                part = (double)(es.Duration - at) / es.FadeTime;
+            }
+            else
+            {
+                // Full strength until the fade, or until the attack of the
+                // next repetition.
+                if (es.HasEnd && changesIn == 0 && (es.AttackTime != 0 || es.FadeTime != 0))
+                    changesIn = es.Duration - (long)es.FadeTime - at;
+                return (int)Math.Round(value);
+            }
+
+            changesIn = StrengthStepMs;
+            double size = level + (Math.Abs(value) - level) * part;
+            return (int)Math.Round(value < 0 ? -size : size);
         }
 
         // ── Per-report decoders ─────────────────────────────────────────────
@@ -524,7 +573,17 @@ namespace PadForge.Common.Input
             if (_pending.MagnitudeSet)
             {
                 es.Magnitude = _pending.Magnitude;
+                es.RampStart = _pending.RampStart;
+                es.RampEnd = _pending.RampEnd;
                 es.MagnitudeSet = true;
+            }
+            if (_pending.EnvelopeSet)
+            {
+                es.AttackLevel = _pending.AttackLevel;
+                es.AttackTime = _pending.AttackTime;
+                es.FadeLevel = _pending.FadeLevel;
+                es.FadeTime = _pending.FadeTime;
+                es.EnvelopeSet = true;
             }
             if (_pending.Period != 0) es.Period = _pending.Period;
             if (_pending.ConditionAxisCount > 0)
@@ -536,15 +595,38 @@ namespace PadForge.Common.Input
             _pending = null;
         }
 
-        // Set Periodic / Set Envelope. Field shape and signedness are
+        // Set Envelope: [EBI][AttackLevel:2][FadeLevel:2][AttackTime:4][FadeTime:4],
+        // levels 0..10000 and times in ms. The SideWinder's report is 7 bytes,
+        // with 8-bit levels (0..255) and 16-bit times.
+        private void DecodeSetEnvelope(ReadOnlySpan<byte> d)
+        {
+            if (d.Length < 7) return;
+            var es = GetOrCreateForUpdate(d[0]);
+            if (d.Length >= 13)
+            {
+                es.AttackLevel = Math.Min((int)ReadU16(d, 1), 10000);
+                es.FadeLevel = Math.Min((int)ReadU16(d, 3), 10000);
+                es.AttackTime = ReadU32(d, 5);
+                es.FadeTime = ReadU32(d, 9);
+            }
+            else
+            {
+                es.AttackLevel = d[1] * 10000 / 255;
+                es.FadeLevel = d[2] * 10000 / 255;
+                es.AttackTime = ReadU16(d, 3);
+                es.FadeTime = ReadU16(d, 5);
+            }
+            es.EnvelopeSet = true;
+        }
+
+        // Set Periodic. Field shape and signedness are
         // per-RID and resolved from the descriptor at construction. For
         // canonical HM-built profiles the entry at 0x14 is 16-bit unsigned
         // LogMax=10000 (scale 1.0), so wire magnitudes pass through
-        // unchanged. For SideWinder, RID 0x14 is Set Envelope's
-        // AttackLevel (8-bit unsigned LogMax=255 → ~39.2x scale) and RID
-        // 0x16 would be Set Periodic Magnitude (8-bit signed LogMax=127 →
-        // ~78.7x). Reading 0xCC=204 unsigned (envelope) gives 8001; reading
-        // it signed (periodic) gave -52 / abs(52) → ~4063, smaller than
+        // unchanged. For SideWinder, RID 0x14 is 8-bit unsigned
+        // (LogMax=255 → ~39.2x scale), where its Set Ramp at RID 0x16 is
+        // 8-bit signed. Reading 0xCC=204 unsigned gives 8001; reading
+        // it signed gave -52 / abs(52) → ~4063, smaller than
         // gentle 0x4C → 5938, which inverted intense vs. gentle force.
         private void DecodeSetPeriodic(byte rid, ReadOnlySpan<byte> d)
         {
@@ -580,11 +662,8 @@ namespace PadForge.Common.Input
             canonicalMag = Math.Clamp(canonicalMag, 0, 10000);
 
             // Period: canonical Set Periodic carries 32-bit ms at d[7..10].
-            // SideWinder's 6-byte Set Envelope places FadeTime (16-bit ms)
-            // at d[4..5]; pid.dll empirically uses it to convey the
-            // periodic effect's period when Set Periodic is unreachable
-            // (RID 0x16 in this profile, never written by pid.dll for our
-            // test app). Read whichever is in range.
+            // SideWinder's 6-byte report carries 16-bit ms at d[4..5].
+            // Read whichever is in range.
             uint period = 0;
             if (d.Length >= 11) period = ReadU32(d, 7);
             else if (d.Length >= 6) period = ReadU16(d, 4);
@@ -612,22 +691,28 @@ namespace PadForge.Common.Input
             es.MagnitudeSet = true;
         }
 
-        // Set Ramp Force: [EBI][Start:2 signed][End:2 signed]. Same scaling
-        // posture as Set Constant — pull both endpoints into canonical units.
-        private void DecodeSetRamp(ReadOnlySpan<byte> d)
+        // Set Ramp Force: [EBI][Start:2 signed][End:2 signed], or one byte
+        // for each end in the SideWinder's report. Same scaling posture as
+        // Set Constant: pull both endpoints into canonical units. pid.dll
+        // empirically writes the canonical 5-byte form to the SideWinder's
+        // RID too, so the length says how wide the ends are.
+        private void DecodeSetRamp(byte rid, ReadOnlySpan<byte> d)
         {
-            if (d.Length < 5) return;
-            byte ebi = d[0];
-            short start = ReadI16(d, 1);
-            short end = ReadI16(d, 3);
+            if (d.Length < 3) return;
+            bool known = _periodicFormats.TryGetValue(rid, out var fmt);
+            bool narrow = d.Length < 5;
+            if (narrow && !(known && fmt.Mag8Bit)) return;
 
-            int canonicalStart = (int)Math.Round(start * _rampMagScale);
-            int canonicalEnd = (int)Math.Round(end * _rampMagScale);
-            int peak = Math.Max(Math.Abs(canonicalStart), Math.Abs(canonicalEnd));
-            peak = Math.Clamp(peak, 0, 10000);
+            double scale = known && fmt.Mag8Bit == narrow ? fmt.Scale : 1.0;
+            int start = narrow ? (sbyte)d[1] : ReadI16(d, 1);
+            int end = narrow ? (sbyte)d[2] : ReadI16(d, 3);
 
-            var es = GetOrCreateForUpdate(ebi);
-            es.Magnitude = peak;
+            var es = GetOrCreateForUpdate(d[0]);
+            es.RampStart = Math.Clamp((int)Math.Round(start * scale), -10000, 10000);
+            es.RampEnd = Math.Clamp((int)Math.Round(end * scale), -10000, 10000);
+            // Without a duration there is no slope, and the ramp holds its
+            // stronger end.
+            es.Magnitude = Math.Abs(es.RampEnd) > Math.Abs(es.RampStart) ? es.RampEnd : es.RampStart;
             es.MagnitudeSet = true;
         }
 
@@ -887,33 +972,23 @@ namespace PadForge.Common.Input
         // For each Output we land on, we look up which kind of FFB report
         // we're inside via the collection-defining Usage:
         //   0x21 Set Effect              → wire reports use the canonical layout
-        //   0x6E Set Envelope            → AttackLevel proxies as magnitude
+        //   0x6E Set Periodic            → magnitude at d[1..(2|1)] (size varies)
         //   0x73 Set Constant Force      → magnitude at d[1..2]
-        //   0x74 Set Periodic            → magnitude at d[1..(2|1)] (size varies)
-        //   0x7C Set Ramp Force          → start/end magnitudes
+        //   0x74 Set Ramp Force          → start and end (size varies)
         //
-        // For SideWinder the report-ID-to-purpose mapping is non-canonical:
-        // Set Envelope lands on RID 0x14 (which canonical descriptors give
-        // to Set Periodic), and Set Periodic moves to 0x16. pid.dll uses
-        // Set Envelope's AttackLevel to convey periodic amplitude, so
-        // dispatching SideWinder's RID 0x14 as "Set Periodic" with the
-        // canonical 16-bit magnitude offset combines AttackLevel + FadeLevel
-        // bytes into one ushort and saturates Apply. Treat Envelope's
-        // AttackLevel the same as Periodic's Magnitude — both feed
-        // EffectState.Magnitude. The semantic difference (envelope shape
-        // vs steady amplitude) doesn't survive the per-report Apply pass
-        // anyway.
+        // The SideWinder keeps the canonical RIDs for these with narrower
+        // fields. Reading its RID 0x14 with the canonical 16-bit magnitude
+        // combines its Magnitude and Offset bytes into one ushort and
+        // saturates Apply.
         //
-        // Fills _periodicReportIds with every RID that should be decoded as
-        // periodic-style magnitude (Set Periodic + Set Envelope), so
+        // Fills _periodicFormats with every RID whose fields need their
+        // own format (Set Periodic and Set Ramp Force), so
         // OnHidOutput can switch on it.
         private void ParseFfbScales(
             string descriptorHex,
-            out double constantScale,
-            out double rampScale)
+            out double constantScale)
         {
             constantScale = 1.0;
-            rampScale = 1.0;
 
             if (string.IsNullOrEmpty(descriptorHex)) return;
 
@@ -993,23 +1068,18 @@ namespace PadForge.Common.Input
                         }
                         else if ((parent == 0x74 || parent == 0x6E) && sawMagUsage && absMax > 0)
                         {
-                            // Set Periodic OR Set Envelope — whichever owns
-                            // the magnitude-bearing Output for this profile.
-                            // SideWinder uses Envelope; HM-built uses Periodic.
-                            // Per-RID format because SideWinder's two periodic
-                            // RIDs (0x14 envelope unsigned, 0x16 periodic
-                            // signed) need different scales and signedness;
-                            // a shared scale produced inverted intense-sine
+                            // Set Periodic and Set Ramp Force.
+                            // Per-RID format because SideWinder's two
+                            // RIDs (0x14 periodic unsigned, 0x16 ramp
+                            // signed) need different scales and signedness.
+                            // A shared scale produced inverted intense-sine
                             // magnitudes when the second walk overwrote the
                             // first.
                             _periodicFormats[currentRid] = new PeriodicFmt(
                                 mag8Bit: reportSize == 8,
                                 magSigned: logMin < 0,
-                                scale: 10000.0 / absMax);
-                        }
-                        else if (parent == 0x7C && sawMagUsage && absMax > 0)
-                        {
-                            rampScale = 10000.0 / absMax;
+                                scale: 10000.0 / absMax,
+                                isRamp: parent == 0x74);
                         }
                     }
                     pendingUsages.Clear();
@@ -1068,9 +1138,16 @@ namespace PadForge.Common.Input
         private sealed class EffectState
         {
             public uint Type;
-            public int Magnitude;        // signed for constant (-10000..+10000), abs for others
+            public int Magnitude;        // signed for constant and ramp (-10000..+10000), abs for others
+            public int RampStart, RampEnd;           // signed, -10000..+10000
+            public int AttackLevel, FadeLevel;       // 0..10000, from the baseline
+            public uint AttackTime, FadeTime;        // ms, 0 = no attack or no fade
+            /// <summary>The game sent an envelope, so the EBI-0 pending
+            /// drain hands it on.</summary>
+            public bool EnvelopeSet;
             public byte Gain = 255;
             public ushort Duration;      // ms; 0 / 0xFFFF = infinite (PID null)
+            public bool HasEnd => Duration != 0 && Duration != 0xFFFF;
             /// <summary>Magnitude was explicitly written (including zero).
             /// Lets the EBI-0 pending drain apply a magnitude-0 update —
             /// old DirectInput games stop a playing infinite effect by

@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using PadForge.Common.Input;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
@@ -81,6 +83,22 @@ namespace PadForge.Tests
             // 2 + 0.25 * 8 = 4 Hz (SourceCoercion.ApplyOutputCurve's arm).
             var a = Turbo(fastMs: 100, slowMs: 500, curve: "Aggressive");
             Assert.Equal(4.0, InputManager.PressureTurboRateHz(a, 0.5f), 3);
+        }
+
+        /// <summary>The curves from the one that lifts a slow move the most
+        /// to the one that lowers it the most. The gyro card's tooltip put
+        /// Wide and Extra Wide above Aggressive.</summary>
+        [Fact]
+        public void TheOutputCurves_BendInThisOrder()
+        {
+            foreach (float x in new[] { 0.1f, 0.5f, 0.9f })
+            {
+                var y = new[] { "Relaxed", "Linear", "Wide", "Aggressive", "ExtraWide" }
+                    .Select(curve => SourceCoercion.ApplyOutputCurve(x, curve)).ToArray();
+                Assert.Equal(y.OrderByDescending(v => v), y);
+                Assert.Equal(y.Length, y.Distinct().Count());
+            }
+            Assert.DoesNotContain("between aggressive and saturated", ExtrasPageTests.RepoText("PadForge.App", "Resources", "Strings", "Strings.resx"));
         }
 
         // ── The ramp endpoints (start/end remap BEFORE the curve, the

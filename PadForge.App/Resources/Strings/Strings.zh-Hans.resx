@@ -2225,7 +2225,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>加速</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>与速度相关的增益。0 = 关闭（线性缩放）。较高的值让慢速移动保持原样，加快快速移动。适合在精确瞄准和快速转向之间切换。</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>输出曲线</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>对响应进行整形。线性 = 直通。激进 = x²（慢的更慢，快的更猛）。平缓 = √x（慢的放大、快的饱和）。宽广 / 极宽介于其间。可与加速组合。</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>对响应进行整形。线性 = 直通。激进 = x²（慢的更慢，快的更猛）。平缓 = √x（慢的放大、快的饱和）。可与加速组合。</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>单位</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>灵敏度的显示单位。“倍率” 为内部 × 倍率（1 = 基准）。“每屏旋转角度” 为 Steam 风格：屏幕转动一整圈所需的手柄物理转动角度。</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim 阈值</value></data>

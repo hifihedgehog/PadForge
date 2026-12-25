@@ -3133,7 +3133,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Jiāsù</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Yǔ sùlǜ xiāngguān de zēngyì. 0 = guānbì (xiànxìng suōfàng). Jiào gāo de zhí ràng mànsù yídòng bǎochí yuányàng, tóngshí fàngdà kuàisù yídòng. Shìhé zài jīngquè miáozhǔn hé kuàisù zhuǎnxiàng zhījiān jiéhé.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Shūchū qūxiàn</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Duì xiǎngyìng jìnxíng zhěngxíng. Xiànxìng = zhítōng. Jījìn = x² (màn de gèng màn, kuài de bèi fàngdà). Pínghuǎn = √x (màn de bèi fàngdà, kuài de bǎohé). Kuānguǎng / Jíkuān jièyú jījìn yǔ bǎohé zhījiān. Kě yǔ jiāsù zǔhé.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Duì xiǎngyìng jìnxíng zhěngxíng. Xiànxìng = zhítōng. Jījìn = x² (màn de gèng màn, kuài de bèi fàngdà). Pínghuǎn = √x (màn de bèi fàngdà, kuài de bǎohé). Kě yǔ jiāsù zǔhé.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Dānwèi</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Língmǐndù de xiǎnshì dānwèi. Bèilǜ shì nèibù × bèilǜ (1 = jīzhǔn). “Měi píng xuánzhuǎn jiǎodù” wéi Steam fēnggé: píngmù zhuǎndòng yì zhěng quān suǒxū de kòngzhìqì wùlǐ zhuǎndòng jiǎodù.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim yùzhí</value></data>

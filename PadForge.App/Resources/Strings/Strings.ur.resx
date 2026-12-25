@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ایکسیلریشن</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>شرح پر منحصر گین۔ 0 = آف (لکیری اسکیلنگ)۔ زیادہ قدریں سست حرکتوں کو بغیر تبدیلی کے گزرنے دیتی ہیں اور تیز حرکتوں کو بڑھا دیتی ہیں۔ باریک نشانے کو تیز موڑوں کے ساتھ ملانے کے لیے مفید۔</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>آؤٹ پٹ خم</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ردعمل کی شکل بدلتا ہے۔ لکیری = بغیر تبدیلی۔ جارحانہ = x² (سست سست رہتا ہے، تیز بڑھ جاتا ہے)۔ نرم = √x (سست بڑھ جاتا ہے، تیز حد پر رک جاتا ہے)۔ چوڑا / بہت چوڑا جارحانہ اور حد پر رکے ہوئے کے درمیان ہیں۔ ایکسیلریشن کے ساتھ مل کر کام کرتا ہے۔</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ردعمل کی شکل بدلتا ہے۔ لکیری = بغیر تبدیلی۔ جارحانہ = x² (سست سست رہتا ہے، تیز بڑھ جاتا ہے)۔ نرم = √x (سست بڑھ جاتا ہے، تیز حد پر رک جاتا ہے)۔ ایکسیلریشن کے ساتھ مل کر کام کرتا ہے۔</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>اکائیاں</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>حساسیت کی اکائی کا ڈسپلے۔ "ضارب" اندرونی × اسکیل ہے (1 = بنیادی سطح)۔ “فی اسکرین چکر ڈگریاں”، Steam کا انداز ہے: اسکرین کے ایک پورے چکر کے لیے کنٹرولر کی فزیکل گردش کی ڈگریاں۔</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>آسان نشانے کا تھریشولڈ</value></data>

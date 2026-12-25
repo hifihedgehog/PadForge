@@ -3134,7 +3134,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Ubrzanje</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Pojačanje ovisno o brzini. 0 = isključeno (linearno skaliranje). Veće vrijednosti propuštaju spore pokrete nepromijenjene, a pojačavaju brze. Korisno za spajanje preciznog ciljanja s brzim okretima.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Izlazna krivulja</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = bez promjene. Agresivna = x² (sporo ostaje sporo, brzo se pojačava). Opuštena = √x (sporo se pojačava, brzo se zasićuje). Široka / Vrlo široka nalaze se između agresivne i zasićene. Kombinira se s Ubrzanjem.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = bez promjene. Agresivna = x² (sporo ostaje sporo, brzo se pojačava). Opuštena = √x (sporo se pojačava, brzo se zasićuje). Kombinira se s Ubrzanjem.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jedinice</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Prikaz jedinice osjetljivosti. Množitelj je unutarnja skala × (1 = osnovno). Stupnjevi po okretu zaslona su u stilu Steama: stupnjevi fizičkog okretanja kontrolera za jedan puni okret na zaslonu.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prag lakog ciljanja</value></data>

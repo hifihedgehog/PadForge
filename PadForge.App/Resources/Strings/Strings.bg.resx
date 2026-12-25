@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Ускорение</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Усилване, зависещо от скоростта. 0 = изключено (линейно мащабиране). По-високите стойности пропускат бавните движения непроменени и усилват бързите. Полезно за съчетаване на прецизно прицелване с бързи обръщания.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Изходна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Променя формата на реакцията. „Линейна“ = без промяна. „Агресивна“ = x² (бавното остава бавно, бързото се усилва). „Мека“ = √x (бавното се усилва, бързото достига насищане). „Широка“ / „Много широка“ са между агресивната и наситената. Комбинира се с „Ускорение“.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Променя формата на реакцията. „Линейна“ = без промяна. „Агресивна“ = x² (бавното остава бавно, бързото се усилва). „Мека“ = √x (бавното се усилва, бързото достига насищане). Комбинира се с „Ускорение“.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Единици</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Единици за показване на чувствителността. „Множител“ е вътрешният мащаб × (1 = базова стойност). „Градуси за пълен оборот“ е в стила на Steam: градуси физическо въртене на контролера за един пълен оборот в играта.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг за лесно прицелване</value></data>

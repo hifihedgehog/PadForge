@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Забрзување</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Засилување зависно од брзината. 0 = исклучено (линеарно скалирање). Повисоките вредности ги пропуштаат бавните движења непроменети, а ги засилуваат брзите. Корисно за комбинирање прецизно нишанење со брзи вртења.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Излезна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Го преобликува одзивот. Линеарна = непроменето. Агресивна = x² (бавното останува бавно, брзото се засилува). Опуштена = √x (бавното се засилува, брзото се заситува). Широка / Екстра широка се помеѓу агресивна и заситена. Се комбинира со „Забрзување“.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Го преобликува одзивот. Линеарна = непроменето. Агресивна = x² (бавното останува бавно, брзото се засилува). Опуштена = √x (бавното се засилува, брзото се заситува). Се комбинира со „Забрзување“.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Единици</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ на единицата за осетливост. „Множител“ е внатрешната × скала (1 = основа). „Степени по вртење на екранот“ е во стилот на Steam: степени на физичка ротација на контролерот за едно целосно вртење на екранот.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг за лесно нишанење</value></data>

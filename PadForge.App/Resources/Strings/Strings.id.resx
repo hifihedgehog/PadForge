@@ -3263,7 +3263,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akselerasi</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gain yang bergantung pada laju. 0 = nonaktif (penskalaan linear). Nilai lebih tinggi membiarkan gerakan lambat diteruskan tanpa perubahan sekaligus memperkuat gerakan cepat. Berguna untuk memadukan bidikan presisi dengan putaran cepat.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kurva output</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk ulang respons. Linear = diteruskan apa adanya. Agresif = x² (lambat tetap lambat, cepat diperkuat). Santai = √x (lambat diperkuat, cepat tersaturasi). Lebar / Ekstra lebar berada di antara agresif dan tersaturasi. Bekerja bersama Akselerasi.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk ulang respons. Linear = diteruskan apa adanya. Agresif = x² (lambat tetap lambat, cepat diperkuat). Santai = √x (lambat diperkuat, cepat tersaturasi). Bekerja bersama Akselerasi.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Satuan</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tampilan satuan sensitivitas. Pengali adalah skala × internal (1 = nilai dasar). Derajat per putaran layar bergaya Steam: derajat rotasi fisik kontroler per satu putaran layar penuh.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Ambang batas bidik mudah</value></data>

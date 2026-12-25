@@ -3264,7 +3264,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Lagor gant</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gant aphadol i lagor. 0 = lorn (colthad taer). Noth am heb mîn dithen, a ortha mîn lim. Maer an meithad taer ah drinnad lim.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Lûg etholad</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Echad i dangweth ad. Taer = lang. Bregol = x² (mîn dithen reth dithen, mîn lim ortha). Muig = √x (mîn dithen ortha, mîn lim tôl na daeg). Land / Iaun im Bregol a taeg. Ertha ah Lagor gant.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Echad i dangweth ad. Taer = lang. Bregol = x² (mîn dithen reth dithen, mîn lim ortha). Muig = √x (mîn dithen ortha, mîn lim tôl na daeg). Ertha ah Lagor gant.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Ranc</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Ranc felf. Noth colthad i colthad × ivil (1 = senu). “° an drinnad cenedril” sui Steam: ° drinnad i vaethas an drinnad pant cenedril.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Taeg meithad athgar</value></data>

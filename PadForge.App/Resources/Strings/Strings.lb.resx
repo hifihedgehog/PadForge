@@ -3125,7 +3125,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Beschleunegung</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Verstäerkung ofhängeg vun der Rate. 0 = aus (linear Skaléierung). Méi héich Wäerter loossen lues Beweegungen onverännert a verstäerken séier Beweegungen. Nëtzlech, fir präzist Zielen mat séieren Dréiungen ze kombinéieren.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ausgabkurv</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ännert d'Form vun der Reaktioun. Linear = onverännert. Aggressiv = x² (lues bleift lues, séier gëtt verstäerkt). Sanft = √x (lues gëtt verstäerkt, séier saturéiert). Breet / Extra breet leien tëscht Aggressiv a saturéiert. Gëtt mat der Beschleunegung kombinéiert.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ännert d'Form vun der Reaktioun. Linear = onverännert. Aggressiv = x² (lues bleift lues, séier gëtt verstäerkt). Sanft = √x (lues gëtt verstäerkt, séier saturéiert). Gëtt mat der Beschleunegung kombinéiert.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Eenheeten</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Eenheet, an där d'Empfindlechkeet ugewise gëtt. Multiplikator ass déi intern ×-Skala (1 = Basis). „Grad pro Dréiung um Ecran“ ass am Steam-Stil: Grad physesch Dréiung vum Controller pro ganzer Dréiung um Ecran.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy-Aim-Schwell</value></data>

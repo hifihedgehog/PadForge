@@ -2251,7 +2251,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akselereisen</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gen we i folem spid. 0 = i of (skeil we i stret). Namba we i hae moa i letem ol slou muvmen oli go tru olsem nomo, mo i mekem ol kwik muvmen oli strong moa. I gud blong joenem eim we i stret gud wetem ol kwik tanem.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kev blong aotput</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>I jenisim sep blong ansa. Stret = i go tru olsem nomo. Strong = x² (slou i stap slou, kwik i kam strong moa). Isi = √x (slou i kam strong moa, kwik i kasem antap). Waed / Waed tumas i stap namel long Strong mo antap. I wok wetem Akselereisen.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>I jenisim sep blong ansa. Stret = i go tru olsem nomo. Strong = x² (slou i stap slou, kwik i kam strong moa). Isi = √x (slou i kam strong moa, kwik i kasem antap). I wok wetem Akselereisen.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Yunit</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Fasin blong soem yunit blong sensitiviti. Multiplier hem i × skeil insaed (1 = stat). Digri long wan tanem blong skrin i olsem Steam: hamas digri yu tanem kontrola blong wan ful tanem blong skrin.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Lain blong Isi Eim</value></data>

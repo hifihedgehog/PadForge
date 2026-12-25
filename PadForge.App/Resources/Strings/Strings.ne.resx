@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>प्रवेग</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>दरमा निर्भर लाभ। 0 = बन्द (रैखिक मापन)। बढी मानले ढिलो चाललाई नबदली पास गर्छ र छिटो चाललाई बढाउँछ। सटीक लक्ष्य र छिटो घुमाइ मिलाउन उपयोगी।</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>आउटपुट कर्भ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिक्रियालाई नयाँ आकार दिन्छ। रैखिक = जस्ताको तस्तै। आक्रामक = x² (ढिलो ढिलै रहन्छ, छिटो बढ्छ)। शिथिल = √x (ढिलो बढ्छ, छिटो संतृप्त हुन्छ)। चौडा / अति चौडा आक्रामक र संतृप्तको बीचमा पर्छन्। प्रवेगसँग मिलेर काम गर्छ।</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिक्रियालाई नयाँ आकार दिन्छ। रैखिक = जस्ताको तस्तै। आक्रामक = x² (ढिलो ढिलै रहन्छ, छिटो बढ्छ)। शिथिल = √x (ढिलो बढ्छ, छिटो संतृप्त हुन्छ)। प्रवेगसँग मिलेर काम गर्छ।</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>एकाइ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>संवेदनशीलता एकाइको प्रदर्शन। गुणक आन्तरिक × मापन हो (1 = आधार)। “प्रति स्क्रिन घुमाइ डिग्री” Steam-शैली हो: एक पूरा स्क्रिन घुमाइका लागि कन्ट्रोलरको भौतिक घुमाइ डिग्रीमा।</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>सजिलो लक्ष्य थ्रेसहोल्ड</value></data>

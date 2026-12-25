@@ -3263,7 +3263,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Przyspieszenie</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Wzmocnienie zależne od prędkości. 0 = wyłączone (skalowanie liniowe). Wyższe wartości przepuszczają wolne ruchy bez zmian, a wzmacniają szybkie. Przydatne do łączenia precyzyjnego celowania z szybkimi obrotami.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Krzywa wyjściowa</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Zmienia kształt reakcji. Liniowa = bez zmian. Agresywna = x² (wolne ruchy pozostają wolne, szybkie są wzmacniane). Łagodna = √x (wolne ruchy są wzmacniane, szybkie się nasycają). Szeroka i Bardzo szeroka leżą między agresywną a nasyconą. Łączy się z Przyspieszeniem.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Zmienia kształt reakcji. Liniowa = bez zmian. Agresywna = x² (wolne ruchy pozostają wolne, szybkie są wzmacniane). Łagodna = √x (wolne ruchy są wzmacniane, szybkie się nasycają). Łączy się z Przyspieszeniem.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jednostki</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sposób wyświetlania jednostek czułości. Mnożnik to wewnętrzna skala × (1 = wartość bazowa). Stopnie na obrót ekranu to jednostka w stylu Steam: stopnie fizycznego obrotu kontrolera na jeden pełny obrót ekranu.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Próg łatwego celowania</value></data>

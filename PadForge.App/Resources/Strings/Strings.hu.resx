@@ -3263,7 +3263,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Gyorsítás</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Sebességfüggő erősítés. 0 = ki (lineáris skálázás). A nagyobb értékek a lassú mozdulatokat változatlanul átengedik, a gyorsakat pedig felerősítik. Hasznos a precíz célzás és a gyors fordulások ötvözéséhez.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kimeneti görbe</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Átformálja a választ. Lineáris = változatlan. Agresszív = x² (a lassú lassú marad, a gyors felerősödik). Laza = √x (a lassú felerősödik, a gyors telítődik). A Széles és az Extra széles az agresszív és a telített között helyezkedik el. A Gyorsítással együtt érvényesül.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Átformálja a választ. Lineáris = változatlan. Agresszív = x² (a lassú lassú marad, a gyors felerősödik). Laza = √x (a lassú felerősödik, a gyors telítődik). A Gyorsítással együtt érvényesül.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Mértékegység</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Az érzékenység mértékegységének megjelenítése. A Szorzó a belső × skála (1 = alapérték). A Fok/képernyőfordulat a Steam megoldását követi: a kontroller hány fokos fizikai elforgatása felel meg egy teljes képernyőfordulatnak.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Könnyű célzás küszöbe</value></data>

@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Արագացում</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Արագությունից կախված ուժեղացում։ 0 = անջատված (գծային մասշտաբավորում)։ Ավելի բարձր արժեքները դանդաղ շարժումները թողնում են անփոփոխ, իսկ արագները ուժեղացնում։ Օգտակար է ճշգրիտ նպատակադրումը արագ շրջադարձերի հետ համատեղելու համար։</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ելքի կոր</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Վերաձևավորում է արձագանքը։ «Գծային»-ը թողնում է անփոփոխ։ «Կտրուկ»-ը x² է (դանդաղը մնում է դանդաղ, արագը ուժեղանում է)։ «Մեղմ»-ը √x է (դանդաղը ուժեղանում է, արագը հագեցվում է)։ «Լայն»-ը և «Շատ լայն»-ը գտնվում են կտրուկի և հագեցվածի միջև։ Համատեղվում է «Արագացում»-ի հետ։</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Վերաձևավորում է արձագանքը։ «Գծային»-ը թողնում է անփոփոխ։ «Կտրուկ»-ը x² է (դանդաղը մնում է դանդաղ, արագը ուժեղանում է)։ «Մեղմ»-ը √x է (դանդաղը ուժեղանում է, արագը հագեցվում է)։ Համատեղվում է «Արագացում»-ի հետ։</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Միավորներ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Զգայունության միավորի ցուցադրում։ «Բազմապատկիչ»-ը ներքին × մասշտաբն է (1 = հիմք)։ «Աստիճաններ էկրանի պտույտի համար»-ը Steam-ի ոճով է. կառավարիչի ֆիզիկական պտույտի աստիճանները էկրանի մեկ լրիվ պտույտի համար։</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Հեշտ նպատակադրման շեմ</value></data>

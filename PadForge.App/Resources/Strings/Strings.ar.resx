@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>التسارع</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>كسب يعتمد على المعدل. 0 = متوقف (تحجيم خطي). القيم الأعلى تترك الحركات البطيئة تمر دون تغيير وتضخّم الحركات السريعة. مفيد للجمع بين التصويب الدقيق والالتفاتات السريعة.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>منحنى الإخراج</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>يعيد تشكيل الاستجابة. خطي = تمرير كما هو. حاد = x² (البطيء يبقى بطيئا والسريع يتضخم). هادئ = √x (البطيء يتضخم والسريع يتشبع). «واسع» و«واسع جدا» يقعان بين الحاد والمشبع. يتراكب مع التسارع.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>يعيد تشكيل الاستجابة. خطي = تمرير كما هو. حاد = x² (البطيء يبقى بطيئا والسريع يتضخم). هادئ = √x (البطيء يتضخم والسريع يتشبع). يتراكب مع التسارع.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>الوحدات</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>طريقة عرض وحدة الحساسية. «المعامل» هو مقياس × الداخلي (1 = الأساس). «درجات لكل دورة شاشة» بأسلوب Steam: درجات الدوران الفعلي لوحدة التحكم لكل دورة كاملة للشاشة.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>عتبة التصويب السهل</value></data>

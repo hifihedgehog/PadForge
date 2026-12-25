@@ -2225,7 +2225,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Accélération</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gain dépendant de la vitesse. 0 = désactivé (mise à l'échelle linéaire). Des valeurs plus élevées laissent les mouvements lents inchangés et amplifient les mouvements rapides. Utile pour combiner visée précise et virages rapides.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Courbe de sortie</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Modèle la réponse. Linéaire = passe-tout. Agressive = x² (lent reste lent). Souple = √x (lent amplifie, rapide sature). Large / Très large entre agressive et saturée. Se combine avec l'Accélération.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Modèle la réponse. Linéaire = passe-tout. Agressive = x² (lent reste lent). Souple = √x (lent amplifie, rapide sature). Se combine avec l'Accélération.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unités</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unité d'affichage de la sensibilité. Multiplicateur est l'échelle × interne (1 = base). Degrés par tour d'écran façon Steam : degrés de rotation physique de la manette pour un tour d'écran complet.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Seuil Easy Aim</value></data>

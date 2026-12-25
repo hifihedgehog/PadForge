@@ -3264,7 +3264,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Rate-dependent gain. 0 = off (linear scaling). Higher values let slow movements pass through unchanged while amplifying fast movements. Useful for combining precision aim with quick turns.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Output Curve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Reshapes the response. Linear = pass-through. Aggressive = x² (slow stays slow, fast amplifies). Relaxed = √x (slow amplifies, fast saturates). Wide and Extra Wide sit between aggressive and saturated. Composes with Acceleration.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Reshapes the response. Linear = pass-through. Aggressive = x² (slow stays slow, fast amplifies). Relaxed = √x (slow amplifies, fast saturates). Composes with Acceleration.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Units</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit display. Multiplier is the internal × scale (1 = baseline). Degrees per Screen Turn is Steam-style: degrees of physical controller rotation per one full screen turn.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim Threshold</value></data>

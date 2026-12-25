@@ -3263,7 +3263,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Kiihdytys</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Nopeudesta riippuva vahvistus. 0 = pois (lineaarinen skaalaus). Suuremmat arvot päästävät hitaat liikkeet läpi muuttumattomina ja vahvistavat nopeita liikkeitä. Hyödyllinen, kun haluat yhdistää tarkan tähtäyksen ja nopeat käännökset.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Lähtökäyrä</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muokkaa vastetta. Lineaarinen = suora läpivienti. Aggressiivinen = x² (hidas pysyy hitaana, nopea vahvistuu). Rento = √x (hidas vahvistuu, nopea kyllästyy). Leveä ja Erittäin leveä sijoittuvat aggressiivisen ja kyllästyneen väliin. Yhdistyy Kiihdytys-asetuksen kanssa.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muokkaa vastetta. Lineaarinen = suora läpivienti. Aggressiivinen = x² (hidas pysyy hitaana, nopea vahvistuu). Rento = √x (hidas vahvistuu, nopea kyllästyy). Yhdistyy Kiihdytys-asetuksen kanssa.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Yksiköt</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Herkkyyden näyttöyksikkö. Kerroin on sisäinen ×-skaala (1 = perustaso). ”Astetta näyttökierrosta kohden” on Steamin tapainen: ohjaimen fyysisen kierron asteet yhtä täyttä näyttökierrosta kohden.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Helpon tähtäyksen kynnys</value></data>

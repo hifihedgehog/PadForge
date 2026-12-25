@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Паскарэнне</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Узмацненне, якое залежыць ад хуткасці. 0 = выключана (лінейнае маштабаванне). Большыя значэнні пакідаюць павольныя рухі без змен і ўзмацняюць хуткія. Карысна, каб спалучаць дакладнае прыцэльванне з хуткімі паваротамі.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Крывая выхаду</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Змяняе форму водгуку. «Лінейная» = без змен. «Агрэсіўная» = x² (павольнае застаецца павольным, хуткае ўзмацняецца). «Мяккая» = √x (павольнае ўзмацняецца, хуткае насычаецца). «Шырокая» / «Вельмі шырокая» знаходзяцца паміж агрэсіўнай і насычанай. Спалучаецца з паскарэннем.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Змяняе форму водгуку. «Лінейная» = без змен. «Агрэсіўная» = x² (павольнае застаецца павольным, хуткае ўзмацняецца). «Мяккая» = √x (павольнае ўзмацняецца, хуткае насычаецца). Спалучаецца з паскарэннем.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Адзінкі</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Адзінкі адлюстравання адчувальнасці. «Множнік» паказвае ўнутраны маштаб × (1 = база). «Градусы на паварот экрана» (у стылі Steam) паказвае градусы фізічнага павароту кантролера на адзін поўны паварот экрана.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Парог лёгкага прыцэльвання</value></data>

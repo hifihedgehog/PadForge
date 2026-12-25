@@ -3263,7 +3263,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Hastighedsafhængig forstærkning. 0 = fra (lineær skalering). Højere værdier lader langsomme bevægelser passere uændret og forstærker hurtige bevægelser. Nyttigt til at kombinere præcist sigte med hurtige vendinger.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Outputkurve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Omformer responsen. Lineær = uændret. Aggressiv = x² (langsomt forbliver langsomt, hurtigt forstærkes). Afslappet = √x (langsomt forstærkes, hurtigt mættes). Bred / Ekstra bred ligger mellem aggressiv og mættet. Kombineres med Acceleration.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Omformer responsen. Lineær = uændret. Aggressiv = x² (langsomt forbliver langsomt, hurtigt forstærkes). Afslappet = √x (langsomt forstærkes, hurtigt mættes). Kombineres med Acceleration.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Måleenhed</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Visning af følsomhedens måleenhed. Multiplikator er den interne ×-skala (1 = udgangspunkt). ”Grader pr. skærmomdrejning” er i Steam-stil: grader af fysisk controllerrotation pr. fuld omdrejning på skærmen.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Tærskel for nemt sigte</value></data>

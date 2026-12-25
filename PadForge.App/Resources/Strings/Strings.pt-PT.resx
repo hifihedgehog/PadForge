@@ -3134,7 +3134,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Aceleração</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ganho dependente da taxa. 0 = desligado (escala linear). Valores mais altos deixam passar os movimentos lentos sem alterações e amplificam os rápidos. Útil para combinar mira de precisão com viragens rápidas.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Curva de saída</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodela a resposta. Linear = sem alterações. Agressiva = x² (o lento mantém-se lento, o rápido é amplificado). Relaxada = √x (o lento é amplificado, o rápido satura). Larga / Extra larga ficam entre a agressiva e a saturada. Combina-se com a Aceleração.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodela a resposta. Linear = sem alterações. Agressiva = x² (o lento mantém-se lento, o rápido é amplificado). Relaxada = √x (o lento é amplificado, o rápido satura). Combina-se com a Aceleração.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unidades</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unidade em que a sensibilidade é apresentada. Multiplicador é a escala × interna (1 = base). Graus por volta de ecrã é ao estilo do Steam: graus de rotação física do comando por cada volta completa do ecrã.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Limiar de mira fácil</value></data>

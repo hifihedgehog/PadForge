@@ -3264,7 +3264,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>chungtaHghach</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>jIr Do law'chugh, HoS chel. 0 = chu'Ha' (HoS rap). mI'mey tIn lo'lu'chugh, QIt vIHtaHghach choHbe', 'ach nom vIHtaHghach HoS chel. Qeq qar tlhe' nom je DaDuDmeH lI'.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>mejmoHghach tlhegh 'ob</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>jang choH. wan = tolmoHghach. vaQ = x² (QIt vIH QIt, nom vIH HoS chel). jot = √x (QIt vIH HoS chel, nom vIH buy'). vaS / vaSqu' vaQ buy' je joj. chungtaHghach je lo'lu'.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>jang choH. wan = tolmoHghach. vaQ = x² (QIt vIH QIt, nom vIH HoS chel). jot = √x (QIt vIH HoS chel, nom vIH buy'). chungtaHghach je lo'lu'.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>juvmeH lo'</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>jemlaHghach juvmeH lo' 'ang. boq'eghwI': × mI' (1 = motlh). jIH tlhe'meH lawrI'mey: Steam rur. jIH wa'logh naQ tlhe'meH, SeHjan jIr 'ar lawrI'.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Qeq ngeD veH</value></data>

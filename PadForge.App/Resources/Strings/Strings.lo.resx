@@ -3129,7 +3129,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ການເລັ່ງ</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>ອັດຕາຂະຫຍາຍທີ່ຂຶ້ນກັບຄວາມໄວ. 0 = ປິດ (ປັບຂະໜາດແບບເສັ້ນຊື່). ຄ່າສູງຂຶ້ນໃຫ້ການເຄື່ອນຊ້າຜ່ານໄປໂດຍບໍ່ປ່ຽນ ໃນຂະນະທີ່ຂະຫຍາຍການເຄື່ອນໄວ. ເໝາະສຳລັບການລວມການເລັງທີ່ແມ່ນຍຳກັບການຫັນໄວ.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ເສັ້ນໂຄ້ງເອົາພຸດ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ປັບຮູບແບບການຕອບສະໜອງ. ເສັ້ນຊື່ = ຜ່ານໂດຍກົງ. ແຮງ = x² (ຊ້າຍັງຊ້າ, ໄວຖືກຂະຫຍາຍ). ຜ່ອນຄາຍ = √x (ຊ້າຖືກຂະຫຍາຍ, ໄວອີ່ມຕົວ). ກວ້າງ / ກວ້າງພິເສດ ຢູ່ລະຫວ່າງ ແຮງ ແລະ ອີ່ມຕົວ. ໃຊ້ຮ່ວມກັບ ການເລັ່ງ.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ປັບຮູບແບບການຕອບສະໜອງ. ເສັ້ນຊື່ = ຜ່ານໂດຍກົງ. ແຮງ = x² (ຊ້າຍັງຊ້າ, ໄວຖືກຂະຫຍາຍ). ຜ່ອນຄາຍ = √x (ຊ້າຖືກຂະຫຍາຍ, ໄວອີ່ມຕົວ). ໃຊ້ຮ່ວມກັບ ການເລັ່ງ.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ຫົວໜ່ວຍ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>ຫົວໜ່ວຍສະແດງຄວາມອ່ອນໄຫວ. ຕົວຄູນ ແມ່ນມາດຕາສ່ວນ × ພາຍໃນ (1 = ພື້ນຖານ). ອົງສາຕໍ່ການຫັນໜ້າຈໍໜຶ່ງຮອບ ແມ່ນແບບ Steam: ອົງສາຂອງການໝູນຕົວຄວບຄຸມຕົວຈິງຕໍ່ການຫັນໜ້າຈໍເຕັມໜຶ່ງຮອບ.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ຄ່າເກນການເລັງງ່າຍ</value></data>

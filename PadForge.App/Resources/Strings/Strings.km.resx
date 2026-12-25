@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ការបង្កើនល្បឿន</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>ការពង្រីកដែលអាស្រ័យលើអត្រា។ 0 = បិទ (មាត្រដ្ឋានលីនេអ៊ែរ)។ តម្លៃខ្ពស់ជាងទុកឲ្យចលនាយឺតឆ្លងកាត់ដោយមិនផ្លាស់ប្ដូរ ខណៈពង្រីកចលនាលឿន។ មានប្រយោជន៍សម្រាប់ផ្សំការតម្រង់ច្បាស់លាស់ជាមួយការបត់លឿន។</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ខ្សែកោងទិន្នផល</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>កែរាងការឆ្លើយតប។ លីនេអ៊ែរ = ឆ្លងកាត់ដដែល។ ខ្លាំង = x² (យឺតនៅតែយឺត លឿនត្រូវពង្រីក)។ ស្រាល = √x (យឺតត្រូវពង្រីក លឿនឆ្អែត)។ ទូលាយ / ទូលាយបំផុត ស្ថិតនៅចន្លោះខ្លាំង និងឆ្អែត។ ធ្វើការរួមជាមួយ «ការបង្កើនល្បឿន»។</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>កែរាងការឆ្លើយតប។ លីនេអ៊ែរ = ឆ្លងកាត់ដដែល។ ខ្លាំង = x² (យឺតនៅតែយឺត លឿនត្រូវពង្រីក)។ ស្រាល = √x (យឺតត្រូវពង្រីក លឿនឆ្អែត)។ ធ្វើការរួមជាមួយ «ការបង្កើនល្បឿន»។</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ឯកតា</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>ការបង្ហាញឯកតាភាពរសើប។ «មេគុណ» គឺមាត្រដ្ឋាន × ខាងក្នុង (1 = មូលដ្ឋាន)។ «ដឺក្រេក្នុងមួយជុំអេក្រង់» ជារបៀប Steam៖ ដឺក្រេនៃការបង្វិលឧបករណ៍បញ្ជាពិត ក្នុងមួយជុំអេក្រង់ពេញ។</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>កម្រិតចាប់ផ្ដើមការតម្រង់ងាយស្រួល</value></data>

@@ -2225,7 +2225,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Aceleración</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ganancia dependiente de la velocidad. 0 = desactivado (escalado lineal). Valores mayores dejan los movimientos lentos sin cambios y amplifican los rápidos. Útil para combinar puntería precisa con giros rápidos.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Curva de salida</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Da forma a la respuesta. Lineal = paso directo. Agresiva = x² (lento permanece lento). Suave = √x (lento amplifica, rápido satura). Amplia / Extra amplia entre agresiva y saturada. Compone con la Aceleración.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Da forma a la respuesta. Lineal = paso directo. Agresiva = x² (lento permanece lento). Suave = √x (lento amplifica, rápido satura). Compone con la Aceleración.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unidades</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unidad de visualización de la sensibilidad. Multiplicador es la escala × interna (1 = línea base). Grados por giro de pantalla al estilo Steam: grados de rotación física del mando por un giro completo en pantalla.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Umbral de Easy Aim</value></data>

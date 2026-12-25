@@ -3130,7 +3130,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ማፋጠን</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>በፍጥነት ላይ የተመሠረተ ማጉያ። 0 = ጠፍቷል (ቀጥተኛ ማመዛዘን)። ከፍተኛ እሴቶች ዝግተኛ እንቅስቃሴዎችን ሳይለውጡ እያሳለፉ ፈጣን እንቅስቃሴዎችን ያጎላሉ። ትክክለኛ አላማን ከፈጣን መዞር ጋር ለማጣመር ይጠቅማል።</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>የውጤት ኩርባ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ምላሹን ይቀይራል። ቀጥተኛ = ሳይለወጥ ማሳለፍ። ጠንካራ = x² (ዝግተኛው ዝግተኛ ይቆያል፣ ፈጣኑ ይጎላል)። ለስላሳ = √x (ዝግተኛው ይጎላል፣ ፈጣኑ ይሞላል)። ሰፊ / በጣም ሰፊ በጠንካራ እና በሙሌት መካከል ይገኛሉ። ከማፋጠን ጋር ይጣመራል።</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ምላሹን ይቀይራል። ቀጥተኛ = ሳይለወጥ ማሳለፍ። ጠንካራ = x² (ዝግተኛው ዝግተኛ ይቆያል፣ ፈጣኑ ይጎላል)። ለስላሳ = √x (ዝግተኛው ይጎላል፣ ፈጣኑ ይሞላል)። ከማፋጠን ጋር ይጣመራል።</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>አሃዶች</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>የትብነት አሃድ ማሳያ። ማባዣ ውስጣዊው × መለኪያ ነው (1 = መነሻ)። «ዲግሪ በማያ ገጽ ዙር» የ Steam ዓይነት ነው፦ ለአንድ ሙሉ የማያ ገጽ ዙር የአካላዊ መቆጣጠሪያ ማሽከርከር ዲግሪዎች።</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>የቀላል አላማ ገደብ</value></data>

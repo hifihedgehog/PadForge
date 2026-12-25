@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Ускорение</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Усиление, зависящее от скорости. 0 = выкл. (линейное масштабирование). При больших значениях медленные движения проходят без изменений, а быстрые усиливаются. Полезно, чтобы сочетать точное прицеливание с быстрыми разворотами.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Выходная кривая</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Меняет форму отклика. «Линейная» = без изменений. «Агрессивная» = x² (медленное остается медленным, быстрое усиливается). «Мягкая» = √x (медленное усиливается, быстрое насыщается). «Широкая» и «Очень широкая» лежат между агрессивной и насыщенной. Сочетается с ускорением.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Меняет форму отклика. «Линейная» = без изменений. «Агрессивная» = x² (медленное остается медленным, быстрое усиливается). «Мягкая» = √x (медленное усиливается, быстрое насыщается). Сочетается с ускорением.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Единицы</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>В каких единицах показывать чувствительность. «Множитель»: внутренняя шкала × (1 = базовый уровень). «Градусы на оборот экрана»: как в Steam, градусы физического поворота контроллера на один полный оборот экрана.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Порог легкого прицеливания</value></data>

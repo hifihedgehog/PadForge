@@ -2245,7 +2245,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Versnelling</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Snelheidsafhankelijke versterking. 0 = uit (lineaire schaling). Hogere waarden laten trage bewegingen ongewijzigd en versterken snelle. Handig voor precieze richting in combinatie met snelle bochten.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Uitvoercurve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Vormt de respons. Lineair = doorgang. Agressief = x² (langzaam blijft langzaam). Soepel = √x (langzaam versterkt, snel verzadigt). Breed / Extra breed zit ertussenin. Combineert met Versnelling.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Vormt de respons. Lineair = doorgang. Agressief = x² (langzaam blijft langzaam). Soepel = √x (langzaam versterkt, snel verzadigt). Combineert met Versnelling.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Eenheden</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Weergave-eenheid van de gevoeligheid. “Vermenigvuldiger” is de interne × schaal (1 = basis). “Graden per schermrotatie” is Steam-stijl: graden fysieke controllerrotatie per één volledige schermdraai.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim-drempel</value></data>

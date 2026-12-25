@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>త్వరణం</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>రేటుపై ఆధారపడిన గెయిన్. 0 = ఆఫ్ (రేఖీయ స్కేలింగ్). ఎక్కువ విలువలు నెమ్మది కదలికలను మార్పు లేకుండా పంపుతూ వేగవంతమైన కదలికలను పెంచుతాయి. ఖచ్చితమైన లక్ష్యాన్ని శీఘ్ర మలుపులతో కలపడానికి ఉపయోగపడుతుంది.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>అవుట్‌పుట్ వక్రరేఖ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ప్రతిస్పందనను మార్చి రూపొందిస్తుంది. సరళం = మార్పు లేకుండా పంపుతుంది. తీవ్రం = x² (నెమ్మది నెమ్మదిగానే ఉంటుంది, వేగం పెరుగుతుంది). సడలింపు = √x (నెమ్మది పెరుగుతుంది, వేగం సంతృప్తమవుతుంది). వెడల్పు / అదనపు వెడల్పు, తీవ్రం మరియు సంతృప్త వక్రరేఖల మధ్య ఉంటాయి. త్వరణంతో కలిసి పనిచేస్తుంది.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ప్రతిస్పందనను మార్చి రూపొందిస్తుంది. సరళం = మార్పు లేకుండా పంపుతుంది. తీవ్రం = x² (నెమ్మది నెమ్మదిగానే ఉంటుంది, వేగం పెరుగుతుంది). సడలింపు = √x (నెమ్మది పెరుగుతుంది, వేగం సంతృప్తమవుతుంది). త్వరణంతో కలిసి పనిచేస్తుంది.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>యూనిట్లు</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>సున్నితత్వ యూనిట్ ప్రదర్శన. “గుణకం” అంతర్గత × స్కేల్ (1 = ఆధార స్థాయి). “స్క్రీన్ తిరుగుడుకు డిగ్రీలు” Steam శైలి: ఒక పూర్తి స్క్రీన్ మలుపుకు భౌతిక కంట్రోలర్ భ్రమణ డిగ్రీలు.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ఈజీ ఎయిమ్ థ్రెషోల్డ్</value></data>

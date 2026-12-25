@@ -3131,7 +3131,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>प्रवेग</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>दरावर अवलंबून गेन. 0 = बंद (रेषीय प्रमाण). जास्त मूल्ये हळू हालचाली तशाच ठेवतात आणि वेगवान हालचाली वाढवतात. अचूक लक्ष्य आणि जलद वळणे एकत्र हवी असतील तेव्हा उपयुक्त.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>आउटपुट वक्र</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिसादाला आकार देते. रेषीय = जसेच्या तसे. आक्रमक = x² (हळू हळूच राहते, वेगवान वाढते). सौम्य = √x (हळू वाढते, वेगवान संपृक्त होते). रुंद / अतिरुंद आक्रमक आणि संपृक्त यांच्या मधले आहेत. प्रवेगासोबत एकत्र कार्य करते.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिसादाला आकार देते. रेषीय = जसेच्या तसे. आक्रमक = x² (हळू हळूच राहते, वेगवान वाढते). सौम्य = √x (हळू वाढते, वेगवान संपृक्त होते). प्रवेगासोबत एकत्र कार्य करते.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>एकके</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>संवेदनशीलता एकक प्रदर्शन. “गुणक” हा अंतर्गत × प्रमाण आहे (1 = पायाभूत). “प्रति स्क्रीन वळण अंश” Steam पद्धतीचे आहे: एका पूर्ण स्क्रीन वळणासाठी प्रत्यक्ष कंट्रोलर फिरवण्याचे अंश.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>इझी एम थ्रेशोल्ड</value></data>

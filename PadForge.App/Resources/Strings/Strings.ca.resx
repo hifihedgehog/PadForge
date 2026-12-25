@@ -3130,7 +3130,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleració</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Guany que depèn de la velocitat. 0 = desactivat (escalat lineal). Els valors més alts deixen passar sense canvis els moviments lents i amplifiquen els ràpids. És útil per combinar una punteria precisa amb girs ràpids.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Corba de sortida</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Canvia la forma de la resposta. Lineal = sense canvis. Agressiva = x² (el lent es manté lent, el ràpid s'amplifica). Relaxada = √x (el lent s'amplifica, el ràpid se satura). Ampla i Extraampla queden entre l'agressiva i la saturada. Es combina amb Acceleració.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Canvia la forma de la resposta. Lineal = sense canvis. Agressiva = x² (el lent es manté lent, el ràpid s'amplifica). Relaxada = √x (el lent s'amplifica, el ràpid se satura). Es combina amb Acceleració.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unitats</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unitat en què es mostra la sensibilitat. Multiplicador és l'escala × interna (1 = referència). Graus per volta de pantalla és a l'estil de Steam: graus de rotació física del comandament per cada volta completa a la pantalla.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Llindar de punteria fàcil</value></data>

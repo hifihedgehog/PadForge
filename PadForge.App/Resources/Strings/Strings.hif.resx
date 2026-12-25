@@ -2022,7 +2022,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Rate pe depend gain. 0 = band (linear scaling). Jaada value se dheere movement waise hi rahe hai aur tez movement badh jaawe hai. Precision aim aur jaldi turn ke ek saath chaahi to kaam aawe hai.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Output curve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Response ke shape badle hai. Linear = jaise hai waise. Aggressive = x² (dheere dheere rahe, tez badhe). Relaxed = √x (dheere badhe, tez saturate hoe). Wide / Extra Wide aggressive aur saturated ke beech me hai. Acceleration ke saath kaam kare hai.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Response ke shape badle hai. Linear = jaise hai waise. Aggressive = x² (dheere dheere rahe, tez badhe). Relaxed = √x (dheere badhe, tez saturate hoe). Acceleration ke saath kaam kare hai.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unit</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit dikhaawe ke tarika. Multiplier andar wala × scale hai (1 = baseline). “Har screen turn pe degree” Steam jaisa hai: ek pura screen turn ke liye controller kitna degree ghoome hai.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy aim threshold</value></data>

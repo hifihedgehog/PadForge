@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>त्वरण</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>दर पर निर्भर गेन। 0 = बंद (रैखिक स्केलिंग)। बड़े मान धीमी हरकतों को बिना बदलाव के जाने देते हैं और तेज़ हरकतों को बढ़ा देते हैं। सटीक निशाने को तेज़ मोड़ों के साथ जोड़ने में उपयोगी।</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>आउटपुट वक्र</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>रिस्पॉन्स का आकार बदलता है। रैखिक = जैसा है वैसा। आक्रामक = x² (धीमा धीमा रहता है, तेज़ और बढ़ता है)। नरम = √x (धीमा बढ़ता है, तेज़ संतृप्त हो जाता है)। चौड़ा / अतिरिक्त चौड़ा आक्रामक और संतृप्त के बीच आते हैं। त्वरण के साथ मिलकर काम करता है।</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>रिस्पॉन्स का आकार बदलता है। रैखिक = जैसा है वैसा। आक्रामक = x² (धीमा धीमा रहता है, तेज़ और बढ़ता है)। नरम = √x (धीमा बढ़ता है, तेज़ संतृप्त हो जाता है)। त्वरण के साथ मिलकर काम करता है।</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>इकाइयाँ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>संवेदनशीलता की इकाई का प्रदर्शन। गुणक आंतरिक × स्केल है (1 = आधार)। प्रति स्क्रीन चक्कर डिग्री Steam की शैली है: स्क्रीन के एक पूरे चक्कर के लिए कंट्रोलर को भौतिक रूप से कितने डिग्री घुमाना होता है।</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>आसान निशाना थ्रेशोल्ड</value></data>

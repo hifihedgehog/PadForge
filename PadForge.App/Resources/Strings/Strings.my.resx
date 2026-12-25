@@ -3133,7 +3133,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>အရှိန်မြှင့်ခြင်း</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>နှုန်းအပေါ် မူတည်သော မြှင့်တင်မှု။ 0 = ပိတ် (မျဉ်းဖြောင့် ချဲ့ချုံ့ခြင်း)။ တန်ဖိုး မြင့်လျှင် နှေးသော လှုပ်ရှားမှုများကို မပြောင်းဘဲ ဖြတ်သန်းစေပြီး မြန်သော လှုပ်ရှားမှုများကို ချဲ့သည်။ တိကျသော ချိန်ရွယ်မှုနှင့် အမြန်လှည့်ခြင်းကို ပေါင်းစပ်ရာတွင် အသုံးဝင်သည်။</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>အထွက် မျဉ်းကွေး</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>တုံ့ပြန်မှုကို ပုံပြန်ဖော်သည်။ မျဉ်းဖြောင့် = ဖြတ်သန်းစေခြင်း။ ပြင်းထန် = x² (နှေးလျှင် နှေးဆဲ၊ မြန်လျှင် ချဲ့သည်)။ ပြေလျော့ = √x (နှေးလျှင် ချဲ့ပြီး မြန်လျှင် ပြည့်သွားသည်)။ ကျယ် / ပိုကျယ် သည် ပြင်းထန်နှင့် ပြည့်သွားခြင်းကြားတွင် ရှိသည်။ အရှိန်မြှင့်ခြင်း နှင့် ပေါင်းစပ်သည်။</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>တုံ့ပြန်မှုကို ပုံပြန်ဖော်သည်။ မျဉ်းဖြောင့် = ဖြတ်သန်းစေခြင်း။ ပြင်းထန် = x² (နှေးလျှင် နှေးဆဲ၊ မြန်လျှင် ချဲ့သည်)။ ပြေလျော့ = √x (နှေးလျှင် ချဲ့ပြီး မြန်လျှင် ပြည့်သွားသည်)။ အရှိန်မြှင့်ခြင်း နှင့် ပေါင်းစပ်သည်။</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ယူနစ်</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>အာရုံခံနိုင်စွမ်း ယူနစ် ပြသပုံ။ မြှောက်ကိန်း သည် အတွင်းပိုင်း × စကေး (1 = အခြေခံ) ဖြစ်သည်။ မျက်နှာပြင် တစ်ပတ်လျှင် ဒီဂရီ သည် Steam ပုံစံ ဖြစ်သည်- မျက်နှာပြင် တစ်ပတ်အပြည့် လှည့်ရန် ကွန်ထရိုလာကို ရုပ်ပိုင်းအရ လှည့်ရသည့် ဒီဂရီ။</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>လွယ်ကူချိန်ရွယ် စတင်တန်ဖိုး</value></data>

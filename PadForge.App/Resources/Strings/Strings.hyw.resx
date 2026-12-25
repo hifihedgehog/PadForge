@@ -3129,7 +3129,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Արագացում</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Արագութենէն կախեալ ուժեղացում։ 0 = անջատ (գծային չափաւորում)։ Բարձր արժէքները դանդաղ շարժումները անփոփոխ կ'անցընեն, իսկ արագ շարժումները կ'ուժեղացնեն։ Օգտակար է ճշգրիտ նշանառութիւնը արագ դարձերու հետ համատեղելու համար։</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ելքի կոր</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Կը վերաձեւէ արձագանգը։ Գծային = առանց փոփոխութեան։ Կտրուկ = x² (դանդաղը դանդաղ կը մնայ, արագը կ'ուժեղանայ)։ Մեղմ = √x (դանդաղը կ'ուժեղանայ, արագը կը հագենայ)։ Լայն / Շատ լայն կը գտնուին կտրուկին եւ հագեցածին միջեւ։ Կը համատեղուի «Արագացում»-ին հետ։</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Կը վերաձեւէ արձագանգը։ Գծային = առանց փոփոխութեան։ Կտրուկ = x² (դանդաղը դանդաղ կը մնայ, արագը կ'ուժեղանայ)։ Մեղմ = √x (դանդաղը կ'ուժեղանայ, արագը կը հագենայ)։ Կը համատեղուի «Արագացում»-ին հետ։</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Միաւորներ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Զգայնութեան միաւորի ցուցադրութիւն։ «Բազմապատկիչ»-ը ներքին × չափն է (1 = հիմք)։ «Աստիճան՝ պաստառի մէկ պտոյտին համար»-ը Steam-ի ոճով է՝ կառավարիչին ֆիզիքական պտոյտի աստիճաններ՝ պաստառի մէկ լման պտոյտին համար։</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Դիւրին նշանառութեան սեմ</value></data>

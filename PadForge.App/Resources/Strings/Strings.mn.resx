@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Хурдатгал</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Хурдаас хамаарах өсгөлт. 0 = унтраалттай (шугаман масштаб). Их утга удаан хөдөлгөөнийг өөрчлөлтгүй дамжуулж, хурдан хөдөлгөөнийг өсгөнө. Нарийн онилгыг хурдан эргэлттэй хослуулахад хэрэгтэй.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Гаралтын муруй</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Хариу үйлдлийн хэлбэрийг өөрчилнө. Шугаман = шууд дамжуулалт. Огцом = x² (удаан нь удаан хэвээр, хурдан нь өснө). Тайван = √x (удаан нь өсч, хурдан нь ханана). Өргөн / Илүү өргөн нь огцом ба ханасан хоёрын хооронд байна. Хурдатгалтай хослон ажиллана.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Хариу үйлдлийн хэлбэрийг өөрчилнө. Шугаман = шууд дамжуулалт. Огцом = x² (удаан нь удаан хэвээр, хурдан нь өснө). Тайван = √x (удаан нь өсч, хурдан нь ханана). Хурдатгалтай хослон ажиллана.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Нэгж</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Мэдрэмжийн нэгжийн харагдац. Үржүүлэгч нь дотоод × масштаб (1 = суурь). Дэлгэцийн эргэлтэд ногдох градус нь Steam маягийн нэгж: дэлгэцийн нэг бүтэн эргэлтэд ногдох контроллерийн физик эргэлтийн градус.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Хялбар онилгын босго</value></data>

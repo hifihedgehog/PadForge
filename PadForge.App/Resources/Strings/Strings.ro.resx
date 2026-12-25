@@ -3263,7 +3263,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Accelerație</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Amplificare dependentă de rată. 0 = dezactivat (scalare liniară). Valorile mai mari lasă mișcările lente nemodificate și amplifică mișcările rapide. Util pentru a combina țintirea precisă cu întoarcerile rapide.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Curbă de ieșire</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodelează răspunsul. Liniară = trecere directă. Agresivă = x² (lentul rămâne lent, rapidul se amplifică). Relaxată = √x (lentul se amplifică, rapidul se saturează). Largă / Foarte largă se situează între agresiv și saturat. Se combină cu Accelerația.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodelează răspunsul. Liniară = trecere directă. Agresivă = x² (lentul rămâne lent, rapidul se amplifică). Relaxată = √x (lentul se amplifică, rapidul se saturează). Se combină cu Accelerația.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unități</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unitatea de afișare a sensibilității. Multiplicator este scara internă × (1 = referință). „Grade per tură de ecran” este în stilul Steam: grade de rotație fizică a controlerului pentru o întoarcere completă pe ecran.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prag de țintire ușoară</value></data>

@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>აჩქარება</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>სიჩქარეზე დამოკიდებული გაძლიერება. 0 = გამორთულია (წრფივი მასშტაბირება). მაღალი მნიშვნელობები ნელ მოძრაობებს უცვლელად ატარებს და სწრაფს აძლიერებს. გამოსადეგია ზუსტი დამიზნებისა და სწრაფი მობრუნებების შესაერთებლად.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>გამოტანის მრუდი</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ცვლის რეაქციის ფორმას. წრფივი = უცვლელად გატარება. აგრესიული = x² (ნელი რჩება ნელი, სწრაფი ძლიერდება). მშვიდი = √x (ნელი ძლიერდება, სწრაფი ნაჯერდება). ფართო / ძალიან ფართო აგრესიულსა და ნაჯერს შორისაა. ერთად მუშაობს აჩქარებასთან.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ცვლის რეაქციის ფორმას. წრფივი = უცვლელად გატარება. აგრესიული = x² (ნელი რჩება ნელი, სწრაფი ძლიერდება). მშვიდი = √x (ნელი ძლიერდება, სწრაფი ნაჯერდება). ერთად მუშაობს აჩქარებასთან.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ერთეულები</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>მგრძნობელობის ერთეულის ჩვენება. მამრავლი არის შიდა × მასშტაბი (1 = საბაზისო). „გრადუსი ეკრანის შემოტრიალებაზე“ Steam-ის სტილისაა: კონტროლერის ფიზიკური ბრუნვის გრადუსები ეკრანის ერთ სრულ შემოტრიალებაზე.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>მარტივი დამიზნების ზღვარი</value></data>

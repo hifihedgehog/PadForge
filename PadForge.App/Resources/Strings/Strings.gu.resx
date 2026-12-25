@@ -3131,7 +3131,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>એક્સેલરેશન</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>દર-આધારિત ગેઇન. 0 = બંધ (રેખીય સ્કેલિંગ). ઊંચી કિંમતો ધીમી હલનચલનને બદલ્યા વિના પસાર થવા દે છે અને ઝડપી હલનચલનને વધારે છે. ચોક્કસ લક્ષ્ય અને ઝડપી વળાંકોને જોડવા માટે ઉપયોગી.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>આઉટપુટ વળાંક</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>પ્રતિભાવનો આકાર બદલે છે. રેખીય = સીધો પસાર. આક્રમક = x² (ધીમું ધીમું રહે, ઝડપી વધે). હળવો = √x (ધીમું વધે, ઝડપી સંતૃપ્ત થાય). પહોળો / Extra Wide આક્રમક અને સંતૃપ્ત વચ્ચે બેસે છે. એક્સેલરેશન સાથે સંયુક્ત થાય છે.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>પ્રતિભાવનો આકાર બદલે છે. રેખીય = સીધો પસાર. આક્રમક = x² (ધીમું ધીમું રહે, ઝડપી વધે). હળવો = √x (ધીમું વધે, ઝડપી સંતૃપ્ત થાય). એક્સેલરેશન સાથે સંયુક્ત થાય છે.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>એકમ</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>સંવેદનશીલતા એકમનું પ્રદર્શન. ગુણક આંતરિક × માપ છે (1 = આધારરેખા). “સ્ક્રીન વળાંક દીઠ ડિગ્રી” Steam-શૈલીનું છે: સ્ક્રીનના એક પૂર્ણ વળાંક દીઠ ભૌતિક કંટ્રોલરના ફરવાની ડિગ્રી.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ઇઝી એઇમ થ્રેશોલ્ડ</value></data>

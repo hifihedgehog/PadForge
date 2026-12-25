@@ -3128,7 +3128,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Mchapuko</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Faida inayotegemea kasi. 0 = imezimwa (upimaji wa mstari). Thamani za juu huacha mienendo ya polepole ipite bila mabadiliko huku ikikuza ya haraka. Inafaa kuchanganya lengo sahihi na kugeuka haraka.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Mkunjo wa pato</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hubadilisha umbo la mwitikio. Mstari = hupitisha kama ilivyo. Kali = x² (polepole hubaki polepole, haraka hukuzwa). Laini = √x (polepole hukuzwa, haraka hujaa). Pana / Pana zaidi ziko kati ya kali na iliyojaa. Huchanganyika na Mchapuko.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hubadilisha umbo la mwitikio. Mstari = hupitisha kama ilivyo. Kali = x² (polepole hubaki polepole, haraka hukuzwa). Laini = √x (polepole hukuzwa, haraka hujaa). Huchanganyika na Mchapuko.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Vizio</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Onyesho la kipimo cha unyeti. Kizidishi ni kipimo cha ndani × (1 = msingi). “Digrii kwa zamu ya skrini” ni mtindo wa Steam: digrii za mzunguko halisi wa kidhibiti kwa kila zamu moja kamili ya skrini.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Kizingiti cha lengo rahisi</value></data>

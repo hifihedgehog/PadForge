@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Επιτάχυνση</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ενίσχυση που εξαρτάται από τον ρυθμό. 0 = ανενεργή (γραμμική κλιμάκωση). Οι μεγαλύτερες τιμές αφήνουν τις αργές κινήσεις αμετάβλητες και ενισχύουν τις γρήγορες. Χρήσιμη για τον συνδυασμό στόχευσης ακριβείας με γρήγορες στροφές.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Καμπύλη εξόδου</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Αναδιαμορφώνει την απόκριση. Γραμμική = αμετάβλητη. Επιθετική = x² (οι αργές κινήσεις μένουν αργές, οι γρήγορες ενισχύονται). Χαλαρή = √x (οι αργές ενισχύονται, οι γρήγορες φτάνουν σε κορεσμό). Η Ευρεία και η Πολύ ευρεία βρίσκονται ανάμεσα στην επιθετική και την κορεσμένη. Συνδυάζεται με την Επιτάχυνση.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Αναδιαμορφώνει την απόκριση. Γραμμική = αμετάβλητη. Επιθετική = x² (οι αργές κινήσεις μένουν αργές, οι γρήγορες ενισχύονται). Χαλαρή = √x (οι αργές ενισχύονται, οι γρήγορες φτάνουν σε κορεσμό). Συνδυάζεται με την Επιτάχυνση.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Μονάδες</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Εμφάνιση μονάδων ευαισθησίας. Ο «Πολλαπλασιαστής» είναι η εσωτερική κλίμακα × (1 = βάση). Οι «Μοίρες ανά στροφή οθόνης» ακολουθούν το στιλ του Steam: μοίρες φυσικής περιστροφής του χειριστηρίου για μία πλήρη στροφή της οθόνης.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Κατώφλι εύκολης στόχευσης</value></data>

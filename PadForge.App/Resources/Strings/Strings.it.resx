@@ -2245,7 +2245,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Accelerazione</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Guadagno dipendente dalla velocità. 0 = disattivato (scaling lineare). Valori più alti lasciano i movimenti lenti invariati e amplificano quelli rapidi. Utile per combinare mira di precisione con rotazioni veloci.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Curva di output</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Modella la risposta. Lineare = passante. Aggressiva = x² (lento resta lento). Morbida = √x (lento amplifica, rapido satura). Ampia / Extra ampia tra aggressiva e saturata. Si combina con l'Accelerazione.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Modella la risposta. Lineare = passante. Aggressiva = x² (lento resta lento). Morbida = √x (lento amplifica, rapido satura). Si combina con l'Accelerazione.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unità</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unità di visualizzazione della sensibilità. Moltiplicatore è la scala × interna (1 = base). Gradi per giro schermo in stile Steam: gradi di rotazione fisica del controller per un giro pieno dello schermo.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Soglia Easy Aim</value></data>

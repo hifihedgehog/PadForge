@@ -3263,7 +3263,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Hröðun</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Mögnun sem fer eftir hraða. 0 = slökkt (línuleg kvörðun). Hærri gildi láta hægar hreyfingar fara óbreyttar í gegn en magna hraðar hreyfingar. Gagnlegt til að sameina nákvæma miðun og snögga snúninga.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Úttaksferill</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mótar svörunina upp á nýtt. Línulegt = óbreytt. Snarpt = x² (hægt helst hægt, hratt magnast). Afslappað = √x (hægt magnast, hratt mettast). Breitt / Mjög breitt eru á milli snarps og mettaðs. Virkar saman með hröðun.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mótar svörunina upp á nýtt. Línulegt = óbreytt. Snarpt = x² (hægt helst hægt, hratt magnast). Afslappað = √x (hægt magnast, hratt mettast). Virkar saman með hröðun.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Einingar</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hvernig næmi er birt. „Margfaldari“ er innri ×-kvarðinn (1 = grunngildi). „Gráður á skjásnúning“ er að hætti Steam: gráður af raunverulegum snúningi leikjastýringar fyrir einn heilan snúning á skjánum.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Þröskuldur auðveldrar miðunar</value></data>

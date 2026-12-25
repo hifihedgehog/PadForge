@@ -3129,7 +3129,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>تاودان</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>زیادکردنی بەستراو بە خێرایی. 0 = کوژاوە (ڕێژەی هێڵی). بەهای بەرزتر ڕێگە دەدات جووڵە هێواشەکان بێ گۆڕان تێپەڕن و جووڵە خێراکان زیاد دەکات. بەسوودە بۆ تێکەڵکردنی نیشانگرتنی ورد لەگەڵ سووڕانەوەی خێرا.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>چەماوەی دەرچوو</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شێوەی وەڵامدانەوەکە دەگۆڕێت. هێڵی = تێپەڕاندن. توند = x² (هێواش هێواش دەمێنێتەوە، خێرا زیاد دەبێت). ئارام = √x (هێواش زیاد دەبێت، خێرا تێر دەبێت). «پان» و «زۆر پان» لە نێوان توند و تێربووندان. لەگەڵ تاودان پێکەوە کار دەکات.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شێوەی وەڵامدانەوەکە دەگۆڕێت. هێڵی = تێپەڕاندن. توند = x² (هێواش هێواش دەمێنێتەوە، خێرا زیاد دەبێت). ئارام = √x (هێواش زیاد دەبێت، خێرا تێر دەبێت). لەگەڵ تاودان پێکەوە کار دەکات.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>یەکەکان</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>یەکەی پیشاندانی هەستیاری. لێکدەر ڕێژەی × ی ناوخۆییە (1 = بنچینە). «پلە بۆ هەر سووڕانەوەیەکی شاشە» شێوازی Steam ە: پلەکانی سووڕانەوەی فیزیکی کۆنترۆڵەر بۆ یەک سووڕانەوەی تەواوی شاشە.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>سنووری نیشانگرتنی ئاسان</value></data>

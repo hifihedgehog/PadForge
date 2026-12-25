@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>加速</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>隨速率變化的增益。0 = 關閉（線性縮放）。數值越高，慢速移動會原樣通過，快速移動則會被放大。適合兼顧精準瞄準和快速轉向。</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>輸出曲線</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>重塑反應。線性 = 原樣通過。激進 = x²（慢的保持慢，快的被放大）。平緩 = √x（慢的被放大，快的趨向飽和）。寬 / 特寬介乎激進與飽和之間。可與「加速」疊加使用。</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>重塑反應。線性 = 原樣通過。激進 = x²（慢的保持慢，快的被放大）。平緩 = √x（慢的被放大，快的趨向飽和）。可與「加速」疊加使用。</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>單位</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>靈敏度的顯示單位。「倍數」是內部的 × 比例（1 = 基準）。「畫面每轉一圈的度數」 是 Steam 的方式：畫面轉動一整圈所需的控制器實際旋轉度數。</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>輕鬆瞄準閾值</value></data>

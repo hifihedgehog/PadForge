@@ -3129,7 +3129,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Kiirendus</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Kiirusest sõltuv võimendus. 0 = väljas (lineaarne skaleerimine). Suuremad väärtused lasevad aeglased liigutused muutmata läbi ja võimendavad kiireid. Kasulik täpse sihtimise ja kiirete pöörete ühendamiseks.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Väljundkõver</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muudab reageerimise kuju. Lineaarne = muutmata. Agressiivne = x² (aeglane jääb aeglaseks, kiire võimendub). Lõdvestunud = √x (aeglane võimendub, kiire küllastub). Lai / Eriti lai jäävad agressiivse ja küllastunu vahele. Toimib koos kiirendusega.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muudab reageerimise kuju. Lineaarne = muutmata. Agressiivne = x² (aeglane jääb aeglaseks, kiire võimendub). Lõdvestunud = √x (aeglane võimendub, kiire küllastub). Toimib koos kiirendusega.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Ühikud</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tundlikkuse ühikute kuva. Kordaja on sisemine ×-skaala (1 = baas). „Kraadi ekraanipöörde kohta“ on Steami stiilis: kontrolleri füüsilise pöörde kraadid ühe täieliku ekraanipöörde kohta.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Lihtsa sihtimise lävi</value></data>

@@ -3132,7 +3132,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Cyflymiad</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Cynnydd sy'n dibynnu ar y gyfradd. 0 = i ffwrdd (graddio llinol). Mae gwerthoedd uwch yn gadael i symudiadau araf fynd drwodd heb newid wrth chwyddo symudiadau cyflym. Defnyddiol i gyfuno anelu manwl â throadau cyflym.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Cromlin allbwn</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Yn ail-lunio'r ymateb. Llinol = tramwy. Ymosodol = x² (mae araf yn aros yn araf, mae cyflym yn chwyddo). Hamddenol = √x (mae araf yn chwyddo, mae cyflym yn dirlenwi). Mae Llydan / Llydan iawn rhwng ymosodol a dirlawn. Yn cyfuno â Chyflymiad.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Yn ail-lunio'r ymateb. Llinol = tramwy. Ymosodol = x² (mae araf yn aros yn araf, mae cyflym yn chwyddo). Hamddenol = √x (mae araf yn chwyddo, mae cyflym yn dirlenwi). Yn cyfuno â Chyflymiad.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unedau</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Dangosiad uned sensitifrwydd. Lluosydd yw'r raddfa fewnol × (1 = llinell sylfaen). “Graddau fesul tro sgrin” yw arddull Steam: graddau cylchdro ffisegol y rheolydd fesul un tro sgrin llawn.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Trothwy anelu hawdd</value></data>

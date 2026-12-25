@@ -3134,7 +3134,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Үдеу</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Жылдамдыққа тәуелді күшейту. 0 = өшірулі (сызықтық масштабтау). Жоғарырақ мәндер баяу қозғалыстарды өзгеріссіз өткізіп, жылдам қозғалыстарды күшейтеді. Дәл көздеуді жылдам бұрылыстармен үйлестіру үшін пайдалы.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Шығыс қисығы</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Жауапты қайта пішіндейді. «Сызықтық» = өзгеріссіз. «Агрессивті» = x² (баяу баяу қалады, жылдам күшейеді). «Бәсең» = √x (баяу күшейеді, жылдам қанығады). «Кең» / «Аса кең» агрессивті мен қаныққан аралығында орналасқан. «Үдеу» параметрімен бірге қолданылады.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Жауапты қайта пішіндейді. «Сызықтық» = өзгеріссіз. «Агрессивті» = x² (баяу баяу қалады, жылдам күшейеді). «Бәсең» = √x (баяу күшейеді, жылдам қанығады). «Үдеу» параметрімен бірге қолданылады.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Бірліктер</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Сезімталдық бірлігінің көрінісі. «Көбейткіш» ішкі × масштаб (1 = базалық). «Экран айналымына градус» Steam стиліндегі бірлік: экрандағы бір толық бұрылысқа келетін физикалық контроллер айналуының градусы.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Жеңіл көздеу шегі</value></data>

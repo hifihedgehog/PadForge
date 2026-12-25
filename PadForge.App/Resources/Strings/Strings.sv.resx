@@ -3263,7 +3263,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Hastighetsberoende förstärkning. 0 = av (linjär skalning). Högre värden släpper igenom långsamma rörelser oförändrade och förstärker snabba rörelser. Användbart för att kombinera precisionssikte med snabba vändningar.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Utdatakurva</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formar om responsen. Linjär = oförändrad. Aggressiv = x² (långsamt förblir långsamt, snabbt förstärks). Avslappnad = √x (långsamt förstärks, snabbt mättas). Bred / Extra bred ligger mellan aggressiv och mättad. Kombineras med Acceleration.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formar om responsen. Linjär = oförändrad. Aggressiv = x² (långsamt förblir långsamt, snabbt förstärks). Avslappnad = √x (långsamt förstärks, snabbt mättas). Kombineras med Acceleration.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Måttenhet</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Måttenhet för visning av känslighet. Multiplikator är den interna ×-skalan (1 = grundnivå). Grader per skärmvarv är som i Steam: antal grader fysisk rotation av handkontrollen per helt varv på skärmen.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Tröskelvärde för enkelt sikte</value></data>

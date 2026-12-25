@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Убрзање</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Појачање које зависи од брзине. 0 = искључено (линеарно скалирање). Веће вредности пропуштају споре покрете непромењене, а брзе појачавају. Корисно за спајање прецизног нишањења са брзим окретима.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Излазна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Мења облик одзива. Линеарна = без промене. Агресивна = x² (споро остаје споро, брзо се појачава). Опуштена = √x (споро се појачава, брзо се засићује). Широка / Врло широка су између агресивне и засићене. Комбинује се са убрзањем.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Мења облик одзива. Линеарна = без промене. Агресивна = x² (споро остаје споро, брзо се појачава). Опуштена = √x (споро се појачава, брзо се засићује). Комбинује се са убрзањем.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Јединице</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ јединица осетљивости. „Множилац“ је унутрашња × скала (1 = основна вредност). „Степени по окрету екрана“ је у Steam стилу: степени физичког окретања контролера за један пун окрет на екрану.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг лаког нишањења</value></data>

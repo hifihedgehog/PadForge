@@ -2290,7 +2290,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Beschleunigung</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Geschwindigkeitsabhängige Verstärkung. 0 = aus (lineare Skalierung). Höhere Werte lassen langsame Bewegungen unverändert und verstärken schnelle Bewegungen. Gut für präzises Zielen kombiniert mit schnellen Drehungen.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ausgabekurve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formt die Antwort. Linear = Durchgang. Aggressiv = x² (langsam bleibt langsam). Sanft = √x (langsam verstärkt, schnell sättigt). Breit / Extra breit liegen zwischen aggressiv und gesättigt. Kombinierbar mit Beschleunigung.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formt die Antwort. Linear = Durchgang. Aggressiv = x² (langsam bleibt langsam). Sanft = √x (langsam verstärkt, schnell sättigt). Kombinierbar mit Beschleunigung.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Einheiten</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Anzeigeeinheit für die Empfindlichkeit. „Multiplikator“ ist die interne ×-Skala (1 = Baseline). „Grad pro Bildschirmdrehung“ ist Steam-Stil: Grad physischer Controllerdrehung pro voller Bildschirmdrehung.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy-Aim-Schwelle</value></data>

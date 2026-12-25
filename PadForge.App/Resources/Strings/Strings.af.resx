@@ -3133,7 +3133,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Versnelling</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Tempo-afhanklike versterking. 0 = af (lineêre skalering). Hoër waardes laat stadige bewegings onveranderd deurgaan terwyl vinnige bewegings versterk word. Nuttig om presiese mik met vinnige draaie te kombineer.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Uitsetkurwe</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hervorm die reaksie. Lineêr = deurlating. Aggressief = x² (stadig bly stadig, vinnig versterk). Soepel = √x (stadig versterk, vinnig versadig). Breed / Ekstra breed lê tussen aggressief en versadig. Kombineer met Versnelling.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hervorm die reaksie. Lineêr = deurlating. Aggressief = x² (stadig bly stadig, vinnig versterk). Soepel = √x (stadig versterk, vinnig versadig). Kombineer met Versnelling.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Eenhede</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Wys-eenheid vir sensitiwiteit. Vermenigvuldiger is die interne × skaal (1 = basislyn). “Grade per skermdraai” is Steam-styl: grade fisiese controller-rotasie per een volle skermdraai.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim-drempel</value></data>

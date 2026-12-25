@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>İvme</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Hıza bağlı kazanç. 0 = kapalı (doğrusal ölçekleme). Daha yüksek değerler yavaş hareketleri değiştirmeden geçirirken hızlı hareketleri güçlendirir. Hassas nişanı hızlı dönüşlerle birleştirmek için kullanışlıdır.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Çıkış eğrisi</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Tepkiyi yeniden şekillendirir. Doğrusal = değişmeden geçer. Agresif = x² (yavaş yavaş kalır, hızlı güçlenir). Rahat = √x (yavaş güçlenir, hızlı doyuma ulaşır). Geniş / Çok geniş, agresif ile doymuş arasında yer alır. İvme ile birlikte uygulanır.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Tepkiyi yeniden şekillendirir. Doğrusal = değişmeden geçer. Agresif = x² (yavaş yavaş kalır, hızlı güçlenir). Rahat = √x (yavaş güçlenir, hızlı doyuma ulaşır). İvme ile birlikte uygulanır.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Birimler</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hassasiyet birimi gösterimi. Çarpan, dahili × ölçeğidir (1 = temel değer). Ekran dönüşü başına derece, Steam tarzıdır: bir tam ekran dönüşü başına fiziksel kontrolcü dönüşünün derece cinsinden değeri.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Kolay nişan eşiği</value></data>

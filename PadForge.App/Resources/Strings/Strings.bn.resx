@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ত্বরণ</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>হার-নির্ভর গেইন। 0 = বন্ধ (রৈখিক স্কেলিং)। মান বেশি হলে ধীর নড়াচড়া অপরিবর্তিত থাকে, আর দ্রুত নড়াচড়া বেড়ে যায়। নিখুঁত নিশানার সঙ্গে দ্রুত ঘোরা মেলাতে কাজে লাগে।</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>আউটপুট কার্ভ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>রেসপন্সের আকার বদলায়। রৈখিক = অপরিবর্তিত। তীব্র = x² (ধীর ধীরই থাকে, দ্রুত বেড়ে যায়)। শিথিল = √x (ধীর বেড়ে যায়, দ্রুত সম্পৃক্ত হয়)। প্রশস্ত / অতি প্রশস্ত তীব্র ও সম্পৃক্তের মাঝামাঝি। ত্বরণের সঙ্গে মিলে কাজ করে।</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>রেসপন্সের আকার বদলায়। রৈখিক = অপরিবর্তিত। তীব্র = x² (ধীর ধীরই থাকে, দ্রুত বেড়ে যায়)। শিথিল = √x (ধীর বেড়ে যায়, দ্রুত সম্পৃক্ত হয়)। ত্বরণের সঙ্গে মিলে কাজ করে।</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>একক</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>সংবেদনশীলতার একক প্রদর্শন। “গুণক” হলো অভ্যন্তরীণ × স্কেল (1 = ভিত্তিমান)। “স্ক্রিনের প্রতি পূর্ণ ঘূর্ণনে ডিগ্রি” হলো Steam-ধাঁচের: স্ক্রিনে এক পূর্ণ ঘূর্ণনের জন্য কন্ট্রোলারকে বাস্তবে যত ডিগ্রি ঘোরাতে হয়।</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>সহজ নিশানার থ্রেশহোল্ড</value></data>

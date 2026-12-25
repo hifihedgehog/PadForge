@@ -2771,7 +2771,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akselerasyon</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Amplifikasyon ki depann de vitès. 0 = etenn (echèl lineyè). Valè ki pi wo kite mouvman dousman pase san chanjman pandan yo amplifye mouvman rapid. Itil pou konbine vize presi ak vire rapid.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Koub soti</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Chanje fòm repons lan. Lineyè = pase dirèk. Agresif = x² (dousman rete dousman, rapid amplifye). Detann = √x (dousman amplifye, rapid sature). Laj / Trè laj chita ant agresif ak sature. Li konbine ak Akselerasyon.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Chanje fòm repons lan. Lineyè = pase dirèk. Agresif = x² (dousman rete dousman, rapid amplifye). Detann = √x (dousman amplifye, rapid sature). Li konbine ak Akselerasyon.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Inite</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Inite pou afiche sansiblite. Miltiplikatè se echèl entèn × (1 = baz). Degre pou chak tou ekran se stil Steam: degre wotasyon fizik kontwolè a pou yon vire ekran konplè.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Papòt Easy Aim</value></data>

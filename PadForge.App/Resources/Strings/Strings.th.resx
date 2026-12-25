@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ความเร่ง</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>เกนที่ขึ้นกับอัตราการหมุน 0 = ปิด (ปรับสเกลแบบเชิงเส้น) ค่าที่สูงขึ้นจะปล่อยให้การเคลื่อนไหวช้า ๆ ผ่านไปโดยไม่เปลี่ยนแปลง ขณะที่ขยายการเคลื่อนไหวเร็ว มีประโยชน์สำหรับการผสานการเล็งที่แม่นยำเข้ากับการหันอย่างรวดเร็ว</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>เส้นโค้งเอาต์พุต</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ปรับรูปร่างการตอบสนองใหม่ เชิงเส้น = ส่งผ่านตามเดิม ดุดัน = x² (ช้ายังคงช้า เร็วถูกขยาย) ผ่อนคลาย = √x (ช้าถูกขยาย เร็วอิ่มตัว) กว้าง / กว้างพิเศษ อยู่ระหว่างแบบดุดันกับแบบอิ่มตัว ทำงานร่วมกับความเร่ง</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ปรับรูปร่างการตอบสนองใหม่ เชิงเส้น = ส่งผ่านตามเดิม ดุดัน = x² (ช้ายังคงช้า เร็วถูกขยาย) ผ่อนคลาย = √x (ช้าถูกขยาย เร็วอิ่มตัว) ทำงานร่วมกับความเร่ง</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>หน่วย</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>การแสดงหน่วยความไว “ตัวคูณ” คือสเกล × ภายใน (1 = ค่าฐาน) “องศาต่อการหมุนหน้าจอหนึ่งรอบ” เป็นแบบ Steam: จำนวนองศาที่ต้องหมุนคอนโทรลเลอร์จริงต่อการหมุนหน้าจอครบหนึ่งรอบ</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ค่าเกณฑ์การเล็งแบบง่าย</value></data>

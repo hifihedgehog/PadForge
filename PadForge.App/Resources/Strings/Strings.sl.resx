@@ -3263,7 +3263,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Pospešek</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ojačitev, odvisna od hitrosti. 0 = izklopljeno (linearno skaliranje). Pri višjih vrednostih gredo počasni gibi naprej nespremenjeni, hitri pa se ojačajo. Uporabno za združevanje natančnega ciljanja s hitrimi obrati.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Izhodna krivulja</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = brez spremembe. Agresivna = x² (počasno ostane počasno, hitro se ojača). Sproščena = √x (počasno se ojača, hitro se nasiti). Široka / zelo široka sta med agresivno in nasičeno. Deluje skupaj s pospeškom.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = brez spremembe. Agresivna = x² (počasno ostane počasno, hitro se ojača). Sproščena = √x (počasno se ojača, hitro se nasiti). Deluje skupaj s pospeškom.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Enote</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Prikaz enot občutljivosti. Množitelj je notranje merilo × (1 = izhodišče). „Stopinje na obrat zaslona“ je v slogu Steama: stopinje fizičnega vrtenja krmilnika za en poln obrat zaslona.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prag lažjega ciljanja</value></data>

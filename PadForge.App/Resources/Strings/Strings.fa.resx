@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>شتاب</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>بهره وابسته به نرخ. 0 = خاموش (مقیاس‌بندی خطی). مقادیر بالاتر حرکت‌های آهسته را بدون تغییر عبور می‌دهند و حرکت‌های سریع را تقویت می‌کنند. برای ترکیب نشانه‌گیری دقیق با چرخش‌های سریع مفید است.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>منحنی خروجی</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شکل پاسخ را تغییر می‌دهد. خطی = بدون تغییر. تهاجمی = x² (آهسته آهسته می‌ماند، سریع تقویت می‌شود). آرام = √x (آهسته تقویت می‌شود، سریع اشباع می‌شود). «پهن» و «خیلی پهن» میان تهاجمی و اشباع قرار می‌گیرند. با «شتاب» ترکیب می‌شود.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شکل پاسخ را تغییر می‌دهد. خطی = بدون تغییر. تهاجمی = x² (آهسته آهسته می‌ماند، سریع تقویت می‌شود). آرام = √x (آهسته تقویت می‌شود، سریع اشباع می‌شود). با «شتاب» ترکیب می‌شود.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>واحدها</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>نحوه نمایش واحد حساسیت. «ضریب» همان مقیاس × داخلی است (1 = مبنا). «درجه در هر دور صفحه» به سبک Steam است: درجه چرخش فیزیکی کنترلر برای یک دور کامل صفحه.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>آستانه نشانه‌گیری آسان</value></data>

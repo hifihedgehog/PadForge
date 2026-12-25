@@ -3263,7 +3263,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Paātrinājums</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>No ātruma atkarīgs pastiprinājums. 0 = izslēgts (lineāra mērogošana). Lielākas vērtības ļauj lēnām kustībām iziet cauri nemainītām, bet pastiprina ātras kustības. Noderīgi, lai apvienotu precīzu tēmēšanu ar ātriem pagriezieniem.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Izvades līkne</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pārveido reakciju. Lineāra = bez izmaiņām. Agresīva = x² (lēnais paliek lēns, ātrais pastiprinās). Atslābināta = √x (lēnais pastiprinās, ātrais piesātinās). Plata / Īpaši plata ir starp agresīvu un piesātinātu. Darbojas kopā ar paātrinājumu.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pārveido reakciju. Lineāra = bez izmaiņām. Agresīva = x² (lēnais paliek lēns, ātrais pastiprinās). Atslābināta = √x (lēnais pastiprinās, ātrais piesātinās). Darbojas kopā ar paātrinājumu.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Mērvienības</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jutības mērvienību attēlojums. „Reizinātājs” ir iekšējā × skala (1 = bāzes līmenis). „Grādi uz ekrāna apgriezienu” ir Steam stilā: fiziskā kontrollera rotācijas grādi uz vienu pilnu ekrāna apgriezienu.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Vieglās tēmēšanas slieksnis</value></data>

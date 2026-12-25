@@ -3134,7 +3134,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Pecutan</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gandaan bergantung pada kadar. 0 = mati (penskalaan linear). Nilai lebih tinggi membiarkan gerakan perlahan melalui tanpa berubah sambil menguatkan gerakan pantas. Berguna untuk menggabungkan bidikan tepat dengan pusingan pantas.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Lengkung output</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk semula sambutan. Linear = laluan terus. Agresif = x² (yang perlahan kekal perlahan, yang pantas dikuatkan). Santai = √x (yang perlahan dikuatkan, yang pantas tepu). Lebar / Sangat lebar terletak antara agresif dan tepu. Digabungkan dengan Pecutan.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk semula sambutan. Linear = laluan terus. Agresif = x² (yang perlahan kekal perlahan, yang pantas dikuatkan). Santai = √x (yang perlahan dikuatkan, yang pantas tepu). Digabungkan dengan Pecutan.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unit</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Paparan unit kepekaan. Pengganda ialah skala × dalaman (1 = asas). Darjah setiap pusingan skrin bergaya Steam: darjah putaran fizikal pengawal bagi setiap satu pusingan skrin penuh.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Ambang bidikan mudah</value></data>

@@ -3263,7 +3263,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Zrýchlenie</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Zosilnenie závislé od rýchlosti. 0 = vypnuté (lineárne škálovanie). Vyššie hodnoty nechajú pomalé pohyby bez zmeny a rýchle zosilnia. Užitočné na spojenie presného mierenia s rýchlymi otočkami.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Výstupná krivka</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pretvára odozvu. Lineárna = bez zmeny. Agresívna = x² (pomalé zostáva pomalé, rýchle sa zosilní). Uvoľnená = √x (pomalé sa zosilní, rýchle sa nasýti). Široká a Extra široká sú medzi agresívnou a nasýtenou. Kombinuje sa so Zrýchlením.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pretvára odozvu. Lineárna = bez zmeny. Agresívna = x² (pomalé zostáva pomalé, rýchle sa zosilní). Uvoľnená = √x (pomalé sa zosilní, rýchle sa nasýti). Kombinuje sa so Zrýchlením.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jednotky</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Zobrazenie jednotky citlivosti. Násobiteľ je interná mierka × (1 = základ). „Stupne na otočenie obrazovky“ je v štýle Steamu: stupne fyzického otočenia ovládača na jedno plné otočenie obrazovky.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prah ľahkého mierenia</value></data>

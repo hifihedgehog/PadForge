@@ -1876,7 +1876,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Whakaterenga</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Te piki e whai ana i te reiti. 0 = weto (whakarahi rārangi). Mā ngā uara teitei ake ka haere tonu ngā nekehanga pōturi, ā, ka whakanuia ngā nekehanga tere. He pai hei hono i te whāinga tōtika me ngā hurihanga tere.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ānau putanga</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ka whakaāhua anō i te urupare. Rārangi = ka haere tōtika. Kaha = x² (ka pōturi tonu te pōturi, ka whakanuia te tere). Māhorahora = √x (ka whakanuia te pōturi, ka mōrahi te tere). Kei waenga i a Kaha me te mōrahi a Whānui / Whānui rawa. Ka mahi tahi me Whakaterenga.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ka whakaāhua anō i te urupare. Rārangi = ka haere tōtika. Kaha = x² (ka pōturi tonu te pōturi, ka whakanuia te tere). Māhorahora = √x (ka whakanuia te pōturi, ka mōrahi te tere). Ka mahi tahi me Whakaterenga.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Waeine</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Te whakaatu o te waeine tairongo. Ko Whakarea te tauine × o roto (1 = taketake). He momo Steam a Putu mō ia hurihanga mata: ngā putu o te hurihanga controller tūturu mō tētahi hurihanga mata katoa.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Paepae whāinga māmā</value></data>

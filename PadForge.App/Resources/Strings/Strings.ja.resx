@@ -2225,7 +2225,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>加速</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>速度依存ゲイン。0 = オフ (リニアスケール)。高い値は遅い動きをそのまま通し、速い動きを増幅します。精密エイムと素早い旋回の両立に有効。</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>出力カーブ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>応答を整形します。リニア = そのまま。アグレッシブ = x² (遅いままで速いほど増幅)。ソフト = √x (遅い側を増幅、速い側で飽和)。ワイド / エクストラワイド はその中間。加速と組み合わせ可能。</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>応答を整形します。リニア = そのまま。アグレッシブ = x² (遅いままで速いほど増幅)。ソフト = √x (遅い側を増幅、速い側で飽和)。加速と組み合わせ可能。</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>単位</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>感度の表示単位。「倍率」 は内部の × スケール (1 = 基準)。「画面 1 回転あたりの角度」 は Steam 方式: 画面 1 回転に必要なコントローラーの物理回転角度 (度) です。</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim しきい値</value></data>

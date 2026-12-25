@@ -3122,7 +3122,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Pagreitis</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Nuo greičio priklausantis stiprinimas. 0 = išjungta (tiesinis mastelis). Didesnės reikšmės lėtus judesius praleidžia nepakeistus, o greitus sustiprina. Naudinga derinant tikslų taikymą su greitais posūkiais.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Išvesties kreivė</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Keičia atsako formą. „Tiesinė“ = be pakeitimų. „Agresyvi“ = x² (lėtas lieka lėtas, greitas sustiprinamas). „Atpalaiduota“ = √x (lėtas sustiprinamas, greitas įsisotina). „Plati“ / „Labai plati“ yra tarp agresyvios ir įsisotinusios. Derinama su pagreičiu.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Keičia atsako formą. „Tiesinė“ = be pakeitimų. „Agresyvi“ = x² (lėtas lieka lėtas, greitas sustiprinamas). „Atpalaiduota“ = √x (lėtas sustiprinamas, greitas įsisotina). Derinama su pagreičiu.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Vienetai</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jautrumo vienetų rodymas. „Daugiklis“ yra vidinis × mastelis (1 = bazinis). „Laipsniai vienam ekrano apsisukimui“ yra „Steam“ stiliaus: fizinio valdiklio pasukimo laipsniai vienam visam ekrano apsisukimui.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Lengvo taikymo slenkstis</value></data>

@@ -3263,7 +3263,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Gia tốc</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Độ lợi phụ thuộc vào tốc độ. 0 = tắt (tỷ lệ tuyến tính). Giá trị cao hơn cho các chuyển động chậm đi qua không đổi trong khi khuếch đại các chuyển động nhanh. Hữu ích để kết hợp ngắm chính xác với xoay nhanh.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Đường cong đầu ra</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Định hình lại đáp ứng. Tuyến tính = cho qua nguyên trạng. Gắt = x² (chậm vẫn chậm, nhanh được khuếch đại). Thoải = √x (chậm được khuếch đại, nhanh bị bão hòa). Rộng / Rất rộng nằm giữa gắt và bão hòa. Kết hợp được với Gia tốc.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Định hình lại đáp ứng. Tuyến tính = cho qua nguyên trạng. Gắt = x² (chậm vẫn chậm, nhanh được khuếch đại). Thoải = √x (chậm được khuếch đại, nhanh bị bão hòa). Kết hợp được với Gia tốc.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Đơn vị</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Cách hiển thị đơn vị độ nhạy. Hệ số nhân là tỷ lệ × nội bộ (1 = mức cơ sở). Độ trên mỗi vòng quay màn hình là kiểu Steam: số độ xoay vật lý của tay cầm cho một vòng quay màn hình đầy đủ.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Ngưỡng ngắm dễ</value></data>

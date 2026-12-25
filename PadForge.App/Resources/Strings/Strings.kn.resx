@@ -3127,7 +3127,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ವೇಗವರ್ಧನೆ</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>ದರ-ಆಧಾರಿತ ಗಳಿಕೆ. 0 = ಆಫ್ (ರೇಖೀಯ ಅಳತೆ). ಹೆಚ್ಚಿನ ಮೌಲ್ಯಗಳು ನಿಧಾನ ಚಲನೆಗಳನ್ನು ಹಾಗೆಯೇ ಹಾದುಹೋಗಲು ಬಿಟ್ಟು ವೇಗದ ಚಲನೆಗಳನ್ನು ವರ್ಧಿಸುತ್ತವೆ. ನಿಖರ ಗುರಿ ಮತ್ತು ತ್ವರಿತ ತಿರುವುಗಳನ್ನು ಸಂಯೋಜಿಸಲು ಉಪಯುಕ್ತ.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ಫಲಿತಾಂಶ ವಕ್ರರೇಖೆ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆಯ ಆಕಾರವನ್ನು ಬದಲಿಸುತ್ತದೆ. ರೇಖೀಯ = ಹಾಗೆಯೇ ಹಾದುಹೋಗುವುದು. ತೀವ್ರ = x² (ನಿಧಾನ ನಿಧಾನವಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ, ವೇಗ ವರ್ಧಿಸುತ್ತದೆ). ಸಡಿಲ = √x (ನಿಧಾನ ವರ್ಧಿಸುತ್ತದೆ, ವೇಗ ಸ್ಯಾಚುರೇಟ್ ಆಗುತ್ತದೆ). ವಿಶಾಲ / ಅತಿ ವಿಶಾಲ ತೀವ್ರ ಮತ್ತು ಸ್ಯಾಚುರೇಟೆಡ್ ನಡುವೆ ಇರುತ್ತವೆ. ವೇಗವರ್ಧನೆಯೊಂದಿಗೆ ಸಂಯೋಜನೆಯಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆಯ ಆಕಾರವನ್ನು ಬದಲಿಸುತ್ತದೆ. ರೇಖೀಯ = ಹಾಗೆಯೇ ಹಾದುಹೋಗುವುದು. ತೀವ್ರ = x² (ನಿಧಾನ ನಿಧಾನವಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ, ವೇಗ ವರ್ಧಿಸುತ್ತದೆ). ಸಡಿಲ = √x (ನಿಧಾನ ವರ್ಧಿಸುತ್ತದೆ, ವೇಗ ಸ್ಯಾಚುರೇಟ್ ಆಗುತ್ತದೆ). ವೇಗವರ್ಧನೆಯೊಂದಿಗೆ ಸಂಯೋಜನೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ಘಟಕಗಳು</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆ ಘಟಕದ ಪ್ರದರ್ಶನ. ಗುಣಕ ಎಂದರೆ ಆಂತರಿಕ × ಅಳತೆ (1 = ಮೂಲ). “ಪರದೆ ತಿರುವಿಗೆ ಡಿಗ್ರಿಗಳು” Steam ಶೈಲಿಯದು: ಒಂದು ಪೂರ್ಣ ಪರದೆ ತಿರುವಿಗೆ ಕಂಟ್ರೋಲರ್ ಭೌತಿಕವಾಗಿ ತಿರುಗುವ ಡಿಗ್ರಿಗಳು.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ಸುಲಭ ಗುರಿ ಮಿತಿ</value></data>

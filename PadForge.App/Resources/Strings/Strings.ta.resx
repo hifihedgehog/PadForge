@@ -3263,7 +3263,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>முடுக்கம்</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>வீதத்தைச் சார்ந்த கெயின். 0 = ஆஃப் (நேரியல் அளவுமாற்றம்). அதிக மதிப்புகள் மெதுவான அசைவுகளை மாற்றமின்றி அனுப்பி, வேகமான அசைவுகளைப் பெருக்கும். துல்லியமான குறிவைப்பையும் விரைவான திருப்பங்களையும் இணைக்கப் பயன்படும்.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>வெளியீட்டு வளைவு</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>துலங்கலை மறுவடிவமைக்கும். நேரியல் = மாற்றமின்றி. தீவிரமானது = x² (மெதுவானது மெதுவாகவே இருக்கும், வேகமானது பெருகும்). தளர்வானது = √x (மெதுவானது பெருகும், வேகமானது நிறைவடையும்). அகலம் / மிக அகலம் ஆகியவை தீவிரமானதற்கும் நிறைவடைந்ததற்கும் இடையில் இருக்கும். முடுக்கத்துடன் சேர்ந்து செயல்படும்.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>துலங்கலை மறுவடிவமைக்கும். நேரியல் = மாற்றமின்றி. தீவிரமானது = x² (மெதுவானது மெதுவாகவே இருக்கும், வேகமானது பெருகும்). தளர்வானது = √x (மெதுவானது பெருகும், வேகமானது நிறைவடையும்). முடுக்கத்துடன் சேர்ந்து செயல்படும்.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>அலகுகள்</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>உணர்திறன் அலகின் காட்சி. பெருக்கி என்பது உள் × அளவுகோல் (1 = அடிப்படை). திரைத் திருப்பத்துக்கான டிகிரிகள் என்பது Steam பாணி: ஒரு முழுத் திரைத் திருப்பத்துக்கு இயற்பியல் கட்டுப்படுத்தி சுழல வேண்டிய டிகிரிகள்.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>எளிய குறிவைப்பு வரம்பு</value></data>

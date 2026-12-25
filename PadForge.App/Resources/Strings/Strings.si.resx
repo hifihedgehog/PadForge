@@ -3132,7 +3132,7 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ත්වරණය</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>අනුපාතය මත රඳා පවතින වර්ධනය. 0 = අක්‍රිය (රේඛීය පරිමාණය). ඉහළ අගයන් සෙමින් කරන චලන වෙනස් නොකර යවන අතර වේගවත් චලන විශාල කරයි. නිරවද්‍ය ඉලක්ක කිරීම ඉක්මන් හැරීම් සමඟ ඒකාබද්ධ කිරීමට ප්‍රයෝජනවත්.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ප්‍රතිදාන වක්‍රය</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ප්‍රතිචාරය නැවත හැඩගස්වයි. රේඛීය = වෙනස් නොකර යැවීම. තීව්‍ර = x² (සෙමින් චලනය සෙමින්ම පවතී, වේගවත් චලනය විශාල වේ). ලිහිල් = √x (සෙමින් චලනය විශාල වේ, වේගවත් චලනය සංතෘප්ත වේ). පුළුල් / අති පුළුල් තීව්‍ර සහ සංතෘප්ත අතර පිහිටයි. ත්වරණය සමඟ ඒකාබද්ධ වේ.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ප්‍රතිචාරය නැවත හැඩගස්වයි. රේඛීය = වෙනස් නොකර යැවීම. තීව්‍ර = x² (සෙමින් චලනය සෙමින්ම පවතී, වේගවත් චලනය විශාල වේ). ලිහිල් = √x (සෙමින් චලනය විශාල වේ, වේගවත් චලනය සංතෘප්ත වේ). ත්වරණය සමඟ ඒකාබද්ධ වේ.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ඒකක</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>සංවේදීතා ඒකක සංදර්ශකය. ගුණකය යනු අභ්‍යන්තර × පරිමාණයයි (1 = මූලික අගය). “තිර හැරීමකට අංශක” යනු Steam ශෛලියයි: සම්පූර්ණ තිර හැරීමක් සඳහා භෞතික පාලක භ්‍රමණයේ අංශක.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>පහසු ඉලක්ක සීමා අගය</value></data>

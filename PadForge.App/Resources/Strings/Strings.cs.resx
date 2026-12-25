@@ -3263,7 +3263,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akcelerace</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Zesílení závislé na rychlosti. 0 = vypnuto (lineární škálování). Vyšší hodnoty nechají pomalé pohyby projít beze změny a rychlé pohyby zesilují. Hodí se pro spojení přesného míření s rychlými otočkami.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Výstupní křivka</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mění tvar odezvy. Lineární = beze změny. Agresivní = x² (pomalé zůstává pomalé, rychlé se zesiluje). Uvolněná = √x (pomalé se zesiluje, rychlé se saturuje). Široká / Velmi široká leží mezi agresivní a saturovanou. Kombinuje se s akcelerací.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mění tvar odezvy. Lineární = beze změny. Agresivní = x² (pomalé zůstává pomalé, rychlé se zesiluje). Uvolněná = √x (pomalé se zesiluje, rychlé se saturuje). Kombinuje se s akcelerací.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jednotky</value></data>
   <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Zobrazení jednotek citlivosti. Násobitel je interní měřítko × (1 = základ). Stupně na otáčku obrazovky jsou ve stylu Steamu: stupně fyzického otočení ovladače na jednu celou otáčku obrazovky.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Práh snadného míření</value></data>

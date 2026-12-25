@@ -533,6 +533,8 @@ namespace PadForge.Tests
             Assert.Equal(1, entry.TouchpadIndex);          // pad 1, from the source
             Assert.Equal(Guid, entry.DeviceGuid);
             Assert.Equal(1.5f, entry.Settings.MouseAcceleration, 3);
+            // On the scale the import worked the number out for.
+            Assert.Equal(1, entry.Settings.AccelerationSchema);
 
             // Moved, so the engine cannot apply it twice.
             Assert.Equal(0.0, set.Rows[0].Sources[0].ParamAccel);
@@ -585,6 +587,7 @@ namespace PadForge.Tests
             WorkshopTuningApplier.ApplyToAssignedDevice(Slot, ps, Guid);
 
             Assert.Equal(0.25f, ps.TouchpadSettings[0].Settings.MouseAcceleration, 3);
+            Assert.Equal(0, ps.TouchpadSettings[0].Settings.AccelerationSchema);
             Assert.Equal(0.0, set.Rows[0].Sources[0].ParamAccel);
         }
 

@@ -528,6 +528,7 @@ namespace PadForge.Services
                     if (entry.Settings.MouseAcceleration <= 0f)
                     {
                         entry.Settings.MouseAcceleration = (float)src.ParamAccel;
+                        entry.Settings.AccelerationSchema = 1;
                         changed = true;
                     }
                     src.ParamAccel = 0.0;

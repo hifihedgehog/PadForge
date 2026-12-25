@@ -5863,8 +5863,8 @@ namespace PadForge.Engine.Common.Mapping
             // Rate-dependent gain, before the jitter bend so the bend still
             // judges the tremor band on its own scale.
             //
-            // Measured on the pass's normalized displacement (pad widths, the
-            // same quantity the axis lane accelerates) rather than on counts,
+            // Measured on the pass's normalized displacement (on the scale
+            // the axis lane accelerates) rather than on counts,
             // which are unbounded and would make the gain depend on
             // sensitivity. Isotropic on the VECTOR speed, not per axis: a
             // diagonal drag must not gain more on one axis and bend the
@@ -5901,11 +5901,17 @@ namespace PadForge.Engine.Common.Mapping
                 //
                 // Measured on the pass's normalized displacement rather than
                 // on counts, which are unbounded and would make the gain depend
-                // on sensitivity.
+                // on sensitivity. On the axis lane's scale, 1/128 of the pad
+                // in a pass is 1 and nothing counts as more. A value from
+                // before that scale (AccelerationSchema 0) counts in pad
+                // widths, 128 times less, and goes on doing so, so the pointer
+                // of a saved setup moves as it did.
                 float accel = tp?.MouseAcceleration ?? 0f;
                 if (accel > 0f)
                 {
-                    float gain = 1f + accel * padSpeed * pass;
+                    float way = padSpeed * pass;
+                    if (tp.AccelerationSchema > 0) way = Math.Min(1f, way * TouchpadDeltaScale);
+                    float gain = 1f + accel * way;
                     cx *= gain;
                     cy *= gain;
                 }

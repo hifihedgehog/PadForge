@@ -3,6 +3,8 @@ using System.Linq;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Engine.Touchpad;
 using PadForge.ViewModels;
@@ -189,6 +191,88 @@ namespace PadForge.Tests
             var resolved = TouchpadGestureSettings.ResolveEntryForPad(
                 ps.TouchpadSettings, Dev.ToString(), 0);
             Assert.True(resolved.Settings.PointerRegionAuthored);
+        }
+
+        private static int _dragSlot = 1900;
+
+        /// <summary>What the pointer gets from a finger that goes this part of
+        /// the pad in one report of 4 ms.</summary>
+        private static float Drag(TouchpadGestureSettings pad, float way)
+        {
+            SourceCoercion.TouchpadMouseSettingsProvider = (_, __, ___) => pad;
+            try
+            {
+                int slot = ++_dragSlot;   // the finger's state is kept per slot
+                float x = 0f;
+                foreach (var (at, ticks) in new[] { (0.5f, 0L), (0.5f + way, 40_000L) })
+                {
+                    var state = new CustomInputState
+                    {
+                        Touchpads = new[]
+                        {
+                            new TouchpadInputState
+                            {
+                                MaxFingers = 2, FingerX = new[] { at, 0f }, FingerY = new[] { 0.5f, 0f },
+                                FingerPressure = new[] { 1f, 0f }, FingerDown = new[] { true, false },
+                            },
+                        },
+                    };
+                    SourceCoercion.BeginPollFrame();
+                    x = SourceCoercion.ReadTouchpadMouseCounts(state, new MappingSource { Descriptor = "Touchpad 0 Finger 0 X" },
+                        slot, deviceGuid: "", dtSeconds: 0.001f, forX: true, nowTicks: ticks, ticksPerSecond: 10_000_000).X;
+                }
+                return x;
+            }
+            finally { SourceCoercion.TouchpadMouseSettingsProvider = null; }
+        }
+
+        /// <summary>The card's Acceleration counts on the scale of the gyro's,
+        /// as its design says: at 1 a quick flick goes twice as far, and a
+        /// slow drag next to no further. It counted 128 times less, so even 5
+        /// did almost nothing. A value that was saved then goes on moving the
+        /// pointer as it did until the value itself is changed.</summary>
+        [Fact]
+        public void AnAccelerationSetOnTheCard_SpeedsAFlickUp_AndASavedOneStaysAsItWas()
+        {
+            var ps = Arrange(new[]
+            {
+                new TouchpadSettingsEntry { DeviceGuid = Dev.ToString(), TouchpadIndex = 0,
+                    Settings = new TouchpadGestureSettings { MouseAcceleration = 5f } },
+            });
+            TouchpadGestureSettings Pad() => ps.TouchpadSettings.Single(e => e.TouchpadIndex == 0).Settings;
+            const float flick = 0.1f, slow = 0.002f;   // 25 and 0.5 pad widths a second
+            float flat = Drag(new TouchpadGestureSettings(), flick);
+            float saved = Drag(Pad(), flick);
+            Assert.Equal(1.125f, saved / flat, 3);
+
+            var vm = new PadViewModel(0);
+            vm.LoadTouchpadGestureSettingsForActiveDevice();
+            vm.TouchpadMomentumFlingGain = 2;
+            Assert.Equal(2f, Pad().MouseMomentumFlingGain);
+            Assert.Equal(saved, Drag(Pad(), flick), 4);
+
+            vm.TouchpadMouseAcceleration = 1;
+            Assert.Equal(2f, Drag(Pad(), flick) / flat, 3);
+            Assert.Equal(1.064f, Drag(Pad(), slow) / Drag(new TouchpadGestureSettings(), slow), 3);
+        }
+
+        /// <summary>The scale goes where the value goes: into a copy, and into
+        /// the checksum the profiles tell two pads apart by. A setup saved
+        /// before it keeps its checksum.</summary>
+        [Fact]
+        public void TheAccelerationsScale_IsCopiedAndCounted()
+        {
+            static PadSetting With(int schema) => new()
+            {
+                TouchpadSettings = new[]
+                {
+                    new TouchpadSettingsEntry { DeviceGuid = "dev", TouchpadIndex = 0,
+                        Settings = new TouchpadGestureSettings { MouseAcceleration = 2f, AccelerationSchema = schema } },
+                },
+            };
+            Assert.Equal(1, With(1).TouchpadSettings[0].Settings.Clone().AccelerationSchema);
+            Assert.NotEqual(With(0).ComputeChecksum(), With(1).ComputeChecksum());
+            Assert.Equal(With(0).ComputeChecksum(), With(0).ComputeChecksum());
         }
 
         [Fact]

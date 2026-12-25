@@ -1530,7 +1530,14 @@ namespace PadForge.ViewModels
             s.MouseMomentumFlingGain = (float)TouchpadMomentumFlingGain;
             s.MouseMomentumStacking = TouchpadMomentumStacking;
             s.MouseJitterReduction = TouchpadMouseJitterReduction;
-            s.MouseAcceleration = (float)TouchpadMouseAcceleration;
+            // A value that is set here counts on the scale of now. One that
+            // only comes back from the file keeps the scale it was set on.
+            float accel = (float)TouchpadMouseAcceleration;
+            if (s.MouseAcceleration != accel)
+            {
+                s.MouseAcceleration = accel;
+                s.AccelerationSchema = 1;
+            }
             s.PointerResponse = TouchpadPointerResponse;
             s.TrackpadThresholdMmPerSec = (float)TouchpadTrackpadThreshold;
             s.TrackpadPadWidthMm = (float)TouchpadTrackpadPadWidthMm;

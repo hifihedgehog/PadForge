@@ -305,6 +305,13 @@ namespace PadForge.Engine.Touchpad
         /// rather than a range widened on an existing one.</para></summary>
         [XmlAttribute] public float MouseAcceleration { get; set; }
 
+        /// <summary>Which scale <see cref="MouseAcceleration"/> was set on. 1,
+        /// stamped when the value is set, measures the finger on the axis
+        /// lane's scale, so 1 doubles the way of a quick flick. 0 is a value
+        /// from before that. It counts 128 times less on the mouse and goes
+        /// on doing so, so a saved pad moves the pointer as it did.</summary>
+        [XmlAttribute] public int AccelerationSchema { get; set; }
+
         /// <summary><para>Which transfer function turns finger speed into cursor
         /// speed. <c>Simple</c> (default) applies
         /// <see cref="MouseAcceleration"/> as a plain rate-dependent boost, so
@@ -582,6 +589,7 @@ namespace PadForge.Engine.Touchpad
                 MouseMomentumStacking = MouseMomentumStacking,
                 MouseJitterReduction = MouseJitterReduction,
                 MouseAcceleration = MouseAcceleration,
+                AccelerationSchema = AccelerationSchema,
                 PointerResponse = PointerResponse,
                 TrackpadThresholdMmPerSec = TrackpadThresholdMmPerSec,
                 TrackpadPadWidthMm = TrackpadPadWidthMm,

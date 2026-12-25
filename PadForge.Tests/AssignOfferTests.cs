@@ -1,8 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using System.Windows.Threading;
+using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests
@@ -150,6 +155,251 @@ namespace PadForge.Tests
             // Empty guid is a clear, not an offer.
             vm.SetAssignOffer(Guid.Empty, "x");
             Assert.False(vm.HasAssignOffer);
+        }
+
+        // ── a controller that goes takes its offer with it (2026-12-25) ─
+
+        /// <summary>The page is Controller 2's, which has no device and is
+        /// offered the pad that Controller 3 uses. The X on Controller 1's
+        /// pill deletes that one, and Controller 3 moves to the open page.
+        /// The question whether to assign its own pad to it stood there until
+        /// the next device came or went.</summary>
+        [Fact]
+        public void AfterADelete_TheNextControllerIsNotOfferedTheDeviceItHas()
+        {
+            using var room = new Room(controllers: 3);
+            var pad = room.Connects("DualSense", on: 2);
+            room.Opens(1);
+            Assert.Equal(pad, room.Vm.Pads[1].AssignOfferGuid);
+
+            room.Deletes(0);
+
+            Assert.True(SettingsManager.GetAssignedSlots(pad).Contains(1));
+            Assert.False(room.Vm.Pads[1].HasAssignOffer);
+        }
+
+        /// <summary>The controller with the offer is deleted from its own
+        /// page, which goes to Home first. The next controller has a device of
+        /// its own, and the one offered is none of its business: a visit to
+        /// its page did not take the question back either.</summary>
+        [Fact]
+        public void AfterADelete_TheOfferOfTheDeletedControllerIsGone()
+        {
+            using var room = new Room(controllers: 2);
+            // A pad seen before is offered to an empty controller alone.
+            room.Vm.Settings.AssignOfferNewDevice = false;
+            var offered = room.Connects("DualSense");
+            room.Connects("Xbox Wireless Controller", on: 1);
+            room.Opens(0);
+            Assert.Equal(offered, room.Vm.Pads[0].AssignOfferGuid);
+
+            room.Vm.SelectedNavTag = "Home";
+            room.Deletes(0);
+            Assert.False(room.Vm.Pads[0].HasAssignOffer);
+
+            room.Opens(0);
+            Assert.False(room.Vm.Pads[0].HasAssignOffer);
+        }
+
+        /// <summary>The open page's controller has moved to a lower number and
+        /// the page's number has none any more. Assign there would make a new
+        /// one, so nothing is offered, not by the next device either. The
+        /// controller that moved is offered the pad on its own page.</summary>
+        [Fact]
+        public void APageWithoutAController_IsOfferedNothing()
+        {
+            using var room = new Room(controllers: 2);
+            var pad = room.Connects("DualSense");
+            room.Opens(1);
+            Assert.Equal(pad, room.Vm.Pads[1].AssignOfferGuid);
+
+            room.Deletes(0);
+            Assert.False(SettingsManager.SlotCreated[1]);
+            Assert.False(room.Vm.Pads[1].HasAssignOffer);
+            room.Walks();
+            Assert.False(room.Vm.Pads[1].HasAssignOffer);
+
+            room.Opens(0);
+            Assert.Equal(pad, room.Vm.Pads[0].AssignOfferGuid);
+        }
+
+        /// <summary>A profile brings other controllers to the same numbers.
+        /// The one it brings to the open page has a device, so the offer for an
+        /// empty controller ends there, and it comes back with the empty
+        /// one.</summary>
+        [Fact]
+        public void AfterAProfileLoad_TheOfferIsAskedAnew()
+        {
+            using var room = new Room(controllers: 1);
+            // A pad seen before is offered to an empty controller alone.
+            room.Vm.Settings.AssignOfferNewDevice = false;
+            var offered = room.Connects("DualSense");
+            var used = room.Connects("Xbox Wireless Controller", on: 0);
+            var other = room.Service.SnapshotCurrentProfile();
+            room.Unassigns(used);
+            var empty = room.Service.SnapshotCurrentProfile();
+            room.Opens(0);
+            Assert.Equal(offered, room.Vm.Pads[0].AssignOfferGuid);
+
+            room.Loads(other);
+            Assert.Contains(0, SettingsManager.GetAssignedSlots(used));
+            Assert.False(room.Vm.Pads[0].HasAssignOffer);
+
+            room.Loads(empty);
+            Assert.Equal(offered, room.Vm.Pads[0].AssignOfferGuid);
+        }
+
+        /// <summary>Not Now is said to a controller, and goes with it when a
+        /// delete gives it another number. The one that takes the number was
+        /// asked nothing yet.</summary>
+        [Fact]
+        public void AfterADelete_NotNowStaysWithItsController()
+        {
+            using var room = new Room(controllers: 3);
+            var pad = room.Connects("DualSense");
+            room.Opens(1);
+            room.SaysNotNow(1);
+            Assert.False(room.Vm.Pads[1].HasAssignOffer);
+
+            room.Deletes(0);
+            Assert.Equal(pad, room.Vm.Pads[1].AssignOfferGuid);
+            room.Opens(0);
+            Assert.False(room.Vm.Pads[0].HasAssignOffer);
+
+            // The controller that was told Not Now is deleted, and a new one
+            // takes its number.
+            room.SaysNotNow(1);
+            room.Deletes(1);
+            Assert.Equal(1, room.Devices.CreateSlot(VirtualControllerType.Xbox));
+            room.Opens(1);
+            Assert.Equal(pad, room.Vm.Pads[1].AssignOfferGuid);
+        }
+
+        /// <summary>The services as the main window wires them, without an
+        /// engine, and a number of virtual controllers with no device. The
+        /// first device walk is over, so a pad that connects is offered.</summary>
+        private sealed class Room : IDisposable
+        {
+            private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+            private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+            private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
+            private readonly string _active = SettingsManager.ActiveProfileId;
+            private readonly ProfileData _pending = SettingsManager.PendingDefaultSnapshot;
+            private readonly bool[] _created = (bool[])SettingsManager.SlotCreated.Clone();
+            private readonly bool[] _enabled = (bool[])SettingsManager.SlotEnabled.Clone();
+            private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
+            private readonly List<int>[] _orders =
+            {
+                SettingsManager.XboxSlotOrder, SettingsManager.PlayStationSlotOrder, SettingsManager.ExtendedSlotOrder,
+                SettingsManager.KeyboardMouseSlotOrder, SettingsManager.MidiSlotOrder,
+            };
+            private readonly Action _afterRefresh = SettingsService.AfterMappingSetsRefreshed;
+
+            public Room(int controllers)
+            {
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.Profiles = new List<ProfileData>();
+                SettingsManager.ActiveProfileId = null;
+                SettingsManager.PendingDefaultSnapshot = null;
+                Array.Clear(SettingsManager.SlotCreated);
+                Array.Clear(SettingsManager.SlotEnabled);
+                SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+                SettingsManager.XboxSlotOrder = new List<int>();
+                SettingsManager.PlayStationSlotOrder = new List<int>();
+                SettingsManager.ExtendedSlotOrder = new List<int>();
+                SettingsManager.KeyboardMouseSlotOrder = new List<int>();
+                SettingsManager.MidiSlotOrder = new List<int>();
+
+                Vm = new MainViewModel();
+                var settings = new SettingsService(Vm);
+                Service = new InputService(Vm) { SettingsService = settings };
+                Devices = new DeviceService(Vm, settings);
+                Devices.DeviceAssignmentChanged += (_, _) => Service.RefreshAfterDeviceAssignmentChange();
+                Vm.PropertyChanged += (_, e) =>
+                {
+                    if (e.PropertyName == nameof(MainViewModel.SelectedNavTag)) Service.ReEvaluateAssignOffersForNav();
+                };
+                for (int i = 0; i < controllers; i++) Assert.Equal(i, Devices.CreateSlot(VirtualControllerType.Xbox));
+                Walks();
+            }
+
+            public MainViewModel Vm { get; }
+            public InputService Service { get; }
+            public DeviceService Devices { get; }
+
+            public void Walks() => Call("EvaluateAssignOffers");
+
+            public void Opens(int number) => Vm.SelectedNavTag = $"Pad{number + 1}";
+
+            public Guid Connects(string name, int on = -1)
+            {
+                var device = new UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), ProductGuid = Guid.NewGuid(), CapType = InputDeviceType.Gamepad,
+                    InstanceName = name, ProductName = name, IsOnline = true,
+                };
+                SettingsManager.UserDevices.Items.Add(device);
+                Service.RefreshDeviceList();
+                if (on >= 0) Devices.AssignDeviceToSlot(device.InstanceGuid, on);
+                Walks();
+                return device.InstanceGuid;
+            }
+
+            /// <summary>What the load leaves to the interface's queue runs
+            /// as well.</summary>
+            public void Loads(ProfileData profile)
+            {
+                Service.ApplyProfile(profile);
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+            }
+
+            public void Unassigns(Guid device)
+            {
+                SettingsManager.UserSettings.Items.RemoveAll(s => s.InstanceGuid == device);
+                Service.RefreshAfterDeviceAssignmentChange();
+            }
+
+            public void SaysNotNow(int number)
+            {
+                var pad = Vm.Pads[number];
+                var device = pad.AssignOfferGuid;
+                Assert.NotEqual(Guid.Empty, device);
+                pad.DismissAssignOfferCommand.Execute(null);
+                Call("OnAssignOfferDismissed", pad, device);
+            }
+
+            /// <summary>What the main window does when the X on a pill is
+            /// clicked while another page is open.</summary>
+            public void Deletes(int number)
+            {
+                Assert.NotEqual(number, Vm.SelectedPadIndex);
+                var info = Devices.DeleteSlot(number);
+                Service.OnSlotDeleted(number, info.Type, info.OldGroupPosition, deletedSlotHadActiveVc: false);
+                Vm.Devices.RefreshSlotButtons();
+                Service.RefreshDeviceList();
+            }
+
+            private void Call(string method, params object[] with) =>
+                typeof(InputService).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(Service, with);
+
+            public void Dispose()
+            {
+                SettingsManager.UserSettings = _settings;
+                SettingsManager.UserDevices = _devices;
+                SettingsManager.Profiles = _profiles;
+                SettingsManager.ActiveProfileId = _active;
+                SettingsManager.PendingDefaultSnapshot = _pending;
+                Array.Copy(_created, SettingsManager.SlotCreated, _created.Length);
+                Array.Copy(_enabled, SettingsManager.SlotEnabled, _enabled.Length);
+                SettingsManager.SlotMappingSets = _sets;
+                SettingsManager.XboxSlotOrder = _orders[0];
+                SettingsManager.PlayStationSlotOrder = _orders[1];
+                SettingsManager.ExtendedSlotOrder = _orders[2];
+                SettingsManager.KeyboardMouseSlotOrder = _orders[3];
+                SettingsManager.MidiSlotOrder = _orders[4];
+                SettingsService.AfterMappingSetsRefreshed = _afterRefresh;
+            }
         }
 
         // ── the settings round-trip ────────────────────────────────────

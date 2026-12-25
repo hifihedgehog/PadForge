@@ -5949,12 +5949,23 @@ namespace PadForge.Services
         /// device already connected when the user opens an empty slot's page
         /// should still be offered, which the DevicesUpdated path alone would
         /// miss (no device event fires on a mere navigation). No-op until the
-        /// baseline has been taken.</summary>
+        /// baseline has been taken, and on a stopped engine, which reads no
+        /// device.</summary>
         public void ReEvaluateAssignOffersForNav()
         {
-            if (_assignOfferBaselinePending) return;
+            if (_assignOfferBaselinePending || System.Threading.Volatile.Read(ref _stopped) != 0) return;
             try { MakeAssignOfferForOpenPad(); }
             catch { }
+        }
+
+        /// <summary>The numbers have other controllers now, after a delete that
+        /// closed a gap or the load of a profile. An offer belongs to the
+        /// controller it was made for, so all of them end, and the open page's
+        /// controller is asked anew.</summary>
+        private void RenewAssignOffers()
+        {
+            foreach (var pad in _mainVm.Pads) pad.ClearAssignOffer();
+            ReEvaluateAssignOffersForNav();
         }
 
         /// <summary>Retire offers that no longer apply, then, for the open pad
@@ -6006,6 +6017,9 @@ namespace PadForge.Services
             var settings = _mainVm.Settings;
             var open = _mainVm.SelectedPad;
             if (settings == null || open == null || open.HasAssignOffer) return;
+            // A delete can leave a page open whose number has no controller any
+            // more. Assign would make a new one there.
+            if (!SettingsManager.SlotCreated[open.PadIndex]) return;
 
             bool slotHasDevices = open.MappedDevices.Count > 0;
             foreach (var ud in snapshot)
@@ -21998,6 +22012,12 @@ namespace PadForge.Services
                 // (#475) are keyed by slot index, which just moved.
                 Common.Input.InputManager.RequestMotionRowsReset(-1);
 
+                // Not Now was said to a controller, which has a new number.
+                var notNow = _assignOfferDismissed.Where(said => oldToNew.ContainsKey(said.Slot))
+                    .Select(said => (said.Device, oldToNew[said.Slot])).ToList();
+                _assignOfferDismissed.Clear();
+                _assignOfferDismissed.UnionWith(notNow);
+
                 // Re-place the volumes through the same old→new map. Slots that
                 // no longer exist fall back to the 100% default rather than
                 // inheriting whatever sat at their index before the shift.
@@ -23074,8 +23094,13 @@ namespace PadForge.Services
                 _dispatcher?.BeginInvoke(new Action(CompleteOwedBlissBoxMappings));
 
                 // Whoever watches plays on in the new profile. One that names
-                // their controllers keeps them where it has them.
-                _dispatcher?.BeginInvoke(new Action(() => GiveWatchersControllers(again: true)));
+                // their controllers keeps them where it has them. The offers
+                // come after that, as in a device walk.
+                _dispatcher?.BeginInvoke(new Action(() =>
+                {
+                    GiveWatchersControllers(again: true);
+                    RenewAssignOffers();
+                }));
 
                 // Consume Mapped Inputs holds what this profile maps. A
                 // switch saves nothing by itself, so the keys and the mouse
@@ -23795,6 +23820,9 @@ namespace PadForge.Services
                 RunBubbleDownCascadeAfterDelete(deletedType, oldGroupPosition);
             }
 
+            // The next controller at this number was told nothing.
+            _assignOfferDismissed.RemoveWhere(said => said.Slot == padIndex);
+
             // Compact slot indices so the controllers list stays
             // contiguous from index 0. CompactSlotsForGaps drives the
             // PadViewModel rebuild via ApplyProfile when it actually runs,
@@ -23807,6 +23835,7 @@ namespace PadForge.Services
             // Player-identity idle floor (#191): every surviving slot's
             // display number may have shifted.
             ReseedPlayerIdentities();
+            RenewAssignOffers();
         }
 
         private void RefreshAfterSlotReorder()

@@ -193,6 +193,14 @@ namespace PadForge.Engine.RemoteLink
         /// rows as they were.</summary>
         public bool? OnBluetooth { get; set; }
 
+        /// <summary>A Wii Balance Board's calibration as the owner's driver read
+        /// it from the board, 48 hex digits
+        /// (<see cref="ISdlInputDevice.BalanceCalibration"/>). The corners cross
+        /// as raw counts, and only this says what a count weighs. Null for every
+        /// other device, while the owner has none, and from a peer that predates
+        /// the v15 tail, where the board reads from its raw counts.</summary>
+        public string BalanceCalibration { get; set; }
+
         internal RemotePeerDeviceInfo CloneForSlot(byte slot)
         {
             var copy = (RemotePeerDeviceInfo)MemberwiseClone();
@@ -376,6 +384,10 @@ namespace PadForge.Engine.RemoteLink
         /// Steam Controller with no sensor in its own picker group and none
         /// for the Valve automap to bind.</summary>
         public int CapSenseChannelMask => Info.CapSenseChannelMask;
+        /// <summary>The owner's, carried by the device list's v15 tail. Without
+        /// it a shared Wii Balance Board weighed its raw counts, up to the whole
+        /// range with nobody on it.</summary>
+        public string BalanceCalibration => Info.BalanceCalibration;
         /// <summary>The owner's answer, carried by the device list's v13 tail.
         /// Without it a shared Bluetooth DualShock 4 offered no voice phrases,
         /// its peer:// path failing the Bluetooth test its owner's row passes.</summary>

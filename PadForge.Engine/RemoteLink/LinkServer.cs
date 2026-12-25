@@ -2544,6 +2544,8 @@ namespace PadForge.Engine.RemoteLink
                     // Every DualShock 3 on the owner's own path shares one row,
                     // so another pad connecting there changes the identity.
                     existing.Info.Ds3Identity = info.Ds3Identity;
+                    // The owner's driver can have it only after the first list.
+                    existing.Info.BalanceCalibration = info.BalanceCalibration;
                     if (keysChanged) notifications.Add(() => DeviceKeyOrderChanged?.Invoke(existing));
                     next[info.Slot] = existing;
                     // Re-register only when the slot moved, so the slot-stamped output route refreshes,

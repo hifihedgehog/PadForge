@@ -615,9 +615,11 @@ namespace PadForge.Engine.Common.Mapping
         /// device GUID string. Returns a 12-float array laid out as four corners
         /// (TopLeft, BottomLeft, TopRight, BottomRight) × three reference points
         /// (Kg0, Kg17, Kg34), each the raw load-cell reading at 0/17/34 kg, or null
-        /// when the board has not reported its calibration yet. The App layer reads
-        /// the SDL "SDL.joystick.wii.balance_board_calibration" hex property once
-        /// and parses it here. <see cref="ReadTunedBalanceBoard"/> interpolates each
+        /// when the board has not reported its calibration yet. The App layer parses
+        /// it once from what the device answers
+        /// (<see cref="ISdlInputDevice.BalanceCalibration"/>). A board shared from
+        /// another PC answers what its owner read.
+        /// <see cref="ReadTunedBalanceBoard"/> interpolates each
         /// raw corner to kg through this. Without it, both leans and Total Weight
         /// are made of the raw counts, each corner's own zero among them.</summary>
         public static Func<string, float[]> BalanceCalibrationProvider { get; set; }

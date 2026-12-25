@@ -215,6 +215,29 @@ namespace PadForge.Engine
         /// <summary>Whether this is a Wii Balance Board (issue #146).</summary>
         public bool IsBalanceBoard { get; private set; }
 
+        /// <summary>The driver's property with a board's calibration
+        /// (SDL_hidapi_wii.c).</summary>
+        private const string BalanceCalibrationProperty = "SDL.joystick.wii.balance_board_calibration";
+
+        private string _balanceCalibration;
+
+        /// <summary>A Wii Balance Board's calibration, 48 hex digits. SDL is asked
+        /// until the driver has it. A board's never changes, so it is kept from
+        /// then on.</summary>
+        public string BalanceCalibration
+        {
+            get
+            {
+                var joystick = Joystick;
+                if (_balanceCalibration == null && IsBalanceBoard && joystick != IntPtr.Zero)
+                {
+                    uint props = SDL_GetJoystickProperties(joystick);
+                    if (props != 0) _balanceCalibration = SDL_GetStringProperty(props, BalanceCalibrationProperty, null);
+                }
+                return _balanceCalibration;
+            }
+        }
+
         /// <summary>Whether this is a standalone right Joy-Con whose NIR camera
         /// PadForge surfaces as an "IR Brightness" cover/proximity source
         /// (issue #151).</summary>
@@ -1030,6 +1053,7 @@ namespace PadForge.Engine
             _secondPadClickPosition = -1;
             _capSenseChannels = null;
             _extButtonPresent = null;
+            _balanceCalibration = null;
 
             SdlInstanceId = 0;
         }

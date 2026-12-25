@@ -115,6 +115,11 @@ namespace PadForge.Engine
         /// owns it answers (Remote Link). Null by default: the device's own
         /// record decides (UserDevice.HasVoicePhrases).</summary>
         bool? OwnerHasVoicePhrases => null;
+        /// <summary>A Wii Balance Board's own calibration, 48 hex digits: what
+        /// each corner counts at 0, 17 and 34 kg. Null by default, and while the
+        /// board's calibration is not known: only the SDL wrapper reads it, and a
+        /// peer's copy has its owner's.</summary>
+        string BalanceCalibration => null;
         bool? TouchpadPressureSupported => null;
         bool? TouchpadClickSupported => null;
         HapticEffectStrategy HapticStrategy { get; }

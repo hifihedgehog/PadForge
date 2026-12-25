@@ -122,6 +122,27 @@ namespace PadForge.Tests
             else Assert.Equal([(WholeList, list)], opened);
         }
 
+        /// <summary>A calibration that comes with a later list reaches the copy the other PC already has.</summary>
+        [Fact]
+        public async Task ABoardsCalibration_ReachesTheCopyOfTheOtherPc()
+        {
+            const string calibration = "07BC118B06BA46520E6E18790D5D4D4C152E1F7114075451";
+            using var a = PlayServer(ReadsPieces);
+            using var b = PlayServer(ReadsPieces);
+            await LinkAsync(a, b);
+            var list = Pads(2, 17);
+            a.PushDeviceList(list);
+            await HasAsync(b, list, a);
+            var copies = ((ConcurrentDictionary<byte, RemotePeerDevice>)Field(OnlyConnection(b), "RemoteDevices")).Values
+                .OrderBy(copy => copy.LinkSlot).Cast<ISdlInputDevice>().ToArray();
+            Assert.All(copies, copy => Assert.Null(copy.BalanceCalibration));
+
+            list[1].BalanceCalibration = calibration;
+            a.PushDeviceList(list);
+            Assert.True(await WaitUntil(() => copies[1].BalanceCalibration == calibration, 5000), Traffic(("from", a), ("to", b)));
+            Assert.Null(copies[0].BalanceCalibration);
+        }
+
         /// <summary>A list that one packet holds goes byte for byte as before, up to the last byte that fits.</summary>
         [Fact]
         public async Task AShortList_GoesWhole()

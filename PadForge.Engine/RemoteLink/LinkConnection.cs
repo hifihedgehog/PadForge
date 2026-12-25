@@ -440,6 +440,20 @@ namespace PadForge.Engine.RemoteLink
         // said, 1 wired, 2 Bluetooth][firmware string][revision string].
         private const byte DeviceListExtV14Magic = 0xEF;
 
+        // Fifteenth extension tail (#146 over the wire): a Wii Balance Board's
+        // calibration, the 24 bytes the owner's driver read from the board,
+        // which say what each corner counts at 0, 17 and 34 kg. The corners
+        // cross as raw counts, so without it a peer's copy made its weight and
+        // its leans of those. The periodic push carries one the driver has only
+        // after the first list. Written only when some row carries one and the
+        // list with it fits the old peers' budget. Encoding: [magic][records],
+        // then per record [record index][24 bytes].
+        private const byte DeviceListExtV15Magic = 0xF0;
+
+        /// <summary>The bytes of a Wii Balance Board's calibration: three rows,
+        /// at 0, 17 and 34 kg, of a 16-bit count for each corner.</summary>
+        private const int BalanceCalibrationLength = 24;
+
         /// <summary>The longest FIRMWARE or REV the v14 tail accepts, far past
         /// a four-part version.</summary>
         private const int MaxDossierTextLength = 64;
@@ -463,7 +477,7 @@ namespace PadForge.Engine.RemoteLink
         // Shared by the handshake exchange AND the post-connect DeviceList sync (#138).
         // Each entry leads with the owner's STABLE slot, and caps now carry HasHaptic +
         // Online so a remote wheel's FFB pipeline runs and active/inactive propagates.
-        /// <param name="tailBudget">The budget the v9, v10 and v11 tails
+        /// <param name="tailBudget">The budget the tails from v9 on
         /// fit in: <see cref="OldPeerPayloadBudget"/> for the connect-time
         /// list, the one list a peer older than 3.6.0 can receive, and
         /// <see cref="MaxListPayload"/> for a publication to a peer that reads
@@ -488,13 +502,14 @@ namespace PadForge.Engine.RemoteLink
             for (int i = count - 2; i >= 0; i--)
                 after[i] = after[i + 1] + MandatoryMetadataBytes(devices[i + 1]);
 
-            // The v9 to v13 tails are metadata, as the names are, and ride
+            // The v9 to v15 tails are metadata, as the names are, and ride
             // only while the list with them fits the budget without a single
             // name: they must never push a list an older peer could read past
             // what it can. Only the connect-time list can reach one, so a
             // publication to a peer that reads full lists passes that peer's
             // budget, and a large inventory keeps them. The rest masks go
-            // first, since they change how a trigger reads, then the
+            // first, since they change how a trigger reads, then the Balance
+            // Board calibrations, which say what its corners weigh, then the
             // DualShock 3 identities, which decide what a calibration takes,
             // then the capacitive sensor masks, which decide what the automap
             // binds, where the voice phrase rows and a key list change only
@@ -502,24 +517,26 @@ namespace PadForge.Engine.RemoteLink
             // the Devices page shows.
             var keyOrders = EncodeKeyOrderTail(devices, count);
             var restMasks = EncodeRestMaskTail(devices, count);
+            var boards = EncodeBalanceCalibrationTail(devices, count);
             var identities = EncodeDs3IdentityTail(devices, count);
             var capSense = EncodeCapSenseTail(devices, count);
             var voice = EncodeVoicePhraseTail(devices, count);
             var dossier = EncodeDossierTail(devices, count);
             int required = buf.Count + 1 + tail.Count + (count > 0 ? after[0] + MandatoryMetadataBytes(devices[0]) : 0);
-            var fit = FitOptionalTails(required, tailBudget, restMasks.Count, identities.Count, capSense.Count,
+            var fit = FitOptionalTails(required, tailBudget, restMasks.Count, boards.Count, identities.Count, capSense.Count,
                 voice.Count, keyOrders.Count, dossier.Count);
             // The names get the room the older budget leaves them whichever
             // budget the tails ride in, so a tail only a full-list peer takes
             // never costs a device its names.
             int namesTail = tail.Count + FitOptionalTails(required, OldPeerPayloadBudget,
-                restMasks.Count, identities.Count, capSense.Count, voice.Count, keyOrders.Count, dossier.Count).Bytes;
+                restMasks.Count, boards.Count, identities.Count, capSense.Count, voice.Count, keyOrders.Count, dossier.Count).Bytes;
             if (fit.KeyOrders) tail.AddRange(keyOrders);
             if (fit.Masks) tail.AddRange(restMasks);
             if (fit.Identities) tail.AddRange(identities);
             if (fit.CapSense) tail.AddRange(capSense);
             if (fit.Voice) tail.AddRange(voice);
             if (fit.Dossier) tail.AddRange(dossier);
+            if (fit.Boards) tail.AddRange(boards);
 
             // Metadata extension (one section per v1 record, same order), so
             // a remote device's mapping picker and Devices-page preview show
@@ -756,14 +773,16 @@ namespace PadForge.Engine.RemoteLink
             return tail;
         }
 
-        /// <summary>Which of the v10, v11, v12, v13 and v9 tails fit in
-        /// <paramref name="budget"/> after <paramref name="required"/> bytes,
+        /// <summary>Which of the v10, v15, v11, v12, v13, v9 and v14 tails fit
+        /// in <paramref name="budget"/> after <paramref name="required"/> bytes,
         /// taken in that order, and the bytes they add.</summary>
-        private static (bool Masks, bool Identities, bool CapSense, bool Voice, bool KeyOrders, bool Dossier, int Bytes) FitOptionalTails(
-            int required, int budget, int masks, int identities, int capSense, int voice, int keyOrders, int dossier)
+        private static (bool Masks, bool Boards, bool Identities, bool CapSense, bool Voice, bool KeyOrders, bool Dossier, int Bytes) FitOptionalTails(
+            int required, int budget, int masks, int boards, int identities, int capSense, int voice, int keyOrders, int dossier)
         {
             bool m = masks > 0 && required + masks <= budget;
             if (m) required += masks;
+            bool b = boards > 0 && required + boards <= budget;
+            if (b) required += boards;
             bool id = identities > 0 && required + identities <= budget;
             if (id) required += identities;
             bool c = capSense > 0 && required + capSense <= budget;
@@ -773,8 +792,37 @@ namespace PadForge.Engine.RemoteLink
             bool k = keyOrders > 0 && required + keyOrders <= budget;
             if (k) required += keyOrders;
             bool f = dossier > 0 && required + dossier <= budget;
-            return (m, id, c, v, k, f, (m ? masks : 0) + (id ? identities : 0) + (c ? capSense : 0)
+            return (m, b, id, c, v, k, f, (m ? masks : 0) + (b ? boards : 0) + (id ? identities : 0) + (c ? capSense : 0)
                 + (v ? voice : 0) + (k ? keyOrders : 0) + (f ? dossier : 0));
+        }
+
+        /// <summary>The v15 tail, the calibration of each Wii Balance Board that
+        /// has one, or nothing when none does.</summary>
+        private static List<byte> EncodeBalanceCalibrationTail(IReadOnlyList<RemotePeerDeviceInfo> devices, int count)
+        {
+            var tail = new List<byte>();
+            int boards = 0;
+            for (int i = 0; i < count; i++)
+                if (WireBalanceCalibration(devices[i].BalanceCalibration) != null) boards++;
+            if (boards == 0) return tail;
+            tail.Add(DeviceListExtV15Magic);
+            tail.Add((byte)boards);
+            for (int i = 0; i < count; i++)
+            {
+                if (WireBalanceCalibration(devices[i].BalanceCalibration) is not byte[] calibration) continue;
+                tail.Add((byte)i);
+                tail.AddRange(calibration);
+            }
+            return tail;
+        }
+
+        /// <summary>The bytes of a calibration's hex digits, or null for a text
+        /// that is none.</summary>
+        private static byte[] WireBalanceCalibration(string hex)
+        {
+            if (hex?.Length != 2 * BalanceCalibrationLength) return null;
+            try { return Convert.FromHexString(hex); }
+            catch (FormatException) { return null; }
         }
 
         /// <summary>The v14 tail, the link, FIRMWARE and REV of each row that has
@@ -1386,6 +1434,35 @@ namespace PadForge.Engine.RemoteLink
                         info.FirmwareText = null;
                         info.ProductRevision = null;
                     }
+                    v1ExtOk = false; // cursor unreliable: do not read v15
+                }
+            }
+
+            // v15 tail: Wii Balance Board calibrations. Same guarantees as v9.
+            if (v1ExtOk)
+            {
+                try
+                {
+                    if (o < data.Length && data[o] == DeviceListExtV15Magic)
+                    {
+                        o++;
+                        int records = data[o++];
+                        var calibrations = new string[count];
+                        for (int r = 0; r < records; r++)
+                        {
+                            int index = data[o++];
+                            if (index >= count || calibrations[index] != null)
+                                throw new InvalidOperationException("balance calibration record");
+                            calibrations[index] = Convert.ToHexString(data, o, BalanceCalibrationLength);
+                            o += BalanceCalibrationLength;
+                        }
+                        for (int i = 0; i < count; i++)
+                            if (calibrations[i] != null) list[i].BalanceCalibration = calibrations[i];
+                    }
+                }
+                catch
+                {
+                    foreach (var info in list) info.BalanceCalibration = null;
                 }
             }
             return list;

@@ -44,7 +44,7 @@ namespace PadForge.Tests
         /// <summary>What the board sends with these kilograms on its corners,
         /// on the axes SDL hands the corners over on (SDL_hidapi_wii.c,
         /// HandleBalanceBoardData).</summary>
-        private static CustomInputState Standing(string board, float topLeft, float topRight, float bottomLeft, float bottomRight)
+        internal static CustomInputState Standing(string board, float topLeft, float topRight, float bottomLeft, float bottomRight)
         {
             string hex = board.Replace(" ", "");
             int At(int row, int sensor) => int.Parse(hex.AsSpan((row * 4 + sensor) * 4, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
@@ -110,7 +110,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>A board whose calibration is not known, such as one shared
-        /// from another PC, keeps the ratio of its counts.</summary>
+        /// from a PC with an earlier version, keeps the ratio of its
+        /// counts.</summary>
         [Fact]
         public void WithoutACalibration_TheLeanIsTheRatioOfTheCounts()
         {

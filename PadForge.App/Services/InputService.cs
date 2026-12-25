@@ -146,8 +146,8 @@ namespace PadForge.Services
         // #107 absolute cursor-position sampler (publishes SourceCoercion.MouseCursorProvider).
         private CursorControlService _cursorControlService;
         // #146 Wii Balance Board: per-board parsed kg calibration (12 floats),
-        // keyed by device GUID, parsed once from the SDL
-        // "balance_board_calibration" hex property. It backs
+        // keyed by device GUID, parsed once from what the device answers
+        // (ISdlInputDevice.BalanceCalibration). It backs
         // SourceCoercion.BalanceCalibrationProvider.
         private readonly System.Collections.Generic.Dictionary<Guid, float[]> _balanceCalibration = new();
         private readonly object _balanceLock = new();
@@ -1792,11 +1792,11 @@ namespace PadForge.Services
                 return _mainVm?.Settings?.PollingRateHz ?? InputManager.DefaultPollingRateHz;
             };
 
-            // Wii Balance Board (#146): per-board kg calibration. The
-            // calibration arrives as the SDL "balance_board_calibration" hex
-            // property once the driver has read the board's EEPROM; parse it once
-            // and cache. SourceCoercion reads the board's weight and its two leans
-            // from the kg each raw corner comes to through this.
+            // Wii Balance Board (#146): per-board kg calibration. SDL's driver
+            // reads it from a board on this PC, and one shared from another PC
+            // has its owner's. Parsed once and kept. SourceCoercion reads the
+            // board's weight and its two leans from the kg each raw corner comes
+            // to through this.
             PadForge.Engine.Common.Mapping.SourceCoercion.BalanceCalibrationProvider = deviceGuid =>
             {
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return null;
@@ -1804,13 +1804,7 @@ namespace PadForge.Services
                 {
                     if (_balanceCalibration.TryGetValue(g, out var cached)) return cached;
                 }
-                var ud = FindUserDevice(g);
-                if (ud?.Device is not PadForge.Engine.SdlDeviceWrapper sdl || sdl.Joystick == IntPtr.Zero)
-                    return null;
-                uint props = SDL3.SDL.SDL_GetJoystickProperties(sdl.Joystick);
-                if (props == 0) return null;
-                string hex = SDL3.SDL.SDL_GetStringProperty(props, "SDL.joystick.wii.balance_board_calibration", "");
-                var parsed = ParseBalanceCalibrationHex(hex);
+                var parsed = ParseBalanceCalibrationHex(FindUserDevice(g)?.Device?.BalanceCalibration);
                 if (parsed != null) lock (_balanceLock) _balanceCalibration[g] = parsed;
                 return parsed;
             };
@@ -14611,6 +14605,9 @@ namespace PadForge.Services
                                 Ds3Identity = PadForge.Engine.DualShock3Motion.Is(ud.VendorId, ud.ProdId)
                                     ? PadForge.Common.Input.Ds3UnitIdentity.Identity(ud)
                                     : null,
+                                // And a Wii Balance Board's own calibration, or
+                                // the peer weighs its raw counts (#146).
+                                BalanceCalibration = dev.BalanceCalibration,
                             };
                             list.Add(info);
                             // Reuse the device's delta accumulator across

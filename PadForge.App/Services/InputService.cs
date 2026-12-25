@@ -8294,6 +8294,14 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Puts a new controller's settings on a page whose slot was
+        /// deleted or lost its last device. The cards on Sticks &amp; Triggers
+        /// hold their own copies, which
+        /// <see cref="PadViewModel.ResetAllSettings"/> does not reach, so the
+        /// next controller at that number showed the old one's.</summary>
+        internal static void LoadDefaultTuning(PadViewModel padVm)
+            => LoadPadSettingIntoViewModel(padVm, new PadSetting(), Guid.Empty);
+
         /// <summary>The MotionGrip PropertyChanged decision (#392): a grip
         /// write that arrives through a PadSetting load is a mirror of
         /// stored state, not a change of hold, and must not recenter.</summary>
@@ -19677,6 +19685,9 @@ namespace PadForge.Services
                     _previousSelectedDevice.Remove(i);
                     if (padVm.SelectedMappedDevice != null)
                         padVm.SelectedMappedDevice = null;
+                    // The settings on the page were that device's.
+                    if (hadDeviceState)
+                        LoadDefaultTuning(padVm);
                     padVm.MappedDeviceName = Strings.Instance.Mapping_NoDeviceMapped;
                     padVm.MappedDeviceGuid = Guid.Empty;
                     padVm.IsDeviceOnline = false;
@@ -22001,6 +22012,8 @@ namespace PadForge.Services
                 var oldVolumes = new int[_mainVm.Pads.Count];
                 for (int i = 0; i < oldVolumes.Length; i++)
                     oldVolumes[i] = _mainVm.Pads[i].SoundMasterVolume;
+                // So does where each controller's page stands.
+                var places = _mainVm.Pads.Select(pad => pad.PagePlace).ToArray();
 
                 // Apply the shifted snapshot. ApplyProfile rebuilds every
                 // PadViewModel from the new layout. The recursion guard
@@ -22030,6 +22043,10 @@ namespace PadForge.Services
                 }
                 for (int i = 0; i < newVolumes.Length; i++)
                     _mainVm.Pads[i].SoundMasterVolume = newVolumes[i];
+                var from = oldToNew.ToDictionary(move => move.Value, move => move.Key);
+                for (int i = 0; i < places.Length; i++)
+                    _mainVm.Pads[i].TakePagePlace(from.TryGetValue(i, out int old)
+                        ? places[old] : PadViewModel.FirstPagePlace);
 
                 // Persist the compacted layout so the file no longer has gaps.
                 _settingsService?.MarkDirty();
@@ -22039,6 +22056,19 @@ namespace PadForge.Services
             {
                 _compactingSlots = false;
             }
+        }
+
+        /// <summary>The index the controller at <paramref name="slotIndex"/>
+        /// has once the slots close up (<see cref="CompactSlotsForGaps"/>):
+        /// one for each controller before it. -1 when none is there.</summary>
+        internal static int SlotAfterClosingUp(int slotIndex)
+        {
+            var created = SettingsManager.SlotCreated;
+            if (slotIndex < 0 || slotIndex >= created.Length || !created[slotIndex]) return -1;
+            int after = 0;
+            for (int i = 0; i < slotIndex; i++)
+                if (created[i]) after++;
+            return after;
         }
 
         /// <summary>

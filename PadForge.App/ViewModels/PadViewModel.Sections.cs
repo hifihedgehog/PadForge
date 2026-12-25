@@ -106,10 +106,29 @@ namespace PadForge.ViewModels
         /// picked control. A deleted slot calls it, so the next controller
         /// made at this index does not open a section where the deleted one
         /// left it.</summary>
-        private void ResetSectionMemory()
+        private void ResetSectionMemory() => SetSectionMemory(FirstTabs());
+
+        /// <summary>Where this controller's page stands: its tab, and the tab
+        /// each section was last on.</summary>
+        internal (int Tab, int[] LastTabs) PagePlace
+            => (_selectedConfigTab, (int[])_lastTabOfSection.Clone());
+
+        /// <summary>Puts the page where another number's stood. The
+        /// controllers behind a deleted one close up, and each keeps its own
+        /// place.</summary>
+        internal void TakePagePlace((int Tab, int[] LastTabs) place)
+        {
+            SelectedConfigTab = place.Tab;
+            SetSectionMemory(place.LastTabs);
+        }
+
+        /// <summary>The place of a new controller's page.</summary>
+        internal static (int Tab, int[] LastTabs) FirstPagePlace => (0, FirstTabs());
+
+        private void SetSectionMemory(int[] lastTabs)
         {
             int oldView = ButtonsViewIndex;
-            Array.Copy(FirstTabs(), _lastTabOfSection, SectionCount);
+            Array.Copy(lastTabs, _lastTabOfSection, SectionCount);
             int section = SectionOfTab(_selectedConfigTab);
             if (section >= 0) _lastTabOfSection[section] = _selectedConfigTab;
             _pickedTarget = null;

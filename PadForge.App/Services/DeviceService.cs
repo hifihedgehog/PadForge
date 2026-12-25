@@ -503,6 +503,7 @@ namespace PadForge.Services
             // SelectedMappedDevice null, RebuildMappings produces an empty
             // grid and a new occupant of this slot starts clean.
             _mainVm.Pads[slotIndex].SelectedMappedDevice = null;
+            InputService.LoadDefaultTuning(_mainVm.Pads[slotIndex]);
 
             // Unassign all devices mapped to this slot.
             // Remove entries that are ONLY mapped to this slot (orphans).

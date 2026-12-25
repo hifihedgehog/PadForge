@@ -3945,6 +3945,7 @@ namespace PadForge
                 Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background,
                     new Action(() =>
                     {
+                        LeavePageOfMissingController();
                         RebuildControllerSection();
                         RefreshDashboardActiveSlots();
                         _viewModel.Devices.RefreshSlotButtons();
@@ -5006,6 +5007,7 @@ namespace PadForge
             // Leave the page of the controller being deleted.
             if (_viewModel.SelectedPadIndex == slotIndex)
                 SelectNavItemByTag("Home");
+            int open = _viewModel.SelectedPadIndex;
 
             // Capture VC-active state BEFORE the delete so the
             // bubble-down cascade in OnSlotDeleted knows whether the
@@ -5015,10 +5017,27 @@ namespace PadForge
             // their kernel slots.
             bool hadActiveVc = _inputService.IsHmVcAt(slotIndex);
             var info = _deviceService.DeleteSlot(slotIndex);
+            int moved = InputService.SlotAfterClosingUp(open);
             _inputService.OnSlotDeleted(slotIndex, info.Type, info.OldGroupPosition,
                 deletedSlotHadActiveVc: hadActiveVc);
             _viewModel.Devices.RefreshSlotButtons();
             _inputService.RefreshDeviceList();
+            // The controllers behind the deleted one closed up, and the open
+            // page goes along with its own. Staying at the number showed
+            // another controller there, or none.
+            if (moved >= 0 && moved != open)
+                NavigateToSlot(moved);
+        }
+
+        /// <summary>Goes to Home from the page of a controller that is not
+        /// there. A profile with fewer controllers takes the last ones away,
+        /// and the page of one of them stayed open behind the lit Home
+        /// entry.</summary>
+        private void LeavePageOfMissingController()
+        {
+            int open = _viewModel.SelectedPadIndex;
+            if (open >= 0 && (open >= SettingsManager.SlotCreated.Length || !SettingsManager.SlotCreated[open]))
+                SelectNavItemByTag("Home");
         }
 
         // ─────────────────────────────────────────────

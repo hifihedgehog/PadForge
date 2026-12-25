@@ -198,13 +198,21 @@ namespace PadForge.Tests
             Assert.True(declared.Count >= 5,
                 $"expected at least 5 internal runtime latches, found {declared.Count}.");
 
-            var cleared = Regex.Matches(svc, @"act\.([A-Za-z]+Latched) = false;")
-                .Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
-
-            Assert.Equal(declared.OrderBy(s => s), cleared.OrderBy(s => s));
+            // Start forgets the run of every macro of every controller, and
+            // that clears the latches of its steps.
+            Assert.Contains("foreach (var mac in pad.Macros) mac?.ForgetRun();", svc);
+            var step = new PadForge.ViewModels.MacroAction();
+            var macro = new PadForge.ViewModels.MacroItem();
+            macro.Actions.Add(step);
+            var latches = declared.Select(name => typeof(PadForge.ViewModels.MacroAction).GetProperty(name,
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)).ToList();
+            foreach (var latch in latches) latch.SetValue(step, true);
+            step.PulseWhileLatched = true;
+            macro.ForgetRun();
+            Assert.All(latches, latch => Assert.False((bool)latch.GetValue(step), latch.Name));
 
             // The serialized user setting must never be swept in with them.
-            Assert.DoesNotContain("PulseWhileLatched", cleared);
+            Assert.True(step.PulseWhileLatched);
             Assert.Contains("public bool PulseWhileLatched", vm);
         }
 

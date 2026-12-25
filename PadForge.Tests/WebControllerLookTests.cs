@@ -192,9 +192,10 @@ namespace PadForge.Tests
             Assert.DoesNotContain("zone.style.border", play);
             Assert.DoesNotContain("zone.style.background", play);
             // The one color the script still writes is hardware: the lit
-            // indicator LEDs drawn on a DualSense's art.
-            Assert.Single(Regex.Matches(play, "#7CFC00"));
-            Assert.Contains("pipOnColor = \"#7CFC00\"", play);
+            // indicator LEDs drawn on a DualSense's art, white until the
+            // light bar has a color for them.
+            Assert.DoesNotContain("#7CFC00", play);
+            Assert.Single(Regex.Matches(play, "pipOnColor = \"#fff\""));
 
             string controller = Web("controller.html");
             Assert.Contains("<div id=\"warning-portrait\" class=\"pf-cover\">", controller);

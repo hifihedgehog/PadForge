@@ -93,7 +93,7 @@ namespace PadForge.Tests
             ("Pad_More_Trigger", "{Binding MoreStateKey}", "Pad_More_Trigger",
                 new[] { "LowerValue=\"{Binding DeadZone, Mode=TwoWay}\"", "{Binding AntiDeadZone, Mode=TwoWay}", "TriggerPresetCombo",
                         "CurveString=\"{Binding SensitivityCurve, Mode=TwoWay}\"", "RawNorm" },
-                new[] { "{Binding DeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus}", "{Binding MaxRange, Mode=TwoWay, UpdateSourceTrigger=LostFocus}",
+                new[] { "{Binding DeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}", "{Binding MaxRange, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}",
                         "DeadZoneDigit", "MaxRangeDigit", "AntiDeadZoneDigit" }),
             ("Pad_More_Falcon", "Pad.Rumble.Falcon.More", "Pad_More_Falcon",
                 new[] { "{Binding FalconFeel, Mode=TwoWay}", "FalconSpring", "FalconForceCap" },

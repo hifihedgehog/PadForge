@@ -910,12 +910,16 @@ namespace PadForge.Common.Input
         //  Force feedback
         // ─────────────────────────────────────────────
 
-        /// <summary>Whether a device with no rumble cache now has what
-        /// UserDevice.LoadFromDevice makes one for: SDL rumble or SDL
-        /// haptics. Loading made none, since the device had neither then.</summary>
+        /// <summary>Whether a device with no rumble cache needs one. It now
+        /// has what UserDevice.LoadFromDevice makes one for, SDL rumble or SDL
+        /// haptics, and had neither when it was loaded. Or it is a wheel
+        /// PadForge's own writers drive, which needs neither. SDL drives a few
+        /// Logitech wheels itself. Any other wheel has haptics there only with
+        /// its maker's driver installed.</summary>
         internal static bool NeedsARumbleCache(UserDevice ud)
             => ud != null && ud.ForceFeedbackState == null && ud.Device != null
-               && (ud.Device.HasRumble || ud.Device.HasHaptic);
+               && (ud.Device.HasRumble || ud.Device.HasHaptic
+                   || WheelCenteringFacts.IsNativeWheel(ud.VendorId, ud.ProdId));
 
         /// <summary>A program's device that takes trigger effects (#600 item
         /// 18) hears the ones the game, a game mod or a macro sent the
@@ -972,7 +976,9 @@ namespace PadForge.Common.Input
                 // thread renders the force this pass hands it.
                 // A pad whose rumble SDL found after the open
                 // (SdlDeviceWrapper.TakeLateRumbleCapability) had none when
-                // it was loaded, so its cache is made here too.
+                // it was loaded, so its cache is made here too. So is that of
+                // a wheel PadForge drives itself, such as a G923 for
+                // PlayStation without Logitech's software.
                 bool falconRow = ud.Device is PadForge.Common.Input.Falcon.FalconDevice;
                 bool gainedRumble = NeedsARumbleCache(ud);
                 if (ud.Device == null || (!falconRow && !gainedRumble && !PadForge.Common.Input.Peripherals.PeripheralOutputs.TakesHaptics(ud)))
@@ -1189,9 +1195,10 @@ namespace PadForge.Common.Input
                     && System.Threading.Monitor.TryEnter(ud.OutputSync))
                 {
                     // A vendor wheel or pedal holds its last force in firmware
-                    // and has no force-feedback state to go inactive, so the
-                    // branch above could never reach it and an unassigned wheel
-                    // kept pulling for the life of the process. Stop the
+                    // and its writers never mark its force-feedback state
+                    // active, so the branch above could never reach it and an
+                    // unassigned wheel kept pulling for the life of the
+                    // process. Stop the
                     // family's own force and drop the signature, or a
                     // reassignment would match the stale entry and skip the
                     // write that re-establishes the force. A wheel that

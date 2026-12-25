@@ -232,6 +232,8 @@ namespace PadForge.Tests
                 return true;
             };
             pc.Watch(true);
+            // The turn of the news may still be at work.
+            pc.Settles();
             Assert.Contains("saved speakers", pc.Done);
             Assert.False(pc.Speakers.Mute);
             Assert.Empty(pc.Muted.Ids);

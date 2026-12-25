@@ -1126,7 +1126,9 @@ namespace PadForge.Services
             // mask is full (DPAD..Y), so every press that lives outside it would
             // otherwise never flash: Share / Create, the touchpad click, and the
             // DualSense mute plus the Edge's back and Fn pair, each its own bool
-            // field. Fold them all into the wider uint mask on spare bits. Bound to
+            // field. Fold them all into the wider uint mask on spare bits. The other
+            // controller types leave the mask empty and hold their buttons in a state
+            // of their own. Bound to
             // the manager via a captured field so .NET keeps the delegate alive for
             // the manager's lifetime.
             UserEffectsDispatcher.SlotButtonsProvider = padIndex =>
@@ -1142,7 +1144,7 @@ namespace PadForge.Services
                 if (gp.RightPaddle) mask |= 0x100000u;
                 if (gp.LeftFunction) mask |= 0x200000u;                          // Edge Fn buttons
                 if (gp.RightFunction) mask |= 0x400000u;
-                return mask;
+                return mask | _inputManager.HeldRawButtons(padIndex);    // every other controller type
             };
 
             // ══════════════════════════════════════════════════════════════

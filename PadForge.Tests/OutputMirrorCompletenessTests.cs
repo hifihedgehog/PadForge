@@ -85,6 +85,8 @@ namespace PadForge.Tests
             string body = Live(src.Substring(at, 1800));
             foreach (var f in ExtraFields)
                 Assert.Contains($"gp.{f}", body, StringComparison.Ordinal);
+            // Every type but Xbox and PlayStation (InputReactiveButtonsTests).
+            Assert.Contains("| _inputManager.HeldRawButtons(padIndex);", body, StringComparison.Ordinal);
 
             // Each on its OWN bit: two outputs sharing one would make the
             // dispatcher read a press of either as the same edge.

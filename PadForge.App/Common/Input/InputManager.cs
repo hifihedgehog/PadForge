@@ -311,6 +311,54 @@ namespace PadForge.Common.Input
         public KbmRawState[] CombinedKbmRawStates { get; } = new KbmRawState[MaxPads];
         public VrRawState[] CombinedVrRawStates { get; } = new VrRawState[MaxPads];
 
+        /// <summary>What a slot holds that is neither an Xbox nor a
+        /// PlayStation controller, for the lighting that flashes on a press: a
+        /// Nintendo or Extended controller's buttons and hats, the keys and
+        /// buttons of Keyboard + Mouse, MIDI notes and a VR pair's buttons.
+        /// A press puts a bit on that was off, and a release puts none on.
+        /// There are more keys and notes than bits, so the low 24 are shared
+        /// and the high 8 say how many are held.</summary>
+        internal uint HeldRawButtons(int slot)
+        {
+            uint bits = 0;
+            int held = 0;
+            void Hold(int index) { bits |= 1u << (index % 24); held++; }
+            void HoldAll(ulong word, int first)
+            {
+                for (; word != 0; word &= word - 1) Hold(first + System.Numerics.BitOperations.TrailingZeroCount(word));
+            }
+            switch (SlotControllerTypes[slot])
+            {
+                case VirtualControllerType.Nintendo or VirtualControllerType.Extended:
+                    var raw = CombinedRawHidStates[slot];
+                    for (int i = 0; i < (raw.Buttons?.Length ?? 0); i++) HoldAll(raw.Buttons[i], i * 32);
+                    // A diagonal holds the two directions beside it.
+                    for (int i = 0; i < (raw.Povs?.Length ?? 0); i++)
+                        for (int way = 0; raw.Povs[i] >= 0 && way < 4; way++)
+                            if ((raw.Povs[i] / 4500 - way * 2 + 9) % 8 < 3) Hold(20 + way);
+                    break;
+                case VirtualControllerType.KeyboardMouse:
+                    var kbm = CombinedKbmRawStates[slot];
+                    HoldAll(kbm.Keys0, 0);
+                    HoldAll(kbm.Keys1, 64);
+                    HoldAll(kbm.Keys2, 128);
+                    HoldAll(kbm.Keys3, 192);
+                    HoldAll(kbm.MouseButtons, 11);
+                    break;
+                case VirtualControllerType.Midi:
+                    var notes = CombinedMidiRawStates[slot].Notes;
+                    for (int i = 0; i < (notes?.Length ?? 0); i++) if (notes[i]) Hold(i);
+                    break;
+                case VirtualControllerType.Vr:
+                    // Without a finger's touch, bits 2 and 4 of each hand.
+                    var vr = CombinedVrRawStates[slot];
+                    HoldAll(vr.Left.Buttons & 0xEBu, 0);
+                    HoldAll(vr.Right.Buttons & 0xEBu, 8);
+                    break;
+            }
+            return bits | (uint)((1 << Math.Min(held, 8)) - 1) << 24;
+        }
+
         /// <summary>
         /// Combined touchpad states for PlayStation slots.
         /// Written by Step 4 (background thread), read by Step 5.

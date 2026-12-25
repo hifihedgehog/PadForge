@@ -1007,6 +1007,9 @@ namespace PadForge.Common.Input
                     _currentMacroCause = macro.RunCause;
                     ExecuteMacroActions(ref gp, macro);
                 }
+                // After the run, so a loop it starts with the trigger up is
+                // never heard.
+                if (!triggerActive && _soundLoops.Count > 0) StopLoopsAtRelease(macro);
 
                 // Consume trigger buttons if configured. This strip handles
                 // Xbox bitmask triggers only; raw device-button and
@@ -2100,6 +2103,18 @@ namespace PadForge.Common.Input
                 return true; // a step left the list meanwhile, the next pass decides
             }
             return false;
+        }
+
+        /// <summary>Ends the looping sounds of a While Held macro whose
+        /// trigger is up, as the Loop option says, and those of an Always
+        /// macro whose layer closed. A run that repeats until the release or
+        /// until the next press ends them itself.</summary>
+        private void StopLoopsAtRelease(MacroItem macro)
+        {
+            if (macro.TriggerMode is not (MacroTriggerMode.WhileHeld or MacroTriggerMode.Always)) return;
+            if (macro.IsExecuting && macro.RepeatMode is MacroRepeatMode.UntilRelease
+                    or MacroRepeatMode.UntilNextPress) return;
+            StopLoopsOf(macro);
         }
 
         private readonly List<ViewModels.MacroMouseButton> _mouseLatchReleaseScratch = new();
@@ -6128,6 +6143,7 @@ namespace PadForge.Common.Input
                     _currentMacroCause = macro.RunCause;
                     ExecuteMacroActionsExtended(ref raw, macro);
                 }
+                if (!triggerActive && _soundLoops.Count > 0) StopLoopsAtRelease(macro);
 
                 // Consume trigger buttons. Toggle keys on the RAW button for
                 // the same reason as the Gamepad loop above: its unlatch

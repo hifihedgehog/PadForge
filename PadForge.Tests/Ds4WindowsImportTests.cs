@@ -1662,6 +1662,18 @@ namespace PadForge.Tests
             Assert.True(ForeignConfigImporter.Translate(Encoding.UTF8.GetBytes(bomb), "x.xml").Refused);
         }
 
+        /// <summary>A file with elements in elements without end is refused. Its
+        /// text could not be read without ending the program.</summary>
+        [Theory]
+        [InlineData(64, null)]
+        [InlineData(65, ImportReasons.FileNotConfig)]
+        public void AFile_NestsSixtyFourElementsDeepAtMost(int deep, string refused)
+        {
+            // The root is the first of them.
+            string inner = string.Concat(Enumerable.Repeat("<a>", deep - 1)) + string.Concat(Enumerable.Repeat("</a>", deep - 1));
+            Assert.Equal(refused, Import(inner).RefusedKey);
+        }
+
         [Theory]
         [InlineData("<Actions></Actions>")]
         [InlineData("<Programs />")]

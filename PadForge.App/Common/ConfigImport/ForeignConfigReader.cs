@@ -30,6 +30,11 @@ namespace PadForge.Common.ConfigImport
         /// leaves room for any real config and refuses a hostile one.</summary>
         public const long MaxFileBytes = 16L * 1024 * 1024;
 
+        /// <summary>The deepest a file may nest. No real config comes near it.
+        /// XElement.Value goes one call deeper for each element inside, so a
+        /// file with enough of them would end the program.</summary>
+        private const int MaxDepth = 64;
+
         /// <summary>True when a file's name says it might be a config this
         /// reader takes, for the drop zone. The reader still decides by
         /// content.</summary>
@@ -106,7 +111,7 @@ namespace PadForge.Common.ConfigImport
                     {
                         AllowTrailingCommas = true,
                         CommentHandling = JsonCommentHandling.Skip,
-                        MaxDepth = 64,
+                        MaxDepth = MaxDepth,
                     });
             }
             catch (JsonException)
@@ -117,7 +122,7 @@ namespace PadForge.Common.ConfigImport
 
         /// <summary>Parses XML with DTDs prohibited, so a document that
         /// declares one is refused outright. Returns null on anything
-        /// malformed.</summary>
+        /// malformed or nested too deep.</summary>
         public static XDocument TryParseXml(byte[] bytes, out bool refusedDtd)
         {
             refusedDtd = false;
@@ -131,9 +136,11 @@ namespace PadForge.Common.ConfigImport
             };
             try
             {
-                using var stream = new MemoryStream(bytes);
-                using var reader = XmlReader.Create(stream, settings);
-                return XDocument.Load(reader);
+                using (var reader = XmlReader.Create(new MemoryStream(bytes), settings))
+                    while (reader.Read())
+                        if (reader.NodeType == XmlNodeType.Element && reader.Depth >= MaxDepth) return null;
+                using (var reader = XmlReader.Create(new MemoryStream(bytes), settings))
+                    return XDocument.Load(reader);
             }
             catch (XmlException ex)
             {

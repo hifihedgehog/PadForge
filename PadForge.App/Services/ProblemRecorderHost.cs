@@ -232,8 +232,11 @@ namespace PadForge.Services
                 scrubber.Know(PrivateKind.VoicePhrase, phrase.Phrase);
                 scrubber.Know(PrivateKind.VoicePhrase, phrase.Name);
             }
+            // Nobody typed the usual words, and the recorder's own lines hold
+            // them: its start mark, an axis RightX, a row DPadUp.
             foreach (var word in PadForge.Common.Input.Twitch.ChatCommandRegistry.Words)
-                scrubber.Know(PrivateKind.ChatWord, word.Word);
+                if (!System.Linq.Enumerable.Contains(PadForge.Common.Input.Twitch.ChatCommandRegistry.UsualWords, word.Word, StringComparer.OrdinalIgnoreCase))
+                    scrubber.Know(PrivateKind.ChatWord, word.Word);
         }
 
         private static List<T> Snapshot<T>(List<T> list)

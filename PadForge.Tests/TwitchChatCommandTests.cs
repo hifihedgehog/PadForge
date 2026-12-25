@@ -43,6 +43,25 @@ namespace PadForge.Tests
             Assert.Equal(16, ChatCommandRegistry.MaxButtonInUse);
         }
 
+        /// <summary>A problem recording takes out the words the streamer
+        /// added. It took the usual ones for typed names as well, so its own
+        /// start mark read as a stand-in on every PC, and its review said 0
+        /// seconds (2026-12-25).</summary>
+        [Fact]
+        public void ARecording_TakesOutTheAddedWords_AndKeepsTheUsualOnes()
+        {
+            var words = ChatCommandRegistry.SaveRegistry();
+            words[^1] = ("jumpscare", words[^1].Button);
+            ChatCommandRegistry.LoadRegistry(words);
+            using var host = new RecorderTestHost();
+            var scrubber = new PadForge.Engine.Privacy.PrivacyScrubber(host.Environment());
+            host.LearnTypedNames(scrubber);
+
+            foreach (string own in new[] { "0.000000 M start", "  Rest: LeftX 32768", "row target=DPadDown", "AutoStartEngine=1", "Started 2026-12-25 13:10:18 UTC" })
+                Assert.Equal(own, scrubber.SearchFinished(own));
+            Assert.Equal("a viewer wrote <word 1>", scrubber.Text("a viewer wrote jumpscare"));
+        }
+
         // A first run has no PadForge.xml, so SettingsService.Initialize never
         // loads the list, and its first save wrote the empty list every later
         // start then kept. The list a process starts with is the static

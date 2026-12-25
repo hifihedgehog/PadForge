@@ -873,6 +873,39 @@ namespace PadForge.Tests
             Assert.Empty(im._desiredLatchedKeys);
         }
 
+        /// <summary>A controller that is turned off sends nothing, so a cell
+        /// of its menu holds no key and lets go of the one it held. The cell
+        /// still fires and starts its macro, which may turn the controller on
+        /// again.</summary>
+        [Fact]
+        public void ACellsKey_RestsWhileItsControllerIsTurnedOff()
+        {
+            var def = ArrangeSlot(MenuFireType.Always);
+            def.Items[2].MacroName = "On Again";
+            var im = WiredManager();
+            var macro = new MacroItem { Name = "On Again" };
+            im.MacroSnapshots[0] = new[] { macro };
+            var (ud, st) = AddPad(DevA);
+            Layer(true);
+            Deflect(st);
+            bool was = SettingsManager.SlotEnabled[0];
+            try
+            {
+                foreach (bool on in new[] { true, false, true })
+                {
+                    SettingsManager.SlotEnabled[0] = on;
+                    im.MacroPassTick++;
+                    im.UpdateMenuContexts(ud, st);
+                    im._desiredLatchedKeys.Clear();        // the per-frame rebuild
+                    CollectDirectOutputs.Invoke(im, null);
+                    Assert.True(Fired(im, 2));
+                    Assert.Equal(im.MacroPassTick, macro.MenuTriggerTick);
+                    Assert.Equal(on, im._desiredLatchedKeys.Contains((ushort)0x43));
+                }
+            }
+            finally { SettingsManager.SlotEnabled[0] = was; }
+        }
+
         /// <summary>Every time the menu runtime stamps or weighs comes from
         /// MenuClock. The runtime's own file reads no other clock, and the
         /// overlay's stale gate on the UI timer weighs the snapshot's stamp

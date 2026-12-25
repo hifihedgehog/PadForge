@@ -1850,7 +1850,11 @@ namespace PadForge.Common.Input
                         if (item.VirtualKey <= 0 && item.XboxButtons == 0 && item.ExtendedButton <= 0)
                             continue;
                         if (!IsMenuItemFired(slot, null, def.MenuId, item.Index)) continue;
-                        if (item.VirtualKey > 0
+                        // A controller that is turned off sends nothing, so
+                        // its cells hold no key. The rest of the cell goes
+                        // on: the macro it starts, or one that its button
+                        // triggers, may turn the controller on again.
+                        if (item.VirtualKey > 0 && SettingsManager.SlotEnabled[slot]
                             && IsMenuItemFiredByUnrestricted(slot, def.MenuId, item.Index, restrictedDevices))
                             DesireLatchedKey((ushort)item.VirtualKey, SlotMacroCauses[slot]);
 

@@ -1152,7 +1152,7 @@ namespace PadForge.Engine.Common.Mapping
                 if (companion >= 0 && companion < CustomInputState.MaxAxis)
                 {
                     float other = Math.Max(-1f, Math.Min(1f,
-                        (state.Axis[companion] - 32768) / 32767f));
+                        CountsFromRest(state.Axis[companion]) / 32767f));
                     mag = (float)Math.Sqrt(axisValue * axisValue + other * other);
                     if (mag > 1f) mag = 1f;
                 }
@@ -1251,7 +1251,7 @@ namespace PadForge.Engine.Common.Mapping
                     if (companion >= 0 && companion < CustomInputState.MaxAxis)
                     {
                         float other = Math.Max(-1f, Math.Min(1f,
-                            (state.Axis[companion] - 32768) / 32767f));
+                            CountsFromRest(state.Axis[companion]) / 32767f));
                         other = Math.Abs(ApplyStickDeadZoneShape(state, src, companion, other));
                         if (hasCurve) other = (float)Math.Pow(other, exponent);
                         // Double precision so sqrt(mag^2 + 0) cannot round a
@@ -2457,7 +2457,9 @@ namespace PadForge.Engine.Common.Mapping
         public static float MouseTravelAsBipolar(double position, MappingSource src)
         {
             if (src == null) return 0f;
-            float v = (float)position;
+            // One that comes back slowly nears center without reaching it,
+            // so it is there once its axis would read rest.
+            float v = CountsFromRest(MouseAxisReading(position)) == 0 ? 0f : (float)position;
             if (src.HalfAxis)
             {
                 float half = src.Bidirectional ? Math.Min(1f, Math.Abs(v))
@@ -2518,7 +2520,7 @@ namespace PadForge.Engine.Common.Mapping
         {
             if (src == null) return 0f;
             int idx = src.Descriptor == "Axis 1" ? 1 : 0;
-            float pull = AxisPullTail(src, AxisPull(state, src, idx, MouseSpeedAxisReading(speed)));
+            float pull = AxisPullTail(src, AxisPull(state, src, idx, MouseAxisReading(speed)));
             if (InvertConsumedByHalfAxisRead(src)) return pull;
             return src.Invert ? 1f - pull : pull;
         }
@@ -2540,13 +2542,14 @@ namespace PadForge.Engine.Common.Mapping
         /// source: the plain read of the axis it stands for
         /// (<see cref="AxisPressed"/>), which spends Invert inside.</summary>
         public static bool MouseSpeedAsButton(double speed, MappingSource src, int globalThresholdPercent)
-            => src != null && AxisPressed(src, MouseSpeedAxisReading(speed),
+            => src != null && AxisPressed(src, MouseAxisReading(speed),
                 Math.Max(EffectiveThresholdPercent(src, globalThresholdPercent), 0) / 100.0);
 
-        /// <summary>Mouse Speed's answer as the axis reading it stands for,
-        /// 0 to 65535 with rest at 32767, the mouse readers' center.</summary>
-        private static int MouseSpeedAxisReading(double speed)
-            => double.IsFinite(speed) ? (int)Math.Clamp(Math.Round(32767 + speed * 32767), 0, 65535) : 32767;
+        /// <summary>A mouse source's answer, -1 to 1, as the axis reading it
+        /// stands for, 0 to 65535 with rest at 32767, the mouse readers'
+        /// center.</summary>
+        private static int MouseAxisReading(double answer)
+            => double.IsFinite(answer) ? (int)Math.Clamp(Math.Round(32767 + answer * 32767), 0, 65535) : 32767;
 
         /// <summary>Mouse Position steering by its own settings (#600) as a
         /// trigger's pull, in the plain read's shape: how far the pointer
@@ -6854,7 +6857,7 @@ namespace PadForge.Engine.Common.Mapping
                         // fired on both directions as an analog source.)
                         // Invert is consumed HERE as the half selector. See
                         // InvertConsumedByHalfAxisRead in the evaluators.
-                        int delta = av - 32768;
+                        int delta = CountsFromRest(av);
                         if (src.Bidirectional)
                             axisValue = Math.Min(1f, Math.Abs(delta) / 32767f);
                         else if (src.Invert)
@@ -6864,7 +6867,7 @@ namespace PadForge.Engine.Common.Mapping
                     }
                     else
                     {
-                        axisValue = Math.Max(-1f, Math.Min(1f, (av - 32768) / 32767f));
+                        axisValue = Math.Max(-1f, Math.Min(1f, CountsFromRest(av) / 32767f));
                         // Stick deadzone geometry (v25): the stamped
                         // inner/outer rescale, radial over the pair or
                         // axial per axis. Full-axis reads only; the
@@ -7151,6 +7154,13 @@ namespace PadForge.Engine.Common.Mapping
             return AxisPullTail(src, axisValue);
         }
 
+        /// <summary>How far a centered axis's reading <paramref name="av"/>, 0
+        /// to 65535, is from rest, in counts. The range has two middles: a
+        /// stick rests on the upper and a mouse on the lower, so both are 0
+        /// here. A single count left over is what the Anti-Deadzone lifts to
+        /// its whole height.</summary>
+        private static int CountsFromRest(int av) => av == 32767 ? 0 : av - 32768;
+
         /// <summary>A centered axis's reading <paramref name="av"/>, 0 to
         /// 65535, as a button past <paramref name="thresh"/>, a fraction of
         /// full scale: the plain read of an Axis, with its Sensitivity.
@@ -7170,7 +7180,7 @@ namespace PadForge.Engine.Common.Mapping
             {
                 if (boolSens != 1f)
                 {
-                    float scaled = 32768f + (av - 32768) * boolSens;
+                    float scaled = 32768f + CountsFromRest(av) * boolSens;
                     av = scaled < 0f ? 0 : scaled > 65535f ? 65535 : (int)scaled;
                 }
                 if (src.Bidirectional)
@@ -7179,7 +7189,7 @@ namespace PadForge.Engine.Common.Mapping
                     // |av − 32768| > 32767 * thresh. Invert is
                     // irrelevant here since mirroring around center
                     // already covers both directions.
-                    int delta = av - 32768;
+                    int delta = CountsFromRest(av);
                     if (delta < 0) delta = -delta;
                     return delta > (int)(32767 * thresh);
                 }
@@ -7217,7 +7227,7 @@ namespace PadForge.Engine.Common.Mapping
                 // transform on top read full-pressed at rest.)
                 // Invert is consumed HERE as the half selector. See
                 // InvertConsumedByHalfAxisRead in the evaluators.
-                int delta = av - 32768;
+                int delta = CountsFromRest(av);
                 if (src.Bidirectional)
                     axisValue = Math.Min(1f, Math.Abs(delta) / 32767f);
                 else if (src.Invert)

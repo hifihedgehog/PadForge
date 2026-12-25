@@ -10,8 +10,9 @@ namespace PadForge.Tests
     /// Mouse steering (#600) as a row reads it: the sign From the Game's
     /// Force works in, a shift layer's own wheel, Mouse Speed's window over
     /// every device of a frame, the Motion rows and Rapid Trigger on a
-    /// relative axis, and Mouse Speed and Mouse Position keeping the plain
-    /// read's shape on a trigger, a button or a stick.
+    /// relative axis, Mouse Speed and Mouse Position keeping the plain
+    /// read's shape on a trigger, a button or a stick, and a mouse that lies
+    /// still at center.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public sealed class MouseSteeringAuditTests : IDisposable
@@ -354,6 +355,112 @@ namespace PadForge.Tests
 
                 Assert.Equal(flip ? -expected : expected, plain, 3);
                 Assert.Equal(plain, steered, 3);
+            }
+        }
+
+        // ── A mouse that lies still is at center ──
+
+        /// <summary>A mouse's speed axes and its wheel rest one count below a
+        /// stick's center. The Anti-Deadzone lifted that count to its whole
+        /// height, on every row that reads the axis around its center.</summary>
+        [Theory]
+        [InlineData("LeftThumbAxisX")]
+        [InlineData("RightThumbAxisY")]
+        [InlineData("ExtendedAxis0")]
+        [InlineData("MidiCC0")]
+        [InlineData("VrLStickX")]
+        public void AMouseLyingStill_IsAtCenter_UnderAnAntiDeadzone(string target)
+        {
+            foreach (int axis in new[] { 0, 1, 2 })
+            foreach (var (half, invert, either) in new[]
+                { (false, false, false), (false, true, false), (true, false, false), (true, true, false), (true, false, true) })
+            foreach (var (sensitivity, accel, curve) in new[] { (1.0, 0.0, 0.0), (4.0, 0.0, 0.0), (1.0, 1.0, 0.0), (1.0, 0.0, 2.0) })
+            {
+                var src = Source("Axis " + axis, MouseGuid);
+                src.HalfAxis = half;
+                src.Invert = invert;
+                src.Bidirectional = either;
+                src.Sensitivity = sensitivity;
+                src.ParamAccel = accel;
+                src.ParamCurveExponent = curve;
+                src.ParamAntiDeadzone = 0.2;
+                float On(CustomInputState state) => SourceEvaluator.EvaluateForBipolarAxisTarget(
+                    state, src, 0, target, 0, new SourceKindRuntime(), 0.001, MouseGuid);
+
+                Assert.Equal(0f, On(Mouse()));
+                // Nor is a count left for the stick's own Anti-Deadzone.
+                src.ParamAntiDeadzone = 0;
+                Assert.Equal(0f, On(Mouse()));
+                src.ParamAntiDeadzone = 0.2;
+
+                // The first counts of a movement still get the whole of it.
+                var right = Mouse();
+                right.Axis[axis] += 4;
+                var left = Mouse();
+                left.Axis[axis] -= 4;
+                Assert.Equal(!half || either || !invert ? 0.2f : 0f, Math.Abs(On(right)), 2);
+                Assert.Equal(!half || either || invert ? 0.2f : 0f, Math.Abs(On(left)), 2);
+            }
+        }
+
+        /// <summary>The same rest on a trigger's and a button's row under
+        /// Half, at Mouse Speed's defaults and with a setting of its own. A
+        /// ZL or ZR button presses on the first count.</summary>
+        [Theory]
+        [InlineData(1.0)]
+        [InlineData(1.01)]
+        public void AMouseLyingStill_PullsAndPressesNothing_UnderHalf(double speedSensitivity)
+        {
+            foreach (var (invert, either) in new[] { (false, false), (true, false), (false, true) })
+            {
+                var src = Source("Axis 0", MouseGuid);
+                src.HalfAxis = true;
+                src.Invert = invert;
+                src.Bidirectional = either;
+                src.ParamAntiDeadzone = 0.2;
+                src.ParamMouseSpeedSensitivity = speedSensitivity;
+                Assert.Equal(0f, Trigger(src));
+                var rt = new SourceKindRuntime();
+                rt.FrameSeq++;
+                Assert.False(SourceEvaluator.EvaluateForButtonTarget(Mouse(), src, 0, 0, "ButtonA", 0, rt, 0.001, MouseGuid));
+            }
+        }
+
+        /// <summary>A wheel that comes back, a speed that smooths out and a
+        /// pointer that settles near center without ever reaching it, and the
+        /// Anti-Deadzone held the stick off center for as long.</summary>
+        [Theory]
+        [InlineData("travel")]
+        [InlineData("smoothed speed")]
+        [InlineData("speed coming back")]
+        [InlineData("position")]
+        public void AMouseThatSettled_IsAtCenter_UnderAnAntiDeadzone(string which)
+        {
+            float pointer = 0f;
+            SourceCoercion.MouseCursorProvider = () => (pointer, 0f);
+            SourceCoercion.MouseCursorPointProvider = null;
+            foreach (bool half in new[] { false, true })
+            {
+                var src = Source(which switch { "travel" => "Mouse Travel X", "position" => "Mouse Position X", _ => "Axis 0" }, MouseGuid);
+                src.HalfAxis = half;
+                src.ParamAntiDeadzone = 0.2;
+                if (which == "travel")
+                {
+                    src.ParamTravelCentering = MappingSource.TravelCenteringSpring;
+                    src.ParamTravelReturnTime = 0.1;
+                }
+                else if (which == "speed coming back") src.ParamMouseBackToCenter = 0.05;
+                else src.ParamTravelSmoothingMs = 20;
+
+                var rt = new SourceKindRuntime();
+                float stick = 0f;
+                pointer = 0.5f;
+                for (int i = 0; i < 100; i++) stick = Stick(rt, src, Mouse(20), device: MouseGuid);
+                // Mouse Travel and Mouse Position take no Anti-Deadzone under Half.
+                Assert.True(stick > (half && which is "travel" or "position" ? 0f : 0.2f), $"{which}, half {half}: {stick}");
+                pointer = 0f;
+                for (int i = 0; i < 1000; i++) stick = Stick(rt, src, Mouse(), device: MouseGuid);
+                Assert.Equal(0f, stick, half && which is "travel" or "position" ? 4 : 9);
             }
         }
     }

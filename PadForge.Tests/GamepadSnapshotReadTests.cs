@@ -180,6 +180,40 @@ public sealed class GamepadSnapshotReadTests
         }
     }
 
+    /// <summary>A Wii Remote with an extension: the extension has the
+    /// gamepad's positions, and the remote's own A, B, 1, 2, Plus, Minus and
+    /// Home, which the driver posts raw at 15 to 21, read at 32 to 38. Their
+    /// raw numbers are the gamepad's extended buttons, which stay as they are.
+    /// Any other gamepad with 26 raw buttons reads nothing there.</summary>
+    [Fact]
+    public void AWiiRemotesOwnButtons_ReadBesideItsExtension()
+    {
+        // The Taiko drum's mapping: two stick buttons, no menu button.
+        var mapped = new HashSet<int> { 7, 8 };
+        for (int own = 0; own < WiiRemoteIdentity.OwnButtonCount; own++)
+        {
+            var pad = new Pad { JoystickButtonCount = 26 };
+            pad.JoystickButtons[WiiRemoteIdentity.OwnButtonsRaw + own] = true;
+            var snapshot = pad.Snapshot();
+            var remote = new CustomInputState();
+            SdlDeviceWrapper.ReadSnapshotControls(in snapshot, remote, new bool[22], false, 26, mapped, wiiRemoteButtons: true);
+            for (int i = 0; i < remote.Buttons.Length; i++)
+                Assert.Equal(i == WiiRemoteIdentity.OwnButtonsPosition + own, remote.Buttons[i]);
+
+            var other = new CustomInputState();
+            SdlDeviceWrapper.ReadSnapshotControls(in snapshot, other, new bool[22], false, 26, mapped);
+            Assert.DoesNotContain(true, other.Buttons);
+        }
+        // The turntable has raw buttons up to 31, and none of them moves.
+        var table = new Pad { JoystickButtonCount = 32 };
+        table.JoystickButtons[31] = true;
+        var tableSnapshot = table.Snapshot();
+        var state = new CustomInputState();
+        SdlDeviceWrapper.ReadSnapshotControls(in tableSnapshot, state, new bool[22], false, 32, mapped, wiiRemoteButtons: true);
+        Assert.True(state.Buttons[31]);
+        Assert.Equal(1, System.Linq.Enumerable.Count(state.Buttons, b => b));
+    }
+
     /// <summary>A gamepad whose snapshot fails or says it is detached reads
     /// as null, before a pooled state is touched, as SDL_JoystickConnected
     /// returning false did. The test host runs no SDL, so the check is read

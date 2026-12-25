@@ -150,6 +150,12 @@ namespace PadForge.Engine
         /// </summary>
         public int RawButtonCount { get; private set; }
 
+        /// <summary>A Wii Remote with an extension, read as a gamepad: its own
+        /// buttons are listed and read at
+        /// <see cref="WiiRemoteIdentity.OwnButtonsPosition"/>.</summary>
+        private bool HasWiiRemoteButtons => GameController != IntPtr.Zero
+            && WiiRemoteIdentity.HasOwnButtonsBesideExtension(VendorId, ProductId, RawButtonCount);
+
         /// <summary>
         /// Raw joystick button indices that are already consumed by the gamepad mapping.
         /// These are excluded from the extra raw button passthrough to avoid double-reporting.
@@ -162,7 +168,8 @@ namespace PadForge.Engine
         /// <c>SDL_GamepadHasButton</c> reports the corresponding extended
         /// button (Misc1, paddles, Touchpad, Misc2-6) is present, plus any
         /// raw passthrough indices ≥22 that aren't already consumed by the
-        /// gamepad mapping.
+        /// gamepad mapping, and 32-38 for a Wii Remote's own buttons beside
+        /// its extension.
         /// For raw joystick devices: 0..NumButtons-1.
         /// Computed once at <see cref="Open"/> time and used by the Devices
         /// preview to avoid showing button slots the device doesn't have.
@@ -2116,10 +2123,13 @@ namespace PadForge.Engine
         /// SDL_GetGamepadAxis, SDL_GetGamepadButton and SDL_GetJoystickButton
         /// return. Axes 0 to 5, buttons 0 to 21 with position 16 left to the
         /// touchpad block when the device has a touchpad, the raw buttons past
-        /// 21 the mapping leaves free, and POV 0 from the D-pad.
+        /// 21 the mapping leaves free, a Wii Remote's own buttons beside its
+        /// extension (<see cref="WiiRemoteIdentity.OwnButtonsPosition"/>), and
+        /// POV 0 from the D-pad.
         /// </summary>
         internal static void ReadSnapshotControls(in SDL_GamepadSnapshot snapshot, CustomInputState state,
-            bool[] extPresent, bool hasTouchpad, int rawCount, HashSet<int> mappedRawButtons)
+            bool[] extPresent, bool hasTouchpad, int rawCount, HashSet<int> mappedRawButtons,
+            bool wiiRemoteButtons = false)
         {
             // --- Axes ---
             // Read standardized gamepad axes and reorder to match the auto-mapping layout:
@@ -2204,6 +2214,15 @@ namespace PadForge.Engine
                 state.Buttons[i] = snapshot.JoystickButton(i);
             }
 
+            // --- A Wii Remote's own buttons beside its extension ---
+            // They are raw 15 to 21, below the loop above, and no mapping of an
+            // extension binds them. The remote's D-pad is raw 22 to 25 and came
+            // in with that loop.
+            if (wiiRemoteButtons)
+                for (int i = 0; i < WiiRemoteIdentity.OwnButtonCount; i++)
+                    state.Buttons[WiiRemoteIdentity.OwnButtonsPosition + i] =
+                        snapshot.JoystickButton(WiiRemoteIdentity.OwnButtonsRaw + i);
+
             // --- D-pad → POV[0] ---
             // Synthesize a POV hat from the four D-pad buttons.
             bool up = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_UP);
@@ -2236,7 +2255,7 @@ namespace PadForge.Engine
             // The sticks, triggers, buttons, raw buttons past the mapping and
             // the D-pad, from the snapshot GetCurrentState took.
             ReadSnapshotControls(in snapshot, state, _extButtonPresent, HasTouchpad,
-                RawButtonCount, _mappedRawButtonIndices);
+                RawButtonCount, _mappedRawButtonIndices, HasWiiRemoteButtons);
 
             // --- Extra raw axes ---
             // Append raw joystick axes beyond the six standardized gamepad axes,
@@ -2571,6 +2590,12 @@ namespace PadForge.Engine
             {
                 state.Buttons[i] = SDL_GetJoystickButton(Joystick, i);
             }
+            // The rows a Wii Remote with an extension lists for its own buttons
+            // read in the forced raw mode too.
+            if (HasWiiRemoteButtons)
+                for (int i = 0; i < WiiRemoteIdentity.OwnButtonCount; i++)
+                    state.Buttons[WiiRemoteIdentity.OwnButtonsPosition + i] =
+                        SDL_GetJoystickButton(Joystick, WiiRemoteIdentity.OwnButtonsRaw + i);
 
             // --- Sensors ---
             // A device opened as a joystick only, and a gamepad read raw
@@ -3099,13 +3124,14 @@ namespace PadForge.Engine
         private DeviceObjectItem[] BuildDeviceObjects()
         {
             int btnCount = Math.Max(NumButtons, RawButtonCount);
+            int remoteButtons = HasWiiRemoteButtons ? WiiRemoteIdentity.OwnButtonCount : 0;
             // Extra generic axes (issue #193): raw joystick axes beyond the six
             // standardized gamepad axes, surfaced only for HasExtraGenericAxes
             // devices. Reserve their slots so the emit loop below can't overrun.
             int extraAxisCount = HasExtraGenericAxes
                 ? Math.Max(0, Math.Min(RawAxisCount, CustomInputState.MaxAxis) - NumAxes)
                 : 0;
-            int totalObjects = NumAxes + extraAxisCount + NumHats + btnCount;
+            int totalObjects = NumAxes + extraAxisCount + NumHats + btnCount + remoteButtons;
             var items = new DeviceObjectItem[totalObjects];
             int index = 0;
 
@@ -3258,6 +3284,21 @@ namespace PadForge.Engine
                 item.ObjectType = DeviceObjectTypeFlags.PushButton;
                 item.Offset = (NumAxes + NumHats + i) * 4;
                 items[index++] = item;
+            }
+
+            // A Wii Remote's own buttons beside its extension, at the
+            // positions ReadSnapshotControls gives them.
+            for (int i = 0; i < remoteButtons; i++)
+            {
+                int position = WiiRemoteIdentity.OwnButtonsPosition + i;
+                items[index++] = new DeviceObjectItem
+                {
+                    InputIndex = position,
+                    ObjectTypeGuid = ObjectGuid.Button,
+                    Name = $"Button {position}",
+                    ObjectType = DeviceObjectTypeFlags.PushButton,
+                    Offset = (NumAxes + NumHats + position) * 4,
+                };
             }
 
             // Trim if we skipped any axis or button. The caller iterates Length
@@ -3649,6 +3690,10 @@ namespace PadForge.Engine
                         continue;
                     list.Add(i);
                 }
+
+                if (HasWiiRemoteButtons)
+                    for (int i = 0; i < WiiRemoteIdentity.OwnButtonCount; i++)
+                        list.Add(WiiRemoteIdentity.OwnButtonsPosition + i);
             }
             else
             {

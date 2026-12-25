@@ -51,6 +51,28 @@ namespace PadForge.Engine
                 ? (16, 21)
                 : (0, 5);
 
+        /// <summary>The raw joystick button of the remote's A. B, 1, 2, Plus,
+        /// Minus and Home follow it, and then the D-pad (SDL_hidapi_wii.c,
+        /// k_eWiiButtons, which starts at misc1).</summary>
+        public const int OwnButtonsRaw = 15;
+
+        /// <summary>A, B, 1, 2, Plus, Minus and Home.</summary>
+        public const int OwnButtonCount = 7;
+
+        /// <summary>Where a gamepad read puts them: past the last raw button an
+        /// extension has, the turntable's 31. At their raw numbers they would
+        /// stand on positions 15 to 21, which are the gamepad's own extended
+        /// buttons here.</summary>
+        public const int OwnButtonsPosition = 32;
+
+        /// <summary>Whether the driver posts the remote's own buttons beside
+        /// those of the extension in it, which no mapping of an extension binds
+        /// (SDL_hidapi_wii_ext_proto.c, SDL_WiiExt_GetMapping and GetCaps, 26
+        /// raw buttons or more). A bare remote and one with a Nunchuk have
+        /// them on the gamepad's positions, and declare 15.</summary>
+        public static bool HasOwnButtonsBesideExtension(ushort vid, ushort pid, int rawButtonCount)
+            => vid == NintendoVid && pid is 0x0306 or 0x0330 && rawButtonCount >= OwnButtonsRaw + OwnButtonCount;
+
         /// <summary>Whether a Wii Remote's record lists a control only an
         /// extension has: a stick, a trigger, a shoulder or a stick button.
         /// The remote alone has its seven buttons and the D-pad

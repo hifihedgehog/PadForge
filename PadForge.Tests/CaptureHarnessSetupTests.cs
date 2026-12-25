@@ -524,6 +524,59 @@ namespace PadForge.Tests
         }
 
         /// <summary>
+        /// Remote Play as the capture stages it (Set-StagedRemotePlay), read
+        /// back by the app's own settings types: on, with one device of each
+        /// permission, no pause, and the paired PC of its devices the same
+        /// PC Remote Link's list holds. The rows a file held before are gone,
+        /// so no name and no key of the owner's reaches a frame, and a
+        /// second pass over the file changes nothing.
+        /// </summary>
+        [Fact]
+        public void AReusedFileGetsRemotePlayWithItsThreeDevices()
+        {
+            const string owners = "<EnableRemotePlay>false</EnableRemotePlay><RemotePlayMute>true</RemotePlayMute>"
+                + "<RemotePlayPausedUntil>2026-12-31T00:00:00Z</RemotePlayPausedUntil>"
+                + "<RemoteLinkPeers><Peer PublicKeyBase64=\"AAAA\" Name=\"Front Desk\" /></RemoteLinkPeers>"
+                + "<RemotePlayDevices><Device Id=\"x1\" Name=\"Front Phone\" KeyHash=\"aa\" Permission=\"Always\" /></RemotePlayDevices>";
+            string first = null;
+            var run = RunDriver("reused", "plain", dir =>
+            {
+                File.WriteAllText(Path.Combine(dir, "reused-direct-none.xml"), "<PadForgeSettings><AppSettings><Language>en</Language></AppSettings></PadForgeSettings>", new UTF8Encoding(false));
+                File.WriteAllText(Path.Combine(dir, "reused-tail-owners.xml"), $"<PadForgeSettings><AppSettings><Language>en</Language>{owners}</AppSettings></PadForgeSettings>", new UTF8Encoding(false));
+            });
+            AssertNothingRefused(run);
+            var cases = run.Result.GetProperty("Cases").EnumerateArray().ToList();
+            Assert.Equal(2, cases.Count);
+            foreach (var c in cases)
+            {
+                string xml = c.GetProperty("AppSettings").GetString();
+                using var reader = new StringReader(xml);
+                var app = (AppSettingsData)new XmlSerializer(typeof(AppSettingsData), new XmlRootAttribute("AppSettings")).Deserialize(reader);
+                Assert.True(app.EnableRemotePlay);
+                Assert.True(app.RemotePlayNewController);
+                Assert.False(app.RemotePlayMute);
+                Assert.Equal(default, app.RemotePlayPausedUntil);
+                Assert.Equal(new[] { "Always", "Ask", "Never" }, app.RemotePlayDevices.Select(d => d.Permission.ToString()));
+                Assert.Equal(new[] { true, true, false }, app.RemotePlayDevices.Select(d => d.Input));
+                var pc = Assert.Single(app.RemoteLinkPeers);
+                var row = Assert.Single(app.RemotePlayDevices, d => !string.IsNullOrEmpty(d.Peer));
+                Assert.Equal(pc.Name, row.Name);
+                Assert.Equal(Convert.ToHexString(PadForge.Engine.RemoteLink.PeerCrypto.Fingerprint(Convert.FromBase64String(pc.PublicKeyBase64))), row.Peer);
+                Assert.DoesNotContain("Front", xml, StringComparison.Ordinal);
+                Assert.Contains("  Set Remote Play on, with its three devices and one paired PC", c.GetProperty("Lines").EnumerateArray().Select(e => e.GetString()));
+                first = xml;
+            }
+
+            // The file the first pass left, given to the block again.
+            var again = RunDriver("reused", "plain", dir =>
+                File.WriteAllText(Path.Combine(dir, "reused-direct-again.xml"), $"<PadForgeSettings>{first}</PadForgeSettings>", new UTF8Encoding(false)));
+            AssertNothingRefused(again);
+            var second = Assert.Single(again.Result.GetProperty("Cases").EnumerateArray().ToList());
+            Assert.Equal(first, second.GetProperty("AppSettings").GetString());
+            Assert.DoesNotContain(second.GetProperty("Lines").EnumerateArray().Select(e => e.GetString()), l => l.Contains("Remote Play", StringComparison.Ordinal));
+        }
+
+        /// <summary>
         /// The injection test runs the injection whatever encloses it. It
         /// used to run the nearest try statement around New-SyntheticDevice.
         /// That was the injection's own try/catch, and the capture's
@@ -1509,7 +1562,10 @@ namespace PadForge.Tests
             // page render gives it.
             string render = Body("Capture-WheelReleaseTest");
             Assert.Contains("\"FullyQualifiedName~PageRenderDumpPages.DrawCentering\"", render, StringComparison.Ordinal);
-            Assert.Contains("$env:PADFORGE_PAGE_RENDER_DIR = $renderDir", render, StringComparison.Ordinal);
+            Assert.Contains("Invoke-BuildDrawing -Filter", render, StringComparison.Ordinal);
+            string drawing = Body("Invoke-BuildDrawing");
+            Assert.Contains("$env:PADFORGE_PAGE_RENDER_DIR = $RenderDir", drawing, StringComparison.Ordinal);
+            Assert.Contains("$env:PADFORGE_PAGE_RENDER_DIR = $wasDir", drawing, StringComparison.Ordinal);
             Assert.Contains("Join-Path $renderDir \"dialog-release-test-done.png\"", render, StringComparison.Ordinal);
             Assert.Contains("Join-Path $script:OutputDir \"wheel-release-test.png\"", render, StringComparison.Ordinal);
             Assert.DoesNotContain("CopyFromScreen", render, StringComparison.Ordinal);
@@ -1624,6 +1680,69 @@ namespace PadForge.Tests
             Assert.Contains("$script:WheelCenteringShots = @(\"pad-wheel-centering\", \"pad-wheel-centering-more\")", script, StringComparison.Ordinal);
             foreach (string shot in new[] { "pad-wheel-centering", "pad-wheel-centering-more", "wheel-release-test", "pad-gyro-engage", "mapping-source-shaping" })
                 Assert.Matches("(?m)^    \"" + Regex.Escape(shot) + "\"\\s+= \"[a-z0-9-]+\"\\r?$", convert);
+        }
+
+        /// <summary>
+        /// Remote Play's pictures (7.0.0): the page a phone opens, the card
+        /// that asks with what a watching device changes in the window, and
+        /// another PC on this one. Both passes call each of the three
+        /// recipes. They find their way by the page's ids, the window's
+        /// AutomationIds and the words on it, and one that changed would
+        /// only show as a refused picture in the next capture, so each is
+        /// looked up here. The drawings come from the build, under the names
+        /// the recipe copies, and each shot has its row in the table that
+        /// makes the repo's JPG.
+        /// </summary>
+        [Fact]
+        public void TheRemotePlayShotsAreTakenByBothPasses()
+        {
+            string Text(params string[] parts) => File.ReadAllText(AuditDelta20260823Tests.FindRepoFile(Path.Combine(parts))).Replace("\r\n", "\n");
+            string script = Text("tools", "capture_all.ps1");
+            string Between(string from, string to)
+            {
+                int at = script.IndexOf(from, StringComparison.Ordinal);
+                Assert.True(at >= 0, "the script has no " + from);
+                return script.Substring(at, script.IndexOf(to, at, StringComparison.Ordinal) - at);
+            }
+            foreach (string recipe in new[] { "Capture-PlayPageShots", "Capture-RemotePlayLive", "Capture-WatchShots" })
+                Assert.Equal(2, Regex.Matches(script, @"^\s*" + recipe + "$", RegexOptions.Multiline).Count);
+
+            // The page's rows: each on a device of the table, by ids and
+            // states the page has.
+            string table = Between("\n$script:PlayShots = @(\n", "\n)\n"), devices = Between("\n$script:PlayDevices = @{\n", "\n}\n");
+            var names = Regex.Matches(table, "Name = '([a-z-]+)'").Select(m => m.Groups[1].Value).ToList();
+            Assert.True(names.Count >= 11, "only " + names.Count + " rows read");
+            foreach (Match on in Regex.Matches(table, "On = '([a-z]+)'")) Assert.Contains("'" + on.Groups[1].Value + "'", devices, StringComparison.Ordinal);
+            var ids = Regex.Matches(table, @"(?:at|inSight)\('(\w+)'\)").Select(m => m.Groups[1].Value)
+                .Concat(Regex.Matches(table, @"Do = @\(([^)]*)\)").SelectMany(m => Regex.Matches(m.Groups[1].Value, @"'(\w+)'")).Select(m => m.Groups[1].Value))
+                .Distinct().ToList();
+            Assert.True(ids.Count >= 9, "only " + string.Join(", ", ids));
+            string page = Text("PadForge.App", "WebAssets", "play.html"), client = Text("PadForge.App", "WebAssets", "js", "play_client.js");
+            foreach (string id in ids) Assert.Contains("id=\"" + id + "\"", page, StringComparison.Ordinal);
+            foreach (string state in new[] { "idle", "waiting", "playing" }) Assert.Contains("\"" + state + "\"", client, StringComparison.Ordinal);
+
+            // The live pictures: what they press and wait for.
+            string live = Between("\nfunction Capture-RemotePlayLive {\n", "\n}\n");
+            string card = Text("PadForge.App", "Views", "RequestCard.xaml"), extras = Text("PadForge.App", "Views", "ExtrasPage.xaml"), window = Text("PadForge.App", "MainWindow.xaml");
+            var pressed = Regex.Matches(live, "-Aid \"(\\w+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+            Assert.Equal(new[] { "Main_WatchedMark", "RemotePlay_StopAll", "RequestCard_Allow", "RequestCard_Deny" }, pressed.OrderBy(a => a, StringComparer.Ordinal));
+            foreach (string aid in pressed) Assert.Contains("AutomationProperties.AutomationId=\"" + aid + "\"", card + extras + window, StringComparison.Ordinal);
+            var english = XDocument.Parse(Text("PadForge.App", "Resources", "Strings", "Strings.resx")).Root.Elements("data").ToDictionary(e => (string)e.Attribute("name"), e => (string)e.Element("value"));
+            foreach (string key in new[] { "Extras_Automation_Card_Waiting", "Extras_RemotePlay_Card_Watching", "Extras_RemotePlay_StopBlock", "Extras_RemotePlay_ConnectTitle" })
+                Assert.Contains("\"" + english[key] + "\"", live, StringComparison.Ordinal);
+
+            // The three pictures the build draws.
+            string dump = Text("PadForge.Tests", "PageRenderDumpPages.cs"), watch = Between("\nfunction Capture-WatchShots {\n", "\n}\n");
+            Assert.Contains("PageRenderDumpPages.DrawWatchShots\"", watch, StringComparison.Ordinal);
+            Assert.Contains("public void DrawWatchShots()", dump, StringComparison.Ordinal);
+            var drawn = Regex.Matches(watch, "\"(remote-play-watch-[a-z]+)\"").Select(m => m.Groups[1].Value).Distinct().ToList();
+            Assert.Equal(3, drawn.Count);
+            foreach (string shot in drawn) Assert.Contains("\"" + shot + ".png\"", dump, StringComparison.Ordinal);
+
+            string convert = Text("tools", "convert_screenshots.ps1");
+            foreach (string shot in names.Concat(drawn).Concat(new[] { "remote-play-card", "remote-play-watching", "remote-play-watching-mark",
+                "extras-remote-play", "extras-remote-play-zerotier", "extras-remote-play-more", "pad-lighting-game-color", "macro-open-menu", "menu-open-menu-cell" }))
+                Assert.Matches("(?m)^    \"" + Regex.Escape(shot) + "\"\\s+= \"[a-z0-9-]+\"$", convert);
         }
 
         /// <summary>
@@ -2654,11 +2773,13 @@ function Get-Refused($statements, [string[]]$Allowed) {
 $injectionNeeds = @('Write-Host', 'New-Object', 'Out-Null', 'Set-StandInSerial')
 $checkNeeds = @('Write-Host', 'New-Object')
 $listNeeds = @()
-$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml', 'Set-StandInSerial', 'Set-StagedNfcTags')
-# The two functions STEP 0 and the reused-file block share for the run's
-# copy: the stand-in serial and the named NFC tags.
+$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml', 'Set-StandInSerial', 'Set-StagedNfcTags', 'Set-StagedRemotePlay')
+# The three functions STEP 0 and the reused-file block share for the run's
+# copy: the stand-in serial, the named NFC tags, and Remote Play with its
+# devices.
 $standInNeeds = @('Write-Host')
 $nfcTagNeeds = @('Write-Host', 'Out-Null', 'ForEach-Object')
+$remotePlayNeeds = @('Write-Host', 'Out-Null', 'ForEach-Object')
 # The guard's loader and saver, which the reused-file block calls. Each may
 # build the objects named here and no other. The saver's call to
 # Save-SettingsCopy reaches a stand-in the driver defines, which copies
@@ -2930,10 +3051,14 @@ elseif ($Mode -eq 'reused') {
     $standInTable = Get-TopAssignment $ast '$script:StandInSerials'
     $nfcTags = Get-FunctionDefinition $ast 'Set-StagedNfcTags'
     $nfcTagList = Get-TopAssignment $ast '$script:StagedNfcTags'
+    $remotePlay = Get-FunctionDefinition $ast 'Set-StagedRemotePlay'
+    $remotePlayList = Get-TopAssignment $ast '$script:StagedRemotePlay'
+    $pairedPc = Get-TopAssignment $ast '$script:StagedPairedPc'
     $result.Refused = @(Get-Refused @($tail) $reusedFileNeeds) + @(Get-Refused @($check) $checkNeeds) + @(Get-Refused @($list) $listNeeds) +
         @(Get-Refused @($loader) $loaderNeeds) + @(Get-Refused @($saver) $saverNeeds) +
         @(Get-Refused @($standIn) $standInNeeds) + @(Get-Refused @($standInTable) $listNeeds) +
-        @(Get-Refused @($nfcTags) $nfcTagNeeds) + @(Get-Refused @($nfcTagList) $listNeeds)
+        @(Get-Refused @($nfcTags) $nfcTagNeeds) + @(Get-Refused @($nfcTagList) $listNeeds) +
+        @(Get-Refused @($remotePlay) $remotePlayNeeds) + @(Get-Refused @($remotePlayList, $pairedPc) $listNeeds)
     $cases = @()
     if ($result.Refused.Count -eq 0) {
         . ([scriptblock]::Create($check.Extent.Text))
@@ -2947,6 +3072,9 @@ elseif ($Mode -eq 'reused') {
         . ([scriptblock]::Create($standIn.Extent.Text))
         . ([scriptblock]::Create($nfcTagList.Extent.Text))
         . ([scriptblock]::Create($nfcTags.Extent.Text))
+        . ([scriptblock]::Create($pairedPc.Extent.Text))
+        . ([scriptblock]::Create($remotePlayList.Extent.Text))
+        . ([scriptblock]::Create($remotePlay.Extent.Text))
         # One file for each case, named reused-direct-* or reused-tail-* for
         # the run that reuses it.
         foreach ($file in @(Get-ChildItem -Path $WorkDir -Filter 'reused-*.xml' | Sort-Object Name)) {
@@ -2970,11 +3098,12 @@ elseif ($Mode -eq 'reused') {
                 $sn = $_.SelectSingleNode('SerialNumber'); $gn = $_.SelectSingleNode('InstanceGuid')
                 "{0}={1}" -f $(if ($gn) { $gn.InnerText } else { '' }), $(if ($sn) { $sn.InnerText } else { '' }) })
             $tags = @($after.DocumentElement.SelectNodes('AppSettings/NfcTags/Tag') | ForEach-Object { "{0}|{1}|{2}" -f $_.GetAttribute('Uid'), $_.GetAttribute('Name'), $_.GetAttribute('Button') })
+            $app = $after.DocumentElement.SelectSingleNode('AppSettings')
             $cases += [ordered]@{
                 Name = $file.BaseName; Direct = [bool]$script:Direct; Lines = @($script:hostLines); ViewUnknown = [bool]$script:ViewUnknown
                 StateFailures = @($script:StateFailures); StagingFailed = [bool]$script:StagingFailed
                 CopyAsked = @($script:copyAsked); ByteOrderMark = ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF)
-                NamesHex = $names; Serials = $serials; NfcTags = $tags
+                NamesHex = $names; Serials = $serials; NfcTags = $tags; AppSettings = $(if ($app) { $app.OuterXml } else { '' })
             }
         }
     }

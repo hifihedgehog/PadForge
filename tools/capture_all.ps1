@@ -1342,6 +1342,17 @@ function Write-SlotStructures {
         Write-Host "  wrote the Ability Bar hotbar onto slot 0" -ForegroundColor Green
     }
 
+    # A cell that opens another menu (#630): the Combat Wheel's fourth cell
+    # opens the Ability Bar, menu 3, for menu-open-menu-cell. Set on every
+    # pass, since a staged file made before #630 holds the wheel without it.
+    $openCell = $set.SelectSingleNode("Menu[@Name='Combat Wheel']/Item[@Index='4']")
+    if ($openCell) {
+        $openCell.SetAttribute("Label", "Abilities")
+        $openCell.SetAttribute("VirtualKey", "0")
+        $openCell.SetAttribute("OpenMenuId", "3")
+        Write-Host "  slot 0 Combat Wheel: the Abilities cell opens the Ability Bar" -ForegroundColor Green
+    }
+
     # Opens With (#603): the Combat Wheel opens with the right shoulder and Y
     # held together, and the Ability Bar's Show or Hide is View and Menu held
     # together, so pad-menus and pad-menus-hotbar show a two-input Opens With
@@ -1942,6 +1953,63 @@ function Set-StagedNfcTags {
     }
     Write-Host "  Set two named NFC tags"
     return $true
+}
+
+# Remote Play for the run (PadForge 7): on, with three devices in its Devices
+# card, so its page shows what somebody who uses it sees (extras-remote-play).
+# There is one of each permission: a phone that may always watch and may also
+# control this PC, a paired PC that is asked about each time, and a phone that
+# may never watch. The shape is AppSettingsData.RemotePlayDevices: a Device
+# for each, with the hash of its browser's key in KeyHash, or a paired PC's
+# fingerprint in Peer. The keys are made up, so no browser and no PC is one of
+# these devices. Remote Link's list of paired PCs holds the same made-up PC,
+# so the two pages agree. Both lists replace whatever the file held, so every
+# run frames the same rows, and the page's own settings stand at their
+# defaults: a virtual controller added by itself, the sound of this PC left
+# on, and no pause. STEP 0 and the reused-file block call it on the run's
+# copy, after the owner's file went to the backup. True when it changed
+# something.
+$script:StagedPairedPc = @{ PublicKeyBase64 = "TExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEw="; Name = "Living Room PC"; HostName = "LIVINGROOM"; PairedUtc = "2026-12-20T18:00:00Z"; ReconnectEnabled = "true"; GamepadOnly = "false"; AllowRemoteAssignments = "false" }
+$script:StagedRemotePlay = @(
+    @{ Id = "capture1"; Name = "Sam (Pixel 8)"; KeyHash = "5a1e00015a1e00015a1e00015a1e00015a1e00015a1e00015a1e00015a1e0001"; Permission = "Always"; Input = "true"; Added = "2026-12-20T18:00:00Z"; LastWatched = "2026-12-24T20:30:00Z" },
+    @{ Id = "capture2"; Name = "Living Room PC"; Peer = "4BE3E71945F328B2A03B3CA5015F49D9A9300AACBA6E25276C1BF08FBA68F3F3"; Permission = "Ask"; Input = "true"; Added = "2026-12-20T18:05:00Z"; LastWatched = "2026-12-23T19:10:00Z" },
+    @{ Id = "capture3"; Name = "Galaxy S24"; KeyHash = "5a1e00035a1e00035a1e00035a1e00035a1e00035a1e00035a1e00035a1e0003"; Permission = "Never"; Input = "false"; Added = "2026-12-21T09:00:00Z"; LastWatched = "2026-12-21T09:15:00Z" }
+)
+function Set-StagedRemotePlay {
+    param($Doc, $AppSettings)
+    if ($null -eq $Doc -or $null -eq $AppSettings) { return $false }
+    $changed = $false
+    foreach ($s in @(@("EnableRemotePlay", "true"), @("RemotePlayNewController", "true"), @("RemotePlayMute", "false"))) {
+        $node = $AppSettings.SelectSingleNode($s[0])
+        if (-not $node) {
+            $node = $Doc.CreateElement($s[0])
+            $AppSettings.AppendChild($node) | Out-Null
+        }
+        if ($node.InnerText -ne $s[1]) { $node.InnerText = $s[1]; $changed = $true }
+    }
+    $pause = $AppSettings.SelectSingleNode("RemotePlayPausedUntil")
+    if ($pause) { $AppSettings.RemoveChild($pause) | Out-Null; $changed = $true }
+    foreach ($l in @(
+            @{ List = "RemoteLinkPeers"; Row = "Peer"; Rows = @($script:StagedPairedPc); Fields = @("PublicKeyBase64", "Name", "HostName", "PairedUtc", "ReconnectEnabled", "GamepadOnly", "AllowRemoteAssignments") },
+            @{ List = "RemotePlayDevices"; Row = "Device"; Rows = $script:StagedRemotePlay; Fields = @("Id", "Name", "KeyHash", "Peer", "Permission", "Input", "Added", "LastWatched") })) {
+        $list = $AppSettings.SelectSingleNode($l.List)
+        if (-not $list) {
+            $list = $Doc.CreateElement($l.List)
+            $AppSettings.AppendChild($list) | Out-Null
+        }
+        $now = @($list.SelectNodes($l.Row) | ForEach-Object { "{0}|{1}|{2}" -f $_.GetAttribute("Name"), $_.GetAttribute("Permission"), $_.GetAttribute("PublicKeyBase64") })
+        $want = @($l.Rows | ForEach-Object { "{0}|{1}|{2}" -f $_["Name"], $_["Permission"], $_["PublicKeyBase64"] })
+        if ($list.ChildNodes.Count -eq $want.Count -and (($now -join "`n") -eq ($want -join "`n"))) { continue }
+        $list.RemoveAll()
+        foreach ($r in $l.Rows) {
+            $row = $Doc.CreateElement($l.Row)
+            foreach ($f in $l.Fields) { if ($r.ContainsKey($f)) { $row.SetAttribute($f, $r[$f]) } }
+            $list.AppendChild($row) | Out-Null
+        }
+        $changed = $true
+    }
+    if ($changed) { Write-Host "  Set Remote Play on, with its three devices and one paired PC" }
+    return $changed
 }
 
 # A synthetic device row stands in for hardware nobody plugged in, so it may
@@ -3154,10 +3222,12 @@ $script:PadAnchors = @{
     "pad-touchpad-momentum"             = @{ Column = "MotionSectionScroll"; Aid = "Pad_More_TouchpadMouse" }
     "pad-audio-dsp"                     = @{ Column = "LightsSectionScroll"; Aid = "CrossfeedFoldCard" }
     "pad-lighting-guide-led"            = @{ Column = "LightsSectionScroll"; Aid = "GuideLedCard" }
+    "pad-lighting-game-color"           = @{ Column = "LightsSectionScroll"; Aid = "GameColorHoldBox"; At = 0.45 }
     "pad-lighting-peripheral"           = @{ Column = "LightsSectionScroll"; Aid = "PeripheralLightingCard" }
     "pad-kbm-socd"                      = @{ Column = "ButtonsScroll"; Aid = "KbmSocdFoldCard" }
     "pad-extended-configbar"            = @{ Column = "ButtonsScroll"; Name = "Extended Controller"; Type = "Text" }
     "menu-macro-cell"                   = @{ Column = "MacrosSectionScroll"; Aid = "CellsList" }
+    "menu-open-menu-cell"               = @{ Column = "MacrosSectionScroll"; Aid = "CellsList" }
     "menu-icon-packs"                   = @{ Column = "MacrosSectionScroll"; Aid = "IconPackagesFoldCard" }
     "macro-turbo"                       = @{ Column = "MacrosSectionScroll"; Name = "Rate Curve"; Type = "Text"; At = 0.35 }
 }
@@ -4808,7 +4878,28 @@ if ($macrosNode.ChildNodes.Count -eq 0) {
     $macrosNode.AppendChild($frag6) | Out-Null
     $frag7 = $xml.CreateDocumentFragment(); $frag7.InnerXml = $m7Xml.Trim()
     $macrosNode.AppendChild($frag7) | Out-Null
-    Write-Host "  Injected 7 test macros"
+    # Macro 8: "Open Abilities" (#630). One OpenMenu action, so the step's
+    # Menu picker renders for macro-open-menu, open on the slot's menus.
+    # OpenMenuId is a menu's number, and 3 is the Ability Bar of
+    # Write-SlotStructures. Trigger = D-pad Up + D-pad Down (1 + 2), two
+    # chips, the same trigger block height as the macros above.
+    $m8Xml = @'
+<Macro PadIndex="0">
+  <Name>Open Abilities</Name>
+  <IsEnabled>true</IsEnabled>
+  <TriggerButtons>3</TriggerButtons>
+  <TriggerSource>OutputController</TriggerSource>
+  <TriggerMode>OnPress</TriggerMode>
+  <ConsumeTriggerButtons>true</ConsumeTriggerButtons>
+  <RepeatMode>Once</RepeatMode>
+  <Actions>
+    <Action><Type>OpenMenu</Type><OpenMenuId>3</OpenMenuId></Action>
+  </Actions>
+</Macro>
+'@
+    $frag8 = $xml.CreateDocumentFragment(); $frag8.InnerXml = $m8Xml.Trim()
+    $macrosNode.AppendChild($frag8) | Out-Null
+    Write-Host "  Injected 8 test macros"
 }
 
 # --- Ensure PadForge starts with window visible (not minimized to tray) ---
@@ -4945,6 +5036,9 @@ if ($appSettings) {
     # Two named NFC tags, in place of any the file held (Set-StagedNfcTags).
     [void](Set-StagedNfcTags -Doc $xml -AppSettings $appSettings)
 
+    # Remote Play on, with its devices and a paired PC (Set-StagedRemotePlay).
+    [void](Set-StagedRemotePlay -Doc $xml -AppSettings $appSettings)
+
     # One custom telemetry format (#531), so the Custom Formats window opens
     # on a format with its fields rather than an empty list. The shape is
     # AppSettingsData.GameTelemetryFormats: a Format per format, a Field per
@@ -5007,16 +5101,17 @@ if (-not $script:doSetup) {
     if ($tApp) {
         # What STEP 0 now writes and a file an earlier staging saved can lack:
         # a real row's documentation serial where it stands in for a synthetic
-        # row that carries one, and the two named NFC tags. Both leave a file
-        # that already has them as it is. This is the run's copy: the owner's
-        # file went to the backup before the snapshot or the staged file was
-        # put in its place.
+        # row that carries one, the two named NFC tags, and Remote Play with
+        # its devices. Each leaves a file that already has them as it is. This
+        # is the run's copy: the owner's file went to the backup before the
+        # snapshot or the staged file was put in its place.
         $tDevices = $tx.PadForgeSettings.SelectSingleNode("Devices")
         foreach ($sg in $script:StandInSerials.Keys) {
             $si = $script:StandInSerials[$sg]
             [void](Set-StandInSerial -DevicesNode $tDevices -Vid $si.Vid -ProdId $si.ProdId -Name $si.Name -Serial $si.Serial -OwnGuid $sg)
         }
         [void](Set-StagedNfcTags -Doc $tx -AppSettings $tApp)
+        [void](Set-StagedRemotePlay -Doc $tx -AppSettings $tApp)
         $tNode = $tApp.SelectSingleNode("Use2DControllerView")
         if (-not $tNode) {
             $tNode = $tx.CreateElement("Use2DControllerView")
@@ -6177,17 +6272,18 @@ function Scroll-PaneToAnchor {
 # The Menus part's shots, each off a menu picked in the Menus list by its
 # name (the three menus are Write-SlotStructures'). pad-menus is the Combat
 # Wheel's editor as it opens. menu-macro-cell opens the cell whose label is
-# Quick Combo, the macro it runs, and frames the cells. menu-icon-packs
-# opens the menu's More row and the Icon Packages card under it, frames the
+# Quick Combo, the macro it runs, and frames the cells. menu-open-menu-cell
+# does the same with the Abilities cell, whose action opens the Ability Bar
+# (#630). menu-icon-packs opens the menu's More row and the Icon Packages card under it, frames the
 # card, and folds both again so later frames show the editor as it opens.
 # pad-menus-keyboard and pad-menus-hotbar are the other two styles' editors.
 # Every scroll is the section's own scroll pattern.
 function Capture-MenuShots {
-    $wanted = @(@("pad-menus", "menu-macro-cell", "menu-icon-packs", "pad-menus-keyboard", "pad-menus-hotbar") | Where-Object { Want $_ })
+    $wanted = @(@("pad-menus", "menu-macro-cell", "menu-open-menu-cell", "menu-icon-packs", "pad-menus-keyboard", "pad-menus-hotbar") | Where-Object { Want $_ })
     if ($wanted.Count -eq 0) { return }
     if (-not (Tab "Menus")) { Refuse-Shots $wanted "the Menus part did not open"; return }
     Dismiss-AssignBanner | Out-Null
-    if (@(@("pad-menus", "menu-macro-cell", "menu-icon-packs") | Where-Object { Want $_ }).Count -gt 0) {
+    if (@(@("pad-menus", "menu-macro-cell", "menu-open-menu-cell", "menu-icon-packs") | Where-Object { Want $_ }).Count -gt 0) {
         if (Select-PadListItem -ListAid "MenuList" -Name "Combat Wheel") {
             Set-PadScroll "MacrosSectionScroll"
             if (Want "pad-menus") { Start-Sleep -Milliseconds 500; Cap "pad-menus" }
@@ -6196,6 +6292,12 @@ function Capture-MenuShots {
                     Start-Sleep -Milliseconds 600
                     Cap "menu-macro-cell"
                 } else { Refuse-Shots @("menu-macro-cell") "the Quick Combo cell did not open" }
+            }
+            if (Want "menu-open-menu-cell") {
+                if ((Select-PadListItem -ListAid "CellsList" -Name "Abilities") -and (Show-PadAnchor "menu-open-menu-cell")) {
+                    Start-Sleep -Milliseconds 600
+                    Cap "menu-open-menu-cell"
+                } else { Refuse-Shots @("menu-open-menu-cell") "the Abilities cell did not open" }
             }
             if (Want "menu-icon-packs") {
                 $folds = @()
@@ -6221,7 +6323,7 @@ function Capture-MenuShots {
             }
             Set-PadScroll "MacrosSectionScroll"
         } else {
-            Refuse-Shots @("pad-menus", "menu-macro-cell", "menu-icon-packs") "the Menus list holds no Combat Wheel"
+            Refuse-Shots @("pad-menus", "menu-macro-cell", "menu-open-menu-cell", "menu-icon-packs") "the Menus list holds no Combat Wheel"
         }
     }
     foreach ($m in $script:MenuStyleShots) {
@@ -6521,11 +6623,22 @@ function Show-ExtraAnchors {
 # a frame. The Automation page's Assistants and Scripts cards (#600), as
 # this PC's assistant programs and installed libraries leave them: no
 # program is added, connected or installed for the frame.
+#
+# The 7.0.0 rows: the Remote Play page as it opens, from its description to
+# its Devices card, with the devices Set-StagedRemotePlay wrote. Then its
+# Connect card on ZeroTier, whose choice is there only while this PC has a
+# ZeroTier address, and its More row open. At is where the first anchor
+# lands, as a part of the view's height. Pick names a choice of the page by
+# its AutomationId, taken through its selection pattern for the frame, and
+# Back the one that is put back after it.
 function Capture-ExtrasPages {
     $pages = @(
         @{ Shot = "remote-link";             Key = "RemoteLink";   Anchors = @("Paired PCs", "Connect by Address") },
         @{ Shot = "dashboard-head-tracking"; Key = "HeadTracking"; Anchors = @("Set Neutral", "Per-Axis Range. Zero follows the range above.") },
         @{ Shot = "dsu-port-box";            Key = "MotionServer"; Anchors = @("Enable DSU Motion Server (CemuHook Motion Provider Protocol)", "Motion Server Port") },
+        @{ Shot = "extras-remote-play";              Key = "RemotePlay"; More = $false; Settle = 1500; At = 0.12; Anchors = @("See and hear this PC on another device and play from there. Nothing to install on it.", "Connect a Phone, Tablet or PC", "Watch Another PC", "Devices") },
+        @{ Shot = "extras-remote-play-zerotier";     Key = "RemotePlay"; More = $false; Settle = 1500; Pick = "RemotePlay_Way_ZeroTier"; Back = "RemotePlay_Way_Network"; Anchors = @("Connect a Phone, Tablet or PC", "Join the device to the same ZeroTier network as this PC.", "Press Allow on this PC when it asks.") },
+        @{ Shot = "extras-remote-play-more";         Key = "RemotePlay"; Settle = 1500; Anchors = @("Automatic Virtual Controller", "Mute This PC While Streaming", "Remote Play uses the web controller$([char]0x2019)s port: TCP for the page, UDP for the picture.") },
         @{ Shot = "extras-overlays-what-shows";      Key = "Overlays";   More = $false; Anchors = @("What Shows", "Device Kinds") },
         @{ Shot = "extras-overlays-duration-output"; Key = "Overlays";   More = $false; Anchors = @("Duration and Output", "RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge$([char]0x2019)s window.") },
         @{ Shot = "extras-automation-assistants";    Key = "Automation"; More = $false; Settle = 1500; Anchors = @("Assistants", "Add puts PadForge, with its skill, into that assistant. It then works at the level above, and its words show beside what it points at, under its name.") },
@@ -6537,29 +6650,49 @@ function Capture-ExtrasPages {
         $more = -not ($p.ContainsKey("More") -and -not $p.More)
         $opened = Open-Extra $p.Key -More:$more
         if ($opened -and $p.ContainsKey("Settle")) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds $p.Settle }
-        if ($opened -and (Show-ExtraAnchors -Anchors $p.Anchors)) {
+        if ($opened -and $p.ContainsKey("Pick")) {
+            if (-not (Select-El (Find-UIA -Aid $p.Pick) -Label $p.Pick)) {
+                Refuse-Shots @($p.Shot) "the $($p.Key) page has no $($p.Pick) on this PC"
+                continue
+            }
+            Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 800
+        }
+        $at = if ($p.ContainsKey("At")) { [double]$p.At } else { 0.08 }
+        if ($opened -and (Show-ExtraAnchors -Anchors $p.Anchors -At $at)) {
             Cap $p.Shot
         } else {
             Refuse-Shots @($p.Shot) "the $($p.Key) page never framed [$($p.Anchors -join ', ')]"
         }
+        if ($p.ContainsKey("Back") -and -not (Select-El (Find-UIA -Aid $p.Back) -Label $p.Back)) {
+            $script:StateFailures += "the $($p.Key) page did not go back to $($p.Back)"
+            Write-Host "  !! the $($p.Key) page did not go back to $($p.Back)" -ForegroundColor Red
+        }
     }
 }
 
-# The Extras catalog (#574): the sixteen tiles in their four groups, the
-# Touch Controller's (#599) and the Overlays' (#623) among them, from the
-# first tile to the last. The page's title does not fit above them since
-# 6.1.0, when the On Screen group's six tiles stand three and three, so the
-# first group's heading goes to the top of the page's view. In the 6.1.0
-# run the four groups, heading to last tile, measured 1447 pixels in a
-# view of 1450, so the heading is left one pixel under the view's top. Each tile's button covers its whole card, and WPF gives a part
-# out of view its whole rectangle, so the frame is the two buttons'
-# rectangles inside the view's.
+# The Extras catalog (#574): the sixteen tiles in their four groups, Remote
+# Play's (7.0.0) among them, from the first tile to the last. The page's
+# title does not fit above them since 6.1.0, so the first group's heading
+# goes to the top of the page's view, one pixel under it. When the last tile
+# then ends below the view, the first tile goes there in place of the
+# heading. In the 6.1.0 run heading to last tile measured 1447 pixels in a
+# view of 1450. With Remote Play's tile the build's own drawing of the page,
+# as wide as the capture's and at its scale, measures 1466 from the heading
+# and 1425 from the first tile. Each tile's button covers its whole card,
+# and WPF gives a part out of view its whole rectangle, so the frame is the
+# two buttons' rectangles inside the view's.
 function Capture-ExtrasCatalog {
     if (-not (Want "extras-catalog")) { return }
     Write-Host "[6.0.0] Extras: the catalog"
     Nav "Extras"; Start-Sleep -Milliseconds 700
     $framed = $false
-    if (Scroll-PadGroupToTop -PageAid "ExtrasPageView" -ColumnAid "PageScroll" -Name "More Ways to Play" -Type "Text" -Margin 1 -Label "Extras") {
+    foreach ($top in @("heading", "tile")) {
+        $there = if ($top -eq "heading") {
+            Scroll-PadGroupToTop -PageAid "ExtrasPageView" -ColumnAid "PageScroll" -Name "More Ways to Play" -Type "Text" -Margin 1 -Label "Extras"
+        } else {
+            Scroll-PadGroupToTop -PageAid "ExtrasPageView" -ColumnAid "PageScroll" -GroupAid "Extras_Open_WebController" -Margin 1 -Label "Extras"
+        }
+        if (-not $there) { continue }
         Park-Pointer
         Start-Sleep -Milliseconds 300
         $page = Find-UIA -Aid "ExtrasPageView"
@@ -6568,7 +6701,8 @@ function Capture-ExtrasCatalog {
         $last = Get-Rect (Find-UIA -Aid "Extras_Open_Plugins")
         $framed = $null -ne $view -and $null -ne $first -and $null -ne $last -and
             $first.Y -ge $view.Y -and ($last.Y + $last.Height) -le ($view.Y + $view.Height)
-        if (-not $framed) { Write-Host "  !! the view at $view, the first tile at $first, the last at $last" -ForegroundColor Yellow }
+        if ($framed) { break }
+        Write-Host "  !! with the $top at the top: the view at $view, the first tile at $first, the last at $last" -ForegroundColor Yellow
     }
     if ($framed) { Cap "extras-catalog" }
     else { Refuse-Shots @("extras-catalog") "the Extras catalog never framed its first and last tile" }
@@ -7238,40 +7372,39 @@ function Capture-WheelCentering {
     Set-PadScroll "RumbleSectionScroll"
 }
 
-# The Release Test window after a run (#588). A run needs a wheel that a
-# pass polls, and the staged G29 is offline, so the build draws the window:
-# PageRenderDumpPages.DrawCentering (PadForge.Tests) steps a simulated wheel
-# through the test the engine runs and pictures the window with both
-# releases on its chart, its three figures and its result sentence. It
-# draws off every screen, at this window's scale, into a folder beside the
-# log, and its picture of the finished run is copied under the shot's name.
-# dotnet test builds the test project first when it is not up to date. The
-# frame is the window alone, so it shows no slot rail and does not go
-# through Cap.
-function Capture-WheelReleaseTest {
-    if (-not (Want "wheel-release-test")) { return }
-    Write-Host "[6.0.0] The Release Test window after a run, drawn by the build"
+# An empty folder beside the log for what the build draws.
+function New-RenderFolder {
+    param([string]$Name)
+    $folder = Join-Path (Join-Path $env:TEMP "PadForge_Capture") $Name
+    if (Test-Path -LiteralPath $folder) { Get-ChildItem -LiteralPath $folder -File | Remove-Item -Force -EA SilentlyContinue }
+    else { New-Item -ItemType Directory -Path $folder | Out-Null }
+    return $folder
+}
+
+# Runs one drawing of the build (PageRenderDumpPages in PadForge.Tests) into
+# a folder, off every screen and at this window's scale, and returns the exit
+# code of dotnet test. dotnet test builds the test project first when it is
+# not up to date.
+function Invoke-BuildDrawing {
+    param([string]$Filter, [string]$RenderDir)
     $project = Join-Path (Split-Path $PSScriptRoot -Parent) "PadForge.Tests\PadForge.Tests.csproj"
     if (-not (Test-Path -LiteralPath $project)) {
-        Refuse-Shots @("wheel-release-test") "the test project is not beside this script ($project)"
-        return
+        Write-Host "  !! the test project is not beside this script ($project)" -ForegroundColor Red
+        return -1
     }
-    $renderDir = Join-Path (Join-Path $env:TEMP "PadForge_Capture") "release-test-render"
-    if (Test-Path -LiteralPath $renderDir) { Get-ChildItem -LiteralPath $renderDir -File | Remove-Item -Force -EA SilentlyContinue }
-    else { New-Item -ItemType Directory -Path $renderDir | Out-Null }
     $scale = 1.5
     if ($script:hwnd) { $scale = Get-WindowScale }
-    $renderLog = Join-Path $renderDir "dotnet-test.txt"
+    $renderLog = Join-Path $RenderDir "dotnet-test.txt"
     $wasDir = $env:PADFORGE_PAGE_RENDER_DIR
     $wasScale = $env:PADFORGE_PAGE_RENDER_SCALE
     $exit = -1
     try {
-        $env:PADFORGE_PAGE_RENDER_DIR = $renderDir
+        $env:PADFORGE_PAGE_RENDER_DIR = $RenderDir
         $env:PADFORGE_PAGE_RENDER_SCALE = ([double]$scale).ToString([System.Globalization.CultureInfo]::InvariantCulture)
         $run = Start-Process -FilePath "dotnet" -NoNewWindow -PassThru `
             -RedirectStandardOutput $renderLog -RedirectStandardError "$renderLog.err" -ArgumentList @(
             "test", "`"$project`"", "-c", "Release", "--nologo", "-v", "q",
-            "--filter", "FullyQualifiedName~PageRenderDumpPages.DrawCentering")
+            "--filter", $Filter)
         # The handle is read now, so the exit code can be read once the
         # process has gone. The wait is for dotnet itself: -Wait would also
         # wait for the build servers it leaves running, for minutes.
@@ -7287,16 +7420,31 @@ function Capture-WheelReleaseTest {
         $env:PADFORGE_PAGE_RENDER_DIR = $wasDir
         $env:PADFORGE_PAGE_RENDER_SCALE = $wasScale
     }
+    return $exit
+}
+
+# The Release Test window after a run (#588). A run needs a wheel that a
+# pass polls, and the staged G29 is offline, so the build draws the window:
+# PageRenderDumpPages.DrawCentering (PadForge.Tests) steps a simulated wheel
+# through the test the engine runs and pictures the window with both
+# releases on its chart, its three figures and its result sentence. Its
+# picture of the finished run is copied under the shot's name. The frame is
+# the window alone, so it shows no slot rail and does not go through Cap.
+function Capture-WheelReleaseTest {
+    if (-not (Want "wheel-release-test")) { return }
+    Write-Host "[6.0.0] The Release Test window after a run, drawn by the build"
+    $renderDir = New-RenderFolder "release-test-render"
+    $exit = Invoke-BuildDrawing -Filter "FullyQualifiedName~PageRenderDumpPages.DrawCentering" -RenderDir $renderDir
     $drawn = Join-Path $renderDir "dialog-release-test-done.png"
     if ($exit -ne 0 -or -not (Test-Path -LiteralPath $drawn)) {
-        Refuse-Shots @("wheel-release-test") "the build did not draw the window (dotnet test ended with $exit, see $renderLog)"
+        Refuse-Shots @("wheel-release-test") "the build did not draw the window (dotnet test ended with $exit, see $renderDir)"
         return
     }
     $p = Join-Path $script:OutputDir "wheel-release-test.png"
     Copy-Item -LiteralPath $drawn -Destination $p -Force
     (Get-Item -LiteralPath $p).LastWriteTime = Get-Date
     $kb = [math]::Round((Get-Item -LiteralPath $p).Length / 1024)
-    Write-Host ("  >> wheel-release-test.png ({0}KB) at {1:N1} s, at scale {2}" -f $kb, $script:RunClock.Elapsed.TotalSeconds, $scale) -ForegroundColor Green
+    Write-Host ("  >> wheel-release-test.png ({0}KB) at {1:N1} s" -f $kb, $script:RunClock.Elapsed.TotalSeconds) -ForegroundColor Green
 }
 
 # The Gyro card's Engage line on the Xbox slot's DualSense, with the rows
@@ -7549,12 +7697,13 @@ $script:EdgeProfile = Join-Path $env:TEMP "PadForge_EdgeCapture"
 # The browser process of the Edge this run started, while one is up.
 $script:EdgePid = 0
 
-# True while an Edge runs on the temporary profile: Chromium's browser
+# True while an Edge runs on a temporary profile: Chromium's browser
 # process holds the profile's lockfile open, exclusively, for as long as it
 # runs. Measured 2026-10-23: the file is free 0.3 to 0.6 s after the browser
 # process is stopped, and no Edge process of the profile is left by then.
 function Test-CaptureEdgeUp {
-    $lock = Join-Path $script:EdgeProfile "lockfile"
+    param([string]$Folder = $script:EdgeProfile)
+    $lock = Join-Path $Folder "lockfile"
     if (-not (Test-Path -LiteralPath $lock)) { return $false }
     try {
         $fs = [System.IO.File]::Open($lock, 'Open', 'ReadWrite', 'None')
@@ -7615,6 +7764,24 @@ function Get-WebBase {
         }
     }
     return $null
+}
+
+# The same address for a recipe that needs one. A server that answers on no
+# address gets one fresh PadForge process, which starts it, and up to 30 s to
+# listen. -Minimized puts that process's window aside, as the caller had it.
+function Wait-WebBase {
+    param([switch]$Minimized)
+    $base = Get-WebBase
+    if ($base) { return $base }
+    Write-Host "  .. the web controller answered on no address, so PadForge restarts" -ForegroundColor Yellow
+    Reset-PadForgeUia -ExePath $PadForgeExe | Out-Null
+    if ($Minimized) { [Win32]::ShowWindow([IntPtr]$script:hwnd, 6) | Out-Null }
+    $listen = [System.Diagnostics.Stopwatch]::StartNew()
+    while (-not $base -and $listen.Elapsed.TotalSeconds -lt 30) {
+        $base = Get-WebBase
+        if (-not $base) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 500 }
+    }
+    return $base
 }
 
 # One page in Edge's app mode, photographed once it has finished drawing.
@@ -7728,25 +7895,14 @@ function Cap-Web {
 # in front, and comes back restored (SW_RESTORE, maximized again) whatever
 # happens: ForceFG's SW_SHOW leaves a minimized window minimized, and on
 # 2026-10-23 every recipe after the web shots clicked a minimized window
-# and saved nothing. A server that answers on no address gets one fresh
-# PadForge process, which starts it, and up to 30 s to listen.
+# and saved nothing.
 function Capture-WebShots {
     $wanted = @($script:WebShots | Where-Object { Want $_.Name })
     if ($wanted.Count -eq 0) { return }
     Write-Host "  web controller pages: $(($wanted | ForEach-Object { $_.Name }) -join ', ')"
     try {
         [Win32]::ShowWindow([IntPtr]$script:hwnd, 6) | Out-Null  # SW_MINIMIZE
-        $base = Get-WebBase
-        if (-not $base) {
-            Write-Host "  .. the web controller answered on no address, so PadForge restarts" -ForegroundColor Yellow
-            Reset-PadForgeUia -ExePath $PadForgeExe | Out-Null
-            [Win32]::ShowWindow([IntPtr]$script:hwnd, 6) | Out-Null
-            $listen = [System.Diagnostics.Stopwatch]::StartNew()
-            while (-not $base -and $listen.Elapsed.TotalSeconds -lt 30) {
-                $base = Get-WebBase
-                if (-not $base) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 500 }
-            }
-        }
+        $base = Wait-WebBase -Minimized
         if (-not $base) {
             $listening = @(netstat -ano | Select-String ":8080 .*LISTENING").Count
             Refuse-Shots @($wanted | ForEach-Object { $_.Name }) "the web controller answered on no address (sockets listening on 8080: $listening)"
@@ -7763,6 +7919,627 @@ function Capture-WebShots {
         if ([Win32]::IsIconic([IntPtr]$script:hwnd)) { [Win32]::ShowWindow([IntPtr]$script:hwnd, 9) | Out-Null }
         [Win32]::ForceFG($script:hwnd)
         Start-Sleep -Milliseconds 300
+    }
+}
+
+# --- The page a phone opens for Remote Play ----------------------------------
+# One row per picture of /play, the page a phone or another PC opens to see
+# and play this PC (PadForge 7). It is the page the running PadForge serves,
+# with its own scripts and the run's theme, in an Edge that has no window. The
+# picture is taken through the browser's DevTools port, so none of it crosses
+# the screen, and PadForge's own window stays as it was.
+#
+# The PC at the other end is a stand-in ($script:PlayStandIns). In that
+# browser alone it takes the place of the page's two sockets and of its video
+# connection: it lets the device in at once, or asks first, and sends a scene
+# the script draws itself. One scene is a small racing game. The other is a
+# desktop with this run's own dashboard.png on it, so no game and nobody's
+# desktop is in a frame. PadForge never sees a device, so Remote Play's list,
+# its card and the rail stay as they are.
+#   On      the shape of the device, a row of $script:PlayDevices
+#   Scene   drive or desk
+#   State   what the page's body says once it is ready. playing by itself.
+#   First   what the PC answers first. It allows the device by itself.
+#   Kept    what the browser kept of the page's settings
+#   Press   one click on the picture, as a computer's browser wants one
+#           before it plays sound. The page asks for it until then.
+#   Do      what is pressed before the picture, by the page's own buttons
+#   Typing  the height of the phone's own keyboard. A browser on a PC has
+#           none, so the stand-in draws plain keys in its place.
+#   Shows   what must be true of the page, or the picture is refused
+$script:PlayShots = @(
+    @{ Name = 'remote-play-page-start';       On = 'upright';  State = 'idle'; Kept = @{ view = @{ playOnOpen = $false } }; Shows = "!at('act').hidden" },
+    @{ Name = 'remote-play-page-waiting';     On = 'upright';  State = 'waiting'; First = 'waiting'; Shows = "at('title').textContent.length > 0" },
+    @{ Name = 'remote-play-phone';            On = 'sideways'; Scene = 'drive'; Shows = "padShown() && inSight('padButton') && inSight('keyButton') && inSight('menuButton')" },
+    @{ Name = 'remote-play-phone-upright';    On = 'upright';  Scene = 'drive'; Shows = "padShown() && inSight('menuButton')" },
+    @{ Name = 'remote-play-menu';             On = 'tablet';   Scene = 'drive'; Do = @('menuButton'); Shows = "inSight('pcName') && inSight('fsMount')" },
+    @{ Name = 'remote-play-menu-upright';     On = 'upright';  Scene = 'drive'; Do = @('menuButton'); Shows = "inSight('pcName')" },
+    @{ Name = 'remote-play-touchpad';         On = 'sideways'; Scene = 'desk'; Kept = @{ view = @{ touch = 'touchpad' } }; Do = @('padButton'); Shows = "!padShown() && inSight('menuButton')" },
+    @{ Name = 'remote-play-keyboard';         On = 'upright';  Scene = 'desk'; Do = @('menuButton', 'keysOpen'); Typing = 350; Shows = "!at('keys').hidden && inSight('keys')" },
+    @{ Name = 'remote-play-keyboard-sideways'; On = 'sideways'; Scene = 'desk'; Do = @('keyButton'); Typing = 200; Shows = "!at('keys').hidden && inSight('keys')" },
+    @{ Name = 'remote-play-computer';         On = 'computer'; Scene = 'drive'; Press = $true; Shows = "!padShown() && inSight('menuButton') && at('note').hidden" },
+    @{ Name = 'remote-play-computer-menu';    On = 'computer'; Scene = 'desk'; Do = @('menuButton'); Shows = "inSight('pcName') && inSight('fsMount')" }
+)
+# The devices: the room the page gets, in its own pixels, and how many of the
+# picture's pixels stand in one of them. The phone is held upright or sideways
+# with the page in full screen, where the browser's bars are gone.
+$script:PlayDevices = @{
+    'upright'  = @{ W = 412;  H = 915; Scale = 2.625; Phone = $true }
+    'sideways' = @{ W = 915;  H = 412; Scale = 2.625; Phone = $true }
+    'tablet'   = @{ W = 1180; H = 820; Scale = 2;     Phone = $true }
+    'computer' = @{ W = 1280; H = 800; Scale = 1.5;   Phone = $false }
+}
+# What the page is told it runs on, so that it names its device as a phone's
+# browser would.
+$script:PlayAgent = @{
+    userAgent = 'Mozilla/5.0 (Linux; Android 16; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36'
+    platform = 'Linux armv81'
+    userAgentMetadata = @{ platform = 'Android'; platformVersion = '16.0.0'; architecture = ''; model = 'Pixel 8'; mobile = $true }
+}
+# A temporary Edge profile of its own, which STEP 4 deletes.
+$script:PlayProfile = Join-Path $env:TEMP "PadForge_EdgePlay"
+# The Edge with no window while one is up: its DevTools port and the address
+# of its browser.
+$script:PlayEdge = $null
+
+$script:PlayStandIns = @'
+(function () {
+    var how = window.how = __HOW__;
+    var W = 1920, H = how.tall || 1080, frame = 0;
+    var canvas = document.createElement('canvas'), c = canvas.getContext('2d');
+    var still = document.createElement('canvas'), s = still.getContext('2d');
+    canvas.width = still.width = W; canvas.height = still.height = H;
+    function fill(color, points) {
+        s.fillStyle = color; s.beginPath();
+        points.forEach(function (p, i) { if (i) s.lineTo(p[0], p[1]); else s.moveTo(p[0], p[1]); });
+        s.closePath(); s.fill();
+    }
+    function down(y0, y1, stops) {
+        var g = s.createLinearGradient(0, y0, 0, y1);
+        stops.forEach(function (t) { g.addColorStop(t[0], t[1]); });
+        return g;
+    }
+    function box(x, y, w, h, r, color) { s.fillStyle = color; s.beginPath(); s.roundRect(x, y, w, h, r); s.fill(); }
+    function word(text, x, y, size, color) {
+        s.font = '700 ' + size + 'px "Segoe UI", sans-serif'; s.textAlign = 'center'; s.textBaseline = 'middle';
+        s.fillStyle = color; s.fillText(text, x, y);
+    }
+
+    // The game: a drive toward an evening sun, every part of it drawn here.
+    function drive() {
+        var sky = 560, i, g;
+        s.fillStyle = down(0, sky, [[0, '#16306f'], [0.5, '#4a7bd4'], [0.85, '#f4b98a'], [1, '#ffd9a6']]); s.fillRect(0, 0, W, sky + 2);
+        g = s.createRadialGradient(1330, 346, 8, 1330, 346, 460);
+        g.addColorStop(0, 'rgba(255,250,228,1)'); g.addColorStop(0.13, 'rgba(255,240,196,0.96)');
+        g.addColorStop(0.2, 'rgba(255,222,160,0.5)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+        s.fillStyle = g; s.fillRect(0, 0, W, sky + 2);
+        s.fillStyle = 'rgba(255,255,255,0.5)';
+        [[420, 190, 150, 18], [520, 172, 110, 24], [610, 196, 170, 16], [1480, 150, 140, 16], [1590, 132, 100, 22], [1680, 156, 160, 14]].forEach(function (e) {
+            s.beginPath(); s.ellipse(e[0], e[1], e[2], e[3], 0, 0, 7); s.fill();
+        });
+        fill('#8a8fc4', [[0, sky], [0, 420], [180, 330], [330, 420], [520, 300], [700, 430], [860, 370], [1040, 450], [1300, 380], [1500, 440], [1700, 330], [1920, 430], [1920, sky]]);
+        fill('#5a6aa6', [[0, sky], [0, 480], [260, 420], [480, 490], [760, 430], [980, 500], [1240, 455], [1500, 505], [1760, 440], [1920, 490], [1920, sky]]);
+        fill('#3c7a5e', [[0, sky + 2], [0, 520], [300, 500], [640, 532], [1000, 510], [1400, 536], [1700, 506], [1920, 528], [1920, sky + 2]]);
+        // The road and its ground in bands that narrow toward the horizon.
+        function at(k) {
+            var y = sky + (H - sky) * 2.4 / (2.4 + k), t = (y - sky) / (H - sky);
+            return { y: y, t: t, half: 14 + 760 * t, mid: 960 + 250 * (1 - t) * (1 - t) };
+        }
+        function strip(n, f, a, b, color) {
+            fill(color, [[n.mid + a * n.half, n.y + 1], [n.mid + b * n.half, n.y + 1], [f.mid + b * f.half, f.y], [f.mid + a * f.half, f.y]]);
+        }
+        var far = at(36.4), end = at(1e6);
+        s.fillStyle = '#4aa35c'; s.fillRect(0, sky, W, far.y - sky + 2);
+        strip(far, end, -1, 1, '#575d6b');
+        for (i = 90; i >= 0; i--) {
+            var n = at(i * 0.4), f = at(i * 0.4 + 0.4), odd = i % 2;
+            s.fillStyle = odd ? '#4aa35c' : '#419553'; s.fillRect(0, f.y, W, n.y - f.y + 1);
+            strip(n, f, -1.12, 1.12, odd ? '#f3f4f6' : '#d23a3c');
+            strip(n, f, -1, 1, odd ? '#575d6b' : '#525866');
+            if (odd) strip(n, f, -0.016, 0.016, '#eceef2');
+        }
+        function pine(p, out) {
+            var x = p.mid + out * p.half, u = 560 * p.t;
+            box(x - u * 0.03, p.y - u * 0.16, u * 0.06, u * 0.17, 2, '#5b4331');
+            [[0.12, 0.62, 0.25], [0.36, 0.82, 0.2], [0.58, 1, 0.14]].forEach(function (l) {
+                fill('#1f6a43', [[x - u * l[2], p.y - u * l[0]], [x + u * l[2], p.y - u * l[0]], [x, p.y - u * l[1]]]);
+                fill('#2c8354', [[x - u * l[2], p.y - u * l[0]], [x, p.y - u * l[0]], [x, p.y - u * l[1]]]);
+            });
+        }
+        [16, 11.5, 8.4, 6, 4.2, 2.8, 1.7].forEach(function (k, j) {
+            pine(at(k), -(1.42 + (j % 3) * 0.26)); pine(at(k + 0.4), 1.42 + ((j + 1) % 3) * 0.26);
+        });
+        // The car from behind.
+        var x = 960, y = 965;
+        s.fillStyle = 'rgba(10,14,24,0.45)'; s.beginPath(); s.ellipse(x, y + 4, 240, 24, 0, 0, 7); s.fill();
+        box(x - 205, y - 96, 78, 100, 22, '#14171f'); box(x + 127, y - 96, 78, 100, 22, '#14171f');
+        fill('#1d4fc4', [[x - 134, y - 150], [x - 94, y - 238], [x + 94, y - 238], [x + 134, y - 150]]);
+        fill('#101a30', [[x - 112, y - 152], [x - 80, y - 224], [x + 80, y - 224], [x + 112, y - 152]]);
+        box(x - 150, y - 194, 14, 44, 4, '#12328a'); box(x + 136, y - 194, 14, 44, 4, '#12328a');
+        box(x - 205, y - 165, 410, 120, 40, down(y - 165, y - 45, [[0, '#4a8dff'], [1, '#163da2']]));
+        box(x - 230, y - 208, 460, 18, 9, '#1b45b5');
+        box(x - 188, y - 62, 376, 44, 16, '#0f1830');
+        box(x - 180, y - 138, 98, 28, 12, '#ff4a3d'); box(x + 82, y - 138, 98, 28, 12, '#ff4a3d');
+        box(x - 62, y - 118, 124, 42, 8, '#f3f5f9'); word('PF 7', x, y - 96, 28, '#1a2235');
+        box(632, 88, 190, 62, 31, 'rgba(9,15,30,0.62)'); word('LAP 2/3', 727, 120, 34, '#ffffff');
+        box(1098, 88, 190, 62, 31, 'rgba(9,15,30,0.62)'); word('1:12.48', 1193, 120, 34, '#ffffff');
+    }
+
+    // The desktop: PadForge's own window over it, as this run took it, or a
+    // plain window where the run has no frame yet.
+    function desk(picture) {
+        var bar = 54, i;
+        s.fillStyle = down(0, H, [[0, '#1d5fa8'], [1, '#e9c9a0']]); s.fillRect(0, 0, W, H);
+        if (picture) s.drawImage(picture, 0, 0, W, H - bar);
+        else {
+            box(340, 120, 1180, 700, 14, '#f6f8fb'); box(340, 120, 1180, 56, 14, '#26303d');
+            for (i = 0; i < 9; i++) box(400, 230 + i * 58, 420 + (i * 7 % 5) * 130, 18, 9, '#5a6675');
+        }
+        s.fillStyle = '#141a24'; s.fillRect(0, H - bar, W, bar);
+        for (i = 0; i < 6; i++) box(W / 2 - 150 + i * 52, H - bar + 13, 28, 28, 7, ['#4aa3ff', '#e5b53a', '#7ac74f', '#d5526a', '#c9ced6', '#8a63d2'][i]);
+        word('10:24 AM', W - 78, H - bar / 2, 20, '#e6eaf0');
+        // The PC's pointer, which the touchpad moves.
+        var px = W * 0.56, py = H * 0.4, arrow = [[0, 0], [0, 40], [9, 31], [16, 46], [23, 43], [16, 28], [29, 28]].map(function (q) { return [px + q[0], py + q[1]]; });
+        fill('#ffffff', arrow); s.strokeStyle = '#10151f'; s.lineWidth = 2.5; s.stroke();
+    }
+    if (how.scene === 'desk') {
+        desk(null);
+        if (how.picture) { var own = new Image(); own.onload = function () { desk(own); window.sceneReady = true; }; own.src = how.picture; }
+        else window.sceneReady = true;
+    } else { drive(); window.sceneReady = true; }
+    window.sceneAsPng = function () { return still.toDataURL('image/png'); };
+    // One pixel changes at each turn, so the stream goes on.
+    function show() { c.drawImage(still, 0, 0); c.fillStyle = 'rgba(255,255,255,0.02)'; c.fillRect((frame++) % W, 0, 1, 1); }
+    show(); setInterval(show, 100);
+
+    // The two sockets of the page: the PC allows this device at once, or asks
+    // first, answers the offer, and says where its pointer is.
+    function Socket(url) {
+        var me = this;
+        me.url = url; me.readyState = 0; me.bufferedAmount = 0; me.pad = url.indexOf('/play/pad') >= 0;
+        setTimeout(function () { me.readyState = 1; if (me.onopen) me.onopen({}); }, 5);
+    }
+    Socket.OPEN = 1;
+    Socket.prototype.close = function () { this.readyState = 3; };
+    Socket.prototype.hear = function (m) {
+        var me = this;
+        setTimeout(function () { if (me.readyState === 1) me.onmessage({ data: JSON.stringify(m) }); }, 5);
+    };
+    Socket.prototype.send = function (text) {
+        if (this.pad) return;
+        var m = JSON.parse(text);
+        if (m.type === 'ask') this.hear({ type: how.first || 'allowed', input: true, pc: 'STUDY-PC', seconds: 60, resume: 'r1', pad: 'd1', view: {},
+            displays: [{ id: '\\\\.\\DISPLAY1', width: 2560, height: 1440, main: true }, { id: '\\\\.\\DISPLAY2', width: 1920, height: 1080, main: false }] });
+        if (m.type === 'offer') this.hear({ type: 'answer', turn: m.turn, sdp: 'x' });
+        if (m.type === 'pointer') this.hear({ type: 'pointer', shown: true, x: 32768, y: 32768 });
+    };
+    window.WebSocket = Socket;
+    var began = performance.now();
+    function stats() {
+        var now = performance.now(), came = Math.round((now - began) * 0.06);
+        return Promise.resolve(new Map([['v', { type: 'inbound-rtp', timestamp: now, framesReceived: came, framesDecoded: came, nackCount: 0, packetsLost: 0 }]]));
+    }
+    window.RTCPeerConnection = function () { this.connectionState = 'new'; this.line = { state: 'connected', onstatechange: null }; };
+    window.RTCPeerConnection.prototype = {
+        addTransceiver: function () { },
+        createOffer: function () { return Promise.resolve({ type: 'offer', sdp: 'a=rtpmap:102 H264/90000\r\n' }); },
+        setLocalDescription: function (o) { this.localDescription = o; return Promise.resolve(); },
+        setRemoteDescription: function () { this.ontrack({ streams: [this.stream = canvas.captureStream(20)] }); return Promise.resolve(); },
+        getReceivers: function () { return [{ transport: this.line, getStats: stats }]; },
+        close: function () { }
+    };
+    if (how.computer) Object.defineProperty(navigator, 'maxTouchPoints', { get: function () { return 0; } });
+    if (how.kept) localStorage.setItem('padforge_play', JSON.stringify(how.kept)); else localStorage.removeItem('padforge_play');
+
+    // What the recipe asks of the page.
+    window.at = function (id) { return document.getElementById(id); };
+    window.inSight = function (id) {
+        var r = at(id).getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1;
+    };
+    window.padShown = function () {
+        return !at('pad').classList.contains('away') && [].some.call(document.querySelectorAll('#pad .widget'), function (w) { return w.getBoundingClientRect().width > 0; });
+    };
+
+    // The phone's own keyboard, which a browser on a PC does not have: plain
+    // keys in the room it takes, and the height the browser then reports.
+    var view = new EventTarget(), taken = 0;
+    Object.defineProperties(view, {
+        width: { get: function () { return innerWidth; } }, height: { get: function () { return innerHeight - taken; } },
+        offsetTop: { value: 0 }, offsetLeft: { value: 0 }, pageTop: { value: 0 }, scale: { value: 1 }
+    });
+    Object.defineProperty(window, 'visualViewport', { value: view });
+    window.phoneKeyboard = function (height) {
+        taken = height;
+        var board = document.body.appendChild(document.createElement('div'));
+        board.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9;height:' + height + 'px;box-sizing:border-box;padding:10px 4px 26px;background:#202329;display:flex;flex-direction:column;gap:9px';
+        ['1234567890', 'qwertyuiop', 'asdfghjkl', '\u21E7zxcvbnm\u232B', '\u2423'].forEach(function (keys) {
+            var line = board.appendChild(document.createElement('div'));
+            line.style.cssText = 'flex:1;display:flex;justify-content:center;gap:5px';
+            keys.split('').forEach(function (k) {
+                var key = line.appendChild(document.createElement('div')), wide = k === '\u2423', side = k === '\u21E7' || k === '\u232B';
+                key.textContent = wide ? '' : k;
+                key.style.cssText = 'flex:0 0 ' + (wide ? '58%' : side ? '13%' : '8.6%') + ';display:flex;align-items:center;justify-content:center;border-radius:6px;background:' + (side ? '#31353d' : '#454a54') + ';color:#e8eaed;font:20px "Segoe UI",sans-serif';
+            });
+        });
+        view.dispatchEvent(new Event('resize'));
+    };
+})();
+'@
+
+# One command to a page over its DevTools socket, and the text of the reply.
+# The reply is matched by its number: whatever else the browser says in the
+# meantime is read over. An error or no reply in time throws, and the shot it
+# was for is refused by name.
+function Invoke-PlayPage {
+    param($Page, [string]$Method, $With = @{}, [int]$TimeoutMs = 15000)
+    $Page.Turn++
+    $stop = New-Object System.Threading.CancellationTokenSource($TimeoutMs)
+    try {
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes((@{ id = $Page.Turn; method = $Method; params = $With } | ConvertTo-Json -Depth 8 -Compress))
+        [void]$Page.Socket.SendAsync([System.ArraySegment[byte]]::new($bytes), [System.Net.WebSockets.WebSocketMessageType]::Text, $true, $stop.Token).GetAwaiter().GetResult()
+        $head = '{"id":' + $Page.Turn + ','
+        do {
+            $whole = New-Object System.IO.MemoryStream
+            do {
+                $part = $Page.Socket.ReceiveAsync([System.ArraySegment[byte]]::new($Page.Buffer), $stop.Token).GetAwaiter().GetResult()
+                $whole.Write($Page.Buffer, 0, $part.Count)
+            } until ($part.EndOfMessage)
+            $reply = [System.Text.Encoding]::UTF8.GetString($whole.ToArray())
+        } until ($reply.StartsWith($head))
+    } finally { $stop.Dispose() }
+    if ($reply.StartsWith($head + '"error"')) { throw "$Method was refused: $reply" }
+    return $reply
+}
+
+# The value of an expression in the page.
+function Read-PlayPage {
+    param($Page, [string]$Expression)
+    $reply = Invoke-PlayPage $Page 'Runtime.evaluate' @{ expression = $Expression; returnByValue = $true; awaitPromise = $true; userGesture = $true }
+    $said = ($reply | ConvertFrom-Json).result
+    if ($said.PSObject.Properties['exceptionDetails']) { throw "the page's script failed: $reply" }
+    if ($said.result.PSObject.Properties['value']) { return $said.result.value }
+    return $null
+}
+
+# Waits until an expression in the page is true.
+function Wait-PlayPage {
+    param($Page, [string]$Expression, [int]$TimeoutMs = 12000)
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    while ($sw.ElapsedMilliseconds -lt $TimeoutMs) {
+        if ((Read-PlayPage $Page $Expression) -eq $true) { return $true }
+        Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 50
+    }
+    return $false
+}
+
+function Connect-PlayPage {
+    param([string]$Url)
+    $socket = New-Object System.Net.WebSockets.ClientWebSocket
+    $stop = New-Object System.Threading.CancellationTokenSource(10000)
+    try { [void]$socket.ConnectAsync([Uri]$Url, $stop.Token).GetAwaiter().GetResult() } finally { $stop.Dispose() }
+    return @{ Socket = $socket; Turn = 0; Buffer = (New-Object byte[] 65536) }
+}
+
+# Starts the Edge with no window. It writes its DevTools port into its
+# profile, which also finds it when Edge, started from this elevated run,
+# starts itself again unelevated.
+function Start-PlayEdge {
+    Stop-PlayEdge
+    $portFile = Join-Path $script:PlayProfile "DevToolsActivePort"
+    if (Test-Path -LiteralPath $portFile) { Remove-Item -LiteralPath $portFile -Force -EA SilentlyContinue }
+    Start-Process $script:EdgePath "--headless=new --remote-debugging-port=0 --user-data-dir=`"$($script:PlayProfile)`" --no-first-run --no-default-browser-check --disable-sync --disable-background-networking --disable-component-update --disable-extensions --disable-features=msEdgeSidebarV2,msEdgeSyncService,msEdgeAccountSSO,Translate --mute-audio --hide-scrollbars --use-angle=d3d11 --autoplay-policy=no-user-gesture-required --force-prefers-reduced-motion --ignore-certificate-errors --allow-insecure-localhost about:blank"
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    while ($sw.ElapsedMilliseconds -lt 15000) {
+        $lines = @(Get-Content -LiteralPath $portFile -EA SilentlyContinue)
+        if ((Get-Count $lines) -ge 2) {
+            $script:PlayEdge = @{ Port = [int]$lines[0]; Browser = "ws://127.0.0.1:$($lines[0])$($lines[1])" }
+            return $true
+        }
+        Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 50
+    }
+    return $false
+}
+
+# Ends it by its own command, and one the run lost track of by the profile on
+# its command line, as Stop-CaptureEdge does.
+function Stop-PlayEdge {
+    if ($script:PlayEdge) {
+        try { [void](Invoke-PlayPage (Connect-PlayPage $script:PlayEdge.Browser) 'Browser.close') } catch { }
+        $script:PlayEdge = $null
+    }
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    while ((Test-CaptureEdgeUp $script:PlayProfile) -and $sw.ElapsedMilliseconds -lt 5000) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 50 }
+    if (-not (Test-CaptureEdgeUp $script:PlayProfile)) { return }
+    Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" -EA SilentlyContinue |
+        Where-Object { $_.CommandLine -like "*PadForge_EdgePlay*" } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue }
+    $sw.Restart()
+    while ((Test-CaptureEdgeUp $script:PlayProfile) -and $sw.ElapsedMilliseconds -lt 3000) { Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 50 }
+}
+
+# A new page of that Edge in the shape of a device. A phone and a tablet have
+# a phone's browser and touch, but for -NoTouch, and a computer has neither.
+function New-PlayPage {
+    param($Device, [switch]$NoTouch)
+    $made = (& curl.exe -s -X PUT --max-time 10 "http://127.0.0.1:$($script:PlayEdge.Port)/json/new?about:blank" | Out-String) | ConvertFrom-Json
+    $page = Connect-PlayPage $made.webSocketDebuggerUrl
+    # A script for each new document runs only while this is on.
+    [void](Invoke-PlayPage $page 'Page.enable')
+    $wide = $Device.W -gt $Device.H
+    [void](Invoke-PlayPage $page 'Emulation.setDeviceMetricsOverride' @{
+            width = $Device.W; height = $Device.H; deviceScaleFactor = $Device.Scale; mobile = $Device.Phone
+            screenOrientation = @{ type = $(if ($wide) { 'landscapePrimary' } else { 'portraitPrimary' }); angle = $(if ($wide) { 90 } else { 0 }) } })
+    if ($Device.Phone) {
+        [void](Invoke-PlayPage $page 'Emulation.setUserAgentOverride' $script:PlayAgent)
+        if (-not $NoTouch) { [void](Invoke-PlayPage $page 'Emulation.setTouchEmulationEnabled' @{ enabled = $true; maxTouchPoints = 5 }) }
+    }
+    return $page
+}
+
+# The picture of a page, with every pixel the page drew.
+function Save-PlayPage {
+    param($Page, [string]$Name)
+    $reply = Invoke-PlayPage $Page 'Page.captureScreenshot' @{ format = 'png' } 30000
+    # Not through ConvertFrom-Json, which refuses a reply this long.
+    $from = $reply.IndexOf('"data":"')
+    if ($from -lt 0) { throw "the browser gave no picture" }
+    $from += 8
+    $png = [Convert]::FromBase64String($reply.Substring($from, $reply.IndexOf('"', $from) - $from))
+    $p = Join-Path $script:OutputDir "$Name.png"
+    [System.IO.File]::WriteAllBytes($p, $png)
+    Write-Host ("  >> {0}.png ({1}KB) at {2:N1} s" -f $Name, [math]::Round($png.Length / 1024), $script:RunClock.Elapsed.TotalSeconds) -ForegroundColor Green
+}
+
+# The window on the drawn desktop: this run's own dashboard.png, which the
+# folder of the frames holds by the time a pass comes here. Nothing when it
+# does not, and the scene then draws a plain window. The desktop's height
+# gives the frame its own shape above a taskbar of 54.
+function Get-PlayDesktop {
+    $file = Join-Path $script:OutputDir "dashboard.png"
+    if (-not (Test-Path -LiteralPath $file)) { return @{ Picture = ''; Tall = 1200 } }
+    $whole = [System.Drawing.Image]::FromFile($file)
+    try {
+        $tall = [int][math]::Round(1920 * $whole.Height / $whole.Width)
+        $small = New-Object System.Drawing.Bitmap(1920, $tall)
+        $g = [System.Drawing.Graphics]::FromImage($small)
+        $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $g.DrawImage($whole, 0, 0, 1920, $tall)
+        $g.Dispose()
+        $out = New-Object System.IO.MemoryStream
+        $small.Save($out, [System.Drawing.Imaging.ImageFormat]::Jpeg)
+        $small.Dispose()
+        return @{ Picture = 'data:image/jpeg;base64,' + [Convert]::ToBase64String($out.ToArray()); Tall = $tall + 54 }
+    } finally { $whole.Dispose() }
+}
+
+# Gives a page its stand-in and opens /play in it. How is what the stand-in
+# reads: the scene, the PC's first answer and what the browser kept.
+function Open-PlayScene {
+    param($Page, [string]$Base, $How)
+    if ($How['scene'] -eq 'desk') {
+        $desk = Get-PlayDesktop
+        $How['picture'] = $desk.Picture
+        $How['tall'] = $desk.Tall
+    }
+    [void](Invoke-PlayPage $Page 'Page.addScriptToEvaluateOnNewDocument' @{ source = $script:PlayStandIns.Replace('__HOW__', ($How | ConvertTo-Json -Depth 6 -Compress)) })
+    [void](Invoke-PlayPage $Page 'Page.navigate' @{ url = "$Base/play" })
+}
+
+function Capture-PlayPageShots {
+    $wanted = @($script:PlayShots | Where-Object { Want $_.Name })
+    if ($wanted.Count -eq 0) { return }
+    Write-Host "  Remote Play's page: $(($wanted | ForEach-Object { $_.Name }) -join ', ')"
+    $base = Wait-WebBase
+    if (-not $base) {
+        Refuse-Shots @($wanted | ForEach-Object { $_.Name }) "PadForge's web server answered on no address"
+        return
+    }
+    if (-not (Probe-Web "$base/play")) {
+        Refuse-Shots @($wanted | ForEach-Object { $_.Name }) "$base/play does not answer, so Remote Play is off in the staged settings"
+        return
+    }
+    try {
+        if (-not (Start-PlayEdge)) {
+            Refuse-Shots @($wanted | ForEach-Object { $_.Name }) "Edge gave no DevTools port"
+            return
+        }
+        foreach ($s in $wanted) {
+            $device = $script:PlayDevices[$s.On]
+            $how = @{ computer = (-not $device.Phone) }
+            foreach ($k in @('Scene', 'First', 'Kept')) { if ($s.ContainsKey($k)) { $how[$k.ToLowerInvariant()] = $s[$k] } }
+            $state = if ($s.ContainsKey('State')) { $s.State } else { 'playing' }
+            $page = $null
+            try {
+                $page = New-PlayPage $device
+                Open-PlayScene $page $base $how
+                $ready = "!!document.body && document.body.dataset.state === '$state'"
+                if ($state -eq 'playing') { $ready += " && at('picture').videoWidth > 0 && window.sceneReady === true" }
+                if (-not (Wait-PlayPage $page $ready)) {
+                    Refuse-Shots @($s.Name) "the page never got to '$state'. It says '$(Read-PlayPage $page "document.body ? document.body.dataset.state : ''")'"
+                    continue
+                }
+                if ($s.ContainsKey('Press')) {
+                    foreach ($half in @('mousePressed', 'mouseReleased')) {
+                        [void](Invoke-PlayPage $page 'Input.dispatchMouseEvent' @{ type = $half; x = $device.W / 2; y = $device.H / 2; button = 'left'; clickCount = 1 })
+                    }
+                }
+                if ($s.ContainsKey('Do')) {
+                    foreach ($id in $s.Do) {
+                        [void](Read-PlayPage $page "at('$id').click()")
+                        Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 150
+                    }
+                }
+                if ($s.ContainsKey('Typing')) { [void](Read-PlayPage $page "phoneKeyboard($($s.Typing))") }
+                # The page's own pictures and type, and then a moment for its
+                # layout, which follows the size of the video.
+                [void](Read-PlayPage $page "Promise.all([document.fonts.ready].concat([].map.call(document.images, function (i) { return i.complete || i.decode().catch(function () { }); }))).then(function () { return true; })")
+                Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 600
+                if (-not (Wait-PlayPage $page $s.Shows 3000)) {
+                    Refuse-Shots @($s.Name) "the page is not as the picture needs it: $($s.Shows)"
+                    continue
+                }
+                Save-PlayPage $page $s.Name
+            } catch {
+                Refuse-Shots @($s.Name) "the page could not be taken: $($_.Exception.Message)"
+            } finally {
+                if ($page) {
+                    try { [void](Invoke-PlayPage $page 'Page.close') } catch { }
+                    $page.Socket.Dispose()
+                }
+            }
+        }
+    } finally {
+        Stop-PlayEdge
+    }
+}
+
+# Somebody asks to watch this PC, and then watches it (PadForge 7). Here
+# /play opens for real, in the Edge with no window and with no stand-in, as a
+# phone's browser. It is told of no touch: a device without touch gets no
+# pad, so it brings no controller and the rail keeps its seven. PadForge puts
+# up its card, which is answered through UI Automation with its box to
+# remember the device left empty. The picture then goes to that Edge alone and
+# is never saved. At the end the device is stopped, and a card nobody
+# answered is refused, so nothing of it stays.
+#   remote-play-card           the card that asks, over Remote Play's page
+#   remote-play-watching       the card Watching Now on that page
+#   remote-play-watching-mark  the title bar's mark, on another page
+# The mark hides on Remote Play's own page and on Home, which say it
+# themselves, so the card and the mark never share a frame. The tray icon's
+# red dot lies in the taskbar, outside PadForge's window.
+function Capture-RemotePlayLive {
+    $wanted = @(@("remote-play-card", "remote-play-watching", "remote-play-watching-mark") | Where-Object { Want $_ })
+    if ($wanted.Count -eq 0) { return }
+    Write-Host "[7.0.0] Remote Play: a device asks, and watches"
+    if (-not (Wait-WebBase)) {
+        Refuse-Shots $wanted "PadForge's web server answered on no address"
+        return
+    }
+    # The address of the network this PC goes out by, as a phone at home
+    # would open it, so the card names no virtual switch. Loopback is last.
+    $address = $null
+    $hosts = @(Get-NetRoute -DestinationPrefix '0.0.0.0/0' -AddressFamily IPv4 -EA SilentlyContinue |
+        Sort-Object { $_.RouteMetric + $_.InterfaceMetric } |
+        ForEach-Object { Get-NetIPAddress -InterfaceIndex $_.InterfaceIndex -AddressFamily IPv4 -EA SilentlyContinue } |
+        Select-Object -ExpandProperty IPAddress) + @('localhost')
+    foreach ($h in $hosts) { if (Probe-Web "https://${h}:8080/play") { $address = "https://${h}:8080/play"; break } }
+    if (-not $address) {
+        Refuse-Shots $wanted "/play does not answer, so Remote Play is off in the staged settings"
+        return
+    }
+    $says = "document.body ? document.body.dataset.state : ''"
+    $top = "See and hear this PC on another device and play from there. Nothing to install on it."
+    $page = $null
+    try {
+        if (-not (Open-Extra "RemotePlay")) { Refuse-Shots $wanted "the Remote Play page did not open"; return }
+        if (-not (Start-PlayEdge)) { Refuse-Shots $wanted "Edge gave no DevTools port"; return }
+        $page = New-PlayPage $script:PlayDevices['upright'] -NoTouch
+        [void](Invoke-PlayPage $page 'Page.navigate' @{ url = $address })
+        if (-not (Wait-PlayPage $page "($says) === 'waiting'" 20000)) {
+            Refuse-Shots $wanted "the page at $address never asked. It says '$(Read-PlayPage $page $says)'"
+            return
+        }
+        $card = Find-PadForgeWindow -Title "Waiting for You"
+        if ($card -eq [IntPtr]::Zero) { Refuse-Shots $wanted "the card that asks did not come up"; return }
+        [void](Show-ExtraAnchors -Anchors @($top) -At 0.12)
+        Cap "remote-play-card"
+        $cardEl = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$card)
+        $allow = Find-UIA -Parent $cardEl -Aid "RequestCard_Allow"
+        $watching = @($wanted | Where-Object { $_ -ne "remote-play-card" })
+        if (-not $allow) { if ($watching.Count) { Refuse-Shots $watching "the card has no Allow button" }; return }
+        if ($watching.Count -eq 0) { return }
+        $allow.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        if (-not (Wait-PlayPage $page "($says) === 'playing'" 20000)) {
+            Refuse-Shots $watching "no picture reached the browser. The page says '$(Read-PlayPage $page $says)'"
+            return
+        }
+        if (Want "remote-play-watching") {
+            if (-not (Find-UIA -Name "Stop and Block")) { Write-Host "  !! the card Watching Now has no Stop and Block button" -ForegroundColor Yellow }
+            if (Show-ExtraAnchors -Anchors @($top, "Watching Now", "Connect a Phone, Tablet or PC") -At 0.12) { Cap "remote-play-watching" }
+            else { Refuse-Shots @("remote-play-watching") "the card Watching Now never framed" }
+        }
+        if (Want "remote-play-watching-mark") {
+            Nav "Devices"; Start-Sleep -Milliseconds 900
+            if (Find-UIA -Aid "Main_WatchedMark") { Cap "remote-play-watching-mark" }
+            else { Refuse-Shots @("remote-play-watching-mark") "the title bar shows no mark while a device watches" }
+        }
+    } finally {
+        $left = Find-PadForgeWindow -Title "Waiting for You" -Retries 1
+        if ($left -ne [IntPtr]::Zero) {
+            $deny = Find-UIA -Parent ([System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$left)) -Aid "RequestCard_Deny"
+            if ($deny) { try { $deny.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { } }
+        }
+        if ($page) {
+            if (Open-Extra "RemotePlay") {
+                $stop = Find-UIA -Aid "RemotePlay_StopAll"
+                if ($stop) { try { $stop.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() } catch { } }
+            }
+            $page.Socket.Dispose()
+        }
+        Stop-PlayEdge
+        Start-Sleep -Milliseconds 800
+        if (Find-UIA -Name "Watching Now") {
+            $script:StateFailures += "the browser of the Remote Play shots still watches this PC"
+            Write-Host "  !! the browser of the Remote Play shots still watches this PC" -ForegroundColor Red
+        }
+    }
+}
+
+# Another PC on this one (PadForge 7): the window that shows it, that window
+# in full screen, and the paired PC to watch on the Remote Play page. They
+# need a second PC that is on and linked, and one PC cannot be its own, so
+# the build draws them, as it draws the Release Test window:
+# PageRenderDumpPages.DrawWatchShots (PadForge.Tests) builds the real window
+# and page in the capture's theme. What the other PC shows are the two
+# scenes of Remote Play's page (Save-PlayScenes), so no game and nobody's
+# desktop is in them. The frames show the window or the page alone, so they
+# have no slot rail and do not go through Cap.
+function Capture-WatchShots {
+    $wanted = @(@("remote-play-watch-window", "remote-play-watch-fullscreen", "remote-play-watch-card") | Where-Object { Want $_ })
+    if ($wanted.Count -eq 0) { return }
+    Write-Host "[7.0.0] Another PC on this one, drawn by the build"
+    $renderDir = New-RenderFolder "watch-render"
+    Save-PlayScenes $renderDir
+    $exit = Invoke-BuildDrawing -Filter "FullyQualifiedName~PageRenderDumpPages.DrawWatchShots" -RenderDir $renderDir
+    foreach ($shot in $wanted) {
+        $drawn = Join-Path $renderDir "$shot.png"
+        if ($exit -ne 0 -or -not (Test-Path -LiteralPath $drawn)) {
+            Refuse-Shots @($shot) "the build did not draw it (dotnet test ended with $exit, see $renderDir)"
+            continue
+        }
+        $p = Join-Path $script:OutputDir "$shot.png"
+        Copy-Item -LiteralPath $drawn -Destination $p -Force
+        (Get-Item -LiteralPath $p).LastWriteTime = Get-Date
+        Write-Host ("  >> {0}.png ({1}KB) at {2:N1} s" -f $shot, [math]::Round((Get-Item -LiteralPath $p).Length / 1024), $script:RunClock.Elapsed.TotalSeconds) -ForegroundColor Green
+    }
+}
+
+# The two scenes of Remote Play's page as files, watch-desk.png and
+# watch-drive.png, for the pictures the build draws. The build draws a plain
+# desktop where one is missing.
+function Save-PlayScenes {
+    param([string]$Folder)
+    $base = Wait-WebBase
+    if (-not $base) { Write-Host "  !! PadForge's web server answered on no address, so the other PC shows a plain desktop" -ForegroundColor Yellow; return }
+    try {
+        if (-not (Start-PlayEdge)) { Write-Host "  !! Edge gave no DevTools port, so the other PC shows a plain desktop" -ForegroundColor Yellow; return }
+        foreach ($scene in @('desk', 'drive')) {
+            $page = New-PlayPage $script:PlayDevices['computer']
+            try {
+                Open-PlayScene $page $base @{ computer = $true; scene = $scene }
+                if (-not (Wait-PlayPage $page "window.sceneReady === true")) { throw "the scene was not drawn" }
+                $reply = Invoke-PlayPage $page 'Runtime.evaluate' @{ expression = 'sceneAsPng()'; returnByValue = $true } 30000
+                $from = $reply.IndexOf('data:image/png;base64,')
+                if ($from -lt 0) { throw "the page gave no picture" }
+                $from += 22
+                [System.IO.File]::WriteAllBytes((Join-Path $Folder "watch-$scene.png"), [Convert]::FromBase64String($reply.Substring($from, $reply.IndexOf('"', $from) - $from)))
+            } finally { $page.Socket.Dispose() }
+        }
+    } catch {
+        Write-Host "  !! a scene for the other PC failed, so it shows a plain desktop: $($_.Exception.Message)" -ForegroundColor Yellow
+    } finally {
+        Stop-PlayEdge
     }
 }
 
@@ -9567,7 +10344,8 @@ $script:MacroShots = @(
     @{ Shot = "macro-repeat-key";       Macro = "Rapid Fire" },
     @{ Shot = "macro-turbo";            Macro = "Rapid Fire"; Switch = "Pressure-Scaled Rate" },
     @{ Shot = "macro-switch-layer";     Macro = "Aim Layer" },
-    @{ Shot = "macro-set-chroma-color"; Macro = "Key Glow" }
+    @{ Shot = "macro-set-chroma-color"; Macro = "Key Glow" },
+    @{ Shot = "macro-open-menu";        Macro = "Open Abilities"; Combo = "Ability Bar" }
 )
 
 # The Macros part's shots on the controller page that is open, the Xbox
@@ -9907,7 +10685,10 @@ if ($Only.Count -gt 0) {
         # A picker on its other choice and back (Cap-WithChoice), as the full
         # run takes them.
         @{ Shot = "pad-adaptive-triggers"; Tab = "Adaptive Triggers"; Aid = "AT_LeftTriggerMode"; Choice = "Weapon" },
-        @{ Shot = "pad-lighting"; Tab = "Lighting"; Aid = "LightingModeBox"; Choice = "Audio Bands: Three Colors, Hard Transitions" }
+        @{ Shot = "pad-lighting"; Tab = "Lighting"; Aid = "LightingModeBox"; Choice = "Audio Bands: Three Colors, Hard Transitions" },
+        # The same card on the mode it opens on, Player Number with Input
+        # Reactive off, the only one with the Keep the Game's Color row (#629).
+        @{ Shot = "pad-lighting-game-color"; Tab = "Lighting"; Anchor = $true }
     )
     $psWanted = @($psTabTargets | Where-Object { Want $_.Shot })
     if ($psWanted.Count -gt 0) {
@@ -10118,7 +10899,7 @@ if ($Only.Count -gt 0) {
     # recipes are the full run's (Capture-MacroShots, Capture-MenuShots), and
     # each takes what was asked for.
     $xboxSlotTargets = @(@($script:MacroShots | ForEach-Object { $_.Shot }) +
-        @("pad-macros", "macro-add-from-list", "pad-menus", "menu-macro-cell", "menu-icon-packs") +
+        @("pad-macros", "macro-add-from-list", "pad-menus", "menu-macro-cell", "menu-open-menu-cell", "menu-icon-packs") +
         @($script:MenuStyleShots | ForEach-Object { $_.Shot }))
     $xboxWanted = @($xboxSlotTargets | Where-Object { Want $_ })
     if ($xboxWanted.Count -gt 0) {
@@ -10444,6 +11225,9 @@ if ($Only.Count -gt 0) {
     Capture-HomeFirstRun
     Capture-Search
     Capture-WebShots
+    Capture-PlayPageShots
+    Capture-RemotePlayLive
+    Capture-WatchShots
     Capture-UninstallPreviews
     Capture-PeripheralTabs
     Capture-ScreenColorLighting
@@ -10748,7 +11532,7 @@ if (Open-SlotPage -Type 0 -Label "Xbox slot") {
     # on 2026-08-09 shipped as the same empty pane, because nothing asked
     # whether a macro existed.
     Write-Host "[$(Next)/$total] Macros"
-    $macroNames = @("Quick Combo", "Volume Control", "Sleep Controller", "Center Cursor", "Rapid Fire", "Aim Layer", "Key Glow")
+    $macroNames = @("Quick Combo", "Volume Control", "Sleep Controller", "Center Cursor", "Rapid Fire", "Aim Layer", "Key Glow", "Open Abilities")
     $macroSeen = 0
     try {
         $mkChk = Read-SettingsXml $PadForgeXml
@@ -10879,8 +11663,12 @@ if ($padPage) {
     if (Tab "Lighting") {
         Start-Sleep -Milliseconds 700
         Cap-WithChoice -Shot "pad-lighting" -Aid "LightingModeBox" -Choice "Audio Bands: Three Colors, Hard Transitions"
+        # Back on Player Number, with Input Reactive off, the card has the
+        # Keep the Game's Color row (#629), and no other mode has it.
+        if (Show-PadAnchor "pad-lighting-game-color") { Start-Sleep -Milliseconds 400; Cap "pad-lighting-game-color" }
+        else { Refuse-Shots @("pad-lighting-game-color") "the Keep the Game's Color row did not come into view" }
     } else {
-        Refuse-Shots @("pad-lighting") "the Lighting group is not on the page"
+        Refuse-Shots @("pad-lighting", "pad-lighting-game-color") "the Lighting group is not on the page"
     }
 
     # The DualSense on this slot also surfaces Gyro (#120 engage gate),
@@ -10932,7 +11720,7 @@ if ($padPage) {
     # a mapping row and ends by letting go of it (Drop-RowPick).
     Capture-MotionRow
 } else {
-    Refuse-Shots @("pad-playstation-configbar", "2d-touchpad-finger-dots", "pad-adaptive-triggers", "pad-lighting",
+    Refuse-Shots @("pad-playstation-configbar", "2d-touchpad-finger-dots", "pad-adaptive-triggers", "pad-lighting", "pad-lighting-game-color",
         "pad-gyro", "pad-gyro-tilt", "pad-audio", "pad-audio-dsp", "pad-touchpad", "pad-touchpad-momentum",
         "mapping-motion-rows") "the PlayStation slot's page did not open"
     $n += 6   # PS block advances Next() six times (Gyro/Audio/Touchpad loop is three)
@@ -11202,7 +11990,7 @@ Capture-Ds3Preset
 # ASK THE SETTINGS FILE WHETHER THE MENU IS THERE. A frame of the Menus
 # part's empty pane is worse than a missing one, and the file answers the
 # question whatever the page shows.
-$menuShots = @("pad-menus", "menu-macro-cell", "menu-icon-packs", "pad-menus-keyboard", "pad-menus-hotbar")
+$menuShots = @("pad-menus", "menu-macro-cell", "menu-open-menu-cell", "menu-icon-packs", "pad-menus-keyboard", "pad-menus-hotbar")
 Write-Host "[3b] Menus: $($menuShots -join ', ') (#390)"
 $menuSeen = 0
 try {
@@ -11543,6 +12331,24 @@ try {
     Write-Host "  !! the web controller pages failed: $($_.Exception.Message)" -ForegroundColor Red
 }
 
+# The page a phone opens for Remote Play, every row of $script:PlayShots.
+try {
+    Capture-PlayPageShots
+} catch {
+    $script:StateFailures += "Remote Play's page failed: $($_.Exception.Message)"
+    Write-Host "  !! Remote Play's page failed: $($_.Exception.Message)" -ForegroundColor Red
+}
+
+# A device that asks and watches, for the card, the page and the title bar's
+# mark, and the pictures of another PC, which the build draws.
+try {
+    Capture-RemotePlayLive
+    Capture-WatchShots
+} catch {
+    $script:StateFailures += "Remote Play's card and windows failed: $($_.Exception.Message)"
+    Write-Host "  !! Remote Play's card and windows failed: $($_.Exception.Message)" -ForegroundColor Red
+}
+
 # The 5.1.0 recipes: the uninstall previews, a mouse's Lighting and Force
 # Feedback groups (two restarts, after every other shot of the Xbox slot), and
 # the language shots, which take the interface out of English and put it
@@ -11626,11 +12432,12 @@ if ((Test-Path $xmlBak) -and $script:BackupHoldsSettings) {
     Write-Host "  No backup taken, so PadForge.xml was never replaced" -ForegroundColor DarkGray
 }
 
-# Clean up temporary Edge profile used for web screenshots.
-$edgeTempProfile = Join-Path $env:TEMP "PadForge_EdgeCapture"
-if (Test-Path $edgeTempProfile) {
-    Remove-Item $edgeTempProfile -Recurse -Force -EA SilentlyContinue
-    Write-Host "  Cleaned up temporary Edge profile"
+# Clean up the temporary Edge profiles used for web screenshots.
+foreach ($edgeTempProfile in @((Join-Path $env:TEMP "PadForge_EdgeCapture"), (Join-Path $env:TEMP "PadForge_EdgePlay"))) {
+    if (Test-Path $edgeTempProfile) {
+        Remove-Item $edgeTempProfile -Recurse -Force -EA SilentlyContinue
+        Write-Host "  Cleaned up the temporary Edge profile $(Split-Path $edgeTempProfile -Leaf)"
+    }
 }
 
 # Restore toast-notification settings to their pre-run values.

@@ -1008,6 +1008,91 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The documentation's three pictures of another PC on this
+        /// one: the window that shows it, its full screen with the bar at the
+        /// top edge, and the Remote Play page with a paired PC to watch. They
+        /// need a second PC that is on, so no capture of one PC can take
+        /// them, and tools/capture_all.ps1 runs this in their place
+        /// (Capture-WatchShots). They wear the theme of the capture. What the
+        /// other PC shows are the two scenes that recipe leaves in the folder,
+        /// watch-desk.png and watch-drive.png, and a plain drawn desktop where
+        /// one is missing.</summary>
+        [Fact]
+        public void DrawWatchShots()
+        {
+            Run("watch-shots", drawing =>
+            {
+                BitmapSource Scene(string name)
+                {
+                    string file = Path.Combine(drawing.Folder, "watch-" + name + ".png");
+                    if (!File.Exists(file)) return AnotherDesktop();
+                    var scene = new BitmapImage();
+                    scene.BeginInit();
+                    scene.CacheOption = BitmapCacheOption.OnLoad;
+                    scene.UriSource = new Uri(file);
+                    scene.EndInit();
+                    scene.Freeze();
+                    return scene;
+                }
+                WatchWindow Watching(BitmapSource picture)
+                {
+                    var window = new WatchWindow("Living Room PC", new PadForge.Services.RemotePlay.RemotePlayView(), 80,
+                        (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate));
+                    window.Open(null, null);
+                    window.Session.Hear("""{"type":"allowed","input":true,"displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true}]}""");
+                    window.Session.Follow(LinkWatchState.Watching);
+                    window.Session.PictureShows();
+                    window.Screen.Child = new Image { Source = picture };
+                    window.Behind.Source = picture;
+                    return window;
+                }
+
+                PadForge.Common.Themes.ThemeManager.Apply(2, "Starter:sonic-blue-blur");
+                try
+                {
+                    var window = Watching(Scene("desk"));
+                    var root = (FrameworkElement)window.Content;
+                    window.Content = null;
+                    var ground = drawing.Ground(new AdornerDecorator { Child = root });
+                    ground.Measure(new Size(1321, 832));
+                    foreach (var button in Descendants<Wpf.Ui.Controls.TitleBarButton>(ground)) button.RenderButtonsForeground = (Brush)drawing.App.FindResource("TextFillColorSecondaryBrush");
+                    drawing.Picture(ground, "remote-play-watch-window.png", 1321, 832);
+                    window.Close();
+
+                    // Full screen: the picture over the whole display, and the
+                    // bar, a popup, in the middle of its top edge.
+                    var full = Watching(Scene("drive"));
+                    var bar = (FrameworkElement)full.FullScreenBar.Child;
+                    full.FullScreenBar.Child = null;
+                    bar.DataContext = full.Session;
+                    bar.Width = 980;
+                    bar.HorizontalAlignment = HorizontalAlignment.Center;
+                    bar.VerticalAlignment = VerticalAlignment.Top;
+                    var display = new Grid { Background = Brushes.Black };
+                    display.Children.Add(new Image { Source = Scene("drive") });
+                    display.Children.Add(bar);
+                    drawing.Picture(drawing.Ground(display), "remote-play-watch-fullscreen.png", 1706, 960);
+                    full.Close();
+
+                    // The page, with the paired PC on and its Remote Play on.
+                    var clock = new TurnedClock();
+                    var sessions = new PadForge.Services.RemotePlay.RemotePlaySessions(new PadForge.Services.RemotePlay.RemotePlayStore(clock), clock) { On = true };
+                    var link = new SettingsViewModel { KnowsRemotePlay = _ => true };
+                    var dash = new DashboardViewModel { EnableRemotePlay = true, EngineStateKey = "Running", RemoteLink = link };
+                    dash.RemotePlay.Attach(sessions, action => action(), () => clock.Now);
+                    dash.RemotePlay.ShowAddress("https://192.168.1.20:8080/play", null, true);
+                    var pc = new PadForge.Engine.RemoteLink.PeerTrust { Name = "Living Room PC", PublicKeyBase64 = Convert.ToBase64String(Enumerable.Repeat((byte)0x4C, 32).ToArray()) };
+                    link.RefreshTrustedPeers([pc], [pc.FingerprintHex]);
+                    var page = new ExtrasPage { DataContext = dash };
+                    var host = new Grid();
+                    host.Children.Add(new PadForge.Controls.ThemeBackdrop { IsWhole = false, Source = PadForge.Common.Themes.ThemeManager.Picture });
+                    host.Children.Add(page);
+                    drawing.Picture(drawing.Ground(host), "remote-play-watch-card.png", 1443, 720, () => page.Show("RemotePlay"));
+                }
+                finally { PadForge.Common.Themes.ThemeManager.Apply(2, null); }
+            });
+        }
+
         /// <summary>Something like another PC's desktop with a game on it, to
         /// see the window's own parts against.</summary>
         private static BitmapSource AnotherDesktop()

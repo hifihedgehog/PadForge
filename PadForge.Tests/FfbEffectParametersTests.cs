@@ -192,6 +192,32 @@ namespace PadForge.Tests
             Assert.Equal(-4015, After(decoder, 31000).SignedMagnitude);
         }
 
+        /// <summary>The SideWinder's report says where a force comes from in
+        /// one byte, 0..255 for 0..360 degrees, at 11
+        /// (sidewinder-force-feedback-2.json, usage 0x57 with the ordinals
+        /// 0x0A:1 and 0x0A:2). Every force of a game came from the front.</summary>
+        [Theory]
+        [InlineData(0, 0, 0)]
+        [InlineData(64, 8223, 32766)]     // from the right
+        [InlineData(191, 24543, -32763)]  // from the left
+        public void TheSideWindersForceComesFromWhereTheGameSaid(byte direction, int expected, int steering)
+        {
+            var report = new byte[15];
+            report[0] = 1;
+            report[1] = Sine;
+            report[2] = report[3] = 0xFF;
+            report[8] = 255;
+            report[10] = 4;
+            report[11] = direction;
+            var decoder = new HMaestroFfbDecoder(null);
+            decoder.OnHidOutput(0x11, report);
+            decoder.OnHidOutput(0x14, new byte[] { 1, 0x10, 0x27, 0, 0, 0, 0, 100, 0, 0, 0 });
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            var frame = Now(decoder);
+            Assert.Equal(expected, frame.Direction);
+            Assert.InRange(ForceFeedbackState.ComputeWheelSteeringPeak(frame, 100), steering - 20, steering + 20);
+        }
+
         /// <summary>The delay is silence, and the duration runs from its
         /// end.</summary>
         [Theory]

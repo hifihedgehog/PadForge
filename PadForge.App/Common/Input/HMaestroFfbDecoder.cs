@@ -581,6 +581,8 @@ namespace PadForge.Common.Input
                 else if (d.Length == 15)
                 {
                     es.Gain = d[8];
+                    // One byte for the whole turn, as 0..32767 is above.
+                    es.Direction = (ushort)(d[11] * 32767 / 255);
                     delay = ReadU16(d, 13);
                 }
                 // A value past the field's range (0..32767) is none.

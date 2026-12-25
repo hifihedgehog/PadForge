@@ -3534,7 +3534,9 @@ namespace PadForge.Views
                     // and macros on every slot. For
                     // two independently hand-authored same-named layers this
                     // co-renames both, which is visible and non-lossy; the
-                    // half-global alternative silently broke imports.
+                    // half-global alternative silently broke imports. A
+                    // slot that already has a layer of the new name keeps
+                    // both of its layers as they are.
                     RenameMaskEverywhere(oldMask, existing.LayerMask, existing, AllPadViewModels());
 
                     // Drop engagement so nothing stays parked on a mask that no
@@ -3663,6 +3665,8 @@ namespace PadForge.Views
                 var set = sets[i];
                 if (set?.ShiftActivators == null) continue;
                 if (_currentPadVm != null && i == _currentPadVm.PadIndex) continue;
+                // A slot that kept its layer of the old name was not renamed.
+                if (SlotDeclaresLayer(set, oldMask)) continue;
                 bool touched = false;
                 foreach (var a in set.ShiftActivators)
                 {
@@ -4291,7 +4295,9 @@ namespace PadForge.Views
         /// four, R10/R19/R28), and the gyro activation and key colors
         /// the devices on the layer's slots keep by layer, in the stored pad
         /// settings and in <paramref name="padVms"/>. Mask equality is layer identity across
-        /// slots; see the Configure caller for the policy note.
+        /// slots; see the Configure caller for the policy note. A slot other
+        /// than <paramref name="renamed"/>'s that has a layer of the new name
+        /// already keeps both of its layers, with all that is theirs.
         /// MACROS ARE DELIBERATELY NOT HERE (round six, R2): their masks
         /// feed the editor's Layer picker through a SelectedValue
         /// binding, and WPF resolves a changed value only against the
@@ -4307,23 +4313,30 @@ namespace PadForge.Views
             var sets = PadForge.Common.Input.SettingsManager.SlotMappingSets;
             // Read per slot before anything is renamed: whether the slot has
             // the layer being renamed, and whether it already has a layer of
-            // the new name, which the renamed one joins and whose gyro
-            // activation and key colors stay. Settings a slot keeps under a
-            // name it has no layer of are a leftover of a layer gone before
-            // (deleted, or renamed by a build that left its settings behind).
-            // A slot without the renamed layer keeps its settings as they
-            // are, or a leftover under the old name would land on its own
-            // layer of the new name. Where the renamed layer takes a name the
-            // slot has no layer of, its settings replace a leftover there.
+            // the new name. Another slot that has both keeps both. Under one
+            // mask its two layers would be one, each with the other's rows,
+            // menus and macros, and no later rename could part them. On the
+            // renamed layer's own slot only a ring can hold the new name. The
+            // renamed layer joins it there, and the gyro activation and key
+            // colors already under that name stay.
+            // Settings a slot keeps under a name it has no layer of are a
+            // leftover of a layer gone before (deleted, or renamed by a build
+            // that left its settings behind). A slot without the renamed
+            // layer keeps its settings as they are, or a leftover under the
+            // old name would land on its own layer of the new name. Where the
+            // renamed layer takes a name the slot has no layer of, its
+            // settings replace a leftover there.
             int slotCount = sets?.Length ?? 0;
             var oldIsLive = new bool[slotCount];
             var newIsLive = new bool[slotCount];
+            var keepsBoth = new bool[slotCount];
             bool anyNewLive = false;
             for (int s = 0; s < slotCount; s++)
             {
-                oldIsLive[s] = SlotDeclaresLayer(sets[s], oldMask)
-                    || (renamed != null && sets[s]?.ShiftActivators?.Exists(a => ReferenceEquals(a, renamed)) == true);
+                bool own = renamed != null && sets[s]?.ShiftActivators?.Exists(a => ReferenceEquals(a, renamed)) == true;
+                oldIsLive[s] = own || SlotDeclaresLayer(sets[s], oldMask);
                 newIsLive[s] = SlotDeclaresLayer(sets[s], newMask, renamed);
+                keepsBoth[s] = !own && oldIsLive[s] && newIsLive[s];
                 anyNewLive |= newIsLive[s];
             }
             // Whether the settings on a slot follow the rename, and whether
@@ -4339,7 +4352,7 @@ namespace PadForge.Views
                     return true;
                 }
                 replace = !newIsLive[slot];
-                return oldIsLive[slot];
+                return oldIsLive[slot] && !keepsBoth[slot];
             }
 
             if (sets != null)
@@ -4347,7 +4360,7 @@ namespace PadForge.Views
                 for (int slot = 0; slot < sets.Length; slot++)
                 {
                     var set = sets[slot];
-                    if (set == null) continue;
+                    if (set == null || keepsBoth[slot]) continue;
                     if (set.ShiftActivators != null)
                     {
                         foreach (var a in set.ShiftActivators)
@@ -4445,7 +4458,9 @@ namespace PadForge.Views
         /// tabs (and therefore its MacroLayerChoices) have been rebuilt
         /// with the new mask: the picker's SelectedValue binding resolves
         /// the retagged value at write time, so the matching choice has
-        /// to exist first. Internal static so the walk is testable
+        /// to exist first. A pad whose slot still has a layer of the old
+        /// name kept that layer (RenameMaskEverywhere), and its macros stay
+        /// with it. Internal static so the walk is testable
         /// without constructing the page.</summary>
         internal static void RetagMacrosEverywhere(
             System.Collections.Generic.IEnumerable<PadForge.ViewModels.PadViewModel> padVms,
@@ -4454,7 +4469,7 @@ namespace PadForge.Views
             if (padVms == null) return;
             foreach (var padVm in padVms)
             {
-                if (padVm?.Macros == null) continue;
+                if (padVm?.Macros == null || OwnSlotHasLayer(padVm, oldMask)) continue;
                 foreach (var mac in padVm.Macros)
                 {
                     if (mac == null) continue;
@@ -4488,9 +4503,11 @@ namespace PadForge.Views
                 // (round five, X8). Its activator was just rewritten, so the
                 // stale ActiveLayerMask would match no tab and RebuildLayerTabs
                 // would snap it to Base and reload its grid from Base rows,
-                // silently moving another pad's authoring target.
+                // silently moving another pad's authoring target. One that
+                // kept its layer of the old name stays on it.
                 if (oldMask != null
-                    && string.Equals(padVm.ActiveLayerMask, oldMask, StringComparison.Ordinal))
+                    && string.Equals(padVm.ActiveLayerMask, oldMask, StringComparison.Ordinal)
+                    && !OwnSlotHasLayer(padVm, oldMask))
                     padVm.ActiveLayerMask = newMask;
                 var ms = sets != null && padVm.PadIndex >= 0 && padVm.PadIndex < sets.Length
                     ? sets[padVm.PadIndex] : null;

@@ -258,8 +258,8 @@ namespace PadForge.Tests
         /// build whose delete or rename did not take them along: slot 0 has
         /// no Aim layer. Renaming Shift1 to Aim replaces them with Shift1's,
         /// and drops one where Shift1 had none, so the layer follows Base as
-        /// it did before. Slot 1 has a live Aim layer beside its own Shift1,
-        /// and the rename joins them there: Aim keeps its settings.</summary>
+        /// it did before. Slot 1 has a live Aim layer beside its own Shift1:
+        /// both stay there, each with its settings.</summary>
         [Fact]
         public void Rename_ReplacesALeftoverUnderTheNewName_ButNotALiveLayersSettings()
         {
@@ -283,11 +283,50 @@ namespace PadForge.Tests
             Assert.Equal("", second.Setting.GyroActivation);
             Assert.Equal("", second.Config.KeyLighting);
 
-            // Positive control: slot 1's Shift1 took the new name, and its
-            // live Aim layer kept its own settings.
-            Assert.All(set1.ShiftActivators, a => Assert.Equal("Aim", a.LayerMask));
+            Assert.Equal(new[] { "Shift1", "Aim" }, set1.ShiftActivators.ConvertAll(a => a.LayerMask));
             Assert.Equal(LiveText, live.Setting.GyroActivation);
             Assert.Equal(LiveColors, live.Config.KeyLighting);
+        }
+
+        /// <summary>Slot 1 has a Shift1 and an Aim layer of its own, each with
+        /// a row, a menu and a macro, and a ring over both. Renaming slot 0's
+        /// Shift1 to Aim leaves them two layers, each with what is its own.
+        /// Slot 2 has a Shift1 and no Aim, as an import's twin does, and
+        /// follows the rename.</summary>
+        [Fact]
+        public void Rename_LeavesTwoLayersApart_OnASlotThatHasBothNames()
+        {
+            var ring = new ShiftActivator { LayerMask = "Gears", LayerName = "Gears", Mode = "Cycle", CycleLayers = "Shift1|Aim", HostLayerMask = "Shift1" };
+            var (vm, ss, set0, set1) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Shift1"), Layer("Aim"), ring });
+            var set2 = SettingsManager.SlotMappingSets[2] = new MappingSet { ShiftActivators = new List<ShiftActivator> { Layer("Shift1") } };
+            foreach (int slot in new[] { 1, 2 })
+            {
+                var set = SettingsManager.SlotMappingSets[slot];
+                foreach (string mask in slot == 1 ? new[] { "Shift1", "Aim" } : new[] { "Shift1" })
+                {
+                    set.Rows.Add(new MappingRow { LayerMask = mask, Target = "ButtonA" });
+                    set.Menus.Add(new PadForge.Engine.Menus.MenuDefinitionEntry { LayerMask = mask });
+                    var macro = new MacroItem { LayerMask = mask };
+                    macro.Actions.Add(new MacroAction { Type = MacroActionType.SwitchLayer, SwitchLayerMask = mask });
+                    vm.Pads[slot].Macros.Add(macro);
+                }
+            }
+            RebuildTabs(vm);
+
+            Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            Assert.Equal(new[] { "Shift1", "Aim", "Gears" }, set1.ShiftActivators.ConvertAll(a => a.LayerMask));
+            Assert.Equal(("Shift1|Aim", "Shift1"), (ring.CycleLayers, ring.HostLayerMask));
+            Assert.Equal(new[] { "Shift1", "Aim" }, set1.Rows.ConvertAll(r => r.LayerMask));
+            Assert.Equal(new[] { "Shift1", "Aim" }, set1.Menus.ConvertAll(m => m.LayerMask));
+            Assert.Equal(new[] { "Shift1", "Aim" }, System.Linq.Enumerable.Select(vm.Pads[1].Macros, m => m.LayerMask));
+            Assert.Equal(new[] { "Shift1", "Aim" }, System.Linq.Enumerable.Select(vm.Pads[1].Macros, m => m.Actions[0].SwitchLayerMask));
+
+            Assert.Equal("Aim", Assert.Single(set2.ShiftActivators).LayerMask);
+            Assert.Equal("Aim", Assert.Single(set2.Rows).LayerMask);
+            Assert.Equal("Aim", Assert.Single(set2.Menus).LayerMask);
+            var followed = Assert.Single(vm.Pads[2].Macros);
+            Assert.Equal(("Aim", "Aim"), (followed.LayerMask, followed.Actions[0].SwitchLayerMask));
         }
 
         /// <summary>Slot 1 has a live Aim layer and no Shift1, and its device

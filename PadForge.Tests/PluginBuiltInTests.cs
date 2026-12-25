@@ -715,6 +715,27 @@ namespace PadForge.Tests
             Assert.Equal("Pad", InputService.LocalizedDeviceName(program));
         }
 
+        /// <summary>A recording names every device of the Devices page, and
+        /// each that was online has its whole state in it. What counts for
+        /// playing is the devices that moved: one of twenty opens, and more
+        /// than play at once are refused.</summary>
+        [Fact]
+        public void ARecordingWithManyDevices_PlaysTheOnesThatMoved()
+        {
+            using (var recording = new TestRecording(20, 5, 0.02, (d, f) => d == 3 ? Moving(0, f) : RecorderTestKit.Rest()))
+            {
+                var file = ReplayFile.Read(recording.Path, out string error);
+                Assert.Null(error);
+                Assert.Equal("Test Pad 4", file.Devices.Single().Name);
+                Assert.Equal(5, file.Frames);
+            }
+            using (var recording = new TestRecording(ReplayFile.MostDevices + 1, 5, 0.02, Moving))
+            {
+                Assert.Null(ReplayFile.Read(recording.Path, out string error));
+                Assert.Equal("too-many-devices", error);
+            }
+        }
+
         [Fact]
         public void AFileThatIsNoRecording_IsNotOpened()
         {

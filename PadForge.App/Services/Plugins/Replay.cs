@@ -29,6 +29,9 @@ namespace PadForge.Services.Plugins
         internal const long MostFileBytes = 64L * 1024 * 1024;
         internal const long MostTextChars = 512L * 1024 * 1024;
         internal const int LongestLine = 64 * 1024;
+
+        // The most devices that play at once, counted on what a recording
+        // needs for playing. The devices it names are bounded by its reader.
         internal const int MostDevices = 16;
 
         /// <summary>Opens a recording's text, bounded: a file or a zip's one
@@ -133,25 +136,35 @@ namespace PadForge.Services.Plugins
                     return null;
                 }
                 long first = -1, last = 0, frames = 0;
-                var withInput = new HashSet<int>();
+                // Each device's input lines, and the devices that moved.
+                var lines = new Dictionary<int, long>();
+                var moved = new HashSet<int>();
                 while (reader.Read())
                 {
                     if (first < 0) first = reader.Microseconds;
                     if (reader.Microseconds > last) last = reader.Microseconds;
-                    if (reader.Devices.Count > MostDevices)
-                    {
-                        error = "too-many-devices";
-                        return null;
-                    }
                     if (reader.Layer == RecordingCodec.LayerInput && reader.Device != null && !reader.Payload.StartsWith("device "))
                     {
-                        frames++;
-                        withInput.Add(reader.Device.Number);
+                        int number = reader.Device.Number;
+                        lines[number] = lines.GetValueOrDefault(number) + 1;
+                        if (!reader.Payload.StartsWith(RecordingCodec.FullToken)) moved.Add(number);
                     }
+                }
+                // Every device that was online has a line with its whole
+                // state. Past the limit the ones that never moved stay out.
+                bool movedOnly = lines.Count > MostDevices && moved.Count > 0;
+                if ((movedOnly ? moved.Count : lines.Count) > MostDevices)
+                {
+                    error = "too-many-devices";
+                    return null;
                 }
                 var devices = new List<ReplayDevice>();
                 foreach (var d in reader.Devices)
-                    if (withInput.Contains(d.Number)) devices.Add(DeviceOf(d));
+                {
+                    if (!(movedOnly ? moved.Contains(d.Number) : lines.ContainsKey(d.Number))) continue;
+                    devices.Add(DeviceOf(d));
+                    frames += lines[d.Number];
+                }
                 devices.Sort((a, b) => a.Number.CompareTo(b.Number));
                 if (devices.Count == 0)
                 {

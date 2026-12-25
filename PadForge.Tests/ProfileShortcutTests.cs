@@ -247,6 +247,45 @@ namespace PadForge.Tests
             Assert.Equal(4500, Assert.Single(diagonal.Data.TriggerEntries).PovAngle);
         }
 
+        /// <summary>Stop is clicked with the mouse, which is a connected device
+        /// as well. The click took the place of the recorded buttons, or the
+        /// pointer's way there did, and the shortcut fired at every click from
+        /// then on. A click elsewhere is recorded.</summary>
+        [Fact]
+        public void TheClickOnStop_IsNotRecorded()
+        {
+            var before = RecordedClick.IsOnAButtonOf;
+            bool onStop = true;
+            RecordedClick.IsOnAButtonOf = row => onStop && row is ProfileShortcutViewModel { IsRecording: true };
+            try { RecordWithClicks(on => onStop = on); }
+            finally { RecordedClick.IsOnAButtonOf = before; }
+        }
+
+        private static void RecordWithClicks(Action<bool> pointerOnStop)
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            var mouse = Device(InputDeviceType.Mouse, "Mouse");
+            var keyboard = Device(InputDeviceType.Keyboard, "Keyboard");
+            (Guid, int)[] Recorded(params Action[] steps)
+            {
+                foreach (var d in new[] { pad, mouse, keyboard }) Array.Clear(d.InputState.Buttons);
+                return Record(Guid.Empty, steps).Data.TriggerEntries?.Select(e => (e.DeviceInstanceGuid, e.ButtonIndex)).ToArray();
+            }
+            var combo = new[] { (pad.InstanceGuid, 6), (pad.InstanceGuid, 7) };
+            void Click() => Press(mouse, true, 0);
+            void Move(int to) => mouse.InputState.Axis[0] = to;
+
+            Assert.Equal(combo, Recorded(() => Press(pad, true, 6, 7), () => Press(pad, false, 6, 7), () => Move(65535), () => Move(32768), Click));
+            // Held until Stop is clicked.
+            Assert.Equal(combo, Recorded(() => Press(pad, true, 6, 7), Click));
+            // Nothing but the click.
+            Assert.Null(Recorded(Click));
+
+            Assert.Equal(new[] { (mouse.InstanceGuid, 0), (keyboard.InstanceGuid, 0x11) }, Recorded(
+                () => { pointerOnStop(false); Press(keyboard, true, 0x11); Click(); }, () => { Press(keyboard, false, 0x11); Press(mouse, false, 0); },
+                () => { pointerOnStop(true); Click(); }));
+        }
+
         /// <summary>A trigger recorded with a light pull answers a light pull.
         /// It took 60 percent of its way however lightly it was recorded, and
         /// it takes that after a full pull. A wheel's pedal needs it after a

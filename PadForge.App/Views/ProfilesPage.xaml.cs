@@ -439,6 +439,7 @@ namespace PadForge.Views
                     {
                         if (buttons[i])
                         {
+                            if (i == 0 && ud.IsMouse && RecordedClick.IsOnAButtonOf(_recordingShortcut)) continue;
                             entries.Add(new TriggerButtonEntry
                             {
                                 ButtonIndex = i,
@@ -483,6 +484,8 @@ namespace PadForge.Views
                         {
                             int i = axisSlots != null && axisSlots.Length > 0 ? axisSlots[n] : n;
                             if (i >= axes.Length || i >= baseline.Length) continue;
+                            // The way of the pointer to Stop is no input.
+                            if (ud.IsMouse && i < 2) continue;
                             float rawDelta = (axes[i] - baseline[i]) / 65535f;
                             float absDelta = Math.Abs(rawDelta);
                             if (absDelta >= AxisRecordDeltaThreshold)

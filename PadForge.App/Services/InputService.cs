@@ -21384,6 +21384,7 @@ namespace PadForge.Services
                             for (int i = 0; i < count; i++)
                             {
                                 if (i == 0 && skipMicAny) continue;
+                                if (i == 0 && buttons[0] && ud.IsMouse && RecordedClick.IsOnAButtonOf(_recordingMacro)) continue;
                                 if (buttons[i])
                                     currentEntries.Add(new MacroItem.TriggerInputEntry
                                     {

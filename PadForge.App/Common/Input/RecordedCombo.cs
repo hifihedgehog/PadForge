@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace PadForge.Common.Input
 {
@@ -27,6 +30,19 @@ namespace PadForge.Common.Input
             _allUp = held.Count == 0;
             return _kept;
         }
+    }
+
+    internal static class RecordedClick
+    {
+        /// <summary>Whether the pointer is on a button of the row that is
+        /// recording, such as Stop. A connected mouse is an input device too,
+        /// and a click there is none of the inputs to record.</summary>
+        internal static Func<object, bool> IsOnAButtonOf = row =>
+        {
+            for (var at = Mouse.DirectlyOver as Visual; at != null; at = VisualTreeHelper.GetParent(at) as Visual)
+                if (at is ButtonBase button) return ReferenceEquals(button.DataContext, row);
+            return false;
+        };
     }
 
     internal static class RecordedHat

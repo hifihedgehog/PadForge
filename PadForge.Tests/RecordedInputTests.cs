@@ -113,6 +113,29 @@ namespace PadForge.Tests
                 () => state.Buttons[6] = false, () => state.Axis[2] = 0));
         }
 
+        /// <summary>A mouse assigned to the controller is recorded, and the
+        /// click on Stop is not.</summary>
+        [Fact]
+        public void TheClickThatStopsATriggersRecording_IsNotRecorded()
+        {
+            var pad = Device(InputDeviceType.Gamepad);
+            Array.Fill(pad.InputState.Povs, -1);
+            pad.InputState.Axis[2] = 0;
+            var mouse = Device(InputDeviceType.Mouse);
+            Array.Fill(mouse.InputState.Povs, -1);
+            var before = RecordedClick.IsOnAButtonOf;
+            bool onStop = false;
+            RecordedClick.IsOnAButtonOf = row => onStop && row is MacroItem { IsRecordingTrigger: true };
+            try
+            {
+                Assert.Equal("Button 6", RecordTrigger(() => pad.InputState.Buttons[6] = true, () => pad.InputState.Buttons[6] = false,
+                    () => { onStop = true; mouse.InputState.Buttons[0] = true; }));
+                onStop = false;
+                Assert.Equal("Button 0", RecordTrigger(() => mouse.InputState.Buttons[0] = true, () => mouse.InputState.Buttons[0] = false));
+            }
+            finally { RecordedClick.IsOnAButtonOf = before; }
+        }
+
         /// <summary>The same for a trigger of the virtual controller's own
         /// buttons, named or numbered.</summary>
         [Fact]

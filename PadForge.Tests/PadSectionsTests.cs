@@ -2434,5 +2434,17 @@ namespace PadForge.Tests
                 Assert.DoesNotContain("public string " + gone + " =>", designer);
             }
         }
+
+        /// <summary>A live meter without a style of its own has the plain
+        /// bar's light track, and an empty one reads as a full one. The two
+        /// Level meters of Audio Rumble and Audio Bass Trigger Rumble did
+        /// (seen in the 7.0.0 screenshots).</summary>
+        [Fact]
+        public void EveryLiveMeterOfThePage_HasTheMetersStyle()
+        {
+            var bars = Page().Descendants().Where(e => e.Name.LocalName == "ProgressBar").ToList();
+            Assert.True(bars.Count >= 11, $"{bars.Count} meters");
+            Assert.All(bars, bar => Assert.True(bar.Attribute("Style") != null, (string)bar.Attribute("Value") + " has no style"));
+        }
     }
 }

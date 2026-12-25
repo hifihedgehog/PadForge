@@ -7164,7 +7164,7 @@
                                     <ProgressBar Value="{Binding AudioRumbleLevelMeter, Mode=OneWay}"
                                                  AutomationProperties.Name="{Binding Settings_AudioRumble_Level, Source={x:Static strings:Strings.Instance}}"
                                                  Minimum="0" Maximum="1"
-                                                 MaxWidth="280" controls:SettingRow.Fills="True" Height="10" VerticalAlignment="Center"
+                                                 MaxWidth="280" controls:SettingRow.Fills="True" Style="{StaticResource ActivityBar}" VerticalAlignment="Center"
                                                  Foreground="{DynamicResource EmberHotBrush}"/>
                                 </controls:SettingRow>
                                     </StackPanel>
@@ -7677,7 +7677,7 @@
                                             <ProgressBar Value="{Binding AudioRumbleTriggersLevelMeter, Mode=OneWay}"
                                                          AutomationProperties.Name="{Binding Pad_AudioTriggerRumble_Level, Source={x:Static strings:Strings.Instance}}"
                                                          Minimum="0" Maximum="1"
-                                                         MaxWidth="280" controls:SettingRow.Fills="True" Height="10" VerticalAlignment="Center"
+                                                         MaxWidth="280" controls:SettingRow.Fills="True" Style="{StaticResource ActivityBar}" VerticalAlignment="Center"
                                                          Foreground="{DynamicResource EmberHotBrush}"/>
                                         </controls:SettingRow>
                                     </StackPanel>

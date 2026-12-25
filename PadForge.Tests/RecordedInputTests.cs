@@ -140,6 +140,77 @@ namespace PadForge.Tests
             Assert.Equal(0x1000, Record(MacroButtonStyle.Xbox360, 0x0030, 0, 0x1000, 0).Named);
         }
 
+        /// <summary>A MIDI device with one controller where it stands, and the
+        /// steps that set it. A value near 64 that is not 64 pulses, as
+        /// MidiInputDevice.SetCc makes it.</summary>
+        private static (UserDevice Device, Func<int, Action> Turn) Knob(int cc, int at)
+        {
+            var device = Device(InputDeviceType.Midi);
+            var midi = device.InputState.Midi = new MidiInputState();
+            midi.Cc[cc] = (byte)at;
+            return (device, value => () =>
+            {
+                midi.Cc[cc] = (byte)value;
+                midi.CcUp[cc] = value > 64 && value <= 80;
+                midi.CcDown[cc] = value < 64 && value >= 48;
+            });
+        }
+
+        /// <summary>The knob's last pulse ends, and it stands for the ticks
+        /// that tell a stop from a turn.</summary>
+        private static Action[] Stop(UserDevice device, int cc)
+            => Enumerable.Repeat<Action>(() =>
+            {
+                device.InputState.Midi.CcUp[cc] = false;
+                device.InputState.Midi.CcDown[cc] = false;
+            }, 10).ToArray();
+
+        /// <summary>A knob with ends that stands near its middle was recorded
+        /// as an endless one, by the first value it sent. It is itself now,
+        /// also where it stops before it has left the middle.</summary>
+        [Theory]
+        [InlineData(64)]
+        [InlineData(66)]
+        [InlineData(0)]
+        public void AMidiKnobNearItsMiddle_IsRecordedAsItself(int before)
+        {
+            var (device, turn) = Knob(7, before);
+            Assert.Equal("Midi CC 7", RecordRow("LeftTrigger", device, turn(67), turn(70), turn(73), turn(77), turn(80), turn(84)));
+            (device, turn) = Knob(7, before);
+            Assert.Equal("Midi CC 7", RecordRow("LeftTrigger", device,
+                new[] { turn(67), turn(70), turn(73), turn(78) }.Concat(Stop(device, 7)).ToArray()));
+        }
+
+        /// <summary>An endless knob is recorded by its step: at once where it
+        /// repeats the value it stood at, and as it stops where the value
+        /// changed.</summary>
+        [Theory]
+        [InlineData(0, 65, "Midi CC 7 Up")]
+        [InlineData(0, 62, "Midi CC 7 Down")]
+        [InlineData(65, 63, "Midi CC 7 Down")]
+        public void AnEndlessMidiKnob_IsRecordedByItsStep(int before, int step, string expected)
+        {
+            var (device, turn) = Knob(7, before);
+            Assert.Equal(expected, RecordRow("LeftTrigger", device, new[] { turn(step) }.Concat(Stop(device, 7)).ToArray()));
+            (device, turn) = Knob(7, step);
+            Assert.Equal(expected, RecordRow("LeftTrigger", device, turn(step)));
+        }
+
+        /// <summary>Record under When heard nothing from a MIDI device. It
+        /// takes keys held together, a pedal and an endless knob's
+        /// step.</summary>
+        [Fact]
+        public void AMacrosTrigger_IsRecordedFromAMidiDevice()
+        {
+            var (device, turn) = Knob(7, 0);
+            var midi = device.InputState.Midi;
+            Assert.Equal("Midi Note 60 + Midi Note 64", RecordTrigger(
+                () => midi.Notes[60] = true, () => midi.Notes[64] = true, () => midi.Notes[60] = false, () => midi.Notes[64] = false, () => { }));
+            Assert.Equal("Midi Note 60 + Midi CC 64", RecordTrigger(
+                () => { midi.Notes[60] = true; midi.Cc[64] = 127; }, () => midi.Notes[60] = false, () => midi.Cc[64] = 0));
+            Assert.Equal("Midi CC 7 Up", RecordTrigger(new[] { turn(65) }.Concat(Stop(device, 7)).Append(turn(63)).ToArray()));
+        }
+
         /// <summary>A registered tag, phrase or chat command holds its own
         /// button and the row's "any" button together. Record takes the one
         /// that was meant.</summary>

@@ -46,18 +46,9 @@ namespace PadForge.Services
         /// </summary>
         private const int AxisHoldCycles = 3;
 
-        /// <summary>MIDI CC movement threshold (0-127) for the recorder to
-        /// accept a controller turn as the bound input.</summary>
-        private const int MidiCcThreshold = 10;
-
         /// <summary>MIDI pitch-bend movement threshold (0-65535) from the
         /// baseline for the recorder to accept a bend as the bound input.</summary>
         private const int MidiPitchThreshold = 6000;
-
-        /// <summary>A CC value within this distance of center (0x40) is read
-        /// as a relative encoder (pulse buttons), not an absolute fader.
-        /// Matches MidiInputDevice.RelativeMax.</summary>
-        private const int MidiRelativeBand = 16;
 
         /// <summary>How deep an analog key must go before the recorder takes
         /// it (#468): half the travel, the half-pull every threshold read
@@ -70,12 +61,9 @@ namespace PadForge.Services
 
         private readonly MainViewModel _mainVm;
 
-        // Per-CC "this CC has shown absolute-fader travel (read outside the
-        // 48..80 relative band) during the current recording". A real encoder
-        // never leaves the band; a fader sweeping does. Used to stop a fader
-        // caught mid-sweep being mis-captured as an encoder pulse (issue #142 b).
-        // Cleared when a recording starts.
-        private readonly bool[] _ccLeftBand = new bool[MidiInputState.CcCount];
+        /// <summary>What each MIDI device's knobs, faders and pedals have
+        /// done since its baseline.</summary>
+        private readonly Dictionary<Guid, RecordedKnobs> _knobs = new();
         private DispatcherTimer _timer;
         private bool _disposed;
 
@@ -710,14 +698,7 @@ namespace PadForge.Services
             // being immediately re-detected when it's still physically held.
             _waitForRelease = neutralizeBaseline;
 
-            // The per-CC "this fader has left the relative band" flags are
-            // per-RECORDING state. Their only reset sat behind
-            // "baseline.Midi == null", which a polled MIDI device never
-            // satisfies (MidiInputDevice builds its state with a non-null
-            // Midi from birth), so a fader that swept during one recording
-            // stayed flagged for every later one and its encoder pulses were
-            // ignored forever. Reset where the recording actually starts.
-            Array.Clear(_ccLeftBand, 0, _ccLeftBand.Length);
+            _knobs.Clear();
 
             // Mark the recording target.
             if (extraSource != null)
@@ -1163,38 +1144,6 @@ namespace PadForge.Services
                             }
                         }
                         if (noteFired) return;
-
-                        // Relative-encoder pulses (button-class): a turning
-                        // encoder fires a momentary CcUp/CcDown while its value
-                        // hovers near center. Gated near-center so a fader
-                        // sweeping past center isn't misread as an encoder.
-                        for (int i = 0; digital && i < current.Midi.CcUp.Length; i++)
-                        {
-                            // A CC that has MOVED outside the band this session is a
-                            // fader sweeping through center, not an encoder. Its
-                            // transient in-band pulses must not be captured. Gate on
-                            // "changed from the record baseline": a resting or
-                            // never-touched CC defaults to 0 (far from 0x40 but never
-                            // swept anywhere), and the old absolute-distance test
-                            // pre-marked it as a fader on the first tick, suppressing
-                            // its encoder pulses before the user even turned it. That
-                            // is the auto-map-encoders regression in #144 / #142.
-                            // Encoders only registered if moved before the device was
-                            // assigned (which left Cc[i] near center).
-                            if (current.Midi.Cc[i] != baseline.Midi.Cc[i]
-                                && Math.Abs(current.Midi.Cc[i] - 0x40) > MidiRelativeBand) { _ccLeftBand[i] = true; continue; }
-                            if (_ccLeftBand[i]) continue;
-                            if (current.Midi.CcUp[i] && !baseline.Midi.CcUp[i])
-                            {
-                                CompleteRecordingWithDescriptor($"Midi CC {i} Up", dg);
-                                return;
-                            }
-                            if (current.Midi.CcDown[i] && !baseline.Midi.CcDown[i])
-                            {
-                                CompleteRecordingWithDescriptor($"Midi CC {i} Down", dg);
-                                return;
-                            }
-                        }
                     }
                 }
 
@@ -1207,20 +1156,14 @@ namespace PadForge.Services
                 // block above).
                 if (current.Midi != null && baseline.Midi != null)
                 {
-                    int bestCc = -1, bestCcDelta = MidiCcThreshold;
-                    for (int i = 0; i < current.Midi.Cc.Length; i++)
+                    // An endless knob's step (button-class) or a controller
+                    // that moved, told apart over the ticks.
+                    if (!_knobs.TryGetValue(dg, out var knobs) || knobs.Baseline != baseline.Midi)
+                        _knobs[dg] = knobs = new RecordedKnobs(baseline.Midi);
+                    string turned = knobs.Look(current.Midi, digital);
+                    if (turned != null)
                     {
-                        // Skip values in the relative band — those are encoders,
-                        // bound as pulse buttons above, not absolute faders. A
-                        // first-detent jump to ~0x41 would otherwise read as a
-                        // big axis move from a 0 baseline.
-                        if (Math.Abs(current.Midi.Cc[i] - 0x40) <= MidiRelativeBand) continue;
-                        int d = Math.Abs(current.Midi.Cc[i] - baseline.Midi.Cc[i]);
-                        if (d > bestCcDelta) { bestCcDelta = d; bestCc = i; }
-                    }
-                    if (bestCc >= 0)
-                    {
-                        CompleteRecordingWithDescriptor($"Midi CC {bestCc}", dg);
+                        CompleteRecordingWithDescriptor(turned, dg);
                         return;
                     }
                     if (_paramTarget == ParamTarget.None

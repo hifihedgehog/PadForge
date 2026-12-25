@@ -563,6 +563,7 @@ namespace PadForge.Services
         /// finalize path.</summary>
         private List<MacroItem.TriggerInputEntry> _recordedInputEntries;
         private RecordedCombo<MacroItem.TriggerInputEntry> _recordedCombo;
+        private Dictionary<Guid, RecordedKnobs> _recordedKnobs;
 
         // ── Per-device axis-deflection tracking for multi-device combos ──
         // Buttons + POVs are rebuilt each frame from current state; axes
@@ -20936,6 +20937,7 @@ namespace PadForge.Services
             _recordedPovs = new HashSet<string>();
             _recordedInputEntries = new List<MacroItem.TriggerInputEntry>();
             _recordedCombo = new RecordedCombo<MacroItem.TriggerInputEntry>(IsPartOfRecorded);
+            _recordedKnobs = new Dictionary<Guid, RecordedKnobs>();
             _perDeviceAxisBaseline = new Dictionary<Guid, int[]>();
             _perDeviceAxisCandidates = new Dictionary<Guid, AxisCandidate>();
             _recordedPerDeviceAxisEntries = new List<MacroItem.TriggerInputEntry>();
@@ -21095,6 +21097,7 @@ namespace PadForge.Services
             _recordedPovs = null;
             _recordedInputEntries = null;
             _recordedCombo = null;
+            _recordedKnobs = null;
             _perDeviceAxisBaseline = null;
             _perDeviceAxisCandidates = null;
             _recordedPerDeviceAxisEntries = null;
@@ -21429,6 +21432,28 @@ namespace PadForge.Services
                                         Pov = $"{p}:{PadForge.Engine.Common.Mapping.SourceCoercion.GripPov(ud.InstanceGuidString, _recordingPadIndex, povs[p])}"
                                     });
                             }
+                        }
+
+                        // A MIDI device's keys, and its knobs and pedals,
+                        // which stay in the recording as an axis does.
+                        if (ud.InputState.Midi is { } midi)
+                        {
+                            for (int n = 0; n < midi.Notes.Length; n++)
+                                if (midi.Notes[n])
+                                    currentEntries.Add(new MacroItem.TriggerInputEntry
+                                    {
+                                        DeviceGuid = ud.InstanceGuid,
+                                        SourceDescriptor = "Midi Note " + n
+                                    });
+                            if (!_recordedKnobs.TryGetValue(ud.InstanceGuid, out var knobs))
+                                _recordedKnobs[ud.InstanceGuid] = knobs = new RecordedKnobs(midi.Clone());
+                            string turned = knobs.Look(midi, steps: true);
+                            if (turned != null)
+                                _recordedPerDeviceAxisEntries.Add(new MacroItem.TriggerInputEntry
+                                {
+                                    DeviceGuid = ud.InstanceGuid,
+                                    SourceDescriptor = turned
+                                });
                         }
                     }
                 }

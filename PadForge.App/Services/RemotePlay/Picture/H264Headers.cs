@@ -53,7 +53,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// anew.</summary>
         private static byte[] Ending(ReadOnlySpan<byte> set)
         {
-            const int Baseline = 66, Main = 77, Extended = 88, Unnamed = 5, Bt709 = 1;
+            const int Baseline = 66, Main = 77, Extended = 88;
             var bits = new SetBits(set);
             uint profile = bits.Take(16) & 0xFF;
             bits.Take(16); // the constraints and the level
@@ -66,7 +66,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 bits.Take(1);
                 if (bits.Take(1) != 0)
                     for (int list = 0; list < 8; list++)
-                        if (bits.Take(1) != 0) bits.Scaling(list < 6 ? 16 : 64);
+                        if (bits.Take(1) != 0) PassList(bits, list < 6 ? 16 : 64);
             }
             bits.Number();
             uint order = bits.Number();
@@ -87,13 +87,7 @@ namespace PadForge.Services.RemotePlay.Picture
             if (bits.Take(1) != 0) for (int side = 0; side < 4; side++) bits.Number();
 
             bits.Cut();
-            bits.Put(1, 1);
-            bits.Put(0, 2); // no shape of the pixels, no overscan
-            bits.Put(1, 1);
-            bits.Put(Unnamed, 3);
-            bits.Put(0, 1); // 16 to 235
-            bits.Put(1, 1);
-            bits.Put(Bt709 << 16 | Bt709 << 8 | Bt709, 24);
+            bits.PutColors();
             bits.Put(0, 5); // no place of the colors, no clock, no buffer models, no fields
             bits.Put(1, 1);
             bits.Put(1, 1); // motion may point outside. The four numbers after it are what holds without them.
@@ -106,80 +100,13 @@ namespace PadForge.Services.RemotePlay.Picture
             return bits.ToSet();
         }
 
-        /// <summary>Reads a parameter set from its start and writes at its end.
-        /// In the bytes a 3 stands after two zeros, so that no start code comes
-        /// up by chance (7.4.1.1).</summary>
-        private sealed class SetBits
+        /// <summary>Passes over one scaling list (7.3.2.1.1.1).</summary>
+        private static void PassList(SetBits bits, int count)
         {
-            private readonly List<bool> _bits = new();
-            private int _at;
-
-            public SetBits(ReadOnlySpan<byte> set)
+            for (int i = 0, next = 8, last = 8; i < count && next != 0; i++)
             {
-                int zeros = 0;
-                foreach (byte b in set)
-                {
-                    if (zeros >= 2 && b == 3) { zeros = 0; continue; }
-                    zeros = b == 0 ? zeros + 1 : 0;
-                    Put(b, 8);
-                }
-            }
-
-            public uint Take(int count)
-            {
-                uint value = 0;
-                for (; count > 0; count--) value = value << 1 | (_bits[_at++] ? 1u : 0);
-                return value;
-            }
-
-            /// <summary>Exp-Golomb (9.1): as many zeros as bits follow the first
-            /// one.</summary>
-            public uint Number()
-            {
-                int zeros = 0;
-                while (Take(1) == 0) zeros++;
-                return (1u << zeros) - 1 + Take(zeros);
-            }
-
-            /// <summary>Passes over one scaling list (7.3.2.1.1.1).</summary>
-            public void Scaling(int count)
-            {
-                for (int i = 0, next = 8, last = 8; i < count && next != 0; i++)
-                {
-                    uint number = Number();
-                    next = last + (int)((number & 1) != 0 ? (number + 1) / 2 : 0 - number / 2) & 0xFF;
-                    if (next != 0) last = next;
-                }
-            }
-
-            /// <summary>Nothing after the last bit that was taken stays.</summary>
-            public void Cut() => _bits.RemoveRange(_at, _bits.Count - _at);
-
-            public void Put(uint value, int count)
-            {
-                while (--count >= 0) _bits.Add((value >> count & 1) != 0);
-            }
-
-            public void PutNumber(uint value)
-            {
-                int zeros = System.Numerics.BitOperations.Log2(value + 1);
-                Put(value + 1, 2 * zeros + 1);
-            }
-
-            public byte[] ToSet()
-            {
-                Put(1, 1);
-                while (_bits.Count % 8 != 0) _bits.Add(false);
-                var set = new List<byte>();
-                int zeros = 0;
-                for (_at = 0; _at < _bits.Count;)
-                {
-                    byte b = (byte)Take(8);
-                    if (zeros >= 2 && b <= 3) { set.Add(3); zeros = 0; }
-                    zeros = b == 0 ? zeros + 1 : 0;
-                    set.Add(b);
-                }
-                return set.ToArray();
+                next = last + bits.Signed() & 0xFF;
+                if (next != 0) last = next;
             }
         }
     }

@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 using static PadForge.Services.RemotePlay.Picture.Com;
@@ -7,7 +8,7 @@ using static PadForge.Services.RemotePlay.Picture.MediaFoundation;
 
 namespace PadForge.Services.RemotePlay.Watch
 {
-    /// <summary>An H.264 decoder of one stream. It is used from one
+    /// <summary>A decoder of one stream. It is used from one
     /// thread.</summary>
     internal interface IPictureDecoder : IDisposable
     {
@@ -20,9 +21,9 @@ namespace PadForge.Services.RemotePlay.Watch
     }
 
     /// <summary>Opens a decoder. When it cannot, it throws.</summary>
-    /// <param name="processor">The processor decodes and not the graphics
-    /// card.</param>
-    internal delegate IPictureDecoder DecoderMaker(StreamGpu gpu, bool processor);
+    /// <param name="processor">The processor decodes and not the graphics card,
+    /// which it does in H.264 alone.</param>
+    internal delegate IPictureDecoder DecoderMaker(StreamGpu gpu, PictureCodec codec, bool processor);
 
     /// <summary>
     /// The H.264 decoder that comes with Windows, the only one every PC has. It
@@ -38,9 +39,7 @@ namespace PadForge.Services.RemotePlay.Watch
     /// </summary>
     internal sealed unsafe class WindowsDecoder : IPictureDecoder
     {
-        private static readonly Guid
-            IID_ID3D11VideoDevice = new("10EC4D5B-975A-4689-B9E4-D0AAC30FE333"),
-            H264Profile = new("1b81be68-a0c7-11d3-b984-00c04f2e73c5"); // D3D11_DECODER_PROFILE_H264_VLD_NOFGT
+        private static readonly Guid H264Profile = new("1b81be68-a0c7-11d3-b984-00c04f2e73c5"); // D3D11_DECODER_PROFILE_H264_VLD_NOFGT
 
         private readonly StreamGpu _gpu;
         private readonly bool _processor;
@@ -187,10 +186,6 @@ namespace PadForge.Services.RemotePlay.Watch
             _outcome = Sample(_memory, 0, 1);
         }
 
-        /// <summary>D3D11_VIDEO_DECODER_DESC.</summary>
-        [StructLayout(LayoutKind.Sequential)]
-        private struct DecoderDesc { public Guid Profile; public int Width, Height; public uint Format; }
-
         /// <summary>Whether the card decodes pictures of a size. Making a decoder
         /// shows it (CanCreateDecoder in Firefox's DXVA2Manager.cpp). Windows'
         /// decoder reports no error when the card refuses. It gives nothing for
@@ -198,10 +193,10 @@ namespace PadForge.Services.RemotePlay.Watch
         /// frame.</summary>
         private bool CardDecodes(int width, int height)
         {
-            nint video = Query(_gpu.Device, IID_ID3D11VideoDevice), decoder = 0;
+            nint video = Query(_gpu.Device, HevcDecoder.IID_ID3D11VideoDevice), decoder = 0;
             if (video == 0) return false;
             var desc = new DecoderDesc { Profile = H264Profile, Width = width, Height = height, Format = StreamGpu.FormatNv12 };
-            byte* config = stackalloc byte[100]; // D3D11_VIDEO_DECODER_CONFIG
+            byte* config = stackalloc byte[HevcDecoder.ConfigSize];
             bool made = ((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, uint, byte*, int>)Slot(video, 15))(video, &desc, 0, config) >= 0 // GetVideoDecoderConfig
                 && ((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, byte*, nint*, int>)Slot(video, 3))(video, &desc, config, &decoder) >= 0; // CreateVideoDecoder
             Release(ref decoder);
@@ -224,9 +219,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     uint slice;
                     Check(((delegate* unmanaged[Stdcall]<nint, Guid*, nint*, int>)Slot(surface, 3))(surface, &iid, &texture), "IMFDXGIBuffer::GetResource");
                     Check(((delegate* unmanaged[Stdcall]<nint, uint*, int>)Slot(surface, 4))(surface, &slice), "GetSubresourceIndex");
-                    uint* part = stackalloc uint[6] { 0, 0, 0, (uint)_width, (uint)_height, 1 }; // D3D11_BOX: left, top, front, right, bottom, back
-                    ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, uint, nint, uint, uint*, void>)Slot(_gpu.Context, 46))(
-                        _gpu.Context, into.Texture, 0, 0, 0, 0, texture, slice, part); // CopySubresourceRegion
+                    _gpu.Copy(texture, slice, 0, 0, _width, _height, into.Texture);
                 }
             }
             finally

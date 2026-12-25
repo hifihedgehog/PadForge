@@ -219,6 +219,7 @@ namespace PadForge.Tests
         private const string ScreenCapture = Input + "ScreenColor/ScreenColorSource.cs";
         private const string PlayPictures = Services + "RemotePlay/Picture/DisplayPictures.cs";
         private const string PlayVideo = Services + "RemotePlay/Picture/MediaFoundation.cs";
+        private const string PlayHevc = Services + "RemotePlay/Watch/HevcDecoder.cs";
         private const string PlayOutputs = Services + "RemotePlay/Sound/PcOutputs.cs";
         private const string PlayMute = Services + "RemotePlay/Sound/PcMute.cs";
         private const string KeyboardLayout = "PadForge.App/Common/ConfigImport/DirectInputKeys.cs";
@@ -705,6 +706,7 @@ namespace PadForge.Tests
             // Remote Play's picture of a display, and the graphics card that encodes or decodes one.
             new object[] { PlayPictures, "private bool Open()", "if (ScreenColorSource.OffLimitsForTest) return false;" },
             new object[] { PlayVideo, "public static nint UseCard(nint transform, StreamGpu gpu)", "if (OffLimitsForTest) throw new InvalidOperationException(" },
+            new object[] { PlayHevc, "private void Open(int width, int height, int surfaces)", "if (MediaFoundation.OffLimitsForTest) throw new InvalidOperationException(" },
         };
 
         [Theory]

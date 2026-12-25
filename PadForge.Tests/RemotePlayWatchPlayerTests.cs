@@ -13,6 +13,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using PadForge.Common.Input.ScreenColor;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
@@ -102,6 +103,9 @@ namespace PadForge.Tests
             public volatile LinkTalk Talk;
             public volatile LinkStream Stream;
             public readonly ConcurrentQueue<string> Heard = new();
+            /// <summary>What it encodes with: the favorite of the PC that
+            /// watches.</summary>
+            public volatile PictureCodec Codec;
             public volatile bool WantsKey;
             public volatile int Asks, Reports;
             private volatile int _slot;
@@ -115,6 +119,7 @@ namespace PadForge.Tests
                 {
                     Heard.Enqueue(json);
                     var message = JsonDocument.Parse(json).RootElement;
+                    if (LinkStreamWish.Read(message) is { } wish && wish.Codecs[0].Codec != Codec) (Codec, WantsKey) = (wish.Codecs[0].Codec, true);
                     switch (message.GetProperty("type").GetString())
                     {
                         case "ask" when answer != null:
@@ -154,15 +159,20 @@ namespace PadForge.Tests
             public bool Idle => Volatile.Read(ref _sender) is not { Waiting: > 0 };
 
             /// <summary>Sends a picture. False while nobody watches.</summary>
-            public bool Send(byte[] picture)
+            public bool Send(byte[] picture, PictureCodec codec = PictureCodec.H264)
             {
                 if (Volatile.Read(ref _sender) is not { } sender) return false;
-                sender.SendVideo(picture, MediaClock.Now);
+                sender.SendVideo(picture, MediaClock.Now, codec);
                 return true;
             }
 
             /// <summary>Sends 10 ms of sound.</summary>
             public void Send(ReadOnlyMemory<byte> opus, long time) => Volatile.Read(ref _sender)?.SendAudio(opus, time);
+
+            /// <summary>The first byte of a key frame in each codec: a sequence
+            /// parameter set of H.264, and a video parameter set of
+            /// HEVC.</summary>
+            public const byte H264Key = 0x67, HevcKey = 0x40;
 
             /// <summary>Sends a made-up picture, which <see cref="MadeUpDecoder"/>
             /// knows, and a key frame when one is wanted. Its number is in the
@@ -170,8 +180,11 @@ namespace PadForge.Tests
             public bool Send(int number)
             {
                 bool key = WantsKey;
-                byte[] slice = [0, 0, 0, 1, key ? (byte)0x65 : (byte)0x41, .. Enumerable.Repeat((byte)7, 600), (byte)(0x80 | number >> 7), (byte)(0x80 | number & 0x7F)];
-                if (!Send(key ? [0, 0, 0, 1, 0x67, 1, 2, 3, 0, 0, 0, 1, 0x68, 4, .. slice] : slice)) return false;
+                var codec = Codec;
+                byte[] sets = [], head = [key ? (byte)0x65 : (byte)0x41];
+                if (codec == PictureCodec.Hevc) head = [key ? (byte)0x26 : (byte)0x02, 1];
+                if (key) sets = codec == PictureCodec.Hevc ? [0, 0, 0, 1, HevcKey, 1, 2, 0, 0, 0, 1, 0x42, 1, 3, 0, 0, 0, 1, 0x44, 1, 4] : [0, 0, 0, 1, H264Key, 1, 2, 3, 0, 0, 0, 1, 0x68, 4];
+                if (!Send([.. sets, 0, 0, 0, 1, .. head, .. Enumerable.Repeat((byte)7, 600), (byte)(0x80 | number >> 7), (byte)(0x80 | number & 0x7F)], codec)) return false;
                 if (key) WantsKey = false;
                 return true;
             }
@@ -195,19 +208,21 @@ namespace PadForge.Tests
 
         /// <summary>Knows a made-up picture by its number, and makes a gray one
         /// of that brightness.</summary>
-        private sealed class MadeUpDecoder(ThisPc pc, StreamGpu gpu) : IPictureDecoder
+        private sealed class MadeUpDecoder(ThisPc pc, StreamGpu gpu, PictureCodec codec) : IPictureDecoder
         {
             public volatile bool Gone;
+            public PictureCodec Codec => codec;
 
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
             {
                 const uint Staging = 3, ProcessorWrites = 0x10000;
+                if (codec == PictureCodec.Hevc && pc.HevcBreaks) throw new InvalidOperationException("SubmitDecoderBuffers 0x80004005");
                 pc.Decodes = true;
                 pc.MayDecode.Wait();
                 Thread.Sleep(pc.Takes);
                 var (width, height) = pc.Size;
                 int number = (bytes[^2] & 0x7F) << 7 | bytes[^1] & 0x7F;
-                pc.Decoded.Enqueue((number, bytes[..8].Contains((byte)0x67)));
+                pc.Decoded.Enqueue((number, bytes[4] == (codec == PictureCodec.Hevc ? OtherPc.HevcKey : OtherPc.H264Key)));
                 nint planes = gpu.Texture(width, height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
                 Assert.Equal(0, gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
                 for (int y = 0; y < height * 3 / 2; y++) mapped.Row(y, width).Fill((byte)(y < height ? number : 128));
@@ -231,6 +246,8 @@ namespace PadForge.Tests
             public readonly ManualResetEventSlim MayDecode = new(true);
             /// <summary>The made-up decoder has been given a picture.</summary>
             public volatile bool Decodes;
+            /// <summary>The made-up decoder fails from now on in HEVC.</summary>
+            public volatile bool HevcBreaks;
             /// <summary>How many milliseconds the made-up decoder takes for a
             /// picture, and the size of it.</summary>
             public int Takes;
@@ -262,8 +279,10 @@ namespace PadForge.Tests
             /// <param name="linked">The other PC is linked.</param>
             /// <param name="answer">What the other PC says to a request in place
             /// of allowing it.</param>
+            /// <param name="hevc">The largest picture in HEVC that the graphics
+            /// card decodes. Nothing for one that decodes none.</param>
             public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue,
-                bool linked = true, string answer = null)
+                bool linked = true, string answer = null, (int Width, int Height) hevc = default)
             {
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
@@ -274,12 +293,12 @@ namespace PadForge.Tests
                     var display = new MadeUpDisplay(open, card?.Invoke() ?? 1);
                     Displays.Enqueue(display);
                     return display;
-                }, decoder ?? ((gpu, _) =>
+                }, decoder ?? ((gpu, codec, _) =>
                 {
-                    var made = new MadeUpDecoder(this, gpu);
+                    var made = new MadeUpDecoder(this, gpu, codec);
                     Decoders.Enqueue(made);
                     return made;
-                }), speak, mostWait);
+                }), speak, mostWait, _ => hevc);
                 int thread = Environment.CurrentManagedThreadId;
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
                 Player.Moves += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Moves++; };
@@ -437,7 +456,7 @@ namespace PadForge.Tests
             const int Width = 640, Height = 360, Pictures = 40;
             using var card = new Card();
             var sent = Screens.Stream(card, Width, Height, Pictures);
-            using var pc = new ThisPc(card.Gpu.Share, () => card.Gpu.Luid, (gpu, processor) => new WindowsDecoder(gpu, processor));
+            using var pc = new ThisPc(card.Gpu.Share, () => card.Gpu.Luid, (gpu, _, processor) => new WindowsDecoder(gpu, processor));
             Assert.Null(pc.Player.Still());
             Until(() => !pc.Displays.IsEmpty, "the display was not looked for"); // from here on the pictures wait for the decoder
             int last = 0;
@@ -458,27 +477,69 @@ namespace PadForge.Tests
             Until(() => pc.Display.On, "the display may go off");
         });
 
-        /// <summary>The other PC is quicker than this one's graphics card. A
-        /// second of pictures waits for the card, and nothing has to be sent
-        /// again. As many come at once when a lost packet of an old one is
-        /// there.</summary>
+        /// <summary>No display is on, so nobody knows which graphics card will
+        /// show the picture. The other PC is asked all the same. A second of
+        /// pictures waits for the card, and nothing has to be sent again. As many
+        /// come at once when a lost packet of an old one is there.</summary>
         [Fact]
         public void PicturesThatComeBeforeTheCard_WaitForIt() => OnSta(() =>
         {
             using var card = new Card();
-            using var opens = new ManualResetEventSlim();
-            using var pc = new ThisPc(() =>
-            {
-                opens.Wait(s_patience);
-                return card.Gpu.Share();
-            });
+            bool on = false;
+            using var pc = new ThisPc(card.Gpu.Share, () => Volatile.Read(ref on) ? 1 : throw new ScreenGrabberUnavailable("No display is on."));
             int number = 0;
             Until(() => pc.There.Send(number + 1) && ++number == 60, "the other PC was not asked");
             Until(() => pc.Everything, "the pictures are still on their way");
-            opens.Set();
+            Volatile.Write(ref on, true);
             Until(() => pc.Number() == 60, "the last picture is not in the window");
             Assert.Equal(Enumerable.Range(1, 60).Select(n => (n, n == 1)), pc.Decoded);
             Assert.False(pc.There.WantsKey);
+        });
+
+        /// <summary>A decoder can take a tenth of a second to open. The other PC
+        /// is asked before that and gets its picture ready meanwhile, which finds
+        /// the decoder open when it comes.</summary>
+        [Fact]
+        public void WhileTheDecoderOpens_TheOtherPcHasBeenAsked() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var mayOpen = new ManualResetEventSlim();
+            int opens = 0;
+            using var pc = new ThisPc(card.Gpu.Share, decoder: (_, _, _) =>
+            {
+                Interlocked.Increment(ref opens);
+                mayOpen.Wait();
+                throw new InvalidOperationException("none");
+            });
+            try { Until(() => Volatile.Read(ref opens) > 0 && pc.There.Asks > 0, "the other PC was not asked, or the decoder waits for a picture"); }
+            finally { mayOpen.Set(); }
+        });
+
+        /// <summary>The first request says what the window's graphics card
+        /// decodes, HEVC ahead of H.264, and so the picture is in HEVC from the
+        /// start. When the card's decoder fails, the other PC hears it on the same
+        /// line, and the picture goes on in H.264. Nobody is asked anew, and the
+        /// window has nothing to say.</summary>
+        [Fact]
+        public void HevcThatFails_GoesOnInH264() => OnSta(() =>
+        {
+            LinkCodec h264 = default(LinkStreamWish).Codecs[0], hevc = new(PictureCodec.Hevc, 4096, 2304);
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, hevc: (4096, 2304));
+            LinkStreamWish[] Wishes() => pc.There.Heard.Select(said => LinkStreamWish.Read(JsonDocument.Parse(said).RootElement)).OfType<LinkStreamWish>().ToArray();
+            pc.See(1);
+            pc.See(2);
+            Assert.Equal([PictureCodec.Hevc], pc.Decoders.Select(d => d.Codec));
+            Assert.Equal(new[] { hevc, h264 }, Assert.Single(Wishes()).Codecs);
+
+            pc.HevcBreaks = true;
+            pc.See(3);
+            Assert.Equal((3, true), pc.Decoded.Last());
+            Assert.Equal([PictureCodec.Hevc, PictureCodec.H264], pc.Decoders.Select(d => d.Codec));
+            Assert.Equal(h264, Assert.Single(Wishes()[1].Codecs));
+            pc.See(4);
+            Assert.Equal((4, false), pc.Decoded.Last());
+            Assert.Equal((2, 1, 0), (Wishes().Length, pc.There.Asks, pc.Fails.Count));
         });
 
         /// <summary>The user makes the window wider, or wants no black beside the
@@ -638,7 +699,7 @@ namespace PadForge.Tests
         public void APictureThatCannotBeDecoded_IsSaidOnce() => OnSta(() =>
         {
             using var card = new Card();
-            using var pc = new ThisPc(card.Gpu.Share, decoder: (_, _) => throw new InvalidOperationException("none"));
+            using var pc = new ThisPc(card.Gpu.Share, decoder: (_, _, _) => throw new InvalidOperationException("none"));
             int number = 0;
             Until(() =>
             {
@@ -668,7 +729,7 @@ namespace PadForge.Tests
             {
                 Interlocked.Increment(ref opened);
                 throw new InvalidOperationException("0x887A0004");
-            }, decoder: (_, _) => throw new InvalidOperationException($"decoder {++decoders}"));
+            }, decoder: (_, _, _) => throw new InvalidOperationException($"decoder {++decoders}"));
             Until(() => pc.Fails.Count > 0, "the window was not told");
             Assert.Equal([WatchPlayer.NoGraphics], pc.Fails);
             Assert.Equal((10, 0), (Volatile.Read(ref opened), decoders));

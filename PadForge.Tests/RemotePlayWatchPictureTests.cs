@@ -238,12 +238,13 @@ namespace PadForge.Tests
             using var card = new Card();
             using var decoder = new WatchDecoder(() => { });
             using var picture = new WatchPicture();
-            decoder.Use(card.Gpu, 0);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(0);
             Assert.True(decoder.OnProcessor);
             int number = 0;
             foreach (byte[] sent in Stream(card, 640, 360, 4))
             {
-                Assert.True(decoder.Decode(sent, number == 0, picture, 0));
+                Assert.True(decoder.Decode(sent, PictureCodec.H264, number == 0, picture, 0));
                 Assert.Equal(++number, Look(card, picture).Number);
             }
         }
@@ -258,29 +259,29 @@ namespace PadForge.Tests
             using var picture = new WatchPicture();
             var opened = new List<(bool Processor, MadeUpDecoder Decoder)>();
             int asked = 0;
-            using var decoder = new WatchDecoder(() => asked++, (_, processor) =>
+            using var decoder = new WatchDecoder(() => asked++, (_, _, processor) =>
             {
                 var made = new MadeUpDecoder(b => b != 0xFF || processor ? true : throw new InvalidOperationException("ProcessOutput 0x887A0005"));
                 opened.Add((processor, made));
                 return made;
             });
-            decoder.Use(card.Gpu, 0);
+            decoder.Use(card.Gpu);
             asked = 0;
 
-            Assert.True(decoder.Decode([1], true, picture, 1));
-            Assert.True(decoder.Decode([2], false, picture, 2));
-            Assert.False(decoder.Decode([0xFF], false, picture, 3));
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 1));
+            Assert.True(decoder.Decode([2], PictureCodec.H264, false, picture, 2));
+            Assert.False(decoder.Decode([0xFF], PictureCodec.H264, false, picture, 3));
             Assert.Equal(1, asked);
             Assert.True(opened[0].Decoder.Gone);
-            Assert.False(decoder.Decode([4], false, picture, 4));
+            Assert.False(decoder.Decode([4], PictureCodec.H264, false, picture, 4));
             Assert.Single(opened);
-            Assert.True(decoder.Decode([5], true, picture, 5));
+            Assert.True(decoder.Decode([5], PictureCodec.H264, true, picture, 5));
             Assert.False(decoder.OnProcessor);
 
-            Assert.False(decoder.Decode([0xFF], false, picture, 6));
+            Assert.False(decoder.Decode([0xFF], PictureCodec.H264, false, picture, 6));
             Assert.True(decoder.OnProcessor);
-            Assert.True(decoder.Decode([7], true, picture, 7));
-            Assert.True(decoder.Decode([0xFF], false, picture, 8));
+            Assert.True(decoder.Decode([7], PictureCodec.H264, true, picture, 7));
+            Assert.True(decoder.Decode([0xFF], PictureCodec.H264, false, picture, 8));
             Assert.Equal([false, false, true], opened.Select(o => o.Processor));
             Assert.Equal(2, asked);
             Assert.False(decoder.Failed);
@@ -298,7 +299,7 @@ namespace PadForge.Tests
             using var picture = new WatchPicture();
             var opened = new List<(bool Processor, MadeUpDecoder Decoder)>();
             int asked = 0;
-            using var decoder = new WatchDecoder(() => asked++, (_, processor) =>
+            using var decoder = new WatchDecoder(() => asked++, (_, _, processor) =>
             {
                 Assert.All(opened, o => Assert.True(o.Decoder.Gone));
                 var made = new MadeUpDecoder(b => b == Broken ? throw new InvalidOperationException()
@@ -306,15 +307,15 @@ namespace PadForge.Tests
                 opened.Add((processor, made));
                 return made;
             });
-            decoder.Use(card.Gpu, 0);
-            Assert.False(decoder.Decode([Broken], true, picture, 1));
-            Assert.True(decoder.Decode([1], true, picture, 2));
+            decoder.Use(card.Gpu);
+            Assert.False(decoder.Decode([Broken], PictureCodec.H264, true, picture, 1));
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 2));
             asked = 0;
-            Assert.True(decoder.Decode([Large], true, picture, 3));
-            Assert.True(decoder.Decode([Large], false, picture, 4));
+            Assert.True(decoder.Decode([Large], PictureCodec.H264, true, picture, 3));
+            Assert.True(decoder.Decode([Large], PictureCodec.H264, false, picture, 4));
             Assert.Equal((true, 0), (decoder.OnProcessor, asked));
-            Assert.False(decoder.Decode([Broken], false, picture, 5));
-            Assert.True(decoder.Decode([Large], true, picture, 6));
+            Assert.False(decoder.Decode([Broken], PictureCodec.H264, false, picture, 5));
+            Assert.True(decoder.Decode([Large], PictureCodec.H264, true, picture, 6));
             Assert.Equal([false, false, true, true], opened.Select(o => o.Processor));
         }
 
@@ -325,12 +326,12 @@ namespace PadForge.Tests
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (_, _) => new MadeUpDecoder(b => b != 0xFF ? true : throw new InvalidOperationException()));
-            decoder.Use(card.Gpu, 0);
+            using var decoder = new WatchDecoder(() => { }, (_, _, _) => new MadeUpDecoder(b => b != 0xFF ? true : throw new InvalidOperationException()));
+            decoder.Use(card.Gpu);
             for (long now = 1; now < 20 * WatchDecoder.TroubleLife; now += WatchDecoder.TroubleLife + 1)
             {
-                Assert.True(decoder.Decode([1], true, picture, now));
-                Assert.False(decoder.Decode([0xFF], false, picture, now));
+                Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, now));
+                Assert.False(decoder.Decode([0xFF], PictureCodec.H264, false, picture, now));
             }
             Assert.False(decoder.OnProcessor);
         }
@@ -344,23 +345,23 @@ namespace PadForge.Tests
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (gpu, _) =>
+            using var decoder = new WatchDecoder(() => { }, (gpu, _, _) =>
             {
                 void Work() { if (gpu.Ended) throw new InvalidOperationException("0x887A0005"); }
                 Work();
                 return new MadeUpDecoder(_ => { Work(); return true; });
-            });
+            }, _ => default);
             int now = 0;
             for (int time = 0; time < 3; time++)
             {
                 using var before = new LostCard(card.Gpu);
-                decoder.Use(before.Gpu, ++now);
-                Assert.True(decoder.Decode([1], true, picture, ++now));
+                decoder.Use(before.Gpu);
+                Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, ++now));
                 before.Lost = true;
-                for (int i = 0; i < 6; i++) Assert.False(decoder.Decode([1], true, picture, ++now));
+                for (int i = 0; i < 6; i++) Assert.False(decoder.Decode([1], PictureCodec.H264, true, picture, ++now));
             }
-            decoder.Use(card.Gpu, ++now);
-            Assert.True(decoder.Decode([1], true, picture, ++now));
+            decoder.Use(card.Gpu);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, ++now));
             Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
         }
 
@@ -372,18 +373,18 @@ namespace PadForge.Tests
             using var card = new Card();
             using var picture = new WatchPicture();
             int asked = 0, opened = 0;
-            using var decoder = new WatchDecoder(() => asked++, (_, processor) =>
+            using var decoder = new WatchDecoder(() => asked++, (_, _, processor) =>
             {
                 opened++;
                 return processor ? new MadeUpDecoder(_ => throw new InvalidOperationException("ProcessInput")) : throw new InvalidOperationException("none");
             });
-            decoder.Use(card.Gpu, 0);
-            Assert.False(decoder.Decode([1], true, picture, 1));
+            decoder.Use(card.Gpu);
+            Assert.False(decoder.Decode([1], PictureCodec.H264, true, picture, 1));
             Assert.False(decoder.Failed);
-            Assert.False(decoder.Decode([2], true, picture, 2));
+            Assert.False(decoder.Decode([2], PictureCodec.H264, true, picture, 2));
             Assert.True(decoder.Failed);
             (asked, opened) = (0, 0);
-            Assert.False(decoder.Decode([3], true, picture, 3));
+            Assert.False(decoder.Decode([3], PictureCodec.H264, true, picture, 3));
             Assert.Equal((0, 0), (asked, opened));
         }
 
@@ -396,15 +397,230 @@ namespace PadForge.Tests
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (_, processor) =>
+            using var decoder = new WatchDecoder(() => { }, (_, _, processor) =>
             {
                 int taken = 0;
                 return new MadeUpDecoder(_ => processor || ++taken > 8);
             });
-            decoder.Use(card.Gpu, 0);
+            decoder.Use(card.Gpu);
             int given = 0;
-            while (!decoder.Decode([1], true, picture, 1)) Assert.InRange(++given, 1, 2 * (WatchDecoder.MostSilent + 1));
+            while (!decoder.Decode([1], PictureCodec.H264, true, picture, 1)) Assert.InRange(++given, 1, 2 * (WatchDecoder.MostSilent + 1));
             Assert.True(decoder.OnProcessor);
+        }
+
+        // ─────────────────────────────────────────────
+        //  HEVC, and then H.264
+        // ─────────────────────────────────────────────
+
+        /// <summary>HEVC is over at its first failure, because the other PC has
+        /// H.264 for this one. It is not asked for a key frame in HEVC before
+        /// that. What it had sent in HEVC until it heard of it is passed over. The
+        /// card is not left for the processor by this, and the next device of the
+        /// same card knows about it.</summary>
+        [Fact]
+        public void HevcThatFails_IsLeftForH264()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            int asked = 0, looked = 0;
+            using var decoder = new WatchDecoder(() => asked++, (_, codec, processor) =>
+            {
+                var made = new MadeUpDecoder(b => b != 0xFF ? true : throw new InvalidOperationException("SubmitDecoderBuffers 0x80004005"));
+                opened.Add((codec, processor, made));
+                return made;
+            }, _ =>
+            {
+                looked++;
+                return (4096, 2304);
+            });
+            decoder.Use(card.Gpu);
+            Assert.Equal((4096, 2304), decoder.Hevc);
+            asked = 0;
+
+            Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
+            Assert.True(decoder.Decode([2], PictureCodec.Hevc, false, picture, 2));
+            Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, false, picture, 3));
+            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.True(opened[0].Decoder.Gone);
+            Assert.False(decoder.Decode([4], PictureCodec.Hevc, false, picture, 4));
+            Assert.False(decoder.Decode([5], PictureCodec.Hevc, true, picture, 5));
+            Assert.True(decoder.Decode([6], PictureCodec.H264, true, picture, 6));
+            Assert.True(decoder.Decode([7], PictureCodec.H264, false, picture, 7));
+            Assert.Equal([(PictureCodec.Hevc, false), (PictureCodec.H264, false)], opened.Select(o => (o.Codec, o.Processor)));
+            Assert.Equal((0, false, false), (asked, decoder.OnProcessor, decoder.Failed));
+
+            decoder.Use(card.Gpu);
+            decoder.Prepare(8);
+            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.Equal((3, PictureCodec.H264, 1), (opened.Count, opened[^1].Codec, looked));
+        }
+
+        /// <summary>A card whose HEVC decoder does not even open is no reason to
+        /// show nothing.</summary>
+        [Fact]
+        public void HevcThatDoesNotOpen_IsLeftForH264()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (_, codec, _) => codec == PictureCodec.Hevc ? throw new NotSupportedException("none") : new MadeUpDecoder(_ => true), _ => (4096, 2304));
+            decoder.Use(card.Gpu);
+            Assert.Equal((4096, 2304), decoder.Hevc);
+            decoder.Prepare(0);
+            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.False(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
+            Assert.True(decoder.Decode([2], PictureCodec.H264, true, picture, 2));
+            Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
+        }
+
+        /// <summary>The window came to a graphics card that decodes smaller
+        /// pictures than the one before. The key frame that was asked for at once
+        /// still has the old size. That is no fault of the card, so HEVC goes on
+        /// with the next key frame, and nothing is decoded before it. A PC that
+        /// never sends a smaller one is asked for H.264.</summary>
+        [Theory]
+        [InlineData(1, true)]
+        [InlineData(WatchDecoder.MostSilent, true)]
+        [InlineData(WatchDecoder.MostSilent + 1, false)]
+        public void APictureTooLargeForTheNextCard_IsNoFaultOfIt(int large, bool goesOn)
+        {
+            const byte Large = 100;
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            int asked = 0;
+            using var decoder = new WatchDecoder(() => asked++, (_, _, _) => new MadeUpDecoder(b => b != Large ? true : throw new NotSupportedException("no HEVC decoder for 7680x4320")), _ => (4096, 2304));
+            decoder.Use(card.Gpu);
+            asked = 0;
+            for (int n = 1; n <= large; n++)
+            {
+                Assert.False(decoder.Decode([Large], PictureCodec.Hevc, true, picture, n));
+                Assert.False(decoder.Decode([1], PictureCodec.Hevc, false, picture, n));
+            }
+            Assert.Equal((goesOn ? large : WatchDecoder.MostSilent, goesOn ? (4096, 2304) : (0, 0)), (asked, decoder.Hevc));
+            Assert.Equal(goesOn, decoder.Decode([1], PictureCodec.Hevc, true, picture, large + 1));
+            Assert.Equal(goesOn, decoder.Decode([1], PictureCodec.Hevc, false, picture, large + 2));
+            Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
+        }
+
+        /// <summary>The other PC goes from one codec to the other and back, as
+        /// when its encoder for HEVC failed for a while. Each comes with a key
+        /// frame, has a decoder of its own, and the former one is gone by
+        /// then.</summary>
+        [Fact]
+        public void AnotherCodec_HasAnotherDecoder()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, MadeUpDecoder Decoder)>();
+            int asked = 0;
+            using var decoder = new WatchDecoder(() => asked++, (_, codec, _) =>
+            {
+                Assert.All(opened, o => Assert.True(o.Decoder.Gone));
+                var made = new MadeUpDecoder(_ => true);
+                opened.Add((codec, made));
+                return made;
+            }, _ => (4096, 2304));
+            decoder.Use(card.Gpu);
+            asked = 0;
+            int now = 0;
+            foreach (var codec in new[] { PictureCodec.Hevc, PictureCodec.H264, PictureCodec.Hevc })
+            {
+                Assert.True(decoder.Decode([1], codec, true, picture, ++now));
+                Assert.True(decoder.Decode([2], codec, false, picture, ++now));
+            }
+            Assert.Equal([PictureCodec.Hevc, PictureCodec.H264, PictureCodec.Hevc], opened.Select(o => o.Codec));
+            Assert.Equal((0, (4096, 2304)), (asked, decoder.Hevc));
+        }
+
+        /// <summary>A driver that starts again was not at fault, so the card is
+        /// still asked for HEVC afterward.</summary>
+        [Fact]
+        public void ADriverThatStartsAgain_KeepsHevc()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (gpu, _, _) => new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => (4096, 2304));
+            using (var before = new LostCard(card.Gpu))
+            {
+                decoder.Use(before.Gpu);
+                Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 2));
+                before.Lost = true;
+                Assert.False(decoder.Decode([2], PictureCodec.Hevc, false, picture, 3));
+                Assert.False(decoder.Decode([3], PictureCodec.Hevc, true, picture, 4));
+            }
+            decoder.Use(card.Gpu);
+            Assert.Equal((4096, 2304), decoder.Hevc);
+            Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 6));
+        }
+
+        /// <summary>A decoder that hangs the card has the driver end the device
+        /// two seconds later, and on the next device it does so again. Once a
+        /// minute is forgiven. At the second time within one the other PC is asked
+        /// for H.264, and a card that hangs in that too is left for the processor.
+        /// A driver that was updated and a card that another program hung have
+        /// nothing to do with the decoder.</summary>
+        [Theory]
+        [InlineData(0x887A0006, true)]  // DXGI_ERROR_DEVICE_HUNG
+        [InlineData(0x887A0020, true)]  // DXGI_ERROR_DRIVER_INTERNAL_ERROR
+        [InlineData(0x887A0005, false)] // DXGI_ERROR_DEVICE_REMOVED
+        [InlineData(0x887A0007, false)] // DXGI_ERROR_DEVICE_RESET
+        public void ADecoderThatHangsTheCardTwice_IsLeft(uint reason, bool atFault)
+        {
+            (int, int) all = (4096, 2304), left = atFault ? (0, 0) : all;
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (gpu, _, _) => new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => all);
+            long now = 0;
+            // The player finds the device gone and lets go of everything. The decoder may have found it first, with its next picture.
+            void Hang(PictureCodec codec, bool withANextPicture)
+            {
+                using var device = new LostCard(card.Gpu) { By = unchecked((int)reason) };
+                decoder.Use(device.Gpu);
+                Assert.True(decoder.Decode([1], codec, true, picture, now += 3 * MediaClock.Second));
+                device.Lost = true;
+                if (withANextPicture) Assert.False(decoder.Decode([2], codec, false, picture, now + 1));
+                decoder.Dispose();
+            }
+
+            Hang(PictureCodec.Hevc, withANextPicture: true);
+            Assert.Equal(all, decoder.Hevc);
+            now += WatchDecoder.TroubleLife;
+            Hang(PictureCodec.Hevc, withANextPicture: false);
+            Assert.Equal(all, decoder.Hevc);
+            Hang(PictureCodec.Hevc, withANextPicture: true);
+            Assert.Equal((left, false), (decoder.Hevc, decoder.OnProcessor));
+
+            Hang(PictureCodec.H264, withANextPicture: true);
+            Assert.False(decoder.OnProcessor);
+            Hang(PictureCodec.H264, withANextPicture: false);
+            Assert.Equal((left, atFault), (decoder.Hevc, decoder.OnProcessor));
+            // From here on the card only draws, and the processor's decoder has no part in what happens to it.
+            for (int i = 0; i < 3; i++) Hang(PictureCodec.H264, withANextPicture: i > 0);
+            Assert.Equal((atFault, false), (decoder.OnProcessor, decoder.Failed));
+        }
+
+        /// <summary>The driver fails already when the decoder is
+        /// opened.</summary>
+        [Fact]
+        public void ADecoderWhoseOpeningEndsTheDevice_IsLeftAtTheSecondTime()
+        {
+            using var card = new Card();
+            LostCard device = null;
+            using var decoder = new WatchDecoder(() => { }, (_, _, _) =>
+            {
+                device.Lost = true;
+                throw new InvalidOperationException("CreateVideoDecoder 0x887A0005");
+            }, _ => (4096, 2304));
+            for (int time = 1; time <= 2; time++)
+            {
+                using (device = new LostCard(card.Gpu) { By = StreamGpu.DriverFailed })
+                {
+                    decoder.Use(device.Gpu);
+                    decoder.Prepare(time);
+                    decoder.Dispose();
+                }
+                Assert.Equal(time < 2 ? (4096, 2304) : (0, 0), decoder.Hevc);
+            }
         }
 
         // ─────────────────────────────────────────────

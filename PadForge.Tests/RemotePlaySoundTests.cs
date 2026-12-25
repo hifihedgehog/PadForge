@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Concentus;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Sound;
@@ -848,7 +849,7 @@ namespace PadForge.Tests
             var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => [], (_, _) => { },
                 new PcSound(() => { var ear = new Ear(); lock (ears) ears.Add(ear); return ear; }));
             using var viewer = new Viewer();
-            RemotePlayStream Stream(int audio) => new(host, viewer, () => { }, Plan(audio), "640c", 1920, 1080, 60);
+            RemotePlayStream Stream(int audio) => new(host, viewer, () => { }, Plan(audio), "640c", new LinkStreamWish(0, 1920, 1080, 60));
             void Runs(int opened, bool on)
             {
                 Until(() => ears.Count == opened && ears[^1].Closed != on);

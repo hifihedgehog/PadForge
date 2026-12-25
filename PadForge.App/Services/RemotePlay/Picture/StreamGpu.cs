@@ -33,8 +33,8 @@ namespace PadForge.Services.RemotePlay.Picture
         public const uint FormatNv12 = 103;
 
         /// <summary>Who uses a texture: a shader reads it, a shader draws into
-        /// it, an encoder reads it (D3D11_BIND_FLAG).</summary>
-        public const uint ShaderReads = 0x8, ShaderDraws = 0x20, EncoderReads = 0x400;
+        /// it, a decoder does, an encoder reads it (D3D11_BIND_FLAG).</summary>
+        public const uint ShaderReads = 0x8, ShaderDraws = 0x20, DecoderDraws = 0x200, EncoderReads = 0x400;
 
         /// <summary>Another device can open the texture, and the two take turns
         /// (D3D11_RESOURCE_MISC_SHARED_KEYEDMUTEX).</summary>
@@ -50,12 +50,21 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Names the graphics card.</summary>
         public long Luid { get; }
 
+        /// <summary>Its maker and model as the PCI bus numbers them, and its
+        /// driver as Windows does, 32.0.101.5762 for one. What a driver is known
+        /// to get wrong goes by these.</summary>
+        public (uint Maker, uint Model, Version Driver) Card { get; }
+
+        /// <summary>The makers whose drivers have such faults.</summary>
+        public const uint Intel = 0x8086, Nvidia = 0x10DE, Amd = 0x1002;
+
         public StreamGpu(nint adapter)
         {
             const uint Bgra = 0x20, Video = 0x800;
             // The driver's own threads only cost here: NVIDIA's made 138 of them in place of 70, and a stream took 8 % of a core in place of 6.
             const uint NoDriverThreads = 0x8;
-            Luid = LuidOf(adapter);
+            (Luid, uint maker, uint model) = About(adapter);
+            Card = (maker, model, DriverOf(adapter));
             // Windows' own software renderer, all that a PC without a graphics driver has, refuses the video flag.
             try { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads | Video); }
             catch (ScreenGrabberUnavailable) { CreateDevice(adapter, out _device, out _context, Bgra | NoDriverThreads); }
@@ -71,7 +80,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private StreamGpu(StreamGpu other)
         {
-            (Luid, _device, _context) = (other.Luid, other._device, other._context);
+            (Luid, Card, _device, _context) = (other.Luid, other.Card, other._device, other._context);
             Marshal.AddRef(_device);
             Marshal.AddRef(_context);
         }
@@ -80,17 +89,39 @@ namespace PadForge.Services.RemotePlay.Picture
         /// last of them.</summary>
         public StreamGpu Share() => new(this);
 
-        public static long LuidOf(nint adapter)
+        public static long LuidOf(nint adapter) => About(adapter).Luid;
+
+        private static (long Luid, uint Maker, uint Model) About(nint adapter)
         {
             byte* desc = stackalloc byte[320]; // DXGI_ADAPTER_DESC1: WCHAR[128], four UINT, three SIZE_T, then the LUID
             Com.Check(((delegate* unmanaged[Stdcall]<nint, byte*, int>)Slot(adapter, 10))(adapter, desc), "IDXGIAdapter1::GetDesc1");
-            return *(long*)(desc + 256 + 16 + 24);
+            return (*(long*)(desc + 256 + 16 + 24), *(uint*)(desc + 256), *(uint*)(desc + 260));
         }
+
+        /// <summary>IDXGIAdapter::CheckInterfaceSupport. One that does not say
+        /// it counts as the oldest.</summary>
+        private static Version DriverOf(nint adapter)
+        {
+            Guid device = IID_IDXGIDevice;
+            ulong version;
+            if (((delegate* unmanaged[Stdcall]<nint, Guid*, ulong*, int>)Slot(adapter, 9))(adapter, &device, &version) < 0) version = 0;
+            return new Version((int)(version >> 48), (int)(version >> 32 & 0xFFFF), (int)(version >> 16 & 0xFFFF), (int)(version & 0xFFFF));
+        }
+
+        /// <summary>What <see cref="EndedBy"/> says when the device's own work was
+        /// the reason: it hung the card, or the driver failed at it
+        /// (DXGI_ERROR_DEVICE_HUNG and DXGI_ERROR_DRIVER_INTERNAL_ERROR).</summary>
+        public const int CardHung = unchecked((int)0x887A0006), DriverFailed = unchecked((int)0x887A0020);
+
+        /// <summary>Why the driver ended the device, or 0 while it works
+        /// (GetDeviceRemovedReason). A driver that was updated and a card that
+        /// another program hung have reasons of their own.</summary>
+        public int EndedBy => ((delegate* unmanaged[Stdcall]<nint, int>)Slot(_device, 39))(_device);
 
         /// <summary>Whether the driver ended the device: it was updated, it
         /// crashed, or the card was switched off. Nothing made on it works any
         /// more.</summary>
-        public bool Ended => ((delegate* unmanaged[Stdcall]<nint, int>)Slot(_device, 39))(_device) != 0;
+        public bool Ended => EndedBy != 0;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct Subresource { public uint* Data; public uint Pitch, Slice; }
@@ -99,10 +130,12 @@ namespace PadForge.Services.RemotePlay.Picture
         /// pixel, or null.</param>
         /// <param name="usage">D3D11_USAGE.</param>
         /// <param name="access">D3D11_CPU_ACCESS_FLAG.</param>
-        public nint Texture(int width, int height, uint format, uint use, uint misc = 0, uint[] pixels = null, uint usage = 0, uint access = 0)
+        /// <param name="slices">So many pictures of that size in one
+        /// texture.</param>
+        public nint Texture(int width, int height, uint format, uint use, uint misc = 0, uint[] pixels = null, uint usage = 0, uint access = 0, int slices = 1)
         {
-            // D3D11_TEXTURE2D_DESC: size, one mip, one slice, format, one sample, usage, bind, CPU access, misc.
-            uint* desc = stackalloc uint[11] { (uint)width, (uint)height, 1, 1, format, 1, 0, usage, use, access, misc };
+            // D3D11_TEXTURE2D_DESC: size, one mip, the slices, format, one sample, usage, bind, CPU access, misc.
+            uint* desc = stackalloc uint[11] { (uint)width, (uint)height, 1, (uint)slices, format, 1, 0, usage, use, access, misc };
             nint texture;
             fixed (uint* data = pixels)
             {
@@ -140,6 +173,14 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>One texture into another of the same size and format
         /// (CopyResource).</summary>
         public void Copy(nint from, nint to) => ((delegate* unmanaged[Stdcall]<nint, nint, nint, void>)Slot(_context, 47))(_context, to, from);
+
+        /// <summary>A part of one texture's slice into the upper left corner of
+        /// another (CopySubresourceRegion).</summary>
+        public void Copy(nint from, uint slice, int x, int y, int width, int height, nint to)
+        {
+            uint* part = stackalloc uint[6] { (uint)x, (uint)y, 0, (uint)(x + width), (uint)(y + height), 1 }; // D3D11_BOX: left, top, front, right, bottom, back
+            ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, uint, nint, uint, uint*, void>)Slot(_context, 46))(_context, to, 0, 0, 0, 0, from, slice, part);
+        }
 
         /// <summary>Hands the card everything drawn so far. NVIDIA's encoder
         /// may not see a picture otherwise.</summary>

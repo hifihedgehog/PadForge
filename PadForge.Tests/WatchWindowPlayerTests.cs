@@ -72,7 +72,7 @@ namespace PadForge.Tests
                 Window = new WatchWindow("Living Room", new RemotePlayView(), 50,
                     (width, height, rate) => new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return true; }, width, height, rate),
                     watch => Player = new WatchPlayer(watch, _ => Display = new MadeUpDisplay(_card.Gpu.Share, _card.Gpu.Luid),
-                        (gpu, processor) => new WindowsDecoder(gpu, processor), (take, changed) => new Sounds.MadeUpSpeaker(take, changed)),
+                        (gpu, _, processor) => new WindowsDecoder(gpu, processor), (take, changed) => new Sounds.MadeUpSpeaker(take, changed)),
                     to => new WatchCapture(to, () => front, hidePointer: hide => IsPointerHidden = hide));
                 front = new WindowInteropHelper(Window).EnsureHandle();
                 // WPF lays out no window that is not shown, so the content lies

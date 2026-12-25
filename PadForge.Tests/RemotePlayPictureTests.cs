@@ -739,7 +739,6 @@ namespace PadForge.Tests
         /// but ID3D11Device::GetDeviceRemovedReason.</summary>
         internal sealed class LostCard : IDisposable
         {
-            private const int Removed = unchecked((int)0x887A0005); // DXGI_ERROR_DEVICE_REMOVED
             private const int Slot = 39;
 
             private delegate int Reason(nint device);
@@ -749,10 +748,13 @@ namespace PadForge.Tests
 
             public readonly StreamGpu Gpu = (StreamGpu)RuntimeHelpers.GetUninitializedObject(typeof(StreamGpu));
             public bool Lost;
+            /// <summary>Why, once it is lost. DXGI_ERROR_DEVICE_REMOVED is the
+            /// reason when the driver is updated.</summary>
+            public int By = unchecked((int)0x887A0005);
 
             public LostCard(StreamGpu beside)
             {
-                _reason = _ => Lost ? Removed : 0;
+                _reason = _ => Lost ? By : 0;
                 Marshal.WriteIntPtr(_device, _device + nint.Size);
                 Marshal.WriteIntPtr(_device + (Slot + 1) * nint.Size, Marshal.GetFunctionPointerForDelegate(_reason));
                 foreach (var field in typeof(StreamGpu).GetFields(BindingFlags.Instance | BindingFlags.NonPublic))

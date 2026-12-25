@@ -6,6 +6,7 @@ using PadForge.Common.Input.ScreenColor;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Picture;
 using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
 
 namespace PadForge.Services.RemotePlay.Watch
@@ -29,6 +30,12 @@ namespace PadForge.Services.RemotePlay.Watch
         /// everything behind it comes with it, 48 pictures at a round trip of
         /// 400 ms. A graphics card is through with those sooner.</summary>
         private const long MostWait = 250 * MediaClock.Millisecond;
+
+        /// <summary>The other PC is not asked before the graphics card of the
+        /// window is known, because the request says what that decodes. Without a
+        /// window or a display it is asked after this time, for H.264
+        /// alone.</summary>
+        private const long MostUntilTheCard = 500 * MediaClock.Millisecond;
 
         /// <summary>That many failures in a row, a second apart, and there will
         /// be no picture. A graphics driver is updated in less.</summary>
@@ -66,7 +73,8 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchCard _card, _former;
         private WatchPace _pace;
         private WatchLoad _load;
-        private bool _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
+        private (int Width, int Height) _hevc;
+        private bool _begun, _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
         private long _nextTick, _nextLook, _nextTry, _decoded, _shown;
         private int _changes, _failures;
         private volatile int _turns;
@@ -77,11 +85,14 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <param name="speak">Test seam: what opens the speaker.</param>
         /// <param name="mostWait">Test seam: how long a picture waits for the
         /// decoder at most.</param>
-        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null, long mostWait = MostWait)
+        /// <param name="most">Test seam: the largest picture in HEVC that a
+        /// graphics card decodes.</param>
+        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null, long mostWait = MostWait,
+            Func<StreamGpu, (int Width, int Height)> most = null)
         {
             (_watch, _mostWait) = (watch, mostWait);
             _find = find ?? (window => new WatchDisplay(window));
-            _decoder = new WatchDecoder(NeedKeyFrame, open);
+            _decoder = new WatchDecoder(NeedKeyFrame, open, most);
             _wait = new MediaWait(_done);
             _host = new WatchHost(LookNow);
             _sound = new WatchSound(speak);
@@ -225,6 +236,7 @@ namespace PadForge.Services.RemotePlay.Watch
 
         private void Run()
         {
+            _nextTick = MediaClock.Now + MostUntilTheCard;
             while (!_over)
             {
                 try { Turn(); }
@@ -285,8 +297,15 @@ namespace PadForge.Services.RemotePlay.Watch
             _turns++;
             long now = MediaClock.Now;
             bool due = Interlocked.Exchange(ref _due, false);
+            if (!_begun)
+            {
+                Look(now);
+                due = _begun = _card != null || now >= _nextTick;
+                now = MediaClock.Now;
+            }
             if (due || now >= _nextTick)
             {
+                SayCodecs();
                 _watch.Tick(now);
                 Follow(_watch.State);
                 _nextTick = now + Beat;
@@ -297,11 +316,24 @@ namespace PadForge.Services.RemotePlay.Watch
                     if (_card != null && _load.Look(now, _watch.Numbers, _decoded, Volatile.Read(ref _late), _card.Size) is { } less) Tell(() => Lags?.Invoke(less));
                 }
             }
+            _decoder.Prepare(now); // the other PC has been asked by now, and gets its own things ready meanwhile
             bool done = _done.WaitOne(0), plays = _card != null && _card.Window == _host.Window;
             if (done) _done.Reset();
             if (plays) Play(done);
             if (Interlocked.Exchange(ref _still, null) is { } asked) asked.TrySetResult(Glass is { Shows: true } glass ? glass.Small(480) : default);
             _wait.Until(plays && !_busy && Waiting > 0 ? 0 : _state == LinkWatchState.Ended ? now + 3600 * MediaClock.Second : _nextTick);
+        }
+
+        /// <summary>The request says what this PC decodes, and the other PC hears
+        /// of a change at the watch's next Tick. HEVC comes first. Pictures in
+        /// H.264 may have any size, because the processor decodes those that the
+        /// card does not.</summary>
+        private void SayCodecs()
+        {
+            if (_decoder.Hevc == _hevc) return;
+            _hevc = _decoder.Hevc;
+            var h264 = default(LinkStreamWish).Codecs[0];
+            _watch.Codecs = _hevc.Width > 0 ? [new LinkCodec(PictureCodec.Hevc, _hevc.Width, _hevc.Height), h264] : [h264];
         }
 
         /// <summary>Does what a state of the watch asks for.</summary>
@@ -353,8 +385,8 @@ namespace PadForge.Services.RemotePlay.Watch
             // Nobody may touch this PC while they watch or play with a controller.
             bool awake = plays && !minimized && !_failed;
             if (awake != _awake) _display?.StayOn(_awake = awake);
-            if (_card?.Gpu.Ended == true) throw new InvalidOperationException("the driver ended the device");
-            if (minimized || _failed || window == 0 || !plays && _state is not (LinkWatchState.Asking or LinkWatchState.Waiting or LinkWatchState.Starting)) return;
+            if (_card?.Gpu is { Ended: true } gone) throw new InvalidOperationException($"the driver ended the device, 0x{gone.EndedBy:X8}");
+            if (minimized || _failed || window == 0 || _begun && !plays && _state is not (LinkWatchState.Asking or LinkWatchState.Waiting or LinkWatchState.Starting)) return;
             if (_card?.Window == window && _display.Holds(window) || now < _nextTry) return;
 
             try { _display = _find(window); }
@@ -377,7 +409,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _pace = default;
             _load = default;
             _busy = false;
-            _decoder.Use(card.Gpu, now);
+            _decoder.Use(card.Gpu);
         }
 
         /// <param name="done">The card has finished the picture it was
@@ -406,7 +438,7 @@ namespace PadForge.Services.RemotePlay.Watch
             if (!_busy && Next() is { } picture)
                 using (picture)
                 {
-                    if (_decoder.Decode(picture.Data.Span, picture.IsKeyFrame, _card.Coming, MediaClock.Now))
+                    if (_decoder.Decode(picture.Data.Span, picture.Codec, picture.IsKeyFrame, _card.Coming, MediaClock.Now))
                     {
                         _card.Signal(_done);
                         _busy = true;

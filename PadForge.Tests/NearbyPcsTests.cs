@@ -25,7 +25,7 @@ namespace PadForge.Tests
         /// discovery wired as the start of Remote Link wires it. A test that has
         /// PadForge call other PCs says who this PC is, and whether a call may
         /// bring a link.</summary>
-        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body, PeerIdentity self = null, bool running = false)
+        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body, PeerIdentity self = null, Action<LinkServer, InputService> running = null)
         {
             Exception failure = null;
             string file = Path.Combine(Path.GetTempPath(), $"PadForge-{Guid.NewGuid():N}.xml");
@@ -40,7 +40,7 @@ namespace PadForge.Tests
                     using var service = new InputService(vm) { SettingsService = settings };
                     using var discovery = new LinkDiscovery(() => 1_000_000);
                     using var link = self == null ? null : new LinkServer(self, settings.RemoteLink.Trust, _ => false);
-                    if (running) LinkServerTests.StartOnFreePort(link);
+                    running?.Invoke(link, service);
                     typeof(InputService).GetField("_linkDiscovery", Inside).SetValue(service, discovery);
                     typeof(InputService).GetField("_linkServer", Inside).SetValue(service, link);
                     typeof(InputService).GetField("_remoteLinkIdentity", Inside).SetValue(service, self);
@@ -186,7 +186,55 @@ namespace PadForge.Tests
                 Assert.Contains(IPAddress.Loopback.ToString(), Assert.Single(said));
                 Assert.Single(there.ConnectedFingerprints());
                 Assert.Equal(IPAddress.Loopback + ":" + port, Assert.Single(vm.Settings.TrustedPeers).ReachableHostPort);
-            }, self, running: true);
+            }, self, running: (link, _) => LinkServerTests.StartOnFreePort(link));
+        }
+
+        /// <summary>A paired PC that restarts within seconds sends the beacon that
+        /// discovery knows, which is no change. The end of its old link brings the
+        /// next call. Only a leaving device brought it, so a PC that shares none was
+        /// not called again.</summary>
+        [Fact]
+        public void APairedPcThatSharesNoDevice_IsCalledAgainWhenItsLinkEnds()
+        {
+            Assert.Contains("_linkServer.PeerDropped += _ => OnLinkPeersChanged();",
+                FenceSource.Body(OffLimitsSource.Read("PadForge.App/Services/InputService.cs"), "private void StartRemoteLinkIfEnabled()"), StringComparison.Ordinal);
+            PeerIdentity self = PeerIdentity.Generate(), den = PeerIdentity.Generate();
+            if (string.CompareOrdinal(self.FingerprintHex, den.FingerprintHex) > 0) (self, den) = (den, self);     // the lower one calls
+            var knows = new PeerTrustStore();
+            knows.Grant(self.PublicKey, "Here", "t", reconnect: true, gamepadOnly: false);
+            LinkServer here = null, there = new(den, knows, _ => false);
+            try
+            {
+                int port = LinkServerTests.StartOnFreePort(there);
+                Run((vm, settings, discovery, until) =>
+                {
+                    settings.RemoteLink.Trust.Grant(den.PublicKey, "Den", "t", reconnect: true, gamepadOnly: false);
+                    byte[] beacon = LinkDiscovery.BuildBeacon(port, "DEN", den.FingerprintHex);
+                    long called = Environment.TickCount64;
+                    discovery.Hear(beacon, IPAddress.Loopback);
+                    Assert.True(until(() => there.ConnectedFingerprints().Count == 1 && here.ConnectedFingerprints().Count == 1), "no link came");
+
+                    there.Dispose();
+                    there = new LinkServer(den, knows, _ => false);
+                    Assert.True(until(() => there.Start(port, IPAddress.Loopback)), "the port stayed taken");
+                    // An address gets one call in five seconds.
+                    Assert.True(until(() => Environment.TickCount64 - called > ReconnectPause.PauseMs + 200));
+                    discovery.Hear(beacon, IPAddress.Loopback);
+                    Assert.Empty(there.ConnectedFingerprints());
+
+                    // Its silence has lasted long enough for the old link to end.
+                    lock (typeof(LinkServer).GetField("_lock", Inside).GetValue(here))
+                        foreach (object connection in (System.Collections.IEnumerable)typeof(LinkServer).GetField("_connections", Inside).GetValue(here))
+                            connection.GetType().GetField("LastActivityTicks").SetValue(connection, 1L);
+                    Assert.True(until(() => there.ConnectedFingerprints().Count == 1), "it was not called again");
+                }, self, running: (link, service) =>
+                {
+                    LinkServerTests.StartOnFreePort(here = link);
+                    var changed = typeof(InputService).GetMethod("OnLinkPeersChanged", Inside).CreateDelegate<Action>(service);
+                    link.PeerDropped += _ => changed();
+                });
+            }
+            finally { there.Dispose(); }
         }
     }
 }

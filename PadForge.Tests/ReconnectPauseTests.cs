@@ -41,7 +41,7 @@ namespace PadForge.Tests
             static byte[] Order(int addresses) => ReconnectPause.InTurn([.. Enumerable.Range(1, addresses).Select(i => new DiscoveredPeer { Endpoint = new(At((byte)i), 27500) })])
                 .Select(p => p.Endpoint.Address.GetAddressBytes()[3]).ToArray();
             Assert.Equal([1, 2, 3, 4], Order(4));
-            Assert.Equal([6, 5, 4, 3, 2, 1], Order(6));
+            Assert.Equal([6, 5, 4, 3], Order(6));
             Assert.Empty(Order(0));
         }
     }

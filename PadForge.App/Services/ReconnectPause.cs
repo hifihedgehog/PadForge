@@ -36,12 +36,12 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>The addresses of a PC in the order to call them, which is the
-        /// one they were heard in, so the address on its row comes first. No PC
-        /// shares more than four networks with this one. More addresses are made
-        /// up, and any that came before the PC would take its turns for good, so
-        /// then the last one heard comes first.</summary>
+        /// <summary>The addresses to call a PC at, four at most, in the order they
+        /// were heard in, so the address on its row comes first. No PC shares more
+        /// than four networks with this one. More addresses are made up, and any
+        /// that came before the PC would take its turns for good, so then the last
+        /// one heard comes first.</summary>
         internal static IEnumerable<DiscoveredPeer> InTurn(IReadOnlyList<DiscoveredPeer> heard)
-            => heard.Count > MostAddresses ? heard.Reverse() : heard;
+            => heard.Count > MostAddresses ? heard.Reverse().Take(MostAddresses) : heard;
     }
 }

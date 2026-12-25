@@ -13337,6 +13337,10 @@ namespace PadForge.Services
             _linkServer.PeerDropped += RemoteLinkOutputRouter.ReleasePeer;
             // And what it left on a DualSense goes back, after the release.
             _linkServer.PeerDropped += UserEffectsDispatcher.NotePeerDropped;
+            // And a paired PC that can be heard is called again. One that restarts
+            // within seconds sends the beacon discovery knows, which is no change,
+            // and one that shares no device has none that leaves.
+            _linkServer.PeerDropped += _ => OnLinkPeersChanged();
             // Membership for the router's claim and release decisions (#402):
             // the link server's own list, read at the moment of the decision.
             var link = _linkServer;

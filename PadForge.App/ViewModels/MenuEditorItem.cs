@@ -154,7 +154,7 @@ namespace PadForge.ViewModels
     /// entry exists in <see cref="MenuDefinitionEntry.Items"/> only once
     /// it carries a label or a binding.
     /// </summary>
-    public partial class MenuEditorItem : ObservableObject
+    public partial class MenuEditorItem : ObservableObject, Common.IRecordedInputs
     {
         internal readonly MenuDefinitionEntry Entry;
 
@@ -1200,6 +1200,13 @@ namespace PadForge.ViewModels
             if (_recordingTarget == target) Views.PadPage.Recorder?.CancelRecording();
         }
 
+        // The lists' properties are named for their targets: SelectedHost,
+        // CustomXSelected.
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (Enum.TryParse(picker.Replace("Selected", ""), out MenuRecordTarget target)) StopRecording(target);
+        }
+
         /// <summary>Re-raises one input row's selection, choices (the
         /// never-lie entry may appear or vanish), and display.</summary>
         private void RaiseCustomInput(MenuRecordTarget target)
@@ -1330,7 +1337,7 @@ namespace PadForge.ViewModels
         /// and says whether it runs, and arms <paramref name="target"/> only
         /// then. The start cancels any recording another record button left
         /// running, and that cancel clears every menu's Recording state
-        /// (MainViewModel.ClearMenuRecordings), so the state is set after it.
+        /// (MainViewModel.ClearRecordButtons), so the state is set after it.
         /// With no device to record from, nothing is armed.</summary>
         internal bool BeginRecordAfterStart(MenuRecordTarget target, Func<bool> start)
         {

@@ -13,7 +13,7 @@ namespace PadForge.ViewModels
     /// the Mappings UI. Bound by the (forthcoming) RowDetailsTemplate
     /// inside the Mappings DataGrid.
     /// </summary>
-    public partial class MappingSourceItem : FiniteObservableObject
+    public partial class MappingSourceItem : FiniteObservableObject, Common.IRecordedInputs
     {
         private string _kind = "Direct";
         private string _deviceGuid = "";
@@ -1556,6 +1556,12 @@ namespace PadForge.ViewModels
         internal void StopRecording()
         {
             if (IsRecording) StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (picker is nameof(SelectedInput) or nameof(ParamUpInputChoice) or nameof(ParamDownInputChoice)
+                or nameof(ParamModifierInputChoice)) StopRecording();
         }
 
         /// <summary>The input the source reads, or its keys, as one text.

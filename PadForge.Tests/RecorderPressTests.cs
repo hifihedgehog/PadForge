@@ -152,7 +152,7 @@ namespace PadForge.Tests
         public void TheOpenersRecordButton_LeavesRecording_WhenAnotherRecordingStarts_AndStartingItStaysArmed()
         {
             using var s = new Session();
-            s.Recorder.RecordingCanceled += (_, _) => s.ViewModel.ClearMenuRecordings();
+            s.Recorder.RecordingCanceled += (_, _) => s.ViewModel.ClearRecordButtons();
             var menu = new MenuEditorItem(new PadForge.Engine.Menus.MenuDefinitionEntry { MenuId = 1 });
             s.ViewModel.Pads[0].Menus.Add(menu);
 

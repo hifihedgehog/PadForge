@@ -56,7 +56,7 @@ namespace PadForge.ViewModels
     ///   #2 — Expanded deadzones: per-axis X/Y, trigger deadzones, anti-deadzone, linear
     ///   #4 — Macro foundation: trigger combos → action sequences
     /// </summary>
-    public partial class PadViewModel : ViewModelBase
+    public partial class PadViewModel : ViewModelBase, Common.IRecordedInputs
     {
         /// <summary>Set by any PropertyChanged on this VM; cleared by
         /// InputService after SyncViewModelToPadSettings pushes the VM
@@ -4520,6 +4520,19 @@ namespace PadForge.ViewModels
         private RelayCommand _resetGyroEasyAimStickThresholdCommand;
         public RelayCommand ResetGyroEasyAimStickThresholdCommand =>
             _resetGyroEasyAimStickThresholdCommand ??= new RelayCommand(() => GyroEasyAimStickThreshold = 0);
+
+        // The five lists with a Record button beside them.
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            switch (picker)
+            {
+                case nameof(GyroAimEngageSelectedInput) when GyroAimEngageRecording: FireGyroAimEngageRecord(); break;
+                case nameof(LeftTriggerRouteActivatorSelectedInput) when LeftTriggerRouteActivatorRecording: FireLeftTriggerRouteActivatorRecord(); break;
+                case nameof(RightTriggerRouteActivatorSelectedInput) when RightTriggerRouteActivatorRecording: FireRightTriggerRouteActivatorRecord(); break;
+                case nameof(MouseGestureCustomEngageSelectedInput) when MouseGestureCustomEngageRecording: FireMouseGestureCustomEngageRecord(); break;
+                case nameof(MirrorEngageSelectedInput) when MirrorEngageRecording: FireMirrorEngageRecord(); break;
+            }
+        }
 
         private RelayCommand _resetGyroAimEngageButtonCommand;
         public RelayCommand ResetGyroAimEngageButtonCommand =>

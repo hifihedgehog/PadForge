@@ -22,7 +22,7 @@ namespace PadForge.ViewModels
     /// Displayed in the mapping grid on the Pad page. Supports input
     /// recording to auto-detect the source.
     /// </summary>
-    public partial class MappingItem : FiniteObservableObject
+    public partial class MappingItem : FiniteObservableObject, Common.IRecordedInputs
     {
         /// <summary>
         /// Creates a mapping item.
@@ -1931,6 +1931,11 @@ namespace PadForge.ViewModels
         {
             if (anySource ? RecordsAnySource : IsRecording || PrimaryKindSource?.IsRecording == true)
                 StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+        }
+
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (picker == nameof(SelectedInput)) StopRecording();
         }
 
         /// <summary>Whether a press is waited for by the first source, by an

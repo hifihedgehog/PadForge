@@ -882,7 +882,7 @@ namespace PadForge.ViewModels
     /// presses, and its reset puts the layout's default back (Opens With's
     /// default is none).
     /// </summary>
-    public sealed partial class KeyboardInputRow : ObservableObject
+    public sealed partial class KeyboardInputRow : ObservableObject, Common.IRecordedInputs
     {
         private readonly MenuEditorItem _owner;
 
@@ -961,6 +961,8 @@ namespace PadForge.ViewModels
                         }
             }
         }
+
+        void Common.IRecordedInputs.EndRecording(string picker) => _owner.StopRecording(this);
 
         /// <summary>The device the input is read on, or, while the row records,
         /// what to do. An empty Opens With says what opens the menu instead

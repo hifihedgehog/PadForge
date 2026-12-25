@@ -302,6 +302,10 @@ namespace PadForge.Services
             if (onComplete == null) return;
 
             // Cancel any in-flight recording (MappingItem-based or freeform).
+            // A row's ends as at its Stop, and Map All with it, or its button
+            // and the picture would go on showing a recording it has lost.
+            if (_activeMapping != null && _activePadIndex >= 0 && _activePadIndex < _mainVm.Pads.Count)
+                _mainVm.Pads[_activePadIndex].StopMapAll();
             if (_activeMapping != null) CancelRecording();
             if (_freeformCallback != null) CancelRecording();
 

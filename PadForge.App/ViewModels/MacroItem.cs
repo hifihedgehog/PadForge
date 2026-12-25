@@ -2973,7 +2973,7 @@ namespace PadForge.ViewModels
     /// <summary>
     /// A single action within a macro's action sequence.
     /// </summary>
-    public partial class MacroAction : FiniteObservableObject
+    public partial class MacroAction : FiniteObservableObject, Common.IRecordedInputs
     {
         static MacroAction()
         {
@@ -6309,6 +6309,12 @@ namespace PadForge.ViewModels
         /// <summary>Raised when the user toggles the source Record button.</summary>
         public event EventHandler RecordSourceRequested;
 
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (IsRecordingSource && picker is nameof(SourceDeviceGuid) or nameof(SourceDeviceAxisIndex))
+                RecordSourceCommand.Execute(null);
+        }
+
         private System.Windows.Threading.DispatcherTimer _mousePickTimer;
         private int _mousePickCountdown;
 
@@ -8319,7 +8325,7 @@ namespace PadForge.ViewModels
     /// (raw button / POV / axis) or to a channel on the slot's combined
     /// virtual controller output. Serialized as a compact tagged string so
     /// the XML stays one element per variable rather than a nested block.</summary>
-    public sealed partial class MacroExpressionVariable : ObservableObject
+    public sealed partial class MacroExpressionVariable : ObservableObject, Common.IRecordedInputs
     {
         private MacroTriggerSource _source = MacroTriggerSource.InputDevice;
         public MacroTriggerSource Source
@@ -8723,6 +8729,11 @@ namespace PadForge.ViewModels
         /// host wires this to <see cref="Services.InputService.StartExpressionVariableRecording"/>
         /// / Stop, similar to the macro trigger flow.</summary>
         public event EventHandler RecordRequested;
+
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (IsRecording && picker == nameof(OutputChannel)) RecordCommand.Execute(null);
+        }
     }
 
     /// <summary>Where to read axis values from for continuous actions.</summary>

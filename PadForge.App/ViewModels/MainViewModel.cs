@@ -168,21 +168,30 @@ namespace PadForge.ViewModels
             PadForge.Services.Catalog.MouseSteeringCatalog.Attach(this);
         }
 
-        /// <summary>Leaves every menu editor record button's Recording state,
-        /// on RecorderService.RecordingCanceled: a cancel drops the callback
-        /// that would have left it: the opener's Record buttons, and a
-        /// keyboard row and Map All (#566). Each sets its state after its own
-        /// start, so its start's cancel of another recording never clears it
+        /// <summary>Leaves the Recording state of every record button that is
+        /// no mapping row's, on RecorderService.RecordingCanceled: a cancel
+        /// drops the callback that would have left it. They are the buttons
+        /// beside a picker (gyro activation, trigger routes, mouse gestures,
+        /// the audio mirror), the menu editor's opener's, and a keyboard row
+        /// and Map All (#566). Each sets its state after its own start, so its
+        /// start's cancel of another recording never clears it
         /// (MenuEditorItem.BeginRecordAfterStart, MainWindow.RecordKeyboardRow).</summary>
-        internal void ClearMenuRecordings()
+        internal void ClearRecordButtons()
         {
             foreach (var pad in Pads)
+            {
+                pad.GyroAimEngageRecording = false;
+                pad.LeftTriggerRouteActivatorRecording = false;
+                pad.RightTriggerRouteActivatorRecording = false;
+                pad.MouseGestureCustomEngageRecording = false;
+                pad.MirrorEngageRecording = false;
                 foreach (var menu in pad.Menus)
                 {
                     menu.HostRecording = false;
                     menu.RecordingKeyboardRow = null;
                     menu.KeyboardMapAllActive = false;
                 }
+            }
         }
 
         /// <summary>Every slot that exists and is Keyboard + Mouse, by pad

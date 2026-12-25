@@ -1230,7 +1230,9 @@ namespace PadForge
                 // the mapping table's per-row record: idle click starts
                 // a freeform recorder session, click again while
                 // recording cancels. Result lands directly in
-                // GyroAimEngageButton + DeviceGuid.
+                // GyroAimEngageButton + DeviceGuid. The recording state is
+                // set after the start, whose cancel of another recording
+                // clears the state of every such button (RecordingCanceled).
                 pad.GyroAimEngageRecordRequested += (s, e) =>
                 {
                     if (s is not PadViewModel pvm) return;
@@ -1240,7 +1242,6 @@ namespace PadForge
                         pvm.GyroAimEngageRecording = false;
                         return;
                     }
-                    pvm.GyroAimEngageRecording = true;
                     // Callback param order matches RecorderService.CompleteRecording's
                     // fb(fbGuid, fbDesc) call site — deviceGuid first, descriptor second.
                     _recorderService.StartRecordingFreeform(pvm.PadIndex, (deviceGuid, descriptor) =>
@@ -1250,6 +1251,7 @@ namespace PadForge
                         pvm.GyroAimEngageRecording = false;
                         _settingsService.MarkDirty();
                     });
+                    pvm.GyroAimEngageRecording = _recorderService.IsRecording;
                 };
 
                 // Record button in the menu editor's host picker (#9 B-17).
@@ -1342,7 +1344,6 @@ namespace PadForge
                         pvm.MouseGestureCustomEngageRecording = false;
                         return;
                     }
-                    pvm.MouseGestureCustomEngageRecording = true;
                     _recorderService.StartRecordingFreeform(pvm.PadIndex, (deviceGuid, descriptor) =>
                     {
                         pvm.MouseGestureCustomEngageButton = descriptor ?? "";
@@ -1350,6 +1351,7 @@ namespace PadForge
                         pvm.MouseGestureCustomEngageRecording = false;
                         _settingsService.MarkDirty();
                     });
+                    pvm.MouseGestureCustomEngageRecording = _recorderService.IsRecording;
                 };
 
                 // Record button on the haptic-mirror engage picker (#185).
@@ -1367,7 +1369,6 @@ namespace PadForge
                         pvm.MirrorEngageRecording = false;
                         return;
                     }
-                    pvm.MirrorEngageRecording = true;
                     _recorderService.StartRecordingFreeform(pvm.PadIndex, (deviceGuid, descriptor) =>
                     {
                         var cfg = pvm.DeviceConfig;
@@ -1380,6 +1381,7 @@ namespace PadForge
                         pvm.MirrorEngageRecording = false;
                         _settingsService.MarkDirty();
                     });
+                    pvm.MirrorEngageRecording = _recorderService.IsRecording;
                 };
 
                 // Record buttons on the two Trigger Routing activators (#102).
@@ -1393,7 +1395,6 @@ namespace PadForge
                         pvm.LeftTriggerRouteActivatorRecording = false;
                         return;
                     }
-                    pvm.LeftTriggerRouteActivatorRecording = true;
                     _recorderService.StartRecordingFreeform(pvm.PadIndex, (deviceGuid, descriptor) =>
                     {
                         pvm.LeftTriggerRouteActivator = descriptor ?? "";
@@ -1401,6 +1402,7 @@ namespace PadForge
                         pvm.LeftTriggerRouteActivatorRecording = false;
                         _settingsService.MarkDirty();
                     });
+                    pvm.LeftTriggerRouteActivatorRecording = _recorderService.IsRecording;
                 };
 
                 pad.RightTriggerRouteActivatorRecordRequested += (s, e) =>
@@ -1412,7 +1414,6 @@ namespace PadForge
                         pvm.RightTriggerRouteActivatorRecording = false;
                         return;
                     }
-                    pvm.RightTriggerRouteActivatorRecording = true;
                     _recorderService.StartRecordingFreeform(pvm.PadIndex, (deviceGuid, descriptor) =>
                     {
                         pvm.RightTriggerRouteActivator = descriptor ?? "";
@@ -1420,6 +1421,7 @@ namespace PadForge
                         pvm.RightTriggerRouteActivatorRecording = false;
                         _settingsService.MarkDirty();
                     });
+                    pvm.RightTriggerRouteActivatorRecording = _recorderService.IsRecording;
                 };
             }
 
@@ -2112,9 +2114,10 @@ namespace PadForge
 
             // A recording dropped unanswered (#566): the user's stop, a
             // timeout, or another record button starting one. The menu
-            // editor's record buttons leave their Recording state on their
-            // callbacks, which never run now (MainViewModel.ClearMenuRecordings).
-            _recorderService.RecordingCanceled += (s, e) => _viewModel.ClearMenuRecordings();
+            // editor's record buttons, and those beside a picker, leave their
+            // Recording state on their callbacks, which never run now
+            // (MainViewModel.ClearRecordButtons).
+            _recorderService.RecordingCanceled += (s, e) => _viewModel.ClearRecordButtons();
 
             // A recording that could not start says why on the line under
             // the controller's picture, where the click was (#574). Before
@@ -2154,22 +2157,7 @@ namespace PadForge
                         activePad.OnMapAllItemCompleted();
                     else
                         activePad.CurrentRecordingTarget = null;
-                    // Aim Engage Record button: timeout also clears the
-                    // recording flag so the icon flips back to Record.
-                    if (activePad.GyroAimEngageRecording)
-                        activePad.GyroAimEngageRecording = false;
-                    // Trigger Routing activator record buttons (#102).
-                    if (activePad.LeftTriggerRouteActivatorRecording)
-                        activePad.LeftTriggerRouteActivatorRecording = false;
-                    if (activePad.RightTriggerRouteActivatorRecording)
-                        activePad.RightTriggerRouteActivatorRecording = false;
-                    // Haptic-mirror engage record button (#185).
-                    if (activePad.MirrorEngageRecording)
-                        activePad.MirrorEngageRecording = false;
-                    // Mouse-gesture custom activation record button (#216).
-                    if (activePad.MouseGestureCustomEngageRecording)
-                        activePad.MouseGestureCustomEngageRecording = false;
-                    // The menu editor's record buttons are left by the
+                    // The record buttons that are no row's are left by the
                     // RecordingCanceled handler above: a timeout cancels
                     // first, and the cancel drops their callback.
                 }

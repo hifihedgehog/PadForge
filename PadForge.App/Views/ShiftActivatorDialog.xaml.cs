@@ -19,7 +19,7 @@ namespace PadForge.Views
     /// input, the timing, how long the flyout shows the layer (#581) and
     /// the color are under More.
     /// </summary>
-    public partial class ShiftActivatorDialog : DialogWindow
+    public partial class ShiftActivatorDialog : DialogWindow, PadForge.Common.IRecordedInputs
     {
         public ShiftActivator Result { get; private set; }
 
@@ -84,7 +84,7 @@ namespace PadForge.Views
         private bool _suppressColorPickerWriteback;
         private bool _recordingPrimary;
         private bool _recordingChord;
-        private EventHandler _recorderTimedOut;
+        private EventHandler _recorderCanceled;
         private bool _baseMode;   // #119: editing only the Base layer's flyout appearance
         private string _selectedIcon = "";
 
@@ -242,11 +242,12 @@ namespace PadForge.Views
             _flyoutShown = flyoutEnabled;
             _flyoutStored = existing?.Flyout ?? "";
 
-            // A freeform recording that TIMES OUT never calls its callback:
+            // A freeform recording that is DROPPED, by a timeout or by the
+            // other record button starting one, never calls its callback:
             // RecorderService.CancelRecording nulls _freeformCallback and
-            // raises RecordingTimedOut instead. Both record buttons here set
+            // raises RecordingCanceled instead. Both record buttons here set
             // their flag and swap to the Stop glyph on start and clear it in
-            // that callback, so without this the timeout left the button
+            // that callback, so without this a drop left the button
             // showing Stop with _recordingPrimary/_recordingChord latched true,
             // and the next click read as "cancel" instead of starting a new
             // recording. MainWindow subscribes for exactly this reason and
@@ -255,12 +256,12 @@ namespace PadForge.Views
             // (its own thread-model note), so this arrives on the UI thread.
             if (_recorder != null)
             {
-                _recorderTimedOut = (_, __) =>
+                _recorderCanceled = (_, __) =>
                 {
                     if (_recordingPrimary) SetPrimaryRecording(false);
                     if (_recordingChord) SetChordRecording(false);
                 };
-                _recorder.RecordingTimedOut += _recorderTimedOut;
+                _recorder.RecordingCanceled += _recorderCanceled;
             }
 
             // Split the cross-device input list into button-class (Button,
@@ -454,13 +455,13 @@ namespace PadForge.Views
             {
                 if (_recordingPrimary || _recordingChord)
                     _recorder?.CancelRecording();
-                // Matching detach for the timeout subscription above. The
+                // Matching detach for the subscription above. The
                 // recorder outlives this dialog, so leaving it attached would
                 // hold the closed window alive and fire glyph writes into it.
-                if (_recorderTimedOut != null && _recorder != null)
+                if (_recorderCanceled != null && _recorder != null)
                 {
-                    _recorder.RecordingTimedOut -= _recorderTimedOut;
-                    _recorderTimedOut = null;
+                    _recorder.RecordingCanceled -= _recorderCanceled;
+                    _recorderCanceled = null;
                 }
                 if (_onRgbHandler != null)
                 {
@@ -743,12 +744,12 @@ namespace PadForge.Views
         {
             if (_recordingPrimary) { _recorder?.CancelRecording(); SetPrimaryRecording(false); return; }
             if (_recorder == null || _padIndex < 0) return;
-            SetPrimaryRecording(true);
             _recorder.StartRecordingFreeform(_padIndex, (guid, descriptor) =>
             {
                 SetPrimaryRecording(false);
                 AssignToCombo(InputCombo, guid, descriptor);
             });
+            SetPrimaryRecording(_recorder.IsRecording);
         }
 
         private void InputClear_Click(object sender, RoutedEventArgs e)
@@ -762,12 +763,12 @@ namespace PadForge.Views
         {
             if (_recordingChord) { _recorder?.CancelRecording(); SetChordRecording(false); return; }
             if (_recorder == null || _padIndex < 0) return;
-            SetChordRecording(true);
             _recorder.StartRecordingFreeform(_padIndex, (guid, descriptor) =>
             {
                 SetChordRecording(false);
                 AssignToCombo(ChordSecondCombo, guid, descriptor);
             });
+            SetChordRecording(_recorder.IsRecording);
         }
 
         private void ChordSecondClear_Click(object sender, RoutedEventArgs e)
@@ -775,6 +776,12 @@ namespace PadForge.Views
             if (_recordingChord) _recorder?.CancelRecording();
             SetChordRecording(false);
             ChordSecondCombo.SelectedItem = null;
+        }
+
+        void PadForge.Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (picker == nameof(InputCombo) && _recordingPrimary || picker == nameof(ChordSecondCombo) && _recordingChord)
+                _recorder?.CancelRecording();
         }
 
         private void SetPrimaryRecording(bool on)

@@ -294,6 +294,10 @@ namespace PadForge
             // inside) as they first show, nothing on screen changing.
             PadForge.Common.AccessibleNames.Start();
 
+            // A pick in a list of inputs ends the recording that a Record
+            // button beside it began.
+            PadForge.Common.InputListPick.Start();
+
             // In-app updates (#457). A copy started from the update folder with
             // --apply-update is the installer, not PadForge: it replaces the
             // copy that started it and exits. This runs before everything below,

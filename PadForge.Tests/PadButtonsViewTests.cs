@@ -552,7 +552,7 @@ namespace PadForge.Tests
             Assert.Matches(@"targetName = MappingTargetOf\(vm, targetName\);\s*if \(targetName == null\) return;[^}]*vm\.PickedTarget = targetName;\s*\}\s*ControllerElementRecordRequested\?\.Invoke\(this, targetName\);", code);
             // The window still answers the page's event by canceling the
             // recording of the control it is told is already recording.
-            Assert.Matches(@"if \(padVm\.CurrentRecordingTarget == targetName\)\s*\{\s*_recorderService\.CancelRecording\(\);",
+            Assert.Matches(@"if \(padVm\.CurrentRecordingTarget == targetName\)\s*\{\s*StopRowRecording\(padVm\);",
                 ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs"));
         }
 

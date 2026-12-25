@@ -912,7 +912,8 @@ namespace PadForge.Tests
             ["SuppressBipolarPair"] = "configuration", ["NoInherit"] = "a layer's fallthrough",
             ["TrimDeadzone"] = "StickTrim only", ["TrimRate"] = "StickTrim only", ["TrimResetOnRelease"] = "StickTrim only",
             ["MotionResponse"] = "motion rows only", ["MotionSpeed"] = "motion rows only", ["MotionMinSpeed"] = "motion rows only",
-            ["MotionAngle"] = "motion rows only", ["MotionDeadzone"] = "motion rows only", ["Sources"] = "each source checked",
+            ["MotionAngle"] = "motion rows only", ["MotionDeadzone"] = "motion rows only", ["MotionFilled"] = "motion rows only",
+            ["Sources"] = "each source checked",
         };
 
         [Fact]

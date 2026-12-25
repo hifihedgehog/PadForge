@@ -2169,6 +2169,10 @@ namespace PadForge.Services
                     if (slot != slotIndex) continue;
                     var ms = sets[slot];
                     if (ms?.Rows == null) continue;
+                    // The motion rows forget the device, so the next
+                    // assignment puts it on them again.
+                    foreach (var row in ms.Rows)
+                        row?.RetargetMotionFilled(g => string.Equals(g, guidStr, StringComparison.OrdinalIgnoreCase) ? null : g);
                     // A key that reads the device goes too, and a key source
                     // left with no key goes the way of the device's sources.
                     var keyless = DropKeysOn(ms.Rows, g => !string.Equals(g, guidStr, StringComparison.OrdinalIgnoreCase));

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Xml.Serialization;
 
@@ -114,6 +115,15 @@ namespace PadForge.Engine.Data
         /// <summary>Percent of full deflection read as rest.</summary>
         [XmlAttribute] public int MotionDeadzone { get; set; } = DefaultMotionDeadzone;
 
+        /// <summary>Motion Gyro and Motion Accelerometer rows: the devices
+        /// automatic mapping has found on the row or put there, their ids with
+        /// a semicolon between them. One of them that the row no longer holds
+        /// was taken off by the user and stays off
+        /// (MappingSetMigrator.EnsureMotionRows). Null on every other row and
+        /// in a file from before this list, which is filled once
+        /// more.</summary>
+        [XmlAttribute] public string MotionFilled { get; set; }
+
         /// <summary>The Angle response's stored value.</summary>
         public const string MotionResponseAngle = "Angle";
 
@@ -161,6 +171,32 @@ namespace PadForge.Engine.Data
             target.MotionMinSpeed = MotionMinSpeed;
             target.MotionAngle = MotionAngle;
             target.MotionDeadzone = MotionDeadzone;
+            target.MotionFilled = MotionFilled;
+        }
+
+        /// <summary>True when automatic mapping has had the device on this
+        /// motion row before (<see cref="MotionFilled"/>).</summary>
+        internal bool WasFilledWith(string deviceGuid)
+        {
+            if (string.IsNullOrEmpty(MotionFilled)) return false;
+            foreach (string guid in MotionFilled.Split(';'))
+                if (string.Equals(guid, deviceGuid, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        /// <summary>Moves the devices of <see cref="MotionFilled"/> through
+        /// <paramref name="retarget"/>, which gives null for one to
+        /// forget.</summary>
+        public void RetargetMotionFilled(Func<string, string> retarget)
+        {
+            if (string.IsNullOrEmpty(MotionFilled)) return;
+            var kept = new List<string>();
+            foreach (string guid in MotionFilled.Split(';'))
+            {
+                string to = retarget(guid);
+                if (!string.IsNullOrEmpty(to)) kept.Add(to);
+            }
+            MotionFilled = kept.Count > 0 ? string.Join(";", kept) : null;
         }
     }
 }

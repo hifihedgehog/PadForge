@@ -174,6 +174,49 @@ namespace PadForge.Tests
             Assert.True(rig.Manager.DsuMotionSnapshots[0].HasMotion);
         }
 
+        /// <summary>One of two pads taken off the Motion Gyro row in the
+        /// editor stays off, through the save, the next start and another
+        /// pad's assignment. The backfill put it back each time, since the
+        /// row did not say whether a missing pad was new or taken off. The
+        /// other motion row keeps it, a row from a file that does not say so
+        /// yet is filled once more, and a pad assigned anew is put on
+        /// again.</summary>
+        [Fact]
+        public void APadTakenOffAMotionRow_StaysOff()
+        {
+            using var rig = new Rig();
+            var a = rig.AddDevice(10);
+            var b = rig.AddDevice(20);
+            string[] On(bool accel) => rig.Row(accel).Sources.Select(s => s.DeviceGuid).ToArray();
+            string[] Both() => new[] { a.InstanceGuidString, b.InstanceGuidString };
+            rig.SetRow(false, "", Rig.Source(a, false));
+            rig.RoundTripThroughLoader();
+            Assert.Equal(Both(), On(false));
+            Assert.Equal(Both(), On(true));
+
+            InputService.RefreshMappingsToViewModel(rig.ViewModel.Pads[0]);
+            var mapping = rig.ViewModel.Pads[0].Mappings.Single(m => m.TargetSettingName == MappingSetMigrator.MotionGyroTarget);
+            Assert.True(mapping.ExtraSources.Remove(mapping.ExtraSources.Single(s => s.DeviceGuid == b.InstanceGuidString)));
+            rig.Settings.PushUiExtraSourcesIntoSlotMappingSets();
+            Assert.Equal(new[] { a.InstanceGuidString }, On(false));
+
+            rig.RoundTripThroughLoader();
+            Assert.Equal(new[] { a.InstanceGuidString }, On(false));
+            Assert.Equal(Both(), On(true));
+
+            var c = rig.AddDevice(30);
+            SettingsService.RefreshMappingSetsFromLegacy();
+            Assert.Equal(new[] { a.InstanceGuidString, c.InstanceGuidString }, On(false));
+
+            var setting = SettingsManager.UserSettings.Items.Single(us => us.InstanceGuid == b.InstanceGuid);
+            Assert.True(SettingsManager.UnassignDevice(b.InstanceGuid));
+            SettingsService.StripDeviceFromSlot(b.InstanceGuid, 0);
+            setting.MapTo = 0;
+            SettingsManager.UserSettings.Items.Add(setting);
+            SettingsService.RefreshMappingSetsFromLegacy();
+            Assert.Contains(b.InstanceGuidString, On(false));
+        }
+
         [Theory]
         [InlineData(false)]
         [InlineData(true)]

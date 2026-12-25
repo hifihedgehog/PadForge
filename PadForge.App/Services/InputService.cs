@@ -22238,7 +22238,8 @@ namespace PadForge.Services
         /// would produce no output, engage no shift layer, and open no menu.
         /// This is the whole set of guid-bearing fields: sources, their keys
         /// and the controller of a kept input
-        /// (MappingSource.DescriptorDeviceGuid, moved with the keys), all
+        /// (MappingSource.DescriptorDeviceGuid, moved with the keys), the
+        /// motion rows' list (MappingRow.MotionFilled), all
         /// three activator legs, and menu entries. A new guid-carrying field
         /// on any of them needs a leg here.</para></summary>
         // Internal so the round-eight adoption-drain wiring is testable
@@ -22261,6 +22262,7 @@ namespace PadForge.Services
                 {
                     foreach (var row in ms.Rows)
                     {
+                        row?.RetargetMotionFilled(Map);
                         if (row?.Sources == null) continue;
                         foreach (var s in row.Sources)
                         {

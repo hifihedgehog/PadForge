@@ -742,7 +742,9 @@ namespace PadForge.Engine.Data
         /// skipped per sub-channel.</para>
         ///
         /// <para>Idempotency: a device already present in a row's
-        /// <c>Sources</c> for the same motion target is not re-added.
+        /// <c>Sources</c> for the same motion target is not re-added, and
+        /// neither is one the user took off the row
+        /// (<see cref="MappingRow.MotionFilled"/>).
         /// Multiple devices on the same slot accumulate as multiple
         /// sources on the single per-target row, matching the existing
         /// multi-source pattern for buttons / axes / touchpad. The
@@ -858,13 +860,19 @@ namespace PadForge.Engine.Data
                         existing.Add(src.DeviceGuid);
             }
 
-            // Build the additions list in input order.
+            // Build the additions list in input order. A device the row had
+            // before and has no more was taken off by the user and stays off.
+            // It is remembered for as long as it is on the slot, with its
+            // sensor known at this moment or not.
             List<MappingSource> additions = null;
+            var filled = new List<string>();
             foreach (var dev in devices)
             {
                 if (string.IsNullOrEmpty(dev.DeviceGuid)) continue;
-                if (!capCheck(dev)) continue;
-                if (existing != null && existing.Contains(dev.DeviceGuid)) continue;
+                bool hadBefore = row != null && row.WasFilledWith(dev.DeviceGuid);
+                if (!hadBefore && !capCheck(dev)) continue;
+                filled.Add(dev.DeviceGuid);
+                if (hadBefore || (existing != null && existing.Contains(dev.DeviceGuid))) continue;
                 (additions ??= new List<MappingSource>()).Add(new MappingSource
                 {
                     Kind       = "Direct",
@@ -872,8 +880,13 @@ namespace PadForge.Engine.Data
                     Descriptor = descriptor,
                 });
             }
+            string filledList = filled.Count > 0 ? string.Join(";", filled) : null;
 
-            if (additions == null) return;
+            if (additions == null)
+            {
+                if (row != null) row.MotionFilled = filledList;
+                return;
+            }
 
             if (row == null)
             {
@@ -883,6 +896,7 @@ namespace PadForge.Engine.Data
                     LayerMask   = "Base",
                     CombineMode = "",  // Default MaxAbs, matching other axis rows.
                     Sources     = additions,
+                    MotionFilled = filledList,
                 });
             }
             else
@@ -897,6 +911,7 @@ namespace PadForge.Engine.Data
                     : new List<MappingSource>();
                 grown.AddRange(additions);
                 row.Sources = grown;
+                row.MotionFilled = filledList;
             }
         }
     }

@@ -15,8 +15,6 @@ namespace PadForge.Services.RemotePlay.Picture
         /// slice.</summary>
         public static bool StartWith(ReadOnlySpan<byte> picture) => FirstSet(picture) >= 0;
 
-        public static byte[] InFront(byte[] headers, ReadOnlySpan<byte> picture) => [.. headers, .. picture];
-
         /// <summary>
         /// The key frame with one and the same ending on its sequence parameter
         /// set, whichever encoder made it. It says that no picture overtakes

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Channels;
 using PadForge.Common.Input;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.Automation.Web;
 
 namespace PadForge.Services.RemotePlay
@@ -627,12 +628,13 @@ namespace PadForge.Services.RemotePlay
             }
         }
 
-        /// <summary>The device has other room for the picture now, or cannot
-        /// keep up. Nobody picked that, so it is not kept.</summary>
-        internal void Fit(RemotePlayLine line, int width, int height, int fps)
+        /// <summary>The device has other room for the picture now, decodes
+        /// something else, or cannot keep up. Nobody picked that, so it is not
+        /// kept.</summary>
+        internal void Fit(RemotePlayLine line, LinkStreamWish room)
         {
             lock (_sync)
-                if (line?.Session is { } session && ReferenceEquals(session.Line, line)) session.Stream?.Fit(width, height, fps);
+                if (line?.Session is { } session && ReferenceEquals(session.Line, line)) session.Stream?.Fit(room);
         }
 
         /// <summary>There can be no picture for the session this stream belongs

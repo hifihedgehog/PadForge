@@ -47,47 +47,58 @@ public sealed class SdpAnswer
             }
 
             bundled.Add(m.Mid);
-            int repair = video ? m.Payloads.Find(p => m.IsCodec(p, "rtx") && m.Parameter(p, "apt") == payload.ToString()) : 0;
+            // HEVC in front, since the picture goes out in it where the PC has an encoder for it. H.264 stays in the answer
+            // for one that has none or whose encoder fails: a change needs no other answer.
+            int hevc = video ? m.Payloads.Find(p => IsMain(m, p)) : 0;
+            var codecs = new List<(int Type, int Repair)>();
+            if (hevc > 0) codecs.Add((hevc, RepairOf(m, hevc)));
+            codecs.Add((payload, video ? RepairOf(m, payload) : 0));
+            bool repairs = codecs.Exists(c => c.Repair > 0);
             var extensions = new RtpExtensions(Extension(m, Sequence), video ? Extension(m, PlayoutDelay) : (byte)0,
                                                m.Mid.Length is > 0 and <= 16 ? Extension(m, Mid) : (byte)0, m.Mid);
             string family = host.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 ? "IP6" : "IP4";
             lines.AddRange([
-                $"m={m.Kind} {host.Port} UDP/TLS/RTP/SAVPF {payload}{(repair > 0 ? " " + repair : "")}",
+                $"m={m.Kind} {host.Port} UDP/TLS/RTP/SAVPF {string.Join(' ', codecs.SelectMany(c => c.Repair > 0 ? new[] { c.Type, c.Repair } : [c.Type]))}",
                 $"c=IN {family} {host.Address}",
                 "a=mid:" + m.Mid, "a=sendonly", "a=rtcp-mux", "a=rtcp-rsize",
                 "a=ice-ufrag:" + ice.Fragment, "a=ice-pwd:" + ice.Password,
                 "a=fingerprint:sha-256 " + fingerprint, "a=setup:passive",
                 // The priority of a host candidate, component 1 (RFC 8445 5.1.2).
-                $"a=candidate:1 1 udp 2130706431 {host.Address} {host.Port} typ host", "a=end-of-candidates",
-                $"a=rtpmap:{payload} {m.Formats[payload]}"]);
+                $"a=candidate:1 1 udp 2130706431 {host.Address} {host.Port} typ host", "a=end-of-candidates"]);
             if (m.SendsClock) lines.Add("a=rtcp-xr:rcvr-rtt=all");
             uint ssrc = video ? plan.VideoSsrc : plan.AudioSsrc;
+            foreach (var (type, repair) in codecs)
+            {
+                lines.Add($"a=rtpmap:{type} {m.Formats[type]}");
+                if (audio) lines.Add($"a=fmtp:{type} minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1");
+                else
+                {
+                    if (m.Parameters.TryGetValue(type, out var parameters)) lines.Add($"a=fmtp:{type} {parameters}");
+                    lines.AddRange([$"a=rtcp-fb:{type} nack", $"a=rtcp-fb:{type} nack pli", $"a=rtcp-fb:{type} ccm fir"]);
+                    if (repair > 0) lines.AddRange([$"a=rtpmap:{repair} rtx/90000", $"a=fmtp:{repair} apt={type}"]);
+                }
+                // The browser tells when each packet arrived, and RateControl works out the rate. With goog-remb in its place the
+                // browser sends its own estimate, which takes a minute to come back after a short dip.
+                if (extensions.Sequence != 0) lines.Add($"a=rtcp-fb:{type} transport-cc");
+            }
             if (video)
             {
-                plan.Video = payload;
+                (plan.Video, plan.Repair) = Numbers(codecs[^1]);
+                if (hevc > 0) (plan.Hevc, plan.HevcRepair) = Numbers(codecs[0]);
                 plan.VideoExtensions = extensions;
-                if (m.Parameters.TryGetValue(payload, out var parameters)) lines.Add($"a=fmtp:{payload} {parameters}");
-                lines.AddRange([$"a=rtcp-fb:{payload} nack", $"a=rtcp-fb:{payload} nack pli", $"a=rtcp-fb:{payload} ccm fir"]);
-                if (repair > 0)
-                {
-                    plan.Repair = repair;
-                    lines.AddRange([$"a=rtpmap:{repair} rtx/90000", $"a=fmtp:{repair} apt={payload}", $"a=ssrc-group:FID {ssrc} {plan.RepairSsrc}"]);
-                }
+                if (repairs) lines.Add($"a=ssrc-group:FID {ssrc} {plan.RepairSsrc}");
             }
             else
             {
                 plan.Audio = payload;
                 plan.AudioExtensions = extensions;
-                lines.Add($"a=fmtp:{payload} minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1");
             }
-            // The browser tells when each packet arrived, and RateControl works out the rate. With goog-remb in its place the
-            // browser sends its own estimate, which takes a minute to come back after a short dip.
-            if (extensions.Sequence != 0) lines.AddRange([$"a=rtcp-fb:{payload} transport-cc", $"a=extmap:{extensions.Sequence} {Sequence}"]);
+            if (extensions.Sequence != 0) lines.Add($"a=extmap:{extensions.Sequence} {Sequence}");
             if (extensions.PlayoutDelay != 0) lines.Add($"a=extmap:{extensions.PlayoutDelay} {PlayoutDelay}");
             if (extensions.Mid != 0) lines.Add($"a=extmap:{extensions.Mid} {Mid}");
             lines.Add($"a=msid:{MediaPlan.Name} {m.Kind}");
             lines.Add($"a=ssrc:{ssrc} cname:{MediaPlan.Name}");
-            if (video && repair > 0) lines.Add($"a=ssrc:{plan.RepairSsrc} cname:{MediaPlan.Name}");
+            if (repairs) lines.Add($"a=ssrc:{plan.RepairSsrc} cname:{MediaPlan.Name}");
         }
         if (plan.Video < 0) return null;
 
@@ -100,6 +111,18 @@ public sealed class SdpAnswer
 
     /// <summary>A header extension's number, or 0 when it is not offered or does not fit the one-byte form.</summary>
     private static byte Extension(SdpMedia m, string name) => m.Extensions.TryGetValue(name, out int id) && id is >= 1 and <= 14 ? (byte)id : (byte)0;
+
+    /// <summary>The repairs of a codec, or 0 when the browser takes none.</summary>
+    private static int RepairOf(SdpMedia m, int payload) => m.Payloads.Find(p => m.IsCodec(p, "rtx") && m.Parameter(p, "apt") == payload.ToString());
+
+    private static (int Type, int Repair) Numbers((int Type, int Repair) codec) => (codec.Type, codec.Repair > 0 ? codec.Repair : -1);
+
+    /// <summary>Whether that is HEVC's Main profile, which every decoder for it has, with all of a picture in one stream.
+    /// What is not named is just that (RFC 7798 7.1). The level that comes with it does not count: Safari names none, which
+    /// would mean 1280x720, and decodes far more. How large a picture may be comes with the page's list.</summary>
+    private static bool IsMain(SdpMedia m, int payload)
+        => m.IsCodec(payload, "H265") && (m.Parameter(payload, "profile-id") ?? "1") == "1"
+            && string.Equals(m.Parameter(payload, "tx-mode") ?? "SRST", "SRST", StringComparison.OrdinalIgnoreCase);
 
     private int PickVideo(SdpMedia m)
     {

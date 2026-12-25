@@ -920,7 +920,7 @@ namespace PadForge.Tests
             public RemotePlayInput Input { get; } = new(new TouchOutput(_ => 0), new StandInDesktop());
             public void See(RemotePlayView view) { }
             public void Rest(bool on) { }
-            public void Fit(int width, int height, int fps) { }
+            public void Fit(LinkStreamWish room) { }
             public void End()
             {
                 ending?.Invoke();

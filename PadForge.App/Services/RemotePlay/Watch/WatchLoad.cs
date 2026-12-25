@@ -18,9 +18,11 @@ namespace PadForge.Services.RemotePlay.Watch
     /// page in a browser (js/play_picture.js). Once a second it compares what
     /// came with what was decoded. After three slow seconds in a row this PC
     /// takes 60 pictures a second at most, or else the next smaller picture. A
-    /// new stream and a new size have three seconds to start. A still screen
-    /// sends few pictures, so it says nothing. What the network loses is not
-    /// this PC's fault, and the other one sees that and sends less by itself.
+    /// page leaves HEVC before that, because a phone's processor may be what
+    /// decodes it. Here only the graphics card does. A new stream and a new
+    /// size have three seconds to start. A still screen sends few pictures, so
+    /// it says nothing. What the network loses is not this PC's fault, and the
+    /// other one sees that and sends less by itself.
     /// </summary>
     internal struct WatchLoad
     {

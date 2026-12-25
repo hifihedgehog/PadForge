@@ -219,7 +219,7 @@
                 ws.send(JSON.stringify({ type: "ask", name: name, resume: resume, pad: kept.own, view: view }));
                 ws.asked = true;
                 if (document.hidden) tell({ type: "rest", on: true });      // it was left while its line opened
-                PlayPicture.warm();
+                learn();
             });
         };
         ws.onmessage = function (event) {
@@ -342,15 +342,23 @@
     // ── The picture ──
     // js/play_picture.js makes it. A connection that ends while the PC still
     // talks is made again, three times without a picture at most.
-    var starts = 0, again = null, most = PlayPicture.possible ? PlayPicture.most() : null;
-    var room = most;         // the same, or less once this device could not keep up
+    var starts = 0, again = null;
+    var most = null;         // what the PC may send here at most
+    var less = null;         // what this device gets instead, once it could not keep up
+    var hevc = false;        // this browser decodes it, until it fails at it
     var picture = PlayPicture($("picture"), {
         offer: function (sdp, turn) {
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
             if (heard) owe(true);
-            room.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
+            room().then(function (stream) { tell({ type: "offer", turn: turn, sdp: sdp, stream: stream }); });
         },
-        slow: function (less) { refit(room.then(function (m) { return Object.assign({}, m, less); })); },
+        slow: function (need) { refit(Object.assign({}, less, need)); },
+        recode: function () {
+            if (!hevc) return false;
+            hevc = false;
+            refit(less);
+            return true;
+        },
         playing: function () { starts = 0; show(covered ? "held" : "playing"); },
         tap: function () { show("tap"); },
         over: function () {
@@ -361,11 +369,23 @@
         }
     });
 
+    // Asks the browser what it can show, which may hold the page for a while.
+    function learn() {
+        if (most || !PlayPicture.possible) return;
+        most = PlayPicture.most();
+        most.then(function (m) { hevc = m.codecs.length > 1; });
+    }
+
+    // What the PC may send here, in the words of its "stream".
+    function room() {
+        return most.then(function (m) { return Object.assign({}, m, less, { codecs: m.codecs.slice(hevc ? 0 : -1) }); });
+    }
+
     // The PC sends its picture for that room from now on.
     function refit(to) {
-        room = to;
-        $("qualityNote").hidden = room === most;
-        room.then(function (m) { tell({ type: "view", stream: { width: m.width, height: m.height, rate: m.fps } }); });
+        less = to;
+        $("qualityNote").hidden = !less;
+        room().then(function (stream) { tell({ type: "view", stream: stream }); });
     }
 
     function giveUp(reason) {
@@ -530,7 +550,7 @@
     // ── What is picked ──
     function pick(name, value) {
         // A quality that is picked, or picked again, is for the whole screen.
-        if (name === "quality" && room !== most) refit(most);
+        if (name === "quality" && less) refit(null);
         if (view[name] === value) return;
         view[name] = value;
         if (heard) {

@@ -14,16 +14,20 @@ namespace PadForge.Services.RemotePlay
     /// <para>The device speaks first:
     /// <c>{type:"ask", name, resume, pad, view}</c>, then
     /// <c>{type:"view", view}</c> for each change and <c>{type:"leave"}</c> to
-    /// stop. In <c>{type:"view", stream:{width, height, rate}}</c> its room for
-    /// the picture is another one, or it takes fewer pictures a second because
-    /// it could not keep up. It hears <c>waiting</c>, <c>allowed</c> and
-    /// <c>ended</c>, each once it is so. Once a browser is allowed it makes a
-    /// WebRTC offer,
-    /// <c>{type:"offer", turn, sdp, width, height, fps}</c>, and hears
+    /// stop. It hears <c>waiting</c>, <c>allowed</c> and <c>ended</c>, each once
+    /// it is so. Once a browser is allowed it makes a WebRTC offer,
+    /// <c>{type:"offer", turn, sdp, stream}</c>, and hears
     /// <c>{type:"answer", turn, sdp}</c>. The picture goes past the talk from
     /// then on. <c>{type:"rest", on}</c> says that nobody looks at the picture,
     /// or somebody does again. <c>{type:"held", on}</c> tells the device that
     /// Windows keeps the desktop to itself, or no longer.</para>
+    ///
+    /// <para><c>stream:{width, height, rate, codecs}</c> is the device's room for
+    /// the picture, the most pictures a second it takes, and in
+    /// <c>codecs:[{codec, width, height}]</c> what it decodes, its favorite
+    /// first, each with its largest picture. Without that list it is H.264
+    /// alone. <c>{type:"view", stream}</c> says that one of them is another now,
+    /// also because the device could not keep up.</para>
     ///
     /// <para><c>input</c> in <c>allowed</c> says whether the device may also
     /// control this PC, and <c>{type:"input", on}</c> that the user changed
@@ -78,12 +82,13 @@ namespace PadForge.Services.RemotePlay
             switch (Text(message, "type"))
             {
                 case "offer":
-                    if (host.Answer(line, local(message), Text(message, "sdp") ?? "", Whole(message, "width"), Whole(message, "height"), Whole(message, "fps")) is { } sdp)
+                    // A page that was open while PadForge was updated may say its size in another way.
+                    if (host.Answer(line, local(message), Text(message, "sdp") ?? "", LinkStreamWish.Read(message) ?? new LinkStreamWish(0, 1920, 1080, 60)) is { } sdp)
                         line.Tell(new RemotePlayAnswer(Whole(message, "turn"), sdp));
                     break;
                 case "view":
                     if (message.TryGetProperty("view", out var view)) sessions.Look(line, v => v.With(view));
-                    if (LinkStreamWish.Read(message) is { } room) sessions.Fit(line, room.Width, room.Height, (int)Math.Round(room.Rate));
+                    if (LinkStreamWish.Read(message) is { } room) sessions.Fit(line, room);
                     break;
                 case "rest": sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
                 case "leave": sessions.Leave(line); break;

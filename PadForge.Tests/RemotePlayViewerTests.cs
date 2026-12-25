@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Picture;
@@ -35,7 +36,7 @@ namespace PadForge.Tests
         //  On the way into the card's encoder
         // ─────────────────────────────────────────────
 
-        private static FedPicture Picture(long number, long now) => new(number, number == 1, 8_000_000, now);
+        private static FedPicture Picture(long number, long now) => new(number, number == 1, true, 8_000_000, now);
 
         /// <summary>An error out of the encoder is the reason why it cannot go
         /// on. The first one stays, since the others come of it.</summary>
@@ -155,6 +156,7 @@ namespace PadForge.Tests
             private nint _texture = gpu.Texture(640, 360, StreamGpu.FormatNv12, StreamGpu.ShaderDraws);
 
             public int Took, Closed;
+            private readonly bool _hevc = plan.Codec == PictureCodec.Hevc;
             public bool OnProcessor => processor;
             public EncoderPlan Plan { get; init; } = plan;
             public string Fault { get; set; }
@@ -165,8 +167,12 @@ namespace PadForge.Tests
             {
                 Took++;
                 if (maker.Breaks(this)) Fault = "ProcessInput 0x80004005";
-                else output(key || number == 1 ? s_whole : s_part, number);
+                else if (key || number == 1) output(_hevc ? RemotePlayHevcTests.First : s_whole, number);
+                else output(_hevc ? RemotePlayHevcTests.Second : s_part, number);
             }
+
+            /// <summary>One more picture, from any thread.</summary>
+            public void Again() => output(s_part, Took);
 
             public void Dispose()
             {
@@ -183,13 +189,18 @@ namespace PadForge.Tests
             /// <summary>Each try, and whether it was for the
             /// processor's.</summary>
             public readonly ConcurrentQueue<bool> Tries = new();
+            /// <summary>What each try was for.</summary>
+            public readonly ConcurrentQueue<EncoderPlan> Plans = new();
+            public IEnumerable<PictureCodec> Codecs => Plans.Select(plan => plan.Codec);
             public readonly ConcurrentQueue<Coder> Made = new();
             public readonly List<RemotePlayEnd> Told = new();
             /// <summary>Holds up whoever opens one.</summary>
             public readonly ManualResetEventSlim Go = new(true);
-            /// <summary>Why one does not open, or null. True is the
+            /// <summary>Why one for H.264 does not open, or null. True is the
             /// processor's.</summary>
             public Func<bool, Exception> Refuses = _ => null;
+            /// <summary>The same for HEVC, which only the card has.</summary>
+            public Func<EncoderPlan, Exception> NoHevc = _ => null;
             public Func<Coder, bool> Breaks = _ => false;
             public Action Closes;
             public (int Width, int Height)? Size;
@@ -199,9 +210,10 @@ namespace PadForge.Tests
 
             public IPictureEncoder Open(StreamGpu gpu, EncoderPlan plan, int rate, bool processor, EncodedPicture output)
             {
+                Plans.Enqueue(plan);
                 Tries.Enqueue(processor);
                 Go.Wait();
-                if (Refuses(processor) is { } why)
+                if ((plan.Codec == PictureCodec.Hevc ? NoHevc(plan) : Refuses(processor)) is { } why)
                 {
                     gpu.Dispose();
                     throw why;
@@ -210,6 +222,15 @@ namespace PadForge.Tests
                 Made.Enqueue(made);
                 return made;
             }
+        }
+
+        /// <summary>Takes what goes to a viewer.</summary>
+        private sealed class Packets : IRtpPath
+        {
+            public readonly ConcurrentQueue<byte[]> Rtp = new();
+            public int MaxPacket => 1200;
+            public void SendRtp(byte[] packet, int length) => Rtp.Enqueue(packet[..length]);
+            public void SendRtcp(byte[] packet, int length) { }
         }
 
         /// <summary>A display that shows one picture and stands still from then
@@ -255,6 +276,9 @@ namespace PadForge.Tests
             public delegate int SetType(nint self, uint stream, nint type, uint flags);
             public delegate int AvailableType(nint self, uint stream, uint index, out nint type);
             public delegate int Output(nint self, uint flags, uint count, ref MftOutput output, out uint status);
+            /// <summary>The value is a VARIANT, with its type at 0 and its number
+            /// at 8.</summary>
+            public delegate int SetValue(nint self, in Guid property, nint value);
 
             private const int Slots = 32;
             private readonly List<Delegate> _calls = new();
@@ -322,11 +346,14 @@ namespace PadForge.Tests
 
             public List<StreamViewer> Viewers => (List<StreamViewer>)Get(_stream, "_viewers");
 
-            public StreamViewer Watch(Maker maker)
+            /// <param name="hevc">Whether the viewer decodes HEVC.</param>
+            public StreamViewer Watch(Maker maker, bool hevc = false, IRtpPath path = null)
             {
-                var sender = new MediaSender(new RemotePlayPictureTests.NoPath(), new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) }, new RateControl(8_000_000, 8_000_000));
+                var plan = new MediaPlan { Video = 96, Hevc = hevc ? 99 : -1, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
+                var sender = new MediaSender(path ?? new RemotePlayPictureTests.NoPath(), plan, new RateControl(8_000_000, 8_000_000));
                 _senders.Add(sender);
-                var viewer = new StreamViewer(sender, "640c", new StreamWish(RemotePlayQuality.Balanced, 640, 360, 60, 1), maker.Open) { Failed = maker.Told.Add };
+                var wish = new StreamWish(RemotePlayQuality.Balanced, 640, 360, 60, 1) { Hevc = hevc ? new LinkCodec(PictureCodec.Hevc, 4096, 2176) : null };
+                var viewer = new StreamViewer(sender, "640c", wish, maker.Open) { Failed = maker.Told.Add };
                 viewer.Connected();
                 Viewers.Add(viewer);
                 return viewer;
@@ -404,14 +431,14 @@ namespace PadForge.Tests
             Set(rig.Pictures, "_height", 1080u);
             var rate = (PictureRate)Get(Get(viewer, "_encoding"), "Rate");
             ((MediaSender)Get(viewer, "_sender")).Rate.SetMost(line);
-            var plan = typeof(StreamViewer).GetMethod("Plan", All).CreateDelegate<Func<DisplayPictures, bool, long, EncoderPlan>>(viewer);
+            var plan = typeof(StreamViewer).GetMethod("Plan", All).CreateDelegate<Func<DisplayPictures, StreamWish, bool, long, EncoderPlan>>(viewer);
 
             EncoderPlan now = null;
             long time = MediaClock.Now + Second;
             for (int i = 0; i < 10 * often; i++, time += Second / often)
             {
                 rate.CameOut(line / often, line / often, time);
-                now = plan(rig.Pictures, false, time);
+                now = plan(rig.Pictures, viewer.Wish, false, time);
             }
             Assert.Equal((120, lines), (now.Fps, now.Height));
         }
@@ -444,6 +471,279 @@ namespace PadForge.Tests
                 viewer.WantWhole();
                 return Time() <= Given() - 50 * Millisecond;
             });
+        }
+
+        // ─────────────────────────────────────────────
+        //  HEVC, and H.264 where it does not work
+        // ─────────────────────────────────────────────
+
+        /// <summary>A viewer that decodes HEVC gets it from the card, no larger
+        /// than it decodes. The packets have HEVC's type. A key picture says that
+        /// no picture overtakes another, and names the colors.</summary>
+        [Fact]
+        public void AViewerThatDecodesHevc_GetsIt()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var packets = new Packets();
+            var viewer = rig.Watch(maker, hevc: true, packets);
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(new EncoderPlan(640, 360, 60, 2_764_800, "640c", PictureCodec.Hevc), maker.Shows.Plan);
+            Assert.False(Assert.Single(maker.Tries));
+
+            ((MediaSender)Get(viewer, "_sender")).Pump(MediaClock.Now);
+            Assert.True(packets.Rtp.TryDequeue(out var packet));
+            Assert.Equal(99, packet[1] & 127);
+            byte[] said = HevcHeaders.Complete(RemotePlayHevcTests.First).ToArray();
+            Assert.NotEqual(RemotePlayHevcTests.First, said);
+            var payloads = new List<byte[]>();
+            RtpH265.Split(said, 1000, (payload, _) => payloads.Add(payload.ToArray()));
+            Assert.Equal(Assert.Single(payloads), packet[(12 + new RtpExtensions(1, 0, 0, null).Length)..]);
+
+            viewer.Wish = viewer.Wish with { Hevc = new LinkCodec(PictureCodec.Hevc, 320, 180) };
+            rig.Until(() => maker.Shows is { Plan.Width: 320 });
+            Assert.Equal((180, PictureCodec.Hevc), (maker.Shows.Plan.Height, maker.Shows.Plan.Codec));
+        }
+
+        /// <summary>HEVC does not open, because the card has none, or no room just
+        /// now. A card that has none is asked once, and a full one three times, as
+        /// for H.264. Then the viewer has H.264 from the card. A full one is asked
+        /// again after a minute, and after two when it still has no room. The
+        /// viewer keeps its H.264 meanwhile, and goes over to HEVC when it
+        /// opens.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void HevcThatDoesNotOpen_IsLeftForH264(bool none)
+        {
+            using var rig = new Rig();
+            bool opens = false;
+            var maker = new Maker
+            {
+                NoHevc = _ => opens ? null : none ? new NotSupportedException("no encoder for HEVC on this graphics card") : new InvalidOperationException("SetOutputType 0xC00D6D76"),
+            };
+            var viewer = rig.Watch(maker, hevc: true);
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(Enumerable.Repeat(PictureCodec.Hevc, none ? 1 : 3).Append(PictureCodec.H264), maker.Codecs);
+            Assert.All(maker.Tries, processor => Assert.False(processor));
+            Assert.Empty((Queue<long>)Get(viewer, "_troubles"));
+            object left = Get(viewer, "_hevcLeft");
+            long Away() => (long)Get(left, "Until") - MediaClock.Now;
+            if (none)
+            {
+                Assert.Equal(long.MaxValue, Get(left, "Until"));
+                return;
+            }
+            Assert.InRange(Away(), StreamViewer.FirstAway - 20 * Second, StreamViewer.FirstAway);
+            var h264 = maker.Shows;
+            Set(left, "Until", 0L);
+            rig.Until(() => Away() > 0);
+            Assert.InRange(Away(), 2 * StreamViewer.FirstAway - 20 * Second, 2 * StreamViewer.FirstAway);
+            Assert.Equal((5, 0), (maker.Tries.Count, h264.Closed));
+            opens = true;
+            Set(left, "Until", 0L);
+            rig.Until(() => maker.Shows is { Plan.Codec: PictureCodec.Hevc });
+            Assert.Equal(1, h264.Closed);
+        }
+
+        /// <summary>One for HEVC opens and fails at its work. The viewer goes on in
+        /// H.264 from the same card at once and hears nothing of it. HEVC gets
+        /// another try after a minute, and after two when it fails again. The third
+        /// time is the last on that card, and another card is tried.</summary>
+        [Fact]
+        public void HevcThatFails_IsLeftForH264()
+        {
+            using var rig = new Rig();
+            var maker = new Maker { Breaks = coder => coder.Plan.Codec == PictureCodec.Hevc };
+            var viewer = rig.Watch(maker, hevc: true);
+            object left = Get(viewer, "_hevcLeft");
+            for (int time = 1; time <= 3; time++)
+            {
+                Set(left, "Until", 0L);
+                rig.Until(() => maker.Made.Count == 2 * time && maker.Shows is { Plan.Codec: PictureCodec.H264 });
+                long until = (long)Get(left, "Until");
+                if (time == 3) Assert.Equal(long.MaxValue, until);
+                else Assert.InRange(until - MediaClock.Now, time * StreamViewer.FirstAway - 20 * Second, time * StreamViewer.FirstAway);
+            }
+            Assert.Equal(Enumerable.Range(0, 6).Select(i => i % 2 == 0 ? PictureCodec.Hevc : PictureCodec.H264), maker.Codecs);
+            Assert.All(maker.Tries, processor => Assert.False(processor));
+            Assert.Equal(new[] { 1, 1, 1, 1, 1, 0 }, maker.Made.Select(coder => coder.Closed));
+            Assert.Empty((Queue<long>)Get(viewer, "_troubles"));
+            Assert.Empty(maker.Told);
+
+            maker.Breaks = _ => false;
+            rig.Move();
+            rig.Until(() => maker.Shows is { Plan.Codec: PictureCodec.Hevc });
+        }
+
+        /// <summary>The card has room for one encoder, and another size needs a
+        /// new one. The viewer's own goes first then. The card counts it for a
+        /// moment more, so the next tries wait 100 and 200 ms, and HEVC
+        /// stays.</summary>
+        [Fact]
+        public void AnotherSizeOnAFullCard_StaysHevc()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var times = new List<long>();
+            bool closing = true;
+            maker.NoHevc = _ =>
+            {
+                times.Add(MediaClock.Now);
+                bool open = maker.Made.Any(coder => coder.Closed == 0), counts = open || !maker.Made.IsEmpty && closing;
+                if (!open && counts) closing = false; // by the next try it has closed
+                return counts ? new InvalidOperationException("SetOutputType 0xC00D6D76") : null;
+            };
+            var viewer = rig.Watch(maker, hevc: true);
+            rig.Until(() => maker.Shows != null);
+            viewer.Wish = viewer.Wish with { Long = 600, Short = 300 };
+            rig.Until(() => maker.Shows is { Plan.Height: 300 });
+            Assert.Equal(Enumerable.Repeat(PictureCodec.Hevc, 4), maker.Codecs);
+            Assert.Equal(new[] { 1, 0 }, maker.Made.Select(coder => coder.Closed));
+            Assert.InRange(times[2] - times[1], 100 * Millisecond, Long * Millisecond);
+            Assert.InRange(times[3] - times[2], 200 * Millisecond, Long * Millisecond);
+        }
+
+        /// <summary>A wide display in the best quality, and a card that refuses so
+        /// large a picture in HEVC. An older card's encoder ends at 4096 by 2176, so
+        /// that is tried at once, and the card is not asked for more later. When it
+        /// refuses that as well, it was only full. It gets a moment, and is asked
+        /// for the whole picture again.</summary>
+        [Theory]
+        [InlineData(true, new[] { 640, 5120, 4096, 4096 })]
+        [InlineData(false, new[] { 640, 5120, 4096, 5120, 5120 })]
+        public void ASizeTheCardRefuses_IsTriedSmallerInHevc(bool ends, int[] widths)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, hevc: true);
+            rig.Until(() => maker.Shows != null);
+            int refusals = 2;
+            maker.NoHevc = plan => (ends ? plan.Width > 4096 : refusals-- > 0) ? new InvalidOperationException("SetOutputType 0xC00D36B4") : null;
+            Set(rig.Pictures, "_width", 5120u);
+            Set(rig.Pictures, "_height", 1440u);
+            viewer.Wish = new StreamWish(RemotePlayQuality.Best, 7680, 4320, 60, 1) { Hevc = new LinkCodec(PictureCodec.Hevc, 8192, 4352) };
+            rig.Until(() => maker.Made.Count == 2 && maker.Shows != null);
+            Assert.Equal(widths[^1] * 1440 / 5120, maker.Shows.Plan.Height);
+            viewer.Wish = viewer.Wish with { Fps = 50 };
+            rig.Until(() => maker.Made.Count == 3 && maker.Shows != null);
+            Assert.Equal(widths, maker.Plans.Select(plan => plan.Width));
+            Assert.All(maker.Codecs, codec => Assert.Equal(PictureCodec.Hevc, codec));
+        }
+
+        /// <summary>The viewer's decoder has failed, so it takes H.264 alone. Later
+        /// it takes HEVC again.</summary>
+        [Fact]
+        public void AViewerThatGivesUpHevc_GetsH264()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, hevc: true);
+            var both = viewer.Wish;
+            foreach (var (wish, codec) in new[] { (both, PictureCodec.Hevc), (both with { Hevc = null }, PictureCodec.H264), (both, PictureCodec.Hevc) })
+            {
+                viewer.Wish = wish;
+                rig.Until(() => maker.Shows?.Plan.Codec == codec);
+            }
+            Assert.Equal(new[] { 1, 1, 0 }, maker.Made.Select(coder => coder.Closed));
+        }
+
+        /// <summary>A card without any encoder. The processor's makes H.264, and
+        /// it is not asked for HEVC, which would cost it several times as
+        /// much.</summary>
+        [Fact]
+        public void WhereTheProcessorEncodes_ItIsH264()
+        {
+            using var rig = new Rig();
+            var maker = new Maker { NoHevc = _ => new NotSupportedException("none"), Refuses = processor => processor ? null : new NotSupportedException("none") };
+            rig.Watch(maker, hevc: true);
+            rig.Until(() => maker.Shows is { OnProcessor: true });
+            Assert.Equal(new[] { PictureCodec.Hevc, PictureCodec.H264, PictureCodec.H264 }, maker.Codecs);
+            Assert.Equal(new[] { false, false, true }, maker.Tries);
+        }
+
+        /// <summary>A viewer that decodes HEVC alone never gets H.264. A card
+        /// that has no encoder for HEVC is asked once. One that is full, or whose
+        /// encoder fails, gets three tries. Then the viewer is told that there is
+        /// no picture.</summary>
+        [Theory]
+        [InlineData("none", 1)]
+        [InlineData("full", 3)]
+        [InlineData("fails", 3)]
+        public void AViewerOfHevcAlone_GetsThatOrNothing(string card, int tries)
+        {
+            using var rig = new Rig();
+            var maker = new Maker
+            {
+                NoHevc = _ => card == "none" ? new NotSupportedException(card) : card == "full" ? new InvalidOperationException("SetOutputType 0xC00D6D76") : null,
+                Breaks = _ => card == "fails",
+            };
+            var packets = new Packets();
+            var viewer = rig.Watch(maker, hevc: true, packets);
+            viewer.Wish = viewer.Wish with { H264 = null };
+            rig.Until(() => viewer.Ended);
+            Assert.Equal(Enumerable.Repeat(PictureCodec.Hevc, tries), maker.Codecs);
+            Assert.All(maker.Tries, processor => Assert.False(processor));
+            Assert.All(maker.Made, coder => Assert.Equal(1, coder.Closed));
+            Assert.Equal(RemotePlayEnd.Failed, Assert.Single(maker.Told));
+            ((MediaSender)Get(viewer, "_sender")).Pump(MediaClock.Now);
+            Assert.Empty(packets.Rtp);
+        }
+
+        /// <summary>The viewer gives up H.264 and keeps HEVC. It gets HEVC from the
+        /// card, also when the processor made its H.264. A card without an encoder
+        /// for it ends the watch.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AViewerThatGivesUpH264_GetsHevcOrNothing(bool has)
+        {
+            using var rig = new Rig();
+            var maker = new Maker { NoHevc = _ => has ? null : new NotSupportedException("none"), Refuses = processor => processor ? null : new NotSupportedException("none") };
+            var viewer = rig.Watch(maker, hevc: true);
+            var hevc = viewer.Wish.Hevc;
+            viewer.Wish = viewer.Wish with { Hevc = null };
+            rig.Until(() => maker.Shows is { OnProcessor: true });
+            viewer.Wish = viewer.Wish with { Hevc = hevc, H264 = null };
+            rig.Until(() => viewer.Ended || maker.Shows is { Plan.Codec: PictureCodec.Hevc });
+            Assert.Equal(!has, viewer.Ended);
+            Assert.Equal(new[] { false, true, false }, maker.Tries);
+            if (has) Assert.Equal(new[] { 1, 0 }, maker.Made.Select(coder => coder.Closed));
+            else Assert.Equal(RemotePlayEnd.Failed, Assert.Single(maker.Told));
+        }
+
+        /// <summary>An encoder may hand over its last picture while another one
+        /// takes its place, or another viewer on the same connection. That picture
+        /// is with the sender as a whole first, so its packets never stand among
+        /// those of the next one. What comes later is dropped.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void TheLastPicture_IsWholeBeforeTheNext(bool ends)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var packets = new Packets();
+            var viewer = rig.Watch(maker, path: packets);
+            rig.Until(() => maker.Shows != null);
+            var sender = (MediaSender)Get(viewer, "_sender");
+            void Send() => Assert.True(SpinWait.SpinUntil(() => { sender.Pump(MediaClock.Now); return sender.Waiting == 0; }, Long));
+            Send();
+            packets.Rtp.Clear();
+            var coder = maker.Shows;
+            ThreadStart passes = ends ? new ThreadStart(viewer.End) : () => viewer.Let(rig.Pictures);
+            Thread late = new(coder.Again), next = new(passes);
+            lock (Get(sender, "_gate"))
+            {
+                late.Start();
+                Assert.True(SpinWait.SpinUntil(() => late.ThreadState == ThreadState.WaitSleepJoin, Long));
+                next.Start();
+                Assert.False(next.Join(100));
+            }
+            Assert.True(late.Join(Long) && next.Join(Long));
+            coder.Again();
+            Send();
+            Assert.Single(packets.Rtp);
         }
 
         // ─────────────────────────────────────────────
@@ -524,6 +824,82 @@ namespace PadForge.Tests
             Assert.Equal(answer == 0xC00D6D61 && names == 0 ? 0 : 1, another.Held);
         }
 
+        /// <summary>An encoder that refuses a rate keeps the one it has. It is
+        /// asked again with every picture, and the log hears of it once.</summary>
+        [Fact]
+        public void ARefusedRate_IsAskedForAgain()
+        {
+            using var encoder = new MadeUpCom();
+            var asked = new List<(Guid, int, long)>();
+            int answer = unchecked((int)0x80070057);
+            encoder.Has(9, (MadeUpCom.SetValue)((nint _, in Guid property, nint value) =>
+            {
+                asked.Add((property, Marshal.ReadInt16(value), Marshal.ReadInt64(value + 8)));
+                return answer;
+            }));
+            var coder = RuntimeHelpers.GetUninitializedObject(typeof(HardwareEncoder));
+            Set(coder, "_codec", encoder.At);
+            Set(coder, "_told", 8_100_000);
+            void Tell() => typeof(HardwareEncoder).GetMethod("TellRate", All).Invoke(coder, new object[] { 23_400_000 });
+            int Lines() => PadForge.Engine.SdlDiagLog.Snapshot().Split('\n').Count(line => line.Contains("REMOTE PLAY encoder: stays at"));
+            int before = Lines();
+            Tell();
+            Tell();
+            Assert.Equal((8_100_000, before + 1), ((int)Get(coder, "_told"), Lines()));
+            answer = 0;
+            Tell();
+            Assert.Equal(23_400_000, Get(coder, "_told"));
+            Assert.Equal(Enumerable.Repeat((MediaFoundation.MeanBitRate, 19, 23_400_000L), 3), asked);
+        }
+
+        /// <summary>An encoder that is told each picture's coarseness hears the
+        /// layer and the number, and the picture has the number on it. The first
+        /// picture counts as a key frame, which nobody asks for.</summary>
+        [Fact]
+        public void EachPicturesCoarseness_GoesInWithIt()
+        {
+            const double Share = 8e6 / 8 / 60;
+            Assert.True(MediaFoundation.IsHere);
+            using var encoder = new MadeUpCom();
+            var told = new List<(Guid, int, long)>();
+            encoder.Has(9, (MadeUpCom.SetValue)((nint _, in Guid property, nint value) =>
+            {
+                told.Add((property, Marshal.ReadInt16(value), Marshal.ReadInt64(value + 8)));
+                return 0;
+            }));
+            var coder = RuntimeHelpers.GetUninitializedObject(typeof(HardwareEncoder));
+            PictureQp rule = new(1280 * 720, PictureQp.CoarsestHevc), same = new(1280 * 720, PictureQp.CoarsestHevc);
+            Set(coder, "_codec", encoder.At);
+            Set(coder, "_qp", rule);
+            Set(coder, "_given", new (int, double, bool)[PictureFeed.Places]);
+            Set(coder, "<Plan>k__BackingField", new EncoderPlan(1280, 720, 60, 20_000_000, "640c", PictureCodec.Hevc));
+            Assert.Equal(0, MediaFoundation.MFCreateMemoryBuffer(16, out nint buffer));
+            nint sample = MediaFoundation.Sample(buffer, 1, 60);
+            try
+            {
+                int Goes(FedPicture picture)
+                {
+                    told.Clear();
+                    typeof(HardwareEncoder).GetMethod("TellCoarseness", All).Invoke(coder, new object[] { picture, sample });
+                    var (none, qp) = MediaFoundation.Pair(sample, MediaFoundation.PictureQpHere);
+                    Assert.Equal(new[] { (MediaFoundation.SelectLayer, 19, 0L), (MediaFoundation.PictureQpNow, 21, qp) }, told);
+                    Assert.Equal((0, (qp, Share, picture.Fresh)), (none, (((int, double, bool)[])Get(coder, "_given"))[picture.Number % PictureFeed.Places]));
+                    return qp;
+                }
+                int first = Goes(new FedPicture(1, false, true, 8_000_000, 0));
+                Assert.Equal(same.Next(Share, key: true, fresh: true), first);
+                foreach (var each in new[] { rule, same }) each.Took(60_000, first, Share, key: true, fresh: true);
+                Assert.Equal(same.Next(Share, key: false, fresh: true), Goes(new FedPicture(2, false, true, 8_000_000, 0)));
+                Assert.Equal(same.Next(Share, key: false, fresh: false), Goes(new FedPicture(3, false, false, 8_000_000, 0)));
+                Assert.Equal(same.Next(Share, key: true, fresh: false), Goes(new FedPicture(4, true, false, 8_000_000, 0)));
+            }
+            finally
+            {
+                ScreenDxgi.Release(ref sample);
+                ScreenDxgi.Release(ref buffer);
+            }
+        }
+
         /// <summary>One viewer's encoder fails at every picture. It gets a new
         /// one twice and then the processor's, which shows the picture. When
         /// that one fails as often, the viewer is told that there is no picture.
@@ -573,11 +949,11 @@ namespace PadForge.Tests
         public void ACardWithoutAnEncoder_IsAskedOnce()
         {
             using var rig = new Rig();
-            var maker = new Maker { Refuses = processor => processor ? null : new NotSupportedException("no H.264 encoder on this graphics card") };
+            var maker = new Maker { Refuses = processor => processor ? null : new NotSupportedException("no encoder on this graphics card") };
             var viewer = rig.Watch(maker);
             rig.Until(() => maker.Shows != null);
             Assert.Equal(new[] { false, true }, maker.Tries);
-            Assert.Equal(long.MaxValue, Get(viewer, "_tryAt"));
+            Assert.Equal(long.MaxValue, Get(Get(viewer, "_cardLeft"), "Until"));
         }
 
         /// <summary>A card that had no room is asked again after a minute, and
@@ -590,18 +966,19 @@ namespace PadForge.Tests
             bool full = true;
             var maker = new Maker { Refuses = processor => full && !processor ? new InvalidOperationException("SetOutputType 0xC00D6D76") : null };
             var viewer = rig.Watch(maker);
-            long Away() => (long)Get(viewer, "_tryAt") - MediaClock.Now;
+            object left = Get(viewer, "_cardLeft");
+            long Away() => (long)Get(left, "Until") - MediaClock.Now;
             rig.Until(() => maker.Shows != null);
             Assert.Equal(new[] { false, false, false, true }, maker.Tries);
             Assert.InRange(Away(), StreamViewer.FirstAway - 20 * Second, StreamViewer.FirstAway);
 
-            Set(viewer, "_tryAt", 0L);
+            Set(left, "Until", 0L);
             rig.Until(() => Away() > 0);
             Assert.InRange(Away(), 2 * StreamViewer.FirstAway - 20 * Second, 2 * StreamViewer.FirstAway);
             Assert.Equal((5, 0), (maker.Tries.Count, Assert.Single(maker.Made).Closed));
 
             full = false;
-            Set(viewer, "_tryAt", 0L);
+            Set(left, "Until", 0L);
             rig.Until(() => maker.Shows is { OnProcessor: false });
             Assert.Equal(new[] { 1, 0 }, maker.Made.Select(coder => coder.Closed));
         }

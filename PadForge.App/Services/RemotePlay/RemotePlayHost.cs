@@ -3,6 +3,7 @@ using System.Net.Sockets;
 using PadForge.Common.Crosshairs;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services.RemotePlay.Picture;
@@ -107,9 +108,9 @@ namespace PadForge.Services.RemotePlay
         /// desktop to itself, a program hides the pointer, or its silence let go
         /// of what it held.</summary>
         /// <param name="linked">Whether it goes to a linked PC's window.</param>
-        internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false)
+        internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, LinkStreamWish room, bool linked = false)
         {
-            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps, linked, line.Session?.Cause) { Held = line.Tell };
+            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, room, linked, line.Session?.Cause) { Held = line.Tell };
             stream.Failed = why => _sessions.End(stream, why);
             stream.Input.PointerSeen = line.Tell;
             stream.Input.Released = line.TellReleased;
@@ -128,9 +129,9 @@ namespace PadForge.Services.RemotePlay
         /// </summary>
         /// <param name="local">The address the browser reaches this PC at, with
         /// the port for the picture. Null when there is none.</param>
-        /// <param name="width">The browser's screen in its own pixels.</param>
-        /// <param name="fps">The most pictures a second it can show.</param>
-        internal string Answer(RemotePlayLine line, IPEndPoint local, string offer, int width, int height, int fps)
+        /// <param name="room">The browser's screen in its own pixels, the most
+        /// pictures a second it can show, and what it decodes.</param>
+        internal string Answer(RemotePlayLine line, IPEndPoint local, string offer, LinkStreamWish room)
         {
             if (!_sessions.MayWatch(line)) return null;
             if (local == null)
@@ -161,7 +162,7 @@ namespace PadForge.Services.RemotePlay
                 _sessions.Fail(line);
                 return null;
             }
-            var stream = Make(line, peer, peer.Dispose, peer.Answer.Plan, peer.Answer.H264Profile, width, height, fps);
+            var stream = Make(line, peer, peer.Dispose, peer.Answer.Plan, peer.Answer.H264Profile, room);
             peer.RtcpArrived = stream.Hear;
             peer.Connected = stream.Start;
             peer.Closed = why =>

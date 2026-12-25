@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Concentus;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Tests
@@ -216,6 +217,96 @@ namespace PadForge.Tests
             sender.Pump(MediaClock.Now);
             Assert.Equal(repair < 0 ? new[] { 99, 99, 97, 97 } : new[] { 100, 100, 97, 97 }, carrier.Rtp.Select(Type));
             if (repair < 0) Assert.All(carrier.Rtp.Take(2), again => Assert.Equal(sent[1], again));
+        }
+
+        /// <summary>What the sender makes of both codecs, at another PC's
+        /// receiver. The first and the last packet of each picture are lost, and
+        /// some between them. Only the next picture shows that a whole one was
+        /// lost, so the last of all loses nothing. The pictures come faster than
+        /// the repairs, and packets of one codec go again when the other one runs
+        /// already. Each repair has the type of its packet's codec, every picture
+        /// comes out as it went in, and nobody asks for a key picture.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        public void TwoCodecs_ReachAnotherPc(int seed)
+        {
+            const int Pictures = 60;
+            var random = new Random(seed);
+            var plan = LinkTerms.New(0).Plan();
+            var carrier = new Carrier();
+            using var sender = new MediaSender(carrier, plan, new RateControl(50_000_000, 50_000_000));
+            long now = MediaClock.Now;
+            var said = new Queue<byte[]>();
+            List<(PictureCodec Codec, bool Key, byte[] Data)> sent = new(), came = new();
+            var receiver = new StreamReceiver(plan, (packet, length) => said.Enqueue(packet[..length]), now)
+            {
+                PictureReady = p => { using (p) came.Add((p.Codec, p.IsKeyFrame, p.Data.ToArray())); },
+            };
+
+            byte[] Made(bool hevc, bool key)
+            {
+                var picture = new List<byte>();
+                void Unit(int bytes, params byte[] header)
+                {
+                    picture.AddRange([0, 0, 0, 1, .. header]);
+                    for (int i = 0; i < bytes; i++) picture.Add((byte)random.Next(1, 256));
+                }
+                if (key && hevc) { Unit(20, 32 << 1, 1); Unit(40, 33 << 1, 1); Unit(8, 34 << 1, 1); }
+                else if (key) { Unit(30, 0x67); Unit(6, 0x68); }
+                for (int slices = random.Next(1, 4); slices > 0; slices--)
+                {
+                    int bytes = random.Next(100, 15_000);
+                    if (hevc) Unit(bytes, (byte)((key ? 19 : 1) << 1), 1);
+                    else Unit(bytes, (byte)(key ? 0x65 : 0x41));
+                }
+                return picture.ToArray();
+            }
+
+            var types = new Dictionary<ushort, int>();
+            bool begins = true;
+            int newest = 0, late = 0;
+            for (int i = 0; i < Pictures; i++)
+            {
+                bool hevc = i is < 21 or >= 41, key = i is 0 or 21 or 41, ends = i == Pictures - 1;
+                sent.Add((hevc ? PictureCodec.Hevc : PictureCodec.H264, key, Made(hevc, key)));
+                now += 5 * MediaClock.Millisecond;
+                sender.SendVideo(sent[i].Data, now, sent[i].Codec);
+                for (int round = 0; round == 0 || ends && came.Count < Pictures; round++)
+                {
+                    Assert.InRange(round, 0, 40);
+                    now += 5 * MediaClock.Millisecond;
+                    sender.Pump(now);
+                    foreach (var packet in carrier.Rtp)
+                    {
+                        int type = packet[1] & 127;
+                        if (Source(packet) == plan.VideoSsrc)
+                        {
+                            bool last = packet[1] >= 128, lost = !ends && (begins || last || random.Next(8) == 0);
+                            begins = last;
+                            types[Sequence(packet)] = newest = type;
+                            if (lost) continue;
+                        }
+                        else
+                        {
+                            int former = types[BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(12 + plan.VideoExtensions.Length))];
+                            Assert.Equal(former == plan.Hevc ? plan.HevcRepair : plan.Repair, type);
+                            if (former != newest) late++;
+                        }
+                        receiver.OnPacket(packet, now);
+                    }
+                    carrier.Rtp.Clear();
+                    receiver.Tick(now);
+                    // Its lists of arrivals are left out, since the sender counts its own times on the real clock.
+                    while (said.TryDequeue(out var compound))
+                        if (RtcpReader.Read(compound, now).Lost.Count > 0) sender.OnRtcp(compound);
+                }
+            }
+            Assert.Equal(sent.Select(p => (p.Codec, p.Key)), came.Select(p => (p.Codec, p.Key)));
+            Assert.All(Enumerable.Range(0, Pictures), i => Assert.True(sent[i].Data.AsSpan().SequenceEqual(came[i].Data)));
+            Assert.True(late > 0);
+            Assert.Equal(0, receiver.Numbers.KeyFramesAsked);
         }
 
         [Fact]

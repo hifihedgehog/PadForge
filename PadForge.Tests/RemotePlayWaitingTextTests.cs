@@ -68,7 +68,7 @@ namespace PadForge.Tests
             public void Offer()
             {
                 Stream = Host.Make(Line, new RemotePlayPictureTests.NoPath(), () => { }, new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) },
-                    "640c", 1920, 1080, 60);
+                    "640c", new LinkStreamWish(0, 1920, 1080, 60));
                 Assert.True(Sessions.Show(Line, Stream));
             }
 
@@ -160,7 +160,7 @@ namespace PadForge.Tests
                          ("no picture for it", rig =>
                          {
                              var late = rig.Host.Make(new RemotePlayLine(), new RemotePlayPictureTests.NoPath(), () => { }, new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) },
-                                 "640c", 1920, 1080, 60);
+                                 "640c", new LinkStreamWish(0, 1920, 1080, 60));
                              late.End();
                          }),
                      })

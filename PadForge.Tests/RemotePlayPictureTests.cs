@@ -6,9 +6,11 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Picture;
+using PadForge.Services.RemotePlay.Watch;
 
 namespace PadForge.Tests
 {
@@ -31,11 +33,31 @@ namespace PadForge.Tests
         [Theory]
         [InlineData(2532, 1170, 60, 2532, 1170, 60)]
         [InlineData(1170, 2532, 60, 2532, 1170, 60)]
-        [InlineData(0, 0, 0, 256, 128, 30)]
+        [InlineData(0, 0, 0, 256, 128, 60)]
+        [InlineData(1, 1, 1, 256, 128, 30)]
         [InlineData(-5, int.MaxValue, 1000, 7680, 128, 120)]
         public void AWish_IsAScreenThatCouldExist(int width, int height, int fps, int longer, int shorter, int most)
             => Assert.Equal(new StreamWish(RemotePlayQuality.Best, longer, shorter, most, 2.5f),
-                StreamWish.Of(new RemotePlayView { Quality = RemotePlayQuality.Best, Pointer = 2.5 }, width, height, fps));
+                StreamWish.Of(new RemotePlayView { Quality = RemotePlayQuality.Best, Pointer = 2.5 }, new LinkStreamWish(0, width, height, fps), true));
+
+        /// <summary>HEVC counts while it is the viewer's favorite and the
+        /// connection has a number for it. H.264 is there for a viewer that names
+        /// it, and for one that names nothing.</summary>
+        [Fact]
+        public void AWish_KnowsWhatTheViewerDecodes()
+        {
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088), any = default(LinkStreamWish).Codecs[0];
+            static (LinkCodec? Hevc, LinkCodec? H264) Of(bool carried, params LinkCodec[] codecs)
+            {
+                var wish = StreamWish.Of(new RemotePlayView(), new LinkStreamWish(0, 1920, 1080, 60) { Codecs = codecs }, carried);
+                return (wish.Hevc, wish.H264);
+            }
+            Assert.Equal((hevc, h264), Of(true, hevc, h264));
+            Assert.Equal((null, h264), Of(false, hevc, h264));
+            Assert.Equal((null, h264), Of(true, h264, hevc));
+            Assert.Equal((hevc, null), Of(true, hevc));
+            Assert.Equal((null, any), Of(true));
+        }
 
         /// <summary>The picture has the display's shape and as many lines as
         /// the quality and the viewer's screen allow. It is never larger than
@@ -51,7 +73,40 @@ namespace PadForge.Tests
         [InlineData(7680, 4320, 7680, 4320, int.MaxValue, 4096, 2304)]
         [InlineData(5120, 1440, 256, 128, 1080, 256, 128)]
         public void ThePicture_FitsTheViewersScreen(int width, int height, int longer, int shorter, int lines, int right, int down)
-            => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, longer, shorter, 60, 1), lines));
+            => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, longer, shorter, 60, 1), lines, default(LinkStreamWish).Codecs[0]));
+
+        /// <summary>Nor is it larger than what the viewer decodes, whichever way
+        /// round the display and the viewer's numbers are. HEVC goes as far as
+        /// the viewer does, and has 144 lines at least.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, 8192, 4352, 7680, 4320, 7680, 4320)]
+        [InlineData(PictureCodec.Hevc, 4096, 2176, 2160, 3840, 2160, 3840)]
+        [InlineData(PictureCodec.Hevc, 1920, 1088, 2560, 1600, 1740, 1088)]
+        [InlineData(PictureCodec.H264, 1088, 1920, 2560, 1600, 1740, 1088)]
+        [InlineData(PictureCodec.H264, 8192, 4352, 7680, 4320, 4096, 2304)]
+        [InlineData(PictureCodec.Hevc, 1, 1, 5120, 1440, 256, 144)]
+        [InlineData(PictureCodec.H264, 1, 1, 5120, 1440, 256, 128)]
+        public void ThePicture_FitsTheViewersDecoder(PictureCodec codec, int longest, int shortest, int width, int height, int right, int down)
+            => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, 7680, 4320, 60, 1), int.MaxValue, new LinkCodec(codec, longest, shortest)));
+
+        /// <summary>For a card whose HEVC encoder refused the picture of a large
+        /// display, it is no larger than HEVC's levels 5 to 5.2 allow. Every
+        /// encoder takes that. The picture of a smaller display stays as it
+        /// is.</summary>
+        [Theory]
+        [InlineData(5120, 2880, 3868, 2176)]
+        [InlineData(2880, 5120, 2176, 3868)]
+        [InlineData(5120, 1440, 4096, 1152)]
+        [InlineData(3840, 2400, 3480, 2176)]
+        [InlineData(3840, 2160, 3840, 2160)]
+        public void ThePictureForAnOlderCard_IsNoLargerThanLevel5(int width, int height, int right, int down)
+        {
+            static EncoderPlan Plan(int w, int h) => new(w, h, 60, 50_000_000, "640c", PictureCodec.Hevc);
+            var codec = PictureSize.Sure(new LinkCodec(PictureCodec.Hevc, 8192, 4352));
+            Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, 7680, 4320, 60, 1), int.MaxValue, codec));
+            Assert.False(PictureSize.MayBeRefused(Plan(right, down)));
+            Assert.Equal((right, down) != (width, height), PictureSize.MayBeRefused(Plan(width, height)));
+        }
 
         /// <summary>A quality's rate is for the largest pictures it gives.
         /// Smaller ones get fewer bits, which a slow device has to take as
@@ -180,7 +235,7 @@ namespace PadForge.Tests
             int After(double seconds, double rate, bool moves = true, double over = 1)
             {
                 for (long end = now + (long)(seconds * Second); now < end; now += 100 * Millisecond)
-                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 60), rate, moves ? rate : rate / 10, over, now);
+                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 60, PictureCodec.H264), rate, moves ? rate : rate / 10, over, now);
                 return Math.Min(lines.Most, Full);
             }
             Assert.Equal(1080, After(10, 8e6));
@@ -195,6 +250,18 @@ namespace PadForge.Tests
             Assert.Equal(1080, After(6, 8e6));
 
             Assert.Equal(720, After(1.5, 8e6, over: 1.3));
+        }
+
+        /// <summary>libwebrtc gives a picture of 720 lines 1.5 Mbit/s at least in
+        /// H.264 and 1 in HEVC, and one of 1080 lines 2.5 and 1.5, at 30 pictures
+        /// a second. One number for each pixel lies between the two.</summary>
+        [Theory]
+        [InlineData(PictureCodec.H264, 1.5e6, 2.5e6)]
+        [InlineData(PictureCodec.Hevc, 1e6, 1.5e6)]
+        public void TheLeastRate_IsLowerInHevc(PictureCodec codec, double small, double large)
+        {
+            Assert.InRange(PictureLines.Least((1280, 720), 30, codec), 0.75 * small, small);
+            Assert.InRange(PictureLines.Least((1920, 1080), 30, codec), large, 1.2 * large);
         }
 
         /// <summary>An encoder that takes a number and no rate. Six steps halve
@@ -249,6 +316,19 @@ namespace PadForge.Tests
             // A network that carries next to nothing gets fewer pictures and none that falls apart.
             encoder.Move(100, 30);
             Assert.Equal(PictureQp.Coarsest, encoder.Numbers.Max());
+        }
+
+        /// <summary>A network that carries next to nothing gets the coarsest
+        /// pictures of the codec, which are coarser in HEVC.</summary>
+        [Theory]
+        [InlineData(PictureQp.Coarsest)]
+        [InlineData(PictureQp.CoarsestHevc)]
+        public void NoPictureIsCoarser_ThanItsCodecAllows(int coarsest)
+        {
+            var rule = new PictureQp(1280 * 720, coarsest);
+            Assert.Equal(coarsest, rule.Next(100, key: true, fresh: true));
+            rule.Took(9000, coarsest, 100, key: true, fresh: true);
+            Assert.Equal(coarsest, rule.Next(100, key: false, fresh: true));
         }
 
         /// <summary>A screen that comes to rest gets sharper with every repeat,
@@ -382,7 +462,7 @@ namespace PadForge.Tests
             RemotePlayEnd? failed = null;
             var plan = new MediaPlan { Video = 96, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
             bool held = false;
-            var stream = new RemotePlayStream(host, new NoPath(), () => hungUp++, plan, "640c", 2532, 1170, 60) { Failed = why => failed = why, Held = on => held = on };
+            var stream = new RemotePlayStream(host, new NoPath(), () => hungUp++, plan, "640c", new LinkStreamWish(0, 2532, 1170, 60)) { Failed = why => failed = why, Held = on => held = on };
             StreamViewer Last(int count, string display)
             {
                 Assert.Equal((count, display), (shown.Count, shown[^1].Display));
@@ -433,6 +513,31 @@ namespace PadForge.Tests
             stream.End();
             stream.See(new RemotePlayView());
             Assert.Equal((1, 6, true), (hungUp, shown.Count, instead.Ended));
+        }
+
+        /// <summary>The device's room can change, and so can what it decodes. The
+        /// pictures a second stay when it names none. HEVC counts only where the
+        /// connection has a number for it.</summary>
+        [Theory]
+        [InlineData(99)]
+        [InlineData(-1)]
+        public void AnotherRoom_ReachesTheViewer(int type)
+        {
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 4096, 2304);
+            StreamViewer viewer = null;
+            var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => new[] { new RemotePlayDisplay(@"\\.\DISPLAY1", 2560, 1600, true) }, (_, shown) => viewer = shown);
+            var plan = new MediaPlan { Video = 96, Hevc = type, VideoExtensions = new RtpExtensions(1, 0, 0, null) };
+            var stream = new RemotePlayStream(host, new NoPath(), () => { }, plan, "640c", new LinkStreamWish(0, 1920, 1080, 120) { Codecs = [hevc, h264] });
+            void Fits(int width, int height, int rate, int fps, params LinkCodec[] codecs)
+            {
+                stream.Fit(new LinkStreamWish(0, width, height, rate) { Codecs = codecs });
+                if (viewer == null) stream.See(new RemotePlayView()); // the first room may change before anything is picked
+                Assert.Equal(new StreamWish(RemotePlayQuality.Balanced, width, height, fps, 1) { Hevc = codecs[0] == hevc && type >= 0 ? hevc : null, H264 = h264 }, viewer.Wish);
+            }
+            Fits(1280, 800, 0, 120, hevc, h264);
+            Fits(1024, 640, 60, 60, hevc, h264);
+            Fits(1024, 640, 0, 60, h264);
+            stream.End();
         }
 
         /// <summary>A display's thread ends with the last viewer. The stream
@@ -494,7 +599,8 @@ namespace PadForge.Tests
         public void ATestHost_HasNoGraphicsCardForVideo()
         {
             using var gpu = Card.Renderer();
-            Assert.Equal(0, MediaFoundation.FindHardwareEncoder(gpu.Luid));
+            foreach (var codec in Enum.GetValues<PictureCodec>()) Assert.Equal(0, MediaFoundation.FindHardwareEncoder(gpu.Luid, codec));
+            Assert.Equal((0, 0), HevcDecoder.Most(gpu));
             nint decoder = MediaFoundation.OwnDecoder();
             Assert.Throws<InvalidOperationException>(() => MediaFoundation.UseCard(decoder, gpu));
             Marshal.Release(decoder);

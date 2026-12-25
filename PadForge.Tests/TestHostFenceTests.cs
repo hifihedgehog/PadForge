@@ -781,7 +781,7 @@ namespace PadForge.Tests
             new object[] { Telemetry, "private void BindUdp()", "if (OffLimitsForTest && IsSharedPort(_port))", "new Socket(" },
             new object[] { Kunos, "private bool TryOpen()", "if (OffLimitsForTest && (_physicsName == PhysicsName || _staticName == StaticName || _graphicsName == GraphicsName))", "MemoryMappedFile.OpenExisting(" },
             // The graphics card's video encoder.
-            new object[] { PlayVideo, "public static nint FindHardwareEncoder(long luid)", "if (OffLimitsForTest || !IsHere) return 0;", "MFTEnum2(" },
+            new object[] { PlayVideo, "public static nint FindHardwareEncoder(long luid, PictureCodec codec)", "if (OffLimitsForTest || !IsHere) return 0;", "MFTEnum2(" },
         };
 
         /// <summary>Where a member does other work first, its fence is

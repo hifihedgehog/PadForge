@@ -4,9 +4,10 @@ namespace PadForge.Services.RemotePlay.Picture
 {
     /// <summary>One picture on its way into an encoder.</summary>
     /// <param name="Number">Counts them, from 1.</param>
+    /// <param name="Fresh">It shows something new.</param>
     /// <param name="Rate">Bits per second from this one on.</param>
     /// <param name="Given">When it was handed over.</param>
-    internal readonly record struct FedPicture(long Number, bool Key, int Rate, long Given);
+    internal readonly record struct FedPicture(long Number, bool Key, bool Fresh, int Rate, long Given);
 
     /// <summary>
     /// Hands one viewer's pictures to the graphics card's encoder on a thread of

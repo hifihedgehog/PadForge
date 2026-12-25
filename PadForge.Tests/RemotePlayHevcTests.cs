@@ -611,5 +611,18 @@ namespace PadForge.Tests
         [InlineData(Nvidia, 0x7D55u, "32.0.101.6079", false)]
         public void ADriverThatShowsWrongBlocks_GetsATextureForEachPicture(uint maker, uint model, string driver, bool own)
             => Assert.Equal(own, HevcDecoder.BreaksInOneTexture((maker, model, Version.Parse(driver))));
+
+        /// <summary>A driver whose HEVC encoder stops at another rate is told how
+        /// coarse each picture becomes. Every other one keeps a constant rate, and
+        /// so does H.264 on all of them.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, Intel, "32.0.101.5761", MediaFoundation.EachPictureItsOwn)]
+        [InlineData(PictureCodec.Hevc, Intel, "31.0.101.2146", MediaFoundation.EachPictureItsOwn)]
+        [InlineData(PictureCodec.Hevc, Intel, "32.0.101.5762", MediaFoundation.ConstantRate)]
+        [InlineData(PictureCodec.H264, Intel, "31.0.101.2146", MediaFoundation.ConstantRate)]
+        [InlineData(PictureCodec.Hevc, Nvidia, "31.0.15.3623", MediaFoundation.ConstantRate)]
+        [InlineData(PictureCodec.Hevc, Amd, "31.0.24002.92", MediaFoundation.ConstantRate)]
+        public void ADriverThatStopsAtAnotherRate_IsToldEachPicture(PictureCodec codec, uint maker, string driver, uint mode)
+            => Assert.Equal(mode, HardwareEncoder.ModeOf(codec, (maker, 0x9A49, Version.Parse(driver))));
     }
 }

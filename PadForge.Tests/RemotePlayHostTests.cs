@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Picture;
@@ -44,7 +45,7 @@ namespace PadForge.Tests
                 return line;
             }
 
-            public string Answer(RemotePlayLine line, string offer) => Host.Answer(line, Local, offer, 1920, 1080, 60);
+            public string Answer(RemotePlayLine line, string offer) => Host.Answer(line, Local, offer, new LinkStreamWish(0, 1920, 1080, 60));
 
             public bool PortIsFree
             {

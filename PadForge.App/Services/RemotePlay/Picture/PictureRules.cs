@@ -1,3 +1,4 @@
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Services.RemotePlay.Picture
@@ -10,10 +11,31 @@ namespace PadForge.Services.RemotePlay.Picture
     /// is.</param>
     internal sealed record StreamWish(RemotePlayQuality Quality, int Long, int Short, int Fps, float Pointer)
     {
-        /// <summary>With a page's numbers, which may be anything.</summary>
-        public static StreamWish Of(RemotePlayView view, int width, int height, int fps)
-            => new(view.Quality, Math.Clamp(Math.Max(width, height), 256, 7680), Math.Clamp(Math.Min(width, height), 128, 4320),
-                Math.Clamp(fps, 30, 120), (float)view.Pointer);
+        /// <summary>The largest picture it decodes in HEVC. Null when it decodes
+        /// none, or H.264 is its favorite.</summary>
+        public LinkCodec? Hevc { get; init; }
+
+        /// <summary>The same in H.264. Null when it decodes none.</summary>
+        public LinkCodec? H264 { get; init; } = default(LinkStreamWish).Codecs[0];
+
+        /// <summary>With a viewer's numbers, which may be anything. One that does
+        /// not say how many pictures a second it shows gets 60.</summary>
+        /// <param name="room">For the picture, in the viewer's own pixels, with
+        /// its pictures a second and what it decodes, its favorite
+        /// first.</param>
+        /// <param name="hevc">Whether its connection has a number for
+        /// HEVC.</param>
+        public static StreamWish Of(RemotePlayView view, LinkStreamWish room, bool hevc)
+        {
+            var codecs = room.Codecs;
+            int h264 = Array.FindIndex(codecs, c => c.Codec == PictureCodec.H264);
+            return new(view.Quality, Math.Clamp(Math.Max(room.Width, room.Height), 256, 7680), Math.Clamp(Math.Min(room.Width, room.Height), 128, 4320),
+                room.Rate > 0 ? Math.Clamp((int)Math.Round(room.Rate), 30, 120) : 60, (float)view.Pointer)
+            {
+                Hevc = hevc && codecs[0].Codec == PictureCodec.Hevc ? codecs[0] : null,
+                H264 = h264 < 0 ? null : codecs[h264],
+            };
+        }
     }
 
     /// <summary>The most a quality gives: lines, pictures a second, bits a
@@ -47,17 +69,39 @@ namespace PadForge.Services.RemotePlay.Picture
         /// last ten years takes.</summary>
         private const int Longest = 4096;
 
+        /// <summary>The largest picture of HEVC's levels 5 to 5.2, which every
+        /// encoder for it takes. AMD's and Intel's older ones end at 4096 by 2304
+        /// and at 4096 by 4096 (Mesa, src/amd/common/ac_video.c, and Intel's
+        /// media-driver, media_libva_caps.h).</summary>
+        private const int SureLong = 4096, SureShort = 2176;
+
+        /// <summary>Whether an older encoder for HEVC may refuse a picture for
+        /// its size.</summary>
+        public static bool MayBeRefused(EncoderPlan plan)
+            => Math.Max(plan.Width, plan.Height) > SureLong || Math.Min(plan.Width, plan.Height) > SureShort;
+
+        /// <summary>What a viewer decodes in HEVC, held to what every encoder
+        /// takes.</summary>
+        public static LinkCodec Sure(LinkCodec codec)
+            => codec with { Width = Math.Min(Math.Max(codec.Width, codec.Height), SureLong), Height = Math.Min(Math.Min(codec.Width, codec.Height), SureShort) };
+
         /// <summary>The largest picture of the display's shape that fits the
-        /// viewer's screen and has at most that many lines, both held the same
-        /// way round. It is never larger than the display: the viewer's screen
-        /// enlarges it for nothing. An encoder wants even sides, and Intel's,
-        /// AMD's and NVIDIA's take 256 by 128 and more.</summary>
-        public static (int Width, int Height) Fit(int width, int height, StreamWish wish, int lines)
+        /// viewer's screen and its decoder and has at most that many lines, all
+        /// held the same way round. It is never larger than the display: the
+        /// viewer's screen enlarges it for nothing. An encoder wants even sides,
+        /// and Intel's, AMD's and NVIDIA's take 256 by 128 and more. NVIDIA's
+        /// decoder takes no HEVC of fewer than 144 lines (Chromium,
+        /// media/gpu/windows/supported_profile_helpers.cc).</summary>
+        /// <param name="codec">What the picture is encoded in, with the largest
+        /// one the viewer decodes.</param>
+        public static (int Width, int Height) Fit(int width, int height, StreamWish wish, int lines, LinkCodec codec)
         {
-            double scale = Math.Min(1, Math.Min(Math.Min(wish.Long, Longest) / (double)Math.Max(width, height),
-                Math.Min(wish.Short, lines) / (double)Math.Min(width, height)));
+            bool hevc = codec.Codec == PictureCodec.Hevc;
+            int longer = Math.Min(wish.Long, Math.Max(codec.Width, codec.Height)), shorter = Math.Min(wish.Short, Math.Min(codec.Width, codec.Height));
+            double scale = Math.Min(1, Math.Min((hevc ? longer : Math.Min(longer, Longest)) / (double)Math.Max(width, height),
+                Math.Min(shorter, lines) / (double)Math.Min(width, height)));
             static int Even(double side, int least) => Math.Max((int)(side / 2 + 0.001) * 2, least);
-            return (Even(width * scale, 256), Even(height * scale, 128));
+            return (Even(width * scale, 256), Even(height * scale, hevc ? 144 : 128));
         }
     }
 
@@ -187,29 +231,39 @@ namespace PadForge.Services.RemotePlay.Picture
     }
 
     /// <summary>
-    /// How coarse the next picture is, for Windows' own encoder, which takes
-    /// that as a number and does not follow a rate. Six steps of the number
-    /// halve the bytes, so the last pictures and their numbers tell what the
-    /// next one will cost. Used from the encoder's thread.
+    /// How coarse the next picture is, for an encoder that takes that as a
+    /// number and does not follow a rate: Windows' own, and the graphics card's
+    /// for HEVC under Intel's older drivers. Six steps of the number halve the
+    /// bytes, so the last pictures and their numbers tell what the next one will
+    /// cost. One thread at a time uses it.
     /// </summary>
     internal sealed class PictureQp
     {
-        /// <summary>Above 38 that encoder's pictures of a motion fall apart, and
-        /// get larger for it. A network that carries less gets fewer
-        /// pictures.</summary>
+        /// <summary>Above 38 the pictures of a motion from Windows' own encoder
+        /// fall apart, and get larger for it. A network that carries less gets
+        /// fewer pictures.</summary>
         internal const int Finest = 20, Coarsest = 38;
+
+        /// <summary>The same for HEVC, as Chromium has it
+        /// (media/gpu/windows/mf_video_encoder_util.h).</summary>
+        internal const int CoarsestHevc = 42;
 
         /// <summary>One much finer than the last adds detail everywhere at once,
         /// which costs as much as a key frame.</summary>
         internal const int LargestStep = 2;
 
+        private readonly int _coarsest;
         // Bytes at number 0: of a picture in motion, of a repeat that gets sharper, and of a key frame.
         private double _moving, _sharper, _whole, _debt;
-        private int _last = Coarsest;
+        private int _last;
 
         /// <param name="pixels">In one picture. Until there are some to learn
         /// from, a game's usual costs stand in.</param>
-        public PictureQp(int pixels) => (_moving, _sharper, _whole) = (0.5 * pixels, 0.3 * pixels, 2.0 * pixels);
+        public PictureQp(int pixels, int coarsest = Coarsest)
+        {
+            (_moving, _sharper, _whole) = (0.5 * pixels, 0.3 * pixels, 2.0 * pixels);
+            _last = _coarsest = coarsest;
+        }
 
         /// <param name="share">One picture's part of the rate in bytes. A key
         /// frame may have four.</param>
@@ -222,7 +276,7 @@ namespace PadForge.Services.RemotePlay.Picture
             double qp = key ? For(_whole, 4 * share)
                 : fresh ? Math.Max(For(_moving, Math.Clamp(share - _debt / 10, share * 0.5, share * 1.2)), Math.Max(For(_whole, 12 * share), _last - LargestStep))
                 : Math.Clamp(For(_sharper, 2 * share), _last - LargestStep, _last - 1);
-            return (int)Math.Ceiling(Math.Clamp(qp, Finest, Coarsest));
+            return (int)Math.Ceiling(Math.Clamp(qp, Finest, _coarsest));
         }
 
         /// <summary>A picture came out. In motion one that cost more counts at
@@ -259,10 +313,11 @@ namespace PadForge.Services.RemotePlay.Picture
 
         /// <summary>Bits a second below which a picture of this size falls
         /// apart. libwebrtc's table for H.264 has 2.5 Mbit/s for 1080 lines at
-        /// 30 pictures a second and 1.5 for 720
+        /// 30 pictures a second and 1.5 for 720, and the one for HEVC 1.5 and 1
         /// (rtc_base/experiments/encoder_info_settings.cc). This is the same
         /// per pixel.</summary>
-        internal static double Least((int Width, int Height) size, int fps) => 0.045 * size.Width * size.Height * fps;
+        internal static double Least((int Width, int Height) size, int fps, PictureCodec codec)
+            => (codec == PictureCodec.Hevc ? 0.028 : 0.045) * size.Width * size.Height * fps;
 
         /// <param name="lines">The lines without a limit from here.</param>
         /// <param name="least">What <see cref="Least"/> says for a picture of

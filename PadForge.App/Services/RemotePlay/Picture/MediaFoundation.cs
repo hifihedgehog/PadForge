@@ -15,7 +15,7 @@ namespace PadForge.Services.RemotePlay.Picture
     }
 
     /// <summary>
-    /// The parts of Media Foundation an H.264 encoder and a decoder need. The
+    /// The parts of Media Foundation the encoders and H.264's decoder need. The
     /// IDs and the slot numbers are those of the Windows SDK 10.0.26100 headers
     /// (mfapi.h, mfobjects.h, mftransform.h, icodecapi.h, codecapi.h and
     /// wmcodecdsp.h).
@@ -59,11 +59,15 @@ namespace PadForge.Services.RemotePlay.Picture
             DefaultStride = new("644b4e48-1e02-4516-b0eb-c01ca9d49ac6"),
             Video = new("73646976-0000-0010-8000-00AA00389B71"),
             H264 = new("34363248-0000-0010-8000-00AA00389B71"),
+            Hevc = new("43564548-0000-0010-8000-00AA00389B71"),
             Nv12 = new("3231564E-0000-0010-8000-00AA00389B71");
 
         /// <summary>On an encoded picture: nothing before it is
         /// needed.</summary>
         public static readonly Guid CleanPoint = new("9cdf01d8-a0f0-43ba-b077-eaa06cbd728a");
+
+        /// <summary>On a picture for an encoder: how coarse it becomes.</summary>
+        public static readonly Guid PictureQpHere = new("b2efe478-f979-4c66-b95e-ee2b82c82f36");
 
         // What an encoder is told, and the second one a decoder too (codecapi.h).
         public static readonly Guid
@@ -75,11 +79,18 @@ namespace PadForge.Services.RemotePlay.Picture
             QualityVsSpeed = new("98332df8-03cd-476b-89fa-3f9e442dec9f"),
             MinQp = new("0ee22c6a-a37c-4568-b5f1-9d4c2b3ab886"),
             BPictures = new("8d390aac-dc5c-4200-b57f-814d04babab2"),
+            MostReferences = new("964829ed-94f9-43b4-b74d-ef40944b69a0"),
             Scenario = new("b28a6e64-3ff9-446a-8a4b-0d7a53413236"),
             TemporalLayers = new("19caebff-b74d-4cfd-8c27-c2f9d97d5f52"),
+            SelectLayer = new("eb1084f5-6aaa-4914-bb2f-6147227f12e7"),
             ForceKeyFrame = new("398c1b98-8353-475a-9ef2-8f265d260345"),
             PictureQpNow = new("2cb5696b-23fb-4ce1-a0f9-ef5b90fd55ca"),
             WorkerThreads = new("b0c8bf60-16f7-4951-a30b-1db1609293d6");
+
+        /// <summary>Two values of <see cref="RateControlMode"/>. The encoder
+        /// keeps a constant rate by itself, or it is told how coarse each picture
+        /// becomes (eAVEncCommonRateControlMode_CBR and _Quality).</summary>
+        public const uint ConstantRate = 0, EachPictureItsOwn = 3;
 
         private static readonly Lazy<bool> s_started = new(Start);
 
@@ -101,9 +112,11 @@ namespace PadForge.Services.RemotePlay.Picture
         [StructLayout(LayoutKind.Sequential)]
         private struct TypeInfo { public Guid Major, Sub; }
 
-        /// <summary>The H.264 encoder of the graphics card with this LUID, as
-        /// an IMFActivate, or 0 when the card has none.</summary>
-        public static nint FindHardwareEncoder(long luid)
+        private static Guid FormatOf(PictureCodec codec) => codec == PictureCodec.Hevc ? Hevc : H264;
+
+        /// <summary>The encoder for that codec of the graphics card with this
+        /// LUID, as an IMFActivate, or 0 when the card has none.</summary>
+        public static nint FindHardwareEncoder(long luid, PictureCodec codec)
         {
             const uint HardwareSortedAndFiltered = 0x4 | 0x40;
             Guid videoEncoder = new("f79eac7d-e545-4387-bdee-d647d7bde42a"), adapterLuid = new("1d39518c-e220-4da8-a07f-ba172552d6b1");
@@ -111,7 +124,7 @@ namespace PadForge.Services.RemotePlay.Picture
             Com.Check(MFCreateAttributes(out nint only, 1), "MFCreateAttributes");
             // IMFAttributes::SetBlob
             ((delegate* unmanaged[Stdcall]<nint, Guid*, void*, uint, int>)Slot(only, 26))(only, &adapterLuid, &luid, 8);
-            var output = new TypeInfo { Major = Video, Sub = H264 };
+            var output = new TypeInfo { Major = Video, Sub = FormatOf(codec) };
             // On an error MFTEnum2 frees what it finds here, so this starts empty.
             nint* found = null;
             uint count = 0;
@@ -192,11 +205,14 @@ namespace PadForge.Services.RemotePlay.Picture
 
         /// <summary>The output's type first and then the input's. The other
         /// order is refused.</summary>
-        /// <param name="profile">eAVEncH264VProfile.</param>
+        /// <param name="profile">eAVEncH264VProfile or
+        /// eAVEncH265VProfile.</param>
+        /// <param name="rate">0 for none. Some encoders refuse a rate of 0
+        /// (Chromium, media_foundation_video_encode_accelerator_win.cc).</param>
         public static int SetTypes(nint transform, uint output, uint input, EncoderPlan plan, uint profile, int rate, bool colors)
         {
-            nint type = PictureType(H264, plan, colors);
-            Set(type, AverageBitrate, (uint)rate);
+            nint type = PictureType(FormatOf(plan.Codec), plan, colors);
+            if (rate > 0) Set(type, AverageBitrate, (uint)rate);
             Set(type, Profile, profile);
             int hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 16))(transform, output, type, 0);
             Release(ref type);

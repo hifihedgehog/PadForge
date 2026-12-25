@@ -1,4 +1,5 @@
 using PadForge.Common.Input;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 
@@ -15,11 +16,10 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Whether nobody looks at the device's page now.</summary>
         void Rest(bool on);
 
-        /// <summary>The device has other room for the picture now, or cannot
-        /// keep up with what it gets.</summary>
-        /// <param name="fps">The most pictures a second it takes, or 0 when that
-        /// stays.</param>
-        void Fit(int width, int height, int fps);
+        /// <summary>The device has other room for the picture now, decodes
+        /// something else, or cannot keep up with what it gets.</summary>
+        /// <param name="room">Its rate is 0 when the one before stays.</param>
+        void Fit(LinkStreamWish room);
 
         /// <summary>What the device does on this PC.</summary>
         RemotePlayInput Input { get; }
@@ -44,8 +44,8 @@ namespace PadForge.Services.RemotePlay
         private readonly MediaSender _sender;
         private readonly Action _hangUp;
         private readonly string _profile;
-        private readonly bool _hears, _linked;
-        private int _width, _height, _fps;
+        private readonly bool _hears, _hevc, _linked;
+        private LinkStreamWish _room;
         private StreamViewer _viewer;
         private RemotePlayView _view;
         private string _display;
@@ -63,20 +63,18 @@ namespace PadForge.Services.RemotePlay
         /// <param name="hangUp">Ends the connection.</param>
         /// <param name="profile">The first four digits of the H.264 profile the
         /// device takes.</param>
-        /// <param name="width">The room for the picture in the device's own
-        /// pixels.</param>
-        /// <param name="fps">The most pictures a second the device can
-        /// show.</param>
+        /// <param name="room">For the picture, in the device's own pixels, with
+        /// the most pictures a second it can show and what it decodes.</param>
         /// <param name="linked">Whether it goes to a linked PC's window, which
         /// plays the sound on that PC.</param>
         /// <param name="cause">The mark of its session on what the device does
         /// here, or null for one of its own.</param>
-        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false,
+        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, LinkStreamWish room, bool linked = false,
             OutputCause? cause = null)
         {
-            (_host, _hangUp, _profile, _width, _height, _fps, _linked) = (host, hangUp, profile, width, height, fps, linked);
+            (_host, _hangUp, _profile, _room, _linked) = (host, hangUp, profile, room, linked);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
-            _hears = plan.Audio >= 0;
+            (_hears, _hevc) = (plan.Audio >= 0, plan.Hevc >= 0);
             Input = new RemotePlayInput(host.Touches, host.Desktop, cause: cause);
         }
 
@@ -118,11 +116,11 @@ namespace PadForge.Services.RemotePlay
             }
         }
 
-        public void Fit(int width, int height, int fps)
+        public void Fit(LinkStreamWish room)
         {
             lock (_gate)
             {
-                (_width, _height, _fps) = (width, height, fps > 0 ? fps : _fps);
+                _room = room.Rate > 0 ? room : room with { Rate = _room.Rate };
                 if (_view != null) Look();
             }
         }
@@ -142,7 +140,7 @@ namespace PadForge.Services.RemotePlay
         private void Look()
         {
             if (_ended) return;
-            var wish = StreamWish.Of(_view, _width, _height, _fps);
+            var wish = StreamWish.Of(_view, _room, _hevc);
             string display = _host.DisplayOf(_view.Display);
             if (_viewer != null && display == _display)
             {

@@ -21,7 +21,7 @@ namespace PadForge.Services.RemotePlay
     /// </summary>
     internal sealed class RemotePlayLink
     {
-        /// <summary>What a linked PC decodes: H.264's High profile, as every
+        /// <summary>What a linked PC decodes in H.264: the High profile, as every
         /// graphics card of the last ten years does.</summary>
         private const string Profile = "6400";
 
@@ -65,8 +65,8 @@ namespace PadForge.Services.RemotePlay
         private sealed class Viewer(RemotePlayLink link, LinkTalk talk)
         {
             private RemotePlayLine _line;
-            /// <summary>What the watching PC wants of a stream, its size as of
-            /// now, or null for a browser's page.</summary>
+            /// <summary>What the watching PC wants of a stream as of now, or null
+            /// for a browser's page.</summary>
             private LinkStreamWish? _wish;
             private RemotePlayStream _stream;
 
@@ -143,8 +143,8 @@ namespace PadForge.Services.RemotePlay
             private void Start(LinkStream way)
             {
                 var wish = _wish.Value;
-                int fps = wish.Rate > 0 ? (int)Math.Round(wish.Rate) : UsualRate;
-                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish.Width, wish.Height, fps, linked: true);
+                if (wish.Rate == 0) wish = wish with { Rate = UsualRate };
+                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish, linked: true);
                 way.RtcpArrived = _stream.Hear;
                 way.Input = _stream.Input;
                 if (!link._sessions.Show(_line, _stream)) { _stream.End(); return; }

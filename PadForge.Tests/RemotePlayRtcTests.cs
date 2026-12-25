@@ -249,6 +249,12 @@ namespace PadForge.Tests
 
             """.Replace("\r\n", "\n").Replace("\n", "\r\n");
 
+        /// <summary>The same with HEVC behind the others, as Chrome 153 offers it
+        /// where the graphics card decodes it.</summary>
+        internal static string WithHevc(string offer, string parameters = "a=fmtp:49 level-id=180;profile-id=1;tier-flag=0;tx-mode=SRST\r\n")
+            => offer.Replace(" 118 119\r\n", " 118 119 49 50\r\n")
+                .Replace("a=fmtp:119 apt=118\r\n", "a=fmtp:119 apt=118\r\na=rtpmap:49 H265/90000\r\n" + parameters + "a=rtpmap:50 rtx/90000\r\na=fmtp:50 apt=49\r\n");
+
         private static SdpAnswer Answer(string offer, string host = "192.168.1.24:8080")
             => SdpAnswer.Make(SdpOffer.Parse(offer), IPEndPoint.Parse(host), new IceLiteAgent("D/dl"), "AA:BB");
 
@@ -272,6 +278,49 @@ namespace PadForge.Tests
             Assert.Equal(2, lines.Count(l => l == "a=setup:passive"));
             Assert.Equal(2, lines.Count(l => l == "a=sendonly"));
             Assert.Equal(2, lines.Count(l => l == "a=fingerprint:sha-256 AA:BB"));
+        }
+
+        /// <summary>For a browser that takes HEVC as well the answer has both, HEVC
+        /// in front, in one stream with one stream of repairs. So the picture can
+        /// change from one to the other without another answer.</summary>
+        [Fact]
+        public void AnOfferWithHevc_GetsBoth()
+        {
+            string offer = WithHevc(EdgeOffer("D/dl", "11:22"));
+            var answer = Answer(offer);
+            Assert.Equal((49, 50, 118, 119, "6400"), (answer.Plan.Hevc, answer.Plan.HevcRepair, answer.Plan.Video, answer.Plan.Repair, answer.H264Profile));
+            var lines = answer.Text.Split("\r\n");
+            Assert.Contains("m=video 8080 UDP/TLS/RTP/SAVPF 49 50 118 119", lines);
+            foreach (string line in new[]
+                     {
+                         "a=rtpmap:49 H265/90000", "a=fmtp:49 level-id=180;profile-id=1;tier-flag=0;tx-mode=SRST", "a=rtpmap:50 rtx/90000", "a=fmtp:50 apt=49",
+                         "a=rtpmap:118 H264/90000", "a=rtpmap:119 rtx/90000", "a=fmtp:119 apt=118", $"a=ssrc-group:FID {answer.Plan.VideoSsrc} {answer.Plan.RepairSsrc}",
+                     })
+                Assert.Equal(1, lines.Count(l => l == line));
+            foreach (string type in new[] { "49", "118" })
+                Assert.Equal(new[] { "nack", "nack pli", "ccm fir", "transport-cc" }, lines.Where(l => l.StartsWith($"a=rtcp-fb:{type} ", StringComparison.Ordinal)).Select(l => l[$"a=rtcp-fb:{type} ".Length..]));
+
+            // One without repairs for HEVC alone.
+            answer = Answer(offer.Replace("a=fmtp:50 apt=49\r\n", ""));
+            Assert.Equal((49, -1, 118, 119), (answer.Plan.Hevc, answer.Plan.HevcRepair, answer.Plan.Video, answer.Plan.Repair));
+            Assert.Contains("m=video 8080 UDP/TLS/RTP/SAVPF 49 118 119", answer.Text.Split("\r\n"));
+        }
+
+        /// <summary>The main profile with all of a picture in one stream counts,
+        /// and a browser that names none of that means it (RFC 7798 7.1). Safari
+        /// names none.</summary>
+        [Theory]
+        [InlineData("", true)]
+        [InlineData("a=fmtp:49 level-id=93\r\n", true)]
+        [InlineData("a=fmtp:49 profile-id=1;tx-mode=srst\r\n", true)]
+        [InlineData("a=fmtp:49 level-id=180;profile-id=2;tier-flag=0;tx-mode=SRST\r\n", false)]
+        [InlineData("a=fmtp:49 level-id=180;profile-id=1;tier-flag=0;tx-mode=MRST\r\n", false)]
+        public void OnlyTheMainProfileOfHevc_Counts(string parameters, bool counts)
+        {
+            var answer = Answer(WithHevc(EdgeOffer("D/dl", "11:22"), parameters));
+            Assert.Equal(counts ? (49, 50) : (-1, -1), (answer.Plan.Hevc, answer.Plan.HevcRepair));
+            Assert.Equal((118, 119), (answer.Plan.Video, answer.Plan.Repair));
+            Assert.Contains($"m=video 8080 UDP/TLS/RTP/SAVPF {(counts ? "49 50 " : "")}118 119", answer.Text.Split("\r\n"));
         }
 
         [Theory]
@@ -317,7 +366,7 @@ namespace PadForge.Tests
         {
             Assert.Null(SdpOffer.Parse(null));
             Assert.Null(SdpOffer.Parse(""));
-            string offer = EdgeOffer("D/dl", "11:22");
+            string offer = WithHevc(EdgeOffer("D/dl", "11:22"));
             var random = new Random(4);
             void Try(string text)
             {

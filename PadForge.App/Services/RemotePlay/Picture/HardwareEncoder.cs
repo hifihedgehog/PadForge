@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Media;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
 using static PadForge.Services.RemotePlay.Picture.MediaFoundation;
 
@@ -15,14 +16,18 @@ namespace PadForge.Services.RemotePlay.Picture
     /// 50 Mbit/s under a plan of 120, it gives a game at 30 pictures a second
     /// 12.</param>
     /// <param name="Profile">The first four digits of the H.264 profile the
-    /// viewer takes.</param>
-    internal sealed record EncoderPlan(int Width, int Height, int Fps, int MostRate, string Profile);
+    /// viewer takes. HEVC has one alone that every decoder knows.</param>
+    internal sealed record EncoderPlan(int Width, int Height, int Fps, int MostRate, string Profile, PictureCodec Codec = PictureCodec.H264)
+    {
+        /// <summary>For the log.</summary>
+        public string Format => Codec == PictureCodec.Hevc ? "HEVC" : "H.264 " + Profile;
+    }
 
     /// <summary>Takes one encoded picture, on the encoder's own thread. The
     /// bytes are gone once the call returns.</summary>
     internal delegate void EncodedPicture(ReadOnlySpan<byte> bytes, long number);
 
-    /// <summary>An H.264 encoder of one viewer. It is used from the capture's
+    /// <summary>The encoder of one viewer. It is used from the capture's
     /// thread. The pictures come out on another one.</summary>
     internal interface IPictureEncoder : IDisposable
     {
@@ -47,10 +52,10 @@ namespace PadForge.Services.RemotePlay.Picture
     }
 
     /// <summary>
-    /// The graphics card's own H.264 encoder through Media Foundation, on
-    /// every vendor's card. The transform is asynchronous: an event says that
-    /// it takes one more picture, another that one has come out. One thread
-    /// waits for the events, and one gives it the pictures
+    /// The graphics card's own encoder through Media Foundation, for HEVC and
+    /// for H.264, on every vendor's card. The transform is asynchronous: an
+    /// event says that it takes one more picture, another that one has come
+    /// out. One thread waits for the events, and one gives it the pictures
     /// (<see cref="PictureFeed"/>). The order of the calls is that of Chromium
     /// (media/gpu/windows/media_foundation_video_encode_accelerator_win.cc)
     /// and displayrecorder (encoder.rs).
@@ -73,9 +78,17 @@ namespace PadForge.Services.RemotePlay.Picture
         private readonly PictureFeed _feed;
         private readonly Thread _thread;
         private nint _activate, _transform, _codec, _events, _manager;
-        /// <summary>The rate for the next picture, and the one the encoder has
-        /// been told.</summary>
+        /// <summary>The rate for the next picture, and the one the encoder
+        /// has.</summary>
         private int _rate, _told;
+        /// <summary>It has refused a rate once.</summary>
+        private bool _refused;
+        /// <summary>How coarse each picture becomes, for an encoder that is told
+        /// so (<see cref="ModeOf"/>). Null for one that keeps the rate by
+        /// itself.</summary>
+        private readonly PictureQp _qp;
+        /// <summary>What the pictures inside such an encoder were given.</summary>
+        private readonly (int Qp, double Share, bool Fresh)[] _given = new (int, double, bool)[PictureFeed.Places];
         /// <summary>When it began to open, until its first picture is out. And
         /// how long opening took.</summary>
         private long _began = Stopwatch.GetTimestamp();
@@ -93,10 +106,11 @@ namespace PadForge.Services.RemotePlay.Picture
         public HardwareEncoder(StreamGpu gpu, EncoderPlan plan, int rate, EncodedPicture output)
         {
             (_gpu, Plan, _out) = (gpu, plan, output);
+            if (ModeOf(plan.Codec, gpu.Card) == EachPictureItsOwn) _qp = new PictureQp(plan.Width * plan.Height, PictureQp.CoarsestHevc);
             try
             {
-                _activate = FindHardwareEncoder(gpu.Luid);
-                if (_activate == 0) throw new NotSupportedException("no H.264 encoder on this graphics card");
+                _activate = FindHardwareEncoder(gpu.Luid, plan.Codec);
+                if (_activate == 0) throw new NotSupportedException($"no encoder for {plan.Format} on this graphics card");
                 Guid iid = IID_IMFTransform;
                 nint made;
                 // Two threads that load NVIDIA's encoder for the first time at once: one of them gets E_UNEXPECTED, in 3 of 40 processes.
@@ -120,7 +134,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (_codec == 0) throw new NotSupportedException("the encoder has no ICodecAPI");
                 _rate = _told = Math.Clamp(rate, LeastRate, plan.MostRate);
                 SetProperties();
-                TakeTypes(_transform, _outStream, _inStream, plan, _rate);
+                TakeTypes(_transform, _outStream, _inStream, plan, _qp == null ? _rate : 0);
                 for (int i = 0; i < _textures.Length; i++)
                     _textures[i] = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
 
@@ -149,26 +163,41 @@ namespace PadForge.Services.RemotePlay.Picture
         /// is 159 ms on a line of 8 Mbit/s in place of 105.</summary>
         internal static uint Buffer(EncoderPlan plan) => (uint)(plan.MostRate / 8.0 / plan.Fps * PictureRate.MostShares(plan.Fps));
 
+        /// <summary>A constant rate, or each picture as coarse as it is told.
+        /// Before driver 32.0.101.5762 Intel's HEVC encoder at a constant rate
+        /// took no more pictures once the rate had changed. The graphics of
+        /// Intel's 6th to 10th generation have no driver as new as that. Chromium
+        /// tells them each picture's coarseness too
+        /// (gpu/config/gpu_driver_bug_list.json, 434, and SetEncoderModes in
+        /// media_foundation_video_encode_accelerator_win.cc).</summary>
+        internal static uint ModeOf(PictureCodec codec, (uint Maker, uint Model, Version Driver) card)
+            => codec == PictureCodec.Hevc && card.Maker == StreamGpu.Intel && card.Driver < new Version(32, 0, 101, 5762) ? EachPictureItsOwn : ConstantRate;
+
         /// <summary>The properties go in before the types.</summary>
         private void SetProperties()
         {
-            const uint ConstantRate = 0, NoClock = uint.MaxValue, FinestQp = 20;
+            const uint NoClock = uint.MaxValue, FinestQp = 20;
             string vendor = Text(_activate, Vendor);
             var refused = new List<string>();
             void Try(string name, int hr) { if (hr < 0) refused.Add($"{name} 0x{hr:X8}"); }
 
-            // The one mode that follows a new rate on NVIDIA's encoder, and it cannot change later.
-            Com.Check(Tell(_codec, RateControlMode, ConstantRate), "AVEncCommonRateControlMode");
-            Com.Check(Tell(_codec, MeanBitRate, (uint)_rate), "AVEncCommonMeanBitRate");
-            // It stays what it is now. One made for a start at 8 Mbit/s holds the encoder at 14 when 20 are asked for later.
-            Try("BufferSize", Tell(_codec, BufferSize, Buffer(Plan)));
+            // A constant rate is the one mode that follows a new rate on NVIDIA's encoder. The mode cannot change later.
+            Com.Check(Tell(_codec, RateControlMode, _qp == null ? ConstantRate : EachPictureItsOwn), "AVEncCommonRateControlMode");
+            if (_qp == null)
+            {
+                Com.Check(Tell(_codec, MeanBitRate, (uint)_rate), "AVEncCommonMeanBitRate");
+                // It stays what it is now. One made for a start at 8 Mbit/s holds the encoder at 14 when 20 are asked for later.
+                Try("BufferSize", Tell(_codec, BufferSize, Buffer(Plan)));
+            }
             // A key frame when one is asked for, and never by the clock.
             Try("GopSize", Tell(_codec, GopSize, NoClock));
             Try("LowLatency", Tell(_codec, LowLatency, true));
             Try("QualityVsSpeed", Tell(_codec, QualityVsSpeed, 0u));
             // A still screen costs under 100 bytes a picture with this, and 24 kB without.
-            Try("MinQp", Tell(_codec, MinQp, FinestQp));
+            if (_qp == null) Try("MinQp", Tell(_codec, MinQp, FinestQp));
             Try("BPictures", Tell(_codec, BPictures, 0u));
+            // A picture builds on the one before it and on no other, so a decoder has little to keep.
+            if (Plan.Codec == PictureCodec.Hevc) Try("References", Tell(_codec, MostReferences, 1u));
             // Chromium's workarounds: Qualcomm drops pictures unless it records a camera, and Intel wants the
             // number of layers also when it is one.
             const uint Remoting = 1, Camera = 5;
@@ -179,7 +208,8 @@ namespace PadForge.Services.RemotePlay.Picture
                 Try("TemporalLayers", Tell(_codec, TemporalLayers, 1u));
             }
             SdlDiagLog.WriteLine($"REMOTE PLAY encoder: {Text(_activate, FriendlyName)}, {Plan.Width}x{Plan.Height}, {Plan.Fps} a second, " +
-                $"{Plan.MostRate / 1e6:0.#} Mbit/s, H.264 {Plan.Profile}{(refused.Count > 0 ? ", refused: " + string.Join(", ", refused) : string.Empty)}");
+                $"{Plan.MostRate / 1e6:0.#} Mbit/s, {Plan.Format}{(_qp != null ? ", told each picture's coarseness" : string.Empty)}" +
+                (refused.Count > 0 ? ", refused: " + string.Join(", ", refused) : string.Empty));
         }
 
         /// <summary>Gives an encoder its types. Naming the colors is new for
@@ -188,7 +218,7 @@ namespace PadForge.Services.RemotePlay.Picture
         internal static void TakeTypes(nint transform, uint output, uint input, EncoderPlan plan, int rate)
         {
             int hr = 0;
-            foreach (uint profile in Profiles(plan.Profile))
+            foreach (uint profile in Profiles(plan))
                 foreach (bool colors in (ReadOnlySpan<bool>)[true, false])
                     if ((hr = SetTypes(transform, output, input, plan, profile, rate, colors)) >= 0) return;
             Com.Check(hr, "SetOutputType and SetInputType");
@@ -198,8 +228,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// high or high, high, main, and constrained baseline or baseline. A
         /// decoder of the constrained one takes the plain one too, since the
         /// pictures here use nothing that it lacks. They are progressive
-        /// (<see cref="MediaFoundation.TypeOf"/>) and none is a B picture.</summary>
-        private static uint[] Profiles(string profile) => profile switch { "640c" => [257, 100], "6400" => [100], "4d00" => [77], _ => [256, 66] };
+        /// (<see cref="MediaFoundation.TypeOf"/>) and none is a B picture. For
+        /// HEVC it is the Main profile (eAVEncH265VProfile).</summary>
+        private static uint[] Profiles(EncoderPlan plan)
+            => plan.Codec == PictureCodec.Hevc ? [1] : plan.Profile switch { "640c" => [257, 100], "6400" => [100], "4d00" => [77], _ => [256, 66] };
 
         // ─────────────────────────────────────────────
         //  In, on the capture's thread
@@ -207,7 +239,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         public nint Next(long now) => _feed.Next(now) is >= 0 and var place ? _textures[place] : 0;
 
-        public void Submit(long number, bool key, bool fresh, long now) => _feed.Give(new FedPicture(number, key, _rate, now));
+        public void Submit(long number, bool key, bool fresh, long now) => _feed.Give(new FedPicture(number, key, fresh, _rate, now));
 
         public void SetRate(int rate) => _rate = Math.Max(rate, LeastRate);
 
@@ -228,7 +260,8 @@ namespace PadForge.Services.RemotePlay.Picture
                 int hr;
                 lock (_gate)
                 {
-                    if (Math.Abs(picture.Rate - _told) > _told / 50) Tell(_codec, MeanBitRate, (uint)(_told = picture.Rate));
+                    if (_qp != null) TellCoarseness(picture, sample);
+                    else if (Math.Abs(picture.Rate - _told) > _told / 50) TellRate(picture.Rate);
                     if (picture.Key) Tell(_codec, ForceKeyFrame, 1u);
                     hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 24))(_transform, _inStream, sample, 0);
                 }
@@ -241,6 +274,33 @@ namespace PadForge.Services.RemotePlay.Picture
                 Release(ref buffer);
                 Release(ref sample);
             }
+        }
+
+        /// <summary>An encoder that refuses a rate stays at the one it has, and
+        /// is asked again with the next picture. The log has the first
+        /// refusal.</summary>
+        private void TellRate(int rate)
+        {
+            int hr = Tell(_codec, MeanBitRate, (uint)rate);
+            if (hr >= 0) _told = rate;
+            else if (!_refused)
+            {
+                _refused = true;
+                SdlDiagLog.WriteLine($"REMOTE PLAY encoder: stays at {_told / 1e6:0.#} Mbit/s, {rate / 1e6:0.#} refused with 0x{hr:X8}");
+            }
+        }
+
+        /// <summary>The number goes to the encoder and with the picture, for the
+        /// only layer there is, as in Chromium.</summary>
+        private void TellCoarseness(FedPicture picture, nint sample)
+        {
+            double share = picture.Rate / 8.0 / Plan.Fps;
+            // The first picture is a key frame that nobody has to ask for.
+            int qp = _qp.Next(share, picture.Key || picture.Number == 1, picture.Fresh);
+            _given[picture.Number % PictureFeed.Places] = (qp, share, picture.Fresh);
+            Com.Check(Tell(_codec, SelectLayer, 0u), "AVEncVideoSelectLayer");
+            Com.Check(Tell(_codec, PictureQpNow, (ulong)qp), "AVEncVideoEncodeQP");
+            Set(sample, PictureQpHere, 0, qp);
         }
 
         // ─────────────────────────────────────────────
@@ -299,12 +359,18 @@ namespace PadForge.Services.RemotePlay.Picture
             try
             {
                 long number = NumberOf(output.Sample, Plan.Fps);
+                // Its place is free for another picture as soon as the feed hears that it is out.
+                var (qp, share, fresh) = _qp == null ? default : _given[number % PictureFeed.Places];
                 _feed.CameOut(number);
                 Com.Check(((delegate* unmanaged[Stdcall]<nint, nint*, int>)Slot(output.Sample, 41))(output.Sample, &buffer), "ConvertToContiguousBuffer");
                 ReadOnlySpan<byte> bytes = Lock(buffer);
                 try
                 {
-                    if (Number(output.Sample, CleanPoint) != 0 && !H264Headers.StartWith(bytes)) bytes = H264Headers.InFront(Headers(), bytes);
+                    bool whole = Number(output.Sample, CleanPoint) != 0;
+                    if (_qp != null)
+                        lock (_gate) _qp.Took(bytes.Length, qp, share, whole, fresh);
+                    if (whole && !(Plan.Codec == PictureCodec.Hevc ? HevcHeaders.StartWith(bytes) : H264Headers.StartWith(bytes)))
+                        bytes = (byte[])[.. Headers(), .. bytes];
                     _out(bytes, number);
                 }
                 finally { Unlock(buffer); }

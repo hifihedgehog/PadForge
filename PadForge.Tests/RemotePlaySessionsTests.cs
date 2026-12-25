@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Xml.Serialization;
 using PadForge.Common.Input;
 using PadForge.Engine.Privacy;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.Automation.Web;
 using PadForge.Services.RemotePlay;
 
@@ -799,7 +800,7 @@ namespace PadForge.Tests
             public RemotePlayInput Input { get; } = new(new TouchOutput(_ => 0));
             public void See(RemotePlayView view) => Told.Add(view.Quality.ToString());
             public void Rest(bool on) => Told.Add(on ? "rest" : "go on");
-            public void Fit(int width, int height, int fps) => Told.Add($"{width}x{height} at {fps}");
+            public void Fit(LinkStreamWish room) => Told.Add($"{room.Width}x{room.Height} at {room.Rate}");
             public void End() => Told.Add("end");
         }
 
@@ -822,13 +823,13 @@ namespace PadForge.Tests
             rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best"}""")));
             rig.Sessions.Rest(line, true);
             rig.Sessions.Rest(line, false);
-            rig.Sessions.Fit(line, 1152, 720, 60);
+            rig.Sessions.Fit(line, new LinkStreamWish(0, 1152, 720, 60));
             Assert.Equal(new[] { "Balanced", "Best", "rest", "go on", "1152x720 at 60" }, first.Told);
 
             rig.Sessions.Lost(line);
             rig.Sessions.Rest(line, true);
-            rig.Sessions.Fit(line, 1, 1, 1);
-            rig.Sessions.Fit(null, 1, 1, 1);
+            rig.Sessions.Fit(line, new LinkStreamWish(0, 1, 1, 1));
+            rig.Sessions.Fit(null, new LinkStreamWish(0, 1, 1, 1));
             Assert.False(rig.Sessions.Show(line, second));
             Assert.Equal(5, first.Told.Count);
             var next = rig.Ask(rig.Key);

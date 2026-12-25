@@ -50,7 +50,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (_codec == 0) throw new InvalidOperationException("the encoder has no ICodecAPI");
                 SetRate(rate);
                 // The properties go in before the types.
-                const uint EachPictureItsOwn = 3, NoClock = uint.MaxValue;
+                const uint NoClock = uint.MaxValue;
                 Com.Check(Tell(_codec, RateControlMode, EachPictureItsOwn), "AVEncCommonRateControlMode");
                 Com.Check(Tell(_codec, LowLatency, true), "AVLowLatencyMode"); // it holds six pictures back without
                 Tell(_codec, BPictures, 0u);

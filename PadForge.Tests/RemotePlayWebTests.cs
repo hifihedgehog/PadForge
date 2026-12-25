@@ -11,6 +11,8 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services;
 using PadForge.Services.Automation.Web;
@@ -496,16 +498,18 @@ namespace PadForge.Tests
         //  The picture
         // ─────────────────────────────────────────────
 
+        private const string Codecs = """[{"codec":"hevc","width":4096,"height":2176},{"codec":"h264","width":4096,"height":2304}]""";
+
         private static Task Offer(ClientWebSocket page, int turn, string sdp)
-            => Say(page, JsonSerializer.Serialize(new { type = "offer", turn, sdp, width = 2532, height = 1170, fps = 60 }));
+            => Say(page, JsonSerializer.Serialize(new { type = "offer", turn, sdp, stream = new { width = 2532, height = 1170, rate = 60, codecs = JsonDocument.Parse(Codecs).RootElement } }));
 
         /// <summary>From the offer to the end. The page hears which displays it
         /// can pick from, and the answer to its offer names the page's own
         /// address and port. A viewer for the phone's screen waits at the picked
         /// display, starts once the browser is connected, and follows what the
         /// page says. A page that comes back with another offer gets another
-        /// viewer. Stop on the PC hangs up at once, and the port is free
-        /// again.</summary>
+        /// viewer, which has HEVC when that offer has it too. Stop on the PC hangs
+        /// up at once, and the port is free again.</summary>
         [Fact]
         public async Task APicture_FromTheOfferToTheEnd()
         {
@@ -518,14 +522,15 @@ namespace PadForge.Tests
                 (await Hear(page)).GetProperty("displays").GetRawText());
             Assert.Equal("choices", Text(await Hear(page), "type"));
 
-            async Task<StreamViewer> Connect(RemotePlayRtcTests.Browser browser, int turn)
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 4096, 2304);
+            async Task<StreamViewer> Connect(RemotePlayRtcTests.Browser browser, int turn, bool withHevc = false)
             {
-                await Offer(page, turn, browser.Offer);
+                await Offer(page, turn, withHevc ? RemotePlayRtcTests.WithHevc(browser.Offer) : browser.Offer);
                 var answer = await Hear(page);
                 Assert.Equal(("answer", turn), (Text(answer, "type"), answer.GetProperty("turn").GetInt32()));
                 Assert.Contains($" 127.0.0.1 {run.Port} typ host", Text(answer, "sdp"));
                 Assert.True(run.Watched.TryDequeue(out var watched));
-                Assert.Equal((@"\\.\DISPLAY2", new StreamWish(RemotePlayQuality.Best, 2532, 1170, 60, 2)), (watched.Display, watched.Viewer.Wish));
+                Assert.Equal((@"\\.\DISPLAY2", new StreamWish(RemotePlayQuality.Best, 2532, 1170, 60, 2) { Hevc = withHevc ? hevc : null, H264 = h264 }), (watched.Display, watched.Viewer.Wish));
                 Assert.True(watched.Viewer.Starting);
                 browser.Take(Text(answer, "sdp"));
                 browser.Shake();
@@ -545,7 +550,7 @@ namespace PadForge.Tests
             Assert.False(viewer.Ended);
 
             using var second = new RemotePlayRtcTests.Browser(SrtpKeys.Aes128CmSha1_80);
-            var next = await Connect(second, 4);
+            var next = await Connect(second, 4, withHevc: true);
             Assert.True(viewer.Ended);
             Assert.True(first.HearsGoodbye(Soon));
             await Say(page, """{"type":"view","view":{"quality":"fastest"}}""");
@@ -555,6 +560,8 @@ namespace PadForge.Tests
             await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Fastest, 1152, 720, 30, 2));
             await Say(page, """{"type":"view","view":{"quality":"best"},"stream":{"width":864,"height":540}}""");
             await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Best, 864, 540, 30, 2));
+            await Say(page, $$$"""{"type":"view","stream":{"width":864,"height":540,"codecs":{{{Codecs}}}}}""");
+            await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Best, 864, 540, 30, 2) { Hevc = hevc, H264 = h264 });
             next.Held(true);
             var held = await Hear(page);
             Assert.Equal(("held", true), (Text(held, "type"), held.GetProperty("on").GetBoolean()));
@@ -565,6 +572,30 @@ namespace PadForge.Tests
             Assert.Equal(("ended", "stopped"), Of(await Hear(page)));
             using var port = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             port.Bind(new IPEndPoint(IPAddress.Loopback, run.Port));
+        }
+
+        /// <summary>A page that does not say how large its screen is, or how many
+        /// pictures a second it shows, gets what most screens show. One that was
+        /// open while PadForge was updated says it in another way.</summary>
+        [Theory]
+        [InlineData("\"width\":2532,\"height\":1170,\"fps\":120", 1920, 1080, 60)]
+        [InlineData("\"stream\":{\"width\":0,\"height\":0,\"rate\":120}", 1920, 1080, 60)]
+        [InlineData("\"stream\":{\"width\":2532,\"height\":1170}", 2532, 1170, 60)]
+        public async Task APageThatDoesNotSayItsSize_GetsAnOrdinaryPicture(string said, int width, int height, int rate)
+        {
+            using var run = new Run(ServedPages.Play);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, "{\"type\":\"ask\"}");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
+            Assert.Equal("choices", Text((await Hear(page), await Hear(page)).Item2, "type"));
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            await Say(page, $"{{\"type\":\"offer\",\"turn\":1,\"sdp\":{JsonSerializer.Serialize(browser.Offer)},{said}}}");
+            Assert.Equal("answer", Text(await Hear(page), "type"));
+            Assert.True(run.Watched.TryDequeue(out var watched));
+            var wish = watched.Viewer.Wish;
+            Assert.Equal((width, height, rate), (wish.Long, wish.Short, wish.Fps));
+            Assert.Equal((null, default(LinkStreamWish).Codecs[0]), (wish.Hevc, wish.H264));
         }
 
         /// <summary>A finger on the picture touches the PC, all the way from the

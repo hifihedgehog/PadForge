@@ -331,8 +331,8 @@ namespace PadForge.Tests
             Assert.Equal("[]", page.Json("sockets[0].sent.slice(1)"));
             page.Run("advance(400)");
             var offer = page.Read("sockets[0].sent[1]");
-            Assert.Equal(("offer", 1, 2532, 1170, 60), (offer.GetProperty("type").GetString(), offer.GetProperty("turn").GetInt32(),
-                offer.GetProperty("width").GetInt32(), offer.GetProperty("height").GetInt32(), offer.GetProperty("fps").GetInt32()));
+            Assert.Equal(("offer", 1), (offer.GetProperty("type").GetString(), offer.GetProperty("turn").GetInt32()));
+            Assert.Equal("""{"width":2532,"height":1170,"rate":60,"codecs":[{"codec":"h264","width":2532,"height":1170}]}""", page.Json("sockets[0].sent[1].stream"));
             Assert.Contains("a=fmtp:111 minptime=10;useinbandfec=1;stereo=1\r\n", offer.GetProperty("sdp").GetString());
             Assert.Equal("""["video recvonly","audio recvonly"]""", page.Json("peers[0].takes"));
 
@@ -351,17 +351,152 @@ namespace PadForge.Tests
         [InlineData("{ smooth: true, powerEfficient: true }", 120)]
         [InlineData("{ smooth: true, powerEfficient: false }", 60)]
         [InlineData("{ smooth: false, powerEfficient: true }", 60)]
-        public void AFastScreen_GetsFastPictures(string can, int fps)
+        public void AFastScreen_GetsFastPictures(string can, int rate)
         {
-            var page = new Page();
-            if (can != null) page.Run("navigator.mediaCapabilities = { decodingInfo: function (what) { asked = what; return Promise.resolve(" + can + "); } }; var asked = null;");
+            var page = can == null ? new Page() : Decoding("what.type === 'webrtc' && /^video\\/H264;/.test(what.video.contentType) ? " + can + " : {}");
             page.Load().Run("for (var i = 0; i < 11; i++) { clock += 1000 / 120; frame(); }");
-            page.Run("emit(0, 'open')").Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{}}""");
-            Assert.Equal(fps, page.Number("sockets[0].sent[1].fps"));
-            if (can != null) Assert.Equal("[1920,1080,120]", page.Json("[asked.video.width, asked.video.height, asked.video.framerate]"));
+            page.Run("emit(0, 'open')").Hear(Allows).Run("advance(0)");
+            Assert.Equal((rate, "h264"), (page.Number("sockets[0].sent[1].stream.rate"), page.Text(Codecs(1))));
+            if (can != null) Assert.Equal("[[1920,1080,120]]", page.Json("asked.filter(function (v) { return /H264/.test(v.contentType); }).map(function (v) { return [v.width, v.height, v.framerate]; })"));
         }
 
-        private const string Rooms = "sockets[0].sent.splice(0).map(function (m) { return [m.type, m.stream || m.view]; })";
+        /// <summary>A browser that has just started may hold the page for seconds
+        /// before it can say what it decodes. So the PC is asked first, and the
+        /// browser only then, once.</summary>
+        [Fact]
+        public void ThePcIsAsked_BeforeTheBrowserIs()
+        {
+            var page = Decoding("{ smooth: true, powerEfficient: true }").Load().Run("emit(0, 'open')");
+            Assert.Equal(("ask", 0), (page.Text("sockets[0].sent[0].type"), page.Number("asked.length")));
+            page.Run("advance(400)");
+            Assert.Equal(3, page.Number("asked.length"));
+            page.Run("emit(0, 'close'); advance(500); emit(1, 'open')").Run("advance(400)");
+            Assert.Equal(("ask", 3), (page.Text("sockets[1].sent[0].type"), page.Number("asked.length")));
+        }
+
+        private const string Allows = """{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{}}""";
+
+        /// <summary>A page whose browser says that of each video it is asked
+        /// about.</summary>
+        private static Page Decoding(string can, (int Width, int Height)? screen = null)
+            => new(before: (screen is { } s ? $"screen = {{ width: {s.Width}, height: {s.Height} }}; window.devicePixelRatio = 1; " : "")
+                + "var asked = []; navigator.mediaCapabilities = { decodingInfo: function (what) { asked.push(what.video); return Promise.resolve(" + can + "); } };");
+
+        /// <summary>The codecs in a message to the PC.</summary>
+        private static string Codecs(int message) => $"sockets[0].sent[{message}].stream.codecs.map(function (c) {{ return c.codec; }}).join(' ')";
+
+        /// <summary>HEVC comes first where the browser's graphics card decodes it
+        /// at the screen's size, or at one of the two sizes at which many cards and
+        /// phones end. Where the processor would do it, or the browser cannot
+        /// answer, it is H.264 alone.</summary>
+        [Theory]
+        [InlineData("{ smooth: true, powerEfficient: true }", 2532, 1170, "hevc 2532x1170, h264 2532x1170")]
+        [InlineData("{ smooth: true, powerEfficient: false }", 2532, 1170, "h264 2532x1170")]
+        [InlineData("{ smooth: what.video.width <= 4096, powerEfficient: what.video.width <= 4096 }", 5120, 2880, "hevc 4096x2160, h264 5120x2880")]
+        [InlineData("{ smooth: what.video.height <= 2176, powerEfficient: what.video.height <= 2176 }", 3840, 2400, "hevc 3840x2160, h264 3840x2400")]
+        [InlineData("{ smooth: true, powerEfficient: true }", 5120, 2880, "hevc 5120x2880, h264 5120x2880")]
+        [InlineData("{ smooth: what.video.width <= 1920, powerEfficient: what.video.width <= 1920 }", 2400, 1080, "hevc 1920x1080, h264 2400x1080")]
+        [InlineData("Promise.reject(new TypeError('webrtc is no type'))", 2532, 1170, "h264 2532x1170")]
+        public void WhereTheGraphicsCardDecodesHevc_ItComesFirst(string can, int width, int height, string codecs)
+        {
+            var page = Decoding("what.type === 'webrtc' && what.video.contentType === 'video/H265' ? " + can + " : {}", (width, height));
+            page.Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
+            Assert.Equal(codecs, page.Text("sockets[0].sent[1].stream.codecs.map(function (c) { return c.codec + ' ' + c.width + 'x' + c.height; }).join(', ')"));
+        }
+
+        /// <summary>What the PC heard of the picture since the last look.</summary>
+        private const string Rooms = "sockets[0].sent.splice(0).map(function (m) { var s = m.stream; return [m.type, "
+            + "s ? s.width + 'x' + s.height + ' at ' + s.rate + ' in ' + s.codecs.map(function (c) { return c.codec; }).join(' ') : m.view]; })";
+
+        /// <summary>A browser that says it decodes HEVC and shows none of it gets
+        /// H.264 after three seconds, on the same connection and as large as
+        /// before. The page asks for no HEVC again, also not after a dropped
+        /// line. Its menu says nothing, since nothing is less.</summary>
+        [Fact]
+        public void ABrowserThatFailsAtHevc_GetsH264()
+        {
+            var page = Decoding("{ smooth: true, powerEfficient: true }").Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400); reply(0, 1)");
+            Assert.EndsWith("hevc h264\"]]", page.Json(Rooms));
+            page.Second(5, 0, times: 2);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(5, 0);
+            Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true, 1), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden"), page.Number("peers.length")));
+            page.Second(5, 0, times: 10);
+            Assert.Equal("[]", page.Json(Rooms));
+
+            page.Run("nodes.picture.frame()").Second(60, 60, times: 5);
+            Assert.Equal(("playing", "[]"), (page.Card.State, page.Json(Rooms)));
+            page.Run("ends(0); advance(500)");
+            Assert.Equal("""[["offer","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
+        }
+
+        /// <summary>A page that plays HEVC of 1728 by 1080.</summary>
+        /// <param name="coded">What its browser says of the codec.</param>
+        private static Page PlayingHevc(string coded = "H265")
+            => Decoding("{ smooth: true, powerEfficient: true }").Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400); reply(0, 1); nodes.picture.frame()")
+                .Run($"nodes.picture.videoWidth = 1728; nodes.picture.videoHeight = 1080; coded = '{coded}'; sockets[0].sent = []").Second(60, 60);
+
+        private static (int Came, int Shown, int Lost)[] Seconds(string text)
+            => text.Split(", ").Select(s => s.Split(' ').Select(int.Parse).ToArray()).Select(s => (s[0], s[1], s[2])).ToArray();
+
+        /// <summary>HEVC whose decoder fails later is left too, after three
+        /// seconds in which pictures came and none was shown. A network that loses
+        /// something in each of them does not hide that, and neither does a screen
+        /// that stands still in between.</summary>
+        [Theory]
+        [InlineData("60 0 0, 60 0 0, 60 0 0")]
+        [InlineData("5 0 1, 5 0 3, 5 0 1")]
+        [InlineData("5 0 0, 0 0 0, 5 0 0, 0 0 2, 0 0 0, 1 0 0")]
+        public void HevcThatStopsLater_IsLeftToo(string seconds)
+        {
+            var page = PlayingHevc();
+            var all = Seconds(seconds);
+            foreach (var (came, shown, lost) in all[..^1]) page.Second(came, shown, lost);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(all[^1].Came, all[^1].Shown, all[^1].Lost);
+            Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+        }
+
+        /// <summary>A picture that is shown in the second after the one it came
+        /// in is no failure. What the network loses never came.</summary>
+        [Theory]
+        [InlineData("1 0 0, 0 1 0")]
+        [InlineData("0 0 5, 0 0 5, 0 0 0")]
+        [InlineData("60 0 0, 60 0 0, 60 180 0")]
+        public void HevcThatIsShownLate_Stays(string seconds)
+        {
+            var page = PlayingHevc();
+            for (int i = 0; i < 5; i++)
+                foreach (var (came, shown, lost) in Seconds(seconds)) page.Second(came, shown, lost);
+            Assert.Equal("[]", page.Json(Rooms));
+        }
+
+        /// <summary>A device that is too slow in HEVC gets H.264 of the same size,
+        /// because on Android the phone's processor may be what decodes HEVC. Only
+        /// when it is too slow in H.264 as well do the pictures become smaller.
+        /// They do at once where the PC sends H.264 anyway. The page asks for no
+        /// HEVC again, also not when the user picks a quality.</summary>
+        [Theory]
+        [InlineData("H265", true)]
+        [InlineData("", true)] // the browser does not name it
+        [InlineData("H264", false)]
+        public void ADeviceThatIsTooSlowInHevc_GetsH264First(string coded, bool first)
+        {
+            var page = PlayingHevc(coded).Second(60, 50, times: 2);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(60, 50);
+            if (first)
+            {
+                Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+                page.Run("coded = 'H264'").Second(60, 50, times: 5);
+                Assert.Equal("[]", page.Json(Rooms));
+                page.Second(60, 50);
+            }
+            string codecs = first ? "h264" : "hevc h264";
+            Assert.Equal(($"[[\"view\",\"1152x720 at 60 in {codecs}\"]]", false), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+            page.Second(60, 60).Pick("quality", "best");
+            Assert.Equal($"[[\"view\",{{\"quality\":\"best\"}}],[\"view\",\"2532x1170 at 60 in {codecs}\"]]", page.Json(Rooms));
+        }
 
         /// <summary>A device whose decoder takes fewer pictures than arrive
         /// gets smaller ones, a step at a time, and its menu says so. The size
@@ -375,25 +510,25 @@ namespace PadForge.Tests
             page.Second(60, 50, times: 6);
             Assert.Equal(("[]", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
             page.Second(60, 50);
-            Assert.Equal("""[["view",{"width":1152,"height":720,"rate":60}]]""", page.Json(Rooms));
+            Assert.Equal("""[["view","1152x720 at 60 in h264"]]""", page.Json(Rooms));
             Assert.False(page.Is("nodes.qualityNote.hidden"));
 
             // The new size gets its time before it is judged.
             page.Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(60, 50, times: 5);
             Assert.Equal("[]", page.Json(Rooms));
             page.Second(60, 50);
-            Assert.Equal("""[["view",{"width":864,"height":540,"rate":60}]]""", page.Json(Rooms));
+            Assert.Equal("""[["view","864x540 at 60 in h264"]]""", page.Json(Rooms));
             page.Run("nodes.picture.videoWidth = 864; nodes.picture.videoHeight = 540").Second(60, 10, times: 20);
             Assert.Equal("[]", page.Json(Rooms));
 
             page.Run("ends(0); advance(500)");
-            Assert.Equal("[864,540,60]", page.Json("sockets[0].sent.splice(0).map(function (m) { return [m.width, m.height, m.fps]; })[0]"));
+            Assert.Equal("""[["offer","864x540 at 60 in h264"]]""", page.Json(Rooms));
             Assert.DoesNotContain("540", page.Text("localStorage.getItem('padforge_play')"));
             page.Pick("quality", "balanced");
-            Assert.Equal(("""[["view",{"width":2532,"height":1170,"rate":60}]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+            Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
             page.Run("reply(0, 2); nodes.picture.frame()").Run("nodes.picture.videoHeight = 1080").Second(60, 40, times: 7);
             page.Run("sockets[0].sent = []").Pick("quality", "best");
-            Assert.Equal("""[["view",{"quality":"best"}],["view",{"width":2532,"height":1170,"rate":60}]]""", page.Json(Rooms));
+            Assert.Equal("""[["view",{"quality":"best"}],["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
         }
 
         /// <summary>At more than 60 pictures a second, a device that is too slow
@@ -402,9 +537,9 @@ namespace PadForge.Tests
         public void ATooFastStream_GetsSlowerFirst()
         {
             var page = Playing().Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(110, 90, times: 7);
-            Assert.Equal("""[["view",{"width":2532,"height":1170,"rate":60}]]""", page.Json(Rooms));
+            Assert.Equal("""[["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
             page.Second(60, 50, times: 6);
-            Assert.Equal("""[["view",{"width":864,"height":540,"rate":60}]]""", page.Json(Rooms));
+            Assert.Equal("""[["view","864x540 at 60 in h264"]]""", page.Json(Rooms));
         }
 
         /// <summary>A device that keeps up keeps its picture. One or two
@@ -419,7 +554,7 @@ namespace PadForge.Tests
         {
             var page = Playing().Run("nodes.picture.videoWidth = 1728; nodes.picture.videoHeight = 1080");
             for (int i = 0; i < 10; i++)
-                foreach (var s in seconds.Split(", ").Select(s => s.Split(' ').Select(int.Parse).ToArray())) page.Second(s[0], s[1], s[2]);
+                foreach (var (came, shown, lost) in Seconds(seconds)) page.Second(came, shown, lost);
             Assert.Equal(("[]", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
         }
 
@@ -1830,7 +1965,7 @@ namespace PadForge.Tests
             // WebRTC and the video. A connection is one of the peers once it has something to receive: the page also
             // makes an empty one, ahead of time.
             var SDP = "v=0\r\nm=video 9 UDP/TLS/RTP/SAVPF 102\r\na=rtpmap:102 H264/90000\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=fmtp:111 minptime=10;useinbandfec=1\r\n";
-            var peers = [], refuses = "";
+            var peers = [], refuses = "", coded = "H264";      // coded: what the PC's stream is in, as far as the browser names it
             // A phone names its screen as it is held upright.
             var screen = { width: Math.min(WIDTH, HEIGHT), height: Math.max(WIDTH, HEIGHT) };
             window.devicePixelRatio = 3;
@@ -1856,7 +1991,8 @@ namespace PadForge.Tests
                 getReceivers: function () {
                     var counts = this.counts;
                     return [{ transport: this.line, getStats: function () {
-                        return Promise.resolve(new Map([["C1", { type: "codec" }], ["I1", Object.assign({ type: "inbound-rtp", timestamp: clock }, counts)]]));
+                        return Promise.resolve(new Map([["C1", { type: "codec", mimeType: "video/" + coded }],
+                            ["I1", Object.assign({ type: "inbound-rtp", timestamp: clock, codecId: coded ? "C1" : undefined }, counts)]]));
                     } }];
                 },
                 close: function () { this.closed = true; this.line.state = "closed"; }

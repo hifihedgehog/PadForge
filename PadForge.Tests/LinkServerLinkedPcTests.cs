@@ -93,7 +93,10 @@ namespace PadForge.Tests
 
             public void Offers(string sdp, string from)
             {
-                var offer = new JsonObject { ["type"] = "offer", ["turn"] = 3, ["sdp"] = sdp, ["width"] = 2532, ["height"] = 1170, ["fps"] = 60 };
+                var offer = new JsonObject
+                {
+                    ["type"] = "offer", ["turn"] = 3, ["sdp"] = sdp, ["stream"] = new JsonObject { ["width"] = 2532, ["height"] = 1170, ["rate"] = 60 },
+                };
                 if (from != null) offer["from"] = from;
                 Assert.True(Talk.Say(offer.ToJsonString()));
             }
@@ -104,9 +107,9 @@ namespace PadForge.Tests
         /// <summary>From the request to the end. The card names the place that
         /// asks and the PC it is at. Once it is allowed, the picture is made for
         /// that PC's window and goes over the link, and it follows what is said
-        /// there: another size and refresh rate, another display, a window nobody
-        /// sees. Stop on this PC ends it with its reason, and nothing of it
-        /// stays.</summary>
+        /// there: another size and refresh rate, HEVC that its card decodes and
+        /// one day does not, another display, a window nobody sees. Stop on this
+        /// PC ends it with its reason, and nothing of it stays.</summary>
         [Fact]
         public async Task ALinkedPc_WatchesThisOne()
         {
@@ -143,6 +146,11 @@ namespace PadForge.Tests
 
             watch.Resize(1280, 720, 30);
             Assert.True(await Until(() => viewer.Wish == new StreamWish(RemotePlayQuality.Best, 1280, 720, 30, 1)), viewer.Wish.ToString());
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 4096, 2304);
+            watch.Codecs = [hevc, h264];
+            Assert.True(await Until(() => viewer.Wish == new StreamWish(RemotePlayQuality.Best, 1280, 720, 30, 1) { Hevc = hevc, H264 = h264 }), viewer.Wish.ToString());
+            watch.Codecs = default(LinkStreamWish).Codecs;
+            Assert.True(await Until(() => viewer.Wish == new StreamWish(RemotePlayQuality.Best, 1280, 720, 30, 1)), viewer.Wish.ToString());
             Assert.True(watch.Say("""{"type":"rest","on":true}"""));
             Assert.True(await Until(() => viewer.Resting));
             Assert.True(watch.Say("""{"type":"view","view":{"display":"","quality":"fastest"}}"""));
@@ -167,6 +175,39 @@ namespace PadForge.Tests
             Assert.True(await Until(() => watch.State == LinkWatchState.Ended), watch.State.ToString());
             Assert.Equal(("paused", 3600), (watch.Why, watch.Seconds));
             Assert.Empty(pc.Sessions.Entries);
+        }
+
+        /// <summary>A linked PC decodes HEVC alone, and the graphics card here has
+        /// no encoder for it. No H.264 goes there. That PC hears that there is no
+        /// picture.</summary>
+        [Fact]
+        public async Task ALinkedPcOfHevcAlone_HearsThatThereIsNoPicture()
+        {
+            using var watches = PlayServer();
+            using var pc = new Shown();
+            await LinkAsync(watches, pc.Server);
+            var hevc = new LinkCodec(PictureCodec.Hevc, 4096, 2176);
+            var watch = new LinkWatch(() => watches, watches.ConnectedFingerprints()[0], 1600, 900, 60)
+            {
+                Ask = () => new JsonObject { ["name"] = "Television", ["viewer"] = "tv1", ["pad"] = null, ["controllers"] = false },
+                Codecs = [hevc],
+            };
+            Task<bool> Until(Func<bool> done) => WaitUntil(() => { watch.Tick(MediaClock.Now); return done(); }, 5000);
+            Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
+            pc.Allow();
+            Assert.True(await Until(() => pc.Watched.Count == 1), watch.State.ToString());
+            Assert.True(pc.Watched.TryDequeue(out var watched));
+            var viewer = watched.Viewer;
+            Assert.Equal((hevc, null), (viewer.Wish.Hevc, viewer.Wish.H264));
+
+            using var pictures = new DisplayPictures("");
+            typeof(DisplayPictures).GetProperty(nameof(DisplayPictures.Gpu)).SetValue(pictures, RemotePlayPictureTests.Card.Renderer());
+            Assert.True(await Until(() =>
+            {
+                if (!viewer.Ended) viewer.Serve(pictures, 1);
+                return watch.State == LinkWatchState.Ended;
+            }), watch.State.ToString());
+            Assert.Equal(("failed", true), (watch.Why, viewer.Ended));
         }
 
         /// <summary>A page behind another PC speaks through the link, and its

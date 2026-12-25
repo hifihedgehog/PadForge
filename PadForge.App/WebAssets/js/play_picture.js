@@ -6,7 +6,8 @@
 //       offer:   function (sdp, turn) {},   // for the PC, whose answer carries the same turn
 //       playing: function () {},            // a picture is on the screen
 //       tap:     function () {},            // this browser plays nothing before a tap
-//       slow:    function (less) {},        // this device cannot keep up: the width and height or the fps it needs instead
+//       slow:    function (less) {},        // this device cannot keep up: the width and height or the rate it needs instead
+//       recode:  function () {},            // it cannot keep up, or shows nothing: true when the PC sends H.264 in place of HEVC now
 //       over:    function () {}             // the connection ended, and not by stop() or hold()
 //   });
 //
@@ -16,7 +17,8 @@ var PlayPicture = function (video, on) {
     "use strict";
     var pc = null, last = null, turn = 0, wanted = false, tapped = false, drawn = false;
     var STEPS = [1440, 1080, 720, 540];              // the lines of a picture that a slow device gets instead
-    var looking = 0, before = null, slow = 0;        // seconds in a row in which this device was too slow
+    var looking = 0, before = null;
+    var slow = 0, blind = 0;                         // seconds in which this device was too slow, or showed nothing of what came
 
     function start() {
         hold();
@@ -34,8 +36,9 @@ var PlayPicture = function (video, on) {
             drawn = false;
             video.requestVideoFrameCallback(function () { if (pc === mine) { drawn = true; ready(); } });
             play();
-            before = null;
-            slow = -3;
+            before = { framesReceived: 0, framesDecoded: 0, nackCount: 0, packetsLost: 0 };
+            slow = -4;
+            blind = 0;
             looking = setInterval(look, 1000);
         };
         mine.onconnectionstatechange = function () { if (mine.connectionState === "failed") over(mine); };
@@ -63,23 +66,31 @@ var PlayPicture = function (video, on) {
     }
 
     // A decoder that is too slow takes fewer pictures than arrive. The others wait, so the picture comes late, until the
-    // browser drops them. Three seconds of that in a row, and the device gets 60 pictures a second at most, or smaller
-    // ones. A new size has three seconds to start. A still screen sends few pictures, so it says nothing, and what the
-    // network loses is not this device's fault. The PC sees that and sends less by itself.
+    // browser drops them. Three seconds of that in a row, and the device gets H.264 in place of HEVC, which a phone may
+    // decode on its processor. After that it gets 60 pictures a second at most, and then smaller ones. Each has three
+    // seconds to start. A still screen sends few pictures, so it says nothing, and what the network loses is not this
+    // device's fault. The PC sees that and sends less by itself.
+    //
+    // A browser may also say that it decodes HEVC and show nothing of it. It asks for one key frame after another. A
+    // picture counts as received once it is whole and has those it builds on, so losses have no part in that, and the
+    // three seconds may have still ones in between.
     function look() {
         var mine = pc;
         mine.getReceivers()[0].getStats().then(function (report) {
             var was = before, now = null;
             report.forEach(function (entry) { if (entry.type === "inbound-rtp") now = entry; });
-            if (pc !== mine) return;
+            if (pc !== mine || !now) return;
             before = now;
-            if (!was || !now) return;
             var came = now.framesReceived - was.framesReceived, shown = now.framesDecoded - was.framesDecoded;
             var lost = now.nackCount !== was.nackCount || now.packetsLost !== was.packetsLost;
+            blind = shown ? 0 : came ? blind + 1 : blind;
+            if (blind === 3 && on.recode()) { blind = 0; slow = -3; return; }
             slow = came > 20 && shown < 0.95 * came && !lost ? slow + 1 : 0;
             if (slow < 3) return;
             slow = -3;
-            if (came * 1000 / (now.timestamp - was.timestamp) > 75) { on.slow({ fps: 60 }); return; }
+            var codec = report.get(now.codecId);
+            if (!(codec && codec.mimeType === "video/H264") && on.recode()) return;
+            if (came * 1000 / (now.timestamp - was.timestamp) > 75) { on.slow({ rate: 60 }); return; }
             var w = video.videoWidth, h = video.videoHeight, low = Math.min(w, h);
             var lines = STEPS.filter(function (s) { return s < low; })[0];
             if (lines) on.slow({ width: Math.round(w * lines / low), height: Math.round(h * lines / low) });
@@ -141,32 +152,54 @@ var PlayPicture = function (video, on) {
 /// Whether this browser has what the picture needs. An iPhone in Lockdown Mode has not.
 PlayPicture.possible = typeof RTCPeerConnection === "function" && "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
-/// A browser that has just started may take a second to make its first connection, and does nothing else meanwhile:
-/// 0.96 s in Edge 159, and 2 ms from then on. Called once the PC is asked, this has it pass before the PC answers.
-PlayPicture.warm = function () {
-    if (PlayPicture.possible) setTimeout(function () { try { new RTCPeerConnection().close(); } catch (e) { } }, 0);
-};
+/// How many pictures a second this screen draws: the middle one of ten steps, so a hitch while the page loads does not
+/// count. A page nobody sees draws nothing, so the steps may never come. A promise.
+PlayPicture.refresh = new Promise(function (done) {
+    var before = 0, steps = [];
+    (function step(now) {
+        if (now && before) steps.push(now - before);
+        before = now;
+        if (steps.length < 10) requestAnimationFrame(step); else done(1000 / steps.sort(function (x, y) { return x - y; })[5]);
+    })();
+    setTimeout(function () { done(60); }, 400);
+});
 
-/// What this screen shows at most: its own pixels, held sideways, and 60 or 120 pictures a second. A promise.
+/// The most the PC may send: this screen's own pixels, held sideways, 60 or 120 pictures a second, and the codecs, the
+/// better one first, each with its largest picture. A promise.
+///
+/// Call it once the PC is asked. A browser that has just started does nothing else while it makes its first connection,
+/// 0.96 s in Edge 159 and 2 ms from then on, and Chromium waits up to three seconds for its graphics process to say what
+/// it decodes. All of that then passes before the PC answers.
 PlayPicture.most = function () {
     var ratio = window.devicePixelRatio || 1, a = Math.round(screen.width * ratio), b = Math.round(screen.height * ratio);
-    var most = { width: Math.max(a, b), height: Math.min(a, b), fps: 60 };
-    // The middle one of ten steps, so a hitch while the page loads does not count.
-    var refresh = new Promise(function (done) {
-        var before = 0, steps = [];
-        (function step(now) {
-            if (now && before) steps.push(now - before);
-            before = now;
-            if (steps.length < 10) requestAnimationFrame(step); else done(1000 / steps.sort(function (x, y) { return x - y; })[5]);
-        })();
+    var most = { width: Math.max(a, b), height: Math.min(a, b), rate: 60 };
+    function codec(name, size) { return { codec: name, width: size.width, height: size.height }; }
+    most.codecs = [codec("h264", most)];
+    var soon = new Promise(function (go) {
+        setTimeout(function () {
+            try { new RTCPeerConnection().close(); } catch (e) { }
+            go(most);
+        }, 0);
     });
-    // A page nobody sees draws nothing, so the steps may never come.
-    var late = new Promise(function (done) { setTimeout(function () { done(60); }, 400); });
-    return Promise.race([refresh, late]).then(function (hz) {
-        if (hz < 100 || !navigator.mediaCapabilities) return most;
-        var type = "video/H264;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f";
-        return navigator.mediaCapabilities.decodingInfo({ type: "webrtc", video: {
-            contentType: type, width: Math.min(most.width, 1920), height: Math.min(most.height, 1080), framerate: 120, bitrate: 2e7 } })
-            .then(function (can) { if (can.smooth && can.powerEfficient) most.fps = 120; return most; }, function () { return most; });
+    if (!navigator.mediaCapabilities) return soon;
+    // Whether the graphics card decodes such pictures. The answer can be wrong: Chromium on Android says yes to HEVC for
+    // the phone's processor too, and Safari says yes to all. look() sees how it goes.
+    function easy(type, size, rate) {
+        return soon.then(function () {
+            return navigator.mediaCapabilities.decodingInfo({ type: "webrtc", video: {
+                contentType: type, width: size.width, height: size.height, framerate: rate, bitrate: 2e7 } });
+        }).then(function (can) { return can.smooth && can.powerEfficient; }, function () { return false; });
+    }
+    function upTo(width, height) { return { width: Math.min(most.width, width), height: Math.min(most.height, height) }; }
+    // Many cards end at 4096 by 2160 in HEVC, and some phones at 1920 by 1088, which is less than their screen has.
+    var sizes = [most, upTo(4096, 2160), upTo(1920, 1080)];
+    var fast = PlayPicture.refresh.then(function (hz) {
+        return hz >= 100 && easy("video/H264;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f", upTo(1920, 1080), 120);
+    });
+    return Promise.all([fast].concat(sizes.map(function (size) { return easy("video/H265", size, 60); }))).then(function (can) {
+        var hevc = sizes.filter(function (size, i) { return can[i + 1]; })[0];
+        if (hevc) most.codecs.unshift(codec("hevc", hevc));
+        if (can[0]) most.rate = 120;
+        return most;
     });
 };

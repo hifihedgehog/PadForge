@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
@@ -32,9 +33,14 @@ namespace PadForge.Views
         }
 
         private const int WM_KEYDOWN = 0x0100, WM_KEYUP = 0x0101, WM_SYSKEYDOWN = 0x0104, WM_SYSKEYUP = 0x0105;
-        private const int VK_TAB = 0x09, VK_SNAPSHOT = 0x2C;
+        private const int VK_TAB = 0x09, VK_SHIFT = 0x10, VK_CONTROL = 0x11, VK_MENU = 0x12, VK_SNAPSHOT = 0x2C;
 
         private readonly MapKeyLightsViewModel _vm;
+
+        /// <summary>The Ctrl, Shift and Alt keys held, in the order they went
+        /// down. Each names its light as it is let go, or ahead of the next
+        /// key, so the ones held for Ctrl+Tab or Alt+Tab name none.</summary>
+        private readonly List<(int ScanKey, int Vk)> _held = new();
 
         internal MapKeyLightsDialog(OutputPath path, string deviceName)
         {
@@ -43,6 +49,8 @@ namespace PadForge.Views
             DataContext = _vm;
             PreviewKeyDown += OnPreviewKeyDown;
             PreviewKeyUp += OnPreviewKeyUp;
+            // Alt+Tab leaves the window, and another one hears the keys let go.
+            Deactivated += (_, _) => _held.Clear();
             Closed += (_, _) => _vm.Dispose();
         }
 
@@ -66,31 +74,45 @@ namespace PadForge.Views
 
         private void OnPreviewKeyDown(object sender, KeyEventArgs e)
         {
-            if (!_vm.IsListening) return;
+            if (!_vm.IsListening) { _held.Clear(); return; }
             e.Handled = true;
             var msg = ComponentDispatcher.CurrentKeyboardMessage;
             if (msg.message is not (WM_KEYDOWN or WM_SYSKEYDOWN) || e.IsRepeat) return;
             int vk = (int)(long)msg.wParam & 0xFF;
             if (vk == VK_TAB && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
             {
+                _held.Clear();
                 _vm.Stop();
                 return;
             }
             // AltGr's Left Ctrl is no key the user pressed. Its Right Alt
             // names the light.
             if (KeyLightsView.IsAltGrLeftControl(msg)) return;
+            if (vk is VK_CONTROL or VK_SHIFT or VK_MENU)
+            {
+                _held.Add((KeyLightsView.ScanKey(msg), vk));
+                return;
+            }
+            NameHeld();
             NameFrom(KeyLightsView.ScanKey(msg), vk);
         }
 
         private void OnPreviewKeyUp(object sender, KeyEventArgs e)
         {
-            if (!_vm.IsListening) return;
+            if (!_vm.IsListening) { _held.Clear(); return; }
             e.Handled = true;
             var msg = ComponentDispatcher.CurrentKeyboardMessage;
             if (msg.message is not (WM_KEYUP or WM_SYSKEYUP)) return;
-            // Windows sends Print Screen's release alone.
             int vk = (int)(long)msg.wParam & 0xFF;
+            if (vk is VK_CONTROL or VK_SHIFT or VK_MENU or VK_SNAPSHOT) NameHeld();
+            // Windows sends Print Screen's release alone.
             if (vk == VK_SNAPSHOT) NameFrom(KeyLightsView.ScanKey(msg), vk);
+        }
+
+        private void NameHeld()
+        {
+            foreach (var (scanKey, vk) in _held) NameFrom(scanKey, vk);
+            _held.Clear();
         }
 
         private void NameFrom(int scanKey, int vk)

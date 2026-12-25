@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Windows.Input;
+using System.Windows.Interop;
 using PadForge.Common.Input.Peripherals;
 using PadForge.ViewModels;
+using PadForge.Views;
 using Xunit;
 
 namespace PadForge.Tests
@@ -212,6 +217,83 @@ namespace PadForge.Tests
             source.SetSelection(source.Selection);
             Assert.Equal(4, Lit());
         }
+
+        /// <summary>Ctrl+Tab stops by the keyboard, and Alt+Tab leaves the
+        /// window. The Ctrl, Shift or Alt held for it names no light, and the
+        /// lights of those keys keep their names. On its own such a key names
+        /// its light as it is let go, or ahead of the next key.</summary>
+        [Fact]
+        public void CtrlTabStops_AndNamesNothing()
+        {
+            Dialog().Dispose();
+            var names = new Dictionary<int, ushort> { [2] = 0xE1, [4] = 0xE0 };
+            LearnedKeyMaps.Replace(Product, names);
+            PeripheralLightMaps.Publish(Path, LearnedKeyMaps.Apply(Board()));
+            DialogTestHost.Run(() =>
+            {
+                var dialog = new MapKeyLightsDialog(Path, "Bench");
+                var vm = (MapKeyLightsViewModel)dialog.DataContext;
+                using var source = new HwndSource(new HwndSourceParameters("keys") { WindowStyle = 0, ParentWindow = new IntPtr(-3) });
+                var held = new byte[256];
+                void Send(Key key, int vk, int scan, bool down)
+                {
+                    // Keyboard.Modifiers is this thread's key table, which
+                    // this writes and nothing else reads.
+                    held[vk] = held[KeyInterop.VirtualKeyFromKey(key)] = (byte)(down ? 0x80 : 0);
+                    Assert.True(SetKeyboardState(held));
+                    CurrentMessage.SetValue(null, new MSG { message = down ? 0x0100 : 0x0101, wParam = vk, lParam = (scan << 16) | 1 });
+                    dialog.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, source, 0, key) { RoutedEvent = down ? Keyboard.PreviewKeyDownEvent : Keyboard.PreviewKeyUpEvent });
+                }
+                try
+                {
+                    foreach (bool shift in new[] { false, true })
+                    {
+                        vm.Start();
+                        Assert.Equal(1, Lit());
+                        Send(Key.LeftCtrl, 0x11, 0x1D, down: true);
+                        if (shift) Send(Key.LeftShift, 0x10, 0x2A, down: true);
+                        Send(Key.Tab, 0x09, 0x0F, down: true);
+                        Assert.False(vm.IsListening);
+                        Send(Key.Tab, 0x09, 0x0F, down: false);
+                        if (shift) Send(Key.LeftShift, 0x10, 0x2A, down: false);
+                        Send(Key.LeftCtrl, 0x11, 0x1D, down: false);
+                        Assert.Equal(names, LearnedKeyMaps.For(Product));
+                    }
+
+                    vm.Start();
+                    Send(Key.LeftAlt, 0x12, 0x38, down: true);
+                    typeof(System.Windows.Window).GetMethod("OnDeactivated", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(dialog, new object[] { EventArgs.Empty });
+                    Send(Key.LeftAlt, 0x12, 0x38, down: false);
+                    Assert.Equal(names, LearnedKeyMaps.For(Product));
+                    Assert.Equal(1, Lit());
+
+                    LearnedKeyMaps.Replace(Product, null);
+                    PeripheralLightMaps.Publish(Path, Board());
+                    vm.Start();
+                    Send(Key.LeftCtrl, 0x11, 0x1D, down: true);
+                    Send(Key.LeftCtrl, 0x11, 0x1D, down: false);
+                    Assert.Equal(new Dictionary<int, ushort> { [1] = 0xE0 }, LearnedKeyMaps.For(Product));
+                    Assert.Equal(2, Lit());
+                    Send(Key.LeftShift, 0x10, 0x2A, down: true);
+                    Send(Key.A, 0x41, 0x1E, down: true);
+                    Assert.Equal(new Dictionary<int, ushort> { [1] = 0xE0, [2] = 0xE1, [4] = 0x04 }, LearnedKeyMaps.For(Product));
+                }
+                finally
+                {
+                    SetKeyboardState(new byte[256]);
+                    CurrentMessage.SetValue(null, default(MSG));
+                    dialog.Close();
+                }
+            });
+        }
+
+        [DllImport("user32.dll")]
+        private static extern bool SetKeyboardState(byte[] keys);
+
+        /// <summary>The key message WPF works on, which it sets for each key a
+        /// window takes.</summary>
+        private static readonly PropertyInfo CurrentMessage = typeof(ComponentDispatcher)
+            .GetProperties(BindingFlags.Static | BindingFlags.NonPublic).Single(p => p.PropertyType == typeof(MSG) && p.CanWrite);
 
         [Fact]
         public void ClosingTheDialogEndsTheProbe()

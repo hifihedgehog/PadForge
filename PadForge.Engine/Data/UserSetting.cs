@@ -135,7 +135,7 @@ namespace PadForge.Engine.Data
         public bool IsEnabled { get; set; } = true;
 
         // ─────────────────────────────────────────────
-        //  A Bliss-Box port's owed default
+        //  An owed default: a Bliss-Box port's or a Wii Remote's
         // ─────────────────────────────────────────────
 
         /// <summary>
@@ -146,6 +146,10 @@ namespace PadForge.Engine.Data
         /// once it can be placed (DeviceService.AutoMapIdentifiedPort). Clear
         /// All, a paste, Copy From and Force Raw Joystick Mode drop it. None
         /// writes nothing.
+        ///
+        /// <para>A Wii Remote assigned with nothing plugged into it owes the
+        /// rows of an extension under the same name, and the first extension
+        /// completes it (BlissBoxRuntime.ExtensionOwed).</para>
         /// </summary>
         [XmlElement]
         [DefaultValue(BlissBoxOwedMapping.None)]

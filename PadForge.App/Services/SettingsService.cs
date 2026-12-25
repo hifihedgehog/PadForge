@@ -10086,8 +10086,8 @@ namespace PadForge.Services
         [XmlElement]
         public string PadSettingChecksum { get; set; }
 
-        /// <summary>What a Bliss-Box port still owes this assignment
-        /// (<see cref="UserSetting.BlissBoxOwed"/>).</summary>
+        /// <summary>What a Bliss-Box port or a Wii Remote still owes this
+        /// assignment (<see cref="UserSetting.BlissBoxOwed"/>).</summary>
         [XmlElement]
         [System.ComponentModel.DefaultValue(BlissBoxOwedMapping.None)]
         public BlissBoxOwedMapping BlissBoxOwed { get; set; }

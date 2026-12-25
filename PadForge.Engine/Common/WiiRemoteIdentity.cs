@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using PadForge.Engine.Data;
 
 namespace PadForge.Engine
 {
@@ -48,5 +50,21 @@ namespace PadForge.Engine
             => string.Equals(name?.Trim(), "Nintendo Wii Remote with Classic Controller", StringComparison.OrdinalIgnoreCase)
                 ? (16, 21)
                 : (0, 5);
+
+        /// <summary>Whether a Wii Remote's record lists a control only an
+        /// extension has: a stick, a trigger, a shoulder or a stick button.
+        /// The remote alone has its seven buttons and the D-pad
+        /// (SDL_gamepad.c, the mapping of k_eWiiExtensionControllerType_None).
+        /// Null for any other device and for a record that lists nothing. A
+        /// Balance Board and a Wii U Pro Controller, which share the remote's
+        /// product IDs, always list a stick.</summary>
+        public static bool? HasExtensionControls(UserDevice ud)
+        {
+            if (ud == null || ud.VendorId != NintendoVid || ud.ProdId is not (0x0306 or 0x0330)
+                || ud.DeviceObjects is not { Length: > 0 } objects) return null;
+            return objects.Any(o => o != null
+                && ((o.ObjectType & DeviceObjectTypeFlags.AbsoluteAxis) != 0 && o.InputIndex < 6
+                    || (o.ObjectType & DeviceObjectTypeFlags.PushButton) != 0 && o.InputIndex is 4 or 5 or 8 or 9));
+        }
     }
 }

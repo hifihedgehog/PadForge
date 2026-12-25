@@ -544,14 +544,27 @@ namespace PadForge.Common.Input
             return BlissBoxApi.ReadsRaw(ud.VendorId, ud.ProdId) || ud.CapType != InputDeviceType.Gamepad;
         }
 
+        /// <summary>True for a Wii Remote with nothing plugged into it, on this
+        /// PC or a linked one. Its default has no stick, shoulder or trigger,
+        /// and the rows an extension adds are owed as a port's default is
+        /// (<see cref="UserSetting.BlissBoxOwed"/>), so a Nunchuk or a Classic
+        /// Controller plugged in later is mapped once.</summary>
+        internal static bool ExtensionOwed(UserDevice ud)
+            => WiiRemoteIdentity.HasExtensionControls(ud) == false
+               && ud.CapType == InputDeviceType.Gamepad && !ud.ForceRawJoystickMode;
+
         /// <summary>True when a port's owed default can be built now, through
         /// <paramref name="map"/>. Read raw, that is the placement of the
         /// controller identified in the port. Read through SDL's gamepad
         /// mapping, it is null, once the port is connected as SDL's
-        /// gamepad.</summary>
+        /// gamepad. A Wii Remote's (<see cref="ExtensionOwed"/>) can be built,
+        /// with a null map, once the remote is connected with an
+        /// extension.</summary>
         internal static bool OwedDefaultReady(UserDevice ud, out BlissBoxGamepadMap map)
         {
             map = null;
+            if (WiiRemoteIdentity.HasExtensionControls(ud) is bool extension)
+                return extension && ud.Device != null && ud.CapType == InputDeviceType.Gamepad && !ud.ForceRawJoystickMode;
             if (!IsLocalPort(ud) || ud.ForceRawJoystickMode) return false;
             if (BlissBoxApi.ReadsRaw(ud.VendorId, ud.ProdId)) return (map = GamepadMapFor(ud)) != null;
             return ud.Device is SdlDeviceWrapper wrapper && wrapper.GameController != IntPtr.Zero
@@ -559,14 +572,14 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Records what a default built for <paramref name="ud"/> on
-        /// assignment <paramref name="us"/> leaves its port owed. A fresh
-        /// default replaces whatever the assignment owed, kept targets
-        /// included. A fill of an existing setting adds the default to
+        /// assignment <paramref name="us"/> leaves its port or its Wii Remote
+        /// owed. A fresh default replaces whatever the assignment owed, kept
+        /// targets included. A fill of an existing setting adds the default to
         /// it.</summary>
         internal static void NoteOwedDefault(UserSetting us, UserDevice ud, bool fresh)
         {
             if (us == null) return;
-            bool owed = DefaultOwed(ud);
+            bool owed = DefaultOwed(ud) || ExtensionOwed(ud);
             if (fresh)
             {
                 us.BlissBoxOwed = owed ? BlissBoxOwedMapping.Default : BlissBoxOwedMapping.None;

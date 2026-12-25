@@ -884,7 +884,9 @@ namespace PadForge.Services
         /// bound, recorded or cleared while it was owed
         /// (<see cref="UserSetting.BlissBoxKeptTargets"/>). The slot ends as
         /// an assignment made with the controller in the port would have left
-        /// it, with the user's edits on top.
+        /// it, with the user's edits on top. A Wii Remote assigned with nothing
+        /// plugged into it gets the rows of its first extension the same way
+        /// (<see cref="PadForge.Common.Input.BlissBoxRuntime.ExtensionOwed"/>).
         ///
         /// <para>The request ends either way. A default with nothing left to
         /// fill, or a pressure request on a slot that no longer carries

@@ -11650,7 +11650,9 @@ namespace PadForge.Services
         /// through SDL's gamepad mapping once it connects. A port change, a
         /// device arrival and a profile switch each ask, so a request is
         /// completed whichever way the switch stands when the port comes
-        /// back.</summary>
+        /// back. A Wii Remote assigned with nothing plugged into it comes here
+        /// too: SDL lists it again with its Nunchuk or Classic
+        /// Controller.</summary>
         private void CompleteOwedBlissBoxMappings()
         {
             var placed = new List<(UserDevice Device, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap Map)>();

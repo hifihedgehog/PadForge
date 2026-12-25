@@ -3921,6 +3921,9 @@ namespace PadForge.Views
             // the side; this is the single point where the poll thread's view
             // changes, and it changes from one complete list to another.
             slotMs.Rows = pasted;
+            // Every row on Base is the user's now, as after a Clear All.
+            if (string.Equals(mask, "Base", StringComparison.Ordinal))
+                PadForge.Services.DeviceService.CancelOwedMappingForSlot(pad.PadIndex);
 
             // Force the DataGrid to reflect the pasted rows by triggering
             // a refresh on the active layer.
@@ -3948,6 +3951,8 @@ namespace PadForge.Views
             // Reference swap, same reason as the paste handler above.
             slotMs.Rows = slotMs.Rows.FindAll(
                 r => !(r != null && string.Equals(r.LayerMask, mask, StringComparison.Ordinal)));
+            if (string.Equals(mask, "Base", StringComparison.Ordinal))
+                PadForge.Services.DeviceService.CancelOwedMappingForSlot(_currentPadVm.PadIndex);
             // #254 A-3: Clear empties the layer's ROWS only, by design.
             // Macros keep their mask: the layer still exists, so they
             // remain live and re-authoring rows around them is the

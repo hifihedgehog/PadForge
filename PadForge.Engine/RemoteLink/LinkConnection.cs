@@ -89,16 +89,20 @@ namespace PadForge.Engine.RemoteLink
             Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct = default)
             => RunAsync(true, channel, identity, trust, exposeLocal, capabilities, approve, nowUtc, ct);
 
+        /// <param name="exchangeTime">How long the other PC may take to exchange
+        /// keys, for a channel it opened itself and speaks first on. Null is as
+        /// long as <paramref name="ct"/> gives.</param>
         public static Task<LinkConnectionResult> RunResponderAsync(
             ILinkControlChannel channel, PeerIdentity identity, PeerTrustStore trust,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, byte[] capabilities,
-            Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct = default)
-            => RunAsync(false, channel, identity, trust, exposeLocal, capabilities, approve, nowUtc, ct);
+            Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct = default,
+            TimeSpan? exchangeTime = null)
+            => RunAsync(false, channel, identity, trust, exposeLocal, capabilities, approve, nowUtc, ct, exchangeTime);
 
         private static async Task<LinkConnectionResult> RunAsync(
             bool isInitiator, ILinkControlChannel channel, PeerIdentity identity, PeerTrustStore trust,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, byte[] capabilities,
-            Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct)
+            Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct, TimeSpan? exchangeTime = null)
         {
             var admission = (exposeLocal as LinkExposureSnapshot)?.AdmissionFactory?.Invoke(ct);
             bool transferred = false;
@@ -118,10 +122,19 @@ namespace PadForge.Engine.RemoteLink
             }
             else
             {
-                byte[] commit = await channel.ReceiveAsync(ct);
-                await channel.SendAsync(hs.OnInitiatorCommit(commit), ct);
-                byte[] revealI = await channel.ReceiveAsync(ct);
-                await channel.SendAsync(hs.OnInitiatorReveal(revealI), ct);
+                using var exchange = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                if (exchangeTime is { } time) exchange.CancelAfter(time);
+                try
+                {
+                    byte[] commit = await channel.ReceiveAsync(exchange.Token);
+                    await channel.SendAsync(hs.OnInitiatorCommit(commit), exchange.Token);
+                    byte[] revealI = await channel.ReceiveAsync(exchange.Token);
+                    await channel.SendAsync(hs.OnInitiatorReveal(revealI), exchange.Token);
+                }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+                {
+                    throw new LinkConnectionException("The other PC did not exchange keys in time.");
+                }
             }
 
             HandshakeResult result = hs.Result

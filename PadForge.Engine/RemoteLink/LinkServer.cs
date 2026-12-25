@@ -62,7 +62,7 @@ namespace PadForge.Engine.RemoteLink
         private CancellationTokenSource _cts;
         private int _port;
         private Timer _reaper;
-        private int _pendingHandshakes;
+        private readonly Dictionary<IPAddress, int> _pendingHandshakes = new(); // by the caller's address, guarded by itself
 
         // Internet lane (#294): active punch/control sinks routed off the shared
         // UDP socket. Additive to the LAN/TCP path: when empty (the default and
@@ -119,6 +119,13 @@ namespace PadForge.Engine.RemoteLink
         // out, and the concurrency cap bounds how many can pend (and pop dialogs) at once.
         private const int HandshakeTimeoutSeconds = 180;
         private const int MaxPendingHandshakes = 8;
+        /// <summary>How many of those places one address may hold, so that one
+        /// alone cannot keep the others out.</summary>
+        private const int MaxPendingFromOneAddress = 4;
+        /// <summary>How long a PC that connected may take to exchange keys. No
+        /// person is asked before that, so a connection that says nothing gives
+        /// its place back soon. A test sets its own.</summary>
+        internal TimeSpan KeyExchangeTime { get; init; } = TimeSpan.FromSeconds(10);
         private static readonly long IdleDropTicks = System.Diagnostics.Stopwatch.Frequency * 15; // 15s of no datagrams
 
         public event Action<RemotePeerDevice> DeviceConnected;
@@ -1981,17 +1988,35 @@ namespace PadForge.Engine.RemoteLink
                 catch (SocketException) { continue; } // transient — keep listening, don't kill the loop
 
                 // Bound concurrent in-flight handshakes (slowloris + dialog-spam DoS).
-                if (System.Threading.Interlocked.Increment(ref _pendingHandshakes) > MaxPendingHandshakes)
+                IPAddress from;
+                try { from = ((IPEndPoint)client.Client.RemoteEndPoint).Address; } catch { from = IPAddress.None; }
+                if (!TakeHandshakePlace(from))
                 {
-                    System.Threading.Interlocked.Decrement(ref _pendingHandshakes);
                     try { client.Dispose(); } catch { }
                     continue;
                 }
-                _ = HandleResponderAsync(client, ct);
+                _ = HandleResponderAsync(client, from, ct);
             }
         }
 
-        private async Task HandleResponderAsync(TcpClient client, CancellationToken ct)
+        private bool TakeHandshakePlace(IPAddress from)
+        {
+            lock (_pendingHandshakes)
+            {
+                _pendingHandshakes.TryGetValue(from, out int held);
+                if (held >= MaxPendingFromOneAddress || _pendingHandshakes.Values.Sum() >= MaxPendingHandshakes) return false;
+                _pendingHandshakes[from] = held + 1;
+                return true;
+            }
+        }
+
+        private void LeaveHandshakePlace(IPAddress from)
+        {
+            lock (_pendingHandshakes)
+                if (--_pendingHandshakes[from] == 0) _pendingHandshakes.Remove(from);
+        }
+
+        private async Task HandleResponderAsync(TcpClient client, IPAddress from, CancellationToken ct)
         {
             try
             {
@@ -2000,7 +2025,8 @@ namespace PadForge.Engine.RemoteLink
                 var channel = new TcpControlChannel(client.GetStream());
                 // Expose our own devices to the peer too, so sharing is bidirectional.
                 var expose = PrepareExposure(ExposeProvider?.Invoke() ?? (IReadOnlyList<RemotePeerDeviceInfo>)Array.Empty<RemotePeerDeviceInfo>());
-                var result = await LinkConnection.RunResponderAsync(channel, _identity, _trust, expose, _caps, _approve, _nowUtc(), linked.Token).ConfigureAwait(false);
+                var result = await LinkConnection.RunResponderAsync(channel, _identity, _trust, expose, _caps, _approve, _nowUtc(), linked.Token,
+                    KeyExchangeTime).ConfigureAwait(false);
                 // The peer's UDP endpoint is learned from the first inbound datagram.
                 Register(result, client, peerUdpEndpoint: null, exposeLocal: expose);
             }
@@ -2009,7 +2035,7 @@ namespace PadForge.Engine.RemoteLink
                 StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.LinkRejected, message: ex.Message));
                 try { client.Dispose(); } catch { }
             }
-            finally { System.Threading.Interlocked.Decrement(ref _pendingHandshakes); }
+            finally { LeaveHandshakePlace(from); }
         }
 
         private bool Register(LinkConnectionResult result, TcpClient client, IPEndPoint peerUdpEndpoint,

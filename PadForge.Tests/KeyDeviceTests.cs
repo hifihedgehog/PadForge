@@ -1173,6 +1173,42 @@ namespace PadForge.Tests
             Assert.NotNull(extra.ParamUpDeviceGuid);
         }
 
+        /// <summary>An input picked for an added source shows in its list and
+        /// on the row's tag at once, and so does the next pick, from another
+        /// controller or the same one. The controller landed before the
+        /// input, and the row, which looks the pick up again when the
+        /// controller changes, found the old input on the new one: its list
+        /// went empty and the tag read "Axis 1". Whoever hears of the
+        /// controller or of the input now finds both in.</summary>
+        [Fact]
+        public void AnInputPickedForAnAddedSourceShowsAtOnce()
+        {
+            var p = Populate();
+            var row = p.Row("LeftTrigger");
+            var extra = new MappingSourceItem();
+            row.ExtraSources.Add(extra);
+            var heard = new List<(string, string)>();
+            extra.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName is nameof(MappingSourceItem.DeviceGuid) or nameof(MappingSourceItem.Descriptor))
+                    heard.Add((extra.DeviceGuid, extra.Descriptor));
+            };
+
+            foreach (var (device, input) in new[] { (A, "Axis 1"), (B, "Button 4"), (B, "Button 3"), (A, "Button 3") })
+            {
+                var picked = row.AvailableInputs.First(c => c.Descriptor == input && c.DeviceGuid == device);
+                Assert.NotEqual(input, picked.DisplayName);
+                extra.SelectedInput = picked;
+
+                Assert.Same(picked, extra.SelectedInput);
+                Assert.Equal((device, picked.DeviceLabel, input), (extra.DeviceGuid, extra.DeviceLabel, extra.Descriptor));
+                Assert.Equal(picked.DisplayName, Assert.Single(row.BuildTags()).Text);
+                Assert.NotEmpty(heard);
+                Assert.All(heard, h => Assert.Equal((device, input), h));
+                heard.Clear();
+            }
+        }
+
         /// <summary>An extra source keeps the controller its input was picked
         /// on through a trip to a key kind. With Up and Down picked on two
         /// controllers it names none, and back on Direct its kept input read

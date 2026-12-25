@@ -739,31 +739,35 @@ namespace PadForge.ViewModels
             get => _descriptor;
             set
             {
-                if (SetProperty(ref _descriptor, value ?? ""))
-                {
-                    OnPropertyChanged(nameof(IsButtonClassDescriptor));
-                    OnPropertyChanged(nameof(DirectionBadge));
-                    OnPropertyChanged(nameof(IsDeadZoneApplicable));
-                    OnPropertyChanged(nameof(IsHalfAxisApplicable));
-                    OnPropertyChanged(nameof(IsInvertOutputApplicable));
-                    OnPropertyChanged(nameof(IsGyroSource));
-                    OnPropertyChanged(nameof(IsGyroLeanSource));
-                    OnPropertyChanged(nameof(IsParamAccelApplicable));
-                    OnPropertyChanged(nameof(IsShapingShown));
-                    OnPropertyChanged(nameof(IsMouseCursorSource));
-                    OnPropertyChanged(nameof(IsIrPointerSource));
-                    OnPropertyChanged(nameof(IsMouseMotionSource));
-                    OnPropertyChanged(nameof(IsRapidTriggerOffered));
-                    OnPropertyChanged(nameof(KindChoices));
-                    OnPropertyChanged(nameof(DescriptorDeviceGuid));
-                    // A picked input with no press depth cannot carry Rapid
-                    // Trigger (#482). An empty descriptor keeps it, so the
-                    // mode can be chosen before the input is recorded.
-                    if (IsRapidTriggerKind && !string.IsNullOrEmpty(_descriptor)
-                        && !PadForge.Engine.Common.Mapping.SourceCoercion.IsRapidTriggerSource(StripFlagPrefix(_descriptor)))
-                        Kind = "Direct";
-                }
+                if (SetProperty(ref _descriptor, value ?? "")) RaiseDescriptorFacts();
             }
+        }
+
+        /// <summary>What follows from the input once
+        /// <see cref="Descriptor"/> has changed.</summary>
+        private void RaiseDescriptorFacts()
+        {
+            OnPropertyChanged(nameof(IsButtonClassDescriptor));
+            OnPropertyChanged(nameof(DirectionBadge));
+            OnPropertyChanged(nameof(IsDeadZoneApplicable));
+            OnPropertyChanged(nameof(IsHalfAxisApplicable));
+            OnPropertyChanged(nameof(IsInvertOutputApplicable));
+            OnPropertyChanged(nameof(IsGyroSource));
+            OnPropertyChanged(nameof(IsGyroLeanSource));
+            OnPropertyChanged(nameof(IsParamAccelApplicable));
+            OnPropertyChanged(nameof(IsShapingShown));
+            OnPropertyChanged(nameof(IsMouseCursorSource));
+            OnPropertyChanged(nameof(IsIrPointerSource));
+            OnPropertyChanged(nameof(IsMouseMotionSource));
+            OnPropertyChanged(nameof(IsRapidTriggerOffered));
+            OnPropertyChanged(nameof(KindChoices));
+            OnPropertyChanged(nameof(DescriptorDeviceGuid));
+            // A picked input with no press depth cannot carry Rapid
+            // Trigger (#482). An empty descriptor keeps it, so the
+            // mode can be chosen before the input is recorded.
+            if (IsRapidTriggerKind && !string.IsNullOrEmpty(_descriptor)
+                && !PadForge.Engine.Common.Mapping.SourceCoercion.IsRapidTriggerSource(StripFlagPrefix(_descriptor)))
+                Kind = "Direct";
         }
 
         /// <summary>True when this source's descriptor names a gyro RATE
@@ -1340,9 +1344,20 @@ namespace PadForge.ViewModels
                 {
                     // A pick names the input and its controller afresh.
                     ForgetDescriptorController();
+                    // The input is in before anyone hears of the controller.
+                    // The row looks the pick up again when the controller
+                    // changes, and with the old input still here it found
+                    // nothing on the new controller and emptied the list.
+                    string input = value.Descriptor ?? "";
+                    bool newInput = !string.Equals(_descriptor, input, StringComparison.Ordinal);
+                    _descriptor = input;
                     DeviceGuid = value.DeviceGuid ?? "";
                     DeviceLabel = value.DeviceLabel ?? "";
-                    Descriptor = value.Descriptor ?? "";
+                    if (newInput)
+                    {
+                        OnPropertyChanged(nameof(Descriptor));
+                        RaiseDescriptorFacts();
+                    }
                 }
             }
         }

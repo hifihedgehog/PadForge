@@ -956,6 +956,7 @@ namespace PadForge.Common.Input
         {
             if (ud == null)
                 return;
+            if (_remoteWheelOwed) SendOwedRemoteWheel(ud);
             if (ud.ForceFeedbackState == null)
             {
                 // A haptic mouse, keyboard or the Razer Sensa row (#494)
@@ -2088,6 +2089,7 @@ namespace PadForge.Common.Input
                 taken &= WheelCenteringWriter.Apply(path, ud.VendorId, ud.ProdId, default, 0, autoCenter);
             }
             WheelCenteringWriter.ResetDevice(path);
+            _owedRemoteWheel.TryRemove(path, out _);
             if (taken) _appliedWheelFfb.TryRemove(path, out _);
             else _appliedWheelFfb[path] = WheelFfbSig.Unknown;
             ud.Centering.Reset();
@@ -2132,6 +2134,41 @@ namespace PadForge.Common.Input
             // so the local pass sends its own again when it takes the wheel back.
             _appliedWheelSettings.TryRemove(devicePath, out _);
             _appliedLeds.TryRemove(devicePath, out _);
+        }
+
+        /// <summary>Whether a wheel on this PC is left alone after a report it
+        /// refused (<see cref="WheelRefused"/>), so that a peer's frame for it
+        /// has to wait (<see cref="OweRemoteWheel"/>).</summary>
+        internal bool RemoteWheelRests(string devicePath)
+            => !string.IsNullOrEmpty(devicePath) && WheelRests(devicePath, Environment.TickCount64);
+
+        /// <summary>A peer's frame the wheel has not taken: it refused a report
+        /// of it, or the frame came in the pause after a refusal. The next
+        /// frame takes its place. The caller holds the device's output
+        /// gate.</summary>
+        /// <param name="again">Writes the frame again.</param>
+        internal void OweRemoteWheel(string devicePath, Action again, bool refused)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return;
+            if (refused) WheelRefused(devicePath, Environment.TickCount64);
+            _owedRemoteWheel[devicePath] = again;
+            _remoteWheelOwed = true;
+        }
+
+        /// <summary>Writes a peer's frame again once its wheel takes reports,
+        /// while that peer still has the wheel. Without the peer the frame is
+        /// dropped, and the wheel gets its stop or its slot's force.</summary>
+        private void SendOwedRemoteWheel(UserDevice ud)
+        {
+            string path = ud.DevicePath;
+            if (string.IsNullOrEmpty(path) || !_owedRemoteWheel.ContainsKey(path)
+                || WheelRests(path, Environment.TickCount64) || !System.Threading.Monitor.TryEnter(ud.OutputSync)) return;
+            try
+            {
+                if (_owedRemoteWheel.TryRemove(path, out var again) && !OutputsQuiesced
+                    && RemoteLinkOutputRouter.PeerWroteLast(path)) again();
+            }
+            finally { System.Threading.Monitor.Exit(ud.OutputSync); }
         }
 
         /// <summary>Stops every native wheel this engine has sent a force
@@ -2210,6 +2247,13 @@ namespace PadForge.Common.Input
         // each pause and not one on every pass.
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> _wheelRefusedAt = new();
         private const int WheelRefusedPauseMs = 100;
+
+        // The peers' frames that wheels on this PC have yet to take, by path
+        // (OweRemoteWheel), and whether there ever was one: until then a pass
+        // looks nothing up.
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Action> _owedRemoteWheel
+            = new(StringComparer.OrdinalIgnoreCase);
+        private volatile bool _remoteWheelOwed;
 
         // Per-slot scratch buffer reused across iterations of the
         // ApplyForceFeedback per-slot loop — the evaluator only writes

@@ -2251,6 +2251,15 @@ namespace PadForge.Common.Input
             => (short)Math.Clamp(value + offsetRaw, short.MinValue, short.MaxValue);
 
         /// <summary>
+        /// Applies the scroll wheel's center offset to one of its two ways. A way
+        /// at exactly 0 stays there: nothing is mapped to it, or a button that is
+        /// not pressed. The scroll wheel has no dead zone until the user sets
+        /// one, so an offset alone would keep it turning.
+        /// </summary>
+        private static short ApplyScrollOffset(short value, int offsetRaw)
+            => value == 0 ? value : ApplyCenterOffset(value, offsetRaw);
+
+        /// <summary>
         /// Applies deadzone processing to a single axis.
         /// </summary>
         private static short ApplySingleDeadZone(short value, double deadZone, double antiDeadZone, double linear, double maxRangePos = 100, double maxRangeNeg = 100, double[] lut = null)
@@ -3308,6 +3317,9 @@ namespace PadForge.Common.Input
             // Snapshot pre-deadzone scroll for stick preview.
             raw.PreDzScrollDelta = raw.ScrollDelta;
 
+            // The scroll wheel's center offset, before its deadzone as on the mouse.
+            raw.ScrollDelta = ApplyScrollOffset(raw.ScrollDelta, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0)));
+
             // ── Scroll deadzone + sensitivity (uses Right Thumb settings, scroll on Y axis) ──
             // Scroll is a signed bidirectional axis. Use stick deadzone with X=0.
             {
@@ -3352,6 +3364,7 @@ namespace PadForge.Common.Input
             }
 
             raw.PreDzScrollDeltaH = raw.ScrollDeltaH;
+            raw.ScrollDeltaH = ApplyScrollOffset(raw.ScrollDeltaH, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0)));
 
             // Horizontal scroll deadzone: same Right Thumb settings, H on the X axis.
             {

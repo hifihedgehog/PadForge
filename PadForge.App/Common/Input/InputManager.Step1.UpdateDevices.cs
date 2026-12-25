@@ -1703,6 +1703,7 @@ namespace PadForge.Common.Input
                 _appliedLeds.TryRemove(ud.DevicePath, out _);
                 _appliedWheelFfb.TryRemove(ud.DevicePath, out _);
                 _wheelRefusedAt.TryRemove(ud.DevicePath, out _);
+                _owedRemoteWheel.TryRemove(ud.DevicePath, out _);
                 LogitechRawHidWriter.ResetDevice(ud.DevicePath);
                 ThrustmasterRawHidWriter.ResetDevice(ud.DevicePath);
                 // A wheel that comes back holds none of the centering it was

@@ -73,17 +73,19 @@ public sealed class GameTriggerProgramHoldTests : GameLightRig
     }
 
     /// <summary>The game sets its lights and a trigger program, and is silent
-    /// until the lights are over.</summary>
+    /// until the lights are over. The watcher's first look may come late on a
+    /// busy PC, so the output is dated back to its full silence only once the
+    /// watcher has seen the lights.</summary>
     UserEffectsDispatcher EndTheLight()
     {
         var dispatcher = Start(Slot);
-        long wrote = Environment.TickCount64 - 14_000;
-        Output(Slot, wrote, Game, GameRow, left: Program);
+        Output(Slot, Environment.TickCount64 - GameLightbarCapture.GraceMs, Game, GameRow, left: Program);
         Assert.Equal(Program, LeftProgram());
         var light = Light(Slot);
         Until(() => light.Reported.Phase == GameLightbarPhase.Held, "the watcher has seen the light");
-        Until(() => Environment.TickCount64 - wrote >= GameLightbarCapture.LapseMs
-            && light.Reported == default(GameLightState), "the watcher has seen it end");
+        Output(Slot, Environment.TickCount64 - GameLightbarCapture.LapseMs, Game, GameRow, left: Program);
+        GameLightbarCapture.ArmWatch();
+        Until(() => light.Reported == default(GameLightState), "the watcher has seen it end");
         NoPassOwed(dispatcher);
         return dispatcher;
     }

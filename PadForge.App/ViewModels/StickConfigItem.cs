@@ -883,8 +883,10 @@ namespace PadForge.ViewModels
         private void RebuildBoundaryVisuals()
         {
             // Convex outline so the radar overlay and the circularity readout
-            // reflect the same wedge-free boundary the warp uses.
-            var data = StickBoundary.Convexify(StickBoundary.Parse(_boundaryMap));
+            // reflect the same wedge-free boundary the warp uses. A stick the
+            // warp does not cover shows none: an outline measured on another
+            // controller type stays saved for that type.
+            var data = SupportsBoundaryCalibration ? StickBoundary.Convexify(StickBoundary.Parse(_boundaryMap)) : null;
             BoundaryPolygonPoints = StickBoundary.PlotPolygon(data, IsYDownPositive);
             BoundaryCircularityText = data == null
                 ? string.Empty

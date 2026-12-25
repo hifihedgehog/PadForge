@@ -9428,7 +9428,8 @@ namespace PadForge.ViewModels
                     LeftMaxRangeXNeg, LeftMaxRangeYNeg,
                     LeftSensitivityCurveX, LeftSensitivityCurveY,
                     (DeadZoneShape)LeftDeadZoneShape,
-                    BoundaryFromOffsetCenter(LeftThumbBoundaryMap, LeftCenterOffsetX, LeftCenterOffsetY));
+                    StickConfigs[0].SupportsBoundaryCalibration
+                        ? BoundaryFromOffsetCenter(LeftThumbBoundaryMap, LeftCenterOffsetX, LeftCenterOffsetY) : null);
                 StickConfigs[0].LiveX = lvx;
                 StickConfigs[0].LiveY = lvy;
                 StickConfigs[0].RawX = (short)Math.Clamp((lox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
@@ -9446,16 +9447,28 @@ namespace PadForge.ViewModels
             }
             if (StickConfigs.Count > 1)
             {
-                var (rvx, rox, rvy, roy) = ProcessStickForPreview(
-                    DeviceThumbRX + RightCenterOffsetX / 200.0,
-                    DeviceThumbRY - RightCenterOffsetY / 200.0,
+                (double visualX, double outputX, double visualY, double outputY) Tuned(double x, double y) => ProcessStickForPreview(
+                    x, y,
                     RightDeadZoneX, RightDeadZoneY,
                     RightAntiDeadZoneX, RightAntiDeadZoneY,
                     RightLinear, RightMaxRangeX, RightMaxRangeY,
                     RightMaxRangeXNeg, RightMaxRangeYNeg,
                     RightSensitivityCurveX, RightSensitivityCurveY,
                     (DeadZoneShape)RightDeadZoneShape,
-                    BoundaryFromOffsetCenter(RightThumbBoundaryMap, RightCenterOffsetX, RightCenterOffsetY));
+                    StickConfigs[1].SupportsBoundaryCalibration
+                        ? BoundaryFromOffsetCenter(RightThumbBoundaryMap, RightCenterOffsetX, RightCenterOffsetY) : null);
+                double rvx, rox, rvy, roy;
+                if (OutputType == VirtualControllerType.KeyboardMouse)
+                {
+                    // The scroll wheel. Step 3 tunes its two ways apart, and a
+                    // way at rest takes no center offset (ApplyScrollOffset).
+                    (rvx, rox, _, _) = Tuned(gp.ThumbRX == 0 ? 0.5 : DeviceThumbRX + RightCenterOffsetX / 200.0, 0.5);
+                    (_, _, rvy, roy) = Tuned(0.5, gp.ThumbRY == 0 ? 0.5 : DeviceThumbRY - RightCenterOffsetY / 200.0);
+                }
+                else
+                {
+                    (rvx, rox, rvy, roy) = Tuned(DeviceThumbRX + RightCenterOffsetX / 200.0, DeviceThumbRY - RightCenterOffsetY / 200.0);
+                }
                 StickConfigs[1].LiveX = rvx;
                 StickConfigs[1].LiveY = rvy;
                 StickConfigs[1].RawX = (short)Math.Clamp((rox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);

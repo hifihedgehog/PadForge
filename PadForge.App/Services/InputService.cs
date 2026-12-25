@@ -3254,6 +3254,18 @@ namespace PadForge.Services
             padVm.AccelLiveZ = 0;
         }
 
+        /// <summary>The two sticks of a Keyboard + Mouse controller as the
+        /// Sticks group's live view takes them, before their tuning: the mouse
+        /// on the left one, and the scroll wheel's two ways on the right
+        /// one.</summary>
+        internal static Gamepad KbmSticks(in KbmRawState kbm) => new()
+        {
+            ThumbLX = kbm.PreDzMouseDeltaX,
+            ThumbLY = kbm.PreDzMouseDeltaY,
+            ThumbRX = kbm.PreDzScrollDeltaH,
+            ThumbRY = kbm.PreDzScrollDelta,
+        };
+
         /// <summary>The controllers' display mirrors, one pass over every
         /// slot: the Pad page's bindings and the per-frame preview views. The
         /// UI timer runs it while the mirrors run
@@ -3321,12 +3333,7 @@ namespace PadForge.Services
                     // Feed PRE-deadzone KBM values so ProcessStickForPreview applies the
                     // full pipeline once (center offset → deadzone → curves) with correct
                     // jump-to-boundary visual behavior.
-                    var kbm = _inputManager.CombinedKbmRawStates[i];
-                    var synth = new Gamepad();
-                    synth.ThumbLX = kbm.PreDzMouseDeltaX;
-                    synth.ThumbLY = kbm.PreDzMouseDeltaY;
-                    synth.ThumbRY = kbm.PreDzScrollDelta;
-                    padVm.UpdateDeviceState(synth);
+                    padVm.UpdateDeviceState(KbmSticks(_inputManager.CombinedKbmRawStates[i]));
                 }
                 else
                 {
@@ -15080,17 +15087,39 @@ namespace PadForge.Services
             catch { /* a malformed frame must never take down the receive thread */ }
         }
 
+        /// <summary>Writes a peer's wheel frame to a wheel on this PC. The peer
+        /// sends one only when something in it changed, so a frame the wheel
+        /// refused is written again by the force pass, whole, after the pause
+        /// such a wheel gets (InputManager.OweRemoteWheel), and one that comes
+        /// in that pause waits for its end.</summary>
+        private void ApplyRemoteWheel(ISdlInputDevice source, in OutputEffectCodec.WheelFrame w)
+        {
+            string path = source.DevicePath;
+            if (_inputManager?.RemoteWheelRests(path) == true)
+            {
+                _inputManager.OweRemoteWheel(path, RemoteWheelAgain(source, w), refused: false);
+                return;
+            }
+            if (WriteRemoteWheel(source, w)) return;
+            _remoteWheelOneShot.TryRemove(source.InstanceGuid, out _);
+            _inputManager?.OweRemoteWheel(path, RemoteWheelAgain(source, w), refused: true);
+        }
+
+        private Action RemoteWheelAgain(ISdlInputDevice source, OutputEffectCodec.WheelFrame w)
+            => () => ApplyRemoteWheel(source, w);
+
         /// <summary>Re-encode a relayed wheel frame with the owner's own per-vendor writer
         /// (the vendor PID quantization + report sizing + stateful upload/play caches must
-        /// live on the machine that owns the wheel).</summary>
-        private void ApplyRemoteWheel(ISdlInputDevice source, in OutputEffectCodec.WheelFrame w)
+        /// live on the machine that owns the wheel). Returns whether the wheel took every
+        /// report, and leaves the rest of the frame out after a refusal.</summary>
+        private bool WriteRemoteWheel(ISdlInputDevice source, in OutputEffectCodec.WheelFrame w)
         {
             string path = source.DevicePath;
             ushort vid = source.VendorId, pid = source.ProductId;
             bool isLogi = LogitechRawHidWriter.IsLogitechWheel(vid, pid);
             bool isFan  = FanatecRawHidWriter.IsFanatecWheel(vid, pid);
             bool isTm   = ThrustmasterRawHidWriter.IsThrustmasterWheel(vid, pid);
-            if (!isLogi && !isFan && !isTm) return; // generic SDL wheel would ride Vibration
+            if (!isLogi && !isFan && !isTm) return true; // generic SDL wheel would ride Vibration
 
             // Vehicle mode's centering from the consumer (#588). Its force joins
             // the game's where the wheel's constant force has one slot, as on
@@ -15107,32 +15136,35 @@ namespace PadForge.Services
             short force = WheelCenteringWriter.MergedForce(vid, pid, w.HasCond, w.Force, centering.Level);
 
             // Per-frame FFB (force / condition / periodic).
+            bool taken;
             if (isLogi)
             {
                 if (w.HasCond)
-                    LogitechRawHidWriter.WriteCondition(path, 0, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain, LogitechRawHidWriter.HasFrictionCap(pid));
-                else if (force == 0) LogitechRawHidWriter.WriteStopEffect(path, 0);
-                else LogitechRawHidWriter.WriteConstantForce(path, 0, force);
+                    taken = LogitechRawHidWriter.WriteCondition(path, 0, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain, LogitechRawHidWriter.HasFrictionCap(pid));
+                else if (force == 0) taken = LogitechRawHidWriter.WriteStopEffect(path, 0);
+                else taken = LogitechRawHidWriter.WriteConstantForce(path, 0, force);
             }
             else if (isFan)
             {
                 // A peer's frame comes when something in it changed, so the force
                 // goes out with each one. The game's condition goes out when it
                 // is not the one the base holds (WriteFanatecGameForce).
-                WheelCenteringWriter.WriteFanatecGameForce(path, pid, w.HasCond, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns,
+                taken = WheelCenteringWriter.WriteFanatecGameForce(path, pid, w.HasCond, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns,
                     w.CondGain, force, w.Ac, forceChanged: true);
             }
             else // Thrustmaster
             {
                 if (w.HasCond)
-                    ThrustmasterRawHidWriter.WriteCondition(path, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain);
+                    taken = ThrustmasterRawHidWriter.WriteCondition(path, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns, w.CondGain);
                 else if (w.Peak != 0)
-                    ThrustmasterRawHidWriter.WritePeriodic(path, w.Effect, w.Peak, w.Period);
-                else ThrustmasterRawHidWriter.WriteConstantForce(path, w.Force);
+                    taken = ThrustmasterRawHidWriter.WritePeriodic(path, w.Effect, w.Peak, w.Period);
+                else taken = ThrustmasterRawHidWriter.WriteConstantForce(path, w.Force);
             }
-            // The wheel now holds a peer's force. Once the peer lets go, the
-            // local pass ends it, as it ends its own (StopNativeWheel).
+            // The wheel now holds a peer's force, this one or the one before
+            // it. Once the peer lets go, the local pass ends it, as it ends
+            // its own (StopNativeWheel).
             _inputManager?.NoteRemoteWheelWrite(path);
+            if (!taken) return false;
 
             // Range, auto-center and RPM LEDs. Each is re-sent only when it changes. A
             // range the consumer leaves to the wheel (#512) is never sent, and
@@ -15145,30 +15177,42 @@ namespace PadForge.Services
             if (prev.Item1 != range || prev.Item2 != w.Ac || prev.Item5 != local)
             {
                 int acMag = w.Ac;
-                if (isLogi) { if (range != 0) LogitechRawHidWriter.WriteRange(path, range, pid); LogitechRawHidWriter.WriteAutocenter(path, acMag, LogitechRawHidWriter.IsMomo(pid)); }
+                if (isLogi)
+                {
+                    if (range != 0) taken = LogitechRawHidWriter.WriteRange(path, range, pid);
+                    taken &= LogitechRawHidWriter.WriteAutocenter(path, acMag, LogitechRawHidWriter.IsMomo(pid));
+                }
                 else if (isFan)
                 {
-                    if (range != 0) FanatecRawHidWriter.WriteRange(path, range, pid);
-                    FanatecRawHidWriter.WriteAutocenter(path, acMag); WheelCenteringWriter.SpringSlotWritten(path);
+                    if (range != 0) taken = FanatecRawHidWriter.WriteRange(path, range, pid);
+                    taken &= FanatecRawHidWriter.WriteAutocenter(path, acMag); WheelCenteringWriter.SpringSlotWritten(path);
                     // A game's spring had the slot: it goes back in.
                     if (w.HasCond)
-                        WheelCenteringWriter.WriteFanatecGameForce(path, pid, true, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns,
+                        taken &= WheelCenteringWriter.WriteFanatecGameForce(path, pid, true, w.Effect, w.Pc, w.Nc, w.Off, w.Db, w.Ps, w.Ns,
                             w.CondGain, force, w.Ac, forceChanged: false);
                 }
-                else { if (range != 0) ThrustmasterRawHidWriter.WriteRange(path, range, pid); ThrustmasterRawHidWriter.WriteAutocenter(path, acMag); }
+                else
+                {
+                    if (range != 0) taken = ThrustmasterRawHidWriter.WriteRange(path, range, pid);
+                    taken &= ThrustmasterRawHidWriter.WriteAutocenter(path, acMag);
+                }
+                if (!taken) return false;
             }
             // Centering's effects go after the auto-center above, which on a
             // Fanatec base is a spring in the slot Vehicle mode's spring uses
             // (WheelCenteringWriter.Apply).
-            WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0);
+            taken = WheelCenteringWriter.Apply(path, vid, pid, centering, w.HasCond ? w.Effect : 0, autoCenterSpring: isFan && w.Ac > 0);
+            if (!taken) return false;
             if (prev.Item3 != w.LedMask || prev.Item4 != w.LedValid || prev.Item5 != local)
             {
                 int mask = w.LedValid ? w.LedMask : 0;
-                if (isLogi) LogitechRawHidWriter.WriteRpmLeds(path, (byte)mask);
-                else if (isFan) FanatecRawHidWriter.WriteRpmLeds(path, mask);
-                else ThrustmasterRawHidWriter.WriteRpmLeds(path, mask);
+                taken = isLogi ? LogitechRawHidWriter.WriteRpmLeds(path, (byte)mask)
+                    : isFan ? FanatecRawHidWriter.WriteRpmLeds(path, mask)
+                    : ThrustmasterRawHidWriter.WriteRpmLeds(path, mask);
+                if (!taken) return false;
             }
             _remoteWheelOneShot[source.InstanceGuid] = (range, w.Ac, w.LedMask, w.LedValid, local);
+            return true;
         }
 
         /// <summary>The range a relayed wheel frame asks the owner to send, or

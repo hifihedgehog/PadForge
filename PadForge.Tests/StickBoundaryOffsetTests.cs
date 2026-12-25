@@ -117,28 +117,99 @@ public class StickBoundaryOffsetTests
     public void TheLiveView_ShowsWhatTheEngineSends(VirtualControllerType type, int stick)
     {
         var pad = new PadViewModel(0) { OutputType = type };
+        // No boundary is applied on Keyboard + Mouse, whose second stick is
+        // the scroll wheel: each of its two ways is tuned alone.
         bool mouse = type == VirtualControllerType.KeyboardMouse;
-        // The scroll wheel takes no center offset, and it scrolls one way at
-        // a time, so it is pushed up and down alone. No boundary is applied
-        // on Keyboard + Mouse.
-        bool scroll = mouse && stick == 1;
         if (!mouse) SweepTheRim(pad, stick, 0.08, 0.15, 0.7);
         var item = pad.StickConfigs[stick];
         item.DeadZoneX = item.DeadZoneY = 12;
         item.MaxRangeX = 70; item.MaxRangeXNeg = 80; item.MaxRangeY = 90; item.MaxRangeYNeg = 60;
-        if (!scroll) { item.CenterOffsetX = 7; item.CenterOffsetY = -9; }
+        item.CenterOffsetX = 7; item.CenterOffsetY = -9;
 
         var settings = StickEngine.Saved(pad);
-        for (int degrees = 0; degrees < 360; degrees += scroll ? 180 : 20)
+        for (int degrees = 0; degrees < 360; degrees += mouse && stick == 1 ? 10 : 20)
             for (double share = 0.1; share < 0.75; share += 0.1)
             {
-                double a = (degrees + (scroll ? 90 : 0)) * Math.PI / 180.0;
-                double x = scroll ? 0 : share * Math.Cos(a), y = share * Math.Sin(a);
+                double a = degrees * Math.PI / 180.0;
+                double x = share * Math.Cos(a), y = share * Math.Sin(a);
                 var sent = StickEngine.Send(type, settings, stick, x, y);
                 var shown = StickEngine.Show(pad, stick, x, y);
                 Assert.True(Math.Abs(sent.X - shown.X) < 0.01 && Math.Abs(sent.Y - shown.Y) < 0.01,
                     $"{type}, stick {stick}, push ({x:0.00}, {y:0.00}): sent ({sent.X:0.000}, {sent.Y:0.000}), shown ({shown.X:0.000}, {shown.Y:0.000})");
             }
+    }
+
+    /// <summary>An outline measured on a gamepad stays saved when the
+    /// controller becomes a Keyboard + Mouse one, where no boundary is
+    /// applied. The page draws none there, and its live view shows what the
+    /// engine sends.</summary>
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public void OnKeyboardAndMouse_AnEarlierOutlineShowsNowhere(int stick)
+    {
+        const VirtualControllerType mouse = VirtualControllerType.KeyboardMouse;
+        var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox };
+        SweepTheRim(pad, stick, 0, 0, 0.7);
+        string Outline() => stick == 0 ? pad.LeftThumbBoundaryMap : pad.RightThumbBoundaryMap;
+        string measured = Outline();
+        Assert.False(string.IsNullOrEmpty(measured));
+
+        pad.OutputType = mouse;
+        var item = pad.StickConfigs[stick];
+        item.DeadZoneX = item.DeadZoneY = 12;
+        Assert.Empty(item.BoundaryPolygonPoints);
+        Assert.Equal("", item.BoundaryCircularityText);
+        var settings = StickEngine.Saved(pad);
+        foreach (double x in new[] { 0.3, 0.5, -0.65 })
+        {
+            double sent = StickEngine.Send(mouse, settings, stick, x, 0).X, shown = StickEngine.Show(pad, stick, x, 0).X;
+            Assert.True(Math.Abs(sent - shown) < 0.01, $"stick {stick} at {x}: sent {sent:0.000}, shown {shown:0.000}");
+        }
+
+        Assert.Equal(measured, Outline());
+        pad.OutputType = VirtualControllerType.Xbox;
+        Assert.Equal(StickBoundary.SampleCount, pad.StickConfigs[stick].BoundaryPolygonPoints.Count);
+    }
+
+    /// <summary>A stick that rests off center keeps the scroll wheel turning
+    /// until its card's Center Offset takes the rest away, as Calibrate Center
+    /// sets it. A way at exact rest has no input on it, or a button that is
+    /// not pressed, and no offset turns the wheel there.</summary>
+    [Fact]
+    public void TheScrollWheelsOffset_StopsADriftingStick_AndTurnsNothingByItself()
+    {
+        const VirtualControllerType mouse = VirtualControllerType.KeyboardMouse;
+        var pad = new PadViewModel(0) { OutputType = mouse };
+        const double restX = 0.04, restY = -0.06;
+        var drift = StickEngine.Send(mouse, StickEngine.Saved(pad), 1, restX, restY);
+        Assert.True(drift.X > 0.03 && drift.Y < -0.05, $"the stick turns the wheel by ({drift.X:0.000}, {drift.Y:0.000})");
+
+        RestAt(pad, 1, restX, restY);
+        var settings = StickEngine.Saved(pad);
+        foreach (var (what, at) in new[]
+        {
+            ("sent", StickEngine.Send(mouse, settings, 1, restX, restY)), ("shown", StickEngine.Show(pad, 1, restX, restY)),
+            ("sent with no input", StickEngine.Send(mouse, settings, 1, 0, 0)), ("shown with no input", StickEngine.Show(pad, 1, 0, 0)),
+        })
+            Assert.True(Math.Abs(at.X) < 0.001 && Math.Abs(at.Y) < 0.001, $"{what}: ({at.X:0.0000}, {at.Y:0.0000})");
+
+        // One way pushed, and the other with nothing on it.
+        var sideways = StickEngine.Send(mouse, settings, 1, 0.5, 0);
+        Assert.Equal((0.46, 0.0), (Math.Round(sideways.X, 2), Math.Round(Math.Abs(sideways.Y), 4)));
+    }
+
+    /// <summary>The live view of a Keyboard + Mouse controller is handed both
+    /// ways of the scroll wheel, which Calibrate Center reads as
+    /// well.</summary>
+    [Fact]
+    public void TheLiveView_IsHandedBothWaysOfTheScrollWheel()
+    {
+        var sticks = PadForge.Services.InputService.KbmSticks(new KbmRawState
+        {
+            PreDzMouseDeltaX = 1, PreDzMouseDeltaY = 2, PreDzScrollDeltaH = 3, PreDzScrollDelta = 4,
+        });
+        Assert.Equal(new short[] { 1, 2, 3, 4 }, new[] { sticks.ThumbLX, sticks.ThumbLY, sticks.ThumbRX, sticks.ThumbRY });
     }
 
     /// <summary>The page draws the outline where the input dot goes, on

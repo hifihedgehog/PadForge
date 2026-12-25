@@ -108,16 +108,20 @@ public sealed class GameLightRemotePadTests : GameLightRig
     }
 
     /// <summary>Most games write their whole state with every report. Only a
-    /// change costs a pass.</summary>
+    /// change costs a pass, or a state written again more than 1.5 seconds
+    /// after the last time. The reports here come a millisecond apart by their
+    /// dates, which lie ahead, so no wait of a busy PC counts between
+    /// them.</summary>
     [Fact]
     public void TheSameEffectsAgain_CostNoPass()
     {
         Pad(Slot, DualSense);
         var dispatcher = Start(Slot);
-        Output(Slot, Environment.TickCount64, Game, GameRow, left: Program, mute: 1);
+        long at = Environment.TickCount64 + 60_000;
+        Output(Slot, at, Game, GameRow, left: Program, mute: 1);
         NoPassOwed(dispatcher);
         int passes = dispatcher.FullLaneVisits;
-        for (int i = 0; i < 50; i++) Output(Slot, Environment.TickCount64, Game, GameRow, left: Program, mute: 1);
+        for (int i = 1; i <= 50; i++) Output(Slot, at + i, Game, GameRow, left: Program, mute: 1);
         NoPassOwed(dispatcher);
         Assert.Equal(passes, dispatcher.FullLaneVisits);
     }

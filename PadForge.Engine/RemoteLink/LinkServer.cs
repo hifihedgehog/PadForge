@@ -1431,7 +1431,7 @@ namespace PadForge.Engine.RemoteLink
                 finally { helloRegistration.Dispose(); }
 
                 string callerHex = Convert.ToHexString(call.key);
-                if (!_relayInFlight.TryAdd(callerHex, 0)) continue;
+                if (!TakesIdentityCall(call.chan) || !_relayInFlight.TryAdd(callerHex, 0)) continue;
                 SdlDiagLog.WriteLine($"RELAY identity listen: caller {callerHex.Substring(0, 16)} chan={call.chan:X8}");
                 _ = Task.Run(async () =>
                 {
@@ -1515,7 +1515,18 @@ namespace PadForge.Engine.RemoteLink
             finally { ackRegistration.Dispose(); }
         }
 
-        /// <summary>Shared accept half for any listening relay identity.</summary>
+        /// <summary>Whether a call at the identity relay is answered. Its
+        /// address follows from this PC's public key, so a PC that is not paired
+        /// can call it as well, and as many calls run at once as callers over
+        /// TCP have places. A call on the channel of a capability that a paired
+        /// PC shares with this one is answered beside them.</summary>
+        internal bool TakesIdentityCall(uint channel)
+            => _relayInFlight.Count < MaxPendingHandshakes || _trust.Peers.Any(p => p.RendezvousCapability is { } capability
+                && Dht.CodeRendezvous.ChannelForCapability(capability) == channel);
+
+        /// <summary>Accept half of the identity relay. Paired PCs come back
+        /// there and nobody pairs there, so a PC that is not paired is refused
+        /// without a question.</summary>
         private async Task AcceptRelayCallAsync(
             IrohRelayClient relay, byte[] myKey, byte[] callerKey, uint chan, CancellationToken ct)
         {
@@ -1533,11 +1544,13 @@ namespace PadForge.Engine.RemoteLink
             try
             {
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                timeout.CancelAfter(TimeSpan.FromMinutes(3));
+                // Nobody is asked here, and no caller waits longer. The same
+                // PC's next call is answered once this one has ended.
+                timeout.CancelAfter(TimeSpan.FromSeconds(30));
                 var expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                 var result = await PunchedConnection.ConnectRelayOnChannelAsync(
                     adapter, chan, asInitiator,
-                    _identity, _trust, expose, _caps, _approve, _nowUtc(), timeout.Token).ConfigureAwait(false);
+                    _identity, _trust, expose, _caps, _ => false, _nowUtc(), timeout.Token).ConfigureAwait(false);
                 if (result == null) { SdlDiagLog.WriteLine("RELAY accept: handshake did not complete"); return; }
                 SdlDiagLog.WriteLine("RELAY accept: handshake complete");
                 Register(result, client: null, peerUdpEndpoint: null, exposeLocal: expose,

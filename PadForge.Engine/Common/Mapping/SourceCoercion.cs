@@ -340,6 +340,11 @@ namespace PadForge.Engine.Common.Mapping
         /// true = left, false = right.</summary>
         public static Func<int, bool, (float x, float y)?> SlotStickDeflectionProvider { get; set; }
 
+        /// <summary>Set when a source's gyro passes an open Easy Aim gate, for
+        /// the row that reads it: on the stick the gate looks at, the gyro's
+        /// own turn is no push. The row's evaluator takes it back.</summary>
+        [ThreadStatic] public static bool PassedEasyAim;
+
         /// <summary>Synthetic touchpad pressure hook (#239). Pads without
         /// true analog pressure (DualShock 4, DualSense, Steam Controller
         /// 2015: SDL reports touch as pressure 1.0) can synthesize the
@@ -4480,6 +4485,7 @@ namespace PadForge.Engine.Common.Mapping
             {
                 float defl = ResolveStickDeflection(slotIndex, tuning.EasyAimStickSide, tuning.EasyAimStickDirection);
                 if (defl < tuning.EasyAimStickThreshold01) return 0f;
+                PassedEasyAim = true;
             }
             // Aim Engage — per-slot resolved engaged bit. Held button or
             // sticky Toggle bit OR macro engagement; the App layer's

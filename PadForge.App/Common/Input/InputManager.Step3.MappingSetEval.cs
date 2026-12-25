@@ -2877,6 +2877,8 @@ namespace PadForge.Common.Input
                         if (invertHeldMulti) combined = -combined;
                         if (System.Math.Abs(combined) > 0.10f) StampLayerActivity(slotIndex, row);
                         WriteBipolarAxisTarget(row.Target, combined, ref gp);
+                        if (SourceCoercion.PassedEasyAim)
+                            NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, GamepadAxisRowSign(row.Target, invertHeldMulti), invertHeldMulti);
                         multiDone?.Add(row.Target);
                         continue;
                     }
@@ -2897,6 +2899,7 @@ namespace PadForge.Common.Input
                     if (invertHeld) combinedSingle = -combinedSingle;
                     if (System.Math.Abs(combinedSingle) > 0.10f) StampLayerActivity(slotIndex, row);
                     WriteBipolarAxisTarget(row.Target, combinedSingle, ref gp);
+                    if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, rowSign, invertHeld);
                 }
                 else if (kind == TargetKind.Trigger)
                 {
@@ -3149,7 +3152,8 @@ namespace PadForge.Common.Input
         /// y&lt;0 down (HMaestroVirtualController: ThumbLY +32767 = up). A
         /// raw stick and a VR stick are mapped with +Y down. A slot without
         /// that stick (Keyboard + Mouse, MIDI, a raw layout with fewer) looks
-        /// at the one on its controllers.</summary>
+        /// at the one on its controllers. A gyro on the stick itself does not
+        /// count (<see cref="NoteStickWithoutGyro"/>).</summary>
         internal (float x, float y)? SlotStickDeflection(int slotIndex, bool isLeft)
         {
             var settings = SettingsManager.UserSettings;
@@ -3187,7 +3191,66 @@ namespace PadForge.Common.Input
                     }
                 }
             }
+            int place = raw ? 4 + xi : isLeft ? 0 : 2;
+            if (place + 1 < StickAxisPlaces)
+            {
+                ref var noteX = ref _stickWithoutGyro[slotIndex * StickAxisPlaces + place];
+                ref var noteY = ref _stickWithoutGyro[slotIndex * StickAxisPlaces + place + 1];
+                if (_stickTrimFrameSeq - noteX.Pass <= 1) x = noteX.Value;
+                if (_stickTrimFrameSeq - noteY.Pass <= 1) y = -noteY.Value;
+            }
             return (DeflectionOf(x), DeflectionOf(y));
+        }
+
+        /// <summary>What a stick's rows give without their gyro, by slot and
+        /// place (<see cref="StickAxisPlace"/>), with a stick's +Y down, and
+        /// the pass it was read on.</summary>
+        private static readonly (long Pass, int Value)[] _stickWithoutGyro = NoPassYet();
+        private const int StickAxisPlaces = 12;
+
+        private static (long, int)[] NoPassYet()
+        {
+            var notes = new (long, int)[MaxPads * StickAxisPlaces];
+            System.Array.Fill(notes, (-2L, 0));
+            return notes;
+        }
+
+        /// <summary>The place of a stick's axis: left X and Y, right X and Y,
+        /// then the axes of a raw layout. -1 for any other target.</summary>
+        private static int StickAxisPlace(string target) => target switch
+        {
+            "LeftThumbAxisX" or VrLayout.LStickX => 0,
+            "LeftThumbAxisY" or VrLayout.LStickY => 1,
+            "RightThumbAxisX" or VrLayout.RStickX => 2,
+            "RightThumbAxisY" or VrLayout.RStickY => 3,
+            { Length: 8 } when target.StartsWith("RawAxis", System.StringComparison.Ordinal) && target[7] is >= '0' and <= '7'
+                => 4 + target[7] - '0',
+            _ => -1,
+        };
+
+        /// <summary>Easy Aim turns the gyro on while a stick is pushed, and the
+        /// gyro often shares that stick. With the gyro's turn counted in, the
+        /// gate stayed open after the stick was let go for as long as the turn
+        /// went on. So a stick's row that an open gate let a gyro into is read
+        /// again without it, with no time passing, and the gate looks at that.
+        /// </summary>
+        private static void NoteStickWithoutGyro(CustomInputState state, MappingRow row, string thisDeviceGuid,
+            int slotIndex, double rowSign, bool inverted, bool stickX = false)
+        {
+            SourceCoercion.PassedEasyAim = false;
+            int place = StickAxisPlace(row.Target);
+            if (place < 0 || (uint)slotIndex >= MaxPads) return;
+            float v = 0f;
+            if (CountContributingSources(row) > 1)
+            {
+                using var noGyro = new SourceCoercion.GyroMouseLaneScope(true);
+                var values = BuildCustomContribsForBipolarAxis(row, slotIndex, 0, state, thisDeviceGuid, rowSign, stickX);
+                v = ClampBipolar(row.CombineMode == "Custom"
+                    ? EvaluateCustomFloat(row, values)
+                    : CombineHelper.CombineAxis(row.CombineMode, values));
+                if (inverted) v = -v;
+            }
+            _stickWithoutGyro[slotIndex * StickAxisPlaces + place] = (_stickTrimFrameSeq, (int)(v * 32767f));
         }
 
         // The slot's devices for the Easy Aim gate. A buffer of its own: a
@@ -5602,6 +5665,7 @@ namespace PadForge.Common.Input
 
             if (invertHeld) combined = -combined;
             if (System.Math.Abs(combined) > 0.10f) StampLayerActivity(slotIndex, row);
+            if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, rowSign, invertHeld, stickX);
 
             // Map [-1..+1] → signed short with the same convention legacy
             // MapToThumbAxisWithNeg uses: -1 → short.MinValue, +1 → short.MaxValue.

@@ -65,15 +65,23 @@ public sealed class EasyAimStickGateTests : IDisposable
     private static (bool AtRest, bool Pushed) Moves(VirtualControllerType type, string target, string stickTarget,
         float threshold = 0.10f, int sticks = 2)
     {
+        var rows = new List<MappingRow> { Row(target, "Gyro Yaw") };
+        if (stickTarget != null) rows.Add(Row(stickTarget, "Axis 3"));
+        var sent = Sends(type, target, rows, threshold, sticks, 32768, 65535);
+        return (sent[0] != 0, sent[1] != 0);
+    }
+
+    /// <summary>What the row on <paramref name="target"/> sends of a turning
+    /// pad with its right stick held at each of the
+    /// <paramref name="stick"/> places in turn.</summary>
+    private static int[] Sends(VirtualControllerType type, string target, List<MappingRow> rows, float threshold, int sticks, params int[] stick)
+    {
         SourceCoercion.GyroTuningProvider = (_, _) => new SourceCoercion.GyroTuning
         {
             SensH = 1, SensV = 1, OutputCurve = "Linear", Space = "Local", Grip = "Pointing",
             EasyAimStickThreshold01 = threshold, EasyAimStickSide = "Right", EasyAimStickDirection = "Full",
         };
-        var set = new MappingSet();
-        set.Rows.Add(Row(target, "Gyro Yaw"));
-        if (stickTarget != null) set.Rows.Add(Row(stickTarget, "Axis 3"));
-        SettingsManager.SlotMappingSets[Slot] = set;
+        SettingsManager.SlotMappingSets[Slot] = new MappingSet { Rows = rows };
         var manager = new InputManager();
         manager.SlotControllerTypes[Slot] = type;
         if (StickEngine.IsRaw(type))
@@ -85,7 +93,7 @@ public sealed class EasyAimStickGateTests : IDisposable
         var state = new CustomInputState();
         Array.Fill(state.Axis, 32768);
         Array.Fill(state.Povs, -1);
-        state.Gyro[1] = 1f;
+        state.Gyro[1] = 3f;
         var device = new UserDevice
         {
             InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state,
@@ -95,23 +103,24 @@ public sealed class EasyAimStickGateTests : IDisposable
         var setting = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = Slot };
         setting.SetPadSetting(new PadSetting());
         SettingsManager.UserSettings.Items.Add(setting);
-        bool atRest = Pass();
-        state.Axis[3] = 65535;
-        return (atRest, Pass());
+        return Array.ConvertAll(stick, Pass);
 
         // The gate reads the stick of the pass before.
-        bool Pass()
+        int Pass(int at)
         {
+            state.Axis[3] = at;
             for (int i = 0; i < 2; i++)
                 typeof(InputManager).GetMethod("UpdateOutputStates", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(manager, null);
             return target switch
             {
                 "LeftThumbAxisX" => setting.OutputState.ThumbLX,
+                "RightThumbAxisX" => setting.OutputState.ThumbRX,
                 "VrLStickX" => setting.VrRawOutputState.Left.StickX,
-                "KbmMouseX" => setting.KbmRawOutputState.MouseGyroX,
+                "VrRStickX" => setting.VrRawOutputState.Right.StickX,
+                "KbmMouseX" => (int)Math.Ceiling(Math.Abs(setting.KbmRawOutputState.MouseGyroX)),
                 "KbmScroll" => setting.KbmRawOutputState.ScrollDelta,
-                _ => setting.RawHidOutputState.Axes[0],
-            } != 0;
+                _ => setting.RawHidOutputState.Axes[target[^1] - '0'],
+            };
         }
     }
 
@@ -134,6 +143,37 @@ public sealed class EasyAimStickGateTests : IDisposable
     [Fact]
     public void ALayoutWithoutThatStickGoesByTheControllersOwn()
         => Assert.Equal((false, true), Moves(VirtualControllerType.Extended, "RawAxis0", null, sticks: 1));
+
+    /// <summary>With the gyro on the stick it is engaged by, the way a gyro
+    /// aims beside the right stick, letting the stick go stops the gyro at
+    /// once. Its own turn counted as a push and kept the gate open until the
+    /// turn slowed down.</summary>
+    [Theory]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", "MaxAbs")]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", "Sum")]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", "Custom")]
+    [InlineData(VirtualControllerType.Nintendo, "RawAxis2", "MaxAbs")]
+    [InlineData(VirtualControllerType.Extended, "RawAxis3", "Sum")]
+    [InlineData(VirtualControllerType.Vr, "VrRStickX", "MaxAbs")]
+    public void TheGyrosOwnTurnHoldsNoGateOpen(VirtualControllerType type, string target, string combine)
+    {
+        var row = Row(target, "Axis 3");
+        row.Sources.Add(new MappingSource { Kind = "Direct", Descriptor = "Gyro Yaw" });
+        row.CombineMode = combine;
+        if (combine == "Custom") row.CombineExpression = "a + b";
+        // A push of 20%, the stick let go, and a second push.
+        var sent = Sends(type, target, new List<MappingRow> { row }, 0.10f, 2, 32768, 39321, 32768, 39321);
+        Assert.Equal(0, sent[0]);
+        Assert.NotInRange(sent[1], 6000, 7000);
+        Assert.Equal(0, sent[2]);
+        Assert.Equal(sent[1], sent[3]);
+    }
+
+    /// <summary>A gyro alone on the stick that turns it on has nobody to push
+    /// that stick, so it stays off.</summary>
+    [Fact]
+    public void AGyroThatIsTheWholeStickStaysOff()
+        => Assert.Equal((false, false), Moves(VirtualControllerType.Xbox, "RightThumbAxisX", null));
 
     [Theory]
     [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", "RightThumbAxisX")]

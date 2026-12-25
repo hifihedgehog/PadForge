@@ -6,6 +6,7 @@
         xmlns:common="clr-namespace:PadForge.Common"
         xmlns:views="clr-namespace:PadForge.Views"
         Title="{Binding FlydigiScreen_Title, Source={x:Static strings:Strings.Instance}}"
+        Width="704"
         Subtitle="{Binding FlydigiScreen_Subtitle, Source={x:Static strings:Strings.Instance}}">
 
     <!-- A Flydigi Apex screen's picture (#586), in the Dreamcast Screen

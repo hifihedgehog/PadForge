@@ -133,6 +133,34 @@ namespace PadForge.Tests
             Assert.False(d.GetButton(47));
         }
 
+        /// <summary>The SpaceMouse Enterprise sends 11, 12, V1, V2, V3, Enter,
+        /// Delete, Tab and Space by number alone. They follow its first 32
+        /// buttons, and a key held long stays down.</summary>
+        [Fact]
+        public void TheEnterprisesKeysByNumber_FollowTheFirst32()
+        {
+            ushort[] keys = PadForge.Common.Input.SpaceMouseService.NumberKeys(0x256F, 0xC633);
+            Assert.Equal(new ushort[] { 77, 78, 103, 104, 105, 36, 37, 175, 176 }, keys);
+            Assert.Empty(PadForge.Common.Input.SpaceMouseService.NumberKeys(0x256F, 0xC635));
+
+            var d = new SpaceMouseDecoder(combinedReport: true);
+            foreach (ushort key in keys)
+            {
+                // The key beside Ctrl, number 26, which is on the bits as well.
+                Assert.True(d.Process(new byte[] { 3, 0, 0, 0, 2, 0, 0 }, 7));
+                Assert.True(d.Process(new byte[] { 0x1C, 26, 0, (byte)key, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 13));
+                Assert.Equal(new[] { key }, System.Array.FindAll(keys, d.IsNumberDown));
+                Assert.True(d.GetButton(25));
+
+                Assert.True(d.Process(new byte[] { 0x1D, (byte)key, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 13));
+                Assert.True(d.Process(new byte[] { 0x1C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 13));
+                Assert.True(d.IsNumberDown(key));
+                Assert.True(d.Process(new byte[] { 0x1D, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, 13));
+                Assert.False(d.IsNumberDown(key));
+            }
+            Assert.False(d.IsNumberDown(0));
+        }
+
         [Fact]
         public void ShortButtonReport_OnlyTouchesItsOwnBytes()
         {

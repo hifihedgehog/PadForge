@@ -63,10 +63,18 @@ namespace PadForge.Engine
 
         private readonly bool[] _buttons = new bool[MaxButtons];
 
+        // The numbers of the buttons down, a report's six: [0] short presses, [1] long ones.
+        private readonly ushort[][] _numbers = { new ushort[6], new ushort[6] };
+
         public SpaceMouseDecoder(bool combinedReport) => CombinedReport = combinedReport;
 
         public bool GetButton(int index)
             => index >= 0 && index < MaxButtons && _buttons[index];
+
+        /// <summary>Whether the button with this number is down on a device that
+        /// sends its buttons as numbers.</summary>
+        public bool IsNumberDown(ushort number)
+            => number != 0 && (Array.IndexOf(_numbers[0], number) >= 0 || Array.IndexOf(_numbers[1], number) >= 0);
 
         /// <summary>Little-endian int16 with sign extension
         /// (hid.spacemouse/index.js:3-12 joinInt16; pyspacemouse device.py:30-35
@@ -125,6 +133,19 @@ namespace PadForge.Engine
                             for (int bit = 0; bit < 8; bit++)
                                 _buttons[i * 8 + bit] = (bits & (1 << bit)) != 0;
                         }
+                        return true;
+                    }
+
+                case 0x1C:
+                case 0x1D:
+                    // Newer devices also send the numbers of the buttons down,
+                    // six uint16 LE with 0 for none: report 0x1C the short
+                    // presses, report 0x1D the long ones (Blender's
+                    // GHOST_SystemWin32.cc, the raw input of an NDOF device).
+                    {
+                        ushort[] numbers = _numbers[report[0] - 0x1C];
+                        for (int i = 0; i < numbers.Length; i++)
+                            numbers[i] = 2 + i * 2 < length ? (ushort)Int16At(report, 1 + i * 2) : (ushort)0;
                         return true;
                     }
 

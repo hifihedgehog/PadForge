@@ -407,6 +407,14 @@ namespace PadForge.Common.Input
             return session;
         }
 
+        /// <summary>The keys a device sends by number alone, in the order they
+        /// follow its first 32 buttons: on the SpaceMouse Enterprise 11, 12, V1,
+        /// V2, V3, Enter, Delete, Tab and Space (spacenavd src/dev.c
+        /// bnhack_sment, Blender GHOST_Types.hh). No other device has any, so no
+        /// button of theirs changes its number.</summary>
+        internal static ushort[] NumberKeys(ushort vid, ushort pid)
+            => vid == Vid3Dconnexion && pid == 0xC633 ? [77, 78, 103, 104, 105, 36, 37, 175, 176] : [];
+
         private static string ReadProductString(SafeFileHandle handle)
         {
             var buffer = new byte[512];
@@ -421,15 +429,16 @@ namespace PadForge.Common.Input
 
         private sealed class Session
         {
-            /// <summary>Buttons exposed on the virtual joystick. The wire
-            /// carries up to 48 (6 bytes x 8 bits); 32 covers every shipping
-            /// device (SpaceMouse Enterprise, the largest, has 31).</summary>
+            /// <summary>Buttons exposed on the virtual joystick from the
+            /// button report's bits. The keys of <see cref="NumberKeys"/>
+            /// follow them.</summary>
             private const int VirtualButtons = 32;
 
             private readonly string _path;
             private readonly SafeFileHandle _handle;
             private readonly ushort _inputReportLength;
             private readonly SpaceMouseDecoder _decoder;
+            private readonly ushort[] _numberKeys;
             private readonly ushort _vid, _pid;
             private readonly string _name;
             private readonly Action<string> _log;
@@ -451,6 +460,7 @@ namespace PadForge.Common.Input
                 _handle = handle;
                 _inputReportLength = inputReportLength;
                 _decoder = new SpaceMouseDecoder(combined);
+                _numberKeys = NumberKeys(vid, pid);
                 _vid = vid;
                 _pid = pid;
                 _name = name;
@@ -482,7 +492,7 @@ namespace PadForge.Common.Input
                         vendor_id = _vid,
                         product_id = _pid,
                         naxes = 6,
-                        nbuttons = VirtualButtons,
+                        nbuttons = (ushort)(VirtualButtons + _numberKeys.Length),
                         nhats = 0,
                         name = namePtr,
                     };
@@ -654,6 +664,8 @@ namespace PadForge.Common.Input
                     SDL.SDL_SetJoystickVirtualAxis(j, 5, SpaceMouseDecoder.ToSdlAxis(_decoder.RotateZ));
                     for (int i = 0; i < VirtualButtons; i++)
                         SDL.SDL_SetJoystickVirtualButton(j, i, _decoder.GetButton(i));
+                    for (int i = 0; i < _numberKeys.Length; i++)
+                        SDL.SDL_SetJoystickVirtualButton(j, VirtualButtons + i, _decoder.IsNumberDown(_numberKeys[i]));
                 }
                 finally { SDL.SDL_UnlockJoysticks(); }
             }

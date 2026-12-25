@@ -3354,6 +3354,16 @@ namespace PadForge.Services
                     if (selected != null && selected.InstanceGuid != Guid.Empty)
                     {
                         UserDevice ud = FindUserDevice(selected.InstanceGuid);
+                        // The marker on the Adaptive Triggers graphs is the
+                        // device's own trigger. The Xbox and PlayStation types
+                        // gave it above, out of their two trigger rows, which
+                        // no other type has.
+                        if (ud?.InputState is { } own
+                            && _inputManager.SlotControllerTypes[i] is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation))
+                        {
+                            padVm.DeviceLeftTrigger = InputManager.AxisRestsAtZero("Axis 2", ud) ? own.Axis[2] / 65535.0 : 0;
+                            padVm.DeviceRightTrigger = InputManager.AxisRestsAtZero("Axis 5", ud) ? own.Axis[5] / 65535.0 : 0;
+                        }
                         // The device's own touchpad for the Touchpad card's
                         // live view (the sections pass of #574), read as the
                         // Devices page's preview reads it. The view picks the

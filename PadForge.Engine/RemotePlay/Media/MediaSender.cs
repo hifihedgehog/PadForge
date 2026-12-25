@@ -55,9 +55,9 @@ public sealed class MediaSender : IDisposable
         Rate = rate;
         _packet = new byte[path.MaxPacket + IRtpPath.Tail];
         _line = new PacketLine(rate, _packet.Length, Leave);
-        _video = new RtpStream(plan.VideoSsrc, plan.Video, 90000, plan.VideoExtensions);
-        if (plan.Repair >= 0) _repair = new RtpStream(plan.RepairSsrc, plan.Repair, 90000, plan.VideoExtensions);
-        if (plan.Audio >= 0) _audio = new RtpStream(plan.AudioSsrc, plan.Audio, RtpOpus.SampleRate, plan.AudioExtensions);
+        _video = new RtpStream(plan.VideoSsrc, 90000, plan.VideoExtensions);
+        if (Math.Max(plan.Repair, plan.HevcRepair) >= 0) _repair = new RtpStream(plan.RepairSsrc, 90000, plan.VideoExtensions);
+        if (plan.Audio >= 0) _audio = new RtpStream(plan.AudioSsrc, RtpOpus.SampleRate, plan.AudioExtensions);
     }
 
     /// <summary>Starts the thread that sends what waits in the line, and the reports.</summary>
@@ -89,16 +89,21 @@ public sealed class MediaSender : IDisposable
     }
 
     /// <summary>Puts one encoded picture in the line. The time is the moment it was on the PC's screen.</summary>
-    public void SendVideo(ReadOnlySpan<byte> picture, long time)
+    /// <param name="codec">How it is encoded. HEVC goes only to a receiver whose plan has a type for it, and one that
+    /// takes the place of the other begins with a key frame.</param>
+    public void SendVideo(ReadOnlySpan<byte> picture, long time, PictureCodec codec = PictureCodec.H264)
     {
+        bool hevc = codec == PictureCodec.Hevc;
+        int type = hevc ? _plan.Hevc : _plan.Video;
         uint timestamp = _video.Timestamp(time);
         // Room for the repair header, so a packet sent again fits as well.
         int most = _path.MaxPacket - _video.HeaderLength - (_repair != null ? 2 : 0);
-        RtpH264.Split(picture, most, (payload, last) =>
+        RtpPayload send = (payload, last) =>
         {
             byte[] packet = _line.Rent();
-            lock (_gate) _line.Add(packet, _video.Write(packet, payload, last, timestamp), _video, false);
-        });
+            lock (_gate) _line.Add(packet, _video.Write(packet, type, payload, last, timestamp), _video, false);
+        };
+        if (hevc) RtpH265.Split(picture, most, send); else RtpH264.Split(picture, most, send);
         _wait.Wake();
     }
 
@@ -113,7 +118,7 @@ public sealed class MediaSender : IDisposable
             if (!_audioRuns || Math.Abs((int)(expected - _audioTimestamp)) > 2 * RtpOpus.FrameSamples) _audioTimestamp = expected;
             _audioRuns = true;
             _audio.Anchor(time, _audioTimestamp);
-            int length = _audio.Write(_packet, opus.Span, false, _audioTimestamp);
+            int length = _audio.Write(_packet, _plan.Audio, opus.Span, false, _audioTimestamp);
             _audioTimestamp += RtpOpus.FrameSamples;
             Leave(_packet, length, _audio);
         }
@@ -163,12 +168,13 @@ public sealed class MediaSender : IDisposable
         lock (_gate)
         {
             if (!_history.TryTake(sequence, now, _roundTrip, out var lost)) return;
+            int type = (lost[1] & 127) == _plan.Hevc ? _plan.HevcRepair : _plan.Repair;
             for (int copies = RepairCopies; copies > 0; copies--)
             {
-                if (_repair != null)
+                if (type >= 0)
                 {
                     byte[] packet = _line.Rent();
-                    _line.Add(packet, _repair.WriteRepair(packet, lost), _repair, true);
+                    _line.Add(packet, _repair.WriteRepair(packet, type, lost), _repair, true);
                     continue;
                 }
                 lost.CopyTo(_packet);                                  // the same bytes under the same number, so nothing in it may be written again

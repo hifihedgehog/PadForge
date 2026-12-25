@@ -1,7 +1,7 @@
 namespace PadForge.Engine.RemotePlay.Media;
 
-/// <summary>Finds the NAL units in an encoder's byte stream (ITU-T H.264, Annex B).</summary>
-internal static class AnnexB
+/// <summary>Finds the NAL units in an encoder's byte stream (Annex B of ITU-T H.264 and of H.265, which are the same).</summary>
+public static class AnnexB
 {
     /// <summary>Where each NAL unit starts and how long it is, start codes and trailing zero bytes left out.</summary>
     public static List<(int Start, int Length)> Units(ReadOnlySpan<byte> stream)

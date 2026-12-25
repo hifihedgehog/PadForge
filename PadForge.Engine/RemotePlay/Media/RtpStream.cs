@@ -14,7 +14,7 @@ internal sealed class RtpStream
     private const int SequenceAt = 12 + 4 + 1;
 
     private readonly RtpExtensions _extensions;
-    private readonly int _payloadType, _clockRate;
+    private readonly int _clockRate;
     private long _anchorTime;
     private uint _anchor;
     private ushort _sequence;
@@ -25,10 +25,9 @@ internal sealed class RtpStream
     /// <summary>Whether the packets carry the number that counts the packets of all streams. The receiver reports those that do.</summary>
     public bool Numbered => _extensions.Sequence != 0;
 
-    public RtpStream(uint ssrc, int payloadType, int clockRate, RtpExtensions extensions)
+    public RtpStream(uint ssrc, int clockRate, RtpExtensions extensions)
     {
         Ssrc = ssrc;
-        _payloadType = payloadType;
         _clockRate = clockRate;
         _extensions = extensions;
         HeaderLength = 12 + extensions.Length;
@@ -52,9 +51,9 @@ internal sealed class RtpStream
     public void Anchor(long time, uint timestamp) { _anchorTime = time; _anchor = timestamp; }
 
     /// <summary>Writes header and payload and returns the packet's length. <see cref="Number"/> comes when it leaves.</summary>
-    public int Write(Span<byte> packet, ReadOnlySpan<byte> payload, bool marker, uint timestamp)
+    public int Write(Span<byte> packet, int payloadType, ReadOnlySpan<byte> payload, bool marker, uint timestamp)
     {
-        packet[1] = (byte)((marker ? 0x80 : 0) | _payloadType);
+        packet[1] = (byte)((marker ? 0x80 : 0) | payloadType);
         BinaryPrimitives.WriteUInt16BigEndian(packet[2..], _sequence++);
         BinaryPrimitives.WriteUInt32BigEndian(packet[4..], timestamp);
         BinaryPrimitives.WriteUInt32BigEndian(packet[8..], Ssrc);
@@ -70,11 +69,11 @@ internal sealed class RtpStream
     /// header fields and extensions, the lost sequence number, the lost
     /// payload (RFC 4588 4). It is a new packet and gets a number of its own.
     /// </summary>
-    public int WriteRepair(Span<byte> packet, ReadOnlySpan<byte> lost)
+    public int WriteRepair(Span<byte> packet, int payloadType, ReadOnlySpan<byte> lost)
     {
         int header = lost[0] == 0x90 ? 16 + 4 * BinaryPrimitives.ReadUInt16BigEndian(lost[14..]) : 12;
         lost[..header].CopyTo(packet);
-        packet[1] = (byte)(lost[1] & 0x80 | _payloadType);
+        packet[1] = (byte)(lost[1] & 0x80 | payloadType);
         BinaryPrimitives.WriteUInt16BigEndian(packet[2..], _sequence++);
         BinaryPrimitives.WriteUInt32BigEndian(packet[8..], Ssrc);
         lost.Slice(2, 2).CopyTo(packet[header..]);

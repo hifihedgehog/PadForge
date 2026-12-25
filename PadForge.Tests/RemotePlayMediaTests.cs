@@ -118,6 +118,106 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The same in HEVC, as a receiver without decoding order
+        /// numbers does it (RFC 7798 4.4). A packet of several units has the
+        /// lowest layer of them in front. The three parameter sets and the slices
+        /// travel.</summary>
+        [Fact]
+        public void APictureInHevc_IsCutAndPutTogetherAgain()
+        {
+            const int Together = 48, Piece = 49;
+            var random = new Random(7);
+            for (int round = 0; round < 300; round++)
+            {
+                var units = new List<byte[]>();
+                var stream = new List<byte>();
+                for (int i = random.Next(1, 8); i >= 0; i--)
+                {
+                    var unit = new byte[random.Next(3, random.Next(2) == 0 ? 60 : 5000)];
+                    for (int k = 2; k < unit.Length; k++) unit[k] = (byte)random.Next(1, 256);
+                    int type = i == 0 ? 1 : new[] { 32, 33, 34, 35, 36, 38, 39, 40, 19, 21, 31, 1 }[random.Next(12)], layer = random.Next(4) == 0 ? random.Next(64) : 0;
+                    (unit[0], unit[1]) = ((byte)(type << 1 | layer >> 5), (byte)(layer << 3 | random.Next(1, 8)));
+                    if (type <= 34) units.Add(unit);
+                    stream.AddRange(random.Next(2) == 0 ? [0, 0, 0, 1] : new byte[] { 0, 0, 1 });
+                    stream.AddRange(unit);
+                }
+
+                var got = new List<byte[]>();
+                List<byte> piece = null;
+                int marks = 0, longest = 0;
+                bool ended = false;
+                RtpH265.Split(stream.ToArray(), 1160, (payload, last) =>
+                {
+                    Assert.False(ended);
+                    ended = last;
+                    longest = Math.Max(longest, payload.Length);
+                    if (last) marks++;
+                    int type = payload[0] >> 1 & 63;
+                    if (type == Together)
+                    {
+                        int before = got.Count;
+                        for (int o = 2; o < payload.Length;)
+                        {
+                            int n = payload[o] << 8 | payload[o + 1];
+                            got.Add(payload.Slice(o + 2, n).ToArray());
+                            o += 2 + n;
+                        }
+                        static int Layer(byte[] unit) => (unit[0] & 1) << 5 | unit[1] >> 3;
+                        var inside = got.Skip(before).ToList();
+                        Assert.True(inside.Count > 1);
+                        Assert.Equal((inside.Min(Layer), inside.Min(unit => unit[1] & 7)), (Layer(payload[..2].ToArray()), payload[1] & 7));
+                    }
+                    else if (type == Piece)
+                    {
+                        if ((payload[2] & 0x80) != 0) piece = [(byte)(payload[0] & 0x81 | (payload[2] & 63) << 1), payload[1]];
+                        piece.AddRange(payload[3..].ToArray());
+                        if ((payload[2] & 0x40) != 0) got.Add(piece.ToArray());
+                    }
+                    else got.Add(payload.ToArray());
+                });
+                Assert.Equal(1, marks);
+                Assert.True(longest <= 1160);
+                Assert.Equal(units, got);
+            }
+        }
+
+        /// <summary>Both codecs go in one stream, whose packets count on. The type
+        /// of a packet says which one it is, and a lost one goes again with the
+        /// type that its codec's repairs have. Without such a type it goes under
+        /// its own number.</summary>
+        [Theory]
+        [InlineData(100)]
+        [InlineData(-1)]
+        public void TwoCodecs_ShareAStream(int repair)
+        {
+            static int Type(byte[] packet) => packet[1] & 127;
+            static byte[] InHevc(int bytes)
+            {
+                var picture = Picture(bytes);
+                (picture[4], picture[5]) = (1 << 1, 1);
+                return picture;
+            }
+            var carrier = new Carrier();
+            var plan = Plan();
+            (plan.Hevc, plan.HevcRepair) = (99, repair);
+            using var sender = Sender(carrier, plan);
+            sender.SendVideo(InHevc(5_000), MediaClock.Now, PictureCodec.Hevc);
+            sender.SendVideo(Picture(5_000), MediaClock.Now);
+            sender.SendVideo(InHevc(100), MediaClock.Now, PictureCodec.Hevc);
+            sender.Pump(MediaClock.Now);
+            var sent = carrier.Rtp.ToList();
+            Assert.Equal(new[] { 99, 96, 99 }, sent.Select(Type).Where((type, i) => i == 0 || type != Type(sent[i - 1])));
+            Assert.All(sent, packet => Assert.Equal(0x01020304u, Source(packet)));
+            for (int i = 1; i < sent.Count; i++) Assert.Equal((ushort)(Sequence(sent[0]) + i), Sequence(sent[i]));
+
+            carrier.Rtp.Clear();
+            sender.OnRtcp(Nack(0x01020304, Sequence(sent[1])));
+            sender.OnRtcp(Nack(0x01020304, Sequence(sent.First(packet => Type(packet) == 96))));
+            sender.Pump(MediaClock.Now);
+            Assert.Equal(repair < 0 ? new[] { 99, 99, 97, 97 } : new[] { 100, 100, 97, 97 }, carrier.Rtp.Select(Type));
+            if (repair < 0) Assert.All(carrier.Rtp.Take(2), again => Assert.Equal(sent[1], again));
+        }
+
         [Fact]
         public void APacket_NeverExceedsWhatTheCarrierTakes()
         {
@@ -259,7 +359,7 @@ namespace PadForge.Tests
         [Fact]
         public void AReceiverReport_GivesTheRoundTrip()
         {
-            var stream = new RtpStream(0x01020304, 96, 90000, default);
+            var stream = new RtpStream(0x01020304, 90000, default);
             var b = new byte[200];
             long now = MediaClock.Now;
             int length = stream.WriteReport(b, "padforge", now);

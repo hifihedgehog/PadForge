@@ -581,10 +581,14 @@ namespace PadForge.Engine.RemoteLink
             return list;
         }
 
+        /// <summary>The most addresses one offer names. Whoever takes the offer
+        /// sends probes to each of them for eight seconds.</summary>
+        private const int MaxPathCandidates = 16;
+
         internal static byte[] EncodeCandidates(IReadOnlyList<IPEndPoint> eps)
         {
             var buf = new List<byte>();
-            byte n = (byte)Math.Min(eps.Count, 16);
+            byte n = (byte)Math.Min(eps.Count, MaxPathCandidates);
             buf.Add(n);
             for (int i = 0; i < n; i++)
             {
@@ -602,7 +606,7 @@ namespace PadForge.Engine.RemoteLink
         {
             var eps = new List<IPEndPoint>();
             if (payload == null || payload.Length < 1) return eps;
-            int o = 0, n = payload[o++];
+            int o = 0, n = Math.Min((int)payload[o++], MaxPathCandidates);
             for (int i = 0; i < n; i++)
             {
                 if (o >= payload.Length) break;
@@ -611,10 +615,17 @@ namespace PadForge.Engine.RemoteLink
                 if (o + len + 2 > payload.Length) break;
                 var ip = new IPAddress(payload.AsSpan(o, len).ToArray()); o += len;
                 ushort port = System.Buffers.Binary.BinaryPrimitives.ReadUInt16BigEndian(payload.AsSpan(o)); o += 2;
-                eps.Add(new IPEndPoint(ip, port));
+                if (IsOnePc(ip)) eps.Add(new IPEndPoint(ip, port));
             }
             return eps;
         }
+
+        /// <summary>Whether another PC can be at the address. Loopback is this
+        /// one, and an IPv4 address from 224 on is a multicast, a reserved or a
+        /// broadcast one.</summary>
+        private static bool IsOnePc(IPAddress ip)
+            => !IPAddress.IsLoopback(ip) && !ip.Equals(IPAddress.Any) && !ip.Equals(IPAddress.IPv6Any) && !ip.IsIPv6Multicast
+                && (ip.AddressFamily != AddressFamily.InterNetwork || ip.GetAddressBytes()[0] < 224);
 
         private void SendPathOffer(LinkPeerConnection c)
         {

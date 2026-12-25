@@ -226,6 +226,33 @@ namespace PadForge.Tests
             Assert.Single(partial);
         }
 
+        /// <summary>This PC sends probes to each address it takes from an offer.
+        /// It takes sixteen at most, and only addresses that another PC can
+        /// have.</summary>
+        [Fact]
+        public void PathOffer_NamesSixteenPcsAtMost()
+        {
+            byte[] Offer(params string[] addresses)
+            {
+                var offer = new List<byte> { (byte)addresses.Length };
+                foreach (string address in addresses)
+                {
+                    byte[] ip = IPAddress.Parse(address).GetAddressBytes();
+                    offer.Add((byte)ip.Length);
+                    offer.AddRange(ip);
+                    offer.AddRange(new byte[] { 0x6B, 0x6C }); // 27500
+                }
+                return offer.ToArray();
+            }
+
+            var many = LinkServer.DecodeCandidates(Offer(Enumerable.Range(1, 200).Select(i => "192.168.1." + i).ToArray()));
+            Assert.Equal(16, many.Count);
+            Assert.Equal(new IPEndPoint(IPAddress.Parse("192.168.1.16"), 27500), many[15]);
+
+            var named = LinkServer.DecodeCandidates(Offer("127.0.0.1", "0.0.0.0", "224.0.0.251", "255.255.255.255", "::1", "ff02::1", "192.168.1.44"));
+            Assert.Equal("192.168.1.44", Assert.Single(named).Address.ToString());
+        }
+
         [Fact]
         public void PathOffer_IsDistinctFromEveryOtherMessageType()
         {

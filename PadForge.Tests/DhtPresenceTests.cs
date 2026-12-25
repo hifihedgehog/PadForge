@@ -284,6 +284,33 @@ namespace PadForge.Tests
             Assert.False(PresenceRecord.TryDecodeValue(value, cap, PresenceRecord.DirectionB, pub, 5, out _));
         }
 
+        /// <summary>The paired PC sends probes to each address of a record. A
+        /// record has room for more than a hundred, and PadForge writes sixteen
+        /// at most.</summary>
+        [Theory]
+        [InlineData(16, true)]
+        [InlineData(17, false)]
+        public void Presence_NamesSixteenAddressesAtMost(int count, bool read)
+        {
+            var cap = new byte[32];
+            var pub = PeerIdentity.Generate().PublicKey;
+
+            // The version, the two times, the NAT, the count, and the addresses.
+            var plain = new List<byte> { 1 };
+            plain.AddRange(new byte[8 + 8 + 2]);
+            plain.Add((byte)count);
+            for (int i = 0; i < count; i++)
+                plain.AddRange(new byte[] { PresenceRecord.Candidate.KindPrivateV4, 4, 192, 168, 1, (byte)i, 0x6B, 0x6C });
+            var aad = new List<byte> { 1, PresenceRecord.DirectionA, 0, 0, 0, 0, 0, 0, 0, 5 };
+            aad.AddRange(PresenceRecord.Target(pub, cap, PresenceRecord.DirectionA));
+            var value = new List<byte>(new byte[12]);
+            value.AddRange(PeerCrypto.Seal(PresenceRecord.AeadKey(cap, PresenceRecord.DirectionA),
+                new byte[12], aad.ToArray(), plain.ToArray()));
+
+            Assert.Equal(read, PresenceRecord.TryDecodeValue(value.ToArray(), cap, PresenceRecord.DirectionA, pub, 5, out var got));
+            Assert.Equal(read ? count : 0, got?.Candidates.Count ?? 0);
+        }
+
         [Fact]
         public void Presence_TargetIsPerDirection_AndStableForACapability()
         {

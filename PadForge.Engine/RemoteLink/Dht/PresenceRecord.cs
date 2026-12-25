@@ -36,6 +36,9 @@ namespace PadForge.Engine.RemoteLink.Dht
     {
         private const byte Version = 1;
         private const int NonceLen = 12; // ChaCha20-Poly1305 nonce
+        /// <summary>The most addresses a record names. The PC that reads it sends
+        /// probes to each of them.</summary>
+        private const int MaxCandidates = 16;
         // AAD domain tags: the publishing direction (which of the two paired
         // peers authored this slot). A reader derives the peer's direction.
         public const byte DirectionA = 0;
@@ -155,7 +158,7 @@ namespace PadForge.Engine.RemoteLink.Dht
             var exp = new byte[8]; BinaryPrimitives.WriteInt64BigEndian(exp, p.Expiry.ToUnixTimeSeconds()); ms.Write(exp);
             ms.WriteByte((byte)p.NatKind);
             ms.WriteByte((byte)Math.Clamp(p.NatDelta, 0, 255));
-            byte count = (byte)Math.Min(p.Candidates?.Count ?? 0, 255);
+            byte count = (byte)Math.Min(p.Candidates?.Count ?? 0, MaxCandidates);
             ms.WriteByte(count);
             for (int i = 0; i < count; i++)
             {
@@ -181,6 +184,7 @@ namespace PadForge.Engine.RemoteLink.Dht
                 var natKind = (NatKind)data[pos++];
                 int natDelta = data[pos++];
                 int count = data[pos++];
+                if (count > MaxCandidates) return false;
                 var list = new List<Candidate>(count);
                 for (int i = 0; i < count; i++)
                 {

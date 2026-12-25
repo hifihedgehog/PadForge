@@ -1,7 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
+using PadForge.Engine.Data;
+using PadForge.ViewModels;
 
 namespace PadForge.Tests
 {
@@ -419,6 +425,105 @@ namespace PadForge.Tests
             var b = NeutralGamepadState();
             b.Ir = new WiiIrState { X = 0f, Y = 0f, Detected = true };
             Assert.False(IdleInputDetector.IsUnchanged(b, a));
+        }
+    }
+
+    /// <summary>
+    /// Two Joy-Con 2 on one virtual controller. Their driver gives a
+    /// controller no path, so its address alone tells one from the other.
+    /// Disconnect Controller and Idle Disconnect have to try both links, and
+    /// a second press within three seconds none of them again.
+    /// </summary>
+    [Collection("SettingsManagerStatics")]
+    public sealed class DisconnectTwoJoyCon2Tests : IDisposable
+    {
+        private const int Slot = 3;
+        private static int _address = 0x2A00;
+        private static readonly Dictionary<string, long> Tried = (Dictionary<string, long>)typeof(BluetoothLinkHelper)
+            .GetField("_lastAttemptTick", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+
+        private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+        private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+        private readonly UserDevice _left = JoyCon2(0x2067), _right = JoyCon2(0x2066);
+
+        public DisconnectTwoJoyCon2Tests()
+        {
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            foreach (var ud in new[] { _left, _right })
+            {
+                SettingsManager.UserDevices.Items.Add(ud);
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = ud.InstanceGuid, MapTo = Slot });
+            }
+            lock (Tried) Tried.Remove(string.Empty);
+        }
+
+        public void Dispose()
+        {
+            SettingsManager.UserSettings = _settings;
+            SettingsManager.UserDevices = _devices;
+        }
+
+        private static UserDevice JoyCon2(ushort product)
+        {
+            var state = new CustomInputState();
+            state.Axis[0] = state.Axis[1] = state.Axis[3] = state.Axis[4] = 32768;
+            return new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), VendorId = 0x057E, ProdId = product, IsOnline = true, InputState = state,
+                DevicePath = string.Empty, SerialNumber = $"98b6e946{Interlocked.Increment(ref _address):x4}",
+                CapType = InputDeviceType.Gamepad,
+            };
+        }
+
+        /// <summary>The links that were tried, each with the time of its try.</summary>
+        private Dictionary<string, long> TriedLinks()
+        {
+            lock (Tried)
+                return Tried.Where(t => t.Key.Length == 0 || t.Key == _left.SerialNumber || t.Key == _right.SerialNumber)
+                    .ToDictionary(t => t.Key, t => t.Value);
+        }
+
+        private void AssertBothWereTried()
+        {
+            SpinWait.SpinUntil(() => TriedLinks().Count == 2, 5000);
+            Assert.Equal(new[] { _left.SerialNumber, _right.SerialNumber }.Order(), TriedLinks().Keys.Order());
+        }
+
+        [Theory]
+        [InlineData(MacroDisconnectTarget.SlotDevices)]
+        [InlineData(MacroDisconnectTarget.AllDevices)]
+        public void DisconnectController_TriesBoth(MacroDisconnectTarget target)
+        {
+            var macro = new MacroItem { IsEnabled = true, PadIndex = Slot, TriggerButtons = Gamepad.A, TriggerMode = MacroTriggerMode.OnPress };
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.DisconnectController, DisconnectTarget = target });
+            var gp = new Gamepad { Buttons = Gamepad.A };
+            new InputManager().EvaluateSlotMacros(ref gp, new[] { macro });
+            AssertBothWereTried();
+        }
+
+        [Fact]
+        public void IdleDisconnect_TriesBothAtTheEndOfTheirCountdown()
+        {
+            foreach (var ud in new[] { _left, _right })
+            {
+                ud.IdleDisconnectSeconds = 60;
+                ud.LastActiveTick = Environment.TickCount64 - 61000;
+                InputManager.UpdateIdleDisconnect(ud, ud.InputState);
+            }
+            AssertBothWereTried();
+        }
+
+        [Fact]
+        public void APressAgainAtOnce_TriesNoLinkAgain()
+        {
+            foreach (var ud in new[] { _left, _right })
+                BluetoothLinkHelper.TryDisconnectDevice(ud.VendorId, ud.ProdId, ud.DevicePath, ud.SerialNumber);
+            var first = TriedLinks();
+            Thread.Sleep(50);
+            foreach (var ud in new[] { _left, _right })
+                BluetoothLinkHelper.TryDisconnectDevice(ud.VendorId, ud.ProdId, ud.DevicePath, ud.SerialNumber);
+            Assert.Equal(first, TriedLinks());
         }
     }
 }

@@ -68,7 +68,7 @@ namespace PadForge.Common.Input
             System.Collections.Generic.IReadOnlyList<string> bthInstanceIds = null,
             IntPtr gamepadHandle = default)
         {
-            string key = devicePath ?? string.Empty;
+            string key = LinkKey(devicePath, serial);
             long now = Environment.TickCount64;
             lock (_lastAttemptTick)
             {
@@ -136,6 +136,12 @@ namespace PadForge.Common.Input
                 return true;
             return TryCycleBthDevNodes(bthInstanceIds);
         }
+
+        /// <summary>What tells one controller's link from another's: its path,
+        /// or its serial when its driver gives no path. A Switch 2 controller
+        /// on Bluetooth has none, and its serial is its address.</summary>
+        internal static string LinkKey(string devicePath, string serial)
+            => !string.IsNullOrEmpty(devicePath) ? devicePath : serial ?? string.Empty;
 
         /// <summary>Disconnects both physical Joy-Cons behind the combined pair by
         /// resolving each child's HID path (Left 0x2006, Right 0x2007) and dropping

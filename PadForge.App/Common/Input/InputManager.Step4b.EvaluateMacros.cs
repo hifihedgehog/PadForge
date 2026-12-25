@@ -4776,8 +4776,9 @@ namespace PadForge.Common.Input
         {
             if (ud == null || !ud.IsOnline) return;
             if (!PadForge.Common.Input.BluetoothLinkHelper.IsDisconnectTarget(ud.DevicePath, ud.VendorId, ud.ProdId, ud.SerialNumber)) return;
+            string link = PadForge.Common.Input.BluetoothLinkHelper.LinkKey(ud.DevicePath, ud.SerialNumber);
             foreach (var t in targets)
-                if (t.DevicePath == ud.DevicePath) return;
+                if (PadForge.Common.Input.BluetoothLinkHelper.LinkKey(t.DevicePath, t.Serial) == link) return;
             targets.Add(new DisconnectTarget(ud.VendorId, ud.ProdId, ud.DevicePath,
                 ud.SerialNumber ?? string.Empty, ud.HidHideInstanceIds?.ToArray(),
                 ud.Device));

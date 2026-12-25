@@ -45,7 +45,9 @@ namespace PadForge.Engine.Menus
 
         /// <summary>Whether cell <paramref name="index"/> holds something to
         /// fire. The client skips a cell with no binding when it steps
-        /// (0x1388c2068), and only such a cell lets a fired one go.</summary>
+        /// (0x1388c2068). It also never lets go of such a cell once On Click
+        /// Release or On Touch Release has fired it, and no other cell fires
+        /// from then on. Here every fired cell lets go.</summary>
         public static bool IsCellBound(MenuDefinitionEntry def, int index)
         {
             if (def?.Items == null) return false;
@@ -107,15 +109,13 @@ namespace PadForge.Engine.Menus
 
                 case MenuFireType.ClickRelease:
                     if (st.HotbarHeld == -1 && sel >= 0 && st.HotbarArmed && !fireHeld) Press(st, sel, nowMs);
-                    if (nowMs > st.HotbarReleaseAtMs && st.HotbarHeld >= 0 && IsCellBound(def, st.HotbarHeld))
-                        Release(st);
+                    if (nowMs > st.HotbarReleaseAtMs && st.HotbarHeld >= 0) Release(st);
                     st.HotbarArmed = fireHeld;
                     break;
 
                 case MenuFireType.TouchRelease:
                     if (st.HotbarHeld == -1 && sel >= 0 && st.HotbarArmed && !shown) Press(st, sel, nowMs);
-                    if (nowMs > st.HotbarReleaseAtMs && st.HotbarHeld >= 0 && IsCellBound(def, st.HotbarHeld))
-                        Release(st);
+                    if (nowMs > st.HotbarReleaseAtMs && st.HotbarHeld >= 0) Release(st);
                     st.HotbarArmed = shown;
                     break;
 

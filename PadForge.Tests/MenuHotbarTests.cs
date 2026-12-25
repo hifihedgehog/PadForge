@@ -16,7 +16,8 @@ namespace PadForge.Tests
     /// selection, Previous and Next step over unbound cells and stop at the
     /// ends unless Wrap is on, Fire fires by the fire type and holds a cell
     /// at least 1/30 s, Hide After Firing hides on Fire, and Re-Center Each
-    /// Time drops the selection while the bar is hidden.
+    /// Time drops the selection while the bar is hidden. The client keeps a
+    /// cell with no binding held for good, and here it lets go.
     /// </summary>
     public class MenuHotbarTests
     {
@@ -219,6 +220,32 @@ namespace PadForge.Tests
             t = Tap(st, def, t, show: true);
             Poll(st, def, t);
             Assert.Equal(-1, st.AssertedIndex);
+        }
+
+        /// <summary>Fire on a cell with nothing in it. The cell lets go like
+        /// any other, and the next one fires. It stayed pressed for good, and
+        /// no cell fired after it.</summary>
+        [Theory]
+        [InlineData(MenuFireType.ClickRelease)]
+        [InlineData(MenuFireType.TouchRelease)]
+        public void AnEmptyCell_LetsGo_AndTheNextOneFires(MenuFireType fireType)
+        {
+            // Four cells open on the third. The first two hold something.
+            var def = Bar(4, 0, 1);
+            def.FireType = fireType;
+            def.HotbarRecenter = false;
+            var st = new MenuRuntimeState();
+            long t = Tap(st, def, 0, show: true);
+            Assert.Equal(2, st.HoveredIndex);
+            t = Tap(st, def, t, fire: true);
+            Poll(st, def, t + 40);
+            Assert.Equal(-1, st.AssertedIndex);
+
+            t = Tap(st, def, t + 41, show: true);
+            t = Tap(st, def, t, prev: true);
+            Assert.Equal(1, st.HoveredIndex);
+            Tap(st, def, t, fire: true);
+            Assert.Equal(1, st.AssertedIndex);
         }
 
         [Fact]

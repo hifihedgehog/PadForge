@@ -1593,7 +1593,7 @@ namespace PadForge.Common.Input
         /// hat direction or a raw axis. A device's raw entries also hold
         /// tuning under names of their own ("GyroTiltRange"), which are no
         /// place on any wire.</summary>
-        private static bool IsRawPosition(string name)
+        internal static bool IsRawPosition(string name)
             => name.StartsWith("RawBtn", StringComparison.Ordinal)
                || name.StartsWith("RawPov", StringComparison.Ordinal)
                || name.StartsWith("RawAxis", StringComparison.Ordinal);

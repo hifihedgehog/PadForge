@@ -6,6 +6,7 @@ using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Models2D;
+using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -36,6 +37,7 @@ namespace PadForge.Tests
         private readonly SettingsCollection _savedSettings;
         private readonly MappingSet[] _savedSets;
         private readonly DeviceCollection _savedDevices;
+        private readonly bool _savedCreated = SettingsManager.SlotCreated[Pad];
 
         public ValveProfileSwitchTests()
         {
@@ -49,6 +51,7 @@ namespace PadForge.Tests
             SettingsManager.UserSettings = _savedSettings;
             SettingsManager.SlotMappingSets = _savedSets;
             SettingsManager.UserDevices = _savedDevices;
+            SettingsManager.SlotCreated[Pad] = _savedCreated;
             SettingsManager.StampNintendoWire(Pad, null);
         }
 
@@ -211,6 +214,118 @@ namespace PadForge.Tests
             var raw = Raw(ps);
             Assert.Equal("Button 11", raw["RawBtn10"]);
             Assert.Equal("Button 17", raw["RawBtn16"]);
+        }
+
+        private const string SInput = "sinput";
+        private const string Numbered = HMaestroProfileCatalog.CustomProfileId;
+
+        /// <summary>The raw rows the automap gives the arranged gamepad on a
+        /// preset.</summary>
+        private static string Automap(string preset, ExtendedSlotConfig layout)
+            => Lines(Raw(SettingsManager.CreateDefaultPadSetting(SettingsManager.FindDeviceByInstanceGuid(Dev),
+                VirtualControllerType.Extended, preset, layout)));
+
+        /// <summary>The slot's raw rows that have a source.</summary>
+        private static string RawRows()
+            => Lines(SettingsManager.SlotMappingSets[Pad].Rows
+                .Where(r => r.Target.StartsWith("Raw", StringComparison.Ordinal) && r.Sources.Count > 0)
+                .Select(r => KeyValuePair.Create(r.Target, Assert.Single(r.Sources).Descriptor)));
+
+        private static string Lines(IEnumerable<KeyValuePair<string, string>> rows)
+            => string.Join(", ", rows.Select(r => r.Key + "=" + r.Value).OrderBy(r => r, StringComparer.Ordinal));
+
+        /// <summary>An Extended slot on the Custom preset with a gamepad on
+        /// it: the rows the automap makes, in a grid that shows them and has
+        /// been saved once.</summary>
+        private static PadViewModel NumberedSlotWithAGamepad(ExtendedSlotConfig madeOver, out SettingsService service)
+        {
+            var main = new MainViewModel();
+            service = new SettingsService(main);
+            var pad = main.Pads[Pad];
+            pad.OutputType = VirtualControllerType.Extended;
+            Assert.Equal(Numbered, pad.ProfileId);
+            SettingsManager.SlotCreated[Pad] = true;
+            Arrange(Numbered, withDevice: true, Array.Empty<(string, string)>());
+            SettingsManager.UserSettings.Items[0].SetPadSetting(SettingsManager.CreateDefaultPadSetting(
+                SettingsManager.FindDeviceByInstanceGuid(Dev), VirtualControllerType.Extended,
+                Numbered, madeOver ?? pad.ExtendedConfig));
+            SettingsService.RefreshMappingSetsFromLegacy();
+            Save(pad, service);
+            return pad;
+        }
+
+        /// <summary>The grid reads the rows and a save writes them back.</summary>
+        private static void Save(PadViewModel pad, SettingsService service)
+        {
+            InputService.RefreshMappingsToViewModel(pad);
+            service.PushUiExtraSourcesIntoSlotMappingSets();
+        }
+
+        /// <summary>The Custom preset numbers its buttons, and the automap
+        /// puts a gamepad on them in SDL's order: the left bumper is raw
+        /// button 4, which is D-pad Up on SInput's wire. A pad whose rows are
+        /// still the ones the automap made is mapped again for the preset
+        /// that was picked, and again on the way back. A change of type made
+        /// those rows over the layout the slot had before, eleven buttons
+        /// long, and they count the same.</summary>
+        [Theory]
+        [InlineData(SInput, false)]
+        [InlineData(SInput, true)]
+        [InlineData(SC2015, false)]
+        [InlineData(SC2026, false)]
+        [InlineData(Deck, false)]
+        public void TheAutomapsRowsAreMadeAgainBetweenNumberedAndNamedControls(string named, bool typeChange)
+        {
+            var pad = NumberedSlotWithAGamepad(typeChange ? new ExtendedSlotConfig() : null, out var service);
+            var numbered = new ExtendedSlotConfig { ButtonCount = pad.ExtendedConfig.ButtonCount };
+            Assert.Equal(Automap(Numbered, typeChange ? new ExtendedSlotConfig() : numbered), RawRows());
+
+            pad.ProfileId = named;
+            Assert.Equal(Automap(named, null), RawRows());
+
+            Save(pad, service);
+            pad.ProfileId = Numbered;
+            Assert.Equal(Automap(Numbered, numbered), RawRows());
+        }
+
+        /// <summary>One row the user changed makes the pad's rows the user's,
+        /// and every one of them keeps its number.</summary>
+        [Fact]
+        public void RowsTheUserChangedKeepTheirNumbers()
+        {
+            var pad = NumberedSlotWithAGamepad(null, out _);
+            SettingsManager.SlotMappingSets[Pad].Rows.Single(r => r.Target == "RawBtn5").Sources[0].Descriptor = "Button 9";
+
+            pad.ProfileId = SInput;
+
+            Assert.Contains("RawBtn4=Button 4, RawBtn5=Button 9, RawBtn6=Button 6,", RawRows());
+        }
+
+        /// <summary>An input whose row the user emptied gets none on the way
+        /// back to numbers.</summary>
+        [Fact]
+        public void AnEmptiedRowStaysEmptyOnTheWayBackToNumbers()
+        {
+            var pad = NumberedSlotWithAGamepad(null, out var service);
+            pad.ProfileId = SInput;
+            Save(pad, service);
+            Empty("RawBtn16");   // SInput: Guide
+
+            pad.ProfileId = Numbered;
+
+            string rows = RawRows();
+            Assert.DoesNotContain("=Button 10", rows);
+            Assert.Contains("RawBtn4=Button 4, RawBtn5=Button 5, RawBtn6=Button 6,", rows);
+        }
+
+        /// <summary>Empties a row as the grid does: the row stays without a
+        /// source, and the device's own entry follows it.</summary>
+        private static void Empty(string target)
+        {
+            SettingsManager.SlotMappingSets[Pad].Rows.Single(r => r.Target == target).Sources = new List<MappingSource>();
+            var ps = SettingsManager.UserSettings.Items[0].GetPadSetting();
+            ps.SetRawMapping(target, null);
+            ps.FlushRawMappings();
         }
     }
 }

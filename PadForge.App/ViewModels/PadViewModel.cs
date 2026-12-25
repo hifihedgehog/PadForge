@@ -444,6 +444,19 @@ namespace PadForge.ViewModels
                         // over the truth.
                         if (liveRetarget)
                         {
+                            // Between a numbered preset and one with named
+                            // rows nothing moved above, so a device whose rows
+                            // are still the automap's is mapped again. The
+                            // config is the outgoing preset's until the sync
+                            // below.
+                            if (_outputType == VirtualControllerType.Extended
+                                && Models2D.NintendoPreviewMap.IsLettered(value)
+                                    != Models2D.NintendoPreviewMap.IsLettered(fromWire))
+                            {
+                                var layout = new ExtendedSlotConfig();
+                                SeedExtendedConfigFromProfile(layout);
+                                DeviceService.MapUntouchedDevicesAgain(PadIndex, fromWire, _extendedConfig, value, layout);
+                            }
                             DeviceService.FillEmptyAutoMappingsForSlot(PadIndex, _outputType, value);
                             SettingsService.RefreshMappingSetsFromLegacy();
                         }

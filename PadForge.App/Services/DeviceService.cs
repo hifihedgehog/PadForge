@@ -608,6 +608,97 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Maps an Extended slot's devices again for a live change
+        /// between a numbered preset, such as Custom, and one whose rows name
+        /// controls (the Steam presets and SInput). A numbered row has no
+        /// role to move by, so it kept its number and pressed another
+        /// control: raw button 4 is where the automap puts the left bumper
+        /// on Custom, and SInput's D-pad Up.
+        ///
+        /// <para>A device is mapped again when every raw row it has is as the
+        /// automap made it on the outgoing preset
+        /// (<see cref="SourcesAsMade"/>). One row the user bound or tuned
+        /// keeps all of the device's rows at their numbers. An input whose
+        /// row is empty is left out. The fill of a preset with named rows
+        /// that follows completes those (<see cref="FillEmptyAutoMappingsForSlot"/>).
+        /// The caller merges the slot's set after.</para></summary>
+        /// <param name="fromLayout">The outgoing preset's layout, and
+        /// <paramref name="toLayout"/> the new one's. A numbered preset's
+        /// default is made from them.</param>
+        public static void MapUntouchedDevicesAgain(int padIndex,
+            string fromProfileId, ViewModels.ExtendedSlotConfig fromLayout,
+            string toProfileId, ViewModels.ExtendedSlotConfig toLayout)
+        {
+            var sets = SettingsManager.SlotMappingSets;
+            var set = sets != null && padIndex >= 0 && padIndex < sets.Length ? sets[padIndex] : null;
+            // The rows of a Workshop import are its own, and the merge adds
+            // none to them.
+            if (set?.Rows == null || set.Authoritative) return;
+
+            foreach (var us in SettingsManager.GetSettingsForSlot(padIndex))
+            {
+                var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
+                var ps = us.GetPadSetting();
+                if (ud == null || ps == null) continue;
+                var made = RawDefault(ud, fromProfileId, fromLayout);
+                var sources = SourcesAsMade(set, us.InstanceGuid, made);
+                if (sources == null) continue;
+
+                var read = sources.Select(s => s.Descriptor).ToHashSet(StringComparer.Ordinal);
+                SettingsService.RemoveSourcesFromSet(set, sources.Contains);
+                SettingsManager.MoveRawEntries(ps, _ => null);
+                foreach (var (target, input) in RawDefault(ud, toProfileId, toLayout))
+                    if (read.Contains(input) || !made.ContainsValue(input))
+                        ps.SetRawMapping(target, input);
+                ps.FlushRawMappings();
+                ps.UpdateChecksum();
+                us.PadSettingChecksum = ps.PadSettingChecksum;
+            }
+        }
+
+        /// <summary>The raw rows the automap gives a device on an Extended
+        /// preset: each target's input.</summary>
+        private static System.Collections.Generic.Dictionary<string, string> RawDefault(UserDevice ud,
+            string profileId, ViewModels.ExtendedSlotConfig layout)
+            => (SettingsManager.CreateDefaultPadSetting(ud, Engine.VirtualControllerType.Extended, profileId, layout)
+                    .RawMappingEntries ?? Array.Empty<RawMappingEntry>())
+                .Where(e => SettingsManager.IsRawPosition(e.Key))
+                .ToDictionary(e => e.Key, e => e.Value, StringComparer.Ordinal);
+
+        /// <summary>The device's sources on a slot's raw rows, when each is
+        /// the one <paramref name="made"/> gives its row, alone and untuned.
+        /// Null when the device has none, or one the user bound, tuned or
+        /// put on a shift layer.</summary>
+        private static System.Collections.Generic.HashSet<MappingSource> SourcesAsMade(MappingSet set, Guid device,
+            System.Collections.Generic.Dictionary<string, string> made)
+        {
+            var sources = new System.Collections.Generic.HashSet<MappingSource>();
+            var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+            foreach (var row in set.Rows)
+            {
+                if (row?.Sources == null || row.Target == null || !SettingsManager.IsRawPosition(row.Target)) continue;
+                foreach (var source in row.Sources)
+                {
+                    if (source == null || !Guid.TryParse(source.DeviceGuid, out var reads) || reads != device) continue;
+                    if (!string.Equals(row.LayerMask ?? "Base", "Base", StringComparison.Ordinal)
+                        || row.CombineMode == "Custom" || !seen.Add(row.Target)
+                        || !made.TryGetValue(row.Target, out string input) || !IsPlain(source, input)) return null;
+                    sources.Add(source);
+                }
+            }
+            return sources.Count > 0 ? sources : null;
+        }
+
+        /// <summary>True when a source reads <paramref name="input"/> and
+        /// everything else about it is as a new source has it.</summary>
+        private static bool IsPlain(MappingSource source, string input)
+        {
+            var plain = new MappingSource { DeviceGuid = source.DeviceGuid, Descriptor = input };
+            foreach (var p in typeof(MappingSource).GetProperties())
+                if (p.CanWrite && !Equals(p.GetValue(source) ?? "", p.GetValue(plain) ?? "")) return false;
+            return true;
+        }
+
         /// <summary>The PlayStation targets whose default mapping depends on
         /// the preset (SettingsManager.CreateDefaultPadSetting): the DualSense
         /// family's Mic Mute, the Edge's paddles and Fn buttons, the touchpad

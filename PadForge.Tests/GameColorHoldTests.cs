@@ -229,14 +229,15 @@ namespace PadForge.Tests
         [Fact]
         public void AGamesColorReaches_ByTheVirtualController()
         {
-            var lit = HMaestroProfileCatalog.AllProfiles
-                .Where(p => GameColorHold.Reaches(p, sonyPad: false, litDevice: true)).ToList();
-            var pads = HMaestroProfileCatalog.AllProfiles
-                .Where(p => GameColorHold.Reaches(p, sonyPad: true, litDevice: false)).ToList();
-            Assert.All(HMaestroProfileCatalog.AllProfiles, p => Assert.False(GameColorHold.Reaches(p, false, false)));
+            // The list is read once. A test beside this one may load the
+            // catalog anew, and its profiles are other objects then.
+            var all = HMaestroProfileCatalog.AllProfiles;
+            var lit = all.Where(p => GameColorHold.Reaches(p, sonyPad: false, litDevice: true)).ToList();
+            var pads = all.Where(p => GameColorHold.Reaches(p, sonyPad: true, litDevice: false)).ToList();
+            Assert.All(all, p => Assert.False(GameColorHold.Reaches(p, false, false)));
 
-            Assert.Equal(HMaestroProfileCatalog.AllProfiles
-                    .Where(p => p.VendorId == 0x054C && p.ProductId is 0x0CE6 or 0x0DF2).Select(p => p.Id), pads.Select(p => p.Id));
+            Assert.Equal(all.Where(p => p.VendorId == 0x054C && p.ProductId is 0x0CE6 or 0x0DF2).Select(p => p.Id),
+                pads.Select(p => p.Id));
             Assert.Contains(pads, p => p.Id == "dualsense");
             Assert.Contains(pads, p => p.Id == "dualsense-bt-full");
             Assert.All(pads, p => Assert.Contains(p, lit));

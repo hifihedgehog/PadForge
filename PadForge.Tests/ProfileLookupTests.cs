@@ -13,7 +13,11 @@ namespace PadForge.Tests
     /// most numerous garbage in the program at rest (measured 2026-11-16).
     /// Every collection of that garbage stops the poll loop's thread
     /// too.</para>
+    ///
+    /// <para>In the collection of the tests that load the catalog anew, since
+    /// the object that is found has to be the one that was listed.</para>
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class ProfileLookupTests
     {
         /// <summary>The first profile in catalog order wins where two share

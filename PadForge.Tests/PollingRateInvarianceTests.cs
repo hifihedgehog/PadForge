@@ -390,9 +390,9 @@ namespace PadForge.Tests
             Assert.Equal(3, Count(step5, ".RawReportDue("));
             // A frame counter counts the frames sent.
             Assert.Equal(1, Count(step5, "_sonyFrameCounter++"));
-            Assert.Equal(1, Count(step5, "_deckFrameCounter++"));
+            Assert.Equal(1, Count(step5, "_valvePacketNumbers[padIndex]++"));
             Assert.Contains("_sonyFrameCounter++", Between(step5, "if (sonyDue)", "hmPs.SubmitRawReport(rawReportScratch);"));
-            Assert.Contains("_deckFrameCounter++", Between(step5, "if (valveDue)", "hmExt.SubmitRawReport(valveFrame);"));
+            Assert.Contains("_valvePacketNumbers[padIndex]++", Between(step5, "if (valveDue)", "hmExt.SubmitRawReport(valveFrame);"));
 
             // The extended PlayStation state and a raw frame with motion.
             string controller = Read("PadForge.App/Common/Input/HMaestroVirtualController.cs");

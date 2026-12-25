@@ -25,14 +25,14 @@ namespace PadForge.Tests
         private const string Sc2026 = "steam-controller-2";
 
         private static byte[] Pack(string id, Action<RawHidState> arrange = null,
-            TouchpadState tp = default, MotionSnapshot motion = default, uint imuMicros = 0)
+            TouchpadState tp = default, MotionSnapshot motion = default, uint imuMicros = 0, uint packet = 1)
         {
             var raw = RawHidState.Create(8, 32, 1);
             raw.Povs[0] = -1;
             raw.Axes[2] = raw.Axes[5] = short.MinValue;   // triggers at rest
             arrange?.Invoke(raw);
             var dest = new byte[ValveReportPackers.MaxReportSize];
-            ValveReportPackers.ForProfile(id).Pack(raw, tp, motion, 1, imuMicros, dest);
+            ValveReportPackers.ForProfile(id).Pack(raw, tp, motion, packet, imuMicros, dest);
             return dest;
         }
 
@@ -137,6 +137,59 @@ namespace PadForge.Tests
                 Assert.True(TriggerBit(Sc2015, full, left));
                 Assert.False(TriggerBit(Sc2015, Pack(Sc2015, r => r.Axes[slot] = 26212), left));
             }
+        }
+
+        /// <summary>SDL's reading of the 2015 frame's left side, frame after
+        /// frame (SDL_hidapi_steam.c 727 to 790). The finger bit says whether
+        /// the words at 16 and 18 are the pad's or the stick's. With bit 23
+        /// set the other one keeps its last value, and without it the other
+        /// one is at rest.</summary>
+        private sealed class Sdl2015Left
+        {
+            public (short x, short y) Stick, Pad;
+            public bool Finger;
+
+            public void Read(byte[] b)
+            {
+                bool pad = (b[10] & 0x08) != 0, both = (b[10] & 0x80) != 0;
+                var words = (I16(b, 16), I16(b, 18));
+                if (pad) { Pad = words; if (!both) Stick = default; }
+                else { Stick = words; if (!both) Pad = default; }
+                Finger = pad || both;
+            }
+        }
+
+        /// <summary>The 2015 controller's left stick and left pad share their
+        /// words, and SDL reads both back, whether one is in use or the two
+        /// are at once. The frame carried the pad alone, so the stick of both
+        /// presets never moved.</summary>
+        [Theory]
+        [InlineData("steam-controller")]
+        [InlineData(Sc2015)]
+        public void SdlReadsThe2015PadsStickBesideItsLeftPad(string id)
+        {
+            var sdl = new Sdl2015Left();
+            uint packet = 0;
+            void Send(short x, short y, bool finger)
+            {
+                for (int i = 0; i < 2; i++)
+                    sdl.Read(Pack(id, r => { r.Axes[0] = x; r.Axes[1] = y; },
+                        new TouchpadState { Down0 = finger, X0 = 0.75f, Y0 = 0.25f }, packet: packet++));
+            }
+            void Reads(short x, short y, bool finger)
+            {
+                Assert.Equal((x, y), sdl.Stick);
+                Assert.Equal(finger ? ((short)16384, (short)16384) : default, sdl.Pad);
+                Assert.Equal(finger, sdl.Finger);
+            }
+
+            Send(20000, -15000, false); Reads(20000, 15000, false);   // the raw Y grows downward, the wire's upward
+            Send(20000, -15000, true); Reads(20000, 15000, true);     // a finger comes down on the pad
+            Send(-9000, 4000, true); Reads(-9000, -4000, true);       // the stick moves under it
+            Send(0, 0, true); Reads(0, 0, true);                      // the stick is let go
+            Send(0, short.MinValue, true); Reads(0, short.MaxValue, true);
+            Send(0, short.MinValue, false); Reads(0, short.MaxValue, false);   // the finger lifts
+            Send(0, 0, false); Reads(0, 0, false);
         }
 
         /// <summary>A touched or clicked pad reads pressure 1.0 in SDL, which

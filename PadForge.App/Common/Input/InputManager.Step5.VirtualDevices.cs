@@ -2455,7 +2455,7 @@ namespace PadForge.Common.Input
                                         rawOut,
                                         CombinedTouchpadStates[padIndex],
                                         MotionSnapshots[padIndex],
-                                        unchecked((uint)_deckFrameCounter++),
+                                        _valvePacketNumbers[padIndex]++,
                                         ValveReportPackers.MicrosNow(),
                                         _deckReportScratch);
                                     hmExt.SubmitRawReport(valveFrame);

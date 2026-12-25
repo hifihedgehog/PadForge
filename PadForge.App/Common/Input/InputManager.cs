@@ -852,10 +852,12 @@ namespace PadForge.Common.Input
         /// advance with every frame sent, whatever the input state.</summary>
         private long _sonyFrameCounter;
 
-        /// <summary>Neptune frame counter + scratch for the Deck persona
-        /// (#338). unPacketNum must increment: SDL's struct comment licenses
-        /// consumers to skip processing while it is unchanged.</summary>
-        private long _deckFrameCounter;
+        /// <summary>Packet number of each slot's Valve persona + the scratch
+        /// they share (#338). unPacketNum must increment: SDL's struct comment
+        /// licenses consumers to skip processing while it is unchanged. Each
+        /// slot counts its own frames, since the 2015 pad's stick and left pad
+        /// take turns by it.</summary>
+        private readonly uint[] _valvePacketNumbers = new uint[MaxPads];
         private readonly byte[] _deckReportScratch = new byte[ValveReportPackers.MaxReportSize];
 
         /// <summary>Scratch for the SInput persona's report 0x01 (#584), report

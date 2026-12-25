@@ -368,7 +368,7 @@ namespace PadForge.Common.Input
         private const int Sc15BackLeft = 15, Sc15BackRight = 16;               // grips
         private const int Sc15LeftPadClicked = 17, Sc15RightPadClicked = 18;
         private const int Sc15LeftPadFinger = 19, Sc15RightPadFinger = 20;
-        private const int Sc15JoystickButton = 22;
+        private const int Sc15JoystickButton = 22, Sc15LeftPadAndJoystick = 23;
 
         /// <summary>ValveInReportHeader_t: version 0x0001, type 0x01
         /// (ID_CONTROLLER_STATE), length 60. Then unPacketNum at 4, the
@@ -386,6 +386,14 @@ namespace PadForge.Common.Input
         /// bit follows any deflection so Steam sees pad input. The left
         /// pad's four directional click zones are the wire's D-pad bits and
         /// come from the hat.</para>
+        ///
+        /// <para>The left pad and the stick share the words at 16/18, and
+        /// the finger bit says which of the two is in them. While both are
+        /// in use the controller sends them in turn, a packet each, with bit
+        /// 23 set on both kinds, and a reader keeps the last value of the one
+        /// that is not in the packet (SDL_hidapi_steam.c lines 727 to 790).
+        /// The packet number says whose turn it is, so each slot counts its
+        /// own.</para>
         ///
         /// <para>The digital trigger bits are each trigger's end-of-travel
         /// click: set where the 8-bit trigger byte reads 255, the threshold
@@ -416,6 +424,8 @@ namespace PadForge.Common.Input
             var d = DPad(raw, P);
             var pads = Pads(raw, tp, P);
             bool rightPadFromStick = !pads.rTouch && (rx != 0 || ry != 0);
+            bool padAndStick = pads.lTouch && (lx != 0 || ly != 0);
+            bool leftIsPad = pads.lTouch && !(padAndStick && (packetNum & 1) != 0);
 
             uint bits = 0;
             void Set(int bit, bool on) { if (on) bits |= 1u << bit; }
@@ -438,19 +448,21 @@ namespace PadForge.Common.Input
             Set(Sc15BackRight, Btn(raw, P, "RightGrip"));
             Set(Sc15LeftPadClicked, pads.lClick);
             Set(Sc15RightPadClicked, pads.rClick);
-            Set(Sc15LeftPadFinger, pads.lTouch);
+            Set(Sc15LeftPadFinger, leftIsPad);
             Set(Sc15RightPadFinger, pads.rTouch || rightPadFromStick);
             Set(Sc15JoystickButton, Btn(raw, P, "LeftThumbButton"));
+            Set(Sc15LeftPadAndJoystick, padAndStick);
             dest[8] = (byte)(bits & 0xFF);
             dest[9] = (byte)((bits >> 8) & 0xFF);
             dest[10] = (byte)((bits >> 16) & 0xFF);
             dest[11] = lt8;
             dest[12] = rt8;
 
-            // Pads: signed i16, +Y up, 0 center. Left from finger 0. Right
-            // from finger 1 when touched, else from the right-stick axes.
-            WriteI16(dest, 16, pads.lTouch ? NormToPad(tp.X0) : (short)0);
-            WriteI16(dest, 18, pads.lTouch ? NormToPadY(tp.Y0) : (short)0);
+            // Pads: signed i16, +Y up, 0 center. Left from finger 0, or the
+            // stick. Right from finger 1 when touched, else from the
+            // right-stick axes.
+            WriteI16(dest, 16, leftIsPad ? NormToPad(tp.X0) : lx);
+            WriteI16(dest, 18, leftIsPad ? NormToPadY(tp.Y0) : NegateSat(ly));
             if (pads.rTouch)
             {
                 WriteI16(dest, 20, NormToPad(tp.X1));

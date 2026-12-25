@@ -5832,13 +5832,18 @@ namespace PadForge.Engine.Common.Mapping
             float sx = tp?.MouseSensitivityX ?? 1f;
             float sy = tp?.MouseSensitivityY ?? 1f;
 
-            float cx = ball.VelX * dtSeconds * TouchCountsPerPadWidth * sx;
-            float cy = ball.VelY * dtSeconds * TouchCountsPerPadWidth * sy;
+            // Worked out for one reference pass and stretched to this one at
+            // the end. The Simple gain and the jitter bend both read how far
+            // the finger goes in a pass, so on the pass's own length the same
+            // movement went a different way at each polling rate.
+            const float pass = (float)ReferencePassSeconds;
+            float cx = ball.VelX * pass * TouchCountsPerPadWidth * sx;
+            float cy = ball.VelY * pass * TouchCountsPerPadWidth * sy;
 
             // Rate-dependent gain, before the jitter bend so the bend still
             // judges the tremor band on its own scale.
             //
-            // Measured on the frame's normalized displacement (pad widths, the
+            // Measured on the pass's normalized displacement (pad widths, the
             // same quantity the axis lane accelerates) rather than on counts,
             // which are unbounded and would make the gain depend on
             // sensitivity. Isotropic on the VECTOR speed, not per axis: a
@@ -5874,13 +5879,13 @@ namespace PadForge.Engine.Common.Mapping
                 // acceleration at its 0 default this branch is the identity,
                 // which is why Simple is safe as the default.
                 //
-                // Measured on the frame's normalized displacement rather than
+                // Measured on the pass's normalized displacement rather than
                 // on counts, which are unbounded and would make the gain depend
                 // on sensitivity.
                 float accel = tp?.MouseAcceleration ?? 0f;
                 if (accel > 0f)
                 {
-                    float gain = 1f + accel * padSpeed * dtSeconds;
+                    float gain = 1f + accel * padSpeed * pass;
                     cx *= gain;
                     cy *= gain;
                 }
@@ -5897,8 +5902,9 @@ namespace PadForge.Engine.Common.Mapping
 
             if (tp?.MouseInvertX == true) cx = -cx;
             if (tp?.MouseInvertY == true) cy = -cy;
-            ball.FrameCountsX = cx;
-            ball.FrameCountsY = cy;
+            float passes = dtSeconds / pass;
+            ball.FrameCountsX = cx * passes;
+            ball.FrameCountsY = cy * passes;
         }
 
 

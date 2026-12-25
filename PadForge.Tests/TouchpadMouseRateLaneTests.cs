@@ -1275,6 +1275,50 @@ namespace PadForge.Tests
             finally { ClearSettings(); }
         }
 
+        // ── the same movement at every polling rate ───────────────────────
+
+        /// <summary>How far the pointer goes for one movement of a finger on
+        /// a pad that reports every 4 ms, read at a polling rate.</summary>
+        private static float TravelAt(int hz, float from, float to, double seconds)
+        {
+            var src = XSource(); int slot = NewSlot();
+            float travel = 0f;
+            for (int i = 0; i <= (seconds + 0.1) * hz; i++)
+            {
+                double t = (double)i / hz;
+                double way = Math.Clamp(Math.Floor(t / 0.004 + 1e-6) * 0.004 / seconds, 0, 1);
+                var pad = PadAt((float)(from + (to - from) * way * way * (3 - 2 * way)));
+                SourceCoercion.BeginPollFrame(0, hz > 1000 ? 1.0 / hz : 0);
+                travel += SourceCoercion.ReadTouchpadMouseCounts(pad, src, slot, "", 1f / hz,
+                    true, (long)(t * Freq) + Freq, Freq).X;
+            }
+            return travel;
+        }
+
+        /// <summary>The Simple gain and the jitter bend read what one poll
+        /// carried, so a fast swipe went 1.2 times as far at 125 Hz as at
+        /// 1000 Hz, and a slow drag 1.4 times as far at 125 Hz and half as
+        /// far at 4000 Hz. Every rate goes as far as 1000 Hz now.</summary>
+        [Theory]
+        [InlineData(0.2f, 0.8f, 0.12, 5f)]   // a fast swipe with Acceleration 5
+        [InlineData(0.4f, 0.5f, 1.0, 0f)]    // a slow drag with the default settings
+        public void TheSameMovement_GoesAsFarAtEveryPollingRate(float from, float to, double seconds, float accel)
+        {
+            UseSettings(accel: accel);
+            try
+            {
+                float atDefault = TravelAt(1000, from, to, seconds);
+                Assert.True(atDefault > 10f, "harness produced no motion: " + atDefault);
+                foreach (int hz in new[] { 125, 500, 4000 })
+                    Assert.InRange(TravelAt(hz, from, to, seconds) / atDefault, 0.97f, 1.03f);
+            }
+            finally
+            {
+                ClearSettings();
+                SourceCoercion.BeginPollFrame();
+            }
+        }
+
         [Fact]
         public void PressureIsNotMotion()
         {

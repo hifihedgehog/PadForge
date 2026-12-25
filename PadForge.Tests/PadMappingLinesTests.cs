@@ -657,10 +657,51 @@ namespace PadForge.Tests
             Assert.Equal(string.Empty, Added(button, keys, "Keyboard", "Button 33").LineDirection);
 
             // What counts as pressed, as against moved.
-            foreach (string pressed in new[] { "Button 5", "POV 0 Up", "Touchpad 0 Click" })
+            foreach (string pressed in new[] { "Button 5", "POV 0 Up", "Touchpad 0 Click", "Midi Note 60", "Midi CC 7 Up", "Midi CC 7 Down" })
                 Assert.True(MappingSourceItem.IsButtonClass(pressed), pressed);
-            foreach (string moved in new[] { "Axis 2", "Slider 0", "", null })
+            foreach (string moved in new[] { "Axis 2", "Slider 0", "Midi CC 7", "Midi Pitch Bend", "", null })
                 Assert.False(MappingSourceItem.IsButtonClass(moved), moved ?? "null");
+        }
+
+        /// <summary>A piano key on a stick's row pushes it one way, so the
+        /// line says which, and the row offers a key for the other way. A
+        /// knob that turns through its whole range moves both ways and gets
+        /// neither.</summary>
+        [Theory]
+        [InlineData("Midi Note 60", true)]
+        [InlineData("Midi CC 7 Up", true)]
+        [InlineData("Midi CC 7 Down", true)]
+        [InlineData("Button 68", true)]
+        [InlineData("Midi CC 7", false)]
+        [InlineData("Midi Pitch Bend", false)]
+        [InlineData("Axis 0", false)]
+        public void AMidiNoteOnAStickAxisPushesOneWay(string input, bool oneWay)
+        {
+            var (vm, pad, _, _) = Slot();
+            var stick = Row(vm, "LeftThumbAxisX");
+            First(stick, pad, "Piano", input);
+            Assert.Equal(oneWay ? MappingSourceItem.DirectionPositive : string.Empty, stick.LineDirection);
+            Assert.Equal(oneWay, stick.ShouldShowEmptyDirectionHint);
+            var button = Row(vm, "ButtonA");
+            First(button, pad, "Piano", input);
+            Assert.False(button.ShouldShowEmptyDirectionHint);
+        }
+
+        /// <summary>The two directions the line shows are the ones the stick
+        /// takes: a held note pushes to one side, the same note marked as
+        /// the opposite pushes to the other, and a note let go leaves the
+        /// stick centered.</summary>
+        [Fact]
+        public void AMidiNotePushesTheWayItsLineSays()
+        {
+            var state = new Engine.CustomInputState { Midi = new Engine.MidiInputState() };
+            float Push(bool opposite) => Engine.Common.Mapping.SourceEvaluator.EvaluateForBipolarAxisTarget(state,
+                new MappingSource { Kind = "Direct", Descriptor = "Midi Note 60", Invert = opposite }, 0, "LeftThumbAxisX", 0, null, 0);
+            Assert.Equal(0f, Push(false));
+            Assert.Equal(0f, Push(true));
+            state.Midi.Notes[60] = true;
+            Assert.Equal(1f, Push(false));
+            Assert.Equal(-1f, Push(true));
         }
 
         /// <summary>A source has a letter only while the row's formula

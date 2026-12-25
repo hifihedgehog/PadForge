@@ -2030,16 +2030,10 @@ namespace PadForge.ViewModels
                 if (!string.IsNullOrEmpty(_negSourceDescriptor)) return false;
                 if (_isInverted) return false; // user explicitly inverted; assume intentional
 
-                // Primary descriptor must be button-class (button / POV /
-                // touchpad). An axis source is bidirectional on its own.
-                // Abstract Gamepad button/D-pad aliases (#9) fold to their
-                // canonical "Button N" / "POV 0 Dir" form first.
-                var d = _sourceDescriptor.Trim();
-                d = PadForge.Engine.Common.Mapping.SourceCoercion.ResolveGamepadAlias(d) ?? d;
-                if (d.StartsWith("Button ", StringComparison.Ordinal)) return true;
-                if (d.StartsWith("POV ", StringComparison.Ordinal)) return true;
-                if (d.StartsWith("Touchpad ", StringComparison.Ordinal)) return true;
-                return false;
+                // An input that is pressed pushes one way. An axis moves
+                // both ways on its own. The same test puts the direction on
+                // the line, so the two never disagree.
+                return MappingSourceItem.IsButtonClass(_sourceDescriptor);
             }
         }
 

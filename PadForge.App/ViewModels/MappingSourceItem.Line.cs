@@ -21,10 +21,10 @@ namespace PadForge.ViewModels
         public const string DirectionNegative = "← −";
 
         /// <summary>Whether an input is pressed or not, as against moved: a
-        /// button, a hat's direction, a touchpad's press, an NFC tag or a
-        /// voice phrase. Such an input pushes a stick's axis one way, so it
-        /// carries a direction there. The input is given with no flag
-        /// before it.</summary>
+        /// button, a hat's direction, a touchpad's press, an NFC tag, a
+        /// voice phrase, a MIDI note, or a step of a MIDI knob. Such an
+        /// input pushes a stick's axis one way, so it carries a direction
+        /// there. The input is given with no flag before it.</summary>
         internal static bool IsButtonClass(string descriptor)
         {
             string d = descriptor?.Trim() ?? string.Empty;
@@ -35,7 +35,10 @@ namespace PadForge.ViewModels
                 || d.StartsWith("POV ", StringComparison.Ordinal)
                 || d.StartsWith("Touchpad ", StringComparison.Ordinal)
                 || SourceCoercion.IsNfcTagDescriptor(d)
-                || SourceCoercion.IsVoicePhraseDescriptor(d);
+                || SourceCoercion.IsVoicePhraseDescriptor(d)
+                || d.StartsWith("Midi Note ", StringComparison.Ordinal)
+                || (d.StartsWith("Midi CC ", StringComparison.Ordinal)
+                    && (d.EndsWith(" Up", StringComparison.Ordinal) || d.EndsWith(" Down", StringComparison.Ordinal)));
         }
 
         public MappingItem Row => ParentMappingItem;

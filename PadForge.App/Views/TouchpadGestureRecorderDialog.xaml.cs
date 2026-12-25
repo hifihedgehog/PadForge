@@ -383,12 +383,13 @@ namespace PadForge.Views
                 return;
             }
 
+            bool cleared = false;
             if (_expectedFingerCount == 0) _expectedFingerCount = sample.Count;
             else if (sample.Count != _expectedFingerCount)
             {
                 _capturedSamples.Clear();
                 _expectedFingerCount = sample.Count;
-                ShowStatus(Strings.Instance.Recorder_Error_FingerCountMismatch);
+                cleared = true;
             }
 
             if (sample.Count > 0) _capturedSamples.Add(sample);
@@ -396,6 +397,8 @@ namespace PadForge.Views
             // Clear visuals so the next sample draws fresh.
             DrawingCanvas.Children.Clear();
             UpdateUiText();
+            // It stands until the next finger comes down.
+            if (cleared) ShowStatus(Strings.Instance.Recorder_Error_FingerCountMismatch);
             ValidateSave();
         }
 

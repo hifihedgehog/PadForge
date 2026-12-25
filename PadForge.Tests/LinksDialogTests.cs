@@ -312,6 +312,49 @@ namespace PadForge.Tests
             Assert.DoesNotContain("MessageBox", ExtrasPageTests.RepoText("PadForge.App", "Views", "TouchpadGestureRecorderDialog.xaml.cs"));
         }
 
+        /// <summary>A gesture of another number of fingers starts the samples
+        /// over, and the line under the surface says so until the next finger
+        /// comes down. The next sample's number took its place at once.</summary>
+        [Fact]
+        public void AnotherNumberOfFingersSaysThatTheSamplesAreCleared()
+        {
+            DialogTestHost.Run(() =>
+            {
+                var dialog = new TouchpadGestureRecorderDialog();
+                try
+                {
+                    LaidOutSurface(dialog);
+                    var begin = typeof(TouchpadGestureRecorderDialog).GetMethod("BeginFinger", Own, null, new[] { typeof(int), typeof(Point) }, null);
+                    var go = typeof(TouchpadGestureRecorderDialog).GetMethod("ContinueFinger", Own, null, new[] { typeof(int), typeof(Point) }, null);
+                    var end = typeof(TouchpadGestureRecorderDialog).GetMethod("EndFinger", Own);
+                    var status = Part<TextBlock>(dialog, "StatusText");
+                    var s = Strings.Instance;
+                    void Draw(int fingers)
+                    {
+                        for (int f = 0; f < fingers; f++) begin.Invoke(dialog, new object[] { f, new Point(100 + 40 * f, 40) });
+                        Assert.Equal(s.Recorder_Drawing, status.Text);
+                        for (int f = 0; f < fingers; f++) go.Invoke(dialog, new object[] { f, new Point(100 + 40 * f, 140) });
+                        for (int f = 0; f < fingers; f++) end.Invoke(dialog, new object[] { f });
+                    }
+
+                    Draw(1);
+                    Assert.Equal(string.Format(s.Recorder_NextSample_Format, 2, 3), status.Text);
+                    Draw(1);
+                    Assert.Equal(string.Format(s.Recorder_NextSample_Format, 3, 3), status.Text);
+
+                    Draw(2);
+                    Assert.Equal(2, Assert.Single(Samples(dialog)).Count);
+                    Assert.Equal(s.Recorder_Error_FingerCountMismatch, status.Text);
+
+                    // The next sample of two fingers is an ordinary one again.
+                    Draw(2);
+                    Assert.Equal(2, Samples(dialog).Count);
+                    Assert.Equal(string.Format(s.Recorder_NextSample_Format, 3, 3), status.Text);
+                }
+                finally { dialog.Close(); }
+            });
+        }
+
         // ── Controller Presets ──
 
         /// <summary>The device picker lists the devices connected as it

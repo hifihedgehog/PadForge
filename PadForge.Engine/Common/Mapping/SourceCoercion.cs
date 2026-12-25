@@ -5949,6 +5949,12 @@ namespace PadForge.Engine.Common.Mapping
         /// other one.</summary>
         private const float GyroNominalPollSeconds = 0.001f;
 
+        /// <summary>The mouse counts of a pass of <paramref name="dtSeconds"/>
+        /// at a normalized rate of 1, a gyro's turn of 500 degrees a
+        /// second.</summary>
+        public static float MouseCountsPerUnit(float dtSeconds)
+            => GyroCountsPerUnitAxis * (dtSeconds / GyroNominalPollSeconds);
+
         /// <summary>Jitter compensation on the curve DS4Windows uses
         /// (MouseCursor.cs, jitterCompensation): below the threshold the
         /// magnitude is bent by pow(x/t, 1.408)*t, which suppresses hand

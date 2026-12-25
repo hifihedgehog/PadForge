@@ -930,6 +930,71 @@ namespace PadForge.Common.Input
             => IsInvertOnHoldActive(row, state, thisDeviceGuid, slotIndex,
                 CountContributingSources(row) > 1 || RowValueIgnoresThePass(row));
 
+        /// <summary>A mouse row's values on the pass in hand, as its Average
+        /// or formula reads them, and what they come to. The gyro, the finger
+        /// and the flick stick stand at zero until their lane puts them
+        /// in.</summary>
+        private sealed class MouseRowValues
+        {
+            public MappingRow Row;
+            public readonly System.Collections.Generic.List<float> Values = new(8);
+            public float Combined;
+        }
+
+        [ThreadStatic] private static MouseRowValues _mouseXValues, _mouseYValues;
+
+        /// <summary><para>The counts a mouse row's Combine leaves of one gyro,
+        /// finger or flick stick source, right and down positive. Their
+        /// counts go to the pointer on lanes of their own and add to what the
+        /// row's other sources give. Strongest and Combined leave it at that:
+        /// the gyro aims while the stick turns. An Average and a formula read
+        /// them beside the others, where 1 is a gyro's turn of 500 degrees a
+        /// second, as on a stick row, and a faster turn reads above it. The
+        /// lane gets what its source changes in the row's value.</para>
+        /// <para>Two such sources on one row go in one after the other, so
+        /// what their lanes get adds up to the row's value for any
+        /// formula.</para></summary>
+        private static float CombineMouseCounts(bool forX, MappingRow row, int sourceIndex, float counts,
+            CustomInputState state, string thisDeviceGuid, int slotIndex, bool inverted, float dt)
+        {
+            if (counts == 0f || row.CombineMode is not ("Custom" or "Average") || CountContributingSources(row) < 2)
+                return counts;
+            float unit = SourceCoercion.MouseCountsPerUnit(dt);
+            if (unit <= 0f) return counts;
+
+            var read = forX ? _mouseXValues ??= new MouseRowValues() : _mouseYValues ??= new MouseRowValues();
+            if (!ReferenceEquals(read.Row, row))
+            {
+                read.Row = row;
+                read.Values.Clear();
+                using (new SourceCoercion.GyroMouseLaneScope(true))
+                using (new SourceCoercion.TouchMouseLaneScope(true))
+                    read.Values.AddRange(BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid,
+                        inverted ? -1.0 : 1.0));
+                read.Combined = CombineMouseRow(read);
+            }
+
+            // Its place among the values: the builder leaves modifiers out.
+            int place = 0;
+            var sources = row.Sources;
+            for (int i = 0; i < sourceIndex && i < sources.Count; i++)
+                if (!IsRowModifierSource(sources[i])) place++;
+            if (place >= read.Values.Count) return counts;
+
+            float before = read.Combined;
+            read.Values[place] += counts / unit;
+            read.Combined = CombineMouseRow(read);
+            return (read.Combined - before) * unit;
+        }
+
+        private static float CombineMouseRow(MouseRowValues read)
+        {
+            float v = read.Row.CombineMode == "Custom"
+                ? EvaluateCustomFloat(read.Row, read.Values)
+                : CombineHelper.CombineAxis(read.Row.CombineMode, read.Values);
+            return float.IsFinite(v) ? v : 0f;
+        }
+
         /// <summary>Sums the gyro rate lane for both mouse axes. Mirrors
         /// <see cref="TickFlickStickSources"/>: walks the active row for each
         /// mouse target and takes only the sources whose output is calibrated
@@ -979,6 +1044,10 @@ namespace PadForge.Common.Input
                         .ReadGyroMouseCounts(devState, src, slotIndex,
                             string.IsNullOrEmpty(src.DeviceGuid) ? thisDeviceGuid : src.DeviceGuid,
                             dt, forX);
+                    // Nose left and nose up count up here, and the screen
+                    // counts right and down.
+                    if (forX) cx = -CombineMouseCounts(true, row, i, -cx, state, thisDeviceGuid, slotIndex, flip, dt);
+                    else cy = -CombineMouseCounts(false, row, i, -cy, state, thisDeviceGuid, slotIndex, flip, dt);
                     // A layer row turning the cursor is that layer's output
                     // (#206 auto-cancel), the mark the row evaluators stamp.
                     if (cx != 0f || cy != 0f) StampLayerActivity(slotIndex, row);
@@ -1031,6 +1100,8 @@ namespace PadForge.Common.Input
                         .ReadTouchpadMouseCounts(devState, src, slotIndex,
                             string.IsNullOrEmpty(src.DeviceGuid) ? thisDeviceGuid : src.DeviceGuid,
                             dt, forX, now, freq);
+                    if (forX) cx = CombineMouseCounts(true, row, i, cx, state, thisDeviceGuid, slotIndex, flip, dt);
+                    else cy = CombineMouseCounts(false, row, i, cy, state, thisDeviceGuid, slotIndex, flip, dt);
                     // A finger down inside the source's window is output
                     // whatever it does, the touchpad rows' own mark for #206
                     // auto-cancel. Outside it the source reads nothing, so a
@@ -1087,8 +1158,9 @@ namespace PadForge.Common.Input
                 ? _slotSourceKindRuntime[slotIndex] : null;
             if (runtime == null) return 0;
             double dt = CurrentFrameDelta(slotIndex);
+            bool inverted = LaneRowInverted(row, state, thisDeviceGuid, slotIndex);
 
-            int counts = 0;
+            double counts = 0;
             for (int i = 0; i < sources.Count; i++)
             {
                 var src = sources[i];
@@ -1132,13 +1204,30 @@ namespace PadForge.Common.Input
                 // them, the way a touchpad row counts a resting finger.
                 if (flicked != 0 || runtime.IsFlickEngaged(slotIndex, "KbmMouseX", i, row.LayerMask))
                     StampLayerActivity(slotIndex, row);
-                counts += flicked;
+                counts += CombineMouseCounts(true, row, i, flicked, state, thisDeviceGuid, slotIndex, inverted, (float)dt);
             }
             // The row's Invert on Hold flips the flick part with the rest of
             // the row.
-            if (LaneRowInverted(row, state, thisDeviceGuid, slotIndex)) counts = -counts;
-            return counts;
+            if (inverted) counts = -counts;
+
+            // An Average or a formula leaves parts of a count, which wait for
+            // the next frame. A second device's pass gets the first one's
+            // answer, as TickFlickStick replays its own.
+            int whole = (int)counts;
+            if (whole == counts) return whole;
+            ref var flick = ref _combinedFlick[slotIndex];
+            if (flick.Frame != _stickTrimFrameSeq)
+            {
+                double total = counts + flick.Remainder;
+                flick = (_stickTrimFrameSeq, total - (int)total, (int)total);
+            }
+            return flick.Counts;
         }
+
+        /// <summary>By slot, the frame a combined flick was last counted on,
+        /// the part of a count it left, and the counts it sent.</summary>
+        private static readonly (long Frame, double Remainder, int Counts)[] _combinedFlick
+            = new (long Frame, double Remainder, int Counts)[MaxPads];
 
         /// <summary>Finds the "IR Pointer" source feeding a KBM mouse target, so
         /// the Wii pointer can be routed as an ABSOLUTE cursor position
@@ -3075,6 +3164,10 @@ namespace PadForge.Common.Input
 
             bool irPointerDrivesMouse = false;
             bool irDroveMouseX = false, irDroveMouseY = false;
+
+            // The three lanes below read their rows' values anew on each pass.
+            if (_mouseXValues != null) _mouseXValues.Row = null;
+            if (_mouseYValues != null) _mouseYValues.Row = null;
 
             // Flick stick (#225): exact-counts mouse X lane, additive and
             // independent of the velocity/absolute chain below. Evaluated

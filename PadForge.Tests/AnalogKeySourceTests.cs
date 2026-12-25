@@ -614,5 +614,37 @@ namespace PadForge.Tests
             Assert.NotNull(dir);
             return File.ReadAllText(Path.Combine(new[] { dir.FullName }.Concat(parts).ToArray()));
         }
+
+        // ── A problem recording that hides typed letters ──
+
+        /// <summary>A key a mapping reads is written as pressed, found by its
+        /// key code. "Button 26" on the same row is no key of an analog
+        /// keyboard, and "Analog Key 26" is no button of a plain
+        /// one.</summary>
+        [Fact]
+        public void TheKeysAMappingReads_AreAnalogKeyCodes_OnAnAnalogKeyboard()
+        {
+            var keyboard = new UserDevice { InstanceGuid = Guid.NewGuid(), CapType = InputDeviceType.AnalogKeyboard };
+            var before = (MappingSet[])SettingsManager.SlotMappingSets.Clone();
+            try
+            {
+                Array.Clear(SettingsManager.SlotMappingSets);
+                var set = new MappingSet();
+                var row = new MappingRow { Target = "ButtonA" };
+                row.Sources.Add(new MappingSource { DeviceGuid = keyboard.InstanceGuidString, Descriptor = W });
+                row.Sources.Add(new MappingSource { DeviceGuid = keyboard.InstanceGuidString, Descriptor = "Button 40" });
+                set.Rows.Add(row);
+                SettingsManager.SlotMappingSets[0] = set;
+
+                var read = new PadForge.Services.RecorderHost().KeysRead(keyboard);
+                Assert.Equal(AnalogKeyInputState.CodeCount / 64, read.Length);
+                Assert.Equal(1UL << AnalogKeyCodes.W, read[0]);
+                Assert.All(read.Skip(1), word => Assert.Equal(0UL, word));
+
+                keyboard.CapType = InputDeviceType.Keyboard;
+                Assert.Equal(new[] { 1UL << 40, 0UL, 0UL, 0UL }, new PadForge.Services.RecorderHost().KeysRead(keyboard));
+            }
+            finally { Array.Copy(before, SettingsManager.SlotMappingSets, before.Length); }
+        }
     }
 }

@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Engine;
+using PadForge.Engine.Common.AnalogKeyboard;
 using PadForge.Engine.Data;
 using PadForge.Engine.Recording;
 using PadForge.Services;
@@ -114,8 +115,9 @@ namespace PadForge.Common.Recording
         public volatile UserDevice Device;
 
         /// <summary>The key indexes of this keyboard a mapping, a layer or a
-        /// macro reads, as 256 bits, or null when none is known. The
-        /// recorder's thread swaps it whole.</summary>
+        /// macro reads, as 256 bits, or null when none is known. An analog
+        /// keyboard's are its key codes. The recorder's thread swaps it
+        /// whole.</summary>
         public volatile ulong[] KeysRead;
 
         /// <summary>-1 before the device was seen, 1 online, 0 offline.</summary>
@@ -146,6 +148,11 @@ namespace PadForge.Common.Recording
         public int AnalogCount;
         public readonly int[] AnalogCodes = new int[AnalogKeyInputState.MaxKeys];
         public readonly int[] AnalogDepth = new int[AnalogKeyInputState.CodeCount];
+
+        /// <summary>One pass's analog keys as they are written while typed
+        /// keys are one key.</summary>
+        public readonly int[] MaskedCodes = new int[AnalogKeyInputState.MaxKeys];
+        public readonly float[] MaskedDepths = new float[AnalogKeyInputState.MaxKeys];
 
         public int IrX, IrY, IrFlags, JoyConIr, RingCon;
         public bool MouseMoving, JoyConMouseMoving, WheelMoving;
@@ -242,6 +249,12 @@ namespace PadForge.Common.Recording
         public int Sent = -1, SentType = int.MinValue;
         public int RumbleA, RumbleB;
         public bool FlickMoving, GyroMoving, TouchMoving, CoastMoving;
+
+        /// <summary>The letters and numbers the on-screen keyboard typed into
+        /// this slot's keyboard, by key index in two words, and the pass it
+        /// typed them on.</summary>
+        public ulong TypedDigits, TypedLetters;
+        public long TypedPass = -1;
     }
 
     /// <summary>
@@ -257,7 +270,9 @@ namespace PadForge.Common.Recording
     /// keys and a mouse's buttons included. One switch, off unless the user
     /// turns it on, writes the letter and number keys that no mapping and no
     /// macro reads as one key that is no key
-    /// (<see cref="TypedKey"/>), each press and release at its own time.</para>
+    /// (<see cref="TypedKey"/>), each press and release at its own time. An
+    /// analog keyboard's typed keys are that key too, as deep as the deepest
+    /// of them.</para>
     /// </summary>
     internal sealed class RecordingCapture
     {
@@ -295,6 +310,12 @@ namespace PadForge.Common.Recording
         /// <summary>Whether a keyboard's letter and number keys that nothing
         /// reads are written as <see cref="TypedKey"/>.</summary>
         internal volatile bool MaskTypedKeys;
+
+        /// <summary>The analog keys that type a letter or a number on a
+        /// keyboard layout of this PC, as bits by key code, beside the ones
+        /// <see cref="IsTypedAnalogKey"/> knows, or null. The recorder's
+        /// thread swaps it whole.</summary>
+        internal volatile ulong[] TypedAnalogKeys;
 
         /// <summary>When the last pass ended, on the capture's clock, for the
         /// recorder's watch on an engine that stops running passes (#600).
@@ -588,6 +609,75 @@ namespace PadForge.Common.Recording
         internal static bool IsTypedKeyIndex(int index)
             => index is (>= 0x41 and <= 0x5A) or (>= 0x30 and <= 0x39) or (>= 0x60 and <= 0x69);
 
+        /// <summary>True for the analog key codes that count as typed on
+        /// every PC: the letters and both rows of digits by their place on a
+        /// US keyboard, and a key known only by its position, since nothing
+        /// says it is no letter.</summary>
+        internal static bool IsTypedAnalogKey(int code)
+            => IsTypedKeyIndex(AnalogKeyCodes.UsVirtualKey(code)) || AnalogKeyCodes.PositionNumber(code) >= 0;
+
+        private static bool Has(ulong[] bits, int index)
+            => bits != null && (uint)index < (uint)bits.Length * 64 && (bits[index >> 6] & (1UL << (index & 63))) != 0;
+
+        /// <summary>The number a device's key is written under while
+        /// <see cref="MaskTypedKeys"/> is on: <see cref="TypedKey"/> for a
+        /// letter or a number that nothing reads, and its own for every other
+        /// key and for what is no key.</summary>
+        internal int Written(InputTrack t, RecordingField field, int index)
+        {
+            var device = t.Device;
+            bool typed = device != null && (field == RecordingField.Button ? device.IsKeyboard && IsTypedKeyIndex(index)
+                : field == RecordingField.AnalogKey && (IsTypedAnalogKey(index) || Has(TypedAnalogKeys, index)));
+            return typed && !Has(t.KeysRead, index) ? TypedKey : index;
+        }
+
+        /// <summary>Writes a change that was captured before
+        /// <see cref="MaskTypedKeys"/> went on as it is captured since. With
+        /// <paramref name="seen"/>, the state that holds the change, a typed
+        /// analog key is as deep as the deepest of them. The recorder's
+        /// thread.</summary>
+        internal void Mask(ref RecordingEntry e, RecordingState seen = null)
+        {
+            if (e.Field != RecordingField.Button && e.Field != RecordingField.AnalogKey) return;
+            var track = _tracks[e.Subject];
+            int written = Written(track, e.Field, e.Index);
+            if (written == e.Index) return;
+            e.Index = (ushort)written;
+            if (e.Field == RecordingField.AnalogKey && seen?.Devices[e.Subject]?.AnalogKeys is { } keys)
+                e.A = Bits(Deepest(track, keys));
+        }
+
+        /// <summary>The same for a state: its typed keys become the one
+        /// key.</summary>
+        internal void Mask(RecordingState state)
+        {
+            int count = DeviceCount;
+            for (int d = 0; d < count; d++)
+            {
+                var s = state.Devices[d];
+                if (s == null) continue;
+                for (int i = 0; i < s.Buttons.Length; i++)
+                {
+                    if (!s.Buttons[i] || Written(_tracks[d], RecordingField.Button, i) == i) continue;
+                    s.Buttons[i] = false;
+                    s.Buttons[TypedKey] = true;
+                }
+                if (s.AnalogKeys is not { } keys) continue;
+                float deepest = Deepest(_tracks[d], keys);
+                for (int k = keys.Count - 1; k >= 0; k--)
+                    if (Written(_tracks[d], RecordingField.AnalogKey, keys.Codes[k]) != keys.Codes[k]) keys.Remove(keys.Codes[k]);
+                if (deepest > 0) keys.Set(TypedKey, deepest);
+            }
+        }
+
+        private float Deepest(InputTrack t, AnalogKeyInputState keys)
+        {
+            float deepest = 0;
+            for (int k = 0; k < keys.Count; k++)
+                if (Written(t, RecordingField.AnalogKey, keys.Codes[k]) == TypedKey) deepest = Math.Max(deepest, keys.Depths[k]);
+            return deepest;
+        }
+
         /// <summary>Records what changed in a device's state on this pass,
         /// and answers how many failed reads in a row this good one ends, or
         /// 0. Poll thread only.</summary>
@@ -648,16 +738,13 @@ namespace PadForge.Common.Recording
             if (!s.Buttons.AsSpan().SequenceEqual(t.Buttons))
             {
                 Now(ref now);
-                bool mask = MaskTypedKeys && device.IsKeyboard;
-                ulong[] read = mask ? t.KeysRead : null;
+                bool mask = MaskTypedKeys;
                 for (int i = 0; i < CustomInputState.MaxButtons; i++)
                 {
                     bool down = s.Buttons[i];
                     if (down == t.Buttons[i]) continue;
                     t.Buttons[i] = down;
-                    int written = mask && IsTypedKeyIndex(i) && (read == null || (read[i >> 6] & (1UL << (i & 63))) == 0)
-                        ? TypedKey : i;
-                    ring.Push(now, RecordingField.Button, index, written, down ? 1 : 0);
+                    ring.Push(now, RecordingField.Button, index, mask ? Written(t, RecordingField.Button, i) : i, down ? 1 : 0);
                 }
             }
 
@@ -873,6 +960,14 @@ namespace PadForge.Common.Recording
             }
             if (keys == null) return;
             int count = Math.Min(keys.Count, AnalogKeyInputState.MaxKeys);
+            int[] codes = keys.Codes;
+            float[] depths = keys.Depths;
+            if (MaskTypedKeys)
+            {
+                count = Masked(codes, depths, count, t);
+                codes = t.MaskedCodes;
+                depths = t.MaskedDepths;
+            }
 
             // A key that was down and is no longer listed went up.
             for (int i = 0; i < t.AnalogCount; i++)
@@ -880,7 +975,7 @@ namespace PadForge.Common.Recording
                 int code = t.AnalogCodes[i];
                 bool listed = false;
                 for (int k = 0; k < count; k++)
-                    if (keys.Codes[k] == code) { listed = true; break; }
+                    if (codes[k] == code) { listed = true; break; }
                 if (listed) continue;
                 t.AnalogDepth[code] = 0;
                 ring.Push(Now(ref now), RecordingField.AnalogKey, index, code, 0);
@@ -888,9 +983,9 @@ namespace PadForge.Common.Recording
             int kept = 0;
             for (int k = 0; k < count; k++)
             {
-                int code = keys.Codes[k];
+                int code = codes[k];
                 if ((uint)code >= AnalogKeyInputState.CodeCount) continue;
-                int depth = Bits(keys.Depths[k]);
+                int depth = Bits(depths[k]);
                 if (depth != t.AnalogDepth[code])
                 {
                     t.AnalogDepth[code] = depth;
@@ -899,6 +994,31 @@ namespace PadForge.Common.Recording
                 t.AnalogCodes[kept++] = code;
             }
             t.AnalogCount = kept;
+        }
+
+        /// <summary>Fills the track's masked keys with the ones a pass holds
+        /// and answers how many they are. The typed keys that nothing reads
+        /// are one key, as deep as the deepest of them, so a key that sticks,
+        /// trembles or never reaches the bottom still shows.</summary>
+        private int Masked(int[] codes, float[] depths, int count, InputTrack t)
+        {
+            int kept = 0, typed = -1;
+            for (int k = 0; k < count; k++)
+            {
+                int code = Written(t, RecordingField.AnalogKey, codes[k]);
+                if (code == TypedKey)
+                {
+                    if (typed >= 0)
+                    {
+                        t.MaskedDepths[typed] = Math.Max(t.MaskedDepths[typed], depths[k]);
+                        continue;
+                    }
+                    typed = kept;
+                }
+                t.MaskedCodes[kept] = code;
+                t.MaskedDepths[kept++] = depths[k];
+            }
+            return kept;
         }
 
         /// <summary>Records that a device's read failed or its handle was
@@ -1022,6 +1142,23 @@ namespace PadForge.Common.Recording
             ring.Commit();
         }
 
+        /// <summary>A key the on-screen keyboard types into a slot's keyboard
+        /// on this pass. No mapping sends it, so with the switch on the
+        /// slot's frame holds a letter or a number as
+        /// <see cref="TypedKey"/>. Poll thread only.</summary>
+        internal void TypedOnScreen(int slot, int key)
+        {
+            if (!IsTypedKeyIndex(key)) return;
+            var track = _outputs[slot];
+            if (track.TypedPass != _pass)
+            {
+                track.TypedPass = _pass;
+                track.TypedDigits = track.TypedLetters = 0;
+            }
+            if (key < 64) track.TypedDigits |= 1UL << key;
+            else track.TypedLetters |= 1UL << (key - 64);
+        }
+
         internal void OutKbm(int slot, in KbmRawState k)
         {
             if ((Parts & RecordingParts.Output) == 0) return;
@@ -1029,10 +1166,17 @@ namespace PadForge.Common.Recording
             var last = track.Last;
             var ring = Ring;
             long now = 0;
-            Keys(ring, ref now, slot, 0, k.Keys0, last);
-            Keys(ring, ref now, slot, 1, k.Keys1, last);
+            ulong keys0 = k.Keys0, keys1 = k.Keys1, keys3 = k.Keys3;
+            if (MaskTypedKeys && track.TypedPass == _pass && ((keys0 & track.TypedDigits) | (keys1 & track.TypedLetters)) != 0)
+            {
+                keys0 &= ~track.TypedDigits;
+                keys1 &= ~track.TypedLetters;
+                keys3 |= 1UL << (TypedKey - 192);
+            }
+            Keys(ring, ref now, slot, 0, keys0, last);
+            Keys(ring, ref now, slot, 1, keys1, last);
             Keys(ring, ref now, slot, 2, k.Keys2, last);
-            Keys(ring, ref now, slot, 3, k.Keys3, last);
+            Keys(ring, ref now, slot, 3, keys3, last);
             if (k.MouseButtons != last.MouseButtons)
             {
                 last.MouseButtons = k.MouseButtons;

@@ -474,6 +474,30 @@ namespace PadForge.Common.Input
             catch { return 0; }
         }
 
+        [DllImport("user32.dll")]
+        private static extern int GetKeyboardLayoutList(int nBuff, [Out] IntPtr[] lpList);
+
+        /// <summary>The keyboard layouts the signed-in user has, or none when
+        /// Windows does not say.</summary>
+        internal static IntPtr[] Layouts()
+        {
+            try
+            {
+                var layouts = new IntPtr[GetKeyboardLayoutList(0, null)];
+                int count = GetKeyboardLayoutList(layouts.Length, layouts);
+                return count == layouts.Length ? layouts : layouts.AsSpan(0, Math.Min(count, layouts.Length)).ToArray();
+            }
+            catch { return Array.Empty<IntPtr>(); }
+        }
+
+        /// <summary>The virtual key <paramref name="layout"/> gives a scan
+        /// code, 0 when it gives none.</summary>
+        internal static int KeyAt(int scan, IntPtr layout)
+        {
+            try { return (int)MapVirtualKeyExW((uint)scan, MAPVK_VSC_TO_VK_EX, layout); }
+            catch { return 0; }
+        }
+
         /// <summary>The calling thread's input layout, the one PadForge's own
         /// window types through, for the preview's legends.</summary>
         internal static IntPtr UiLayout()

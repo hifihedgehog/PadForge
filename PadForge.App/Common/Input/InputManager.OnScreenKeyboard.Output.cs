@@ -204,8 +204,11 @@ namespace PadForge.Common.Input
                     if (o.Slot >= 0 && o.Slot < MaxPads)
                     {
                         var cause = OnScreenKeyboardCause();
+                        var rec = Recording.RecordingCapture.Active;
                         foreach (var vk in o.Keys)
                         {
+                            // A key a mapping holds as well is the mapping's.
+                            if (rec != null && !CombinedKbmRawStates[o.Slot].GetKey(vk)) rec.TypedOnScreen(o.Slot, vk);
                             CombinedKbmRawStates[o.Slot].SetKey(vk, true);
                             if (!cause.IsOwn) CombinedKbmCauses[o.Slot].MarkKey(vk, cause);
                         }

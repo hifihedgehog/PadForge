@@ -286,7 +286,8 @@ namespace PadForge.Services
         /// <summary>Whether a keyboard's letter and number keys that no
         /// mapping and no macro reads are written as one key
         /// (<see cref="RecordingCapture.TypedKey"/>). Off unless the user
-        /// turns it on.</summary>
+        /// turns it on. The minute kept follows as it goes on: a file saved
+        /// from it says it holds no typed key.</summary>
         internal bool MaskTypedKeys
         {
             get => _mask;
@@ -297,6 +298,15 @@ namespace PadForge.Services
                 if (capture == null) return;
                 if (value) RefreshKeyMasks(capture);
                 capture.MaskTypedKeys = value;
+                if (!value) return;
+                Post(() =>
+                {
+                    if (_live == null || !ReferenceEquals(_capture, capture)) return;
+                    Flush();
+                    if (_live == null) return;
+                    _rolling?.Mask();
+                    capture.Mask(_live);
+                });
             }
         }
 
@@ -659,12 +669,13 @@ namespace PadForge.Services
 
         private void RefreshKeyMasks(RecordingCapture capture)
         {
+            capture.TypedAnalogKeys = Host.TypedAnalogKeys();
             int count = capture.DeviceCount;
             for (int i = 0; i < count; i++)
             {
                 var track = capture.Track(i);
                 var device = track.Device;
-                if (device != null && device.IsKeyboard) track.KeysRead = Host.KeysRead(device);
+                if (device != null && (device.IsKeyboard || device.CapType == InputDeviceType.AnalogKeyboard)) track.KeysRead = Host.KeysRead(device);
             }
         }
 
@@ -1158,6 +1169,9 @@ namespace PadForge.Services
                 if (sideAt >= _sideBatch.Count || (at < count && _drain[at].Ticks <= _sideBatch[sideAt].Ticks))
                 {
                     ref RecordingEntry e = ref _drain[at++];
+                    // A pass that ran as the switch went on can still name a
+                    // typed key.
+                    if (_mask) capture.Mask(ref e);
                     _live.Fold(in e);
                     rolling?.Add(in e);
                     if (file == null) continue;
@@ -1417,6 +1431,21 @@ namespace PadForge.Services
             }
 
             public ref RecordingEntry At(int index) => ref _entries[(_start + index) % _entries.Length];
+
+            /// <summary>Writes the typed keys held here as one key, for a
+            /// switch that went on after they were pressed.</summary>
+            public void Mask()
+            {
+                var seen = new RecordingState();
+                seen.CopyFrom(Base);
+                for (int i = 0; i < _count; i++)
+                {
+                    ref RecordingEntry e = ref At(i);
+                    seen.Fold(in e);
+                    Capture.Mask(ref e, seen);
+                }
+                Capture.Mask(Base);
+            }
 
             public RecordingSideEvent[] SideEvents() => _side.ToArray();
         }

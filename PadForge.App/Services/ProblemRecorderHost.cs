@@ -9,7 +9,10 @@ using System.Text.RegularExpressions;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Common.Input.Peripherals;
+using PadForge.Common.Recording;
 using PadForge.Engine;
+using PadForge.Engine.Common.AnalogKeyboard;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Engine.Privacy;
 using PadForge.Engine.Recording;
@@ -507,6 +510,7 @@ namespace PadForge.Services
         }
 
         private static readonly Regex ButtonWord = new(@"\bButton (\d{1,3})\b", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+        private static readonly Regex AnalogKeyWord = new(@"\bAnalog Key (\d{1,4})\b", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
         public virtual void SettingsLines(PrivacyScrubber scrubber, List<string> into)
         {
@@ -637,18 +641,21 @@ namespace PadForge.Services
 
         /// <summary>
         /// The key indexes of a keyboard that a mapping row, a layer's
-        /// input, a menu or a macro names, as 256 bits. With the switch that
-        /// hides typed letters and numbers on, the keys set here are still
-        /// written as pressed.
+        /// input, a menu or a macro names, as 256 bits, or an analog
+        /// keyboard's key codes the same way, as many as there are codes.
+        /// With the switch that hides typed letters and numbers on, the keys
+        /// set here are still written as pressed.
         /// </summary>
         public virtual ulong[] KeysRead(UserDevice keyboard)
         {
-            var bits = new ulong[4];
+            bool analog = keyboard.CapType == InputDeviceType.AnalogKeyboard;
+            var word = analog ? AnalogKeyWord : ButtonWord;
+            var bits = new ulong[analog ? AnalogKeyInputState.CodeCount / 64 : 4];
             string guid = keyboard.InstanceGuidString;
             var sets = SettingsManager.SlotMappingSets;
             if (sets != null)
                 foreach (var set in sets)
-                    if (set != null) KeyUse.Collect(set, guid, bits);
+                    if (set != null) KeyUse.Collect(set, guid, bits, word);
 
             var engine = Engine;
             if (engine != null)
@@ -659,32 +666,56 @@ namespace PadForge.Services
                     foreach (var macro in macros)
                     {
                         if (macro == null) continue;
-                        if (macro.TriggerDeviceGuid == keyboard.InstanceGuid)
+                        if (!analog && macro.TriggerDeviceGuid == keyboard.InstanceGuid)
                             foreach (int button in macro.TriggerRawButtons ?? Array.Empty<int>()) KeyUse.Set(bits, button);
                         foreach (var entry in macro.GetTriggerInputEntries())
-                            if (entry != null && entry.DeviceGuid == keyboard.InstanceGuid) KeyUse.Set(bits, entry.RawButton);
+                        {
+                            if (entry == null || entry.DeviceGuid != keyboard.InstanceGuid) continue;
+                            if (!analog) KeyUse.Set(bits, entry.RawButton);
+                            else if (SourceCoercion.TryParseAnalogKey(entry.SourceDescriptor, out int code)) KeyUse.Set(bits, code);
+                        }
                         foreach (var variable in Snapshot(new List<MacroExpressionVariable>(macro.TriggerExpressionVariables)))
-                            if (variable != null) KeyUse.Collect(variable, guid, bits);
+                            if (variable != null) KeyUse.Collect(variable, guid, bits, word);
                     }
                 }
             }
             return bits;
         }
 
+        /// <summary>The analog keys that type a letter or a number on a
+        /// keyboard layout of this PC, as bits by key code. A key's code is
+        /// its place on a US keyboard, and a French one has M where the US
+        /// one has the semicolon.</summary>
+        public virtual ulong[] TypedAnalogKeys() => TypedAnalogKeys(KbmHidKeyMap.Layouts(), KbmHidKeyMap.KeyAt);
+
+        internal static ulong[] TypedAnalogKeys(IntPtr[] layouts, Func<int, IntPtr, int> keyAt)
+        {
+            var bits = new ulong[4];
+            for (int code = 1; code < 256; code++)
+            {
+                int scan = AnalogKeyCodes.Ps2Scancode(code);
+                if (scan == 0) continue;
+                foreach (IntPtr layout in layouts)
+                    if (RecordingCapture.IsTypedKeyIndex(keyAt(scan, layout))) KeyUse.Set(bits, code);
+            }
+            return bits;
+        }
+
         /// <summary>Walks settings objects for the inputs they name on one
-        /// device: every text that says "Button N" beside that device's GUID,
-        /// or beside no GUID at all, which means any device.</summary>
+        /// device: every text that says "Button N", or the word asked for,
+        /// beside that device's GUID, or beside no GUID at all, which means
+        /// any device.</summary>
         internal static class KeyUse
         {
             private static readonly Dictionary<Type, PropertyInfo[]> Properties = new();
 
             internal static void Set(ulong[] bits, int index)
             {
-                if ((uint)index < 256) bits[index >> 6] |= 1UL << (index & 63);
+                if ((uint)index < (uint)bits.Length * 64) bits[index >> 6] |= 1UL << (index & 63);
             }
 
-            internal static void Collect(object root, string deviceGuid, ulong[] bits)
-                => Collect(root, deviceGuid, bits, 0);
+            internal static void Collect(object root, string deviceGuid, ulong[] bits, Regex word = null)
+                => Collect(root, deviceGuid, bits, word ?? ButtonWord, 0);
 
             private static PropertyInfo[] PropertiesOf(Type type)
             {
@@ -705,7 +736,7 @@ namespace PadForge.Services
                 }
             }
 
-            private static void Collect(object node, string deviceGuid, ulong[] bits, int depth)
+            private static void Collect(object node, string deviceGuid, ulong[] bits, Regex word, int depth)
             {
                 if (node == null || depth > 6) return;
                 if (node is IEnumerable items and not string)
@@ -713,7 +744,7 @@ namespace PadForge.Services
                     try
                     {
                         foreach (object item in items)
-                            if (item != null && item is not string && !item.GetType().IsPrimitive) Collect(item, deviceGuid, bits, depth + 1);
+                            if (item != null && item is not string && !item.GetType().IsPrimitive) Collect(item, deviceGuid, bits, word, depth + 1);
                     }
                     catch (InvalidOperationException) { }
                     return;
@@ -743,13 +774,13 @@ namespace PadForge.Services
                         }
                         else (texts ??= new List<string>()).Add(text);
                     }
-                    else Collect(value, deviceGuid, bits, depth + 1);
+                    else Collect(value, deviceGuid, bits, word, depth + 1);
                 }
                 // An input beside another device's GUID alone is that
                 // device's. Beside this one's, or beside none, it counts.
                 if (texts == null || (namesOther && !namesDevice)) return;
                 foreach (string text in texts)
-                    foreach (Match match in ButtonWord.Matches(text))
+                    foreach (Match match in word.Matches(text))
                         if (int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int index)) Set(bits, index);
             }
         }

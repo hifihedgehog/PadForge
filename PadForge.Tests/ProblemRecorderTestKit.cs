@@ -69,6 +69,10 @@ namespace PadForge.Tests
         public override void ControllerLines(PrivacyScrubber scrubber, List<string> into) => into.AddRange(Controllers);
         public override void SettingsLines(PrivacyScrubber scrubber, List<string> into) => into.AddRange(SettingsPart);
         public override ulong[] KeysRead(UserDevice keyboard) => Read.TryGetValue(keyboard.InstanceGuid, out var bits) ? bits : new ulong[4];
+        /// <summary>The analog keys that type a letter on this PC's layouts,
+        /// none unless a test says so.</summary>
+        internal ulong[] TypedHere;
+        public override ulong[] TypedAnalogKeys() => TypedHere;
         public override List<(long Ticks, string Line)> History() => Lines;
         /// <summary>The program in front, or null for none known.</summary>
         internal string FrontPath;

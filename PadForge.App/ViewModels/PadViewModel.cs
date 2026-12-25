@@ -1762,9 +1762,11 @@ namespace PadForge.ViewModels
             }
 
             // Field-provable delivery (the first attempt shipped with no
-            // way to tell whether typing reached the filter at all).
+            // way to tell whether typing reached the filter at all). The
+            // length of the search and not its words: the line goes into a
+            // problem recording, which can be told to hold nothing typed.
             PadForge.Engine.SdlDiagLog.WriteLine(
-                $"MAPFILTER slot={PadIndex} search=\"{_mappingInputSearch}\" scope={_mappingSurfaceScope} surfaces={(OutputType == VirtualControllerType.KeyboardMouse ? KbmConfig?.Surfaces ?? "n/a" : "n/a")} hiddenDevices={HiddenPickerDeviceKeys.Count} rowsShown={(shown < 0 ? "n/a" : shown.ToString())}/{Mappings.Count}");
+                $"MAPFILTER slot={PadIndex} searchLength={_mappingInputSearch?.Length ?? 0} scope={_mappingSurfaceScope} surfaces={(OutputType == VirtualControllerType.KeyboardMouse ? KbmConfig?.Surfaces ?? "n/a" : "n/a")} hiddenDevices={HiddenPickerDeviceKeys.Count} rowsShown={(shown < 0 ? "n/a" : shown.ToString())}/{Mappings.Count}");
 
             OnPropertyChanged(nameof(MappingPickerFilterActive));
             // The rows may be new objects (a rebuild ends here), so the

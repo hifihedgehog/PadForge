@@ -496,8 +496,13 @@ namespace PadForge.Views
                                 // For positive: threshold is slightly below recorded position.
                                 // For negative: threshold is slightly above recorded position.
                                 // This ensures the center rest position (~0.5) doesn't trigger.
+                                // A trigger rests at 0, so one recorded with a light pull fires
+                                // from a light pull, and from 0.6 at the latest. A wheel's pedal
+                                // can read as the center until it is first touched.
                                 float triggerThreshold = direction == AxisTriggerDirection.Positive
-                                    ? Math.Max(0.6f, currentNormalized - 0.05f)   // Must be well above center
+                                    ? PadForge.Common.Input.InputManager.AxisRestsAtZero("Axis " + i, ud)
+                                        ? Math.Min(0.6f, currentNormalized - 0.05f)
+                                        : Math.Max(0.6f, currentNormalized - 0.05f)   // Must be well above center
                                     : Math.Min(0.4f, currentNormalized + 0.05f);  // Must be well below center
 
                                 entries.Add(new TriggerButtonEntry
@@ -517,6 +522,12 @@ namespace PadForge.Views
 
             // Update live display if buttons are pressed.
             var combo = _recordedCombo.Look(entries);
+            // A trigger pulled on takes its point along, up to 0.6. A stick's
+            // point lies there or beyond.
+            foreach (var held in entries)
+                if (held.IsAxis && held.AxisDirection == AxisTriggerDirection.Positive && held.AxisThreshold <= 0.6f
+                    && combo.Find(k => IsPartOf(held, k)) is { } kept && kept.AxisThreshold < held.AxisThreshold)
+                    kept.AxisThreshold = held.AxisThreshold;
             if (entries.Count > 0)
             {
                 _lastRecordedEntries = combo.ToArray();

@@ -246,5 +246,51 @@ namespace PadForge.Tests
                 () => pad.InputState.Povs[0] = 9000, () => pad.InputState.Povs[0] = -1);
             Assert.Equal(4500, Assert.Single(diagonal.Data.TriggerEntries).PovAngle);
         }
+
+        /// <summary>A trigger recorded with a light pull answers a light pull.
+        /// It took 60 percent of its way however lightly it was recorded, and
+        /// it takes that after a full pull. A wheel's pedal needs it after a
+        /// light one too, at whichever end it rests, and stays off where it
+        /// reads as the middle.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.Gamepad, 5, 0, 25, 32)]
+        [InlineData(InputDeviceType.Joystick, 2, 0, 55, 62)]
+        [InlineData(InputDeviceType.Joystick, 2, 65535, 55, 62)]
+        public void ATriggerRecordedLightly_AnswersALightPull(int type, int axis, int rest, int off, int on)
+        {
+            var device = Device(type, "Device");
+            void Pull(int percent) => device.InputState.Axis[axis] = Math.Abs(rest - 65535 * percent / 100);
+            void Answers(ProfileShortcutViewModel row, params (int Percent, bool Held)[] pulls)
+            {
+                foreach (var (percent, held) in pulls)
+                {
+                    Pull(percent);
+                    Assert.Equal((percent, held), (percent, Held(row)));
+                }
+                Pull(0);
+            }
+            Pull(0);
+            var light = Record(Guid.Empty, () => Pull(28), () => Pull(35), () => Pull(27), () => Pull(0));
+            Answers(light, (0, false), (off, false), (on, true), (100, true));
+            var full = Record(Guid.Empty, () => Pull(30), () => Pull(100), () => Pull(40), () => Pull(0));
+            Answers(full, (0, false), (55, false), (62, true), (100, true));
+        }
+
+        /// <summary>A stick rests in the middle, and the shortcut stays off
+        /// there, also when the stick was held to one side as Record was
+        /// clicked.</summary>
+        [Fact]
+        public void AStick_StaysOffInItsMiddle()
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            void Push(int to) => pad.InputState.Axis[0] = to;
+            var right = Record(Guid.Empty, () => Push(65535), () => Push(32768));
+            Assert.False(Held(right));
+            Push(65535);
+            Assert.True(Held(right));
+            Push(0);
+            var held = Record(Guid.Empty, () => Push(32768));
+            Assert.False(Held(held));
+        }
     }
 }

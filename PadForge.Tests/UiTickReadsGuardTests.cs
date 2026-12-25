@@ -149,6 +149,7 @@ namespace PadForge.Tests
             ["SettingsManager.FindDeviceByInstanceGuid"] = (Live, new[] { "_recordingMacro != null" }),
             ["engine.ReadAxisAsVolume"] = (Live, new[] { "_recordingMacro != null" }),
             ["engine.ReadAxisAsVolumeRaw"] = (Live, new[] { "_recordingMacro != null" }),
+            ["engine.HatValue"] = (Live, new[] { "_recordingMacro != null" }),
             ["SourceCoercion.LastRingConReadRequestTick"] = (Live, new[] { "_mcuPadOnline" }),
             ["engine.AudioBassDetector"] = (TickWrite, null),
             // The pad settings push (SaveViewModelToPadSetting) tells the read

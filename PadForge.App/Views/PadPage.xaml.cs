@@ -4111,6 +4111,9 @@ namespace PadForge.Views
                     // "" clears the dead mask.
                     foreach (var padVm in padVms)
                     {
+                        // A controller with a layer of this name of its own
+                        // keeps its macros on it.
+                        if (OwnSlotHasLayer(padVm, mask)) continue;
                         foreach (var mac in padVm.Macros)
                         {
                             if (mac == null || !string.Equals(mac.LayerMask, mask, StringComparison.Ordinal))
@@ -4235,6 +4238,18 @@ namespace PadForge.Views
                 if (PadForge.Common.Input.InputManager.PipeListContains(a.CycleLayers, mask)) return true;
             }
             return false;
+        }
+
+        /// <summary>True when <paramref name="padVm"/>'s own slot has the
+        /// layer <paramref name="mask"/>. The engine reads a macro's layer on
+        /// the macro's own slot first, so macros of such a pad belong to its
+        /// own layer, whatever happens to another slot's of the same
+        /// name.</summary>
+        private static bool OwnSlotHasLayer(PadViewModel padVm, string mask)
+        {
+            var sets = PadForge.Common.Input.SettingsManager.SlotMappingSets;
+            return sets != null && padVm.PadIndex >= 0 && padVm.PadIndex < sets.Length
+                && SlotDeclaresLayer(sets[padVm.PadIndex], mask);
         }
 
         /// <summary>True when a slot RELATED to <paramref name="ownSet"/>

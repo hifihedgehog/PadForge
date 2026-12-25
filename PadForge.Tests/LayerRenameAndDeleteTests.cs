@@ -234,6 +234,26 @@ namespace PadForge.Tests
             Assert.Equal(0x00FF00, KeyColor(other.Config, "Shift1", 0x06));
         }
 
+        /// <summary>Two controllers, each with a layer Shift1 and a macro
+        /// limited to it. Deleting the first one's layer turns its macro off
+        /// and to Any Layer. The second controller still has its layer, so
+        /// its macro stays on and limited to it.</summary>
+        [Fact]
+        public void Delete_KeepsTheMacros_OfAControllerThatStillHasTheLayer()
+        {
+            var (vm, _, set0, _) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Shift1") });
+            var first = new MacroItem { LayerMask = "Shift1", IsEnabled = true };
+            var second = new MacroItem { LayerMask = "Shift1", IsEnabled = true };
+            vm.Pads[0].Macros.Add(first);
+            vm.Pads[1].Macros.Add(second);
+
+            PadForge.Views.PadPage.ExecuteLayerDelete(set0, set0.ShiftActivators[0], "Shift1", vm.Pads);
+
+            // Positive control: the delete reached the macros.
+            Assert.Equal((false, ""), (first.IsEnabled, first.LayerMask));
+            Assert.Equal((true, "Shift1"), (second.IsEnabled, second.LayerMask));
+        }
+
         /// <summary>Slot 0's devices hold settings under Aim, left there by a
         /// build whose delete or rename did not take them along: slot 0 has
         /// no Aim layer. Renaming Shift1 to Aim replaces them with Shift1's,

@@ -174,7 +174,7 @@ namespace PadForge.Tests
 
             room.Deletes(0);
 
-            Assert.True(SettingsManager.GetAssignedSlots(pad).Contains(1));
+            Assert.Contains(1, SettingsManager.GetAssignedSlots(pad));
             Assert.False(room.Vm.Pads[1].HasAssignOffer);
         }
 

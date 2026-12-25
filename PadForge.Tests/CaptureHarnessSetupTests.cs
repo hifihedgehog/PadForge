@@ -2773,11 +2773,12 @@ function Get-Refused($statements, [string[]]$Allowed) {
 $injectionNeeds = @('Write-Host', 'New-Object', 'Out-Null', 'Set-StandInSerial')
 $checkNeeds = @('Write-Host', 'New-Object')
 $listNeeds = @()
-$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml', 'Set-StandInSerial', 'Set-StagedNfcTags', 'Set-StagedRemotePlay')
-# The three functions STEP 0 and the reused-file block share for the run's
-# copy: the stand-in serial, the named NFC tags, and Remote Play with its
-# devices.
+$reusedFileNeeds = @('Write-Host', 'Out-Null', 'Assert-SyntheticRowsClean', 'Read-SettingsXml', 'Save-SettingsXml', 'Set-StandInSerial', 'Remove-TestBoardPads', 'Set-StagedNfcTags', 'Set-StagedRemotePlay')
+# The four functions STEP 0 and the reused-file block share for the run's
+# copy: the stand-in serial, the test board's pads that leave it, the named
+# NFC tags, and Remote Play with its devices.
 $standInNeeds = @('Write-Host')
+$testBoardNeeds = @('Write-Host')
 $nfcTagNeeds = @('Write-Host', 'Out-Null', 'ForEach-Object')
 $remotePlayNeeds = @('Write-Host', 'Out-Null', 'ForEach-Object')
 # The guard's loader and saver, which the reused-file block calls. Each may
@@ -3049,6 +3050,7 @@ elseif ($Mode -eq 'reused') {
     $saver = Get-FunctionDefinition $guardAst 'Save-SettingsXml'
     $standIn = Get-FunctionDefinition $ast 'Set-StandInSerial'
     $standInTable = Get-TopAssignment $ast '$script:StandInSerials'
+    $testBoards = Get-FunctionDefinition $ast 'Remove-TestBoardPads'
     $nfcTags = Get-FunctionDefinition $ast 'Set-StagedNfcTags'
     $nfcTagList = Get-TopAssignment $ast '$script:StagedNfcTags'
     $remotePlay = Get-FunctionDefinition $ast 'Set-StagedRemotePlay'
@@ -3057,6 +3059,7 @@ elseif ($Mode -eq 'reused') {
     $result.Refused = @(Get-Refused @($tail) $reusedFileNeeds) + @(Get-Refused @($check) $checkNeeds) + @(Get-Refused @($list) $listNeeds) +
         @(Get-Refused @($loader) $loaderNeeds) + @(Get-Refused @($saver) $saverNeeds) +
         @(Get-Refused @($standIn) $standInNeeds) + @(Get-Refused @($standInTable) $listNeeds) +
+        @(Get-Refused @($testBoards) $testBoardNeeds) +
         @(Get-Refused @($nfcTags) $nfcTagNeeds) + @(Get-Refused @($nfcTagList) $listNeeds) +
         @(Get-Refused @($remotePlay) $remotePlayNeeds) + @(Get-Refused @($remotePlayList, $pairedPc) $listNeeds)
     $cases = @()
@@ -3070,6 +3073,7 @@ elseif ($Mode -eq 'reused') {
         . ([scriptblock]::Create($saver.Extent.Text))
         . ([scriptblock]::Create($standInTable.Extent.Text))
         . ([scriptblock]::Create($standIn.Extent.Text))
+        . ([scriptblock]::Create($testBoards.Extent.Text))
         . ([scriptblock]::Create($nfcTagList.Extent.Text))
         . ([scriptblock]::Create($nfcTags.Extent.Text))
         . ([scriptblock]::Create($pairedPc.Extent.Text))

@@ -11,7 +11,7 @@ namespace PadForge.Tests
     /// (NicholasSlattery/sony-head-tracker tests/descriptor_tests.cpp), so
     /// our pure decoder is locked to the behavior the reference proved on
     /// hardware. The wrapper tests lock the stale-window contract and the
-    /// single ingest-time frame remap.
+    /// single ingest-time frame remap, which follows the protocol's axes.
     /// </summary>
     public class HeadsetMotionTests
     {
@@ -293,24 +293,31 @@ namespace PadForge.Tests
 
         // ── Wrapper: single-seam frame remap ──
 
-        [Fact]
-        public void FrameRemap_ReferenceMapAppliedAtIngest()
+        /// <summary>The headset's axes (X out of the right ear, Y out of the
+        /// nose, Z out of the top of the head) and the axis and sign a
+        /// controller has for the same movement: looking up is pitch, turning
+        /// to the left yaw, and leaning to the left roll, each positive.</summary>
+        [Theory]
+        [InlineData(1, 0, 0, 1, 0, 0)]   // looks up
+        [InlineData(0, 0, 1, 0, 1, 0)]   // turns to the left
+        [InlineData(0, 1, 0, 0, 0, -1)]  // leans to the right
+        public void FrameRemap_AHeadMovesTheAxisAControllerWould(
+            double x, double y, double z, float pitch, float yaw, float roll)
         {
-            // Reference types.hpp: source {1,0,2}, sign {-1,+1,-1}, where
-            // out[i] = in[source[i]] * sign[i] (math.cpp remap), applied to
-            // gyro and accel alike (orientation.cpp:18-20).
+            // The headset sends its orientation, and its own gyro field stays at
+            // zero. A tenth of a radian in 40 ms is 2.5 rad/s.
             long now = 0;
             using var dev = MakeDevice(() => now);
             dev.AttachForTest();
-            dev.InjectSample(new double[] { 1, 2, 3 }, new double[] { 4, 5, 6 });
+            var rate = new double[3];
+            dev.SynthesizeGyroFromRotation(0, 0, 0, now, rate);
+            now += System.Diagnostics.Stopwatch.Frequency * 40 / 1000;
+            Assert.True(dev.SynthesizeGyroFromRotation(x * 0.1, y * 0.1, z * 0.1, now, rate));
+            dev.InjectSample(rate, new double[] { x, y, z });
             var state = dev.GetCurrentState();
-            Assert.NotNull(state);
-            Assert.Equal(-2f, state.Gyro[0], 5);
-            Assert.Equal(1f, state.Gyro[1], 5);
-            Assert.Equal(-3f, state.Gyro[2], 5);
-            Assert.Equal(-5f, state.Accel[0], 5);
-            Assert.Equal(4f, state.Accel[1], 5);
-            Assert.Equal(-6f, state.Accel[2], 5);
+            Assert.Equal(new[] { pitch * 2.5f, yaw * 2.5f, roll * 2.5f }, state.Gyro, (a, b) => Math.Abs(a - b) < 1e-4f);
+            // An upright headset's gravity lies on y, as an SDL controller's.
+            Assert.Equal(new[] { pitch, yaw, roll }, state.Accel, (a, b) => Math.Abs(a - b) < 1e-4f);
         }
 
         // ── Native layout guards ──

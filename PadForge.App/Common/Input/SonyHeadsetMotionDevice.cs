@@ -38,13 +38,17 @@ namespace PadForge.Common.Input
 
         // Ingest-time frame remap into the SDL native frame, the single
         // sign/order seam for this source (feedback_axis_sign_multilayer).
-        // Reference types.hpp FilterConfig.axes: YXZ order with X and Z
-        // inverted, the map proven for WH-1000XM5 head tracking, applied
-        // by the reference to angular velocity and acceleration alike
-        // (orientation.cpp:18-20, math.cpp remap). Hypothesis-under-test
-        // for the gyro-aim feel until real hardware confirms it.
-        private static readonly int[] MapIndex = { 1, 0, 2 };
-        private static readonly float[] MapSign = { -1f, 1f, -1f };
+        // The protocol's X runs out of the right ear, Y out of the nose and Z
+        // out of the top of the head, and a rotation is right-handed about each
+        // (Android's SensorEvent.java, TYPE_HEAD_TRACKER). SDL's x runs to the
+        // right, y up and z toward the player (SDL_sensor.h), so a nod is index
+        // 0, a turn 1 and a lean 2. SonyXM5's HeadTracker.swift changes a
+        // WH-1000XM5's rotation the same way. The map in sony-head-tracker's
+        // types.hpp gives roll, pitch and yaw in OpenTrack's order and signs.
+        // Sony's earbuds hold the sensor tilted about X by 41 to 45 degrees, so
+        // a turn moves yaw and roll there.
+        private static readonly int[] MapIndex = { 0, 2, 1 };
+        private static readonly float[] MapSign = { 1f, 1f, -1f };
 
         private readonly object _stateLock = new();
         private CustomInputState _state;

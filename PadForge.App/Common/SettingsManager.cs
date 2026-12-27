@@ -984,14 +984,18 @@ namespace PadForge.Common.Input
         /// declares. Without it the generator fell through to the standard
         /// gamepad fields, which that surface never reads, and the slot came up
         /// with no automap at all.</param>
+        /// <param name="pedalsByPlace">Gives each pedal of a wheel the trigger
+        /// of its place in the list, as the automap did through 7.0.0. A device
+        /// mapped then still has those rows (DeviceService.MadeOn).</param>
         public static PadSetting CreateDefaultPadSetting(UserDevice ud,
             Engine.VirtualControllerType outputType = Engine.VirtualControllerType.Xbox,
             string profileId = null,
-            ViewModels.ExtendedSlotConfig extended = null)
+            ViewModels.ExtendedSlotConfig extended = null,
+            bool pedalsByPlace = false)
             => CreateDefaultPadSetting(ud, outputType, profileId, extended,
                 ud == null ? null
                 : ud.CapType == InputDeviceType.TwitchChat ? Common.Input.Twitch.ChatGamepadPlacement.For()
-                : Common.Input.BlissBoxRuntime.GamepadMapFor(ud));
+                : Common.Input.BlissBoxRuntime.GamepadMapFor(ud), pedalsByPlace);
 
         /// <param name="placement">Where the device puts its inputs in SDL's
         /// gamepad layout: the controller in a Bliss-Box port read raw
@@ -1004,7 +1008,8 @@ namespace PadForge.Common.Input
 
         internal static PadSetting CreateDefaultPadSetting(UserDevice ud,
             Engine.VirtualControllerType outputType, string profileId,
-            ViewModels.ExtendedSlotConfig extended, Engine.Common.GamepadPlacement placement)
+            ViewModels.ExtendedSlotConfig extended, Engine.Common.GamepadPlacement placement,
+            bool pedalsByPlace = false)
         {
             var ps = new PadSetting();
 
@@ -1191,9 +1196,27 @@ namespace PadForge.Common.Input
                         if (Ax(sx) is { } x) ps.SetRawMapping($"RawAxis{slotX[g]}", x);
                         if (Ax(sx + 1) is { } y) ps.SetRawMapping($"RawAxis{slotY[g]}", y);
                     }
+                    // A pedal has the trigger a player presses for it. The
+                    // page lists the accelerator first, so by its place it
+                    // would have the left one, as it had through 7.0.0.
+                    var pedals = pedalsByPlace ? []
+                        : HMaestroProfileCatalog.PedalsOf(profileId, extended.ThumbstickCount, extended.TriggerCount);
+                    int TriggerFor(int t)
+                    {
+                        const int left = 2, right = 5;
+                        return (t < pedals.Length ? pedals[t]?.Role : null) switch
+                        {
+                            HIDMaestro.HMAxisRole.Accelerator or HIDMaestro.HMAxisRole.Throttle => right,
+                            // A rudder set has a brake under each foot, the
+                            // right one listed first.
+                            HIDMaestro.HMAxisRole.Brake => pedals.Skip(t + 1).Any(p => p?.Role == HIDMaestro.HMAxisRole.Brake) ? right : left,
+                            HIDMaestro.HMAxisRole.Clutch => -1,
+                            _ => t switch { 0 => left, 1 => right, _ => -1 },
+                        };
+                    }
                     for (int t = 0; t < slotTrig.Length; t++)
                     {
-                        int st = t < srcInterleave ? t * 3 + 2 : -1;
+                        int st = TriggerFor(t);
                         if (st >= 0 && Ax(st) is { } trigger) ps.SetRawMapping($"RawAxis{slotTrig[t]}", trigger);
                     }
                     for (int b = 0; b < extended.ButtonCount; b++)

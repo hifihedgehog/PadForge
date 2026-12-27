@@ -12,6 +12,7 @@ using PadForge.Engine.RemoteLink;
 using PadForge.Models2D;
 using PadForge.Services;
 using PadForge.ViewModels;
+using HIDMaestro;
 using Xunit;
 
 namespace PadForge.Tests
@@ -402,6 +403,101 @@ namespace PadForge.Tests
                 pad.ProfileId = preset;
                 Assert.Equal(mine, RawRows());
             }
+        }
+
+        /// <summary>A gamepad's right trigger is the accelerator of a wheel or
+        /// a pedal set and its left one the brake, whichever row each pedal
+        /// has. A clutch gets no input. The T-Rudder has a brake under each
+        /// foot, and each trigger has the one on its side. A controller saved
+        /// through 7.0.0 has other rows on some wheels, and a gamepad put on it
+        /// is mapped the same way.</summary>
+        [Fact]
+        public void AGamepadsRightTriggerIsTheAcceleratorAndItsLeftOneTheBrake()
+        {
+            NumberedSlotWithAGamepad(null, out _);
+            var wrong = new List<string>();
+            int accelerators = 0;
+            foreach (var profile in HMaestroProfileCatalog.ExtendedProfiles)
+                foreach (var rows in new[] { HMaestroProfileCatalog.RowsOf(profile), HMaestroProfileCatalog.SavedRowsOf(profile) })
+                {
+                    var layout = new ExtendedSlotConfig { TriggerCount = 0, ThumbstickCount = rows.Sticks.Length };
+                    layout.TriggerCount = rows.Triggers.Length;
+                    layout.ComputeAxisLayout(out _, out _, out int[] triggers);
+                    var made = Raw(SettingsManager.CreateDefaultPadSetting(SettingsManager.FindDeviceByInstanceGuid(Dev),
+                        VirtualControllerType.Extended, profile.Id, layout));
+                    foreach (var pedal in profile.AsWheel()?.Pedals ?? profile.AsPedals()?.Pedals ?? [])
+                    {
+                        int row = Array.IndexOf(rows.Triggers, pedal.Axis);
+                        if (row < 0) continue;
+                        string expected = pedal.Role switch
+                        {
+                            HMAxisRole.Accelerator or HMAxisRole.Throttle => "Axis 5",
+                            HMAxisRole.Brake when profile.Id == "thrustmaster-t-rudder-pedals" && rows.Triggers.Length == 2 && pedal.Axis == HMAxis.X => "Axis 5",
+                            HMAxisRole.Brake => "Axis 2",
+                            _ => null,
+                        };
+                        string got = made.GetValueOrDefault("RawAxis" + triggers[row]);
+                        if (got != expected) wrong.Add($"{profile.Id}, {pedal.Role} on {pedal.Axis}: {got ?? "nothing"}");
+                        if (pedal.Role == HMAxisRole.Accelerator) accelerators++;
+                    }
+                }
+            Assert.Equal(Array.Empty<string>(), wrong);
+            Assert.True(accelerators > 40, accelerators.ToString());
+        }
+
+        /// <summary>The slot on a wheel's preset as 7.0.0 saved it: the sticks
+        /// and triggers of the preset's page then, and the rows of an automap
+        /// that gave the pedals the triggers in the order of the page.</summary>
+        private static PadViewModel WheelMappedThrough700(string wheel, int sticks, int triggers, string pedals, out SettingsService service)
+        {
+            var pad = NumberedSlotWithAGamepad(null, out service);
+            pad.ProfileId = wheel;
+            var layout = pad.ExtendedConfig;
+            layout.TriggerCount = 0;
+            (layout.ThumbstickCount, layout.TriggerCount) = (sticks, triggers);
+            layout.ComputeAxisLayout(out _, out _, out int[] at);
+            var ps = SettingsManager.CreateDefaultPadSetting(SettingsManager.FindDeviceByInstanceGuid(Dev), VirtualControllerType.Extended, wheel, layout);
+            foreach (int trigger in at) ps.SetRawMapping("RawAxis" + trigger, null);
+            foreach (string row in pedals.Split(", ")) ps.SetRawMapping(row.Split('=')[0], row.Split('=')[1]);
+            ps.FlushRawMappings();
+            ps.UpdateChecksum();
+            SettingsManager.UserSettings.Items[0].SetPadSetting(ps);
+            SettingsManager.SlotMappingSets[Pad].Rows.Clear();
+            SettingsService.RefreshMappingSetsFromLegacy();
+            Assert.Contains(pedals, RawRows());
+            return pad;
+        }
+
+        /// <summary>A gamepad that 7.0.0 mapped on a wheel keeps its rows, and
+        /// they count as the automap's: another preset maps it again. The
+        /// accelerator and the brake were the G29's two trigger rows and the
+        /// G920's, and the T150's were the clutch and the accelerator.</summary>
+        [Theory]
+        [InlineData("logitech-g29", 1, 2, "RawAxis2=Axis 2, RawAxis3=Axis 5")]
+        [InlineData("logitech-g920", 2, 2, "RawAxis2=Axis 2, RawAxis3=Axis 3, RawAxis4=Axis 4, RawAxis5=Axis 5")]
+        [InlineData("thrustmaster-t150", 0, 2, "RawAxis0=Axis 2, RawAxis1=Axis 5")]
+        public void AGamepadMappedOnAWheelThrough700IsMappedAgain(string wheel, int sticks, int triggers, string pedals)
+        {
+            foreach (string next in new[] { Numbered, "logitech-f310", "thrustmaster-t300rs", SInput })
+            {
+                var pad = WheelMappedThrough700(wheel, sticks, triggers, pedals, out _);
+                pad.ProfileId = next;
+                Assert.Equal(Automap(next, next == SInput ? null : pad.ExtendedConfig), RawRows());
+            }
+        }
+
+        /// <summary>The input a row had in 7.0.0 is the one that stays off when
+        /// the user cleared the row. The accelerator's was the left
+        /// trigger, and the right one goes on to the next preset.</summary>
+        [Fact]
+        public void APedalClearedOnAWheelThrough700TakesItsOwnTriggerAlong()
+        {
+            var pad = WheelMappedThrough700("logitech-g29", 1, 2, "RawAxis2=Axis 2, RawAxis3=Axis 5", out _);
+            Empty("RawAxis2");
+            pad.ProfileId = Numbered;
+            string all = Automap(Numbered, pad.ExtendedConfig);
+            Assert.Contains("=Axis 5", all);
+            Assert.Equal(Without("Axis 2", all), RawRows());
         }
 
         /// <summary>A preset on which the automap has no row for a gamepad

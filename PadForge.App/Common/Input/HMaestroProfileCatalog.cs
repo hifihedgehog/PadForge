@@ -268,6 +268,20 @@ namespace PadForge.Common.Input
         internal static AxisRows RowsFor(AxisRows page, AxisRows saved, int sticks, int triggers)
             => !page.Fit(sticks, triggers) && saved.Fit(sticks, triggers) ? saved : page;
 
+        /// <summary>The pedal behind each trigger row of a controller with this
+        /// many sticks and triggers, null for a row that moves none. Empty for a
+        /// preset without pedals, and for a controller whose counts the user
+        /// set.</summary>
+        internal static HMPedal[] PedalsOf(string profileId, int sticks, int triggers)
+        {
+            var profile = GetProfileById(profileId);
+            var pedals = profile?.AsWheel()?.Pedals ?? profile?.AsPedals()?.Pedals;
+            if (pedals is not { Count: > 0 }) return [];
+            var rows = RowsFor(RowsOf(profile), SavedRowsOf(profile), sticks, triggers);
+            return rows.Fit(sticks, triggers)
+                ? rows.Triggers.Select(axis => pedals.FirstOrDefault(p => p.Axis == axis)).ToArray() : [];
+        }
+
         /// <summary>The rows of a controller that was saved with HIDMaestro's
         /// lists: those of <see cref="SavedLists"/>, and the preset's own for
         /// every other one. A report made from the counts of the page has no

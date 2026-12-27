@@ -636,9 +636,10 @@ namespace PadForge.Services
         /// port's through <paramref name="map"/>
         /// (BlissBoxRuntime.MapFor).</summary>
         private static PadSetting DefaultOn(UserDevice ud, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map,
-            Engine.VirtualControllerType outputType, string profileId, ViewModels.ExtendedSlotConfig layout = null)
-            => map != null ? SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout, map)
-                : SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout);
+            Engine.VirtualControllerType outputType, string profileId, ViewModels.ExtendedSlotConfig layout = null,
+            bool pedalsByPlace = false)
+            => map != null ? SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout, map, pedalsByPlace)
+                : SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout, pedalsByPlace);
 
         /// <summary>Writes <see cref="UserSetting.BlissBoxKeptTargets"/>, null
         /// for none.</summary>
@@ -695,7 +696,7 @@ namespace PadForge.Services
                 var ps = us.GetPadSetting();
                 if (ud == null || ps == null) continue;
                 var map = PadForge.Common.Input.BlissBoxRuntime.MapFor(us, ud);
-                var made = DefaultOn(ud, map, outputType, fromProfileId, fromLayout);
+                var made = MadeOn(rows, ud, map, outputType, fromProfileId, fromLayout);
                 var stay = new ClearedRows(new(StringComparer.Ordinal), new(StringComparer.Ordinal));
 
                 bool Empty(string target) => string.IsNullOrEmpty(SettingsManager.IsRawPosition(target) ? ps.GetRawMapping(target) : Field(ps, target))
@@ -851,6 +852,20 @@ namespace PadForge.Services
                 && r.Sources.Any(s => !string.IsNullOrEmpty(s?.Descriptor) && input(s.Descriptor)
                     && (device == null || (Guid.TryParse(s.DeviceGuid, out var reads) && reads == device)))) ?? false;
 
+        /// <summary>What the automap made for a device on the preset it is on.
+        /// Through 7.0.0 a wheel's pedals had the triggers of their places in
+        /// the list, so the left one was the accelerator. A device that still
+        /// has a pedal's row from then was mapped that way.</summary>
+        private static PadSetting MadeOn(System.Collections.Generic.IEnumerable<MappingRow> rows, UserDevice ud,
+            PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map,
+            Engine.VirtualControllerType outputType, string profileId, ViewModels.ExtendedSlotConfig layout)
+        {
+            var made = DefaultOn(ud, map, outputType, profileId, layout);
+            var before = DefaultOn(ud, map, outputType, profileId, layout, pedalsByPlace: true);
+            return RawRowsOf(before).Any(e => made.GetRawMapping(e.Key) != e.Value
+                && ReadsOnBase(rows, ud.InstanceGuid, t => t == e.Key, i => i == e.Value)) ? before : made;
+        }
+
         /// <summary>A mapping a setting holds in a field of its own.</summary>
         private static string Field(PadSetting ps, string target)
             => typeof(PadSetting).GetProperty(target)?.GetValue(ps) as string;
@@ -947,7 +962,7 @@ namespace PadForge.Services
                     PadForge.Common.Input.BlissBoxRuntime.MappedFor(us),
                 }.Distinct())
                 {
-                    var made = RawDefault(ud, map, fromProfileId, fromLayout);
+                    var made = RawDefault(ud, map, fromProfileId, fromLayout, set.Rows);
                     // Where an earlier preset's two clicks became one, the right
                     // stick's kept the place the automap gives the pad's. That is
                     // no change of the user's.
@@ -979,9 +994,12 @@ namespace PadForge.Services
         /// preset: each target's input. Where a preset has no row for the
         /// device, as the presets without any control, they are the Custom
         /// preset's, and the page shows none of them. A Bliss-Box port's are
-        /// those of the controller <paramref name="map"/> places.</summary>
+        /// those of the controller <paramref name="map"/> places. With the
+        /// slot's <paramref name="mapped"/> rows they are the ones the device
+        /// was mapped with (<see cref="MadeOn"/>).</summary>
         private static System.Collections.Generic.Dictionary<string, string> RawDefault(UserDevice ud,
-            PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map, string profileId, ViewModels.ExtendedSlotConfig layout)
+            PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map, string profileId, ViewModels.ExtendedSlotConfig layout,
+            System.Collections.Generic.IEnumerable<MappingRow> mapped = null)
         {
             var rows = On(profileId, layout);
             if (rows.Count > 0) return rows;
@@ -991,7 +1009,7 @@ namespace PadForge.Services
             return On(custom, customLayout);
 
             System.Collections.Generic.Dictionary<string, string> On(string id, ViewModels.ExtendedSlotConfig config)
-                => RawRowsOf(DefaultOn(ud, map, Engine.VirtualControllerType.Extended, id, config))
+                => RawRowsOf(MadeOn(mapped, ud, map, Engine.VirtualControllerType.Extended, id, config))
                     .ToDictionary(e => e.Key, e => e.Value, StringComparer.Ordinal);
         }
 

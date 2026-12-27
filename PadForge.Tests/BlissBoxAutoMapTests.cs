@@ -1009,7 +1009,7 @@ namespace PadForge.Tests
         {
             string manager = System.IO.File.ReadAllText(RepoPath("PadForge.App", "Common", "SettingsManager.cs"));
             Assert.Contains(": ud.CapType == InputDeviceType.TwitchChat ? Common.Input.Twitch.ChatGamepadPlacement.For()", manager);
-            Assert.Contains(": Common.Input.BlissBoxRuntime.GamepadMapFor(ud));", manager);
+            Assert.Contains(": Common.Input.BlissBoxRuntime.GamepadMapFor(ud), pedalsByPlace);", manager);
             string runtime = System.IO.File.ReadAllText(RepoPath("PadForge.App", "Common", "Input", "BlissBoxRuntime.cs"));
             int at = runtime.IndexOf("public static BlissBoxGamepadMap GamepadMapFor(UserDevice ud)", StringComparison.Ordinal);
             string body = runtime[at..runtime.IndexOf("\n        }", at, StringComparison.Ordinal)];

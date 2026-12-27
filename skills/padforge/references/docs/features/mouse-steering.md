@@ -111,4 +111,4 @@ See also: [Steering with any stick](https://padforge.org/docs/guides/steering/),
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

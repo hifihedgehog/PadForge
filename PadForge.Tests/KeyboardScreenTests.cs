@@ -1015,7 +1015,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>Every route a screen's status can take has its own line
-        /// (lens 1y: an enum that grows reaches every switch over it).</summary>
+        /// (an enum that grows reaches every switch over it).</summary>
         [Fact]
         public void EveryKeyboardScreenRoute_HasALine()
         {

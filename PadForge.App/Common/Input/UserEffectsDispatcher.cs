@@ -56,7 +56,7 @@ namespace PadForge.Common.Input
     /// <see cref="DispatchSnapshot"/> is the only code path that writes
     /// rumble bytes to those devices. Audio mix + per-device gain are
     /// computed in <c>InputService.SlotRumbleForDeviceProvider</c>.</para>
-    /// <para>See memory: sony-rumble-sole-writer-architecture.md.</para>
+    /// <para>InputManager.Step2.UpdateInputStates.cs says why there is one writer.</para>
     /// </summary>
     internal sealed partial class UserEffectsDispatcher : IDisposable
     {

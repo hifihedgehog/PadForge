@@ -163,4 +163,4 @@ While PadForge is frozen, open Task Manager, go to **Details**, right-click the 
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

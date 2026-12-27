@@ -218,7 +218,7 @@ namespace PadForge.Tests
                 .Invoke(new TouchpadGestureSettings { PointerStretchY = 2f }, null));
         }
 
-        // ── Mirror surfaces (lens 1m) ────────────────────────────────────
+        // ── Mirror surfaces ────────────────────────────────────
 
         private static PadSetting WithPad(Action<TouchpadGestureSettings> tune)
         {

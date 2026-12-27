@@ -2668,8 +2668,8 @@ namespace PadForge.Services
             using var key = Registry.LocalMachine.CreateSubKey(BthPs3ParamsKey, writable: true);
             if (key == null) return false;
             // The RAW-PDO pair is subject to the SAME coexistence policy as
-            // AutoEnableFilter below, and used not to be (audit 2026-08-08,
-            // lens 1v: a guard applied to one value of a set the policy
+            // AutoEnableFilter below, and used not to be (audit
+            // 2026-08-08: a guard applied to one value of a set the policy
             // owns). RawPDO=1 makes BthPS3 enumerate its DS3 children with
             // NO function driver (BthPS3 BusLogic.c reads the value per
             // child and marks the PDO raw), which is exactly what PadForge
@@ -2693,7 +2693,7 @@ namespace PadForge.Services
             // the filter. PSM-off affects new requests, not existing channels
             // or callbacks. AutoDisableFilter keeps its default value.
             //
-            // NOT on a DsHidMini system (audit 2026-07-24, lens 1r): the
+            // NOT on a DsHidMini system (audit 2026-07-24): the
             // coexistence policy says PadForge never owns arming there,
             // because their DS3s connect only while patching is armed and
             // leave no BTHPORT record for AnyDs3Paired to find. Writing the

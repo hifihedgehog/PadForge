@@ -102,6 +102,8 @@ On PlayStation virtual controllers, **Touchpad Click** is appended to the record
 
 When you assign a recognized gamepad (Xbox, DualSense, DualShock 4, Switch Pro, etc.) to a slot, PadForge fills in default rows matching the standard layout. All sticks, triggers, buttons, and D-pad directions pre-assigned.
 
+On an Extended slot with a wheel or pedal preset, the right trigger drives the accelerator and the left trigger the brake. On rudder pedals with a brake under each foot, each trigger drives the brake on its side. A clutch gets no input. PadForge 7.0.0 and older gave the accelerator the left trigger, and a slot mapped then keeps its rows. To map it anew, take the gamepad off the slot and assign it again.
+
 Auto-mapping only binds inputs the device actually exposes. A pad with no analog sticks, like a Wii Remote, gets no stick rows at all, so its virtual sticks rest at center instead of pinning to a corner.
 
 Assigning a second physical device to the same slot extends existing rows with new sources rather than overwriting them. The combine mode picks per output type:
@@ -143,7 +145,7 @@ Each source carries its own settings:
 
 ### Direction badges
 
-A stick's axis, **Mouse X**, **Mouse Y**, **Scroll**, **Scroll Horizontal**, a MIDI CC and the **Motion Pitch**, **Motion Yaw** and **Motion Roll** rows have two directions. When a source that pushes one way feeds such a row, its line shows a direction badge beside the device name. Such a source is a button, a key, a D-pad direction, a touchpad click or swipe, a menu cell, a MIDI note or any other input that is on or off, and a key of an analog keyboard. The badge marks which way that press drives the row:
+A stick's axis, **Mouse X**, **Mouse Y**, **Scroll**, **Scroll Horizontal**, a MIDI CC and the **Motion Pitch**, **Motion Yaw** and **Motion Roll** rows have two directions. When a source that pushes one way feeds such a row, its line shows a direction badge beside the device name. Such a source is a button, a key, a D-pad direction, a touchpad click or swipe, a menu cell, a MIDI note or any other input that is on or off, a key of an analog keyboard, and a reading that only goes up from rest: a game's rumble, **IR Brightness**, the weight on a Balance Board, the Ring-Con's squeeze or pull, and a stick's ring. The badge marks which way that press drives the row:
 
 - **→ +** the press pushes the row toward its positive side.
 - **← −** the press pushes the row toward its negative side.
@@ -528,7 +530,7 @@ Some assigned devices show named buttons instead of numbered descriptors. They a
 - **NFC tags.** An NFC reader shows **Any NFC Tag** plus one entry per registered tag. A tap fires the source as a momentary press. Register and name tags on the [Devices](devices.md) page. See [NFC Tags](https://padforge.org/docs/features/nfc-tags/).
 - **Analog keyboard keys.** An analog keyboard's row lists every key it can report, named for its US legend. A key reads 0 at rest and full at the bottom of its travel, so it drives a trigger or a stick axis by depth, and a button at the row's **Axis-to-Button Deadzone**. See [Analog Keyboards](https://padforge.org/docs/features/analog-keyboards/).
 
-- **Voice phrases.** A microphone row shows **Any Phrase** plus one entry per registered phrase, which pulses when you say it. See [Voice Macros](https://padforge.org/docs/features/voice-macros/).
+- **Voice phrases.** A microphone row shows **Any Phrase** plus one entry per registered phrase, which pulses when you say it. A phrase with a word the speech model does not know, such as a digit, is never heard, and the Voice Macros window says so under it. See [Voice Macros](https://padforge.org/docs/features/voice-macros/).
 - **Twitch chat words.** The Twitch Chat row shows **Any Command** plus one entry per chat word, which pulses when a viewer's command runs. See [Twitch Chat](twitch-chat.md).
 - **Hidden handheld buttons.** The Hidden Buttons row shows each button you learned, by the name you gave it. See [Handheld PC Buttons](https://padforge.org/docs/features/handheld-buttons/).
 
@@ -711,7 +713,7 @@ The Valve profiles fall into three wire families, one per controller generation,
 - **Translates.** Rows already bound move to the index that means the same control on the new wire, on every shift layer, and the slot's SOCD pairs and each row's own deadzone move with them. Where two controls of the old wire are one control of the new one, as the Deck's R3 and Right Pad Click are the 2015 Steam Controller's Right Pad Click, the first of the two rows that has a binding keeps it. Without it, Steam sat on raw button 10, which is the left grip on the 2015 Steam Controller, and a left pad click sat on raw button 16, past the end of that 14-button wire.
 - **Fills what the new wire adds.** Translation moves what exists. It cannot bind a control the outgoing wire never had, so auto-mapping fills those rows in. The 2026 pad's D-pad is four discrete buttons at indices 18-21 and the Deck's wire stops at 17.
 
-Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone. A row you cleared yourself stays empty when you pick another preset too: the fill leaves out every control that the old preset maps by default and that your rows no longer hold. A numbered wire has no roles to match, so switching from or to a profile with such a wire maps a device again when all its rows are still the ones auto-mapping made. A profile without a row for the device, such as one without any control, gives it the rows of the **Custom** profile. They show nowhere there, and the next profile you pick maps the device from them. A button, stick, trigger or D-pad row that you cleared also stays empty after a numbered profile without that control, even if you close PadForge or load another profile in between. One row that you bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device's rows at their numbers.
+Both steps run only on a live profile change you make. Loading a profile, applying one, or importing one leaves the rows alone. A row you cleared yourself stays empty when you pick another preset too: the fill leaves out every control that the old preset maps by default and that your rows no longer hold. A numbered wire has no roles to match, so switching from or to a profile with such a wire maps a device again when all its rows are still the ones auto-mapping made. A profile without a row for the device, such as one without any control, gives it the rows of the **Custom** profile. They show nowhere there, and the next profile you pick maps the device from them. A row that you cleared, a touch or a pressure row among them, also stays empty after a profile without that control, even if you close PadForge or load another profile in between. One row that you bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device's rows at their numbers.
 
 ### Clone Device 1:1
 
@@ -762,4 +764,4 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

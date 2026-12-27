@@ -15,7 +15,7 @@ namespace PadForge.Tests
     [Collection("SettingsManagerStatics")]
     public class AuditJuly24Tests
     {
-        /// <summary>R2 (lens 1r, data loss): the KBM legacy-merge grammar
+        /// <summary>R2 (data loss): the KBM legacy-merge grammar
         /// must accept the horizontal wheel. KbmScrollH / KbmScrollHNeg are
         /// real targets (MappingTranslation), and a target the migrator
         /// rejects rebuilds no row, which the clear-then-rewrite save then
@@ -172,7 +172,7 @@ namespace PadForge.Tests
             Assert.False(m.ToggleRawWasActive);
         }
 
-        /// <summary>R7 (lens 1m): the combined gen-1 Joy-Con pair is on
+        /// <summary>R7: the combined gen-1 Joy-Con pair is on
         /// Bluetooth unless SDL's GUID says otherwise, but its synthetic SDL
         /// path carries no BT marker, so the transport gate refused it and
         /// its NFC reader never armed while the picker still offered the

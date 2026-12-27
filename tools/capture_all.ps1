@@ -1900,7 +1900,8 @@ $script:SyntheticGuids = @(
     "dddd1111-2222-3333-4444-555566667777",  # Joy-Con (R)
     "eeee1111-2222-3333-4444-555566667777",  # Switch 2 Joy-Con (L)
     "ffff1111-2222-3333-4444-555566667777",  # DualShock 3
-    "abab1111-2222-3333-4444-555566667777",  # Steam Controller
+    "abab1111-2222-3333-4444-555566667777",  # Steam Controller (2015)
+    "abab2026-2222-3333-4444-555566667777",  # Steam Controller (2026)
     "acac1111-2222-3333-4444-555566667777",  # Xbox Series X GIP
     "11110000-2222-3333-4444-555566667777",  # Wii Remote
     "22220000-2222-3333-4444-555566667777",  # NFC Reader
@@ -3309,6 +3310,8 @@ $script:PadAnchors = @{
     "pad-gyro-tilt"                     = @{ Column = "MotionSectionScroll"; Aid = "GyroTiltFoldCard" }
     "pad-touchpad-momentum"             = @{ Column = "MotionSectionScroll"; Aid = "Pad_More_TouchpadMouse" }
     "pad-audio-dsp"                     = @{ Column = "LightsSectionScroll"; Aid = "CrossfeedFoldCard" }
+    "pad-audio-steam-grips"             = @{ Column = "LightsSectionScroll"; Name = "Play DualSense Haptics on This Controller"; Type = "Text"; Within = "TabAudio"; At = 0.55 }
+    "pad-rumble-steam-grips"            = @{ Column = "RumbleSectionScroll"; Name = "Steady Rumble"; Type = "Text"; Within = "TabForceFeedback"; At = 0.65 }
     "pad-lighting-guide-led"            = @{ Column = "LightsSectionScroll"; Aid = "GuideLedCard" }
     "pad-lighting-game-color"           = @{ Column = "LightsSectionScroll"; Aid = "GameColorHoldBox"; At = 0.45 }
     "pad-lighting-peripheral"           = @{ Column = "LightsSectionScroll"; Aid = "PeripheralLightingCard" }
@@ -4659,8 +4662,15 @@ try {
         Add-DeviceOnce $ds3
         # Steam Controller 2015 (#202 haptic high-tone + #209 home-LED steam
         # lane): VID 0x28DE PID 0x1102 trips IsSteamController2015 and the
-        # Guide LED card's steam path.
-        Add-DeviceOnce (New-WiiDevice "abab1111-2222-3333-4444-555566667777" "Steam Controller" 10462 4354 "HID\VID_28DE&PID_1102\dummy")
+        # Guide LED card's steam path. SDL gives both generations the one
+        # name, Steam Controller, and the owner's list can hold a real one,
+        # so each stand-in carries its year: a part of the name then finds
+        # one device.
+        Add-DeviceOnce (New-WiiDevice "abab1111-2222-3333-4444-555566667777" "Steam Controller (2015)" 10462 4354 "HID\VID_28DE&PID_1102\dummy")
+        # Steam Controller 2026 on its cable, PID 0x1302: its grips play a
+        # game's haptics, its rumble and its trigger effects
+        # (HapticToneService.HasSampledGrips).
+        Add-DeviceOnce (New-WiiDevice "abab2026-2222-3333-4444-555566667777" "Steam Controller (2026)" 10462 4866 "HID\VID_28DE&PID_1302\dummy")
         # Xbox Series X: deterministic stand-in (the cached list may only
         # carry an Xbox One pad). The XInput# path gates the Guide LED
         # card, the Series PID (0x0B12) passes the impulse-trigger set,
@@ -4754,7 +4764,7 @@ try {
         # three axes and the grip's four buttons.
         Add-DeviceOnce (New-SyntheticDevice "fafa1111-2222-3333-4444-555566667777" "Novint Falcon" 1027 52040 "falcon://1" 43 3 4 0)
 
-        Write-Host "  Injected synthetic G29 wheel + MIDI Keyboard + 3 Wii-family + DS3 + Steam Controller + Xbox GIP + Wii Remote + NFC + DualSense + PlayStation Move + Microphone + analog keyboard + 2 mice + Novint Falcon" -ForegroundColor Green
+        Write-Host "  Injected synthetic G29 wheel + MIDI Keyboard + 3 Wii-family + DS3 + 2 Steam Controllers + Xbox GIP + Wii Remote + NFC + DualSense + PlayStation Move + Microphone + analog keyboard + 2 mice + Novint Falcon" -ForegroundColor Green
     }
 } catch {
     Write-Host "  !! Failed to inject synthetic devices: $_" -ForegroundColor Yellow
@@ -5245,7 +5255,7 @@ Write-Host "  PadForge PID=$($proc.Id) HWND=$hwnd" -ForegroundColor Green
 Write-Host ""
 Write-Host "=== STEP 2: Setup window ===" -ForegroundColor Cyan
 
-## No TOPMOST, ever (feedback_no_topmost_in_capture): ForceFG before each
+## No TOPMOST, ever: ForceFG before each
 ## click/Cap is the mechanism; TOPMOST pins PadForge over the user's other
 ## windows and a mid-script failure leaves it stuck there.
 [Win32]::ForceFG($hwnd)
@@ -10374,17 +10384,52 @@ function Capture-AudioHapticControls {
     foreach ($other in @("Xbox Series X GIP", "Logitech G29", "DualSense Wireless Controller")) {
         Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $other -SlotNumberLabel "1" -Unassign) "unassigning $other from slot 1" | Out-Null
     }
-    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1") "assigning Steam Controller to slot 1" | Out-Null
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller (2015)" -SlotNumberLabel "1") "assigning Steam Controller (2015) to slot 1" | Out-Null
     Start-Sleep -Milliseconds 800
     if (Open-SlotPage -Type 0 -Label "Xbox slot (Steam haptics)") {
         # The frame waits for the Steam Controller to be the one picked: a
         # DualSense on the slot has an Audio group too, without the haptic
         # rows.
-        if ((Select-MappedDevice "Steam Controller") -and (Tab "Audio")) { Start-Sleep -Milliseconds 700; Cap "pad-audio-haptic-controls" }
+        if ((Select-MappedDevice "Steam Controller (2015)") -and (Tab "Audio")) { Start-Sleep -Milliseconds 700; Cap "pad-audio-haptic-controls" }
         else { Refuse-Shots @("pad-audio-haptic-controls") "the Steam Controller's Audio group did not open" }
     } else { Refuse-Shots @("pad-audio-haptic-controls") "the Xbox slot's page did not open" }
     Nav "Devices"; Start-Sleep -Milliseconds 600
-    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller" -SlotNumberLabel "1" -Unassign) "unassigning Steam Controller from slot 1" | Out-Null
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "Steam Controller (2015)" -SlotNumberLabel "1" -Unassign) "unassigning Steam Controller (2015) from slot 1" | Out-Null
+}
+
+# What a 2026 Steam Controller has of its own (7.1.0). Its grips play a
+# game's DualSense haptics, with a gain and two cutoffs in the Audio group,
+# and its trigger effects, with one strength in the Adaptive Triggers group.
+# Steady Rumble is in the Force Feedback group. The haptics and the effects
+# come from a virtual DualSense, so the stand-in goes onto the PlayStation
+# slot alone, and the DualSense, which is on that slot for every other
+# frame, comes off it first and goes back on after. The preset is set to
+# the DualSense: in the focused pass Capture-Ds3Preset leaves the DualShock
+# 3 on the slot.
+$script:SteamGripShots = @("pad-audio-steam-grips", "pad-triggers-steam-grips", "pad-rumble-steam-grips")
+function Capture-SteamGripShots {
+    if (@($script:SteamGripShots | Where-Object { Want $_ }).Count -eq 0) { return }
+    Write-Host "[7.1.0] The grips of the 2026 Steam Controller"
+    $pad = "Steam Controller (2026)"
+    Nav "Devices"; Start-Sleep -Milliseconds 600
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "DualSense Wireless Controller" -SlotNumberLabel "2" -Unassign) "unassigning DualSense Wireless Controller from slot 2" | Out-Null
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $pad -SlotNumberLabel "2") "assigning $pad to slot 2" | Out-Null
+    Start-Sleep -Milliseconds 800
+    $page = Open-SlotPage -Type 1 -Label "PlayStation slot (2026 Steam Controller)"
+    if ($page -and (@(Set-PlayStationDualSense -PadPage $page)[-1] -eq $true) -and (Select-MappedDevice $pad)) {
+        Dismiss-AssignBanner | Out-Null
+        if ((Tab "Audio") -and (Show-PadAnchor "pad-audio-steam-grips")) { Start-Sleep -Milliseconds 500; Cap "pad-audio-steam-grips" }
+        else { Refuse-Shots @("pad-audio-steam-grips") "the haptics rows of the Audio group did not come into view" }
+        # The Left Trigger on the Weapon effect, so its graph shows under
+        # the strength, and back to Off after.
+        if (Tab "Adaptive Triggers") { Start-Sleep -Milliseconds 700; Cap-WithChoice -Shot "pad-triggers-steam-grips" -Aid "AT_LeftTriggerMode" -Choice "Weapon" }
+        else { Refuse-Shots @("pad-triggers-steam-grips") "the Adaptive Triggers group is not on the page" }
+        if ((Tab "Force Feedback") -and (Show-PadAnchor "pad-rumble-steam-grips")) { Start-Sleep -Milliseconds 500; Cap "pad-rumble-steam-grips" }
+        else { Refuse-Shots @("pad-rumble-steam-grips") "the Steady Rumble row did not come into view" }
+    } else { Refuse-Shots $script:SteamGripShots "the 2026 Steam Controller is not on the PlayStation slot's DualSense" }
+    Nav "Devices"; Start-Sleep -Milliseconds 600
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $pad -SlotNumberLabel "2" -Unassign) "unassigning $pad from slot 2" | Out-Null
+    Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "DualSense Wireless Controller" -SlotNumberLabel "2") "assigning DualSense Wireless Controller to slot 2" | Out-Null
 }
 
 # A picker of the open macro step, expanded so its choices show: the one of
@@ -11476,10 +11521,12 @@ if ($Only.Count -gt 0) {
     Capture-LanguageShots
     Capture-Colorways
 
-    # Next to last: the haptic-tone controls put the Steam Controller on
-    # slot 1 alone. Last of all: the DualShock 3's frames take every other
+    # Next to last: the haptic-tone controls put the 2015 Steam Controller
+    # on slot 1 alone, and the 2026 one's frames put it on slot 2 alone.
+    # Last of all: the DualShock 3's frames take every other
     # device off slot 1, as the tail does.
     Capture-AudioHapticControls
+    Capture-SteamGripShots
     Capture-Ds3Shots
 
     # Missed means this run did not write it. Existence alone passed the four
@@ -12276,6 +12323,9 @@ Capture-Ds3Shots
 
 # --- Haptic-tone audio controls (Controller-Audio.md) ---
 Capture-AudioHapticControls
+
+# --- What the grips of a 2026 Steam Controller play (7.1.0) ---
+Capture-SteamGripShots
 
 # --- Devices page: the new 3.6.0 device types ---
 Nav "Devices"; Start-Sleep -Milliseconds 900

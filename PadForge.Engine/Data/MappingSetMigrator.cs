@@ -327,8 +327,8 @@ namespace PadForge.Engine.Data
         // optional H the regex rejected it, the merge rebuilt no row for
         // it, and the clear-then-rewrite save then wiped the authored
         // binding: the same data-loss shape the MIDI/KBM lanes were added
-        // to stop (2026-07-23), one target deeper (audit 2026-07-24,
-        // lens 1r). The Neg legs strip their suffix before matching, so
+        // to stop (2026-07-23), one target deeper (audit
+        // 2026-07-24). The Neg legs strip their suffix before matching, so
         // KbmScrollHNeg reaches this as KbmScrollH.
         private static readonly System.Text.RegularExpressions.Regex KbmTargetKey =
             new(@"^Kbm(Key[0-9A-Fa-f]+|MBtn\d+|MouseX|MouseY|Scroll|ScrollH)$",

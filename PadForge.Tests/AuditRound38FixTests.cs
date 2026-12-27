@@ -11,7 +11,7 @@ namespace PadForge.Tests
     /// <summary>
     /// Round 38 audited the delta since round 37: the gyro and touchpad
     /// rate lanes, the Workshop vocabulary work, and the touchpad mouse
-    /// settings. Both defects it found were MIRROR-SURFACE gaps (lens 1m):
+    /// settings. Both defects it found were MIRROR-SURFACE gaps:
     /// a new field or lane added to a source of truth, and a surface that
     /// reproduces that source not updated to carry it.
     /// </summary>

@@ -62,7 +62,7 @@ namespace PadForge.Common.Input
     /// bit 0 "when rumble is silent" — the firmware retains the last
     /// applied value, and gating bit 0 just creates dead zones in the
     /// dispatch stream.</para>
-    /// <para>See memory: sony-rumble-sole-writer-architecture.md.</para>
+    /// <para>The one writer is <see cref="UserEffectsDispatcher"/>.</para>
     /// </summary>
     internal static class Ds4EffectSynthesizer
     {

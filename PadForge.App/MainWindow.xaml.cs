@@ -1504,7 +1504,7 @@ namespace PadForge
                         nameof(PadViewModel.TouchpadMouseInvertY) or
                         // Absolute-pointer region (#9 B-15). Without these
                         // the card's edits never mark dirty and revert on
-                        // restart (the Motion Lean lesson, audit lens 1m F2).
+                        // restart (the Motion Lean lesson).
                         // All FOUR: a center-only edit is just as losable as
                         // a size-only one.
                         nameof(PadViewModel.TouchpadTapMaxMotion) or
@@ -1675,7 +1675,7 @@ namespace PadForge
                         nameof(PadViewModel.SteeringLockLightbarFadeMs) or
                         // Motion Lean steering tunables. Without these, edits
                         // to only this card never dirtied settings and were
-                        // lost on exit (audit lens 1m, F2).
+                        // lost on exit.
                         nameof(PadViewModel.MotionSteerInnerDz) or
                         nameof(PadViewModel.MotionSteerOuterDz) or
                         nameof(PadViewModel.MotionSteerOrientIndex) or

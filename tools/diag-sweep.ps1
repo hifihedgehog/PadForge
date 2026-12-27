@@ -1,11 +1,11 @@
-﻿# Runtime self-diagnostics harvest (code-audit lens 1o). Elevated.
+﻿# Runtime self-diagnostics harvest. Elevated.
 # Deploys the freshly published build, launches it with PADFORGE_DIAG
 # armed (the SdlDiagLog ring mirrors to a file), and walks the PadForge 6
 # interface via UIA so lazily realized templates evaluate their bindings:
 # every sidebar page, a controller's six sections and their parts, each
 # extra's page with its More row, Search, Add a Controller, Get Profiles'
 # three tabs (realizing the Workshop search results when the community
-# config lookup is on) and Map Key Lights (the 1o coverage rule: page
+# config lookup is on) and Map Key Lights (the coverage rule: page
 # navigation alone never realizes dialogs). Then it relaunches clean with
 # the mirror off. Acceptance bar: the harvest at -Harvest
 # (C:\tmp\pfdiag-verify.log) contains no error-class lines (BINDERR,

@@ -42,6 +42,27 @@
 
 ---
 
+## New in PadForge 7.1
+
+### Feel a DualSense game in the grips of a Steam Controller.
+
+<a href="https://padforge.org/docs/features/controller-audio/#steam-controller-2026-grips"><img src="screenshots/grips.jpg" alt="A black 2026 Steam Controller. Its two grips blur with vibration." width="100%"></a>
+
+A game with haptics for the DualSense now plays them on a **2026 Steam Controller** too, left and right, the way the game made them. It works over the cable, through the wireless dongle and over Bluetooth. When the game stiffens a trigger, the grip on that side answers with clicks, ticks and vibration. Rumble plays along as steady tones, and none of it silences the rest.
+
+There is nothing to turn on. Give the controller to a PlayStation virtual controller and start a game that supports the DualSense's haptics on a PC. [What the grips play](https://padforge.org/docs/features/controller-audio/#steam-controller-2026-grips)
+
+### Also new in 7.1
+
+- Virtual wheels, flight sticks and pedals rest and move as the real ones do. In 7.0.0 a virtual Saitek X52 sat with its stick pushed left and up, and one control moved two or three.
+- A gamepad on a virtual wheel gets its triggers the right way round. The right one accelerates and the left one brakes.
+- A game that reads controllers through GameInput finds a virtual PlayStation or Nintendo controller, wheel or flight stick that you add while it runs. Most of them took a restart of the game before.
+- With two controllers of one model, a profile switch leaves each one where the profile puts it.
+- A rumble, a light bar color or a fixed pointer that a macro holds ends with the macro, its controller or its profile.
+- 605 names that stood in English are translated now, in 39 languages.
+
+The [release notes](https://github.com/hifihedgehog/PadForge/releases/tag/v7.1.0) have everything else, every fix included.
+
 ## New in PadForge 7
 
 ### Open a browser. Play your PC.
@@ -60,7 +81,13 @@ Open **Extras > Remote Play** and turn it on. Scan the code with the phone, pres
 
 It is a free image for a memory card, it runs PadForge 7's own code, and you set it up on a web page the Pi serves. It is made for the Raspberry Pi 4 Model B, 400, 5, 500 and 500+, and it has run on the 400 so far. [Get PadForge Embedded](https://github.com/hifihedgehog/PadForge-Embedded)
 
-### Also new
+<details>
+<summary><b>What was new before 7.1</b></summary>
+
+<br>
+
+<details>
+<summary><b>New in 7.0.0:</b> Remote Play and PadForge Embedded, a lightbar that keeps a game's color, bass shakers that answer to weak rumble, and menus that open other menus</summary>
 
 - The lightbar keeps a game's color for as long as you set, from one second to an hour or until the game closes. [@dennis18816](https://github.com/dennis18816) asked for it in [#629](https://github.com/hifihedgehog/PadForge/issues/629).
 - Weak rumble moves a bass shaker too, with **Minimum Output** and **Response Curve** on its card. [@NETkuz42](https://github.com/NETkuz42) asked for it in [#631](https://github.com/hifihedgehog/PadForge/issues/631).
@@ -71,10 +98,7 @@ It is a free image for a memory card, it runs PadForge 7's own code, and you set
 
 The [release notes](https://github.com/hifihedgehog/PadForge/releases/tag/v7.0.0) have everything else, every fix included.
 
-<details>
-<summary><b>What was new before 7</b></summary>
-
-<br>
+</details>
 
 <details>
 <summary><b>New in 6.1.4:</b> Start at Login starts PadForge on battery too, keeps it running, and brings its tray icon back after sign-in</summary>
@@ -457,11 +481,11 @@ Each virtual controller has a card on Home, and its picture moves as you play. A
 
 - [Rumble and force feedback](https://padforge.org/docs/features/force-feedback/): what the game sends, on the controller, the wheel, the stick or the mouse in your hand, and rumble made from the bass of your music.
 - [Wheels](https://padforge.org/docs/features/wheel/): rotation range, shift lights and a [centering](https://padforge.org/docs/features/wheel-centering/) that follows the car's speed.
-- [Adaptive triggers](https://padforge.org/docs/features/adaptive-triggers/): seven effects for a DualSense, with a picture of the resistance as you set it.
+- [Adaptive triggers](https://padforge.org/docs/features/adaptive-triggers/): seven effects for a DualSense, with a picture of the resistance as you set it. A 2026 Steam Controller plays them in its grips.
 - [Impulse triggers](https://padforge.org/docs/features/impulse-triggers/): the trigger motors of an Xbox controller, driven by the game or by the bass of its sound.
 - [Lighting](https://padforge.org/docs/features/lighting/): fifteen modes for the lightbar, and [Screen Color](https://padforge.org/docs/features/screen-color/), which follows your display.
 - [Keyboards, mice and headsets](https://padforge.org/docs/features/peripherals/) take the controller's lighting, key by key where the device allows it, and haptic mice take its rumble.
-- [Controller audio](https://padforge.org/docs/features/controller-audio/): your PC's sound or a macro's on the speaker of a DualSense or a DualShock 4, with an equalizer for its headphone jack.
+- [Controller audio](https://padforge.org/docs/features/controller-audio/): your PC's sound or a macro's on the speaker of a DualSense or a DualShock 4, with an equalizer for its headphone jack, and a DualSense game's haptics on a 2026 Steam Controller.
 - [Bass shakers](https://padforge.org/docs/features/bass-shakers/): the game's rumble as low tones on any audio output.
 - [Game mods made for DSX](https://padforge.org/docs/features/game-mods/) reach your DualSense without DSX.
 - [Novint Falcon](https://padforge.org/docs/features/novint-falcon/), [Flydigi Apex](https://padforge.org/docs/features/flydigi-apex/) and the [screens of Logitech and Mad Catz keyboards](https://padforge.org/docs/features/keyboard-screens/).
@@ -555,7 +579,7 @@ PadForge beside x360ce, reWASD, DS4Windows and Steam Input. Each was read on Dec
 | Layouts from other players | From the Steam Workshop | The most used settings for a controller | From its community site | - | In Steam |
 | Polling rate | 60 to 10,000 Hz | Up to 4,000 Hz | Up to 1,000 Hz | Up to 1,000 Hz | Not stated |
 
-PadForge is read at version 7.0.0, x360ce at 4.34.14, reWASD at 9.6.0 with the list prices of its store, and DS4Windows at release candidate 4.6.7 of hbashton's fork. Steam Input is read in the Steamworks documentation and on Steam's own pages.
+PadForge is read at version 7.1.0, x360ce at 4.34.14, reWASD at 9.6.0 with the list prices of its store, and DS4Windows at release candidate 4.6.7 of hbashton's fork. Steam Input is read in the Steamworks documentation and on Steam's own pages.
 
 </details>
 
@@ -570,7 +594,7 @@ PadForge is read at version 7.0.0, x360ce at 4.34.14, reWASD at 9.6.0 with the l
 - Remote Play cannot show Windows' security prompts or the lock screen, and films from many streaming services stay black. It has been played from an iPhone, on one Windows 11 laptop with an NVIDIA card. Nobody has tried AMD, Intel or Qualcomm graphics, Windows 10, Windows on ARM, an Android device or a second PC yet.
 - On a PC that enforces Code Integrity, such as a Surface with Memory integrity on, Windows refuses some of PadForge's driver packages. Clone Xbox 360 receivers, the Guitar Hero Live dongle and **Use Only in PadForge** for a keyboard or mouse do not work there.
 - MIDI runs on Windows MIDI Services where it is available: the API built into Windows, or a Windows MIDI Services runtime, which PadForge installs from Settings on Windows 11 24H2 or later. Where neither runs, as on Windows 10, on Windows 11 before 24H2 or in Legacy API mode, PadForge uses the legacy MIDI API, which cannot create a port. Each MIDI slot then sends to an existing port picked on its page, and MIDI input opens only the devices assigned to a slot.
-- Nobody has tried these on real hardware yet: the controllers new in 7, car-like wheel centering, the Flydigi Apex and SInput pads, and most of the lit devices and analog keyboards. If you own one, your report is the test.
+- Nobody has tried these on real hardware yet: the haptics new in 7.1 on a 2026 Steam Controller, the controllers new in 7, car-like wheel centering, the Flydigi Apex and SInput pads, and most of the lit devices and analog keyboards. If you own one, your report is the test.
 
 ---
 

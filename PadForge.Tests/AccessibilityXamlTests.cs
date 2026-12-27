@@ -598,8 +598,8 @@ namespace PadForge.Tests
     }
 
     /// <summary>
-    /// The static screen-reader audit: a port of the 2026-10-06 audit script
-    /// (memory a11y-audit-tooling-scripts-2026-10-06). Keyed styles resolve
+    /// The static screen-reader audit: a port of the audit script of
+    /// 2026-10-06. Keyed styles resolve
     /// through BasedOn, ControlTemplate parts are skipped, and each control
     /// without a name gets the fix class it needs and the Strings key to
     /// reuse.

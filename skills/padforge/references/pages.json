@@ -1958,6 +1958,17 @@
     "under_more": true
   },
   {
+    "id": "pad/FfbSteadyRumbleRow/Pad_SteadyRumble",
+    "page": "A controller's page",
+    "place": "Rumble & Haptics",
+    "card": "Force Feedback",
+    "words": "Steady Rumble",
+    "kind": "switch",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
     "id": "pad/SteeringAngleRumbleEnabledReset/Pad_SteeringAngleRumble_Enable",
     "page": "A controller's page",
     "place": "Rumble & Haptics",
@@ -2404,6 +2415,17 @@
     "card": null,
     "words": "Adaptive Triggers",
     "kind": "card",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "pad/GripTriggerStrengthRow/Pad_AT_GripStrength",
+    "page": "A controller's page",
+    "place": "Rumble & Haptics",
+    "card": "Adaptive Triggers",
+    "words": "Trigger Effect Strength",
+    "kind": "number",
     "reach": "free",
     "why": null,
     "under_more": false
@@ -4708,11 +4730,22 @@
     "under_more": true
   },
   {
+    "id": "pad/SoundOutputMore/Pad_Audio_HapticsCutoff_Label",
+    "page": "A controller's page",
+    "place": "Lights & Sound",
+    "card": "Audio",
+    "words": "Haptics Cutoff",
+    "kind": "number",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
     "id": "pad/SoundOutputMore/Pad_Audio_TritonLowPass_Label",
     "page": "A controller's page",
     "place": "Lights & Sound",
     "card": "Audio",
-    "words": "Actuator Low-Pass Cutoff",
+    "words": "Sound Cutoff",
     "kind": "number",
     "reach": "free",
     "why": null,

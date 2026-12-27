@@ -77,7 +77,7 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 | Kind | Engages when |
 |---|---|
 | **Button** | One button (or POV direction) is pressed. Default. |
-| **Chord (A + B)** | Two inputs are held at once. The second input has its own device picker, so chords can cross devices (left bumper on the wheel plus button 1 on the H-pattern shifter). |
+| **Chord (A + B)** | Two inputs are held at once. The second input has its own device picker, so chords can cross devices (left bumper on the wheel plus button 1 on the H-pattern shifter). A layer from an imported profile can need up to four inputs held at once, which the window does not list. Picking another input for it drops the further ones. |
 | **Axis Past Threshold** | An analog axis goes past the threshold. A stick counts either way from its middle, and a trigger, a pedal or a throttle from the end it rests at. Useful for clutch travel, paddle pulls, throttle past idle. |
 
 > **Note:** PadForge reads where a pedal or a throttle rests when you click **Save** in the layer's window, so let go of the pedal and set the throttle to idle first. A layer saved before PadForge 7.0.0 can be on while nobody touches its pedal. Save it again that way.
@@ -252,4 +252,4 @@ Engagement state does not survive a restart. Toggle's on/off flag, Sticky's one-
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

@@ -49,7 +49,7 @@ namespace PadForge.Common
             // (BluetoothLinkHelper.IsJoyConPair documents exactly this
             // blind spot). Without this the pair failed the transport gate:
             // its NFC reader never armed while the picker still offered its
-            // tag sources (audit 2026-07-24, lens 1m). A pair in the charging
+            // tag sources (audit 2026-07-24). A pair in the charging
             // grip is on the grip's cable, and only its GUID says so.
             if (Input.BluetoothLinkHelper.IsJoyConPair(vendorId, productId))
                 return !Input.BluetoothLinkHelper.IsDockedJoyConPair(vendorId, productId, sdlGuid);

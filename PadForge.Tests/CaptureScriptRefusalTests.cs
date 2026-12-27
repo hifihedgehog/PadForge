@@ -211,7 +211,7 @@ namespace PadForge.Tests
             int cap = Script.IndexOf("Cap \"voice-phrases\" -AllowModal", click, StringComparison.Ordinal);
             Assert.True(click > 0 && find > click && cap > find, "the Voice Macros frame is taken before the dialog is found");
             Assert.Contains("Refuse-Shots @(\"voice-phrases\") \"the Voice Macros dialog did not open\"", Script, StringComparison.Ordinal);
-            Assert.Contains("if ((Select-MappedDevice \"Steam Controller\") -and (Tab \"Audio\"))", Script, StringComparison.Ordinal);
+            Assert.Contains("if ((Select-MappedDevice \"Steam Controller (2015)\") -and (Tab \"Audio\"))", Script, StringComparison.Ordinal);
         }
 
         private static string Region(string from, string to)

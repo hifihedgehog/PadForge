@@ -244,7 +244,7 @@ Turn it off if you want PadForge to open without making virtual devices live.
 
 Keeps the engine running when PadForge is not the foreground window.
 
-**Leave this on.** Without it, the engine stops the moment you tab into a game, virtual controllers go dead, wheels let go and rumble stops. Turn it off only if you use PadForge as a passive diagnostic.
+**Leave this on.** Without it, the engine stops the moment you tab into a game, virtual controllers go dead, wheels let go and rumble stops. The trigger effects, key colors and light bar colors that macros hold rest as well, and a cursor they hold is free, until PadForge is in front again. Turn it off only if you use PadForge as a passive diagnostic.
 
 ### Polling Rate
 
@@ -583,4 +583,4 @@ Opens the folder that holds `diagnostics.log` in Explorer. It sits beside **Keep
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

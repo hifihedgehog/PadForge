@@ -1155,8 +1155,8 @@ namespace PadForge.Services
             // Both were tried during the v3.1.x debugging; raw bytes
             // killed audio rumble outright on this path, slot-level
             // bytes broke per-device gain. The sole-writer architecture
-            // requires per-device audio-mixed bytes here. See memory:
-            // sony-rumble-sole-writer-architecture.md.
+            // requires per-device audio-mixed
+            // bytes here.
             //
             // Vibration structs use ushort (0..65535); DS5/DS4 firmware
             // takes byte (0..255), so shift down 8 bits.
@@ -8056,7 +8056,7 @@ namespace PadForge.Services
             // Motion Lean steering tunables (extended-mapping KVs), mirroring
             // SettingsService.UpdatePadSettingsFromViewModels. Absent here,
             // a device-dropdown switch clobbered them with the previous
-            // device's values (audit lens 1m, F2).
+            // device's values.
             ps.SetRawMapping("MotionSteerInner", padVm.MotionSteerInnerDz.ToString(ic));
             ps.SetRawMapping("MotionSteerOuter", padVm.MotionSteerOuterDz.ToString(ic));
             ps.SetRawMapping("MotionSteerOrient", padVm.MotionSteerOrient);
@@ -8071,7 +8071,7 @@ namespace PadForge.Services
             // Sensitivity curves. The load mirror at LoadPadSettingToViewModel
             // reads all six; the save side must cover the SAME fields or a
             // curve edit is lost when the device picked in the header changes
-            // inside the autosave debounce window (audit lens 1m, F3).
+            // inside the autosave debounce window.
             ps.LeftThumbSensitivityCurveX = padVm.LeftSensitivityCurveX;
             ps.LeftThumbSensitivityCurveY = padVm.LeftSensitivityCurveY;
             ps.RightThumbSensitivityCurveX = padVm.RightSensitivityCurveX;
@@ -8342,7 +8342,7 @@ namespace PadForge.Services
             // Motion Lean steering tunables, mirroring the startup load in
             // SettingsService.LoadPadSettings. Absent here, changing the
             // device picked in the header kept the previous device's values
-            // in the VM (audit lens 1m, F2).
+            // in the VM.
             padVm.MotionSteerInnerDz = TryParseDouble(ps.GetRawMapping("MotionSteerInner"), 15);
             padVm.MotionSteerOuterDz = TryParseDouble(ps.GetRawMapping("MotionSteerOuter"), 135);
             padVm.SetMotionSteerOrient(ps.GetRawMapping("MotionSteerOrient"));
@@ -8529,7 +8529,7 @@ namespace PadForge.Services
             // a device-dropdown switch kept the previous device's indices-2+
             // tuning in the VM and the next save wrote it into the new
             // device's PadSetting (same clobber family as the Motion Lean /
-            // curve mirrors above, audit lens 1m).
+            // curve mirrors above).
             foreach (var stick in padVm.StickConfigs)
             {
                 if (stick.Index < 2) continue;
@@ -23242,7 +23242,7 @@ namespace PadForge.Services
                         // fresh type-switch automap is visible in the ring.
                         PadForge.Engine.SdlDiagLog.WriteLine(
                             $"PROFILEAPPLY guid={us.InstanceGuid.ToString().Substring(0, 8)}"
-                            // All three dictionary siblings (lens 1r): raw
+                            // All three dictionary siblings: raw
                             // alone undercounts a MIDI/KBM profile apply.
                             + $" slot={assign.MapTo} incomingRows={(assign.Ps?.RawMappingEntries?.Length ?? 0)
                                 + (assign.Ps?.MidiMappingEntries?.Length ?? 0)

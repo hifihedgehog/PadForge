@@ -1505,8 +1505,8 @@ namespace PadForge.Common.Input
 
                 // Motion. Raw words are BIG-endian (DsHidMini byteswaps them before its
                 // SXS serve; we read the raw report, so swap here). Frame mapping and
-                // scale follow the fork's SonySixaxis motion patch as landed (memory:
-                // sdl-patch-spec-ds3-sixaxis-motion, hardware-verified 2026-07-08),
+                // scale follow the fork's SonySixaxis motion patch as landed
+                // (hardware-verified 2026-07-08),
                 // composed back through DsHidMini's transforms to raw byte order:
                 //   SDL accel = ( (ax-512), -(az-512), -(ay-512) ) / 113 * g
                 //   SDL gyro  = ( 0, (gz-512) * (90/123) deg/s, 0 )

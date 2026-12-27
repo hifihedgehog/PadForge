@@ -76,7 +76,7 @@ namespace PadForge.ViewModels
             // reactive lane twice). Both palette-replace paths Clear()
             // before repopulating, so re-sync the whole hook set on Reset.
             // The InputReactive twin in this file already tracks exactly
-            // this trap (audit 2026-07-24, lens 1q).
+            // this trap (audit 2026-07-24).
             if (e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Reset)
             {
                 foreach (var hooked in _basePaletteEntriesHooked)

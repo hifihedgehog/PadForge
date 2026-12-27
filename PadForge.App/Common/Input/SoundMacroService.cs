@@ -380,7 +380,7 @@ namespace PadForge.Common.Input
             // engine restart. Their external Reconcile callers cannot
             // revive them: Reconcile early-returns on _suppressed. Their
             // lifecycle is the ENGINE's, so InputManager.Stop tears them
-            // down (audit 2026-07-24, lens 1m/1q).
+            // down (audit 2026-07-24).
             // #236 audit: RumbleAudioService.StopAll deliberately does NOT
             // ride this method. SettingsService.LoadMacros calls StopAll on
             // EVERY profile apply (macro sounds are profile-scoped), and

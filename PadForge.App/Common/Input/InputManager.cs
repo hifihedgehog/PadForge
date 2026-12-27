@@ -3329,8 +3329,8 @@ namespace PadForge.Common.Input
         // must settle per poll for edge fidelity, but the CONFIG (mode / button
         // / delay) changing within a quarter second of a UI edit is
         // imperceptible, and re-walking the ViewModel dictionaries through the
-        // provider every pass for 16 slots would put LINQ on the hot loop
-        // (code-audit lens 1n). Each entry carries its device's EngageCell,
+        // provider every pass for 16 slots would put LINQ on the hot
+        // loop. Each entry carries its device's EngageCell,
         // resolved at refresh time, so the per-poll loop touches no dictionary.
         private readonly (int Mode, string EngageDeviceGuid, string Button, int ReleaseMs, HapticToneService.EngageCell Cell)[][]
             _mirrorEngageCfg = new (int, string, string, int, HapticToneService.EngageCell)[MaxPads][];
@@ -3830,7 +3830,7 @@ namespace PadForge.Common.Input
         /// gesture walks below, refreshed on the poll thread. Per-poll
         /// UserSettings.SyncRoot walks per touchpad/mouse device shared the
         /// UI thread's whole-save lock holds and allocated a fresh int[] per
-        /// poll (code-audit lens 1n); assignment changes only on user edit,
+        /// poll. Assignment changes only on user edit,
         /// so the same 250 ms cadence as _triggerRouteCfg / _mirrorEngageCfg
         /// applies. Poll thread only, no lock on the read path.</summary>
         private readonly Dictionary<Guid, int[]> _assignedSlotsSnapshot = new();

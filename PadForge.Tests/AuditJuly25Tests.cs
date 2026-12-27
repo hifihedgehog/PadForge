@@ -11,7 +11,7 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// Guards for the 2026-07-25 code-audit fixes. Each class pins one
+    /// Guards for the fixes of the audit of 2026-07-25. Each class pins one
     /// finding; deleting that finding's fix turns the matching tests red.
     /// </summary>
     [Collection("SettingsManagerStatics")]

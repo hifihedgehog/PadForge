@@ -8,9 +8,9 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// #9 code-audit guards for the "Gamepad ..." alias namespace against the
-    /// descriptor-grammar inspectors OUTSIDE the coercion pipeline (the 1k
-    /// lens, second sweep): the VM predicates that gate sliders / checkboxes
+    /// #9 guards for the "Gamepad ..." alias namespace against the
+    /// descriptor-grammar inspectors OUTSIDE the coercion pipeline
+    /// (an audit's second sweep): the VM predicates that gate sliders / checkboxes
     /// on the primary's I/H-prefixed encoded form, the macro trigger-entry
     /// builder, and the InvertOnHold modifier read. Each of these parsed the
     /// raw descriptor grammar and silently missed either the legacy prefix

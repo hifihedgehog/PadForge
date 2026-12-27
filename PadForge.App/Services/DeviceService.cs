@@ -1475,7 +1475,7 @@ namespace PadForge.Services
             if (existingPs == null || ud == null) return;
             PadForge.Engine.SdlDiagLog.WriteLine(
                 $"FILLAUTO guid={ud.InstanceGuid.ToString().Substring(0, 8)} type={outputType}"
-                // All three dictionary siblings (lens 1r): the merge below
+                // All three dictionary siblings: the merge below
                 // handles Raw, Midi, and Kbm, so the pre-count must too.
                 + $" preRows={(existingPs.RawMappingEntries?.Length ?? 0)
                     + (existingPs.MidiMappingEntries?.Length ?? 0)

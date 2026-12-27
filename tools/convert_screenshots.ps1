@@ -233,6 +233,10 @@ $map = @{
     "menu-open-menu-cell"             = "menu-open-menu-cell"
     "pad-mouse-steering"              = "pad-mouse-steering"
     "devices-sdl-mapping"             = "devices-sdl-mapping"
+    # 7.1.0: what the grips of a 2026 Steam Controller play.
+    "pad-audio-steam-grips"           = "pad-audio-steam-grips"
+    "pad-triggers-steam-grips"        = "pad-triggers-steam-grips"
+    "pad-rumble-steam-grips"          = "pad-rumble-steam-grips"
     # Captured before 6.0.0 and encoded one file at a time at a release prep,
     # each under its PNG's own name. Mapped so a full conversion refreshes
     # them with the rest.

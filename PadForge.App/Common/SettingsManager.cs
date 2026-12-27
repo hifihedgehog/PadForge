@@ -2009,8 +2009,8 @@ namespace PadForge.Common.Input
                 // gate that decided, every time.
                 // All three dictionary siblings, not raw alone: a MIDI or
                 // KBM slot's automap logged rawRows=0 with rows authored,
-                // defeating this line's own purpose (audit 2026-07-24,
-                // lens 1r). Counted before the kept tuning joins the raw
+                // defeating this line's own purpose (audit
+                // 2026-07-24). Counted before the kept tuning joins the raw
                 // entries.
                 int rawCount = (ps.RawMappingEntries?.Length ?? 0)
                     + (ps.MidiMappingEntries?.Length ?? 0)

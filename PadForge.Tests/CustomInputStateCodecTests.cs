@@ -510,7 +510,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>
-        /// Mirror-surface tripwire (code-audit lens 1m). CustomInputState's
+        /// Mirror-surface tripwire. CustomInputState's
         /// public field list must exactly match the set the codec knowingly
         /// carries. Adding a field to the class makes this test FAIL until
         /// the field is wired into Encode + DecodeInto + ResetToNeutral +

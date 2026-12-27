@@ -8,8 +8,8 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// Reflection round-trip guards for the CustomInputState mirror family
-    /// (lens 1m): CopyInto is the ONE full-field copy (Clone delegates to
+    /// Reflection round-trip guards for the CustomInputState mirror
+    /// family: CopyInto is the ONE full-field copy (Clone delegates to
     /// it) and ResetForReuse must equal fresh construction. Every public
     /// instance field is populated with a nonzero value via reflection, so
     /// a field added to the class without joining CopyInto/ResetForReuse

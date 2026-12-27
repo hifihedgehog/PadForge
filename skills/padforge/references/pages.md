@@ -195,6 +195,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Test Right Motor (Force Feedback): action, free, under More. `pad.action/TestRightMotorButton/Pad_RumbleAudio_Test#Pad_RightMotorLabel`
 - Fold Trigger Rumble into Main Motors (Force Feedback): switch, free, under More. `pad/ForceFeedbackMore/Pad_TriggerRumbleFold`
 - Swap Left and Right Motors (Force Feedback): switch, free, under More. `pad/FfbSwapMotorsRow/Pad_SwapMotors`
+- Steady Rumble (Force Feedback): switch, free, under More. `pad/FfbSteadyRumbleRow/Pad_SteadyRumble`
 - Enable Steering Angle Rumble (Force Feedback): switch, free, under More. `pad/SteeringAngleRumbleEnabledReset/Pad_SteeringAngleRumble_Enable`
 - Virtual Axis (Force Feedback): choice, free, under More. `pad/SteeringAngleRumbleAxisReset/Pad_SteeringAngleRumble_Axis`
 - Motor (Force Feedback): choice, free, under More. `pad/SteeringAngleRumbleRows/Pad_SteeringAngleRumble_Motor`
@@ -236,6 +237,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Left Trigger (Audio Bass Trigger Rumble): number, free. `pad/AudioTriggerRumbleFoldCard/Pad_AudioTriggerRumble_LeftTrigger`
 - Right Trigger (Audio Bass Trigger Rumble): number, free. `pad/AudioTriggerRumbleFoldCard/Pad_AudioTriggerRumble_RightTrigger`
 - Adaptive Triggers: card, free. `pad.card/TabAdaptiveTriggers/Pad_AdaptiveTriggers_Header`
+- Trigger Effect Strength (Adaptive Triggers): number, free. `pad/GripTriggerStrengthRow/Pad_AT_GripStrength`
 - Left Trigger (Adaptive Triggers): choice, free. `pad/TabAdaptiveTriggers/Pad_LeftTrigger`
 - Range (Adaptive Triggers): number, free. `pad/TabAdaptiveTriggers/Pad_AT_Range`
 - Strength (Adaptive Triggers): number, free. `pad/TabAdaptiveTriggers/Pad_AT_Strength`
@@ -451,7 +453,8 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Tone Limit (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_ToneLimit_Label`
 - Play DualSense Haptics on This Controller (Audio): switch, free, under More. `pad/SoundOutputMore/Pad_Audio_PersonaHaptics_Label`
 - Haptics Gain (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_PersonaHapticsGain_Label`
-- Actuator Low-Pass Cutoff (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_TritonLowPass_Label`
+- Haptics Cutoff (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_HapticsCutoff_Label`
+- Sound Cutoff (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_TritonLowPass_Label`
 - Headphone Volume (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_HeadphoneVolume`
 - Audio Buffer Length (Audio): number, free, under More. `pad/SoundOutputMore/Pad_Audio_BufferLength`
 - Output Path (Audio): choice, free, under More. `pad/SoundOutputMore/Pad_Audio_OutputPath`

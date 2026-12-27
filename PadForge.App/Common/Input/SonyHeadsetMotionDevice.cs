@@ -37,7 +37,7 @@ namespace PadForge.Common.Input
         internal const int StaleWindowMs = 5000;
 
         // Ingest-time frame remap into the SDL native frame, the single
-        // sign/order seam for this source (feedback_axis_sign_multilayer).
+        // sign/order seam for this source.
         // The protocol's X runs out of the right ear, Y out of the nose and Z
         // out of the top of the head, and a rotation is right-handed about each
         // (Android's SensorEvent.java, TYPE_HEAD_TRACKER). SDL's x runs to the
@@ -395,8 +395,8 @@ namespace PadForge.Common.Input
                         // Field present but silent. The rotation vector is
                         // the authoritative motion source, so synthesize.
                         //
-                        // REVOCABLE, not a one-way latch (audit 2026-08-08,
-                        // lens 1t). This family streams an all-zero gyro
+                        // REVOCABLE, not a one-way latch (audit
+                        // 2026-08-08). This family streams an all-zero gyro
                         // word while rotation carries the real motion, so a
                         // single nonzero sample (a startup artifact, one
                         // glitched decode) used to disable synthesis for

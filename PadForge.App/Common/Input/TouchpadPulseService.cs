@@ -9,8 +9,8 @@ namespace PadForge.Common.Input
     /// <c>InputService.SlotRumbleForDeviceProvider</c> mixes the level
     /// into the DS5/DS4 rumble bytes via max(), the same idiom
     /// <c>ScaleRumbleForDevice</c> uses for audio-bass rumble, so the
-    /// dispatcher stays the sole writer (memory:
-    /// sony-rumble-sole-writer-architecture.md) and a pulse coexists with
+    /// dispatcher stays the sole writer
+    /// (<see cref="UserEffectsDispatcher"/>) and a pulse coexists with
     /// live game rumble instead of replacing it.
     ///
     /// <para>Burst shape: hold the intensity for
@@ -105,8 +105,8 @@ namespace PadForge.Common.Input
         /// <summary>True while any device on the slot has a live pulse.
         /// Keepalive input for Step 2's dispatcher poke: without it the
         /// dispatcher's 33 ms timer parks on an otherwise idle slot and
-        /// the pulse never reaches the motors (memory:
-        /// sony-dispatcher-timer-keepalive-sources.md).</summary>
+        /// the pulse never reaches the
+        /// motors.</summary>
         public static bool IsSlotActive(int slot)
             => IsSlotActive(slot, Environment.TickCount64);
 

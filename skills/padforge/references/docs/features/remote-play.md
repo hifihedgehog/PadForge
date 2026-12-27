@@ -698,4 +698,4 @@ Before it plays, the page shows a word or two on a small card, over a dimmed pad
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

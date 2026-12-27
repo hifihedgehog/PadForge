@@ -360,8 +360,8 @@ namespace PadForge.Common.Input
             // The architecture exists because two writers (PadForge
             // dispatcher + SDL3 PS5/PS4 driver) racing on an
             // asynchronously-sampled audio peak produced the v3.1.x
-            // audio-rumble + animated-lightbar regression — see memory:
-            // sony-rumble-sole-writer-architecture.md.
+            // audio-rumble + animated-lightbar
+            // regression.
             //
             // Inputs:
             //   - hasGameRumble: raw VibrationStates non-zero (game or
@@ -1118,7 +1118,7 @@ namespace PadForge.Common.Input
             // Game rumble, test rumble, and audio rumble all flow
             // through the dispatcher's effect packet path.
             //
-            // See memory: sony-rumble-sole-writer-architecture.md.
+            // UserEffectsDispatcher is their one writer.
             const ushort SonyVid = 0x054C;
             if (ud.VendorId == SonyVid &&
                 (ud.ProdId == 0x0CE6   // DualSense
@@ -2096,7 +2096,7 @@ namespace PadForge.Common.Input
                 // Per-DEVICE edge state: ApplyForceFeedback runs once per
                 // device per tick, so a single shared flag flapped between
                 // two Nintendo pads in different rumble states and logged
-                // at poll rate (audit 2026-07-24, lens 1n).
+                // at poll rate (audit 2026-07-24).
                 if (!_nintendoRumbleWasHot.TryGetValue(ud.InstanceGuid, out bool wasHot) || hot != wasHot)
                 {
                     _nintendoRumbleWasHot[ud.InstanceGuid] = hot;

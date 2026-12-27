@@ -157,7 +157,7 @@ The reasons below are condensed from the preview's text, which names the control
 | Partial | reWASD hid this controller from games. Turn on Hide from Games for it on the Devices page. | Turn on **Hide from Games (HidHide)** for it on the Devices page. |
 | Partial | This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings. | Use one controller per slot. |
 | Partial | reWASD sent this controller to another device through an adapter. | PadForge uses it on this PC. Remote Link sends it to another PC running PadForge. |
-| Partial | Nothing in this file opens this layer. Under Mappings, right-click the layer and pick Configure Activator. | Give the layer a button with **Configure Activator…** in the layer's right-click menu, in the controller page's **Mappings** section. |
+| Partial | No input opens this layer yet. Under Mappings, right-click the layer and pick Configure Activator. | Give the layer a button with **Configure Activator…** in the layer's right-click menu, in the controller page's **Mappings** section. PadForge also says this of a layer that its file opens with more than four inputs held at once. |
 | Partial | Its sub-menus became menus of their own. Each opens when you let go on its slot. | None. Your next push, touch or press picks in the sub-menu. |
 | Partial | Commits when you let go or when the layer ends. reWASD’s Apply button is not used. | None. The line sits under the radial menu. |
 | Partial | reWASD keeps its crosshairs in its own settings, not in the config. Set yours up on the Crosshair page. | The button toggles a PadForge crosshair. Set its look on the **Crosshair** page under Extras. |
@@ -209,4 +209,4 @@ The reasons below are condensed from the preview's text, which names the control
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

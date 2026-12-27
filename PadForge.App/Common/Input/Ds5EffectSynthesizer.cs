@@ -57,7 +57,7 @@ namespace PadForge.Common.Input
     /// dispatcher computes audio-mix + per-device gain in
     /// <c>InputService.SlotRumbleForDeviceProvider</c> and feeds those
     /// bytes here.</para>
-    /// <para>See memory: sony-rumble-sole-writer-architecture.md.</para>
+    /// <para>The one writer is <see cref="UserEffectsDispatcher"/>.</para>
     /// </summary>
     internal static class Ds5EffectSynthesizer
     {

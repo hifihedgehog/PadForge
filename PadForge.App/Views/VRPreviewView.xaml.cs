@@ -23,7 +23,7 @@ namespace PadForge.Views
     /// side by side rather than a single controller body.</para>
     ///
     /// <para>Elements are tinted with the Rectangle + ImageBrush
-    /// OpacityMask idiom (see [[feedback_controller_art_from_2dmodels_pipeline]]):
+    /// OpacityMask idiom of the 2D controller pictures:
     /// the cutout supplies the shape, one brush supplies the color, so
     /// lit / hover / flash all drive the same layer instead of needing a
     /// second "-Active" bitmap per element.</para>

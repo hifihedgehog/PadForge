@@ -697,7 +697,7 @@ PadForge identifies devices with deterministic GUIDs so they survive reboots and
 
 - **Bluetooth controllers** (DualSense, DualShock 4, Switch Pro). GUID stays the same across reboots and re-pairs. Settings stick.
 - **Wired USB controllers that report no serial number.** GUID stays the same on the same USB port. A different port makes a new GUID. The old settings stay on the row under **Not Connected**. A wired DualSense or DualShock 4 reports its Bluetooth address as its serial, so it keeps one GUID on any port.
-- **[Profiles](../guides/profiles.md).** A profile falls back to VID:PID. If a profile was saved with a device that now has a different identity (a port change, for example), PadForge matches by VID:PID so the profile still applies.
+- **[Profiles](../guides/profiles.md).** Each controller takes the places the profile gives it, also when two of one model are connected. For a device that now has a different identity, after a port change for example, a profile falls back to VID:PID: another controller of the model takes over its places, unless the profile gives that one places of its own.
 
 ### Devices that are not connected
 
@@ -797,4 +797,4 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

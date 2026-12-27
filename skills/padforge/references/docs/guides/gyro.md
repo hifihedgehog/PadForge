@@ -335,7 +335,7 @@ A [Steam Workshop import](https://padforge.org/docs/guides/steam-workshop-import
 
 Two actions in the [macro editor](macros.md) drive gyro directly.
 
-- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro is on until the action first runs, and from then on the action decides. Once the slot has no enabled macro with this action, the button alone decides again, and without a button the gyro is on. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
+- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro is on until the action first runs, and from then on the action decides. Once the macro that switched it is gone, or the slot has no enabled macro with this action, the button alone decides again, and without a button the gyro is on. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
 - **Gyro Recenter** (new in 4.1.0) zeroes the pad's accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, the gravity estimate re-seeds from the controller's current pose, and the turn the [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows built levels. Details on [Gyro Recenter](macros.md#gyro-recenter).
 
 ---
@@ -520,4 +520,4 @@ Starting values only. Tune against the live rate readout and in-game feel.
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

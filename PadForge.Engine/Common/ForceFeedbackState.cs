@@ -494,7 +494,7 @@ namespace PadForge.Engine
         /// path again, undo BOTH the Step 2 skip AND the dispatcher's
         /// always-write rumble bytes. Half-and-half produces the
         /// audio-rumble + animated-lightbar race that motivated the
-        /// architecture (see memory: sony-rumble-sole-writer-architecture.md).</para>
+        /// architecture.</para>
         /// </summary>
         /// <param name="ud">The user device data model (for device reference).</param>
         /// <param name="device">The SDL device wrapper to rumble.</param>
@@ -728,7 +728,7 @@ namespace PadForge.Engine
                 // its own: the cache below advances only on success, so a
                 // persistently failing write re-enters this block every
                 // poll. Log the failure once per (device, value) run and
-                // let success re-arm it (audit 2026-07-24, lens 1n).
+                // let success re-arm it (audit 2026-07-24).
                 bool emitLogWorthy = scalarSuccess || !_lastEmitFailed;
                 _lastEmitFailed = !scalarSuccess;
                 if (ud != null && ud.VendorId == 0x057E && emitLogWorthy)

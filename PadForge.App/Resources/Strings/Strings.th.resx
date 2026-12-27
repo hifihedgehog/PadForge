@@ -6583,7 +6583,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ไฟล์นี้แยกคอนโทรลเลอร์สองตัวออกจากกัน ใน PadForge คอนโทรลเลอร์ใดก็ตามบนสล็อตจะเรียกใช้การแมปเหล่านี้</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ความเร็วการเคลื่อนที่หรือการสะบัดไม่ถูกนำมาด้วย</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>รายการเหล่านี้ไม่ถูกนำมาด้วย ตั้งค่าได้ในส่วนการเคลื่อนไหวและสัมผัส</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ไม่มีสิ่งใดในไฟล์นี้เปิดเลเยอร์นี้ ในส่วนการแมป ให้คลิกขวาที่เลเยอร์แล้วเลือก “กำหนดค่าตัวเปิดใช้งาน”</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ยังไม่มีอินพุตใดเปิดเลเยอร์นี้ ในส่วนการแมป ให้คลิกขวาที่เลเยอร์แล้วเลือก “กำหนดค่าตัวเปิดใช้งาน”</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>ปุ่มของโปรไฟล์จะเรียกใช้สิ่งเหล่านี้เมื่อกด: {0}</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>ทางลัดโปรไฟล์</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>ทำสิ่งเดียวกับทางลัดโปรไฟล์ คือโหลดโปรไฟล์ที่ระบุชื่อ โปรไฟล์ถัดไปหรือก่อนหน้า แสดงหรือซ่อนหน้าต่าง หรือปิดและเปิดคอนโทรลเลอร์เสมือน</value></data>

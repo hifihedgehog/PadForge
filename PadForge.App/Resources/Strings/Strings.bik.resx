@@ -120,6 +120,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
   <data name="Main_ShuttingDown" xml:space="preserve"><value>Isinasara an PadForge…</value></data>
@@ -438,7 +439,7 @@
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Mga icon nin stick asin trigger na hinalean sa “Xbox Series Button Icons and Controls” ni Zacksly.</value></data>
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon kan key asin mga base-layer key kan mga keyboard na idinodrowing kan preview na Keyboard + Mouse, na ginibo hale sa layout data kan QMK asin sa QMK fork kan Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon kan key asin mga base-layer key kan mga keyboard na idinodrowing kan preview na Keyboard + mouse, na ginibo hale sa layout data kan QMK asin sa QMK fork kan Keychron.</value></data>
   <data name="About_License" xml:space="preserve"><value>Lisensya</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
   <data name="About_License_MitSdkLoader" xml:space="preserve"><value>MIT (loader kan SDK)</value></data>
@@ -1000,7 +1001,9 @@
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>I-reset an sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>I-reset an deadzone</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>I-reset an interval</value></data>
+  <data name="Pad_Socd_ResetMode_Tooltip" xml:space="preserve"><value>I-reset an mode</value></data>
   <data name="Pad_Socd_Mode_Off_Description" xml:space="preserve"><value>An duwang button nakakaagi na mayong pagbabago.</value></data>
+  <data name="Pad_Socd_Mode_FirstWins_Description" xml:space="preserve"><value>Padagos na nasusunod an mas enot na pindot sagkod na buhian ini.</value></data>
   <data name="Pad_Socd_Pairs_Label" xml:space="preserve"><value>Mga pares nin button</value></data>
   <data name="Pad_Socd_ButtonA_Tooltip" xml:space="preserve"><value>Enot na button kan pares.</value></data>
   <data name="Pad_Socd_ButtonB_Tooltip" xml:space="preserve"><value>Ikaduwang button kan pares.</value></data>
@@ -1176,6 +1179,9 @@
   <data name="MacroAction_MouseRecenter_Format" xml:space="preserve"><value>I-recenter an mouse: {0}</value></data>
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Ibalyo an mouse sa posisyon</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Ibalyo an mouse sa {0}, {1}</value></data>
+  <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Liwaton an {0} kada {1} ms</value></data>
+  <data name="Macro_NudgeDx_Label" xml:space="preserve"><value>Horizontal na distansya</value></data>
+  <data name="Macro_NudgeDy_Label" xml:space="preserve"><value>Vertical na distansya</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Pilion sa screen</value></data>
   <data name="Macro_RumbleStrengthLeft_Label" xml:space="preserve"><value>Wala na motor</value></data>
   <data name="Macro_RumbleStrengthRight_Label" xml:space="preserve"><value>Motor sa tuo</value></data>
@@ -1304,6 +1310,7 @@
   <data name="Pad_ResetTouchpadSwipeHapticsIntensity" xml:space="preserve"><value>I-reset an kusog kan pulse</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>I-reset an I-on an haptics kan click</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset an kusog kan click</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>I-reset an cooldown</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>I-reset an swipe sa 4 na direksyon</value></data>
   <data name="Pad_ResetTouchpadEightWaySwipes" xml:space="preserve"><value>I-reset an swipe sa 8 na direksyon</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>I-reset an distansya kan swipe</value></data>
@@ -1393,6 +1400,7 @@
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>I-reset an deadzone</value></data>
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>I-reset an akselerasyon</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>I-reset an curve kan output</value></data>
+  <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>I-reset an engage mode</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>An layer na an setting kaining Naka-on an gyro iyo an ipinapahiling asin liniliwat kan mga row sa irarom.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Naka-on an gyro</value></data>
   <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Kun nuarin naghihiro an gyro sa layer na ini, dugang sa engage button. An shift layer na naka-set sa Pareho sa base nagsusunod sa Base.</value></data>
@@ -1721,6 +1729,12 @@
   <data name="Key_RightCtrl" xml:space="preserve"><value>Tuong Ctrl</value></data>
   <data name="Key_LeftAlt" xml:space="preserve"><value>Walang Alt</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Tuong Alt</value></data>
+  <data name="Key_BrowserBack" xml:space="preserve"><value>Balik sa browser</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Abante sa browser</value></data>
+  <data name="Key_BrowserStop" xml:space="preserve"><value>Pondohon an browser</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Home kan browser</value></data>
+  <data name="Key_VolumeDown" xml:space="preserve"><value>Volume pababa</value></data>
+  <data name="Key_VolumeUp" xml:space="preserve"><value>Volume pataas</value></data>
   <data name="Key_MediaNext" xml:space="preserve"><value>Sunod na track</value></data>
   <data name="Key_MediaPrev" xml:space="preserve"><value>Nakaaging track</value></data>
   <data name="Key_LaunchMediaSelect" xml:space="preserve"><value>Pumili nin media</value></data>
@@ -1762,12 +1776,14 @@
 
   <!-- ═══ Audio Bass Rumble ═══ -->
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Bass cutoff (Hz)</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Walang motor</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Tuong motor</value></data>
   <data name="Settings_AudioRumble_Level" xml:space="preserve"><value>Lebel</value></data>
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segundo (0 = nungka)</value></data>
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Magdugang nin layer</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Magdugang nin shift layer. Ikaduwang table kan mapping na nag-aaktibo mantang kinakapotan o naka-toggle an sarong button.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>I-configure an Base</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Pangaran kan layer</value></data>
@@ -2887,7 +2903,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Byte-mode na QR encoder para sa mga address kan Web Controller, na dinara hale sa reference implementation ni Nayuki.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Artwork kan mouse sa visualization kan Keyboard + Mouse, ni Igor Budzhak.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Artwork kan mouse sa visualization kan Keyboard + mouse, ni Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Rate na segun sa presyon</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>An repeat rate nagsusunod kun gurano kakusog pinipindot an napiling analog source. An magaan na pindot nagliliwat sa Mahinay na interval, an bilog na pindot sa Interval sa itaas, asin an gabos na nasa tunga nagsasarabay nin hinay.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Mahinay na interval</value></data>
@@ -2998,7 +3014,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para sa mga HIDMaestro controller na USB device: an gabos na virtual na controller sa Windows on ARM, asin sa x64 an mga composite na controller, an Steam Controller (2026), an Xbox One S: Full profile asin an mga porma kan Joy-Con Charging Grip. Dara kan HIDMaestro an sadiring host controller driver kaini asin an root hub filter driver, pinapadalagan an filter sa root hub sana kan sadiring host controller kaini, asin ini-install an duwa sa enot na beses na nagibo an saro sa mga controller na ini.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Pilion kun aling kabanga kan slot na ini an buhay. An pagpatay sa sarong kabanga nagtatago kan mga row kaini asin nagpupundo sa pagpadara kaini, asin nagtatada kan mga mapping kaini kaya an pagbukas giraray nagbabalik kaninda.</value></data>
-  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse sana</value>
   </data>
@@ -4072,7 +4088,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>Ibinabalyo kan PadForge an receiver na ini sa WinUSB driver kan Windows tanganing mabasa kaini an mga chatpad asin uDraw tablet. Kaiba na mababalyo an lambang controller asin headset sa receiver, naghihiro sana mientras nagdadalagan an PadForge, asin kaipuhan na i-assign giraray sa slot kaini. Ibalik an Windows driver sa pahinang ini sa ano man na oras.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>Ibinabalyo kan PadForge an base station sa WinUSB driver kan Windows tanganing mabasa kaini an mga gamepad. Dangan dai na nagta-type sa Windows an Intel wireless keyboard na nakakabit digdi. Ibalik an Windows driver sa pahinang ini sa ano man na oras.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Ibinabalyo kan PadForge an mga music key sa WinUSB driver kan Windows tanganing mabasa kaini an mga ini. Dangan dai na naghihiro sa Windows an mga media asin sleep key kan keyboard, asin padagos na naghihiro an mga key kaini para sa pag-type. Ibalik an Windows driver sa pahinang ini sa ano man na oras.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ibinabalyo kan PadForge an mouse na ini sa WinUSB driver kan Windows tanganing makapag-play nin rumble digdi. Dangan dai na ginagamit kan Windows an mouse na ini bilang pointer sagkod na maibalik an driver kaini. Ginagalaw kan PadForge an pointer gamit ini mientras nagdadalagan sana an PadForge asin naka-assign an mouse sa sarong Keyboard + Mouse na virtual controller. Ibalik an Windows driver sa pahinang ini sa ano man na oras.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ibinabalyo kan PadForge an mouse na ini sa WinUSB driver kan Windows tanganing makapag-play nin rumble digdi. Dangan dai na ginagamit kan Windows an mouse na ini bilang pointer sagkod na maibalik an driver kaini. Ginagalaw kan PadForge an pointer gamit ini mientras nagdadalagan sana an PadForge asin naka-assign an mouse sa sarong Keyboard + mouse na virtual controller. Ibalik an Windows driver sa pahinang ini sa ano man na oras.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Ibalyo an driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Binabago an driver para sa {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>Nasa driver kan PadForge na an {0}.</value></data>
@@ -4161,7 +4177,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Workshop_ColdBody" xml:space="preserve"><value>An paghanap nin mga config kan komunidad nagkokonektar sa PadForge direkta sa Steam, kun naghahanap ka sana, bako kun nagpupuon an app.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>I-enable an mga config kan komunidad</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Magigin</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Pinipili an virtual na controller na makakakua kan mga button asin stick kan config. An mga key asin mouse kaini pirming napupunta sa sarong Keyboard + Mouse na controller.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Pinipili an virtual na controller na makakakua kan mga button asin stick kan config. An mga key asin mouse kaini pirming napupunta sa sarong Keyboard + mouse na controller.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Mga layer</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Malinig</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Kabtang</value></data>
@@ -5336,7 +5352,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pinapasuway kan file na ini an duwang controller. Sa PadForge, ano man na controller sa slot an nagpapagana kan mga mapping na ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Dai nadara an speed kan paghiro o an flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dai nadara an mga ini. I-set ini sa Hiro asin dutdot.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Mayo sa file na ini an nagbubukas kan layer na ini. Sa Mga mapping, i-right-click an layer asin pilion an I-configure an activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Mayo pang input na nagbubukas kan layer na ini. Sa Mga mapping, i-right-click an layer asin pilion an I-configure an activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Binabasa kan PadForge an Gyro Left asin Right hale sa roll asin an Lean hale sa yaw, an default kan reWASD. Puedeng ibaylo kan Preferences kan reWASD an duwa, asin dai sinasabi kaining file kun naibaylo an mga ini.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Sa Tilt mode, an Lean kan reWASD sarong ikot palibot sa vertical axis, asin mayong itinatao na anggulo an motion sensor para sa ikot na idto.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Binabasa kan PadForge an diagonal sa touchpad bilang duwang direksyon sa parehong oras, na ini-re-report sana kan touchpad kun 8-Way an Mode kan D-pad kaini sa Hiro asin dutdot.</value></data>

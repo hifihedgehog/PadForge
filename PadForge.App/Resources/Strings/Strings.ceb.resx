@@ -131,6 +131,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Gipalapad</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -190,7 +191,7 @@
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (labing daghan {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (labing daghan {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Gipalapad (hangtod {0})</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (hangtod {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + mouse (hangtod {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (wala nagdagan, tan-awa ang Windows MIDI Services sa Mga setting, ilalom sa Mga driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (labing daghan {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (nagkinahanglan og SteamVR)</value></data>
@@ -827,7 +828,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Mga icon sa stick ug trigger nga gikuha gikan sa “Xbox Series Button Icons and Controls” ni Zacksly.</value></data>
   <data name="About_QDollarDesc" xml:space="preserve"><value>Matcher sa template sa porma para sa touchpad (Lingin / Kwadrado / Triyanggulo / Z / Tsek ug custom nga na-record nga mga gesture). Usa ka C# nga bag-ong pagsulat sa reference sa JavaScript ni Magrofuoco, Vatavu, Anthony, ug Wobbrock.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon sa key ug mga key sa base layer sa mga keyboard nga gipakita sa preview sa Keyboard + Mouse, gihimo gikan sa layout data sa QMK ug sa QMK fork sa Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon sa key ug mga key sa base layer sa mga keyboard nga gipakita sa preview sa Keyboard + mouse, gihimo gikan sa layout data sa QMK ug sa QMK fork sa Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_GestureSignDesc" xml:space="preserve"><value>Pamaagi sa pag-iskor pinaagi sa angular margin nga modagan uban sa point-cloud matcher sa mga porma nga usa ka tudlo. Gipatuman ang ideya sa pag-iskor gikan sa PointPatternAnalyzer sa GestureSign sa orihinal nga C#. Dokumentasyon lang.</value></data>
   <data name="About_License" xml:space="preserve"><value>Lisensya</value></data>
@@ -1112,7 +1113,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>Ibalhin sa PadForge kini nga receiver ngadto sa WinUSB nga driver sa Windows aron mabasa niini ang mga chatpad ug uDraw nga tablet. Ang matag controller ug headset sa receiver mobalhin uban niini, molihok lang samtang nagdagan ang PadForge, ug kinahanglan i-assign pag-usab sa slot niini. Ibalik ang driver sa Windows gikan niini nga panid bisan kanus-a.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>Ibalhin sa PadForge ang base station ngadto sa WinUSB nga driver sa Windows aron mabasa niini ang mga gamepad. Ang Intel nga wireless keyboard niini mohunong dayon sa pag-type sa Windows. Ibalik ang driver sa Windows gikan niini nga panid bisan kanus-a.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Ibalhin sa PadForge ang mga music key ngadto sa WinUSB nga driver sa Windows aron mabasa niini kini. Mohunong dayon sa paglihok sa Windows ang mga media ug sleep key sa keyboard, ug padayon nga molihok ang mga key sa pag-type niini. Ibalik ang driver sa Windows gikan niini nga panid bisan kanus-a.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ibalhin sa PadForge kini nga mouse ngadto sa WinUSB nga driver sa Windows aron makapatokar kini og rumble niini. Mohunong dayon ang Windows sa paggamit niini nga mouse isip pointer hangtod mabalik ang driver niini. Ilihok sa PadForge ang pointer gikan niini samtang nagdagan lang ang PadForge ug ang mouse gi-assign sa Keyboard + Mouse nga virtual controller. Ibalik ang driver sa Windows gikan niini nga panid bisan kanus-a.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ibalhin sa PadForge kini nga mouse ngadto sa WinUSB nga driver sa Windows aron makapatokar kini og rumble niini. Mohunong dayon ang Windows sa paggamit niini nga mouse isip pointer hangtod mabalik ang driver niini. Ilihok sa PadForge ang pointer gikan niini samtang nagdagan lang ang PadForge ug ang mouse gi-assign sa Keyboard + mouse nga virtual controller. Ibalik ang driver sa Windows gikan niini nga panid bisan kanus-a.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Ilisi ang driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Giilisan ang driver para sa {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>Ang {0} naa na sa driver sa PadForge.</value></data>
@@ -1642,6 +1643,7 @@ Ang kopya sa miaging bersyon anaa niini nga folder: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>I-reset ang deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>I-reset ang pagdugang og motion</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>I-reset ang estilo</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>I-reset ang Moabli gamit ang</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>I-reset ang custom X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>I-reset ang custom Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>I-reset ang click</value></data>
@@ -4511,7 +4513,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Pad_Audio_EqType_HighPass" xml:space="preserve"><value>High pass</value></data>
   <data name="Pad_Audio_EqType_LowPass" xml:space="preserve"><value>Low pass</value></data>
   <data name="Pad_Audio_EqType_Notch" xml:space="preserve"><value>Notch</value></data>
-  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Frequency (Hz)</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Prekwensya (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Gain" xml:space="preserve"><value>Gain (dB)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Idugang ang band</value></data>
@@ -4555,7 +4557,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Byte-mode QR encoder para sa mga address sa Web nga controller, gi-port gikan sa reference implementation ni Nayuki.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Artwork sa mouse sa Keyboard + Mouse nga visualization, ni Igor Budzhak.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Artwork sa mouse sa Keyboard + mouse nga visualization, ni Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Rate nga sukad sa presyon</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Ang repeat rate mosunod kung unsa kakusog gipislit ang napiling analog source. Ang hinay nga pislit mosubli sa Hinay nga interval, ang bug-os nga pislit sa Interval sa ibabaw, ug ang tanan sa tunga hapsay nga magsagol.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Hinay nga interval</value></data>
@@ -4694,7 +4696,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Pilia kung hain nga katunga niini nga slot ang aktibo. Ang pagpatay sa usa ka katunga motago sa mga row niini ug mohunong sa pagpadala niini, apan ipabilin ang mga mapping niini aron mabalik kini kung andaron pag-usab.</value>
   </data>
-  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse lang</value>
   </data>
@@ -5971,7 +5973,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Dugang pa para sa {0}</value></data>
   <data name="Workshop_WhatComesAcross" xml:space="preserve"><value>Unsay madala</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Mahimong</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Mopili sa virtual nga controller nga makadawat sa mga button ug stick sa config. Ang mga key ug mouse niini kanunay moadto sa Keyboard + Mouse nga controller.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Mopili sa virtual nga controller nga makadawat sa mga button ug stick sa config. Ang mga key ug mouse niini kanunay moadto sa Keyboard + mouse nga controller.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Mga layer</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Suporta sa hardware</value></data>
   <data name="Settings_AutoStart" xml:space="preserve"><value>Awtomatikong sugdi ang engine inig abli</value></data>
@@ -6056,7 +6058,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Kini nga file nagbulag sa duha ka controller. Sa PadForge, bisan unsang controller sa slot mopaandar niini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Wala nadala ang kapaspas sa paglihok o ang flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Wala nadala kini. Itakda sila ubos sa Lihok ug paghikap.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Walay bisan unsa niini nga file nga moabli niini nga layer. Ubos sa Mga mapping, i-right-click ang layer ug pilia ang I-configure ang activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Wala pay input nga moabli niini nga layer. Ubos sa Mga mapping, i-right-click ang layer ug pilia ang I-configure ang activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Basahon sa PadForge ang Gyro Left and Right gikan sa roll ug ang Lean gikan sa yaw, ang default sa reWASD. Ang Preferences sa reWASD makabaylo sa duha, ug kini nga file wala mosulti kung gibaylo ba sila.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Sa Tilt mode, ang Lean sa reWASD usa ka pagtuyok palibot sa bertikal nga axis, ug ang motion sensor walay gihatag nga anggulo para sa maong pagtuyok.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Basahon sa PadForge ang diagonal sa touchpad isip duha ka direksyon dungan, nga i-report lamang sa touchpad kung ang Mode sa D-pad niini ubos sa Lihok ug paghikap kay 8-Way.</value></data>
@@ -6192,9 +6194,9 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pislita ang usa ka input sa bisan unsang device nga na-assign niini nga slot</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
   <data name="Menu_TypesThrough" xml:space="preserve"><value>Mo-type pinaagi sa</value></data>
-  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Ang “Input sa Windows” mo-type sa matag key pinaagi sa Windows, ug mahibal-an sa mga program nga gikan kini sa software. Ang keyboard sa “Keyboard + Mouse” nga slot mo-type niini sama sa setting nga Keyboard sa maong slot. Ang HIDMaestro nga virtual keyboard mo-type niini isip maong modelo sa keyboard, nga makita sa mga program isip hardware. Ang keyboard nga menu mohimo niini mismo, busa dili kini kinahanglan og “Keyboard + Mouse” nga slot. Ang key nga wala sa napiling keyboard, ug ang karakter nga walay key nga mo-type, moagi gihapon sa “Input sa Windows”.</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Ang “Input sa Windows” mo-type sa matag key pinaagi sa Windows, ug mahibal-an sa mga program nga gikan kini sa software. Ang keyboard sa “Keyboard + mouse” nga slot mo-type niini sama sa setting nga Keyboard sa maong slot. Ang HIDMaestro nga virtual keyboard mo-type niini isip maong modelo sa keyboard, nga makita sa mga program isip hardware. Ang keyboard nga menu mohimo niini mismo, busa dili kini kinahanglan og “Keyboard + mouse” nga slot. Ang key nga wala sa napiling keyboard, ug ang karakter nga walay key nga mo-type, moagi gihapon sa “Input sa Windows”.</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Parehas nga keyboard sa {0}</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard sa slot nga dili na Keyboard + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard sa slot nga dili na Keyboard + mouse</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (wala niini nga PC)</value></data>
   <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset ang Mo-type pinaagi sa</value></data>
   <data name="Menu_FunctionRow" xml:space="preserve"><value>Laray sa function</value></data>

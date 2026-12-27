@@ -6583,7 +6583,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Þessi skrá heldur tveimur stýripinnum aðskildum. Í PadForge kveikir hvaða stýripinni sem er á raufinni á þessum varpunum.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hreyfihraðinn eða rykkurinn fluttist ekki með.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Þetta fluttist ekki með. Stilltu það undir „Hreyfing og snerting“.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ekkert í þessari skrá opnar þetta lag. Undir „Varpanir“ skaltu hægrismella á lagið og velja „Stilla virki“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ekkert inntak opnar þetta lag enn. Undir „Varpanir“ skaltu hægrismella á lagið og velja „Stilla virki“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Hnappar þess keyra þetta þegar ýtt er á þá: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Flýtileið sniðs</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Gerir það sem flýtileið sniðs gerir: hleður tilteknu sniði, næsta eða fyrra sniði, sýnir eða felur gluggann, eða slekkur og kveikir á sýndarstýringum.</value></data>

@@ -6583,7 +6583,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Гэты файл трымае два кантролеры асобна. У PadForge гэтыя прызначэнні выконвае любы кантролер на слоце.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хуткасць руху або рэзкі рух не перанеслася.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Гэтыя налады не перанесліся. Задайце іх у раздзеле «Рух і сэнсар».</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Нічога ў гэтым файле не адкрывае гэты слой. У раздзеле «Прызначэнні» зрабіце правы клік па назве слоя і выберыце «Наладзіць актыватар».</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Пакуль што ніякі ўвод не адкрывае гэты слой. У раздзеле «Прызначэнні» зрабіце правы клік па назве слоя і выберыце «Наладзіць актыватар».</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Яго кнопкі запускаюць пры націсканні: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Хуткая каманда профілю</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Выконвае тое, што робіць хуткая каманда профілю: загружае профіль з назвай, наступны або папярэдні, паказвае ці хавае акно, або выключае і ўключае віртуальныя кантролеры.</value></data>

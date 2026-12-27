@@ -6583,7 +6583,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tệp này tách riêng hai tay cầm. Trong PadForge, bất kỳ tay cầm nào ở ô này đều kích hoạt các ánh xạ này.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Tốc độ di chuyển hoặc cú gạt nhanh đã không được chuyển sang.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Những mục này đã không được chuyển sang. Hãy đặt chúng trong mục Chuyển động và cảm ứng.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Không có gì trong tệp này mở lớp này. Trong mục Ánh xạ, hãy nhấp chuột phải vào lớp rồi chọn Cấu hình bộ kích hoạt.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Chưa có đầu vào nào mở lớp này. Trong mục Ánh xạ, hãy nhấp chuột phải vào lớp rồi chọn Cấu hình bộ kích hoạt.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Các nút của hồ sơ chạy những lệnh này khi được nhấn: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Phím tắt hồ sơ</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Làm việc mà một phím tắt hồ sơ làm: tải hồ sơ có tên, hồ sơ kế tiếp hoặc hồ sơ trước đó, hiện hoặc ẩn cửa sổ, hoặc tắt và bật các tay cầm ảo.</value></data>

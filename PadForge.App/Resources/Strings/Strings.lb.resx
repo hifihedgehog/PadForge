@@ -4798,6 +4798,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Gëllt fir Xbox-Controller iwwer USB, de Steam Controller vun 2015 a Switch-Controller mat enger Home-Knäppchen-LED. Kombinéiert zwou vun dësen Aktiounen, fir d'LED blénken ze loossen, wann e Makro ufänkt, a se erëmhierzestellen, wann e fäerdeg ass.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Positioun vun der Sensorleescht zrécksetzen</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertikal Verschiebung zrécksetzen</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Glättung zrécksetzen</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>Audio-Spigelung zrécksetzen</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve">
     <value>Stick-Trimmung</value>
@@ -6357,7 +6358,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dëse Fichier hält zwee Controller auserneen. Am PadForge léist all Controller um Slot dës Zouuerdnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>D'Beweegungsgeschwindegkeet oder de Flick goufen net iwwerholl.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dës goufen net iwwerholl. Stellt se ënner „Beweegung an Touch“ an.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Näischt an dësem Fichier mécht dës Schicht op. Klickt ënner Zouuerdnunge mat der rietser Maustast op d'Schicht a wielt „Aktivator konfiguréieren“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nach mécht keng Agab dës Schicht op. Klickt ënner Zouuerdnunge mat der rietser Maustast op d'Schicht a wielt „Aktivator konfiguréieren“.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge liest Gyro Left and Right aus dem Roll a Lean aus dem Yaw, wéi reWASD et standardméisseg mécht. An de Preferences vu reWASD kann een déi zwee tauschen, an dëse Fichier seet net, ob dat geschitt ass.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Am Tilt-Modus ass de Lean vu reWASD eng Dréiung ëm déi vertikal Achs, an e Beweegungssensor gëtt kee Wénkel fir déi Dréiung.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge liest eng Diagonal um Touchpad als zwou Richtunge gläichzäiteg, déi den Touchpad nëmme mellt, wann säin D-Pad-Modus ënner „Beweegung an Touch“ op 8-Way steet.</value></data>

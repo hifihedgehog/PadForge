@@ -6583,7 +6583,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>இந்தக் கோப்பு இரண்டு கண்ட்ரோலர்களைத் தனித்தனியாக வைத்திருக்கிறது. PadForge-இல், அந்த ஸ்லாட்டில் உள்ள எந்தக் கண்ட்ரோலரும் இந்த மேப்பிங்குகளைச் செயல்படுத்தும்.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>நகர்வு வேகம் அல்லது ஃபிளிக் இறக்குமதியாகவில்லை.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>இவை இறக்குமதியாகவில்லை. இயக்கம் &amp; தொடுதல் பிரிவில் அமைக்கவும்.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>இந்தக் கோப்பில் எதுவும் இந்த அடுக்கைத் திறப்பதில்லை. மேப்பிங்குகள் பிரிவில், அடுக்கை வலது கிளிக் செய்து செயல்படுத்தியை உள்ளமை என்பதைத் தேர்ந்தெடுங்கள்.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>இந்த அடுக்கை இதுவரை எந்த உள்ளீடும் திறப்பதில்லை. மேப்பிங்குகள் பிரிவில், அடுக்கை வலது கிளிக் செய்து செயல்படுத்தியை உள்ளமை என்பதைத் தேர்ந்தெடுங்கள்.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>இதன் பொத்தான்களை அழுத்தும்போது இவை இயங்கும்: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>சுயவிவரக் குறுக்குவழி</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>சுயவிவரக் குறுக்குவழி செய்வதைச் செய்யும்: பெயரிட்ட சுயவிவரத்தை, அடுத்ததை அல்லது முந்தையதை ஏற்றும், சாளரத்தைக் காட்டும் அல்லது மறைக்கும், அல்லது மெய்நிகர் கண்ட்ரோலர்களை அணைத்து இயக்கும்.</value></data>

@@ -6344,7 +6344,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ky skedar i mban dy kontrollues të ndarë. Në PadForge, çdo kontrollues në slot i aktivizon këto hartëzime.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Shpejtësia e lëvizjes ose flick nuk u transferua.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Këto nuk u transferuan. Caktojini te Lëvizja dhe prekja.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Asgjë në këtë skedar nuk e hap këtë shtresë. Te Hartëzimet, klikoni me të djathtën mbi shtresën dhe zgjidhni Konfiguro aktivizuesin.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Asnjë hyrje nuk e hap ende këtë shtresë. Te Hartëzimet, klikoni me të djathtën mbi shtresën dhe zgjidhni Konfiguro aktivizuesin.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge e lexon Gyro Majtas dhe Djathtas nga rrotullimi dhe Anohje nga kthimi, parazgjedhja e reWASD. Preferencat e reWASD mund t’i këmbejnë të dyja, dhe ky skedar nuk thotë nëse janë këmbyer.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Në mënyrën Tilt, Lean i reWASD është një kthesë rreth boshtit vertikal, dhe një sensor lëvizjeje nuk jep kënd për atë kthesë.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge e lexon një diagonale të touchpad-it si dy drejtime njëkohësisht, që touchpad-i i raporton vetëm kur Mënyra D-pad e tij te Lëvizja dhe prekja është 8-Way.</value></data>

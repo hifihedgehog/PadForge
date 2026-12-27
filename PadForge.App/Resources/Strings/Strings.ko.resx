@@ -6538,7 +6538,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>이 파일은 컨트롤러 두 개를 따로 취급합니다. PadForge에서는 슬롯에 연결된 어떤 컨트롤러든 이 매핑을 실행합니다.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>이동 속도와 플릭은 가져오지 못했습니다.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>이 항목은 가져오지 못했습니다. 모션 및 터치 섹션에서 설정하세요.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>이 파일에는 이 레이어를 여는 항목이 없습니다. 매핑 섹션에서 레이어를 우클릭하고 활성화 구성을 선택하세요.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>아직 이 레이어를 여는 입력이 없습니다. 매핑 섹션에서 레이어를 우클릭하고 활성화 구성을 선택하세요.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>이 프로필의 버튼을 누르면 다음이 실행됩니다: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>프로필 바로 가기</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>프로필 바로 가기와 같은 동작을 합니다. 이름을 지정한 프로필, 다음 프로필 또는 이전 프로필을 불러오거나, 창을 표시하거나 숨기거나, 가상 컨트롤러를 끄고 켭니다.</value></data>

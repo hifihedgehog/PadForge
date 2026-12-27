@@ -6380,7 +6380,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ឯកសារនេះបំបែកឧបករណ៍បញ្ជាពីរដាច់ពីគ្នា។ នៅក្នុង PadForge ឧបករណ៍បញ្ជាណាមួយនៅលើរន្ធនេះបង្កការម៉ាបទាំងនេះ។</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ល្បឿនចលនា ឬ flick មិនត្រូវបាននាំចូលទេ។</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ទាំងនេះមិនត្រូវបាននាំចូលទេ។ កំណត់វានៅក្រោម «ចលនា និងការប៉ះ»។</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>គ្មានអ្វីនៅក្នុងឯកសារនេះបើកស្រទាប់នេះទេ។ នៅក្រោម «ការម៉ាប» ចុចខាងស្ដាំលើស្រទាប់ ហើយជ្រើសរើស «កំណត់ការបញ្ចូលបើក»។</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>មិនទាន់មានការបញ្ចូលណាមួយបើកស្រទាប់នេះនៅឡើយទេ។ នៅក្រោម «ការម៉ាប» ចុចខាងស្ដាំលើស្រទាប់ ហើយជ្រើសរើស «កំណត់ការបញ្ចូលបើក»។</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge អាន «Gyro Left and Right» ពីការផ្អៀង និង «Lean» ពីការងាកឆ្វេងស្ដាំ ដែលជាលំនាំដើមរបស់ reWASD។ Preferences របស់ reWASD អាចប្ដូរទាំងពីរ ហើយឯកសារនេះមិនបញ្ជាក់ថាតើវាត្រូវបានប្ដូរឬអត់ទេ។</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>នៅក្នុងរបៀប Tilt «Lean» របស់ reWASD គឺជាការបង្វិលជុំវិញអ័ក្សបញ្ឈរ ហើយឧបករណ៍ចាប់សញ្ញាចលនាមិនផ្ដល់មុំសម្រាប់ការបង្វិលនោះទេ។</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge អានអង្កត់ទ្រូងផ្ទាំងប៉ះជាទិសពីរក្នុងពេលតែមួយ ដែលផ្ទាំងប៉ះរាយការណ៍តែនៅពេល «របៀបប៊ូតុងទិសដៅ» របស់វានៅក្រោម «ចលនា និងការប៉ះ» គឺ 8 ទិសប៉ុណ្ណោះ។</value></data>

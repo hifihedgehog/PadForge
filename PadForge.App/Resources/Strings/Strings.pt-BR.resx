@@ -2987,8 +2987,8 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeLeft" xml:space="preserve"><value>Deslizar Dois Dedos para a Esquerda</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeRight" xml:space="preserve"><value>Deslizar Dois Dedos para a Direita</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Toque com Dois Dedos</value></data>
-  <data name="Mapping_TouchpadGesture_StickX" xml:space="preserve"><value>Stick X</value></data>
-  <data name="Mapping_TouchpadGesture_StickY" xml:space="preserve"><value>Stick Y</value></data>
+  <data name="Mapping_TouchpadGesture_StickX" xml:space="preserve"><value>Analógico X</value></data>
+  <data name="Mapping_TouchpadGesture_StickY" xml:space="preserve"><value>Analógico Y</value></data>
   <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-pad Cima</value></data>
   <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-pad Direita</value></data>
   <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-pad Baixo</value></data>
@@ -6532,7 +6532,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Este arquivo mantém dois controles separados. No PadForge, qualquer controle no slot aciona estes mapeamentos.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A velocidade do movimento ou o flick não foi trazido.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Estes não foram trazidos. Defina-os em Movimento e Toque.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada neste arquivo abre esta camada. Em Mapeamentos, clique com o botão direito na camada e escolha Configurar Ativador.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nenhuma entrada abre esta camada ainda. Em Mapeamentos, clique com o botão direito na camada e escolha Configurar Ativador.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Os botões dele executam isto quando pressionados: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Atalho de Perfil</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Faz o que um atalho de perfil faz: carrega um perfil pelo nome, o próximo ou o anterior, mostra ou oculta a janela, ou desliga e liga os controles virtuais.</value></data>

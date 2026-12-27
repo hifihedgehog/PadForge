@@ -6401,7 +6401,7 @@
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>يفصل هذا الملف بين وحدتي تحكم. في PadForge، تُطلق أي وحدة تحكم على الخانة هذه التعيينات.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>لم تنتقل سرعة الحركة أو الالتفات السريع.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>لم تنتقل هذه. اضبطها ضمن «الحركة واللمس».</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>لا شيء في هذا الملف يفتح هذه الطبقة. ضمن «التعيينات»، انقر بزر الماوس الأيمن على الطبقة واختر «إعداد مدخل التفعيل».</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>لا يوجد بعد أي مدخل يفتح هذه الطبقة. ضمن «التعيينات»، انقر بزر الماوس الأيمن على الطبقة واختر «إعداد مدخل التفعيل».</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>يقرأ PadForge ميل الجيروسكوب يمينا ويسارا من الدحرجة والميل للأمام من الانعراج، وهذا افتراضي reWASD. يمكن لتفضيلات reWASD تبديل الاثنين، ولا يذكر هذا الملف هل بُدّلا.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>في وضع Tilt، «الميل» في reWASD هو دوران حول المحور العمودي، ولا يعطي مستشعر الحركة زاوية لذلك الدوران.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>يقرأ PadForge قطر لوحة اللمس كاتجاهين معا، ولا تبلغ به لوحة اللمس إلا عندما يكون «وضع لوحة الاتجاهات» ضمن «الحركة واللمس» هو 8-Way.</value></data>

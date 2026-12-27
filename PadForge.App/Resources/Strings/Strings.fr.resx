@@ -6538,7 +6538,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ce fichier sépare deux manettes. Dans PadForge, n'importe quelle manette du slot déclenche ces assignations.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>La vitesse de déplacement ou le coup sec n'a pas été repris.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ceux-ci n'ont pas été repris. Réglez-les dans la section Mouvement et toucher.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Rien dans ce fichier n'ouvre cette couche. Dans la section Mappings, faites un clic droit sur la couche et choisissez Configurer l'activateur.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Aucune entrée n'ouvre encore cette couche. Dans la section Mappings, faites un clic droit sur la couche et choisissez Configurer l'activateur.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Ses boutons exécutent ceci à l'appui : {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Raccourci de profil</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Fait ce que fait un raccourci de profil : charge un profil nommé, le suivant ou le précédent, affiche ou masque la fenêtre, ou désactive et réactive les manettes virtuelles.</value></data>

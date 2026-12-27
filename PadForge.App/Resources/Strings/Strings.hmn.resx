@@ -122,6 +122,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -1131,6 +1132,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Rov teeb tsa dua qhov txav</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Rov teeb tsa dua Ntxiv kev txav</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Rov teeb tsa dua qauv</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Rov pib dua Qhib nrog</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Rov pib dua Txav nrog</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Rov teeb tsa dua kev nias</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Rov teeb tsa dua hom ua haujlwm</value></data>
@@ -1446,6 +1448,8 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Rov ua yuam sij thaum nias tuav</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Tooltip" xml:space="preserve"><value>Nias tus yuam sij txhua lub sijhawm teem tseg thaum tseem nias tuav tus trigger (autofire / turbo).</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Rov ua {0} txhua {1} ms</value></data>
+  <data name="Macro_NudgeDx_Label" xml:space="preserve"><value>Deb raws kab rov tav</value></data>
+  <data name="Macro_NudgeDy_Label" xml:space="preserve"><value>Deb raws kab ntsug</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Xaiv ntawm vijtsam</value></data>
   <data name="Macro_PickOnScreen_Countdown_Format" xml:space="preserve"><value>Ntes hauv {0}…</value></data>
   <data name="Macro_PickOnScreen_Tooltip" xml:space="preserve"><value>Nyem, ces txav tus cursor mus rau ntawm lub hom phiaj. Nws qhov chaw yuav raug ntes tom qab suav rov qab ib pliag.</value></data>
@@ -2234,6 +2238,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Key ntxiv {0}</value></data>
+  <data name="AnalogKey_Code_Format" xml:space="preserve"><value>Yuam sij {0}</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>Space sab laug</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>Space sab xis</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Fn nruab nrab</value></data>
@@ -2295,6 +2300,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Ua kom controller co raws li suab bass ntawm lub system.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Qhib kev co los ntawm suab</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Kev rhiab</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Qhov txiav bass (Hz)</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Motor sab laug</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motor sab xis</value></data>
   <data name="Settings_AudioRumble_Level" xml:space="preserve"><value>Theem</value></data>
@@ -2336,6 +2342,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Pad_Shift_Delay" xml:space="preserve"><value>Ncua sij hawm</value></data>
   <data name="Pad_Shift_HostLayer" xml:space="preserve"><value>Tsuas yog thaum nyob hauv txheej</value></data>
   <data name="Pad_Shift_HostLayerAny" xml:space="preserve"><value>Txhua txheej</value></data>
+  <data name="Pad_Shift_CycleWrap" xml:space="preserve"><value>Ncig rov los</value></data>
   <data name="Pad_Shift_CycleIncludeBase" xml:space="preserve"><value>Suav nrog txheej Base</value></data>
   <data name="Pad_Shift_KindButton" xml:space="preserve"><value>Khawm</value></data>
   <data name="Pad_Shift_KindButton_Subtitle" xml:space="preserve"><value>Nias ib lub khawm (lossis ib sab POV) yuav qhib txheej.</value></data>
@@ -2407,6 +2414,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Pad_ResetPointerMode" xml:space="preserve"><value>Rov teeb tsa hom pointer dua</value></data>
   <data name="Pad_ResetPointerFpsSpeed" xml:space="preserve"><value>Rov teeb tsa kev ceev FPS dua</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Suab</value></data>
+  <data name="Pad_Audio_SystemDefault" xml:space="preserve"><value>Neej ntawd ntawm system</value></data>
   <data name="Pad_Audio_SourceUnavailable" xml:space="preserve"><value>(Cuab yeej siv tsis tau)</value></data>
   <data name="Pad_Audio_Test" xml:space="preserve"><value>Sim</value></data>
   <data name="Pad_Audio_Test_Tooltip" xml:space="preserve"><value>Tso ib lub suab luv luv rau ntawm lub cuab yeej output uas xaiv</value></data>
@@ -2429,6 +2437,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Suab nrov</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Rov ua dua mus txog thaum nres</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Xa suab system mus rau lub speaker ntawm controller</value></data>
+  <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Rov teeb tsa dua hom engage</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Ib txwm</value></data>
   <data name="Pad_Audio_Engage_Input" xml:space="preserve"><value>Thaum tuav ib qho input</value></data>
   <data name="Pad_Audio_Engage_Rumble" xml:space="preserve"><value>Thaum game co</value></data>
@@ -3122,6 +3131,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_Audio_Crossfeed_Custom" xml:space="preserve"><value>Teeb tsa tus kheej</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Qhib</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Hom</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Zaus (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Ntxiv band</value></data>
   <data name="Pad_Audio_EqRemove" xml:space="preserve"><value>Tshem tawm band</value></data>
@@ -3209,6 +3219,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   </data>
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Xaiv seb sab twg ntawm slot no siv tau. Kaw ib sab yuav zais nws cov kab thiab nres nws xa, thiab khaws nws cov mapping kom thaum rov qhib nws yuav rov qab los.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse xwb</value>
   </data>
@@ -3687,6 +3698,8 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Cov yuam sij</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Txhua lub teeb</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Tsis tau xaiv yuam sij, yog li qhov kev ua no tsis qhib teeb dab tsi.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Rau ib lub sijhawm teem tseg</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Thaum nias tuav lub trigger ntawm macro</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Sijhawm</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Khaws lawv cov xim</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Lwm yam</value></data>
@@ -4021,7 +4034,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge hloov lub receiver no mus rau Windows lub driver WinUSB kom nws nyeem tau cov chatpad thiab cov tablet uDraw. Txhua lub controller thiab headset ntawm lub receiver hloov nrog nws, tsuas ua haujlwm thaum PadForge khiav xwb, thiab yuav tsum muab rau nws lub slot dua. Muab Windows driver rov qab los ntawm nplooj no thaum twg los tau.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge hloov lub base station mus rau Windows lub driver WinUSB kom nws nyeem tau cov gamepad. Tom qab ntawd lub keyboard wireless Intel ntawm nws ntaus tsis tau ntawv hauv Windows lawm. Muab Windows driver rov qab los ntawm nplooj no thaum twg los tau.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge hloov cov key suab paj nruag mus rau Windows lub driver WinUSB kom nws nyeem tau lawv. Tom qab ntawd lub keyboard cov key media thiab sleep tsis ua haujlwm hauv Windows lawm, thiab nws cov key ntaus ntawv tseem ua haujlwm. Muab Windows driver rov qab los ntawm nplooj no thaum twg los tau.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge hloov lub mouse no mus rau Windows lub driver WinUSB kom nws ua tau kev co rau nws. Tom qab ntawd Windows tsis siv lub mouse no ua tus taw lawm kom txog thaum nws lub driver raug muab rov qab. PadForge tsuas txav tus taw los ntawm nws thaum PadForge khiav thiab lub mouse raug muab rau ib lub controller virtual Keyboard + Mouse. Muab Windows driver rov qab los ntawm nplooj no thaum twg los tau.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge hloov lub mouse no mus rau Windows lub driver WinUSB kom nws ua tau kev co rau nws. Tom qab ntawd Windows tsis siv lub mouse no ua tus taw lawm kom txog thaum nws lub driver raug muab rov qab. PadForge tsuas txav tus taw los ntawm nws thaum PadForge khiav thiab lub mouse raug muab rau ib lub controller virtual Keyboard + mouse. Muab Windows driver rov qab los ntawm nplooj no thaum twg los tau.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Hloov driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Tab tom hloov driver rau {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} siv PadForge lub driver lawm.</value></data>
@@ -4087,6 +4100,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Kev saib config ntawm zej zog txuas PadForge ncaj qha rau Steam, tsuas thaum koj nrhiav xwb, yeej tsis txuas thaum pib.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Qhib config ntawm zej zog</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Dhau los ua</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Xaiv lub controller virtual uas tau txais cov khawm thiab cov stick ntawm config. Nws cov key thiab mouse ib txwm mus rau ib lub controller Keyboard + mouse.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Cov txheej</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Tiav</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Ib nrab</value></data>
@@ -4377,7 +4391,9 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Output mus txog puv thaum txav mus txog qhov no. 100% yog kaw.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Output pib ntawm qhov no thaum input pib txav. 0 yog kaw.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Duab deadzone</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Kaw</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone sab hauv</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Qis dua li no ntawm qhov txav, qhov input nyeem ua nyob nruab nrab.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Kev rhiab gyro rau txhua source. 1.0 = lub engine default (500°/s → txav tag nrho). Tus nqi siab dua 1.0 rhiab dua. Tus nqi qis dua 1.0 rhiab tsawg dua.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Kev rhiab qaij rau txhua source. 1.0 = qaij 90° rau kev txav tag nrho. Tus nqi siab dua 1.0 mus txog tag nrho nrog kev qaij tsawg dua.</value></data>
@@ -5004,6 +5020,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Nws muab {0} rau nws cov slot thaum nws qhib.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Nws muab {0} thiab {1} rau nws cov slot thaum nws qhib.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Nws cov khawm khiav cov no thaum nias: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Cim rau hauv qhov kev kaw cia</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} txog {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
@@ -5069,7 +5086,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
   <data name="Menu_TypesThrough" xml:space="preserve"><value>Ntaus los ntawm</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Keyboard zoo ib yam li {0}</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard ntawm ib qho slot uas tsis yog Keyboard + Mouse lawm</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard ntawm ib qho slot uas tsis yog Keyboard + mouse lawm</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (tsis nyob ntawm lub PC no)</value></data>
   <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Rov pib dua Ntaus los ntawm</value></data>
   <data name="Menu_FunctionRow" xml:space="preserve"><value>Kab function</value></data>
@@ -5665,4 +5682,5 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Lub menu uas lub cell no qhib. Lub menu no kaw, thiab lub menu uas xaiv qhib ib yam li thaum nias nws qhov Qhib nrog. Lub menu uas xaiv kaw raws li nws tus kheej cov kev teeb tsa. Thaum nws lub layer tsis qhib, lub cell tsis ua dab tsi. Nplhaib radial, Grid kov los yog Hotbar tsuas qhib thaum muaj ib lub cuab yeej ntawm slot no uas txav tau nws xwb.</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nws cov sub-menu tau los ua cov menu cais. Txhua lub qhib thaum koj tso ntawm nws lub slot.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ua haujlwm thaum koj tso los yog thaum layer xaus. Tsis siv lub khawm Apply ntawm reWASD.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tseem tsis tau muaj ib qho input qhib txheej no. Hauv Cov mapping, nyem sab xis rau txheej no thiab xaiv Configure Activator.</value></data>
 </root>

@@ -6583,7 +6583,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>此檔案把兩個控制器分開處理。在 PadForge 中，插槽上的任何控制器都會觸發這些對應。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移動速度或快速甩動未能帶過來。</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>這些未能帶過來。請在「體感與觸控」中設定。</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>此檔案中沒有任何項目可開啟這個層。請在「對應」中於該層上按右鍵，然後選擇「設定啟動器」。</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>目前還沒有任何輸入可開啟這個層。請在「對應」中於該層上按右鍵，然後選擇「設定啟動器」。</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>它的按鈕按下時會執行：{0}。</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>設定檔捷徑</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>執行設定檔捷徑的動作：載入指定名稱的設定檔、下一個或上一個設定檔、顯示或隱藏視窗，或關閉及開啟虛擬控制器。</value></data>

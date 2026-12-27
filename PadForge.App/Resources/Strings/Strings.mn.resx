@@ -6382,7 +6382,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Энэ файл хоёр контроллерыг тусад нь хадгалдаг. PadForge-д слот дээрх дурын контроллер эдгээр оноолтыг идэвхжүүлнэ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хөдөлгөөний хурд эсвэл flick шилжээгүй.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Эдгээр шилжээгүй. «Хөдөлгөөн ба хүрэлт» хэсэгт тохируулна уу.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Энэ файлд энэ давхаргыг нээх зүйл алга. Оноолтууд хэсэгт давхарга дээр баруун товшиж «Идэвхжүүлэгчийг тохируулах»-ыг сонгоно уу.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Одоогоор энэ давхаргыг нээх оролт алга. Оноолтууд хэсэгт давхарга дээр баруун товшиж «Идэвхжүүлэгчийг тохируулах»-ыг сонгоно уу.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge Gyro Left and Right-ийг хажуу тийш хазайлтаас, Lean-ийг зүүн-баруун эргэлтээс уншдаг нь reWASD-ийн үндсэн тохиргоо. reWASD-ийн Preferences энэ хоёрыг сольж болох бөгөөд энэ файл сольсон эсэхийг заадаггүй.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt горимд reWASD-ийн Lean нь босоо тэнхлэгийг тойрсон эргэлт бөгөөд хөдөлгөөний мэдрэгч тэр эргэлтийн өнцгийг өгдөггүй.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge мэдрэгч самбарын диагональ чиглэлийг нэг зэрэг хоёр чиглэл гэж уншдаг бөгөөд мэдрэгч самбар үүнийг зөвхөн «Хөдөлгөөн ба хүрэлт» хэсгийн «D-pad горим» нь 8 чиглэлтэй үед мэдээлнэ.</value></data>

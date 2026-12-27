@@ -830,6 +830,10 @@
   <data name="DevObj_ConsumerChannelUp" xml:space="preserve"><value>Channel pataas</value></data>
   <data name="DevObj_ConsumerChannelDown" xml:space="preserve"><value>Channel paubos</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Pangita</value></data>
+  <data name="DevObj_ConsumerBrowserHome" xml:space="preserve"><value>Home sang browser</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Balik sang browser</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Abante sang browser</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Untata ang browser</value></data>
   <data name="DevObj_ConsumerBrowserRefresh" xml:space="preserve"><value>I-refresh</value></data>
   <data name="DevObj_ConsumerBrowserBookmarks" xml:space="preserve"><value>Mga bookmark</value></data>
   <!-- ═══ Devices ═══ -->
@@ -1014,6 +1018,7 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Pag-uyog sa madamo nga posisyon</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Range</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Kusog</value></data>
+  <data name="Pad_AT_Frequency" xml:space="preserve"><value>Prekwensya (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Wala sing resistance. Normal ang batyag sang trigger.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Padayon nga resistance halin sa start position tubtob bug-os nga napindot. Ang Kusog nagabutang kon daw ano kakusog ang pagtulod pabalik sang trigger.</value></data>
   <data name="Pad_AT_Weapon_Tooltip" xml:space="preserve"><value>Batyag sang trigger sang pusil. Pislita paagi sa malumo nga zone tubtob sa end position, dayon may mabakod nga click. Gamita ang start/end agud ibutang ang punto sang click kag ang Kusog para sa kusog sang click.</value></data>
@@ -2507,6 +2512,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segundo (0 = indi gid)</value></data>
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Magdugang sang layer</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Magdugang sang shift layer. Isa pa ka mapping table nga mag-aktibo samtang ginauyatan ukon gin-toggle ang isa ka button.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Layer sang shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>I-configure ang Base</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Ngalan sang layer</value></data>
@@ -2682,6 +2688,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Sa tunga</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Sa ibabaw sang screen</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Sa idalom sang screen</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Vertical nga offset</value></data>
   <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Mode sang pointer</value></data>
   <data name="Pad_Pointer_Mode_43" xml:space="preserve"><value>4:3 nga border</value></data>
   <data name="Pad_Pointer_Mode_169" xml:space="preserve"><value>16:9 nga border</value></data>
@@ -2711,6 +2718,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="MacroAction_PlaySound_Format" xml:space="preserve"><value>I-play ang {0} ({1}%)</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>I-mirror ang audio sang sistema sa speaker sang controller</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>I-play ang na-mirror nga audio</value></data>
+  <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>I-reset ang mode sang pag-engage</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Pirme</value></data>
   <data name="Pad_Audio_Engage_Input" xml:space="preserve"><value>Samtang ginauyatan ang input</value></data>
   <data name="Pad_Audio_ToneFilter_Off" xml:space="preserve"><value>Patay</value></data>
@@ -4556,6 +4564,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Rumble halin sa bass sang audio sang sistema</value></data>
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Ginapadalagan ang rumble sang controller gamit ang bass frequency sang audio sang sistema.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>I-enable ang audio rumble</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Cutoff sang bass (Hz)</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ginapadala ang rumble sang main motor sa mga trigger</value></data>
   <data name="Pad_TriggerRouting_Description" xml:space="preserve"><value>Ipadala ang rumble sang main motor sa channel sang trigger, isa ka trigger kada higayon. Nagagana sa XInput rumble kag force feedback. Ang activator mahimo magkontrol sini agud magauyog lang ang trigger samtang ginakaptan mo ang button.</value></data>
   <data name="Pad_ResetTriggerRouting" xml:space="preserve"><value>I-reset ang routing sang trigger</value></data>
@@ -4760,6 +4769,8 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Lingin</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Litrato</value></data>
   <data name="Extras_Crosshair_Offset" xml:space="preserve"><value>Offset halin sa tunga</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Horizontal nga offset</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Vertical nga offset</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Kadamol</value></data>
   <data name="Extras_Crosshair_TShape" xml:space="preserve"><value>Porma nga T</value></data>
   <data name="Extras_Crosshair_TShapeHint" xml:space="preserve"><value>Wala sing bahin sa ibabaw.</value></data>
@@ -4922,7 +4933,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ginapahamulag sang sini nga file ang duha ka controller. Sa PadForge, bisan ano nga controller sa slot nagapalupok sang sini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Wala nadala ang tulin sang hulag ukon flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Wala ini nadala. I-set ini sa idalom sang Hulag kag tandog.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Wala sing bisan ano sa sini nga file nga nagabukas sang sini nga layer. Sa idalom sang Mga mapping, i-right-click ang layer kag pilia ang I-configure ang activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Wala pa sing input nga nagabukas sang sini nga layer. Sa idalom sang Mga mapping, i-right-click ang layer kag pilia ang I-configure ang activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Ginabasa sang PadForge ang Gyro Left kag Right halin sa roll kag ang Lean halin sa yaw, ang default sang reWASD. Mabaylo sang Preferences sang reWASD ang duha, kag wala nagasiling ini nga file kon ginbaylo sila.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Sa Tilt mode, ang Lean sang reWASD isa ka liko palibot sa vertical nga axis, kag wala sing anggulo nga ginahatag ang motion sensor para sa amo nga liko.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Ginabasa sang PadForge ang diagonal sang touchpad subong duha ka direksyon sa isa ka tion, nga ginareport lang sang touchpad kon ang Mode sang D-pad sini sa idalom sang Hulag kag tandog amo ang 8-Way.</value></data>
@@ -5029,6 +5040,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga control sang keyboard</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} nga layout, {1} ka control</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map tanan</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Na-record na ang tanan nga control sang keyboard.</value></data>
   <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset ang mga control sang keyboard</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset ang {0} sa {1}</value></data>
@@ -6566,4 +6578,5 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input sa device nga naka-assign sa sini nga slot, lakip ang gesture sa touchpad ukon cell sang menu, ukon duha nga dungan nga ginapindot. Ang Opens On ang nagadesisyon kon paano ang pagpindot sini nagabukas kag nagasira sang menu, kag ang Pahulagon gamit ang nagapahulag na lang sang highlight. Kon wala sulod ang Ginabuksan paagi sa, ang linya sa idalom sini ang nagasiling kon ano ang nagabukas sang menu.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ginabuksan paagi sa</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input sa device nga naka-assign sa sini nga slot, lakip ang gesture sa touchpad ukon cell sang menu, ukon duha nga dungan nga ginapindot. Ang amo man nga input ang nagasira sang keyboard, luwas kon ginagamit man ini sang isa ka kontrol sang keyboard. Kon wala sulod, wala sing kaugalingon nga input ang keyboard nga nagabukas sini.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Ginabuksan paagi sa</value></data>
 </root>

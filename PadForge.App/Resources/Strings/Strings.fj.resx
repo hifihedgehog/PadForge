@@ -487,6 +487,9 @@
   <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>E sega ni tu ena faile oya e dua na iyaloyalo e rawa ni wilika na PadForge.</value></data>
   <data name="FlydigiScreen_Title" xml:space="preserve"><value>Sikirini ni controller</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Vakasaqara</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Lesu ena browser</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>I liu ena browser</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Tarova na browser</value></data>
   <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>Keyboard kece (vakacokovatataki)</value></data>
   <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Mouse kece (vakacokovatataki)</value></data>
   <data name="Devices_Title" xml:space="preserve"><value>Iyaya</value></data>
@@ -701,6 +704,7 @@
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>Reset na axis e taubaki</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Reset na toso</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Reset na kiliki</value></data>
+  <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Reset na sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Reset na deadzone</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Reset na gauna ni taura</value></data>
   <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Reset na deadzone ni axis ki na button</value></data>
@@ -785,6 +789,7 @@
   <data name="Macro_MouseMove" xml:space="preserve"><value>Vakatosoya na mouse</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Tabaka na button ni mouse</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Sereka na button ni mouse</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Scroll ni mouse</value></data>
   <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Key combo ena ivakarau {Key1}{Key2}. E rawa ni veisautaki.</value></data>
   <data name="Macro_KeyComboHint" xml:space="preserve"><value>Digitaka e dua na key mo kuria. Kena ivakaraitaki: {Control}{Alt}{Delete}</value></data>
   <data name="Macro_Duration" xml:space="preserve"><value>Balavu ni gauna</value></data>
@@ -812,6 +817,7 @@
   <data name="Macro_None" xml:space="preserve"><value>(sega)</value></data>
   <data name="Macro_DeviceAxis_Format" xml:space="preserve"><value>Axis ni iyaya {0}</value></data>
   <data name="Macro_POV_Format" xml:space="preserve"><value>POV {0} {1}</value></data>
+  <data name="Macro_Button_Format" xml:space="preserve"><value>Bulukau {0}</value></data>
   <data name="MacroAction_Press_Format" xml:space="preserve"><value>Tabaka na {0} ena {1} ms</value></data>
 
   <!-- ═══ Macro Action Display ═══ -->
@@ -906,6 +912,10 @@
   <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Tara ena rua na iqaqalo</value></data>
   <data name="Mapping_TouchpadGesture_StickX" xml:space="preserve"><value>Stick X</value></data>
   <data name="Mapping_TouchpadGesture_StickY" xml:space="preserve"><value>Stick Y</value></data>
+  <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-pad cake</value></data>
+  <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-pad imatau</value></data>
+  <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-pad sobu</value></data>
+  <data name="Mapping_TouchpadGesture_DPadLeft" xml:space="preserve"><value>D-pad imawi</value></data>
   <data name="Mapping_TouchpadGesture_Pinch" xml:space="preserve"><value>Dreta vata ena rua na iqaqalo</value></data>
   <data name="Mapping_TouchpadGesture_ThreeFingerSwipeUp" xml:space="preserve"><value>Tasoso i cake ena tolu na iqaqalo</value></data>
   <data name="Mapping_TouchpadGesture_ThreeFingerSwipeDown" xml:space="preserve"><value>Tasoso i ra ena tolu na iqaqalo</value></data>
@@ -1012,6 +1022,7 @@
   <!-- ═══ Device Object Names (raw joystick) ═══ -->
   <data name="DevObj_POV" xml:space="preserve"><value>POV</value></data>
   <data name="DevObj_POVN" xml:space="preserve"><value>POV {0}</value></data>
+  <data name="DevObj_Button" xml:space="preserve"><value>Bulukau {0}</value></data>
   <data name="DevObj_Misc1" xml:space="preserve"><value>Wasea</value></data>
   <data name="DevObj_RightPaddle1" xml:space="preserve"><value>Paddle imatau 1</value></data>
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>Paddle imatau 2</value></data>
@@ -1036,6 +1047,7 @@
   <data name="Profiles_Load" xml:space="preserve"><value>Vakacuruma</value></data>
   <data name="Profiles_Card_NoGame" xml:space="preserve"><value>Sega ni digitaki e dua na qito</value></data>
   <data name="Profiles_Active" xml:space="preserve"><value>E vakayagataki tiko</value></data>
+  <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Eso tale me baleta na {0}</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Yaca</value></data>
@@ -1219,6 +1231,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Key_LaunchApp2" xml:space="preserve"><value>Vakatekivuna na app 2</value></data>
   <data name="Mouse_LeftClick" xml:space="preserve"><value>Click imawi</value></data>
   <data name="Mouse_RightClick" xml:space="preserve"><value>Click imatau</value></data>
+  <data name="Mouse_X" xml:space="preserve"><value>X ni mouse</value></data>
+  <data name="Mouse_Y" xml:space="preserve"><value>Y ni mouse</value></data>
   <data name="Mouse_ScrollH" xml:space="preserve"><value>Scroll vakatakoto</value></data>
   <data name="Extended_Button_Format" xml:space="preserve"><value>Bulukau {0}</value></data>
   <!-- Lock keys -->
@@ -1283,6 +1297,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_Shift_DeleteConfirmTitle" xml:space="preserve"><value>Bokoca na shift layer</value></data>
   <data name="Pad_Shift_DeleteConfirm_Format" xml:space="preserve"><value>Bokoca na layer “{0}” kei na nona laini ni mapping kece? E sega ni rawa ni vakalesui.</value></data>
   <data name="Pad_Shift_HostLayer" xml:space="preserve"><value>Ni tiko ga ena layer</value></data>
+  <data name="Pad_Shift_HostLayerAny" xml:space="preserve"><value>Layer cava ga</value></data>
   <data name="Pad_Shift_CycleIncludeBase" xml:space="preserve"><value>Okata na Base</value></data>
   <data name="Pad_Shift_Kind" xml:space="preserve"><value>Mataqali activator</value></data>
   <data name="Pad_Shift_KindButton" xml:space="preserve"><value>Bulukau</value></data>
@@ -1423,6 +1438,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="VrCtl_Pitch" xml:space="preserve"><value>Pitch ni Controller</value></data>
   <data name="VrCtl_Roll" xml:space="preserve"><value>Roll ni Controller</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Bulukau ni Menu</value></data>
+  <data name="Dashboard_HeadTrackingOpenXrSystemDefault" xml:space="preserve"><value>Taumada ni system</value></data>
   <data name="HeadTracker_StatusOpenXr_Format" xml:space="preserve"><value>Wilika tiko na {0}</value></data>
   <data name="HeadTracker_StatusOpenXrNoRuntime" xml:space="preserve"><value>E sega ni vakacurumi e dua na OpenXR runtime</value></data>
   <data name="HeadTracker_StatusOpenXrFailed" xml:space="preserve"><value>Sa calata na OpenXR session. Raica na diagnostics log.</value></data>
@@ -1431,6 +1447,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Dashboard_HeadTrackingAxisRoll" xml:space="preserve"><value>Roll</value></data>
   <data name="HeadTracker_StatusWaiting_Format" xml:space="preserve"><value>Waraka tiko e dua na tracker ena UDP port {0}.</value></data>
   <data name="HeadTracker_StatusFreeTrack" xml:space="preserve"><value>Ciqoma tiko mai na FreeTrack shared memory.</value></data>
+  <data name="HeadTracker_StatusPortInUse_Format" xml:space="preserve"><value>Na UDP port {0} e vakayagataka tiko e dua tale na porokaramu.</value></data>
   <data name="Handheld_ManageButton" xml:space="preserve"><value>Vulica / Lewa na Bulukau e Vuni</value></data>
   <data name="Handheld_Title" xml:space="preserve"><value>Bulukau e Vuni</value></data>
   <data name="Handheld_Intro" xml:space="preserve"><value>Vakavulica vua na PadForge e dua na bulukau e sega ni vakaraitaka na Windows me controller. Taqara ni sa kerei.</value></data>
@@ -1475,6 +1492,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Matau</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Cake</value></data>
   <data name="Mapping_MouseGestureDown" xml:space="preserve"><value>Ra</value></data>
+  <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode ni pointer</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Iyaloyalo</value></data>
   <data name="Macro_Dreamcast_AddPicture" xml:space="preserve"><value>Vakuria e dua na iyaloyalo…</value></data>
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Kauta laivi na iyaloyalo</value></data>
@@ -1577,6 +1595,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Mataqali</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Bokoca</value></data>
+  <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Vakacuruma mai na faile…</value></data>
   <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
@@ -1824,6 +1843,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="MacroAction_TriggerEffect_StrengthB" xml:space="preserve"><value>Kaukauwa B</value></data>
   <data name="MacroAction_TriggerEffect_StartStrength" xml:space="preserve"><value>Kaukauwa ni Tekivu</value></data>
   <data name="MacroAction_TriggerEffect_EndStrength" xml:space="preserve"><value>Kaukauwa ni Vakaotioti</value></data>
+  <data name="MacroAction_TriggerEffect_HoldRelease" xml:space="preserve"><value>Ni Tabaki Tiko na Trigger ni Macro</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Gauna</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ena {1} me {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ena {1} me yacova ni vakamudui</value></data>
@@ -2212,7 +2232,9 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Settings_SearchNone_Format" xml:space="preserve"><value>E sega ni dua na setting e tautauvata kei na “{0}”.</value></data>
   <data name="Settings_AppearanceDesc" xml:space="preserve"><value>Digitaka na irairai o taleitaka.</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Irairai</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Taumada ni system</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
+  <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Sega ena gauna qo</value></data>
   <data name="Voice_Title" xml:space="preserve"><value>Macro ni domo</value></data>
   <data name="Voice_Subtitle" xml:space="preserve"><value>Tukuna e dua na vosa ka na taqara e dua na bulukau o rawa ni map. E vakarorogo na microphone kece e rawa ni yacova na PadForge.</value></data>
   <data name="Voice_EnableLabel" xml:space="preserve"><value>Vakayagataka na macro ni domo</value></data>
@@ -2338,6 +2360,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Reset na trigger imatau</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger imawi</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger imatau</value></data>
+  <data name="Pad_ResetAudioTriggerSensitivity" xml:space="preserve"><value>Reset na sensitivity</value></data>
   <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Reset na trigger imawi</value></data>
   <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Reset na trigger imatau</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Stick</value></data>
@@ -2602,7 +2625,11 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="DevObj_ConsumerMenuDown" xml:space="preserve"><value>Menu sobu</value></data>
   <data name="DevObj_ConsumerMenuLeft" xml:space="preserve"><value>Menu mawi</value></data>
   <data name="DevObj_ConsumerMenuRight" xml:space="preserve"><value>Menu matau</value></data>
+  <data name="DevObj_ConsumerNextTrack" xml:space="preserve"><value>Sere tarava</value></data>
+  <data name="DevObj_ConsumerPreviousTrack" xml:space="preserve"><value>Sere liu</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Tarova</value></data>
+  <data name="DevObj_ConsumerVolumeUp" xml:space="preserve"><value>Vakalevutaka na rorogo</value></data>
+  <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Vakalailaitaka na rorogo</value></data>
   <data name="DevObj_ConsumerEmail" xml:space="preserve"><value>Imeli</value></data>
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Sa sega ni semati e {0} na iyaya: {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Vakaraitaka</value></data>
@@ -2865,6 +2892,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>tabaka vakarua</value></data>
   <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
   <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ki na {0}</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Vakatakilakilataka na rekoti</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} ki na {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
@@ -3465,4 +3493,5 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Vakalesuya na Curve ni sauma</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Iyaya ni output, channel, kaukauwa, output lailai duadua, curve ni sauma, e dua na domo ni motor yadua</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>E dua ga na yasana ni laini oqo e map. Kiliki mo vakuria tale na input vata ga oya me baleta na yasana veibasai.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Se bera ni dua na input e dolava na layer qo. Ena Mapping, kiliki imatau ena layer ka digitaka na Vakarautaka na activator.</value></data>
 </root>

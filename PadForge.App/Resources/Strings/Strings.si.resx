@@ -6364,7 +6364,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>මෙම ගොනුව පාලක දෙකක් වෙන් කර තබයි. PadForge තුළ, ස්ලොට් එකේ ඕනෑම පාලකයක් මෙම සිතියම්ගත කිරීම් ක්‍රියාත්මක කරයි.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>චලන වේගය හෝ ෆ්ලික් ආනයනය නොවීය.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>මේවා ආනයනය නොවීය. ඒවා “චලනය සහ ස්පර්ශය” යටතේ සකසන්න.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>මෙම ගොනුවේ කිසිවක් මෙම ස්ථරය විවෘත නොකරයි. සිතියම්ගත කිරීම් යටතේ, ස්ථරය මත දකුණු ක්ලික් කර “සක්‍රියකාරකය වින්‍යාස කරන්න” තෝරන්න.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>තවමත් කිසිදු ආදානයක් මෙම ස්ථරය විවෘත නොකරයි. සිතියම්ගත කිරීම් යටතේ, ස්ථරය මත දකුණු ක්ලික් කර “සක්‍රියකාරකය වින්‍යාස කරන්න” තෝරන්න.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge, reWASD හි පෙරනිමිය ලෙස, Gyro Left and Right රෝල් වලින් සහ Lean යෝ වලින් කියවයි. reWASD හි Preferences මඟින් මේ දෙක මාරු කළ හැකි අතර, ඒවා මාරු කළාද යන්න මෙම ගොනුව නොකියයි.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt ප්‍රකාරයේදී, reWASD හි Lean යනු සිරස් අක්ෂය වටා හැරීමක් වන අතර, චලන සංවේදකයක් එම හැරීම සඳහා කෝණයක් නොදෙයි.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ටච්පෑඩ් විකර්ණයක් එකවර දිශා දෙකක් ලෙස කියවයි, එය ටච්පෑඩ් එක වාර්තා කරන්නේ “චලනය සහ ස්පර්ශය” යටතේ එහි “D-pad ප්‍රකාරය” දිශා 8 වන විට පමණි.</value></data>

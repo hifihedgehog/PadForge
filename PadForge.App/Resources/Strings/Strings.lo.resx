@@ -6363,7 +6363,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ໄຟລ໌ນີ້ແຍກຕົວຄວບຄຸມສອງອັນອອກຈາກກັນ. ໃນ PadForge ຕົວຄວບຄຸມໃດໆໃນຊ່ອງຈະເຮັດໃຫ້ການແມັບເຫຼົ່ານີ້ທຳງານ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ຄວາມໄວການເຄື່ອນທີ່ ຫຼື flick ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ສິ່ງເຫຼົ່ານີ້ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ. ຕັ້ງມັນໃນ “ການເຄື່ອນໄຫວ ແລະ ການສຳຜັດ”.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ບໍ່ມີຫຍັງໃນໄຟລ໌ນີ້ເປີດຊັ້ນນີ້. ໃນສ່ວນການແມັບ ຄລິກຂວາທີ່ຊັ້ນ ແລ້ວເລືອກ “ຕັ້ງຄ່າຕົວເປີດໃຊ້”.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ຍັງບໍ່ມີອິນພຸດໃດເປີດຊັ້ນນີ້. ໃນສ່ວນການແມັບ ຄລິກຂວາທີ່ຊັ້ນ ແລ້ວເລືອກ “ຕັ້ງຄ່າຕົວເປີດໃຊ້”.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ອ່ານ Gyro Left and Right ຈາກການອຽງຂ້າງ ແລະ Lean ຈາກການຫັນຊ້າຍຂວາ ເຊິ່ງເປັນຄ່າເລີ່ມຕົ້ນຂອງ reWASD. Preferences ຂອງ reWASD ສາມາດສະຫຼັບທັງສອງໄດ້ ແລະ ໄຟລ໌ນີ້ບໍ່ໄດ້ບອກວ່າມັນຖືກສະຫຼັບຫຼືບໍ່.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ໃນໂໝດ Tilt, Lean ຂອງ reWASD ແມ່ນການຫັນຮອບແກນຕັ້ງ ແລະ ເຊັນເຊີການເຄື່ອນໄຫວບໍ່ໃຫ້ມຸມສຳລັບການຫັນນັ້ນ.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ອ່ານເສັ້ນທະແຍງຂອງທັດແພດເປັນສອງທິດທາງພ້ອມກັນ ເຊິ່ງທັດແພດຈະລາຍງານກໍຕໍ່ເມື່ອ “ໂໝດປຸ່ມທິດທາງ” ຂອງມັນໃນ “ການເຄື່ອນໄຫວ ແລະ ການສຳຜັດ” ເປັນ 8 ທິດ.</value></data>

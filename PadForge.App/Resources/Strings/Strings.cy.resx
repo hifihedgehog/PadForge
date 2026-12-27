@@ -6394,7 +6394,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Mae'r ffeil hon yn cadw dau reolydd ar wahân. Yn PadForge, mae unrhyw reolydd ar y slot yn tanio'r mapiadau hyn.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ni ddaeth cyflymder y symud neu'r fflic drosodd.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ni ddaeth y rhain drosodd. Gosodwch nhw o dan Symudiad a Chyffwrdd.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nid oes dim yn y ffeil hon sy'n agor yr haen hon. O dan Mapiadau, cliciwch â'r botwm dde ar yr haen a dewiswch Ffurfweddu'r ysgogydd.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nid oes mewnbwn yn agor yr haen hon eto. O dan Mapiadau, cliciwch â'r botwm dde ar yr haen a dewiswch Ffurfweddu'r ysgogydd.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Mae PadForge yn darllen Gyro Chwith a Dde o rholio a Phwyso o wyro, rhagosodiad reWASD. Gall Dewisiadau reWASD gyfnewid y ddau, ac nid yw'r ffeil hon yn dweud a gawsant eu cyfnewid.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Yn y modd Gogwyddo, mae Pwyso reWASD yn dro o amgylch yr echelin fertigol, ac nid yw synhwyrydd symudiad yn rhoi unrhyw ongl ar gyfer y tro hwnnw.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Mae PadForge yn darllen croeslin pad cyffwrdd fel dau gyfeiriad ar unwaith, y mae'r pad cyffwrdd yn ei adrodd dim ond pan fo ei Modd D-pad o dan Symudiad a Chyffwrdd yn 8 Cyfeiriad.</value></data>

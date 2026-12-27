@@ -6605,7 +6605,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>cha' SeHjan chev 'a'baqa'vam. PadForge nIqHomDaq, Daqvam SeHjanmey Hoch neltaHghachmeyvam laQlaH.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>vIHtaHghach Do pagh naQ moD qemlu'be'.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dochmeyvam qemlu'be'. vIHtaHghach Hot je bIngDaq tIcher.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>patlhvam poSmoHbogh pagh ngaS 'a'baqa'vam. neltaHghachmey bIngDaq, patlh yI'uy 'eQway' leQ nIH lo'taHvIS, 'ej rajwI' DuHmey yIchoH yIwIv.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>wej patlhvam poSmoH 'elmoHghach. neltaHghachmey bIngDaq, patlh yI'uy 'eQway' leQ nIH lo'taHvIS, 'ej rajwI' DuHmey yIchoH yIwIv.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>ronvo' ngaDmoQ poS nIH je laD PadForge, 'ej Dervo' Lean laD, reWASD motlh. cha' tamlaH reWASD DuHmey, 'ej tamlu'pu''a' 'e' ja'be' 'a'baqa'vam.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>tom lo'Daq, chongbogh rober Dech tlhe'taHghach 'oH reWASD Lean, 'ej tlhe'taHghachvetlhvaD lawrI' nobbe' vIHtaHghach noch.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>'echlet Hab lurgh SIq cha' lurgh rap laD PadForge. vIHtaHghach Hot je bIngDaq lurgh 'echlet lo'Daj 8-Way 'oHDI' neH lurghvetlh ja' 'echlet Hab.</value></data>

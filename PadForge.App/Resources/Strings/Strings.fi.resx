@@ -6583,7 +6583,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tämä tiedosto pitää kaksi ohjainta erillään. PadForge-ssa mikä tahansa paikan ohjain laukaisee nämä määritykset.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikenopeutta tai pyyhkäisyä ei saatu mukaan.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Näitä ei saatu mukaan. Määritä ne Liike ja kosketus -osiossa.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Mikään tämän tiedoston kohta ei avaa tätä kerrosta. Napsauta Määritykset-osiossa kerrosta hiiren oikealla painikkeella ja valitse Määritä aktivoija.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Mikään syöte ei vielä avaa tätä kerrosta. Napsauta Määritykset-osiossa kerrosta hiiren oikealla painikkeella ja valitse Määritä aktivoija.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Sen painikkeet suorittavat nämä painettaessa: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profiilin pikavalinta</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Tekee saman kuin profiilin pikavalinta: lataa nimetyn profiilin, seuraavan tai edellisen, näyttää tai piilottaa ikkunan tai kytkee virtuaaliohjaimet pois päältä ja takaisin päälle.</value></data>

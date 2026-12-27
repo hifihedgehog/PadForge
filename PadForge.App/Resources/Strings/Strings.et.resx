@@ -6378,7 +6378,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>See fail hoiab kaht kontrollerit lahus. PadForge'is käivitab neid vastendusi mis tahes kontroller pesas.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikumiskiirus või Flick ei tulnud kaasa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Need ei tulnud kaasa. Seadistage need jaotises Liikumine ja puude.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Selles failis ei avane seda kihti miski. Paremklõpsake jaotises Vastendused kihti ja valige Seadista aktivaator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ükski sisend ei ava veel seda kihti. Paremklõpsake jaotises Vastendused kihti ja valige Seadista aktivaator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge loeb güroskoobi Vasak ja Parem külgkaldest ja Kalle pöördest, nagu on reWASD vaikesäte. reWASD Preferences võib need kaks ära vahetada ja see fail ei ütle, kas seda tehti.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Kaldereziimis on reWASD Lean pööre ümber püsttelje ja liikumisandur ei anna selle pöörde jaoks nurka.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge loeb puuteplaadi diagonaali kahe suunana korraga, mida puuteplaat teatab ainult siis, kui selle Suunanuppude režiim jaotises Liikumine ja puude on 8 suunda.</value></data>

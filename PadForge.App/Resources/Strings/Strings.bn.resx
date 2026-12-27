@@ -6583,7 +6583,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>এই ফাইলে দুটি কন্ট্রোলার আলাদা রাখা হয়েছে। PadForge-এ স্লটের যেকোনো কন্ট্রোলার এই ম্যাপিংগুলি চালু করে।</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>নড়াচড়ার গতি বা ফ্লিক আনা যায়নি।</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>এগুলি আনা যায়নি। “মোশন ও টাচ” অংশে সেট করুন।</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>এই ফাইলের কোনো কিছুই এই লেয়ার খোলে না। “ম্যাপিং” অংশে লেয়ারটিতে রাইট-ক্লিক করে “অ্যাক্টিভেটর কনফিগার করুন” বেছে নিন।</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>এখনও কোনো ইনপুট এই লেয়ার খোলে না। “ম্যাপিং” অংশে লেয়ারটিতে রাইট-ক্লিক করে “অ্যাক্টিভেটর কনফিগার করুন” বেছে নিন।</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>এর বোতামগুলি চাপলে এগুলি চালায়: {0}।</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>প্রোফাইল শর্টকাট</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>প্রোফাইল শর্টকাট যা করে তা-ই করে: নাম দেওয়া একটি প্রোফাইল, পরেরটি বা আগেরটি লোড করে, উইন্ডো দেখায় বা লুকায়, অথবা ভার্চুয়াল কন্ট্রোলার বন্ধ ও চালু করে।</value></data>

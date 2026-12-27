@@ -6583,7 +6583,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ta datoteka ločuje dva krmilnika. V PadForge te preslikave sproži kateri koli krmilnik na reži.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hitrost premikanja ali sunek se nista prenesla.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ti se niso prenesli. Nastavite jih v razdelku Gibanje in dotik.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nič v tej datoteki ne odpre te plasti. V razdelku Preslikave z desno tipko miške kliknite plast in izberite „Nastavi aktivator“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Te plasti še ne odpre noben vnos. V razdelku Preslikave z desno tipko miške kliknite plast in izberite „Nastavi aktivator“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Njegovi gumbi ob pritisku zaženejo: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Bližnjica profila</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Naredi to, kar naredi bližnjica profila: naloži imenovan profil, naslednjega ali prejšnjega, pokaže ali skrije okno ali izklopi in vklopi virtualne krmilnike.</value></data>

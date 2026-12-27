@@ -6583,7 +6583,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Denne fil holder to controllere adskilt. I PadForge udløser enhver controller på sloten disse tildelinger.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Bevægelseshastigheden eller flicket blev ikke overført.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Disse blev ikke overført. Indstil dem under Bevægelse og berøring.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Intet i denne fil åbner dette lag. Højreklik på laget under Tildelinger, og vælg Konfigurer aktivator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Intet input åbner dette lag endnu. Højreklik på laget under Tildelinger, og vælg Konfigurer aktivator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Dens knapper kører disse, når der trykkes: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profilgenvej</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Gør det, en profilgenvej gør: indlæser en navngivet profil, den næste eller den forrige, viser eller skjuler vinduet, eller slår de virtuelle controllere fra og til.</value></data>

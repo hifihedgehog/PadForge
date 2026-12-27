@@ -6196,7 +6196,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Hierdie lêer hou twee controllers uitmekaar. In PadForge vuur enige controller op die gleuf hierdie toewysings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die bewegingspoed of flick is nie oorgedra nie.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hierdie is nie oorgedra nie. Stel hulle onder Beweging en raak op.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Niks in hierdie lêer maak hierdie laag oop nie. Regskliek onder Toewysings op die laag en kies Stel aktiveerder op.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nog geen invoer maak hierdie laag oop nie. Regskliek onder Toewysings op die laag en kies Stel aktiveerder op.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge lees Giro links en regs uit rol en Leun uit gier, reWASD se verstek. reWASD se Voorkeure kan die twee omruil, en hierdie lêer sê nie of hulle omgeruil is nie.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>In Kantelmodus is reWASD se Leun ’n draai om die vertikale as, en ’n bewegingsensor gee geen hoek vir daardie draai nie.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge lees ’n raakplaatskuinste as twee rigtings gelyk, wat die raakplaat net rapporteer wanneer sy D-pad-modus onder Beweging en raak 8-rigting is.</value></data>

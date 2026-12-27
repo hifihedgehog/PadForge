@@ -6605,7 +6605,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>I parlas hen heb tâd maethais ú iannen. Mi PadForge, pân maethas bo i rein echuida i theinas hen.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Lagor mîn egor cabed ú gedannen.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hain ú gedannen. Sesto hain nu Mîn a aphad.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Alnad mi parlas hen edra i dalan hen. Nu Theinas, nisto sarn fuir i nigol bo i dalan a cilo Panno Echuidad.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Pen minnad edra i dalan hen eno. Nu Theinas, nisto sarn fuir i nigol bo i dalan a cilo Panno Echuidad.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ceth Pirad hair a fuir o tholad a Lean o pernad, i senu reWASD. Cilith reWASD pol gwista i tâd, a i parlas hen ú ped i gwistannen hain.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Mi thîr Tilt, Lean reWASD pernad os tholos orthannen, a carf mîn ú anna naith an i pernad hen.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ceth râd adlod bo plad aphas sui tâd raith mi lû min, i gweth i blad aphas ir Men canad raith nu Mîn a aphad 8-Way ero.</value></data>

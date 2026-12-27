@@ -6381,7 +6381,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ئەم فایلە دوو کۆنترۆڵەر لێک جیا دەکاتەوە. لە PadForge دا، هەر کۆنترۆڵەرێک لەسەر شوێنەکە ئەم بەستنەوانە جێبەجێ دەکات.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>خێرایی جووڵە یان فلیک نەگوازرایەوە.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ئەمانە نەگوازرانەوە. لە ژێر «جوڵە و دەستلێدان» دایانبنێ.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>هیچ شتێک لەم فایلەدا ئەم چینە ناکاتەوە. لە ژێر «بەستنەوەکان»، کلیکی ڕاست لەسەر چینەکە بکە و «ڕێکخستنی چالاککەر» هەڵبژێرە.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>هێشتا هیچ تێخراوەیەک ئەم چینە ناکاتەوە. لە ژێر «بەستنەوەکان»، کلیکی ڕاست لەسەر چینەکە بکە و «ڕێکخستنی چالاککەر» هەڵبژێرە.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge «Gyro Left and Right» لە ڕۆڵەوە و «Lean» لە یاوەوە دەخوێنێتەوە، کە بنەڕەتی reWASD یە. Preferences ی reWASD دەتوانێت ئەو دووانە بگۆڕێتەوە، و ئەم فایلە ناڵێت ئایا گۆڕدراون.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>لە دۆخی Tilt دا، Lean ی reWASD سووڕانەوەیەکە بە دەوری تەوەری ستوونیدا، و هەستەوەرێکی جووڵە هیچ گۆشەیەک بۆ ئەو سووڕانەوەیە نادات.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ئاراستەیەکی لاری تاچپاد وەک دوو ئاراستە پێکەوە دەخوێنێتەوە، کە تاچپادەکە تەنها کاتێک ڕاپۆرتی دەکات کە «دۆخی دی-پاد» ی لە ژێر «جوڵە و دەستلێدان» لەسەر 8 ئاراستە بێت.</value></data>

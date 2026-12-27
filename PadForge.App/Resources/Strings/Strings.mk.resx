@@ -6583,7 +6583,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Оваа датотека одржува два контролера одделно. Во PadForge, секој контролер на слотот ги активира овие мапирања.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Брзината на движење или нагло движење не се пренесоа.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Овие не се пренесоа. Поставете ги во делот „Движење и допир“.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ништо во оваа датотека не го отвора овој слој. Во делот „Мапирања“ кликнете со десното копче на слојот и изберете „Конфигурирај активатор“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Сè уште ниту еден влез не го отвора овој слој. Во делот „Мапирања“ кликнете со десното копче на слојот и изберете „Конфигурирај активатор“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Неговите копчиња ги извршуваат овие при притискање: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Кратенка за профил</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Го прави она што го прави кратенката за профил: вчитува именуван профил, следниот или претходниот, го прикажува или скрива прозорецот или ги исклучува и вклучува виртуелните контролери.</value></data>

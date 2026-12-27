@@ -6583,7 +6583,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Этот файл разделяет два контроллера. В PadForge эти назначения срабатывают от любого контроллера в слоте.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Скорость движения или рывок не были перенесены.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Эти параметры не были перенесены. Задайте их в разделе «Движение и касание».</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ничто в этом файле не открывает этот слой. В разделе «Назначения» щелкните слой правой кнопкой мыши и выберите «Настроить активатор».</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Пока ни один ввод не открывает этот слой. В разделе «Назначения» щелкните слой правой кнопкой мыши и выберите «Настроить активатор».</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Его кнопки при нажатии запускают: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Быстрая команда профиля</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Делает то же, что и быстрая команда профиля: загружает профиль по имени, следующий или предыдущий профиль, показывает или скрывает окно, выключает и включает виртуальные контроллеры.</value></data>

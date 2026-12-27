@@ -830,6 +830,9 @@
   <data name="DevObj_ConsumerEmail" xml:space="preserve"><value>Email</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Agsapul</value></data>
   <data name="DevObj_ConsumerBrowserHome" xml:space="preserve"><value>Home ti browser</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Agsubli ti browser</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Agpasango ti browser</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Isardeng ti browser</value></data>
   <data name="DevObj_ConsumerBrowserRefresh" xml:space="preserve"><value>I-refresh</value></data>
   <data name="DevObj_ConsumerBrowserBookmarks" xml:space="preserve"><value>Dagiti bookmark</value></data>
   <!-- ═══ Devices ═══ -->
@@ -1237,6 +1240,7 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>I-reset ti deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>I-reset ti Agnayon iti garaw</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>I-reset ti estilo</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>I-reset ti “Malukatan babaen ti”</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ti Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>I-reset ti custom X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>I-reset ti custom Y</value></data>
@@ -1628,6 +1632,8 @@
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Ulitan ti key bayat a maiggaman</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Tooltip" xml:space="preserve"><value>Pindutenna ti key iti naikeddeng nga interval bayat a maiggaman ti trigger (autofire / turbo).</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Ulitan ti {0} iti tunggal {1} ms</value></data>
+  <data name="Macro_NudgeDx_Label" xml:space="preserve"><value>Horizontal nga offset</value></data>
+  <data name="Macro_NudgeDy_Label" xml:space="preserve"><value>Vertical nga offset</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Pilien iti screen</value></data>
   <data name="Macro_PickOnScreen_Countdown_Format" xml:space="preserve"><value>Maala kalpasan ti {0}…</value></data>
   <data name="Macro_PickOnScreen_Tooltip" xml:space="preserve"><value>I-click, sa iyakar ti cursor iti target. Maala ti posisionna kalpasan ti ababa a countdown.</value></data>
@@ -1846,6 +1852,7 @@
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>I-reset ti pigsa ti click</value></data>
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>I-reset ti I-enable ti synthetic a pressure</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>I-reset ti level ti pressure ti sagid</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>I-reset ti cooldown</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>I-reset dagiti swipe iti 4 a direksion</value></data>
   <data name="Pad_ResetTouchpadEightWaySwipes" xml:space="preserve"><value>I-reset dagiti swipe iti 8 a direksion</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>I-reset ti distansia ti swipe</value></data>
@@ -1981,6 +1988,7 @@
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>I-reset ti akselerasion</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>I-reset ti kurba ti output</value></data>
   <data name="Pad_ResetGyroEasyAimThreshold" xml:space="preserve"><value>I-reset ti threshold ti Easy Aim</value></data>
+  <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>I-reset ti mode ti panagandar</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Kanayon a nakasindi</value></data>
   <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Kapada ti Base</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Bayat ti panangiggaman</value></data>
@@ -2034,6 +2042,8 @@
   <data name="DevObj_RightShoulder" xml:space="preserve"><value>Kannawan nga abaga</value></data>
   <data name="DevObj_LeftStickButton" xml:space="preserve"><value>Butones ti kannigid a stick</value></data>
   <data name="DevObj_RightStickButton" xml:space="preserve"><value>Butones ti kannawan a stick</value></data>
+  <data name="DevObj_XAxis" xml:space="preserve"><value>Axis X</value></data>
+  <data name="DevObj_YAxis" xml:space="preserve"><value>Axis Y</value></data>
   <data name="DevObj_XRotation" xml:space="preserve"><value>Ikot ti X</value></data>
   <data name="DevObj_YRotation" xml:space="preserve"><value>Ikot ti Y</value></data>
   <data name="DevObj_ZRotation" xml:space="preserve"><value>Ikot ti Z</value></data>
@@ -2381,6 +2391,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segundo (0 = saan pulos)</value></data>
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Agnayon iti layer</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Agnayon iti shift layer. Maikadua a table ti mapping nga agandar bayat a naiggaman wenno naisindi ti maysa a butones.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>I-configure ti Base</value></data>
   <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Ti nagan, icon ken maris ti Base a layer iti Shift Layer Flyout ken iti linia dagiti layer.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Ti nagan, icon ken maris ti Base a layer iti Shift Layer Flyout ken iti linia dagiti layer, ken no kasano kabayag nga ipakita ida ti flyout.</value></data>
@@ -3922,6 +3933,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Dagiti key</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Amin a silaw</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Awan ti napili a key, isu nga awan ti sindian ti aksion.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Iti naituding nga oras</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Bayat a maiggaman ti trigger ti macro</value></data>
   <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Agingga a madalusan</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Oras</value></data>
@@ -5136,7 +5148,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pagsinaen daytoy a file ti dua a controller. Iti PadForge, aniaman a controller iti slot ti mangpaandar kadagitoy a mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Saan a nairaman ti kapardas ti garaw wenno ti flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Saan a nairaman dagitoy. Ikeddengmo ida iti Garaw ken sagid.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Awan ti mangluk-at iti daytoy a layer iti daytoy a file. Iti Dagiti mapping, i-right-click ti layer ken pilien ti I-configure ti activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Awan pay ti input a mangluk-at iti daytoy a layer. Iti Dagiti mapping, i-right-click ti layer ken pilien ti I-configure ti activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Inkabil ti DS4Windows ti pointer iti ayan ti itudtudo ti stick. Iti PadForge, iyalis ti stick ti pointer.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>Basaen ti {0} ti stick sakbay ti panagpusipusna. Binasa ti DS4Windows daytoy kalpasanna.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>Basaen ti {0} ti anggulo ti stick sakbay dagiti zone ken kurbana. Binasa ti DS4Windows daytoy kalpasanna.</value></data>
@@ -5242,16 +5254,19 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Osk_Input_Dpad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita wenno ilemmeng</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sumaruno</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Agsubli iti rugi</value></data>
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ti kontrol</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ti layout</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ti “Malukatan babaen ti”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Lukatan para kadagiti kahon ti teksto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kadagiti Windows app ken browser, nga awan ti mapindut a butones. Aramiden dagiti ay-ayam dagiti bukodda a kahon ti teksto, ket saan a lukatan dagitoy ti keyboard.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol ti keyboard</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map amin</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Nairekord amin a kontrol ti keyboard.</value></data>
   <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset dagiti kontrol ti keyboard</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (awan iti daytoy a PC)</value></data>
   <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset ti Types Through</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Panid dagiti simbolo</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Keyboard iti screen</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>I-type ti key</value></data>
   <data name="Osk_Control_Backspace" xml:space="preserve"><value>Backspace</value></data>

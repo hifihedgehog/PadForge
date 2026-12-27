@@ -118,6 +118,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Teclado + Mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -619,6 +620,7 @@
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Brillo</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Pantalla sa'y</value></data>
   <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Pantalla principal</value></data>
   <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Pantalla {0} (ndojoajúi)</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Yvate asu</value></data>
@@ -678,6 +680,7 @@
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Mba'eve</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Mbogue</value></data>
+  <data name="Pad_Kbm_Socd_AddPair" xml:space="preserve"><value>Mbojoapy joja</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Restablecer X personalizado</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Restablecer Y personalizado</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Restablecer clic</value></data>
@@ -1169,6 +1172,7 @@
   <data name="Pad_ResetGyroAimEngageButton" xml:space="preserve"><value>Restablecer apunte myendy votõ</value></data>
   <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Restablecer myendy modo</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Capa</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Akóinte hendy</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Ojejopy aja</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Noñejopýi aja</value></data>
   <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Oimeraẽ votõ</value></data>
@@ -1188,6 +1192,7 @@
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Ñesẽ oñemyenyhẽ ko ñeguata vore peve. 100% oñembogue.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti zona muerta</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Ñesẽ oñepyrũ ko'ýva ñeikeha oñemomýi vove. 0 oñembogue.</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Zona muerta ryepypegua</value></data>
   <data name="Pad_StickMomentum" xml:space="preserve"><value>Impulso</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Mouse velocidad X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Mouse velocidad Y</value></data>
@@ -1252,6 +1257,7 @@
   <data name="Profiles_Load" xml:space="preserve"><value>Emyendy</value></data>
   <data name="Profiles_BuiltIn" xml:space="preserve"><value>Integrado</value></data>
   <data name="Profiles_Active" xml:space="preserve"><value>Oikóva</value></data>
+  <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Hetave {0} peg̃uarã</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Téra</value></data>
@@ -1546,6 +1552,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="ReleaseTest_Result_AfterNone_Format" xml:space="preserve"><value>Ko'ág̃a ou jey ohasa'ỹre ha opyta {0}° mbytégui.</value></data>
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Eha'ã jey</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Audio</value></data>
+  <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Modo puntero</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Audio</value></data>
   <data name="Macro_Sound_File_Label" xml:space="preserve"><value>Sonido marandurenda</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volumen</value></data>
@@ -1744,6 +1751,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_ResetMouseGestures" xml:space="preserve"><value>Restablecer mouse gesto</value></data>
   <data name="Pad_ResetMouseGesturesEnabled" xml:space="preserve"><value>Restablecer Emyendy mouse gesto</value></data>
   <data name="Pad_ResetMouseGestureButton" xml:space="preserve"><value>Restablecer votõ gesto rehegua</value></data>
+  <data name="Pad_ResetMouseGestureCooldown" xml:space="preserve"><value>Restablecer ñepytu'u</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Asu</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Akatúa</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Yvate</value></data>
@@ -1869,6 +1877,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Mbojoapy banda</value></data>
   <data name="Pad_Audio_EqRemove" xml:space="preserve"><value>Nohẽ banda</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Mopotĩ</value></data>
+  <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Egueru marandurendágui…</value></data>
   <data name="Pad_Audio_Limiter" xml:space="preserve"><value>Limitador</value></data>
   <data name="Pad_Audio_Reset_Eq" xml:space="preserve"><value>Restablecer EQ paramétrico</value></data>
   <data name="Pad_Audio_Reset_EqPreamp" xml:space="preserve"><value>Restablecer preamplificador</value></data>
@@ -1916,6 +1925,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup ha AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Teclado + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse añoite</value>
   </data>
@@ -2423,7 +2433,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Ñepyrũrã</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Eñongatúvo, oñembojuaju peteĩ perfil ikatúva emoambue.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Oiko</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Oiporavo control virtual ohupytýva config votõ ha palanca kuéra. Itecla ha mouse oho tapiaite peteĩ control Keyboard + Mouse-pe.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Oiporavo control virtual ohupytýva config votõ ha palanca kuéra. Itecla ha mouse oho tapiaite peteĩ control Teclado + Mouse-pe.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Capakuéra</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Eñomi mba'e'oka ñembosarái kuéragui, Keep Devices Cloaked Between Launches, Whitelisted Applications</value></data>
@@ -3016,6 +3026,8 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Ojoko ñemongu'e. Emoĩ ijeike iguýpe mouse rupive.</value></data>
   <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick asu</value></data>
   <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick akatúa</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Gatillo asu</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Gatillo akatúa</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Plugin ryru, ha peteĩ plugin reiporavóva registro</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Emarka grabación</value></data>
   <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Mombyta Remote Play</value></data>
@@ -3104,6 +3116,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Omoĩ {0} ha {1} islot-pe oñemyendývo.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Ivotõ kuéra ojapo ko'ã ojejopývo: {0}.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Emoñepyrũ térã ejoko grabación</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Emarka grabación</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Jopy oúva peve</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} guive {2}% peve</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -3134,6 +3147,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Upeigua</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tairenda</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ndaipóri ko PC-pe)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Símbolo kuatiarogue</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Teclado mba'erechahápe</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Ehai tecla</value></data>
   <data name="Osk_Control_Close" xml:space="preserve"><value>Emboty</value></data>
@@ -3650,4 +3664,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ñesẽ mba'e'oka, canal, Gain, ñesẽ michĩvéva, curva ñembohovái, peteĩ tono peteĩteĩ motorpe g̃uarã</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Peteĩ grabación ohai peteĩ tecla añoite ramo umi letra ha número tecla ni peteĩ mapeo, macro térã ambue configuración nolee'íva, ha ohai peteĩteĩ jejopy hi'ára teépe. Opa ambue tecla, ha opa tecla peteĩ mapeo, macro térã ambue configuración oleéva, ojehai ojejopy haguéicha.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ko tysýipe peteĩ dirección añoite oñemapea. Eikutu embojoapy jey hag̃ua upe jeikénte dirección contraria peg̃uarã.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ni peteĩ jeike nomyendýi gueteri ko capa. Asignación kuéra guýpe, eikutu capa mouse votõ akatúa reheve ha eiporavo Configure Activator.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ombohasa ko mouse Windows WinUSB driver-pe ikatu hag̃uáicha ombopu vibración ipype. Upéi Windows ndoipuruvéima ko mouse puntero ramo idriver oñemoĩ jey peve. PadForge omongu'e puntero ko mouse rupive PadForge omba'apo aja añoite ha ko mouse oñemoĩ jave peteĩ mando virtual Teclado + Mouse-pe. Ikatu remoĩ jey Windows driver ko kuatiarogue guive oimeraẽ jave.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge ombohasa umi tecla música rehegua Windows WinUSB driver-pe ikatu hag̃uáicha olee. Upéi teclado tecla multimedia ha suspensión rehegua ndoikovéima Windows-pe, ha umi tecla ojehai hag̃ua oiko gueteri. Ikatu remoĩ jey Windows driver ko kuatiarogue guive oimeraẽ jave.</value></data>
 </root>

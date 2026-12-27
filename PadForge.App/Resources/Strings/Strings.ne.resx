@@ -6583,7 +6583,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>यो फाइलले दुई कन्ट्रोलरलाई छुट्टै राख्छ। PadForge मा, स्लटमा भएको जुनसुकै कन्ट्रोलरले यी म्यापिङहरू सक्रिय गर्छ।</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>चाल गति वा फ्लिक आयात भएन।</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>यी आयात भएनन्। यिनलाई “मोसन र टच” अन्तर्गत सेट गर्नुहोस्।</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>यो फाइलमा कुनै पनि कुराले यो लेयर खोल्दैन। “म्यापिङहरू” अन्तर्गत लेयरमा दायाँ-क्लिक गरेर “एक्टिभेटर कन्फिगर गर्नुहोस्” छान्नुहोस्।</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>अहिलेसम्म कुनै इनपुटले यो लेयर खोल्दैन। “म्यापिङहरू” अन्तर्गत लेयरमा दायाँ-क्लिक गरेर “एक्टिभेटर कन्फिगर गर्नुहोस्” छान्नुहोस्।</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>थिच्दा यसका बटनहरूले यी चलाउँछन्: {0}।</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>प्रोफाइल सर्टकट</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>प्रोफाइल सर्टकटले गर्ने काम गर्छ: नाम दिइएको प्रोफाइल, अर्को प्रोफाइल वा अघिल्लो प्रोफाइल लोड गर्छ, विन्डो देखाउँछ वा लुकाउँछ, वा भर्चुअल कन्ट्रोलरहरू बन्द र फेरि सुरु गर्छ।</value></data>

@@ -6374,7 +6374,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ဤဖိုင်သည် ကွန်ထရိုလာ နှစ်ခုကို ခွဲထားသည်။ PadForge တွင် ဆလော့ပေါ်ရှိ မည်သည့် ကွန်ထရိုလာမဆို ဤမက်ပင်းများကို အလုပ်လုပ်စေသည်။</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ရွေ့လျားမှု အမြန်နှုန်း သို့မဟုတ် ဖလစ် ပါမလာခဲ့ပါ။</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ဤအရာများ ပါမလာခဲ့ပါ။ ၎င်းတို့ကို “လှုပ်ရှားမှုနှင့် ထိတွေ့မှု” အောက်တွင် သတ်မှတ်ပါ။</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ဤဖိုင်ရှိ မည်သည့်အရာကမျှ ဤအလွှာကို မဖွင့်ပါ။ “မက်ပင်းများ” အောက်တွင် အလွှာကို ညာကလစ်နှိပ်ပြီး “အသက်သွင်းခလုတ် ပြင်ဆင်ရန်” ကို ရွေးပါ။</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ဤအလွှာကို ဖွင့်သည့် အဝင် မရှိသေးပါ။ “မက်ပင်းများ” အောက်တွင် အလွှာကို ညာကလစ်နှိပ်ပြီး “အသက်သွင်းခလုတ် ပြင်ဆင်ရန်” ကို ရွေးပါ။</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge သည် Gyro Left and Right ကို ဘေးစောင်းခြင်းမှ၊ Lean ကို ဘယ်ညာလှည့်ခြင်းမှ ဖတ်သည်၊ ၎င်းသည် reWASD ၏ မူလ ဖြစ်သည်။ reWASD ၏ Preferences က နှစ်ခုကို လဲလှယ်နိုင်ပြီး ဤဖိုင်က ၎င်းတို့ကို လဲလှယ်ထားခြင်း ရှိမရှိ မဖော်ပြပါ။</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt မုဒ်တွင် reWASD ၏ Lean သည် ဒေါင်လိုက် ဝင်ရိုးပတ်လည် လှည့်ခြင်း ဖြစ်ပြီး လှုပ်ရှားမှု အာရုံခံကိရိယာသည် ထိုလှည့်ခြင်းအတွက် ထောင့် မပေးပါ။</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge သည် တာ့ချ်ပက် ထောင့်ဖြတ်ကို ဦးတည်ချက် နှစ်ခု တစ်ပြိုင်နက်အဖြစ် ဖတ်ပြီး “လှုပ်ရှားမှုနှင့် ထိတွေ့မှု” အောက်ရှိ ၎င်း၏ “D-pad မုဒ်” သည် 8-Way ဖြစ်မှသာ တာ့ချ်ပက်က ၎င်းကို ပေးပို့သည်။</value></data>

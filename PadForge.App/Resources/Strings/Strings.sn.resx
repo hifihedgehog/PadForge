@@ -118,6 +118,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Yakawedzerwa</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kibhodhi + mbeva</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -538,6 +539,9 @@
   <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Deredza vhoriyamu</value></data>
   <data name="DevObj_ConsumerQuit" xml:space="preserve"><value>Buda</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Tsvaga</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Dzokera kumashure mubrowser</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Enda mberi mubrowser</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Misa browser</value></data>
   <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>Makibhodhi ese (Akabatanidzwa)</value></data>
   <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Mbeva dzese (Dzakabatanidzwa)</value></data>
   <!-- ═══ Devices ═══ -->
@@ -628,6 +632,7 @@
   <data name="Pad_TriggerRouting_Mode" xml:space="preserve"><value>Modhi</value></data>
   <data name="Pad_TriggerRouting_Mode_Off" xml:space="preserve"><value>Zvakadzimwa</value></data>
   <data name="Pad_TriggerRouting_ActivatorMode" xml:space="preserve"><value>Modhi yeactivator</value></data>
+  <data name="Pad_TriggerRouting_ActivatorMode_AlwaysOn" xml:space="preserve"><value>Inogara yakabatidzwa</value></data>
   <data name="Pad_ResetTriggerRouteActivator" xml:space="preserve"><value>Dzorera activator</value></data>
   <data name="Pad_ResetTriggerRouteMode" xml:space="preserve"><value>Dzorera modhi</value></data>
   <data name="Pad_ResetTriggerRouteActivatorMode" xml:space="preserve"><value>Dzorera modhi yeactivator</value></data>
@@ -637,6 +642,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Dzorera trigger yekurudyi</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger yekuruboshwe</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger yekurudyi</value></data>
+  <data name="Pad_ResetAudioTriggerSensitivity" xml:space="preserve"><value>Dzorera sensitivity</value></data>
   <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Dzorera trigger yekuruboshwe</value></data>
   <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Dzorera trigger yekurudyi</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
@@ -885,6 +891,7 @@
   <data name="Macro_Expression_Recipe_Both" xml:space="preserve"><value>a uye b</value></data>
   <data name="Macro_Expression_Recipe_Either" xml:space="preserve"><value>a kana b</value></data>
   <data name="Macro_Expression_Recipe_AButNotB" xml:space="preserve"><value>a asi kwete b</value></data>
+  <data name="Macro_Layer_Any" xml:space="preserve"><value>Layer ipi neipi</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Ita</value></data>
   <data name="Macro_AddAction" xml:space="preserve"><value>Wedzera chiito</value></data>
   <data name="Macro_ActionType" xml:space="preserve"><value>Rudzi</value></data>
@@ -900,6 +907,7 @@
   <data name="Macro_MouseMove" xml:space="preserve"><value>Kufambisa mbeva</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Kudzvanya bhatani rembeva</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Kuregedza bhatani rembeva</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Scroll yembeva</value></data>
   <data name="Macro_Buttons" xml:space="preserve"><value>Mabhatani</value></data>
   <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Musanganiswa wemakiyi muchimiro chino: {Key1}{Key2}. Unogona kugadziriswa.</value></data>
   <data name="Macro_KeyComboHint" xml:space="preserve"><value>Sarudza kiyi kuti uiwedzere. Muenzaniso: {Control}{Alt}{Delete}</value></data>
@@ -965,6 +973,7 @@
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Isa mbeva panzvimbo</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Isa mbeva panzvimbo {0}, {1}</value></data>
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Dzokorora kiyi uchibata</value></data>
+  <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Dzokorora {0} pa{1} ms yega yega</value></data>
   <data name="Macro_MouseX_Label" xml:space="preserve"><value>X yembeva</value></data>
   <data name="Macro_MouseY_Label" xml:space="preserve"><value>Y yembeva</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Sarudza pasikirini</value></data>
@@ -1670,6 +1679,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>masekondi (0 = kwete)</value></data>
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Wedzera layer</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Wedzera shift layer. Tafura yechipiri yemapping inoshanda kana bhatani richibatwa kana rabatidzwa.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Layer yeShift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Gadzirisa Base</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Zita re-layer</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Zita</value></data>
@@ -1798,6 +1808,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="MacroAction_PointerModeCycle_Format" xml:space="preserve"><value>Tenderera nemamodhi epointer: {0}</value></data>
   <data name="Macro_PointerCycleModes_Hint" xml:space="preserve"><value>Sarudza mamodhi epointer anofanira kutenderedzwa nemacro. Kushanda kwega kwega kunoenda kumodhi inotevera yakasarudzwa.</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Inzwi</value></data>
+  <data name="Pad_Audio_SystemDefault" xml:space="preserve"><value>Zvakasarudzwa nesisitimu</value></data>
   <data name="Pad_Audio_SourceUnavailable" xml:space="preserve"><value>(Mudziyo usipo)</value></data>
   <data name="Pad_Audio_MasterVolume" xml:space="preserve"><value>Vhoriyamu huru</value></data>
   <data name="Pad_Audio_Reset_MasterVolume" xml:space="preserve"><value>Dzorera vhoriyamu huru</value></data>
@@ -2490,6 +2501,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Kutakura kwe-USB na-Vadym Hrynchyshyn kwemakontiroura e-HIDMaestro ari midziyo ye-USB: kontiroura yenhema yega yega pa-Windows on ARM, uye pa-x64 makontiroura akabatanidzwa, Steam Controller (2026), purofaira ye-Xbox One S: Full nemafomu e-Joy-Con Charging Grip. HIDMaestro inotakura dhiraivha yayo ye-host controller nedhiraivha yefirita ye-root hub, inoshandisa firita pa-root hub ye-host controller yayo chete, uye inoisa dzose nguva yekutanga imwe yemakontiroura aya painogadzirwa.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Sarudza kuti hafu dzipi dzeslot iyi dzinoshanda. Kudzima hafu kunovanza mitsara yayo nekuimisa kutumira, uye kunochengeta mamapping ayo kuti kuibatidza zvakare kuadzorese.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kibhodhi + mbeva</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mbeva chete</value>
   </data>
@@ -2992,6 +3004,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_Steering_Reset_PulseMs" xml:space="preserve"><value>Dzorera kureba kwepulse</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Inotumira kudedera kwemota huru kumatrigger</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Kudedera kwetrigger kunobva kubass yeinzwi</value></data>
+  <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Muganhu webass (Hz)</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone dzekurereka, Kutarisa kwecontroller</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Dzorera kutyaira nekufamba</value></data>
   <data name="Settings_FlickSnapMode_Half" xml:space="preserve"><value>Madhigirii 180</value></data>
@@ -3187,12 +3200,14 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Kutsvaga ma-config enharaunda kunobatanidza PadForge zvakananga neSteam, chete paunotsvaga, kwete pakutanga.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Batidza ma-config enharaunda</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Inova</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Inosarudza kontiroura yenhema inopihwa mabhatani nestick zveconfig. Makiyi nembeva zvayo zvinogara zvichienda kukontiroura ye“Kibhodhi + mbeva”.</value></data>
   <data name="Settings_Group_Data" xml:space="preserve"><value>Data nekuvanzika</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Tsvaga marongero</value></data>
   <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Hapana marongero anoenderana ne“{0}”.</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>Chitarisiko</value></data>
   <data name="Settings_AppearanceDesc" xml:space="preserve"><value>Sarudza dingindira raunoda.</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Dingindira</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Zvakasarudzwa nesisitimu</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Chiedza</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Rima</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Dingindira idzva…</value></data>
@@ -3286,6 +3301,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Mufananidzo waenda kusikirini yekontiroura.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Hapana chinosvika pachiteshi kusvikira wachengetedza.</value></data>
   <data name="Pad_More_Trigger" xml:space="preserve"><value>Range nenhamba, hukoshi hwechokwadi</value></data>
+  <data name="Pad_DeadZoneShape" xml:space="preserve"><value>Chimiro chedeadzone</value></data>
   <data name="Pad_MouseMovement" xml:space="preserve"><value>Kufamba kwembeva</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Mapurofaira ekutanga nawo</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Mapurofaira akagadzirwa kare erudzi rwese rwemitambo. Sarudza imwe, ipa chero kontiroura, wotamba.</value></data>
@@ -3928,6 +3944,8 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Inomisa kufamba. Gadza ma-input ayo pazasi nembeva.</value></data>
   <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick yekuruboshwe</value></data>
   <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick yekurudyi</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Trigger yekuruboshwe</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger yekurudyi</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Kiti yemaplugin, nerekodhi yeplugin yaunosarudza</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Isa chiratidzo murekodhingi</value></data>
   <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Misa Remote Play</value></data>
@@ -3976,6 +3994,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Import_Line_Controller" xml:space="preserve"><value>Kontiroura</value></data>
   <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ku-{0}</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Tanga kana misa kurekodha</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Isa chiratidzo murekodhingi</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Kusvikira wadzvanya zvakare</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} kusvika {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -4008,6 +4027,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Pfura</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kibhodhi</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (haipo pakombiyuta ino)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Peji rezviratidzo</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Kibhodhi iri pasikirini</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Nyora kiyi</value></data>
   <data name="Osk_Control_Close" xml:space="preserve"><value>Vhara</value></data>
@@ -4532,6 +4552,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Dzorera haptics dzekudzvanya</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Dzorera Batidza haptics dzekudzvanya</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Dzorera simba rekudzvanya</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Dzorera nguva yekumirira</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Simba rekurova kwega kwega. Pa100%, Steam Controller 2026 inorova zvine simba sezvainoita pachayo. Pa-DualSense kana DualShock 4, kurova kunogovana mota nekudedera kwemutambo, uye chine simba pazviri zviviri ndicho chinoridzwa.</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay yemudziyo usina kumepwa</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Kana mutambo uchityaira slot iyi se-DualSense ye-virtual, mod yemutambo ichitumira maefekiti etrigger, kana macro ichiridza Adaptive Trigger Effect, maefekiti e-adaptive trigger erudzi rwekudedera anoridzwa pamamota e-impulse trigger ekontiroura iyi. Maefekiti erudzi rwekudzivisa haana kudedera kwakaenzana nawo uye anofuratirwa.</value></data>
@@ -4562,4 +4583,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Input imwe cheteyo inovhara kibhodhi, kunze kwekunge kontiro yekibhodhi ichiishandisawo. Kana pasina chinhu, kibhodhi haina input yayo pachayo inoivhura.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Kurekodha kunonyora makiyi emabhii nenhamba asingaverengwi nemapping, macro kana imwe setingi sekiyi imwe chete, kudzvanya kwega kwega panguva yakwo. Mamwe makiyi ese, nemakiyi ese anoverengwa nemapping, macro kana imwe setingi, anonyorwa sezvaadzvanywa.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Divi rimwe chete remutsara uyu ndiro rakamepwa. Dzvanya kuti uwedzere input imwe cheteyo zvakare kudivi rakatarisana naro.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hapana input inovhura layer iyi parizvino. Pasi pe“Mamapping”, dzvanya kurudyi palayer yacho wosarudza “Gadzirisa activator”.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge inoendesa mbeva iyi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuridza kudedera pairi. Windows inobva yarega kushandisa mbeva iyi sepointer kusvikira dhiraivha yayo yadzorerwa. PadForge inofambisa pointer nayo chete kana PadForge iri kushanda uye mbeva yakapihwa kontiroura yenhema ye“Kibhodhi + mbeva”. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge inoendesa makiyi emimhanzi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuaverenga. Makiyi emedia neekurarisa ekibhodhi anobva arega kushanda mu-Windows, asi makiyi ayo ekunyora anoramba achishanda. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>
 </root>

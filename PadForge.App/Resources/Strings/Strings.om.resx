@@ -125,6 +125,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Bal'ifame</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kiiboordii + Maawusii</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -673,6 +674,8 @@
   <data name="DevObj_ConsumerPlay" xml:space="preserve"><value>Taphachiisi</value></data>
   <data name="DevObj_ConsumerPause" xml:space="preserve"><value>Yeroof dhaabi</value></data>
   <data name="DevObj_ConsumerRecord" xml:space="preserve"><value>Waraabi</value></data>
+  <data name="DevObj_ConsumerNextTrack" xml:space="preserve"><value>Sirba itti aanu</value></data>
+  <data name="DevObj_ConsumerPreviousTrack" xml:space="preserve"><value>Sirba duraa</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Dhaabi</value></data>
   <data name="DevObj_ConsumerVoiceCommand" xml:space="preserve"><value>Ajaja sagalee</value></data>
   <data name="DevObj_ConsumerMute" xml:space="preserve"><value>Callisi</value></data>
@@ -855,6 +858,7 @@
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Ifa</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Halluu iskiriinii</value></data>
   <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Iskiriinii</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Iskiriinii ijoo</value></data>
   <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Iskiriinii {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Iskiriinii {0} (wal hin qunnamne)</value></data>
   <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Bakka iskiriinii</value></data>
@@ -2023,6 +2027,8 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Giddu-galeessatti</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Iskiriinii gubbaa</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Iskiriinii jala</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Siqsuu dhaabbataa</value></data>
+  <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Haala poointarii</value></data>
   <data name="Pad_Pointer_Mode_Mouse" xml:space="preserve"><value>Maawusii</value></data>
   <data name="Pad_Pointer_Mode_FpsMouse" xml:space="preserve"><value>Maawusii FPS</value></data>
   <data name="Pad_Pointer_Mode_43" xml:space="preserve"><value>Qarqara 4:3</value></data>
@@ -2330,6 +2336,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="MacroAction_PointerModeSet_Format" xml:space="preserve"><value>Haala poointarii qindeessi: {0}</value></data>
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Haala poointarii gochi kun hojii irra oolchu filadhu.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Haala poointarii</value></data>
+  <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Sadarkaa Shift</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Ifa LED qabduu Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Sadarkaa jijjiiri</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Baafata bani</value></data>
@@ -2582,6 +2589,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_Audio_Crossfeed_Bs2bDefault" xml:space="preserve"><value>Durtii bs2b</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Banaa</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Gosa</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Irra deddeebii (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Qulqulleessi</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Faayilii irraa galchi…</value></data>
@@ -2668,6 +2676,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Wabiilee Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Walakkaawwan iddoo kanaa kam akka hojjetan filadhu. Walakkaa tokko cufuun sararoota isaa dhoksa, erguu irraas dhaaba, walqabsiisa isaa garuu ni tursiisa, kanaaf deebisanii banuun isaan deebisa.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kiiboordii + Maawusii</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Maawusii qofa</value>
   </data>
@@ -3327,6 +3336,8 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Geengoo</value></data>
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Tuqaa</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Suuraa</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Siqsuu dalgaa</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Siqsuu dhaabbataa</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Furdina</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Tuqaa giddugalaa</value></data>
   <data name="Extras_Crosshair_TShape" xml:space="preserve"><value>Boca T</value></data>
@@ -3375,6 +3386,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Qindaa'ina hawaasaa sakatta'uun PadForge kallattiin Steam'tti walqabsiisa, yeroo ati barbaaddu qofa, gonkumaa yeroo eegalu miti.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Qindaa'ina hawaasaa dandeessisi</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ta'a</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Kontirolaa fakkeessaa qabduulee fi sitikiiwwan qindaa'inichaa fudhatu filata. Furtuuwwanii fi maawusiin isaa yeroo hunda gara kontirolaa Kiiboordii + Maawusii deemu.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Sadarkaalee</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Qulqulluu</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Walakkaa</value></data>
@@ -4001,6 +4013,8 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Harkaan</value></data>
   <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Sitikii bitaa</value></data>
   <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Sitikii mirgaa</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Tiriigarii bitaa</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Tiriigarii mirgaa</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>{0} bani.</value></data>
   <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Dabalata bani.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} filadhu.</value></data>
@@ -4467,6 +4481,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Yeroo fe'amu {0} fi {1} iddoowwan isaatti ramada.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Qabduuwwan isaa yeroo dhiibaman kanneen kana hojjechiisu: {0}.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Waraabbii jalqabi ykn dhaabi</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Waraabbii mallatteessi</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Hamma tuqaa itti aanutti</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} hanga {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -4714,4 +4729,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Kurfii deebii deebisi</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Waraabbiin furtuuwwan qubee fi lakkoofsaa kanneen walqabsiisni, maakroon ykn qindaa'inni biraa tokkollee hin dubbisne akka furtuu tokkootti barreessa, tuquu tokkoon tokkoon immoo yeroo isaatti. Furtuun biraa hundi, akkasumas furtuun walqabsiisni, maakroon ykn qindaa'inni biraa dubbisu hundi, akkuma tuqametti barreeffama.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ulfinni, kabajnii fi galanni Gooftaa Yesuus Kiristoos isa madda gammachuu, dhugaa fi fayyina hundaa ta'eef bara baraa hamma bara baraatti haa ta'u.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hanga ammaatti galteen sadarkaa kana banu hin jiru. Ramaddiiwwan jalatti, sadarkaa kana mirgaan cuqaasiitii Kaasaa qindeessi filadhu.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge raafama maawusii kana irratti taphachiisuuf gara draayivarii WinUSB Windows tti isa jijjiira. Sana booda Windows hanga draayivariin isaa deebi'utti maawusii kana akka akeekaatti hin fayyadamu. PadForge maawusii kanaan akeekaa kan sochoosu yeroo PadForge hojjetaa jiruu fi maawusichi kontirolaa fakkeessaa Kiiboordii + Maawusii irratti ramadame qofa. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge furtuuwwan muuziqaa dubbisuuf gara draayivarii WinUSB Windows tti isaan jijjiira. Sana booda furtuuwwan miidiyaa fi hirribaa kiiboordichaa Windows keessatti hojjechuu ni dhaabu, furtuuwwan barreeffamaa isaa garuu hojjechuu itti fufu. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>
 </root>

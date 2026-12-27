@@ -6583,7 +6583,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Acest fișier ține separate două controlere. În PadForge, orice controler de pe slot activează aceste mapări.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Viteza de mișcare sau flick-ul nu au fost preluate.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Acestea nu au fost preluate. Setați-le în secțiunea Mișcare și atingere.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nimic din acest fișier nu deschide acest strat. În secțiunea Mapări, faceți clic dreapta pe strat și alegeți Configurare activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nicio intrare nu deschide încă acest strat. În secțiunea Mapări, faceți clic dreapta pe strat și alegeți Configurare activator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Butoanele sale rulează acestea când sunt apăsate: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Comandă rapidă de profil</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Face ce face o comandă rapidă de profil: încarcă un profil indicat prin nume, pe următorul sau pe cel anterior, afișează sau ascunde fereastra ori dezactivează și reactivează controlerele virtuale.</value></data>

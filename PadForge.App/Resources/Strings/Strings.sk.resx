@@ -6583,7 +6583,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tento súbor oddeľuje dva ovládače. V PadForge tieto mapovania spustí ktorýkoľvek ovládač na slote.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rýchlosť pohybu alebo švih sa nepreniesli.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tieto sa nepreniesli. Nastavte ich v časti Pohyb a dotyk.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nič v tomto súbore túto vrstvu neotvára. V časti Mapovania kliknite pravým tlačidlom myši na vrstvu a vyberte Konfigurovať aktivátor.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Túto vrstvu zatiaľ neotvára žiadny vstup. V časti Mapovania kliknite pravým tlačidlom myši na vrstvu a vyberte Konfigurovať aktivátor.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Jeho tlačidlá po stlačení spustia: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Skratka profilu</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Vykoná to, čo skratka profilu: načíta pomenovaný profil, nasledujúci alebo predchádzajúci, zobrazí alebo skryje okno, alebo vypne a zapne virtuálne ovládače.</value></data>

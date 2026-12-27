@@ -6605,7 +6605,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>The movement speed or flick did not come across.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>These did not come across. Set them under Motion &amp; Touch.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nothing in this file opens this layer. Under Mappings, right-click the layer and pick Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>No input opens this layer yet. Under Mappings, right-click the layer and pick Configure Activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge reads Gyro Left and Right from roll and Lean from yaw, reWASD’s default. reWASD’s Preferences can swap the two, and this file does not say whether they were.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>In Tilt mode, reWASD’s Lean is a turn around the vertical axis, and a motion sensor gives no angle for that turn.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge reads a touchpad diagonal as two directions at once, which the touchpad reports only when its D-Pad Mode under Motion &amp; Touch is 8-Way.</value></data>

@@ -6383,7 +6383,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Бұл файл екі контроллерді бөлек ұстайды. PadForge-та ұяшықтағы кез келген контроллер бұл тағайындауларды іске қосады.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Қозғалыс жылдамдығы немесе флик тасымалданбады.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Мыналар тасымалданбады. Оларды «Қозғалыс және сенсор» астында орнатыңыз.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Бұл файлдағы ештеңе осы қабатты ашпайды. «Тағайындаулар» астында қабатты тінтуірдің оң жақ түймесімен басып, «Белсендіргішті баптау» таңдаңыз.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Бұл қабатты әзірге ешбір кіріс ашпайды. «Тағайындаулар» астында қабатты тінтуірдің оң жақ түймесімен басып, «Белсендіргішті баптау» таңдаңыз.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge Gyro Left және Right мәндерін қисаюдан, ал Lean мәнін бұрылудан оқиды, бұл reWASD әдепкісі. reWASD Preferences бұл екеуін ауыстыра алады, ал бұл файлда олар ауыстырылды ма, жоқ па, көрсетілмеген.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt режимінде reWASD Lean тік ось бойымен бұрылу, ал қозғалыс сенсоры бұл бұрылыс үшін бұрыш бермейді.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge сенсорлық тақтаның диагоналін бір мезгілде екі бағыт ретінде оқиды, оны сенсорлық тақта «Қозғалыс және сенсор» астындағы D-pad режимі 8-Way болғанда ғана хабарлайды.</value></data>

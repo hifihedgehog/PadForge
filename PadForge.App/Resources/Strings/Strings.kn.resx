@@ -6386,7 +6386,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ಈ ಫೈಲ್ ಎರಡು ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಇಡುತ್ತದೆ. PadForge ನಲ್ಲಿ, ಸ್ಲಾಟ್‌ನ ಯಾವುದೇ ಕಂಟ್ರೋಲರ್ ಈ ಮ್ಯಾಪಿಂಗ್‌ಗಳನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ಚಲನೆಯ ವೇಗ ಅಥವಾ ಫ್ಲಿಕ್ ಬರಲಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ಇವು ಬರಲಿಲ್ಲ. ಅವನ್ನು ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಹೊಂದಿಸಿ.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ಈ ಫೈಲ್‌ನಲ್ಲಿ ಯಾವುದೂ ಈ ಲೇಯರ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಲೇಯರ್ ಮೇಲೆ ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಸಕ್ರಿಯಕಾರಕವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ ಆರಿಸಿ.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ಯಾವುದೇ ಇನ್‌ಪುಟ್ ಇನ್ನೂ ಈ ಲೇಯರ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಲೇಯರ್ ಮೇಲೆ ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಸಕ್ರಿಯಕಾರಕವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ ಆರಿಸಿ.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ಜೈರೋ ಎಡ ಮತ್ತು ಬಲವನ್ನು ರೋಲ್‌ನಿಂದ ಮತ್ತು ವಾಲುವಿಕೆಯನ್ನು ಯಾದಿಂದ ಓದುತ್ತದೆ, ಇದು reWASD ಯ ಡೀಫಾಲ್ಟ್. reWASD ಯ ಆದ್ಯತೆಗಳು ಇವೆರಡನ್ನು ಅದಲುಬದಲು ಮಾಡಬಹುದು, ಮತ್ತು ಈ ಫೈಲ್ ಅದನ್ನು ಮಾಡಲಾಗಿತ್ತೇ ಎಂದು ಹೇಳುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ಟಿಲ್ಟ್ ಮೋಡ್‌ನಲ್ಲಿ, reWASD ಯ ವಾಲುವಿಕೆ ಲಂಬ ಅಕ್ಷದ ಸುತ್ತ ತಿರುಗುವಿಕೆ, ಮತ್ತು ಮೋಷನ್ ಸೆನ್ಸರ್ ಆ ತಿರುಗುವಿಕೆಗೆ ಕೋನ ನೀಡುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ಟಚ್‌ಪ್ಯಾಡ್ ಕರ್ಣವನ್ನು ಒಮ್ಮೆಲೇ ಎರಡು ದಿಕ್ಕುಗಳಾಗಿ ಓದುತ್ತದೆ, ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಅದರ ಡಿ-ಪ್ಯಾಡ್ ಮೋಡ್ 8-Way ಆಗಿದ್ದಾಗ ಮಾತ್ರ ಟಚ್‌ಪ್ಯಾಡ್ ಇದನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ.</value></data>

@@ -6373,7 +6373,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ይህ ፋይል ሁለት መቆጣጠሪያዎችን ለያይቶ ያስቀምጣል። በPadForge ውስጥ በቦታው ላይ ያለ ማንኛውም መቆጣጠሪያ እነዚህን ማዛመጃዎች ያስነሳል።</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>የእንቅስቃሴ ፍጥነቱ ወይም ፍሊኩ አልገባም።</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>እነዚህ አልገቡም። በ«እንቅስቃሴ እና ንክኪ» ስር ያዘጋጇቸው።</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>በዚህ ፋይል ውስጥ ይህን ንብርብር የሚከፍት ምንም ነገር የለም። በ«ማዛመጃዎች» ስር ንብርብሩን በቀኝ ጠቅ ያድርጉ እና «አንቂን አዋቅር»ን ይምረጡ።</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ይህን ንብርብር የሚከፍት ምንም ግብዓት እስካሁን የለም። በ«ማዛመጃዎች» ስር ንብርብሩን በቀኝ ጠቅ ያድርጉ እና «አንቂን አዋቅር»ን ይምረጡ።</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>በTilt ሁነታ የreWASD Lean በቋሚው ዘንግ ዙሪያ መዞር ነው፣ የእንቅስቃሴ ዳሳሽ ደግሞ ለዚያ መዞር ምንም ማዕዘን አይሰጥም።</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge የመዳሰሻ ሰሌዳ ሰያፍን በአንድ ጊዜ እንደ ሁለት አቅጣጫዎች ያነበዋል፣ ይህንንም የመዳሰሻ ሰሌዳው የሚዘግበው በ«እንቅስቃሴ እና ንክኪ» ስር ያለው «የአቅጣጫ ቁልፍ ሁነታ» 8 አቅጣጫ ሲሆን ብቻ ነው።</value></data>
   <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge የጋይሮውን አቅጣጫ ከአንድ ገደብ ባለፈ ጊዜ ያነባል፣ reWASD ደግሞ ለጋይሮ ዞን ጠርዝ ምንም አሃድ አይሰጥም።</value></data>

@@ -129,6 +129,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Pátákó ìtẹ̀wé + máòsì</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -676,7 +677,7 @@
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
   <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Ipò àwọn kọ́kọ́rọ́ àti àwọn kọ́kọ́rọ́ ìpele ìpìlẹ̀ ti àwọn pátákó ìtẹ̀wé tí àwòrán Keyboard + Mouse ń fi hàn, tí a ṣẹ̀dá láti inú dátà ìfilélẹ̀ QMK àti ẹ̀dà QMK ti Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Ipò àwọn kọ́kọ́rọ́ àti àwọn kọ́kọ́rọ́ ìpele ìpìlẹ̀ ti àwọn pátákó ìtẹ̀wé tí àwòrán Pátákó ìtẹ̀wé + máòsì ń fi hàn, tí a ṣẹ̀dá láti inú dátà ìfilélẹ̀ QMK àti ẹ̀dà QMK ti Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Ìwé àṣẹ</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -1776,6 +1777,7 @@
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tún Mú haptics títẹ̀ ṣiṣẹ́ tò</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tún agbára títẹ̀ tò</value></data>
   <data name="Pad_ResetTouchpadGestureMode" xml:space="preserve"><value>Tún Dá mọ̀ tò</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Tún àkókò ìsinmi tò</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Tún fífà ọ̀nà mẹ́rin tò</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>Tún ìjìnnà fífà tò</value></data>
   <data name="Pad_ResetTouchpadSwipeTimeWindow" xml:space="preserve"><value>Tún àkókò fífà tò</value></data>
@@ -1883,6 +1885,7 @@
   <data name="Pad_ResetGyroSensitivityH" xml:space="preserve"><value>Tún ìfọkànsí ìdábùú tò</value></data>
   <data name="Pad_ResetGyroSensitivityV" xml:space="preserve"><value>Tún ìfọkànsí òòró tò</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Tún deadzone tò</value></data>
+  <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Tún ìmúyára tò</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Tún ìtẹ̀ ìjáde tò</value></data>
   <data name="Pad_ResetGyroAimEngageButton" xml:space="preserve"><value>Tún bọ́tìnnì ìmúṣiṣẹ́ àfojúsùn tò</value></data>
   <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Tún ọ̀nà ìmúṣiṣẹ́ tò</value></data>
@@ -2115,9 +2118,11 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_ResetRange" xml:space="preserve"><value>Tún ìwọ̀n tò</value></data>
   <data name="Pad_ResetAntiDeadZone" xml:space="preserve"><value>Tún anti-deadzone tò</value></data>
   <data name="Pad_ResetSensitivity" xml:space="preserve"><value>Tún ìfọkànsí tò</value></data>
+  <data name="Pad_ResetOverallGain" xml:space="preserve"><value>Tún agbára àpapọ̀ tò</value></data>
   <data name="Pad_ResetLeftMotor" xml:space="preserve"><value>Tún mọ́tò òsì tò</value></data>
   <data name="Pad_ResetRightMotor" xml:space="preserve"><value>Tún mọ́tò ọ̀tún tò</value></data>
   <data name="Pad_ResetAudioSensitivity" xml:space="preserve"><value>Tún ìfọkànsí tò</value></data>
+  <data name="Pad_ResetAudioCutoff" xml:space="preserve"><value>Tún ààlà baasi tò</value></data>
   <data name="Pad_ResetAudioLeftMotor" xml:space="preserve"><value>Tún mọ́tò òsì tò</value></data>
   <data name="Pad_ResetAudioRightMotor" xml:space="preserve"><value>Tún mọ́tò ọ̀tún tò</value></data>
 
@@ -2310,6 +2315,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Ìmìtìtì láti inú baasi ohùn ètò</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Mú ìmìtìtì ohùn ṣiṣẹ́</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Ìfọkànsí</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Ààlà baasi (Hz)</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Mọ́tò òsì</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Mọ́tò ọ̀tún</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
@@ -2413,6 +2419,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Ní àárín</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Lókè ìbojú</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Nísàlẹ̀ ìbojú</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Ìyàsípò òòró</value></data>
   <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Ọ̀nà atọ́ka</value></data>
   <data name="Pad_Pointer_Mode_Tooltip" xml:space="preserve"><value>Bí ìfojúsùn ṣe ń darí kọ́sọ̀ ẹ̀rọ. Máòsì ń tọ́ka ní tààrà. Máòsì FPS ń yí ìjìnnà láti àárín ìbòjú padà sí ìyára kọ́sọ̀ tí ó rọra. Àwọn ipò ààlà ń há kọ́sọ̀ mọ́ agbègbè 4:3 tàbí 16:9, wọ́n sì ń dì í mú sí ààlà nígbà tí o bá ń fojú sùn sí ìta rẹ̀.</value></data>
   <data name="Pad_Pointer_Mode_Mouse" xml:space="preserve"><value>Máòsì</value></data>
@@ -2458,6 +2465,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Gbọ́ ṣáájú</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Ariwo</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Tún dún títí a ó fi dá a dúró</value></data>
+  <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Tún ọ̀nà ìmúṣiṣẹ́ tò</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Nígbà gbogbo</value></data>
   <data name="Pad_Audio_ToneFilter_Label" xml:space="preserve"><value>Ohùn gíga</value></data>
   <data name="Pad_Audio_ToneFilter_Off" xml:space="preserve"><value>Pa</value></data>
@@ -2792,6 +2800,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_Type_GuideLedBrightness" xml:space="preserve"><value>Ṣètò ìtànná LED Guide</value></data>
   <data name="MacroAction_GuideLedBrightness_Format" xml:space="preserve"><value>Ìtànná LED Guide: {0}%</value></data>
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Ń ṣètò ìtànná LED bọ́tìnnì Guide tàbí Home fún gbogbo ẹ̀rọ ìdarí tí ó lè ṣe é lórí slot náà. Àwọn ẹ̀rọ ìdarí Xbox ń gbà á lórí USB nìkan.</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Tún ìmúdán tò</value></data>
   <data name="Pad_Mapping_MotionMode" xml:space="preserve"><value>Ipò ìṣípòpadà</value></data>
   <data name="Pad_Mapping_MotionMode_Tooltip" xml:space="preserve"><value>Bí ìyísẹ̀ ṣe ń gbé ẹ̀rọ ìdarí àfarawé. Ìyára ń yí i, Igun ń tẹ̀ ẹ́.</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>Ìyára</value></data>
@@ -3158,7 +3167,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Olùfi kóòdù QR ipò byte fún àwọn àdírẹ́sì Ẹ̀rọ ìdarí wẹ́ẹ̀bù, tí a gbé wá láti inú àpẹẹrẹ ìtọ́kasí Nayuki.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Àwòrán máòsì nínú àfihàn Keyboard + Mouse, láti ọwọ́ Igor Budzhak.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Àwòrán máòsì nínú àfihàn Pátákó ìtẹ̀wé + máòsì, láti ọwọ́ Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Ìyára tí ìtẹ̀ ń darí</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Ìyára àtúnwí ń tẹ̀lé bí a ṣe tẹ orísun analog tí a yàn tó. Títẹ̀ fẹ́ẹ́rẹ́ ń tún ṣe ní Àlàfo lọ́ra, títẹ̀ kíkún ní Àlàfo tí ó wà lókè, gbogbo ohun tí ó wà láàárín sì ń dàpọ̀ díẹ̀díẹ̀.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Àlàfo lọ́ra</value></data>
@@ -3259,6 +3268,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Ìrìnnà USB láti ọwọ́ Vadym Hrynchyshyn fún àwọn ẹ̀rọ ìdarí HIDMaestro tí ó jẹ́ ẹ̀rọ USB: gbogbo ẹ̀rọ ìdarí àfarawé lórí Windows on ARM, àti lórí x64 àwọn ẹ̀rọ ìdarí àkópọ̀, Steam Controller (2026), profaili Xbox One S: Full àti àwọn oríṣi Joy-Con Charging Grip. HIDMaestro gbé awakọ̀ host controller rẹ̀ àti awakọ̀ àsẹ́ root hub, ó ń ṣiṣẹ́ àsẹ́ náà lórí root hub ti host controller tirẹ̀ nìkan, ó sì ń fi méjèèjì sórí ẹ̀rọ ní ìgbà àkọ́kọ́ tí a bá ṣẹ̀dá ọ̀kan nínú àwọn ẹ̀rọ ìdarí wọ̀nyí.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Yan àwọn ìdajì àyè yìí tí ń ṣiṣẹ́. Pípa ìdajì kan ń fi àwọn ìlà rẹ̀ pamọ́, ó sì ń dá a dúró láti ránṣẹ́, ó sì ń pa àwọn ìsopọ̀ rẹ̀ mọ́ kí títan án padà lè dá wọn padà.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Pátákó ìtẹ̀wé + máòsì</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Máòsì nìkan</value>
   </data>
@@ -3821,6 +3831,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_TriggerEffect_EndStrength" xml:space="preserve"><value>Agbára ìparí</value></data>
   <data name="MacroAction_TriggerEffect_Zone_Format" xml:space="preserve"><value>Agbára agbègbè {0}</value></data>
   <data name="MacroAction_TriggerEffect_Invalid" xml:space="preserve"><value>Àwọn iye wọ̀nyí kò ṣe ipa kankan, nítorí náà ìṣe náà kò ṣe nǹkankan. Agbègbè ìparí gbọ́dọ̀ kọjá agbègbè ìbẹ̀rẹ̀ rẹ̀, ẹsẹ̀ kejì sì gbọ́dọ̀ kọjá ti àkọ́kọ́.</value></data>
+  <data name="MacroAction_TriggerEffect_HoldRelease" xml:space="preserve"><value>Nígbà tí a bá di tírígà macro náà mú</value></data>
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Fún àkókò kan pàtó</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Títí a ó fi dá a dúró</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Àkókò</value></data>
@@ -4088,6 +4099,8 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Àmì</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Àwòrán</value></data>
   <data name="Extras_Crosshair_Offset" xml:space="preserve"><value>Ìjìnnà sí àárín</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Ìyàsípò ìdábùú</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Ìyàsípò òòró</value></data>
   <data name="Extras_Crosshair_Length" xml:space="preserve"><value>Gígùn apá</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Nínípọn</value></data>
   <data name="Extras_Crosshair_Gap" xml:space="preserve"><value>Àlàfo</value></data>
@@ -4139,7 +4152,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge máa gbé receiver yìí lọ sí driver WinUSB ti Windows kí ó lè ka àwọn chatpad àti àwọn uDraw tablet. Gbogbo ẹ̀rọ ìdarí àti agbekọ́rí tí ó wà lórí receiver náà máa bá a lọ, wọn yóò máa ṣiṣẹ́ kìkì nígbà tí PadForge bá ń ṣiṣẹ́, a sì gbọ́dọ̀ tún yan ọ̀kọ̀ọ̀kan wọn sí àyè rẹ̀. Dá driver Windows padà láti ojú ìwé yìí nígbàkígbà.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge máa gbé base station náà lọ sí driver WinUSB ti Windows kí ó lè ka àwọn ẹ̀rọ ìdarí eré. Lẹ́yìn náà, pátákó ìtẹ̀wé aláìlókùn Intel tí ó wà lórí rẹ̀ kò ní tẹ̀wé mọ́ nínú Windows. Dá driver Windows padà láti ojú ìwé yìí nígbàkígbà.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge máa gbé àwọn kọ́kọ́rọ́ orin lọ sí driver WinUSB ti Windows kí ó lè kà wọ́n. Lẹ́yìn náà, àwọn kọ́kọ́rọ́ mídíà àti ti oorun pátákó ìtẹ̀wé náà kò ní ṣiṣẹ́ mọ́ nínú Windows, àwọn kọ́kọ́rọ́ ìtẹ̀wé rẹ̀ yóò sì máa ṣiṣẹ́ síbẹ̀. Dá driver Windows padà láti ojú ìwé yìí nígbàkígbà.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge máa gbé máòsì yìí lọ sí driver WinUSB ti Windows kí ó lè mú ìmìtìtì ṣiṣẹ́ lórí rẹ̀. Lẹ́yìn náà, Windows kò ní lo máòsì yìí gẹ́gẹ́ bí atọ́ka mọ́ títí a ó fi dá driver rẹ̀ padà. PadForge máa gbé atọ́ka náà pẹ̀lú rẹ̀ kìkì nígbà tí PadForge bá ń ṣiṣẹ́ tí a sì ti yan máòsì náà sí ẹ̀rọ ìdarí àfarawé Keyboard + Mouse. Dá driver Windows padà láti ojú ìwé yìí nígbàkígbà.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge máa gbé máòsì yìí lọ sí driver WinUSB ti Windows kí ó lè mú ìmìtìtì ṣiṣẹ́ lórí rẹ̀. Lẹ́yìn náà, Windows kò ní lo máòsì yìí gẹ́gẹ́ bí atọ́ka mọ́ títí a ó fi dá driver rẹ̀ padà. PadForge máa gbé atọ́ka náà pẹ̀lú rẹ̀ kìkì nígbà tí PadForge bá ń ṣiṣẹ́ tí a sì ti yan máòsì náà sí ẹ̀rọ ìdarí àfarawé Pátákó ìtẹ̀wé + máòsì. Dá driver Windows padà láti ojú ìwé yìí nígbàkígbà.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Yí driver padà</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Ń yí driver padà fún {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} wà lórí driver PadForge báyìí.</value></data>
@@ -4217,7 +4230,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Wíwo àwọn config àwùjọ ń so PadForge mọ́ Steam tààrà, nígbà tí o bá ń wá nìkan, kì í ṣe nígbà ìbẹ̀rẹ̀ rárá.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Mú àwọn config àwùjọ ṣiṣẹ́</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Yóò di</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Ó ń yan ẹ̀rọ ìdarí àfarawé tí ó ń gba àwọn bọ́tìnnì àti ọ̀pá config náà. Àwọn kọ́kọ́rọ́ àti máòsì rẹ̀ máa ń lọ sí ẹ̀rọ ìdarí Keyboard + Mouse nígbà gbogbo.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Ó ń yan ẹ̀rọ ìdarí àfarawé tí ó ń gba àwọn bọ́tìnnì àti ọ̀pá config náà. Àwọn kọ́kọ́rọ́ àti máòsì rẹ̀ máa ń lọ sí ẹ̀rọ ìdarí Pátákó ìtẹ̀wé + máòsì nígbà gbogbo.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Àwọn ìpele</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Pípé</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Apá kan</value></data>
@@ -5392,6 +5405,8 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad tó ṣáájú</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ó ń fi pad Ẹ̀rọ ìdarí ìfọwọ́kàn hàn nígbà tí a bá di macro yìí mú. Ṣètò rẹ̀ lórí ojú ìwé Ẹ̀rọ ìdarí ìfọwọ́kàn.</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Àwọn bọ́tìnnì</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Ọ̀pá òsì</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Ọ̀pá ọ̀tún</value></data>
   <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Àwọn tírígà</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Ó ti parí</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Roboto</value></data>
@@ -5423,6 +5438,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>A kò gbé ètò yìí wọlé: {0}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fáìlì yìí ń ya ẹ̀rọ ìdarí méjì sọ́tọ̀. Nínú PadForge, ẹ̀rọ ìdarí èyíkéyìí lórí àyè náà ń mú àwọn ìsopọ̀ wọ̀nyí ṣiṣẹ́.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>A kò gbé ìwọ̀nyí wọlé. Ṣètò wọn lábẹ́ Ìṣípòpadà àti ìfọwọ́kàn.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Kò tíì sí ìgbéwọlé tí ó ń ṣí ìpele yìí. Lábẹ́ Àwọn ìsopọ̀, tẹ bọ́tìnnì ọ̀tún lórí ìpele náà kí o sì yan Configure Activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows gbé atọ́ka sí ibi tí ọ̀pá ń tọ́ka sí. Nínú PadForge, ọ̀pá ń sún atọ́ka dípò bẹ́ẹ̀.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ń pa èyí mọ́ bí {0}, kò sì tẹ ohun tí àwọn nọ́mbà rẹ̀ dúró fún jáde.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX kò tẹ ohun tí ètò {0} rẹ̀ ń ṣe jáde, nítorí náà PadForge ń lo tirẹ̀.</value></data>
@@ -5452,6 +5468,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Ó ń ṣe ohun tí ọ̀nà àbùjá profaili ń ṣe: ó ń ṣí profaili tí a dárúkọ, èyí tó kàn tàbí èyí tó ṣáájú, ó ń fi fèrèsé hàn tàbí pa á mọ́, tàbí ó ń pa àwọn ẹ̀rọ ìdarí àfarawé tí ó sì ń tàn wọ́n.</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀ tàbí dá ìgbàsílẹ̀ ìṣòro dúró, ó ń sàmì sí èyí tí ń lọ lọ́wọ́, tàbí ó ń fi ìṣẹ́jú àáyá 60 tó kẹ́yìn pamọ́, láìkúrò nínú eré.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Bẹ̀rẹ̀ tàbí dá ìgbàsílẹ̀ dúró</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Sàmì sí gbígbàsílẹ̀ náà</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Títí di títẹ̀ tó kàn</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} sí {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -5494,6 +5511,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Pátákó ìtẹ̀wé kan náà pẹ̀lú {0}</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kò sí lórí kọ̀ǹpútà yìí)</value></data>
   <data name="Menu_WordSuggestions" xml:space="preserve"><value>Àwọn àbá ọ̀rọ̀</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Ojú ìwé àwọn àmì</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Pátákó ìtẹ̀wé lójú ìbòjú</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Tẹ kọ́kọ́rọ́</value></data>
   <data name="Osk_Control_Space" xml:space="preserve"><value>Àlàfo</value></data>

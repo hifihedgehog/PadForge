@@ -305,12 +305,15 @@ namespace PadForge.Tests
             Assert.Null(label.Attribute("Margin"));
             var band = label.Parent!;
             Assert.Equal(("Grid", "Top"), (band.Name.LocalName, (string)band.Attribute("VerticalAlignment")));
-            // As tall as a picker, which the app's picker style makes 34.
+            // At least as tall as a picker, which the app's picker style makes
+            // 34, and taller where a language's name takes a second line.
             var app = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "App.xaml"));
             var style = app.Descendants().Single(e => e.Name.LocalName == "Style" && (string)e.Attribute("TargetType") == "ComboBox"
                 && (string)e.Attribute("BasedOn") == "{StaticResource DefaultComboBoxStyle}");
             string least = (string)style.Elements().Single(s => (string)s.Attribute("Property") == "MinHeight").Attribute("Value");
-            Assert.Equal(least, (string)band.Attribute("Height"));
+            Assert.Equal(least, (string)band.Attribute("MinHeight"));
+            Assert.Null(band.Attribute("Height"));
+            Assert.Equal("Wrap", (string)label.Attribute("TextWrapping"));
         }
 
         /// <summary>A menu's setting pickers are as wide as its input

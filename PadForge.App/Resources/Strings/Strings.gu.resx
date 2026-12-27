@@ -6379,7 +6379,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>આ ફાઇલ બે કંટ્રોલરને અલગ રાખે છે. PadForge માં સ્લોટ પરનું કોઈપણ કંટ્રોલર આ મેપિંગ ચલાવે છે.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>હલનચલનની ઝડપ કે ફ્લિક આવ્યું નહીં.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>આ આવ્યા નહીં. તેમને ગતિ અને સ્પર્શ હેઠળ સેટ કરો.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>આ ફાઇલમાં કંઈ આ લેયર ખોલતું નથી. મેપિંગ હેઠળ લેયર પર જમણું ક્લિક કરો અને એક્ટિવેટર ગોઠવો પસંદ કરો.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>હજી કોઈ ઇનપુટ આ લેયર ખોલતું નથી. મેપિંગ હેઠળ લેયર પર જમણું ક્લિક કરો અને એક્ટિવેટર ગોઠવો પસંદ કરો.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge જાયરો ડાબે અને જમણે રોલ પરથી અને ઝુકાવ યૉ પરથી વાંચે છે, જે reWASD નું ડિફોલ્ટ છે. reWASD ની પસંદગીઓ બંનેને અદલાબદલી કરી શકે છે, અને આ ફાઇલ કહેતી નથી કે કરી હતી કે નહીં.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ટિલ્ટ મોડમાં, reWASD નો ઝુકાવ ઊભી ધરી ફરતેનું વળાંક છે, અને મોશન સેન્સર તે વળાંક માટે કોઈ ખૂણો આપતું નથી.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ટચપેડના ત્રાંસાને એકસાથે બે દિશા તરીકે વાંચે છે, જે ટચપેડ ફક્ત ત્યારે જ જણાવે છે જ્યારે ગતિ અને સ્પર્શ હેઠળનો તેનો D-pad મોડ 8-Way હોય.</value></data>

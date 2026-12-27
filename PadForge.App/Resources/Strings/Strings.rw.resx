@@ -122,6 +122,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Yagutse</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Mwandikisho + imbeba</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -799,7 +800,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Ibimenyetso by'udukoni na trigger byakomotse kuri “Xbox Series Button Icons and Controls” ya Zacksly.</value></data>
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Imyanya y'imfunguzo n'imfunguzo z'urwego rw'ibanze bya mwandikisho zigaragazwa n'ishusho ya Keyboard + Mouse, byakuwe mu makuru y'imiterere ya QMK no muri fork ya QMK ya Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Imyanya y'imfunguzo n'imfunguzo z'urwego rw'ibanze bya mwandikisho zigaragazwa n'ishusho ya Mwandikisho + imbeba, byakuwe mu makuru y'imiterere ya QMK no muri fork ya QMK ya Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Uruhushya</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -1734,6 +1735,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_Touchpad_TrackpadPadWidth" xml:space="preserve"><value>Ubugari bwa touchpad</value></data>
   <data name="Pad_ResetTouchpadTrackpadThreshold" xml:space="preserve"><value>Gusubiza uko byari biri: urugero rw'umuvuduko</value></data>
   <data name="Pad_ResetTouchpadTrackpadPadWidth" xml:space="preserve"><value>Gusubiza uko byari biri: ubugari bwa touchpad</value></data>
+  <data name="Pad_ResetTouchpadMouseAcceleration" xml:space="preserve"><value>Subiza acceleration uko byari biri</value></data>
 
   <!-- Per-row Reset tooltips for absolute-pointer card (#9 B-15) -->
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>Gusubiza uko byari biri: ubugari bw'agace</value></data>
@@ -1825,6 +1827,8 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Gusubiza uko byari biri: deadzone</value></data>
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Subiza acceleration uko byari biri</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Subiza umurongo uhetamye w'ibisohoka uko byari biri</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Buri gihe bikora</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Igihe ufashe</value></data>
   <data name="Pad_GyroActivation_Needs_Tooltip" xml:space="preserve"><value>Niba buto imwe yatoranyijwe ihagije cyangwa buto zose zatoranyijwe zigomba gufatwa.</value></data>
   <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Buto iyo ari yo yose</value></data>
   <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Buri buto</value></data>
@@ -1839,6 +1843,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Izamura igipimo cy'iki cyinjiza kuri iki kigero mbere y'uko kiyobora igisohoka. 0 na 1 biragisiga kigororotse. Hejuru ya 1 biratinda hafi yo hagati.</value></data>
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Igisohoka kigera ku cyuzuye kuri uru rugero rw'urugendo. 100% bivuze ko bizimye.</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Igisohoka gitangirira kuri uru rugero ako kanya icyinjizwa kigenda. 0 bivuze ko bizimye.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Ishusho ya deadzone</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Umuvuduko w'imbeba X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Umuvuduko w'imbeba Y</value></data>
   <data name="Mapping_MousePositionX" xml:space="preserve"><value>Aho imbeba iri X</value></data>
@@ -2611,6 +2616,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Macro_Toggle" xml:space="preserve"><value>Fungura/funga</value></data>
   <data name="Macro_Turbo" xml:space="preserve"><value>Turbo</value></data>
   <data name="Macro_TriggerHoldMs_Label" xml:space="preserve"><value>Igihe cyo gufata</value></data>
+  <data name="MacroAction_RepeatVcButtonWhileHeld_Format" xml:space="preserve"><value>Subiramo {0} buri {1} ms</value></data>
   <data name="MacroAction_Type_ToggleVcButton" xml:space="preserve"><value>Fungura/funga buto</value></data>
   <data name="MacroAction_ToggleVcButton_Format" xml:space="preserve"><value>Fungura/funga {0}</value></data>
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>Fungura/funga urufunguzo</value></data>
@@ -2658,6 +2664,8 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger y'ibumoso</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerRight" xml:space="preserve"><value>Trigger y'iburyo</value></data>
   <data name="Pad_RumbleAudio_Test" xml:space="preserve"><value>Gerageza</value></data>
+  <data name="Pad_RumbleAudio_ResetVoiceTriggerLeft" xml:space="preserve"><value>Subiza uko byari biri: trigger y'ibumoso</value></data>
+  <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Subiza uko byari biri: trigger y'iburyo</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Hagarika</value></data>
   <data name="Mapping_AnyVoicePhrase" xml:space="preserve"><value>Interuro y'ijwi iyo ari yo yose</value></data>
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Interuro y'ijwi: {0}</value></data>
@@ -2695,8 +2703,10 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Pad_Audio_Crossfeed_Bs2bDefault" xml:space="preserve"><value>Mburabuzi ya bs2b</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Bifunguye</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Ubwoko</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Inshuro (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Siba</value></data>
+  <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Injiza uhereye kuri dosiye…</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Ntibishobotse gusoma iyo dosiye: {0}</value></data>
   <data name="Pad_Audio_OutputPath_Auto" xml:space="preserve"><value>Mburabuzi</value></data>
   <data name="Pad_Audio_OutputPath_SpeakerOnly" xml:space="preserve"><value>Indangururamajwi gusa</value></data>
@@ -2750,6 +2760,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup na AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Uburyo bwo kohereza bwa USB bwakozwe na Vadym Hrynchyshyn ku kontorola za HIDMaestro ziri ibikoresho bya USB: buri kontorola y'ikoranabuhanga kuri Windows on ARM, no kuri x64 kontorola zikomatanyije, Steam Controller (2026), profili ya Xbox One S: Full n'imiterere ya Joy-Con Charging Grip. HIDMaestro izana driver yayo ya host controller na driver ya filter ya root hub, ikoresha filter kuri root hub ya host controller yayo gusa, kandi izishyiramo zombi bwa mbere imwe muri izo kontorola ikozwe.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Mwandikisho + imbeba</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Imbeba gusa</value>
   </data>
@@ -3397,7 +3408,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge yimurira iyi receiver kuri driver ya WinUSB ya Windows kugira ngo ishobore gusoma chatpad na tablet za uDraw. Buri kontorola na buri headset biri kuri receiver na byo birimuka, bigakora gusa igihe PadForge ikora, kandi bigomba kongera guhabwa umwanya wabyo. Garura driver ya Windows kuri uru rupapuro igihe icyo ari cyo cyose.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge yimurira base station kuri driver ya WinUSB ya Windows kugira ngo ishobore gusoma gamepad. Nyuma yaho mwandikisho ya Intel idakoresha umugozi iyiriho ireka kwandika muri Windows. Garura driver ya Windows kuri uru rupapuro igihe icyo ari cyo cyose.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge yimurira imfunguzo z'umuziki kuri driver ya WinUSB ya Windows kugira ngo ishobore kuzisoma. Nyuma yaho imfunguzo za media n'izo gusinzira za mwandikisho zireka gukora muri Windows, naho imfunguzo zo kwandika zigakomeza gukora. Garura driver ya Windows kuri uru rupapuro igihe icyo ari cyo cyose.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge yimurira iyi mbeba kuri driver ya WinUSB ya Windows kugira ngo ishobore kuyinyeganyeza. Nyuma yaho Windows ireka gukoresha iyi mbeba nka pointer kugeza driver yayo igaruwe. PadForge yimura pointer ikoresheje iyi mbeba gusa igihe PadForge ikora kandi imbeba ihawe kontorola y'ikoranabuhanga ya Keyboard + Mouse. Garura driver ya Windows kuri uru rupapuro igihe icyo ari cyo cyose.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge yimurira iyi mbeba kuri driver ya WinUSB ya Windows kugira ngo ishobore kuyinyeganyeza. Nyuma yaho Windows ireka gukoresha iyi mbeba nka pointer kugeza driver yayo igaruwe. PadForge yimura pointer ikoresheje iyi mbeba gusa igihe PadForge ikora kandi imbeba ihawe kontorola y'ikoranabuhanga ya Mwandikisho + imbeba. Garura driver ya Windows kuri uru rupapuro igihe icyo ari cyo cyose.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Hindura driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Irahindura driver ya {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} iri kuri driver ya PadForge.</value></data>
@@ -3453,9 +3464,11 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="GetProfiles_File" xml:space="preserve"><value>Injiza dosiye</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Kubika byongeraho umwirondoro usanzwe ushobora guhindura.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ihinduka</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Ihitamo kontorola y'ikoranabuhanga ihabwa buto n'uduti by'igenamiterere rya Steam. Imfunguzo n'imbeba byaryo buri gihe bijya kuri kontorola ya Mwandikisho + imbeba.</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Nanone nyeganyeza kontorola, Repeat the Notice Every, Menyesha igihe bateri yuzuye</value></data>
   <data name="Battery_FullTitle" xml:space="preserve"><value>Bateri ya kontorola yuzuye</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: bateri yuzuye</value></data>
+  <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Si ubu</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Hisha ibikoresho imikino, Gumisha ibikoresho bihishe hagati y'itangizwa, Porogaramu zemewe</value></data>
   <data name="Settings_WhitelistedApps" xml:space="preserve"><value>Porogaramu zemewe</value></data>
   <data name="Settings_WhitelistDesc" xml:space="preserve"><value>Izi porogaramu zishobora kubona ibikoresho bihishwe. PadForge ihora yemewe mu buryo bwikora.</value></data>
@@ -3534,6 +3547,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro yinjijwe</value></data>
   <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Import_Line_Controller" xml:space="preserve"><value>Kontorola</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Shyira ikimenyetso mu ifatwa</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Kugeza ukanze ubutaha</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} kugeza {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -3851,7 +3865,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (ntarengwa {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (ntarengwa {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Yagutse (ntarengwa {0})</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (ntarengwa {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Mwandikisho + imbeba (ntarengwa {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (ntikora, reba Windows MIDI Services muri Igenamiterere, munsi ya Driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (ntarengwa {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (isaba SteamVR)</value></data>
@@ -4518,6 +4532,8 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad ibanziriza</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Tunganya</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Buto</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stick y'ibumoso</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Agati k'iburyo</value></data>
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Imura ibi bikoresho</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Byarangiye</value></data>
   <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Kanda</value></data>
@@ -4664,4 +4680,5 @@ Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi 
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Uko buri jwi ryiyongera uhereye ku kunyeganyega koroheje cyane ukageza ku gukomeye cyane. 1 ni umurongo ugororotse. Imibare iri hasi yaho yongerera imbaraga kunyeganyega koroheje n'ukuringaniye, kandi igasiga kunyeganyega kuzuye uko kuri.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Subiza umurongo uhetamye w'igisubizo uko wari uri</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Igikoresho gisohora amajwi, imiyoboro, imbaraga, igisohoka gito cyane, umurongo uhetamye w'igisubizo, ijwi rya buri moteri</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nta cyinjizwa gifungura uru rwego kugeza ubu. Muri Amahuza, kanda iburyo kuri urwo rwego maze uhitemo Tunganya igikora.</value></data>
 </root>

@@ -126,6 +126,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
   <data name="Main_ShuttingDown" xml:space="preserve"><value>PadForge band hoe rahaa…</value></data>
@@ -472,7 +473,7 @@
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Stick aur trigger icon, Zacksly ke “Xbox Series Button Icons and Controls” se banaa.</value></data>
   <data name="About_QDollarDesc" xml:space="preserve"><value>Touchpad shape template matcher (Circle / Square / Triangle / Z / Checkmark aur custom record karaa gesture). Magrofuoco, Vatavu, Anthony aur Wobbrock ke JavaScript reference ke C# me fir se banaa.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Keyboard + Mouse preview jon keyboard banaawe hai, unke key position aur base layer key, QMK ke layout data aur Keychron ke QMK fork se banaa.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Keyboard + mouse preview jon keyboard banaawe hai, unke key position aur base layer key, QMK ke layout data aur Keychron ke QMK fork se banaa.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_GestureSignDesc" xml:space="preserve"><value>Angular margin scoring tarika jon single finger shape pe point cloud matcher ke saath chale hai. GestureSign ke PointPatternAnalyzer ke scoring idea ke original C# me likhe hai. Khaali documentation.</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -702,7 +703,7 @@
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge ii receiver ke Windows ke WinUSB driver pe le jaawe hai taaki chatpad aur uDraw tablet padhe sake. Receiver pe har controller aur headset iske saath jaawe hai, khaali PadForge chale samay kaam kare hai, aur har ek ke fir se apan slot me assign kare ke pade. Ii page se kabhi bhi Windows driver wapas lao.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge base station ke Windows ke WinUSB driver pe le jaawe hai taaki gamepad padhe sake. Fir uspe Intel wireless keyboard Windows me type kare band kar dewe hai. Ii page se kabhi bhi Windows driver wapas lao.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge music key ke Windows ke WinUSB driver pe le jaawe hai taaki unke padhe sake. Fir keyboard ke media aur sleep key Windows me kaam kare band kar dewe hai, aur iske typing key kaam karte rahe hai. Ii page se kabhi bhi Windows driver wapas lao.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ii mouse ke Windows ke WinUSB driver pe le jaawe hai taaki uspe rumble chalaae sake. Fir jab tak iske driver wapas nai laawa jaae, Windows ii mouse ke pointer ke rakam use kare band kar dewe hai. PadForge isse pointer khaali tab hilaawe hai jab PadForge chale hai aur mouse ek Keyboard + Mouse virtual controller pe assign hai. Ii page se kabhi bhi Windows driver wapas lao.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ii mouse ke Windows ke WinUSB driver pe le jaawe hai taaki uspe rumble chalaae sake. Fir jab tak iske driver wapas nai laawa jaae, Windows ii mouse ke pointer ke rakam use kare band kar dewe hai. PadForge isse pointer khaali tab hilaawe hai jab PadForge chale hai aur mouse ek Keyboard + mouse virtual controller pe assign hai. Ii page se kabhi bhi Windows driver wapas lao.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Driver badlo</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>{0} ke driver badle hai…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} PadForge ke driver pe hai.</value></data>
@@ -2132,6 +2133,7 @@
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Fling ketna tez suru hoe sake hai, uske limit, pad width per second me. 0 limit ke band kare hai.</value></data>
   <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Max fling speed reset karo</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Stack flings reset karo</value></data>
+  <data name="Mapping_MouseScroll" xml:space="preserve"><value>Mouse scroll</value></data>
   <data name="Mapping_MouseCursorSensitivity" xml:space="preserve"><value>Sensitivity</value></data>
   <data name="Mapping_MouseTravelX" xml:space="preserve"><value>Mouse travel X</value></data>
   <data name="Mapping_MouseTravelY" xml:space="preserve"><value>Mouse travel Y</value></data>
@@ -2140,6 +2142,12 @@
   <data name="Mapping_MouseTravelCounts_Tooltip_Dpi" xml:space="preserve"><value>Mouse ke DPI iske device panel pe set rahe pe, travel centimeter me bhi dikhe hai.</value></data>
   <data name="Mapping_IrPointerSensitivity" xml:space="preserve"><value>Sensitivity</value></data>
   <data name="Mapping_Gamepad_Format" xml:space="preserve"><value>Gamepad {0}</value></data>
+  <data name="DevObj_LeftStickX" xml:space="preserve"><value>Baaya stick X</value></data>
+  <data name="DevObj_LeftStickY" xml:space="preserve"><value>Baaya stick Y</value></data>
+  <data name="DevObj_LeftTrigger" xml:space="preserve"><value>Left trigger</value></data>
+  <data name="DevObj_RightStickX" xml:space="preserve"><value>Daaya stick X</value></data>
+  <data name="DevObj_RightStickY" xml:space="preserve"><value>Daaya stick Y</value></data>
+  <data name="DevObj_RightTrigger" xml:space="preserve"><value>Right trigger</value></data>
 
   <!-- ═══ Device Object Names (gamepad) ═══ -->
   <data name="DevObj_DPad" xml:space="preserve"><value>D-pad</value></data>
@@ -2246,6 +2254,8 @@
   <data name="Pad_ResetOverallGain" xml:space="preserve"><value>Overall gain reset karo</value></data>
   <data name="Pad_ResetAudioSensitivity" xml:space="preserve"><value>Sensitivity reset karo</value></data>
   <data name="Pad_ResetAudioCutoff" xml:space="preserve"><value>Bass cutoff reset karo</value></data>
+  <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>Left trigger reset karo</value></data>
+  <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>Right trigger reset karo</value></data>
   <data name="Pad_ResetStrength" xml:space="preserve"><value>Taakat reset karo</value></data>
   <data name="Pad_ResetFrequency" xml:space="preserve"><value>Frequency reset karo</value></data>
 
@@ -2292,11 +2302,19 @@
   <data name="Pad_ResetView" xml:space="preserve"><value>View reset karo</value></data>
   <data name="Btn_DPadUp" xml:space="preserve"><value>D-pad upar</value></data>
   <data name="Btn_DPadDown" xml:space="preserve"><value>D-pad niche</value></data>
+  <data name="Btn_DPadLeft" xml:space="preserve"><value>D-pad baaya</value></data>
+  <data name="Btn_DPadRight" xml:space="preserve"><value>D-pad daaya</value></data>
+  <data name="Btn_LeftTrigger" xml:space="preserve"><value>Left trigger</value></data>
+  <data name="Btn_RightTrigger" xml:space="preserve"><value>Right trigger</value></data>
 
   <!-- ═══ Gamepad Button Labels ═══ -->
   <data name="Stick_ScrollWheel" xml:space="preserve"><value>Scroll wheel</value></data>
   <data name="Stick_Format" xml:space="preserve"><value>Stick {0}</value></data>
   <data name="Trigger_Format" xml:space="preserve"><value>Trigger {0}</value></data>
+  <data name="Btn_LeftStickX" xml:space="preserve"><value>Baaya stick X</value></data>
+  <data name="Btn_LeftStickY" xml:space="preserve"><value>Baaya stick Y</value></data>
+  <data name="Btn_RightStickX" xml:space="preserve"><value>Daaya stick X</value></data>
+  <data name="Btn_RightStickY" xml:space="preserve"><value>Daaya stick Y</value></data>
   <data name="Btn_Up" xml:space="preserve"><value>Upar</value></data>
   <data name="Btn_Down" xml:space="preserve"><value>Niche</value></data>
   <data name="Btn_L1" xml:space="preserve"><value>L1</value></data>
@@ -2335,6 +2353,14 @@
   <data name="AnalogKey_Muhenkan" xml:space="preserve"><value>Muhenkan</value></data>
   <data name="AnalogKey_Hangul" xml:space="preserve"><value>Hangul</value></data>
   <data name="AnalogKey_Hanja" xml:space="preserve"><value>Hanja</value></data>
+  <data name="Key_BrowserBack" xml:space="preserve"><value>Browser peeche</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Browser aage</value></data>
+  <data name="Key_BrowserStop" xml:space="preserve"><value>Browser roko</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Browser home</value></data>
+  <data name="Key_VolumeDown" xml:space="preserve"><value>Volume kam karo</value></data>
+  <data name="Key_VolumeUp" xml:space="preserve"><value>Volume badhao</value></data>
+  <data name="Key_MediaNext" xml:space="preserve"><value>Agla track</value></data>
+  <data name="Key_MediaPrev" xml:space="preserve"><value>Pichhla track</value></data>
   <!-- Lock keys -->
   <!-- Left/Right modifiers -->
   <!-- Browser keys -->
@@ -2351,6 +2377,12 @@
   <data name="Extended_Button_Format" xml:space="preserve"><value>Button {0}</value></data>
   <data name="Extended_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Extended_POV_Format" xml:space="preserve"><value>POV {0}</value></data>
+  <data name="MacroAxis_XAxis" xml:space="preserve"><value>Baaya stick X</value></data>
+  <data name="MacroAxis_YAxis" xml:space="preserve"><value>Baaya stick Y</value></data>
+  <data name="MacroAxis_XRotation" xml:space="preserve"><value>Daaya stick X</value></data>
+  <data name="MacroAxis_YRotation" xml:space="preserve"><value>Daaya stick Y</value></data>
+  <data name="MacroAxis_ZAxis" xml:space="preserve"><value>Left trigger</value></data>
+  <data name="MacroAxis_ZRotation" xml:space="preserve"><value>Right trigger</value></data>
 
   <!-- ═══ Macro Axis Target Labels ═══ -->
 
@@ -2367,10 +2399,14 @@
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>System audio ke bass frequency se controller rumble chalao.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Audio rumble chalu karo</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Sensitivity</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Bass cutoff (Hz)</value></data>
+  <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Left motor</value></data>
+  <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Right motor</value></data>
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>second (0 = kabhi nai)</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Layer add karo</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Ek shift layer add karo. Ii ek dusra mapping table hai jon chalu hoe hai jab ek button dabaae rakha jaawe ya toggle karaa jaawe.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Base configure karo</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Layer ke naam</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Naam</value></data>
@@ -3403,7 +3439,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Web Controller ke address ke khatir byte mode QR encoder, Nayuki ke reference implementation se port kara.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Keyboard + Mouse visualization me mouse ke artwork, Igor Budzhak ke.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Keyboard + mouse visualization me mouse ke artwork, Igor Budzhak ke.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Pressure se rate</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Repeat rate iske hisaab se chale hai ki chuna analog source kitna jor se dabaawa jaae hai. Halka dabaae pe Slow interval pe repeat hoe hai, pura dabaae pe upar wala Interval pe, aur beech me sab aaram se mil jaae hai.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Slow interval</value></data>
@@ -3513,7 +3549,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>HIDMaestro ke uu controller ke khatir Vadym Hrynchyshyn ke USB transport jon USB device hai: Windows on ARM pe har virtual controller, aur x64 pe composite controller, Steam Controller (2026), Xbox One S: Full profile aur Joy-Con Charging Grip form. HIDMaestro iske host controller driver aur root hub filter driver saath rakhe hai, filter ke khaali apan host controller ke root hub pe chalaawe hai, aur jab pahile baar inme se ek controller banaawa jaae tab dono ke install kare hai.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Choose karo ii slot ke kon aadha chalu hai. Ek aadha band kare se uske row chhup jaae hai aur uu bhejna band kare hai, lekin uske mapping rahe hai, to phir chalu kare pe uu waapas aawe hai.</value></data>
-  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve"><value>Khaali mouse</value></data>
   <data name="Pad_Kbm_Surfaces_KeyboardOnly_Name" xml:space="preserve"><value>Khaali keyboard</value></data>
   <data name="Pad_Kbm_Preview_Approximate" xml:space="preserve"><value>Sab se paas wala standard layout jaisa banaawa</value></data>
@@ -4797,6 +4833,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Game khojo</value></data>
   <data name="Workshop_ByLine_Format" xml:space="preserve"><value>{0} ke banaawa · update {1}</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ban jaai</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Uu virtual controller chuno jiske config ke button aur stick mile hai. Iske key aur mouse hamesa ek Keyboard + mouse controller pe jaawe hai.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Layer</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Saaf</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Aadha</value></data>
@@ -4933,6 +4970,8 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Picture controller ke screen pe chala gais.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Save kare tak port tak kuch nai pahunche.</value></data>
   <data name="Common_CurveEditor" xml:space="preserve"><value>curve editor</value></data>
+  <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Left motor</value></data>
+  <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Right motor</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {1} me se {0}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>List me ek macro chuno, ya naya banae ke liye Macro ke bagal me + dabao.</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Starter profile</value></data>
@@ -5189,7 +5228,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ek minute me {1} baar disconnect bhais</value></data>
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} wapas aae gais</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>{0} device wapas aae gais: {1}</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (max {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + mouse (max {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (chalu nai hai, Settings me Driver ke niche Windows MIDI Services dekho)</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (SteamVR chahi)</value></data>
   <data name="Status_InstallingHidHide" xml:space="preserve"><value>HidHide install hoe rahaa…</value></data>
@@ -5769,7 +5808,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ii setting import nai hoe sakis: {0}</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Movement speed ya flick import nai hoe sakis.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ii sab import nai hoe sakis. Inke Motion aur Touch me set karo.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ii file me kuch bhi ii layer nai khole hai. Mapping me layer pe right click karo aur “Activator configure karo” chuno.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Abhi koi input ii layer nai khole hai. Mapping me layer pe right click karo aur “Activator configure karo” chuno.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX iske liye koi unit nai de hai, to PadForge apan wala use kare hai.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX nai batae hai ki uske {0} setting ka kare hai, to PadForge apan wala use kare hai.</value></data>
   <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0} ke apan app settings me rakhe hai, koi profile ke bahar.</value></data>
@@ -5875,6 +5914,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Right wala cell chune hai, aur uu cell chhod dewe hai jon me kuch set nai hai.</value></data>
   <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Chuna cell ke chalaawe hai, jaise Fire Mode bole hai.</value></data>
   <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Dikhao ya chhupao cell ke ek line laawe hai, Pichhla aur Agla usme aage peechhe jaawe hai, aur Fire chuna cell ke chalaawe hai. Jon control khaali chhoda gais, uu Kis se khule ke direction lewe hai: neeche, left, right ya upar.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Ghoom ke wapas</value></data>
   <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Aakhri cell ke aage jaae pe pahila cell pe pahunche hai, aur ulta bhi. Off me, selection dono taraf ke aakhri pe ruk jaawe hai.</value></data>
   <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Fire ke baad chhupao</value></data>
   <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Fire bar ke chhupaawe hai. Off me, bar dikhte rahe hai aur wahi cell phir se chal sake hai.</value></data>
@@ -5910,9 +5950,9 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} ke {1} pe reset karo</value></data>
   <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Ii slot pe assign karaa koi bhi device pe ek input dabao</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
-  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows Input har key Windows ke through type kare hai, aur program pata kar sake hai ki ii software se aais. Keyboard + Mouse slot ke keyboard isse waise type kare hai jaise uu slot ke Keyboard setting kare hai. HIDMaestro virtual keyboard isse uu model ke keyboard jaisan type kare hai, jiske program hardware jaisan dekhe hai. Keyboard menu uske khud banaawe hai, to isse Keyboard + Mouse slot ke jarurat nai hai. Jon key chuna keyboard me nai hai, aur jon character koi key type nai kare, uu abhi bhi Windows Input se jaawe hai.</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows Input har key Windows ke through type kare hai, aur program pata kar sake hai ki ii software se aais. Keyboard + mouse slot ke keyboard isse waise type kare hai jaise uu slot ke Keyboard setting kare hai. HIDMaestro virtual keyboard isse uu model ke keyboard jaisan type kare hai, jiske program hardware jaisan dekhe hai. Keyboard menu uske khud banaawe hai, to isse Keyboard + mouse slot ke jarurat nai hai. Jon key chuna keyboard me nai hai, aur jon character koi key type nai kare, uu abhi bhi Windows Input se jaawe hai.</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} wala keyboard</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Uu slot ke keyboard jon ab Keyboard + Mouse nai hai</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Uu slot ke keyboard jon ab Keyboard + mouse nai hai</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ii PC pe nai hai)</value></data>
   <data name="Menu_FunctionRow" xml:space="preserve"><value>Function row</value></data>
   <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 se F12 tak aur Delete. Keyboard pe Fn key bhi isse badle hai.</value></data>

@@ -6538,7 +6538,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>该文件将两个控制器分开处理。在 PadForge 中，插槽上的任何控制器都会触发这些映射。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移动速度或快速甩动未导入。</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>这些未导入。请在“体感与触控”中设置。</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>此文件中没有任何内容可打开此层。请在“映射”中右键点击该层，然后选择“配置激活器”。</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>目前还没有任何输入可打开此层。请在“映射”中右键点击该层，然后选择“配置激活器”。</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>按下其按键时会运行:{0}。</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>配置文件快捷方式</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>执行配置文件快捷方式的操作:加载指定配置文件、下一个或上一个配置文件,显示或隐藏窗口,或关闭和开启虚拟控制器。</value></data>

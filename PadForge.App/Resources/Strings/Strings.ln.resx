@@ -110,6 +110,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Clavier + Souris</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -936,7 +937,7 @@
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge etindaka récepteur oyo na pilote WinUSB ya Windows mpo ekoka kotanga ba chatpad mpe ba tablette uDraw. Manette nyonso mpe casque nyonso oyo ezali na récepteur ekendaka elongo na yango, esalaka kaka ntango PadForge ezali kosala, mpe esengeli lisusu kotiama na esika na yango. Okoki kozongisa pilote ya Windows uta na page oyo ntango nyonso.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge etindaka station de base na pilote WinUSB ya Windows mpo ekoka kotanga ba manette. Na sima, clavier sans fil ya Intel oyo ezali na yango ekomaka lisusu na Windows te. Okoki kozongisa pilote ya Windows uta na page oyo ntango nyonso.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge etindaka ba touche ya miziki na pilote WinUSB ya Windows mpo ekoka kotanga yango. Na sima, ba touche ya multimédia mpe ya veille ya clavier esalaka lisusu na Windows te, kasi ba touche ya kokoma ekobi kosala. Okoki kozongisa pilote ya Windows uta na page oyo ntango nyonso.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge etindaka souris oyo na pilote WinUSB ya Windows mpo ekoka koningisa yango. Na sima, Windows esalelaka lisusu souris oyo lokola pointeur te kino pilote na yango ezongisami. PadForge etambwisaka pointeur na nzela na yango kaka ntango PadForge ezali kosala mpe souris etiami na manette virtuelle Keyboard + Mouse. Okoki kozongisa pilote ya Windows uta na page oyo ntango nyonso.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge etindaka souris oyo na pilote WinUSB ya Windows mpo ekoka koningisa yango. Na sima, Windows esalelaka lisusu souris oyo lokola pointeur te kino pilote na yango ezongisami. PadForge etambwisaka pointeur na nzela na yango kaka ntango PadForge ezali kosala mpe souris etiami na manette virtuelle Clavier + Souris. Okoki kozongisa pilote ya Windows uta na page oyo ntango nyonso.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Bongola pilote</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Kobongola pilote ya {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} ezali na pilote ya PadForge.</value></data>
@@ -2508,6 +2509,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_ResetLeftMotor" xml:space="preserve"><value>Kozongisa moteur ya mwasi</value></data>
   <data name="Pad_ResetRightMotor" xml:space="preserve"><value>Kozongisa moteur ya mobali</value></data>
   <data name="Pad_ResetAudioSensitivity" xml:space="preserve"><value>Kozongisa sensibilité</value></data>
+  <data name="Pad_ResetAudioCutoff" xml:space="preserve"><value>Kozongisa ndelo ya basse</value></data>
   <data name="Pad_ResetAudioLeftMotor" xml:space="preserve"><value>Kozongisa moteur ya mwasi</value></data>
   <data name="Pad_ResetAudioRightMotor" xml:space="preserve"><value>Kozongisa moteur ya mobali</value></data>
 
@@ -2684,9 +2686,11 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Key_LeftAlt" xml:space="preserve"><value>Alt ya mwasi</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Alt ya mobali</value></data>
   <data name="Key_BrowserBack" xml:space="preserve"><value>Kozonga na navigateur</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Kokende liboso na navigateur</value></data>
   <data name="Key_BrowserStop" xml:space="preserve"><value>Kotelemisa navigateur</value></data>
   <data name="Key_BrowserSearch" xml:space="preserve"><value>Koluka na navigateur</value></data>
   <data name="Key_BrowserFavorites" xml:space="preserve"><value>Ba favori ya navigateur</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Accueil ya navigateur</value></data>
   <!-- Browser keys -->
   <!-- Media keys -->
   <data name="Key_VolumeDown" xml:space="preserve"><value>Kokitisa volume</value></data>
@@ -2735,6 +2739,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Basse ya audio ya système eningisaka manette</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Kofungola vibration audio</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Sensibilité</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Ndelo ya basse (Hz)</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Moteur ya mwasi</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Moteur ya mobali</value></data>
   <data name="Settings_AudioRumble_Level" xml:space="preserve"><value>Niveau</value></data>
@@ -3227,6 +3232,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_ResetMouseGesturesEnabled" xml:space="preserve"><value>Kozongisa Pelisa bageste ya souris</value></data>
   <data name="Pad_ResetMouseGestureButton" xml:space="preserve"><value>Kozongisa babouton ya geste</value></data>
   <data name="Pad_ResetMouseGestureFlickThreshold" xml:space="preserve"><value>Kozongisa mosika ya flick</value></data>
+  <data name="Pad_ResetMouseGestureCooldown" xml:space="preserve"><value>Kozongisa ntango ya kopema</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Lobɔkɔ ya mwasi</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Lobɔkɔ ya mobali</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Likoló</value></data>
@@ -3822,6 +3828,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transport USB ya Vadym Hrynchyshyn mpo na ba manette ya HIDMaestro oyo ezali ba appareil USB: ba manette virtuelle nyonso na Windows on ARM, mpe na x64 ba manette composite, Steam Controller (2026), profil Xbox One S: Full mpe ba forme ya Joy-Con Charging Grip. HIDMaestro ememaka pilote na yango ya contrôleur hôte mpe pilote filtre ya root hub, etambwisaka filtre yango kaka na root hub ya contrôleur hôte na yango moko, mpe etiaka yango mibale mbala ya liboso oyo moko ya ba manette oyo esalemi.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Pona ba ndambo nini ya esika oyo ezali kosala. Kozimisa ndambo moko elimwisaka ba ligne na yango mpe etelemisaka yango kotinda, mpe ebatelaka ba assignation na yango mpo kofungola yango lisusu ezongisa yango.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Clavier + Souris</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Souris kaka</value>
   </data>
@@ -4465,6 +4472,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Mwinda nyonso</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Touche moko te eponami, yango wana action epelisaka eloko te.</value></data>
   <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Style</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Mpo na ntango oyo etiami</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Ntango déclencheur ya macro esimbami</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Ntango</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Kobatela ba langi na yango</value></data>
@@ -4868,7 +4876,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Koluka ba config ya communauté ekangisaka PadForge direct na Steam, kaka tango ozali koluka, soko moke te tango ebandi.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Pelisa ba config ya communauté</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ekokoma</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Eponaka manette virtuelle oyo ekozwa ba bouton mpe ba stick ya config. Ba touche mpe souris na yango ekendaka ntango nyonso na manette Keyboard + Mouse.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Eponaka manette virtuelle oyo ekozwa ba bouton mpe ba stick ya config. Ba touche mpe souris na yango ekendaka ntango nyonso na manette Clavier + Souris.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Ba couche</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Peto</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Ndambo</value></data>
@@ -5706,7 +5714,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichier oyo ekabolaka ba manette mibale. Na PadForge, manette nyonso na esika yango ebandisaka ba assignation oyo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitesse ya mouvement to flick ekotisamaki te.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Oyo ekotisamaki te. Bongisa yango na nse ya Mouvement na tactile.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Eloko moko te na fichier oyo efungolaka couche oyo. Na Ba assignation, sala clic droit na couche mpe pona Kobongisa activateur.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Entrée moko te efungolaka naino couche oyo. Na Ba assignation, sala clic droit na couche mpe pona Kobongisa activateur.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge etangaka Gyro Left mpe Right uta na roll mpe Lean uta na yaw, ndenge reWASD esalaka par défaut. Preferences ya reWASD ekoki kobongola yango mibale, mpe fichier oyo elobi te soki ebongolamaki.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Na mode Tilt, Lean ya reWASD ezali kobaluka zingazinga ya axe ya kotelema, mpe capteur ya mouvement epesaka angle te mpo na kobaluka wana.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge etangaka diagonale ya touchpad lokola ba direction mibale na mbala moko, oyo touchpad elakisaka kaka ntango Mode ya croix directionnelle na yango na nse ya Mouvement na tactile ezali 8-Way.</value></data>
@@ -5752,6 +5760,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Esalaka oyo raccourci ya profil esalaka: efungolaka profil ya nkombo moko, oyo elandi to oyo ya liboso, elakisaka to ebombaka fenêtre, to ezimisaka mpe epelisaka ba manette virtuelle.</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Ebandisaka to etelemisaka enregistrement ya mokakatano, etiaka elembo na oyo ezali kotambola, to ebombaka ba seconde 60 ya suka, kozanga kobima na lisano.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kobanda to kotelemisa enregistrement</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Kotia elembo na enregistrement</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Tii kofina oyo ekolanda</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} tii {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>

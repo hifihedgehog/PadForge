@@ -6374,7 +6374,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ეს ფაილი ორ კონტროლერს ერთმანეთისგან ცალკე ინახავს. PadForge-ში სლოტზე ნებისმიერი კონტროლერი ამ მიბმებს ააქტიურებს.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>მოძრაობის სიჩქარე ან ფლიკი არ გადმოვიდა.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ეს არ გადმოვიდა. დააყენეთ ისინი განყოფილებაში „მოძრაობა და შეხება“.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ამ ფაილში არაფერი ხსნის ამ შრეს. მიბმებში დააწკაპუნეთ შრეზე მარჯვენა ღილაკით და აირჩიეთ „გამშვების გამართვა“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ჯერ არცერთი შეყვანა არ ხსნის ამ შრეს. მიბმებში დააწკაპუნეთ შრეზე მარჯვენა ღილაკით და აირჩიეთ „გამშვების გამართვა“.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge გიროსკოპის მარცხნივ და მარჯვნივ მიმართულებას როლიდან კითხულობს, ხოლო დახრას იაუდან, reWASD-ის ნაგულისხმევის მიხედვით. reWASD-ის პარამეტრებს ამ ორის გაცვლა შეუძლია, ფაილი კი არ ამბობს, გაცვალეს თუ არა.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>დახრის რეჟიმში reWASD-ის დახრა არის ბრუნვა ვერტიკალური ღერძის გარშემო, მოძრაობის სენსორი კი ამ ბრუნვისთვის კუთხეს არ იძლევა.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ტაჩპედის დიაგონალს ორ მიმართულებად ერთდროულად კითხულობს, რასაც ტაჩპედი მხოლოდ მაშინ აცხადებს, როცა მისი D-pad-ის რეჟიმი განყოფილებაში „მოძრაობა და შეხება“ არის 8-Way.</value></data>

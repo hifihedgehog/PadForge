@@ -6374,7 +6374,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faili hii hutenganisha vidhibiti viwili. Katika PadForge, kidhibiti chochote kwenye nafasi hufyatua ramani hizi.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kasi ya mwendo au flick haikuhamishwa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hivi havikuhamishwa. Viweke chini ya Mwendo na Mguso.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hakuna kitu kwenye faili hii kinachofungua tabaka hili. Chini ya Ramani, bofya kulia tabaka kisha uchague Sanidi Kianzishi.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hakuna ingizo linalofungua tabaka hili bado. Chini ya Ramani, bofya kulia tabaka kisha uchague Sanidi Kianzishi.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge husoma Gyro Kushoto na Kulia kutoka roll na Egemea kutoka yaw, chaguomsingi la reWASD. Preferences za reWASD zinaweza kubadilishana hizo mbili, na faili hii haisemi kama zilibadilishwa.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Katika hali ya Tilt, Lean ya reWASD ni mzunguko kuzunguka mhimili wima, na kihisi cha mwendo hakitoi pembe kwa mzunguko huo.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge husoma mshazari wa touchpad kama mielekeo miwili kwa wakati mmoja, ambayo touchpad huripoti tu Modi ya D-pad yake chini ya Mwendo na Mguso ikiwa 8-Way.</value></data>

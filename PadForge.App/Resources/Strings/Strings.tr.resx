@@ -6583,7 +6583,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Bu dosya iki denetleyiciyi birbirinden ayrı tutuyor. PadForge'da yuvadaki herhangi bir denetleyici bu eşlemeleri tetikler.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hareket hızı veya hızlı çevirme aktarılmadı.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Bunlar aktarılmadı. Bunları Hareket ve Dokunma bölümünde ayarlayın.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Bu dosyada bu katmanı açan hiçbir şey yok. Eşlemeler bölümünde katmana sağ tıklayın ve Etkinleştiriciyi yapılandır öğesini seçin.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Henüz hiçbir giriş bu katmanı açmıyor. Eşlemeler bölümünde katmana sağ tıklayın ve Etkinleştiriciyi yapılandır öğesini seçin.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Düğmeleri basıldığında şunları çalıştırır: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profil kısayolu</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Bir profil kısayolunun yaptığını yapar: adı verilen bir profili, sonrakini veya öncekini yükler, pencereyi gösterir veya gizler ya da sanal kumandaları kapatıp açar.</value></data>

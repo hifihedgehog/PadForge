@@ -6583,7 +6583,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Filen håller två handkontroller isär. I PadForge utlöser vilken handkontroll som helst på platsen de här mappningarna.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rörelsehastigheten eller snärten fördes inte över.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dessa fördes inte över. Ställ in dem under Rörelse och touch.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ingenting i filen öppnar det här lagret. Högerklicka på lagret under Mappningar och välj Konfigurera aktiverare.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ingen inmatning öppnar det här lagret än. Högerklicka på lagret under Mappningar och välj Konfigurera aktiverare.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Dess knappar kör följande när de trycks: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profilgenväg</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Gör det en profilgenväg gör: läser in en namngiven profil, nästa eller föregående, visar eller döljer fönstret eller stänger av och slår på de virtuella handkontrollerna.</value></data>

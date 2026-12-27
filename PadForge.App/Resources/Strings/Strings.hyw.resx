@@ -6346,7 +6346,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Այս նիշքը երկու կառավարիչ իրարմէ զատ կը պահէ։ PadForge-ի մէջ խցիկին վրայի որեւէ կառավարիչ կը գործարկէ այս համապատասխանեցումները։</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Շարժման արագութիւնը կամ ֆլիքը չփոխանցուեցաւ։</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ասոնք չփոխանցուեցան։ Սահմանեցէք զանոնք «Շարժում եւ հպում» բաժինին մէջ։</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Այս նիշքին մէջ ոչինչ կը բանայ այս շերտը։ «Համապատասխանեցումներ» բաժինին մէջ աջ սեղմեցէք շերտին վրայ եւ ընտրեցէք «Կարգաւորել գործարկիչը»։</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Տակաւին ոչ մէկ մուտք կը բանայ այս շերտը։ «Համապատասխանեցումներ» բաժինին մէջ աջ սեղմեցէք շերտին վրայ եւ ընտրեցէք «Կարգաւորել գործարկիչը»։</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge-ը Gyro Left and Right-ը կը կարդայ կողային թեքումէն, իսկ Lean-ը՝ աջ-ձախ դարձէն, ինչպէս reWASD-ի լռելեայնն է։ reWASD-ի Preferences-ը կրնայ փոխանակել երկուքը, եւ այս նիշքը չ'ըսեր, թէ արդեօք փոխանակուած էին։</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt կերպին մէջ reWASD-ի Lean-ը դարձ մըն է ուղղահայեաց առանցքին շուրջ, եւ շարժման զգայիչը այդ դարձին համար անկիւն չի տար։</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge-ը հպման վահանակի անկիւնագիծը կը կարդայ որպէս միաժամանակ երկու ուղղութիւն, որ հպման վահանակը կը զեկուցէ միայն, երբ անոր «Ուղղութեան խաչի կերպ»-ը «Շարժում եւ հպում» բաժինին մէջ 8 ուղղութիւն է։</value></data>

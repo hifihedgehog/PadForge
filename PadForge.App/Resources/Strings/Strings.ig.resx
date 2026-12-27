@@ -113,6 +113,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Agbatịrị</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
   <data name="Main_ShuttingDown" xml:space="preserve"><value>Na-emechi PadForge…</value></data>
@@ -739,7 +740,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="About_ZackslyIcons" xml:space="preserve"><value>Ngwugwu akara Zacksly</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Akara stick na trigger e nwetara site na “Xbox Series Button Icons and Controls” nke Zacksly.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Ọnọdụ key na key nke layer ndabara nke keyboard ndị nlele Keyboard + Mouse na-ese, e mepụtara site na data nhazi QMK na fork QMK nke Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Ọnọdụ key na key nke layer ndabara nke keyboard ndị nlele Keyboard + mouse na-ese, e mepụtara site na data nhazi QMK na fork QMK nke Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Akwụkwọ ikike</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -945,7 +946,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge na-ebufe receiver a na driver WinUSB nke Windows ka o wee nwee ike ịgụ chatpad na tablet uDraw. Controller na headset ọ bụla dị na receiver ahụ na-eso ya, na-arụ ọrụ naanị mgbe PadForge na-agba, a ga-ekenyeghachikwa ya na slot ya. Weghachi driver Windows site na ibe a oge ọ bụla.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge na-ebufe base station ahụ na driver WinUSB nke Windows ka o wee nwee ike ịgụ gamepad ndị ahụ. Keyboard Intel na-enweghị waya dị na ya ga-akwụsị ide ihe na Windows. Weghachi driver Windows site na ibe a oge ọ bụla.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge na-ebufe key egwu ndị ahụ na driver WinUSB nke Windows ka o wee nwee ike ịgụ ha. Key media na key ụra nke keyboard ahụ ga-akwụsị ịrụ ọrụ na Windows, key ide ihe ya ga-aga n'ihu na-arụ ọrụ. Weghachi driver Windows site na ibe a oge ọ bụla.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge na-ebufe mouse a na driver WinUSB nke Windows ka o wee nwee ike ịkpọ rumble na ya. Windows ga-akwụsị iji mouse a dị ka pointer ruo mgbe e weghachiri driver ya. PadForge na-eji ya akpali pointer naanị mgbe PadForge na-agba ma e kenyere mouse ahụ na virtual controller Keyboard + Mouse. Weghachi driver Windows site na ibe a oge ọ bụla.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge na-ebufe mouse a na driver WinUSB nke Windows ka o wee nwee ike ịkpọ rumble na ya. Windows ga-akwụsị iji mouse a dị ka pointer ruo mgbe e weghachiri driver ya. PadForge na-eji ya akpali pointer naanị mgbe PadForge na-agba ma e kenyere mouse ahụ na virtual controller Keyboard + mouse. Weghachi driver Windows site na ibe a oge ọ bụla.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Gbanwee driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Na-agbanwe driver maka {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} nọ na driver PadForge.</value></data>
@@ -1373,6 +1374,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Tọgharịa deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Tọgharịa Tinye mmegharị</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Tọgharịa ọdịdị</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Tọgharịa Opens With</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Tọgharịa Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Tọgharịa sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Tọgharịa deadzone</value></data>
@@ -1532,6 +1534,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Macro_MouseMove" xml:space="preserve"><value>Mmegharị mouse</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Ịpị bọtịn mouse</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Ịhapụ bọtịn mouse</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Scroll mouse</value></data>
   <data name="Macro_Buttons" xml:space="preserve"><value>Bọtịn</value></data>
   <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Njikọ key n'ụdị {Key1}{Key2}. Enwere ike idezi ya.</value></data>
   <data name="Macro_KeyComboHint" xml:space="preserve"><value>Họrọ key iji tinye ya. Ọmụmaatụ: {Control}{Alt}{Delete}</value></data>
@@ -1656,6 +1659,10 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeLeft" xml:space="preserve"><value>Swipe mkpịsị aka abụọ gaa n'aka ekpe</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeRight" xml:space="preserve"><value>Swipe mkpịsị aka abụọ gaa n'aka nri</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Pịa na mkpịsị aka abụọ</value></data>
+  <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-pad elu</value></data>
+  <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-pad aka nri</value></data>
+  <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-pad ala</value></data>
+  <data name="Mapping_TouchpadGesture_DPadLeft" xml:space="preserve"><value>D-pad aka ekpe</value></data>
   <data name="Mapping_TouchpadGesture_ThreeFingerSwipeUp" xml:space="preserve"><value>Swipe mkpịsị aka atọ gaa n'elu</value></data>
   <data name="Mapping_TouchpadGesture_ThreeFingerSwipeDown" xml:space="preserve"><value>Swipe mkpịsị aka atọ gaa n'ala</value></data>
   <data name="Mapping_TouchpadGesture_ThreeFingerSwipeLeft" xml:space="preserve"><value>Swipe mkpịsị aka atọ gaa n'aka ekpe</value></data>
@@ -2767,6 +2774,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="MacroAction_PointerModeSet_Tooltip" xml:space="preserve"><value>Na-etọ ụdị pointer Wii ka ọ bụrụ nke a họọrọ n'okpuru maka remote ọ bụla nwere IR na slot ahụ.</value></data>
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Họrọ ụdị pointer omume a na-etinye.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Ụdị pointer</value></data>
+  <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Brightness LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Gbanwee layer</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Mepee menu</value></data>
@@ -3080,6 +3088,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Audio_Crossfeed_High" xml:space="preserve"><value>Elu</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Gbanye</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Ụdị</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Ugboro (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Gain" xml:space="preserve"><value>Ike (dB)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Tinye band</value></data>
@@ -3172,6 +3181,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, na AnalogSense</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ntụaka Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Naanị mouse</value>
   </data>
@@ -3956,7 +3966,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Ịchọgharị config obodo na-ejikọ PadForge na Steam ozugbo, naanị mgbe ị chọrọ, ọ dịghị mgbe ọ bụ na mmalite.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Gbanye config obodo</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ghọọ</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Na-ahọrọ controller virtual na-enweta bọtịn na stick nke config ahụ. Key na mouse ya na-aga mgbe niile na controller Keyboard + Mouse.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Na-ahọrọ controller virtual na-enweta bọtịn na stick nke config ahụ. Key na mouse ya na-aga mgbe niile na controller Keyboard + mouse.</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Dị ọcha</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Ụfọdụ</value></data>
   <data name="Workshop_StatSkipped" xml:space="preserve"><value>A wụfere</value></data>
@@ -4348,7 +4358,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (kacha {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (kacha {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Agbatịrị (kacha {0})</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (kacha {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + mouse (kacha {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (ọ naghị arụ ọrụ, lee Windows MIDI Services na Ntọala, n'okpuru Driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (kacha {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (chọrọ SteamVR)</value></data>
@@ -4675,6 +4685,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faịlụ a na-ekewa controller abụọ. Na PadForge, controller ọ bụla nọ na slot ahụ na-akpalite mapping ndị a.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ọsọ mmegharị ma ọ bụ flick esoghị bata.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ndị a esoghị bata. Tọọ ha n'okpuru Mmegharị na mmetụ.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ọ dịbeghị ntinye na-emepe layer a. N'okpuru Nhazi, pịa layer ahụ aka nri wee họrọ Hazie activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows tinyere pointer ebe stick na-atụ aka. Na PadForge, stick na-ebugharị pointer kama.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX na-edebe nke a dị ka {0} ma anaghị ebipụta ihe ọnụọgụ ya pụtara.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX enyeghị unit maka nke a, ya mere PadForge na-eji nke ya.</value></data>
@@ -4779,9 +4790,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pịa ntinye na ngwaọrụ ọ bụla e kenyere slot a</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
   <data name="Menu_TypesThrough" xml:space="preserve"><value>Na-ede site na</value></data>
-  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Input Windows na-ede key ọ bụla site na Windows, mmemme nwekwara ike ịmata na o si na software. Keyboard nke slot Keyboard + Mouse na-ede ya otú ntọala Keyboard nke slot ahụ si eme. Keyboard virtual HIDMaestro na-ede ya dịka ụdị keyboard ahụ, nke mmemme na-ahụ dịka hardware. Menu keyboard na-emepụta nke ahụ n'onwe ya, ya mere ọ chọghị slot Keyboard + Mouse. Key keyboard a họrọ na-enweghị, na mkpụrụedemede ọ dịghị key na-ede, ka na-agafe Input Windows.</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Input Windows na-ede key ọ bụla site na Windows, mmemme nwekwara ike ịmata na o si na software. Keyboard nke slot Keyboard + mouse na-ede ya otú ntọala Keyboard nke slot ahụ si eme. Keyboard virtual HIDMaestro na-ede ya dịka ụdị keyboard ahụ, nke mmemme na-ahụ dịka hardware. Menu keyboard na-emepụta nke ahụ n'onwe ya, ya mere ọ chọghị slot Keyboard + mouse. Key keyboard a họrọ na-enweghị, na mkpụrụedemede ọ dịghị key na-ede, ka na-agafe Input Windows.</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Otu keyboard ahụ dị ka {0}</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard nke slot na-abụghị Keyboard + Mouse ọzọ</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard nke slot na-abụghị Keyboard + mouse ọzọ</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ọ dịghị na PC a)</value></data>
   <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Tọgharịa Na-ede site na</value></data>
   <data name="Menu_FunctionRow" xml:space="preserve"><value>Ahịrị function</value></data>
@@ -4796,6 +4807,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Pịnye key</value></data>
   <data name="Osk_Control_Space" xml:space="preserve"><value>Oghere</value></data>
   <data name="Osk_Control_Close" xml:space="preserve"><value>Mechie</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Peeji akara</value></data>
   <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Bugharịa gaa n'elu</value></data>
   <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Bugharịa gaa n'ala</value></data>
   <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Bugharịa gaa aka ekpe</value></data>
@@ -5363,6 +5375,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_ResetTouchpadClickHaptics" xml:space="preserve"><value>Tọgharịa Haptics ịpị</value></data>
   <data name="Pad_ResetTouchpadClickHapticsEnabled" xml:space="preserve"><value>Tọgharịa Gbanye Haptics ịpị</value></data>
   <data name="Pad_ResetTouchpadClickHapticsIntensity" xml:space="preserve"><value>Tọgharịa Ike ịpị</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Tọgharịa oge izu ike</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Ike nke ịkụ ọ bụla. Na 100%, Steam Controller 2026 na-akụ ike dị ka ọ na-eme n'onwe ya. Na DualSense ma ọ bụ DualShock 4, ịkụ ahụ na rumble egwuregwu na-ekerịta motor, nke ka ike n'ime ha abụọ na-akpọ.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ngwaọrụ ọkpụkpọ na-anata ụda ịma jijiji. Ndabara sistemụ na-agbaso ngwaọrụ ọkpụkpọ ndabara nke Windows. Ọ bụrụ na ngwaọrụ a họpụtara apụ, ụda ga-anọ gbanyụọ ruo mgbe ọ laghachiri.</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge na-eji HIDMaestro, ọ dịghịzi mkpa driver ochie ndị a: {0}.

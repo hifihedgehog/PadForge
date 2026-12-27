@@ -6398,7 +6398,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Aquest fitxer manté dos comandaments separats. A PadForge, qualsevol comandament de la ranura activa aquestes assignacions.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>La velocitat de moviment o el flick no s'han transferit.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Aquests no s'han transferit. Configura'ls a Moviment i tacte.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Res d'aquest fitxer obre aquesta capa. A Assignacions, fes clic dret a la capa i tria Configura l'activador.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Cap entrada obre encara aquesta capa. A Assignacions, fes clic dret a la capa i tria Configura l'activador.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge llegeix Gir a l'esquerra i a la dreta a partir del balanceig i Inclinació a partir de la guinyada, el valor per defecte de reWASD. Les Preferències de reWASD poden intercanviar-los, i aquest fitxer no diu si ho estaven.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>En mode Inclinació, el Lean de reWASD és un gir al voltant de l'eix vertical, i un sensor de moviment no dona cap angle per a aquest gir.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge llegeix una diagonal del panell tàctil com a dues direccions alhora, cosa que el panell tàctil només informa quan el seu Mode de la creueta a Moviment i tacte és de 8 direccions.</value></data>

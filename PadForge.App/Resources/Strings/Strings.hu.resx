@@ -6583,7 +6583,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ez a fájl két kontrollert tart külön. A PadForge-ban a szlot bármely kontrollere kiváltja ezeket a hozzárendeléseket.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A mozgás sebessége vagy a gyors elhúzás nem került át.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ezek nem kerültek át. Állítsa be őket a Mozgás és érintés szakaszban.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>A fájlban semmi nem nyitja meg ezt a réteget. A Hozzárendelések szakaszban kattintson a jobb gombbal a rétegre, és válassza az Aktivátor beállítása lehetőséget.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Még egyetlen bemenet sem nyitja meg ezt a réteget. A Hozzárendelések szakaszban kattintson a jobb gombbal a rétegre, és válassza az Aktivátor beállítása lehetőséget.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>A gombjai megnyomáskor ezeket futtatják: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profil-gyorsparancs</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Azt teszi, amit egy profil-gyorsparancs: betölt egy megnevezett profilt, a következőt vagy az előzőt, megjeleníti vagy elrejti az ablakot, vagy ki- és bekapcsolja a virtuális kontrollereket.</value></data>

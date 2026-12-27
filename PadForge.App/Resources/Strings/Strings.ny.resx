@@ -99,6 +99,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Yowonjezera</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kiibodi + Mbewa</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -482,7 +483,7 @@
   <data name="About_ZackslyIcons" xml:space="preserve"><value>Zithunzi za Zacksly</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Zithunzi za stick ndi trigger zochokera ku “Xbox Series Button Icons and Controls” ya Zacksly.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Malo a makiyi ndi makiyi a layer yoyambira a makiibodi omwe Keyboard + Mouse preview imawonetsa, opangidwa kuchokera ku deta ya layout ya QMK ndi QMK fork ya Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Malo a makiyi ndi makiyi a layer yoyambira a makiibodi omwe preview ya Kiibodi + Mbewa imawonetsa, opangidwa kuchokera ku deta ya layout ya QMK ndi QMK fork ya Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Laisensi</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -985,6 +986,7 @@
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>Bwezeretsani axis yogwiridwa</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Bwezeretsani Onjezani kusuntha</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Bwezeretsani kalembedwe</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Bwezeretsani “Imatsegulidwa ndi”</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Bwezeretsani Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Bwezeretsani X yamakonda</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Bwezeretsani Y yamakonda</value></data>
@@ -1126,6 +1128,7 @@
   <data name="Macro_InputDevice" xml:space="preserve"><value>Zipangizo zoperekedwa</value></data>
   <data name="Macro_OutputController" xml:space="preserve"><value>Kontrola ya pakompyuta</value></data>
   <data name="Macro_Threshold" xml:space="preserve"><value>Malire</value></data>
+  <data name="Macro_Layer_Any" xml:space="preserve"><value>Layer iliyonse</value></data>
   <data name="Macro_AlwaysDesc" xml:space="preserve"><value>Imagwira ntchito mosalekeza pamene kontrola ya pakompyuta iyi ikugwira ntchito. Palibe batani loyambitsa lofunikira.</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Chitani</value></data>
   <data name="Macro_AddAction" xml:space="preserve"><value>Onjezani ntchito</value></data>
@@ -1148,6 +1151,7 @@
   <data name="Macro_MouseMove" xml:space="preserve"><value>Kusuntha mbewa</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Kudina batani la mbewa</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Kusiya batani la mbewa</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Kupukusa kwa mbewa</value></data>
   <data name="Macro_Buttons" xml:space="preserve"><value>Mabatani</value></data>
   <data name="Macro_KeyCombo" xml:space="preserve"><value>Makiyi ophatikizana</value></data>
   <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Makiyi ophatikizana mu mtundu wa {Key1}{Key2}. Mungasinthe.</value></data>
@@ -1619,6 +1623,7 @@
   <data name="Pad_ResetGyroAimEngageButton" xml:space="preserve"><value>Bwezeretsani batani loyatsa kuloza</value></data>
   <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Bwezeretsani njira yoyatsa</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Yoyatsidwa nthawi zonse</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Pamene mukugwira</value></data>
   <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Batani lililonse</value></data>
   <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Mabatani onse</value></data>
   <data name="Pad_ResetGyroEngageStickSide" xml:space="preserve"><value>Bwezeretsani stick yoyatsa</value></data>
@@ -2241,6 +2246,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Pakati</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Pamwamba pa sikirini</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Pansi pa sikirini</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Kusuntha koyimirira</value></data>
   <data name="Pad_Pointer_Smoothing" xml:space="preserve"><value>Kusalaza</value></data>
   <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Njira ya cholozera</value></data>
   <data name="Pad_Pointer_Mode_Tooltip" xml:space="preserve"><value>Momwe kulozetsa kumayendetsera cursor ya OS. Mbewa imaloza molunjika pa malo. Mbewa ya FPS imasintha mtunda kuchokera pakati pa sikirini kukhala liwiro losalala la cursor. Njira za malire zimatsekera cursor mu dera la 4:3 kapena 16:9 ndipo zimaisunga pa malire pamene mulozetsa kunja kwake.</value></data>
@@ -2600,6 +2606,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_MouseGestures_Button" xml:space="preserve"><value>Mabatani a gesture</value></data>
   <data name="Pad_ResetMouseGestures" xml:space="preserve"><value>Bwezeretsani gesture za mbewa</value></data>
   <data name="Pad_ResetMouseGestureButton" xml:space="preserve"><value>Bwezeretsani mabatani a gesture</value></data>
+  <data name="Pad_ResetMouseGestureCooldown" xml:space="preserve"><value>Bwezeretsani nthawi yopumira</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Kumanzere</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Kumanja</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Mmwamba</value></data>
@@ -2798,6 +2805,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Bwezeretsani trigger yakumanja</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Yesani ma shaker</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Imitsani</value></data>
+  <data name="Mapping_AnyNfcTag" xml:space="preserve"><value>Tag iliyonse ya NFC</value></data>
   <data name="Mapping_FilterSearch_Placeholder" xml:space="preserve"><value>Sefani zotulutsa ndi zolowetsa</value></data>
   <data name="Mapping_FilterSearch_Tooltip" xml:space="preserve"><value>Imaonetsa mizere ndi zolowetsa zokhazo zomwe zikugwirizana. Kanikizani Ctrl+F kuti mulembe apa.</value></data>
   <data name="Mapping_FilterDevices_Tooltip" xml:space="preserve"><value>Sankhani zipangizo zomwe zolowetsa zake zimaonekera posankha</value></data>
@@ -2922,6 +2930,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, ndi AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kiibodi + Mbewa</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mbewa yokha</value>
   </data>
@@ -3441,6 +3450,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Makiyi</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Nyali iliyonse</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Palibe makiyi osankhidwa, choncho zochitazi siziyatsa kanthu.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Kwa nthawi yokhazikitsidwa</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Pamene trigger ya macro ikugwiridwa</value></data>
   <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Mpaka zitachotsedwa</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Nthawi</value></data>
@@ -3740,6 +3750,8 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Kadontho</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Chithunzi</value></data>
   <data name="Extras_Crosshair_Offset" xml:space="preserve"><value>Kusuntha kuchokera pakati</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Kusuntha kopingasa</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Kusuntha koyimirira</value></data>
   <data name="Extras_Crosshair_Length" xml:space="preserve"><value>Kutalika kwa mkono</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Kunenepa</value></data>
   <data name="Extras_Crosshair_Gap" xml:space="preserve"><value>Mpata</value></data>
@@ -3794,7 +3806,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge imasamutsa cholandirira ichi ku dalaivala ya WinUSB ya Windows kuti iwerenge ma chatpad ndi ma tablet a uDraw. Kontrola iliyonse ndi headset iliyonse pa cholandiriracho zimasamuka nacho, zimagwira ntchito pokhapokha PadForge ikuyenda, ndipo zikufunika kuyikidwanso pa malo awo. Bwezeretsani dalaivala ya Windows patsambali nthawi iliyonse.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge imasamutsa base station ku dalaivala ya WinUSB ya Windows kuti iwerenge ma gamepad. Kenako kiibodi ya Intel yopanda waya yomwe ili pamenepo imasiya kulemba mu Windows. Bwezeretsani dalaivala ya Windows patsambali nthawi iliyonse.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge imasamutsa makiyi a nyimbo ku dalaivala ya WinUSB ya Windows kuti iwawerenge. Kenako makiyi a media ndi a sleep a kiibodi amasiya kugwira ntchito mu Windows, koma makiyi ake olembera amapitiriza kugwira ntchito. Bwezeretsani dalaivala ya Windows patsambali nthawi iliyonse.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge imasamutsa mbewa iyi ku dalaivala ya WinUSB ya Windows kuti isewere kunjenjemera pa iyo. Kenako Windows imasiya kugwiritsa ntchito mbewa iyi ngati cholozera mpaka dalaivala yake ibwezeretsedwe. PadForge imasuntha cholozera ndi mbewayo pokhapokha PadForge ikuyenda ndipo mbewayo yaperekedwa ku kontrola ya pakompyuta ya Keyboard + Mouse. Bwezeretsani dalaivala ya Windows patsambali nthawi iliyonse.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge imasamutsa mbewa iyi ku dalaivala ya WinUSB ya Windows kuti isewere kunjenjemera pa iyo. Kenako Windows imasiya kugwiritsa ntchito mbewa iyi ngati cholozera mpaka dalaivala yake ibwezeretsedwe. PadForge imasuntha cholozera ndi mbewayo pokhapokha PadForge ikuyenda ndipo mbewayo yaperekedwa ku kontrola ya pakompyuta ya Kiibodi + Mbewa. Bwezeretsani dalaivala ya Windows patsambali nthawi iliyonse.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Sinthani dalaivala</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Kusintha dalaivala ya {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} ili pa dalaivala ya PadForge.</value></data>
@@ -3851,7 +3863,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Kusakatula ma config a anthu onse kumalumikiza PadForge ku Steam mwachindunji, pokhapokha mukasaka, osati poyambitsa.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Yatsani ma config a anthu onse</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Imakhala</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Imasankha kontrola ya pakompyuta yomwe imalandira mabatani ndi ma stick a config. Makiyi ake ndi mbewa nthawi zonse zimapita ku kontrola ya Keyboard + Mouse.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Imasankha kontrola ya pakompyuta yomwe imalandira mabatani ndi ma stick a config. Makiyi ake ndi mbewa nthawi zonse zimapita ku kontrola ya Kiibodi + Mbewa.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Ma layer</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Bwino</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Pang'ono</value></data>
@@ -3979,6 +3991,8 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Home_Stage_Defaults" xml:space="preserve"><value>Zokonda zoyambira</value></data>
   <data name="Home_Stage_Value_Format" xml:space="preserve"><value>{0} {1}</value></data>
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick yakumanzere</value></data>
+  <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick yakumanja</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Tsegulani Zowonjezera</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>Onetsani QR</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} yalumikizidwa ndipo sikugwiritsidwa ntchito.</value></data>
@@ -4670,6 +4684,10 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Makontrola</value></data>
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ndi dzanja</value></data>
   <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Imaimitsa kayendedwe. Khazikitsani zolowetsa zake m’munsimu ndi mbewa.</value></data>
+  <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick yakumanzere</value></data>
+  <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick yakumanja</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Trigger yakumanzere</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger yakumanja</value></data>
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Kuwerenga pa sekondi</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ikani chizindikiro pa kujambula</value></data>
   <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Imitsani Kusewera patali</value></data>
@@ -4723,6 +4741,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fayilo iyi imasunga kontrola ziwiri mosiyana. Mu PadForge, kontrola iliyonse pa slot imayambitsa ma mapping awa.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liwiro la kusuntha kapena flick sizinasamutsidwe.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Izi sizinasamutsidwe. Zikhazikitseni pansi pa Motion &amp; Touch.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Palibe cholowetsa chomwe chimayatsa layer iyi mpaka pano. Pansi pa Ma mapping, dinani kumanja pa layer ndipo sankhani Konzani choyatsira.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX imasunga izi ngati {0} ndipo siifalitsa tanthauzo la manambala ake.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX sipereka muyeso wa izi, choncho PadForge imagwiritsa ntchito wake.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX siifalitsa zomwe zokonda zake za {0} zimachita, choncho PadForge imagwiritsa ntchito zake.</value></data>
@@ -4798,6 +4817,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Imasankha selo lakumanzere, ndikudumpha maselo opanda kanthu.</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Yotsatira</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Imasankha selo lakumanja, ndikudumpha maselo opanda kanthu.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Bwererani koyambira</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Mawonekedwe</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Bwezeretsani mawonekedwe</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Imatsegulidwa ndi</value></data>

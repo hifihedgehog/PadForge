@@ -6382,7 +6382,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Este ficheiro mantém dois comandos separados. No PadForge, qualquer comando no slot aciona estes mapeamentos.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A velocidade de movimento ou o flick não foram importados.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Estes não foram importados. Defina-os em Movimento e toque.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada neste ficheiro abre esta camada. Em Mapeamentos, clique com o botão direito na camada e escolha Configurar ativador.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ainda nenhuma entrada abre esta camada. Em Mapeamentos, clique com o botão direito na camada e escolha Configurar ativador.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>O PadForge lê Gyro Left and Right a partir do rolamento e Lean a partir da guinada, o valor predefinido do reWASD. As Preferências do reWASD podem trocar os dois, e este ficheiro não diz se foram trocados.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>No modo Tilt, o Lean do reWASD é uma rotação em torno do eixo vertical, e um sensor de movimento não dá ângulo para essa rotação.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>O PadForge lê uma diagonal do painel tátil como duas direções em simultâneo, o que o painel tátil só comunica quando o seu Modo de D-pad em Movimento e toque é 8 direções.</value></data>

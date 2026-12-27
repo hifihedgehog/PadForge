@@ -6583,7 +6583,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Този файл държи два контролера разделени. В PadForge всеки контролер на слота задейства тези съпоставяния.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Скоростта на движение или рязкото движение не бяха пренесени.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Те не бяха пренесени. Задайте ги в „Движение и докосване“.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Нищо в този файл не отваря този слой. В „Съпоставяния“ щракнете с десния бутон върху слоя и изберете „Настройка на активатора“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Все още никой вход не отваря този слой. В „Съпоставяния“ щракнете с десния бутон върху слоя и изберете „Настройка на активатора“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Бутоните му изпълняват това при натискане: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Пряк път към профил</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Прави това, което прави пряк път към профил: зарежда именуван профил, следващия или предишния, показва или скрива прозореца или изключва и включва виртуалните контролери.</value></data>

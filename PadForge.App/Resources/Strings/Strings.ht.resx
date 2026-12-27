@@ -6153,7 +6153,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichye sa a kenbe de kontwolè separe. Nan PadForge, nenpòt kontwolè sou plas la deklanche asiyasyon sa yo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitès mouvman an oswa flick la pa t pase.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Sa yo pa t pase. Regle yo anba Mouvman ak manyen.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Anyen nan fichye sa a pa louvri kouch sa a. Anba Asiyasyon, klike adwat sou kouch la epi chwazi Konfigire aktivatè.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Poko gen okenn antre ki louvri kouch sa a. Anba Asiyasyon, klike adwat sou kouch la epi chwazi Konfigire aktivatè.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge li Gyro Left and Right apati roll ak Lean apati yaw, sa se paramèt pa defo reWASD. Preferences reWASD ka chanje de yo, epi fichye sa a pa di si yo te chanje.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Nan mòd Tilt, Lean reWASD a se yon vire otou aks vètikal la, epi yon detektè mouvman pa bay okenn ang pou vire sa a.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge li yon dyagonal touchpad kòm de direksyon an menm tan, touchpad la rapòte sa sèlman lè Mòd D-pad li anba Mouvman ak manyen se 8 direksyon.</value></data>

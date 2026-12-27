@@ -6386,7 +6386,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ova datoteka razdvaja dva kontrolera. U programu PadForge ova mapiranja aktivira svaki kontroler na utoru.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Brzina kretanja ili flick nije prenesena.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ovo nije preneseno. Postavite to pod Pokret i dodir.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ništa u ovoj datoteci ne otvara ovaj sloj. Pod Mapiranja kliknite sloj desnom tipkom i odaberite Konfiguriraj aktivator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Još nijedan ulaz ne otvara ovaj sloj. Pod Mapiranja kliknite sloj desnom tipkom i odaberite Konfiguriraj aktivator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge čita Gyro Left i Right iz valjanja, a Lean iz skretanja, što je zadano u programu reWASD. Postavke programa reWASD mogu zamijeniti to dvoje, a ova datoteka ne kaže jesu li zamijenjeni.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>U načinu Tilt, Lean programa reWASD je zaokret oko okomite osi, a senzor pokreta ne daje kut za taj zaokret.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge čita dijagonalu dodirne pločice kao dva smjera odjednom, što dodirna pločica javlja samo kad je njezin Način D-pada pod Pokret i dodir postavljen na 8-Way.</value></data>

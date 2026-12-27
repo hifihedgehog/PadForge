@@ -6583,7 +6583,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tento soubor drží dva ovladače odděleně. V programu PadForge tato mapování spouští libovolný ovladač na daném slotu.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rychlost pohybu ani švih se nepřenesly.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tyto se nepřenesly. Nastavte je v části Pohyb a dotyk.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nic v tomto souboru tuto vrstvu neotevírá. V části Mapování klikněte na vrstvu pravým tlačítkem myši a vyberte Konfigurovat aktivátor.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tuto vrstvu zatím neotevírá žádný vstup. V části Mapování klikněte na vrstvu pravým tlačítkem myši a vyberte Konfigurovat aktivátor.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Jeho tlačítka po stisknutí spustí: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Zkratka profilu</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Provede to, co zkratka profilu: načte pojmenovaný profil, další nebo předchozí, zobrazí či skryje okno, nebo vypne a zapne virtuální ovladače.</value></data>

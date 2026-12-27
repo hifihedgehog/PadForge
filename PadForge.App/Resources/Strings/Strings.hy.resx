@@ -6347,7 +6347,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Այս ֆայլը երկու կառավարիչ առանձին է պահում։ PadForge-ում սլոթի ցանկացած կառավարիչ գործարկում է այս կապակցումները։</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Շարժման արագությունը կամ flick-ը չփոխանցվեցին։</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Սրանք չփոխանցվեցին։ Սահմանեք դրանք «Շարժում և հպում» բաժնում։</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Այս ֆայլում ոչինչ չի բացում այս շերտը։ «Կապակցումներ» բաժնում աջ սեղմեք շերտի վրա և ընտրեք «Կարգավորել ակտիվացնողը»։</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Դեռևս ոչ մի մուտք չի բացում այս շերտը։ «Կապակցումներ» բաժնում աջ սեղմեք շերտի վրա և ընտրեք «Կարգավորել ակտիվացնողը»։</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge-ը Գիրո ձախ և աջը կարդում է գլորումից, իսկ Հակումը՝ պտույտից, ինչպես reWASD-ի լռելյայնում։ reWASD-ի Preferences-ը կարող է դրանք փոխել, և այս ֆայլը չի ասում՝ փոխվել են, թե ոչ։</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt ռեժիմում reWASD-ի Lean-ը պտույտ է ուղղահայաց առանցքի շուրջ, իսկ շարժման սենսորը այդ պտույտի համար անկյուն չի տալիս։</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge-ը հպահարթակի անկյունագիծը կարդում է որպես երկու ուղղություն միաժամանակ, որը հպահարթակը զեկուցում է միայն այն դեպքում, երբ «Շարժում և հպում» բաժնի «D-pad-ի ռեժիմ»-ը 8-Way է։</value></data>

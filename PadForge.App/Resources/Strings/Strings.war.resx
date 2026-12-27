@@ -122,6 +122,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard ngan mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -159,7 +160,7 @@
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (pinakadamo {0})</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (pinakadamo {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (pinakadamo {0})</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (pinakadamo {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard ngan mouse (pinakadamo {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (diri nadalagan, kitaa an Windows MIDI Services ha Mga setting, ha ilarom han Mga driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (pinakadamo {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (kinahanglan an SteamVR)</value></data>
@@ -636,7 +637,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="About_ZackslyIcons" xml:space="preserve"><value>Icon pack ni Zacksly</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Mga icon han stick ngan trigger tikang ha “Xbox Series Button Icons and Controls” ni Zacksly.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon han key ngan mga key han base layer han mga keyboard nga gindrodrowing han Keyboard + Mouse nga preview, ginhimo tikang ha layout data han QMK ngan ha QMK fork han Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Mga posisyon han key ngan mga key han base layer han mga keyboard nga gindrodrowing han Keyboard ngan mouse nga preview, ginhimo tikang ha layout data han QMK ngan ha QMK fork han Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Lisensya</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -1095,6 +1096,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Kasanag</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Kolor han Screen</value></data>
   <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Nasunod ha mga kolor ha imo screen. Samtang ginagamit han device ini nga mode, ginbabasa han PadForge an nahuman nga litrato tikang ha Windows. Waray hini gintitipig ngan waray ginbabag-o ha bisan ano nga dula.</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Panguna nga display</value></data>
   <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Bug-os nga Screen</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Igbaw ha Wala</value></data>
   <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Igbaw</value></data>
@@ -1120,6 +1122,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>I-reset an kalapad</value></data>
   <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>I-reset an kahitaas</value></data>
   <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>I-reset an kolor</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>I-reset an smoothing</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Hamis nga pagsagol han mga kolor han palette</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Magdugang hin kolor</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>I-reset an palette</value></data>
@@ -1600,6 +1603,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="MacroAction_MouseLimitRegion_Format" xml:space="preserve"><value>Limitaha an rehiyon han mouse: {0}</value></data>
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Ibalhin an mouse ngadto ha posisyon</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Ibalhin an mouse ngadto ha {0}, {1}</value></data>
+  <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Utroha an {0} kada {1} ms</value></data>
   <data name="Macro_MouseX_Label" xml:space="preserve"><value>Mouse X</value></data>
   <data name="Macro_MouseY_Label" xml:space="preserve"><value>Mouse Y</value></data>
   <data name="Macro_NudgeDx_Label" xml:space="preserve"><value>Pahigda nga offset</value></data>
@@ -2420,6 +2424,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segundo (0 = diri gud)</value></data>
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Dugangi hin layer</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Dugangi hin shift layer. Ikaduha nga mapping table nga naaktibo samtang ginkukuptan o gin-toggle an usa nga button.</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>I-configure an Base</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Ngaran han layer</value></data>
@@ -3585,7 +3590,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transport ni Vadym Hrynchyshyn para han mga HIDMaestro controller nga mga USB device: an kada virtual nga controller ha Windows on ARM, ngan ha x64 an mga composite controller, an Steam Controller (2026), an Xbox One S: Full profile ngan an mga porma han Joy-Con Charging Grip. Dara han HIDMaestro an host controller driver ngan root hub filter driver hini, ginpapadalagan an filter ha root hub la han kalugaringon nga host controller hini, ngan ig-iinstall an duha ha siyahan nga higayon nga himuon an usa hini nga mga controller.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Pilia kon hain nga mga katunga hini nga slot an buhi. An pagsarado hin katunga nagtatago han mga row hini ngan nagpupugong hini ha pagpadara, ngan gintitipig an mga mapping hini salit an pagbukas utro nagbabalik hito.</value></data>
-  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard ngan mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse la</value>
   </data>
@@ -4215,6 +4220,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Ngatanan nga suga</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Waray ginpili nga key, salit waray ginpapasiga an aksyon.</value></data>
   <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Hin napili nga oras</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Samtang ginpipindot an trigger han macro</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Oras</value></data>
   <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Ginpapasiga han aksyon an pareho nga mga key ha kada keyboard nga ginpapasiga hini nga virtual controller, ibabaw han mga kolor nga iya ginbubutang para hira ha Suga ngan tingog. Ginpapakita han mga numero an pagkasunod-sunod han pagpili. Ginpapalong han Countdown an mga key usa kada higayon, an urhi nga ginpili an siyahan, salit pilia an 1 tubtob 0 para ha cooldown ha row han mga numero. Nasiga la an keyboard o mouse samtang bukas an Kontrola an suga hini nga device.</value></data>
@@ -4539,6 +4545,8 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Extras_Crosshair_Style" xml:space="preserve"><value>Estilo</value></data>
   <data name="Extras_Crosshair_Style_Cross" xml:space="preserve"><value>Krus</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Litrato</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Pahigda nga offset</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Patindog nga offset</value></data>
   <data name="Extras_Crosshair_TShapeHint" xml:space="preserve"><value>Waray ibabaw nga bukton.</value></data>
   <data name="Extras_Crosshair_Sides" xml:space="preserve"><value>Mga kilid</value></data>
   <data name="Extras_Crosshair_SidesHint" xml:space="preserve"><value>Ha 64, lingin an ring.</value></data>
@@ -4586,7 +4594,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>Ginbabalhin han PadForge ini nga receiver ngadto ha WinUSB nga driver han Windows para mabasa hini an mga chatpad ngan mga uDraw tablet. An kada controller ngan headset ha receiver nabalhin upod hini, nagana la samtang nadalagan an PadForge, ngan kinahanglan i-assign utro ha slot hini. Ibalik an driver han Windows tikang hini nga page bisan san-o.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>Ginbabalhin han PadForge an base station ngadto ha WinUSB nga driver han Windows para mabasa hini an mga gamepad. Ha kahuman, diri na nakaka-type ha Windows an Intel nga wireless keyboard nga nakakonek dida. Ibalik an driver han Windows tikang hini nga page bisan san-o.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Ginbabalhin han PadForge an mga music key ngadto ha WinUSB nga driver han Windows para mabasa hini hira. Ha kahuman, diri na nagana ha Windows an mga media ngan sleep key han keyboard, ngan nagana pa an mga key han pag-type. Ibalik an driver han Windows tikang hini nga page bisan san-o.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ginbabalhin han PadForge ini nga mouse ngadto ha WinUSB nga driver han Windows para matokar hini an rumble dida. Ha kahuman, diri na ginagamit han Windows ini nga mouse sugad nga pointer tubtob nga maibalik an driver hini. Ginlilihok han PadForge an pointer pinaagi hini samtang la nadalagan an PadForge ngan naka-assign an mouse ha Keyboard + Mouse nga virtual nga controller. Ibalik an driver han Windows tikang hini nga page bisan san-o.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ginbabalhin han PadForge ini nga mouse ngadto ha WinUSB nga driver han Windows para matokar hini an rumble dida. Ha kahuman, diri na ginagamit han Windows ini nga mouse sugad nga pointer tubtob nga maibalik an driver hini. Ginlilihok han PadForge an pointer pinaagi hini samtang la nadalagan an PadForge ngan naka-assign an mouse ha Keyboard ngan mouse nga virtual nga controller. Ibalik an driver han Windows tikang hini nga page bisan san-o.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Balhina an driver</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Ginbabag-o an driver para ha {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>Aada na ha driver han PadForge an {0}.</value></data>
@@ -4660,7 +4668,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Workshop_ColdBody" xml:space="preserve"><value>An pagkita han mga config han komunidad nagkokonekta han PadForge direkta ha Steam, kon nagbibiling ka la, diri gud ha pagsugod.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>I-enable an mga config han komunidad</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Magigin</value></data>
-  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Ginpipili an virtual controller nga makakarawat han mga button ngan stick han config. An mga key ngan mouse hini permi napakadto ha Keyboard + Mouse nga controller.</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Ginpipili an virtual controller nga makakarawat han mga button ngan stick han config. An mga key ngan mouse hini permi napakadto ha Keyboard ngan mouse nga controller.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Mga layer</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Limpyo</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Diri bug-os</value></data>
@@ -6067,7 +6075,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ginbubulag hini nga file an duha nga controller. Ha PadForge, ginpapalihok han bisan ano nga controller ha slot ini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Diri nakaupod an kalaksi han paglihok o an flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Diri nakaupod ini. Ihanda hira ha Lihok ngan hikap.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Waray ha sulod hini nga file an nagbubukas hini nga layer. Ha Mga mapping, i-right-click an layer ngan pilia an I-configure an activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Waray pa input nga nagbubukas hini nga layer. Ha Mga mapping, i-right-click an layer ngan pilia an I-configure an activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Ginbabasa han PadForge an Gyro Left ngan Right tikang ha roll ngan an Lean tikang ha yaw, an default han reWASD. Mahimo ibaylo han Preferences han reWASD an duha, ngan diri nasiring ini nga file kun ginbaylo hira.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Ha Tilt mode, an Lean han reWASD usa nga pagliko palibot han bertikal nga axis, ngan waray ihahatag nga anggulo an motion sensor para hito nga pagliko.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Ginbabasa han PadForge an diagonal han touchpad sugad nga duha nga direksyon ha usa la nga higayon, nga ginrereport la han touchpad kun 8-Way an Mode han D-Pad hini ha Lihok ngan hikap.</value></data>
@@ -6178,6 +6186,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita o itago</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sunod</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Balik ha una</value></data>
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset an kontrol</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset an layout</value></data>
@@ -6193,6 +6202,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (waray ha ini nga PC)</value></data>
   <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset an Types Through</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pahina han mga simbolo</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset an Symbols Page</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Keyboard ha screen</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Isurat an key</value></data>

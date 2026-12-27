@@ -6583,7 +6583,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ఈ ఫైల్ రెండు కంట్రోలర్‌లను వేరుగా ఉంచుతుంది. PadForgeలో, ఆ స్లాట్‌లోని ఏ కంట్రోలర్ అయినా ఈ మ్యాపింగ్‌లను అమలు చేస్తుంది.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>కదలిక వేగం లేదా ఫ్లిక్ రాలేదు.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ఇవి రాలేదు. వాటిని మోషన్ &amp; టచ్ విభాగంలో సెట్ చేయండి.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ఈ ఫైల్‌లో ఏదీ ఈ లేయర్‌ను తెరవదు. మ్యాపింగ్లు విభాగంలో లేయర్‌పై రైట్ క్లిక్ చేసి, “యాక్టివేటర్ కాన్ఫిగర్ చేయండి” ఎంచుకోండి.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ఇంకా ఏ ఇన్‌పుట్ ఈ లేయర్‌ను తెరవదు. మ్యాపింగ్లు విభాగంలో లేయర్‌పై రైట్ క్లిక్ చేసి, “యాక్టివేటర్ కాన్ఫిగర్ చేయండి” ఎంచుకోండి.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>దీని బటన్లు నొక్కినప్పుడు ఇవి నడుస్తాయి: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>ప్రొఫైల్ షార్ట్‌కట్</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>ప్రొఫైల్ షార్ట్‌కట్ చేసే పనిని చేస్తుంది: పేరున్న ప్రొఫైల్‌ను, తదుపరి లేదా మునుపటి ప్రొఫైల్‌ను లోడ్ చేస్తుంది, విండోను చూపిస్తుంది లేదా దాచుతుంది, లేదా వర్చువల్ కంట్రోలర్లను ఆఫ్ చేసి ఆన్ చేస్తుంది.</value></data>

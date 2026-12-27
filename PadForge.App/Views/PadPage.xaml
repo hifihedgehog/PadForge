@@ -4701,10 +4701,11 @@
                                      Never a raw text box for a pickable target. -->
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                     <!-- The label stands at the middle of the first pair's pickers,
-                                         in a band as tall as a picker (34). -->
-                                    <Grid Width="140" Height="34" VerticalAlignment="Top">
+                                         in a band as tall as a picker (34), or taller where
+                                         a language's name takes two lines. -->
+                                    <Grid Width="140" MinHeight="34" VerticalAlignment="Top">
                                         <TextBlock Text="{Binding Pad_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}"
-                                                   VerticalAlignment="Center"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap"
                                                    ToolTip="{Binding Pad_Socd_Pairs_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                     </Grid>
                                     <StackPanel Orientation="Vertical">
@@ -4843,10 +4844,11 @@
                                      targets. Never a raw text box. -->
                                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
                                     <!-- The label stands at the middle of the first pair's pickers,
-                                         in a band as tall as a picker (34). -->
-                                    <Grid Width="140" Height="34" VerticalAlignment="Top">
+                                         in a band as tall as a picker (34), or taller where
+                                         a language's name takes two lines. -->
+                                    <Grid Width="140" MinHeight="34" VerticalAlignment="Top">
                                         <TextBlock Text="{Binding Pad_Kbm_Socd_Pairs_Label, Source={x:Static strings:Strings.Instance}}"
-                                                   VerticalAlignment="Center"
+                                                   VerticalAlignment="Center" TextWrapping="Wrap"
                                                    ToolTip="{Binding Pad_Kbm_Socd_Pairs_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                     </Grid>
                                     <StackPanel Orientation="Vertical">
@@ -4951,7 +4953,7 @@
                                 <!-- Held axis row -->
                                 <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                                     <TextBlock Text="{Binding Pad_KeepAwake_Axis_Label, Source={x:Static strings:Strings.Instance}}"
-                                               Width="140" VerticalAlignment="Center"
+                                               Width="140" VerticalAlignment="Center" TextWrapping="Wrap"
                                                ToolTip="{Binding Pad_KeepAwake_Axis_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                     <ComboBox ItemsSource="{Binding AvailableKeepAwakeAxes}"
                                               SelectedValue="{Binding KeepAwakeAxis, Mode=TwoWay}"

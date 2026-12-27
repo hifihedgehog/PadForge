@@ -129,6 +129,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kibod + Maus</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -811,7 +812,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Ol aikon bilong stik na trigger i kam long “Xbox Series Button Icons and Controls” bilong Zacksly.</value></data>
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Ples bilong ol ki na ol ki bilong namba wan lea long ol kibod we piksa bilong Keyboard + Mouse i soim. Ol i kamap long layout data bilong QMK na QMK fork bilong Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Ples bilong ol ki na ol ki bilong namba wan lea long ol kibod we piksa bilong Kibod + Maus i soim. Ol i kamap long layout data bilong QMK na QMK fork bilong Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Laisens</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
@@ -1103,6 +1104,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Traim triga long raithan</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Wok bilong mota bilong triga</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Reset impulse triga</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Reset strong bilong olgeta</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Reset triga long lephan</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Reset triga long raithan</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Salim guria long triga</value></data>
@@ -1281,6 +1283,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Kala i planti moa</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows i holim skrin nau, olsem na lait i holim las kala bilong en.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge i no inap ritim skrin long dispela PC nau na em i traim yet. Save a Snapshot long Ol seting i raitim as bilong en.</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Reset mekim isi</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palet</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Senisim isi namel long ol kala bilong palet</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Putim kala</value></data>
@@ -1856,7 +1859,9 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_Touchpad_PointerResponse_Trackpad" xml:space="preserve"><value>Trackpad</value></data>
   <data name="Pad_Touchpad_TrackpadThreshold" xml:space="preserve"><value>Threshold bilong spid</value></data>
   <data name="Pad_ResetTouchpadTrackpadThreshold" xml:space="preserve"><value>Reset threshold bilong spid</value></data>
+  <data name="Pad_ResetTouchpadMouseAcceleration" xml:space="preserve"><value>Reset spid i go antap</value></data>
   <data name="Pad_ResetTouchpadGestureMode" xml:space="preserve"><value>Reset luksave</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Reset taim bilong malolo</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Reset swipe long 4 rot</value></data>
 
   <!-- Per-row Reset tooltips for absolute-pointer card (#9 B-15) -->
@@ -2784,6 +2789,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Namel</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Antap long skrin</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Aninit long skrin</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Muv i go antap o daun</value></data>
   <data name="Pad_Pointer_Smoothing" xml:space="preserve"><value>Mekim isi</value></data>
   <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Pasin bilong pointa</value></data>
   <data name="Pad_Pointer_Mode_Tooltip" xml:space="preserve"><value>Olsem wanem ples yu poinim i muvim kesa bilong OS. Maus i poinim stret ples. FPS maus i senisim ofset long namel bilong skrin i kamap spit bilong kesa i isi. Ol pasin bilong arere i holim kesa insait long hap 4:3 o 16:9 na i holim em long arere taim yu poinim ausait long en.</value></data>
@@ -3637,7 +3643,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>QR enkoda (bait) bilong ol adres bilong Web kontrola, i kam long wok bilong Nayuki.</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
-  <data name="About_MouseArtDesc" xml:space="preserve"><value>Piksa bilong maus long piksa bilong “Keyboard + Mouse”, wok bilong Igor Budzhak.</value></data>
+  <data name="About_MouseArtDesc" xml:space="preserve"><value>Piksa bilong maus long piksa bilong “Kibod + Maus”, wok bilong Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Spid i bihainim pres</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Spid bilong ripit i bihainim hau strong yu presim sos analog yu makim. Isi pres i ripit long “Taim isi”, ful pres long lain Interval antap, na olgeta namel i senis isi isi.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Taim isi</value></data>
@@ -3730,6 +3736,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot, wok bilong Vadym Hrynchyshyn, bilong ol kontrola bilong HIDMaestro em i USB masin: olgeta virtual kontrola long Windows on ARM, na long x64 ol composite kontrola, Steam Controller (2026), Xbox One S: Full profail na ol fom bilong Joy-Con Charging Grip. HIDMaestro i karim draiva bilong host kontrola bilong en na draiva bilong root hub filta, i ranim filta long root hub bilong host kontrola bilong en yet tasol, na i putim tupela long namba wan taim wanpela bilong ol dispela kontrola i kamap.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Makim wanem hap bilong dispela slot i wok. Taim yu tanim wanpela hap i of, em i haitim ol lain bilong en na i stop long salim, na i holim ol mapin bilong en olsem na taim yu tanim i on gen, ol i kam bek.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kibod + Maus</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Maus tasol</value>
   </data>
@@ -4362,6 +4369,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Ol ki</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Olgeta lait</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Yu no makim ki, olsem na aksen i no laitim wanpela samting.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Inap long taim yu makim</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Taim yu holim triga bilong makro</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Taim</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Holim kala bilong ol</value></data>
@@ -4647,6 +4655,8 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Piksa</value></data>
   <data name="Extras_Crosshair_Preview" xml:space="preserve"><value>Lukim pastaim</value></data>
   <data name="Extras_Crosshair_Offset" xml:space="preserve"><value>Longwe long namel</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Muv long sait</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Muv i go antap o daun</value></data>
   <data name="Extras_Crosshair_Gap" xml:space="preserve"><value>Spes namel</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Mak long namel</value></data>
   <data name="Extras_Crosshair_TShape" xml:space="preserve"><value>Olsem T</value></data>
@@ -4695,7 +4705,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge i muvim dispela risiva i go long WinUSB draiva bilong Windows bai em i ken ritim ol chatpad na ol uDraw tablet. Olgeta kontrola na hetset long risiva i go wantaim, ol i wok tasol taim PadForge i ran, na yu mas putim wanwan long slot bilong en gen. Yu ken putim bek draiva bilong Windows long dispela pes long wanem taim.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge i muvim bes stesin i go long WinUSB draiva bilong Windows bai em i ken ritim ol gempad. Bihain Intel waialis kibod long en i no moa raitim long Windows. Yu ken putim bek draiva bilong Windows long dispela pes long wanem taim.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge i muvim ol ki bilong musik i go long WinUSB draiva bilong Windows bai em i ken ritim ol. Bihain ol midia ki na slip ki bilong kibod i no moa wok long Windows, tasol ol ki bilong raitim i wok yet. Yu ken putim bek draiva bilong Windows long dispela pes long wanem taim.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge i muvim dispela maus i go long WinUSB draiva bilong Windows bai em i ken pilaim guria long en. Bihain Windows i no moa yusim dispela maus olsem pointa inap long draiva bilong en i kam bek. PadForge i muvim pointa long en tasol taim PadForge i ran na maus i stap long wanpela Keyboard + Mouse virtual kontrola. Yu ken putim bek draiva bilong Windows long dispela pes long wanem taim.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge i muvim dispela maus i go long WinUSB draiva bilong Windows bai em i ken pilaim guria long en. Bihain Windows i no moa yusim dispela maus olsem pointa inap long draiva bilong en i kam bek. PadForge i muvim pointa long en tasol taim PadForge i ran na maus i stap long wanpela Kibod + Maus virtual kontrola. Yu ken putim bek draiva bilong Windows long dispela pes long wanem taim.</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Moa bilong {0}</value></data>
   <data name="Status_ProfileSetupSaved_Format" xml:space="preserve"><value>Profail “{0}” i holim seting bilong nau.</value></data>
   <data name="Status_ProfileLoaded_Format" xml:space="preserve"><value>Profail i lod: {0}</value></data>
@@ -4710,6 +4720,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Taim yu lukim ol config bilong komuniti, PadForge i konek stret long Steam, taim yu painim tasol, na i no taim em i kirap.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Tanim on ol config bilong komuniti</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>I kamap</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>I makim virtual kontrola i kisim ol baten na stik bilong config. Ol ki na maus bilong en i go oltaim long wanpela Kibod + Maus kontrola.</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Klin</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Hap</value></data>
   <data name="Workshop_StatSkipped" xml:space="preserve"><value>Lusim</value></data>
@@ -4968,6 +4979,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Aut i kamap pulap long dispela hap bilong muv. 100% em i of.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti-deadzone</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Aut i stat long dispela hap taim input i muv. 0 em i of.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Sep bilong deadzone</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Of</value></data>
   <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone insait</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Sensitiviti bilong jairo bilong wanwan sos. 1.0 = stat bilong enjin (500°/s → olgeta muv). Namba antap long 1.0 i sensitiv moa. Namba aninit long 1.0 i sensitiv liklik.</value></data>
@@ -5910,6 +5922,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge i ritim tupela stik, na dispela i kolim namba tri.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dispela seting i no kam insait: {0}</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ol dispela i no kam insait. Setim ol aninit long Muvmen na tasim.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>I no gat input i opim dispela lea yet. Long Ol mapin, klik long raithan baten long lea na makim Stretim activator.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX i no givim yunit bilong dispela, olsem na PadForge i yusim yunit bilong em yet.</value></data>
   <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX i senis i go long dispela preset long wanpela shortcut. Makro bilong en i stap long hap Ol makro na menu bilong kontrola, i redi long pasim long wanpela baten.</value></data>
   <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>I no gat profail bilong DSX long pablik i yusim {0}, olsem na PadForge i no save em i mekim wanem.</value></data>
@@ -5925,6 +5938,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Em i putim {0} long ol slot bilong en taim em i lod.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Em i putim {0} na {1} long ol slot bilong en taim em i lod.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Ol baten bilong en i ranim ol dispela taim yu presim: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Makim rekoding</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} i go {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
@@ -5978,6 +5992,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Ol baten long pes</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol bilong kibod</value></data>
   <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Em i kam long ol kontrola tru i stap long dispela slot. Wan wan kontrol i kisim baten, rot bilong aksis, hat, touchpad, o tupela yu holim wantaim, long wanpela bilong ol. Aksis i presim ki long Axis-to-Button Deadzone bilong en. Ol gesture na ol menu sel i stop taim kibod i holim kontrola i stap isi, olsem na Opim wantaim tasol i kisim ol. Klikim baten bilong rekod na presim input, o holim wanpela input na presim namba tu bilong kamapim wanpela bung. Mapim olgeta i rekodim ol long lain.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mapim olgeta</value></data>
   <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Em i rekodim olgeta kontrol bilong kibod long lain. Lain bilong stetas i kolim kontrol yu mas presim input bilong en.</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Presim input bilong {0} ({1} bilong {2})</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Olgeta kontrol bilong kibod i rekod pinis.</value></data>
@@ -5986,7 +6001,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Presim input long wanpela masin i stap long dispela slot</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kibod</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Wankain kibod olsem {0}</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kibod bilong slot i no Keyboard + Mouse moa</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kibod bilong slot i no Kibod + Maus moa</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (i no stap long dispela PC)</value></data>
   <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 i go long F12 na Delete. Fn ki long kibod i senisim em tu.</value></data>
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pes bilong ol mak</value></data>
@@ -5998,6 +6013,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Osk_Control_Close" xml:space="preserve"><value>Pasim</value></data>
   <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key, Lephan han</value></data>
   <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift for the Next Key, Raithan han</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Pes bilong ol mak</value></data>
   <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Muv i go antap</value></data>
   <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Muv i go daun</value></data>
   <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Muv i go long lephan</value></data>

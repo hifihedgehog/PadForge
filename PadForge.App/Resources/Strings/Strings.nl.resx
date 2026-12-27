@@ -6542,7 +6542,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dit bestand houdt twee controllers gescheiden. In PadForge activeert elke controller op het slot deze toewijzingen.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>De bewegingssnelheid of flick is niet overgenomen.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Deze zijn niet overgenomen. Stel ze in onder Beweging en aanraking.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Niets in dit bestand opent deze laag. Klik onder Toewijzingen met de rechtermuisknop op de laag en kies Activator configureren.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nog geen enkele invoer opent deze laag. Klik onder Toewijzingen met de rechtermuisknop op de laag en kies Activator configureren.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>De knoppen voeren deze uit wanneer ze worden ingedrukt: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profielsnelkoppeling</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Doet wat een profielsnelkoppeling doet: laadt een profiel met een opgegeven naam, het volgende of het vorige profiel, toont of verbergt het venster, of schakelt de virtuele controllers uit en in.</value></data>

@@ -357,6 +357,7 @@
   <data name="DevObj_ConsumerChannelUp" xml:space="preserve"><value>Channel soro</value></data>
   <data name="DevObj_ConsumerChannelDown" xml:space="preserve"><value>Channel fam</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Hwehwɛ</value></data>
+  <data name="DevObj_ConsumerBrowserHome" xml:space="preserve"><value>Browser: fie</value></data>
   <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Browser akyi</value></data>
   <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Browser anim</value></data>
   <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Gyae browser</value></data>
@@ -392,6 +393,7 @@
   <data name="Pad_TriggerRouting_Source_MainRight" xml:space="preserve"><value>Nifa motor</value></data>
   <data name="Pad_TriggerRouting_Mode_Off" xml:space="preserve"><value>Adum</value></data>
   <data name="Pad_ResetTriggerRouteSource" xml:space="preserve"><value>Reset fibea</value></data>
+  <data name="Pad_ResetTriggerRouteMode" xml:space="preserve"><value>Reset ɔkwan</value></data>
   <data name="Pad_ConstantTriggerForce_Left" xml:space="preserve"><value>Benkum trigger</value></data>
   <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Nifa trigger</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Reset benkum trigger</value></data>
@@ -445,6 +447,7 @@
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Hann</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Screen ahosuo</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Display titiriw</value></data>
   <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Screen no nyinaa</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Soro benkum</value></data>
   <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Soro</value></data>
@@ -780,6 +783,7 @@
   <data name="DevObj_ZAxis" xml:space="preserve"><value>Axis Z</value></data>
   <data name="DevObj_POV" xml:space="preserve"><value>POV</value></data>
   <data name="DevObj_POVN" xml:space="preserve"><value>POV {0}</value></data>
+  <data name="Mapping_NfcAnyTag" xml:space="preserve"><value>NFC tag biara</value></data>
   <data name="DevObj_RightPaddle1" xml:space="preserve"><value>Paddle nifa 1</value></data>
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>Paddle nifa 2</value></data>
   <data name="DevObj_LeftPaddle1" xml:space="preserve"><value>Paddle benkum 1</value></data>
@@ -793,6 +797,7 @@
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_New" xml:space="preserve"><value>Profile Foforo</value></data>
+  <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Afoforo ma {0}</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
 
@@ -1226,6 +1231,7 @@
   <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Fa band ka ho</value></data>
   <data name="Pad_Audio_EqRemove" xml:space="preserve"><value>Yi band no</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Popa</value></data>
+  <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Fa fi file mu bra…</value></data>
   <data name="Pad_Audio_OutputPath_SpeakerOnly" xml:space="preserve"><value>Speaker nko ara</value></data>
   <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
@@ -1350,6 +1356,7 @@
   <data name="KeyboardScreens_PickStrike7" xml:space="preserve"><value>Paw Strike7API.dll…</value></data>
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
   <data name="KeyboardScreens_Kind_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Mode_Lightbar" xml:space="preserve"><value>Lightbar ahosuo</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>denam Logitech Gaming Software so</value></data>
   <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Ɛrehwɛ PadForge PlayStation Bluetooth drivers no…</value></data>
@@ -1442,6 +1449,7 @@
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Keys</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Kanea Biara</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Woanyi key biara, enti action no nsɔ kanea biara.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Ma berɛ a wɔahyɛ</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Bere</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Afoforo</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nɔma {1}</value></data>
@@ -1605,6 +1613,7 @@
   <data name="Search_NoResults_Format" xml:space="preserve"><value>Biribiara nni PadForge mu a ɛne “{0}” hyia.</value></data>
   <data name="Search_Docs_Format" xml:space="preserve"><value>Hwehwɛ “{0}” wɔ nkyerɛkyerɛmu no mu</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Pepa virtual controller</value></data>
+  <data name="Main_FullScreen" xml:space="preserve"><value>Screen no nyinaa</value></data>
   <data name="Main_Minimize" xml:space="preserve"><value>Ma ɛnyɛ ketewa</value></data>
   <data name="Main_Maximize" xml:space="preserve"><value>Ma ɛnyɛ kɛse</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Kyerɛ PadForge</value></data>
@@ -2144,6 +2153,7 @@
   <data name="KeyboardScreens_Mode_OfflineDevices" xml:space="preserve"><value>Devices a Ɛnka Mmom</value></data>
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Ne nyinaa aka abom</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Screen no kyerɛ devices a wɔahyehyɛ a ɛnka mmom, wɔ din a Devices page no kyerɛ so, na sɛ biara nyera a, ɛka sɛ Ne nyinaa aka abom.</value></data>
+  <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Mfonini (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Fael nyinaa (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay no kyerɛ devices a wɔahyehyɛ a ɛnka mmom, wɔ din a Devices page no kyerɛ so, na sɛ biara nyera a, ɛka sɛ Ne nyinaa aka abom.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Wompawee mfonini biara.</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad wɔ ne din so</value></data>
@@ -2180,6 +2190,7 @@
   <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Import_Gesture_Hold" xml:space="preserve"><value>kura</value></data>
   <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Hyɛ Recording No Agyirae</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} kosi {2}%</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
@@ -2353,6 +2364,7 @@
   <data name="SdlMappingDialog_Refused_NoBindings" xml:space="preserve"><value>Row no mfa control biara nhyɛ.</value></data>
   <data name="Settings_More_ControllerDatabase" xml:space="preserve"><value>Baabi a ɛde download fi, wo rows ankasa</value></data>
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Wo Rows</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Hwee nni hɔ da.</value></data>
   <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Sesa…</value></data>
   <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Fa Community File No Di Dwuma</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Sɔ</value></data>
@@ -2720,4 +2732,5 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channels, gain, output a ɛsua koraa, response curve, tone ma motor biara</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nkyerɛwde ne nɔma keys a mapping, macro anaa setting foforo biara nkenkan no, recording kyerɛw ne nyinaa sɛ key baako, na ɛkyerɛw bere a wɔmiaa emu biara. Key foforo biara, ne key biara a mapping, macro anaa setting foforo bi kenkan no, ɛkyerɛw no sɛnea wɔmiae.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Row yi kwan baako pɛ na wɔahyehyɛ. Mia so na fa input koro no ara ka ho bio ma kwan a ɛne no bɔ abira.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Input biara nni hɔ a ɛbue layer yi de besi seesei. Wɔ Nhyehyɛeɛ ase no, fa mouse nifa button mia layer no so na paw Configure Activator.</value></data>
 </root>

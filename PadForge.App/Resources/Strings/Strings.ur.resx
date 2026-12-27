@@ -6583,7 +6583,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>یہ فائل دو کنٹرولرز کو الگ رکھتی ہے۔ PadForge میں سلاٹ پر موجود کوئی بھی کنٹرولر ان میپنگز کو فائر کرتا ہے۔</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>حرکت کی رفتار یا جھٹکا منتقل نہیں ہوا۔</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>یہ منتقل نہیں ہوئے۔ انہیں "موشن اور ٹچ" میں سیٹ کریں۔</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>اس فائل میں کچھ بھی اس لیئر کو نہیں کھولتا۔ "میپنگز" میں لیئر پر دایاں کلک کریں اور "ایکٹیویٹر ترتیب دیں" منتخب کریں۔</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ابھی کوئی ان پٹ اس لیئر کو نہیں کھولتا۔ "میپنگز" میں لیئر پر دایاں کلک کریں اور "ایکٹیویٹر ترتیب دیں" منتخب کریں۔</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>اس کے بٹن دبانے پر یہ چلاتے ہیں: {0}۔</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>پروفائل شارٹ کٹ</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>وہی کرتا ہے جو پروفائل شارٹ کٹ کرتا ہے: کسی نام والے پروفائل، اگلے یا پچھلے پروفائل کو لوڈ کرتا ہے، ونڈو کو دکھاتا یا چھپاتا ہے، یا ورچوئل کنٹرولرز کو بند اور چالو کرتا ہے۔</value></data>

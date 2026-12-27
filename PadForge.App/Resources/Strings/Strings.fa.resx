@@ -6583,7 +6583,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>این فایل دو کنترلر را از هم جدا نگه می‌دارد. در PadForge، هر کنترلری روی اسلات، این نگاشت‌ها را اجرا می‌کند.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>سرعت حرکت یا فلیک منتقل نشد.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>این موارد منتقل نشدند. آن‌ها را در بخش «حرکت و لمس» تنظیم کنید.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>هیچ چیز در این فایل این لایه را باز نمی‌کند. در بخش «نگاشت‌ها» روی لایه راست‌کلیک کنید و «پیکربندی فعال‌ساز» را انتخاب کنید.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>هنوز هیچ ورودی‌ای این لایه را باز نمی‌کند. در بخش «نگاشت‌ها» روی لایه راست‌کلیک کنید و «پیکربندی فعال‌ساز» را انتخاب کنید.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>دکمه‌های آن هنگام فشردن این موارد را اجرا می‌کنند: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>میانبر پروفایل</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>همان کار میانبر پروفایل را انجام می‌دهد: پروفایلی با نام مشخص، بعدی یا قبلی را بارگذاری می‌کند، پنجره را نشان می‌دهد یا پنهان می‌کند، یا کنترلرهای مجازی را خاموش و روشن می‌کند.</value></data>

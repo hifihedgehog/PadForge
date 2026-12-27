@@ -83,6 +83,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Keyboard me mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -231,6 +232,8 @@
   <data name="Status_PakSaved_Format" xml:space="preserve"><value>A isoni ewe Controller Pak lón {0}.</value></data>
   <data name="Status_PakFileFailed_Format" xml:space="preserve"><value>Ese tongeni áeá ewe file: {0}</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Aúkú</value></data>
+  <data name="DevObj_ConsumerVolumeUp" xml:space="preserve"><value>Volume feitá</value></data>
+  <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Volume feitiw</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Kútta</value></data>
   <data name="Devices_Title" xml:space="preserve"><value>Ekkewe device</value></data>
   <!-- ═══ Devices ═══ -->
@@ -242,13 +245,20 @@
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger peliemwán</value></data>
   <data name="Pad_ImpulseTriggers_TestLeftTrigger" xml:space="preserve"><value>Sótuni ewe trigger peliefefin</value></data>
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Sótuni ewe trigger peliemwán</value></data>
+  <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Liwinsefáli trigger peliefefin</value></data>
+  <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Liwinsefáli trigger peliemwán</value></data>
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_TriggerRouting_Source_MainLeft" xml:space="preserve"><value>Motor peliefefin</value></data>
   <data name="Pad_TriggerRouting_Source_MainRight" xml:space="preserve"><value>Motor peliemwán</value></data>
+  <data name="Pad_TriggerRouting_ActivatorMode_AlwaysOn" xml:space="preserve"><value>A angang fansoun meinisin</value></data>
   <data name="Pad_ConstantTriggerForce_Left" xml:space="preserve"><value>Trigger peliefefin</value></data>
   <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Trigger peliemwán</value></data>
+  <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Liwinsefáli trigger peliefefin</value></data>
+  <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Liwinsefáli trigger peliemwán</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger peliefefin</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger peliemwán</value></data>
+  <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Liwinsefáli trigger peliefefin</value></data>
+  <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Liwinsefáli trigger peliemwán</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Pisekin maun</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Péchékkúl</value></data>
@@ -262,6 +272,7 @@
   <data name="Pad_Lighting_PlayerLed_All" xml:space="preserve"><value>Meinisin</value></data>
   <data name="Pad_Lighting_PlayerLed_Brightness_Low" xml:space="preserve"><value>Kúkkún</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Display mi lap</value></data>
   <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Wóón</value></data>
   <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Peliefefin</value></data>
   <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Lukanap</value></data>
@@ -323,6 +334,7 @@
   <!-- ═══ Macros ═══ -->
   <data name="Macro_Name" xml:space="preserve"><value>Iit</value></data>
   <data name="Macro_When_Header" xml:space="preserve"><value>Lupwen</value></data>
+  <data name="Macro_WhileHeld" xml:space="preserve"><value>Lupwen mi kamwéch</value></data>
   <data name="Macro_Expression_Recipe_Single" xml:space="preserve"><value>a chék</value></data>
   <data name="Macro_Expression_Recipe_Both" xml:space="preserve"><value>a me b</value></data>
   <data name="Macro_Expression_Recipe_Either" xml:space="preserve"><value>a are b</value></data>
@@ -332,6 +344,10 @@
   <data name="Macro_Cat_Mouse" xml:space="preserve"><value>Mouse</value></data>
   <data name="Macro_Cat_Rumble" xml:space="preserve"><value>Chechchech</value></data>
   <data name="Macro_Duration" xml:space="preserve"><value>Úkúkún fansoun</value></data>
+  <data name="Macro_LeftStickX" xml:space="preserve"><value>Stick peliefefin X</value></data>
+  <data name="Macro_LeftStickY" xml:space="preserve"><value>Stick peliefefin Y</value></data>
+  <data name="Macro_RightStickX" xml:space="preserve"><value>Stick peliemwán X</value></data>
+  <data name="Macro_RightStickY" xml:space="preserve"><value>Stick peliemwán Y</value></data>
   <data name="Macro_LeftTrigger" xml:space="preserve"><value>Trigger peliefefin</value></data>
   <data name="Macro_RightTrigger" xml:space="preserve"><value>Trigger peliemwán</value></data>
   <data name="Macro_Device" xml:space="preserve"><value>Device</value></data>
@@ -376,6 +392,10 @@
   <data name="Mapping_TouchpadPointerYLeft_Format" xml:space="preserve"><value>Touchpad {0} pointer Y (Esópw peliefefin)</value></data>
   <data name="Mapping_TouchpadPointerYRight_Format" xml:space="preserve"><value>Touchpad {0} pointer Y (Esópw peliemwán)</value></data>
   <data name="Mapping_TouchpadWindow_Center" xml:space="preserve"><value>Lukanap</value></data>
+  <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-Pad feitá</value></data>
+  <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-Pad peliemwán</value></data>
+  <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-Pad feitiw</value></data>
+  <data name="Mapping_TouchpadGesture_DPadLeft" xml:space="preserve"><value>D-Pad peliefefin</value></data>
 
   <!-- ═══ POV Directions ═══ -->
 
@@ -508,6 +528,8 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <!-- ═══ Pad: Constant Force ═══ -->
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
   <data name="Pad_ConstantForce_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>Liwinsefáli trigger peliefefin</value></data>
+  <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>Liwinsefáli trigger peliemwán</value></data>
   <data name="Macro_RemoveTriggerInput" xml:space="preserve"><value>Amóeló ewe input</value></data>
   <data name="Macro_LiveRecord_Placeholder" xml:space="preserve"><value>Tiki eú input…</value></data>
   <data name="Btn_DPadUp" xml:space="preserve"><value>D-Pad feitá</value></data>
@@ -550,6 +572,8 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Btn_GL" xml:space="preserve"><value>GL</value></data>
   <data name="Btn_GR" xml:space="preserve"><value>GR</value></data>
   <data name="Btn_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Btn_LeftGrip" xml:space="preserve"><value>Grip peliefefin</value></data>
+  <data name="Btn_RightGrip" xml:space="preserve"><value>Grip peliemwán</value></data>
   <data name="Mapping_LeftPadX" xml:space="preserve"><value>Pad peliefefin X</value></data>
   <data name="Mapping_LeftPadY" xml:space="preserve"><value>Pad peliefefin Y</value></data>
   <data name="Mapping_RightPadX" xml:space="preserve"><value>Pad peliemwán X</value></data>
@@ -930,6 +954,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup me AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard me mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse chék</value>
   </data>
@@ -947,6 +972,10 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   </data>
   <data name="HeadTracker_StatusFreeTrackWaiting" xml:space="preserve"><value>A witi data seni FreeTrack shared memory.</value></data>
   <data name="HeadTracker_StatusFreeTrackUnavailable" xml:space="preserve"><value>Esor ewe FreeTrack shared memory.</value></data>
+  <data name="Pad_SteeringAngleRumble_LX" xml:space="preserve"><value>Stick peliefefin X</value></data>
+  <data name="Pad_SteeringAngleRumble_LY" xml:space="preserve"><value>Stick peliefefin Y</value></data>
+  <data name="Pad_SteeringAngleRumble_RX" xml:space="preserve"><value>Stick peliemwán X</value></data>
+  <data name="Pad_SteeringAngleRumble_RY" xml:space="preserve"><value>Stick peliemwán Y</value></data>
   <data name="Pad_SteeringAngleRumble_Motor" xml:space="preserve"><value>Motor</value></data>
   <data name="Status_InstallerTimedOut" xml:space="preserve"><value>Ewe installer a chúen angang mwirin úlúngát minich.</value></data>
   <data name="Status_SteamCmdTimedOut" xml:space="preserve"><value>steamcmd ese wes lón 60 minich.</value></data>
@@ -1098,6 +1127,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Ika ka isoni, epwe apachaatá eú profile kopwe tongeni siwili.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Kawora ekkewe config an community</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Epwe wiliti</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>A fili ewe virtual controller epwe angei ekkewe button me stick an ewe config. An kewe key me mouse ra tori eú Keyboard me mouse controller fansoun meinisin.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Ekkewe layer</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Kútta settings</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
@@ -1469,6 +1499,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
   <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>PowerShell Module (*.psm1)|*.psm1</value></data>
   <data name="Automation_Request_Allow" xml:space="preserve"><value>Mwútátá</value></data>
+  <data name="Automation_Request_NotNow" xml:space="preserve"><value>Esap iei</value></data>
   <data name="Automation_Request_Show" xml:space="preserve"><value>Pwári</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>Suuki {0}.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Filatá {0}.</value></data>
@@ -1524,10 +1555,13 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ewe screen a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Ekkewe device, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Sasing (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|File meinisin (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ewe overlay a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Ekkewe device, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stick peliefefin</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Stick peliemwán</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>A unusoló</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ese tongeni álleani ena file.</value></data>
   <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Esissina ewe Recording</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
   <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
@@ -1683,6 +1717,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="SdlMappingDialog_Refused_NoBindings" xml:space="preserve"><value>Ewe row ese bind eu control.</value></data>
   <data name="Settings_More_ControllerDatabase" xml:space="preserve"><value>Ia a download me ie, om kewe row</value></data>
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Om kewe Row</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Esor mwo.</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Chón Álillis won ewe Web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Esor</value></data>
@@ -2032,4 +2067,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Lupwen a akkota ngeni Player Number, me esor urumwot a nemeni ewe saram, ewe controller a pwári nampaan chón urumwot an ewe virtual controller: ewe color an Sony ren ena chón urumwot won ewe lightbar (1 blue, 2 red, 3 green, 4 pink) me ekkewe kúkkún saram won eú DualSense mi tipeew ngeni ena nampa. Device meinisin won ewe chök virtual controller ra pwári ewe chök nampa. Pwal eú mode ka akkota ikei a siwili ewe color an ewe chón urumwot, me Off a kúnaaló unusen ewe saram.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ren ekkewe key ren letter me nampa minne esor mapping, macro are pwal eú setting a álleani, eú recording a makkei ir meinisin usun eú chök key, nge iteiten tiki a mak lón pwisin an fansoun. Ekkoch key meinisin, me key meinisin minne eú mapping, macro are pwal eú setting a álleani, ra mak usun met ka tiki.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Eú chök direction an ei row a map. Click pwe kopwe apachaatá sefál ewe chök input ren ewe pwal eú direction.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Esor input a suuki ei layer tori iei. Fán Mappings, right-click ewe layer me filatá Configure Activator.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge a siwili ei mouse ngeni ewe WinUSB driver an Windows pwe epwe tongeni awora chechchech won. Mwirin, Windows ese chúen áeá ei mouse usun eú pointer tori an driver a liwinsefál. PadForge a mwékútúkú ewe pointer ren ei mouse chök lupwen PadForge a angang me ewe mouse a assign ngeni eú Keyboard me mouse virtual controller. Ka tongeni liwinsefáli ewe driver an Windows seni ei page fansoun meinisin.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge a siwili ekkewe music key ngeni ewe WinUSB driver an Windows pwe epwe tongeni álleani ir. Mwirin, ekkewe media key me sleep key an ewe keyboard rese chúen angang lón Windows, nge an kewe key ren mak ra chúen angang. Ka tongeni liwinsefáli ewe driver an Windows seni ei page fansoun meinisin.</value></data>
 </root>

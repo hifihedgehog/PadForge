@@ -6381,7 +6381,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ही फाइल दोन कंट्रोलर वेगळे ठेवते. PadForge मध्ये, स्लॉटवरील कोणताही कंट्रोलर हे मॅपिंग चालवतो.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>हालचालीचा वेग किंवा फ्लिक आला नाही.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>हे आले नाही. ते गती आणि स्पर्श अंतर्गत सेट करा.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>या फाइलमधील काहीही हा लेयर उघडत नाही. मॅपिंग अंतर्गत लेयरवर राइट-क्लिक करा आणि ॲक्टिव्हेटर कॉन्फिगर करा निवडा.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>अद्याप कोणतेही इनपुट हा लेयर उघडत नाही. मॅपिंग अंतर्गत लेयरवर राइट-क्लिक करा आणि ॲक्टिव्हेटर कॉन्फिगर करा निवडा.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge जायरो डावे आणि उजवे रोलवरून आणि झुकाव यॉवरून वाचते, जे reWASD चे डिफॉल्ट आहे. reWASD च्या Preferences मध्ये दोन्ही अदलाबदल करता येतात, आणि ही फाइल ते केले होते की नाही ते सांगत नाही.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>टिल्ट मोडमध्ये, reWASD चा झुकाव म्हणजे उभ्या अक्षाभोवतीचे वळण, आणि मोशन सेन्सर त्या वळणाचा कोन देत नाही.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge टचपॅडचा कर्ण एकाच वेळी दोन दिशा म्हणून वाचते, जे टचपॅड फक्त गती आणि स्पर्श अंतर्गत त्याचा डी-पॅड मोड 8-वे असताना सांगतो.</value></data>

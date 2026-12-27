@@ -116,6 +116,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kīpooti + Mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -474,10 +475,16 @@
   <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>ʻOku ʻikai ha fakatātā ʻi he faile ko ia ʻe lava ʻe PadForge ʻo lau.</value></data>
   <data name="FlydigiScreen_Title" xml:space="preserve"><value>Sikilini ʻo e controller</value></data>
   <data name="DevObj_ConsumerPower" xml:space="preserve"><value>Ivi</value></data>
+  <data name="DevObj_ConsumerNextTrack" xml:space="preserve"><value>Hiva hoko</value></data>
+  <data name="DevObj_ConsumerPreviousTrack" xml:space="preserve"><value>Hiva kimuʻa</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Taʻofi</value></data>
   <data name="DevObj_ConsumerVolumeUp" xml:space="preserve"><value>Fakalahi ʻa e leʻo</value></data>
   <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Fakasiʻisiʻi ʻa e leʻo</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Kumi</value></data>
+  <data name="DevObj_ConsumerBrowserHome" xml:space="preserve"><value>ʻApi ʻi he browser</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Foki ʻi he browser</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Ki muʻa ʻi he browser</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Taʻofi ʻi he browser</value></data>
   <data name="DevObj_ConsumerBrowserRefresh" xml:space="preserve"><value>Fakafoʻou</value></data>
   <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>Keyboard kotoa (Fakatahaʻi)</value></data>
   <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Mouse kotoa (Fakatahaʻi)</value></data>
@@ -576,6 +583,8 @@
   <data name="Pad_Lighting_BatteryHighColor" xml:space="preserve"><value>Pāteli fonu</value></data>
   <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Tāmateʻi</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Lanu ʻo e sikilini</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Sikilini tefito</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Sikilini {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Feituʻu ʻo e sikilini</value></data>
   <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Sikilini kotoa</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ʻOlunga toʻohema</value></data>
@@ -794,6 +803,9 @@
   <data name="Macro_CursorPinMode_Label" xml:space="preserve"><value>Founga</value></data>
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Hiki ʻa e mouse ki ha feituʻu</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Hiki ʻa e mouse ki he {0}, {1}</value></data>
+  <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Toe fai ʻa e {0} ʻi he ms ʻe {1} kotoa pē</value></data>
+  <data name="Macro_MouseX_Label" xml:space="preserve"><value>X ʻo e mouse</value></data>
+  <data name="Macro_MouseY_Label" xml:space="preserve"><value>Y ʻo e mouse</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Fili ʻi he sikilini</value></data>
   <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Founga</value></data>
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Puke</value></data>
@@ -903,6 +915,7 @@
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Māmani</value></data>
   <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Founga ʻoku puke ai ʻa e controller</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Laea</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Ngāue maʻu pē</value></data>
   <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Tatau mo Base</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Lolotonga ʻoku puke</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Lolotonga ʻoku ʻikai puke</value></data>
@@ -948,6 +961,7 @@
   <data name="DevObj_POV" xml:space="preserve"><value>POV</value></data>
   <data name="DevObj_POVN" xml:space="preserve"><value>POV {0}</value></data>
   <data name="DevObj_Button" xml:space="preserve"><value>Button {0}</value></data>
+  <data name="Mapping_NfcAnyTag" xml:space="preserve"><value>Ha tag NFC pē</value></data>
   <data name="DevObj_AxisN" xml:space="preserve"><value>Axis {0}</value></data>
   <data name="DevObj_Misc1" xml:space="preserve"><value>Vahevahe</value></data>
   <data name="DevObj_RightPaddle1" xml:space="preserve"><value>Paddle toʻomataʻu 1</value></data>
@@ -964,6 +978,7 @@
   <data name="Profiles_Edit" xml:space="preserve"><value>Liliu…</value></data>
   <data name="Profiles_Load" xml:space="preserve"><value>Fakaava</value></data>
   <data name="Profiles_Card_NoGame" xml:space="preserve"><value>ʻIkai ha vaʻinga</value></data>
+  <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Meʻa lahi ange ki he {0}</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Tāmateʻi ʻa {0}?</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>ʻE toʻo ʻa e profile. ʻOku ʻikai lava ke toe fakafoki eni.</value></data>
   <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>Fetongi ʻa e fokotuʻu kuo tauhi ʻi he “{0}” ʻaki ʻa e fokotuʻu lolotonga? ʻOku nofo pē hono hingoa mo hono ngaahi vaʻinga.</value></data>
@@ -1417,6 +1432,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="VrCtl_Primary" xml:space="preserve"><value>Button ʻuluaki</value></data>
   <data name="VrCtl_Secondary" xml:space="preserve"><value>Button hono ua</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Button menu</value></data>
+  <data name="Dashboard_HeadTrackingOpenXrSystemDefault" xml:space="preserve"><value>Angamaheni ʻo e sisitemi</value></data>
   <data name="HeadTracker_StatusOpenXr_Format" xml:space="preserve"><value>ʻOku lau ʻa e {0}</value></data>
   <data name="Dashboard_HeadTrackingPort" xml:space="preserve"><value>Port UDP</value></data>
   <data name="HeadTracker_StatusWaiting_Format" xml:space="preserve"><value>ʻOku tatali ki ha tracker ʻi he port UDP {0}.</value></data>
@@ -1463,6 +1479,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Toʻomataʻu</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>ʻOlunga</value></data>
   <data name="Mapping_MouseGestureDown" xml:space="preserve"><value>Lalo</value></data>
+  <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Founga ʻo e pointer</value></data>
+  <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Laea shift</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Fetongi laea</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Fakaava menu</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ngaahi tā</value></data>
@@ -1646,6 +1664,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Ngaahi maʻuʻanga Bliss-Box</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Fetuku USB ʻe Vadym Hrynchyshyn ki he ngaahi controller HIDMaestro ʻoku nau naunau USB: ko e virtual controller kotoa pē ʻi he Windows on ARM, pea ʻi he x64 ko e ngaahi controller fakatahaʻi, ko e Steam Controller (2026), ko e profile Xbox One S: Full mo e ngaahi fōtunga Joy-Con Charging Grip. ʻOku ʻave ʻe HIDMaestro hono driver host controller mo e driver filter root hub, ʻo ne lele ʻa e filter ʻi he root hub pē ʻo hono host controller, pea ne fokotuʻu ʻa e ongo meʻa ni ʻi he ʻuluaki taimi ʻoku faʻu ai ha taha ʻo e ngaahi controller ni.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kīpooti + Mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve"><value>Mouse pē</value></data>
   <data name="Pad_Kbm_Surfaces_KeyboardOnly_Name" xml:space="preserve"><value>Keyboard pē</value></data>
   <data name="Pad_Kbm_Device_SameAsKeyboard" xml:space="preserve"><value>Naunau tatau mo e keyboard</value></data>
@@ -1937,6 +1956,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1}, ʻo lau hifo ʻi he ms ʻe {2}</value></data>
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Ngaahi kī</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ʻIkai ha kī kuo fili, ko ia ʻoku ʻikai fakamaama ʻe he ngāue ha meʻa.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>ʻI ha taimi kuo fokotuʻu</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Taimi</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Kehe</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, fika {1}</value></data>
@@ -2230,6 +2250,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Ngaahi profile kamata</value></data>
   <data name="GetProfiles_File" xml:space="preserve"><value>Hū mai ha faile</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Hoko ko e</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>ʻOku fili ʻa e virtual controller ʻoku ne maʻu ʻa e ngaahi button mo e stick ʻo e config. ʻOku ʻalu maʻu pē ʻene ngaahi kī mo e mouse ki ha controller Kīpooti + Mouse.</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Konga</value></data>
   <data name="Workshop_StatSkipped" xml:space="preserve"><value>Kuo pasi</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Tauhi ʻa e profile</value></data>
@@ -2247,6 +2268,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Settings_Appearance" xml:space="preserve"><value>Fōtunga</value></data>
   <data name="Settings_AppearanceDesc" xml:space="preserve"><value>Fili ʻa e tēma ʻoku ke saiʻia ai.</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>Tēma</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>Angamaheni ʻo e sisitemi</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Fakatetetete foki ʻa e controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
   <data name="Pad_AssignOffer_Format" xml:space="preserve"><value>Kuo toki fakafehokotaki ʻa e {0}. Vaheʻi ia ki he controller ko ʻeni?</value></data>
   <data name="Pad_AssignOffer_Assign" xml:space="preserve"><value>Vaheʻi</value></data>
@@ -2736,6 +2758,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>ʻIkai ha lanu lightbar DualShock 4 pe DualSense ke fakahā.</value></data>
   <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ʻOku fakangāueʻi pe taʻofi ʻa e Touch Controller ʻi he profile ʻoku ngāueʻaki. Fokotuʻu ia ʻi he peesi Touch Controller.</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ʻOku fakahā ʻa e pad ʻo e Touch Controller lolotonga ʻoku puke ʻa e macro ni. Fokotuʻu ia ʻi he peesi Touch Controller.</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stick toʻohema</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Stick toʻomataʻu</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Kuo ʻosi</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Fuopotopoto</value></data>
   <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Lomiʻi</value></data>
@@ -2771,6 +2795,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ʻOku ne tuku ʻa {0} ki hono ngaahi slot ʻi heʻene fakaava.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ʻOku ne tuku ʻa {0} mo {1} ki hono ngaahi slot ʻi heʻene fakaava.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>ʻOku lele ʻe hono ngaahi button ʻa e ngaahi meʻa ni ʻi hono lomiʻi: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Fakaʻilongaʻi ʻa e hiki</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Kae ʻoua ke toe lomiʻi</value></data>
   <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ʻOku ne kamataʻi ʻa e polokalama ni ʻi heʻene fakaava: {0}.</value></data>
@@ -3330,6 +3355,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fakaava ki he ngaahi puha tohi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ʻI he ngaahi app Windows mo e ngaahi browser, ʻo ʻikai lomi ha button. ʻOku tā ʻe he ngaahi vaʻinga ʻa e ngaahi puha tohi pē ʻanautolu, pea ʻoku ʻikai ke nau fakaava ʻa e keyboard.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Fakafehokotaki kotoa</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, leʻo, port</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ʻOku taʻofi mei he ngaahi polokalama kehe ʻa e ngaahi input pē kuo ke mape. ʻOku fou atu ʻa e meʻa kehe kotoa pē.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kapau te ke mape ha ngaahi input ʻoku mahuʻinga ki hono ngāueʻaki ʻo e komipiuta (hangē ko e lomi toʻohema/toʻomataʻu, ngaue X/Y), ʻe ala mole meiate koe ʻa e malava ke puleʻi hoʻo komipiuta. Hoko atu pē kapau ʻoku ʻi ai haʻo naunau input kehe. Ko ha vaʻinga ʻoku ne lau hangatonu ʻa e mausi ʻoku ne kei maʻu pē ia. ʻE lava ke toʻo ha mausi USB mei he Windows ʻaki ʻa e {0}.</value></data>
@@ -3357,4 +3383,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Fakafoki ʻa e piko ʻo e tali</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ʻOku tohi ʻe ha lekooti ko e kī pē ʻe taha ʻa e ngaahi kī mataʻitohi mo e fika ʻoku ʻikai lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, pea tohi ʻa e lomi taki taha ʻi hono taimi ʻoʻona. ʻOku tohi ʻa e kī kehe kotoa pē, mo e kī kotoa pē ʻoku lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, ʻo hangē ko hono lomiʻi.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ko e tafaʻaki pē ʻe taha ʻo e laine ni kuo mape. Lomi ke toe tānaki ʻa e input tatau ki he tafaʻaki fehangahangai.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ʻOku teʻeki ai ha input ke ne fakaava ʻa e laea ni. ʻI he Ngaahi fakafehokotaki, kiliki toʻomataʻu ʻi he laea pea fili ʻa e Configure Activator.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e mouse ni ki he driver WinUSB ʻo Windows ke lava ʻo fakaongo ʻa e rumble ai. ʻE tuku leva hono ngāueʻaki ʻe Windows ʻa e mouse ni ko ha pointer kae ʻoua kuo fakafoki hono driver. ʻOku ueʻi ʻe PadForge ʻa e pointer mei ai lolotonga pē ʻoku lele ʻa PadForge pea kuo vaheʻi ʻa e mouse ki ha virtual controller Kīpooti + Mouse. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e ngaahi kī musika ki he driver WinUSB ʻo Windows ke ne lava ʻo lau kinautolu. ʻE tuku leva ʻa e ngāue ʻi Windows ʻa e ngaahi kī media mo e kī mohe ʻo e keyboard, ka ʻe kei ngāue pē ʻa e ngaahi kī taipe. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>
 </root>

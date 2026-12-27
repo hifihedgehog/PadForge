@@ -867,6 +867,7 @@
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Leka trigger ya letona</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Mosebetsi wa motor ya trigger</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Seta botjha Impulse Triggers</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Kgutlisa matla ka kakaretso</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Seta botjha trigger ya letshehadi</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Seta botjha trigger ya letona</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Ho romela rumble ho trigger</value></data>
@@ -895,6 +896,8 @@
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Rumble ya trigger ho tswa ho bass ya modumo</value></data>
   <data name="Pad_AudioTriggerRumble_Level" xml:space="preserve"><value>Boemo</value></data>
   <data name="Pad_ResetAudioTriggerRumble" xml:space="preserve"><value>Seta botjha rumble ya trigger ya modumo</value></data>
+  <data name="Pad_ResetAudioTriggerSensitivity" xml:space="preserve"><value>Kgutlisa kutlo</value></data>
+  <data name="Pad_ResetAudioTriggerCutoff" xml:space="preserve"><value>Kgutlisa bass cutoff</value></data>
   <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Seta botjha trigger ya letshehadi</value></data>
   <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Seta botjha trigger ya letona</value></data>
   <data name="Pad_AdaptiveTriggers_Header" xml:space="preserve"><value>Di-adaptive trigger</value></data>
@@ -1006,6 +1009,7 @@
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Kganya</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Mmala wa skrini</value></data>
   <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Skrini</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Skrini sa mantlha</value></data>
   <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Skrini {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Skrini {0} (ha e a hokahana)</value></data>
   <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Sebaka sa skrini</value></data>
@@ -1049,7 +1053,7 @@
   <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Fa mabone a kgethilweng mmala o ka hodimo.</value></data>
   <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Tlosa mmala</value></data>
   <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Tlosa mebala yohle</value></data>
-  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Key {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Konopo {0}</value></data>
   <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Lebone {0}</value></data>
   <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} ho tswa ho {2}</value></data>
@@ -1152,6 +1156,8 @@
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Seta botjha halofo ya pad</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Seta botjha mokgwa wa ho thunya</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Seta botjha sele</value></data>
+  <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Kgutlisa kutlo</value></data>
+  <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Kgutlisa deadzone</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Seta botjha nako ya ho tshwara</value></data>
   <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Khutlisetsa qalo ya ramp</value></data>
   <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Khutlisetsa qetello ya ramp</value></data>
@@ -1474,6 +1480,7 @@
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Isa mouse boemong</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Isa mouse ho {0}, {1}</value></data>
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Pheta senotlolo ha se ntse se tshwerwe</value></data>
+  <data name="Macro_NudgeDy_Label" xml:space="preserve"><value>Phapang e otlolohileng</value></data>
   <data name="Macro_PickOnScreen" xml:space="preserve"><value>Kgetha skrineng</value></data>
   <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Mokgwa</value></data>
   <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Ha sena se ntse se sebetsa, PadForge e ngola boemo ba cursor frame ka nngwe. Dipapadi tse tsamaisang cursor ka botsona di ka sitisa.</value></data>
@@ -1838,6 +1845,7 @@
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Kgutlisa ho potlakisa</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Kgutlisa curve ya sephetho</value></data>
   <data name="Pad_ResetGyroEasyAimThreshold" xml:space="preserve"><value>Kgutlisa moedi wa ho tobisa habonolo</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Kamehla e butswe</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Ha o ntse o tshwere</value></data>
   <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Konopo efe kapa efe</value></data>
   <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Konopo e nngwe le e nngwe</value></data>
@@ -1899,6 +1907,7 @@
   <data name="Profiles_Load" xml:space="preserve"><value>Bula</value></data>
   <data name="Profiles_BuiltIn" xml:space="preserve"><value>E tlang le lenaneo</value></data>
   <data name="Profiles_Active" xml:space="preserve"><value>E sebetsang</value></data>
+  <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Tse ding bakeng sa {0}</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_SaveAs" xml:space="preserve"><value>Boloka jwalo ka profaele</value></data>
@@ -2003,6 +2012,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Kgutlisa mokgwa wa LED ya ho kgutsisa</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Kgutlisa nako</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Kgutlisa kganya</value></data>
+  <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Kgutlisa kutlo</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Kgutlisa moedi wa tlase ho isa bohareng</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Kgutlisa moedi wa bohareng ho isa hodimo</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Kgutlisa bophara ba crossfade</value></data>
@@ -2226,6 +2236,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <!-- ═══ Audio Bass Rumble ═══ -->
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Motheo</value></data>
+  <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Lokisa Motheo</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Lebitso la layer</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Lebitso</value></data>
@@ -2782,6 +2793,8 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>E sebediswa ke mapping kapa macro</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menyu {0} Sele {1}</value></data>
   <data name="Pad_RumbleAudio_Test" xml:space="preserve"><value>Leka</value></data>
+  <data name="Pad_RumbleAudio_ResetVoiceTriggerLeft" xml:space="preserve"><value>Seta botjha trigger ya letshehadi</value></data>
+  <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Seta botjha trigger ya letona</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Emisa</value></data>
   <data name="Mapping_AnyNfcTag" xml:space="preserve"><value>Tag efe kapa efe ya NFC</value></data>
   <data name="Mapping_NfcTagNamed" xml:space="preserve"><value>Tag ya NFC: {0}</value></data>
@@ -3639,6 +3652,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Ho thothomela ha trigger ho tswa ho bass ya modumo</value></data>
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Tsamaisa di-motor tsa trigger ka bass ya modumo wa sistimi.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Tsamaisa di-motor tsa trigger ka modumo</value></data>
+  <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bass cutoff (Hz)</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger ya letshehadi</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger ya letona</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Di-deadzone tsa ho sekama, Nqa ya controller</value></data>
@@ -3866,6 +3880,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Sedikadikwe</value></data>
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Letheba</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Setshwantsho</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Phapang e otlolohileng</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Botenya</value></data>
   <data name="Extras_Crosshair_Gap" xml:space="preserve"><value>Sekgeo</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Letheba la bohareng</value></data>
@@ -4276,7 +4291,9 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>E kgetha kenyo e nngwe e tla emelwa.</value></data>
   <data name="Mapping_SourceCurve" xml:space="preserve"><value>Curve</value></data>
   <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>E phahamisa palo ya kenyo ena ho matla ana pele e kganna sephetho. 0 le 1 di e tlohela e otlolohile. Ka hodimo ho 1 e lieha haufi le bohareng.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Sebopeho sa deadzone</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Off e tlohela ho bala jwalo ka ha ho le jwalo. Axial e lekanya axis ena feela. Radial e lekanya dikarolo tse pedi tsa stick hammoho.</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone e ka hare</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Ka tlase ho karolo ena ya motsamao, kenyo e balwa e le bohareng.</value></data>
   <data name="Mapping_GyroTiltX" xml:space="preserve"><value>Ho sekamisa gyro X</value></data>
   <data name="Mapping_GyroTiltY" xml:space="preserve"><value>Ho sekamisa gyro Y</value></data>
@@ -4638,6 +4655,8 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>E bontsha pad ya Touch Controller ha macro ena e ntse e tshwerwe. E lokise leqepheng la Touch Controller.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Hlophisa</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Dikonopo</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stick ya letshehadi</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Stick ya letona</value></data>
   <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Ditrigger</value></data>
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Tsamaisa disebediswa tsena</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Ho entswe</value></data>
@@ -4680,7 +4699,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faele ena e arola di-controller tse pedi. Ho PadForge, controller efe kapa efe ho slot e sebedisa dimmapping tsena.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Lebelo la motsamao kapa flick ha di a tla.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tsena ha di a tla. Di behe tlasa Motsamao le ho Ama.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ha ho letho faeleng ena le bulang layer ena. Tlasa Dikhokahanyo, tobetsa ka ho le letona layer mme o kgethe Lokisa activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ha ho input e bulang layer ena hajwale. Tlasa Dikhokahanyo, tobetsa ka ho le letona layer mme o kgethe Lokisa activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows e ne e beha pointer moo stick e supang teng. Ho PadForge stick e tsamaisa pointer.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} e bala stick pele ho ho potoloha ha yona. DS4Windows e ne e e bala ka mora.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} e bala sekgutlo sa stick pele ho dibaka le curve ya yona. DS4Windows e ne e se bala ka mora.</value></data>
@@ -5414,6 +5433,7 @@ Kopi ya version e fetileng e foldareng ena: {1}</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Lebitso la sesebediswa se abetsweng le di-controller tsa virtual tseo se di tsamaisang, ha se hokahana.</value></data>
   <data name="Ds3Pair_PackageRefused" xml:space="preserve"><value>Windows e hanne driver ya USB ya PadForge PC ena, mme driver ya WinUSB ya Windows ka boyona le yona ha e a ka ya nka controller.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ha e kgone ho bala skrine PC ena hona jwale mme e ntse e leka. Save a Snapshot ho Disetting e ngola lebaka.</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Reset ho boreledisa</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Sesebediswa sa ho bapala se amohelang medumo ya ho thothomela. Ya kamehla ya sistimi e latela sesebediswa sa ho bapala sa kamehla sa Windows. Haeba sesebediswa se kgethilweng se nyamela, audio e dula e timile ho fihlela se kgutla.</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge e sebedisa HIDMaestro mme ha e sa hloka di-driver tsa kgale: {0}.
 

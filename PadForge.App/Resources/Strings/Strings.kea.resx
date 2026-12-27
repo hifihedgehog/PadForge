@@ -1599,6 +1599,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Ripoi diflekson</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ripoi Adisiona muvimentu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ripoi stilu</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Ripoi Ta abri ku</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ripoi Dirijí ku</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ripoi X personalizadu</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ripoi Y personalizadu</value></data>
@@ -2033,6 +2034,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Macro_CursorClampInsetY_Label" xml:space="preserve"><value>Margen Y</value></data>
   <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Timenti es sta ativu, PadForge ta skrebe pozison di kursor tudu kuadru. Jogu ki ta movi kursor es propi podi interferi.</value></data>
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Manti</value></data>
+  <data name="Macro_RumbleHold_Sticky" xml:space="preserve"><value>Fixu (Manti)</value></data>
   <data name="Macro_RumbleStrengthLeft_Label" xml:space="preserve"><value>Motor skerdu</value></data>
   <data name="Macro_RumbleStrengthRight_Label" xml:space="preserve"><value>Motor di direita</value></data>
 
@@ -2518,6 +2520,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_StickMomentumGlide_Tooltip" xml:space="preserve"><value>Kantu kursor ta kontinua ta anda dipôs di un lansamentu. Na topu di faxa el ta kontinua ti bu move stick otu bes.</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Velosidadi di mouse X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Velosidadi di mouse Y</value></data>
+  <data name="Mapping_MouseScroll" xml:space="preserve"><value>Rolajen di mouse</value></data>
   <data name="Mapping_MousePositionX" xml:space="preserve"><value>Pozison di mouse X</value></data>
   <data name="Mapping_MousePositionY" xml:space="preserve"><value>Pozison di mouse Y</value></data>
   <data name="Mapping_MouseCursorSensitivity" xml:space="preserve"><value>Sensibilidadi</value></data>
@@ -2742,6 +2745,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_ResetLeftMotor" xml:space="preserve"><value>Ripoi motor di skerda</value></data>
   <data name="Pad_ResetRightMotor" xml:space="preserve"><value>Ripoi motor di direita</value></data>
   <data name="Pad_ResetAudioSensitivity" xml:space="preserve"><value>Ripoi sensibilidadi</value></data>
+  <data name="Pad_ResetAudioCutoff" xml:space="preserve"><value>Ripoi korti di baxu</value></data>
   <data name="Pad_ResetAudioLeftMotor" xml:space="preserve"><value>Ripoi motor di skerda</value></data>
   <data name="Pad_ResetAudioRightMotor" xml:space="preserve"><value>Ripoi motor di direita</value></data>
 
@@ -3014,6 +3018,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Faze komandu vibra ku frekuénsia grabi di áudiu di sistema.</value></data>
   <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Ativa vibrason di áudiu</value></data>
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Sensibilidadi</value></data>
+  <data name="Settings_AudioRumble_Cutoff" xml:space="preserve"><value>Korti di baxu (Hz)</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Motor di skerda</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motor di direita</value></data>
   <data name="Settings_AudioRumble_Level" xml:space="preserve"><value>Nível</value></data>
@@ -3613,6 +3618,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="MacroAction_PointerModeSet_Tooltip" xml:space="preserve"><value>Ta difini modu di ponteru di Wii pa kel ki sta skodjedu baxu, pa tudu komandu ku IR na es slot.</value></data>
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Skodji modu di ponteru ki es ason ta aplika.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modu di ponteru</value></data>
+  <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Kamada shift</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Brilhu di LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Muda kamada</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Abri menu</value></data>
@@ -6580,7 +6586,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Es fixeru ta separa dos komandu. Na PadForge, kualker komandu na slot ta dispara es mapiamentus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Velosidadi di muvimentu o flick ka pasa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Es li ka pasa. Konfigura-s baxu di Muvimentu i Toki.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada na es fixeru ka ta abri es kamada. Baxu di Mapiamentus, klika ku boton direitu na kamada i skodje Konfigura ativador.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Inda nenhun entrada ka ta abri es kamada. Baxu di Mapiamentus, klika ku boton direitu na kamada i skodje Konfigura ativador.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ta poi ponteru undi stick ta aponta. Na PadForge, stick ta muve ponteru.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ta lé stick antis di se rotason. DS4Windows ta lé-l dipôs.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ta lé ángulu di stick antis di se zonas i kurva. DS4Windows ta lé-l dipôs.</value></data>

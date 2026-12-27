@@ -6583,7 +6583,7 @@
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Αυτό το αρχείο κρατά δύο χειριστήρια χωριστά. Στο PadForge, οποιοδήποτε χειριστήριο στη θέση ενεργοποιεί αυτές τις αντιστοιχίσεις.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Η ταχύτητα κίνησης ή το απότομο τίναγμα δεν μεταφέρθηκε.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Αυτά δεν μεταφέρθηκαν. Ορίστε τα στην ενότητα Κίνηση και αφή.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Τίποτα σε αυτό το αρχείο δεν ανοίγει αυτό το επίπεδο. Στην ενότητα Αντιστοιχίσεις, κάντε δεξί κλικ στο επίπεδο και επιλέξτε Ρύθμιση ενεργοποιητή.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Καμία είσοδος δεν ανοίγει ακόμη αυτό το επίπεδο. Στην ενότητα Αντιστοιχίσεις, κάντε δεξί κλικ στο επίπεδο και επιλέξτε Ρύθμιση ενεργοποιητή.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Τα κουμπιά του εκτελούν τα εξής όταν πατηθούν: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Συντόμευση προφίλ</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Κάνει ό,τι κάνει μια συντόμευση προφίλ: φορτώνει ένα προφίλ με όνομα, το επόμενο ή το προηγούμενο, εμφανίζει ή αποκρύπτει το παράθυρο, ή απενεργοποιεί και ενεργοποιεί τα εικονικά χειριστήρια.</value></data>

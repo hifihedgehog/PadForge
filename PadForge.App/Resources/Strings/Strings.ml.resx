@@ -6375,7 +6375,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ഈ ഫയൽ രണ്ട് കൺട്രോളറുകളെ വേർതിരിച്ച് നിർത്തുന്നു. PadForge-ൽ സ്ലോട്ടിലെ ഏത് കൺട്രോളറും ഈ മാപ്പിംഗുകൾ പ്രവർത്തിപ്പിക്കുന്നു.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ചലന വേഗതയോ ഫ്ലിക്കോ കൊണ്ടുവന്നില്ല.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ഇവ കൊണ്ടുവന്നില്ല. ചലനം &amp; സ്പർശം എന്നതിന് കീഴിൽ അവ സജ്ജമാക്കുക.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ഈ ഫയലിൽ ഒന്നും ഈ ലെയർ തുറക്കുന്നില്ല. മാപ്പിംഗുകൾക്ക് കീഴിൽ ലെയറിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് ആക്ടിവേറ്റർ ക്രമീകരിക്കുക തിരഞ്ഞെടുക്കുക.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ഒരു ഇൻപുട്ടും ഇതുവരെ ഈ ലെയർ തുറക്കുന്നില്ല. മാപ്പിംഗുകൾക്ക് കീഴിൽ ലെയറിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് ആക്ടിവേറ്റർ ക്രമീകരിക്കുക തിരഞ്ഞെടുക്കുക.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ഗൈറോ ഇടത്തും വലത്തും റോളിൽ നിന്നും, ചായ്വ് യോയിൽ നിന്നും വായിക്കുന്നു, ഇതാണ് reWASD-ന്റെ സ്ഥിരസ്ഥിതി. reWASD-ന്റെ മുൻഗണനകൾക്ക് ഈ രണ്ടും പരസ്പരം മാറ്റാൻ കഴിയും, അവ മാറ്റിയോ എന്ന് ഈ ഫയൽ പറയുന്നില്ല.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ടിൽറ്റ് മോഡിൽ, reWASD-ന്റെ ലീൻ ലംബ അക്ഷത്തിന് ചുറ്റുമുള്ള തിരിവാണ്, ഒരു മോഷൻ സെൻസർ ആ തിരിവിന് ഒരു കോണും നൽകുന്നില്ല.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ടച്ച്പാഡ് ഡയഗണലിനെ ഒരേസമയം രണ്ട് ദിശകളായി വായിക്കുന്നു, ചലനം &amp; സ്പർശം എന്നതിലെ ഡി-പാഡ് മോഡ് 8-വേ ആയിരിക്കുമ്പോൾ മാത്രമേ ടച്ച്പാഡ് അത് റിപ്പോർട്ട് ചെയ്യൂ.</value></data>

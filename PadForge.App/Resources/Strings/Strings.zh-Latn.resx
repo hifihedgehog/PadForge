@@ -6357,7 +6357,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Cǐ wénjiàn bǎ liǎng gè kòngzhìqì fēnkāi. Zài PadForge zhōng, gāi cáowèi shàng de rènhé kòngzhìqì dōu huì chùfā zhèxiē yìngshè.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Yídòng sùdù huò shuǎidòng shèzhì wèi néng dǎorù.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Zhèxiē shèzhì wèi néng dǎorù. Qǐng zài “Tǐgǎn yǔ chùkòng” xià shèzhì.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Cǐ wénjiàn zhōng méiyǒu rènhé nèiróng néng dǎkāi cǐ céng. Qǐng zài “Yìngshè” xià yòujiàn dānjī gāi céng, ránhòu xuǎnzé “Pèizhì chùfāqì”.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Mùqián hái méiyǒu shūrù néng dǎkāi cǐ céng. Qǐng zài “Yìngshè” xià yòujiàn dānjī gāi céng, ránhòu xuǎnzé “Pèizhì chùfāqì”.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge cóng gǔnzhuàn dúqǔ Gyro Left and Right, cóng piānháng dúqǔ Lean, zhè shì reWASD de mòrèn shèzhì. reWASD de Preferences kěyǐ duìhuàn zhè liǎng zhě, ér cǐ wénjiàn méiyǒu shuōmíng shìfǒu duìhuàn guò.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Zài Tilt móshì xià, reWASD de Lean shì rào chuízhí zhóu de zhuǎndòng, ér tǐgǎn chuángǎnqì wúfǎ tígōng zhè zhǒng zhuǎndòng de jiǎodù.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge bǎ chùkòngbǎn de xiéxiàng dúzuò tóngshí de liǎng gè fāngxiàng, ér zhǐyǒu dāng “Tǐgǎn yǔ chùkòng” xià de “Fāngxiàngjiàn móshì” wéi 8 fāngxiàng shí, chùkòngbǎn cái huì bàogào zhè zhǒng qíngkuàng.</value></data>

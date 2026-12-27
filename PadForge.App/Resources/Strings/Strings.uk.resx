@@ -6377,7 +6377,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Цей файл розділяє два контролери. У PadForge ці прив'язки спрацьовує будь-який контролер у слоті.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Швидкість руху або фліку не перенесено.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Це не перенесено. Налаштуйте це в розділі «Рух і дотик».</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ніщо в цьому файлі не відкриває цей шар. У розділі «Прив'язки» клацніть шар правою кнопкою й виберіть «Налаштувати активатор».</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Поки що жоден вхід не відкриває цей шар. У розділі «Прив'язки» клацніть шар правою кнопкою й виберіть «Налаштувати активатор».</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge бере для гіроскопа «Ліворуч і праворуч» із крену, а «Нахил» із рискання, як у reWASD за замовчуванням. Налаштування reWASD можуть поміняти їх місцями, і цей файл не вказує, чи міняли.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>У режимі Tilt «Нахил» reWASD є поворотом навколо вертикальної осі, а датчик руху не дає кута для такого повороту.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge сприймає діагональ сенсорної панелі як два напрямки одночасно, які панель повідомляє лише тоді, коли її «Режим хрестовини» в розділі «Рух і дотик» має значення 8-Way.</value></data>

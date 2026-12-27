@@ -1396,6 +1396,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Reset altura</value></data>
   <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Reset koló</value></data>
   <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Reset saturashon</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Reset suavisamentu</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Paleta</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Agregá kolor</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Reset paleta</value></data>
@@ -1536,6 +1537,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Reset desviashon</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Reset agregá movementu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Reset estilo</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Reset Ta habri ku</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Reset X personalisá</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Reset Y personalisá</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Reset klek</value></data>
@@ -2167,6 +2169,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
 
   <!-- Per-row Reset tooltips -->
   <data name="Pad_ResetTouchpadGestureMode" xml:space="preserve"><value>Reset rekonosé</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Reset tempu di espera</value></data>
   <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Reset swipe den 4 direkshon</value></data>
   <data name="Pad_ResetTouchpadEightWaySwipes" xml:space="preserve"><value>Reset swipe den 8 direkshon</value></data>
   <data name="Pad_ResetTouchpadSwipeDistance" xml:space="preserve"><value>Reset distansia di swipe</value></data>
@@ -2308,6 +2311,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Reset zona morto</value></data>
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Reset akselerashon</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Reset kurva di salida</value></data>
+  <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Reset modo di aktivashon</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Kapa</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>E kapa ku su konfigurashon Gyro On e filanan aki bou ta mustra i kambia.</value></data>
   <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Ora e giroskopio ta traha riba e kapa aki, ademas di e botòn di aktivashon. Un kapa di shift pone na Meskos ku base ta sigui e kapa base.</value></data>
@@ -2339,6 +2343,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Forma di zona morto</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Pagá ta laga e lektura manera e ta. Aksial ta midi e eje aki so. Radial ta midi e par di stick huntu.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Pagá</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Zona morto interior</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Bou di e parti aki di e kurso, e entrada ta lesa komo sentrá.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Multiplikadó di sensibilidat di giroskopio pa kada fuente. 1.0 = e standard di e motor (500°/s → desviashon kompleto). Balornan riba 1.0 ta mas sensibel. Balornan bou di 1.0 ta ménos sensibel.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Multiplikadó di sensibilidat di inklinashon pa kada fuente. 1.0 = 90° di inklinashon pa desviashon kompleto. Balornan riba 1.0 ta yega na desviashon kompleto ku ménos inklinashon.</value></data>
@@ -5175,6 +5180,8 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Punto</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Potrèt</value></data>
   <data name="Extras_Crosshair_Preview" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Desplasamentu horizontal</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Desplasamentu vertikal</value></data>
   <data name="Extras_Crosshair_Gap" xml:space="preserve"><value>Spasio</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Punto sentral</value></data>
   <data name="Extras_Crosshair_TShape" xml:space="preserve"><value>Forma di T</value></data>
@@ -6551,7 +6558,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>E archivo aki ta tene dos kontrol separá. Den PadForge, kualke kontrol riba e slot ta aktivá e asignashonnan aki.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>E velosidat di movementu òf e flick no a wòrdu importá.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Esakinan no a wòrdu importá. Konfigurá nan bou di Movementu i toke.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada den e archivo aki ta habri e kapa aki. Bou di Asignashonnan, klik drechi riba e kapa i skohe Konfigurá aktivadó.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ainda ningun entrada no ta habri e kapa aki. Bou di Asignashonnan, klik drechi riba e kapa i skohe Konfigurá aktivadó.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ta lesa Gyro Left i Right for di roll i Lean for di yaw, e default di reWASD. E Preferences di reWASD por kambia e dos di lugá, i e archivo aki no ta bisa si nan a wòrdu kambiá.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Den modo Tilt, Lean di reWASD ta un bolta rònt di e eje vertikal, i un sensor di movementu no ta duna ningun angulo pa e bolta ei.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ta lesa un diagonal di touchpad komo dos direkshon na mes momentu, loke e touchpad ta reportá solamente ora su Modo di D-pad bou di Movementu i toke ta 8-Way.</value></data>

@@ -2987,8 +2987,8 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeLeft" xml:space="preserve"><value>Deslizar con dos dedos hacia la izquierda</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerSwipeRight" xml:space="preserve"><value>Deslizar con dos dedos hacia la derecha</value></data>
   <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Toque con dos dedos</value></data>
-  <data name="Mapping_TouchpadGesture_StickX" xml:space="preserve"><value>Stick X</value></data>
-  <data name="Mapping_TouchpadGesture_StickY" xml:space="preserve"><value>Stick Y</value></data>
+  <data name="Mapping_TouchpadGesture_StickX" xml:space="preserve"><value>Palanca X</value></data>
+  <data name="Mapping_TouchpadGesture_StickY" xml:space="preserve"><value>Palanca Y</value></data>
   <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>Cruceta arriba</value></data>
   <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>Cruceta derecha</value></data>
   <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>Cruceta abajo</value></data>
@@ -6538,7 +6538,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Este archivo mantiene separados dos mandos. En PadForge, cualquier mando de la ranura activa estas asignaciones.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>La velocidad de movimiento o el flick no se trasladaron.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Esto no se trasladó. Configúrelo en Movimiento y tacto.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada en este archivo abre esta capa. En Asignaciones, haga clic derecho en la capa y elija Configurar activador.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ninguna entrada abre todavía esta capa. En Asignaciones, haga clic derecho en la capa y elija Configurar activador.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Sus botones ejecutan esto al pulsarse: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Atajo de perfil</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Hace lo que hace un atajo de perfil: carga un perfil con nombre, el siguiente o el anterior, muestra u oculta la ventana, o apaga y enciende los mandos virtuales.</value></data>

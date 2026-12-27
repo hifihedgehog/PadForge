@@ -6349,7 +6349,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dan il-fajl iżomm żewġ kontrolluri separati. F'PadForge, kwalunkwe kontrollur fuq is-slot jattiva dawn il-mappjar.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Il-veloċità tal-moviment jew il-flick ma ġewx importati.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dawn ma ġewx importati. Issettjahom taħt Moviment u Mess.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Xejn f'dan il-fajl ma jiftaħ dan is-saff. Taħt Mappjar, ikklikkja bil-lemin fuq is-saff u agħżel Ikkonfigura l-attivatur.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Għad m'hemm l-ebda input li jiftaħ dan is-saff. Taħt Mappjar, ikklikkja bil-lemin fuq is-saff u agħżel Ikkonfigura l-attivatur.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge jaqra Gyro Left and Right mir-roll u Lean mill-yaw, id-default ta' reWASD. Il-Preferences ta' reWASD jistgħu jbiddlu t-tnejn, u dan il-fajl ma jgħidx jekk inbidlux.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Fil-modalità Tilt, il-Lean ta' reWASD huwa dawra madwar l-assi vertikali, u sensor tal-moviment ma jagħti l-ebda angolu għal dik id-dawra.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge jaqra dijagonali tat-touchpad bħala żewġ direzzjonijiet f'daqqa, li t-touchpad jirrapporta biss meta Modalità tad-D-pad tiegħu taħt Moviment u Mess tkun 8-Way.</value></data>

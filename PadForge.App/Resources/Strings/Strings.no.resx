@@ -6583,7 +6583,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Denne filen holder to kontrollere adskilt. I PadForge utløser enhver kontroller på sporet disse tilordningene.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Bevegelseshastigheten eller rykket kom ikke med.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Disse kom ikke med. Sett dem under Bevegelse og berøring.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ingenting i denne filen åpner dette laget. Høyreklikk på laget under Tilordninger, og velg Konfigurer aktivator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ingen inndatakilde åpner dette laget ennå. Høyreklikk på laget under Tilordninger, og velg Konfigurer aktivator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Knappene kjører disse når de trykkes: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profilsnarvei</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Gjør det en profilsnarvei gjør: laster en navngitt profil, den neste eller den forrige, viser eller skjuler vinduet, eller slår de virtuelle kontrollerne av og på.</value></data>

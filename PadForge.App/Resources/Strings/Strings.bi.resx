@@ -130,6 +130,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Kiboad + Maos</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -848,7 +849,7 @@
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Ol aekon blong stik mo triga we oli kam long “Xbox Series Button Icons and Controls” blong Zacksly.</value></data>
   <data name="About_QDollarDesc" xml:space="preserve"><value>Tul blong tajpad we i faenem ol sep (Sakel / Skwea / Traengel / Z / Jek mak mo ol gesja we yu rekodem). Wan C# vesen we i kam long JavaScript referens blong Magrofuoco, Vatavu, Anthony mo Wobbrock.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
-  <data name="About_QmkDesc" xml:space="preserve"><value>Ples blong ol ki mo ol ki blong fas leya blong ol kiboad we Keyboard + Mouse lukluk fastaem i droem, we oli kam long leaot data blong QMK mo QMK fork blong Keychron.</value></data>
+  <data name="About_QmkDesc" xml:space="preserve"><value>Ples blong ol ki mo ol ki blong fas leya blong ol kiboad we Kiboad + Maos lukluk fastaem i droem, we oli kam long leaot data blong QMK mo QMK fork blong Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_GestureSignDesc" xml:space="preserve"><value>Fasin blong kaontem skoa long angular margin we i ron tugeta wetem point cloud matcher long ol sep blong wan fingga. I yusum aedia blong skoa long PointPatternAnalyzer blong GestureSign long niu C#. Dokumentesen nomo.</value></data>
   <data name="About_License" xml:space="preserve"><value>Laesens</value></data>
@@ -1070,7 +1071,7 @@
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge i muvum risiva ia i go long WinUSB draeva blong Windows blong i save ridim ol chatpad mo ol uDraw tablet. Evri kontrola mo hedset long risiva i muv wetem hem, i wok nomo taem PadForge i ran, mo yu mas asaenem long slot blong hem bakegen. Putum bak draeva blong Windows long pej ia eni taem.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge i muvum bes stesen i go long WinUSB draeva blong Windows blong i save ridim ol gempad. Afta, Intel waeles kiboad long hem i stop blong taep long Windows. Putum bak draeva blong Windows long pej ia eni taem.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge i muvum ol ki blong miusik i go long WinUSB draeva blong Windows blong i save ridim olgeta. Afta, ol media ki mo slip ki blong kiboad oli stop blong wok long Windows, mo ol ki blong taep oli wok yet. Putum bak draeva blong Windows long pej ia eni taem.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge i muvum maos ia i go long WinUSB draeva blong Windows blong i save plei seksek long hem. Afta, Windows i stop blong yusum maos ia olsem poenta kasem we yu putum bak draeva blong hem. PadForge i muvum poenta wetem hem nomo taem PadForge i ran mo maos i asaen long wan Keyboard + Mouse virtual kontrola. Putum bak draeva blong Windows long pej ia eni taem.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge i muvum maos ia i go long WinUSB draeva blong Windows blong i save plei seksek long hem. Afta, Windows i stop blong yusum maos ia olsem poenta kasem we yu putum bak draeva blong hem. PadForge i muvum poenta wetem hem nomo taem PadForge i ran mo maos i asaen long wan Kiboad + Maos virtual kontrola. Putum bak draeva blong Windows long pej ia eni taem.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Jenisim draeva</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Jenisim draeva blong {0}…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} i stap long draeva blong PadForge.</value></data>
@@ -1189,6 +1190,7 @@
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Wok blong mota blong triga</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Raw valiu blong aksis</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Putum bak Impulse triga</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Putum bak olgeta strong</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Putum bak lef triga</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Putum bak raet triga</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Rod blong triga</value></data>
@@ -2152,6 +2154,7 @@
   <data name="Pad_ResetTouchpadPointerResponse" xml:space="preserve"><value>Putum bak ansa</value></data>
   <data name="Pad_ResetTouchpadTrackpadThreshold" xml:space="preserve"><value>Putum bak threshold blong spid</value></data>
   <data name="Pad_ResetTouchpadTrackpadPadWidth" xml:space="preserve"><value>Putum bak waed blong pad</value></data>
+  <data name="Pad_ResetTouchpadMouseAcceleration" xml:space="preserve"><value>Putum bak akselereisen</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>Putum bak waed blong eria</value></data>
   <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>Putum bak haet blong eria</value></data>
   <data name="Pad_ResetTouchpadPointerRegionCenterX" xml:space="preserve"><value>Putum bak medel blong eria X</value></data>
@@ -2365,8 +2368,10 @@
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Aotput i kasem fulwan long hamas ia blong muv. 100% i minim of.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti-dedzon</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Aotput i stat long hamas ia stret taem input i muv. 0 i minim of.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Sep blong dedzon</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Of i livim rid olsem. Axial i mesurem aksis ia hem wan. Radial i mesurem tufala aksis blong stik tugeta.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Of</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Dedzon insaed</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Daon long hamas ia blong muvmen, input i ridim olsem i stap long medel.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Sensitiviti blong gyro blong evri sos. 1.0 = stat blong enjin (500°/s → ful muvmen). Namba antap long 1.0 i moa sensitiv. Namba andanit long 1.0 i les sensitiv.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Sensitiviti blong tilt blong evri sos. 1.0 = 90° blong tilt blong ful muvmen. Namba antap long 1.0 i kasem ful muvmen wetem smol tilt nomo.</value></data>
@@ -3978,7 +3983,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>USB transpot we Vadym Hrynchyshyn i mekem blong ol HIDMaestro kontrola we oli USB divaes: evri virtual kontrola long Windows on ARM, mo long x64 ol kontrola we oli joen, Steam Controller (2026), profael Xbox One S: Full mo ol fom blong Joy-Con Charging Grip. HIDMaestro i karem draeva blong host kontrola blong hem mo wan filta draeva blong rut hab, i ranem filta long rut hab blong host kontrola blong hem nomo, mo i instolem tufala fastaem we wan long ol kontrola ia i kamaot.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve"><value>Jusum wanem haf blong slot ia i wok. Taem yu tanem wan haf i of, ol lae blong hem i haed mo hem i no sendem samting, be i kipim ol mapping blong hem, ale taem yu tanem i on bakegen olgeta oli kambak.</value></data>
-  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Keyboard + Mouse</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Kiboad + Maos</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Maos nomo</value>
   </data>
@@ -4596,6 +4601,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Ol ki</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Evri laet</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>I no gat ki we yu jusum, ale aksen i no laetem wan samting.</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Blong wan taem we yu setem</value></data>
   <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Taem yu holem triga blong makro</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Taem</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Kipim kala blong olgeta</value></data>
@@ -4980,6 +4986,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Taem yu lukluk ol konfig blong komuniti, PadForge i joen stret long Steam, taem yu lukaotem nomo, neva taem hem i stat.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Yusum ol konfig blong komuniti</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>I kam</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>I jusum virtual kontrola we i kasem ol baton mo ol stik blong konfig. Ol ki mo maos blong konfig oli go oltaem long wan Kiboad + Maos kontrola.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Ol layer</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Klin</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Haf</value></data>
@@ -5676,6 +5683,8 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>I soem wan ped long Taj kontrola mo i tanem i on: ped we i gat wan nem, nekswan ped o hemia bifo.</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>I soem ped blong Taj kontrola taem yu holem makro ia. Setemap long pej blong Taj kontrola.</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Ol baton</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Lef stik</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Raet stik</value></data>
   <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Ol triga</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Finis</value></data>
   <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Presem</value></data>
@@ -5704,6 +5713,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Seting ia i no kam tru: {0}</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fael ia i kipim tu kontrola i stap seperet. Long PadForge, eni kontrola long slot i mekem ol map ia i wok.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ol samting ia oli no kam tru. Setem olgeta aninit long Muv mo taj.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>I no gat input we i openem layer ia yet. Long Ol mapping, raet-kilik long layer mo jusum Setemap aktiveta.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows i putum poenta long ples we stik i poen long hem. Long PadForge, stik i muvum poenta.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX i no givim yunit blong samting ia, ale PadForge i yusum yunit blong hem.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX i no talemaot wanem seting {0} blong hem i mekem, ale PadForge i yusum fasin blong hem.</value></data>
@@ -5724,6 +5734,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Hem i asainem {0} long ol slot blong hem taem i lod.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Hem i asainem {0} mo {1} long ol slot blong hem taem i lod.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Ol baton blong hem oli ronem ol samting ia taem yu presem: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Makem Rekoding</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Kasem nekis presem</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Pulum Fulwan</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Hem i statem program ia taem i lod: {0}.</value></data>
@@ -5778,6 +5789,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Putum bak leaot</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Openem wetem</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Sem input i klosem kiboad, sapos wan kontrol blong kiboad i no yusum hem tu. Sapos i emti, i no gat input blong hem wan we i openem.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Putum bak Openem wetem</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openem blong ol boks blong raet</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol aplikesen blong Windows mo ol braosa, i no nidim baton. Ol gem oli droem ol boks blong raet blong olgeta, mo ol boks ia oli no openem kiboad.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
@@ -5794,7 +5806,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Presem wan input long eni divaes blong slot ia</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kiboad</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Sem kiboad olsem {0}</value></data>
-  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kiboad blong wan slot we i no moa Keyboard + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kiboad blong wan slot we i no moa Kiboad + Maos</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (i no stap long PC ia)</value></data>
   <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 kasem F12 mo Delete. Ki Fn long kiboad i jenisim tu.</value></data>
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pej blong ol simbol</value></data>

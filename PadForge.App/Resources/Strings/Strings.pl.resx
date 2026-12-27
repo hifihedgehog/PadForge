@@ -6583,7 +6583,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ten plik rozdziela dwa kontrolery. W PadForge każdy kontroler przypisany do slotu uruchamia te mapowania.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Prędkość ruchu lub szybki ruch nie zostały przeniesione.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Te ustawienia nie zostały przeniesione. Ustaw je w sekcji Ruch i dotyk.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nic w tym pliku nie otwiera tej warstwy. W sekcji Mapowania kliknij warstwę prawym przyciskiem myszy i wybierz Konfiguruj aktywator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Żadne wejście nie otwiera jeszcze tej warstwy. W sekcji Mapowania kliknij warstwę prawym przyciskiem myszy i wybierz Konfiguruj aktywator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Jego przyciski uruchamiają po naciśnięciu: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Skrót profilu</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Robi to, co skrót profilu: wczytuje wskazany profil, następny lub poprzedni, pokazuje albo ukrywa okno, albo wyłącza i włącza wirtualne kontrolery.</value></data>

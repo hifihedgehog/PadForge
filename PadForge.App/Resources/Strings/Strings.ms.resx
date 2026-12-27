@@ -6384,7 +6384,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fail ini mengasingkan dua pengawal. Dalam PadForge, mana-mana pengawal pada slot mencetuskan pemetaan ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kelajuan gerakan atau lenturan tidak turut dibawa masuk.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ini tidak turut dibawa masuk. Tetapkannya di bawah Gerakan &amp; Sentuhan.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tiada apa-apa dalam fail ini yang membuka lapisan ini. Di bawah Pemetaan, klik kanan lapisan dan pilih Konfigurasikan Pengaktif.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Belum ada input yang membuka lapisan ini. Di bawah Pemetaan, klik kanan lapisan dan pilih Konfigurasikan Pengaktif.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge membaca Giro Kiri dan Kanan daripada golek dan Condong daripada yaw, lalai reWASD. Preferences reWASD boleh menukar keduanya, dan fail ini tidak menyatakan sama ada ia ditukar.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Dalam mod Tilt, Condong reWASD ialah pusingan mengelilingi paksi menegak, dan penderia gerakan tidak memberikan sudut untuk pusingan itu.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge membaca pepenjuru pad sentuh sebagai dua arah serentak, yang hanya dilaporkan oleh pad sentuh apabila Mod D-pad di bawah Gerakan &amp; Sentuhan ialah 8-Way.</value></data>

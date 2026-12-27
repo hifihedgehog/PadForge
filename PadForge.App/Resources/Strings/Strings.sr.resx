@@ -6583,7 +6583,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ова датотека раздваја два контролера. У PadForge-у ова мапирања активира било који контролер на слоту.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Брзина кретања или брзи покрет нису пренети.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ово није пренето. Подесите то у одељку „Покрет и додир“.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ништа у овој датотеци не отвара овај слој. У одељку „Мапирања“ кликните десним тастером на слој и изаберите „Подеси активатор“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Још ниједан улаз не отвара овај слој. У одељку „Мапирања“ кликните десним тастером на слој и изаберите „Подеси активатор“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Његова дугмад при притиску покрећу следеће: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Пречица профила</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Ради оно што ради пречица профила: учитава именовани профил, следећи или претходни, приказује или сакрива прозор, или искључује и укључује виртуелне контролере.</value></data>

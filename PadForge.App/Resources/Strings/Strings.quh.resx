@@ -125,6 +125,7 @@
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_Extended" xml:space="preserve"><value>Mast'arisqa</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Teclado + mouse</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -660,6 +661,7 @@
   <data name="DevObj_ConsumerCalculator" xml:space="preserve"><value>Calculadora</value></data>
   <data name="DevObj_ConsumerFileBrowser" xml:space="preserve"><value>Archivokunata qhawana</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Maskhay</value></data>
+  <data name="DevObj_ConsumerBrowserHome" xml:space="preserve"><value>Navegador: qallariy p'anqa</value></data>
   <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Navegador qhipaman</value></data>
   <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Navegador ñawpaqman</value></data>
   <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Navegadorta sayachiy</value></data>
@@ -737,6 +739,7 @@
   <data name="Pad_TriggerRouting_Scale" xml:space="preserve"><value>Escala</value></data>
   <data name="Pad_TriggerRouting_Activator" xml:space="preserve"><value>Activador</value></data>
   <data name="Pad_TriggerRouting_ActivatorMode" xml:space="preserve"><value>Activador modo</value></data>
+  <data name="Pad_TriggerRouting_ActivatorMode_AlwaysOn" xml:space="preserve"><value>Sapa kuti hap'ichisqa</value></data>
   <data name="Pad_ResetTriggerRouteActivator" xml:space="preserve"><value>Activadorta ñawpaqman kutichiy</value></data>
   <data name="Pad_ResetTriggerRouteSource" xml:space="preserve"><value>Fuenteta ñawpaqman kutichiy</value></data>
   <data name="Pad_ResetTriggerRouteMode" xml:space="preserve"><value>Modota ñawpaqman kutichiy</value></data>
@@ -750,6 +753,7 @@
   <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Paña gatillota ñawpaqman kutichiy</value></data>
   <data name="Pad_AudioTriggerRumble_Header" xml:space="preserve"><value>Audio bajomanta gatillo vibración</value></data>
   <data name="Pad_AudioTriggerRumble_Sensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
+  <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Bajo corte (Hz)</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Lluq'i gatillo</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Paña gatillo</value></data>
   <data name="Pad_AudioTriggerRumble_Level" xml:space="preserve"><value>Nivel</value></data>
@@ -847,6 +851,7 @@
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>K'anchay</value></data>
   <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Pantallap llimp'in</value></data>
   <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Principal pantalla</value></data>
   <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Pantalla {0} (mana tinkisqachu)</value></data>
   <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Tukuy pantalla</value></data>
@@ -1097,6 +1102,7 @@
   <data name="Pad_More_Stick" xml:space="preserve"><value>Chawpi allinchaykuna, zona muertapa rikch'aynin, sapa ejepaq chaninkuna, curvakuna, Rango, volante</value></data>
   <data name="Pad_More_Trigger" xml:space="preserve"><value>Rango yupaykunapi, raw chaninkuna</value></data>
   <data name="Pad_Sticks_Section_Range" xml:space="preserve"><value>Rango</value></data>
+  <data name="Pad_DeadZoneShape" xml:space="preserve"><value>Zona muertap forman</value></data>
   <data name="Pad_DZScaledRadial" xml:space="preserve"><value>Radial escalado</value></data>
   <data name="Pad_DZRadial" xml:space="preserve"><value>Radial</value></data>
   <data name="Pad_DZAxial" xml:space="preserve"><value>Axial</value></data>
@@ -1332,6 +1338,7 @@
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>1 ruk'ana</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>{0} ruk'ana</value></data>
   <data name="Pad_TouchpadStick_FoldHint" xml:space="preserve"><value>Touchpadta palanca utaq D-pad hina llamk'achiy</value></data>
+  <data name="Pad_Touchpad_StickInnerDeadzone" xml:space="preserve"><value>Ukhu zona muerta</value></data>
   <data name="Pad_Touchpad_StickDPadMode_Label" xml:space="preserve"><value>D-pad modo</value></data>
   <data name="Pad_Touchpad_StickDPadMode_FourWay" xml:space="preserve"><value>4 ladoman</value></data>
   <data name="Pad_Touchpad_StickDPadMode_EightWay" xml:space="preserve"><value>8 ladoman</value></data>
@@ -1368,6 +1375,7 @@
   <data name="Pad_ResetTouchpadSyntheticPressureEnabled" xml:space="preserve"><value>Ñawpaqman kutichiy: presión sintética hap'ichiy</value></data>
   <data name="Pad_ResetTouchpadSyntheticTouchLevel" xml:space="preserve"><value>Ñawpaqman kutichiy: llamiy presión nivel</value></data>
   <data name="Pad_ResetTouchpadGesturesEnabled" xml:space="preserve"><value>Ñawpaqman kutichiy: gestokuna hap'ichisqa</value></data>
+  <data name="Pad_ResetTouchpadCooldownMs" xml:space="preserve"><value>Samariyta ñawpaqman kutichiy</value></data>
   <data name="Pad_ResetTouchpadRadialZones" xml:space="preserve"><value>Ñawpaqman kutichiy: radial zonakuna</value></data>
   <data name="Pad_ResetTouchpadRadialCenterDeadzone" xml:space="preserve"><value>Ñawpaqman kutichiy: chawpi zona muerta</value></data>
   <data name="Pad_ResetTouchpadTaps" xml:space="preserve"><value>Ñawpaqman kutichiy: llamiy / Iskay llamiy / Kimsa llamiy</value></data>
@@ -1479,6 +1487,7 @@
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Zona muertata ñawpaqman kutichiy</value></data>
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Ñawpaqman kutichiy: aceleración</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Ñawpaqman kutichiy: salida curva</value></data>
+  <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Ñawpaqman kutichiy: activay modo</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Capa</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Gyro hap'ichisqa</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Sapa kuti hap'ichisqa</value></data>
@@ -2960,6 +2969,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box referenciakuna</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn-pa USB transporten, USB dispositivo kaq HIDMaestro controlkunapaq: Windows on ARM-pi sapa virtual control, x64-pitaq compuesto controlkuna, Steam Controller (2026), Xbox One S: Full perfil, Joy-Con Charging Grip formakunapas. HIDMaestro host controller controladorninta, concentrador raíz filtro controladornintapas apan, filtrotaqa kikin host controllerninpa concentrador raíznillanpi purichin, iskayninta instalantaq kay controlkunamanta huk ñawpaq kutipi ruwasqa kaqtin.</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Teclado + mouse</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>Mouse sapalla</value>
   </data>
@@ -3421,6 +3431,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Llapan k'anchaykuna</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Mana teclakuna akllasqachu, chaymi accionqa mana imatapas k'anchachinchu.</value></data>
   <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Churasqa tiempopaq</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Macrop activadornin hap'isqa kachkaptin</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Llimp'inkunata waqaychay</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Wak</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, número {1}</value></data>
@@ -3702,6 +3714,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Muyu</value></data>
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Punto</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Rikch'ay</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Horizontal desplazamiento</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Vertical desplazamiento</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Chawpi punto</value></data>
   <data name="Extras_Crosshair_Radius" xml:space="preserve"><value>Radio</value></data>
   <data name="Extras_Crosshair_SidesHint" xml:space="preserve"><value>64 nisqapi anilloqa muyu kachkan.</value></data>
@@ -3774,7 +3788,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge nisqaqa kay receptorta Windows-pa WinUSB driverninman astan, chatpadkunata uDraw tabletakunatawan ñawinchanampaq. Receptorpi kaq sapa control, sapa headsettaq paywan kuska astakun, PadForge purichkaqtillan llamk'an, slotninmantaq watiqmanta asignanayki tiyan. Windows driverta kay paginamanta ima pachapas kutichiy.</value></data>
   <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge nisqaqa base estacionta Windows-pa WinUSB driverninman astan, gamepadkunata ñawinchanampaq. Chaymantaqa chaypi kaq Intel mana cableyuq tecladoqa Windows-pi qillqayta saqin. Windows driverta kay paginamanta ima pachapas kutichiy.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge nisqaqa musika teclakunata Windows-pa WinUSB driverninman astan, ñawinchanampaq. Chaymantaqa tecladopa multimedia teclankuna puñuy teclantaq Windows-pi mana llamk'anñachu, qillqana teclankunataq llamk'allanpuni. Windows driverta kay paginamanta ima pachapas kutichiy.</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge nisqaqa kay mouseta Windows-pa WinUSB driverninman astan, vibracionta chaypi ruwanampaq. Chaymantaqa Windows kay mouseta puntero hina mana llamk'achinñachu, driverni kutichisqa kanankama. PadForge nisqaqa punterota chaywan kuyuchin, PadForge purichkaqtin, mousetaq Keyboard + Mouse control virtualman asignasqa kaqtinlla. Windows driverta kay paginamanta ima pachapas kutichiy.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge nisqaqa kay mouseta Windows-pa WinUSB driverninman astan, vibracionta chaypi ruwanampaq. Chaymantaqa Windows kay mouseta puntero hina mana llamk'achinñachu, driverni kutichisqa kanankama. PadForge nisqaqa punterota chaywan kuyuchin, PadForge purichkaqtin, mousetaq Teclado + mouse control virtualman asignasqa kaqtinlla. Windows driverta kay paginamanta ima pachapas kutichiy.</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Driverta t'ikray</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>{0} nisqapa driverninta t'ikrachkan…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} nisqaqa PadForge nisqapa driverninpi kachkan.</value></data>
@@ -3826,6 +3840,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Workshop_ColdBody" xml:space="preserve"><value>Comunidad configuracionkunata qhawariyqa PadForge-ta Steam-man chiqanta tinkichin, maskaqtiykilla, mana hayk'aqpas qallariypi.</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>Comunidad configuracionkunata hap'ichiy</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Kayman tukun</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Configuracionpa botonninkunata palancankunatapas chaskiq control virtualta akllan. Teclankuna mousenpas sapa kuti Teclado + mouse controlman rinku.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Capakuna</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Ch'uya</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Mana hunt'a</value></data>
@@ -4141,7 +4156,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (máximo {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (máximo {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Mast'arisqa (máximo {0})</value></data>
-  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (máximo {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Teclado + mouse (máximo {0})</value></data>
   <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (mana llamk'achkanchu, Allinchaykunapi Controladorkuna ukhupi Windows MIDI Services nisqata qhaway)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (máximo {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (SteamVR-ta munan)</value></data>
@@ -4644,6 +4659,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Kay configuraciónqa mana pasamurqanchu: {0}</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kuyuy velocidad utaq flick mana pasamurqanchu.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Kaykunaqa mana pasamurqanchu. Kuyuy &amp; Llamiy ukhupi churay.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Manaraq ima entradapas kay capata kichanchu. Asignacionkuna nisqapi, capata mousepa paña botonninwan ñit'iy, hinaspa Activadorta configuray nisqata akllay.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX kayta {0} hina waqaychan, manataq numeronkuna ima niyta munasqanta willanchu.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX kaypaq mana unidadta qunchu, chaymi PadForge kikin unidadninta llank'achin.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX mana {0} configuracionnin ima ruwasqanta willanchu, chaymi PadForge kikinpata llank'achin.</value></data>
@@ -4713,6 +4729,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Rikuchiy utaq pakay</value></data>
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ñawpaqnin</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Qatiqnin</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Qallariyman kutiy</value></data>
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Controlta ñawpaqman kutichiy</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teclado</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kay PC-pi mana kanchu)</value></data>
@@ -5272,6 +5289,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Sapa pulsopa kallpan. 100% nisqapi Steam Controller 2026-pa pulsonqa kikin pulson hina kallpayuq. DualSense utaq DualShock 4-pi, pulsoqa motorkunata pukllaypa vibracionninwan rakinakun, iskayninmanta aswan kallpayuqtaq uyarikun.</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>Huk pukllay kay slotta DualSense virtual hina kamachiptin, huk pukllay mod gatillo efectokunata kachaptin, utaq huk macro Gatillo adaptativo efectota pukllachiptin, vibración hina adaptativo gatillo efectokunaqa kay controlpa impulse trigger motorninkunapi pukllanku. Resistencia hina efectokunaqa mana vibración kaqniyuqchu, manataq kasusqachu.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Llamp'uyachiyta ñawpaqman kutichiy</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Texto cajakunapaq kichay</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplicacionkunapi navegadorkunapipas, mana ima botonniyuq. Pukllaykunaqa kikinkupa texto cajankuta siq'inku, chaykunaqa mana tecladota kichankuchu.</value></data>

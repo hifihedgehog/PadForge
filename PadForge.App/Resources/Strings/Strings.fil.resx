@@ -625,7 +625,7 @@
   <data name="Extras_Magnifier_Card_Main" xml:space="preserve"><value>Ang Ipinapakita Nito</value></data>
   <data name="Extras_Magnifier_Mode" xml:space="preserve"><value>Mode</value></data>
   <data name="Extras_Magnifier_Mode_Lens" xml:space="preserve"><value>Lens</value></data>
-  <data name="Extras_Magnifier_Mode_FullScreen" xml:space="preserve"><value>Full Screen</value></data>
+  <data name="Extras_Magnifier_Mode_FullScreen" xml:space="preserve"><value>Full screen</value></data>
   <data name="Extras_Magnifier_Mode_Spotlight" xml:space="preserve"><value>Spotlight</value></data>
   <data name="Extras_Magnifier_Follow" xml:space="preserve"><value>Igitna Sa</value></data>
   <data name="Extras_Magnifier_Follow_Center" xml:space="preserve"><value>Gitna ng Display</value></data>
@@ -2587,7 +2587,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Macro_MouseMove" xml:space="preserve"><value>Galaw ng Mouse</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Pindot ng Mouse Button</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Bitaw ng Mouse Button</value></data>
-  <data name="Macro_MouseScroll" xml:space="preserve"><value>Mouse Scroll</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Scroll ng Mouse</value></data>
   <data name="Macro_Buttons" xml:space="preserve"><value>Mga Button</value></data>
   <data name="Macro_KeyCombo" xml:space="preserve"><value>Key Combo</value></data>
   <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Key combo sa format na {Key1}{Key2}. Maaaring i-edit.</value></data>
@@ -3740,8 +3740,12 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Key_RightCtrl" xml:space="preserve"><value>Kanang Ctrl</value></data>
   <data name="Key_LeftAlt" xml:space="preserve"><value>Kaliwang Alt</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Kanang Alt</value></data>
+  <data name="Key_BrowserBack" xml:space="preserve"><value>Back ng Browser</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Forward ng Browser</value></data>
+  <data name="Key_BrowserStop" xml:space="preserve"><value>Stop ng Browser</value></data>
   <data name="Key_BrowserSearch" xml:space="preserve"><value>Paghahanap sa Browser</value></data>
   <data name="Key_BrowserFavorites" xml:space="preserve"><value>Mga Paborito sa Browser</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Home ng Browser</value></data>
   <data name="Key_VolumeMute" xml:space="preserve"><value>I-mute ang Volume</value></data>
   <data name="Key_VolumeDown" xml:space="preserve"><value>Hinaan ang Volume</value></data>
   <data name="Key_VolumeUp" xml:space="preserve"><value>Lakasan ang Volume</value></data>
@@ -4052,7 +4056,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Nasa Gitna</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Sa Itaas ng Screen</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Sa Ibaba ng Screen</value></data>
-  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Vertical Offset</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Patayong Offset</value></data>
   <data name="Pad_Pointer_Smoothing" xml:space="preserve"><value>Smoothing</value></data>
   <data name="Pad_Pointer_ModeTitle" xml:space="preserve"><value>Pointer Mode</value></data>
   <data name="Pad_Pointer_Mode_Tooltip" xml:space="preserve"><value>Kung paano minamaneho ng aim ang cursor ng OS. Ang Mouse ay tumuturo nang absolute. Ginagawang makinis na bilis ng cursor ng FPS Mouse ang offset mula sa gitna ng screen. Kinukulong ng mga border mode ang cursor sa 4:3 o 16:9 na rehiyon at idinidikit ito sa gilid habang tumututok ka sa labas nito.</value></data>
@@ -4475,7 +4479,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Dashboard_HeadTrackingOpenXr_Tooltip" xml:space="preserve"><value>Basahin ang posisyon ng VR headset sa pamamagitan ng OpenXR runtime, may SteamVR man o wala. Gumagana kasabay ng iba pang dalawang input.</value></data>
   <data name="Dashboard_HeadTrackingOpenXrRuntime" xml:space="preserve"><value>OpenXR Runtime</value></data>
   <data name="Dashboard_HeadTrackingOpenXrRuntime_Tooltip" xml:space="preserve"><value>Kung aling OpenXR runtime ang babasahan ng headset. Ang pagbabago nito ay para sa PadForge lamang at hindi kailanman sa system default.</value></data>
-  <data name="Dashboard_HeadTrackingOpenXrSystemDefault" xml:space="preserve"><value>System Default</value></data>
+  <data name="Dashboard_HeadTrackingOpenXrSystemDefault" xml:space="preserve"><value>Default ng System</value></data>
   <data name="HeadTracker_StatusOpenXr_Format" xml:space="preserve"><value>Binabasa ang {0}</value></data>
   <data name="HeadTracker_StatusOpenXrWaiting_Format" xml:space="preserve"><value>Hinihintay na mag-ulat ang {0} ng tracked pose</value></data>
   <data name="HeadTracker_StatusOpenXrConnecting" xml:space="preserve"><value>Sinisimulan ang OpenXR session</value></data>
@@ -6212,7 +6216,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pinaghihiwalay ng file na ito ang dalawang controller. Sa PadForge, ang anumang controller sa slot ay nagpapagana ng mga mapping na ito.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hindi dumating ang bilis ng paggalaw o flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hindi dumating ang mga ito. I-set ang mga ito sa Galaw at Touch.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Walang nagbubukas sa layer na ito sa file na ito. Sa ilalim ng Mga Mapping, i-right-click ang layer at piliin ang I-configure ang Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Wala pang input na nagbubukas sa layer na ito. Sa ilalim ng Mga Mapping, i-right-click ang layer at piliin ang I-configure ang Activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Binabasa ng PadForge ang Gyro Left at Right mula sa roll at ang Lean mula sa yaw, ang default ng reWASD. Maaaring ipagpalit ang dalawa sa Preferences ng reWASD, at hindi sinasabi ng file na ito kung ginawa iyon.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Sa Tilt mode, ang Lean ng reWASD ay pag-ikot sa patayong axis, at walang ibinibigay na anggulo ang motion sensor para sa pag-ikot na iyon.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Binabasa ng PadForge ang diagonal ng touchpad bilang dalawang direksyon nang sabay, na iniuulat lang ng touchpad kapag 8-Way ang D-Pad Mode nito sa ilalim ng Galaw at Touch.</value></data>

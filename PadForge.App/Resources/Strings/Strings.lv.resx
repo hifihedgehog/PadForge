@@ -6583,7 +6583,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šajā failā abi kontrolleri ir nošķirti. PadForge šīs piesaistes aktivizē jebkurš slotā esošs kontrolleris.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kustības ātrums vai grūdiens netika pārnests.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tie netika pārnesti. Iestatiet tos sadaļā Kustība un skāriens.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nekas šajā failā neatver šo slāni. Sadaļā Piesaistes ar peles labo pogu noklikšķiniet uz slāņa un izvēlieties Konfigurēt aktivatoru.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Neviena ievade vēl neatver šo slāni. Sadaļā Piesaistes ar peles labo pogu noklikšķiniet uz slāņa un izvēlieties Konfigurēt aktivatoru.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Tā pogas, tās nospiežot, palaiž šo: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profila saīsne</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Veic to pašu, ko profila saīsne: ielādē norādītu profilu, nākamo vai iepriekšējo profilu, parāda vai paslēpj logu, vai izslēdz un ieslēdz virtuālos kontrollerus.</value></data>

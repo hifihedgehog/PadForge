@@ -6538,7 +6538,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Diese Datei hält zwei Controller getrennt. In PadForge löst jeder Controller auf dem Slot diese Zuordnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die Bewegungsgeschwindigkeit oder der Flick wurde nicht übernommen.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Diese wurden nicht übernommen. Stellen Sie sie unter Bewegung &amp; Touch ein.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nichts in dieser Datei öffnet diese Ebene. Klicken Sie unter Zuordnungen mit der rechten Maustaste auf die Ebene und wählen Sie „Aktivator konfigurieren“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Noch keine Eingabe öffnet diese Ebene. Klicken Sie unter Zuordnungen mit der rechten Maustaste auf die Ebene und wählen Sie „Aktivator konfigurieren“.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Seine Tasten führen beim Drücken Folgendes aus: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profil-Shortcut</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Tut, was ein Profil-Shortcut tut: lädt ein benanntes Profil, das nächste oder das vorherige, zeigt oder verbirgt das Fenster oder schaltet die virtuellen Controller aus und wieder ein.</value></data>

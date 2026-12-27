@@ -118,6 +118,7 @@
   <data name="ControllerType_Xbox" xml:space="preserve"><value>Xbox</value></data>
   <data name="ControllerType_PlayStation" xml:space="preserve"><value>PlayStation</value></data>
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
+  <data name="ControllerType_KeyboardMouse" xml:space="preserve"><value>Papa pihi + ʻIole</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
 
@@ -729,6 +730,8 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Pio</value></data>
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Mālamalama</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Papakaumaka nui</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Papakaumaka {0} ({1} x {2})</value></data>
   <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Ka pakuhi holoʻokoʻa</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Luna hema</value></data>
   <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Luna</value></data>
@@ -794,6 +797,7 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Holoi</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Holoi i ka preset?</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Ua holoi ʻia "{0}".</value></data>
+  <data name="ManageProfiles_ImportFromFile" xml:space="preserve"><value>Lawe mai mai kahi faila…</value></data>
   <data name="ManageProfiles_ProblemRefused_Format" xml:space="preserve"><value>Ua hōʻole ʻo HIDMaestro i kēia preset ma {1}: {0}</value></data>
   <data name="ManageProfiles_StatusImportRefused_Format" xml:space="preserve"><value>ʻAʻohe mea i lawe ʻia mai. {0}</value></data>
   <data name="ImportFromDevice_Import" xml:space="preserve"><value>Lawe mai</value></data>
@@ -807,6 +811,8 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>ʻAʻohe</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Pio</value></data>
+  <data name="Pad_Kbm_Socd_Mode_FirstWins_Description" xml:space="preserve"><value>Lanakila mau ke kaomi mua a hiki i ka wā e hoʻokuʻu ʻia ai.</value></data>
+  <data name="Pad_Kbm_Socd_AddPair" xml:space="preserve"><value>Hoʻohui i paʻa</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Hoʻihoʻi i ka sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Hoʻihoʻi i ka deadzone</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>ʻAno</value></data>
@@ -1141,6 +1147,7 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="Pad_Gyro_Curve_Wide" xml:space="preserve"><value>Ākea</value></data>
   <data name="Pad_Gyro_Curve_ExtraWide" xml:space="preserve"><value>Ākea loa</value></data>
   <data name="Pad_Gyro_ResetEngage_All_Tooltip" xml:space="preserve"><value>Hoʻihoʻi i ka hoʻāla</value></data>
+  <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Hoʻihoʻi i ka deadzone</value></data>
   <data name="Pad_ResetGyroEasyAimThreshold" xml:space="preserve"><value>Hoʻihoʻi i ka paepae kuhi maʻalahi</value></data>
   <data name="Pad_ResetGyroAimEngageButton" xml:space="preserve"><value>Hoʻihoʻi i ka pihi hoʻāla kuhi</value></data>
   <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Hoʻihoʻi i ka ʻano hoʻāla</value></data>
@@ -1409,6 +1416,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Key_RightCtrl" xml:space="preserve"><value>Ctrl ʻākau</value></data>
   <data name="Key_LeftAlt" xml:space="preserve"><value>Alt hema</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Alt ʻākau</value></data>
+  <data name="Key_VolumeDown" xml:space="preserve"><value>Hoʻēmi i ka leo</value></data>
+  <data name="Key_VolumeUp" xml:space="preserve"><value>Hoʻonui i ka leo</value></data>
   <data name="Key_LaunchApp1" xml:space="preserve"><value>Hoʻomaka i ka polokalamu 1</value></data>
   <data name="Key_LaunchApp2" xml:space="preserve"><value>Hoʻomaka i ka polokalamu 2</value></data>
   <data name="Mouse_LeftClick" xml:space="preserve"><value>Kaomi hema</value></data>
@@ -1497,6 +1506,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Holo hou</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Leo</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Ma waenakonu</value></data>
+  <data name="Pad_Pointer_Compensation" xml:space="preserve"><value>Neʻe luna lalo</value></data>
   <data name="Pad_Pointer_Smoothing" xml:space="preserve"><value>Hoʻolaumania</value></data>
   <data name="Pad_Pointer_Mode_Mouse" xml:space="preserve"><value>ʻIole</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Leo</value></data>
@@ -1512,6 +1522,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="MacroAction_Type_SoundStop" xml:space="preserve"><value>E hoʻōki i nā kani</value></data>
   <data name="MacroAction_PlaySound_Format" xml:space="preserve"><value>Hoʻokani i {0} ({1}%)</value></data>
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Nānā mua</value></data>
+  <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Hoʻihoʻi i ka ʻano hoʻāla</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>I nā manawa a pau</value></data>
   <data name="Pad_Audio_ToneFilter_Off" xml:space="preserve"><value>Pio</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
@@ -1613,6 +1624,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="VrCtl_Menu" xml:space="preserve"><value>Pihi papa kuhikuhi</value></data>
   <data name="Dashboard_HeadTrackingOpenXrSystemDefault" xml:space="preserve"><value>Paʻamau o ka ʻōnaehana</value></data>
   <data name="HeadTracker_StatusOpenXr_Format" xml:space="preserve"><value>Ke heluhelu nei i {0}</value></data>
+  <data name="HeadTracker_StatusPortInUse_Format" xml:space="preserve"><value>Ke hoʻohana ʻia nei ka port UDP {0} e kekahi polokalamu ʻē aʻe.</value></data>
   <data name="Handheld_Title" xml:space="preserve"><value>Nā pihi i hūnā ʻia</value></data>
   <data name="Handheld_PhasePress" xml:space="preserve"><value>E kaomi a paʻa i ka pihi i kēia manawa.</value></data>
   <data name="Handheld_PhaseRelease" xml:space="preserve"><value>E hoʻokuʻu i ka pihi.</value></data>
@@ -1659,6 +1671,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Wehe i ke kiʻi</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Hoʻololi i ka papa {0}</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness" xml:space="preserve"><value>Mālamalama</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Hoʻihoʻi i ka hoʻolaumania</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>Māmā</value></data>
   <data name="Pad_Mapping_MotionAngle_Name" xml:space="preserve"><value>Huina</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Huli i nā pāʻani</value></data>
@@ -1749,6 +1762,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Pad_Audio_Crossfeed_HighEasy" xml:space="preserve"><value>Kiʻekiʻe (Maʻalahi)</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Ā</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>ʻAno</value></data>
+  <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Alapine (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Holoi</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Lawe mai mai kahi faila…</value></data>
@@ -1787,6 +1801,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, a me AnalogSense</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
+  <data name="Pad_Kbm_Surfaces_Both_Name" xml:space="preserve"><value>Papa pihi + ʻIole</value></data>
   <data name="Pad_Kbm_Surfaces_MouseOnly_Name" xml:space="preserve">
     <value>ʻIole wale nō</value>
   </data>
@@ -1877,6 +1892,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
   <data name="KeyboardScreens_Kind_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7</value></data>
   <data name="KeyboardScreens_Mode_Off" xml:space="preserve"><value>Pio</value></data>
+  <data name="KeyboardScreens_Mode_Lightbar" xml:space="preserve"><value>Waihoʻoluʻu lightbar</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_Off" xml:space="preserve"><value>pio</value></data>
   <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>ma o Logitech Gaming Software</value></data>
@@ -2031,6 +2047,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Nā kukui a pau</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ʻAʻohe pihi i koho ʻia, no laila ʻaʻohe mea e hoʻā ʻia e ka hana.</value></data>
   <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Kaila</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>No kekahi manawa i hoʻonohonoho ʻia</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>I ka wā e paʻa ana ka trigger o ka macro</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Manawa</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Mālama i ko lākou waihoʻoluʻu</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>ʻĒ aʻe</value></data>
@@ -2073,6 +2091,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Pad_Audio_Packages_Create" xml:space="preserve"><value>Hana i pūʻolo…</value></data>
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>ʻAʻohe pūʻolo kani i hoʻohui ʻia.</value></data>
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Nā faila Zip o nā kiʻi no nā keʻena papa kuhikuhi</value></data>
+  <data name="Pad_Menus_IconPackages_Add" xml:space="preserve"><value>Hoʻohui i pūʻolo…</value></data>
+  <data name="Pad_Menus_IconPackages_Create" xml:space="preserve"><value>Hana i pūʻolo…</value></data>
   <data name="Pad_More_ForceFeedback" xml:space="preserve"><value>Ikaika o nā mīkini, haʻalulu trigger, Steering Angle Rumble, Constant Force</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Ikaika o nā trigger, hoʻololi mīkini, haʻalulu trigger adaptive, Constant Trigger Force</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Hana</value></data>
@@ -2175,6 +2195,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Pōʻai</value></data>
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Kiko</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Kiʻi</value></data>
+  <data name="Extras_Crosshair_OffsetX" xml:space="preserve"><value>Neʻe ʻaoʻao</value></data>
+  <data name="Extras_Crosshair_OffsetY" xml:space="preserve"><value>Neʻe luna lalo</value></data>
   <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Mānoanoa</value></data>
   <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Kiko waena</value></data>
   <data name="Extras_Crosshair_Sides" xml:space="preserve"><value>Nā ʻaoʻao</value></data>
@@ -2264,6 +2286,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="GetProfiles_Community" xml:space="preserve"><value>Kaiāulu</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Hoʻohui ka mālama ʻana i kekahi profile maʻamau hiki iā ʻoe ke hoʻoponopono.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Lilo i</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Koho i ka controller virtual e loaʻa ai nā pihi a me nā stick o ka hoʻonohonoho Steam. Hele mau kona mau pihi papa pihi a me kona ʻiole i kekahi controller Papa pihi + ʻIole.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Nā papa</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Hūnā i nā hāmeʻa mai nā pāʻani, Hūnā mau i nā hāmeʻa ma waena o nā hoʻomaka ʻana, Nā polokalamu i ʻae ʻia</value></data>
@@ -2899,6 +2922,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ma ka lima</value></data>
   <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick hema</value></data>
   <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick ʻākau</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Trigger hema</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger ʻākau</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>E wehe iā {0}.</value></data>
   <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>E wehe iā “Hou aku”.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>E koho iā {0}.</value></data>
@@ -2944,6 +2969,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Hoʻonohonoho pihi {0}</value></data>
   <data name="Import_MenuItem_Format" xml:space="preserve"><value>Mea {0}</value></data>
   <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Kaha i ka hoʻopaʻa ʻana</value></data>
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>A hiki i ke kaomi aʻe</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} a hiki i {2}%</value></data>
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Huki mālie</value></data>
@@ -3515,4 +3541,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Hāmeʻa hoʻopuka, nā channel, ikaika, hoʻopuka haʻahaʻa loa, piʻo pane, he kani no kēlā me kēia mīkini</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>I loko o ka hoʻopaʻa ʻana, kākau ʻia ma ke ʻano he pihi hoʻokahi nā pihi hua a me nā pihi helu i heluhelu ʻole ʻia e kekahi mapping, macro a i ʻole hoʻonohonoho ʻē aʻe, a kākau ʻia kēlā me kēia kaomi ma kona manawa ponoʻī. Kākau ʻia nā pihi ʻē aʻe a pau, a me nā pihi a pau i heluhelu ʻia e kekahi mapping, macro a i ʻole hoʻonohonoho ʻē aʻe, e like me ke kaomi ʻia ʻana.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Hoʻokahi wale nō ʻaoʻao o kēia lālani i hoʻonohonoho ʻia. E kaomi e hoʻohui hou i ka hoʻokomo like no ka ʻaoʻao ʻē aʻe.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ʻAʻohe hoʻokomo e wehe ana i kēia papa i kēia manawa. Ma lalo o “Nā mapping”, e kaomi ʻākau i ka papa a e koho iā “Configure Activator”.</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Hoʻoneʻe ʻo PadForge i kēia ʻiole i ka driver WinUSB o Windows i hiki ai iā ia ke hoʻokani i ka rumble ma luna ona. A laila, hoʻōki ʻo Windows i ka hoʻohana ʻana i kēia ʻiole no ke kuhi a hiki i ka hoʻihoʻi ʻia ʻana o kona driver. Hoʻoneʻe ʻo PadForge i ke kuhi me ia i ka wā wale nō e holo ana ʻo PadForge a ua hāʻawi ʻia ka ʻiole i kekahi controller virtual Papa pihi + ʻIole. Hiki ke hoʻihoʻi i ka driver Windows mai kēia ʻaoʻao i kēlā me kēia manawa.</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Hoʻoneʻe ʻo PadForge i nā pihi mele i ka driver WinUSB o Windows i hiki ai iā ia ke heluhelu iā lākou. A laila, pau ka hana ʻana o nā pihi media a me ka pihi hiamoe o ka papa pihi ma Windows, a hana mau nō kona mau pihi kākau. Hiki ke hoʻihoʻi i ka driver Windows mai kēia ʻaoʻao i kēlā me kēia manawa.</value></data>
 </root>

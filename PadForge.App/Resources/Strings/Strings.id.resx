@@ -6583,7 +6583,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>File ini memisahkan dua kontroler. Di PadForge, kontroler mana pun pada slot memicu pemetaan ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kecepatan gerak atau flick tidak terbawa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ini tidak terbawa. Atur di bagian Gerak dan sentuhan.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tidak ada apa pun di file ini yang membuka lapisan ini. Di bagian Pemetaan, klik kanan lapisan itu dan pilih Konfigurasikan aktivator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Belum ada input yang membuka lapisan ini. Di bagian Pemetaan, klik kanan lapisan itu dan pilih Konfigurasikan aktivator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Tombolnya menjalankan ini saat ditekan: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Pintasan profil</value></data>
   <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Melakukan hal yang sama seperti pintasan profil: memuat profil bernama, profil berikutnya atau sebelumnya, menampilkan atau menyembunyikan jendela, atau mematikan dan menyalakan kontroler virtual.</value></data>

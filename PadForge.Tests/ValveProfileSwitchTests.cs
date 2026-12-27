@@ -855,12 +855,12 @@ namespace PadForge.Tests
         {
             var pad = NumberedSlotWithAGamepad(null, out _);
             var probe = new PadViewModel(Pad + 1) { OutputType = VirtualControllerType.Extended };
+            var gamepads = HMaestroProfileCatalog.ExtendedProfiles
+                .Where(p => p.Id != Numbered && !NintendoPreviewMap.IsLettered(p.Id) && HMaestroProfileCatalog.RowsOf(p).Fit(2, 2)).ToList();
             var (first, second) = (
-                from a in HMaestroProfileCatalog.ExtendedProfiles
-                from b in HMaestroProfileCatalog.ExtendedProfiles
-                where a.Id != b.Id && a.Id != Numbered && b.Id != Numbered && a.StickCount == 2 && a.TriggerCount == 2
-                    && !NintendoPreviewMap.IsLettered(a.Id) && !NintendoPreviewMap.IsLettered(b.Id)
-                    && (a.StickCount, a.TriggerCount, a.ButtonCount, a.HasHat) == (b.StickCount, b.TriggerCount, b.ButtonCount, b.HasHat)
+                from a in gamepads
+                from b in gamepads
+                where a.Id != b.Id && (a.ButtonCount, a.HasHat) == (b.ButtonCount, b.HasHat)
                 select (a.Id, b.Id)).First();
             pad.ProfileId = first;
             var before = SettingsManager.SlotMappingSets[Pad].Rows.SelectMany(r => r.Sources).ToList();

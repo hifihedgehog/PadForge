@@ -64,16 +64,17 @@ namespace PadForge.Tests
             InputService.SetIfChanged(slots, 1, 3);
             Assert.Equal(new[] { 1, 3 }, slots);
 
-            var a = new PadForge.Engine.CustomControllerLayout { Axes = 1, Buttons = 2, Povs = 3, Sticks = 4, Triggers = 5, TriggerClickButtonMask = 6 };
+            var a = new PadForge.Engine.CustomControllerLayout { Axes = 1, Buttons = 2, Povs = 3, Sticks = 4, Triggers = 5, TriggerClickButtonMask = 6, AxesThatCountDown = "Z" };
             Assert.True(InputService.SameLayout(a, a));
             foreach (var change in new Func<PadForge.Engine.CustomControllerLayout, PadForge.Engine.CustomControllerLayout>[]
             {
                 l => { l.Axes++; return l; }, l => { l.Buttons++; return l; }, l => { l.Povs++; return l; },
                 l => { l.Sticks++; return l; }, l => { l.Triggers++; return l; }, l => { l.TriggerClickButtonMask++; return l; },
+                l => { l.AxesThatCountDown = "Z Rz"; return l; },
             })
                 Assert.False(InputService.SameLayout(a, change(a)));
             // Every field of the layout is one SameLayout compares.
-            Assert.Equal(6, typeof(PadForge.Engine.CustomControllerLayout).GetFields().Count(f => !f.IsStatic));
+            Assert.Equal(7, typeof(PadForge.Engine.CustomControllerLayout).GetFields().Count(f => !f.IsStatic));
         }
 
         /// <summary>One side of the comparison: a director, the flyout it

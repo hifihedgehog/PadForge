@@ -8567,7 +8567,7 @@ namespace PadForge
                     try
                     {
                         var extCfg = System.Text.Json.JsonSerializer.Deserialize<ViewModels.ExtendedSlotConfigData>(ps.SlotExtendedConfigJson);
-                        _settingsService.ApplyExtendedConfigToSlot(padVm.PadIndex, extCfg);
+                        _settingsService.ApplyExtendedConfigToSlot(padVm.PadIndex, extCfg, srcType, ps.SlotProfileId);
                     }
                     catch { /* malformed payload — Extended layout paste skipped */ }
                 }

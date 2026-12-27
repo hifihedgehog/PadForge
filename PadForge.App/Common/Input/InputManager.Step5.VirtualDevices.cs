@@ -2555,13 +2555,16 @@ namespace PadForge.Common.Input
                             // A persona that builds its own reports takes no
                             // finished frame, whatever its layout counts say.
                             // The raw submit throws on it, and would on every
-                            // poll, so its slot always submits state.
-                            else if (!hmExt.BuildsItsOwnReports && ExtendedReportPacker.NeedsRawReport(layout))
+                            // poll, so its slot always submits state. So does
+                            // the slot of a preset with its own report, which
+                            // has another layout than the counts give (the
+                            // Saitek X52's 34 buttons).
+                            else if (hmExt.ReportFromCounts
+                                && !hmExt.BuildsItsOwnReports && ExtendedReportPacker.NeedsRawReport(layout))
                             {
-                                // Past 32 buttons or one hat the fixed gamepad
-                                // state has nowhere to put the rest, so the
-                                // frame is packed against the descriptor this
-                                // slot's own build emitted and submitted raw.
+                                // Past 32 buttons or one hat the frame is
+                                // packed against the descriptor this slot's own
+                                // build emitted and submitted raw.
                                 int packedLen = ExtendedReportPacker.Pack(
                                     rawOut, layout, _extendedReportScratch);
                                 if (packedLen > 0)
@@ -2571,8 +2574,7 @@ namespace PadForge.Common.Input
                             else
                             hmExt.SubmitRawHidState(
                                 rawOut,
-                                layout.Sticks,
-                                layout.Triggers,
+                                in layout,
                                 // IMU channel (HM v1.3.18): the slot's
                                 // aggregated motion snapshot rides beside
                                 // the raw surface. HasMotion=false (no
@@ -3528,6 +3530,7 @@ namespace PadForge.Common.Input
             }
 
             HMProfile effectiveProfile = baseProfile;
+            bool reportFromCounts = false;
 
             // A profile with its own packer submits a fixed native frame, chosen
             // by profile id in the submit path, so its descriptor is not derived
@@ -3552,8 +3555,9 @@ namespace PadForge.Common.Input
                 int userPovs = layout.Povs;
                 int userButtons = layout.Buttons;
 
-                int profSticks = HMaestroProfileCatalog.SticksOf(baseProfile).Count;
-                int profTriggers = baseProfile.TriggerCount;
+                var profRows = HMaestroProfileCatalog.RowsOf(baseProfile);
+                int profSticks = profRows.Sticks.Length;
+                int profTriggers = profRows.Triggers.Length;
                 int profPovs = baseProfile.HasHat ? 1 : 0;
                 int profButtons = baseProfile.ButtonCount;
 
@@ -3658,6 +3662,7 @@ namespace PadForge.Common.Input
                         }
 
                         effectiveProfile = builder.Build();
+                        reportFromCounts = layoutOverrides || ffbOverrides;
                     }
                     catch (Exception ex)
                     {
@@ -3699,7 +3704,10 @@ namespace PadForge.Common.Input
             // async connect task and the list is the UI thread's to mutate.
             return new HMaestroVirtualController(_hmaestroContext, effectiveProfile, type,
                 HMaestroVirtualController.IdentityKeyForPad(padIndex, type,
-                    SettingsManager.SlotOrders.GetOrderSnapshotFor(type), IdentityKeysOfOthers(padIndex)));
+                    SettingsManager.SlotOrders.GetOrderSnapshotFor(type), IdentityKeysOfOthers(padIndex)))
+            {
+                ReportFromCounts = reportFromCounts,
+            };
         }
 
         /// <summary>The identity keys the other pads' controllers have. Pass 2

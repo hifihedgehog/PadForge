@@ -21,9 +21,15 @@ namespace PadForge.Common.Input
     {
         private readonly HMContext _ctx;
         private readonly HMProfile _profile;
-        private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleStick> _cachedProfileSticks;
-        private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleStick> _declaredSticks;
-        private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleTrigger> _cachedProfileTriggers;
+        // The axes behind the raw rows: the page's, and those of a controller
+        // that was saved with HIDMaestro's lists. BuildRawHidState picks one
+        // by the controller's counts (HMaestroProfileCatalog.RowsFor).
+        private readonly HMaestroProfileCatalog.AxisRows _rows;
+        private readonly HMaestroProfileCatalog.AxisRows _savedRows;
+        // The axes BuildRawHidState turns back, and the names in the slot's
+        // layout they were worked out from (HMaestroProfileCatalog.AxesToTurnBack).
+        private HMAxis[] _turnedBack;
+        private string _turnedBackFor;
         private readonly VirtualControllerType _type;
         private HMController _controller;
         // Where this controller's frames go, set with _controller: the
@@ -172,7 +178,7 @@ namespace PadForge.Common.Input
         // companion zeroed the XInput state after 500 reads of an unchanged
         // SeqNo, and whose driver recycled its handles after every 500 ms
         // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and
-        // 2.4.0 through the bundled 2.4.3 keep that: the companion remaps after
+        // 2.4.0 through the bundled 2.4.4 keep that: the companion remaps after
         // 500 such reads and keeps the last frame's state (companion.c
         // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
         // waits and keeps the frame it read last (driver.c
@@ -252,6 +258,13 @@ namespace PadForge.Common.Input
 
         /// <summary>See <see cref="DeviceBuildsReports"/>.</summary>
         internal bool BuildsItsOwnReports { get; }
+
+        /// <summary>True when the controller's report was made from the slot's
+        /// counts, as CreateHMaestroController makes it with Customize on. Any
+        /// other controller has its preset's own report, and a frame
+        /// <see cref="ExtendedReportPacker"/> lays out by the counts does not
+        /// fit it.</summary>
+        internal bool ReportFromCounts { get; init; }
 
         /// <summary>The identity key handed to HIDMaestro for a virtual
         /// controller (HIDMaestro 1.8.0, HM#60). Every device path, the
@@ -384,12 +397,16 @@ namespace PadForge.Common.Input
             // declares its right stick on Z and Rz, where the convention put
             // that stick on Rx and Ry. From HIDMaestro 2.4.1 its axis map
             // names Z and Rz for that stick and Rx and Ry for L2 and R2,
-            // which its report 0x01 sends at bytes 18 and 19.
-            _declaredSticks = _profile.Sticks;
+            // which its report 0x01 sends at bytes 18 and 19. A stick that is
+            // declared with one way, an Xbox 360 wheel's, takes the convention
+            // for the other: its report has no such axis, and XInput reads
+            // the left stick's Y there.
+            var declaredSticks = _profile.Sticks;
             HMAxis StickAxis(int stick, bool y, HMAxis convention)
             {
-                if (_declaredSticks == null || stick >= _declaredSticks.Count) return convention;
-                return y ? _declaredSticks[stick].YAxis : _declaredSticks[stick].XAxis;
+                if (declaredSticks == null || stick >= declaredSticks.Count) return convention;
+                var axis = y ? declaredSticks[stick].YAxis : declaredSticks[stick].XAxis;
+                return axis != HMAxis.None ? axis : convention;
             }
             _axLeftStickX  = ResolveAxisByRole("leftStickX",  StickAxis(0, false, HMAxis.X));
             _axLeftStickY  = ResolveAxisByRole("leftStickY",  StickAxis(0, true, HMAxis.Y));
@@ -427,22 +444,20 @@ namespace PadForge.Common.Input
                 extSpec != null && extSpec.AlwaysArmed && extSpec.ReportIdByte != 0
                 && SonyReportPackers.ForProfile(_profile.Id) == null;
 
-            // The sticks of the page's raw rows. BuildRawHidState takes the
-            // declared ones for a controller that was saved with those.
-            _cachedProfileSticks = HMaestroProfileCatalog.SticksOf(_profile);
-            _cachedProfileTriggers = _profile.Triggers;
+            _rows = HMaestroProfileCatalog.RowsOf(_profile);
+            _savedRows = HMaestroProfileCatalog.SavedRowsOf(_profile);
 
-            var profTriggers = _cachedProfileTriggers;
+            var profTriggers = _profile.Triggers;
             _axLeftTriggerField  = (profTriggers != null && profTriggers.Count > 0)
                 ? profTriggers[0].Axis : HMAxis.None;
             _axRightTriggerField = (profTriggers != null && profTriggers.Count > 1)
                 ? profTriggers[1].Axis : HMAxis.None;
             // A mirror lands on no axis that another row moves: a declared
             // stick's, the right stick's at the XInput convention, or either
-            // trigger's canonical position. The Xbox 360 flight stick declares
-            // one stick, and its throttle and rudder on Rx and Ry, which are
-            // the right stick to a program that reads XInput. A trigger
-            // mirrored there would hold that stick in a corner.
+            // trigger's canonical position. A profile can declare its triggers
+            // on Rx and Ry and one stick alone, and Rx and Ry are the right
+            // stick to a program that reads XInput. A trigger mirrored there
+            // would hold that stick in a corner.
             bool MovedByARow(HMAxis axis)
                 => axis == _axLeftTrigger || axis == _axRightTrigger
                    || axis == _axRightStickX || axis == _axRightStickY || HeldByStick(axis);
@@ -1359,31 +1374,6 @@ namespace PadForge.Common.Input
             return wire;
         }
 
-        /// <summary>
-        /// Submit an RawHidState (produced by the Extended dynamic
-        /// mapping path) directly to HIDMaestro. Covers the full HMGamepadState
-        /// surface — 6 axes, 13 buttons, and a hat — without going through
-        /// the XInput Gamepad intermediate, so Touchpad/Share buttons and
-        /// arbitrary profile layouts aren't truncated the way
-        /// <see cref="SubmitGamepadState"/>'s 11-button XInput bitmap would.
-        ///
-        /// Axis indices are computed via the same interleave logic as
-        /// <see cref="PadForge.ViewModels.ExtendedSlotConfig.ComputeAxisLayout"/>
-        /// so the right-stick axes land at the correct offsets regardless of
-        /// whether the active profile has 0, 1, or 2 triggers. Hardcoding
-        /// (3, 4) for right-stick X/Y silently dropped Stick 2 Y for every
-        /// 0-trigger or 1-trigger profile.
-        ///
-        /// RawHidState.Axes is in HID convention per Step 3
-        /// (positive = down/right), matching HMGamepadState's internal
-        /// convention, so no Y negation needed — pass signed short
-        /// straight through as a normalized float. Triggers in the raw
-        /// state are signed short centered at 0; convert to the 0..1
-        /// float range HMGamepadState expects.
-        /// </summary>
-        public void SubmitRawHidState(RawHidState raw, int sticks, int triggers)
-            => SubmitRawHidState(raw, sticks, triggers, default);
-
         // Last-submitted raw frame for the idle dedup (content compare on
         // the pooled arrays; shapes are stable per layout).
         private short[] _lastRawAxes;
@@ -1445,7 +1435,24 @@ namespace PadForge.Common.Input
             _hasRawSubmitted = true;
         }
 
-        public void SubmitRawHidState(RawHidState raw, int sticks, int triggers,
+        /// <summary>
+        /// Submits a RawHidState, which the Extended mapping path produces,
+        /// straight to HIDMaestro: every stick, trigger, button and hat of the
+        /// controller's layout. <see cref="SubmitGamepadState"/> would cut it to
+        /// the 11 buttons of an XInput gamepad.
+        ///
+        /// Axis indices are computed via the same interleave logic as
+        /// <see cref="PadForge.ViewModels.ExtendedSlotConfig.ComputeAxisLayout"/>
+        /// so the right-stick axes land at the correct offsets regardless of
+        /// whether the active profile has 0, 1, or 2 triggers. Hardcoding
+        /// (3, 4) for right-stick X/Y silently dropped Stick 2 Y for every
+        /// 0-trigger or 1-trigger profile.
+        ///
+        /// RawHidState.Axes is in HID convention per Step 3 (positive is down
+        /// and right), as HMGamepadState is, so Y is not negated. Each signed
+        /// short becomes HMGamepadState's 0 to 1, where a trigger rests at 0.
+        /// </summary>
+        public void SubmitRawHidState(RawHidState raw, in CustomControllerLayout layout,
             in PadForge.Services.MotionSnapshot motion)
         {
             if (_target == null) return;
@@ -1498,14 +1505,15 @@ namespace PadForge.Common.Input
                 StoreRawFrame(in raw, hadMotion: false, nowRawTick);
             }
 
-            _target.SubmitState(BuildRawHidState(raw, sticks, triggers, in motion));
+            _target.SubmitState(BuildRawHidState(raw, in layout, in motion));
         }
 
         /// <summary>The state one raw-surface frame submits. It needs no
         /// device, so a test can hand it to HIDMaestro's own encoders.</summary>
-        internal HMGamepadState BuildRawHidState(RawHidState raw, int sticks, int triggers,
+        internal HMGamepadState BuildRawHidState(RawHidState raw, in CustomControllerLayout layout,
             in PadForge.Services.MotionSnapshot motion)
         {
+            int sticks = layout.Sticks, triggers = layout.Triggers;
             short Ax(int i) => (raw.Axes != null && i >= 0 && i < raw.Axes.Length) ? raw.Axes[i] : (short)0;
 
             // Convert raw signed short (-32768..+32767) to HM v1.3.9's
@@ -1542,15 +1550,11 @@ namespace PadForge.Common.Input
             // descriptor button position (direct index, or via the profile's
             // ButtonMap if one is declared). Profiles with 13+ buttons (Stadia,
             // flight sticks, wheels, etc.) rely on this to receive inputs
-            // past the named button range. Pass through all 32 bits from
-            // the raw state mask verbatim.
-            uint buttonMask = 0;
-            for (int i = 0; i < 32; i++)
-            {
-                if (raw.IsButtonPressed(i))
-                    buttonMask |= 1u << i;
-            }
-            var buttons = (HMButton)buttonMask;
+            // past the named button range. The raw state's first word is that
+            // mask, bit for bit, and its next two are the state's HighButtons,
+            // buttons 33 to 96.
+            uint Word(int i) => raw.Buttons != null && i < raw.Buttons.Length ? raw.Buttons[i] : 0;
+            var buttons = (HMButton)Word(0);
 
             var hat = HMHat.None;
             if (raw.Povs != null && raw.Povs.Length > 0)
@@ -1592,33 +1596,35 @@ namespace PadForge.Common.Input
             // stick X and stick Y use the same plain ToHmRange shift,
             // no additional Y inversion vs. the basic SubmitGamepadState
             // path's XInput→HID flip.
-            var profileSticks = HMaestroProfileCatalog.SticksFor(sticks, _cachedProfileSticks, _declaredSticks);
-            var profileTriggers = _cachedProfileTriggers;
+            var rows = HMaestroProfileCatalog.RowsFor(_rows, _savedRows, sticks, triggers);
+            var profileSticks = rows.Sticks;
+            var profileTriggers = rows.Triggers;
+            if (_turnedBack == null || !string.Equals(layout.AxesThatCountDown, _turnedBackFor, StringComparison.Ordinal))
+            {
+                _turnedBackFor = layout.AxesThatCountDown;
+                _turnedBack = HMaestroProfileCatalog.AxesToTurnBack(_profile, _turnedBackFor);
+            }
+            void Write(HMAxis axis, int index)
+            {
+                if (axis == HMAxis.None || index < 0) return;
+                float value = ToHmRange(Ax(index));
+                _axesScratch[axis] = System.Array.IndexOf(_turnedBack, axis) >= 0 ? 1f - value : value;
+            }
             _axesScratch.Clear();
-            int sticksToWrite = System.Math.Min(sticks, profileSticks.Count);
+            int sticksToWrite = System.Math.Min(sticks, profileSticks.Length);
             for (int s = 0; s < sticksToWrite; s++)
             {
-                int xi = StickX(s);
-                int yi = StickY(s);
-                if (profileSticks[s].XAxis != HMAxis.None && xi >= 0)
-                    _axesScratch[profileSticks[s].XAxis] = ToHmRange(Ax(xi));
-                if (profileSticks[s].YAxis != HMAxis.None && yi >= 0)
-                    _axesScratch[profileSticks[s].YAxis] = ToHmRange(Ax(yi));
+                Write(profileSticks[s].XAxis, StickX(s));
+                Write(profileSticks[s].YAxis, StickY(s));
             }
             for (int t = 0; t < triggers; t++)
             {
-                int ti = TriggerIdx(t);
-                if (ti < 0) continue;
                 // The profile names a left and a right trigger and no more, so
                 // a third or fourth was built into the descriptor and shown in
                 // the grid while nothing ever wrote it. Past the named pair the
                 // axis is addressed by its declared key instead, which is what
                 // the encoder walks anyway.
-                HMAxis axis = t < profileTriggers.Count
-                    ? profileTriggers[t].Axis
-                    : DeclaredAxisAt(sticks, triggers, t);
-                if (axis != HMAxis.None)
-                    _axesScratch[axis] = ToHmRange(Ax(ti));
+                Write(t < profileTriggers.Length ? profileTriggers[t] : DeclaredAxisAt(sticks, triggers, t), TriggerIdx(t));
             }
 
             if (_switch2Map != null)
@@ -1634,6 +1640,7 @@ namespace PadForge.Common.Input
             {
                 Axes = _axesScratch,
                 Buttons = buttons,
+                HighButtons = Word(1) | (ulong)Word(2) << 32,
                 Hat = hat,
             };
 

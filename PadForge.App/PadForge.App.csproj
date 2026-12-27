@@ -382,9 +382,19 @@
          unstable in-progress work from the HIDMaestro repo. Update by
          copying the Release build of HIDMaestro.Core.dll from the
          HIDMaestro repo into Resources\HIDMaestro\ after tagging a
-         release there. Current: v2.4.3, whose driver version is 2.4.3, so
+         release there. Current: v2.4.4, whose driver version is 2.4.4, so
          the first HIDMaestro controller created after the upgrade installs
-         it. A virtual mouse sits under SWD\VID_vvvv&PID_pppp in a
+         it. The wheel, flight stick, RC adapter and guitar profiles have
+         each control on the axis the real device has it on, and a pedal or
+         a throttle that counts down there does so in the report
+         (HMProfile.AxesThatCountDown). The axis that the triggers of an
+         Xbox 360 controller share moves as Windows' own driver moves it.
+         HMaestroProfileCatalog.RowsOf makes the Extended page's rows of the
+         new lists, SavedRowsOf keeps those of a controller saved before,
+         and AxesToTurnBack keeps its direction. A game's sound can be taken
+         when it arrives (HMAudioOutput.FramesSubmitted).
+         v2.4.3 before it: a virtual mouse sits under
+         SWD\VID_vvvv&PID_pppp in a
          container of its own, so Windows no longer drops its clicks after
          typing (HIDMaestro#81), and its Raw Input path changes once. The
          Switch 2 Pro composite sends its motion in report 0x09 too, which

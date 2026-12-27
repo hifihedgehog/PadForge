@@ -61,6 +61,21 @@ namespace PadForge.Tools.OutputFamilyProbe
         public bool BuildsItsOwnReports;
         public string NotReadWhy;
 
+        /// <summary>The axes behind this slot's stick and trigger rows. On a
+        /// raw slot they are the page's or a saved controller's, as
+        /// HMaestroVirtualController.BuildRawHidState picks them, and on every
+        /// other one the profile's own lists.</summary>
+        internal HMaestroProfileCatalog.AxisRows Rows(HMProfile effective)
+            => Route == Route.RawState
+                ? HMaestroProfileCatalog.RowsFor(HMaestroProfileCatalog.RowsOf(effective), HMaestroProfileCatalog.SavedRowsOf(effective), Layout.Sticks, Layout.Triggers)
+                : new HMaestroProfileCatalog.AxisRows(effective.Sticks.ToArray(), effective.Triggers.Select(t => t.Axis).ToArray());
+
+        /// <summary>The axes this slot's state carries turned around: those of
+        /// a controller saved before HIDMaestro turned the axes that count
+        /// down (HMaestroProfileCatalog.AxesToTurnBack).</summary>
+        internal HMAxis[] TurnedBack(HMProfile effective)
+            => Route == Route.RawState ? HMaestroProfileCatalog.AxesToTurnBack(effective, Layout.AxesThatCountDown) : Array.Empty<HMAxis>();
+
         /// <summary>An Xbox family whose HID device reports another product
         /// id than its USB device (HMProfile.HidProductId): after the XInput
         /// read, the HID interface under the virtual device is read for the
@@ -145,6 +160,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 Povs = cfg.PovCount,
                 Sticks = cfg.ThumbstickCount,
                 Triggers = cfg.TriggerCount,
+                AxesThatCountDown = cfg.AxesThatCountDown,
             };
         }
 
@@ -153,7 +169,7 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// (UpdateVirtualDevicesLocked). Extended and Nintendo slots ride the
         /// raw surface (InputService.SyncExtendedConfigToSlot sets
         /// SlotRawHidSurface).</summary>
-        internal static Route RouteOf(VirtualControllerType type, string profileId, bool buildsItsOwnReports, in CustomControllerLayout layout)
+        internal static Route RouteOf(VirtualControllerType type, string profileId, bool buildsItsOwnReports, bool customize, in CustomControllerLayout layout)
         {
             switch (type)
             {
@@ -164,7 +180,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 case VirtualControllerType.Nintendo:
                     if (ValveReportPackers.ForProfile(profileId) != null) return Route.ValvePacked;
                     if (SInputReportPacker.IsSInputProfile(profileId)) return Route.SInputPacked;
-                    if (!buildsItsOwnReports && ExtendedReportPacker.NeedsRawReport(layout)) return Route.ExtendedPacked;
+                    if (customize && !buildsItsOwnReports && ExtendedReportPacker.NeedsRawReport(layout)) return Route.ExtendedPacked;
                     return Route.RawState;
                 case VirtualControllerType.PlayStation:
                     return SonyReportPackers.ForProfile(profileId) != null ? Route.SonyPacked : Route.PlayStationState;
@@ -187,7 +203,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             };
             if (type is VirtualControllerType.Extended or VirtualControllerType.Nintendo)
                 f.Layout = SeededLayout(profile, buttonsOverride);
-            f.Route = RouteOf(type, profile.Id, f.BuildsItsOwnReports, f.Layout);
+            f.Route = RouteOf(type, profile.Id, f.BuildsItsOwnReports, customize, f.Layout);
             f.Read = f.Route == Route.Gamepad ? ReadKind.XInput : ReadKind.Hid;
             f.Spec = profile.ExtendedReport;
             f.SpecFrom = profile.Id;
@@ -209,20 +225,38 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// xinputhid, and the USB/IP persona.</summary>
         internal static readonly string[] XboxHidIdentityProfiles = { "xbox-one-s", "xbox-series-xs", "xbox-one-s-full" };
 
+        /// <summary>Two Xbox 360 presets that are no gamepad. XInput reads
+        /// both as one, the wheel's stick with one way among them.</summary>
+        internal static readonly string[] Xbox360Presets = { "xbox-360-wheel-v1", "xbox-360-flight-stick" };
+
+        /// <summary>Extended presets whose page has other rows than HIDMaestro
+        /// lists (HMaestroProfileCatalog.RowsOf): a wheel with a clutch, a
+        /// flight stick with a rudder, an RC adapter with a rudder beside two
+        /// sticks, and a throttle set with a rudder and 34 buttons.</summary>
+        internal static readonly string[] RowPresets = { "logitech-g29", "thrustmaster-t16000m", "phoenixrc-pxrc", "saitek-x52" };
+
+        /// <summary>A preset whose lists HIDMaestro 2.4.4 changed, created
+        /// with the numbers of sticks and triggers a controller saved before
+        /// has (HMaestroProfileCatalog.SavedRowsOf). Such a controller names no
+        /// axis that counts down.</summary>
+        internal const string SavedRowPreset = "logitech-g920";
+
         /// <summary>Every family, read from PadForge's own lists: each slot
         /// type's default profile (InputManager.GetDefaultProfileId), the
         /// wired Xbox One and Series presets of
-        /// <see cref="XboxHidIdentityProfiles"/>, every
+        /// <see cref="XboxHidIdentityProfiles"/>, the Xbox 360 presets of
+        /// <see cref="Xbox360Presets"/>, every
         /// PlayStation profile the catalog holds (HMaestroProfileCatalog.
         /// PlayStationProfiles, which splits into the Sony packer table and
         /// the extended state lane), every Valve and SInput profile with a
         /// packer (ValveReportPackers, SInputReportPacker), every Nintendo
         /// profile HIDMaestro defines a report for, the Extended Custom
         /// profile on the raw state lane and again past 32 buttons on the
-        /// packed lane, and a keyboard and a mouse from the Keyboard + Mouse
-        /// pickers. Xbox comes first: it is the positive control. Families on
-        /// the USB/IP backend come last, since the first of them deploys
-        /// usbip-win2.</summary>
+        /// packed lane, the presets of <see cref="RowPresets"/> and
+        /// <see cref="SavedRowPreset"/>, and a keyboard and a mouse from the
+        /// Keyboard + Mouse pickers. Xbox comes first: it is the positive
+        /// control. Families on the USB/IP backend come last, since the first
+        /// of them deploys usbip-win2.</summary>
         internal static List<Family> All()
         {
             var list = new List<Family>();
@@ -238,6 +272,8 @@ namespace PadForge.Tools.OutputFamilyProbe
                 f.ChecksHidIdentity = p.HidProductId != p.ProductId;
                 list.Add(f);
             }
+            foreach (string id in Xbox360Presets)
+                if (Find(id) is { } p) list.Add(Make("xbox:" + id, VirtualControllerType.Xbox, p));
 
             foreach (var p in HMaestroProfileCatalog.PlayStationProfiles)
                 list.Add(Make("playstation:" + p.Id, VirtualControllerType.PlayStation, p));
@@ -256,6 +292,16 @@ namespace PadForge.Tools.OutputFamilyProbe
                 // (PadViewModel.ProfileId's setter).
                 list.Add(Make("extended:" + custom.Id, VirtualControllerType.Extended, custom, customize: true));
                 list.Add(Make("extended-packed:" + custom.Id, VirtualControllerType.Extended, custom, customize: true, buttonsOverride: 40));
+            }
+            foreach (string id in RowPresets)
+                if (Find(id) is { } p) list.Add(Make("extended:" + id, VirtualControllerType.Extended, p));
+            if (Find(SavedRowPreset) is { } older)
+            {
+                var f = Make("extended-saved:" + SavedRowPreset, VirtualControllerType.Extended, older);
+                var rows = HMaestroProfileCatalog.SavedRowsOf(older);
+                (f.Layout.Sticks, f.Layout.Triggers, f.Layout.Axes) = (rows.Sticks.Length, rows.Triggers.Length, rows.Sticks.Length * 2 + rows.Triggers.Length);
+                f.Layout.AxesThatCountDown = string.Empty;
+                list.Add(f);
             }
 
             foreach (var p in HMaestroProfileCatalog.ExtendedProfiles)

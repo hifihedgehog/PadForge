@@ -7802,7 +7802,8 @@ namespace PadForge.Services
                 // index hardcode: any profile declaring trigger-click
                 // roles (switch-pro ZL/ZR today, Switch 2 / Joy-Con
                 // profiles when they ship) gets activation semantics.
-                TriggerClickButtonMask = TriggerClickButtonMaskFrom(activeProfile?.Layout)
+                TriggerClickButtonMask = TriggerClickButtonMaskFrom(activeProfile?.Layout),
+                AxesThatCountDown = cfg.AxesThatCountDown
             };
             if (!SameLayout(_inputManager.SlotCustomLayouts[slotIndex], layout))
                 _inputManager.SlotCustomLayouts[slotIndex] = layout;
@@ -7854,7 +7855,8 @@ namespace PadForge.Services
         /// <summary>Field by field, every field of the layout.</summary>
         internal static bool SameLayout(CustomControllerLayout a, CustomControllerLayout b)
             => a.Axes == b.Axes && a.Buttons == b.Buttons && a.Povs == b.Povs && a.Sticks == b.Sticks
-               && a.Triggers == b.Triggers && a.TriggerClickButtonMask == b.TriggerClickButtonMask;
+               && a.Triggers == b.Triggers && a.TriggerClickButtonMask == b.TriggerClickButtonMask
+               && string.Equals(a.AxesThatCountDown, b.AxesThatCountDown, StringComparison.Ordinal);
 
         /// <summary>
         /// Saves the current PadViewModel state to a specific device's
@@ -22222,24 +22224,8 @@ namespace PadForge.Services
             var list = new List<ExtendedSlotConfigData>();
             for (int i = 0; i < _mainVm.Pads.Count; i++)
             {
-                if (!SettingsManager.SlotCreated[i] ||
-                    _mainVm.Pads[i].OutputType != VirtualControllerType.Extended)
-                    continue;
-                var cfg = _mainVm.Pads[i].ExtendedConfig;
-                list.Add(new ExtendedSlotConfigData
-                {
-                    SlotIndex = i,
-                    ThumbstickCount = cfg.ThumbstickCount,
-                    TriggerCount = cfg.TriggerCount,
-                    PovCount = cfg.PovCount,
-                    ButtonCount = cfg.ButtonCount,
-                    OemNameOverride = cfg.OemNameOverride,
-                    ProductString = cfg.ProductString,
-                    VendorId = cfg.VendorId,
-                    ProductId = cfg.ProductId,
-                    Customize = cfg.Customize,
-                    ForceFeedbackEnabled = cfg.ForceFeedbackEnabled
-                });
+                if (SettingsManager.SlotCreated[i] && _mainVm.Pads[i].ExtendedConfigToStore(i) is { } stored)
+                    list.Add(stored);
             }
             return list.Count > 0 ? list.ToArray() : null;
         }
@@ -23313,31 +23299,7 @@ namespace PadForge.Services
                 profile.VrSlotOrder);
 
             // ── Apply Extended/MIDI configurations ──
-            if (profile.ExtendedConfigs != null)
-            {
-                foreach (var cfgData in profile.ExtendedConfigs)
-                {
-                    int idx = cfgData.SlotIndex;
-                    if (idx >= 0 && idx < _mainVm.Pads.Count &&
-                        SettingsManager.SlotCreated[idx] &&
-                        _mainVm.Pads[idx].OutputType == VirtualControllerType.Extended)
-                    {
-                        var cfg = _mainVm.Pads[idx].ExtendedConfig;
-                        // Triggers to zero FIRST: the two setters clamp against each
-                        // other over one axis budget, so writing sticks against a
-                        // leftover trigger count silently drops the last stick.
-                        cfg.TriggerCount = 0;
-                        cfg.ThumbstickCount = cfgData.ThumbstickCount;
-                        cfg.TriggerCount = cfgData.TriggerCount;
-                        cfg.PovCount = cfgData.PovCount;
-                        cfg.ButtonCount = cfgData.ButtonCount;
-                        cfg.OemNameOverride = cfgData.OemNameOverride;
-                        cfg.TakeStoredIdentity(cfgData, HMaestroProfileCatalog.GetProfileById(_mainVm.Pads[idx].ProfileId));
-                        cfg.Customize = cfgData.Customize;
-                        cfg.ForceFeedbackEnabled = cfgData.ForceFeedbackEnabled;
-                    }
-                }
-            }
+            SettingsService.ApplyExtendedConfigs(_mainVm.Pads, profile.ExtendedConfigs);
 
             // ── Apply per-(slot, device) configs ──
             // Lighting / adaptive triggers / audio follow the profile the

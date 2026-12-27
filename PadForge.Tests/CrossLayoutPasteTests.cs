@@ -301,7 +301,7 @@ namespace PadForge.Tests
                     System.Text.Json.JsonSerializer.Deserialize<DeviceSlotConfigData[]>(ps.SlotDeviceConfigsJson)));
             if (!string.IsNullOrEmpty(ps.SlotExtendedConfigJson))
                 _settings.ApplyExtendedConfigToSlot(slot,
-                    System.Text.Json.JsonSerializer.Deserialize<ExtendedSlotConfigData>(ps.SlotExtendedConfigJson));
+                    System.Text.Json.JsonSerializer.Deserialize<ExtendedSlotConfigData>(ps.SlotExtendedConfigJson), sourceType, ps.SlotProfileId);
             if (!string.IsNullOrEmpty(ps.SlotMidiConfigJson))
                 _settings.ApplyMidiConfigToSlot(slot,
                     System.Text.Json.JsonSerializer.Deserialize<MidiSlotConfigData>(ps.SlotMidiConfigJson));
@@ -1107,6 +1107,64 @@ namespace PadForge.Tests
             AutosavePush();
 
             CheckLanded(raws, raw => NintendoPreviewMap.TranslateRawTarget(raw, from, to), atLeast: 12, movedAtLeast: 2);
+        }
+
+        /// <summary>The direction of a wheel's pedals, and of the plain
+        /// Switch 2 Pro's sticks, goes along with their rows. A copy of a
+        /// controller saved with 7.0.0 or before, whose user may have set Invert
+        /// on them, sends them as that one does. A copy of a new one, and of one
+        /// whose preset has no axis that counts down, sends them as a new one
+        /// does.</summary>
+        [Theory]
+        [InlineData(Extended, "logitech-g29", "logitech-g29", true)]
+        [InlineData(Extended, "logitech-g29", "logitech-g29", false)]
+        [InlineData(Extended, "logitech-g29", "logitech-g920", true)]
+        [InlineData(Extended, "logitech-g29", "logitech-g920", false)]
+        [InlineData(Extended, HMaestroProfileCatalog.CustomProfileId, "logitech-g920", false)]
+        [InlineData(Nintendo, "switch2-pro-controller", "switch2-pro-controller", true)]
+        [InlineData(Nintendo, "switch2-pro-controller", "switch2-pro-controller", false)]
+        [InlineData(Nintendo, "switch-pro", "switch2-pro-controller", false)]
+        public void TheDirectionGoesAlongWithTheRows(VirtualControllerType type, string from, string to, bool savedBefore)
+        {
+            foreach (bool copyFrom in new[] { false, true })
+            {
+                Arrange(type, type);
+                Profile(SourceSlot, from);
+                Profile(TargetSlot, to);
+                var (source, target) = (_vm.Pads[SourceSlot].ExtendedConfig, _vm.Pads[TargetSlot].ExtendedConfig);
+                string all = target.AxesThatCountDown;
+                Assert.NotEqual("", all);
+                (savedBefore ? source : target).AxesThatCountDown = "";
+
+                Transfer(copyFrom);
+
+                Assert.Equal(savedBefore ? "" : all, target.AxesThatCountDown);
+            }
+        }
+
+        /// <summary>A copy between a Nintendo and an Extended controller leaves
+        /// the layout of the one it lands on as it was, the axes it names
+        /// among it.</summary>
+        [Theory]
+        [InlineData(Nintendo, "switch2-pro-controller", Extended, "logitech-g29")]
+        [InlineData(Extended, "logitech-g29", Nintendo, "switch2-pro-controller")]
+        public void ACopyFromAnotherTypeLeavesTheLayoutAlone(VirtualControllerType fromType, string from, VirtualControllerType toType, string to)
+        {
+            foreach (bool copyFrom in new[] { false, true })
+            {
+                Arrange(fromType, toType);
+                Profile(SourceSlot, from);
+                Profile(TargetSlot, to);
+                _vm.Pads[SourceSlot].ExtendedConfig.AxesThatCountDown = "";
+                var target = _vm.Pads[TargetSlot].ExtendedConfig;
+                string Layout() => $"{target.ThumbstickCount}, {target.TriggerCount}, {target.PovCount}, {target.ButtonCount}, '{target.AxesThatCountDown}'";
+                string before = Layout();
+                Assert.DoesNotContain("''", before);
+
+                Transfer(copyFrom);
+
+                Assert.Equal(before, Layout());
+            }
         }
 
         /// <summary>A Nintendo slot and a Valve slot name their roles apart:

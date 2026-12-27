@@ -60,11 +60,10 @@ namespace PadForge.Tests
         private static float At(HMGamepadState s, HMAxis axis, float rest)
             => s.Axes.TryGetValue(axis, out float v) ? v : rest;
 
-        /// <summary>The Xbox 360 flight stick declares one stick, and its
-        /// throttle and rudder on Rx and Ry, where a program that reads
-        /// XInput finds the right stick. Those two axes are the right
-        /// stick's and rest at the middle, and the triggers move Z and Rz
-        /// alone.</summary>
+        /// <summary>On the Xbox 360 flight stick Rx and Ry are the right
+        /// stick's and rest at the middle. The rudder, Rz, is the left
+        /// trigger, and the throttle, Z, the right one, as Windows' own driver
+        /// has them, and both rest at the end.</summary>
         [Fact]
         public void TheFlightStick_HasItsRightStickAndItsTriggersApart()
         {
@@ -74,8 +73,8 @@ namespace PadForge.Tests
                          (new Gamepad(), "0.5 0.5 0 0"),
                          (new Gamepad { ThumbRX = 32767 }, "1 0.5 0 0"),
                          (new Gamepad { ThumbRY = 32767 }, "0.5 0 0 0"),
-                         (new Gamepad { LeftTrigger = 65535 }, "0.5 0.5 1 0"),
-                         (new Gamepad { RightTrigger = 65535 }, "0.5 0.5 0 1"),
+                         (new Gamepad { LeftTrigger = 65535 }, "0.5 0.5 0 1"),
+                         (new Gamepad { RightTrigger = 65535 }, "0.5 0.5 1 0"),
                      })
             {
                 var rec = new Recorder();
@@ -153,11 +152,11 @@ namespace PadForge.Tests
                             Check("right stick X", sticks[1].XAxis, 0.375f);
                             Check("right stick Y", sticks[1].YAxis, 0.5f);
                         }
-                        // A declared trigger keeps its own key too, but for
-                        // the Xbox 360 flight stick, whose throttle and rudder
-                        // are declared on the right stick's axes
-                        // (TheFlightStick_HasItsRightStickAndItsTriggersApart).
-                        var triggers = p.Id == "xbox-360-flight-stick" ? Array.Empty<HMSimpleTrigger>() : p.Triggers;
+                        // An Xbox 360 wheel declares its stick with one way.
+                        // The left stick's Y stays where XInput reads it.
+                        if (sticks.Count == 1 && sticks[0].YAxis == HMAxis.None) Check("left stick Y", HMAxis.Y, 0.25f);
+                        // A declared trigger keeps its own key too.
+                        var triggers = p.Triggers;
                         if (triggers.Count > 0) Check("left trigger", triggers[0].Axis, 1.0f);
                         if (triggers.Count > 1) Check("right trigger", triggers[1].Axis, 0.0f);
                     }

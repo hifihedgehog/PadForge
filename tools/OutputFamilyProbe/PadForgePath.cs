@@ -278,7 +278,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                     // Step 5's hmExt.SubmitRawHidState call.
                     var hm = (HMaestroVirtualController)_vc;
                     var raw = KnownState.Raw(_f.ProfileId, _f.Layout, neutral);
-                    hm.SubmitRawHidState(raw, _f.Layout.Sticks, _f.Layout.Triggers, motion);
+                    hm.SubmitRawHidState(raw, _f.Layout, motion);
                     return;
                 }
             }

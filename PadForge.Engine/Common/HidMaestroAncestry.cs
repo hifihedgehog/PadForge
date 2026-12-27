@@ -74,11 +74,11 @@ namespace PadForge.Engine
         /// HIDMaestro's serial. The host controller marks nothing by
         /// itself. Any other hardware id that contains HIDMaestro names a
         /// node of HIDMaestro's own driver: the node it creates for a
-        /// virtual controller is given root\HIDMaestro (HIDMaestro's
-        /// DeviceNodeCreator.CreateDeviceNode, and
-        /// DeviceOrchestrator.CreateSoftwareParent for a mouse and for the
-        /// Xbox profiles xinputhid binds to), and the HID interface under it
-        /// is the one SDL opens. No real device sits under such a node, so
+        /// virtual controller is given root\HIDMaestro, whether it stands
+        /// under ROOT or, as nearly every one does since HIDMaestro 2.4.4,
+        /// under SWD (HIDMaestro's PresentationPlan.HardwareIds), and the
+        /// HID interface under it is the one SDL opens. No real device sits
+        /// under such a node, so
         /// the answer is <see cref="UsbipAncestry.HidMaestroNode"/> wherever
         /// it is met.</para>
         ///
@@ -139,7 +139,7 @@ namespace PadForge.Engine
 
         /// <summary>True for an instance id that names HIDMaestro:
         /// HIDMAESTRO, HMCOMPANION or HMXINPUT in it, or one of the root
-        /// enumerators of HIDMaestro's xinputhid and XUSB nodes,
+        /// enumerators that Xbox controllers had through HIDMaestro 2.4.3,
         /// ROOT\VID_xxxx&amp;PID_yyyy&amp;IG_nn and &amp;XI_nn. A real
         /// device never roots at ROOT\VID_.</summary>
         public static bool NamesHidMaestro(string instanceId)

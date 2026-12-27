@@ -1427,7 +1427,7 @@ namespace PadForge.Common
         ///
         /// <para>Three markers name a HIDMaestro device wherever it sits,
         /// and any one settles it: HIDMaestro in an instance id (or one of
-        /// its ROOT\VID_ enumerators), HIDMaestro in a hardware id, or
+        /// the ROOT\VID_ enumerators it had), HIDMaestro in a hardware id, or
         /// HIDMaestro as the manufacturer. Every HIDMaestro HID child
         /// carries HID\HIDMaestro in its hardware ids and the node above it
         /// carries root\HIDMaestro, so the test holds whether or not the
@@ -1744,10 +1744,10 @@ namespace PadForge.Common
             // having failed. That guard's own comment records a driver upgrade
             // recreating the virtual devnodes with fresh instance paths and
             // slipping past both the fork enumeration filter and the cloak. If
-            // that recurs, this keeps the mistake to one node instead of the
-            // ROOT parent and every sibling under it, because HIDMaestro roots
-            // its nodes at ROOT\VID_xxxx&PID_yyyy&IG_nn and the child repeats
-            // the token the parent carries.
+            // that recurs, this keeps the mistake to one controller: since
+            // HIDMaestro 2.4.4 each has a container of its own, and before, a
+            // pad stood in the computer's, at ROOT\VID_xxxx&PID_yyyy&IG_nn,
+            // where the child repeats the token the parent carries.
             if (MatchesHidMaestroPattern(id)) return false;
 
             if (!systemScoped) return GetContainerId(devInst) == containerId;

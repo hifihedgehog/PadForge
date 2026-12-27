@@ -8,11 +8,11 @@ namespace PadForge.Common.Input
     /// report its own descriptor declares.
     ///
     /// <para>The fixed gamepad state the slot normally submits through carries
-    /// 32 buttons and exactly one hat, so a slot that advertises 128 buttons
-    /// and 4 hats lost everything past those. Emitting fewer controls than the
-    /// grid offers is the one option the project rules forbid, so a layout the
-    /// fixed state cannot express is packed here and submitted raw
-    /// instead.</para>
+    /// 96 buttons and exactly one hat (32 buttons through HIDMaestro 2.4.3), so
+    /// a slot that advertises 128 buttons and 4 hats lost everything past those.
+    /// Emitting fewer controls than the grid offers is the one option the
+    /// project rules forbid, so a layout the fixed state cannot express is
+    /// packed here and submitted raw instead.</para>
     ///
     /// <para>The layout is not guessed. PadForge builds the descriptor itself,
     /// in this order: one <c>AddStick</c> per stick (two 16-bit unsigned axes),
@@ -33,9 +33,10 @@ namespace PadForge.Common.Input
         /// bits, 4 hats at 8, and 128 buttons.</summary>
         internal const int MaxReportSize = (8 * 16 + 4 * 8 + 128) / 8;
 
-        /// <summary>True when the fixed gamepad state cannot carry the layout,
-        /// which is the only reason to leave the proven path. The fixed state
-        /// holds 32 buttons in a uint and exactly one hat.</summary>
+        /// <summary>True when the layout has more than the fixed gamepad state
+        /// held through HIDMaestro 2.4.3, 32 buttons and exactly one hat. The
+        /// state holds 96 buttons since, and a layout with 33 to 96 is packed as
+        /// before.</summary>
         internal static bool NeedsRawReport(in CustomControllerLayout layout)
             => layout.Buttons > 32 || layout.Povs > 1;
 

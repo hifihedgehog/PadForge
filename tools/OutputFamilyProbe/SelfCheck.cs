@@ -192,8 +192,9 @@ namespace PadForge.Tools.OutputFamilyProbe
 
         /// <summary>The six values HMController.SubmitState resolves before it
         /// encodes, as PadForge.Tests Switch2ProCompositeTests.Resolved reads
-        /// them: each declared stick axis, 0.5 when the state has none, and the
-        /// two triggers through ResolveTrigger on ResolveCanonicalAxis.</summary>
+        /// them: each declared stick axis, Y where the first stick has one way,
+        /// 0.5 when the state has none, and the two triggers through
+        /// ResolveTrigger on ResolveCanonicalAxis.</summary>
         private static float[] Resolved(HMProfile p, in HMGamepadState s)
         {
             var axes = s.Axes;
@@ -204,7 +205,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             float T(int i, HMAxis c) => Convert.ToSingle(s_trigger.Invoke(null, new object[] { axes, p.Triggers, i, c }));
             return new[]
             {
-                sticks.Count > 0 ? Axis(sticks[0].XAxis) : 0.5f, sticks.Count > 0 ? Axis(sticks[0].YAxis) : 0.5f,
+                sticks.Count > 0 ? Axis(sticks[0].XAxis) : 0.5f, sticks.Count > 0 ? Axis(sticks[0].YAxis != HMAxis.None ? sticks[0].YAxis : HMAxis.Y) : 0.5f,
                 sticks.Count > 1 ? Axis(sticks[1].XAxis) : 0.5f, sticks.Count > 1 ? Axis(sticks[1].YAxis) : 0.5f,
                 T(0, lt), T(1, rt),
             };
@@ -317,11 +318,13 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// <summary>What the state comes to on each lane HIDMaestro reads it
         /// through. The descriptor lane reads each axis by its key
         /// (HMController.cs, BuildReportInto "reads the state's axes by key
-        /// itself"), the profile's own Sticks and Triggers. The simple-slot
-        /// lane, which the XUSB and GIP slices and the extended-report
-        /// encoders take, resolves six values first (Resolved). Each lane that
-        /// applies must carry the known state.</summary>
-        private static List<string> StateProblems(HMProfile p, in HMGamepadState st, HMButton expected, bool simpleSlots)
+        /// itself"), the axes the slot's rows move
+        /// (<see cref="Family.Rows"/>), those of
+        /// <see cref="Family.TurnedBack"/> turned around. The simple-slot
+        /// lane, which the XUSB and GIP slices and the extended-report encoders
+        /// take, resolves six values first (Resolved). Each lane that applies
+        /// must carry the known state.</summary>
+        private static List<string> StateProblems(HMProfile p, HMaestroProfileCatalog.AxisRows rows, HMAxis[] turnedBack, in HMGamepadState st, HMButton expected, bool simpleSlots)
         {
             var bad = new List<string>();
             var axes = st.Axes;
@@ -333,10 +336,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 double got = axes != null && axes.TryGetValue(axis, out float v) ? v : rest;
                 if (Math.Abs(got - want) > KnownState.Tolerance) bad.Add($"{name} key {axis} {got:0.000} want {want:0.000}");
             }
-            if (sticks.Count > 0) { Key("LX", sticks[0].XAxis, KnownState.LeftX, 0.5); Key("LY", sticks[0].YAxis, KnownState.LeftY, 0.5); }
-            if (sticks.Count > 1) { Key("RX", sticks[1].XAxis, KnownState.RightX, 0.5); Key("RY", sticks[1].YAxis, KnownState.RightY, 0.5); }
-            if (triggers.Count > 0) Key("LT", triggers[0].Axis, KnownState.LeftTrigger, 0);
-            if (triggers.Count > 1) Key("RT", triggers[1].Axis, KnownState.RightTrigger, 0);
+            foreach (var (name, axis, want) in KnownState.AxesOf(rows)) Key(name, axis, turnedBack.Contains(axis) ? 1 - want : want, rows.Triggers.Contains(axis) ? 0 : 0.5);
             if (simpleSlots)
             {
                 var v = Resolved(p, st);
@@ -352,15 +352,13 @@ namespace PadForge.Tools.OutputFamilyProbe
             return bad;
         }
 
-        private static string StateText(HMProfile p, in HMGamepadState st)
+        private static string StateText(HMaestroProfileCatalog.AxisRows rows, in HMGamepadState st)
         {
             var axes = st.Axes;
             string K(HMAxis a) => a == HMAxis.None ? "-" : axes != null && axes.TryGetValue(a, out float v) ? v.ToString("0.000") : "rest";
-            var sticks = p.Sticks;
-            var triggers = p.Triggers;
             var parts = new List<string> { $"buttons {(uint)st.Buttons:X}" };
-            for (int i = 0; i < sticks.Count && i < 2; i++) parts.Add($"stick{i} {sticks[i].XAxis}={K(sticks[i].XAxis)} {sticks[i].YAxis}={K(sticks[i].YAxis)}");
-            for (int i = 0; i < triggers.Count && i < 2; i++) parts.Add($"trigger{i} {triggers[i].Axis}={K(triggers[i].Axis)}");
+            for (int i = 0; i < rows.Sticks.Length; i++) parts.Add($"stick{i} {rows.Sticks[i].XAxis}={K(rows.Sticks[i].XAxis)} {rows.Sticks[i].YAxis}={K(rows.Sticks[i].YAxis)}");
+            for (int i = 0; i < rows.Triggers.Length; i++) parts.Add($"trigger{i} {rows.Triggers[i]}={K(rows.Triggers[i])}");
             return string.Join(", ", parts);
         }
 
@@ -384,14 +382,15 @@ namespace PadForge.Tools.OutputFamilyProbe
                     if (!(f.Type == VirtualControllerType.Extended && f.Customize))
                     {
                         bool simple = f.Read == ReadKind.XInput || f.Spec != null;
-                        var bad = StateProblems(effective, st, expected, simple);
+                        var rows = f.Rows(effective);
+                        var bad = StateProblems(effective, rows, f.TurnedBack(effective), st, expected, simple);
                         line(f.Name + " state handed to HIDMaestro", bad.Count == 0,
-                            bad.Count == 0 ? StateText(effective, st) : string.Join("; ", bad) + " | " + StateText(effective, st));
+                            bad.Count == 0 ? StateText(rows, st) : string.Join("; ", bad) + " | " + StateText(rows, st));
                     }
                     if (f.Spec != null && BulkStart.Needs(f))
                     {
                         // The composite sends report 0x09 from its own state
-                        // block, Y up high, not the codec's encode of the spec
+                        // block, not the codec's encode of the spec
                         // (switch2-pro-composite.json notes). The known state
                         // laid out by hand where SDL's HandleSwitchProState
                         // reads it (SDL_hidapi_switch2.c 1432-1514): A at byte
@@ -404,9 +403,11 @@ namespace PadForge.Tools.OutputFamilyProbe
                         line(f.Name + $" report {f.Spec.ReportId} as SDL's Switch 2 driver reads it", verdict.Pass, verdict + " | " + Expect.Hex(report, 24));
                         var neg = DeviceRun.Evaluate(f, effective, null, Shifted(report), expected);
                         line(f.Name + " the same report one byte late", !neg.Pass, neg.ToString());
+                        // The spec has up at the high end since HIDMaestro
+                        // 2.4.4, as the state block always had.
                         var codec = Encode(f.Spec, effective, st);
-                        var down = DeviceRun.Evaluate(f, effective, null, codec, expected);
-                        line(f.Name + " the codec's encode of the spec, Y up low", !down.Pass, down + " | " + Expect.Hex(codec, 24));
+                        var same = DeviceRun.Evaluate(f, effective, null, codec, expected);
+                        line(f.Name + " HIDMaestro's encode of the spec", same.Pass, same + " | " + Expect.Hex(codec, 24));
                     }
                     else if (f.Spec != null)
                     {
@@ -469,7 +470,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             {
                 foreach (var p in list)
                 {
-                    var route = Families.RouteOf(type, p.Id, p.BuildsItsOwnReports, default);
+                    var route = Families.RouteOf(type, p.Id, p.BuildsItsOwnReports, false, default);
                     if (route == Route.SonyPacked) continue;
                     var f = new Family { Name = p.Id, Type = type, ProfileId = p.Id, Profile = p, Route = route, Read = type == VirtualControllerType.Xbox ? ReadKind.XInput : ReadKind.Hid, Spec = p.ExtendedReport };
                     var rec = new Recorder();
@@ -480,7 +481,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                         var (state, _, _) = Capture(f, vc, rec);
                         checkedCount++;
                         if (state == null) { failures.Add($"{p.Id}: no state"); continue; }
-                        var bad = StateProblems(p, state.Value, KnownState.GamepadButtons, f.Read == ReadKind.XInput || f.Spec != null);
+                        var bad = StateProblems(p, f.Rows(p), f.TurnedBack(p), state.Value, KnownState.GamepadButtons, f.Read == ReadKind.XInput || f.Spec != null);
                         if (bad.Count > 0) failures.Add($"{p.Id}: {string.Join("; ", bad)}");
                     }
                     catch (Exception ex) { failures.Add($"{p.Id}: threw {ex.GetType().Name}: {ex.Message}"); }

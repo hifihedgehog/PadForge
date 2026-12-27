@@ -32,6 +32,8 @@ namespace PadForge.Common.Input
         // as the Steam Deck's does. Windows names the USB device by it,
         // USB\VID_054C&PID_0CE6\HM0123456789AB, two nodes above the HID
         // interface of a composite (HidMaestroAncestry.IsPersonaUsbInstanceId).
+        // The name is all the guard reads. A program that asks the device
+        // for its serial can get a real pad's (HIDMaestro 2.4.4).
         //
         // Prefer the token: it names HIDMaestro rather than the transport.
         // The usbip2_ude service check stays as a fallback because the stamp
@@ -162,7 +164,7 @@ namespace PadForge.Common.Input
         // id, and that one is no host controller. A virtual controller on
         // HIDMaestro's own driver is no persona: its HID interface hangs off
         // a node HIDMaestro creates and gives the hardware id
-        // root\HIDMaestro (DeviceNodeCreator.CreateDeviceNode in HIDMaestro's
+        // root\HIDMaestro (PresentationPlan.HardwareIds in HIDMaestro's
         // source). No real device sits under such a node, so it is a marker
         // like the HM-CTL- serial: the device is passed over whatever its
         // ids and whatever the scope, and is never released. The walk tells

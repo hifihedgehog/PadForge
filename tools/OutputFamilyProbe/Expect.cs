@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using HIDMaestro;
 using HIDMaestro.Internal;
+using PadForge.Common.Input;
 using PadForge.Engine;
 
 namespace PadForge.Tools.OutputFamilyProbe
@@ -500,15 +501,16 @@ namespace PadForge.Tools.OutputFamilyProbe
         }
 
         /// <summary>The report through Windows' own HID parser on the
-        /// virtual device's preparsed data: the profile's stick and trigger
-        /// usages (HMProfile.Sticks and Triggers, the keys PadForge writes,
-        /// the axis keys HMaestroVirtualController's constructor caches and
-        /// BuildRawHidState writes) and its button
+        /// virtual device's preparsed data: the stick and trigger usages the
+        /// slot's rows move (<see cref="Family.Rows"/>, the axis keys
+        /// HMaestroVirtualController's constructor caches and
+        /// BuildRawHidState writes), the axes that count down
+        /// (HMProfile.AxesThatCountDown), and its button
         /// usages (by the layout's face roles on a fixed-layout slot, else
         /// HMProfile.ButtonMap: HMButton bit to descriptor button, identity
         /// when null), for a report whose layout is the descriptor's
         /// alone.</summary>
-        internal static Verdict ByHidParser(OpenHid hid, byte[] delivered, HMProfile profile, HMButton expected, bool byRole)
+        internal static Verdict ByHidParser(OpenHid hid, byte[] delivered, HMProfile profile, HMaestroProfileCatalog.AxisRows rows, HMAxis[] turnedBack, HMButton expected, bool byRole)
         {
             var b = new Builder();
             var caps = ValueCaps(hid.Preparsed);
@@ -528,12 +530,13 @@ namespace PadForge.Tools.OutputFamilyProbe
                 if (max <= min) max = (1L << cap.BitSize) - 1;
                 Axis(b, $"{name} {page:X2}:{usage:X2}", (v - (double)min) / (max - min), want);
             }
-            var sticks = profile.Sticks;
-            var triggers = profile.Triggers;
-            if (sticks.Count > 0) { Value("leftStickX", sticks[0].XAxis, KnownState.LeftX); Value("leftStickY", sticks[0].YAxis, KnownState.LeftY); }
-            if (sticks.Count > 1) { Value("rightStickX", sticks[1].XAxis, KnownState.RightX); Value("rightStickY", sticks[1].YAxis, KnownState.RightY); }
-            if (triggers.Count > 0) Value("leftTrigger", triggers[0].Axis, KnownState.LeftTrigger);
-            if (triggers.Count > 1) Value("rightTrigger", triggers[1].Axis, KnownState.RightTrigger);
+            // HIDMaestro sends 1 minus the value on an axis that counts down,
+            // so one PadForge turned back comes out as the row had it. One no
+            // row moves rests released, at its high end.
+            var down = profile.AxesThatCountDown;
+            var moved = KnownState.AxesOf(rows).ToArray();
+            foreach (var (name, axis, want) in moved) Value(name, axis, down.Contains(axis) && !turnedBack.Contains(axis) ? 1 - want : want);
+            foreach (var axis in down.Where(axis => !moved.Any(row => row.Axis == axis))) Value("no row's", axis, 1);
 
             var usages = new ushort[256];
             int n = usages.Length;

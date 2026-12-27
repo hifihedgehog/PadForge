@@ -465,7 +465,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             // BuildRawHidState builds, a raw index per bit or
             // the Switch 2 family's map. It needs no device.
             var probe = Families.Unconnected(effective, f.Type);
-            return probe.BuildRawHidState(KnownState.Raw(f.ProfileId, f.Layout, false), f.Layout.Sticks, f.Layout.Triggers, default).Buttons;
+            return probe.BuildRawHidState(KnownState.Raw(f.ProfileId, f.Layout, false), f.Layout, default).Buttons;
         }
 
         internal static string KnownStateText(Family f) => f.Route switch
@@ -491,7 +491,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             if (string.Equals(f.ProfileId, Expect.SixaxisProfileId, StringComparison.OrdinalIgnoreCase) && report.Length > 0 && report[0] == 0x00)
                 return Expect.SixaxisJoystick(report, expected);
             if (h == null) return new Verdict { Failure = "no comparison for this report without a device", Compared = "nothing" };
-            return Expect.ByHidParser(h, report, effective, expected, byRole: f.Route is Route.Gamepad or Route.SonyPacked or Route.PlayStationState);
+            return Expect.ByHidParser(h, report, effective, f.Rows(effective), f.TurnedBack(effective), expected, byRole: f.Route is Route.Gamepad or Route.SonyPacked or Route.PlayStationState);
         }
 
         private List<string> NewInstanceIds(List<HidInterface> before)

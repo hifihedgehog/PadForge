@@ -91,6 +91,10 @@ namespace PadForge.Tests
             return new HMaestroVirtualController(shell, Profile(profileId), VirtualControllerType.Nintendo);
         }
 
+        /// <summary>The layout of a Nintendo slot: two sticks, and ZL and ZR
+        /// among the buttons.</summary>
+        private static readonly CustomControllerLayout TwoSticks = new() { Axes = 4, Sticks = 2 };
+
         /// <summary>A Nintendo slot's raw frame at rest: four stick axes,
         /// one word of buttons, and a centered hat for the profile that has
         /// one.</summary>
@@ -264,7 +268,7 @@ namespace PadForge.Tests
             {
                 var raw = Rest();
                 raw.SetButton(row, true);
-                uint wire = WireButtons(profileId, vc.BuildRawHidState(raw, 2, 0, default));
+                uint wire = WireButtons(profileId, vc.BuildRawHidState(raw, TwoSticks, default));
                 Assert.True(wire == 1u << row,
                     $"{profileId}: the {table[row]} row (raw {row}) set wire bits 0x{wire:X6}, not 0x{1u << row:X6}");
             }
@@ -319,13 +323,13 @@ namespace PadForge.Tests
             var raw = Rest();
             raw.SetButton(up, true);
             raw.SetButton(right, true);
-            var state = vc.BuildRawHidState(raw, 2, 0, default);
+            var state = vc.BuildRawHidState(raw, TwoSticks, default);
             Assert.Equal(HMHat.NorthEast, state.Hat);
             Assert.Equal((1u << up) | (1u << right), WireButtons(profileId, state));
 
             var stray = Rest();
             stray.Povs[0] = 9000;
-            state = vc.BuildRawHidState(stray, 2, 0, default);
+            state = vc.BuildRawHidState(stray, TwoSticks, default);
             Assert.Equal(HMHat.None, state.Hat);
             Assert.Equal(0u, WireButtons(profileId, state));
         }
@@ -339,7 +343,7 @@ namespace PadForge.Tests
         [InlineData(Full)]
         public void ARestingSlotPressesNothing(string profileId)
         {
-            var state = Controller(profileId).BuildRawHidState(Rest(), 2, 0, default);
+            var state = Controller(profileId).BuildRawHidState(Rest(), TwoSticks, default);
             var p = Profile(profileId);
             var v = Resolved(p, state);
             Assert.Equal(0.0, v[4]);
@@ -371,7 +375,7 @@ namespace PadForge.Tests
             raw.SetButton(5, true);
             raw.SetButton(13, true);
             raw.Povs[0] = 9000;
-            var state = Controller(S1).BuildRawHidState(raw, 2, 0, default);
+            var state = Controller(S1).BuildRawHidState(raw, TwoSticks, default);
             Assert.Equal((HMButton)((1u << 0) | (1u << 5) | (1u << 13)), state.Buttons);
             Assert.Equal(HMHat.East, state.Hat);
             Assert.Null(Switch2ProStateMap.ForProfile(S1));
@@ -392,11 +396,43 @@ namespace PadForge.Tests
             raw.Axes[1] = short.MinValue;   // left stick up
             raw.Axes[2] = short.MinValue;   // right stick left
             raw.Axes[3] = short.MaxValue;   // right stick down
-            var body = FullBody(Controller(Full).BuildRawHidState(raw, 2, 0, default));
+            var body = FullBody(Controller(Full).BuildRawHidState(raw, TwoSticks, default));
             Assert.Equal(4095, U16(body, 4));
             Assert.Equal(4095, U16(body, 6));
             Assert.Equal(0, U16(body, 8));
             Assert.Equal(0, U16(body, 10));
+        }
+
+        /// <summary>The plain pad's sticks through its own report. One picked
+        /// now names both up and down axes and sends up at the high end, as the
+        /// real controller and the persona do. One saved through 7.0.0 names
+        /// neither and sends each value as it did then, up at the low
+        /// end.</summary>
+        [Theory]
+        [InlineData("Y Rz")]
+        [InlineData("")]
+        public void ThePlainPadsSticksGoTheWayTheyWerePicked(string named)
+        {
+            Assert.Equal("Y Rz", HMaestroProfileCatalog.AxesThatCountDownOn(Profile(Plain)));
+            var layout = TwoSticks;
+            layout.AxesThatCountDown = named;
+            var plain = Controller(Plain);
+            var persona = Controller(Full);
+            for (int value = short.MinValue; value <= short.MaxValue; value += 257)
+            {
+                var raw = Rest();
+                for (int axis = 0; axis < 4; axis++) raw.Axes[axis] = (short)value;
+                var report = PlainReport(plain.BuildRawHidState(raw, layout, default));
+                var body = FullBody(persona.BuildRawHidState(raw, layout, default));
+                for (int stick = 0; stick < 2; stick++)
+                {
+                    int at = 6 + 3 * stick;
+                    int x = report[at] | (report[at + 1] & 0x0F) << 8, y = report[at + 1] >> 4 | report[at + 2] << 4;
+                    Assert.Equal((int)Math.Round((value + 32768) / 65535.0 * 4095), x);
+                    Assert.Equal(named.Length == 0 ? x : 4095 - x, y);
+                    Assert.Equal(4095 - x, U16(body, 6 + 4 * stick));
+                }
+            }
         }
 
         /// <summary>The slot's motion leaves as the pad's raw counts. The
@@ -412,7 +448,7 @@ namespace PadForge.Tests
                 AccelX = 0.25f, AccelY = 1f, AccelZ = -0.5f,
                 GyroPitch = 100f, GyroYaw = -50f, GyroRoll = 25f,
             };
-            var state = Controller(Full).BuildRawHidState(Rest(), 2, 0, motion);
+            var state = Controller(Full).BuildRawHidState(Rest(), TwoSticks, motion);
             Assert.Equal(0.25f, state.AccelGX);
             Assert.Equal(1f, state.AccelGY);
             Assert.Equal(-0.5f, state.AccelGZ);
@@ -429,7 +465,7 @@ namespace PadForge.Tests
             Assert.Equal(-822, S16(body, 22));    // Y
 
             // A slot with no motion mapped sends none.
-            body = FullBody(Controller(Full).BuildRawHidState(Rest(), 2, 0, default));
+            body = FullBody(Controller(Full).BuildRawHidState(Rest(), TwoSticks, default));
             for (int at = 12; at < body.Length; at++) Assert.Equal(0, body[at]);
         }
 
@@ -1091,8 +1127,7 @@ namespace PadForge.Tests
         // first: instance id, service, hardware ids. A persona's is the tree
         // measured on hardware (the guard's header). A controller on
         // HIDMaestro's own driver hangs off a node that carries the hardware
-        // ids HIDMaestro's source writes (DeviceNodeCreator.CreateDeviceNode,
-        // DeviceOrchestrator.CreateGamepadCompanion).
+        // ids HIDMaestro's source writes (PresentationPlan.HardwareIds).
 
         private static AncestryHop Hop(string instanceId, string service, params string[] hardwareIds)
             => new(instanceId, hardwareIds, service);
@@ -1114,11 +1149,13 @@ namespace PadForge.Tests
         };
 
         /// <summary>The HID interface of a virtual controller on HIDMaestro's
-        /// own driver, below the node HIDMaestro creates for it.</summary>
+        /// own driver, below the node HIDMaestro creates for it. The node is
+        /// a software device since HIDMaestro 2.4.4 and stood under
+        /// ROOT\HIDCLASS before.</summary>
         private static AncestryHop[] OnHidMaestrosDriver(string vidPid) => new[]
         {
-            Hop($@"HID\{vidPid}\1&2D9A1B3C&0&0000", null, $@"HID\{vidPid}", @"HID\HIDMaestro"),
-            Hop(@"ROOT\HIDCLASS\HM_0000", null, $@"root\{vidPid}", @"root\HIDMaestro"),
+            Hop($@"HID\{vidPid}\1&2D9A1B3C&0&0000", null, $@"HID\{vidPid}&REV_0100", $@"HID\{vidPid}", @"HID\HIDMaestro"),
+            Hop($@"SWD\{vidPid}\HM_2D9A1B3C4E5F6071", null, $@"root\{vidPid}&REV_0100", $@"root\{vidPid}", @"root\HIDMaestro"),
             Hop(@"HTREE\ROOT\0", null),
         };
 
@@ -1172,8 +1209,15 @@ namespace PadForge.Tests
             Assert.Equal(OwnDriver, Walk(
                 Hop(@"HID\VID_054C&PID_05C4\1&2D9A1B3C&0&0000", null, @"HID\VID_054C&PID_05C4"),
                 Hop(@"ROOT\HIDCLASS\HM_0000", null, @"root\VID_054C&PID_05C4", @"root\HIDMaestro")));
-            // The Xbox profiles' nodes: one of its own, and the gamepad
-            // companion xinputhid binds to.
+            // The Xbox profiles' nodes: an Xbox 360 pad below its XUSB
+            // companion, as HIDMaestro 2.4.4 builds it, and at the root as
+            // 2.4.3 did, and the gamepad companion xinputhid binds to.
+            Assert.Equal(OwnDriver, Walk(
+                Hop(@"HID\VID_045E&PID_028E&REV_0114&IG_00\2&2D9A1B3C&0&0000", null, @"HID\VID_045E&PID_028E&REV_0114&IG_00"),
+                Hop(@"SWD\VID_045E&PID_028E&REV_0114&IG_00\HM_2D9A1B3C4E5F6071", null,
+                    @"root\VID_045E&PID_028E&REV_0114&IG_00", @"root\VID_045E&PID_028E&IG_00", @"root\HIDMaestro"),
+                Hop(@"SWD\HIDMAESTRO\HM_2D9A1B3C4E5F6071", null,
+                    @"root\VID_045E&PID_028E&REV_0114&XI_00", @"root\HIDMaestroXusbPad", @"root\HIDMaestroXUSB")));
             Assert.Equal(OwnDriver, Walk(
                 Hop(@"HID\VID_045E&PID_028E&IG_00\1&2D9A1B3C&0&0000", null, @"HID\VID_045E&PID_028E&IG_00"),
                 Hop(@"ROOT\VID_045E&PID_028E&IG_00\HM_0000", null, @"root\VID_045E&PID_028E&IG_00", @"root\HIDMaestro")));

@@ -1,4 +1,5 @@
-﻿using System.Xml.Serialization;
+﻿using System.ComponentModel;
+using System.Xml.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace PadForge.ViewModels
@@ -147,6 +148,26 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _productId, value);
         }
 
+        private string _axesThatCountDown = string.Empty;
+        /// <summary>
+        /// The axes that counted down on the slot's preset when it was picked
+        /// ("Y Z Rz"): the pedals of a wheel that sends its highest value for a
+        /// released one, the throttles of some flight sticks, up and down on the
+        /// plain Switch 2 Pro's sticks
+        /// (<see cref="PadForge.Common.Input.HMaestroProfileCatalog.AxesThatCountDownOn"/>).
+        /// HIDMaestro turns such an axis around, so a row moves the control the
+        /// way the device does. It did not through 2.4.3, and a user may have
+        /// set Invert on the row to make a game read it right. A controller
+        /// saved then names no axis here, and the ones it does not name keep the
+        /// direction they had
+        /// (<see cref="PadForge.Common.Input.HMaestroProfileCatalog.AxesToTurnBack"/>).
+        /// </summary>
+        public string AxesThatCountDown
+        {
+            get => _axesThatCountDown;
+            set => SetProperty(ref _axesThatCountDown, value ?? string.Empty);
+        }
+
         /// <summary>Takes what the Product String box holds when it is left.
         /// The box shows the preset's own name while the user has set none,
         /// so that name is stored as no name of the user's: the next preset
@@ -180,7 +201,7 @@ namespace PadForge.ViewModels
         /// its MarkDirty autosave hook to this object's PropertyChanged
         /// once per pad at startup, and PadPage documents the same
         /// instance-stability invariant. Settings reset therefore
-        /// mutates, exactly like ApplyExtendedConfigs does on load.
+        /// mutates, exactly like <see cref="TakeStored"/> does on load.
         /// Order matters for the first three writes: the stick / trigger
         /// setters clamp against each other, so triggers drop to 0 first
         /// to guarantee the stick default isn't clamped away.</summary>
@@ -197,6 +218,7 @@ namespace PadForge.ViewModels
             ProductString = string.Empty;
             VendorId = 0;
             ProductId = 0;
+            AxesThatCountDown = string.Empty;
         }
 
         /// <summary>Takes every value of <paramref name="other"/> IN PLACE,
@@ -221,6 +243,47 @@ namespace PadForge.ViewModels
             ProductString = other.ProductString;
             VendorId = other.VendorId;
             ProductId = other.ProductId;
+            AxesThatCountDown = other.AxesThatCountDown;
+        }
+
+        /// <summary>The settings as the settings file, a profile and the
+        /// clipboard hold them, for the controller at
+        /// <paramref name="slotIndex"/>.</summary>
+        internal ExtendedSlotConfigData ToStored(int slotIndex) => new()
+        {
+            SlotIndex = slotIndex,
+            ThumbstickCount = ThumbstickCount,
+            TriggerCount = TriggerCount,
+            PovCount = PovCount,
+            ButtonCount = ButtonCount,
+            OemNameOverride = OemNameOverride,
+            ProductString = ProductString,
+            VendorId = VendorId,
+            ProductId = ProductId,
+            Customize = Customize,
+            ForceFeedbackEnabled = ForceFeedbackEnabled,
+            AxesThatCountDown = AxesThatCountDown,
+        };
+
+        /// <summary>Takes stored settings IN PLACE, for the reason
+        /// <see cref="ResetToDefaults"/> gives. <paramref name="preset"/> is
+        /// the one <see cref="TakeStoredIdentity"/> reads the name and the IDs
+        /// against.</summary>
+        internal void TakeStored(ExtendedSlotConfigData stored, HIDMaestro.HMProfile preset)
+        {
+            // Triggers to zero FIRST: the two setters clamp against each
+            // other over one axis budget, so writing sticks against a
+            // leftover trigger count silently drops the last stick.
+            TriggerCount = 0;
+            ThumbstickCount = stored.ThumbstickCount;
+            TriggerCount = stored.TriggerCount;
+            PovCount = stored.PovCount;
+            ButtonCount = stored.ButtonCount;
+            OemNameOverride = stored.OemNameOverride;
+            TakeStoredIdentity(stored, preset);
+            Customize = stored.Customize;
+            ForceFeedbackEnabled = stored.ForceFeedbackEnabled;
+            AxesThatCountDown = stored.AxesThatCountDown;
         }
 
         /// <summary>Total Extended axes = ThumbstickCount * 2 + TriggerCount (max 8).</summary>
@@ -281,5 +344,7 @@ namespace PadForge.ViewModels
         // Default true so v3.0.0/v3.0.1/v3.0.2 PadForge.xml files (which never
         // wrote this attribute) deserialize with FFB enabled.
         [XmlAttribute] public bool ForceFeedbackEnabled { get; set; } = true;
+        // Not written while empty. Files through 7.0.0 never have it.
+        [XmlAttribute, DefaultValue("")] public string AxesThatCountDown { get; set; } = string.Empty;
     }
 }

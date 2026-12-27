@@ -216,46 +216,160 @@ namespace PadForge.Common.Input
             && (string.Equals(p.Type, "keyboard", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(p.Type, "mouse", StringComparison.OrdinalIgnoreCase));
 
-        /// <summary>The sticks a picked preset gives the Extended page rows
-        /// for, in the order of the rows: the ones HIDMaestro lists
-        /// (HMProfile.Sticks), with two differences. A wheel has a stick that
-        /// turns it. HIDMaestro pairs the wheel with the clutch pedal and lists
-        /// no stick for a wheel that names no clutch, so that stick is added
-        /// here, in front. Its second way rests in the middle, so it is the
-        /// report's Y only where the report has no third axis and no other row
-        /// moves Y. And a stick on an axis of one of the preset's triggers is
-        /// none: HIDMaestro lists the pedals of some wheels both ways, and the
-        /// triggers are the rows that move them.</summary>
-        internal static List<HMSimpleStick> SticksOf(HMProfile profile)
+        /// <summary>The axes behind the stick and trigger rows of an Extended
+        /// controller, in the order of the rows.</summary>
+        internal sealed record AxisRows(HMSimpleStick[] Sticks, HMAxis[] Triggers)
         {
-            var triggers = profile.Triggers;
-            var sticks = profile.Sticks.Where(s => !triggers.Any(t => t.Axis == s.XAxis || t.Axis == s.YAxis)).ToList();
-            var wheel = WheelAxisOf(profile);
-            var report = profile.AvailableAxes;
-            if (wheel != HMAxis.None && report.Contains(wheel) && !Moved(wheel))
-            {
-                // With no third axis Y holds both pedals and rests in the middle.
-                // With one it holds a single pedal, or none, and rests released.
-                var second = report.Count == 2 && wheel != HMAxis.Y && report.Contains(HMAxis.Y) && !Moved(HMAxis.Y) ? HMAxis.Y : HMAxis.None;
-                sticks.Insert(0, new HMSimpleStick { XAxis = wheel, YAxis = second });
-            }
-            return sticks;
-
-            bool Moved(HMAxis axis) => triggers.Any(t => t.Axis == axis) || sticks.Any(s => s.XAxis == axis || s.YAxis == axis);
+            /// <summary>Whether these are the rows of a controller with this
+            /// many sticks and triggers.</summary>
+            internal bool Fit(int sticks, int triggers) => Sticks.Length == sticks && Triggers.Length == triggers;
         }
 
-        /// <summary>The list behind the rows of a controller with this many
-        /// sticks, on the preset's own report: the page's (SticksOf) or
-        /// HIDMaestro's (HMProfile.Sticks). A controller keeps the number of
-        /// sticks it was saved with. More than the page's list has, where
-        /// HIDMaestro's is longer, or fewer, where it is shorter, means that
-        /// the controller was saved with HIDMaestro's list, and its rows keep
-        /// what they moved. Stick 3 of a PhoenixRC adapter that was saved with
-        /// three moves Rx and Dial, and the one stick of a Thrustmaster T80
-        /// that was saved with one moves Rx and Ry.</summary>
-        internal static IReadOnlyList<HMSimpleStick> SticksFor(int count,
-            IReadOnlyList<HMSimpleStick> shown, IReadOnlyList<HMSimpleStick> declared)
-            => (declared.Count > shown.Count ? count > shown.Count : count < shown.Count) ? declared : shown;
+        /// <summary>The rows a picked preset gives the Extended page:
+        /// HIDMaestro's lists (HMProfile.Sticks and Triggers), with each axis
+        /// on a row that rests where it does. A stick's row rests in the
+        /// middle, and a trigger's at the low end. HIDMaestro lists a wheel's
+        /// clutch as the second way of the stick that turns the wheel, a
+        /// rudder as a trigger, and of a pedal set one accelerator and one
+        /// brake. Here the clutch is the last trigger, the rudder is a stick
+        /// with one way, and each pedal of a set is a trigger. An axis that a
+        /// wheel's two pedals share rests in the middle. HIDMaestro lists it
+        /// nowhere, and here it is the second way of the wheel's
+        /// stick.</summary>
+        internal static AxisRows RowsOf(HMProfile profile)
+        {
+            var sticks = profile.Sticks.ToList();
+            var triggers = (profile.AsPedals()?.Pedals.Select(p => p.Axis) ?? profile.Triggers.Select(t => t.Axis)).ToList();
+            if (sticks.Count > 0 && sticks[0].XAxis == WheelAxisOf(profile))
+            {
+                var second = sticks[0].YAxis;
+                var report = profile.AvailableAxes;
+                if (profile.AsWheel()?.Pedals.Any(p => p.Axis == second) == true)
+                {
+                    triggers.Add(second);
+                    second = HMAxis.None;
+                }
+                else if (second == HMAxis.None && report.Count == 2 && report.Contains(HMAxis.Y) && !triggers.Contains(HMAxis.Y))
+                    second = HMAxis.Y;
+                sticks[0] = sticks[0] with { YAxis = second };
+            }
+            var rudder = RudderAxisOf(profile);
+            if (triggers.Remove(rudder)) sticks.Add(new HMSimpleStick { XAxis = rudder });
+            return new AxisRows(sticks.ToArray(), triggers.ToArray());
+        }
+
+        /// <summary>The rows behind a controller with this many sticks and
+        /// triggers: the page's (<see cref="RowsOf"/>), or those of
+        /// <see cref="SavedRowsOf"/>. A controller keeps the numbers it was
+        /// saved with, and through 7.0.0 a picked preset gave it HIDMaestro's.
+        /// Where those are not the page's, a controller that has them was saved
+        /// with HIDMaestro's lists, and its rows go on moving what they
+        /// moved.</summary>
+        internal static AxisRows RowsFor(AxisRows page, AxisRows saved, int sticks, int triggers)
+            => !page.Fit(sticks, triggers) && saved.Fit(sticks, triggers) ? saved : page;
+
+        /// <summary>The rows of a controller that was saved with HIDMaestro's
+        /// lists: those of <see cref="SavedLists"/>, and the preset's own for
+        /// every other one. A report made from the counts of the page has no
+        /// layout, and its own lists are the ones its rows move.</summary>
+        internal static AxisRows SavedRowsOf(HMProfile profile)
+            => profile.Layout != null && SavedLists.TryGetValue(profile.Id, out var saved) ? saved
+                : new AxisRows(profile.Sticks.ToArray(), profile.Triggers.Select(t => t.Axis).ToArray());
+
+        /// <summary>The rows of a controller saved through 7.0.0, for the
+        /// presets whose lists changed after HIDMaestro 2.4.3: sticks before the
+        /// bar and triggers after it, as 2.4.3 listed them. The G920, the G923
+        /// for Xbox and the G PRO for Xbox have another report since, and each
+        /// row is on the axis its pedal has there. Left out are the presets for
+        /// which 2.4.3 listed nothing, and the Formula Vibration, whose one row
+        /// moved an axis its report no longer has.</summary>
+        private static readonly Dictionary<string, AxisRows> SavedLists = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["amazon-luna-usb"] = Lists("X/Y Z/Rz Rx/Ry |"),
+            ["joypad-generic-hid"] = Lists("X/Y Z/Rz Rx/Ry |"),
+            ["joypad-steam-input"] = Lists("X/Y Z/Rz Rx/Ry | Vx Vy"),
+            ["logitech-driving-force-gt"] = Lists("| Z"),
+            ["logitech-g-pro-xbox"] = Lists("X/Rz Rx/Ry | Rx Ry"),
+            ["logitech-g29-ps4"] = Lists("X/Y Rx/Ry | Rx Ry"),
+            ["logitech-g920"] = Lists("X/Rz Y/Z | Y Z"),
+            ["logitech-g923-xbox"] = Lists("X/Rz Y/Z | Y Z"),
+            ["logitech-speed-force-wireless"] = Lists("| Z"),
+            ["p5general-activtor"] = Lists("X/Y Z/Rz Rx/Ry |"),
+            ["phoenixrc-pxrc"] = Lists("X/Y Z/Rz Rx/Dial | Z Rz"),
+            ["razer-panthera-ps4"] = Lists("Rx/Ry |"),
+            ["saitek-x52"] = Lists("X/Y | Z Rz"),
+            ["thrustmaster-t-flight-hotas-4"] = Lists("X/Y Rx/Ry | Z Rz"),
+            ["thrustmaster-t-flight-hotas-one"] = Lists("X/Y Rx/Ry | Z Rz"),
+            ["thrustmaster-t-rudder-pedals"] = Lists("| X"),
+            ["thrustmaster-t150"] = Lists("| Slider Rz"),
+            ["thrustmaster-t248"] = Lists("X/Y | Slider Rz"),
+            ["thrustmaster-t300rs"] = Lists("X/Y Rx/Ry | Rx Ry"),
+            ["thrustmaster-t300rs-ps3-adv"] = Lists("| Slider Rz"),
+        };
+
+        private static AxisRows Lists(string text)
+        {
+            var parts = text.Split('|');
+            HMAxis[] Axes(string part, char between) =>
+                part.Split(between, StringSplitOptions.RemoveEmptyEntries).Select(axis => Enum.Parse<HMAxis>(axis)).ToArray();
+            return new AxisRows(
+                parts[0].Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(s => Axes(s, '/'))
+                    .Select(a => new HMSimpleStick { XAxis = a[0], YAxis = a[1] }).ToArray(),
+                Axes(parts[1], ' '));
+        }
+
+        /// <summary>The axes whose value in the preset's report falls while a
+        /// row's rises: the pedals of a wheel that sends its highest value for a
+        /// released one, the throttles of some flight sticks, and up and down on
+        /// the plain Switch 2 Pro's sticks, whose highest value is up. Since
+        /// 2.4.4 HIDMaestro turns each around in the report. It names them in
+        /// HMProfile.AxesThatCountDown, all but the Switch 2 Pro's, which its
+        /// report's own fields turn.</summary>
+        private static IEnumerable<HMAxis> CountDownAxesOf(HMProfile profile)
+            => string.Equals(profile.Id, "switch2-pro-controller", StringComparison.OrdinalIgnoreCase)
+                ? profile.AxesThatCountDown.Union(profile.Sticks.Select(stick => stick.YAxis))
+                : profile.AxesThatCountDown;
+
+        /// <summary>The axes of the preset that count down
+        /// (<see cref="CountDownAxesOf"/>), by name ("Y Z Rz").</summary>
+        internal static string AxesThatCountDownOn(HMProfile profile)
+            => profile == null ? string.Empty : string.Join(' ', CountDownAxesOf(profile));
+
+        /// <summary>The axes a controller on the preset turns back: those that
+        /// count down and that the controller does not name
+        /// (ExtendedSlotConfig.AxesThatCountDown). HIDMaestro turns them around
+        /// a second time, and the report is the one a controller saved through
+        /// 7.0.0 has always sent.</summary>
+        internal static HMAxis[] AxesToTurnBack(HMProfile profile, string named)
+        {
+            var known = (named ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            return CountDownAxesOf(profile).Where(axis => !known.Contains(axis.ToString())).ToArray();
+        }
+
+        /// <summary>The axes a controller names once it has the rows and the
+        /// settings of another. On the same preset they are the other's. On
+        /// another preset those are names of other axes, and what counts is the
+        /// direction the rows were made for: a copy of a controller that turns
+        /// an axis back turns back all of its own, and a copy of one that turns
+        /// none back turns none.</summary>
+        internal static string AxesThatCountDownAfterCopy(string named, string copiedPreset, string ownPreset)
+        {
+            if (string.Equals(copiedPreset, ownPreset, StringComparison.OrdinalIgnoreCase)
+                || GetProfileById(copiedPreset) is not { } copied) return named;
+            return AxesToTurnBack(copied, named).Length > 0 ? string.Empty : AxesThatCountDownOn(GetProfileById(ownPreset));
+        }
+
+        /// <summary>The axis of the rudder the preset's layout names, and None
+        /// where it names none.</summary>
+        private static HMAxis RudderAxisOf(HMProfile profile) => profile.Layout switch
+        {
+            HMJoystickLayout { Rudder: { } rudder } => rudder.Axis,
+            HMFlightStickLayout { Rudder: { } rudder } => rudder.Axis,
+            HMHotasLayout { StickRudder: { } rudder } => rudder.Axis,
+            HMPedalsLayout pedals => pedals.Pedals.FirstOrDefault(pedal => pedal.Role == HMAxisRole.Rudder)?.Axis ?? HMAxis.None,
+            HMSingleAxisAccessoryLayout { Role: HMAxisRole.Rudder } accessory => accessory.Axis,
+            _ => HMAxis.None,
+        };
 
         /// <summary>The axis a virtual wheel turns: the one the preset's layout
         /// names for its wheel, and X where the layout names none, the axis
@@ -336,8 +450,9 @@ namespace PadForge.Common.Input
         /// lists it with its JSON path and the reason. A profile that loads
         /// without a HID descriptor is left out of the pickers too
         /// (IsDeployable), so it gets a problem of its own. A model problem
-        /// leaves the profile in the pickers, running on the model its
-        /// identity gives it, and only goes to the log.</para>
+        /// leaves the profile in the pickers and only goes to the log: it
+        /// runs on the model its identity gives it, or, since 2.4.4, its
+        /// report has an id or a length that no program receives.</para>
         /// </summary>
         internal static Dictionary<string, UserProfileProblem> LoadUserProfiles(
             HMContext ctx, IReadOnlyList<string> userJsons)

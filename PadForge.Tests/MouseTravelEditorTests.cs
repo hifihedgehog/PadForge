@@ -418,13 +418,13 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>A wheel that declares no stick for its own axis has it on
-        /// the page's first stick: the T80 declares another pair of axes as
-        /// one, and the Driving Force none.</summary>
+        /// <summary>A wheel without a clutch pedal has its own axis on the
+        /// page's first stick too, with two pedals on axes of their own or both
+        /// on one.</summary>
         [Theory]
         [InlineData("thrustmaster-t80")]
         [InlineData("logitech-driving-force")]
-        public void AWheelThatDeclaresNoStickForItsAxis_RecordsMouseTravelX(string preset)
+        public void AWheelWithoutAClutch_RecordsMouseTravelX(string preset)
         {
             using var session = new MouseSession(VirtualControllerType.Extended, preset);
             var stick = session.Pad.GetSteerableSticks()[0];

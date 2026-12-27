@@ -1,4 +1,5 @@
 using HIDMaestro;
+using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Models2D;
 
@@ -74,6 +75,24 @@ namespace PadForge.Tools.OutputFamilyProbe
             if (triggers > 0) Set(TriggerIdx(0), short.MaxValue);
             raw.SetButton(AButtonIndex(profileId), true);
             return raw;
+        }
+
+        /// <summary>What the known state puts on each axis a slot's rows move:
+        /// the first two sticks and the first trigger as above, and every
+        /// other row at rest, a stick in the middle and a trigger released. A
+        /// stick's axis that a trigger row moves too is the trigger's
+        /// (HMaestroVirtualController.BuildRawHidState writes the triggers
+        /// last).</summary>
+        internal static IEnumerable<(string Name, HMAxis Axis, double Want)> AxesOf(HMaestroProfileCatalog.AxisRows rows)
+        {
+            for (int s = 0; s < rows.Sticks.Length; s++)
+            {
+                var (stick, name) = (rows.Sticks[s], s switch { 0 => "leftStick", 1 => "rightStick", _ => $"stick{s + 1}" });
+                if (!rows.Triggers.Contains(stick.XAxis)) yield return (name + "X", stick.XAxis, s switch { 0 => LeftX, 1 => RightX, _ => 0.5 });
+                if (!rows.Triggers.Contains(stick.YAxis)) yield return (name + "Y", stick.YAxis, s switch { 0 => LeftY, 1 => RightY, _ => 0.5 });
+            }
+            for (int t = 0; t < rows.Triggers.Length; t++)
+                yield return (t switch { 0 => "leftTrigger", 1 => "rightTrigger", _ => $"trigger{t + 1}" }, rows.Triggers[t], t == 0 ? LeftTrigger : 0);
         }
 
         /// <summary>The raw button the A role sits on.</summary>

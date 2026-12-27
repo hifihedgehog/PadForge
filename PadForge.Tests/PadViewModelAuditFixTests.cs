@@ -50,8 +50,7 @@ namespace PadForge.Tests
         /// first will silently drop a stick on a stick-heavy layout.</summary>
         [Theory]
         [InlineData("PadForge.App", "ViewModels", "PadViewModel.cs")]
-        [InlineData("PadForge.App", "Services", "SettingsService.cs")]
-        [InlineData("PadForge.App", "Services", "InputService.cs")]
+        [InlineData("PadForge.App", "ViewModels", "ExtendedSlotConfig.cs")]
         public void EverySiteThatSeedsALayoutZeroesTriggersFirst(params string[] parts)
         {
             string src = System.IO.File.ReadAllText(RepoPath(parts));
@@ -68,14 +67,14 @@ namespace PadForge.Tests
             // one. The test reported "this pin has gone stale" and was itself
             // the stale thing.
             var m = System.Text.RegularExpressions.Regex.Matches(src,
-                @"(?<obj>[A-Za-z_][A-Za-z0-9_]*)\.ThumbstickCount = [^;]+;\s*\k<obj>\.TriggerCount = ");
+                @"(?<obj>([A-Za-z_][A-Za-z0-9_]*\.)?)\bThumbstickCount = [^;]+;\s*\k<obj>TriggerCount = ");
             Assert.True(m.Count > 0, "no layout seeding site found, so this pin has gone stale");
 
             foreach (System.Text.RegularExpressions.Match hit in m)
             {
                 string obj = hit.Groups["obj"].Value;
                 string before = src.Substring(Math.Max(0, hit.Index - 400), Math.Min(400, hit.Index));
-                Assert.Contains(obj + ".TriggerCount = 0;", before);
+                Assert.Contains(obj + "TriggerCount = 0;", before);
             }
         }
 

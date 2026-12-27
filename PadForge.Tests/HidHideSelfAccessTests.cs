@@ -3408,6 +3408,15 @@ namespace PadForge.Tests
                     Node(@"HID\VID_045E&PID_028E&IG_00\1&2D9A&0&0000", null, null, @"HID\VID_045E&PID_028E&IG_00"),
                     Node(@"ROOT\VID_045E&PID_028E&IG_00\0000", null, null, @"root\VID_045E&PID_028E&IG_00"),
                 },
+                // The same profile below its XUSB companion, since HIDMaestro 2.4.4.
+                new()
+                {
+                    Node(@"HID\VID_045E&PID_028E&REV_0114&IG_00\2&2D9A&0&0000", null, null, @"HID\VID_045E&PID_028E&REV_0114&IG_00"),
+                    Node(@"SWD\VID_045E&PID_028E&REV_0114&IG_00\HM_2D9A1B3C4E5F6071", null, null,
+                        @"root\VID_045E&PID_028E&REV_0114&IG_00", @"root\VID_045E&PID_028E&IG_00", @"root\HIDMaestro"),
+                    Node(@"SWD\HIDMAESTRO\HM_2D9A1B3C4E5F6071", null, null,
+                        @"root\VID_045E&PID_028E&REV_0114&XI_00", @"root\HIDMaestroXusbPad", @"root\HIDMaestroXUSB"),
+                },
                 new()
                 {
                     Node(@"HID\VID_045E&PID_0B13&IG_00\1&2D9A&0&0000", null, null, @"HID\VID_045E&PID_0B13&IG_00"),

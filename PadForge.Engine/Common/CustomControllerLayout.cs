@@ -34,6 +34,13 @@ namespace PadForge.Engine
         /// the profile; zero when the layout declares no such roles.</summary>
         public int TriggerClickButtonMask;
 
+        /// <summary>The axes of the preset that count down, as the controller
+        /// remembers them from when the preset was picked ("Y Z Rz"). One that
+        /// counts down and is not named here, on a controller saved before
+        /// PadForge knew of it, keeps the direction it had. Null and empty name
+        /// none.</summary>
+        public string AxesThatCountDown;
+
         /// <summary>
         /// Returns <c>true</c> when <paramref name="axisIndex"/> in this layout
         /// holds a trigger axis (Z / Rz on the wire), <c>false</c> when it holds

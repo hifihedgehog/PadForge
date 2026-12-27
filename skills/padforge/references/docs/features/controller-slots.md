@@ -103,7 +103,7 @@ On either Switch Pro preset, map a motion source on the slot, or a stick on the 
 
 The two Switch 2 Pro presets are one pad in two forms, and the program that reads it decides which to pick.
 
-**Nintendo Switch 2 Pro Controller** is a HID gamepad. DirectInput, Windows.Gaming.Input, browsers and every other program read its buttons and sticks. It carries neither motion nor rumble: its input report has no motion data, and HIDMaestro decodes no rumble for it.
+**Nintendo Switch 2 Pro Controller** is a HID gamepad. DirectInput, Windows.Gaming.Input, browsers and every other program read its buttons and sticks. It carries neither motion nor rumble: its input report has no motion data, and HIDMaestro decodes no rumble for it. A stick held up is at the high end of its axis, as on the real controller. On one you added before PadForge 7.1.0 it stays at the low end, where it was.
 
 **Nintendo Switch 2 Pro Controller: Full** is the pad as it appears over USB, with the second interface a program has to start it through. Steam reads it, and so does a program whose SDL is built with libusb. They get the gyro and the accelerometer, from a motion source on the slot or from the Motion rows, and the rumble they send comes back to the mapped device and Bass Shakers. Every other program sees a gamepad that never reports, which is what a real Switch 2 Pro Controller on a cable gives it on Windows. Like the default PlayStation preset, it rides HIDMaestro's USB transport, which installs the first time a slot needs it (see [Driver Management](driver-management.md)).
 
@@ -118,6 +118,10 @@ Joy-Cons, the NSO retro pads, and the GameCube adapter are not in this category.
 A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Preset** picker picks the Custom entry or one of the 102 HIDMaestro profiles it lists for Extended, and the Extended card under the picture sets how many of each the device exposes with **Customize** (HOTAS, wheels, third-party gamepads, and Valve's controllers). The DirectInput device name Windows reports comes from the active profile. A schematic view shows the live HID layout, except on the Valve profiles, which draw the pad itself.
 
 With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread this one. The Valve presets and the SInput preset keep their own report.
+
+On a wheel's preset, Stick 1 X turns the wheel, Trigger 1 is the accelerator, Trigger 2 is the brake, and Trigger 3 is the clutch if the wheel has one. Each pedal of a pedal set is a trigger as well, and a rudder is a stick with one way.
+
+Many real wheels send their highest value for a released pedal, and some flight sticks do for an idle throttle. The ones you add do the same. One you added before PadForge 7.1.0 keeps the direction it had then, so an **Invert** you turned on for it still fits.
 
 Picking another preset resets the counts to its own. **Customize** stays on, and a name or an ID you set stays as well. Click **Reset All** on the card after the change, or turn **Customize** off, and the controller goes out under the new preset's name and IDs.
 

@@ -1716,7 +1716,7 @@ namespace PadForge.Services
         /// on a slot whose HIDMaestro profile is a wheel
         /// (HMaestroProfileCatalog.WheelAxisOf). An Extended slot lays out its
         /// rows by stick, so the row is found through the sticks behind them
-        /// (HMaestroProfileCatalog.SticksFor).</summary>
+        /// (HMaestroProfileCatalog.RowsFor).</summary>
         internal static bool IsVirtualWheelSteeringRow(MappingItem mapping)
         {
             var pad = mapping?.Owner;
@@ -1728,10 +1728,12 @@ namespace PadForge.Services
             var slotSticks = pad.GetSteerableSticks();
             // With Customize on the report is made from the slot's counts, and
             // its first stick turns the wheel whatever their number.
-            var pageSticks = HMaestroProfileCatalog.SticksOf(profile);
-            var profileSticks = pad.ExtendedConfig.Customize ? pageSticks
-                : HMaestroProfileCatalog.SticksFor(slotSticks.Count, pageSticks, profile.Sticks);
-            for (int g = 0; g < profileSticks.Count && g < slotSticks.Count; g++)
+            var config = pad.ExtendedConfig;
+            var rows = HMaestroProfileCatalog.RowsOf(profile);
+            if (!config.Customize)
+                rows = HMaestroProfileCatalog.RowsFor(rows, HMaestroProfileCatalog.SavedRowsOf(profile), config.ThumbstickCount, config.TriggerCount);
+            var profileSticks = rows.Sticks;
+            for (int g = 0; g < profileSticks.Length && g < slotSticks.Count; g++)
             {
                 string target = profileSticks[g].XAxis == wheelAxis ? slotSticks[g].XTarget
                     : profileSticks[g].YAxis == wheelAxis ? slotSticks[g].YTarget

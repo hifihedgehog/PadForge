@@ -427,10 +427,12 @@ namespace PadForge.Common.Input
                     // and interleaving rumble). The serial and the path
                     // miss most of them: SDL's HIDAPI drivers overwrite the
                     // hid-level "HM-CTL-<n>" serial with the fabricated MAC
-                    // during their identity handshake, and non-Xbox
-                    // virtuals' interface paths carry no HIDMAESTRO marker
-                    // (the fork filter reads DEVPKEY hardware IDs for that
-                    // reason). So the guard reads those too: a HIDMaestro
+                    // during their identity handshake, a profile can give
+                    // a real pad's serial instead (HIDMaestro 2.4.4), and
+                    // non-Xbox virtuals' interface paths carry no
+                    // HIDMAESTRO marker (the fork filter reads DEVPKEY
+                    // hardware IDs for that reason). So the guard reads
+                    // those too: a HIDMaestro
                     // hardware id on the device's own node or on one above
                     // it, other than the usbip host controller's stamp,
                     // marks a controller on HIDMaestro's own driver

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using PadForge.Common.Input;
@@ -73,7 +74,7 @@ public sealed class SlotOwnedSettingsTests
 
         /// <summary>The layout the engine reads for a number, as a pass of
         /// the interface hands it over.</summary>
-        public string EngineLayout(int slot)
+        public CustomControllerLayout Handed(int slot)
         {
             using var engine = new InputManager();
             var field = typeof(InputService).GetField("_inputManager", Own);
@@ -81,10 +82,16 @@ public sealed class SlotOwnedSettingsTests
             try
             {
                 typeof(InputService).GetMethod("SyncExtendedConfigToSlot", Own).Invoke(Input, new object[] { slot, Vm.Pads[slot] });
-                var layout = engine.SlotCustomLayouts[slot];
-                return $"{layout.Sticks}, {layout.Triggers}, {layout.Povs}, {layout.Buttons}";
+                return engine.SlotCustomLayouts[slot];
             }
             finally { field.SetValue(Input, null); }
+        }
+
+        /// <summary>Its numbers of sticks, triggers, hats and buttons.</summary>
+        public string EngineLayout(int slot)
+        {
+            var layout = Handed(slot);
+            return $"{layout.Sticks}, {layout.Triggers}, {layout.Povs}, {layout.Buttons}";
         }
 
         public void Dispose()
@@ -109,7 +116,7 @@ public sealed class SlotOwnedSettingsTests
     {
         var (e, m, k) = (page.ExtendedConfig, page.MidiConfig, page.KbmConfig);
         return string.Join(Environment.NewLine,
-            $"layout {Layout(page)}, customize {e.Customize}, name '{e.ProductString}' {e.OemNameOverride}, ids {e.VendorId} {e.ProductId}, force feedback {e.ForceFeedbackEnabled}",
+            $"layout {Layout(page)}, customize {e.Customize}, name '{e.ProductString}' {e.OemNameOverride}, ids {e.VendorId} {e.ProductId}, force feedback {e.ForceFeedbackEnabled}, axes that count down '{e.AxesThatCountDown}'",
             $"midi channel {m.Channel}, controls {m.CcCount} from {m.StartCc}, notes {m.NoteCount} from {m.StartNote}, velocity {m.Velocity}, port '{m.OutputPort}' {m.OutputPortChosen}",
             $"keyboard and mouse {k.Surfaces}, {k.KeyboardDevice}, {k.MouseDevice}, {k.SocdMode}, {k.SocdPairs}",
             $"volume {page.SoundMasterVolume}, hidden '{page.GetHiddenPickerDeviceKeysJoined()}'",
@@ -147,6 +154,7 @@ public sealed class SlotOwnedSettingsTests
             page.ExtendedConfig.ProductId = 0x3400 + salt;
             page.ExtendedConfig.OemNameOverride = true;
             page.ExtendedConfig.ForceFeedbackEnabled = false;
+            page.ExtendedConfig.AxesThatCountDown = salt == 0 ? "Z" : "Z Rz";
         }
     }
 
@@ -193,6 +201,80 @@ public sealed class SlotOwnedSettingsTests
         Assert.Equal(1, rig.Devices.CreateSlot(VirtualControllerType.Nintendo));
         Assert.Equal("2, 0, 1, 14", Layout(rig.Vm.Pads[1]));
         Assert.Equal("2, 0, 1, 14", rig.EngineLayout(1));
+    }
+
+    /// <summary>The engine gets the axes that count down which a controller
+    /// names, and none for a controller saved without them.</summary>
+    [Theory]
+    [InlineData("Z Rz Y")]
+    [InlineData("")]
+    public void TheEngineGetsTheAxesAControllerNames(string named)
+    {
+        using var rig = new Rig(VirtualControllerType.Extended);
+        rig.Vm.Pads[0].ProfileId = "logitech-g29";
+        rig.Vm.Pads[0].ExtendedConfig.AxesThatCountDown = named;
+
+        Assert.Equal(named, rig.Handed(0).AxesThatCountDown);
+    }
+
+    /// <summary>A Nintendo controller names the same axes after a profile
+    /// brought it back and after the program read its settings file. The first
+    /// one here was saved through 7.0.0 and names none, the second was picked
+    /// since, and the preset of the third has none.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ANintendoControllerKeepsTheAxesItNames(bool byFile)
+    {
+        using var rig = new Rig(VirtualControllerType.Nintendo, VirtualControllerType.Nintendo, VirtualControllerType.Nintendo);
+        var (first, second) = (rig.Vm.Pads[0], rig.Vm.Pads[1]);
+        first.ProfileId = second.ProfileId = "switch2-pro-controller";
+        first.ExtendedConfig.AxesThatCountDown = "";
+        string[] named = { "", "Y Rz", "" };
+        string[] Names(MainViewModel vm) => vm.Pads.Take(3).Select(page => page.ExtendedConfig.AxesThatCountDown).ToArray();
+        Assert.Equal(named, Names(rig.Vm));
+        var layouts = rig.Vm.Pads.Take(3).Select(Layout).ToArray();
+        var profile = rig.Input.SnapshotCurrentProfile();
+        Assert.Equal(1, Assert.Single(profile.ExtendedConfigs).SlotIndex);
+
+        var after = rig.Vm;
+        if (byFile)
+        {
+            string path = Path.Combine(Path.GetTempPath(), "PadForgeNintendoAxes_" + Guid.NewGuid().ToString("N") + ".xml");
+            try
+            {
+                Assert.True(rig.Settings.SaveToFile(path));
+                after = new MainViewModel();
+                new SettingsService(after).LoadFromFile(path);
+            }
+            finally { File.Delete(path); }
+        }
+        else
+        {
+            first.ExtendedConfig.AxesThatCountDown = "Y Rz";
+            second.ExtendedConfig.AxesThatCountDown = "";
+            rig.Input.ApplyProfile(profile);
+        }
+
+        Assert.Equal(named, Names(after));
+        Assert.Equal(layouts, after.Pads.Take(3).Select(Layout));
+    }
+
+    /// <summary>A profile that 7.0.0 saved holds nothing of a Nintendo
+    /// controller's layout. Its controllers name no axis, whatever the ones
+    /// before them named.</summary>
+    [Fact]
+    public void ANintendoControllerOfAnOlderProfileNamesNoAxis()
+    {
+        using var rig = new Rig(VirtualControllerType.Nintendo);
+        rig.Vm.Pads[0].ProfileId = "switch2-pro-controller";
+        Assert.Equal("Y Rz", rig.Vm.Pads[0].ExtendedConfig.AxesThatCountDown);
+        var profile = rig.Input.SnapshotCurrentProfile();
+        profile.ExtendedConfigs = null;
+
+        rig.Input.ApplyProfile(profile);
+
+        Assert.Equal("", rig.Vm.Pads[0].ExtendedConfig.AxesThatCountDown);
     }
 
     /// <summary>Two profiles, one with two Nintendo or Extended controllers
@@ -296,7 +378,7 @@ public sealed class SlotOwnedSettingsTests
         (stored.ProductString, stored.VendorId, stored.ProductId) = typed ? ("My wheel", 0x1234, 0x5678) : (name, preset.VendorId, preset.ProductId);
 
         if (byProfile) rig.Input.ApplyProfile(profile);
-        else typeof(SettingsService).GetMethod("ApplyExtendedConfigs", Own).Invoke(rig.Settings, new object[] { profile.ExtendedConfigs });
+        else SettingsService.ApplyExtendedConfigs(rig.Vm.Pads, profile.ExtendedConfigs);
         page.ProfileId = "logitech-g27";
 
         Assert.Equal(typed ? ("My wheel", 0x1234, 0x5678) : ("", 0, 0),

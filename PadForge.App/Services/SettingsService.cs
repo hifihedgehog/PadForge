@@ -3005,7 +3005,7 @@ namespace PadForge.Services
                 appSettings.NintendoSlotOrder,
                 appSettings.VrSlotOrder);
 
-            ApplyExtendedConfigs(appSettings.ExtendedConfigs);
+            ApplyExtendedConfigs(_mainVm.Pads, appSettings.ExtendedConfigs);
             ApplyDeviceSlotConfigs(appSettings.DeviceSlotConfigs);
             ApplyMidiConfigs(appSettings.MidiConfigs);
             ApplyKbmConfigs(appSettings.KbmConfigs);
@@ -3241,30 +3241,8 @@ namespace PadForge.Services
 
             // Extended custom layout is virtual-controller-shape data
             // (thumbstick count / button count / OEM name / FFB), so it
-            // only makes sense when both src and dst are Extended slots.
-            if (src.OutputType == Engine.VirtualControllerType.Extended
-                && dst.OutputType == Engine.VirtualControllerType.Extended)
-            {
-                var s = src.ExtendedConfig;
-                var d = dst.ExtendedConfig;
-                if (s != null && d != null)
-                {
-                    // Triggers to zero FIRST: the two setters clamp against each
-                    // other over one axis budget, so writing sticks against a
-                    // leftover trigger count silently drops the last stick.
-                    d.TriggerCount = 0;
-                    d.ThumbstickCount = s.ThumbstickCount;
-                    d.TriggerCount = s.TriggerCount;
-                    d.PovCount = s.PovCount;
-                    d.ButtonCount = s.ButtonCount;
-                    d.OemNameOverride = s.OemNameOverride;
-                    d.ProductString = s.ProductString ?? string.Empty;
-                    d.VendorId = s.VendorId;
-                    d.ProductId = s.ProductId;
-                    d.Customize = s.Customize;
-                    d.ForceFeedbackEnabled = s.ForceFeedbackEnabled;
-                }
-            }
+            // only makes sense when both src and dst are of one type.
+            ApplyExtendedConfigToSlot(dstSlot, BuildExtendedConfigSnapshotForSlot(srcSlot), src.OutputType, src.ProfileId);
 
             // MIDI port layout (channel / velocity / CC + note ranges) is
             // also slot-output-shape data, only meaningful across MIDI slots.
@@ -3561,65 +3539,42 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>Snapshots the Extended custom layout on a single
-        /// slot. Returns null when the slot isn't Extended or has no
-        /// config. Caller JSON-serializes the result.</summary>
+        /// <summary>Snapshots the layout of a single slot. Returns null when
+        /// the slot is neither Extended nor Nintendo. Caller JSON-serializes the
+        /// result.</summary>
         public ViewModels.ExtendedSlotConfigData BuildExtendedConfigSnapshotForSlot(int slotIndex)
         {
             if (slotIndex < 0 || slotIndex >= _mainVm.Pads.Count) return null;
             var padVm = _mainVm.Pads[slotIndex];
             if (padVm == null) return null;
-            // The "isn't Extended" half of the contract above. EVERY pad owns an
-            // ExtendedConfig object whether or not it is an Extended slot, so
+            // The "neither Extended nor Nintendo" half of the contract above.
+            // EVERY pad owns an ExtendedConfig object whatever its type, so
             // without this gate copying an Xbox / PlayStation slot exported that
             // slot's dormant DEFAULTS, and pasting onto a real Extended slot
             // overwrote its authored counts, VID/PID, and product string.
-            if (padVm.OutputType != Engine.VirtualControllerType.Extended) return null;
-            var cfg = padVm.ExtendedConfig;
-            if (cfg == null) return null;
-            return new ViewModels.ExtendedSlotConfigData
-            {
-                SlotIndex = slotIndex,
-                ThumbstickCount = cfg.ThumbstickCount,
-                TriggerCount = cfg.TriggerCount,
-                PovCount = cfg.PovCount,
-                ButtonCount = cfg.ButtonCount,
-                OemNameOverride = cfg.OemNameOverride,
-                ProductString = cfg.ProductString,
-                VendorId = cfg.VendorId,
-                ProductId = cfg.ProductId,
-                Customize = cfg.Customize,
-                ForceFeedbackEnabled = cfg.ForceFeedbackEnabled,
-            };
+            if (padVm.OutputType is not (Engine.VirtualControllerType.Extended or Engine.VirtualControllerType.Nintendo)) return null;
+            return padVm.ExtendedConfig?.ToStored(slotIndex);
         }
 
-        /// <summary>Paste companion. Only applies when both source and
-        /// destination are Extended slots — the custom layout is the
-        /// virtual controller's shape and doesn't translate to other
-        /// output types.</summary>
-        public void ApplyExtendedConfigToSlot(int slotIndex, ViewModels.ExtendedSlotConfigData cfg)
+        /// <summary>Paste companion. Only applies to a slot of the type the
+        /// settings were copied on, <paramref name="copiedType"/>. The custom
+        /// layout is the virtual controller's shape and doesn't translate to
+        /// other output types. A Nintendo slot keeps the counts of its preset
+        /// and takes the axes that count down alone.
+        /// <paramref name="copiedPreset"/> is the preset of the slot the
+        /// settings were copied on.</summary>
+        public void ApplyExtendedConfigToSlot(int slotIndex, ViewModels.ExtendedSlotConfigData cfg,
+            Engine.VirtualControllerType copiedType, string copiedPreset)
         {
             if (cfg == null) return;
             if (slotIndex < 0 || slotIndex >= _mainVm.Pads.Count) return;
             var padVm = _mainVm.Pads[slotIndex];
-            if (padVm == null) return;
-            if (padVm.OutputType != Engine.VirtualControllerType.Extended) return;
+            if (padVm == null || padVm.OutputType != copiedType) return;
             var d = padVm.ExtendedConfig;
             if (d == null) return;
-            // Triggers to zero FIRST: the two setters clamp against each
-            // other over one axis budget, so writing sticks against a
-            // leftover trigger count silently drops the last stick.
-            d.TriggerCount = 0;
-            d.ThumbstickCount = cfg.ThumbstickCount;
-            d.TriggerCount = cfg.TriggerCount;
-            d.PovCount = cfg.PovCount;
-            d.ButtonCount = cfg.ButtonCount;
-            d.OemNameOverride = cfg.OemNameOverride;
-            d.ProductString = cfg.ProductString ?? string.Empty;
-            d.VendorId = cfg.VendorId;
-            d.ProductId = cfg.ProductId;
-            d.Customize = cfg.Customize;
-            d.ForceFeedbackEnabled = cfg.ForceFeedbackEnabled;
+            if (copiedType == Engine.VirtualControllerType.Extended) d.TakeStored(cfg, null);
+            d.AxesThatCountDown = HMaestroProfileCatalog.AxesThatCountDownAfterCopy(
+                cfg.AxesThatCountDown, copiedPreset, padVm.ProfileId);
         }
 
         /// <summary>Snapshots the MIDI port layout for a single slot.
@@ -3711,35 +3666,17 @@ namespace PadForge.Services
         }
 
         /// <summary>
-        /// Applies per-slot Extended configurations.
-        /// Only restores configs for slots that are currently created as Extended.
+        /// Gives each created slot its entry of
+        /// <paramref name="configs"/>, or none
+        /// (<see cref="PadViewModel.TakeStoredExtendedConfig"/>). The settings
+        /// file's load and InputService.ApplyProfile both call it.
         /// </summary>
-        private void ApplyExtendedConfigs(ViewModels.ExtendedSlotConfigData[] configs)
+        internal static void ApplyExtendedConfigs(System.Collections.Generic.IReadOnlyList<PadViewModel> pads,
+            ViewModels.ExtendedSlotConfigData[] configs)
         {
-            if (configs == null) return;
-            foreach (var cfgData in configs)
-            {
-                int idx = cfgData.SlotIndex;
-                if (idx >= 0 && idx < _mainVm.Pads.Count &&
-                    SettingsManager.SlotCreated[idx] &&
-                    _mainVm.Pads[idx].OutputType == Engine.VirtualControllerType.Extended)
-                {
-                    var cfg = _mainVm.Pads[idx].ExtendedConfig;
-                    // Triggers to zero FIRST: the two setters clamp against
-                    // each other over one axis budget, so writing sticks
-                    // against a leftover trigger count silently drops the
-                    // last stick.
-                    cfg.TriggerCount = 0;
-                    cfg.ThumbstickCount = cfgData.ThumbstickCount;
-                    cfg.TriggerCount = cfgData.TriggerCount;
-                    cfg.PovCount = cfgData.PovCount;
-                    cfg.ButtonCount = cfgData.ButtonCount;
-                    cfg.OemNameOverride = cfgData.OemNameOverride;
-                    cfg.TakeStoredIdentity(cfgData, HMaestroProfileCatalog.GetProfileById(_mainVm.Pads[idx].ProfileId));
-                    cfg.Customize = cfgData.Customize;
-                    cfg.ForceFeedbackEnabled = cfgData.ForceFeedbackEnabled;
-                }
-            }
+            for (int i = 0; i < pads.Count; i++)
+                if (SettingsManager.SlotCreated[i])
+                    pads[i].TakeStoredExtendedConfig(configs?.LastOrDefault(entry => entry.SlotIndex == i));
         }
 
         /// <summary>Applies per-(slot, device) configurations (adaptive
@@ -4929,7 +4866,7 @@ namespace PadForge.Services
 
                 // Now that SlotCreated and OutputType are restored, apply Extended/MIDI/device
                 // configs from the profile's own snapshot.
-                ApplyExtendedConfigs(active.ExtendedConfigs);
+                ApplyExtendedConfigs(_mainVm.Pads, active.ExtendedConfigs);
                 ApplyDeviceSlotConfigs(active.DeviceSlotConfigs);
                 ApplyMidiConfigs(active.MidiConfigs);
                 ApplyKbmConfigs(active.KbmConfigs);
@@ -5558,31 +5495,14 @@ namespace PadForge.Services
                 slotProfileIds[i] = _mainVm.Pads[i].ProfileId;
             }
 
-            // Collect per-slot Extended configurations. Only persist for
-            // slots that are actually Extended — Xbox / PlayStation /
-            // KbM / MIDI slots don't read this and shouldn't carry stale
-            // ExtendedConfig state in the XML.
+            // Collect the layouts of the created slots. A slot whose type
+            // doesn't read its layout gives none, so the XML carries no stale
+            // ExtendedConfig state.
             var extendedConfigs = new System.Collections.Generic.List<ViewModels.ExtendedSlotConfigData>();
             for (int i = 0; i < _mainVm.Pads.Count; i++)
             {
-                if (!SettingsManager.SlotCreated[i] ||
-                    _mainVm.Pads[i].OutputType != Engine.VirtualControllerType.Extended)
-                    continue;
-                var cfg = _mainVm.Pads[i].ExtendedConfig;
-                extendedConfigs.Add(new ViewModels.ExtendedSlotConfigData
-                {
-                    SlotIndex = i,
-                    ThumbstickCount = cfg.ThumbstickCount,
-                    TriggerCount = cfg.TriggerCount,
-                    PovCount = cfg.PovCount,
-                    ButtonCount = cfg.ButtonCount,
-                    OemNameOverride = cfg.OemNameOverride,
-                    ProductString = cfg.ProductString,
-                    VendorId = cfg.VendorId,
-                    ProductId = cfg.ProductId,
-                    Customize = cfg.Customize,
-                    ForceFeedbackEnabled = cfg.ForceFeedbackEnabled
-                });
+                if (SettingsManager.SlotCreated[i] && _mainVm.Pads[i].ExtendedConfigToStore(i) is { } stored)
+                    extendedConfigs.Add(stored);
             }
 
             // Collect the per-(slot, device) configurations.
@@ -5891,31 +5811,15 @@ namespace PadForge.Services
         }
 
         /// <summary>
-        /// Snapshots Extended configs for only created Extended slots (for profile storage).
+        /// Snapshots the layouts of the created slots (for profile storage).
         /// </summary>
         private ViewModels.ExtendedSlotConfigData[] BuildExtendedConfigSnapshot()
         {
             var list = new System.Collections.Generic.List<ViewModels.ExtendedSlotConfigData>();
             for (int i = 0; i < _mainVm.Pads.Count; i++)
             {
-                if (!SettingsManager.SlotCreated[i] ||
-                    _mainVm.Pads[i].OutputType != Engine.VirtualControllerType.Extended)
-                    continue;
-                var cfg = _mainVm.Pads[i].ExtendedConfig;
-                list.Add(new ViewModels.ExtendedSlotConfigData
-                {
-                    SlotIndex = i,
-                    ThumbstickCount = cfg.ThumbstickCount,
-                    TriggerCount = cfg.TriggerCount,
-                    PovCount = cfg.PovCount,
-                    ButtonCount = cfg.ButtonCount,
-                    OemNameOverride = cfg.OemNameOverride,
-                    ProductString = cfg.ProductString,
-                    VendorId = cfg.VendorId,
-                    ProductId = cfg.ProductId,
-                    Customize = cfg.Customize,
-                    ForceFeedbackEnabled = cfg.ForceFeedbackEnabled
-                });
+                if (SettingsManager.SlotCreated[i] && _mainVm.Pads[i].ExtendedConfigToStore(i) is { } stored)
+                    list.Add(stored);
             }
             return list.Count > 0 ? list.ToArray() : null;
         }

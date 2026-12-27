@@ -542,16 +542,16 @@ namespace PadForge.ViewModels
         /// Populates ExtendedConfig's layout counts from the active HIDMaestro
         /// profile so the dynamic Extended mapping grid auto-sizes to match
         /// the profile's actual HID descriptor. Counts come from
-        /// HMProfile's v1.3.9 simple view (the sticks through
-        /// HMaestroProfileCatalog.SticksOf, and TriggerCount), which derives
-        /// from the profile's Layout block when authored, falling back to the
-        /// descriptor-shape classifier otherwise. POVs come from HasHat;
-        /// buttons from ButtonCount.
+        /// HMProfile's v1.3.9 simple view (its sticks and triggers through
+        /// HMaestroProfileCatalog.RowsOf), which derives from the profile's
+        /// Layout block when authored, falling back to the descriptor-shape
+        /// classifier otherwise. POVs come from HasHat, and buttons from
+        /// ButtonCount.
         ///
         /// <para>The earlier <c>AxisCount / 2</c> formula assumed every
         /// profile fit the canonical "two sticks then trailing triggers"
         /// gamepad convention. That breaks on wheels (Logitech G25 reports
-        /// 4 axes that are actually 1 stick + 2 triggers, not 2 + 0),
+        /// 4 axes that are actually 1 stick + 3 triggers, not 2 + 0),
         /// flight sticks (1 stick + throttle, not 0.5 stick + ...), and
         /// every other non-gamepad shape. v1.3.9's sticks and triggers
         /// account for the descriptor's role tags (HMSimpleStick is paired
@@ -588,9 +588,10 @@ namespace PadForge.ViewModels
             // three while two triggers are still on the books. The config's
             // own ResetToDefaults and the page's apply both order it this way
             // for this reason.
+            var rows = HMaestroProfileCatalog.RowsOf(profile);
             target.TriggerCount = 0;
-            target.ThumbstickCount = HMaestroProfileCatalog.SticksOf(profile).Count;
-            target.TriggerCount = profile.TriggerCount;
+            target.ThumbstickCount = rows.Sticks.Length;
+            target.TriggerCount = rows.Triggers.Length;
             target.PovCount = profile.HasHat ? 1 : 0;
             int buttons = profile.ButtonCount;
             // The switch-pro descriptor declares 16 buttons (report 0x3F).
@@ -630,6 +631,8 @@ namespace PadForge.ViewModels
                 buttons = Models2D.NintendoPreviewMap.ButtonCount(profile.Id);
             }
             target.ButtonCount = buttons;
+            // A preset picked now sends its controls the way the device does.
+            target.AxesThatCountDown = HMaestroProfileCatalog.AxesThatCountDownOn(profile);
         }
 
         /// <summary>
@@ -792,8 +795,10 @@ namespace PadForge.ViewModels
         private ExtendedSlotConfig _extendedConfig = new();
 
         /// <summary>
-        /// Per-slot Extended configuration (preset, axis/button counts).
-        /// Always present — only meaningful when OutputType == Extended.
+        /// The controller's layout: its counts of sticks, triggers, hats and
+        /// buttons, and on an Extended controller what Customize changes. Always
+        /// present. A Nintendo controller has the counts of its preset, and any
+        /// other type but Extended reads none of it.
         /// </summary>
         public ExtendedSlotConfig ExtendedConfig
         {
@@ -812,6 +817,27 @@ namespace PadForge.ViewModels
                 if (value != null)
                     value.PropertyChanged += OnExtendedConfigPropertyChanged;
             }
+        }
+
+        /// <summary>What the settings file and a profile keep of the
+        /// controller's layout, or null for nothing. A Nintendo controller's
+        /// counts are its preset's, so only the axes it names are worth an
+        /// entry.</summary>
+        internal ExtendedSlotConfigData ExtendedConfigToStore(int slotIndex)
+            => OutputType == VirtualControllerType.Extended
+                || (OutputType == VirtualControllerType.Nintendo && ExtendedConfig.AxesThatCountDown.Length > 0)
+                ? ExtendedConfig.ToStored(slotIndex) : null;
+
+        /// <summary>Takes the entry a settings file or a profile holds for the
+        /// controller, null where it holds none. A Nintendo controller takes the
+        /// axes from it and no counts. Without an entry it names none: it was
+        /// saved through 7.0.0, or its preset has none.</summary>
+        internal void TakeStoredExtendedConfig(ExtendedSlotConfigData stored)
+        {
+            if (OutputType == VirtualControllerType.Nintendo)
+                ExtendedConfig.AxesThatCountDown = stored?.AxesThatCountDown;
+            else if (OutputType == VirtualControllerType.Extended && stored != null)
+                ExtendedConfig.TakeStored(stored, HMaestroProfileCatalog.GetProfileById(ProfileId));
         }
 
         private void OnExtendedConfigPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)

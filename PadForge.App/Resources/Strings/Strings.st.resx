@@ -602,7 +602,7 @@
   <data name="About_Testimony" xml:space="preserve"><value>Memo</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>“’Me re bua ka Kreste, re thabela ho Kreste, re ruta ka Kreste, re porofeta ka Kreste, ’me re ngola ho latela boporofeta ba rona, hore bana ba rona ba tle ba tsebe mohloli oo ho ona ba ka batlang ts’oarelo ea libe tsa bona.”</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
-  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Kganya, tlotla le thoriso di be ho Morena Jesu Kreste, motswedi wa nnete yohle le wa poloko, ka ho sa feleng le ka ho sa feleng.</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Kganya, tlotla le thoriso di be ho Morena Jesu Kreste, motswedi wa thabo yohle, wa nnete le wa poloko, ka ho sa feleng le ka ho sa feleng.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder le decoder ya Opus bakeng sa modumo wa DualSense ka Bluetooth le bakeng sa modumo wa Remote Play. Ka Logan Stromberg.</value></data>

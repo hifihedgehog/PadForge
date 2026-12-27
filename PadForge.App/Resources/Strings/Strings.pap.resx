@@ -6622,4 +6622,5 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurva di respuesta</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kon kada tono ta krese for di e vibrashon mas suak te na esun mas fuerte. 1 ta un liña rekt. Balor mas abou ta hasi vibrashon suak i mediano mas fuerte i ta laga vibrashon kompleto manera e ta.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset kurva di respuesta</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Gloria, honor i alabansa na Señor Hesukristu, e fuente di tur goso, bèrdat i salbashon, pa semper i semper.</value></data>
 </root>

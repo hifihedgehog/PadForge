@@ -482,6 +482,7 @@
   <data name="About_HidHideDesc" xml:space="preserve"><value>Kernel driver sa pagtago kan mga pisikal na device sa mga game.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Sarong Imbitasyon</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nephi 25:26</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Kamurawayan, onra, asin pag-omaw sa Kagurangnan na si Jesucristo, an ginigikanan kan gabos na kaogmahan, katotoohan, asin kaligtasan, sagkod sa daing kasagkoran.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder asin decoder para sa audio kan DualSense paagi sa Bluetooth asin para sa tunog kan Remote Play. Ni Logan Stromberg.</value></data>

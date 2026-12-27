@@ -959,6 +959,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="About_HidHideDesc" xml:space="preserve"><value>Idrayiva ye-kernel yokufihla amadivayisi angokoqobo kumageyimu.</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>“Futhi sikhuluma ngoKristu, sithokoza kuKristu, sishumayela ngoKristu, siphrofetha ngoKristu, futhi sibhala ngokweziphrofetho zethu, ukuze abantwana bethu bazi ukuthi yikuphi lapho bengabheka khona ukuze bathole ukuthethelelwa kwezono zabo.”</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Inkazimulo, udumo, nendumiso makube eNkosini uJesu Kristu, umthombo wakho konke ukujabula, neqiniso lonke, nensindiso yonke, kuze kube phakade naphakade.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>I-encoder ne-decoder ye-Opus yomsindo we-DualSense nge-Bluetooth nomsindo wokudlala ukude. Ngu-Logan Stromberg.</value></data>

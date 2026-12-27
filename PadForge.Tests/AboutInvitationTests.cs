@@ -58,7 +58,7 @@ namespace PadForge.Tests
             Assert.Equal("2 Nephi 25:26", ResxValue(resx, "About_TestimonyRef"));
             Assert.Contains("about Him and The Church of Jesus Christ of Latter-day Saints",
                 ResxValue(resx, "About_TestimonyInvite"));
-            Assert.Contains("the source of all truth and salvation",
+            Assert.Contains("the source of all joy, truth, and salvation",
                 ResxValue(resx, "About_TestimonyDoxology"));
         }
 

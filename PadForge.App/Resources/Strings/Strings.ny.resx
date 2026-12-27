@@ -524,6 +524,7 @@
   <data name="About_HidHideDesc" xml:space="preserve"><value>Dalaivala ya kernel yobisa zipangizo zenizeni kwa masewera.</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>“Ndipo timakamba za Khristu, timakondwera mwa Khristu, timalalikira za Khristu, timanenera za Khristu, ndipo timalemba molingana ndi mauneneri athu, kuti ana athu adziwe gwero limene angayang’anire pa chikhululukiro cha machimo awo.”</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ulemerero, ulemu, ndi matamando zikhale kwa Ambuye Yesu Khristu, gwero la chisangalalo chonse, choonadi chonse, ndi chipulumutso chonse, ku nthawi za nthawi.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>Encoder ndi decoder ya Opus ya mawu a DualSense kudzera pa Bluetooth ndi ya mawu a Kusewera patali. Yolembedwa ndi Logan Stromberg.</value></data>

@@ -3132,4 +3132,5 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ekifulumya eddoboozi, channels, gain, amaanyi agasembayo obutono, curve y'okwanukula, eddoboozi lya buli motor</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mu kukwata, kiizi z'ennukuta n'ez'ennamba ezitasomebwa kugatta, macro oba nsengeka ndala yonna ziwandiikibwa zonna nga kiizi emu, nga buli kunyiga kuwandiikibwa mu budde bwakwo. Kiizi endala zonna, ne buli kiizi esomebwa okugatta, macro oba ensengeka endala, ziwandiikibwa nga bwe zinyigiddwa.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Oludda lumu lwokka olw'olunyiriri luno lwe luteekeddwako ekiyingizibwa. Nyiga okugattako ekiyingizibwa kye kimu nate ku ludda olulala.</value></data>
+  <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ekitiibwa, n'ettendo, n'okutenderezebwa bibe eri Mukama Yesu Kristo, ensibuko y'essanyu lyonna, n'amazima gonna, n'obulokozi bwonna, emirembe n'emirembe.</value></data>
 </root>

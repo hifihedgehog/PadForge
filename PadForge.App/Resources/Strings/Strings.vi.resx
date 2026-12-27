@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Bộ máy đã dừng.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Lỗi: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Không tạo được {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Không tạo được {0} vì một bản PadForge khác đang mở, có thể là trong một tài khoản Windows khác. Hãy đóng bản đó, rồi khởi động lại PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Không tạo được {0} vì PC này có trình điều khiển HIDMaestro mới hơn phiên bản mà PadForge này hỗ trợ. Hãy cập nhật PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Không thể mở, đọc hoặc ánh xạ một thiết bị. Nhật ký chẩn đoán có tên thiết bị đó.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} gặp lỗi. Nhật ký chẩn đoán có nguyên nhân.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Bộ máy đầu vào gặp lỗi. Nhật ký chẩn đoán có nguyên nhân.</value></data>
@@ -2349,7 +2351,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Không phân tích được JSON hồ sơ đã trích xuất. Không có gì được lưu.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Tùy chỉnh</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Bật các trường ghi đè danh tính và bố cục bên dưới. Khi tắt, tay cầm ảo dùng danh tính tích hợp sẵn và bộ mô tả HID của hồ sơ đã chọn đúng như HIDMaestro cung cấp.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Đưa mọi trường ghi đè về giá trị danh mục của hồ sơ hiện tại (Chuỗi sản phẩm, VID, PID, số lượng cần analog/cò/POV/nút) và xóa cờ ghi đè OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Đưa mọi trường ghi đè về giá trị danh mục của hồ sơ hiện tại (Chuỗi sản phẩm, VID, PID, số lượng cần analog/cò/POV/nút, Phản hồi lực) và xóa cờ ghi đè OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Chuỗi sản phẩm</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ghi đè chuỗi iProduct mà hệ điều hành báo cho trò chơi và joy.cpl. Quyết định FriendlyName trong Trình quản lý Thiết bị khi không đặt mô tả riêng.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Ghi đè OEM</value></data>
@@ -2357,6 +2359,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Phản hồi lực</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Thêm phản hồi lực DirectInput. Khi thay đổi tùy chọn này hoặc một trong các số lượng, report HID riêng của thiết lập sẵn sẽ được thay bằng một report đơn giản.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kênh</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Đầu ra MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kênh MIDI (1-16)</value></data>

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using HIDMaestro;
+using PadForge.ViewModels;
 
 namespace PadForge.Common.Input
 {
@@ -320,6 +321,47 @@ namespace PadForge.Common.Input
             ["thrustmaster-t300rs"] = Lists("X/Y Rx/Ry | Rx Ry"),
             ["thrustmaster-t300rs-ps3-adv"] = Lists("| Slider Rz"),
         };
+
+        /// <summary>The buttons of a controller saved through 7.0.0, for the
+        /// presets of <see cref="SavedLists"/> whose report has more of them
+        /// since HIDMaestro 2.4.3. The others have the number they
+        /// had.</summary>
+        private static readonly Dictionary<string, int> SavedButtons = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["logitech-g-pro-xbox"] = 14,
+            ["logitech-g920"] = 14,
+            ["logitech-g923-xbox"] = 14,
+            ["thrustmaster-t-flight-hotas-one"] = 14,
+        };
+
+        /// <summary>Whether a controller with Customize on sends a plain report
+        /// made from its counts, and not the one of its preset. A preset with
+        /// its own packer never does: Step 5 submits its fixed native frame by
+        /// the preset's id, and a descriptor made from the counts would not fit
+        /// it. Every other one does once a count or the force feedback switch
+        /// differs from the preset's, and always where
+        /// <paramref name="keepsPresetReport"/> is false
+        /// (ExtendedSlotConfig.KeepsPresetReport). Four counts of 0 are no
+        /// counts of the user's.</summary>
+        internal static bool SendsPlainReport(HMProfile preset, bool keepsPresetReport,
+            int sticks, int triggers, int povs, int buttons, bool forceFeedback)
+        {
+            if (preset == null) return true;
+            if (ValveReportPackers.ForProfile(preset.Id) != null || SInputReportPacker.IsSInputProfile(preset.Id)) return false;
+            if (!keepsPresetReport) return true;
+            if (sticks > 0 || triggers > 0 || povs > 0 || buttons > 0)
+            {
+                // What picking the preset gives the page, and what it gave it
+                // through 7.0.0.
+                var own = new ExtendedSlotConfig();
+                PadViewModel.SeedExtendedConfigFromProfile(own, preset);
+                bool picked = (sticks, triggers, povs, buttons) == (own.ThumbstickCount, own.TriggerCount, own.PovCount, own.ButtonCount);
+                bool saved = SavedRowsOf(preset).Fit(sticks, triggers) && povs == own.PovCount
+                    && buttons == (SavedButtons.TryGetValue(preset.Id, out int had) ? had : own.ButtonCount);
+                if (!picked && !saved) return true;
+            }
+            return forceFeedback != HMaestroVirtualController.DescriptorHasPidFfbBlock(preset.DescriptorHex);
+        }
 
         private static AxisRows Lists(string text)
         {

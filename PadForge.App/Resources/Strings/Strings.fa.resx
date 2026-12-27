@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>موتور متوقف شد.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>خطا: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>ایجاد {0} ممکن نشد.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>ایجاد {0} ممکن نشد، زیرا نمونه دیگری از PadForge باز است، شاید در یک حساب Windows دیگر. آن نمونه را ببندید، سپس PadForge را دوباره راه‌اندازی کنید.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>ایجاد {0} ممکن نشد، زیرا درایور HIDMaestro این رایانه جدیدتر از نسخه‌ای است که این PadForge پشتیبانی می‌کند. PadForge را به‌روزرسانی کنید.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>باز کردن، خواندن یا نگاشت یک دستگاه ممکن نشد. گزارش عیب‌یابی نام آن را می‌گوید.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} با خطا روبه‌رو شد. گزارش عیب‌یابی علت را دارد.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>موتور ورودی با خطا روبه‌رو شد. گزارش عیب‌یابی علت را دارد.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>تجزیه JSON پروفایل استخراج‌شده ممکن نشد. چیزی ذخیره نشد.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>سفارشی‌سازی</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>فیلدهای بازنویسی هویت و چیدمان در زیر را فعال می‌کند. وقتی خاموش است، کنترلر مجازی هویت داخلی و توصیفگر HID پروفایل انتخاب‌شده را دقیقاً همان‌طور که HIDMaestro عرضه کرده به کار می‌برد.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>همه فیلدهای بازنویسی را به مقادیر کاتالوگ پروفایل کنونی (رشته محصول، VID، PID، تعداد استیک/ماشه/POV/دکمه) برمی‌گرداند و نشانه بازنویسی OEM را پاک می‌کند.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>همه فیلدهای بازنویسی را به مقادیر کاتالوگ پروفایل کنونی (رشته محصول، VID، PID، تعداد استیک/ماشه/POV/دکمه، فورس فیدبک) برمی‌گرداند و نشانه بازنویسی OEM را پاک می‌کند.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>رشته محصول</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>رشته iProduct را که سیستم‌عامل به بازی‌ها و joy.cpl گزارش می‌دهد بازنویسی می‌کند. وقتی توضیح جداگانه‌ای تنظیم نشده باشد، FriendlyName در Device Manager را هم تعیین می‌کند.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>بازنویسی OEM</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>فورس فیدبک</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>فورس فیدبک DirectInput را اضافه می‌کند. تغییر این گزینه یا یکی از تعدادها، گزارش HID خود پیش‌تنظیم را با یک گزارش ساده جایگزین می‌کند.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>کانال</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>خروجی MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>کانال MIDI (1-16)</value></data>

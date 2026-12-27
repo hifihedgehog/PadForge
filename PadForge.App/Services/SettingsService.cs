@@ -3586,7 +3586,16 @@ namespace PadForge.Services
             if (padVm == null || padVm.OutputType != copiedType) return;
             var d = padVm.ExtendedConfig;
             if (d == null) return;
-            if (copiedType == Engine.VirtualControllerType.Extended) d.TakeStored(cfg, null);
+            if (copiedType == Engine.VirtualControllerType.Extended)
+            {
+                d.TakeStored(cfg, null);
+                // The force feedback the copied controller had from its preset
+                // is this one's from its own.
+                bool Has(string preset) => HMaestroVirtualController.DescriptorHasPidFfbBlock(
+                    HMaestroProfileCatalog.GetProfileById(preset)?.DescriptorHex);
+                if (d.KeepsPresetReport && d.ForceFeedbackEnabled == Has(copiedPreset))
+                    d.ForceFeedbackEnabled = Has(padVm.ProfileId);
+            }
             d.AxesThatCountDown = HMaestroProfileCatalog.AxesThatCountDownAfterCopy(
                 cfg.AxesThatCountDown, copiedPreset, padVm.ProfileId);
         }

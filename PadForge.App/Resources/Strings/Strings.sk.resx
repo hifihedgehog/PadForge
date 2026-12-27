@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Jadro bolo zastavené.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Chyba: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} sa nepodarilo vytvoriť.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} sa nepodarilo vytvoriť, pretože je otvorená ďalšia kópia PadForge, možno v inom účte Windows. Zatvorte tú kópiu a potom reštartujte PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} sa nepodarilo vytvoriť, pretože v tomto počítači je novší ovládač HIDMaestro, než aký táto verzia PadForge podporuje. Aktualizujte PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Zariadenie sa nepodarilo otvoriť, prečítať ani namapovať. Jeho názov nájdete v diagnostickom zázname.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Pri {0} došlo k chybe. Príčinu nájdete v diagnostickom zázname.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Vstupné jadro narazilo na chybu. Príčinu nájdete v diagnostickom zázname.</value></data>
@@ -2349,7 +2351,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Extrahovaný profil JSON sa nepodarilo spracovať. Nič sa neuložilo.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Prispôsobiť</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Povolí nižšie uvedené polia na prepísanie identity a rozloženia. Keď je vypnuté, virtuálny ovládač používa vstavanú identitu a deskriptor HID vybratého profilu presne tak, ako ich dodáva HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Vráti všetky polia prepísania na katalógové hodnoty aktuálneho profilu (reťazec produktu, VID, PID, počty páčok/spúští/POV/tlačidiel) a zruší príznak prepísania OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Vráti všetky polia prepísania na katalógové hodnoty aktuálneho profilu (reťazec produktu, VID, PID, počty páčok/spúští/POV/tlačidiel, Silová spätná väzba) a zruší príznak prepísania OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Reťazec produktu</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Prepíše reťazec iProduct, ktorý operačný systém hlási hrám a joy.cpl. Ak nie je nastavený samostatný popis, určuje aj FriendlyName v Správcovi zariadení.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Prepísanie OEM</value></data>
@@ -2357,6 +2359,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Silová spätná väzba</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Pridá silovú spätnú väzbu DirectInput. Zmena tohto nastavenia alebo niektorého z počtov nahradí vlastné hlásenie HID danej predvoľby jednoduchým hlásením.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanál</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Výstup MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanál MIDI (1-16)</value></data>

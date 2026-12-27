@@ -260,8 +260,10 @@ namespace PadForge.Common.Input
         internal bool BuildsItsOwnReports { get; }
 
         /// <summary>True when the controller's report was made from the slot's
-        /// counts, as CreateHMaestroController makes it with Customize on. Any
-        /// other controller has its preset's own report, and a frame
+        /// counts, as CreateHMaestroController makes it for a customized slot
+        /// whose counts or force feedback are not its preset's
+        /// (HMaestroProfileCatalog.SendsPlainReport). Any other controller has
+        /// its preset's own report, and a frame
         /// <see cref="ExtendedReportPacker"/> lays out by the counts does not
         /// fit it.</summary>
         internal bool ReportFromCounts { get; init; }

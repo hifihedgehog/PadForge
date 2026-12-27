@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine gestopt.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Fout: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} kon niet worden gemaakt.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} kon niet worden gemaakt omdat er nog een exemplaar van PadForge geopend is, misschien in een ander Windows-account. Sluit dat exemplaar en start PadForge daarna opnieuw.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} kon niet worden gemaakt omdat deze pc een nieuwer HIDMaestro-stuurprogramma heeft dan deze PadForge ondersteunt. Werk PadForge bij.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Een apparaat kon niet worden geopend, gelezen of toegewezen. Het diagnoselogboek noemt het.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} is op een fout gestuit. Het diagnoselogboek bevat de oorzaak.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>De invoerengine is op een fout gestuit. Het diagnoselogboek bevat de oorzaak.</value></data>
@@ -1251,7 +1253,7 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>De geëxtraheerde profiel-JSON kon niet worden geparst. Niets is opgeslagen.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Aanpassen</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Schakelt de velden voor identiteits- en indelingsoverrides hieronder in. Wanneer uit, gebruikt de virtuele controller de ingebouwde identiteit en HID-descriptor van het gekozen profiel precies zoals HIDMaestro ze levert.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Zet alle overridevelden terug naar de catalogwaarden van het huidige profiel (productnaam, VID, PID, aantal sticks/triggers/POV's/knoppen) en schakelt de OEM-override uit.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Zet alle overridevelden terug naar de catalogwaarden van het huidige profiel (productnaam, VID, PID, aantal sticks/triggers/POV's/knoppen, Force Feedback) en schakelt de OEM-override uit.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Productnaam</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Overschrijft de iProduct-tekenreeks die het besturingssysteem aan games en joy.cpl meldt. Bepaalt ook de naam in Apparaatbeheer.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-override</value></data>
@@ -1259,6 +1261,7 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Voegt DirectInput-force feedback toe. Als je dit of een van de aantallen wijzigt, wordt het eigen HID-rapport van de voorinstelling vervangen door een eenvoudig rapport.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Een uitnodiging</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>„En wij spreken over Christus, wij verheugen ons in Christus, wij prediken Christus, wij profeteren over Christus, en wij schrijven volgens onze profetieën, opdat onze kinderen zullen weten op welke Bron zij mogen vertrouwen voor vergeving van hun zonden.”</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nephi 25:26</value></data>

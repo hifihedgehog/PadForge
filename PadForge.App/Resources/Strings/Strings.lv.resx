@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Dzinējs apturēts.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Kļūda: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Neizdevās izveidot: {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Neizdevās izveidot: {0}. Ir atvērta cita PadForge kopija, iespējams, citā Windows kontā. Aizveriet to un pēc tam restartējiet PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Neizdevās izveidot: {0}. Šajā datorā ir jaunāks HIDMaestro draiveris, nekā atbalsta šī PadForge versija. Atjauniniet PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ierīci nevarēja atvērt, nolasīt vai kartēt. Diagnostikas žurnālā ir norādīts, kuru.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} sastapa kļūdu. Diagnostikas žurnālā ir norādīts cēlonis.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Ievades dzinējs sastapa kļūdu. Diagnostikas žurnālā ir norādīts cēlonis.</value></data>
@@ -2349,7 +2351,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Nevarēja parsēt izgūto profila JSON. Nekas netika saglabāts.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Pielāgot</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Iespējo tālāk esošos identitātes un izkārtojuma aizstāšanas laukus. Kad izslēgts, virtuālais kontrolleris izmanto atlasītā profila iebūvēto identitāti un HID deskriptoru tieši tādu, kādu to piegādā HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Atjauno visos aizstāšanas laukos pašreizējā profila kataloga vērtības (produkta virkne, VID, PID, sviru/mēlīšu/POV/pogu skaits) un notīra OEM aizstāšanas karogu.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Atjauno visos aizstāšanas laukos pašreizējā profila kataloga vērtības (produkta virkne, VID, PID, sviru/mēlīšu/POV/pogu skaits, Spēka atgriezeniskā saite) un notīra OEM aizstāšanas karogu.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produkta virkne</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Aizstāj iProduct virkni, ko OS ziņo spēlēm un joy.cpl. Nosaka ierīču pārvaldnieka FriendlyName, ja nav iestatīts atsevišķs apraksts.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM aizstāšana</value></data>
@@ -2357,6 +2359,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Spēka atgriezeniskā saite</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Pievieno DirectInput spēka atgriezenisko saiti. Mainot šo iestatījumu vai kādu no skaitiem, sagataves paša HID ziņojums tiek aizstāts ar vienkāršu ziņojumu.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanāls</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI izvade</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI kanāls (1-16)</value></data>

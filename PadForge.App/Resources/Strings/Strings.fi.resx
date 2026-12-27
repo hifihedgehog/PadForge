@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Moottori pysäytetty.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Virhe: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}: luominen epäonnistui.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}: luominen epäonnistui, koska toinen PadForge-sovellus on auki, ehkä toisella Windows-tilillä. Sulje se ja käynnistä sitten tämä PadForge uudelleen.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}: luominen epäonnistui, koska tässä tietokoneessa on uudempi HIDMaestro-ajuri kuin tämä PadForge-versio tukee. Päivitä PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Laitetta ei voitu avata, lukea tai yhdistää. Diagnostiikkaloki kertoo, mikä laite on kyseessä.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} kohtasi virheen. Diagnostiikkaloki kertoo syyn.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Syötemoottori kohtasi virheen. Diagnostiikkaloki kertoo syyn.</value></data>
@@ -2349,7 +2351,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Poimitun profiilin JSON-tietoja ei voitu jäsentää. Mitään ei tallennettu.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Mukauta</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Ota käyttöön alla olevat tunnisteen ja asettelun ohituskentät. Kun tämä on pois päältä, virtuaaliohjain käyttää valitun profiilin sisäänrakennettua tunnistetta ja HID-kuvaajaa täsmälleen sellaisina kuin HIDMaestro ne toimittaa.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Palauta jokainen ohituskenttä nykyisen profiilin luetteloarvoihin (tuotemerkkijono, VID, PID, sauvojen/liipaisimien/POV-hattujen/painikkeiden määrät) ja poista OEM-ohituslippu.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Palauta jokainen ohituskenttä nykyisen profiilin luetteloarvoihin (tuotemerkkijono, VID, PID, sauvojen/liipaisimien/POV-hattujen/painikkeiden määrät, Voimapalaute) ja poista OEM-ohituslippu.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Tuotemerkkijono</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ohittaa iProduct-merkkijonon, jonka käyttöjärjestelmä ilmoittaa peleille ja joy.cpl:lle. Määrää Laitehallinnan FriendlyName-nimen, kun erillistä kuvausta ei ole asetettu.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-ohitus</value></data>
@@ -2357,6 +2359,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Voimapalaute</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Lisää DirectInput-voimapalautteen. Tämän asetuksen tai jonkin lukumäärän muuttaminen korvaa esiasetuksen oman HID-raportin yksinkertaisella yleisraportilla.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanava</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-lähtö</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-kanava (1-16)</value></data>

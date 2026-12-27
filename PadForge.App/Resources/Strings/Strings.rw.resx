@@ -228,6 +228,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Moteri yahagaze.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Ikosa: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ntiyashoboye gukorwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ntiyashoboye gukorwa kubera ko hari indi PadForge ifunguye, wenda mu yindi konti ya Windows. Funga iyo yindi, hanyuma ufunge iyi PadForge wongere uyifungure.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ntiyashoboye gukorwa kubera ko iyi PC ifite driver ya HIDMaestro nshya kurusha iyo iyi PadForge ishyigikira. Vugurura PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Igikoresho nticyashoboye gufungurwa, gusomwa cyangwa guhuzwa. Inyandiko y'isuzuma irakigaragaza.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} yahuye n'ikosa. Inyandiko y'isuzuma irimo impamvu.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Moteri y'ibyinjizwa yahuye n'ikosa. Inyandiko y'isuzuma irimo impamvu.</value></data>
@@ -1306,6 +1308,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Yongeraho force feedback ya DirectInput. Iyo uhinduye ibi cyangwa umwe mu mibare, raporo ya HID bwite ya preset isimbuzwa raporo yoroheje isanzwe.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Umuyoboro</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Isohoka rya MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Umuyoboro wa MIDI (1-16)</value></data>
@@ -4691,4 +4694,5 @@ Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi 
   <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ituma amajwi PadForge icuranga kuri iyi kontorola, ayayo n'ay'iyi PC, aguma munsi y'iyi nshuro, kugira ngo ibifatiro binyeganyege aho gucuranga amajwi yumvikana. Hafi ya 250 Hz, moteri zitangira kumvikana. Yongere kugira ngo wumve utuntu duto neza kurushaho, uyigabanye kugira ngo urusaku rugabanuke.</value></data>
   <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Iyo umukino uyobora uyu mwanya nka DualSense y'ikoranabuhanga kandi ufite amajwi ya haptics yateguwe n'abawukoze, ayo majwi akinirwa kuri moteri z'iyi kontorola. Steam Controller 2026 iri kuri iyi PC na Flydigi Apex 6 Pro zikina ayo majwi ubwayo. Izindi kontorola zose zihabwa amajwi akomoka kuri ayo, yegera ibyo uwayateguye yashakaga ko wumva aho kubisubiramo neza neza.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nta cyinjizwa gifungura uru rwego kugeza ubu. Muri Amahuza, kanda iburyo kuri urwo rwego maze uhitemo Tunganya igikora.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Subiza buri mwanya wa override ku gaciro ko muri katalogi ka profile ikoreshwa ubu (Product String, VID, PID, umubare wa stick/trigger/POV/buto, Force feedback) kandi ukureho ikimenyetso cya OEM override.</value></data>
 </root>

@@ -22,7 +22,11 @@ namespace PadForge.Views
                     case nameof(ExtendedSlotConfig.ProductString): config.ProductString = string.Empty; break;
                     case nameof(ExtendedSlotConfig.VendorId): config.VendorId = 0; break;
                     case nameof(ExtendedSlotConfig.ProductId): config.ProductId = 0; break;
-                    case nameof(ExtendedSlotConfig.ForceFeedbackEnabled): config.ForceFeedbackEnabled = true; break;
+                    // One saved with Customize on through 7.0.0 had it on for
+                    // every preset. Any other goes back to what its preset has.
+                    case nameof(ExtendedSlotConfig.ForceFeedbackEnabled) when !config.KeepsPresetReport:
+                        config.ForceFeedbackEnabled = true;
+                        break;
                     default:
                         if (!vm.AvailableProfiles.Any(p => string.Equals(p.Id, vm.ProfileId, StringComparison.OrdinalIgnoreCase))) break;
                         // Start with empty axis capacity so the default calculation
@@ -35,6 +39,7 @@ namespace PadForge.Views
                             case nameof(ExtendedSlotConfig.TriggerCount): config.TriggerCount = defaults.TriggerCount; break;
                             case nameof(ExtendedSlotConfig.PovCount): config.PovCount = defaults.PovCount; break;
                             case nameof(ExtendedSlotConfig.ButtonCount): config.ButtonCount = defaults.ButtonCount; break;
+                            case nameof(ExtendedSlotConfig.ForceFeedbackEnabled): config.ForceFeedbackEnabled = defaults.ForceFeedbackEnabled; break;
                         }
                         break;
                 }

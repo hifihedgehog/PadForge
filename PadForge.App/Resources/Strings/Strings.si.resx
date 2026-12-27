@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>එන්ජිම නැවතිණි.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>දෝෂය: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} සෑදිය නොහැකි විය.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>PadForge හි තවත් පිටපතක් විවෘතව ඇති නිසා {0} සෑදිය නොහැකි විය. එය වෙනත් Windows ගිණුමක විවෘතව තිබිය හැක. එම පිටපත වසා, පසුව PadForge නැවත ආරම්භ කරන්න.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>මෙම PadForge සහය දක්වන අනුවාදයට වඩා අලුත් HIDMaestro ධාවකයක් මෙම පරිගණකයේ ඇති නිසා {0} සෑදිය නොහැකි විය. PadForge යාවත්කාලීන කරන්න.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>උපාංගයක් විවෘත කිරීමට, කියවීමට හෝ සිතියම්ගත කිරීමට නොහැකි විය. දෝෂ නිර්ණය ලොගයේ එහි නම ඇත.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} හි දෝෂයක් ඇති විය. හේතුව දෝෂ නිර්ණය ලොගයේ ඇත.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ආදාන එන්ජිමේ දෝෂයක් ඇති විය. හේතුව දෝෂ නිර්ණය ලොගයේ ඇත.</value></data>
@@ -2218,7 +2220,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>නිස්සාරණය කළ පැතිකඩ JSON විග්‍රහ කළ නොහැකි විය. කිසිවක් සුරැකුණේ නැත.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>අභිරුචිකරණය කරන්න</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>පහත අනන්‍යතා සහ පිරිසැලසුම් අභිබවන ක්ෂේත්‍ර සක්‍රිය කරන්න. අක්‍රිය විට, අතථ්‍ය පාලකය තෝරාගත් පැතිකඩේ ගොඩනංවන ලද අනන්‍යතාව සහ HID විස්තරකය HIDMaestro විසින් සපයා ඇති ආකාරයටම භාවිත කරයි.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>සෑම අභිබවන ක්ෂේත්‍රයක්ම වත්මන් පැතිකඩේ නාමාවලි අගයන්ට (නිෂ්පාදන පෙළ, VID, PID, ස්ටික්/ට්‍රිගර/POV/බොත්තම් ගණන්) ආපසු ගෙන එන්න, සහ OEM අභිබවන ධජය හිස් කරන්න.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>සෑම අභිබවන ක්ෂේත්‍රයක්ම වත්මන් පැතිකඩේ නාමාවලි අගයන්ට (නිෂ්පාදන පෙළ, VID, PID, ස්ටික්/ට්‍රිගර/POV/බොත්තම් ගණන්, බල ප්‍රතිපෝෂණය) ආපසු ගෙන එන්න, සහ OEM අභිබවන ධජය හිස් කරන්න.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>නිෂ්පාදන පෙළ</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS ක්‍රීඩා සහ joy.cpl වෙත වාර්තා කරන iProduct පෙළ අභිබවයි. වෙනම විස්තරයක් සකසා නොමැති විට Device Manager FriendlyName මෙයින් ලැබේ.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM අභිබවනය</value></data>
@@ -2226,6 +2228,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>බල ප්‍රතිපෝෂණය</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput බල ප්‍රතිපෝෂණය එක් කරයි. මෙය හෝ ගණන් වලින් එකක් වෙනස් කළ විට, පෙරසැකසුමේම HID වාර්තාව වෙනුවට සරල වාර්තාවක් යෙදේ.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>නාලිකාව</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI ප්‍රතිදානය</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI නාලිකාව (1-16)</value></data>

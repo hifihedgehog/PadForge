@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Naur postannen.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Dŷl: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ú-carnen.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ú-carnen, an PadForge egel cuia, ce nu eneth Windows egel. Holo i PadForge egel, a iesto PadForge hen ad.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ú-carnen, an PC hen gar maeth HIDMaestro cîr, a i noth hen o PadForge ú pol maetha hon. Cýro PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Carf ú-edrannen, ú-cethannen egor ú-sestannen. I narn tastaith esta ten.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} hirant dŷl. I narn tastaith gar i gaeth.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>I naur minnad hirant dŷl. I narn tastaith gar i gaeth.</value></data>
@@ -2350,7 +2352,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>PadForge ú-pol cethi i panu JSON mabannen. Alnad haudhannen.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Sesto</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Echuido i sedh gwistad eneth a pan nu. Ir lorn, i maethas nem maetha i eneth a i pan HID o i panu ciliel, sui HIDMaestro anna hain.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Redhio pân sad gwistad na nothrim o i panu sí (Eneth Carf, VID, PID, noth bang, tas, POV a sarn) a glanno i sarth Gwistad OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Redhio pân sad gwistad na nothrim o i panu sí (Eneth Carf, VID, PID, noth bang, tas, POV a sarn, Dangweth Balt) a glanno i sarth Gwistad OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Eneth Carf</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Gwista i iProduct i OS gweth na telias a na joy.cpl. Ir ú-sesta eneth egel, sesta i FriendlyName o Device Manager.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Gwistad OEM</value></data>
@@ -2358,6 +2360,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Dangweth Balt</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Goianna dangweth balt DirectInput. Ir gwistach hen egor er o i noth sí, ment HID plant tôl ned i sad o i ment HID i pan ferui.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Celf</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Etholad MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Celf MIDI (1-16)</value></data>

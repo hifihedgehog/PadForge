@@ -41,118 +41,118 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 
 | Language | Own name | Tag | Strings |
 |---|---|---|---|
-| Afrikaans | Afrikaans | `af` | 6812 of 6953 |
-| Albanian | Shqip | `sq` | 6911 of 6953 |
-| Amharic | አማርኛ | `am` | 6885 of 6953 |
-| Arabic | العربية | `ar` | 6939 of 6953, right to left |
-| Armenian | Հայերեն | `hy` | 6886 of 6953 |
-| Basque | Euskara | `eu` | 6920 of 6953 |
+| Afrikaans | Afrikaans | `af` | 6815 of 6956 |
+| Albanian | Shqip | `sq` | 6914 of 6956 |
+| Amharic | አማርኛ | `am` | 6888 of 6956 |
+| Arabic | العربية | `ar` | 6942 of 6956, right to left |
+| Armenian | Հայերեն | `hy` | 6889 of 6956 |
+| Basque | Euskara | `eu` | 6923 of 6956 |
 | Belarusian | Беларуская | `be` | all |
 | Bengali | বাংলা | `bn` | all |
-| Bikol | Bikol | `bik` | 5764 of 6953 |
-| Bislama | Bislama | `bi` | 6167 of 6953 |
+| Bikol | Bikol | `bik` | 5768 of 6956 |
+| Bislama | Bislama | `bi` | 6171 of 6956 |
 | Bulgarian | Български | `bg` | all |
-| Burmese | မြန်မာ | `my` | 6906 of 6953 |
+| Burmese | မြန်မာ | `my` | 6909 of 6956 |
 | Cantonese (Traditional) | 廣東話（繁體） | `zh-HK` | all |
-| Cape Verdean Creole | Kabuverdianu | `kea` | 6369 of 6953 |
+| Cape Verdean Creole | Kabuverdianu | `kea` | 6373 of 6956 |
 | Catalan | Català | `ca` | all |
-| Cebuano | Cebuano | `ceb` | 6679 of 6953 |
-| Central Kurdish | کوردیی ناوەندی | `ckb` | 6908 of 6953, right to left |
-| Chichewa | Chichewa | `ny` | 5259 of 6953 |
-| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6931 of 6953 |
+| Cebuano | Cebuano | `ceb` | 6682 of 6956 |
+| Central Kurdish | کوردیی ناوەندی | `ckb` | 6911 of 6956, right to left |
+| Chichewa | Chichewa | `ny` | 5263 of 6956 |
+| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6934 of 6956 |
 | Chinese (Simplified) | 中文（简体） | `zh-Hans` | all |
 | Chinese (Traditional) | 中文（繁體） | `zh-Hant` | all |
-| Chuukese | Fosun Chuuk | `chk` | 1847 of 6953 |
-| Croatian | Hrvatski | `hr` | 6932 of 6953 |
+| Chuukese | Fosun Chuuk | `chk` | 1851 of 6956 |
+| Croatian | Hrvatski | `hr` | 6935 of 6956 |
 | Czech | Čeština | `cs` | all |
 | Danish | Dansk | `da` | all |
 | Dutch | Nederlands | `nl` | all |
 | English (United Kingdom) | English (United Kingdom) | `en-GB` | all |
 | English (United States) | English (United States) | `en-US` | all |
-| Estonian | Eesti | `et` | 6943 of 6953 |
-| Fiji Hindi | Fiji Hindi | `hif` | 6343 of 6953 |
-| Fijian | Vosa Vakaviti | `fj` | 3280 of 6953 |
+| Estonian | Eesti | `et` | 6946 of 6956 |
+| Fiji Hindi | Fiji Hindi | `hif` | 6346 of 6956 |
+| Fijian | Vosa Vakaviti | `fj` | 3284 of 6956 |
 | Finnish | Suomi | `fi` | all |
 | French | Français | `fr` | all |
 | Galactic Basic (Aurebesh) | Galactic Basic | `en-Qaaa` | all |
-| Georgian | ქართული | `ka` | 6922 of 6953 |
+| Georgian | ქართული | `ka` | 6925 of 6956 |
 | German | Deutsch | `de` | all |
 | Greek | Ελληνικά | `el` | all |
-| Guarani | Avañeʼẽ | `gn` | 3452 of 6953 |
-| Gujarati | ગુજરાતી | `gu` | 6946 of 6953 |
-| Haitian Creole | Kreyòl ayisyen | `ht` | 6906 of 6953 |
-| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3327 of 6953 |
-| Hiligaynon | Hiligaynon | `hil` | 6323 of 6953 |
+| Guarani | Avañeʼẽ | `gn` | 3456 of 6956 |
+| Gujarati | ગુજરાતી | `gu` | 6949 of 6956 |
+| Haitian Creole | Kreyòl ayisyen | `ht` | 6909 of 6956 |
+| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3331 of 6956 |
+| Hiligaynon | Hiligaynon | `hil` | 6326 of 6956 |
 | Hindi | हिन्दी | `hi` | all |
-| Hmong | Hmoob | `hmn` | 5446 of 6953 |
+| Hmong | Hmoob | `hmn` | 5450 of 6956 |
 | Hungarian | Magyar | `hu` | all |
 | Icelandic | Íslenska | `is` | all |
-| Igbo | Igbo | `ig` | 5167 of 6953 |
-| Ilocano | Ilokano | `ilo` | 5637 of 6953 |
+| Igbo | Igbo | `ig` | 5170 of 6956 |
+| Ilocano | Ilokano | `ilo` | 5640 of 6956 |
 | Indonesian | Bahasa Indonesia | `id` | all |
 | Italian | Italiano | `it` | all |
 | Japanese | 日本語 | `ja` | all |
-| Kannada | ಕನ್ನಡ | `kn` | 6927 of 6953 |
-| Kazakh | Қазақша | `kk` | 6928 of 6953 |
-| Khmer | ភាសាខ្មែរ | `km` | 6926 of 6953 |
-| Kinyarwanda | Ikinyarwanda | `rw` | 4439 of 6953 |
+| Kannada | ಕನ್ನಡ | `kn` | 6930 of 6956 |
+| Kazakh | Қазақша | `kk` | 6931 of 6956 |
+| Khmer | ភាសាខ្មែរ | `km` | 6929 of 6956 |
+| Kinyarwanda | Ikinyarwanda | `rw` | 4443 of 6956 |
 | Klingon | tlhIngan Hol | `tlh` | all |
 | Korean | 한국어 | `ko` | all |
-| Lao | ລາວ | `lo` | 6890 of 6953 |
+| Lao | ລາວ | `lo` | 6893 of 6956 |
 | Latvian | Latviešu | `lv` | all |
-| Lingala | Lingála | `ln` | 6217 of 6953 |
-| Lithuanian | Lietuvių | `lt` | 6909 of 6953 |
-| Luganda | Luganda | `lg` | 2967 of 6953 |
-| Luxembourgish | Lëtzebuergesch | `lb` | 6907 of 6953 |
+| Lingala | Lingála | `ln` | 6220 of 6956 |
+| Lithuanian | Lietuvių | `lt` | 6912 of 6956 |
+| Luganda | Luganda | `lg` | 2971 of 6956 |
+| Luxembourgish | Lëtzebuergesch | `lb` | 6910 of 6956 |
 | Macedonian | Македонски | `mk` | all |
-| Malagasy | Malagasy | `mg` | 6032 of 6953 |
-| Malay | Bahasa Melayu | `ms` | 6951 of 6953 |
-| Malayalam | മലയാളം | `ml` | 6934 of 6953 |
-| Maltese | Malti | `mt` | 6881 of 6953 |
-| Marathi | मराठी | `mr` | 6937 of 6953 |
-| Mongolian | Монгол | `mn` | 6924 of 6953 |
-| Māori | Te Reo Māori | `mi` | 5047 of 6953 |
+| Malagasy | Malagasy | `mg` | 6035 of 6956 |
+| Malay | Bahasa Melayu | `ms` | 6954 of 6956 |
+| Malayalam | മലയാളം | `ml` | 6937 of 6956 |
+| Maltese | Malti | `mt` | 6884 of 6956 |
+| Marathi | मराठी | `mr` | 6940 of 6956 |
+| Mongolian | Монгол | `mn` | 6927 of 6956 |
+| Māori | Te Reo Māori | `mi` | 5051 of 6956 |
 | Nepali | नेपाली | `ne` | all |
-| Northern Sotho | Sepedi | `nso` | 3977 of 6953 |
+| Northern Sotho | Sepedi | `nso` | 3981 of 6956 |
 | Norwegian | Norsk | `no` | all |
-| Oromo | Afaan Oromoo | `om` | 4469 of 6953 |
-| Papiamento | Papiamentu | `pap` | 6361 of 6953 |
+| Oromo | Afaan Oromoo | `om` | 4473 of 6956 |
+| Papiamento | Papiamentu | `pap` | 6365 of 6956 |
 | Persian | فارسی | `fa` | all, right to left |
 | Polish | Polski | `pl` | all |
 | Portuguese (Brazil) | Português (Brasil) | `pt-BR` | all |
-| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6921 of 6953 |
-| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5072 of 6953 |
+| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6924 of 6956 |
+| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5076 of 6956 |
 | Romanian | Română | `ro` | all |
 | Russian | Русский | `ru` | all |
-| Samoan | Gagana Sāmoa | `sm` | 4193 of 6953 |
+| Samoan | Gagana Sāmoa | `sm` | 4197 of 6956 |
 | Serbian | Српски | `sr` | all |
-| Sesotho | Sesotho | `st` | 5237 of 6953 |
-| Shona | ChiShona | `sn` | 4346 of 6953 |
+| Sesotho | Sesotho | `st` | 5241 of 6956 |
+| Shona | ChiShona | `sn` | 4350 of 6956 |
 | Sindarin (Elvish) | Eglathrin | `sjn` | all |
-| Sinhala | සිංහල | `si` | 6911 of 6953 |
+| Sinhala | සිංහල | `si` | 6914 of 6956 |
 | Slovak | Slovenčina | `sk` | all |
 | Slovenian | Slovenščina | `sl` | all |
 | Spanish | Español | `es` | all |
-| Swahili | Kiswahili | `sw` | 6914 of 6953 |
+| Swahili | Kiswahili | `sw` | 6917 of 6956 |
 | Swedish | Svenska | `sv` | all |
-| Tagalog | Tagalog | `fil` | 6761 of 6953 |
+| Tagalog | Tagalog | `fil` | 6764 of 6956 |
 | Tamil | தமிழ் | `ta` | all |
 | Telugu | తెలుగు | `te` | all |
 | Thai | ไทย | `th` | all |
-| Tok Pisin | Tok Pisin | `tpi` | 5816 of 6953 |
-| Tongan | Lea faka-Tonga | `to` | 3174 of 6953 |
-| Tswana | Setswana | `tn` | 4536 of 6953 |
+| Tok Pisin | Tok Pisin | `tpi` | 5820 of 6956 |
+| Tongan | Lea faka-Tonga | `to` | 3178 of 6956 |
+| Tswana | Setswana | `tn` | 4540 of 6956 |
 | Turkish | Türkçe | `tr` | all |
-| Twi | Twi | `tw` | 2524 of 6953 |
-| Ukrainian | Українська | `uk` | 6926 of 6953 |
+| Twi | Twi | `tw` | 2528 of 6956 |
+| Ukrainian | Українська | `uk` | 6929 of 6956 |
 | Urdu | اردو | `ur` | all, right to left |
 | Vietnamese | Tiếng Việt | `vi` | all |
-| Waray | Winaray | `war` | 6010 of 6953 |
-| Welsh | Cymraeg | `cy` | 6943 of 6953 |
-| Western Armenian | Արեւմտահայերէն | `hyw` | 6884 of 6953 |
-| Xhosa | IsiXhosa | `xh` | 5204 of 6953 |
-| Yoruba | Èdè Yorùbá | `yo` | 5329 of 6953 |
-| Zulu | IsiZulu | `zu` | 6340 of 6953 |
+| Waray | Winaray | `war` | 6013 of 6956 |
+| Welsh | Cymraeg | `cy` | 6946 of 6956 |
+| Western Armenian | Արեւմտահայերէն | `hyw` | 6887 of 6956 |
+| Xhosa | IsiXhosa | `xh` | 5208 of 6956 |
+| Yoruba | Èdè Yorùbá | `yo` | 5333 of 6956 |
+| Zulu | IsiZulu | `zu` | 6343 of 6956 |
 
 `tools/l10n/check_translation.py` in PadForge's source checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
 

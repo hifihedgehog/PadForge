@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Xml.Serialization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using PadForge.Common.Input;
 
 namespace PadForge.ViewModels
 {
@@ -56,14 +57,13 @@ namespace PadForge.ViewModels
 
         private bool _customize;
         /// <summary>
-        /// Master toggle for the Extended config bar's override fields. When
-        /// false (default), the VC is built from the catalog profile with no
-        /// customizations — Product String, layout counts, and OEM override
-        /// are ignored even if they hold values. When true, each sub-field is
-        /// applied on top of the catalog profile via HMProfileBuilder. Lets
-        /// users flip between pristine catalog behavior and customized
-        /// behavior with a single toggle, and keeps the UI honest about
-        /// which fields actually affect the live device.
+        /// The switch over the Extended card's fields. Off, the default, the
+        /// virtual controller is the preset as HIDMaestro has it, and the
+        /// fields are ignored whatever they hold. On, each field is applied on
+        /// top of the preset through HMProfileBuilder. A name or an ID of the
+        /// user's leaves the preset's report as it is. A count or a force
+        /// feedback switch that differs from the preset's replaces it with a
+        /// plain one made from the counts (<see cref="SendsPlainReport"/>).
         /// </summary>
         public bool Customize
         {
@@ -89,25 +89,53 @@ namespace PadForge.ViewModels
 
         private bool _forceFeedbackEnabled = true;
         /// <summary>
-        /// Whether the HID PID 1.0 force-feedback descriptor block is appended
-        /// to this slot's HID descriptor. Default true so existing slots retain
-        /// FFB. When false, Step 5's CreateVirtualController takes the custom-
-        /// descriptor branch and rebuilds the descriptor without
-        /// <c>HidDescriptorBuilder.AddPidFfbBlock()</c>; games no longer see a
-        /// PID device on this slot. Toggling triggers a Pass 1 destroy + recreate
-        /// on a live VC because HIDMaestro bakes the descriptor at create time.
-        /// Customize-gated, same shape as <see cref="OemNameOverride"/> and
-        /// <see cref="ProductString"/>: only takes effect when
-        /// <see cref="Customize"/> is true. The stored value persists on the
-        /// VM across Customize toggle off/on so the user's setting is not lost,
-        /// but <c>InputService.SyncExtendedConfigToSlot</c> pushes the catalog
-        /// default (true) to the engine whenever Customize is off — the engine
-        /// never sees a user-set <c>false</c> while Customize is off.
+        /// Whether the virtual controller has DirectInput force feedback, the
+        /// HID PID 1.0 block of its descriptor. A picked preset sets it to what
+        /// the preset's own report has. Set to anything else with
+        /// <see cref="Customize"/> on, it gives the controller a plain report
+        /// with the block or without it (<see cref="SendsPlainReport"/>). A
+        /// change takes a live controller down and makes it again, since the
+        /// descriptor is fixed when HIDMaestro creates it. With Customize off
+        /// it does nothing and is kept for when Customize comes back on.
         /// </summary>
         public bool ForceFeedbackEnabled
         {
             get => _forceFeedbackEnabled;
             set => SetProperty(ref _forceFeedbackEnabled, value);
+        }
+
+        private bool _keepsPresetReport = true;
+        /// <summary>
+        /// Whether the controller sends its preset's own report until a count
+        /// or the force feedback switch differs from the preset's. A picked
+        /// preset sets it. Through 7.0.0 the report was made from the counts
+        /// whenever <see cref="Customize"/> was on, even when a name was all
+        /// the user had changed. A controller saved that way has it off and
+        /// goes on sending the report a game knows it by.
+        /// </summary>
+        public bool KeepsPresetReport
+        {
+            get => _keepsPresetReport;
+            set => SetProperty(ref _keepsPresetReport, value);
+        }
+
+        /// <summary>Whether the controller sends a plain report made from the
+        /// counts, and not the one of <paramref name="preset"/>, the preset it
+        /// has.</summary>
+        internal bool SendsPlainReport(HIDMaestro.HMProfile preset)
+            => Customize && HMaestroProfileCatalog.SendsPlainReport(preset, KeepsPresetReport,
+                ThumbstickCount, TriggerCount, PovCount, ButtonCount, ForceFeedbackEnabled);
+
+        /// <summary>Readies the settings for a layout that has nothing to do
+        /// with the preset, as a device cloned one to one has. Its report is
+        /// always made from the counts, and it has force feedback unless the
+        /// user switched it off on a preset that has it.</summary>
+        internal void TakePlainReport(HIDMaestro.HMProfile preset)
+        {
+            if (KeepsPresetReport && !HMaestroVirtualController.DescriptorHasPidFfbBlock(preset?.DescriptorHex))
+                ForceFeedbackEnabled = true;
+            KeepsPresetReport = false;
+            Customize = true;
         }
 
         private string _productString = string.Empty;
@@ -215,6 +243,7 @@ namespace PadForge.ViewModels
             Customize = false;
             OemNameOverride = false;
             ForceFeedbackEnabled = true;
+            KeepsPresetReport = true;
             ProductString = string.Empty;
             VendorId = 0;
             ProductId = 0;
@@ -240,6 +269,7 @@ namespace PadForge.ViewModels
             Customize = other.Customize;
             OemNameOverride = other.OemNameOverride;
             ForceFeedbackEnabled = other.ForceFeedbackEnabled;
+            KeepsPresetReport = other.KeepsPresetReport;
             ProductString = other.ProductString;
             VendorId = other.VendorId;
             ProductId = other.ProductId;
@@ -262,13 +292,18 @@ namespace PadForge.ViewModels
             ProductId = ProductId,
             Customize = Customize,
             ForceFeedbackEnabled = ForceFeedbackEnabled,
+            KeepsPresetReport = KeepsPresetReport,
             AxesThatCountDown = AxesThatCountDown,
         };
 
         /// <summary>Takes stored settings IN PLACE, for the reason
         /// <see cref="ResetToDefaults"/> gives. <paramref name="preset"/> is
         /// the one <see cref="TakeStoredIdentity"/> reads the name and the IDs
-        /// against.</summary>
+        /// against. A controller stored with Customize off sent its preset's
+        /// own report and keeps it when Customize comes on. Through 7.0.0 the
+        /// force feedback switch stood on for every preset, so there a stored
+        /// "on" says what the preset's report has, and a stored "off" is the
+        /// user's.</summary>
         internal void TakeStored(ExtendedSlotConfigData stored, HIDMaestro.HMProfile preset)
         {
             // Triggers to zero FIRST: the two setters clamp against each
@@ -281,8 +316,11 @@ namespace PadForge.ViewModels
             ButtonCount = stored.ButtonCount;
             OemNameOverride = stored.OemNameOverride;
             TakeStoredIdentity(stored, preset);
+            KeepsPresetReport = stored.KeepsPresetReport || !stored.Customize;
+            ForceFeedbackEnabled = stored.ForceFeedbackEnabled
+                && (stored.KeepsPresetReport || stored.Customize || preset == null
+                    || HMaestroVirtualController.DescriptorHasPidFfbBlock(preset.DescriptorHex));
             Customize = stored.Customize;
-            ForceFeedbackEnabled = stored.ForceFeedbackEnabled;
             AxesThatCountDown = stored.AxesThatCountDown;
         }
 
@@ -346,5 +384,7 @@ namespace PadForge.ViewModels
         [XmlAttribute] public bool ForceFeedbackEnabled { get; set; } = true;
         // Not written while empty. Files through 7.0.0 never have it.
         [XmlAttribute, DefaultValue("")] public string AxesThatCountDown { get; set; } = string.Empty;
+        // Not written while false. Files through 7.0.0 never have it.
+        [XmlAttribute, DefaultValue(false)] public bool KeepsPresetReport { get; set; }
     }
 }

@@ -161,6 +161,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Enjene e emišitšwe.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Phošo: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ga e a kgona go hlangwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ga e a kgona go hlangwa ka gobane PadForge ye nngwe e butšwe, mohlomongwe ka akhaonteng ye nngwe ya Windows. Tswalela PadForge yeo, ke moka o thome PadForge ye ka lefsa.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ga e a kgona go hlangwa ka gobane PC ye e na le draebara ya HIDMaestro ye mpsha go feta yeo PadForge ye e e thekgago. Mpshafatša PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Sedirišwa se sengwe ga se a kgona go bulwa, go balwa goba go mapiwa. Logo ya diagnostics e bolela leina la sona.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} e hweditše phošo. Logo ya diagnostics e na le lebaka.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Enjene ya tsenyo e hweditše phošo. Logo ya diagnostics e na le lebaka.</value></data>
@@ -4223,4 +4225,6 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E boloka medumo yeo PadForge e e bapalago go khontroulara ye, ya yona le ya PC ye, e le ka fase ga frequency ye, gore di-grip di thothomele go e na le go bapala modumo wo o kwagalago. Go ka ba 250 Hz di-actuator di thoma go kwagala. Oketša peakanyo ye go hwetša dintlha tše di kwagalago gabotse, e fokotše gore e bapale ka setu.</value></data>
   <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ge papadi e šomiša slot ye bjalo ka DualSense ya virtual yeo e nago le modumo wa haptic wo o hlamilwego ke papadi, bapala modumo woo go di-actuator tša khontroulara ye. Steam Controller 2026 yeo e lego go PC ye le Flydigi Apex 6 Pro di bapala modumo woo ka bowona. Dikhontroulara tše dingwe ka moka di hwetša medumo ye e dirilwego go tšwa go modumo woo, yeo e batamelago maikutlo ao mohlami a a hlamilego eupša ga e a bušeletše ka botlalo.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ga go na tsenyo yeo e bulago layer ye ga bjale. Ka fase ga Dimapo, klika layer ka lagoja gomme o kgethe Beakanya activator.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>E oketša force feedback ya DirectInput. Ge o fetola se goba ye nngwe ya dipalo, pego ya HID ya peakanyo e tšeelwa legato ke ya kakaretšo ye bonolo.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Bušetša lefelo le lengwe le le lengwe la override go boleng bja khatalogo bja profaele ya bjale (Product String, VID, PID, dipalo tša stick/trigger/POV/button, Force Feedback) gomme o phumole folaga ya override ya OEM.</value></data>
 </root>

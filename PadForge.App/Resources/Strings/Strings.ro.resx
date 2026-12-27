@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motorul s-a oprit.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Eroare: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} nu a putut fi creat.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} nu a putut fi creat deoarece este deschisă o altă copie a programului PadForge, poate în alt cont Windows. Închideți acea copie, apoi reporniți PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} nu a putut fi creat deoarece acest PC are un driver HIDMaestro mai nou decât cel acceptat de această versiune PadForge. Actualizați PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Un dispozitiv nu a putut fi deschis, citit sau mapat. Jurnalul de diagnosticare îl indică.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} a întâmpinat o eroare. Jurnalul de diagnosticare conține cauza.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Motorul de intrare a întâmpinat o eroare. Jurnalul de diagnosticare conține cauza.</value></data>
@@ -2349,7 +2351,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>JSON-ul profilului extras nu a putut fi analizat. Nu s-a salvat nimic.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalizare</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Activează câmpurile de mai jos pentru înlocuirea identității și a aranjamentului. Când este dezactivat, controlerul virtual folosește identitatea integrată și descriptorul HID ale profilului selectat exact așa cum sunt livrate de HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Readuce fiecare câmp de înlocuire la valorile din catalog ale profilului curent (Șir produs, VID, PID, numărul de stickuri/trăgace/POV-uri/butoane) și golește indicatorul de înlocuire OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Readuce fiecare câmp de înlocuire la valorile din catalog ale profilului curent (Șir produs, VID, PID, numărul de stickuri/trăgace/POV-uri/butoane, Force feedback) și golește indicatorul de înlocuire OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Șir produs</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Înlocuiește șirul iProduct pe care sistemul de operare îl raportează jocurilor și lui joy.cpl. Determină FriendlyName din Manager dispozitive când nu este setată o descriere separată.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Înlocuire OEM</value></data>
@@ -2357,6 +2359,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Adaugă force feedback DirectInput. Modificarea acestei opțiuni sau a unuia dintre numere înlocuiește raportul HID propriu al presetării cu unul simplu.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Canal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Ieșire MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Canal MIDI (1-16)</value></data>

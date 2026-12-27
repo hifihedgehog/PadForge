@@ -208,6 +208,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Ua taofi le afi.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Mea sese: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Sa lē mafai ona faia {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Sa lē mafai ona faia {0} auā o loʻo tatala se isi PadForge, atonu i se isi account Windows. Tapuni lena PadForge, ona toe amata lea o lenei PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Sa lē mafai ona faia {0} auā o loʻo i ai i lenei PC se driver HIDMaestro e fou atu nai lo le driver e lagolagoina e lenei PadForge. Faʻafou le PadForge.</value></data>
   <data name="Status_ProfileSwitched_Format" xml:space="preserve"><value>Ua sui le profile: {0}</value></data>
   <data name="Status_ProfileSwitchedDefault" xml:space="preserve"><value>Ua sui le profile: Masani</value></data>
   <data name="Profile_Default" xml:space="preserve"><value>Masani</value></data>
@@ -4441,4 +4443,6 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E taofia leo e taina e PadForge i lenei controller, o ana lava leo ma leo o lenei PC, i lalo ifo o lenei frequency, ina ia gatete grip ae lē faʻalogoina o ni leo. Pe tusa ma le 250 Hz e amata ona faʻalogoina actuator. Siʻitia mo auiliiliga e sili atu ona manino, faʻamaualalo mo se taina e filemu atu.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>E siitia e PadForge lenei mouse i le driver WinUSB a Windows ina ia mafai ona taina ai le gatete. Ona lē toe faʻaaogā lea e Windows o lenei mouse e faʻagaoioi ai le faʻasino seʻia toe faʻafoʻi lona driver. E faʻagaoioi e PadForge le faʻasino mai ia te ia naʻo le taimi o loʻo galue ai PadForge ma ua tofia le mouse i se masini taʻalo faʻafoliga Keyboard + mouse. E mafai ona toe faʻafoʻi le driver Windows mai lenei itulau i soʻo se taimi.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>E siitia e PadForge ki musika i le driver WinUSB a Windows ina ia mafai ona faitau i ai. Ona lē toe galue lea i Windows o ki media ma le ki moe a le keyboard, ae galue pea ki e tusitusi ai. E mafai ona toe faʻafoʻi le driver Windows mai lenei itulau i soʻo se taimi.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>E faʻaopoopo ai le force feedback a le DirectInput. A e suia lenei mea poʻo se tasi o numera, e suia le lipoti HID a le preset i se lipoti faigofie.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Toe faʻafoʻi field override uma i tau o le catalog a le profile o loʻo i ai nei (Product String, VID, PID, numera o stick/trigger/POV/button, Force Feedback) ma tapē le faʻailoga override OEM.</value></data>
 </root>

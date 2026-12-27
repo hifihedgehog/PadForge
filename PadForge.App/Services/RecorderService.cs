@@ -1726,11 +1726,11 @@ namespace PadForge.Services
             var wheelAxis = HMaestroProfileCatalog.WheelAxisOf(profile);
             if (wheelAxis == HIDMaestro.HMAxis.None) return false;
             var slotSticks = pad.GetSteerableSticks();
-            // With Customize on the report is made from the slot's counts, and
-            // its first stick turns the wheel whatever their number.
+            // On a report made from the slot's counts the first stick turns the
+            // wheel, whatever their number.
             var config = pad.ExtendedConfig;
             var rows = HMaestroProfileCatalog.RowsOf(profile);
-            if (!config.Customize)
+            if (!config.SendsPlainReport(profile))
                 rows = HMaestroProfileCatalog.RowsFor(rows, HMaestroProfileCatalog.SavedRowsOf(profile), config.ThumbstickCount, config.TriggerCount);
             var profileSticks = rows.Sticks;
             for (int g = 0; g < profileSticks.Length && g < slotSticks.Count; g++)

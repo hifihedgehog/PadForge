@@ -260,6 +260,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Dogoggora: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} uumamuu hin dandeenye.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} uumamuu hin dandeenye, sababni isaas PadForge kan biraan banaadha, tarii akkaawuntii Windows biraa keessatti. PadForge isa sana cufi, achiin booda PadForge kana irra deebi'ii jalqabsiisi.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} uumamuu hin dandeenye, sababni isaas PC kun draayivarii HIDMaestro isa PadForge kun deeggaru caalaa haaraa ta'e qaba. PadForge haaromsi.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Meeshaan tokko banamuu, dubbifamuu ykn ramadamuu hin dandeenye. Galmeen qorannoo rakkoo maqaa isaa ibsa.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} dogoggora keessa seene. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Injiniin galtee dogoggora keessa seene. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
@@ -954,6 +956,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Force feedback DirectInput dabala. Kana yookaan lakkoofsota keessaa tokko jijjiiruun gabaasa HID kan qindaa'ina dursee sanaa gabaasa salphaa tokkoon bakka buusa.</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Bahiinsa MIDI</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Homaa</value></data>
   <data name="Pad_Kbm_Socd_Pairs_Label" xml:space="preserve"><value>Cimdiiwwan furtuu</value></data>
@@ -4743,4 +4746,5 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hanga ammaatti galteen sadarkaa kana banu hin jiru. Ramaddiiwwan jalatti, sadarkaa kana mirgaan cuqaasiitii Kaasaa qindeessi filadhu.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge raafama maawusii kana irratti taphachiisuuf gara draayivarii WinUSB Windows tti isa jijjiira. Sana booda Windows hanga draayivariin isaa deebi'utti maawusii kana akka akeekaatti hin fayyadamu. PadForge maawusii kanaan akeekaa kan sochoosu yeroo PadForge hojjetaa jiruu fi maawusichi kontirolaa fakkeessaa Kiiboordii + Maawusii irratti ramadame qofa. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge furtuuwwan muuziqaa dubbisuuf gara draayivarii WinUSB Windows tti isaan jijjiira. Sana booda furtuuwwan miidiyaa fi hirribaa kiiboordichaa Windows keessatti hojjechuu ni dhaabu, furtuuwwan barreeffamaa isaa garuu hojjechuu itti fufu. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Dirree bakka buusuu hunda gara gatii kaataalogii piroofaayilii ammaatti deebisa (Barruu oomishaa, VID, PID, lakkoofsa istiikii/tirigarii/POV/qabduu, Force feedback), akkasumas mallattoo bakka buusuu OEM ni haqa.</value></data>
 </root>

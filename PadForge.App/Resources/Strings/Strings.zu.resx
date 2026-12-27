@@ -279,6 +279,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Injini imisiwe.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Iphutha: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ayikwazanga ukudalwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ayikwazanga ukudalwa ngoba enye i-PadForge ivuliwe, mhlawumbe kwenye i-akhawunti ye-Windows. Vala leyo PadForge, bese uqala kabusha i-PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ayikwazanga ukudalwa ngoba le PC inedrayiva ye-HIDMaestro entsha kunaleyo esekelwa yile PadForge. Buyekeza i-PadForge.</value></data>
   <data name="Status_ProfileSwitched_Format" xml:space="preserve"><value>Iphrofayela ishintshiwe: {0}</value></data>
   <data name="Status_ProfileSwitchedDefault" xml:space="preserve"><value>Iphrofayela ishintshiwe: Okuzenzakalelayo</value></data>
   <data name="Profile_Default" xml:space="preserve"><value>Okuzenzakalelayo</value></data>
@@ -1586,7 +1588,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Ayikwazanga ukuhlaziya i-JSON yephrofayela ekhishiwe. Akukho okulondoloziwe.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Enza ngokwezifiso</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Vula izinkambu zokweqa ubunikazi nesakhiwo ezingezansi. Uma kuvaliwe, isilawuli esibonakalayo sisebenzisa ubunikazi obakhelwe ngaphakathi ne-HID descriptor yephrofayela ekhethiwe njengoba i-HIDMaestro iyithumela.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Buyisela zonke izinkambu zokweqa emananini ekhathalogi yephrofayela yamanje (Umbhalo womkhiqizo, VID, PID, izibalo zezinduku/amathrigha/ama-POV/izinkinobho) bese usula ifulegi lokweqa le-OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Buyisela zonke izinkambu zokweqa emananini ekhathalogi yephrofayela yamanje (Umbhalo womkhiqizo, VID, PID, izibalo zezinduku/amathrigha/ama-POV/izinkinobho, Impendulo yamandla) bese usula ifulegi lokweqa le-OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Umbhalo womkhiqizo</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Yeqa umbhalo we-iProduct i-OS ewubika emidlalweni naku-joy.cpl. Ulawula i-FriendlyName ye-Device Manager uma kungekho ncazelo ehlukile esethiwe.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Ukweqa kwe-OEM</value></data>
@@ -1594,6 +1596,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Impendulo yamandla</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Yengeza impendulo yamandla ye-DirectInput. Ukushintsha lokhu noma esinye sezibalo kufaka umbiko we-HID olula nojwayelekile esikhundleni sombiko we-HID wokusethwe ngaphambili.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Isiteshi</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Okukhiphayo kwe-MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Isiteshi se-MIDI (1-16)</value></data>

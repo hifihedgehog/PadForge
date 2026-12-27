@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine gestoppt.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Feeler: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} konnt net ugeluecht ginn.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} konnt net ugeluecht ginn, well eng aner Instanz vu PadForge op ass, vläicht an engem anere Windows-Kont. Maacht déi aner Instanz zou a start PadForge dann nei.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} konnt net ugeluecht ginn, well dëse PC e méi neien HIDMaestro-Treiber huet, wéi dës Versioun vu PadForge ënnerstëtzt. Aktualiséiert PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>En Apparat konnt net opgemaach, gelies oder zougeuerdnet ginn. Den Diagnoseprotokoll nennt en.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} huet e Feeler kritt. D'Ursaach steet am Diagnoseprotokoll.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>D'Input-Engine huet e Feeler kritt. D'Ursaach steet am Diagnoseprotokoll.</value></data>
@@ -2211,7 +2213,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Déi extrahéiert Profil-JSON konnt net analyséiert ginn. Et gouf näischt gespäichert.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Upassen</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktivéiert d'Felder hei ënnendrënner, déi d'Identitéit an de Layout iwwerschreiwen. Wann et aus ass, benotzt de virtuelle Controller déi agebaut Identitéit an den HID-Descriptor vum gewielte Profil genee esou, wéi HIDMaestro se liwwert.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Setzt all Iwwerschreiwungsfeld op d'Katalogwäerter vum aktuelle Profil zréck (Produktnumm, VID, PID, Unzuel vu Sticks/Trigger/POVs/Knäppercher) an deaktivéiert d'OEM-Iwwerschreiwung.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Setzt all Iwwerschreiwungsfeld op d'Katalogwäerter vum aktuelle Profil zréck (Produktnumm, VID, PID, Unzuel vu Sticks/Trigger/POVs/Knäppercher, Force Feedback) an deaktivéiert d'OEM-Iwwerschreiwung.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produktnumm</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Iwwerschreift den iProduct-String, deen de Betribssystem u Spiller a joy.cpl mellt. Bestëmmt de FriendlyName am Geräte-Manager, wa keng separat Beschreiwung gesat ass.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-Iwwerschreiwung</value></data>
@@ -2219,6 +2221,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Setzt Force Feedback iwwer DirectInput derbäi. Wann Dir dëst oder eng vun den Unzuelen ännert, gëtt den eegenen HID-Report vun der Virastellung duerch en einfachen ersat.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-Ausgab</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-Kanal (1-16)</value></data>

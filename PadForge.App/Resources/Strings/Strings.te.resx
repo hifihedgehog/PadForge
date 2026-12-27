@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ఇంజిన్ ఆగింది.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>లోపం: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} సృష్టించబడలేదు.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} సృష్టించబడలేదు, ఎందుకంటే PadForge యొక్క మరొక కాపీ తెరిచి ఉంది, బహుశా మరొక Windows ఖాతాలో. ఆ కాపీని మూసివేసి, ఆపై PadForgeను పునఃప్రారంభించండి.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} సృష్టించబడలేదు, ఎందుకంటే ఈ PadForge మద్దతు ఇచ్చే దానికంటే కొత్త HIDMaestro డ్రైవర్ ఈ PC లో ఉంది. PadForgeను అప్‌డేట్ చేయండి.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ఒక పరికరాన్ని తెరవడం, చదవడం లేదా మ్యాప్ చేయడం సాధ్యం కాలేదు. డయాగ్నోస్టిక్స్ లాగ్ దాని పేరును తెలుపుతుంది.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}లో లోపం ఎదురైంది. కారణం డయాగ్నోస్టిక్స్ లాగ్‌లో ఉంది.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ఇన్‌పుట్ ఇంజిన్‌లో లోపం ఎదురైంది. కారణం డయాగ్నోస్టిక్స్ లాగ్‌లో ఉంది.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>సంగ్రహించిన ప్రొఫైల్ JSON ను పార్స్ చేయలేకపోయాం. ఏదీ సేవ్ చేయబడలేదు.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>అనుకూలీకరించు</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>కింది గుర్తింపు మరియు లేఅవుట్ ఓవర్రైడ్ ఫీల్డ్లను ప్రారంభించండి. ఆఫ్లో ఉన్నప్పుడు, వర్చువల్ కంట్రోలర్ ఎంచుకున్న ప్రొఫైల్ అంతర్నిర్మిత గుర్తింపు మరియు HID డిస్క్రిప్టర్ను HIDMaestro పంపినట్లే ఉపయోగిస్తుంది.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ప్రతి ఓవర్రైడ్ ఫీల్డ్ను ప్రస్తుత ప్రొఫైల్ కేటలాగ్ విలువలకు (ఉత్పత్తి స్ట్రింగ్, VID, PID, స్టిక్/ట్రిగ్గర్/POV/బటన్ సంఖ్యలు) తిరిగి తెచ్చి OEM ఓవర్రైడ్ ఫ్లాగ్ను క్లియర్ చేస్తుంది.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ప్రతి ఓవర్రైడ్ ఫీల్డ్ను ప్రస్తుత ప్రొఫైల్ కేటలాగ్ విలువలకు (ఉత్పత్తి స్ట్రింగ్, VID, PID, స్టిక్/ట్రిగ్గర్/POV/బటన్ సంఖ్యలు, ఫోర్స్ ఫీడ్బ్యాక్) తిరిగి తెచ్చి OEM ఓవర్రైడ్ ఫ్లాగ్ను క్లియర్ చేస్తుంది.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ఉత్పత్తి స్ట్రింగ్</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS గేమ్లకు మరియు joy.cplకు నివేదించే iProduct స్ట్రింగ్ను ఓవర్రైడ్ చేస్తుంది. ప్రత్యేక వివరణ సెట్ చేయనప్పుడు డివైస్ మేనేజర్ FriendlyName ను నడుపుతుంది.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ఓవర్రైడ్</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ఫోర్స్ ఫీడ్బ్యాక్</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput ఫోర్స్ ఫీడ్బ్యాక్‌ను జోడిస్తుంది. దీన్ని లేదా సంఖ్యలలో ఒకదాన్ని మార్చితే ప్రీసెట్ సొంత HID రిపోర్ట్ స్థానంలో ఒక సాధారణ రిపోర్ట్ వస్తుంది.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ఛానెల్</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI అవుట్‌పుట్</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ఛానెల్ (1-16)</value></data>

@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Stopiwyd yr injan.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Gwall: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nid oedd modd creu {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Nid oedd modd creu {0} am fod copi arall o PadForge ar agor, efallai mewn cyfrif Windows arall. Caewch y copi hwnnw, yna ailgychwynnwch PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Nid oedd modd creu {0} am fod gan y PC hwn yrrwr HIDMaestro mwy newydd nag y mae'r PadForge hwn yn ei gefnogi. Diweddarwch PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Methwyd agor, darllen na mapio dyfais. Mae'r log diagnosteg yn ei henwi.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Daeth {0} ar draws gwall. Mae'r achos yn y log diagnosteg.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Daeth yr injan fewnbwn ar draws gwall. Mae'r achos yn y log diagnosteg.</value></data>
@@ -2218,7 +2220,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Ni ellid dosrannu JSON y proffil a echdynnwyd. Ni chadwyd dim.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Addasu</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Galluogi'r meysydd diystyru hunaniaeth a chynllun isod. Pan fydd i ffwrdd, mae'r rheolydd rhithwir yn defnyddio hunaniaeth a disgrifydd HID adeiledig y proffil a ddewiswyd yn union fel y'u cludwyd gan HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Dychwelyd pob maes diystyru i werthoedd catalog y proffil cyfredol (Llinyn Cynnyrch, VID, PID, nifer y ffyn/sbardunau/POV/botymau) a chlirio'r faner diystyru OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Dychwelyd pob maes diystyru i werthoedd catalog y proffil cyfredol (Llinyn Cynnyrch, VID, PID, nifer y ffyn/sbardunau/POV/botymau, Adborth Grym) a chlirio'r faner diystyru OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Llinyn Cynnyrch</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Yn diystyru'r llinyn iProduct y mae'r OS yn ei adrodd i gemau a joy.cpl. Yn gyrru'r FriendlyName yn Device Manager pan nad oes disgrifiad ar wahân wedi'i osod.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Diystyru OEM</value></data>
@@ -2226,6 +2228,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Adborth Grym</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Yn ychwanegu adborth grym DirectInput. Mae newid hwn neu un o'r niferoedd yn rhoi adroddiad plaen yn lle adroddiad HID y rhagosodiad parod ei hun.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Sianel</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Allbwn MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Sianel MIDI (1-16)</value></data>

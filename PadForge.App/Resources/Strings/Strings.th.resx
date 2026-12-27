@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>เอนจินหยุดแล้ว</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>ข้อผิดพลาด: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>สร้าง {0} ไม่ได้</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>สร้าง {0} ไม่ได้ เพราะมี PadForge อีกชุดหนึ่งเปิดอยู่ ซึ่งอาจอยู่ในบัญชี Windows อื่น ให้ปิดชุดนั้น แล้วรีสตาร์ต PadForge</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>สร้าง {0} ไม่ได้ เพราะพีซีเครื่องนี้มีไดรเวอร์ HIDMaestro ที่ใหม่กว่าที่ PadForge รุ่นนี้รองรับ ให้อัปเดต PadForge</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>เปิด อ่าน หรือแมปอุปกรณ์ไม่ได้ บันทึกวินิจฉัยระบุอุปกรณ์นั้นไว้</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} เกิดข้อผิดพลาด บันทึกวินิจฉัยมีสาเหตุไว้</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>เอนจินอินพุตเกิดข้อผิดพลาด บันทึกวินิจฉัยมีสาเหตุไว้</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>แยกวิเคราะห์ JSON ของโปรไฟล์ที่แยกออกมาไม่ได้ ไม่มีการบันทึกใด ๆ</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>ปรับแต่ง</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>เปิดใช้ฟิลด์แทนที่ข้อมูลระบุตัวตนและเลย์เอาต์ด้านล่าง เมื่อปิด คอนโทรลเลอร์เสมือนจะใช้ข้อมูลระบุตัวตนและดิสคริปเตอร์ HID ในตัวของโปรไฟล์ที่เลือกตามที่ HIDMaestro ให้มาทุกประการ</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>คืนค่าฟิลด์แทนที่ทุกฟิลด์กลับเป็นค่าในแค็ตตาล็อกของโปรไฟล์ปัจจุบัน (สตริงผลิตภัณฑ์, VID, PID, จำนวนสติ๊ก/ทริกเกอร์/POV/ปุ่ม) และล้างแฟล็กการแทนที่ OEM</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>คืนค่าฟิลด์แทนที่ทุกฟิลด์กลับเป็นค่าในแค็ตตาล็อกของโปรไฟล์ปัจจุบัน (สตริงผลิตภัณฑ์, VID, PID, จำนวนสติ๊ก/ทริกเกอร์/POV/ปุ่ม, ฟอร์ซฟีดแบ็ก) และล้างแฟล็กการแทนที่ OEM</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>สตริงผลิตภัณฑ์</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>แทนที่สตริง iProduct ที่ระบบปฏิบัติการรายงานให้เกมและ joy.cpl และใช้เป็น FriendlyName ในตัวจัดการอุปกรณ์เมื่อไม่ได้ตั้งคำอธิบายแยกไว้</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>การแทนที่ OEM</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ฟอร์ซฟีดแบ็ก</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>เพิ่มฟอร์ซฟีดแบ็กของ DirectInput การเปลี่ยนตัวเลือกนี้หรือจำนวนใดจำนวนหนึ่งจะแทนที่รายงาน HID ของพรีเซ็ตเองด้วยรายงานแบบพื้นฐานทั่วไป</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>แชนเนล</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>เอาต์พุต MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>แชนเนล MIDI (1-16)</value></data>

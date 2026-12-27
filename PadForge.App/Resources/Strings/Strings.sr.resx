@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Механизам је заустављен.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Грешка: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} није могуће направити.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} није могуће направити зато што је отворен још један примерак програма PadForge, можда на другом Windows налогу. Затворите тај примерак, а затим поново покрените PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} није могуће направити зато што овај рачунар има новији HIDMaestro драјвер него што овај PadForge подржава. Ажурирајте PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Уређај није могао да се отвори, прочита или мапира. Дневник дијагностике га наводи.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Код {0} је дошло до грешке. Дневник дијагностике садржи узрок.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Механизам за улаз је наишао на грешку. Дневник дијагностике садржи узрок.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Није могуће рашчланити издвојени JSON профила. Ништа није сачувано.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Прилагоди</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Омогућава поља испод за замену идентитета и распореда. Када је искључено, виртуелни контролер користи уграђени идентитет и HID дескриптор изабраног профила тачно онако како их испоручује HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Враћа свако поље замене на каталошке вредности тренутног профила (назив производа, VID, PID, број палица/окидача/POV прекидача/дугмади) и брише ознаку OEM замене.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Враћа свако поље замене на каталошке вредности тренутног профила (назив производа, VID, PID, број палица/окидача/POV прекидача/дугмади, Повратна сила) и брише ознаку OEM замене.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Назив производа</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Замењује iProduct низ који оперативни систем пријављује играма и програму joy.cpl. Одређује FriendlyName у Управљачу уређајима када није подешен посебан опис.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM замена</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Повратна сила</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Додаје DirectInput повратну силу. Промена овог прекидача или неког од бројева замењује сопствени HID извештај шаблона обичним извештајем.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Канал</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI излаз</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI канал (1-16)</value></data>

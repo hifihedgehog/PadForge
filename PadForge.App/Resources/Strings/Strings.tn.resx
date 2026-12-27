@@ -189,6 +189,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Enjine e emisitswe.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Phoso: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ga e a kgona go dirwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ga e a kgona go dirwa ka gonne PadForge e nngwe e butswe, gongwe mo akhaontong e nngwe ya Windows. Tswala PadForge eo, o bo o simolola PadForge sešwa.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ga e a kgona go dirwa ka gonne PC e e na le driver ya HIDMaestro e ntšhwa go feta e e tshegediwang ke PadForge e. Ntšhwafatsa PadForge.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} e kopane le phoso. Rekoto ya diagnostics e na le lebaka.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Enjine ya tsenyo e kopane le phoso. Rekoto ya diagnostics e na le lebaka.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL ga e a kgona go simolola. Rekoto ya diagnostics e na le lebaka.</value></data>
@@ -4770,4 +4772,6 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Busetsa curve ya tsibogo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Dikonopo tsa ditlhaka le tsa dinomoro tse di sa balweng ke mapping, macro kgotsa thulaganyo epe e nngwe di kwalwa mo kgatisong e kete ke konopo e le nngwe, mme go tobediwa gongwe le gongwe go kwalwa ka nako ya gone. Dikonopo tse dingwe tsotlhe, le konopo nngwe le nngwe e e balwang ke mapping, macro kgotsa thulaganyo e nngwe, di kwalwa fela jaaka di tobeditswe.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Rulaganya di-effect tsa trigger mo controller e. Di-trigger tsa yone ga di na dimotoro, ka jalo grip e e mo letlhakoreng le le tshwanang e tshameka effect nngwe le nngwe: go itaya ga gangwe fa trigger e fetang ntlha ya kganetso, dithothomelo tse dikhutshwane fa o goga kgatlhanong le kganetso, le thothomelo ka frequency ya yone. Di-effect tsa trigger tse di tswang mo motshamekong o o dirisang DualSense ya virtual di tshameka ka botsone. Dithulaganyo tsa fano di oketsa layer e e rulagantsweng ke wena, e e dirang fa motshameko o sa romele di-effect.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>E tsenya force feedback ya DirectInput. Go fetola se kgotsa nngwe ya dipalo go tsenya report ya HID e e motlhofo mo boemong jwa report ya preset.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Busetsa lebala lengwe le lengwe la override kwa boleng jwa catalog jwa profile ya jaanong (Product String, VID, PID, dipalo tsa stick/trigger/POV/button, Force Feedback) mme o phimole flag ya override ya OEM.</value></data>
 </root>

@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor detenido.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Error: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>No se pudo crear {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>No se pudo crear {0} porque hay otra copia de PadForge abierta, quizá en otra cuenta de Windows. Cierra esa copia y después reinicia PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>No se pudo crear {0} porque este PC tiene un controlador HIDMaestro más reciente que el que admite este PadForge. Actualiza PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>No se pudo abrir, leer o asignar un dispositivo. El registro de diagnóstico lo indica.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} encontró un error. El registro de diagnóstico tiene la causa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>El motor de entrada encontró un error. El registro de diagnóstico tiene la causa.</value></data>
@@ -1251,7 +1253,7 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>No se pudo analizar el JSON del perfil extraído. No se guardó nada.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalizar</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Habilita los campos de sustitución de identidad y disposición. Si está desactivado, el control virtual usa la identidad integrada y el descriptor HID del perfil seleccionado exactamente como los entrega HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Restablece todos los campos de sustitución a los valores de catálogo del perfil actual (cadena de producto, VID, PID, palancas/gatillos/POV/botones) y desactiva la sustitución OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Restablece todos los campos de sustitución a los valores de catálogo del perfil actual (cadena de producto, VID, PID, palancas/gatillos/POV/botones, Retroalimentación de fuerza) y desactiva la sustitución OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Cadena de producto</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Sustituye la cadena iProduct que el sistema informa a los juegos y a joy.cpl. Controla también el nombre en el Administrador de dispositivos.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Sustituir OEM</value></data>
@@ -1259,6 +1261,7 @@ Hay una copia de la versión anterior en esta carpeta: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Retroalimentación de fuerza</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Añade retroalimentación de fuerza DirectInput. Al cambiar esta opción o una de las cantidades, el informe HID propio del preajuste se sustituye por uno sencillo.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Una invitación</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>«Y hablamos de Cristo, nos regocijamos en Cristo, predicamos de Cristo, profetizamos de Cristo y escribimos según nuestras profecías, para que nuestros hijos sepan a qué fuente han de acudir para la remisión de sus pecados.»</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>

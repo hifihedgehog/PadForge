@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылды.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Қате: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} жасалмады.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} жасалмады, себебі PadForge бағдарламасының басқа көшірмесі ашық тұр, бәлкім басқа Windows тіркелгісінде. Сол көшірмені жабыңыз, содан кейін PadForge бағдарламасын қайта іске қосыңыз.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} жасалмады, себебі осы компьютердегі HIDMaestro драйвері осы PadForge қолдайтын нұсқадан жаңарақ. PadForge бағдарламасын жаңартыңыз.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Құрылғыны ашу, оқу немесе салыстыру мүмкін болмады. Оның атауы диагностика журналында бар.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} қатеге тап болды. Себебі диагностика журналында бар.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Енгізу қозғалтқышы қатеге тап болды. Себебі диагностика журналында бар.</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Шығарылған профиль JSON файлын талдау мүмкін болмады. Ештеңе сақталмады.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Теңшеу</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Төмендегі сәйкестендіру және схема өрістерін қайта анықтауды қосу. Өшірулі болса, виртуалды контроллер таңдалған профильдің кірістірілген сәйкестендіру деректері мен HID дескрипторын HIDMaestro жеткізгендей дәл пайдаланады.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Әр қайта анықтау өрісін ағымдағы профильдің каталогтық мәндеріне қайтару (өнім жолы, VID, PID, стик/триггер/POV/түйме саны) және OEM қайта анықтау жалаушасын алып тастау.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Әр қайта анықтау өрісін ағымдағы профильдің каталогтық мәндеріне қайтару (өнім жолы, VID, PID, стик/триггер/POV/түйме саны, Күштік кері байланыс) және OEM қайта анықтау жалаушасын алып тастау.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Өнім жолы</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Амалдық жүйе ойындарға және joy.cpl құралына хабарлайтын iProduct жолын қайта анықтайды. Жеке сипаттама орнатылмаған кезде Құрылғылар диспетчеріндегі FriendlyName мәнін анықтайды.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM атауын қайта анықтау</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Күштік кері байланыс</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput күштік кері байланысын қосады. Мұны немесе сандардың бірін өзгерту дайын баптаудың өз HID есебін қарапайым есеппен ауыстырады.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Арна</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI шығысы</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI арнасы (1-16)</value></data>

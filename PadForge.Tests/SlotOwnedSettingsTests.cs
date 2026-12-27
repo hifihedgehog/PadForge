@@ -116,7 +116,7 @@ public sealed class SlotOwnedSettingsTests
     {
         var (e, m, k) = (page.ExtendedConfig, page.MidiConfig, page.KbmConfig);
         return string.Join(Environment.NewLine,
-            $"layout {Layout(page)}, customize {e.Customize}, name '{e.ProductString}' {e.OemNameOverride}, ids {e.VendorId} {e.ProductId}, force feedback {e.ForceFeedbackEnabled}, axes that count down '{e.AxesThatCountDown}'",
+            $"layout {Layout(page)}, customize {e.Customize}, name '{e.ProductString}' {e.OemNameOverride}, ids {e.VendorId} {e.ProductId}, force feedback {e.ForceFeedbackEnabled}, preset's report {e.KeepsPresetReport}, axes that count down '{e.AxesThatCountDown}'",
             $"midi channel {m.Channel}, controls {m.CcCount} from {m.StartCc}, notes {m.NoteCount} from {m.StartNote}, velocity {m.Velocity}, port '{m.OutputPort}' {m.OutputPortChosen}",
             $"keyboard and mouse {k.Surfaces}, {k.KeyboardDevice}, {k.MouseDevice}, {k.SocdMode}, {k.SocdPairs}",
             $"volume {page.SoundMasterVolume}, hidden '{page.GetHiddenPickerDeviceKeysJoined()}'",
@@ -153,7 +153,9 @@ public sealed class SlotOwnedSettingsTests
             page.ExtendedConfig.VendorId = 0x1200 + salt;
             page.ExtendedConfig.ProductId = 0x3400 + salt;
             page.ExtendedConfig.OemNameOverride = true;
-            page.ExtendedConfig.ForceFeedbackEnabled = false;
+            page.ExtendedConfig.ForceFeedbackEnabled = !page.ExtendedConfig.ForceFeedbackEnabled;
+            page.ExtendedConfig.Customize = true;
+            page.ExtendedConfig.KeepsPresetReport = salt == 0;
             page.ExtendedConfig.AxesThatCountDown = salt == 0 ? "Z" : "Z Rz";
         }
     }

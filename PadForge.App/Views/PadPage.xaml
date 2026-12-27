@@ -4515,9 +4515,11 @@
                                     <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ButtonCount" Visibility="{Binding Visibility, ElementName=RawButtonCountBox}" SettingLabel="{Binding Pad_ExtendedButtons, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawButtonCountBox_936"/>
                                 </controls:SettingRow>
                                 <controls:SettingRow MinHeight="44">
-                                    <TextBlock Text="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                    <TextBlock Text="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                               ToolTip="{Binding Pad_ExtendedForceFeedbackTooltip, Source={x:Static strings:Strings.Instance}}"/>
                                     <CheckBox x:Name="ExtendedForceFeedbackChk" Style="{StaticResource SwitchCheckBox}"
                                               Content="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}"
+                                              ToolTip="{Binding Pad_ExtendedForceFeedbackTooltip, Source={x:Static strings:Strings.Instance}}"
                                               IsChecked="{Binding ExtendedConfig.ForceFeedbackEnabled, Mode=TwoWay}"/>
                                     <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ForceFeedbackEnabled" Visibility="{Binding Visibility, ElementName=ExtendedForceFeedbackChk}" SettingLabel="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_ExtendedSlotConfig_ForceFeedbackEnabled_941"/>
                                 </controls:SettingRow>

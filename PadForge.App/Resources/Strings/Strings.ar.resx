@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>توقف المحرك.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>خطأ: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>تعذر إنشاء {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>تعذر إنشاء {0} لأن نسخة أخرى من PadForge مفتوحة، ربما في حساب Windows آخر. أغلق تلك النسخة، ثم أعد تشغيل PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>تعذر إنشاء {0} لأن على هذا الكمبيوتر برنامج تشغيل HIDMaestro أحدث مما يدعمه إصدار PadForge هذا. حدّث PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>تعذر فتح جهاز أو قراءته أو ربطه. سجل التشخيص يذكر اسمه.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>واجه {0} خطأ. سجل التشخيص يذكر السبب.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>واجه محرك الإدخال خطأ. سجل التشخيص يذكر السبب.</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>تعذر تحليل JSON ملف التعريف المستخرج. لم يتم حفظ شيء.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>تخصيص</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>تفعيل حقول تجاوز الهوية والتخطيط أدناه. عند الإيقاف، تستخدم وحدة التحكم الظاهرية الهوية المضمنة وواصف HID لملف التعريف المحدد تماما كما يأتيان مع HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>إعادة كل حقول التجاوز إلى قيم الكتالوج لملف التعريف الحالي (سلسلة المنتج، VID، PID، أعداد العصي/الأزندة/POV/الأزرار) ومسح علامة تجاوز OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>إعادة كل حقول التجاوز إلى قيم الكتالوج لملف التعريف الحالي (سلسلة المنتج، VID، PID، أعداد العصي/الأزندة/POV/الأزرار، ردود فعل القوة) ومسح علامة تجاوز OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>سلسلة المنتج</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>يتجاوز سلسلة iProduct التي يبلغ بها نظام التشغيل الألعاب وjoy.cpl. يحدد FriendlyName في «إدارة الأجهزة» عندما لا يوجد وصف مستقل.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>تجاوز OEM</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ردود فعل القوة</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>يضيف ردود فعل القوة عبر DirectInput. تغيير هذا الخيار أو أحد الأعداد يستبدل تقرير HID الخاص بالإعداد المسبق بتقرير بسيط.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>القناة</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>إخراج MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>قناة MIDI (1-16)</value></data>

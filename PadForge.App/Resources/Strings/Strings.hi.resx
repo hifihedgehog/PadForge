@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>इंजन रुक गया।</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>त्रुटि: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} नहीं बनाया जा सका।</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} नहीं बनाया जा सका क्योंकि PadForge की एक और कॉपी खुली है, शायद किसी दूसरे Windows खाते में। उस कॉपी को बंद करें, फिर PadForge को दोबारा शुरू करें।</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} नहीं बनाया जा सका क्योंकि इस PC पर मौजूद HIDMaestro ड्राइवर उस ड्राइवर से नया है जिसे यह PadForge सपोर्ट करता है। PadForge को अपडेट करें।</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>कोई डिवाइस खोला, पढ़ा या मैप नहीं किया जा सका। डायग्नोस्टिक्स लॉग में उसका नाम है।</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} में त्रुटि आई। डायग्नोस्टिक्स लॉग में कारण दिया है।</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>इनपुट इंजन में त्रुटि आई। डायग्नोस्टिक्स लॉग में कारण दिया है।</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>निकाली गई प्रोफ़ाइल का JSON पार्स नहीं हो सका। कुछ भी सहेजा नहीं गया।</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>कस्टमाइज़ करें</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>नीचे के पहचान और लेआउट ओवरराइड फ़ील्ड सक्षम करें। बंद होने पर, वर्चुअल कंट्रोलर चुनी गई प्रोफ़ाइल की अंतर्निहित पहचान और HID डिस्क्रिप्टर ठीक वैसे ही उपयोग करता है जैसे वे HIDMaestro के साथ आते हैं।</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>हर ओवरराइड फ़ील्ड को मौजूदा प्रोफ़ाइल के कैटलॉग मानों (प्रोडक्ट स्ट्रिंग, VID, PID, स्टिक/ट्रिगर/POV/बटन की संख्या) पर वापस लाएँ और OEM ओवरराइड फ़्लैग हटाएँ।</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>हर ओवरराइड फ़ील्ड को मौजूदा प्रोफ़ाइल के कैटलॉग मानों (प्रोडक्ट स्ट्रिंग, VID, PID, स्टिक/ट्रिगर/POV/बटन की संख्या, फ़ोर्स फ़ीडबैक) पर वापस लाएँ और OEM ओवरराइड फ़्लैग हटाएँ।</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>प्रोडक्ट स्ट्रिंग</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>उस iProduct स्ट्रिंग को ओवरराइड करता है जो OS गेम और joy.cpl को बताता है। कोई अलग विवरण सेट न होने पर डिवाइस मैनेजर का FriendlyName भी इसी से बनता है।</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ओवरराइड</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>फ़ोर्स फ़ीडबैक</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput फ़ोर्स फ़ीडबैक जोड़ता है। इसे या संख्याओं में से किसी एक को बदलने पर प्रीसेट की अपनी HID रिपोर्ट की जगह एक सादी रिपोर्ट आ जाती है।</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>चैनल</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI आउटपुट</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI चैनल (1-16)</value></data>

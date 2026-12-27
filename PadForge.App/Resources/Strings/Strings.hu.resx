@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>A bemeneti motor leállt.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hiba: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nem sikerült létrehozni: {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Nem sikerült létrehozni: {0}, mert a PadForge egy másik példánya is meg van nyitva, talán egy másik Windows-fiókban. Zárja be azt a példányt, majd indítsa újra a PadForge-ot.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Nem sikerült létrehozni: {0}, mert ezen a számítógépen újabb HIDMaestro-illesztőprogram van, mint amelyet ez a PadForge támogat. Frissítse a PadForge-ot.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Egy eszközt nem sikerült megnyitni, beolvasni vagy leképezni. A diagnosztikai napló megnevezi.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} hibába ütközött. A diagnosztikai napló tartalmazza az okot.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>A bemeneti motor hibába ütközött. A diagnosztikai napló tartalmazza az okot.</value></data>
@@ -2349,7 +2351,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>A kinyert profil JSON-ját nem sikerült értelmezni. Semmi sem lett mentve.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Testreszabás</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Engedélyezi az alábbi azonosító- és kiosztásfelülbíráló mezőket. Kikapcsolva a virtuális kontroller a kiválasztott profil beépített azonosítóját és HID-leíróját használja, pontosan úgy, ahogy a HIDMaestro szállítja.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Minden felülbíráló mezőt visszaállít az aktuális profil katalógusértékeire (Termékkarakterlánc, VID, PID, karok/ravaszok/POV/gombok száma), és törli az OEM-felülbírálás jelzőjét.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Minden felülbíráló mezőt visszaállít az aktuális profil katalógusértékeire (Termékkarakterlánc, VID, PID, karok/ravaszok/POV/gombok száma, Erő-visszacsatolás), és törli az OEM-felülbírálás jelzőjét.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Termékkarakterlánc</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Felülbírálja azt az iProduct karakterláncot, amelyet az operációs rendszer a játékoknak és a joy.cpl panelnek jelent. Ha nincs külön leírás megadva, ebből lesz az Eszközkezelőben megjelenő FriendlyName.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-felülbírálás</value></data>
@@ -2357,6 +2359,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Erő-visszacsatolás</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput erő-visszacsatolást ad hozzá. Ennek a kapcsolónak vagy valamelyik darabszámnak a módosítása az előbeállítás saját HID-jelentését egy egyszerű jelentésre cseréli.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Csatorna</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-kimenet</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-csatorna (1-16)</value></data>

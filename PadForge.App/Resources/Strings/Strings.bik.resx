@@ -191,6 +191,8 @@
   <data name="Status_EngineStarted" xml:space="preserve"><value>Nakapuon an engine.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Nakapondo an engine.</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Dai nagibo an {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Dai nagibo an {0} huli ta may saro pang PadForge na bukas, puedeng sa ibang Windows account. Isara an PadForge na iyan, dangan i-restart an PadForge na ini.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Dai nagibo an {0} huli ta mas bago an HIDMaestro driver kan PC na ini kisa sa suportado kan PadForge na ini. I-update an PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>May sarong device na dai nabukasan, nabasa o na-map. Nasa diagnostics log an pangaran kaini.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Nagkaigwa nin error an {0}. Nasa diagnostics log an kawsa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Nagkaigwa nin error an input engine. Nasa diagnostics log an kawsa.</value></data>
@@ -964,9 +966,11 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Dai ma-parse an na-extract na profile JSON. Mayong na-save.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>I-customize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>I-enable an mga field sa irarom para sa pag-override kan identity asin layout. Kun naka-off, ginagamit kan virtual controller an built-in na identity asin HID descriptor kan napiling profile siring sa ipinadara kan HIDMaestro.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ibalik an gabos na override field sa mga catalog value kan presenteng profile (Product String, VID, PID, bilang kan stick/trigger/POV/button, Force feedback) asin halion an OEM override flag.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Nagdadagdag nin DirectInput force feedback. Kun babaguhon mo ini o an saro sa mga bilang, masasalidahan nin simpleng report an sadiring HID report kan preset.</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Output nin MIDI</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Bilang nin CC</value></data>
   <data name="Pad_MidiCCCountTooltip" xml:space="preserve"><value>Bilang nin mga CC output (an max depende sa Enot na CC)</value></data>

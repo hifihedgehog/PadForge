@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Մեխանիզմը կանգնեցվեց։</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Սխալ՝ {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}-ը հնարավոր չեղավ ստեղծել։</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}-ը հնարավոր չեղավ ստեղծել, քանի որ բացված է PadForge-ի մեկ այլ օրինակ, հնարավոր է՝ մեկ այլ Windows հաշվում։ Փակեք այդ օրինակը, ապա վերագործարկեք PadForge-ը։</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}-ը հնարավոր չեղավ ստեղծել, քանի որ այս համակարգչի HIDMaestro դրայվերն ավելի նոր է, քան աջակցում է PadForge-ի այս տարբերակը։ Թարմացրեք PadForge-ը։</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Սարքը չհաջողվեց բացել, կարդալ կամ համադրել։ Ախտորոշման մատյանում նշված է, թե որը։</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}-ը սխալի հանդիպեց։ Պատճառը ախտորոշման մատյանում է։</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Մուտքի մեխանիզմը սխալի հանդիպեց։ Պատճառը ախտորոշման մատյանում է։</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Չհաջողվեց վերլուծել արդյունահանված պրոֆիլի JSON-ը։ Ոչինչ չպահվեց։</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Հարմարեցնել</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Միացնում է ինքնության և դասավորության վերասահմանման ստորև դաշտերը։ Անջատված վիճակում վիրտուալ կառավարիչն օգտագործում է ընտրված պրոֆիլի ներկառուցված ինքնությունը և HID նկարագրիչը ճիշտ այնպես, ինչպես տրամադրել է HIDMaestro-ն։</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Վերադարձնում է վերասահմանման յուրաքանչյուր դաշտ ընթացիկ պրոֆիլի կատալոգի արժեքներին (Ապրանքի տող, VID, PID, ձողերի/ձգանների/POV-ների/կոճակների քանակ) և մաքրում է OEM վերասահմանման դրոշը։</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Վերադարձնում է վերասահմանման յուրաքանչյուր դաշտ ընթացիկ պրոֆիլի կատալոգի արժեքներին (Ապրանքի տող, VID, PID, ձողերի/ձգանների/POV-ների/կոճակների քանակ, Հետադարձ ուժ) և մաքրում է OEM վերասահմանման դրոշը։</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Ապրանքի տող</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Վերասահմանում է iProduct տողը, որը ՕՀ-ն հայտնում է խաղերին և joy.cpl-ին։ Վարում է Device Manager-ի FriendlyName-ը, երբ առանձին նկարագրություն սահմանված չէ։</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM վերասահմանում</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Հետադարձ ուժ</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ավելացնում է DirectInput հետադարձ ուժ։ Սա կամ քանակներից որևէ մեկը փոխելը նախադրվածի սեփական HID հաշվետվությունը փոխարինում է պարզ հաշվետվությամբ։</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Ալիք</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI ելք</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ալիք (1-16)</value></data>

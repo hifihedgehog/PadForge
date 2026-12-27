@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Yǐnqíng yǐ tíngzhǐ.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Cuòwù: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Wúfǎ chuàngjiàn {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Wúfǎ chuàngjiàn {0}, yīnwèi lìng yī gè PadForge zhèngzài yùnxíng, kěnéng shì zài lìng yī gè Windows zhànghù zhōng. Qǐng xiān guānbì nàge PadForge, ránhòu chóngxīn qǐdòng cǐ PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Wúfǎ chuàngjiàn {0}, yīnwèi zhè tái diànnǎo shàng de HIDMaestro qūdòng chéngxù bǐ cǐ bǎnběn de PadForge suǒ zhīchí de gèng xīn. Qǐng gēngxīn PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Yǒu yí gè shèbèi wúfǎ dǎkāi, dúqǔ huò yìngshè. Zhěnduàn rìzhì zhōng jì yǒu gāi shèbèi.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} chūxiàn cuòwù. Zhěnduàn rìzhì zhōng jì yǒu yuányīn.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Shūrù yǐnqíng chūxiàn cuòwù. Zhěnduàn rìzhì zhōng jì yǒu yuányīn.</value></data>
@@ -2219,7 +2221,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Wúfǎ jiěxī tíqǔ de pèizhì wénjiàn JSON. Wèi bǎocún rènhé nèiróng.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Zìdìngyì</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Qǐyòng xiàfāng de shēnfèn hé bùjú fùgài zìduàn. Guānbì shí, xūnǐ kòngzhìqì jiāng wánquán àn HIDMaestro suǒ tígōng de pèizhì wénjiàn nèizhì shēnfèn hé HID miáoshùfú chuàngjiàn.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Bǎ suǒyǒu fùgài zìduàn huīfù wéi dāngqián pèizhì wénjiàn de mùlù zhí (Chǎnpǐn míngchēng, VID, PID, yáogǎn/bānjī/POV/ànniǔ shùliàng), bìng qīngchú OEM fùgài biāozhì.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Bǎ suǒyǒu fùgài zìduàn huīfù wéi dāngqián pèizhì wénjiàn de mùlù zhí (Chǎnpǐn míngchēng, VID, PID, yáogǎn/bānjī/POV/ànniǔ shùliàng, Lìfǎnkuì), bìng qīngchú OEM fùgài biāozhì.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Chǎnpǐn míngchēng</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Fùgài cāozuò xìtǒng xiàng yóuxì hé joy.cpl bàogào de iProduct zìfúchuàn. Wèi shèzhì dúlì miáoshù shí, hái huì kòngzhì Shèbèi guǎnlǐqì zhōng de FriendlyName.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Fùgài OEM</value></data>
@@ -2227,6 +2229,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Lìfǎnkuì</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Tiānjiā DirectInput lìfǎnkuì. Gēnggǎi cǐ xiàng huò rènyī shùliàng shí, yùshè zìshēn de HID bàogào huì bèi tìhuàn wéi pǔtōng de HID bàogào.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Tōngdào</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI shūchū</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI tōngdào (1-16)</value></data>

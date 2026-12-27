@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine gestoppt.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Fehler: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} konnte nicht erstellt werden.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} konnte nicht erstellt werden, weil eine weitere Instanz von PadForge geöffnet ist, vielleicht in einem anderen Windows-Konto. Schließen Sie diese Instanz und starten Sie dann PadForge neu.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} konnte nicht erstellt werden, weil dieser PC einen neueren HIDMaestro-Treiber hat, als diese PadForge-Version unterstützt. Aktualisieren Sie PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ein Gerät konnte nicht geöffnet, gelesen oder zugeordnet werden. Das Diagnoseprotokoll nennt es.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ist auf einen Fehler gestoßen. Das Diagnoseprotokoll nennt die Ursache.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Die Eingabe-Engine ist auf einen Fehler gestoßen. Das Diagnoseprotokoll nennt die Ursache.</value></data>
@@ -1251,7 +1253,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Die extrahierte Profil-JSON konnte nicht analysiert werden. Nichts wurde gespeichert.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Anpassen</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktiviert die Identitäts- und Layout-Überschreibungsfelder. Wenn deaktiviert, verwendet der virtuelle Controller die integrierte Identität und den HID-Deskriptor des gewählten Profils genau so, wie HIDMaestro sie liefert.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Setzt alle Überschreibungsfelder auf die Katalogwerte des aktuellen Profils zurück (Produktname, VID, PID, Stick-/Trigger-/POV-/Tastenanzahl) und deaktiviert die OEM-Überschreibung.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Setzt alle Überschreibungsfelder auf die Katalogwerte des aktuellen Profils zurück (Produktname, VID, PID, Stick-/Trigger-/POV-/Tastenanzahl, Force Feedback) und deaktiviert die OEM-Überschreibung.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produktname</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Überschreibt die iProduct-Zeichenkette, die das Betriebssystem an Spiele und joy.cpl meldet. Steuert auch den angezeigten Namen im Geräte-Manager.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-Überschreibung</value></data>
@@ -1259,6 +1261,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Fügt DirectInput-Force-Feedback hinzu. Wenn Sie diese Option oder eine der Anzahlen ändern, wird der eigene HID-Bericht des Presets durch einen einfachen, allgemeinen Bericht ersetzt.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Eine Einladung</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>„Und wir reden von Christus, wir freuen uns über Christus, wir predigen von Christus, wir prophezeien von Christus, und wir schreiben gemäß unseren Prophezeiungen, damit unsere Kinder wissen mögen, von welcher Quelle sie Vergebung ihrer Sünden erhoffen können.“</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nephi 25:26</value></data>

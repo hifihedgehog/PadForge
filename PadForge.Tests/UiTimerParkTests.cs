@@ -70,11 +70,11 @@ namespace PadForge.Tests
             {
                 l => { l.Axes++; return l; }, l => { l.Buttons++; return l; }, l => { l.Povs++; return l; },
                 l => { l.Sticks++; return l; }, l => { l.Triggers++; return l; }, l => { l.TriggerClickButtonMask++; return l; },
-                l => { l.AxesThatCountDown = "Z Rz"; return l; },
+                l => { l.AxesThatCountDown = "Z Rz"; return l; }, l => { l.KeepsPresetReport = true; return l; },
             })
                 Assert.False(InputService.SameLayout(a, change(a)));
             // Every field of the layout is one SameLayout compares.
-            Assert.Equal(7, typeof(PadForge.Engine.CustomControllerLayout).GetFields().Count(f => !f.IsStatic));
+            Assert.Equal(8, typeof(PadForge.Engine.CustomControllerLayout).GetFields().Count(f => !f.IsStatic));
         }
 
         /// <summary>One side of the comparison: a director, the flyout it

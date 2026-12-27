@@ -187,6 +187,8 @@
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_Error_Format" xml:space="preserve"><value>Impazamo: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenziwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenziwa kuba enye ikopi ye-PadForge ivuliwe, mhlawumbi kwenye iakhawunti ye-Windows. Vala loo kopi, uze uqalise i-PadForge kwakhona.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenziwa kuba le PC inedrayiva ye-HIDMaestro entsha kunaleyo ixhaswa yile PadForge. Hlaziya i-PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Isixhobo asikwazanga ukuvulwa, ukufundwa okanye ukumephwa. Ilog yoxilongo iyasibiza ngegama.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Kwenzeke impazamo ku-{0}. Ilog yoxilongo inesizathu.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Kwenzeke impazamo kwinjini yegalelo. Ilog yoxilongo inesizathu.</value></data>
@@ -1266,6 +1268,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>I-force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Yongeza i-force feedback ye-DirectInput. Ukuba utshintsha oku okanye elinye lamanani, i-HID report ye-preset ithatyathelwa indawo yi-report elula.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Itshaneli</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Isiphumo se-MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Itshaneli ye-MIDI (1-16)</value></data>
@@ -5472,4 +5475,5 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Igcina i-haptics yomdlalo kwesi silawuli ingaphantsi kwale frikhwensi. Ku-3600 Hz idlala iphelele. Yehlise ukuba uva isandi sezibambo ngaphezu kokungcangcazela kwazo.</value></data>
   <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Umda wesandi</value></data>
   <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Igcina izandi ezidlalwa yi-PadForge kwesi silawuli, ezayo nezale PC, zingaphantsi kwale frikhwensi, ukuze izibambo zingcangcazele endaweni yokudlala isandi esivakalayo. Malunga ne-250 Hz ii-actuator ziqala ukuvakala. Yinyuse ukuze ufumane iinkcukacha ezicace ngakumbi, yehlise ukuze zidlale ngesandi esiphantsi.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Buyisela zonke iindawo ze-override kumaxabiso ekhathalogu eprofayile yangoku (Product String, VID, PID, amanani ee-stick/trigger/POV/amaqhosha, I-force feedback) uze ususe iflegi ye-OEM override.</value></data>
 </root>

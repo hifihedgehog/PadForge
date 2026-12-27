@@ -7821,7 +7821,8 @@ namespace PadForge.Services
                 // roles (switch-pro ZL/ZR today, Switch 2 / Joy-Con
                 // profiles when they ship) gets activation semantics.
                 TriggerClickButtonMask = TriggerClickButtonMaskFrom(activeProfile?.Layout),
-                AxesThatCountDown = cfg.AxesThatCountDown
+                AxesThatCountDown = cfg.AxesThatCountDown,
+                KeepsPresetReport = customize && cfg.KeepsPresetReport,
             };
             if (!SameLayout(_inputManager.SlotCustomLayouts[slotIndex], layout))
                 _inputManager.SlotCustomLayouts[slotIndex] = layout;
@@ -7846,16 +7847,12 @@ namespace PadForge.Services
             string oemLabel = customize ? effectiveLabel : string.Empty;
             if (!string.Equals(_inputManager.SlotOemOverrideLabel[slotIndex], oemLabel, StringComparison.Ordinal))
                 _inputManager.SlotOemOverrideLabel[slotIndex] = oemLabel;
-            // FFB toggle is Customize-gated, same shape as OemNameOverride /
-            // OemOverrideLabel above: push the user's value through only when
-            // Customize is on; push the catalog default (true) when off, so
-            // the engine treats an uncustomized slot as the catalog profile
-            // says regardless of any sticky non-default value the user set
-            // earlier with Customize on. cfg.ForceFeedbackEnabled stays on the
-            // VM for restoration when Customize comes back on. Step 5 detects
-            // a flip vs the applied snapshot and triggers destroy + recreate
-            // so HIDMaestro regenerates the descriptor with or without the
-            // PID block to match.
+            // The force feedback switch counts only with Customize on, like the
+            // name and the IDs. Without it the engine reads none of them, and a
+            // fixed true keeps a flip there from rebuilding the controller.
+            // With it, Step 5 sees the flip against the value the controller
+            // was made with, takes the controller down and makes it again with
+            // the PID block or without it.
             SetIfChanged(_inputManager.SlotExtendedFfbEnabled, slotIndex, customize ? cfg.ForceFeedbackEnabled : true);
             // VID/PID override — Customize-gated like the OEM/FFB fields. 0 means
             // "use the active profile's value" (the build path falls back to it).
@@ -7874,6 +7871,7 @@ namespace PadForge.Services
         internal static bool SameLayout(CustomControllerLayout a, CustomControllerLayout b)
             => a.Axes == b.Axes && a.Buttons == b.Buttons && a.Povs == b.Povs && a.Sticks == b.Sticks
                && a.Triggers == b.Triggers && a.TriggerClickButtonMask == b.TriggerClickButtonMask
+               && a.KeepsPresetReport == b.KeepsPresetReport
                && string.Equals(a.AxesThatCountDown, b.AxesThatCountDown, StringComparison.Ordinal);
 
         /// <summary>

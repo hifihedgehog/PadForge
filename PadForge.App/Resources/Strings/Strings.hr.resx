@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Mehanizam je zaustavljen.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Pogreška: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nije moguće stvoriti {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Nije moguće stvoriti {0} jer je otvoren još jedan primjerak programa PadForge, možda na drugom Windows računu. Zatvorite taj primjerak, a zatim ponovno pokrenite PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Nije moguće stvoriti {0} jer ovo računalo ima noviji HIDMaestro upravljački program nego što ga podržava ova verzija programa PadForge. Ažurirajte PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Uređaj se nije mogao otvoriti, očitati ili mapirati. Dnevnik dijagnostike navodi koji je uređaj.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} je naišao na pogrešku. Dnevnik dijagnostike sadrži uzrok.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Ulazni mehanizam naišao je na pogrešku. Dnevnik dijagnostike sadrži uzrok.</value></data>
@@ -2220,7 +2222,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Nije moguće raščlaniti izdvojeni JSON profila. Ništa nije spremljeno.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Prilagodi</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Omogućuje polja za nadjačavanje identiteta i rasporeda u nastavku. Kada je isključeno, virtualni kontroler koristi ugrađeni identitet i HID deskriptor odabranog profila točno onako kako ih isporučuje HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Vraća svako polje za nadjačavanje na kataloške vrijednosti trenutačnog profila (Naziv proizvoda, VID, PID, broj palica/okidača/POV-ova/gumba) i briše oznaku OEM nadjačavanja.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Vraća svako polje za nadjačavanje na kataloške vrijednosti trenutačnog profila (Naziv proizvoda, VID, PID, broj palica/okidača/POV-ova/gumba, Povratna sila) i briše oznaku OEM nadjačavanja.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Naziv proizvoda</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Nadjačava niz iProduct koji operacijski sustav prijavljuje igrama i programu joy.cpl. Određuje FriendlyName u Upravitelju uređaja kada nije postavljen zaseban opis.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM nadjačavanje</value></data>
@@ -2228,6 +2230,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Povratna sila</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Dodaje DirectInput povratnu silu. Promjena ove postavke ili jednog od brojeva zamjenjuje vlastito HID izvješće predloška jednostavnim općim izvješćem.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI izlaz</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI kanal (1-16)</value></data>

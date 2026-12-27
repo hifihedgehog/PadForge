@@ -41,6 +41,13 @@ namespace PadForge.Engine
         /// none.</summary>
         public string AxesThatCountDown;
 
+        /// <summary>Whether a customized controller sends its preset's own
+        /// report until a count or the force feedback switch differs from the
+        /// preset's. False on one saved with Customize on through 7.0.0, whose
+        /// report was always made from the counts, and on every controller that
+        /// is not customized.</summary>
+        public bool KeepsPresetReport;
+
         /// <summary>
         /// Returns <c>true</c> when <paramref name="axisIndex"/> in this layout
         /// holds a trigger axis (Z / Rz on the wire), <c>false</c> when it holds

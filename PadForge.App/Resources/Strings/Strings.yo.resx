@@ -195,6 +195,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Ẹ́ńjìnnì ti dúró.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Àṣìṣe: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>A kò lè ṣẹ̀dá {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>A kò lè ṣẹ̀dá {0} nítorí pé ẹ̀dà PadForge mìíràn wà ní ṣíṣí, bóyá nínú àkọọ́lẹ̀ Windows mìíràn. Pa ẹ̀dà yẹn dé, lẹ́yìn náà tún PadForge bẹ̀rẹ̀.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>A kò lè ṣẹ̀dá {0} nítorí pé driver HIDMaestro tó wà lórí PC yìí jẹ́ tuntun ju èyí tí PadForge yìí lè bá ṣiṣẹ́ lọ. Ṣe ìmúdójúìwọ̀n PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>A kò lè ṣí ẹ̀rọ kan, kà á tàbí so ó pọ̀. Àkójọ àyẹ̀wò dárúkọ rẹ̀.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} bá àṣìṣe kan pàdé. Àkójọ àyẹ̀wò ní ìdí rẹ̀.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Ẹ́ńjìnnì ìgbéwọlé bá àṣìṣe kan pàdé. Àkójọ àyẹ̀wò ní ìdí rẹ̀.</value></data>
@@ -1217,6 +1219,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ó ń fi force feedback ti DirectInput kún un. Tí o bá yí èyí tàbí ọ̀kan nínú àwọn iye náà padà, report HID lásán kan yóò rọ́pò report HID ti preset náà fúnra rẹ̀.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Ìkànnì</value></data>
   <data name="Pad_MidiOutputPort" xml:space="preserve"><value>Pọ́ọ̀tì ìjáde</value></data>
   <data name="Pad_MidiOutputPortTooltip" xml:space="preserve"><value>Pọ́ọ̀tì MIDI tí àyè yìí ń fi ránṣẹ́ sí. API MIDI àtijọ́ kò lè ṣẹ̀dá pọ́ọ̀tì fún àyè náà.</value></data>
@@ -5585,4 +5588,5 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ṣí pẹ̀lú</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Ìgbéwọlé kan náà ló ń pa pátákó ìtẹ̀wé dé, àyàfi tí ìdarí pátákó ìtẹ̀wé kan bá ń lò ó pẹ̀lú. Tí ó bá ṣófo, pátákó ìtẹ̀wé kò ní ìgbéwọlé tirẹ̀ tí ó ń ṣí i.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Ṣètò àwọn ipa ìdáhùn tírígà lórí ẹ̀rọ ìdarí yìí. Àwọn tírígà rẹ̀ kò ní mọ́tò, nítorí náà ìdìmú tí ó wà ní ẹ̀gbẹ́ kan náà ni ó ń ṣe ipa kọ̀ọ̀kan: ìmìtìtì líle kúkúrú kan níbi tí ìdènà tírígà ti já, àwọn ìmìtìtì kéékèèké nígbà tí o bá ń fà á lòdì sí ìdènà, àti ìmìtìtì tí ó ní frequency tirẹ̀. Àwọn ipa tírígà láti inú eré lórí DualSense àfarawé ń ṣiṣẹ́ fúnra wọn. Ètò níbí ń ṣàfikún ìpele tí o ṣètò fúnra rẹ, tí ó máa ṣiṣẹ́ nígbà tí eré náà kò bá kọ.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Dá gbogbo ààyè override padà sí àwọn iye catalog ti profile lọ́wọ́lọ́wọ́ (Product String, VID, PID, iye stick/trigger/POV/bọ́tìnnì, Force feedback) kí o sì pa àmì override OEM rẹ́.</value></data>
 </root>

@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>엔진이 중지되었습니다.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>오류: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}을(를) 만들지 못했습니다.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}을(를) 만들지 못했습니다. PadForge가 하나 더 열려 있기 때문이며, 다른 Windows 계정에서 열려 있을 수 있습니다. 그 PadForge를 닫은 다음 이 PadForge를 다시 시작하세요.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}을(를) 만들지 못했습니다. 이 PC의 HIDMaestro 드라이버가 이 PadForge에서 지원하는 것보다 최신 버전이기 때문입니다. PadForge를 업데이트하세요.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>장치를 열 수 없거나 읽을 수 없거나 매핑할 수 없습니다. 진단 로그에 해당 장치가 나와 있습니다.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}에서 오류가 발생했습니다. 진단 로그에 원인이 있습니다.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>입력 엔진에서 오류가 발생했습니다. 진단 로그에 원인이 있습니다.</value></data>
@@ -1251,7 +1253,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>추출된 프로필 JSON을 구문 분석할 수 없어 저장된 항목이 없습니다.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>사용자 지정</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>아래의 식별자 및 레이아웃 재정의 필드를 활성화합니다. 꺼져 있으면 가상 컨트롤러는 선택된 프로필에 내장된 식별자와 HID 디스크립터를 HIDMaestro에서 제공하는 그대로 사용합니다.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>모든 재정의 필드를 현재 프로필의 카탈로그 값(제품 이름, VID, PID, 스틱/트리거/POV/버튼 수)으로 되돌리고 OEM 재정의 플래그를 해제합니다.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>모든 재정의 필드를 현재 프로필의 카탈로그 값(제품 이름, VID, PID, 스틱/트리거/POV/버튼 수, 포스 피드백)으로 되돌리고 OEM 재정의 플래그를 해제합니다.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>제품 이름</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS가 게임과 joy.cpl에 보고하는 iProduct 문자열을 재정의합니다. 별도의 설명이 지정되지 않았을 때 장치 관리자의 FriendlyName도 이 값을 사용합니다.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM 재정의</value></data>
@@ -1259,6 +1261,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>포스 피드백</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput 포스 피드백을 추가합니다. 이 설정이나 개수 중 하나를 변경하면 프리셋 고유의 HID 리포트가 단순한 리포트로 바뀝니다.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>초대</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>"또 우리는 그리스도에 대하여 이야기하며 그리스도 안에서 기뻐하며 그리스도에 대하여 가르치며 그리스도에 대하여 예언하며 또 우리는 우리의 예언에 따라 기록하노니, 이는 우리의 자손들이 그들의 죄 사함을 위하여 무슨 근원을 바라보아야 할지 알게 하려 함이니라."</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>니파이후서 25:26</value></data>

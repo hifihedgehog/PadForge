@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Mootor peatati.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Viga: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Ei saanud luua: {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Ei saanud luua: {0}, sest avatud on veel üks PadForge'i eksemplar, võib-olla teisel Windowsi kontol. Sulge see eksemplar ja seejärel taaskäivita PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Ei saanud luua: {0}, sest selles arvutis on uuem HIDMaestro draiver, kui see PadForge toetab. Uuenda PadForge'i.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Seadet ei saanud avada, lugeda ega vastendada. Diagnostikalogi nimetab selle.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Kontrolleril {0} tekkis tõrge. Põhjus on diagnostikalogis.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Sisendimootoris tekkis tõrge. Põhjus on diagnostikalogis.</value></data>
@@ -2215,7 +2217,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Ekstraktitud profiili JSON-i ei saanud sõeluda. Midagi ei salvestatud.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Kohanda</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Lubab allolevad identiteedi ja paigutuse alistamise väljad. Kui see on väljas, kasutab virtuaalne kontroller valitud profiili sisseehitatud identiteeti ja HID-deskriptorit täpselt sellisena, nagu HIDMaestro selle tarnib.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Taastab kõik alistamisväljad praeguse profiili kataloogiväärtustele (tootestring, VID, PID, kangide/päästikute/POV-ide/nuppude arv) ja tühjendab OEM-alistamise lipu.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Taastab kõik alistamisväljad praeguse profiili kataloogiväärtustele (tootestring, VID, PID, kangide/päästikute/POV-ide/nuppude arv, Jõutagasiside) ja tühjendab OEM-alistamise lipu.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Tootestring</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Alistab iProduct-stringi, mille OS mängudele ja joy.cpl-ile teatab. Määrab seadmehalduris FriendlyName'i, kui eraldi kirjeldust pole määratud.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-alistamine</value></data>
@@ -2223,6 +2225,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Jõutagasiside</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Lisab DirectInput-jõutagasiside. Selle lüliti või mõne arvu muutmine asendab eelseadistuse enda HID-aruande lihtsa aruandega.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-väljund</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-kanal (1-16)</value></data>

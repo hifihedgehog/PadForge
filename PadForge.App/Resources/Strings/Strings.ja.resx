@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>エンジンが停止されました。</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>エラー: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} を作成できませんでした。</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} を作成できませんでした。おそらく別の Windows アカウントで、もう 1 つの PadForge が開いているためです。そちらの PadForge を閉じてから、この PadForge を再起動してください。</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} を作成できませんでした。この PC の HIDMaestro ドライバーが、この PadForge の対応しているものより新しいためです。PadForge を更新してください。</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>デバイスを開く、読み取る、またはマップすることができませんでした。診断ログにデバイス名があります。</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} でエラーが発生しました。診断ログに原因があります。</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>入力エンジンでエラーが発生しました。診断ログに原因があります。</value></data>
@@ -1251,7 +1253,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>抽出したプロファイル JSON を解析できませんでした。何も保存されていません。</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>カスタマイズ</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>下の識別情報およびレイアウトの上書きフィールドを有効にします。オフの場合、仮想コントローラーは選択中プロファイルの組み込みの識別情報と HID ディスクリプタを HIDMaestro 出荷時のままで使用します。</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>すべての上書きフィールドを現在のプロファイルのカタログ値 (製品名、VID、PID、スティック/トリガー/POV/ボタン数) に戻し、OEM 上書きフラグを解除します。</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>すべての上書きフィールドを現在のプロファイルのカタログ値 (製品名、VID、PID、スティック/トリガー/POV/ボタン数、フォースフィードバック) に戻し、OEM 上書きフラグを解除します。</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>製品名</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS がゲームや joy.cpl に報告する iProduct 文字列を上書きします。別途の説明が設定されていない場合、デバイスマネージャーの FriendlyName にも反映されます。</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM 上書き</value></data>
@@ -1259,6 +1261,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>フォースフィードバック</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput のフォースフィードバックを追加します。この設定かいずれかの数を変更すると、プリセット独自の HID レポートはシンプルな汎用のレポートに置き換わります。</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>招待</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>「わたしたちはキリストのことを話はなし、キリストのことを喜よろこび、キリストのことを説せっ教きょうし、キリストのことを預よ言げんし、また、どこに罪つみの赦ゆるしを求もとめればよいかを、わたしたちの子し孫そんに知しらせるために、自じ分ぶんたちの預よ言げんしたことを書かき記しるすのである。」</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>ニーファイ第二書25:26</value></data>

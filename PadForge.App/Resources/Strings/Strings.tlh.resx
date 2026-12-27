@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>QuQ mevpu'.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Qagh: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} chenmoHlu'be'.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} chenmoHlu'be', QaptaHmo' latlh PadForge, 'ej chaq latlh Windows mab lo'taH. latlhvetlh yISoQmoH, ghIq PadForge yItaghqa'.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} chenmoHlu'be', tlhoy chu'mo' De'wI'vam HIDMaestro SeHwI' nIqHom, 'ej lo'laHbe'mo' PadForge nIqHomvam. PadForge yIchu'moH.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>wa' jan poSmoHlu'be', laDlu'be' pagh nellu'be'. pongDaj ja' Qagh nejmeH QonoS.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Qagh tu' {0}. meq ja' Qagh nejmeH QonoS.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Qagh tu' 'elmoHghach QuQ. meq ja' Qagh nejmeH QonoS.</value></data>
@@ -2350,7 +2352,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>JSON tu'qom lellu'ta'bogh laDlaHbe' PadForge. pagh pollu'.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>yIDI'</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>bIngDaq ngu'meH De' Qur je ngepmeH DuHmey tIchu'. chu'Ha'lu'DI', tu'qom wIvlu'pu'bogh ngu'meH De' HID DelwI' je lo' SeHjan velqa', HIDMaestro De'vo' choHbe'lu'.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Hoch ngepmeH DuH yImotlhmoH: DaH tu'qom mem mI'mey (Doch pong, VID, PID, naQ/chu'wI'/POV/leQ noSna') yIlo'. OEM ngepmeH Degh yIteq je.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Hoch ngepmeH DuH yImotlhmoH: DaH tu'qom mem mI'mey (Doch pong, VID, PID, naQ/chu'wI'/POV/leQ noSna', cheghbogh Surma') yIlo'. OEM ngepmeH Degh yIteq je.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Doch pong</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS ja'bogh iProduct pong ngep. 'oH lulegh Qujmey joy.cpl je. latlh DelwI' cherlu'be'chugh, Device Manager FriendlyName moj je.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ngep</value></data>
@@ -2358,6 +2360,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>cheghbogh Surma'</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput cheghbogh Surma' chel. choHwI'vam wa' noSna' ghap DachoHDI', vey ghuS HID De' tlhIn qa' HID De' nap.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>He</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI mejmoHghach</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI He (1-16)</value></data>

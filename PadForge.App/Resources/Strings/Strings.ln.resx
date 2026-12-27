@@ -238,6 +238,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Moteur etelemi.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Libunga: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ekokaki kosalema te.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ekokaki kosalema te mpo PadForge mosusu ezali kosala, mbala mosusu na compte mosusu ya Windows. Kanga PadForge wana, na nsima bandisa PadForge oyo lisusu.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ekokaki kosalema te mpo PC oyo ezali na pilote HIDMaestro ya sika koleka oyo PadForge oyo ekoki kosala na yango. Tia version ya sika ya PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Appareil moko ekokaki kofungwama, kotangama to kozwa assignation te. Journal ya diagnostic emonisi nkombo na yango.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ekutani na erreur. Journal ya diagnostic ezali na ntina na yango.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Moteur ya ba entrée ekutani na erreur. Journal ya diagnostic ezali na ntina na yango.</value></data>
@@ -1417,7 +1419,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>JSON ya profil oyo ebimisami ekokaki kotangama te. Eloko moko te ebombami.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Kobongisa</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Pelisa ba champ ya kobongola identité mpe disposition oyo ezali na nse. Ntango ezimi, manette virtuelle esalelaka identité mpe descripteur HID ya profil oyo eponami ndenge HIDMaestro epesaka yango.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Zongisa ba champ nyonso ya kobongola na ba motuya ya catalogue ya profil ya sikoyo (Nkombo ya produit, VID, PID, motango ya ba stick, ba gâchette, ba POV mpe ba bouton) mpe longola drapeau ya kobongola OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Zongisa ba champ nyonso ya kobongola na ba motuya ya catalogue ya profil ya sikoyo (Nkombo ya produit, VID, PID, motango ya ba stick, ba gâchette, ba POV mpe ba bouton, Retour de force) mpe longola drapeau ya kobongola OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Nkombo ya produit</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ebongolaka nkombo iProduct oyo système epesaka masano mpe joy.cpl. Ezali FriendlyName ya Gestionnaire de périphériques ntango description mosusu etiami te.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Kobongola OEM</value></data>
@@ -1425,6 +1427,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Retour de force</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ebakisaka retour de force ya DirectInput. Kobongola oyo to moko ya ba motango etiaka rapport HID ya pete na esika ya rapport HID ya préréglage yango moko.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Canal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Sortie MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Canal MIDI (1-16)</value></data>

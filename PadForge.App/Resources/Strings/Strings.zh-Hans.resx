@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>引擎已停止。</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>错误：{0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>无法创建 {0}。</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>无法创建 {0}，因为另一个 PadForge 正在运行，可能是在另一个 Windows 账户中。请关闭那个 PadForge，然后重新启动 PadForge。</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>无法创建 {0}，因为这台电脑上的 HIDMaestro 驱动程序版本高于此 PadForge 支持的版本。请更新 PadForge。</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>无法打开、读取或映射某个设备。诊断日志中有该设备的名称。</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} 遇到错误。原因见诊断日志。</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>输入引擎遇到错误。原因见诊断日志。</value></data>
@@ -1251,7 +1253,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>无法解析提取的配置文件 JSON，未保存任何内容。</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>自定义</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>启用下方的身份和布局覆盖字段。关闭时，虚拟控制器将完全按照 HIDMaestro 提供的原样，使用所选配置文件的内置身份和 HID 描述符。</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>将所有覆盖字段恢复为当前配置文件的目录值（产品名称、VID、PID、摇杆/扳机/POV/按钮数量），并清除 OEM 覆盖标志。</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>将所有覆盖字段恢复为当前配置文件的目录值（产品名称、VID、PID、摇杆/扳机/POV/按钮数量、力反馈），并清除 OEM 覆盖标志。</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>产品名称</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>覆盖操作系统向游戏和 joy.cpl 报告的 iProduct 字符串。也会控制设备管理器中显示的名称。</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>覆盖 OEM</value></data>
@@ -1259,6 +1261,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>力反馈</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>添加 DirectInput 力反馈。更改此开关或任一数量后，预设自带的 HID 报告会被替换为简单的通用报告。</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>诚挚的邀请</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>「我们谈论基督，我们因基督而快乐，我们传扬基督，我们预言基督，我们依照我们的预言记录，好使我们的子孙知道去哪里寻求罪的赦免。」</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>尼腓二书25:26</value></data>

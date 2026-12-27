@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Enjin dihentikan.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Ralat: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} tidak dapat dicipta.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} tidak dapat dicipta kerana satu lagi salinan PadForge sedang dibuka, mungkin dalam akaun Windows lain. Tutup salinan itu, kemudian mulakan semula PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} tidak dapat dicipta kerana PC ini mempunyai pemacu HIDMaestro yang lebih baharu daripada yang disokong oleh PadForge ini. Kemas kini PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Peranti tidak dapat dibuka, dibaca atau dipetakan. Log diagnostik menamakannya.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} mengalami ralat. Log diagnostik mengandungi puncanya.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Enjin input mengalami ralat. Log diagnostik mengandungi puncanya.</value></data>
@@ -2220,7 +2222,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Tidak dapat menghurai JSON profil yang diekstrak. Tiada apa-apa disimpan.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Sesuaikan</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Dayakan medan penggantian identiti dan susun atur di bawah. Apabila mati, pengawal maya menggunakan identiti terbina dalam dan deskriptor HID profil terpilih tepat seperti yang dihantar oleh HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Kembalikan setiap medan penggantian kepada nilai katalog profil semasa (Rentetan Produk, VID, PID, bilangan kayu bedik/pencetus/POV/butang) dan kosongkan bendera penggantian OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Kembalikan setiap medan penggantian kepada nilai katalog profil semasa (Rentetan Produk, VID, PID, bilangan kayu bedik/pencetus/POV/butang, Maklum Balas Daya) dan kosongkan bendera penggantian OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Rentetan Produk</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Menggantikan rentetan iProduct yang dilaporkan oleh OS kepada permainan dan joy.cpl. Memacu FriendlyName Pengurus Peranti apabila tiada huraian berasingan ditetapkan.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Penggantian OEM</value></data>
@@ -2228,6 +2230,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Maklum Balas Daya</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Menambah maklum balas daya DirectInput. Menukar tetapan ini atau salah satu bilangan akan menggantikan laporan HID milik pratetap dengan laporan yang ringkas dan umum.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Saluran</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Output MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Saluran MIDI (1-16)</value></data>

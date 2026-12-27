@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Injini imesimamishwa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hitilafu: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} haikuweza kuundwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} haikuweza kuundwa kwa sababu nakala nyingine ya PadForge imefunguliwa, pengine katika akaunti nyingine ya Windows. Funga nakala hiyo, kisha uanzishe upya PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} haikuweza kuundwa kwa sababu PC hii ina kiendeshi cha HIDMaestro ambacho ni kipya zaidi kuliko kile kinachotumika na PadForge hii. Sasisha PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Kifaa kimeshindwa kufunguliwa, kusomwa au kuoanishwa. Kumbukumbu za uchunguzi zinakitaja.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} imekutana na hitilafu. Kumbukumbu za uchunguzi zina chanzo.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Injini ya ingizo imekutana na hitilafu. Kumbukumbu za uchunguzi zina chanzo.</value></data>
@@ -2214,7 +2216,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Haikuweza kuchanganua JSON ya wasifu uliotolewa. Hakuna kilichohifadhiwa.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Binafsisha</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Wezesha sehemu za kubatilisha utambulisho na mpangilio zilizo hapa chini. Ikizimwa, kidhibiti pepe hutumia utambulisho wa ndani na HID descriptor ya wasifu uliochaguliwa kama zilivyotolewa na HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Rudisha kila sehemu ya kubatilisha kwenye thamani za katalogi za wasifu wa sasa (Jina la Bidhaa, VID, PID, idadi ya vijiti/vichochezi/POV/vitufe) na uondoe alama ya kubatilisha OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Rudisha kila sehemu ya kubatilisha kwenye thamani za katalogi za wasifu wa sasa (Jina la Bidhaa, VID, PID, idadi ya vijiti/vichochezi/POV/vitufe, Force Feedback) na uondoe alama ya kubatilisha OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Jina la Bidhaa</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Hubatilisha mfuatano wa iProduct ambao mfumo wa uendeshaji huripoti kwa michezo na joy.cpl. Huamua FriendlyName ya Device Manager wakati hakuna maelezo tofauti yaliyowekwa.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Ubatilishaji wa OEM</value></data>
@@ -2222,6 +2224,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Huongeza force feedback ya DirectInput. Kubadilisha hii au mojawapo ya idadi hubadilisha ripoti ya HID ya mipangilio iliyowekwa tayari yenyewe kwa ripoti ya kawaida.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Chaneli</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Pato la MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Chaneli ya MIDI (1-16)</value></data>

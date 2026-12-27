@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Vélin stöðvuð.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Villa: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Ekki tókst að búa til {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Ekki tókst að búa til {0} vegna þess að annað eintak af PadForge er opið, hugsanlega á öðrum Windows-aðgangi. Lokaðu því eintaki og endurræstu svo PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Ekki tókst að búa til {0} vegna þess að þessi tölva er með nýrri HIDMaestro-rekil en þessi útgáfa af PadForge styður. Uppfærðu PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ekki tókst að opna, lesa eða varpa tæki. Greiningarskráin nefnir það.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} rakst á villu. Greiningarskráin geymir orsökina.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Inntaksvélin rakst á villu. Greiningarskráin geymir orsökina.</value></data>
@@ -2349,7 +2351,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Ekki tókst að þátta JSON-gögn útdregna sniðsins. Ekkert var vistað.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Sérsníða</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Virkja reitina hér fyrir neðan sem hnekkja auðkenni og uppsetningu. Þegar slökkt er á þessu notar sýndarstýringin innbyggt auðkenni og HID-lýsi valda sniðsins nákvæmlega eins og HIDMaestro afhendir þau.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Færa alla hnekkingarreiti aftur í skráð gildi núverandi sniðs (vöruheiti, VID, PID, fjölda pinna/gikkja/POV-rofa/hnappa) og hreinsa OEM-hnekkingarflaggið.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Færa alla hnekkingarreiti aftur í skráð gildi núverandi sniðs (vöruheiti, VID, PID, fjölda pinna/gikkja/POV-rofa/hnappa, Kraftsvörun) og hreinsa OEM-hnekkingarflaggið.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Vöruheiti</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Hnekkir iProduct-strengnum sem stýrikerfið sendir leikjum og joy.cpl. Ákvarðar FriendlyName í tækjastjórnun þegar engin sérstök lýsing er stillt.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-hnekking</value></data>
@@ -2357,6 +2359,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Kraftsvörun</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Bætir við DirectInput-kraftsvörun. Ef þessu eða einni af fjöldatölunum er breytt kemur einföld HID-skýrsla í stað skýrslu forstillingarinnar sjálfrar.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Rás</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-úttak</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-rás (1-16)</value></data>

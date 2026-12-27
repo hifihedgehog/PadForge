@@ -1142,6 +1142,35 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Force feedback a controller has from its preset is not
+        /// copied to one on another preset, which has what its own gives it. A
+        /// switch the user turned over is copied, and so is the plain report of
+        /// a controller customized through 7.0.0.</summary>
+        [Theory]
+        [InlineData("sidewinder-force-feedback-2", "saitek-x52")]
+        [InlineData("saitek-x52", "sidewinder-force-feedback-2")]
+        [InlineData("saitek-x52", "saitek-x52")]
+        public void ForceFeedbackGoesAlongOnlyWhereTheUserSetIt(string from, string to)
+        {
+            bool Has(string id) => HMaestroVirtualController.DescriptorHasPidFfbBlock(HMaestroProfileCatalog.GetProfileById(id).DescriptorHex);
+            foreach (bool copyFrom in new[] { false, true })
+                foreach (var (turned, plain) in new[] { (false, false), (true, false), (false, true), (true, true) })
+                {
+                    Arrange(Extended, Extended);
+                    Profile(SourceSlot, from);
+                    Profile(TargetSlot, to);
+                    var (source, target) = (_vm.Pads[SourceSlot].ExtendedConfig, _vm.Pads[TargetSlot].ExtendedConfig);
+                    source.Customize = plain;
+                    source.KeepsPresetReport = !plain;
+                    if (turned) source.ForceFeedbackEnabled = !Has(from);
+
+                    Transfer(copyFrom);
+
+                    Assert.Equal((plain, !plain), (target.Customize, target.KeepsPresetReport));
+                    Assert.Equal(turned || plain ? source.ForceFeedbackEnabled : Has(to), target.ForceFeedbackEnabled);
+                }
+        }
+
         /// <summary>A copy between a Nintendo and an Extended controller leaves
         /// the layout of the one it lands on as it was, the axes it names
         /// among it.</summary>

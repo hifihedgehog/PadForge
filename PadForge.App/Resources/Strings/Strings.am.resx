@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል።</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>ስህተት፦ {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ሊፈጠር አልቻለም።</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ሊፈጠር አልቻለም፣ ምክንያቱም ሌላ PadForge ክፍት ነው፣ ምናልባትም በሌላ የWindows መለያ ውስጥ። ያንን PadForge ዝጋ፣ ከዚያ ይህን PadForge እንደገና አስጀምር።</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ሊፈጠር አልቻለም፣ ምክንያቱም ይህ ፒሲ ይህ PadForge ከሚደግፈው የበለጠ አዲስ የHIDMaestro አሽከርካሪ አለው። PadForge አዘምን።</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>አንድ መሣሪያ ሊከፈት፣ ሊነበብ ወይም ሊመደብ አልቻለም። የምርመራ መዝገቡ ስሙን ይገልጻል።</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ስህተት አጋጥሞታል። ምክንያቱ በምርመራ መዝገቡ ውስጥ አለ።</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>የግብዓት ሞተሩ ስህተት አጋጥሞታል። ምክንያቱ በምርመራ መዝገቡ ውስጥ አለ።</value></data>
@@ -2216,7 +2218,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>የወጣውን የመገለጫ JSON መተንተን አልተቻለም። ምንም አልተቀመጠም።</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>አብጅ</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>ከታች ያሉትን የማንነት እና የአቀማመጥ መሻሪያ መስኮች አንቃ። ሲጠፋ፣ ምናባዊ መቆጣጠሪያው የተመረጠውን መገለጫ አብሮገነብ ማንነት እና HID ገላጭ HIDMaestro እንዳቀረበው በትክክል ይጠቀማል።</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>እያንዳንዱን የመሻሪያ መስክ ወደ አሁኑ መገለጫ ካታሎግ እሴቶች (የምርት ሕብረቁምፊ፣ VID፣ PID፣ የስቲክ/ትሪገር/POV/አዝራር ብዛቶች) መልስ፣ OEM መሻሪያ ባንዲራውንም አጽዳ።</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>እያንዳንዱን የመሻሪያ መስክ ወደ አሁኑ መገለጫ ካታሎግ እሴቶች (የምርት ሕብረቁምፊ፣ VID፣ PID፣ የስቲክ/ትሪገር/POV/አዝራር ብዛቶች፣ የኃይል ግብረመልስ) መልስ፣ OEM መሻሪያ ባንዲራውንም አጽዳ።</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>የምርት ሕብረቁምፊ</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>ስርዓተ ክወናው ለጨዋታዎች እና ለjoy.cpl የሚያሳውቀውን iProduct ሕብረቁምፊ ይሽራል። የተለየ መግለጫ ካልተዘጋጀ የDevice Manager FriendlyName ይወስናል።</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM መሻሪያ</value></data>
@@ -2224,6 +2226,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>የኃይል ግብረመልስ</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>የDirectInput የኃይል ግብረመልስ ይጨምራል። ይህን ወይም ከብዛቶቹ አንዱን መቀየር የቅድመ-ቅንብሩን የራሱ HID ሪፖርት በቀላል ሪፖርት ይተካዋል።</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ቻናል</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>የMIDI ውጤት</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ቻናል (1-16)</value></data>

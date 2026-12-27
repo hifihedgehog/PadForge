@@ -193,6 +193,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine kwụsịrị.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Njehie: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Enweghị ike imepụta {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Enweghị ike imepụta {0} n'ihi na PadForge ọzọ mepere emepe, ma eleghị anya n'akaụntụ Windows ọzọ. Mechie PadForge nke ọzọ ahụ, wee malitegharịa PadForge a.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Enweghị ike imepụta {0} n'ihi na PC a nwere driver HIDMaestro dị ọhụrụ karịa nke PadForge a na-akwado. Melite PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Enweghị ike imepe, ịgụ ma ọ bụ ịhazi otu ngwaọrụ. Ndekọ nchọpụta na-akpọ aha ya.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} zutere njehie. Ndekọ nchọpụta nwere ihe kpatara ya.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Engine ntinye ahụ zutere njehie. Ndekọ nchọpụta nwere ihe kpatara ya.</value></data>
@@ -1334,7 +1336,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Enweghị ike ịgụ JSON profaịlụ e wepụtara. Ọ dịghị ihe e chekwara.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Hazie</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Gbanye ubi njirimara na layout override dị n'okpuru. Mgbe agbanyụrụ ya, virtual controller na-eji njirimara na HID descriptor nke profaịlụ a họọrọ dị ka HIDMaestro si bupụta ya.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Weghachi ubi override ọ bụla na uru catalog nke profaịlụ ugbu a (Product String, VID, PID, ọnụ ọgụgụ stick/trigger/POV/bọtịn) ma kpochapụ flag OEM override.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Weghachi ubi override ọ bụla na uru catalog nke profaịlụ ugbu a (Product String, VID, PID, ọnụ ọgụgụ stick/trigger/POV/bọtịn, Force Feedback) ma kpochapụ flag OEM override.</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Na-anọchi eriri iProduct OS na-akọrọ egwuregwu na joy.cpl. Ọ na-ahazi FriendlyName nke Device Manager mgbe enweghị nkọwa dị iche edoro.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
@@ -5409,4 +5411,5 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tọgharịa curve nzaghachi</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Naanị otu ụzọ nke ahịrị a ka e haziri. Pịa ka ị tinye otu ntinye ahụ ugboro ọzọ maka ụzọ nke ọzọ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Hazie mmetụta trigger na controller a. Trigger ya enweghị motor, ya mere grip dị n'otu akụkụ ahụ na-akpọ mmetụta ọ bụla: otu ịkụ ebe trigger na-ahapụ nguzogide ya, obere ịkụ mgbe ị na-apị megide nguzogide, na ịma jijiji na frequency nke ya. Mmetụta trigger sitere n'egwuregwu na DualSense virtual na-akpọ n'onwe ha. Ntọala ndị a na-agbakwunye layer onye ọrụ hazịrị nke na-arụ ọrụ mgbe egwuregwu anaghị ede.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Na-agbakwunye force feedback nke DirectInput. Ịgbanwe nke a ma ọ bụ otu n'ime ọnụ ọgụgụ ndị ahụ na-eji HID report nkịtị dochie HID report nke preset ahụ n'onwe ya.</value></data>
 </root>

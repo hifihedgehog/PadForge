@@ -1784,7 +1784,7 @@ namespace PadForge.Common.Input
             public float[] MicCarry = Array.Empty<float>();
             public float[] MicFloatSrc = Array.Empty<float>();
             public float[] MicFloatDst = Array.Empty<float>();
-            public Action<HIDMaestro.HMAudioOutput, ReadOnlyMemory<byte>> FramesHandler, TransferHandler;
+            public Action<HIDMaestro.HMAudioOutput, ReadOnlyMemory<byte>> FramesHandler;
             public EventHandler<HIDMaestro.HMAudioControlChangedEventArgs> ControlHandler;
             public IWaveIn Mic;
             public readonly object CallbackGate = new();
@@ -1978,7 +1978,6 @@ namespace PadForge.Common.Input
             feed.HapR = IndexOfRole(roles, "hapticRight", -1);
 
             feed.FramesHandler = (output, pcm) => OnPersonaFrames(feed, output, pcm);
-            feed.TransferHandler = (output, pcm) => OnPersonaTransfer(feed, output, pcm);
             feed.ControlHandler = (_, e) =>
             {
                 if (feed.Retired) return;
@@ -2015,8 +2014,9 @@ namespace PadForge.Common.Input
                         Math.Pow(10.0, (e.VolumeDb - feed.MicUnity) / 20.0));
                 }
             };
-            audio.Output.FramesReceived += feed.FramesHandler;
-            audio.Output.FramesSubmitted += feed.TransferHandler;
+            // FramesReceived carries the same bytes once more at the end of
+            // Windows' transfer, about 20 ms later. A pad plays them sooner.
+            audio.Output.FramesSubmitted += feed.FramesHandler;
             audio.ControlChanged += feed.ControlHandler;
             feed.StreamingHandler = (_, on) =>
             {
@@ -2096,11 +2096,13 @@ namespace PadForge.Common.Input
             return written;
         }
 
-        /// <summary>HM pacing-thread callback: split one interleaved s16
-        /// window into the per-pad speaker and haptic rings. No
-        /// allocations in steady state.</summary>
+        /// <summary>HM's audio pump, as a transfer of the game's arrives: one
+        /// interleaved s16 window for the grips that play samples, then for
+        /// the per-pad speaker and haptic rings, whose cushion takes up the
+        /// host's rhythm. No allocations in steady state.</summary>
         private static void OnPersonaFrames(PersonaFeed feed, HIDMaestro.HMAudioOutput output, ReadOnlyMemory<byte> pcm)
         {
+            FeelInTheGrips(feed, output, pcm);
             lock (feed.CallbackGate)
             {
                 if (feed.Retired || !feed.Published) return;
@@ -2108,13 +2110,9 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>HM's audio pump, as a transfer of the game's arrives. Its
-        /// frames come again through <see cref="OnPersonaFrames"/> at the
-        /// transfer's end, with Windows' driver about 20 ms later. The grips
-        /// that play samples take them here, since they keep their own time.
-        /// No gate: that thread waits for the sinks' lock at times, and this
-        /// one takes none.</summary>
-        private static void OnPersonaTransfer(PersonaFeed feed, HIDMaestro.HMAudioOutput output, ReadOnlyMemory<byte> pcm)
+        /// <summary>The grips come first and outside the gate: the route waits
+        /// for the sinks' lock at times, and the grips take none.</summary>
+        private static void FeelInTheGrips(PersonaFeed feed, HIDMaestro.HMAudioOutput output, ReadOnlyMemory<byte> pcm)
         {
             if (feed.Retired || !feed.Published || feed.HapL < 0 || feed.HapR < 0) return;
             int ch = output.Channels;
@@ -2488,7 +2486,7 @@ namespace PadForge.Common.Input
         // inside it, at every site. The stop path writes its close under the
         // lane's lock with a blocking write, and a reader that held the gate
         // while it waited for the lane's lock held HIDMaestro's pump, whose
-        // FramesReceived handler takes the gate (OnPersonaFrames), for the
+        // FramesSubmitted handler takes the gate (OnPersonaFrames), for the
         // whole write. No holder of the gate waits on the lane's lock.
         internal static Action<PersonaFeed, bool> PersonaReaderOpening;
         internal static Action<PersonaFeed, bool, bool, byte[], int> PersonaReadBoundary;

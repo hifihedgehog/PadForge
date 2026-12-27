@@ -207,6 +207,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Nagsardeng ti engine.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Biddut: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Saan a naaramid ti {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Saan a naaramid ti {0} gapu ta nakalukat ti sabali pay a PadForge, nalabit iti sabali nga account ti Windows. Irikep dayta a PadForge, kalpasanna irikep ken lukatan manen daytoy a PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Saan a naaramid ti {0} gapu ta barbaro ti driver ti HIDMaestro iti daytoy a PC ngem ti masuportaran daytoy a PadForge. I-update ti PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Adda device a saan a nalukatan, nabasa wenno na-map. Adda iti diagnostics log ti naganna.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Nagbiddut ti {0}. Adda iti diagnostics log ti gapuna.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Nagbiddut ti input engine. Adda iti diagnostics log ti gapuna.</value></data>
@@ -1191,7 +1193,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Saan a na-parse ti naala a profile JSON. Awan ti naidulin.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>I-customize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Isindi dagiti field ti identity ken layout override iti baba. No naiddep, usaren ti virtual controller ti naikabil nga identity ken HID descriptor ti napili a profile a kas inted ti HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Isubli ti tunggal override field kadagiti catalog value ti agdama a profile (String ti produkto, VID, PID, bilang ti stick/trigger/POV/butones) ket dalusan ti OEM override flag.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Isubli ti tunggal override field kadagiti catalog value ti agdama a profile (String ti produkto, VID, PID, bilang ti stick/trigger/POV/butones, Force feedback) ket dalusan ti OEM override flag.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>String ti produkto</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Sukatanna ti iProduct string nga ireport ti OS kadagiti ay-ayam ken joy.cpl. Daytoy ti mangted iti FriendlyName iti Device Manager no awan ti bukod a deskripsion a naikabil.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM override</value></data>
@@ -1199,6 +1201,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Inayonna ti force feedback ti DirectInput. No baliwan daytoy wenno ti maysa kadagiti bilang, masukatan ti bukod a HID report ti preset iti simple a report.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Channel</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Channel ti MIDI (1-16)</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Bilang ti CC</value></data>

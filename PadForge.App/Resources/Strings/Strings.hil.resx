@@ -242,6 +242,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Nag-untat ang engine.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Sala: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Indi mahimo ang {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Indi mahimo ang {0} kay may isa pa ka PadForge nga nakabukas, basi sa iban nga Windows account. Isara ato nga PadForge, dayon i-restart ang PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Indi mahimo ang {0} kay mas bag-o ang HIDMaestro driver sa sini nga PC sangsa ginasuportahan sini nga PadForge. I-update ang PadForge.</value></data>
   <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Gina-record…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>kon</value></data>
@@ -1289,12 +1291,13 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Indi ma-parse ang na-extract nga profile JSON. Wala sing natipig.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>I-customize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Ipagana ang mga override field sang identity kag layout sa idalom. Kon naka-off, ginagamit sang virtual controller ang built-in nga identity kag HID descriptor sang napili nga profile subong sang ginhatag sang HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ibalik ang tagsa ka override field sa mga catalog value sang ginagamit nga profile (Product String, VID, PID, kadamuon sang stick/trigger/POV/button) kag hawana ang OEM override flag.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ibalik ang tagsa ka override field sa mga catalog value sang ginagamit nga profile (Product String, VID, PID, kadamuon sang stick/trigger/POV/button, Force feedback) kag hawana ang OEM override flag.</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ginailisan ang iProduct string nga ginareport sang OS sa mga game kag sa joy.cpl. Amo ini ang ginagamit para sa FriendlyName sa Device Manager kon wala sing bulag nga description.</value></data>
   <data name="Pad_ExtendedOemOverrideTooltip" xml:space="preserve"><value>Angkuna ang entry sa DirectInput OEM-name table sang Windows para sa VID:PID sang sini nga profile. Ang joy.cpl kag mga DirectInput UI sagad nagabasa sina nga table antes sang HID iProduct string. Ipagana ini agud ang Product String sa ibabaw ang masunod. Naka-off sa default.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Nagadugang sang DirectInput force feedback. Kon bag-uhon ini ukon ang isa sa mga kadamuon, ang kaugalingon nga HID report sang preset ginabuslan sang simple nga report.</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Output sang MIDI</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Kadamuon sang CC</value></data>
   <data name="Pad_MidiCCCountTooltip" xml:space="preserve"><value>Kadamuon sang CC output (ang max nagadepende sa Una nga CC)</value></data>

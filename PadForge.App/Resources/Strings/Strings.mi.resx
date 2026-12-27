@@ -227,6 +227,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Kua mutu te pūkaha.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hapa: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Kāore i taea te waihanga i a {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Kāore i taea te waihanga i a {0} nā te mea kei te tuwhera tētahi atu PadForge, kei tētahi atu pūkete Windows pea. Katia tērā PadForge, kātahi ka tīmata anō i a PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Kāore i taea te waihanga i a {0} nā te mea he hou ake te taraiwa HIDMaestro o tēnei PC i tērā e tautokona ana e tēnei PadForge. Whakahoutia a PadForge.</value></data>
   <data name="Profile_Default" xml:space="preserve"><value>Taunoa</value></data>
   <data name="Profiles_Shortcuts" xml:space="preserve"><value>Ngā pokatata</value></data>
   <data name="Profiles_ShortcutsDescription" xml:space="preserve"><value>Tautapahia he huinga pātene hei huri kōtaha mai i tētahi controller.</value></data>
@@ -5305,4 +5307,6 @@ Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana k
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Kāore anō he tāuru hei whakatuwhera i tēnei paparanga. I raro i Ngā mahere, pāwhiri matau i te paparanga, ka kōwhiri i Whirihora i te kaiwhakahohe.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Ka huri a PadForge i tēnei kiore ki te taraiwa WinUSB a Windows kia taea ai e ia te pūrei wiri i runga i te kiore. Kātahi ka mutu tā Windows whakamahi i tēnei kiore hei neke i te pehu, kia whakahokia rā anō tōna taraiwa. Ka neke a PadForge i te pehu mā tēnei kiore i te wā anake e rere ana a PadForge, ā, kua tautapatia te kiore ki tētahi controller mariko Papapātuhi + Kiore. Ka taea e koe te whakahoki i te taraiwa Windows mai i tēnei whārangi i ngā wā katoa.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Ka huri a PadForge i ngā pātuhi puoro ki te taraiwa WinUSB a Windows kia taea ai e ia te pānui i a rātou. Kātahi ka mutu te mahi a ngā pātuhi pāpāho me te pātuhi moe o te papapātuhi i Windows, engari ka mahi tonu ōna pātuhi pato. Ka taea e koe te whakahoki i te taraiwa Windows mai i tēnei whārangi i ngā wā katoa.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ka tāpiri i te force feedback DirectInput. Ki te hurihia tēnei, tētahi rānei o ngā tatauranga, ka whakakapia te HID report ake o te tautuhinga ki tētahi HID report māmā.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Whakahokia ngā āpure whakakapi katoa ki ngā uara rārangi o te kōtaha o nāianei (Product String, VID, PID, ngā tatauranga stick/trigger/POV/pātene, Force Feedback), ka ūkui hoki i te haki whakakapi OEM.</value></data>
 </root>

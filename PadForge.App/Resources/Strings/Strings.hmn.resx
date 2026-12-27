@@ -207,6 +207,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine nres lawm.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Yuam kev: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} tsim tsis tau.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} tsim tsis tau vim muaj lwm lub PadForge tab tom qhib, tej zaum nyob hauv lwm tus account Windows. Kaw lub PadForge ntawd, ces kaw lub no thiab rov qhib PadForge dua.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} tsim tsis tau vim lub PC no muaj driver HIDMaestro tshiab dua qhov uas PadForge no txhawb. Hloov PadForge mus rau version tshiab.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ib lub khoom siv qhib, nyeem los sis map tsis tau. Daim log diagnostics qhia nws lub npe.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} muaj ib qho yuam kev. Daim log diagnostics qhia qhov ua rau.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Lub input engine muaj ib qho yuam kev. Daim log diagnostics qhia qhov ua rau.</value></data>
@@ -1092,6 +1094,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ntxiv DirectInput force feedback. Yog hloov qhov no lossis ib tug ntawm cov naj npawb, HID report ntawm preset yuav raug hloov mus ua ib qho HID report yooj yim.</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Channel MIDI (1-16)</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Tus naj npawb CC</value></data>
   <data name="Pad_MidiCCCountTooltip" xml:space="preserve"><value>Tus naj npawb ntawm cov output CC (siab tshaj nyob ntawm CC pib)</value></data>
@@ -5694,4 +5697,5 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Thaum ib qho game tswj lub slot no ua ib lub DualSense virtual nrog suab haptic uas tus tsim game tsim, tso lub suab ntawd rau ntawm lub controller no cov actuator. Ib lub Steam Controller 2026 ntawm lub PC no thiab ib lub Flydigi Apex 6 Pro tso lub suab ntawd ncaj qha. Txhua lub controller lwm yam tau txais cov suab uas muab los ntawm lub suab ntawd, uas tsuas zoo ze li qhov tus tsim xav kom hnov, tsis yog tib yam nkaus.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Cov tick haptic thaum swipe, gain ntawm tick thiab nyem ntawm touchpad thiab txhua lub haptic command ua si ntawm lub pad twg, lub controller 2026 khaws thiab ua nws cov haptics stream li cas, cov bit khawm ntawm report 0x42, lub command kaw hluav taws xob, thiab kev xa ntawm dongle, nyeem los ntawm libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), thiab SteamlessController (MIT). Tsuas yog ntaub ntawv qhia xwb, tsis muaj code GPL los sis AGPL nrog.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tseem tsis tau muaj ib qho input qhib txheej no. Hauv Cov mapping, nyem sab xis rau txheej no thiab xaiv Configure Activator.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Muab txhua qhov override rov qab mus rau cov nqi hauv catalog ntawm profile tam sim no (Product String, VID, PID, naj npawb stick/trigger/POV/khawm, Force feedback) thiab tshem OEM override flag.</value></data>
 </root>

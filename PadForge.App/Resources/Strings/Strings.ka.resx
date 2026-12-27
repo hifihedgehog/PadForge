@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ძრავა გაჩერდა.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>შეცდომა: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ვერ შეიქმნა.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ვერ შეიქმნა, რადგან გახსნილია PadForge-ის სხვა ასლი, შესაძლოა Windows-ის სხვა ანგარიშში. დახურეთ ის ასლი, შემდეგ კი ხელახლა გაუშვით PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ვერ შეიქმნა, რადგან ამ კომპიუტერზე HIDMaestro-ს უფრო ახალი დრაივერია, ვიდრე PadForge-ის ეს ვერსია უჭერს მხარს. განაახლეთ PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>მოწყობილობის გახსნა, წაკითხვა ან გადანაწილება ვერ მოხერხდა. დიაგნოსტიკის ჟურნალში მისი სახელია მითითებული.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}-ში მოხდა შეცდომა. მიზეზი დიაგნოსტიკის ჟურნალშია.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>შეყვანის ძრავაში მოხდა შეცდომა. მიზეზი დიაგნოსტიკის ჟურნალშია.</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>ამოღებული პროფილის JSON-ის დამუშავება ვერ მოხერხდა. არაფერი შენახულა.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>მორგება</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>ჩართავს ქვემოთ მოცემულ იდენტობისა და განლაგების გადაფარვის ველებს. გამორთვისას ვირტუალური კონტროლერი არჩეული პროფილის ჩაშენებულ იდენტობას და HID აღმწერს იყენებს ზუსტად ისე, როგორც HIDMaestro-მ გამოაგზავნა.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ყველა გადაფარვის ველს აბრუნებს მიმდინარე პროფილის კატალოგის მნიშვნელობებზე (პროდუქტის სტრიქონი, VID, PID, სტიკების/ტრიგერების/POV-ების/ღილაკების რაოდენობა) და OEM გადაფარვის დროშას ასუფთავებს.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ყველა გადაფარვის ველს აბრუნებს მიმდინარე პროფილის კატალოგის მნიშვნელობებზე (პროდუქტის სტრიქონი, VID, PID, სტიკების/ტრიგერების/POV-ების/ღილაკების რაოდენობა, ძალისმიერი უკუკავშირი) და OEM გადაფარვის დროშას ასუფთავებს.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>პროდუქტის სტრიქონი</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>გადაფარავს iProduct სტრიქონს, რომელსაც ოპერაციული სისტემა თამაშებსა და joy.cpl-ს აცნობებს. განსაზღვრავს Device Manager-ის FriendlyName-ს, როცა ცალკე აღწერა არ არის დაყენებული.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM გადაფარვა</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ძალისმიერი უკუკავშირი</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>ამატებს DirectInput-ის ძალისმიერ უკუკავშირს. ამ პარამეტრის ან რომელიმე რაოდენობის შეცვლისას პრესეტის საკუთარი HID ანგარიში მარტივი ანგარიშით იცვლება.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>არხი</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI გამოსვლა</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI არხი (1-16)</value></data>

@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Huminto ang engine.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Error: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Hindi nagawa ang {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Hindi nagawa ang {0} dahil may isa pang kopya ng PadForge na nakabukas, marahil sa ibang Windows account. Isara ang kopyang iyon, pagkatapos ay i-restart ang PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Hindi nagawa ang {0} dahil mas bago ang HIDMaestro driver ng PC na ito kaysa sa sinusuportahan ng PadForge na ito. I-update ang PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Hindi mabuksan, mabasa o ma-map ang isang device. Nakasaad ang pangalan nito sa diagnostics log.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Nagkaroon ng error ang {0}. Nasa diagnostics log ang sanhi.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Nagkaroon ng error ang input engine. Nasa diagnostics log ang sanhi.</value></data>
@@ -2220,7 +2222,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Hindi ma-parse ang na-extract na profile JSON. Walang nai-save.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>I-customize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Paganahin ang mga field ng override ng identity at layout sa ibaba. Kapag naka-off, ginagamit ng virtual controller ang built-in na identity at HID descriptor ng napiling profile ayon sa pagkakaipadala ng HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ibalik ang bawat override field sa mga halaga sa catalog ng kasalukuyang profile (Product String, VID, PID, bilang ng stick/trigger/POV/button) at i-clear ang OEM override flag.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ibalik ang bawat override field sa mga halaga sa catalog ng kasalukuyang profile (Product String, VID, PID, bilang ng stick/trigger/POV/button, Force Feedback) at i-clear ang OEM override flag.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Product String</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ino-override ang iProduct string na iniuulat ng OS sa mga laro at joy.cpl. Ito ang nagtatakda ng FriendlyName sa Device Manager kapag walang hiwalay na description.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM Override</value></data>
@@ -2228,6 +2230,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Nagdaragdag ng DirectInput force feedback. Kapag binago ito o ang isa sa mga bilang, papalitan ng isang simpleng HID report ang sariling HID report ng preset.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Channel</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Output ng MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI channel (1-16)</value></data>

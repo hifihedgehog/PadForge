@@ -298,6 +298,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motè a kanpe.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Erè: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Yo pa t ka kreye {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Yo pa t ka kreye {0} paske yon lòt PadForge louvri, petèt nan yon lòt kont Windows. Fèmen lòt PadForge la, epi relanse PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Yo pa t ka kreye {0} paske PC sa a gen yon pilòt HIDMaestro ki pi nouvo pase sa PadForge sa a sipòte. Mete PadForge ajou.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Yo pa t kapab louvri, li oswa mape yon aparèy. Jounal dyagnostik la bay non li.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} rankontre yon erè. Jounal dyagnostik la gen kòz la.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Motè antre a rankontre yon erè. Jounal dyagnostik la gen kòz la.</value></data>
@@ -1863,7 +1865,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Pa t ka analize JSON pwofil yo ekstrè a. Anyen pa t anrejistre.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktive chan ki anba yo pou ranplase idantite ak dispozisyon. Lè l etenn, kontwolè vityèl la itilize idantite ak deskriptè HID pwofil ou chwazi a egzakteman jan HIDMaestro bay li.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Remete chak chan ranplasman sou valè katalòg pwofil aktyèl la (non pwodui, VID, PID, kantite stick/gachèt/POV/bouton) epi efase drapo ranplasman OEM nan.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Remete chak chan ranplasman sou valè katalòg pwofil aktyèl la (non pwodui, VID, PID, kantite stick/gachèt/POV/bouton, Retou fòs) epi efase drapo ranplasman OEM nan.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Non pwodui</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ranplase chèn iProduct sistèm nan rapòte bay jwèt yo ak joy.cpl. Li bay FriendlyName nan Device Manager lè pa gen yon lòt deskripsyon ki defini.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Ranplasman OEM</value></data>
@@ -1871,6 +1873,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Retou fòs</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ajoute retou fòs DirectInput. Lè ou chanje sa a oswa youn nan kantite yo, yon rapò HID senp ranplase pwòp rapò HID prereglaj la.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Sòti MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanal MIDI (1-16)</value></data>

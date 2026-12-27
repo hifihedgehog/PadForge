@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motori u ndal.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Gabim: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} nuk mund të krijohej.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} nuk mund të krijohej sepse është e hapur një kopje tjetër e PadForge, ndoshta në një llogari tjetër Windows. Mbyll atë kopje, pastaj rinis PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} nuk mund të krijohej sepse ky PC ka një drajver HIDMaestro më të ri se ai që mbështet ky PadForge. Përditëso PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Një pajisje nuk u hap, nuk u lexua ose nuk u përshtat. Regjistri i diagnostikimit e emërton.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} hasi një gabim. Regjistri i diagnostikimit ka shkakun.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Motori i hyrjes hasi një gabim. Regjistri i diagnostikimit ka shkakun.</value></data>
@@ -2220,7 +2222,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>JSON-i i nxjerrë i profilit nuk mund të analizohej. Asgjë nuk u ruajt.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalizo</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktivizon fushat e anashkalimit të identitetit dhe paraqitjes më poshtë. Kur është çaktivizuar, kontrolluesi virtual përdor identitetin e brendshëm dhe përshkruesin HID të profilit të zgjedhur pikërisht siç e dërgon HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Kthen çdo fushë anashkalimi te vlerat e katalogut të profilit aktual (Vargu i produktit, VID, PID, numrat e levave/këmbëzave/POV/butonave) dhe pastron shenjën e anashkalimit OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Kthen çdo fushë anashkalimi te vlerat e katalogut të profilit aktual (Vargu i produktit, VID, PID, numrat e levave/këmbëzave/POV/butonave, Force feedback) dhe pastron shenjën e anashkalimit OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Vargu i produktit</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Anashkalon vargun iProduct që OS ua raporton lojërave dhe joy.cpl. Përcakton FriendlyName në Device Manager kur nuk është caktuar përshkrim i veçantë.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Anashkalim OEM</value></data>
@@ -2228,6 +2230,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Shton force feedback DirectInput. Ndryshimi i këtij çelësi ose i njërit prej numrave e zëvendëson raportin HID të vetë paravendosjes me një raport të thjeshtë.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanali</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Dalja MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanali MIDI (1-16)</value></data>

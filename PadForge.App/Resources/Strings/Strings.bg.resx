@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Двигателят е спрян.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Грешка: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Неуспешно създаване на {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Неуспешно създаване на {0}, защото е отворено друго копие на PadForge, може би в друг акаунт в Windows. Затворете това копие, след което рестартирайте PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Неуспешно създаване на {0}, защото на този компютър има по-нов драйвер HIDMaestro, отколкото тази версия на PadForge поддържа. Актуализирайте PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Устройство не можа да бъде отворено, прочетено или съпоставено. Диагностичният журнал го назовава.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} срещна грешка. Диагностичният журнал съдържа причината.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Входният двигател срещна грешка. Диагностичният журнал съдържа причината.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Извлеченият JSON на профила не можа да бъде анализиран. Нищо не е записано.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Персонализиране</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Включва полетата по-долу за замяна на идентичността и подредбата. Когато е изключено, виртуалният контролер използва вградената идентичност и HID дескриптора на избрания профил точно както са доставени от HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Връща всяко поле за замяна към каталожните стойности на текущия профил (низ на продукта, VID, PID, брой стикове/спусъци/POV/бутони) и изчиства флага за замяна на OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Връща всяко поле за замяна към каталожните стойности на текущия профил (низ на продукта, VID, PID, брой стикове/спусъци/POV/бутони, Силова обратна връзка) и изчиства флага за замяна на OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Низ на продукта</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Заменя низа iProduct, който операционната система съобщава на игрите и на joy.cpl. Определя FriendlyName в диспечера на устройствата, когато не е зададено отделно описание.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Замяна на OEM</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Силова обратна връзка</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Добавя силова обратна връзка чрез DirectInput. Промяната на тази настройка или на някой от броевете заменя собствения HID отчет на предварителната настройка с обикновен отчет.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Канал</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI изход</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI канал (1-16)</value></data>

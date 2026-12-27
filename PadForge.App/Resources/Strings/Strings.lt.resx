@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Klaida: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nepavyko sukurti: {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Nepavyko sukurti: {0}, nes atidaryta kita „PadForge“ kopija, galbūt kitoje „Windows“ paskyroje. Uždarykite tą kopiją, tada paleiskite „PadForge“ iš naujo.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Nepavyko sukurti: {0}, nes šiame kompiuteryje yra naujesnė „HIDMaestro“ tvarkyklė, nei palaiko ši „PadForge“ versija. Atnaujinkite „PadForge“.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Nepavyko atidaryti, nuskaityti ar priskirti įrenginio. Diagnostikos žurnale nurodytas jo pavadinimas.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} susidūrė su klaida. Diagnostikos žurnale yra priežastis.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Įvesties variklis susidūrė su klaida. Diagnostikos žurnale yra priežastis.</value></data>
@@ -2208,7 +2210,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Nepavyko išanalizuoti išgauto profilio JSON. Niekas neišsaugota.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Tinkinti</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Įjungia toliau esančius tapatybės ir išdėstymo keitimo laukus. Kai išjungta, virtualus valdiklis naudoja pasirinkto profilio integruotą tapatybę ir HID deskriptorių tiksliai tokius, kokius pateikia „HIDMaestro“.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Grąžina visus keitimo laukus į dabartinio profilio katalogo reikšmes (produkto eilutė, VID, PID, svirtelių / gaidukų / POV / mygtukų skaičius) ir išvalo OEM keitimo žymą.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Grąžina visus keitimo laukus į dabartinio profilio katalogo reikšmes (produkto eilutė, VID, PID, svirtelių / gaidukų / POV / mygtukų skaičius, Jėgos grįžtamasis ryšys) ir išvalo OEM keitimo žymą.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produkto eilutė</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Pakeičia iProduct eilutę, kurią OS praneša žaidimams ir joy.cpl. Kai atskiras aprašas nenustatytas, nustato ir įrenginių tvarkytuvės FriendlyName.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM keitimas</value></data>
@@ -2216,6 +2218,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Jėgos grįžtamasis ryšys</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Prideda „DirectInput“ jėgos grįžtamąjį ryšį. Pakeitus šį nustatymą arba kurį nors iš skaičių, paties šablono HID ataskaita pakeičiama paprasta.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanalas</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI išvestis</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI kanalas (1-16)</value></data>

@@ -8,9 +8,11 @@ namespace PadForge.Common.Input
     /// <summary>
     /// Packs PadForge's input state (Gamepad + TouchpadState + MotionSnapshot +
     /// battery) into the canonical Sony USB Report 0x01 byte layout for either
-    /// DS4 or DualSense, so HM's <c>SubmitRawReport</c> can deliver a complete
-    /// input report with touchpad / gyro / accel / battery — fields that the
-    /// standard <c>HMGamepadState</c> surface doesn't model.
+    /// DS4 or DualSense, for HM's <c>SubmitRawReport</c>. <c>HMGamepadState</c>
+    /// has fields for touch, motion and battery too. It has none for the eight
+    /// trigger feedback bytes of a DualSense
+    /// (<see cref="ApplyDualSenseStatusBytes"/>), which only a raw report can
+    /// carry.
     ///
     /// <para>Two layouts are supported. Both ride Report ID 0x01 with a 64-byte
     /// total report size (= 63 bytes of data after HM prepends the Report ID
@@ -31,10 +33,10 @@ namespace PadForge.Common.Input
     /// PS5 pads).</item>
     /// </list>
     ///
-    /// <para>Pinned to HM v1.2.0 profile descriptors. If a future HM rev adds a
+    /// <para><see cref="ByProfileId"/> names the profiles these layouts fit. A
     /// new Sony profile ID with the same shape (USB Report 0x01, 64-byte
-    /// report), add it to <see cref="ByProfileId"/>. If a profile changes its
-    /// vendor-blob layout, the packer needs a per-profile branch.</para>
+    /// report) goes in there. If a profile changes its vendor-blob layout, the
+    /// packer needs a per-profile branch.</para>
     /// </summary>
     internal static class SonyReportPackers
     {

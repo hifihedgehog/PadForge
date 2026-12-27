@@ -195,6 +195,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Injini yamiswa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Kukanganisa: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} haina kugona kugadzirwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} haina kugona kugadzirwa nekuti imwe PadForge yakavhurika, zvichida mune imwe account ye-Windows. Vhara PadForge iyoyo, wobva watangazve PadForge ino.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} haina kugona kugadzirwa nekuti PC ino ine dhiraivha ye-HIDMaestro itsva kupfuura inotsigirwa ne-PadForge ino. Vandudza PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Mudziyo hauna kugona kuvhurwa, kuverengwa kana kumepwa. Rekodhi yekuongorora inoudoma.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} yasangana nedambudziko. Rekodhi yekuongorora ine chikonzero.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Injini yeinput yasangana nedambudziko. Rekodhi yekuongorora ine chikonzero.</value></data>
@@ -4596,4 +4598,6 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hapana input inovhura layer iyi parizvino. Pasi pe“Mamapping”, dzvanya kurudyi palayer yacho wosarudza “Gadzirisa activator”.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge inoendesa mbeva iyi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuridza kudedera pairi. Windows inobva yarega kushandisa mbeva iyi sepointer kusvikira dhiraivha yayo yadzorerwa. PadForge inofambisa pointer nayo chete kana PadForge iri kushanda uye mbeva yakapihwa kontiroura yenhema ye“Kibhodhi + mbeva”. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge inoendesa makiyi emimhanzi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuaverenga. Makiyi emedia neekurarisa ekibhodhi anobva arega kushanda mu-Windows, asi makiyi ayo ekunyora anoramba achishanda. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Inowedzera force feedback ye-DirectInput. Kuchinja izvi kana imwe yenhamba dziri pano kunotsiva HID report yegadziriro yacho neyakajairika.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Dzosera nzvimbo dzose dze-override kunhamba nemazita zviri mukatarogu yeprofile yazvino (Product String, VID, PID, nhamba dze-stick/trigger/POV/mabhatani, Force Feedback) uye bvisa chiratidzo che-OEM override.</value></data>
 </root>

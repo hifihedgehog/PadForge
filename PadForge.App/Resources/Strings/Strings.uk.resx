@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Рушій зупинено.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Помилка: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}: не вдалося створити.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}: не вдалося створити, оскільки відкрито ще одну копію PadForge, можливо, в іншому обліковому записі Windows. Закрийте ту копію, а потім перезапустіть PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}: не вдалося створити, оскільки на цьому ПК встановлено новіший драйвер HIDMaestro, ніж підтримує ця версія PadForge. Оновіть PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Пристрій не вдалося відкрити, прочитати або зіставити. Його назва є в журналі діагностики.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}: сталася помилка. Причину наведено в журналі діагностики.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>У рушії введення сталася помилка. Причину наведено в журналі діагностики.</value></data>
@@ -2215,7 +2217,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Не вдалося розібрати видобутий JSON профілю. Нічого не збережено.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Налаштувати</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Вмикає поля перевизначення ідентифікації та розкладки нижче. Коли вимкнено, віртуальний контролер використовує вбудовану ідентифікацію та дескриптор HID вибраного профілю точно так, як їх постачає HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Повертає всі поля перевизначення до каталожних значень поточного профілю (рядок продукту, VID, PID, кількість стіків, тригерів, POV і кнопок) та знімає прапорець перевизначення OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Повертає всі поля перевизначення до каталожних значень поточного профілю (рядок продукту, VID, PID, кількість стіків, тригерів, POV і кнопок, Силовий зворотний зв'язок) та знімає прапорець перевизначення OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Рядок продукту</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Перевизначає рядок iProduct, який ОС повідомляє іграм і joy.cpl. Визначає FriendlyName у Диспетчері пристроїв, якщо окремий опис не задано.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Перевизначення OEM</value></data>
@@ -2223,6 +2225,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Силовий зворотний зв'язок</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Додає силовий зворотний зв'язок DirectInput. Зміна цього параметра або однієї з кількостей замінює власний звіт HID пресета на простий.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Канал</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Вихід MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Канал MIDI (1-16)</value></data>

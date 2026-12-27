@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motoren er stoppet.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Feil: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} kunne ikke opprettes.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} kunne ikke opprettes fordi en annen forekomst av PadForge er åpen, kanskje i en annen Windows-konto. Lukk den forekomsten, og start deretter PadForge på nytt.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} kunne ikke opprettes fordi denne PC-en har en nyere HIDMaestro-driver enn denne versjonen av PadForge støtter. Oppdater PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>En enhet kunne ikke åpnes, leses eller tilordnes. Diagnoseloggen oppgir hvilken.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} støtte på en feil. Diagnoseloggen har årsaken.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Inndatamotoren støtte på en feil. Diagnoseloggen har årsaken.</value></data>
@@ -2349,7 +2351,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Kunne ikke tolke profil-JSON-en som ble trukket ut. Ingenting ble lagret.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Tilpass</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktiver feltene nedenfor for å overstyre identitet og oppsett. Når dette er av, bruker den virtuelle kontrolleren den innebygde identiteten og HID-beskrivelsen til den valgte profilen nøyaktig slik HIDMaestro leverer dem.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Sett alle overstyringsfelt tilbake til katalogverdiene for den gjeldende profilen (produktstreng, VID, PID, antall stikker/avtrekkere/POV-er/knapper) og fjern OEM-overstyringsflagget.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Sett alle overstyringsfelt tilbake til katalogverdiene for den gjeldende profilen (produktstreng, VID, PID, antall stikker/avtrekkere/POV-er/knapper, Force feedback) og fjern OEM-overstyringsflagget.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produktstreng</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Overstyrer iProduct-strengen som operativsystemet rapporterer til spill og joy.cpl. Styrer FriendlyName i Enhetsbehandling når ingen egen beskrivelse er angitt.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-overstyring</value></data>
@@ -2357,6 +2359,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Legger til force feedback via DirectInput. Hvis du endrer denne bryteren eller ett av antallene, erstattes forhåndsinnstillingens egen HID-rapport med en enkel og generell rapport.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-utgang</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-kanal (1-16)</value></data>

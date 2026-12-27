@@ -631,8 +631,11 @@ namespace PadForge.ViewModels
                 buttons = Models2D.NintendoPreviewMap.ButtonCount(profile.Id);
             }
             target.ButtonCount = buttons;
-            // A preset picked now sends its controls the way the device does.
+            // A preset picked now sends its controls the way the device does,
+            // and its own report with it.
             target.AxesThatCountDown = HMaestroProfileCatalog.AxesThatCountDownOn(profile);
+            target.KeepsPresetReport = true;
+            target.ForceFeedbackEnabled = HMaestroVirtualController.DescriptorHasPidFfbBlock(profile.DescriptorHex);
         }
 
         /// <summary>
@@ -861,13 +864,15 @@ namespace PadForge.ViewModels
                         RebuildMappings();
                         SyncMacroButtonStyle();
                         break;
-                    case nameof(ExtendedSlotConfig.ForceFeedbackEnabled):
-                    case nameof(ExtendedSlotConfig.Customize):
-                        // Bass Shakers rides the PID force feedback lane
-                        // (#236): the group follows the effective FFB state.
-                        RefreshRumbleAudioTabGate();
-                        break;
                 }
+                // Bass Shakers rides the PID force feedback lane (#236): the
+                // group follows the force feedback the controller has, which
+                // these decide together.
+                if (e.PropertyName is nameof(ExtendedSlotConfig.ThumbstickCount) or nameof(ExtendedSlotConfig.TriggerCount)
+                    or nameof(ExtendedSlotConfig.PovCount) or nameof(ExtendedSlotConfig.ButtonCount)
+                    or nameof(ExtendedSlotConfig.ForceFeedbackEnabled) or nameof(ExtendedSlotConfig.KeepsPresetReport)
+                    or nameof(ExtendedSlotConfig.Customize))
+                    RefreshRumbleAudioTabGate();
             }
         }
 
@@ -7945,13 +7950,13 @@ namespace PadForge.ViewModels
                     return true;
                 if (_outputType != VirtualControllerType.Extended)
                     return false;
-                // Mirrors the wire truth Step 5 builds: Customize on means
-                // the checkbox decides in both directions (the descriptor
-                // is rebuilt to match). Customize off means the catalog
-                // profile's own descriptor decides, and most catalog
-                // profiles ship without a PID block.
-                var cfg = ExtendedConfig;
-                if (cfg != null && cfg.Customize)
+                // Mirrors the wire truth Step 5 builds: on a report made from
+                // the counts the force feedback switch decides. On the
+                // preset's own report its descriptor does, and most presets
+                // ship without a PID block.
+                var profile = PadForge.Common.Input.HMaestroProfileCatalog
+                    .GetProfileById(ProfileId);
+                if (ExtendedConfig is { } cfg && cfg.SendsPlainReport(profile))
                     return cfg.ForceFeedbackEnabled;
                 // The Deck persona decodes its vendor feature writes straight
                 // into the slot's feedback pack, so it has a real source with
@@ -7961,8 +7966,6 @@ namespace PadForge.ViewModels
                 if (PadForge.Common.Input.HMaestroVirtualController
                         .DecodesFeedbackWithoutPidBlock(ProfileId))
                     return true;
-                var profile = PadForge.Common.Input.HMaestroProfileCatalog
-                    .GetProfileById(ProfileId);
                 return PadForge.Common.Input.HMaestroVirtualController
                     .DescriptorHasPidFfbBlock(profile?.DescriptorHex);
             }

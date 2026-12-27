@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Хөдөлгүүр зогслоо.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Алдаа: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}: үүсгэж чадсангүй.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}: үүсгэж чадсангүй, учир нь PadForge-ийн өөр нэг хувь нээлттэй байна, магадгүй өөр Windows бүртгэлд нээлттэй байж болно. Тэр хувийг хаагаад, дараа нь PadForge-ийг дахин эхлүүлнэ үү.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}: үүсгэж чадсангүй, учир нь энэ компьютерт байгаа HIDMaestro драйвер нь энэ PadForge-ийн дэмждэг хувилбараас шинэ байна. PadForge-ийг шинэчилнэ үү.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Төхөөрөмжийг нээх, унших эсвэл оноох боломжгүй байна. Аль төхөөрөмж болохыг оношилгооны бүртгэлээс харна уу.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} алдаатай тулгарлаа. Шалтгааныг оношилгооны бүртгэлээс харна уу.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Оролтын хөдөлгүүр алдаатай тулгарлаа. Шалтгааныг оношилгооны бүртгэлээс харна уу.</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Задалсан профайлын JSON-ыг уншиж чадсангүй. Юу ч хадгалагдсангүй.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Өөрчлөн тохируулах</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Доорх таних мэдээлэл болон бүтцийг дарж тохируулах талбаруудыг идэвхжүүлнэ. Унтраалттай үед виртуал контроллер сонгосон профайлын суурилагдсан таних мэдээлэл болон HID тодорхойлогчийг HIDMaestro-гийн нийлүүлсэн яг тэр хэвээр нь ашиглана.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Дарж тохируулах бүх талбарыг одоогийн профайлын каталогийн утгад (Бүтээгдэхүүний мөр, VID, PID, стик/гох/POV/товчны тоо) буцааж, OEM дарж тохируулах тугийг цэвэрлэнэ.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Дарж тохируулах бүх талбарыг одоогийн профайлын каталогийн утгад (Бүтээгдэхүүний мөр, VID, PID, стик/гох/POV/товчны тоо, Хүчний эргэх холбоо) буцааж, OEM дарж тохируулах тугийг цэвэрлэнэ.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Бүтээгдэхүүний мөр</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Үйлдлийн системийн тоглоомууд болон joy.cpl-д мэдээлдэг iProduct мөрийг дарж тохируулна. Тусдаа тайлбар тохируулаагүй үед Төхөөрөмжийн менежер дэх FriendlyName-ийг тодорхойлно.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM дарж тохируулах</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Хүчний эргэх холбоо</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput хүчний эргэх холбоог нэмнэ. Үүнийг эсвэл тоонуудын аль нэгийг өөрчилбөл бэлэн тохиргооны өөрийн HID тайлан энгийн тайлангаар солигдоно.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Суваг</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI гаралт</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI суваг (1-16)</value></data>

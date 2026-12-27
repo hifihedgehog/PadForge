@@ -270,6 +270,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Enjin i stop.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Problem: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>PadForge i no save mekem {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>PadForge i no save mekem {0} from we wan narafala kopi blong PadForge i open, ating long wan narafala Windows akaon. Klosem kopi ia, nao statem PadForge bakegen.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>PadForge i no save mekem {0} from we PC ia i gat wan HIDMaestro draeva we i niu moa long hemia we PadForge ia i save wok wetem. Apdeitem PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Wan divaes i no save open, ridim o mapem. Log blong daeagnostik i talem nem blong hem.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} i kasem wan eror. Log blong daeagnostik i talem from wanem.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Enjin blong input i kasem wan eror. Log blong daeagnostik i talem from wanem.</value></data>
@@ -1522,12 +1524,14 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>I no save ridim profael JSON we i tekemaot. I no seivem wan samting.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Jenisim</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Openem ol fil blong aedentiti mo leaut we i stap daon. Taem i of, virtual kontrola i yusum aedentiti mo HID descriptor blong profael we yu jusum, stret olsem HIDMaestro i sipim.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Putum bak evri override fil i go long ol katalog valiu blong profael blong naoia (Product String, VID, PID, ol namba blong stik/triga/POV/baten, Force feedback) mo klinim OEM override flag.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Nem blong prodak</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>I jenisim iProduct string we OS i ripotem long ol gem mo joy.cpl. I putum FriendlyName long Device Manager taem i no gat narafala diskripsen.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ovaraed</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>I ademap force feedback blong DirectInput. Sapos yu jenisim hemia o wan long ol namba, wan simpol ripot i tekem ples blong HID ripot blong preset ia.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Janel</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI autput</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI janel (1-16)</value></data>

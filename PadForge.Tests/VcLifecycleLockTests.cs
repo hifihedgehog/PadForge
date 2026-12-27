@@ -263,6 +263,7 @@ namespace PadForge.Tests
         [InlineData("Triggers")]
         [InlineData("Povs")]
         [InlineData("Buttons")]
+        [InlineData("KeepsPresetReport")]
         [InlineData("ForceFeedback")]
         [InlineData("VendorId")]
         [InlineData("ProductId")]
@@ -291,6 +292,7 @@ namespace PadForge.Tests
                 case "Triggers": im.SlotCustomLayouts[Pad].Triggers++; break;
                 case "Povs": im.SlotCustomLayouts[Pad].Povs++; break;
                 case "Buttons": im.SlotCustomLayouts[Pad].Buttons++; break;
+                case "KeepsPresetReport": im.SlotCustomLayouts[Pad].KeepsPresetReport = true; break;
                 case "ForceFeedback": im.SlotExtendedFfbEnabled[Pad] = false; break;
                 case "VendorId": im.SlotExtendedVendorId[Pad] = 0xCAFE; break;
                 case "ProductId": im.SlotExtendedProductId[Pad] = 1; break;

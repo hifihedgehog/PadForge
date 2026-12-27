@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Շարժիչը կեցաւ։</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Սխալ: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} չկրցաւ ստեղծուիլ։</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} չկրցաւ ստեղծուիլ, որովհետեւ PadForge-ի ուրիշ օրինակ մը բաց է, թերեւս Windows-ի ուրիշ հաշիւի մը մէջ։ Փակեցէք այդ օրինակը, ապա վերամեկնարկեցէք PadForge-ը։</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} չկրցաւ ստեղծուիլ, որովհետեւ այս համակարգիչին HIDMaestro վարիչը աւելի նոր է, քան այն տարբերակը, որուն հետ այս PadForge-ը կրնայ աշխատիլ։ Թարմացուցէք PadForge-ը։</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Սարք մը կարելի չեղաւ բանալ, կարդալ կամ նշանակել։ Ախտորոշման արձանագրութիւնը կը նշէ զայն։</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} սխալի մը հանդիպեցաւ։ Պատճառը ախտորոշման արձանագրութեան մէջ է։</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Մուտքի շարժիչը սխալի մը հանդիպեցաւ։ Պատճառը ախտորոշման արձանագրութեան մէջ է։</value></data>
@@ -2216,7 +2218,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Արտահանուած փրոֆիլին JSON-ը կարելի չեղաւ վերլուծել։ Ոչինչ պահուեցաւ։</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Անհատականացնել</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Միացուցէք ստորեւ գտնուող ինքնութեան եւ դասաւորութեան փոխարինման դաշտերը։ Անջատուած ըլլալու պարագային վիրթուալ կառավարիչը կը գործածէ ընտրուած փրոֆիլին ներկառուցուած ինքնութիւնը եւ HID նկարագրիչը ճիշդ այնպէս, ինչպէս HIDMaestro զանոնք կը մատակարարէ։</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Փոխարինման բոլոր դաշտերը վերադարձուցէք ներկայ փրոֆիլին ցուցակի արժէքներուն («Արտադրանքի տող», VID, PID, լծակներու/ձգաններու/POV-ներու/կոճակներու թիւեր) եւ մաքրեցէք OEM փոխարինման դրօշը։</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Փոխարինման բոլոր դաշտերը վերադարձուցէք ներկայ փրոֆիլին ցուցակի արժէքներուն («Արտադրանքի տող», VID, PID, լծակներու/ձգաններու/POV-ներու/կոճակներու թիւեր, Ուժային արձագանգ) եւ մաքրեցէք OEM փոխարինման դրօշը։</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Արտադրանքի տող</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Կը փոխարինէ iProduct տողը, որ գործառնական համակարգը կը յայտնէ խաղերուն եւ joy.cpl-ին։ Կը վարէ Device Manager-ի FriendlyName-ը, երբ առանձին նկարագրութիւն սահմանուած չէ։</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM փոխարինում</value></data>
@@ -2224,6 +2226,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Ուժային արձագանգ</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Կ'աւելցնէ DirectInput ուժային արձագանգ։ Այս ընտրանքը կամ թիւերէն մէկը փոխելը նախադրուածին սեփական HID զեկոյցը կը փոխարինէ պարզ զեկոյցով մը։</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Ալիք</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI ելք</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ալիք (1-16)</value></data>

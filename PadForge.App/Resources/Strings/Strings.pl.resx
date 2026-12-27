@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Zatrzymano silnik.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Błąd: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nie udało się utworzyć: {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Nie udało się utworzyć: {0}. Powodem jest inna otwarta kopia PadForge, być może na innym koncie Windows. Zamknij tamtą kopię, a następnie uruchom PadForge ponownie.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Nie udało się utworzyć: {0}. Ten komputer ma nowszy sterownik HIDMaestro niż obsługiwany przez tę wersję PadForge. Zaktualizuj PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Nie udało się otworzyć, odczytać lub zmapować urządzenia. Jego nazwa jest w dzienniku diagnostycznym.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}: wystąpił błąd. Przyczyna jest w dzienniku diagnostycznym.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Silnik wejścia napotkał błąd. Przyczyna jest w dzienniku diagnostycznym.</value></data>
@@ -2349,7 +2351,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Nie udało się przeanalizować wyodrębnionego profilu JSON. Niczego nie zapisano.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Dostosuj</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Włącza poniższe pola nadpisywania tożsamości i układu. Gdy opcja jest wyłączona, wirtualny kontroler używa wbudowanej tożsamości i deskryptora HID wybranego profilu dokładnie w postaci dostarczonej przez HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Przywraca we wszystkich polach nadpisań wartości katalogowe bieżącego profilu (Ciąg produktu, VID, PID, liczby drążków/spustów/POV/przycisków) i czyści flagę nadpisania OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Przywraca we wszystkich polach nadpisań wartości katalogowe bieżącego profilu (Ciąg produktu, VID, PID, liczby drążków/spustów/POV/przycisków, Force feedback) i czyści flagę nadpisania OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Ciąg produktu</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Nadpisuje ciąg iProduct, który system zgłasza grom i apletowi joy.cpl. Decyduje o nazwie FriendlyName w Menedżerze urządzeń, gdy nie ustawiono osobnego opisu.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Nadpisanie OEM</value></data>
@@ -2357,6 +2359,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Dodaje force feedback DirectInput. Zmiana tego ustawienia lub jednej z liczb powoduje zastąpienie własnego raportu HID presetu prostym raportem.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanał</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Wyjście MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanał MIDI (1-16)</value></data>

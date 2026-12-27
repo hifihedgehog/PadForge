@@ -186,6 +186,8 @@
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_Error_Format" xml:space="preserve"><value>Phoso: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ha e a kgona ho etswa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ha e a kgona ho etswa hobane kopi e nngwe ya PadForge e butswe, mohlomong akhaonteng e nngwe ya Windows. Kwala kopi eo, ebe o qala PadForge hape.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ha e a kgona ho etswa hobane PC ena e na le driver ya HIDMaestro e ntjha ho feta eo PadForge ena e e tshehetsang. Ntjhafatsa PadForge.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} e bile le phoso. Log ya diagnostics e bontsha sesosa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Enjene ya input e bile le phoso. Log ya diagnostics e bontsha sesosa.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL ha e a kgona ho qala. Log ya diagnostics e bontsha sesosa.</value></data>
@@ -5469,4 +5471,6 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset curve ya karabelo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekotong, dinotlolo tsa ditlhaku le dinomoro tseo ho seng mapping, macro kapa setting e nngwe e di balang di ngolwa e le senotlolo se le seng, mme tobetso ka nngwe e ngolwa ka nako ya yona. Senotlolo se seng le se seng se setseng, le senotlolo se seng le se seng se balwang ke mapping, macro kapa setting e nngwe, se ngolwa kamoo se tobeditsweng kateng.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Beha di-effect tsa feedback ya trigger ho controller ena. Di-trigger tsa yona ha di na di-motor, kahoo grip e lehlakoreng le tshwanang e bapala effect ka nngwe: ho otla ha nngwe moo kganetso ya trigger e robehang, di-tick tse nyane ha o ntse o hula kgahlanong le kganetso, le ho thothomela ka frequency ya hona. Di-effect tsa trigger tse tswang papading ho DualSense ya virtual di bapala ka bo tsona. Disetting tsa mona di eketsa layer eo o e behang ka bowena, e sebetsang ha papadi e sa ngole.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>E eketsa force feedback ya DirectInput. Ho fetola sena kapa e nngwe ya dipalo ho beha HID report e bonolo sebakeng sa HID report ya preset.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>E kgutlisetsa field e nngwe le e nngwe ya override ho boleng ba catalog ba profile ya jwale (Product String, VID, PID, dipalo tsa stick/trigger/POV/button, Force Feedback) mme e hlakola flag ya OEM override.</value></data>
 </root>

@@ -189,6 +189,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Yingini eyimiriziddwa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Ensobi: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} teyasobodde kukolebwa.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} teyasobodde kukolebwa kubanga PadForge endala eggule, oboolyawo mu akawunti endala eya Windows. Ggalawo PadForge eyo, oluvannyuma oggalewo PadForge eno ogiggulewo buto.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} teyasobodde kukolebwa kubanga kompyuta eno erina driver ya HIDMaestro empya okusinga eyo PadForge eno gy'esobola okukozesa. Teekamu PadForge esinga obupya.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ekyuma kimu tekyasobodde kuggulwawo, kusomebwa oba kutekebwako. Ebiwandiiko by'okukebera birimu erinnya lyakyo.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} efunye ensobi. Ensonga eri mu biwandiiko by'okukebera.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Yingini y'ebiyingizibwa efunye ensobi. Ensonga eri mu biwandiiko by'okukebera.</value></data>
@@ -3181,4 +3183,6 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tewali kiyingizibwa kiggulawo layer eno kati. Wansi wa Mappings, nyiga ku layer n'eppeesa lya mouse erya ddyo olonde Configure Activator.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ekyusa mouse eno n'egizza ku driver ya WinUSB eya Windows esobole okugikankanya. Olwo Windows erekera awo okukozesa mouse eno okutambuza akasonga okutuusa driver yaayo lw'ezzibwawo. PadForge etambuza akasonga ng'ekozesa mouse eno nga PadForge ekola era nga mouse eweereddwa virtual controller ya Kiibodi + Mouse lwokka. Osobola okuzzaawo driver ya Windows ku lupapula luno ekiseera kyonna.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge ekyusa ebisumuluzo by'omuziki n'ebizza ku driver ya WinUSB eya Windows esobole okubisoma. Olwo ebisumuluzo bya kiibodi eno ebya media n'eby'okwebasa birekera awo okukola mu Windows, naye ebisumuluzo byayo eby'okuwandiika bisigala bikola. Osobola okuzzaawo driver ya Windows ku lupapula luno ekiseera kyonna.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Kyongerako force feedback ya DirectInput. Bw'okyusa kino oba ogumu ku miwendo, HID report ya preset yennyini eggyibwawo n'esikizibwa eya bulijjo.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Zzaayo buli kifo kya override ku miwendo gya katalogu egya profile eriwo kati (Product String, VID, PID, emiwendo gya stick/trigger/POV/button, Force Feedback) era oggyewo akabonero ka OEM override.</value></data>
 </root>

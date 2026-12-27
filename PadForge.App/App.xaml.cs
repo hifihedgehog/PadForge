@@ -73,14 +73,11 @@ namespace PadForge
         /// Background task sweeping HIDMaestro virtual controllers orphaned
         /// by a prior session that didn't cleanly dispose (crash, force-kill,
         /// power loss). Kicked off during OnStartup so the main window can
-        /// render immediately. Nothing awaits it for correctness anymore
-        /// (an earlier InitializeSdl await was removed when the SDL3 fork
-        /// grew its own HM filter; round 33, C3 retired the stale claim
-        /// here): the ordering property lives INSIDE the task, which ends
-        /// with a bounded wait (up to 5 s) for the HIDMAESTRO devnodes to
-        /// be genuinely ABSENT, so a same-session VC create cannot adopt a
-        /// dying node, and logs ORPHANSWEEP when one lingers past the
-        /// bound. MainWindow only watches it to show the startup overlay.
+        /// render immediately. Nothing awaits it: the SDL3 fork filters the
+        /// virtual controllers out by itself, and HIDMaestro's create removes
+        /// what an ended program left under its own key. MainWindow watches it
+        /// to show the startup overlay, and the USB/IP guard reads whether it
+        /// still runs (InputManager.LaunchSweepPending).
         /// </summary>
         public static System.Threading.Tasks.Task OrphanSweepTask { get; private set; }
 
@@ -482,23 +479,14 @@ namespace PadForge
             // (owner report 2026-08-08).
             OrphanSweepTask = System.Threading.Tasks.Task.Run(() =>
             {
+                // Nothing is waited for after it. The sweep waits for each
+                // removal itself, and a create removes what an ended program
+                // left under its own key first (HIDMaestro docs/MIGRATION.md).
+                // A HIDMaestro device present afterwards belongs to a program
+                // that runs, and waiting for it to go kept the overlay up for
+                // 5 s at every start beside such a program.
                 try { PadForge.Common.Input.HMaestroVirtualController.SweepVirtualControllers(); }
                 catch { /* Best effort. Continue without the sweep. */ }
-                // HM#38 consumer-side ordering hygiene: RemoveAll returns when
-                // the CALL completes, not when PnP removal completes, and a
-                // create racing an in-flight removal was one of the freeze's
-                // trigger windows. Wait (bounded) for the devnodes to actually
-                // be gone before the first enumeration proceeds. Purely an
-                // ordering barrier: with the v1.3.22 driver the freeze itself
-                // is structurally fixed, and if something genuinely cannot be
-                // removed we log and proceed rather than block startup.
-                for (int i = 0; i < 25; i++)
-                {
-                    if (!Common.SetupApiInterop.AnyPresentHidMaestroDevice()) return;
-                    System.Threading.Thread.Sleep(200);
-                }
-                PadForge.Engine.SdlDiagLog.WriteLine(
-                    "ORPHANSWEEP devnodes still present after 5 s; proceeding");
             });
 
             // Apply the normal PS3-family filter policy in the background.

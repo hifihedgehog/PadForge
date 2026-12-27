@@ -288,6 +288,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motore arrestato.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Errore: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Non è stato possibile creare {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Non è stato possibile creare {0} perché è aperta un'altra copia di PadForge, forse in un altro account Windows. Chiudi quella copia, quindi riavvia PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Non è stato possibile creare {0} perché questo PC ha un driver HIDMaestro più recente di quello supportato da questa versione di PadForge. Aggiorna PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Impossibile aprire, leggere o mappare un dispositivo. Il log diagnostico lo indica.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ha riscontrato un errore. Il log diagnostico ne riporta la causa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Il motore di input ha riscontrato un errore. Il log diagnostico ne riporta la causa.</value></data>
@@ -1251,7 +1253,7 @@ Una copia della versione precedente si trova in questa cartella: {1}</value></da
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Impossibile analizzare il JSON del profilo estratto. Nulla è stato salvato.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalizza</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Abilita i campi di sostituzione di identità e layout qui sotto. Se disattivato, il controller virtuale usa l'identità integrata e il descrittore HID del profilo selezionato esattamente come distribuito da HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ripristina tutti i campi di sostituzione ai valori del catalogo del profilo attuale (nome prodotto, VID, PID, numero di levette/grilletti/POV/pulsanti) e disattiva la sostituzione OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ripristina tutti i campi di sostituzione ai valori del catalogo del profilo attuale (nome prodotto, VID, PID, numero di levette/grilletti/POV/pulsanti, Force Feedback) e disattiva la sostituzione OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Nome prodotto</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Sostituisce la stringa iProduct che il sistema operativo segnala ai giochi e a joy.cpl. Determina il FriendlyName in Gestione dispositivi quando non è impostata una descrizione separata.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Sostituisci OEM</value></data>
@@ -1259,6 +1261,7 @@ Una copia della versione precedente si trova in questa cartella: {1}</value></da
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Aggiunge il Force Feedback DirectInput. La modifica di questa opzione o di uno dei conteggi sostituisce il report HID proprio del preset con uno generico.</value></data>
   <data name="About_Testimony" xml:space="preserve"><value>Un invito</value></data>
   <data name="About_TestimonyScripture" xml:space="preserve"><value>«E noi parliamo di Cristo, gioiamo in Cristo, predichiamo il Cristo, profetizziamo di Cristo e scriviamo secondo le nostre profezie affinché i nostri figlioli possano sapere a quale fonte possono rivolgersi per la remissione dei loro peccati.»</value></data>
   <data name="About_TestimonyRef" xml:space="preserve"><value>2 Nefi 25:26</value></data>

@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ಎಂಜಿನ್ ನಿಂತಿದೆ.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>ದೋಷ: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ PadForge-ನ ಇನ್ನೊಂದು ಪ್ರತಿ ತೆರೆದಿದೆ, ಬಹುಶಃ ಬೇರೊಂದು Windows ಖಾತೆಯಲ್ಲಿ. ಆ ಪ್ರತಿಯನ್ನು ಮುಚ್ಚಿ, ನಂತರ PadForge ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಏಕೆಂದರೆ ಈ PadForge ಬೆಂಬಲಿಸುವುದಕ್ಕಿಂತ ಹೊಸದಾದ HIDMaestro ಡ್ರೈವರ್ ಈ PC ಯಲ್ಲಿದೆ. PadForge ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ಒಂದು ಸಾಧನವನ್ನು ತೆರೆಯಲು, ಓದಲು ಅಥವಾ ಮ್ಯಾಪ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಲಾಗ್‌ನಲ್ಲಿ ಅದರ ಹೆಸರಿದೆ.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ನಲ್ಲಿ ದೋಷ ಉಂಟಾಯಿತು. ಕಾರಣ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಲಾಗ್‌ನಲ್ಲಿದೆ.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ಇನ್‌ಪುಟ್ ಎಂಜಿನ್‌ನಲ್ಲಿ ದೋಷ ಉಂಟಾಯಿತು. ಕಾರಣ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ ಲಾಗ್‌ನಲ್ಲಿದೆ.</value></data>
@@ -2213,7 +2215,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>ಹೊರತೆಗೆದ ಪ್ರೊಫೈಲ್ JSON ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಏನನ್ನೂ ಉಳಿಸಿಲ್ಲ.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>ಕಸ್ಟಮೈಸ್</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>ಕೆಳಗಿನ ಗುರುತು ಮತ್ತು ವಿನ್ಯಾಸ ಅತಿಕ್ರಮಣ ಕ್ಷೇತ್ರಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ. ಆಫ್ ಇರುವಾಗ, ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಆರಿಸಿದ ಪ್ರೊಫೈಲ್‌ನ ಅಂತರ್ನಿರ್ಮಿತ ಗುರುತು ಮತ್ತು HID ಡಿಸ್ಕ್ರಿಪ್ಟರ್ ಅನ್ನು HIDMaestro ಒದಗಿಸಿದಂತೆಯೇ ಬಳಸುತ್ತದೆ.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ಪ್ರತಿ ಅತಿಕ್ರಮಣ ಕ್ಷೇತ್ರವನ್ನು ಪ್ರಸ್ತುತ ಪ್ರೊಫೈಲ್‌ನ ಕ್ಯಾಟಲಾಗ್ ಮೌಲ್ಯಗಳಿಗೆ (ಉತ್ಪನ್ನ ಸ್ಟ್ರಿಂಗ್, VID, PID, ಸ್ಟಿಕ್/ಟ್ರಿಗರ್/POV/ಬಟನ್ ಸಂಖ್ಯೆಗಳು) ಮರಳಿಸಿ ಮತ್ತು OEM ಅತಿಕ್ರಮಣ ಫ್ಲ್ಯಾಗ್ ತೆರವುಗೊಳಿಸಿ.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ಪ್ರತಿ ಅತಿಕ್ರಮಣ ಕ್ಷೇತ್ರವನ್ನು ಪ್ರಸ್ತುತ ಪ್ರೊಫೈಲ್‌ನ ಕ್ಯಾಟಲಾಗ್ ಮೌಲ್ಯಗಳಿಗೆ (ಉತ್ಪನ್ನ ಸ್ಟ್ರಿಂಗ್, VID, PID, ಸ್ಟಿಕ್/ಟ್ರಿಗರ್/POV/ಬಟನ್ ಸಂಖ್ಯೆಗಳು, ಫೋರ್ಸ್ ಫೀಡ್‌ಬ್ಯಾಕ್) ಮರಳಿಸಿ ಮತ್ತು OEM ಅತಿಕ್ರಮಣ ಫ್ಲ್ಯಾಗ್ ತೆರವುಗೊಳಿಸಿ.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ಉತ್ಪನ್ನ ಸ್ಟ್ರಿಂಗ್</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS ಆಟಗಳಿಗೆ ಮತ್ತು joy.cpl ಗೆ ವರದಿ ಮಾಡುವ iProduct ಸ್ಟ್ರಿಂಗ್ ಅನ್ನು ಅತಿಕ್ರಮಿಸುತ್ತದೆ. ಪ್ರತ್ಯೇಕ ವಿವರಣೆ ಹೊಂದಿಸದಿದ್ದಾಗ Device Manager FriendlyName ಅನ್ನು ನಡೆಸುತ್ತದೆ.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ಅತಿಕ್ರಮಣ</value></data>
@@ -2221,6 +2223,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ಫೋರ್ಸ್ ಫೀಡ್‌ಬ್ಯಾಕ್</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput ಫೋರ್ಸ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಅನ್ನು ಸೇರಿಸುತ್ತದೆ. ಇದನ್ನು ಅಥವಾ ಸಂಖ್ಯೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಬದಲಾಯಿಸಿದರೆ ಪ್ರೀಸೆಟ್‌ನ ಸ್ವಂತ HID ವರದಿಯ ಬದಲಿಗೆ ಒಂದು ಸರಳ ವರದಿ ಬರುತ್ತದೆ.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ಚಾನಲ್</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI ಔಟ್‌ಪುಟ್</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ಚಾನಲ್ (1-16)</value></data>

@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ເອັນຈິນຢຸດແລ້ວ.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>ຂໍ້ຜິດພາດ: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>ບໍ່ສາມາດສ້າງ {0} ໄດ້.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>ບໍ່ສາມາດສ້າງ {0} ໄດ້ ເພາະມີ PadForge ອີກໂຕໜຶ່ງເປີດຢູ່, ອາດຈະຢູ່ໃນບັນຊີ Windows ອື່ນ. ປິດ PadForge ໂຕນັ້ນ ແລ້ວປິດ ແລະ ເປີດ PadForge ນີ້ຄືນໃໝ່.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>ບໍ່ສາມາດສ້າງ {0} ໄດ້ ເພາະ PC ນີ້ມີໄດຣເວີ HIDMaestro ທີ່ໃໝ່ກວ່າທີ່ PadForge ນີ້ຮອງຮັບ. ອັບເດດ PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ບໍ່ສາມາດເປີດ, ອ່ານ ຫຼື ແມັບອຸປະກອນໜຶ່ງໄດ້. ບັນທຶກການວິນິດໄສລະບຸຊື່ອຸປະກອນນັ້ນໄວ້.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ເກີດຂໍ້ຜິດພາດ. ບັນທຶກການວິນິດໄສມີສາເຫດ.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ເອັນຈິນອິນພຸດເກີດຂໍ້ຜິດພາດ. ບັນທຶກການວິນິດໄສມີສາເຫດ.</value></data>
@@ -2215,7 +2217,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>ບໍ່ສາມາດແຍກວິເຄາະ JSON ຂອງໂປຣໄຟລ໌ທີ່ດຶງອອກມາໄດ້. ບໍ່ມີຫຍັງຖືກບັນທຶກ.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>ປັບແຕ່ງ</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>ເປີດໃຊ້ການກຳນົດແທນຕົວຕົນ ແລະ ໂຄງຮ່າງດ້ານລຸ່ມ. ເມື່ອປິດ, ຕົວຄວບຄຸມສະເໝືອນຈະໃຊ້ຕົວຕົນ ແລະ HID descriptor ໃນຕົວຂອງໂປຣໄຟລ໌ທີ່ເລືອກ ຕາມທີ່ HIDMaestro ສະໜອງມາທຸກປະການ.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ຄືນທຸກຄ່າທີ່ກຳນົດແທນກັບໄປເປັນຄ່າໃນລາຍການຂອງໂປຣໄຟລ໌ປັດຈຸບັນ (ສະຕຣິງຜະລິດຕະພັນ, VID, PID, ຈຳນວນສະຕິກ/ທຣິກເກີ/POV/ປຸ່ມ) ແລະ ລຶບລ້າງການກຳນົດແທນ OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ຄືນທຸກຄ່າທີ່ກຳນົດແທນກັບໄປເປັນຄ່າໃນລາຍການຂອງໂປຣໄຟລ໌ປັດຈຸບັນ (ສະຕຣິງຜະລິດຕະພັນ, VID, PID, ຈຳນວນສະຕິກ/ທຣິກເກີ/POV/ປຸ່ມ, ແຮງສະທ້ອນກັບ) ແລະ ລຶບລ້າງການກຳນົດແທນ OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ສະຕຣິງຜະລິດຕະພັນ</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>ກຳນົດແທນສະຕຣິງ iProduct ທີ່ OS ລາຍງານໃຫ້ເກມ ແລະ joy.cpl. ໃຊ້ເປັນ FriendlyName ໃນ Device Manager ເມື່ອບໍ່ໄດ້ຕັ້ງຄຳອະທິບາຍແຍກຕ່າງຫາກ.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>ກຳນົດແທນ OEM</value></data>
@@ -2223,6 +2225,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ແຮງສະທ້ອນກັບ</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>ເພີ່ມແຮງສະທ້ອນກັບ DirectInput. ການປ່ຽນຄ່ານີ້ ຫຼື ຈຳນວນໃດໜຶ່ງ ຈະແທນທີ່ລາຍງານ HID ຂອງພຣີເຊັດເອງ ດ້ວຍລາຍງານແບບທົ່ວໄປທີ່ລຽບງ່າຍ.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ຊ່ອງສັນຍານ</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>ເອົາພຸດ MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>ຊ່ອງສັນຍານ MIDI (1-16)</value></data>

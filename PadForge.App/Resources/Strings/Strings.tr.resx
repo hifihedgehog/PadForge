@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor durduruldu.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hata: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} oluşturulamadı.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} oluşturulamadı çünkü PadForge'un başka bir kopyası açık, belki de başka bir Windows hesabında. O kopyayı kapatın, ardından PadForge'u yeniden başlatın.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} oluşturulamadı çünkü bu bilgisayarda bu PadForge sürümünün desteklediğinden daha yeni bir HIDMaestro sürücüsü var. PadForge'u güncelleyin.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Bir aygıt açılamadı, okunamadı veya eşlenemedi. Tanılama günlüğünde adı yazıyor.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} bir hatayla karşılaştı. Nedeni tanılama günlüğünde.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Giriş motoru bir hatayla karşılaştı. Nedeni tanılama günlüğünde.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Çıkarılan profil JSON'u ayrıştırılamadı. Hiçbir şey kaydedilmedi.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Özelleştir</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aşağıdaki kimlik ve düzen geçersiz kılma alanlarını etkinleştirir. Kapalıyken sanal kontrolcü, seçili profilin yerleşik kimliğini ve HID tanımlayıcısını HIDMaestro ile geldiği haliyle kullanır.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Tüm geçersiz kılma alanlarını geçerli profilin katalog değerlerine (Ürün dizesi, VID, PID, çubuk/tetik/POV/düğme sayıları) döndürür ve OEM geçersiz kılma bayrağını temizler.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Tüm geçersiz kılma alanlarını geçerli profilin katalog değerlerine (Ürün dizesi, VID, PID, çubuk/tetik/POV/düğme sayıları, Kuvvet geri bildirimi) döndürür ve OEM geçersiz kılma bayrağını temizler.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Ürün dizesi</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>İşletim sisteminin oyunlara ve joy.cpl'ye bildirdiği iProduct dizesini geçersiz kılar. Ayrı bir açıklama ayarlanmadığında Aygıt Yöneticisi'ndeki FriendlyName değerini belirler.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM geçersiz kılma</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Kuvvet geri bildirimi</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput kuvvet geri bildirimi ekler. Bunu veya sayılardan birini değiştirmek, ön ayarın kendi HID raporunun yerine sade bir rapor koyar.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI çıkışı</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI kanalı (1-16)</value></data>

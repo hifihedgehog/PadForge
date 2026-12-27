@@ -126,6 +126,27 @@ public sealed class PresetStickRowTests : IDisposable
         return (parts[0], parts[1]);
     }
 
+    /// <summary>The buttons 2.4.3 counted on the presets that have another
+    /// number since.</summary>
+    private static readonly Dictionary<string, int> Buttons243 = new()
+    {
+        ["logitech-g-pro-ps"] = 25, ["logitech-g-pro-xbox"] = 14, ["logitech-g920"] = 14, ["logitech-g923-xbox"] = 14,
+        ["thrustmaster-t-flight-hotas-one"] = 14,
+    };
+
+    /// <summary>What a settings file through 7.0.0 holds of a controller on
+    /// this preset whose counts nobody changed. The force feedback switch stood
+    /// on for every preset.</summary>
+    private static ExtendedSlotConfigData Stored700(HMProfile preset, bool customize)
+    {
+        var (sticks, triggers) = SavedLists(preset);
+        return new ExtendedSlotConfigData
+        {
+            ThumbstickCount = sticks.Length / 2, TriggerCount = triggers.Length, PovCount = preset.HasHat ? 1 : 0,
+            ButtonCount = Buttons243.TryGetValue(preset.Id, out int had) ? had : preset.ButtonCount, Customize = customize,
+        };
+    }
+
     /// <summary>The page of a controller that was saved with the sticks and
     /// triggers HIDMaestro listed for its preset then. It keeps their
     /// number.</summary>
@@ -136,6 +157,7 @@ public sealed class PresetStickRowTests : IDisposable
         page.ExtendedConfig.TriggerCount = 0;
         page.ExtendedConfig.ThumbstickCount = sticks.Length / 2;
         page.ExtendedConfig.TriggerCount = triggers.Length;
+        if (Buttons243.TryGetValue(preset.Id, out int buttons)) page.ExtendedConfig.ButtonCount = buttons;
         page.ExtendedConfig.AxesThatCountDown = "";
         Assert.Equal((sticks.Length / 2, triggers.Length), (page.ExtendedConfig.ThumbstickCount, page.ExtendedConfig.TriggerCount));
         return page;
@@ -152,11 +174,20 @@ public sealed class PresetStickRowTests : IDisposable
         };
     }
 
-    /// <summary>The controller the engine builds for the page.</summary>
-    private HMaestroVirtualController Controller(PadViewModel page, bool customize)
+    /// <summary>The controller the engine builds for the page. With Customize
+    /// on it is one saved that way through 7.0.0, whose report is made from the
+    /// page's counts.</summary>
+    private HMaestroVirtualController Controller(PadViewModel page, bool customize) => Build(page, customize, Layout(page), "", false, 0, 0);
+
+    /// <summary>The controller the engine builds for the page with Customize
+    /// on, under this name and these IDs.</summary>
+    private HMaestroVirtualController Customized(PadViewModel page, string name = "", int vid = 0, int pid = 0)
+        => Build(page, true, Layout(page) with { KeepsPresetReport = page.ExtendedConfig.KeepsPresetReport }, name, page.ExtendedConfig.ForceFeedbackEnabled, vid, pid);
+
+    private HMaestroVirtualController Build(PadViewModel page, bool customize, CustomControllerLayout layout, string name, bool forceFeedback, int vid, int pid)
     {
         object build = Activator.CreateInstance(typeof(InputManager).GetNestedType("ExtendedBuild", BindingFlags.NonPublic)!,
-            customize, false, "", Layout(page), false, 0, 0);
+            customize, false, name, layout, forceFeedback, vid, pid);
         using var engine = new InputManager();
         return (HMaestroVirtualController)typeof(InputManager).GetMethod("CreateHMaestroController", Own)!
             .Invoke(engine, new[] { Extended, page.ProfileId, Slot, build })!;
@@ -208,8 +239,7 @@ public sealed class PresetStickRowTests : IDisposable
     private static HMAxis TurnOf(HMProfile wheel, bool customize) => customize ? HMAxis.X : wheel.AsWheel().Wheel.Axis;
 
     /// <summary>Every wheel's first stick turns the wheel, on the preset as
-    /// it is and with Customize on, where the report is built from the page's
-    /// counts.</summary>
+    /// it is and on a report built from the page's counts.</summary>
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
@@ -297,17 +327,20 @@ public sealed class PresetStickRowTests : IDisposable
     /// wheel's, on a new controller and on a saved one, and no other row. A
     /// mouse records on it as the wheel's travel.</summary>
     [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void TheRecorderKnowsTheRowThatTurnsTheWheel(bool customize)
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    [InlineData(true, false)]
+    public void TheRecorderKnowsTheRowThatTurnsTheWheel(bool customize, bool keepsPresetReport)
     {
         var differ = new List<string>();
         foreach (var preset in Presets)
             foreach (var page in new[] { Page(preset.Id), Saved(preset) })
             {
                 page.ExtendedConfig.Customize = customize;
+                page.ExtendedConfig.KeepsPresetReport = keepsPresetReport;
+                var controller = customize ? Customized(page) : Controller(page, false);
                 var turn = preset.AsWheel()?.Wheel == null ? Array.Empty<string>()
-                    : Rows(page, Controller(page, customize)).Where(row => row.Moved.Contains(TurnOf(preset, customize))).Select(row => row.Row).ToArray();
+                    : Rows(page, controller).Where(row => row.Moved.Contains(TurnOf(preset, controller.ReportFromCounts))).Select(row => row.Row).ToArray();
                 var sticks = page.GetSteerableSticks();
                 var known = sticks.SelectMany((stick, i) => new[] { (Row: $"Stick {i + 1} X", Target: stick.XTarget), (Row: $"Stick {i + 1} Y", Target: stick.YTarget) })
                     .Where(row => RecorderService.IsVirtualWheelSteeringRow(page.Mappings.Single(m => m.TargetSettingName == row.Target)))
@@ -660,12 +693,13 @@ public sealed class PresetStickRowTests : IDisposable
 
     /// <summary>The Saitek X52 has 34 buttons and a report of 14 bytes with
     /// fields of 11, 10 and 8 bits. Its state goes to HIDMaestro, which knows
-    /// that report. With Customize on, the report is made from the counts, and
-    /// PadForge lays out its 20 bytes.</summary>
+    /// that report, under another name too. Where the report is made from the
+    /// counts, PadForge lays out its 20 bytes.</summary>
     [Theory]
-    [InlineData(false, "a state")]
-    [InlineData(true, "a report of 20 bytes")]
-    public void APresetsOwnReportIsHidMaestrosToMake(bool customize, string handed)
+    [InlineData(false, true, "a state")]
+    [InlineData(true, true, "a state")]
+    [InlineData(true, false, "a report of 20 bytes")]
+    public void APresetsOwnReportIsHidMaestrosToMake(bool customize, bool keepsPresetReport, string handed)
     {
         var (settings, devices) = (SettingsManager.UserSettings, SettingsManager.UserDevices);
         var (created, enabled) = (SettingsManager.SlotCreated, SettingsManager.SlotEnabled);
@@ -681,8 +715,9 @@ public sealed class PresetStickRowTests : IDisposable
             SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = device, MapTo = Slot });
 
             var page = Page("saitek-x52");
+            page.ExtendedConfig.KeepsPresetReport = keepsPresetReport;
             var said = new Handed();
-            using var controller = Controller(page, customize);
+            using var controller = customize ? Customized(page, "Another name") : Controller(page, false);
             controller.CreateControllerSeam = (_, _) => null;
             controller.SubmitTargetSeam = () => said;
             controller.Connect();
@@ -709,7 +744,7 @@ public sealed class PresetStickRowTests : IDisposable
     }
 
     /// <summary>A report PadForge lays out is as long as the one the
-    /// controller has, on every preset with Customize on.</summary>
+    /// controller has, on every preset.</summary>
     [Fact]
     public void AReportMadeFromTheCountsHasTheLengthOfTheOneLaidOut()
     {
@@ -728,5 +763,236 @@ public sealed class PresetStickRowTests : IDisposable
         Assert.Equal(Array.Empty<string>(), other);
         Assert.True(seen > 0);
         Assert.All(Presets, preset => Assert.False(Controller(Page(preset.Id), false).ReportFromCounts));
+    }
+
+    // ── What Customize does to the report ──
+
+    private static bool HasForceFeedback(HMProfile profile) => HMaestroVirtualController.DescriptorHasPidFfbBlock(profile.DescriptorHex);
+
+    /// <summary>Whether PadForge lays out the preset's own frames, by its
+    /// id.</summary>
+    private static bool HasItsOwnPacker(HMProfile preset)
+        => ValveReportPackers.ForProfile(preset.Id) != null || SInputReportPacker.IsSInputProfile(preset.Id);
+
+    /// <summary>A game tells a product by its IDs and reads the report it knows
+    /// from that product. So a customized controller keeps its preset's report
+    /// under another name and other IDs. A count or a force feedback switch
+    /// that is not the preset's gives it a plain one, but for the presets whose
+    /// frames PadForge lays out itself.</summary>
+    [Fact]
+    public void ACustomizedControllerKeepsItsPresetsReport()
+    {
+        var wrong = new List<string>();
+        int own = 0, plain = 0;
+        foreach (var preset in HMaestroProfileCatalog.ExtendedProfiles)
+        {
+            var page = Page(preset.Id);
+            var config = page.ExtendedConfig;
+            config.Customize = true;
+            HMProfile Made(string how, HMaestroVirtualController controller, bool keeps)
+            {
+                var built = Built(controller);
+                if (keeps) own++; else plain++;
+                bool right = keeps
+                    ? !controller.ReportFromCounts && built.DescriptorHex == preset.DescriptorHex && (built.Layout == null) == (preset.Layout == null)
+                        && built.AxesThatCountDown.SequenceEqual(preset.AxesThatCountDown) && built.ButtonCount == preset.ButtonCount
+                        && built.AvailableAxes.SequenceEqual(preset.AvailableAxes)
+                    : controller.ReportFromCounts && built.DescriptorHex != preset.DescriptorHex && built.Layout == null;
+                if (!right) wrong.Add($"{preset.Id} {how}");
+                return built;
+            }
+
+            Made("as picked", Customized(page), true);
+            var named = Made("under another name", Customized(page, "Another name"), true);
+            if (named.ProductString != "Another name") wrong.Add($"{preset.Id} has the name {named.ProductString}");
+            var numbered = Made("under other IDs", Customized(page, vid: 0x1234, pid: 0x5678), true);
+            if ((numbered.VendorId, numbered.ProductId) != (0x1234, 0x5678)) wrong.Add($"{preset.Id} has the IDs {numbered.VendorId:X4}:{numbered.ProductId:X4}");
+
+            bool packed = HasItsOwnPacker(preset);
+            int buttons = config.ButtonCount;
+            // A plain report has its buttons in whole bytes.
+            config.ButtonCount = buttons > 64 ? buttons - 8 : buttons + 8;
+            Made("with another number of buttons", Customized(page), packed);
+            config.ButtonCount = buttons;
+            config.ForceFeedbackEnabled = !config.ForceFeedbackEnabled;
+            var switched = Made("with the force feedback switched over", Customized(page), packed);
+            if (HasForceFeedback(switched) != (packed ? HasForceFeedback(preset) : config.ForceFeedbackEnabled)) wrong.Add($"{preset.Id} has the wrong force feedback");
+        }
+        Assert.True(wrong.Count == 0, string.Join("\n", wrong));
+        Assert.True(own > 0 && plain > 0);
+    }
+
+    /// <summary>The presets whose saved controllers have no counts that say
+    /// what they were: HIDMaestro 2.4.3 listed no stick and no pedal for the
+    /// first eight, and the Formula Vibration's one trigger is an axis it no
+    /// longer has.</summary>
+    private static readonly string[] SavedWithoutLists =
+    {
+        "logitech-driving-force", "logitech-driving-force-pro", "logitech-g-pro-ps", "logitech-gt-force", "logitech-momo-force", "logitech-momo-racing",
+        "logitech-wingman-formula-gp", "steelseries-srws1", "logitech-formula-vibration",
+    };
+
+    /// <summary>A controller saved through 7.0.0 with Customize off sent its
+    /// preset's own report. It keeps that one when it gets another name now, and
+    /// its rows go on moving what they moved. A user who switched force
+    /// feedback off gets the plain report without it, as in 7.0.0.</summary>
+    [Fact]
+    public void ASavedControllerKeepsItsPresetsReportUnderAnotherName()
+    {
+        var plain = new List<string>();
+        var wrong = new List<string>();
+        foreach (var preset in Presets)
+        {
+            var page = Page(preset.Id);
+            page.TakeStoredExtendedConfig(Stored700(preset, customize: false));
+            string Moved(HMaestroVirtualController controller) => string.Join(", ", Rows(page, controller).Select(row => $"{row.Row} {string.Join("+", row.Moved)}"));
+            string before = Moved(Controller(page, false));
+            page.ExtendedConfig.Customize = true;
+            if (page.ExtendedConfig.ForceFeedbackEnabled != HasForceFeedback(preset)) wrong.Add($"{preset.Id} has its force feedback switch at {page.ExtendedConfig.ForceFeedbackEnabled}");
+            var controller = Customized(page, "Another name");
+            if (controller.ReportFromCounts) plain.Add(preset.Id);
+            else if (Built(controller).DescriptorHex != preset.DescriptorHex || Moved(controller) != before) wrong.Add($"{preset.Id}: [{before}] and [{Moved(controller)}]");
+
+            var off = Stored700(preset, customize: false);
+            off.ForceFeedbackEnabled = false;
+            page.TakeStoredExtendedConfig(off);
+            page.ExtendedConfig.Customize = true;
+            if (page.ExtendedConfig.ForceFeedbackEnabled || HasForceFeedback(Built(Customized(page)))) wrong.Add($"{preset.Id} has force feedback the user switched off");
+        }
+        Assert.True(wrong.Count == 0, string.Join("\n", wrong));
+        Assert.Equal(SavedWithoutLists.Order(), plain.Order());
+    }
+
+    /// <summary>One saved with Customize on through 7.0.0 sent a plain report
+    /// with force feedback, whatever its preset has. A game knows it by that
+    /// one, so it goes on sending it, through a settings file and with Customize
+    /// off for a while, until its preset is picked again.</summary>
+    [Theory]
+    [InlineData("logitech-g29", 1, 2, 1, 25)]
+    [InlineData("saitek-x52", 1, 2, 1, 34)]
+    [InlineData("sidewinder-force-feedback-2", 1, 2, 1, 8)]
+    public void OneCustomizedInAnEarlierVersionSendsWhatItSent(string id, int sticks, int triggers, int hats, int buttons)
+    {
+        var preset = HMaestroProfileCatalog.GetProfileById(id);
+        var stored = Stored700(preset, customize: true);
+        Assert.Equal((sticks, triggers, hats, buttons), (stored.ThumbstickCount, stored.TriggerCount, stored.PovCount, stored.ButtonCount));
+        var report = new HidDescriptorBuilder().Joystick();
+        for (int i = 0; i < sticks; i++) report.AddStick(i == 0 ? "Left" : "Right", 16);
+        for (int i = 0; i < triggers; i++) report.AddTrigger(i == 0 ? "Left" : "Right", 16);
+        report.AddHat().AddButtons(buttons).AddPidFfbBlock();
+        string sent = new HMProfileBuilder().FromProfile(preset).FromDescriptorBuilder(report).Build().DescriptorHex;
+
+        var page = Page(id);
+        page.TakeStoredExtendedConfig(stored);
+        page.ExtendedConfig.Customize = false;
+        page.ExtendedConfig.Customize = true;
+        var again = Page(id);
+        again.TakeStoredExtendedConfig(page.ExtendedConfig.ToStored(Slot));
+        foreach (var each in new[] { page, again })
+        {
+            var controller = Customized(each, "My controller");
+            Assert.True(controller.ReportFromCounts);
+            Assert.Equal((sent, "My controller"), (Built(controller).DescriptorHex, Built(controller).ProductString));
+        }
+
+        page.ProfileId = HMaestroProfileCatalog.CustomProfileId;
+        page.ProfileId = id;
+        Assert.True(page.ExtendedConfig.Customize);
+        Assert.Equal(preset.DescriptorHex, Built(Customized(page, "My controller")).DescriptorHex);
+        again.SyncExtendedConfigFromProfile();
+        Assert.Equal(preset.DescriptorHex, Built(Customized(again, "My controller")).DescriptorHex);
+    }
+
+    /// <summary>The Custom preset's own report is the plain one of its counts,
+    /// so its controllers send the same bytes either way.</summary>
+    [Fact]
+    public void TheCustomPresetSendsTheSameReportEitherWay()
+    {
+        var page = Page(HMaestroProfileCatalog.CustomProfileId);
+        Assert.True(page.ExtendedConfig is { Customize: true, KeepsPresetReport: true, ForceFeedbackEnabled: true });
+        string own = Built(Customized(page)).DescriptorHex;
+        page.ExtendedConfig.KeepsPresetReport = false;
+        var controller = Customized(page);
+        Assert.True(controller.ReportFromCounts);
+        Assert.Equal(own, Built(controller).DescriptorHex);
+    }
+
+    /// <summary>A settings file says so of a controller that keeps its
+    /// preset's report, and says nothing of one that does not. A file through
+    /// 7.0.0 says nothing either: there Customize tells the two
+    /// apart.</summary>
+    [Fact]
+    public void TheSettingsFileKeepsWhichReportItIs()
+    {
+        var file = new XmlSerializer(typeof(ExtendedSlotConfigData));
+        string Written(ExtendedSlotConfig config)
+        {
+            var text = new StringWriter();
+            file.Serialize(text, config.ToStored(Slot));
+            return text.ToString();
+        }
+        bool Keeps(string text)
+        {
+            var config = new ExtendedSlotConfig();
+            config.TakeStored((ExtendedSlotConfigData)file.Deserialize(new StringReader(text))!, null);
+            return config.KeepsPresetReport;
+        }
+
+        Assert.Contains("KeepsPresetReport=\"true\"", Written(new ExtendedSlotConfig { Customize = true }));
+        Assert.True(Keeps(Written(new ExtendedSlotConfig { Customize = true })));
+        Assert.DoesNotContain("KeepsPresetReport", Written(new ExtendedSlotConfig { Customize = true, KeepsPresetReport = false }));
+        Assert.False(Keeps(Written(new ExtendedSlotConfig { Customize = true, KeepsPresetReport = false })));
+        Assert.False(Keeps("<ExtendedSlotConfigData SlotIndex=\"0\" Customize=\"true\" />"));
+        Assert.True(Keeps("<ExtendedSlotConfigData SlotIndex=\"0\" Customize=\"false\" />"));
+    }
+
+    /// <summary>Bass Shakers plays the force feedback the controller gets. A
+    /// plain report has it when the switch is on. The preset's own has it by
+    /// its descriptor, and a few presets take it another way.</summary>
+    [Fact]
+    public void BassShakersShowsWhereTheReportHasForceFeedback()
+    {
+        var wrong = new List<string>();
+        foreach (var preset in HMaestroProfileCatalog.ExtendedProfiles)
+        {
+            var page = Page(preset.Id);
+            var config = page.ExtendedConfig;
+            bool has = HasForceFeedback(preset), own = has || HMaestroVirtualController.DecodesFeedbackWithoutPidBlock(preset.Id), packed = HasItsOwnPacker(preset);
+            void Shows(string how, bool expected)
+            {
+                if (page.RumbleAudioTabVisible != expected) wrong.Add($"{preset.Id} {how}: {!expected}");
+            }
+
+            config.Customize = false;
+            Shows("without Customize", own);
+            config.Customize = true;
+            Shows("with Customize", own);
+            var heard = new List<string>();
+            page.PropertyChanged += (_, e) => heard.Add(e.PropertyName);
+            config.ButtonCount += config.ButtonCount > 64 ? -8 : 8;
+            Shows("with another number of buttons", packed ? own : has);
+            if (!heard.Contains(nameof(page.RumbleAudioTabVisible))) wrong.Add($"{preset.Id}: the page did not hear of the count");
+            config.ForceFeedbackEnabled = !has;
+            Shows("with the switch turned over", packed ? own : !has);
+        }
+        Assert.True(wrong.Count == 0, string.Join("\n", wrong));
+    }
+
+    /// <summary>A device cloned one to one gets a report made from its own
+    /// counts, also where those are the preset's, with force feedback unless
+    /// the user switched the preset's off.</summary>
+    [Theory]
+    [InlineData("saitek-x52", null, true)]
+    [InlineData("sidewinder-force-feedback-2", null, true)]
+    [InlineData("sidewinder-force-feedback-2", false, false)]
+    public void AClonedDeviceGetsItsOwnReport(string id, bool? switched, bool forceFeedback)
+    {
+        var page = Page(id);
+        if (switched is { } to) page.ExtendedConfig.ForceFeedbackEnabled = to;
+        var preset = HMaestroProfileCatalog.GetProfileById(id);
+        page.ExtendedConfig.TakePlainReport(preset);
+        Assert.True(page.ExtendedConfig.SendsPlainReport(preset));
+        var controller = Customized(page);
+        Assert.Equal((true, forceFeedback), (controller.ReportFromCounts, HasForceFeedback(Built(controller))));
     }
 }

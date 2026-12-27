@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine stopped.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Error: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} could not be created.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} could not be created because another copy of PadForge is open, perhaps in another Windows account. Close that copy, then restart PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} could not be created because this PC has a newer HIDMaestro driver than this PadForge supports. Update PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>A device could not be opened, read or mapped. The diagnostics log names it.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ran into an error. The diagnostics log has the cause.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>The input engine ran into an error. The diagnostics log has the cause.</value></data>
@@ -2350,7 +2352,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Could not parse the extracted profile JSON. Nothing was saved.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Customize</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Enable the identity and layout override fields below. When off, the virtual controller uses the selected profile’s built-in identity and HID descriptor exactly as shipped by HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Snap every override field back to the current profile’s catalog values (Product String, VID, PID, stick/trigger/POV/button counts) and clear the OEM override flag.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Snap every override field back to the current profile’s catalog values (Product String, VID, PID, stick/trigger/POV/button counts, Force Feedback) and clear the OEM override flag.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Product String</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Overrides the iProduct string the OS reports to games and joy.cpl. Drives the Device Manager FriendlyName when no separate description is set.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM Override</value></data>
@@ -2358,6 +2360,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Adds DirectInput force feedback. Changing this or one of the counts replaces the preset’s own HID report with a plain one.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Channel</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI Output</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI channel (1-16)</value></data>

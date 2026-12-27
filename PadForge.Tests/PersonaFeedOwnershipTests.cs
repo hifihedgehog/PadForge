@@ -205,6 +205,28 @@ public sealed class PersonaFeedOwnershipTests : IDisposable
         AssertPcm(target);
     }
 
+    /// <summary>HIDMaestro tells of each of the game's transfers twice, as it
+    /// arrives and at its end, about 20 ms later. A pad gets the sound and
+    /// the haptics as it arrives, and once.</summary>
+    [Fact]
+    public void AGamesSound_ReachesAPadAsItsTransferArrives_AndNotAgainAtItsEnd()
+    {
+        var audio = Audio();
+        var im = Manager(_ => audio);
+        using var vc = Controller(Pad);
+        var target = Guid.NewGuid();
+        Route(Publish(im, Pad, vc), target);
+        byte[] pcm = { 0, 32, 0, 16, 0, 64, 0, 192 };
+
+        Raise(audio, "_framesSubmitted", pcm);
+        AssertPcm(target);
+        Raise(audio, "FramesReceived", pcm);
+        Assert.Equal(0, Haptics[target].FramesAvailable);
+        var late = new float[2];
+        Speakers[target].ReadFloatAdd(late, 0, late.Length);
+        Assert.Equal(new float[2], late);
+    }
+
     [Fact]
     public void ClosedPublicationAndOldCleanupCannotReplaceANewerFeed()
     {

@@ -231,6 +231,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Kuo taʻofi ʻa e misini.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Fehalaaki: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke faʻu ʻa e {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke faʻu ʻa e {0} koeʻuhi ʻoku lolotonga ava ha PadForge kehe, mahalo ʻi ha ʻakauni Windows ʻe taha. Tāpuniʻi ʻa e PadForge ko ia, pea toe kamataʻi ʻa e PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke faʻu ʻa e {0} koeʻuhi ʻoku ʻi he PC ko ʻení ha driver HIDMaestro ʻoku foʻou ange ʻi he driver ʻoku lava ke ngāue mo e PadForge ko ʻení. Fakafoʻou ʻa e PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke fakaava, lau pe fakafehokotaki ha naunau. ʻOku fakahingoa ia ʻi he log ʻo e siviʻi.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Naʻe maʻu ʻe {0} ha fehalaaki. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Naʻe maʻu ʻe he misini input ha fehalaaki. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
@@ -3396,4 +3398,6 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ʻOku teʻeki ai ha input ke ne fakaava ʻa e laea ni. ʻI he Ngaahi fakafehokotaki, kiliki toʻomataʻu ʻi he laea pea fili ʻa e Configure Activator.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e mouse ni ki he driver WinUSB ʻo Windows ke lava ʻo fakaongo ʻa e rumble ai. ʻE tuku leva hono ngāueʻaki ʻe Windows ʻa e mouse ni ko ha pointer kae ʻoua kuo fakafoki hono driver. ʻOku ueʻi ʻe PadForge ʻa e pointer mei ai lolotonga pē ʻoku lele ʻa PadForge pea kuo vaheʻi ʻa e mouse ki ha virtual controller Kīpooti + Mouse. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e ngaahi kī musika ki he driver WinUSB ʻo Windows ke ne lava ʻo lau kinautolu. ʻE tuku leva ʻa e ngāue ʻi Windows ʻa e ngaahi kī media mo e kī mohe ʻo e keyboard, ka ʻe kei ngāue pē ʻa e ngaahi kī taipe. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>ʻOku tānaki ʻe he meʻa ni ʻa e force feedback ʻo e DirectInput. Kapau te ke liliu ʻeni pe ko e taha ʻo e ngaahi fika, ʻe fetongi ʻa e HID report ʻa e preset ʻaki ha HID report faingofua.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Fakafoki ʻa e ngaahi field override kotoa ki he ngaahi value ʻi he catalog ʻo e profile lolotonga (Product String, VID, PID, lahi ʻo e stick/trigger/POV/button, Force Feedback) pea toʻo ʻa e OEM override flag.</value></data>
 </root>

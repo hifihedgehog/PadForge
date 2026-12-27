@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Η μηχανή σταμάτησε.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Σφάλμα: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}: δεν ήταν δυνατή η δημιουργία.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}: δεν ήταν δυνατή η δημιουργία, επειδή είναι ανοιχτό ένα άλλο αντίγραφο του PadForge, ίσως σε άλλον λογαριασμό Windows. Κλείστε εκείνο το αντίγραφο και μετά κάντε επανεκκίνηση του PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}: δεν ήταν δυνατή η δημιουργία, επειδή αυτός ο υπολογιστής έχει νεότερο πρόγραμμα οδήγησης HIDMaestro από αυτό που υποστηρίζει αυτό το PadForge. Ενημερώστε το PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Μια συσκευή δεν ήταν δυνατό να ανοιχθεί, να διαβαστεί ή να αντιστοιχιστεί. Το αρχείο καταγραφής διαγνωστικών την κατονομάζει.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Το {0} αντιμετώπισε σφάλμα. Το αρχείο καταγραφής διαγνωστικών περιέχει την αιτία.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Η μηχανή εισόδου αντιμετώπισε σφάλμα. Το αρχείο καταγραφής διαγνωστικών περιέχει την αιτία.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάλυση του JSON του προφίλ που εξήχθη. Δεν αποθηκεύτηκε τίποτα.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Προσαρμογή</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Ενεργοποιεί τα παρακάτω πεδία παράκαμψης ταυτότητας και διάταξης. Όταν είναι ανενεργό, το εικονικό χειριστήριο χρησιμοποιεί την ενσωματωμένη ταυτότητα και τον περιγραφέα HID του επιλεγμένου προφίλ, ακριβώς όπως τα παρέχει το HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Επαναφέρει κάθε πεδίο παράκαμψης στις τιμές καταλόγου του τρέχοντος προφίλ (συμβολοσειρά προϊόντος, VID, PID, πλήθος μοχλών/σκανδαλών/POV/κουμπιών) και καθαρίζει τη σημαία παράκαμψης OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Επαναφέρει κάθε πεδίο παράκαμψης στις τιμές καταλόγου του τρέχοντος προφίλ (συμβολοσειρά προϊόντος, VID, PID, πλήθος μοχλών/σκανδαλών/POV/κουμπιών, Ανάδραση δύναμης) και καθαρίζει τη σημαία παράκαμψης OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Συμβολοσειρά προϊόντος</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Παρακάμπτει τη συμβολοσειρά iProduct που αναφέρει το λειτουργικό σύστημα στα παιχνίδια και στο joy.cpl. Καθορίζει το FriendlyName στη Διαχείριση Συσκευών, όταν δεν έχει οριστεί ξεχωριστή περιγραφή.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Παράκαμψη OEM</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Ανάδραση δύναμης</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Προσθέτει ανάδραση δύναμης DirectInput. Η αλλαγή αυτής της ρύθμισης ή ενός από τα πλήθη αντικαθιστά την αναφορά HID της ίδιας της προρύθμισης με μια απλή, γενική αναφορά.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Κανάλι</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Έξοδος MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Κανάλι MIDI (1-16)</value></data>

@@ -584,13 +584,13 @@ namespace PadForge.Common.Input
         private bool _lifecycleClosed;
 
         /// <summary>
-        /// Per-slot Extended FFB-enabled flag. Pushed from
-        /// <c>ExtendedConfig.ForceFeedbackEnabled</c> by InputService. Default
-        /// true: existing slots keep the HID PID 1.0 force-feedback descriptor
-        /// block. False causes <see cref="CreateVirtualController"/> to take
-        /// the custom-descriptor branch unconditionally and rebuild the HID
-        /// descriptor without <c>HidDescriptorBuilder.AddPidFfbBlock()</c>.
-        /// Only honored when <see cref="SlotExtendedCustomize"/> is true.
+        /// Per-slot force feedback switch of the Extended card, pushed from
+        /// <c>ExtendedConfig.ForceFeedbackEnabled</c> by InputService. Read
+        /// only when <see cref="SlotExtendedCustomize"/> is true, and always
+        /// true when it is not. Where it differs from what the preset's report
+        /// has, the report is made from the slot's counts, with the HID PID 1.0
+        /// block or without it
+        /// (<see cref="HMaestroProfileCatalog.SendsPlainReport"/>).
         /// </summary>
         internal bool[] SlotExtendedFfbEnabled { get; } = InitFfbEnabledArray();
 
@@ -3277,8 +3277,34 @@ namespace PadForge.Common.Input
             }
             else
             {
-                RaiseError(string.Format(Strings.Instance.Status_SlotCreateFailed_Format, SlotLabel(padIndex)), logLine, ex);
+                RaiseError(string.Format(HidMaestroCreateFailedFormat(ex), SlotLabel(padIndex)), logLine, ex);
             }
+        }
+
+        /// <summary>The status text of a failed HIDMaestro create: the cause
+        /// where the user can do something about it, else that the controller
+        /// could not be created.
+        ///
+        /// <para>Every copy of PadForge gives its controllers the same keys
+        /// (<see cref="HMaestroVirtualController.IdentityKeyFor"/>), and a key
+        /// belongs to one running program. So another program that holds one is
+        /// another copy of PadForge. The single-instance lock holds for one
+        /// Windows session (<see cref="PadForge.Services.InstanceLock"/>), so that copy
+        /// can run in another account.</para>
+        ///
+        /// <para>HIDMaestro never replaces a driver newer than its own, so only
+        /// a newer PadForge can use it. An older driver, which another program
+        /// set up during the create, is replaced at the next one, and the line
+        /// stays the plain one.</para></summary>
+        internal static string HidMaestroCreateFailedFormat(Exception ex)
+        {
+            if (ex is HMResourceInUseException { OwnerProcessId: int holder } && holder != Environment.ProcessId)
+                return Strings.Instance.Status_SlotCreateHeld_Format;
+            if (ex is HMDriverVersionException { InstalledVersion: { } driver } && Release(driver) > Release(typeof(HMContext).Assembly.GetName().Version))
+                return Strings.Instance.Status_SlotCreateDriverNewer_Format;
+            return Strings.Instance.Status_SlotCreateFailed_Format;
+
+            static Version Release(Version v) => new(v.Major, v.Minor, Math.Max(0, v.Build));
         }
 
         /// <summary>The slot's name as the UI shows it: "Virtual Controller"
@@ -3508,7 +3534,10 @@ namespace PadForge.Common.Input
         ///     the virtual actually presents the requested layout to
         ///     downstream consumers. Without this, editing those fields
         ///     only re-shaped the PadForge mapping grid without affecting
-        ///     the real device.
+        ///     the real device. So does a force feedback switch that is not
+        ///     as the preset has it. Neither happens to a slot whose counts
+        ///     and switch are the preset's
+        ///     (<see cref="HMaestroProfileCatalog.SendsPlainReport"/>).
         /// </summary>
         private IVirtualController CreateHMaestroController(VirtualControllerType type, string profileId, int padIndex, in ExtendedBuild build)
         {
@@ -3532,16 +3561,6 @@ namespace PadForge.Common.Input
             HMProfile effectiveProfile = baseProfile;
             bool reportFromCounts = false;
 
-            // A profile with its own packer submits a fixed native frame, chosen
-            // by profile id in the submit path, so its descriptor is not derived
-            // from the layout counts and must not be rebuilt from them. Customize
-            // was rebuilding it anyway, which swapped the persona's descriptor
-            // for a generic one while the packer kept emitting the persona's
-            // bytes. Identity overrides still apply; only the descriptor rebuild
-            // is off the table here.
-            bool fixedWireFrame = ValveReportPackers.ForProfile(profileId) != null
-                || SInputReportPacker.IsSInputProfile(profileId);
-
             if (type == VirtualControllerType.Extended && build.Customize)
             {
                 string userProductString = build.ProductString;
@@ -3549,45 +3568,12 @@ namespace PadForge.Common.Input
                     !string.IsNullOrEmpty(userProductString)
                     && !string.Equals(userProductString, baseProfile.ProductString, StringComparison.Ordinal);
 
+                // A name or an ID of the user's leaves the preset's own report
+                // as it is. A count or a force feedback switch that differs
+                // from the preset's replaces it with a plain one.
                 var layout = build.Layout;
-                int userSticks = layout.Sticks;
-                int userTriggers = layout.Triggers;
-                int userPovs = layout.Povs;
-                int userButtons = layout.Buttons;
-
-                var profRows = HMaestroProfileCatalog.RowsOf(baseProfile);
-                int profSticks = profRows.Sticks.Length;
-                int profTriggers = profRows.Triggers.Length;
-                int profPovs = baseProfile.HasHat ? 1 : 0;
-                int profButtons = baseProfile.ButtonCount;
-
-                bool layoutOverrides =
-                    !fixedWireFrame &&
-                    (userSticks > 0 || userTriggers > 0 || userPovs > 0 || userButtons > 0) &&
-                    (userSticks != profSticks
-                     || userTriggers != profTriggers
-                     || userPovs != profPovs
-                     || userButtons != profButtons);
-
-                // FFB toggle. When Customize is on, the user's checkbox is
-                // the source of truth in BOTH directions. Most HIDMaestro
-                // catalog profiles ship without a PID FFB block — only the
-                // `padforge-custom` synthetic profile and a small handful
-                // of catalog profiles include it — so we cannot assume
-                // catalog defaults match the user's intent. Treat FFB as
-                // an override unconditionally and rebuild the descriptor
-                // (with AddPidFfbBlock when forceFeedbackEnabled is true,
-                // without when false) so the wire descriptor always
-                // reflects the checkbox.
-                //
-                // Previously this read `ffbOverrides = !forceFeedbackEnabled`
-                // — only rebuilt when DISABLING FFB. That left FFB silently
-                // broken on catalog-derived Extended profiles whenever the
-                // user enabled the FFB checkbox: ffbOverrides was false,
-                // descriptor was reused as-is, and a no-FFB catalog
-                // descriptor stayed no-FFB regardless of the toggle.
-                bool forceFeedbackEnabled = build.Ffb;
-                bool ffbOverrides = !fixedWireFrame;
+                bool plainReport = HMaestroProfileCatalog.SendsPlainReport(baseProfile, layout.KeepsPresetReport,
+                    layout.Sticks, layout.Triggers, layout.Povs, layout.Buttons, build.Ffb);
 
                 // VID/PID override (0 = use the profile's value). Counts as an
                 // override only when non-zero AND different from the base profile,
@@ -3598,7 +3584,7 @@ namespace PadForge.Common.Input
                     (userVid > 0 && userVid != baseProfile.VendorId)
                     || (userPid > 0 && userPid != baseProfile.ProductId);
 
-                if (productStringOverrides || layoutOverrides || ffbOverrides || vidPidOverrides)
+                if (productStringOverrides || plainReport || vidPidOverrides)
                 {
                     try
                     {
@@ -3612,16 +3598,16 @@ namespace PadForge.Common.Input
                         if (userPid > 0)
                             builder.Pid((ushort)userPid);
 
-                        if (layoutOverrides || ffbOverrides)
+                        if (plainReport)
                         {
-                            // Use the user's layout when they overrode it, else
-                            // fall back to the active profile's layout — we still
-                            // need the same axis/button/POV counts so the device
-                            // looks identical aside from the PID block.
-                            int sticks = layoutOverrides ? userSticks : profSticks;
-                            int triggers = layoutOverrides ? userTriggers : profTriggers;
-                            int povs = layoutOverrides ? userPovs : profPovs;
-                            int buttons = layoutOverrides ? userButtons : profButtons;
+                            // Four counts of 0 are no counts of the user's, and
+                            // the preset's stand in for them.
+                            bool counted = layout.Sticks > 0 || layout.Triggers > 0 || layout.Povs > 0 || layout.Buttons > 0;
+                            var rows = HMaestroProfileCatalog.RowsOf(baseProfile);
+                            int sticks = counted ? layout.Sticks : rows.Sticks.Length;
+                            int triggers = counted ? layout.Triggers : rows.Triggers.Length;
+                            int povs = counted ? layout.Povs : baseProfile.HasHat ? 1 : 0;
+                            int buttons = counted ? layout.Buttons : baseProfile.ButtonCount;
 
                             // Mirror BuildCustomProfile. AddPidFfbBlock emits the
                             // SDK's minimum-viable PID FFB descriptor and auto-
@@ -3656,13 +3642,13 @@ namespace PadForge.Common.Input
                                 descBuilder.AddHat();
                             if (buttons > 0)
                                 descBuilder.AddButtons(buttons);
-                            if (forceFeedbackEnabled)
+                            if (build.Ffb)
                                 descBuilder.AddPidFfbBlock();
                             builder.FromDescriptorBuilder(descBuilder);
                         }
 
                         effectiveProfile = builder.Build();
-                        reportFromCounts = layoutOverrides || ffbOverrides;
+                        reportFromCounts = plainReport;
                     }
                     catch (Exception ex)
                     {
@@ -3679,12 +3665,6 @@ namespace PadForge.Common.Input
                                    + $"the slot is running the catalog profile '{profileId}' instead.", ex);
                     }
                 }
-                else
-                {
-                }
-            }
-            else
-            {
             }
 
             // Record what configuration this VC was built with so Pass 1 can
@@ -3868,16 +3848,17 @@ namespace PadForge.Common.Input
                 || desired.Triggers != applied.Triggers
                 || desired.Povs != applied.Povs
                 || desired.Buttons != applied.Buttons
+                || desired.KeepsPresetReport != applied.KeepsPresetReport
                 || SlotExtendedFfbEnabled[padIndex] != _extendedAppliedFfbEnabled[padIndex]
                 || SlotExtendedVendorId[padIndex] != _extendedAppliedVendorId[padIndex]
                 || SlotExtendedProductId[padIndex] != _extendedAppliedProductId[padIndex]
-                // The Customize flag decides whether the descriptor is the
-                // catalog profile's own or a generic build, so flipping it
-                // changes the wire. It had no applied counterpart, and the
-                // other eight values can be identical across the flip (they
-                // are pushed as Customize-gated defaults when it is off), so
-                // ticking or clearing the box moved nothing this compared and
-                // the live device kept whichever descriptor it was born with.
+                // The Customize flag decides whether the values above count,
+                // so flipping it can change the wire. It had no applied
+                // counterpart, and those values can be identical across the
+                // flip (they are pushed as Customize-gated defaults when it is
+                // off), so ticking or clearing the box moved nothing this
+                // compared and the live device kept whichever descriptor it
+                // was born with.
                 || SlotExtendedCustomize[padIndex] != _extendedAppliedCustomize[padIndex];
         }
 

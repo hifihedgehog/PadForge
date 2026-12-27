@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>انجن رک گیا۔</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>خرابی: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} نہیں بنایا جا سکا۔</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} نہیں بنایا جا سکا کیونکہ PadForge کی ایک اور کاپی کھلی ہے، شاید کسی دوسرے Windows اکاؤنٹ میں۔ وہ کاپی بند کریں، پھر PadForge کو دوبارہ شروع کریں۔</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} نہیں بنایا جا سکا کیونکہ اس PC پر HIDMaestro کا ایسا نیا ڈرائیور موجود ہے جسے یہ PadForge سپورٹ نہیں کرتا۔ PadForge کو اپ ڈیٹ کریں۔</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>کوئی ڈیوائس کھولی، پڑھی یا میپ نہیں جا سکی۔ تشخیصی لاگ میں اس کا نام ہے۔</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} میں خرابی پیش آئی۔ وجہ تشخیصی لاگ میں ہے۔</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ان پٹ انجن میں خرابی پیش آئی۔ وجہ تشخیصی لاگ میں ہے۔</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>اخذ کردہ پروفائل JSON پارس نہیں ہو سکا۔ کچھ محفوظ نہیں ہوا۔</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>حسب ضرورت بنائیں</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>نیچے دیے گئے شناخت اور لے آؤٹ کے اوور رائیڈ خانے فعال کریں۔ آف ہونے پر ورچوئل کنٹرولر منتخب پروفائل کی اندرونی شناخت اور HID ڈسکرپٹر بالکل ویسے ہی استعمال کرتا ہے جیسے HIDMaestro کے ساتھ آتے ہیں۔</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ہر اوور رائیڈ خانے کو موجودہ پروفائل کی کیٹلاگ قدروں (پروڈکٹ اسٹرنگ، VID، PID، اسٹک/ٹرگر/POV/بٹن کی تعداد) پر واپس لے آئیں اور OEM اوور رائیڈ فلیگ صاف کر دیں۔</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ہر اوور رائیڈ خانے کو موجودہ پروفائل کی کیٹلاگ قدروں (پروڈکٹ اسٹرنگ، VID، PID، اسٹک/ٹرگر/POV/بٹن کی تعداد، فورس فیڈبیک) پر واپس لے آئیں اور OEM اوور رائیڈ فلیگ صاف کر دیں۔</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>پروڈکٹ اسٹرنگ</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>اس iProduct اسٹرنگ کو اوور رائیڈ کرتا ہے جو OS گیمز اور joy.cpl کو بتاتا ہے۔ جب کوئی الگ تفصیل سیٹ نہ ہو تو Device Manager کا FriendlyName بھی اسی سے بنتا ہے۔</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM اوور رائیڈ</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>فورس فیڈبیک</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput فورس فیڈبیک شامل کرتا ہے۔ اسے یا تعداد میں سے کسی ایک کو بدلنے پر پری سیٹ کی اپنی HID رپورٹ کی جگہ ایک سادہ رپورٹ آ جاتی ہے۔</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>چینل</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI آؤٹ پٹ</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI چینل (1-16)</value></data>

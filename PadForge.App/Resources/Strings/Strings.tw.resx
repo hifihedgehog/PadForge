@@ -142,6 +142,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Engine no agyae.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Mfomso: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Wɔantumi anyɛ {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Wɔantumi anyɛ {0} efisɛ PadForge baako foforo nso abue, ebia ɛwɔ Windows akawnt foforo mu. To saa PadForge no mu, na afei san bue PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Wɔantumi anyɛ {0} efisɛ PC yi wɔ HIDMaestro driver a ɛyɛ foforo sen nea PadForge yi tumi ne no yɛ adwuma. Yɛ PadForge update.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} hyiaa mfomso bi. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Input engine no hyiaa mfomso bi. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL antumi amfi ase. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
@@ -2744,4 +2746,6 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Sɛ agodie bi de slot yi di dwuma sɛ virtual DualSense a ɛwɔ haptic nnyegyeɛ a wɔayɛ ama no a, bɔ saa track no wɔ controller yi actuators so. Steam Controller 2026 a ɛka PC yi ho ne Flydigi Apex 6 Pro bɔ track no ankasa. Controller foforo biara nya tones a wɔayɛ afi nnyegyeɛ no mu. Ɛno bɛn nkate a nea ɔyɛɛ agodie no pɛe no, nanso ɛnyɛ no pɛpɛɛpɛ.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic ticks, touchpad tick ne click gains ne pad a haptic command biara bɔ wɔ so, sɛnea 2026 controller no kora ne haptics stream na ɛbɔ no, report 0x42 button bits, command a ɛdum controller no, ne dongle relay, a wɔkenkan fii libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne SteamlessController (MIT) mu. Nkyerɛkyerɛmu nko ara, GPL anaa AGPL code biara nni mu.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Input biara nni hɔ a ɛbue layer yi de besi seesei. Wɔ Nhyehyɛeɛ ase no, fa mouse nifa button mia layer no so na paw Configure Activator.</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ɛde DirectInput force feedback ka ho. Sɛ wosesa eyi anaa dodow no mu baako a, wɔde HID report a ɛyɛ mmerɛw si preset no ankasa HID report ananmu.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>San fa override field biara kɔ profile a ɛwɔ hɔ mprempren no catalog values so (Product String, VID, PID, stick/trigger/POV/button dodow, Force Feedback) na yi OEM override flag no fi hɔ.</value></data>
 </root>

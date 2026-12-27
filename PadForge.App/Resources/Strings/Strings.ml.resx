@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>എഞ്ചിൻ നിർത്തി.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>പിശക്: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} സൃഷ്ടിക്കാനായില്ല.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} സൃഷ്ടിക്കാനായില്ല, കാരണം PadForge-ന്റെ മറ്റൊരു പകർപ്പ് തുറന്നിരിക്കുന്നു, ഒരുപക്ഷേ മറ്റൊരു Windows അക്കൗണ്ടിൽ. ആ പകർപ്പ് അടയ്ക്കുക, തുടർന്ന് PadForge പുനരാരംഭിക്കുക.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} സൃഷ്ടിക്കാനായില്ല, കാരണം ഈ PadForge പിന്തുണയ്ക്കുന്നതിനേക്കാൾ പുതിയ HIDMaestro ഡ്രൈവർ ഈ PC-യിൽ ഉണ്ട്. PadForge അപ്ഡേറ്റ് ചെയ്യുക.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ഒരു ഉപകരണം തുറക്കാനോ വായിക്കാനോ മാപ്പ് ചെയ്യാനോ കഴിഞ്ഞില്ല. ഡയഗ്നോസ്റ്റിക്സ് ലോഗിൽ അതിന്റെ പേരുണ്ട്.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}-ൽ ഒരു പിശക് ഉണ്ടായി. ഡയഗ്നോസ്റ്റിക്സ് ലോഗിൽ കാരണമുണ്ട്.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ഇൻപുട്ട് എഞ്ചിനിൽ ഒരു പിശക് ഉണ്ടായി. ഡയഗ്നോസ്റ്റിക്സ് ലോഗിൽ കാരണമുണ്ട്.</value></data>
@@ -2218,7 +2220,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>എക്സ്ട്രാക്റ്റ് ചെയ്ത പ്രൊഫൈൽ JSON പാഴ്സ് ചെയ്യാനായില്ല. ഒന്നും സേവ് ചെയ്തിട്ടില്ല.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>ഇഷ്ടാനുസൃതമാക്കുക</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>താഴെയുള്ള ഐഡന്റിറ്റി, ലേഔട്ട് ഓവർറൈഡ് ഫീൽഡുകൾ പ്രവർത്തനക്ഷമമാക്കുക. ഓഫായിരിക്കുമ്പോൾ, വെർച്വൽ കൺട്രോളർ തിരഞ്ഞെടുത്ത പ്രൊഫൈലിന്റെ ബിൽറ്റ്-ഇൻ ഐഡന്റിറ്റിയും HID ഡിസ്ക്രിപ്റ്ററും HIDMaestro അയച്ചതുപോലെ തന്നെ ഉപയോഗിക്കുന്നു.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ഓരോ ഓവർറൈഡ് ഫീൽഡും നിലവിലെ പ്രൊഫൈലിന്റെ കാറ്റലോഗ് മൂല്യങ്ങളിലേക്ക് (ഉൽപ്പന്ന സ്ട്രിംഗ്, VID, PID, സ്റ്റിക്ക്/ട്രിഗർ/POV/ബട്ടൺ എണ്ണം) തിരികെ കൊണ്ടുവരികയും OEM ഓവർറൈഡ് ഫ്ലാഗ് മായ്ക്കുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ഓരോ ഓവർറൈഡ് ഫീൽഡും നിലവിലെ പ്രൊഫൈലിന്റെ കാറ്റലോഗ് മൂല്യങ്ങളിലേക്ക് (ഉൽപ്പന്ന സ്ട്രിംഗ്, VID, PID, സ്റ്റിക്ക്/ട്രിഗർ/POV/ബട്ടൺ എണ്ണം, ഫോഴ്സ് ഫീഡ്ബാക്ക്) തിരികെ കൊണ്ടുവരികയും OEM ഓവർറൈഡ് ഫ്ലാഗ് മായ്ക്കുകയും ചെയ്യുന്നു.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ഉൽപ്പന്ന സ്ട്രിംഗ്</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS ഗെയിമുകൾക്കും joy.cpl-നും റിപ്പോർട്ട് ചെയ്യുന്ന iProduct സ്ട്രിംഗ് ഓവർറൈഡ് ചെയ്യുന്നു. പ്രത്യേക വിവരണം സജ്ജമാക്കിയിട്ടില്ലെങ്കിൽ Device Manager FriendlyName നിശ്ചയിക്കുന്നു.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM ഓവർറൈഡ്</value></data>
@@ -2226,6 +2228,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ഫോഴ്സ് ഫീഡ്ബാക്ക്</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput ഫോഴ്സ് ഫീഡ്ബാക്ക് ചേർക്കുന്നു. ഇതോ എണ്ണങ്ങളിൽ ഒന്നോ മാറ്റുമ്പോൾ പ്രീസെറ്റിന്റെ സ്വന്തം HID റിപ്പോർട്ടിന് പകരം ഒരു സാധാരണ റിപ്പോർട്ട് വരുന്നു.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ചാനൽ</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI ഔട്ട്പുട്ട്</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ചാനൽ (1-16)</value></data>

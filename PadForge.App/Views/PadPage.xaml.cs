@@ -6244,10 +6244,11 @@ namespace PadForge.Views
             // LayerActivated when it actually changes).
             vm.ActiveLayerMask = "Base";
 
-            // Shape. Customize on so the layout override actually applies; drop
-            // triggers to 0 FIRST so the stick setter isn't clamped by a leftover
-            // trigger count (same ordering the config's own ResetToDefaults uses).
-            cfg.Customize = true;
+            // Shape. The report is made from the device's counts, whatever the
+            // preset's are. Drop triggers to 0 FIRST so the stick setter isn't
+            // clamped by a leftover trigger count (same ordering the config's
+            // own ResetToDefaults uses).
+            cfg.TakePlainReport(HMaestroProfileCatalog.GetProfileById(vm.ProfileId));
             cfg.TriggerCount = 0;
             cfg.ThumbstickCount = clone.Sticks;
             cfg.TriggerCount = clone.Triggers;

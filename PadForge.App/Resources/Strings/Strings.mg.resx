@@ -234,6 +234,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Najanona ny motera.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hadisoana: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Tsy azo noforonina ny {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Tsy azo noforonina ny {0} satria misy PadForge iray hafa misokatra, angamba ao amin'ny kaonty Windows hafa. Akatony ilay iray hafa, dia avereno alefa ny PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Tsy azo noforonina ny {0} satria vaovao kokoa noho izay tohanan'ity PadForge ity ny driver HIDMaestro ao amin'ity PC ity. Havaozy ny PadForge.</value></data>
   <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Mandrakitra…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>rehefa</value></data>
@@ -1270,7 +1272,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Tsy afaka namaky ny JSON an'ny profil nalaina. Tsy nisy voatahiry.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Kirakirao</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Ampandehano ireo saha fanoloana ny maha-izy sy ny filaharana etsy ambany. Rehefa tsy mandeha, dia mampiasa ny maha-izy sy ny descripteur HID efa ao anatin'ny profil voafidy ny contrôleur virtoaly, araka ny nandefasan'ny HIDMaestro azy.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Avereno amin'ny sandan'ny katalaogin'ny profil ankehitriny ny saha fanoloana rehetra (Anaran'ny vokatra, VID, PID, isan'ny stick/gâchette/POV/bokotra) ary esory ny marika fanoloana OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Avereno amin'ny sandan'ny katalaogin'ny profil ankehitriny ny saha fanoloana rehetra (Anaran'ny vokatra, VID, PID, isan'ny stick/gâchette/POV/bokotra, Force feedback) ary esory ny marika fanoloana OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Anaran'ny vokatra</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Manolo ny soratra iProduct ambaran'ny OS amin'ny lalao sy joy.cpl. Izy no mametraka ny FriendlyName ao amin'ny Device Manager raha tsy misy famaritana misaraka.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Fanoloana OEM</value></data>
@@ -1278,6 +1280,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Manampy force feedback DirectInput. Raha ovaina ity na ny iray amin'ireo isa, dia soloina rapport HID tsotra ny rapport HID an'ny preset.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Fantsona</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Isan'ny CC</value></data>
   <data name="Pad_MidiCCCountTooltip" xml:space="preserve"><value>Isan'ny CC mivoaka (miankina amin'ny CC fanombohana ny isa ambony indrindra)</value></data>

@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>ម៉ាស៊ីនបានឈប់។</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>កំហុស៖ {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>មិនអាចបង្កើត {0} បានទេ។</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>មិនអាចបង្កើត {0} បានទេ ព្រោះមាន PadForge មួយទៀតកំពុងបើក ប្រហែលជានៅក្នុងគណនី Windows ផ្សេង។ សូមបិទ PadForge មួយនោះ រួចបិទ ហើយបើក PadForge នេះឡើងវិញ។</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>មិនអាចបង្កើត {0} បានទេ ព្រោះកុំព្យូទ័រនេះមានកម្មវិធីបញ្ជា HIDMaestro ថ្មីជាងកំណែដែល PadForge នេះគាំទ្រ។ សូមធ្វើបច្ចុប្បន្នភាព PadForge។</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>មិនអាចបើក អាន ឬផ្គូផ្គងឧបករណ៍មួយបានទេ។ កំណត់ហេតុវិនិច្ឆ័យបង្ហាញឈ្មោះឧបករណ៍នោះ។</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} បានជួបកំហុស។ កំណត់ហេតុវិនិច្ឆ័យមានមូលហេតុ។</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ម៉ាស៊ីនបញ្ចូលបានជួបកំហុស។ កំណត់ហេតុវិនិច្ឆ័យមានមូលហេតុ។</value></data>
@@ -2220,7 +2222,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>មិនអាចញែក JSON ប្រូហ្វាល់ដែលបានស្រង់ចេញបានទេ។ គ្មានអ្វីត្រូវបានរក្សាទុកទេ។</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>ប្ដូរតាមបំណង</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>បើកប្រអប់ជំនួសអត្តសញ្ញាណ និងប្លង់ខាងក្រោម។ ពេលបិទ ឧបករណ៍បញ្ជានិម្មិតប្រើអត្តសញ្ញាណភ្ជាប់មកជាមួយ និង HID descriptor របស់ប្រូហ្វាល់ដែលបានជ្រើស ដូចដែល HIDMaestro បានផ្ដល់ឱ្យ។</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ដាក់ប្រអប់ជំនួសទាំងអស់ត្រឡប់ទៅតម្លៃកាតាឡុករបស់ប្រូហ្វាល់បច្ចុប្បន្នវិញ (ខ្សែអក្សរផលិតផល, VID, PID, ចំនួនដងបញ្ជា/ទ្រីហ្គឺ/POV/ប៊ូតុង) ហើយសម្អាតទង់ជំនួស OEM។</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ដាក់ប្រអប់ជំនួសទាំងអស់ត្រឡប់ទៅតម្លៃកាតាឡុករបស់ប្រូហ្វាល់បច្ចុប្បន្នវិញ (ខ្សែអក្សរផលិតផល, VID, PID, ចំនួនដងបញ្ជា/ទ្រីហ្គឺ/POV/ប៊ូតុង, កម្លាំងតប) ហើយសម្អាតទង់ជំនួស OEM។</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ខ្សែអក្សរផលិតផល</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>ជំនួសខ្សែអក្សរ iProduct ដែល OS រាយការណ៍ទៅហ្គេម និង joy.cpl។ កំណត់ FriendlyName ក្នុង Device Manager នៅពេលមិនមានការពិពណ៌នាដាច់ដោយឡែក។</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>ការជំនួស OEM</value></data>
@@ -2228,6 +2230,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>កម្លាំងតប</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>បន្ថែមកម្លាំងតប DirectInput។ ការផ្លាស់ប្ដូរជម្រើសនេះ ឬចំនួនណាមួយ នឹងជំនួសរបាយការណ៍ HID ផ្ទាល់របស់ការកំណត់ស្រាប់ ដោយរបាយការណ៍ធម្មតាមួយ។</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ឆានែល</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>លទ្ធផល MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>ឆានែល MIDI (1-16)</value></data>

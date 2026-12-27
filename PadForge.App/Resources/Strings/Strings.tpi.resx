@@ -274,6 +274,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Ensin i stop.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Rong: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>I no inap wokim {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>I no inap wokim {0} long wanem narapela PadForge i op i stap, ating long narapela Windows akaun. Pasim dispela narapela PadForge pastaim, na bihain pasim PadForge hia na statim gen.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>I no inap wokim {0} long wanem dispela PC i gat HIDMaestro draiva i nupela moa long draiva dispela PadForge i save wok wantaim. Apdeitim PadForge.</value></data>
   <data name="Status_ProfileSwitched_Format" xml:space="preserve"><value>Profail i senis: {0}</value></data>
   <data name="Status_ProfileSwitchedDefault" xml:space="preserve"><value>Profail i senis: Default</value></data>
   <data name="Profiles_Shortcuts" xml:space="preserve"><value>Ol sotkat</value></data>
@@ -1368,6 +1370,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Em i putim DirectInput force feedback. Sapos yu senisim dispela o wanpela bilong ol namba, wanpela simpel HID ripot i kisim ples bilong HID ripot bilong preset yet.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Senel</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI senel (1-16)</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>Hamas CC</value></data>
@@ -6080,4 +6083,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Em i mekim wok bilong slot i lait taim yu lusim o taim lea i pinis. PadForge i no yusim baten Apply bilong reWASD.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekoding i raitim ol ki bilong leta na namba we i no gat mapin, macro o narapela seting i ritim, olsem wanpela ki tasol, na wanwan pres i stap long taim bilong em yet. Olgeta arapela ki, na olgeta ki we wanpela mapin, macro o narapela seting i ritim, rekoding i raitim olsem yu presim.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Stretim ol efek bilong triga long dispela kontrola. Ol triga bilong en i no gat mota, olsem na grip long wankain sait i pilaim wanwan efek: wanpela sotpela guria i strong long hap we triga i lusim strong bilong en, ol liklik tik taim yu pulim triga na em i pusim bek, na guria long frikwensi bilong em yet. Ol efek bilong triga long gem long virtual DualSense i pilai long ol yet. Ol seting hia i putim narapela lea bilong yu i wok taim gem i no raitim.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Putim olgeta override i go bek long ol samting i stap long katalog bilong profail bilong nau (Nem bilong prodak, VID, PID, namba bilong ol stik/triga/POV/baten, Force feedback) na rausim mak bilong OEM override.</value></data>
 </root>

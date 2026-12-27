@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>အင်ဂျင် ရပ်ပြီးပါပြီ။</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>အမှား: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ကို ဖန်တီး၍ မရပါ။</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>PadForge နောက်တစ်ခု ပွင့်နေသဖြင့် {0} ကို ဖန်တီး၍ မရပါ။ ၎င်းသည် အခြား Windows အကောင့်တွင် ပွင့်နေခြင်း ဖြစ်နိုင်သည်။ ထို PadForge ကို ပိတ်ပြီးနောက် ဤ PadForge ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>ဤ PC တွင် ဤ PadForge ဗားရှင်း ပံ့ပိုးသည်ထက် ပိုသစ်သော HIDMaestro ဒရိုက်ဗာ ရှိနေသဖြင့် {0} ကို ဖန်တီး၍ မရပါ။ PadForge ကို အပ်ဒိတ်လုပ်ပါ။</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>စက်ပစ္စည်းတစ်ခုကို ဖွင့်၍၊ ဖတ်၍ သို့မဟုတ် ချိတ်ဆက်သတ်မှတ်၍ မရပါ။ ပြဿနာရှာဖွေရေး မှတ်တမ်းတွင် ၎င်း၏ အမည် ပါသည်။</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} တွင် အမှားတစ်ခု ဖြစ်သွားသည်။ ပြဿနာရှာဖွေရေး မှတ်တမ်းတွင် အကြောင်းရင်း ပါသည်။</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>ထည့်သွင်းမှု အင်ဂျင်တွင် အမှားတစ်ခု ဖြစ်သွားသည်။ ပြဿနာရှာဖွေရေး မှတ်တမ်းတွင် အကြောင်းရင်း ပါသည်။</value></data>
@@ -2219,7 +2221,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>ထုတ်နုတ်ထားသော ပရိုဖိုင် JSON ကို ခွဲခြမ်းစိတ်ဖြာ၍ မရပါ။ ဘာမျှ မသိမ်းဆည်းခဲ့ပါ။</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>စိတ်ကြိုက်ပြင်ရန်</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>အောက်ပါ အမှတ်အသားနှင့် အပြင်အဆင် အစားထိုးအကွက်များကို ဖွင့်သည်။ ပိတ်ထားလျှင် ဗာချွယ်ကွန်ထရိုလာသည် ရွေးထားသော ပရိုဖိုင်၏ မူလပါ အမှတ်အသားနှင့် HID ဖော်ပြချက်ကို HIDMaestro ထုတ်ပေးထားသည့်အတိုင်း အတိအကျ အသုံးပြုသည်။</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>အစားထိုးအကွက်တိုင်းကို လက်ရှိ ပရိုဖိုင်၏ ကတ်တလောက် တန်ဖိုးများ (ထုတ်ကုန် စာကြောင်း၊ VID၊ PID၊ စတစ်/ထရီဂါ/POV/ခလုတ် အရေအတွက်များ) သို့ ပြန်ထားပြီး OEM အစားထိုး အလံကို ရှင်းလင်းသည်။</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>အစားထိုးအကွက်တိုင်းကို လက်ရှိ ပရိုဖိုင်၏ ကတ်တလောက် တန်ဖိုးများ (ထုတ်ကုန် စာကြောင်း၊ VID၊ PID၊ စတစ်/ထရီဂါ/POV/ခလုတ် အရေအတွက်များ၊ အားပြန်တုံ့ပြန်မှု) သို့ ပြန်ထားပြီး OEM အစားထိုး အလံကို ရှင်းလင်းသည်။</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>ထုတ်ကုန် စာကြောင်း</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>OS က ဂိမ်းများနှင့် joy.cpl သို့ အစီရင်ခံသော iProduct စာကြောင်းကို အစားထိုးသည်။ သီးခြား ဖော်ပြချက် မသတ်မှတ်ထားလျှင် Device Manager ၏ FriendlyName ကို ဆုံးဖြတ်သည်။</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM အစားထိုး</value></data>
@@ -2227,6 +2229,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>အားပြန်တုံ့ပြန်မှု</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput အားပြန်တုံ့ပြန်မှုကို ထည့်ပေးသည်။ ဤအရာကို သို့မဟုတ် အရေအတွက်များထဲမှ တစ်ခုကို ပြောင်းလျှင် ကြိုတင်သတ်မှတ်ချက်၏ မူလ HID အစီရင်ခံစာကို ရိုးရိုး အစီရင်ခံစာဖြင့် အစားထိုးသည်။</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>ချန်နယ်</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI အထွက်</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI ချန်နယ် (1-16)</value></data>

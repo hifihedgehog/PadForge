@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor parado.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Erro: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Não foi possível criar {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Não foi possível criar {0} porque está aberta outra cópia do PadForge, talvez noutra conta do Windows. Feche essa cópia e, em seguida, reinicie o PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Não foi possível criar {0} porque este PC tem um controlador HIDMaestro mais recente do que o suportado por este PadForge. Atualize o PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Não foi possível abrir, ler ou mapear um dispositivo. O registo de diagnóstico indica qual.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} encontrou um erro. O registo de diagnóstico tem a causa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>O motor de entrada encontrou um erro. O registo de diagnóstico tem a causa.</value></data>
@@ -2220,7 +2222,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Não foi possível analisar o JSON do perfil extraído. Nada foi guardado.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalizar</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Ativa os campos abaixo para substituir a identidade e a disposição. Quando está desligado, o comando virtual usa a identidade incorporada e o descritor HID do perfil selecionado, exatamente como são fornecidos pelo HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Repõe todos os campos de substituição nos valores de catálogo do perfil atual (Nome do produto, VID, PID, número de manípulos/gatilhos/POV/botões) e limpa o indicador de substituição OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Repõe todos os campos de substituição nos valores de catálogo do perfil atual (Nome do produto, VID, PID, número de manípulos/gatilhos/POV/botões, Force feedback) e limpa o indicador de substituição OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Nome do produto</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Substitui a cadeia iProduct que o sistema operativo comunica aos jogos e ao joy.cpl. Determina o FriendlyName no Gestor de Dispositivos quando não está definida uma descrição separada.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Substituição OEM</value></data>
@@ -2228,6 +2230,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Adiciona force feedback DirectInput. Alterar esta opção ou um dos números de elementos substitui o relatório HID da própria predefinição por um relatório genérico.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Canal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Saída MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Canal MIDI (1-16)</value></data>

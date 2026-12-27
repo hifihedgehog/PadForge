@@ -225,6 +225,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Ua kū ka ʻenekini.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Hewa: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>ʻAʻole i hiki ke hana iā {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>ʻAʻole i hiki ke hana iā {0} no ka mea ke hāmama nei kekahi kope ʻē aʻe o PadForge, ma kekahi moʻokāki Windows ʻē aʻe paha. E pani i kēlā kope, a laila e hoʻomaka hou iā PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>ʻAʻole i hiki ke hana iā {0} no ka mea he hou aʻe ka driver HIDMaestro ma kēia kamepiula ma mua o ka mea i kākoʻo ʻia e kēia PadForge. E hōʻano hou iā PadForge.</value></data>
   <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Ke hoʻopaʻa nei…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>ke</value></data>
@@ -811,6 +813,7 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Hoʻohui i ka force feedback DirectInput. Ke hoʻololi ʻia kēia a i ʻole kekahi o nā helu, pani ʻia ka report HID ponoʻī o ka preset me kekahi report maʻalahi.</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>ʻAʻohe</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Pio</value></data>
   <data name="Pad_Kbm_Socd_Mode_FirstWins_Description" xml:space="preserve"><value>Lanakila mau ke kaomi mua a hiki i ka wā e hoʻokuʻu ʻia ai.</value></data>
@@ -3555,4 +3558,5 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ʻAʻohe hoʻokomo e wehe ana i kēia papa i kēia manawa. Ma lalo o “Nā mapping”, e kaomi ʻākau i ka papa a e koho iā “Configure Activator”.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>Hoʻoneʻe ʻo PadForge i kēia ʻiole i ka driver WinUSB o Windows i hiki ai iā ia ke hoʻokani i ka rumble ma luna ona. A laila, hoʻōki ʻo Windows i ka hoʻohana ʻana i kēia ʻiole no ke kuhi a hiki i ka hoʻihoʻi ʻia ʻana o kona driver. Hoʻoneʻe ʻo PadForge i ke kuhi me ia i ka wā wale nō e holo ana ʻo PadForge a ua hāʻawi ʻia ka ʻiole i kekahi controller virtual Papa pihi + ʻIole. Hiki ke hoʻihoʻi i ka driver Windows mai kēia ʻaoʻao i kēlā me kēia manawa.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>Hoʻoneʻe ʻo PadForge i nā pihi mele i ka driver WinUSB o Windows i hiki ai iā ia ke heluhelu iā lākou. A laila, pau ka hana ʻana o nā pihi media a me ka pihi hiamoe o ka papa pihi ma Windows, a hana mau nō kona mau pihi kākau. Hiki ke hoʻihoʻi i ka driver Windows mai kēia ʻaoʻao i kēlā me kēia manawa.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Hoʻihoʻi i nā kahua override a pau i nā waiwai catalog o ka profile o kēia manawa (Product String, VID, PID, nā helu stick/trigger/POV/pihi, Force feedback) a holoi i ka hae override OEM.</value></data>
 </root>

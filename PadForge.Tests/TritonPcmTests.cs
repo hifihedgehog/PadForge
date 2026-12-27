@@ -240,13 +240,13 @@ namespace PadForge.Tests
         public void PersonaSubmit_RunsBeforeTheSonyTargetGate()
         {
             string aps = RepoText("PadForge.App", "Common", "Input", "AudioPassthroughService.cs");
-            int fn = aps.IndexOf("private static void OnPersonaFrames", StringComparison.Ordinal);
+            int fn = aps.IndexOf("private static void RoutePersonaFrames", StringComparison.Ordinal);
             Assert.True(fn > 0);
             string body = aps.Substring(fn, 3600);
             int submit = body.IndexOf("HapticToneService.SubmitPersonaHaptics(", StringComparison.Ordinal);
             int gate = body.IndexOf("if (targets.Length == 0) return;", StringComparison.Ordinal);
-            Assert.True(submit > 0, "the actuator submit is gone from OnPersonaFrames");
-            Assert.True(gate > 0, "the Sony-target gate is gone from OnPersonaFrames");
+            Assert.True(submit > 0, "the actuator submit is gone from RoutePersonaFrames");
+            Assert.True(gate > 0, "the Sony-target gate is gone from RoutePersonaFrames");
             Assert.True(submit < gate, "the actuator submit must run before the Sony-target early return");
         }
 

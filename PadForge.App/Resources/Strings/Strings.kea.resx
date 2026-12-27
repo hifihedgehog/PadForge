@@ -292,6 +292,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor paradu.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Eru: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Ka konsigi kria {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>Ka konsigi kria {0} pamodi ten otu kópia di PadForge abertu, talvés na otu konta di Windows. Fitxa kel kópia la, dipôs rinisia PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>Ka konsigi kria {0} pamodi es PC ten un driver HIDMaestro más novu ki kel ki es PadForge ta suporta. Atualiza PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ka konsigi abri, lé o mapia un dispozitivu. Rejistu di diagnóstiku ta fla kal ki é.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} atxa un eru. Kauza sta na rejistu di diagnóstiku.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Motor di entrada atxa un eru. Kauza sta na rejistu di diagnóstiku.</value></data>
@@ -1558,6 +1560,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force Feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ta djunta force feedback DirectInput. Si bu muda es opson o un di kes kantidadi, relatóriu HID própi di preset ta trokadu pa un relatóriu sinplis.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Saída MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanal MIDI (1-16)</value></data>
@@ -6655,4 +6658,5 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ta konfirma ora ki bu larga o ora ki kamada kaba. Botãu Apply di reWASD ka ta uzadu.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grava kualker dôs eixu pa dirijí menu, kada un empuradu alén di Zona morta di ativason. Ora ki linha dibaxu di Ta abri ku ta fla asin, empura-l ta abri menu tanbe. É asin ki joysticks, volantis i otus dispozitivu ki ka é gamepad ta uza menus.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Glória, onra i lovor pa Sinhor Jizus Kristu, fonti di tudu alegria, verdadi i salvason, pa tudu sénpri.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ta poi tudu kanpu di substituison di volta na valoris di katálogu di perfil atual (String di Produtu, VID, PID, kantidadi di stick/trigger/POV/boton, Force Feedback) y ta linpa indikador di substituison OEM.</value></data>
 </root>

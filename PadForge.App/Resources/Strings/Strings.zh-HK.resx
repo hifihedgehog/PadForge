@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>引擎已停止。</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>錯誤：{0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>無法建立 {0}。</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>無法建立 {0}，因為另一個 PadForge 程式正在執行，可能是在另一個 Windows 帳戶中。請關閉該 PadForge，然後重新啟動這個 PadForge。</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>無法建立 {0}，因為這部電腦上的 HIDMaestro 驅動程式版本比此 PadForge 支援的版本新。請更新 PadForge。</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>有裝置無法開啟、讀取或對應。診斷記錄會列出該裝置。</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} 發生錯誤。診斷記錄載有原因。</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>輸入引擎發生錯誤。診斷記錄載有原因。</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>無法解析擷取所得的設定檔 JSON。沒有儲存任何內容。</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>自訂</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>啟用下方的識別資料和配置覆寫欄位。關閉時，虛擬控制器會原封不動地使用 HIDMaestro 隨附的所選設定檔內置識別資料和 HID 描述元。</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>把所有覆寫欄位還原為目前設定檔的目錄數值（產品字串、VID、PID，以及搖桿、扳機、POV 帽和按鈕的數量），並清除 OEM 覆寫旗標。</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>把所有覆寫欄位還原為目前設定檔的目錄數值（產品字串、VID、PID，以及搖桿、扳機、POV 帽和按鈕的數量、力回饋），並清除 OEM 覆寫旗標。</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>產品字串</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>覆寫作業系統向遊戲和 joy.cpl 回報的 iProduct 字串。沒有另設描述時，亦會決定「裝置管理員」中的 FriendlyName。</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM 覆寫</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>力回饋</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>加入 DirectInput 力回饋。變更此項或任何一個數量後，預設集本身的 HID 報告會換成簡單的通用報告。</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>通道</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI 輸出</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI 通道（1-16）</value></data>

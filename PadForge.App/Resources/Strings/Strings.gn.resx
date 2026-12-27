@@ -221,6 +221,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor opyta.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Jejavy: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ndaikatúi ojejapo.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ndaikatúi ojejapo oĩgui ambue PadForge omba'apóva, ikatu ambue cuenta Windows-pe. Emboty upe ambue PadForge ha upéi emoñepyrũ jey PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ndaikatúi ojejapo ko PC oguerekógui peteĩ driver HIDMaestro ipyahuvéva ko PadForge oiporukuaávagui. Embopyahu PadForge.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ojuhu peteĩ jejavy. Diagnóstico registro ohechauka mba'érepa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Jeike motor ojuhu peteĩ jejavy. Diagnóstico registro ohechauka mba'érepa.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL ndaikatúi oñepyrũ. Diagnóstico registro ohechauka mba'érepa.</value></data>
@@ -680,6 +682,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ombojoapy force feedback DirectInput rehegua. Remoambuéramo kóva térã peteĩva umi cantidad, pe informe HID preajuste mba'éva oñemyengovia peteĩ informe simple rehe.</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Mba'eve</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Mbogue</value></data>
   <data name="Pad_Kbm_Socd_AddPair" xml:space="preserve"><value>Mbojoapy joja</value></data>
@@ -3678,4 +3681,5 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ni peteĩ jeike nomyendýi gueteri ko capa. Asignación kuéra guýpe, eikutu capa mouse votõ akatúa reheve ha eiporavo Configure Activator.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ombohasa ko mouse Windows WinUSB driver-pe ikatu hag̃uáicha ombopu vibración ipype. Upéi Windows ndoipuruvéima ko mouse puntero ramo idriver oñemoĩ jey peve. PadForge omongu'e puntero ko mouse rupive PadForge omba'apo aja añoite ha ko mouse oñemoĩ jave peteĩ mando virtual Teclado + Mouse-pe. Ikatu remoĩ jey Windows driver ko kuatiarogue guive oimeraẽ jave.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge ombohasa umi tecla música rehegua Windows WinUSB driver-pe ikatu hag̃uáicha olee. Upéi teclado tecla multimedia ha suspensión rehegua ndoikovéima Windows-pe, ha umi tecla ojehai hag̃ua oiko gueteri. Ikatu remoĩ jey Windows driver ko kuatiarogue guive oimeraẽ jave.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ombojevy opaite campo override umi valor catálogo pegua perfil ko'ág̃aguápe (Cadena de producto, VID, PID, cantidad stick/gatillo/POV/votõ, Force feedback) ha ombogue marca override OEM rehegua.</value></data>
 </root>

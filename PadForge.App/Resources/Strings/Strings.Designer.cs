@@ -482,6 +482,8 @@ public class Strings : INotifyPropertyChanged
     public string Status_EngineStopped => Get("Status_EngineStopped");
     public string Status_Error_Format => Get("Status_Error_Format");
     public string Status_SlotCreateFailed_Format => Get("Status_SlotCreateFailed_Format");
+    public string Status_SlotCreateHeld_Format => Get("Status_SlotCreateHeld_Format");
+    public string Status_SlotCreateDriverNewer_Format => Get("Status_SlotCreateDriverNewer_Format");
     public string Status_DeviceFailed => Get("Status_DeviceFailed");
     public string Status_SlotFailed_Format => Get("Status_SlotFailed_Format");
     public string Status_EngineFailed => Get("Status_EngineFailed");
@@ -3100,6 +3102,7 @@ public class Strings : INotifyPropertyChanged
     public string Pad_ExtendedVid => Get("Pad_ExtendedVid");
     public string Pad_ExtendedPid => Get("Pad_ExtendedPid");
     public string Pad_ExtendedForceFeedback => Get("Pad_ExtendedForceFeedback");
+    public string Pad_ExtendedForceFeedbackTooltip => Get("Pad_ExtendedForceFeedbackTooltip");
     public string About_HIDMaestro => Get("About_HIDMaestro");
     public string About_HIDMaestroDesc => Get("About_HIDMaestroDesc");
     public string About_OpenXInput => Get("About_OpenXInput");

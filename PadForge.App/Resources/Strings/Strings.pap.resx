@@ -280,6 +280,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor a para.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Eror: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} no por a wòrdu kreá.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} no por a wòrdu kreá pasobra un otro kopia di PadForge ta habrí, kisas den un otro kuenta di Windows. Sera e kopia ei, despues reinisiá PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} no por a wòrdu kreá pasobra e PC aki tin un driver HIDMaestro mas nobo ku esun ku e PadForge aki ta sostené. Aktualisá PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>No por a habri, lesa òf mapeá un aparato. E log di diagnóstiko ta menshoná ki aparato.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} a haña un eror. E log di diagnóstiko tin e kousa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>E motor di input a haña un eror. E log di diagnóstiko tin e kousa.</value></data>
@@ -1495,10 +1497,12 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>No por a analisá e JSON di perfil ekstraí. Nada no a wòrdu wardá.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalisá</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktivá e kamponan di identidat i layout aki bou. Ora e ta pagá, e kontrol virtual ta usa e identidat i deskriptor HID inkluí di e perfil skohé, eksaktamente manera HIDMaestro ta entregá e.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Ta pone tur kampo di remplaso bèk na e balornan di katálogo di e perfil aktual (nòmber di produkto, VID, PID, kantidat di stick/trigger/POV/boton, Force feedback) i ta kita e marka di remplaso OEM.</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Ta reemplasá e string iProduct ku e OS ta raportá na wega i joy.cpl. E ta determiná e FriendlyName den Device Manager ora no tin un deskripshon separá.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Ta agregá force feedback di DirectInput. Si bo kambia esaki òf un di e kantidatnan, un report HID simpel ta remplasá e report propio di e preset.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Salida MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanal MIDI (1-16)</value></data>

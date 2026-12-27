@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor aturat.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Error: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>No s'ha pogut crear {0}.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>No s'ha pogut crear {0} perquè hi ha una altra còpia de PadForge oberta, potser en un altre compte de Windows. Tanca aquesta còpia i després reinicia PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>No s'ha pogut crear {0} perquè aquest PC té un controlador HIDMaestro més nou del que admet aquest PadForge. Actualitza PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>No s'ha pogut obrir, llegir o assignar un dispositiu. El registre de diagnòstic en dona el nom.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ha tingut un error. El registre de diagnòstic en té la causa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>El motor d'entrada ha tingut un error. El registre de diagnòstic en té la causa.</value></data>
@@ -2216,7 +2218,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>No s'ha pogut analitzar el JSON del perfil extret. No s'ha desat res.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Personalitza</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Activa els camps de substitució de la identitat i la disposició de sota. Quan està desactivat, el comandament virtual fa servir la identitat integrada i el descriptor HID del perfil seleccionat tal com els proporciona HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Torna tots els camps de substitució als valors del catàleg del perfil actual (cadena de producte, VID, PID i nombre de palanques/gallets/POV/botons) i desactiva la substitució OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Torna tots els camps de substitució als valors del catàleg del perfil actual (cadena de producte, VID, PID i nombre de palanques/gallets/POV/botons, Retroacció de força) i desactiva la substitució OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Cadena de producte</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Substitueix la cadena iProduct que el sistema operatiu comunica als jocs i a joy.cpl. Determina el FriendlyName de l'Administrador de dispositius quan no hi ha cap descripció independent definida.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Substitució OEM</value></data>
@@ -2224,6 +2226,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Retroacció de força</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Afegeix retroacció de força DirectInput. Si canvies això o un dels nombres, l'informe HID propi del predefinit se substitueix per un de senzill.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Canal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Sortida MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Canal MIDI (1-16)</value></data>

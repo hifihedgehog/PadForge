@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>இன்ஜின் நிறுத்தப்பட்டது.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>பிழை: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0}-ஐ உருவாக்க முடியவில்லை.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0}-ஐ உருவாக்க முடியவில்லை, ஏனெனில் PadForge-இன் மற்றொரு நகல் திறந்திருக்கிறது, ஒருவேளை வேறொரு Windows கணக்கில். அந்த நகலை மூடிவிட்டு, பிறகு PadForge-ஐ மறுதொடக்கம் செய்யவும்.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0}-ஐ உருவாக்க முடியவில்லை, ஏனெனில் இந்த PadForge ஆதரிப்பதைவிடப் புதிய HIDMaestro இயக்கி இந்த PC-யில் உள்ளது. PadForge-ஐப் புதுப்பிக்கவும்.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ஒரு சாதனத்தைத் திறக்கவோ படிக்கவோ இணைக்கவோ முடியவில்லை. கண்டறிதல் பதிவில் அதன் பெயர் உள்ளது.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0}-இல் பிழை ஏற்பட்டது. காரணம் கண்டறிதல் பதிவில் உள்ளது.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>உள்ளீட்டு இன்ஜினில் பிழை ஏற்பட்டது. காரணம் கண்டறிதல் பதிவில் உள்ளது.</value></data>
@@ -2349,7 +2351,7 @@
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>பிரித்தெடுத்த சுயவிவர JSON-ஐப் பாகுபடுத்த முடியவில்லை. எதுவும் சேமிக்கப்படவில்லை.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>தனிப்பயனாக்கு</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>கீழே உள்ள அடையாள மற்றும் தளவமைப்பு மேலெழுதல் புலங்களை இயக்கும். ஆஃப் ஆக இருக்கும்போது, மெய்நிகர் கட்டுப்படுத்தி, தேர்ந்தெடுத்த சுயவிவரத்தின் உள்ளமைந்த அடையாளத்தையும் HID விவரிப்பியையும் HIDMaestro வழங்கியபடியே பயன்படுத்தும்.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ஒவ்வொரு மேலெழுதல் புலத்தையும் தற்போதைய சுயவிவரத்தின் கேட்டலாக் மதிப்புகளுக்கு (தயாரிப்புச் சரம், VID, PID, ஸ்டிக்/டிரிகர்/POV/பொத்தான் எண்ணிக்கைகள்) திருப்பி, OEM மேலெழுதல் கொடியை நீக்கும்.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>ஒவ்வொரு மேலெழுதல் புலத்தையும் தற்போதைய சுயவிவரத்தின் கேட்டலாக் மதிப்புகளுக்கு (தயாரிப்புச் சரம், VID, PID, ஸ்டிக்/டிரிகர்/POV/பொத்தான் எண்ணிக்கைகள், ஃபோர்ஸ் ஃபீட்பேக்) திருப்பி, OEM மேலெழுதல் கொடியை நீக்கும்.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>தயாரிப்புச் சரம்</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>கேம்களுக்கும் joy.cpl-க்கும் OS தெரிவிக்கும் iProduct சரத்தை மேலெழுதும். தனி விளக்கம் அமைக்கப்படாதபோது சாதன நிர்வாகியின் FriendlyName-ஐயும் இதுவே தீர்மானிக்கும்.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM மேலெழுதல்</value></data>
@@ -2357,6 +2359,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>ஃபோர்ஸ் ஃபீட்பேக்</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput ஃபோர்ஸ் ஃபீட்பேக்கைச் சேர்க்கும். இதையோ எண்ணிக்கைகளில் ஒன்றையோ மாற்றினால், முன்னமைவின் சொந்த HID ரிப்போர்ட்டுக்குப் பதிலாக ஓர் எளிய பொதுவான ரிப்போர்ட் பயன்படுத்தப்படும்.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>சேனல்</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI வெளியீடு</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI சேனல் (1-16)</value></data>

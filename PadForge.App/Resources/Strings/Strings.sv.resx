@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motorn har stoppats.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Fel: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} kunde inte skapas.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} kunde inte skapas eftersom en annan kopia av PadForge är öppen, kanske i ett annat Windows-konto. Stäng den kopian och starta sedan om PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} kunde inte skapas eftersom den här datorn har en nyare HIDMaestro-drivrutin än vad den här versionen av PadForge stöder. Uppdatera PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>En enhet kunde inte öppnas, läsas eller mappas. Diagnostikloggen anger vilken.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} stötte på ett fel. Diagnostikloggen har orsaken.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Indatamotorn stötte på ett fel. Diagnostikloggen har orsaken.</value></data>
@@ -2349,7 +2351,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Kunde inte tolka JSON-koden för den extraherade profilen. Ingenting sparades.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Anpassa</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Aktivera fälten nedan för åsidosättning av identitet och layout. När det är av använder den virtuella handkontrollen den valda profilens inbyggda identitet och HID-deskriptor exakt som de levereras med HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Återställ alla åsidosättningsfält till den aktuella profilens katalogvärden (produktsträng, VID, PID, antal spakar/avtryckare/POV/knappar) och rensa flaggan för OEM-åsidosättning.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Återställ alla åsidosättningsfält till den aktuella profilens katalogvärden (produktsträng, VID, PID, antal spakar/avtryckare/POV/knappar, Kraftåterkoppling) och rensa flaggan för OEM-åsidosättning.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>Produktsträng</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Åsidosätter iProduct-strängen som operativsystemet rapporterar till spel och joy.cpl. Styr FriendlyName i Enhetshanteraren när ingen separat beskrivning är angiven.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>OEM-åsidosättning</value></data>
@@ -2357,6 +2359,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Kraftåterkoppling</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Lägger till DirectInput-kraftåterkoppling. Om du ändrar detta eller något av antalen ersätts förinställningens egen HID-rapport med en enkel, allmän rapport.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>MIDI-utmatning</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI-kanal (1-16)</value></data>

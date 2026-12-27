@@ -299,6 +299,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Il-magna waqfet.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Żball: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} ma setax jinħoloq.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} ma setax jinħoloq għax hemm kopja oħra ta' PadForge miftuħa, forsi f'kont ieħor tal-Windows. Agħlaq dik il-kopja, imbagħad erġa' ibda PadForge.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} ma setax jinħoloq għax dan il-PC għandu driver ta' HIDMaestro aktar ġdid minn dak li jappoġġja dan il-PadForge. Aġġorna PadForge.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Apparat ma setax jinfetaħ, jinqara jew jiġi mmappjat. Il-log dijanjostiku jsemmi liema.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ltaqa' ma' żball. Il-log dijanjostiku fih il-kawża.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Il-magna tal-input ltaqgħet ma' żball. Il-log dijanjostiku fih il-kawża.</value></data>
@@ -2215,7 +2217,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="ImportFromDevice_StatusPersistFailed" xml:space="preserve"><value>Il-JSON tal-profil estratt ma setax jiġi analizzat. Ma ġie salvat xejn.</value></data>
   <data name="Pad_ExtendedCustomize" xml:space="preserve"><value>Ippersonalizza</value></data>
   <data name="Pad_ExtendedCustomizeTooltip" xml:space="preserve"><value>Attiva l-oqsma tal-identità u tat-tqassim hawn taħt. Meta jkun mitfi, il-kontrollur virtwali juża l-identità u d-deskrittur HID integrati tal-profil magħżul eżatt kif jiġu minn HIDMaestro.</value></data>
-  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Erġa' poġġi kull qasam għall-valuri tal-katalgu tal-profil attwali (String tal-prodott, VID, PID, għadd ta' sticks/triggers/POV/buttuni) u neħħi l-flag tas-Sostituzzjoni OEM.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Erġa' poġġi kull qasam għall-valuri tal-katalgu tal-profil attwali (String tal-prodott, VID, PID, għadd ta' sticks/triggers/POV/buttuni, Force feedback) u neħħi l-flag tas-Sostituzzjoni OEM.</value></data>
   <data name="Pad_ExtendedProductString" xml:space="preserve"><value>String tal-prodott</value></data>
   <data name="Pad_ExtendedProductStringTooltip" xml:space="preserve"><value>Jissostitwixxi l-iProduct string li l-OS jirrapporta lil-logħob u lil joy.cpl. Jiddetermina l-FriendlyName fid-Device Manager meta ma tkun issettjata l-ebda deskrizzjoni separata.</value></data>
   <data name="Pad_ExtendedOemOverride" xml:space="preserve"><value>Sostituzzjoni OEM</value></data>
@@ -2223,6 +2225,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>Iżżid force feedback ta' DirectInput. Meta tbiddel dan jew wieħed min-numri tal-għadd, ir-rapport HID tal-preset stess jinbidel b'wieħed sempliċi.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Kanal</value></data>
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Output MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Kanal MIDI (1-16)</value></data>

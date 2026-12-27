@@ -209,6 +209,8 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor sayachisqa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Pantay: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} mana ruwayta atikurqanchu.</value></data>
+  <data name="Status_SlotCreateHeld_Format" xml:space="preserve"><value>{0} mana ruwayta atikurqanchu, PadForge-pa wak copian kichasqa kasqanrayku, ichapas wak Windows cuentapi. Chay copiata wisq'ay, chaymanta PadForge-ta watiqmanta qallarichiy.</value></data>
+  <data name="Status_SlotCreateDriverNewer_Format" xml:space="preserve"><value>{0} mana ruwayta atikurqanchu, kay PC-pi HIDMaestro driver kay PadForge-pa yanapasqanmanta aswan musuq kasqanrayku. PadForge-ta actualizay.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Huk dispositivota mana kichayta, ñawinchayta utaq asignayta atikurqanchu. Diagnóstico registroqa sutinta nin.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} nisqapi huk pantay karqan. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Entrada motorpi huk pantay karqan. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
@@ -954,6 +956,7 @@
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_ExtendedForceFeedbackTooltip" xml:space="preserve"><value>DirectInput force feedbackta yapan. Kayta chayri yupaykunamanta mayqintapas tikraptiykiqa, presetpa kikin HID reportenmanta huk simple reporte churakun.</value></data>
   <data name="Pad_MidiChannel" xml:space="preserve"><value>Canal</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>MIDI canal (1-16)</value></data>
   <data name="Pad_MidiCCCount" xml:space="preserve"><value>CC yupay</value></data>
@@ -5312,4 +5315,5 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Kay controlpi gatillo feedback efectokunata allinchay. Gatillonkunaqa mana motorniyuqchu, chayrayku kikin ladopi kaq hap'ina sapa efectota ruwan: gatillo p'akikuq hina kaqtin huk takay, hark'ayta aysachkaqtiyki huch'uy pulsokuna, kikin frecuencianpi vibración ima. Virtual DualSense nisqapi pukllaymanta gatillo efectokunaqa kikillanmanta purinku. Kaypi allinchaykunaqa ruwaqpa allinchasqan capata yapan, chaytaq pukllay mana qillqachkaqtin llamk'an.</value></data>
   <data name="Pad_SteadyRumble" xml:space="preserve"><value>Takyasqa vibración</value></data>
   <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Hap'inakuna pukllaypa vibracionninta takyasqa tonokuna hina ruwanku, hápticanwan kuska. Kay wañusqa kaqtin, controlpa kikin vibracionnin purin, motornin sayasqa kachkaq hap'inapi hápticatataq ch'inyachin.</value></data>
+  <data name="Pad_ExtendedResetDefaultsTooltip" xml:space="preserve"><value>Tukuy sobrescritura camposta kunan perfilpa catalogonpi valoresman kutichin (Producto cadena, VID, PID, stick/gatillo/POV/botón yupaykuna, Force feedback), OEM sobrescritura banderatapis pichan.</value></data>
 </root>

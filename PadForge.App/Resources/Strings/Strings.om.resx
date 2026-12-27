@@ -1048,6 +1048,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Name" xml:space="preserve"><value>Kan jabaate mo'a</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Meeshaa iddoo kanaaf ramadame kamirraayyuu madda fili.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kallattii faallaa</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Tarree kana keessaa kallattii tokko qofatu walqabsiifame. Galteema sana kallattii faallaatiif ammas dabaluuf cuqaasi.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Madda jalqabaa</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Madda lammaffaa</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Madda sadaffaa</value></data>
@@ -4643,7 +4644,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Iskiriiniin hin jiru</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} iskiriinii itti walqabate hin qabu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Suuraan hin jiru</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} suuraa inkoodii gochuu hin dandeenye. Yoo inni maxxansa N kan Windows qabaate, achitti Media Feature Pack fe'i.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} suuraa uumuu hin dandeenye. Yoo inni maxxansa N kan Windows qabaate, achitti Media Feature Pack fe'i.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Suuraan xumurameera</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC kun agarsiisuu hin danda'u</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dikoodariin Windows ofii isaa kan viidiyoo H.264 asitti hin hojjetu. Maxxansa N kan Windows irratti, Media Feature Pack fe'i.</value></data>
@@ -4711,4 +4712,5 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurfii deebii</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Sagaleen tokkoon tokkoon raafama hunda caalaa laafaa irraa gara hunda caalaa cimaatti akkamitti akka guddatu. 1 sarara qajeelaa dha. Gatiiwwan gadi aanan raafama laafaa fi giddu galeessa ni cimsu, raafama guutuu immoo akkuma jirutti dhiisu.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Kurfii deebii deebisi</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Waraabbiin furtuuwwan qubee fi lakkoofsaa kanneen walqabsiisni, maakroon ykn qindaa'inni biraa tokkollee hin dubbisne akka furtuu tokkootti barreessa, tuquu tokkoon tokkoon immoo yeroo isaatti. Furtuun biraa hundi, akkasumas furtuun walqabsiisni, maakroon ykn qindaa'inni biraa dubbisu hundi, akkuma tuqametti barreeffama.</value></data>
 </root>

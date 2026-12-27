@@ -120,11 +120,17 @@ namespace PadForge.ViewModels
 
         /// <summary>True when the device is known and is no mouse and no
         /// keyboard: its axes are the ones a user can mark as moving
-        /// relatively.</summary>
+        /// relatively. How far a joystick's relative axis has gone is in its own
+        /// reports, so another PC's joystick needs a PadForge there that sends
+        /// it. A gamepad's axes are read from the axis itself on either
+        /// PC.</summary>
         internal static bool IsAxisDevice(string deviceGuid)
             => DeviceOf(deviceGuid) is { } d
                && d.CapType != PadForge.Engine.InputDeviceType.Mouse
-               && d.CapType != PadForge.Engine.InputDeviceType.Keyboard;
+               && d.CapType != PadForge.Engine.InputDeviceType.Keyboard
+               && (d.Device is not PadForge.Engine.RemoteLink.RemotePeerDevice { Info: var info }
+                   || info.SendsRelativeTotals
+                   || (info.GamepadLayout ?? d.CapType == PadForge.Engine.InputDeviceType.Gamepad));
 
         /// <summary>True for "Axis 0" and "Axis 1", a mouse's Mouse Speed X
         /// and Y.</summary>

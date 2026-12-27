@@ -30,6 +30,10 @@ namespace PadForge.Engine.RemoteLink
     {
         public string Sas { get; init; }
         public string PeerFingerprintHex { get; init; }
+        /// <summary>Canceled when the call ends while its question is still open:
+        /// the other PC said no, hung up or is gone, or this PC took another call of
+        /// it. No answer has an effect then, so the question can close.</summary>
+        public CancellationToken Over { get; init; }
     }
 
     /// <summary>The human's pairing decision: approve, and whether to restrict the
@@ -63,7 +67,7 @@ namespace PadForge.Engine.RemoteLink
 
         /// <summary>What the peer's PadForge can do beyond the first version,
         /// one byte for each thing (LinkServer.StreamCapability,
-        /// DeviceListPieces.Capability).</summary>
+        /// DeviceListPieces.Capability), and its clock behind them.</summary>
         internal byte[] PeerCapabilities { get; init; }
     }
 
@@ -87,6 +91,30 @@ namespace PadForge.Engine.RemoteLink
         private const byte CtrlDeviceList = 1;
         private const byte CtrlDeviceListPiece = 2; // one of the messages of a long list (DeviceListPieces)
 
+        /// <summary>Where a PC's clock stands in its capabilities, in milliseconds
+        /// of Unix time. A version that does not know it reads the bytes before it
+        /// alone.</summary>
+        private const int ClockAt = 4;
+
+        internal static byte[] WithClock(byte[] capabilities, DateTimeOffset now)
+        {
+            var told = new byte[ClockAt + sizeof(long)];
+            capabilities.AsSpan(0, Math.Min(capabilities.Length, ClockAt)).CopyTo(told);
+            BinaryPrimitives.WriteInt64LittleEndian(told.AsSpan(ClockAt), now.ToUnixTimeMilliseconds());
+            return told;
+        }
+
+        /// <summary>By how much the other PC's clock is ahead of this one's, zero
+        /// when it tells none. What passes between the two looks at a clock comes
+        /// off, so the result is that much too small and never too large.</summary>
+        internal static TimeSpan AheadOf(byte[] capabilities, DateTimeOffset now)
+        {
+            if (capabilities is not { Length: >= ClockAt + sizeof(long) }) return TimeSpan.Zero;
+            long ahead = BinaryPrimitives.ReadInt64LittleEndian(capabilities.AsSpan(ClockAt)) - now.ToUnixTimeMilliseconds();
+            const long hour = 3_600_000;
+            return TimeSpan.FromMilliseconds(Math.Clamp(ahead, -hour, hour));
+        }
+
         public static Task<LinkConnectionResult> RunInitiatorAsync(
             ILinkControlChannel channel, PeerIdentity identity, PeerTrustStore trust,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, byte[] capabilities,
@@ -94,8 +122,8 @@ namespace PadForge.Engine.RemoteLink
             => RunAsync(true, channel, identity, trust, exposeLocal, capabilities, approve, nowUtc, ct);
 
         /// <param name="exchangeTime">How long the other PC may take to exchange
-        /// keys, for a channel it opened itself and speaks first on. Null is as
-        /// long as <paramref name="ct"/> gives.</param>
+        /// keys. Null is what the exposed list was prepared with, or as long as
+        /// <paramref name="ct"/> gives.</param>
         public static Task<LinkConnectionResult> RunResponderAsync(
             ILinkControlChannel channel, PeerIdentity identity, PeerTrustStore trust,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, byte[] capabilities,
@@ -108,32 +136,43 @@ namespace PadForge.Engine.RemoteLink
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, byte[] capabilities,
             Func<PendingPairing, PairingApproval> approve, string nowUtc, CancellationToken ct, TimeSpan? exchangeTime = null)
         {
-            var admission = (exposeLocal as LinkExposureSnapshot)?.AdmissionFactory?.Invoke(ct);
+            var snapshot = exposeLocal as LinkExposureSnapshot;
+            var admission = snapshot?.AdmissionFactory?.Invoke(ct);
             bool transferred = false;
             if (admission != null) ct = admission.Token;
+            // UDP does not tell the other side that this one has gone, so the
+            // channel does. A TCP connection closes.
+            var datagrams = channel as UdpControlChannel;
+            if (admission != null && datagrams != null) admission.Answers = datagrams.AnswersAsync;
             try
             {
-            var hs = new LinkHandshake(identity, capabilities ?? Array.Empty<byte>(), isInitiator);
+            // Remote Link going off closes the socket right after it has canceled.
+            using var leaving = ct.Register(() => datagrams?.Leave());
+            capabilities ??= Array.Empty<byte>();
+            var clock = snapshot?.Clock;
+            var hs = new LinkHandshake(identity, clock != null ? WithClock(capabilities, clock()) : capabilities, isInitiator);
 
             // ── Authenticated key exchange over the reliable channel ──
-            if (isInitiator)
+            using (var exchange = CancellationTokenSource.CreateLinkedTokenSource(ct))
             {
-                await channel.SendAsync(hs.StartCommit(), ct);
-                byte[] revealR = await channel.ReceiveAsync(ct);
-                await channel.SendAsync(hs.OnResponderReveal(revealR), ct);
-                byte[] confirm = await channel.ReceiveAsync(ct);
-                hs.OnResponderConfirm(confirm);
-            }
-            else
-            {
-                using var exchange = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                if (exchangeTime is { } time) exchange.CancelAfter(time);
+                if ((exchangeTime ?? snapshot?.ExchangeTime) is { } time) exchange.CancelAfter(time);
                 try
                 {
-                    byte[] commit = await channel.ReceiveAsync(exchange.Token);
-                    await channel.SendAsync(hs.OnInitiatorCommit(commit), exchange.Token);
-                    byte[] revealI = await channel.ReceiveAsync(exchange.Token);
-                    await channel.SendAsync(hs.OnInitiatorReveal(revealI), exchange.Token);
+                    if (isInitiator)
+                    {
+                        await channel.SendAsync(hs.StartCommit(), exchange.Token);
+                        byte[] revealR = await channel.ReceiveAsync(exchange.Token);
+                        await channel.SendAsync(hs.OnResponderReveal(revealR), exchange.Token);
+                        byte[] confirm = await channel.ReceiveAsync(exchange.Token);
+                        hs.OnResponderConfirm(confirm);
+                    }
+                    else
+                    {
+                        byte[] commit = await channel.ReceiveAsync(exchange.Token);
+                        await channel.SendAsync(hs.OnInitiatorCommit(commit), exchange.Token);
+                        byte[] revealI = await channel.ReceiveAsync(exchange.Token);
+                        await channel.SendAsync(hs.OnInitiatorReveal(revealI), exchange.Token);
+                    }
                 }
                 catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                 {
@@ -144,15 +183,27 @@ namespace PadForge.Engine.RemoteLink
             HandshakeResult result = hs.Result
                 ?? throw new LinkConnectionException("Handshake did not complete.");
 
+            if (snapshot != null) snapshot.Peer = new(result.PeerFingerprint, System.Diagnostics.Stopwatch.GetTimestamp(),
+                clock != null ? AheadOf(result.PeerCapabilities, clock()) : TimeSpan.Zero);
+
             // A session reset continues an existing pairing and cannot select another peer.
-            if (exposeLocal is LinkExposureSnapshot prepared && prepared.Reconnect != null
-                && !prepared.Reconnect.Allows(result.PeerStaticPublicKey))
+            if (snapshot?.Reconnect != null && !snapshot.Reconnect.Allows(result.PeerStaticPublicKey))
                 throw new LinkConnectionException("The reconnect is no longer authorized for this peer.");
 
             string fingerprint = Convert.ToHexString(result.PeerFingerprint);
             if (admission != null)
-                await admission.BindAsync(fingerprint, isInitiator,
+            {
+                bool behind = await admission.BindAsync(fingerprint, isInitiator,
                     isInitiator == (identity.Fingerprint.AsSpan().SequenceCompareTo(result.PeerFingerprint) < 0)).ConfigureAwait(false);
+                // The other side can have turned this call away while it stood
+                // behind another one with the same PC. Over UDP its word of that
+                // can be late or lost, so it is asked.
+                if (behind)
+                {
+                    if (datagrams != null) await datagrams.AnswersAsync().WaitAsync(ct).ConfigureAwait(false);
+                    if (channel.OtherSideLeft) throw new LinkConnectionException(OtherSideEnded);
+                }
+            }
 
             void UpdateTrust(Action update)
             {
@@ -160,28 +211,36 @@ namespace PadForge.Engine.RemoteLink
                 else if (!admission.TryRun(update)) throw new LinkConnectionException("Connection admission was canceled.");
             }
 
-            // ── Admission: an unknown key always needs an explicit grant ──
-            PairingApproval approval = null;
-            if (trust.Decide(result.PeerStaticPublicKey) == TrustDecision.FirstContact)
-            {
-                approval = approve?.Invoke(new PendingPairing
-                {
-                    Sas = result.Sas,
-                    PeerFingerprintHex = Convert.ToHexString(result.PeerFingerprint),
-                }) ?? false;
-                if (!approval.Approved)
-                    throw new LinkConnectionException("Pairing rejected by the user.");
-                // The peer can have been revoked while the question was open.
-                UpdateTrust(() => { });
-            }
-            // KnownAutoSelect / KnownManual: already pinned, the signature proved possession.
-
             // ── Separate control + data keys from the one session secret ──
             byte[] controlKey = PeerCrypto.DeriveKey(result.SessionKey, salt: null, ControlInfo);
             byte[] dataKey = PeerCrypto.DeriveKey(result.SessionKey, salt: null, DataInfo);
             // One session per side: its send salt pairs with the peer's recv salt and
             // vice versa, so the same object seals outbound and opens inbound.
             var control = new LinkSession(controlKey, isInitiator);
+
+            // ── Admission: an unknown key always needs an explicit grant ──
+            PairingApproval approval = null;
+            Task<byte[]> peerList = null;
+            if (trust.Decide(result.PeerStaticPublicKey) == TrustDecision.FirstContact)
+            {
+                // Read from here on, since a TCP connection shows that the other
+                // side has left only once everything it sent has been read.
+                peerList = ReceiveDeviceListAsync(channel, control, ct);
+                _ = peerList.ContinueWith(ended => ended.Exception, CancellationToken.None,
+                    TaskContinuationOptions.OnlyOnFaulted, TaskScheduler.Default);
+                approval = await AskAsync(channel, peerList, approve, result, ct);
+                // The peer can have been revoked while the question was open, or
+                // another call of it has taken this one's place.
+                UpdateTrust(() => { });
+                if (peerList.IsFaulted) await peerList;
+                if (peerList.IsCompleted && channel.OtherSideLeft) throw new LinkConnectionException(OtherSideEnded);
+                if (!approval.Approved)
+                {
+                    if (datagrams != null) await RefuseAsync(datagrams, snapshot, ct);
+                    throw new LinkConnectionException("Pairing rejected by the user.");
+                }
+            }
+            // KnownAutoSelect / KnownManual: already pinned, the signature proved possession.
 
             // ── Exchange exposed-device lists (sealed). Send then receive: both
             //    sides write first, so a buffered channel never deadlocks. ──
@@ -193,11 +252,11 @@ namespace PadForge.Engine.RemoteLink
                 byte[] localSealed = control.Seal(LinkMessageType.Input,
                     pieces != null ? CtrlDeviceListPiece : CtrlDeviceList, 0, message);
                 // A failed write can still reach the peer and let it publish this session.
-                (exposeLocal as LinkExposureSnapshot)?.HandshakeProgress?.MarkInventorySendStarted();
+                snapshot?.HandshakeProgress?.MarkInventorySendStarted();
                 await channel.SendAsync(localSealed, ct);
             }
 
-            byte[] peerListPayload = await ReceiveDeviceListAsync(channel, control, ct);
+            byte[] peerListPayload = await (peerList ?? ReceiveDeviceListAsync(channel, control, ct));
 
             string peerFpHex = Convert.ToHexString(result.PeerFingerprint);
             List<RemotePeerDeviceInfo> peerInfos;
@@ -213,10 +272,8 @@ namespace PadForge.Engine.RemoteLink
             if (approval != null)
             {
                 // The peer can have said yes and left while the question was still
-                // open here. Its list is there then, and it has pinned nothing. On a
-                // datagram channel nobody confirms this side's list then, so that
-                // one never gets this far.
-                if (channel.OtherSideLeft) throw new LinkConnectionException("Control channel closed.");
+                // open here. Its list is there then, and it has pinned nothing.
+                if (channel.OtherSideLeft) throw new LinkConnectionException(OtherSideEnded);
                 UpdateTrust(() => trust.Grant(result.PeerStaticPublicKey, name: "", pairedUtc: nowUtc, reconnect: true,
                     gamepadOnly: approval.GamepadOnly, allowRemoteAssignments: approval.AllowRemoteAssignments));
             }
@@ -262,6 +319,9 @@ namespace PadForge.Engine.RemoteLink
 
             ct.ThrowIfCancellationRequested();
             transferred = true;
+            // The confirmation of the other side's last message can be lost. It
+            // sends the message again until it has one.
+            if (snapshot != null) snapshot.StaysFor = TimeSpan.FromSeconds(3);
             return new LinkConnectionResult
             {
                 DataKey = dataKey,
@@ -275,7 +335,67 @@ namespace PadForge.Engine.RemoteLink
                 PeerCapabilities = result.PeerCapabilities,
             };
             }
+            catch
+            {
+                if (snapshot != null) snapshot.WentSilent = datagrams is { WentSilent: true };
+                datagrams?.Leave();
+                throw;
+            }
             finally { if (!transferred) admission?.Dispose(); }
+        }
+
+        private const string OtherSideEnded = "The other PC ended the call.";
+
+        /// <summary>Puts the question to the user. It is over when the other side
+        /// leaves or this side drops the call, whichever comes first.</summary>
+        /// <param name="peerList">The other side's list, on its way. While it is
+        /// read, the read finds the end of the connection. A look at the socket
+        /// beside it could take a message that was just read for the end.</param>
+        private static async Task<PairingApproval> AskAsync(ILinkControlChannel channel, Task peerList,
+            Func<PendingPairing, PairingApproval> approve, HandshakeResult result, CancellationToken ct)
+        {
+            using var over = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            using var answered = new CancellationTokenSource();
+            var watch = Task.Run(async () =>
+            {
+                try
+                {
+                    await peerList.WaitAsync(answered.Token).ConfigureAwait(false);
+                    while (!channel.OtherSideLeft) await Task.Delay(250, answered.Token).ConfigureAwait(false);
+                }
+                catch { if (answered.IsCancellationRequested) return; }   // else the read has found the end
+                over.Cancel();
+            });
+            try
+            {
+                return approve?.Invoke(new PendingPairing
+                {
+                    Sas = result.Sas,
+                    PeerFingerprintHex = Convert.ToHexString(result.PeerFingerprint),
+                    Over = over.Token,
+                }) ?? false;
+            }
+            finally
+            {
+                answered.Cancel();
+                await watch;
+            }
+        }
+
+        /// <summary>Tells the other side about the no. One whose PadForge does not
+        /// know the message learns of it after its own yes, when it has sent its list
+        /// and reads on. Its question is open for two minutes, so the channel
+        /// confirms the list for that long.</summary>
+        private static async Task RefuseAsync(UdpControlChannel channel, LinkExposureSnapshot snapshot, CancellationToken ct)
+        {
+            using var told = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            told.CancelAfter(TimeSpan.FromSeconds(2));
+            try
+            {
+                await channel.SendAsync(Array.Empty<byte>(), told.Token);
+                if (snapshot != null) snapshot.StaysFor = TimeSpan.FromSeconds(130);
+            }
+            catch (Exception ended) when (ended is LinkConnectionException or OperationCanceledException) { }
         }
 
         /// <summary>The peer's list, whole or in pieces, which the channel
@@ -450,6 +570,21 @@ namespace PadForge.Engine.RemoteLink
         // then per record [record index][24 bytes].
         private const byte DeviceListExtV15Magic = 0xF0;
 
+        // Sixteenth extension tail: what only the owner's own reader of a
+        // device knows and no field above says (RemotePeerDeviceInfo from
+        // ReadsSidewaysWheel on). One byte a device. Bit 0: its reader hands
+        // one wheel. Bits 1 to 3: the letters on its face buttons
+        // (RemotePeerDeviceInfo.LabelFamily). Bit 4: button 16 is a button of
+        // its own beside a touchpad. Bit 5: its state carries the running
+        // totals of its relative axes. Written only when some row carries one
+        // and the list with all its names leaves room for it. Encoding:
+        // [magic][records], then per record [record index][the byte].
+        private const byte DeviceListExtV16Magic = 0xF1;
+
+        /// <summary>The last label family the v16 tail knows. A later one
+        /// reads as not said.</summary>
+        private const byte MaxLabelFamily = 4;
+
         /// <summary>The bytes of a Wii Balance Board's calibration: three rows,
         /// at 0, 17 and 34 kg, of a 16-bit count for each corner.</summary>
         private const int BalanceCalibrationLength = 24;
@@ -600,6 +735,10 @@ namespace PadForge.Engine.RemoteLink
             }
 
             buf.AddRange(tail);
+            // The traits decide a few offers and letters of a few devices, so they
+            // take only the room everything above leaves in the tails' budget.
+            var traits = EncodeTraitsTail(devices, count);
+            if (buf.Count + traits.Count <= tailBudget) buf.AddRange(traits);
             return buf.ToArray();
         }
 
@@ -794,6 +933,32 @@ namespace PadForge.Engine.RemoteLink
             bool f = dossier > 0 && required + dossier <= budget;
             return (m, b, id, c, v, k, f, (m ? masks : 0) + (b ? boards : 0) + (id ? identities : 0) + (c ? capSense : 0)
                 + (v ? voice : 0) + (k ? keyOrders : 0) + (f ? dossier : 0));
+        }
+
+        /// <summary>The v16 tail, the traits of each row that has one, or
+        /// nothing when none does.</summary>
+        private static List<byte> EncodeTraitsTail(IReadOnlyList<RemotePeerDeviceInfo> devices, int count)
+        {
+            var tail = new List<byte>();
+            static byte Wire(RemotePeerDeviceInfo d)
+                => (byte)((d.ReadsSidewaysWheel ? 0 : 1)
+                    | (d.LabelFamily <= MaxLabelFamily ? d.LabelFamily << 1 : 0)
+                    | (d.OwnsButtonSixteen ? 1 << 4 : 0)
+                    | (d.SendsRelativeTotals ? 1 << 5 : 0));
+            int rows = 0;
+            for (int i = 0; i < count; i++)
+                if (Wire(devices[i]) != 0) rows++;
+            if (rows == 0) return tail;
+            tail.Add(DeviceListExtV16Magic);
+            tail.Add((byte)rows);
+            for (int i = 0; i < count; i++)
+            {
+                byte traits = Wire(devices[i]);
+                if (traits == 0) continue;
+                tail.Add((byte)i);
+                tail.Add(traits);
+            }
+            return tail;
         }
 
         /// <summary>The v15 tail, the calibration of each Wii Balance Board that
@@ -1463,7 +1628,41 @@ namespace PadForge.Engine.RemoteLink
                 catch
                 {
                     foreach (var info in list) info.BalanceCalibration = null;
+                    v1ExtOk = false; // cursor unreliable: do not read v16
                 }
+            }
+
+            // v16 tail: the traits. Same guarantees as v9. A record is taken
+            // only once all of them are read, so a cut tail leaves every
+            // device as an older owner's.
+            if (v1ExtOk)
+            {
+                try
+                {
+                    if (o < data.Length && data[o] == DeviceListExtV16Magic)
+                    {
+                        o++;
+                        int records = data[o++];
+                        var traits = new byte?[count];
+                        for (int r = 0; r < records; r++)
+                        {
+                            int index = data[o++];
+                            if (index >= count || traits[index] != null)
+                                throw new InvalidOperationException("traits record");
+                            traits[index] = data[o++];
+                        }
+                        for (int i = 0; i < count; i++)
+                            if (traits[i] is byte bits)
+                            {
+                                byte family = (byte)((bits >> 1) & 7);
+                                list[i].ReadsSidewaysWheel = (bits & 1) == 0;
+                                list[i].LabelFamily = family <= MaxLabelFamily ? family : (byte)0;
+                                list[i].OwnsButtonSixteen = (bits & (1 << 4)) != 0;
+                                list[i].SendsRelativeTotals = (bits & (1 << 5)) != 0;
+                            }
+                    }
+                }
+                catch { }
             }
             return list;
         }
@@ -1477,16 +1676,18 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>Writes a sparse index set as a compact bitmask, or a single
         /// 0 byte when the set is dense (the common case for anything that is
         /// not an SDL gamepad, which keeps a 256-key keyboard at one byte
-        /// instead of thirty-two).</summary>
+        /// instead of thirty-two). A set as long as the count is dense only
+        /// when it stays below the count: the six raw axes of
+        /// <see cref="UnmappedRawInputs"/> read at 18 to 23.</summary>
         private static void WriteIndexMask(List<byte> buf, int[] idx, int dense)
         {
-            if (idx == null || idx.Length == 0 || idx.Length == dense)
+            int highest = -1;
+            if (idx != null) foreach (int i in idx) if (i > highest) highest = i;
+            if (highest < 0 || (idx.Length == dense && highest < dense))
             {
                 buf.Add(0); // dense
                 return;
             }
-            int highest = 0;
-            foreach (int i in idx) if (i > highest) highest = i;
             int maskLen = Math.Min((highest / 8) + 1, 255);
             var mask = new byte[maskLen];
             foreach (int i in idx)

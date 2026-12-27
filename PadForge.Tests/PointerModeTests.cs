@@ -83,6 +83,38 @@ namespace PadForge.Tests
             Assert.Equal(expected, InputManager.FpsResponseCurve(n), 3);
         }
 
+        /// <summary>Full aim in FPS Mouse is as fast as the speed says, up to
+        /// the 200 the engine takes. The page goes up to 100. A settings file
+        /// or a paste can hold more.</summary>
+        [Theory]
+        [InlineData(100f, 21844)]
+        [InlineData(150f, 32767)]
+        [InlineData(180f, 39320)]
+        [InlineData(200f, 43689)]
+        [InlineData(500f, 43689)]
+        public void Fps_FullAim_IsAsFastAsTheSpeedSays(float speed, int expected)
+        {
+            var prev = SourceCoercion.IrPointerModeProvider;
+            try
+            {
+                SourceCoercion.IrPointerModeProvider = (dev, slot) => (1, speed);
+                foreach (int way in new[] { 1, -1 })
+                {
+                    var sideways = new KbmRawState { MouseAbsValid = true, MouseAbsX = way };
+                    InputManager.ApplyPointerMode(ref sideways, "test-dev", 0, true, true, true);
+                    Assert.InRange(way * sideways.MouseDeltaX, expected - 1, expected + 1);
+                    // Aim down is positive, and the lane's down is negative.
+                    var down = new KbmRawState { MouseAbsValid = true, MouseAbsY = way };
+                    InputManager.ApplyPointerMode(ref down, "test-dev", 0, true, true, true);
+                    Assert.InRange(-way * down.MouseDeltaY, expected - 1, expected + 1);
+                }
+            }
+            finally
+            {
+                SourceCoercion.IrPointerModeProvider = prev;
+            }
+        }
+
         // ── IR Offscreen debounce ──
 
         [Fact]

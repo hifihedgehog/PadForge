@@ -509,6 +509,39 @@ namespace PadForge.Services
             InheritUnmapped = true,
         };
 
+        /// <summary>The console's Select, which is a tap of Back. Back opens
+        /// the hotkeys as it goes down, and a button that opens a layer gives
+        /// up its own press, so the Back row sends nothing. This sends it when
+        /// Back is let go within a quarter of a second, and Back held for the
+        /// hotkeys stays theirs alone. RetroArch lets the first moment of its
+        /// hotkey button through for the same reason
+        /// (input_hotkey_block_delay).</summary>
+        private static IEnumerable<MacroData> EmulationMacros()
+        {
+            var entry = new MacroItem.TriggerInputEntry
+            {
+                DeviceGuid = Guid.Empty,
+                SourceDescriptor = PadBack,
+            };
+            string spec = entry.Spec;
+            if (string.IsNullOrEmpty(spec)) return null;
+            return new[]
+            {
+                new MacroData
+                {
+                    PadIndex = 0, Name = "Select", IsEnabled = true,
+                    TriggerSource = MacroTriggerSource.InputDevice,
+                    TriggerInputs = spec, TriggerButtons = 0, TriggerAxisTargets = null,
+                    ConsumeTriggerButtons = false,
+                    // Base stays open on the hotkey layer, which inherits it,
+                    // and closes on Quiet, which does not.
+                    LayerMask = "Base",
+                    TriggerMode = MacroTriggerMode.ShortPress, TriggerHoldMs = 250,
+                    Actions = new[] { new ActionData { Type = MacroActionType.ButtonPress, ButtonFlags = Gamepad.BACK } },
+                },
+            };
+        }
+
         /// <summary>Fighting Games: tournament-legal out of the box.
         ///
         /// <para>SOCD is Neutral on BOTH axes. Capcom's rules require
@@ -1621,7 +1654,7 @@ namespace PadForge.Services
                 s => s.Starter_Media_Name, s => s.Starter_Media_Description),
 
             new("emulation", VirtualControllerType.Xbox,
-                () => Wrap(Strings.Instance.Starter_Emulation_Name, null,
+                () => Wrap(Strings.Instance.Starter_Emulation_Name, EmulationMacros(),
                     (VirtualControllerType.Xbox, BuildEmulation()),
                     (VirtualControllerType.KeyboardMouse, BuildEmulationHotkeys())),
                 s => s.Starter_Emulation_Name, s => s.Starter_Emulation_Description),

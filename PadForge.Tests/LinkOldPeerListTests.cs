@@ -166,7 +166,7 @@ namespace PadForge.Tests
         {
             string src = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.Engine", "RemoteLink", "LinkServer.cs"))
                 .Replace("\r\n", "\n");
-            Assert.Contains("SendConnectionFrame(conn, type, slot, stamp, payload),\n                    result.PeerReadsFullLists);", src);
+            Assert.Contains("SendConnectionFrame(conn, type, slot, stamp, payload),\n                    result.PeerReadsFullLists,", src);
             // A rekey that treated it as a failure would drop the link to an
             // old peer and retry forever.
             Assert.Contains("or LinkConnectionLifetime.InventoryResult.TooLarge;", src);

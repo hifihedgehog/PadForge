@@ -746,6 +746,24 @@ namespace PadForge.Tests
             im.RebuildConsumedTriggerSources();
             Assert.False(InputManager.IsSourceSuppressedPostpone(0, DevGuidStr, "Button 0"));
         }
+
+        /// <summary>A combination with an axis in it consumes nothing, not its
+        /// button either, whichever axis or slider it is.</summary>
+        [Theory]
+        [InlineData("Axis 2")]
+        [InlineData("Axis 6")]
+        [InlineData("Slider 0")]
+        public void ACombinationWithAnAxis_ConsumesNothing(string axis)
+        {
+            var macro = ConsumeMacro();
+            var state = Arrange(out var im, macro);
+            Assert.True(MacroItem.TryBuildTriggerEntry(new InputChoice { Descriptor = axis, DeviceGuid = DevGuidStr }, out var entry));
+            macro.SetTriggerInputEntries(new System.Collections.Generic.List<MacroItem.TriggerInputEntry>(macro.GetTriggerInputEntries()) { entry });
+            state.Buttons[0] = true;
+            state.Axis[2] = state.Axis[6] = state.Sliders[0] = 65535;
+            im.RebuildConsumedTriggerSources();
+            Assert.False(InputManager.IsSourceSuppressedPostpone(0, DevGuidStr, "Button 0"));
+        }
     }
 
 

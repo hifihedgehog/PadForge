@@ -116,6 +116,21 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The three identity boxes show what is stored once an
+        /// entry is in, as the four count boxes do. An emptied VID box, or one
+        /// with no hex number in it, stores no ID of the user's. Where none
+        /// was stored before, nothing changed and nothing filled the box, so
+        /// it went on showing the entry.</summary>
+        [Fact]
+        public void IdentityBoxes_AreFilledFromWhatIsStoredAfterAnEntry()
+        {
+            string body = Body(PadPage(), "private void ExtendedOverride_Changed(object sender, RoutedEventArgs e)");
+            Assert.Contains("if (_syncingExtendedConfig) return;", body);
+            Assert.Matches(@"TakeProductId\([^;]*\);\s*(//[^\n]*\s*)*SyncExtendedConfigBar\(\);\s*\}$", body);
+            string sync = Body(PadPage(), "private void SyncExtendedConfigBar()");
+            Assert.Contains("SyncExtendedFields(vm);", sync);
+        }
+
         // ── One derivation of "what are this profile's counts" ───────────
 
         /// <summary>The profile-to-layout rule lives in exactly one place.

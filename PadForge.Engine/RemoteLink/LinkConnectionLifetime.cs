@@ -40,6 +40,28 @@ namespace PadForge.Engine.RemoteLink
         internal LinkReconnectAuthorization Reconnect { get; set; }
         internal LinkHandshakeProgress HandshakeProgress { get; set; }
         internal Func<CancellationToken, LinkAdmission> AdmissionFactory { get; set; }
+        /// <summary>How long the two PCs may take to exchange keys. Null is as long
+        /// as the call may take.</summary>
+        internal TimeSpan? ExchangeTime { get; set; }
+        /// <summary>This PC's clock, which the handshake tells the other PC. Null
+        /// tells none.</summary>
+        internal Func<DateTimeOffset> Clock { get; set; }
+
+        // What became of the one call that this list was prepared for.
+        /// <summary>The other PC, once the keys are exchanged, the Stopwatch's
+        /// time stamp of that, and by how much the other PC's clock is ahead of
+        /// this one's. The call has reached a PC then, and a call on another path
+        /// would reach the same one.</summary>
+        internal sealed record Reached(byte[] Fingerprint, long At, TimeSpan Ahead);
+        private Reached _peer;
+        internal Reached Peer { get => Volatile.Read(ref _peer); set => Volatile.Write(ref _peer, value); }
+        /// <summary>How long the call's channel goes on confirming after the call
+        /// has ended.</summary>
+        internal TimeSpan StaysFor { get; set; }
+        /// <summary>Whether the call ended because the other PC stopped
+        /// answering.</summary>
+        internal bool WentSilent { get; set; }
+
         internal readonly LinkSlotReservations Reservations;
         internal readonly LinkDeviceInventory Source;
         internal readonly RemotePeerDeviceInfo[] Wire;
@@ -51,6 +73,8 @@ namespace PadForge.Engine.RemoteLink
                 Reconnect = original.Reconnect;
                 HandshakeProgress = original.HandshakeProgress;
                 AdmissionFactory = original.AdmissionFactory;
+                ExchangeTime = original.ExchangeTime;
+                Clock = original.Clock;
             }
             Source = source is LinkExposureSnapshot prepared ? prepared.Source
                 : source as LinkDeviceInventory ?? new LinkDeviceInventory(0, source ?? Array.Empty<RemotePeerDeviceInfo>());
@@ -195,11 +219,18 @@ namespace PadForge.Engine.RemoteLink
         public string PeerFingerprint { get; }
         public bool IsCurrent => !_retired && _isCurrent();
 
+        /// <summary>Whether the peer reads the steady force that a wave of a
+        /// force frame swings around (<see cref="OutputEffectCodec"/>).</summary>
+        public bool PeerReadsWavePlacement { get; }
+
         /// <param name="peerReadsFullLists">The peer runs 3.6.0 or later
         /// (<see cref="LinkConnectionResult.PeerReadsFullLists"/>). An older one
         /// gets the basic records within the 4 KB its UDP loop reads.</param>
+        /// <param name="peerReadsWavePlacement">The peer runs 7.0.0 or later.
+        /// An older one gets the wave or the steady force, whichever is
+        /// stronger.</param>
         internal LinkConnectionLifetime(string fingerprint, LinkExposureSnapshot exposure, Func<bool> isCurrent,
-            Func<LinkMessageType, byte, ulong, byte[], bool> send, bool peerReadsFullLists = true)
+            Func<LinkMessageType, byte, ulong, byte[], bool> send, bool peerReadsFullLists = true, bool peerReadsWavePlacement = true)
         {
             PeerFingerprint = fingerprint;
             _local = exposure.Reservations;
@@ -207,6 +238,7 @@ namespace PadForge.Engine.RemoteLink
             _isCurrent = isCurrent;
             _send = send;
             _peerReadsFullLists = peerReadsFullLists;
+            PeerReadsWavePlacement = peerReadsWavePlacement;
         }
 
         /// <summary>TooLarge: the list is past what this peer reads, so

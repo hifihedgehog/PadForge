@@ -562,9 +562,12 @@ namespace PadForge.Engine.Common.Mapping
         public static Func<string, bool> HasGyroAuxProvider { get; set; }
 
         /// <summary>— reads whether the given (deviceGuid,
-        /// descriptor) is currently pressed on the named slot. Used
-        /// by the gyro "Aim Engage button" gate. App wires this
-        /// against the per-device InputState bool reader.</summary>
+        /// descriptor) is currently pressed on the named slot, on the
+        /// half and in the direction the descriptor's prefix names. An
+        /// empty guid reads every device of the slot that has the input.
+        /// Used by the gyro "Aim Engage button" gate and the other
+        /// activation inputs. App wires this against the per-device
+        /// InputState bool reader.</summary>
         public static Func<string, string, int, bool> ButtonHeldProvider { get; set; }
 
         /// <summary>Reads an Up or Down key of an Incremental or Ramp source
@@ -713,7 +716,8 @@ namespace PadForge.Engine.Common.Mapping
         // the stick holds. Dropped on the touch-momentum tiers: with the
         // device (ForgetIrPointerForDevice, also on a new connection), on a
         // profile switch (ForgetIrPointer) and with a slot's rows
-        // (ForgetIrPointerForSlot).
+        // (ForgetIrPointerForSlot), and moved along with a controller that
+        // gets another number (MoveSlot).
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<
             (string Dev, int Slot, char Axis), float> _irHeld = new();
 
@@ -810,36 +814,38 @@ namespace PadForge.Engine.Common.Mapping
         /// did over this one.</summary>
         public const double ReferencePassSeconds = 1.0 / ReferencePassHz;
 
-        // The length of the frame under way when the app polls faster than
-        // once a ReferencePassSeconds, and 0 at or under that. Poll thread
-        // only, as the caches it serves are.
+        // The length of the frame under way at any rate but ReferencePassHz,
+        // and 0 at that rate. Poll thread only, as the caches it serves are.
+        private static double _passSeconds;
+
+        // The same for a frame shorter than ReferencePassSeconds, and 0 for a
+        // longer one.
         private static double _shortPassSeconds;
 
         /// <summary>Begins a frame outside a poll run: the tests and tools,
         /// which own the bookkeeping outright.</summary>
         public static void BeginPollFrame() => BeginPollFrame(0);
 
-        /// <summary>Begins a poll frame of a millisecond or more for the run
-        /// holding <paramref name="run"/>.</summary>
+        /// <summary>Begins a poll frame at <see cref="ReferencePassHz"/> for
+        /// the run holding <paramref name="run"/>.</summary>
         public static void BeginPollFrame(int run) => BeginPollFrame(run, 0);
 
         /// <summary>Begins a poll frame for the run holding
         /// <paramref name="run"/>, or for any caller with 0. A run a newer one
         /// replaced advances no frame, claims no poll thread and applies no
-        /// IR forgets. <paramref name="shortPassSeconds"/> is the frame's
-        /// length when the app polls faster than once a
-        /// <see cref="ReferencePassSeconds"/>, and 0 at or under that: the
-        /// rules that spend a reading once a pass then spend it over the
-        /// reference pass's time (the legacy gyro smoothing, a finger's
-        /// movement on a scroll row).</summary>
-        public static void BeginPollFrame(int run, double shortPassSeconds)
+        /// IR forgets. <paramref name="passSeconds"/> is the frame's length
+        /// when the app polls at another rate than
+        /// <see cref="ReferencePassHz"/>, and 0 at that rate. A finger's
+        /// movement on a scroll row is spent as on the reference pass, and on
+        /// a shorter frame the legacy gyro smoothing keeps its time.</summary>
+        public static void BeginPollFrame(int run, double passSeconds)
         {
             lock (_pollRunLock)
             {
                 if (run != 0 && run != _pollRun) return;
                 _pollFrameSeq++;
-                _shortPassSeconds = shortPassSeconds > 0 && shortPassSeconds < ReferencePassSeconds
-                    ? shortPassSeconds : 0;
+                _passSeconds = passSeconds > 0 ? passSeconds : 0;
+                _shortPassSeconds = _passSeconds < ReferencePassSeconds ? _passSeconds : 0;
                 System.Threading.Volatile.Write(ref _pollThreadId, Environment.CurrentManagedThreadId);
                 // The IR pointer forgets other threads asked for (PostIrForget),
                 // at the boundary, after this thread's reads of the frame they
@@ -1709,6 +1715,14 @@ namespace PadForge.Engine.Common.Mapping
             return d < 0 ? null : placement.DPadButton(d);
         }
 
+        /// <summary>The input of a device that <paramref name="placement"/>
+        /// lays out as a gamepad, at the position a "Gamepad ..." name folds to
+        /// in SDL's layout ("Button 0" for A), or null where it puts nothing. A
+        /// name that folds to no position, a stick's ring, stays as it
+        /// is.</summary>
+        public static string InputAt(GamepadPlacement placement, string position)
+            => IsGamepadAliasDescriptor(position) ? position : Placed(placement, position);
+
         /// <summary>True for any descriptor in the abstract gamepad family
         /// (starts with <c>"Gamepad "</c>). The picker gates these on the
         /// device being a gamepad; here it is a cheap prefix test used by
@@ -1842,42 +1856,73 @@ namespace PadForge.Engine.Common.Mapping
 
         /// <summary>True when the descriptor belongs to an engine-evaluated
         /// family whose name legitimately begins with 'I' ("IR Pointer X/Y",
-        /// "IR Brightness"), so the legacy I/H invert/half prefix grammar must
-        /// NOT strip its first letter. Found on first Wii IR hardware contact
-        /// (2026-07-01): the legacy-to-set migration read "IR Pointer X" as
-        /// Invert + "R Pointer X" and persisted the mangled descriptor, so the
-        /// pointer row evaluated to 0 forever. Every prefix-strip site guards
-        /// on this before interpreting 'I'/'H'.
+        /// "IR Brightness") or with 'H' (the "Hold ..." read of
+        /// <see cref="BoundedReads"/>), so the legacy I/H invert/half prefix
+        /// grammar must NOT strip its first letter. Found on first Wii IR
+        /// hardware contact (2026-07-01): the legacy-to-set migration read
+        /// "IR Pointer X" as Invert + "R Pointer X" and persisted the mangled
+        /// descriptor, so the pointer row evaluated to 0 forever. The page's
+        /// save did the same to the Cross Gate D-pad of a Steam import until
+        /// 7.0.0: "Hold 20 ..." became Half + "old 20 ...".
         /// SIBLING: InputManager.Step3.TryGetEngineOwnedSource is a SEPARATE,
         /// remainder-gated grammar for the same I/H collision on the per-key
-        /// output path. A new 'I'- or 'H'-leading engine-owned family must be
-        /// reflected in BOTH (this allow-list AND IsEngineOwnedDescriptor) or
-        /// the two paths disagree.</summary>
+        /// output path. A new 'I'- or 'H'-leading family that path reads must
+        /// be reflected in BOTH (this allow-list AND IsEngineOwnedDescriptor)
+        /// or the two paths disagree. It reads no bounded read.</summary>
         public static bool IsPrefixExemptDescriptor(string s) =>
             !string.IsNullOrEmpty(s)
             && (s.StartsWith("IR Pointer ", StringComparison.OrdinalIgnoreCase)
                 || s.StartsWith("IR Brightness", StringComparison.OrdinalIgnoreCase)
-                || s.StartsWith("IR Offscreen", StringComparison.OrdinalIgnoreCase));
+                || s.StartsWith("IR Offscreen", StringComparison.OrdinalIgnoreCase)
+                || s.StartsWith("Hold ", StringComparison.Ordinal));
 
         /// <summary>Splits a legacy I / H / IH prefixed descriptor into its
         /// clean name plus the Invert and HalfAxis flags the current schema
         /// stores as separate fields. The prefix-exempt families (IR Pointer
-        /// and friends, whose real names start with I) are left whole, which
-        /// is the whole reason this grammar needs one implementation rather
-        /// than a copy per caller.</summary>
+        /// and friends, whose real names start with I, and the Hold read) are
+        /// left whole, which is the whole reason this grammar needs one
+        /// implementation rather than a copy per caller.</summary>
         public static string StripLegacyPrefix(string descriptor, out bool invert, out bool halfAxis)
         {
             invert = false; halfAxis = false;
             string clean = descriptor ?? "";
             if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            { invert = true; halfAxis = true; return clean.Substring(2); }
+            {
+                invert = true;
+                // "IHold ..." is Invert before the Hold read.
+                if (IsPrefixExemptDescriptor(clean.Substring(1))) return clean.Substring(1);
+                halfAxis = true;
+                return clean.Substring(2);
+            }
+            if (IsPrefixExemptDescriptor(clean)) return clean;
             if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1
-                && !char.IsDigit(clean[1]) && !IsPrefixExemptDescriptor(clean))
+                && !char.IsDigit(clean[1]))
             { invert = true; return clean.Substring(1); }
             if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1
                 && !char.IsDigit(clean[1]))
             { halfAxis = true; return clean.Substring(1); }
             return clean;
+        }
+
+        // What each prefixed text splits into, under the cap of the token
+        // split below and for its reasons.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (string Clean, bool Invert, bool HalfAxis)>
+            s_prefixCache = new(StringComparer.Ordinal);
+
+        /// <summary><see cref="StripLegacyPrefix"/> for a read on the pass: a
+        /// text without a prefix comes back at its first letter, and one with
+        /// a prefix is split once.</summary>
+        public static string StripPrefixCached(string descriptor, out bool invert, out bool halfAxis)
+        {
+            invert = halfAxis = false;
+            if (string.IsNullOrEmpty(descriptor) || descriptor[0] is not ('I' or 'i' or 'H' or 'h')) return descriptor;
+            if (!s_prefixCache.TryGetValue(descriptor, out var split))
+            {
+                split.Clean = StripLegacyPrefix(descriptor, out split.Invert, out split.HalfAxis);
+                if (s_prefixCache.Count < TypeIndexCacheCap) s_prefixCache[descriptor] = split;
+            }
+            (invert, halfAxis) = (split.Invert, split.HalfAxis);
+            return split.Clean;
         }
 
         /// <summary>Prefix of the analog keyboard family (issue #468):
@@ -2234,10 +2279,28 @@ namespace PadForge.Engine.Common.Mapping
         /// primary ("Gyro Pitch") or aux ("Gyro L Pitch", #252). Pitch is
         /// the axis already in the stick sign frame, so the stick-X rate
         /// flip must exclude it by AXIS and not by exact spelling.</summary>
-        public static bool IsGyroPitchAxisDescriptor(string descriptor)
+        public static bool IsGyroPitchAxisDescriptor(string descriptor) => NamesGyroAxis(descriptor, 0);
+
+        /// <summary>The same for the ROLL axis, primary ("Gyro Roll") or aux
+        /// ("Gyro L Roll"), which is already in Motion Roll's sign
+        /// frame.</summary>
+        public static bool IsGyroRollAxisDescriptor(string descriptor) => NamesGyroAxis(descriptor, 2);
+
+        /// <summary>True for every read of the controller's own nose, positive
+        /// with the nose up: the gyro's PITCH rate, primary or aux, and the Y
+        /// of the lean and the tilt pair.</summary>
+        public static bool IsNoseDescriptor(string descriptor)
+        {
+            if (IsGyroPitchAxisDescriptor(descriptor)) return true;
+            string s = descriptor?.Trim();
+            return string.Equals(s, GyroLeanYDescriptor, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(s, GyroTiltYDescriptor, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool NamesGyroAxis(string descriptor, int axis)
             => IsGyroDescriptor(descriptor)
             && !IsGravityTiltFamilyDescriptor(descriptor)
-            && ParseGyroAxisIndex(descriptor) == 0
+            && ParseGyroAxisIndex(descriptor) == axis
             && !IsHorizontalBlendDescriptor(descriptor);
 
         /// <summary>True for any "Gyro ..." rate descriptor. Public so
@@ -5290,6 +5353,58 @@ namespace PadForge.Engine.Common.Mapping
                     _stickCoast.TryRemove(k, out _);
         }
 
+        /// <summary>Takes what the reads at slot <paramref name="from"/> keep
+        /// along to <paramref name="to"/>, the number their controller has from
+        /// now on: the aim of a remote that sees no bar, a ball or a stick that
+        /// still rolls, and the resting grip a lean or a tilt is measured from.
+        /// The gyro's filters and a finger's last place start over, as they
+        /// fill again within a moment. The caller holds the pass off.</summary>
+        public static void MoveSlot(int from, int to)
+        {
+            // A forget asked for until now names a slot by its number until now.
+            lock (_pollRunLock)
+                while (_irForgetsPending.TryDequeue(out var forget))
+                    ApplyIrForget(forget.Kind, forget.Dev, forget.Slot);
+            foreach (var (key, aim) in _irHeld)
+                if (key.Slot == from && _irHeld.TryRemove(key, out _))
+                    _irHeld[(key.Dev, to, key.Axis)] = aim;
+            foreach (var (key, smoothed) in _irEmaPrev)
+                if (key.Slot == from && _irEmaPrev.TryRemove(key, out _))
+                    _irEmaPrev[(key.Dev, to, key.Axis)] = smoothed;
+            foreach (var (key, ball) in _touchVelocity)
+                if (key.Slot == from && _touchVelocity.TryRemove(key, out _))
+                    _touchVelocity[(to, key.Device, key.Pad, key.Finger)] = ball;
+            foreach (var (key, ball) in _stickCoast)
+                if (key.Slot == from && _stickCoast.TryRemove(key, out _))
+                    _stickCoast[(to, key.Device)] = ball;
+            MoveNeutrals(_gyroLeanNeutral, from, to);
+            MoveNeutrals(_gyroTiltNeutral, from, to);
+            MoveNeutrals(_motionLeanNeutralStatic, from, to);
+        }
+
+        /// <summary>Forgets the resting grip of every lean and tilt read at a
+        /// slot whose controller is gone.</summary>
+        public static void ForgetRestingGrips(int slot)
+        {
+            MoveNeutrals(_gyroLeanNeutral, slot, null);
+            MoveNeutrals(_gyroTiltNeutral, slot, null);
+            MoveNeutrals(_motionLeanNeutralStatic, slot, null);
+        }
+
+        /// <summary>Gives the resting grips of slot <paramref name="from"/> the
+        /// key each has at <paramref name="to"/>
+        /// (<see cref="LeanNeutralKey"/>). Null forgets them.</summary>
+        private static void MoveNeutrals<TNeutral>(ConcurrentDictionary<string, TNeutral> neutrals, int from, int? to)
+        {
+            foreach (var (key, neutral) in neutrals)
+            {
+                string device = key[..key.LastIndexOf('#')];
+                bool aux = key.EndsWith("|L", StringComparison.Ordinal);
+                if (key == LeanNeutralKey(device, from, aux) && neutrals.TryRemove(key, out _) && to is { } slot)
+                    neutrals[LeanNeutralKey(device, slot, aux)] = neutral;
+            }
+        }
+
         /// <summary>The shared coast integrator (#291), extracted verbatim
         /// from the touch ball so the stick trackball decays with the same
         /// physics: constant deceleration applied along the velocity
@@ -7471,6 +7586,15 @@ namespace PadForge.Engine.Common.Mapping
                 return v >= 13500 && v <= 22500;       // 135°..225°
             if (string.Equals(direction, "left", StringComparison.OrdinalIgnoreCase))
                 return v >= 22500 && v <= 31500;       // 225°..315°
+            // The diagonals a recorded row can name, 22.5° to each side.
+            if (string.Equals(direction, "upright", StringComparison.OrdinalIgnoreCase))
+                return v >= 2250 && v <= 6750;
+            if (string.Equals(direction, "downright", StringComparison.OrdinalIgnoreCase))
+                return v >= 11250 && v <= 15750;
+            if (string.Equals(direction, "downleft", StringComparison.OrdinalIgnoreCase))
+                return v >= 20250 && v <= 24750;
+            if (string.Equals(direction, "upleft", StringComparison.OrdinalIgnoreCase))
+                return v >= 29250 && v <= 33750;
             return false;
         }
 
@@ -7641,26 +7765,25 @@ namespace PadForge.Engine.Common.Mapping
             public float FrameDelta;
 
             // A movement being spent over the reference pass's time, and
-            // how much of that time is left to it. Unused at a pass of a
-            // millisecond or more.
+            // how much of that time is left to it. Unused at the reference
+            // rate.
             public float Held;
             public double HoldSecondsLeft;
 
             /// <summary>What a pass spends of the finger's movement. A
             /// scroll row reads the movement as a deflection and its wheel
             /// turns by deflection times time, so a movement is worth the
-            /// length of the pass that saw it. On a pass of
-            /// <see cref="ReferencePassSeconds"/> or more that is the
-            /// movement itself, as it always was. A shorter pass
-            /// (<paramref name="shortPassSeconds"/> above 0) holds it for
-            /// the reference pass's time: read as it came, a movement at
-            /// 10000 passes a second turned the wheel a tenth as far, or a
-            /// twenty-fifth on a pass that ran straight after
-            /// another.</summary>
-            public float Spend(float moved, double shortPassSeconds)
+            /// length of the pass that saw it. At
+            /// <see cref="ReferencePassHz"/> that is the movement itself. At
+            /// any other rate (<paramref name="passSeconds"/> above 0) the
+            /// movement is spent over the reference pass's time, which a
+            /// shorter pass holds it for and a longer one has in it: read as
+            /// it came, a movement at 10000 passes a second turned the wheel a
+            /// tenth as far, and one at 125 eight times as far.</summary>
+            public float Spend(float moved, double passSeconds)
             {
-                if (shortPassSeconds <= 0 && HoldSecondsLeft <= 0) return moved;
-                double pass = shortPassSeconds > 0 ? shortPassSeconds : ReferencePassSeconds;
+                if (passSeconds <= 0 && HoldSecondsLeft <= 0) return moved;
+                double pass = passSeconds > 0 ? passSeconds : ReferencePassSeconds;
                 if (moved != 0f)
                 {
                     // What the last movement had left to spend goes on with
@@ -7821,7 +7944,7 @@ namespace PadForge.Engine.Common.Mapping
                 }
                 else
                 {
-                    delta = prev.Spend(raw - prev.PrevValue, _shortPassSeconds);
+                    delta = prev.Spend(raw - prev.PrevValue, _passSeconds);
                     prev.PrevValue = raw;
                     prev.FrameSeq = _pollFrameSeq;
                     prev.FrameDelta = delta;

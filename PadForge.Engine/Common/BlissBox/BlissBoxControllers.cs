@@ -937,6 +937,15 @@ namespace PadForge.Engine.Common.BlissBox
             => s_gamepadMaps.GetOrAdd((type, major, firstPressureAxis),
                 key => BuildGamepadMap(key.Type, key.Major, key.FirstPressureAxis));
 
+        /// <summary>The map a <see cref="BlissBoxGamepadMap.Key"/> names, null
+        /// for any other text.</summary>
+        public static BlissBoxGamepadMap GamepadMapFromKey(string key)
+            => key?.Split(' ') is [var type, var major, var first]
+               && byte.TryParse(type, NumberStyles.None, CultureInfo.InvariantCulture, out byte typeCode)
+               && byte.TryParse(major, NumberStyles.None, CultureInfo.InvariantCulture, out byte majorVersion)
+               && int.TryParse(first, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int firstPressureAxis)
+                ? GamepadMap(typeCode, majorVersion, firstPressureAxis) : null;
+
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<(byte Type, byte Major, int FirstPressureAxis), BlissBoxGamepadMap>
             s_gamepadMaps = new();
 
@@ -952,7 +961,8 @@ namespace PadForge.Engine.Common.BlissBox
             int[] pressure = null;
             if (HasPressure(type) && firstPressureAxis >= 0)
                 pressure = Array.ConvertAll(PressureTargetNames, name => firstPressureAxis + PressureIndex(name));
-            return new BlissBoxGamepadMap(buttons, axes, placement.DPad, pressure);
+            return new BlissBoxGamepadMap(buttons, axes, placement.DPad, pressure,
+                FormattableString.Invariant($"{type} {major} {firstPressureAxis}"));
 
             void Place(string name, string kind, int index)
             {

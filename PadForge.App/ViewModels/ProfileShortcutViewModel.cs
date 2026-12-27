@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Common;
 using PadForge.Common.Input;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -79,7 +80,7 @@ namespace PadForge.ViewModels
                 if (string.IsNullOrEmpty(p.ProfileId))
                     p.DisplayName = Strings.Instance.Profile_Default;
             }
-            RefreshDeviceNames();
+            RefreshNames();
             RaiseCombo();
             OnPropertyChanged(nameof(LearnButtonText));
         }
@@ -191,17 +192,20 @@ namespace PadForge.ViewModels
         private readonly ObservableCollection<DeviceChoice> _deviceChoices = new();
         public ObservableCollection<DeviceChoice> DeviceChoices => _deviceChoices;
 
-        /// <summary>Names every entry of <see cref="DeviceChoices"/> again in
-        /// place, on a language change and on each walk of the device list
-        /// (InputService.OnDevicesUpdated): a device that connected or left
-        /// reads as it is now. No entry is added or removed, so the box keeps
-        /// its pick.</summary>
-        internal void RefreshDeviceNames()
+        /// <summary>Names every entry of <see cref="DeviceChoices"/> and the
+        /// recorded inputs again in place: on a language change, on each walk
+        /// of the device list (InputService.OnDevicesUpdated), where a device
+        /// that connected or left reads as it is now, and at a switch of Force
+        /// Raw Joystick Mode, which gives a pad's inputs other names. No entry
+        /// is added or removed, so the box keeps its pick, and the keys are
+        /// drawn anew only when one has another name.</summary>
+        internal void RefreshNames()
         {
             foreach (var d in _deviceChoices)
                 d.DisplayName = d.DeviceGuid == Guid.Empty
                     ? Strings.Instance.Profiles_ShortcutDevice_Any
                     : ChoiceName(d.DeviceGuid);
+            if (ButtonComboDisplay != _comboShown) RaiseCombo();
         }
 
         /// <summary>Rebuilds <see cref="DeviceChoices"/> from
@@ -317,108 +321,34 @@ namespace PadForge.ViewModels
             }
         }
 
-        private static string NameOf(TriggerButtonEntry e) => e.IsAxis
-            ? ResolveAxisName(e.AxisIndex, e.DeviceInstanceGuid, e.AxisDirection)
-            : e.PovIndex >= 0 ? MacroItem.FormatPovTrigger(e.PovIndex + ":" + e.PovAngle)
-            : ResolveButtonName(e.ButtonIndex, e.DeviceInstanceGuid);
+        /// <summary>A recorded input by the name its device's input list gives
+        /// it (<see cref="MappingDisplayResolver.InputName"/>), and an axis
+        /// with the way it was moved.</summary>
+        private static string NameOf(TriggerButtonEntry e)
+        {
+            var device = FindDevice(e.DeviceInstanceGuid);
+            if (e.IsAxis)
+                return MappingDisplayResolver.InputName(device, "Axis " + e.AxisIndex)
+                    + (e.AxisDirection == AxisTriggerDirection.Positive ? " +" : " –");
+            // A phrase said into a pad's own microphone is one of its buttons.
+            int phrase = device?.HasVoicePhrases == true ? e.ButtonIndex - SourceCoercion.VoicePhraseButtonBase : -1;
+            return MappingDisplayResolver.InputName(device,
+                e.PovIndex >= 0 ? MappingDisplayResolver.HatDescriptor(e.PovIndex, e.PovAngle)
+                : phrase >= 0 ? SourceCoercion.VoicePhraseDescriptorForButton(phrase)
+                : "Button " + e.ButtonIndex);
+        }
+
+        private string _comboShown;
 
         /// <summary>Every reading of the recorded inputs: the sentence, the
         /// keys and what stands after them.</summary>
         private void RaiseCombo()
         {
+            _comboShown = ButtonComboDisplay;
             OnPropertyChanged(nameof(ButtonComboDisplay));
             OnPropertyChanged(nameof(ComboParts));
             OnPropertyChanged(nameof(HasCombo));
             OnPropertyChanged(nameof(ComboNote));
-        }
-
-        /// <summary>
-        /// Resolves a raw button index to a friendly name. Uses gamepad standard
-        /// names (A, B, X, Y, etc.) for indices 0-10 on gamepad-type devices.
-        /// </summary>
-        private static string ResolveButtonName(int index, Guid deviceGuid)
-        {
-            // Standard gamepad button names (SDL gamepad API order, indices 0-10).
-            bool isGamepad = false;
-            var devices = SettingsManager.UserDevices?.Items;
-            if (devices != null)
-            {
-                lock (SettingsManager.UserDevices.SyncRoot)
-                {
-                    var ud = devices.FirstOrDefault(d => d.InstanceGuid == deviceGuid);
-                    if (ud != null)
-                        isGamepad = ud.CapType == Engine.InputDeviceType.Gamepad;
-                }
-            }
-
-            if (isGamepad && index >= 0 && index <= 10)
-            {
-                return index switch
-                {
-                    0 => "A",
-                    1 => "B",
-                    2 => "X",
-                    3 => "Y",
-                    4 => Strings.Instance.Btn_LeftShoulder,
-                    5 => Strings.Instance.Btn_RightShoulder,
-                    6 => Strings.Instance.Btn_Back,
-                    7 => Strings.Instance.Btn_Start,
-                    8 => Strings.Instance.Btn_LeftStickButton,
-                    9 => Strings.Instance.Btn_RightStickButton,
-                    10 => Strings.Instance.Btn_Guide,
-                    _ => string.Format(Strings.Instance.Macro_Btn_Format, index + 1)
-                };
-            }
-
-            // Keyboard: try to resolve virtual key name.
-            if (devices != null)
-            {
-                lock (SettingsManager.UserDevices.SyncRoot)
-                {
-                    var ud = devices.FirstOrDefault(d => d.InstanceGuid == deviceGuid);
-                    if (ud != null && ud.CapType == Engine.InputDeviceType.Keyboard)
-                    {
-                        if (Enum.IsDefined(typeof(VirtualKey), index))
-                            return MacroAction.VirtualKeyDisplayName((VirtualKey)index);
-                    }
-                }
-            }
-
-            return string.Format(Strings.Instance.Macro_Btn_Format, index + 1);
-        }
-
-        private static string ResolveAxisName(int index, Guid deviceGuid, AxisTriggerDirection direction)
-        {
-            bool isGamepad = false;
-            var devices = SettingsManager.UserDevices?.Items;
-            if (devices != null)
-            {
-                lock (SettingsManager.UserDevices.SyncRoot)
-                {
-                    var ud = devices.FirstOrDefault(d => d.InstanceGuid == deviceGuid);
-                    if (ud != null)
-                        isGamepad = ud.CapType == Engine.InputDeviceType.Gamepad;
-                }
-            }
-
-            string dirSuffix = direction == AxisTriggerDirection.Positive ? "+" : "–"; // + or –
-
-            var s = Strings.Instance;
-            if (isGamepad && index >= 0 && index <= 5)
-            {
-                string name = index switch
-                {
-                    0 => s.Btn_LeftStickX,
-                    1 => s.Btn_LeftStickY,
-                    2 => s.Btn_LeftTrigger,
-                    3 => s.Btn_RightStickX,
-                    4 => s.Btn_RightStickY,
-                    _ => s.Btn_RightTrigger,
-                };
-                return name + " " + dirSuffix;
-            }
-
-            return string.Format(s.DevObj_AxisN, index) + " " + dirSuffix;
         }
 
         /// <summary>A key's device, named as the Devices page and Driven by

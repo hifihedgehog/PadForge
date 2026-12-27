@@ -95,8 +95,11 @@ namespace PadForge.Common.Input
                     // this it would get no Audio group. The sink opens BOTH children and
                     // drives both coils, routing the tone by the slot's commanded motor
                     // sides (#223); with one child missing it degrades to that child's
-                    // coil alone (#184) until Reconcile resolves the other.
-                    case 0x2008: return Family.JoyConPair;
+                    // coil alone (#184) until Reconcile resolves the other. In the
+                    // charging grip the halves have no node of their own to open.
+                    case 0x2008:
+                        return BluetoothLinkHelper.IsDockedJoyConPair(ud.VendorId, ud.ProdId, ud.SdlGuid)
+                            ? Family.None : Family.JoyConPair;
                     case 0x2009: return Family.Pro;       // Switch Pro Controller
                     // Switch 2 (0x2066/0x2067/0x2068/0x2069) intentionally excluded:
                     // no reference plays a tone on its actuator (see class doc).
@@ -1360,7 +1363,8 @@ namespace PadForge.Common.Input
                             // Consumer lane: a linked pad reduces locally and
                             // ships the tone pair; no hardware handle exists.
                             Remote = d.Path != null && d.Path.StartsWith("peer://", StringComparison.Ordinal),
-                            MacroMixer = toTeardown.FirstOrDefault(old => old.DeviceGuid == d.Guid && old.Slot == d.Slot)?.MacroMixer
+                            // Its sounds go along with a new connection and to a new number.
+                            MacroMixer = toTeardown.FirstOrDefault(old => old.DeviceGuid == d.Guid)?.MacroMixer
                                 ?? new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(MixRate, 2)) { ReadFully = true },
                         };
                         _sinks.Add(sink);
@@ -1382,6 +1386,9 @@ namespace PadForge.Common.Input
                     if (!built)
                         lock (_lock) _sinks.Remove(s);
                 }
+                List<MixingSampleProvider> outputsGone;
+                lock (_lock) outputsGone = toTeardown.Concat(toBuild).Select(s => s.MacroMixer).Except(_sinks.Select(s => s.MacroMixer)).ToList();
+                foreach (var mixer in outputsGone) SoundMacroService.DropMixer(mixer);
 
                 RetryPairSecondHandles();
                 ReconcileMirrors();

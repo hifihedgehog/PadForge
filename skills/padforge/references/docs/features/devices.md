@@ -83,7 +83,7 @@ Under them stand **Hide from List** or **Show in List**, **Copy Details**, which
 
 ### Head
 
-The panel opens with the device's picture on a stage, its name as a large heading and its type under it. **Test Rumble** rumbles the device so you can tell which one it is. **Hide from List** beside it moves the device to the **Hidden** fold, and on a hidden device **Show in List** brings it back (see [Hiding devices from the list](#hiding-devices-from-the-list)). Tiles for **Link** and **Battery** follow where the device has one to show, and the battery's tile has a gold edge while the charge is low.
+The panel opens with the device's picture on a stage, its name as a large heading and its type under it. **Test Rumble** rumbles the device so you can tell which one it is. A Logitech, Fanatec or Thrustmaster wheel without its maker's driver, and Fanatec pedals without theirs, show it once they are on a controller. **Hide from List** beside it moves the device to the **Hidden** fold, and on a hidden device **Show in List** brings it back (see [Hiding devices from the list](#hiding-devices-from-the-list)). Tiles for **Link** and **Battery** follow where the device has one to show, and the battery's tile has a gold edge while the charge is low.
 
 Lines about the device stand under the name when they apply: a Bliss-Box port's player number, controller and firmware, **Added by** and the plugin's name on a device a plugin added, what draws a keyboard screen, how a Novint Falcon runs, a Razer analog keyboard waiting for Razer Synapse, a handheld's own tool still reacting to its buttons, the Flydigi Space Station service, the Head Tracker's, Game Telemetry's and Twitch Chat's status, and what a game mod sets on the controller.
 
@@ -420,7 +420,7 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ## Remote Play devices
 
-A phone, tablet or computer that plays through [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A computer that shows the picture alone has no row until you show the pad there or press a button on its controller. What the device does with touch, mouse and keyboard goes to Windows and is not on the row. When a device plays with the pad on its screen or a controller connected to it, PadForge adds an Xbox 360 controller for it, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
+A phone, tablet or computer that plays through [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A computer that shows the picture alone has no row until you show the pad there or press a button on its controller. What the device does with touch, mouse and keyboard goes to Windows and is not on the row. When a device plays with the pad on its screen or a controller connected to it, PadForge adds an Xbox Series X|S controller for it, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
 
 ---
 
@@ -668,6 +668,7 @@ By default, PadForge uses SDL3's gamepad layer for known gamepads. SDL3 translat
 
 - Axis count can change. The raw layer often exposes more axes than the six the gamepad layer reports. Rows stay labeled Axis 0, Axis 1, and so on in both modes.
 - Button count can rise. Raw mode exposes every physical button, including any the gamepad layer folded away. Circles stay labeled by number in both modes.
+- Mapping lists, macros, profile shortcuts, scripts and a PC linked over [Remote Link](../guides/remote-link.md) name the pad's inputs by these numbers, such as **Button 4** and **Axis 2**.
 - Auto-mapping is off. Record each [mapping](mappings.md) by hand from the Record button.
 - **Test Inputs** updates right away
 

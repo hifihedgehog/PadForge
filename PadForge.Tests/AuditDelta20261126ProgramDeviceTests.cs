@@ -193,12 +193,9 @@ namespace PadForge.Tests
         {
             var shown = new WebControllerDevice("audit-shown", "Web 1");
             var fresh = new WebControllerDevice("audit-fresh", "Web 2");
-            var players = new List<int>();
             var lights = new List<(byte, byte, byte)>();
             int freshHeard = 0;
-            shown.PlayerIndexChanged += n => players.Add(n);
             shown.LedChanged += (r, g, b) => lights.Add((r, g, b));
-            fresh.PlayerIndexChanged += _ => freshHeard++;
             fresh.LedChanged += (_, _, _) => freshHeard++;
             shown.SetPlayerNumber(3);
             shown.SetLed(0, 0, 255);
@@ -207,7 +204,7 @@ namespace PadForge.Tests
             devices.Items.Add(new UserDevice { InstanceGuid = fresh.InstanceGuid, Device = fresh, IsOnline = true });
             PadForge.Services.InputService.LetGoOfUnheldRelayedDevices(devices, new List<Guid>());
             PadForge.Services.InputService.LetGoOfUnheldRelayedDevices(devices, new List<Guid>());
-            Assert.Equal(new[] { 3, 0 }, players);
+            Assert.Equal(0, shown.ShownPlayer);
             Assert.Equal(new[] { ((byte)0, (byte)0, (byte)255), ((byte)0, (byte)0, (byte)0) }, lights);
             Assert.Equal(0, freshHeard);
         }

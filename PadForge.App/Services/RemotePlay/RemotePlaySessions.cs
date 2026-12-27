@@ -67,7 +67,10 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Remote Play is off.</summary>
         Off,
 
-        /// <summary>This PC could not encode the picture.</summary>
+        /// <summary>This PC could not send the picture. A missing encoder is
+        /// one cause of several: another program on the port, a connection
+        /// that could not be secured and a display that gives nothing end the
+        /// same way.</summary>
         Failed,
 
         /// <summary>The picture does not reach the device: a firewall holds it

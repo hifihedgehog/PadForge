@@ -329,6 +329,30 @@ namespace PadForge.Tests
             Assert.Equal(77, vm.Pads[0].DeviceConfig.LightbarRed);
         }
 
+        /// <summary>The Keep Awake card of a controller shows the settings of
+        /// the profile applied, as a control bound to it reads them.</summary>
+        [Fact]
+        public void ApplyProfile_ShowsItsKeepAwakeSettings()
+        {
+            var (vm, svc, _) = Arrange();
+            SettingsManager.SlotMappingSets[0] = new MappingSet();
+            var pad = vm.Pads[0];
+            string[] names = { nameof(pad.KeepAwakeEnabled), nameof(pad.KeepAwakeMotion), nameof(pad.KeepAwakeAxis), nameof(pad.KeepAwakeDeflection) };
+            object Of(string name) => typeof(PadViewModel).GetProperty(name).GetValue(pad);
+            var shown = names.ToDictionary(name => name, Of);
+            pad.PropertyChanged += (_, e) =>
+            {
+                if (shown.ContainsKey(e.PropertyName ?? "")) shown[e.PropertyName] = Of(e.PropertyName);
+            };
+            var incoming = IncomingProfile();
+            incoming.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            incoming.SlotMappingSets[0] = new MappingSet { KeepAwakeEnabled = true, KeepAwakeMotion = true, KeepAwakeAxis = "RY", KeepAwakeDeflection = 40 };
+
+            svc.ApplyProfile(incoming);
+
+            Assert.Equal(new object[] { true, true, "RY", 40 }, names.Select(name => shown[name]));
+        }
+
         [Fact]
         public void ApplyProfile_MutatesDeviceConfigInPlace_NeverReplacesTheAnchor()
         {
@@ -559,6 +583,35 @@ namespace PadForge.Tests
             Assert.Equal("", Assert.Single(SettingsManager.SlotMappingSets[0].ShiftActivators).DeviceGuid);
         }
 
+        /// <summary>A loaded profile brings its devices' rows and its own text
+        /// on the inputs cleared there, in place of the one in force. A
+        /// profile saved without the text leaves none, and a device it takes
+        /// off its controller keeps none.</summary>
+        [Theory]
+        [InlineData(null)]
+        [InlineData("Axis 2")]
+        public void ALoadedProfileBringsItsOwnTextOnTheClearedInputs(string text)
+        {
+            var (_, svc, _) = Arrange();
+            UserSetting Assigned()
+            {
+                var us = new UserSetting { InstanceGuid = Guid.NewGuid(), MapTo = 0 };
+                us.SetPadSetting(new PadSetting());
+                lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
+                return us;
+            }
+            var stays = Assigned();
+            stays.UnmappedInputs = text;
+            var profile = svc.SnapshotCurrentProfile();
+            var leaves = Assigned();
+            stays.UnmappedInputs = leaves.UnmappedInputs = "Button 10";
+
+            svc.ApplyProfile(profile);
+
+            Assert.Equal((0, -1), (stays.MapTo, leaves.MapTo));
+            Assert.Equal((text, null), (stays.UnmappedInputs, leaves.UnmappedInputs));
+        }
+
         // ── A profile from another PC ──
 
         private static readonly Guid ForeignProduct = new("eeeeeeee-0000-0000-0000-000000000009");
@@ -736,6 +789,60 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A controller with a serial has one identity on every PC, so
+        /// a profile from another PC can name the one that connects here. It
+        /// keeps the slot the profile gives it and takes no other one: the
+        /// second slot is a second unit's, which finds it when it
+        /// comes.</summary>
+        [Fact]
+        public void AControllerTheProfileNames_TakesNoOtherSlotWhenItConnects()
+        {
+            var (_, svc, _) = Arrange();
+            Guid one = Guid.NewGuid(), two = Guid.NewGuid();
+            svc.ApplyProfile(ProfileOfAnotherPc((one, 0), (two, 1)));
+            lock (InputManager.PendingDeviceGuidMigrationsLock)
+                InputManager.PendingDeviceGuidMigrations.Clear();
+            try
+            {
+                var im = new InputManager();
+                im.FindOrCreateUserDevice(one, ForeignProduct).IsOnline = true;
+                Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one));
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(two));
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    Assert.Empty(InputManager.PendingDeviceGuidMigrations);
+
+                im.FindOrCreateUserDevice(two, ForeignProduct).IsOnline = true;
+                Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one));
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(two));
+            }
+            finally
+            {
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    InputManager.PendingDeviceGuidMigrations.Clear();
+            }
+        }
+
+        /// <summary>A controller the profile names without a slot holds none,
+        /// so it takes the free one of its model.</summary>
+        [Fact]
+        public void AControllerTheProfileParks_TakesTheFreeSlotOfItsModel()
+        {
+            var (_, svc, _) = Arrange();
+            Guid one = Guid.NewGuid(), two = Guid.NewGuid();
+            svc.ApplyProfile(ProfileOfAnotherPc((one, -1), (two, 1)));
+            try
+            {
+                new InputManager().FindOrCreateUserDevice(one, ForeignProduct).IsOnline = true;
+                Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(one));
+                Assert.Empty(SettingsManager.GetAssignedSlots(two));
+            }
+            finally
+            {
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    InputManager.PendingDeviceGuidMigrations.Clear();
+            }
+        }
+
         /// <summary>Two units with one serial: the second one arrives under
         /// the first one's identity and gets one of its own, and the entry of
         /// the profile that is still free with it.</summary>
@@ -756,6 +863,199 @@ namespace PadForge.Tests
                 Assert.NotSame(one, twin);
                 Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(one.InstanceGuid));
                 Assert.Equal(new[] { 1 }, SettingsManager.GetAssignedSlots(twin.InstanceGuid));
+            }
+            finally
+            {
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    InputManager.PendingDeviceGuidMigrations.Clear();
+            }
+        }
+
+        // ── Two controllers of one model ──
+
+        private static readonly Guid PadA = new("aaaaaaaa-0000-0000-0000-00000000000a");
+        private static readonly Guid PadB = new("bbbbbbbb-0000-0000-0000-00000000000b");
+
+        /// <summary>Reads "A1 B-" as pad A on controller 1 and pad B on
+        /// none.</summary>
+        private static (Guid Pad, int Slot)[] Places(string text)
+            => text.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Select(p => (p[0] == 'A' ? PadA : PadB, p[1] == '-' ? -1 : p[1] - '1')).ToArray();
+
+        /// <summary>The places the settings give both pads now, in the words
+        /// <see cref="Places"/> reads. A parked setting is left out.</summary>
+        private static string PlacesNow()
+            => string.Join(" ", new[] { (Name: "A", Pad: PadA), (Name: "B", Pad: PadB) }
+                .SelectMany(p => SettingsManager.GetAssignedSlots(p.Pad).OrderBy(s => s).Select(s => p.Name + (s + 1))));
+
+        /// <summary>Two pads of one model that this PC knows, each connected or
+        /// not, with the places <paramref name="before"/> gives them.</summary>
+        private static InputService ArrangePads(string before, bool aOn, bool bOn)
+        {
+            var (_, svc, _) = Arrange();
+            SettingsManager.SlotCreated[1] = SettingsManager.SlotEnabled[1] = true;
+            SettingsManager.XboxSlotOrder = new List<int> { 0, 1 };
+            foreach (var (pad, on) in new[] { (PadA, aOn), (PadB, bOn) })
+                lock (SettingsManager.UserDevices.SyncRoot)
+                    SettingsManager.UserDevices.Items.Add(new UserDevice
+                    {
+                        InstanceGuid = pad, ProductGuid = ForeignProduct, ProductName = "Pad", CapType = InputDeviceType.Gamepad, IsOnline = on,
+                    });
+            foreach (var (pad, slot) in Places(before))
+            {
+                var us = new UserSetting { InstanceGuid = pad, ProductGuid = ForeignProduct, MapTo = slot };
+                us.SetPadSetting(new PadSetting());
+                lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
+            }
+            return svc;
+        }
+
+        /// <summary>A profile with those places, in that order, whose layer
+        /// button on each controller is pinned to the pad it places
+        /// there.</summary>
+        private static ProfileData ProfileOfPads(string places)
+        {
+            var profile = ProfileOfAnotherPc(Places(places));
+            foreach (var (pad, slot) in Places(places).Where(p => p.Slot >= 0))
+            {
+                var ms = new MappingSet();
+                ms.ShiftActivators.Add(new ShiftActivator { LayerMask = "Shift1", DeviceGuid = pad.ToString() });
+                profile.SlotMappingSets[slot] = ms;
+            }
+            return profile;
+        }
+
+        public static IEnumerable<object[]> OwnPlaces()
+        {
+            // The places before the switch, and the profile's in the order it lists them.
+            var switches = new[]
+            {
+                ("A1 A2", "A1 B2"), ("A1 A2", "B1 A2"), ("A1 B2", "A1 A2"), ("A1 B2", "B1 B2"), ("A1 B2", "A1 B- A2"),
+                ("B1", "A1 B2"), ("A1", "B1 A2"), ("A1 B2", "A2 B1"), ("A1 B2", "A1 B2"), ("A1 A2 B1 B2", "A1 B2"), ("", "A1 B2"),
+            };
+            foreach (var (before, profile) in switches)
+                foreach (bool aOn in new[] { true, false })
+                    foreach (bool bOn in new[] { true, false })
+                        yield return new object[] { before, profile, aOn, bOn };
+        }
+
+        /// <summary>Two controllers of one model share a product, and a switch
+        /// took the row of either for the other. From a profile with pad A on
+        /// both controllers back to one with A on the first and B on the second,
+        /// B's entry took A's second row: A drove both and B neither, and the
+        /// next switch saved it like that. Each entry goes to the pad it names,
+        /// connected or not, and what is pinned to a pad stays with
+        /// it.</summary>
+        [Theory]
+        [MemberData(nameof(OwnPlaces))]
+        public void ApplyProfile_KeepsEachOfTwoControllersOfOneModelInItsOwnPlace(string before, string profile, bool aOn, bool bOn)
+        {
+            var svc = ArrangePads(before, aOn, bOn);
+
+            svc.ApplyProfile(ProfileOfPads(profile));
+
+            var wanted = Places(profile).Where(p => p.Slot >= 0).ToArray();
+            Assert.Equal(string.Join(" ", profile.Split(' ').Where(p => !p.EndsWith('-')).OrderBy(p => p, StringComparer.Ordinal)), PlacesNow());
+            foreach (var (pad, slot) in wanted)
+                Assert.Equal(pad.ToString(), Assert.Single(SettingsManager.SlotMappingSets[slot].ShiftActivators).DeviceGuid, ignoreCase: true);
+        }
+
+        /// <summary>A pad that is connected takes the place a profile names it
+        /// for, though it was never assigned here, and no other pad of its model
+        /// takes it, even one the profile leaves without a place.</summary>
+        [Theory]
+        [InlineData("B1", "A2", "A2")]
+        [InlineData("B1", "A1 B-", "A1")]
+        [InlineData("A1", "B1 B2", "B1 B2")]
+        public void ApplyProfile_GivesAConnectedControllerItsPlace_ThoughItWasNeverAssigned(string before, string profile, string after)
+        {
+            var svc = ArrangePads(before, aOn: true, bOn: true);
+
+            svc.ApplyProfile(ProfileOfPads(profile));
+
+            Assert.Equal(after, PlacesNow());
+        }
+
+        /// <summary>Which of two controllers of one model comes out of the
+        /// drawer is not the user's to know, so the one that is on stands in for
+        /// one that is off, unless the profile gives it a place of its own.
+        /// What is pinned to the absent one follows.</summary>
+        [Theory]
+        [InlineData("B1", "A2", "B2")]
+        [InlineData("B1", "A1 A2", "B1 B2")]
+        [InlineData("B1", "A2 B-", "B2")]
+        [InlineData("B-", "B- A1", "B1")]
+        public void ApplyProfile_LetsAControllerStandInForOneOfItsModelThatIsOff(string before, string profile, string after)
+        {
+            var svc = ArrangePads(before, aOn: false, bOn: true);
+
+            svc.ApplyProfile(ProfileOfPads(profile));
+
+            Assert.Equal(after, PlacesNow());
+            foreach (var (_, slot) in Places(after))
+                Assert.Equal(PadB.ToString(), Assert.Single(SettingsManager.SlotMappingSets[slot].ShiftActivators).DeviceGuid, ignoreCase: true);
+        }
+
+        /// <summary>With both off nobody has picked one up yet, so the place
+        /// stays with the pad the profile names, and that one finds it when it
+        /// comes on.</summary>
+        [Theory]
+        [InlineData("B1", "A1")]
+        [InlineData("B-", "A1 A2")]
+        [InlineData("B1", "A2 B-")]
+        public void ApplyProfile_LeavesThePlaceOfAControllerThatIsOff_WhenNoneOfItsModelIsOn(string before, string profile)
+        {
+            var svc = ArrangePads(before, aOn: false, bOn: false);
+
+            svc.ApplyProfile(ProfileOfPads(profile));
+
+            string own = string.Join(" ", profile.Split(' ').Where(p => !p.EndsWith('-')));
+            Assert.Equal(own, PlacesNow());
+            new InputManager().FindOrCreateUserDevice(PadA, ForeignProduct).IsOnline = true;
+            Assert.Equal(own, PlacesNow());
+        }
+
+        /// <summary>A profile from another PC names a pad this PC never had.
+        /// The pad of its model that is on takes the place, whether or not it
+        /// was ever assigned and though the one that is off stands first. Two
+        /// pads of the profile need two here: one plays as one of
+        /// them.</summary>
+        [Theory]
+        [InlineData("A1 B2", 1, "B1")]
+        [InlineData("A1", 1, "B1")]
+        [InlineData("B1 B2", 2, "B1")]
+        public void ApplyProfile_FromAnotherPc_TakesTheConnectedControllerForOnePlace(string before, int pads, string after)
+        {
+            var svc = ArrangePads(before, aOn: false, bOn: true);
+            if (pads == 2)
+                lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.RemoveAll(d => d.InstanceGuid == PadA);
+
+            svc.ApplyProfile(ProfileOfAnotherPc(Enumerable.Range(0, pads).Select(i => (Guid.NewGuid(), i)).ToArray()));
+
+            Assert.Equal(after, PlacesNow());
+        }
+
+        /// <summary>A profile can place a controller that this PC has not met.
+        /// When it connects it has that place, so it takes no other one from a
+        /// controller of its model that is off. One that has none takes it, by
+        /// the connection order.</summary>
+        [Theory]
+        [InlineData("A1 B2", "A1 B2")]
+        [InlineData("A1 B-", "B1")]
+        [InlineData("A1", "B1")]
+        public void AConnectingControllerWithAPlace_LeavesThatOfAnotherOfItsModel(string before, string after)
+        {
+            ArrangePads(before, aOn: false, bOn: false);
+            lock (SettingsManager.UserDevices.SyncRoot)
+                SettingsManager.UserDevices.Items.RemoveAll(d => d.InstanceGuid == PadB);
+            lock (InputManager.PendingDeviceGuidMigrationsLock)
+                InputManager.PendingDeviceGuidMigrations.Clear();
+            try
+            {
+                Assert.Equal(PadB, new InputManager().FindOrCreateUserDevice(PadB, ForeignProduct).InstanceGuid);
+                Assert.Equal(after, PlacesNow());
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    Assert.Equal(before == after ? 0 : 1, InputManager.PendingDeviceGuidMigrations.Count);
             }
             finally
             {

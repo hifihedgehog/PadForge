@@ -896,7 +896,7 @@ Une copie de la version précédente se trouve dans ce dossier : {1}</value></da
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Tant que le moteur tourne, garde en mémoire la dernière minute de ce que contient un enregistrement, pour un problème qui survient une fois par soirée. Enregistrer les 60 dernières secondes l'ouvre pour que vous le lisiez avant de l'enregistrer.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Enregistrer les 60 dernières secondes</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Écrire les lettres et chiffres saisis comme une seule touche</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un enregistrement écrit comme une seule touche les touches de lettres et de chiffres qu'aucun mappage ni aucune macro ne lit, chaque appui à son heure. Toutes les autres touches, et toutes celles qu'un mappage ou une macro lit, sont écrites telles que pressées.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un enregistrement écrit comme une seule touche les touches de lettres et de chiffres qu'aucun mappage, aucune macro ni aucun autre réglage ne lit, chaque appui à son heure. Toutes les autres touches, et toutes celles qu'un mappage, une macro ou un autre réglage lit, sont écrites telles que pressées.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Quoi enregistrer, les 60 dernières secondes, les lettres saisies</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Enregistrer un instantané</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vos appareils et vos paramètres tels qu'ils sont maintenant, avec la même relecture.</value></data>
@@ -1443,7 +1443,7 @@ Une copie de la version précédente se trouve dans ce dossier : {1}</value></da
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Celui de A ou B qui est le plus appuyé, avec son signe</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Choisissez la source parmi les périphériques assignés à ce slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ direction opposée</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Seule la direction positive (+) de cet axe de stick est mappée. Cliquez pour ajouter une deuxième source inversée pour la direction négative (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Une seule direction de cette ligne est assignée. Cliquez pour ajouter une seconde fois la même entrée pour la direction opposée.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Première source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Deuxième source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Troisième source</value></data>
@@ -7281,7 +7281,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Aucun écran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Aucun écran n'est branché à {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pas d'image</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} n'a pas pu encoder l'image. S'il a une édition N de Windows, installez-y le Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} n'a pas pu produire l'image. S'il a une édition N de Windows, installez-y le Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>L'image s'est arrêtée</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ce PC ne peut pas l'afficher</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Le décodeur de Windows pour la vidéo H.264 ne fonctionne pas ici. Sur une édition N de Windows, installez le Media Feature Pack.</value></data>

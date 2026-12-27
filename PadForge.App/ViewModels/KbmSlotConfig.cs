@@ -132,6 +132,10 @@ namespace PadForge.ViewModels
             RebuildPairItems();
         }
 
+        /// <summary>The settings as they are now, for a reader that goes on
+        /// while these are written anew. Nothing writes to the copy.</summary>
+        internal KbmSlotConfig Copy() => (KbmSlotConfig)MemberwiseClone();
+
         /// <summary>The surface mode's default and the value every file
         /// written before #408 reads as: the slot drives both halves, which
         /// is what Keyboard + Mouse has always meant.</summary>

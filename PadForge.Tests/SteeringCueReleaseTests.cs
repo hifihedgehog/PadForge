@@ -1,8 +1,10 @@
 using System.IO;
 using System.Reflection;
 using PadForge.Common.Input;
+using PadForge.Common.Input.Flydigi;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.Engine.Flydigi;
 using PadForge.ViewModels;
 
 namespace PadForge.Tests;
@@ -42,6 +44,9 @@ public sealed class SteeringCueReleaseTests : IDisposable
     float resistance, vibration;
     byte triggerRumble;
     Guid testTarget;
+    /// <summary>Whether the writer still ran after the last tick.</summary>
+    bool runsOn;
+    (ushort Vendor, ushort Product) model = (0x054C, 0x0CE6);
 
     public SteeringCueReleaseTests()
     {
@@ -111,7 +116,7 @@ public sealed class SteeringCueReleaseTests : IDisposable
         SettingsManager.SlotCreated[Slot] = SettingsManager.SlotEnabled[Slot] = true;
         SettingsManager.UserDevices.Items.Add(new UserDevice
         {
-            InstanceGuid = Pad, VendorId = 0x054C, ProdId = 0x0CE6, IsOnline = true, IsEnabled = true, DevicePath = file,
+            InstanceGuid = Pad, VendorId = model.Vendor, ProdId = model.Product, IsOnline = true, IsEnabled = true, DevicePath = file,
         });
         SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = Pad, MapTo = Slot });
         var perDevice = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = config };
@@ -124,12 +129,14 @@ public sealed class SteeringCueReleaseTests : IDisposable
         var anchor = new DeviceSlotConfig { LightbarMode = config.LightbarMode };
         using var dispatcher = new UserEffectsDispatcher(Slot, anchor, startTimer: false);
         bool still = config.LightbarMode == LightbarMode.Static;
+        // A demand starts the real timer. The test runs the ticks.
+        void Hold() => (timer.GetValue(dispatcher) as Timer)?.Change(Timeout.Infinite, Timeout.Infinite);
         for (int t = 0; t < ticks; t++)
         {
             before(t);
-            // A demand starts the real timer. The test runs the ticks.
-            (timer.GetValue(dispatcher) as Timer)?.Change(Timeout.Infinite, Timeout.Infinite);
+            Hold();
             if (!still || (bool)active.GetValue(dispatcher)!) tick.Invoke(dispatcher, [null]);
+            Hold();
             using var stream = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
             var bytes = new byte[stream.Length];
             stream.ReadExactly(bytes);
@@ -145,6 +152,7 @@ public sealed class SteeringCueReleaseTests : IDisposable
                 if (t > 0 && (bytes[at + 1] & 0x08) != 0) told.Left.Add((t, Convert.ToHexString(bytes, at + 22, 11)));
             }
         }
+        runsOn = (bool)active.GetValue(dispatcher)!;
         return told;
     }
 
@@ -307,6 +315,98 @@ public sealed class SteeringCueReleaseTests : IDisposable
         var expected = new List<(int, string)> { (5, Vibrates(1f)), (6, Off) };
         Assert.Equal(expected, told.Right);
         Assert.Equal(expected, told.Left);
+    }
+
+    /// <summary>On a light that stands still the writer runs for the rumble
+    /// alone. It goes on after it for the tenth of a second, and the last
+    /// report gives each trigger what its card is set to.</summary>
+    [Theory]
+    [InlineData(AdaptiveTriggerMode.Off)]
+    [InlineData(AdaptiveTriggerMode.Weapon)]
+    public void OnAStillLight_AGamesTriggerRumbleGivesWayToTheCard(AdaptiveTriggerMode mode)
+    {
+        config.LightbarMode = LightbarMode.Static;
+        config.RightTriggerMode = config.LeftTriggerMode = mode;
+        var told = Play(30, t =>
+        {
+            triggerRumble = (byte)(t == 5 ? 255 : 0);
+            if (t == 5) UserEffectsDispatcher.OnPollingTick(Slot, true, false);
+            if (t == 6) UserEffectsDispatcher.OnPollingTick(Slot, false, false);
+            if (t == 8) TriggerRumbleIsOver();
+        });
+        var right = new byte[11];
+        var left = new byte[11];
+        Ds5EffectSynthesizer.EncodeUserTrigger(config, right: true, right);
+        Ds5EffectSynthesizer.EncodeUserTrigger(config, right: false, left);
+        Assert.Contains(told.Right, w => w == (5, Vibrates(1f)));
+        // The poll's own pass takes the strength away at once.
+        Assert.Contains(told.Right, w => w == (6, Vibrates(0f)));
+        Assert.Equal((8, Convert.ToHexString(right)), told.Right[^1]);
+        Assert.Equal((8, Convert.ToHexString(left)), told.Left[^1]);
+        Assert.False(runsOn, "the writer runs on");
+    }
+
+    /// <summary>A Flydigi Apex takes the same rumble on its triggers, and its
+    /// card's effect after it.</summary>
+    [Fact]
+    public void OnAStillLight_AFlydigiPadsTriggersGoBackToTheCard()
+    {
+        config.LightbarMode = LightbarMode.Static;
+        config.RightTriggerMode = config.LeftTriggerMode = AdaptiveTriggerMode.Weapon;
+        model = (FlydigiApexProtocol.NewVendorId, FlydigiApexProtocol.Apex5ProductId);
+        var opener = FlydigiApexSession.Opener;
+        FlydigiApexSession session = null;
+        try
+        {
+            FlydigiApexSession.Opener = FlydigiAuditFixTests.Apex5Pad().Open;
+            session = FlydigiApexSession.Open("test://apex5", FlydigiApexModel.Apex5);
+            FlydigiApexService.AddForTest(Pad, "test://apex5", session);
+            var card = new List<FlydigiTriggerCommand>();
+            var own = new byte[11];
+            Ds5EffectSynthesizer.EncodeUserTrigger(config, right: true, own);
+            new FlydigiTriggerEngine(emulate: true, card.Add).Set(FlydigiTriggerSide.Right, own, ours: true, 0);
+
+            var seen = new List<FlydigiTriggerCommand?>();
+            Play(30, t =>
+            {
+                seen.Add(Shown(session));
+                triggerRumble = (byte)(t == 5 ? 255 : 0);
+                if (t == 5) UserEffectsDispatcher.OnPollingTick(Slot, true, false);
+                if (t == 6) UserEffectsDispatcher.OnPollingTick(Slot, false, false);
+                if (t == 8) TriggerRumbleIsOver();
+            });
+            Assert.NotEqual(card[^1], seen[6]);
+            Assert.NotEqual(card[^1], seen[8]);
+            Assert.Equal(card[^1], seen[9]);
+            Assert.False(runsOn, "the writer runs on");
+        }
+        finally
+        {
+            FlydigiApexSession.Opener = opener;
+            FlydigiApexService.ForgetAllForTest();
+            session?.Dispose();
+        }
+    }
+
+    /// <summary>The command a Flydigi pad's right trigger was sent last.</summary>
+    static FlydigiTriggerCommand? Shown(FlydigiApexSession session)
+    {
+        object side = typeof(FlydigiTriggerEngine).GetField("_right", Instance)!.GetValue(session.Triggers)!;
+        return (FlydigiTriggerCommand?)side.GetType().GetField("Last")!.GetValue(side);
+    }
+
+    static UserEffectsDispatcher Running
+        => ((System.Collections.Concurrent.ConcurrentDictionary<int, UserEffectsDispatcher>)
+            typeof(UserEffectsDispatcher).GetField("_instances", Static)!.GetValue(null)!)[Slot];
+
+    /// <summary>The tenth of a second after the last pulse is over.</summary>
+    static void TriggerRumbleIsOver()
+    {
+        foreach (string side in new[] { "_impulseLastNonZeroTickRight", "_impulseLastNonZeroTickLeft" })
+        {
+            var last = (Dictionary<Guid, long>)typeof(UserEffectsDispatcher).GetField(side, Instance)!.GetValue(Running)!;
+            foreach (var pad in last.Keys.ToArray()) last[pad] = 0;
+        }
     }
 
     /// <summary>A test aimed at another pad of the controller takes the cue

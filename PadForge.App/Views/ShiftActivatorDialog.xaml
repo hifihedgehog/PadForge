@@ -7,6 +7,7 @@
         xmlns:controls="clr-namespace:PadForge.Controls"
         xmlns:reset="clr-namespace:PadForge.Controls"
         xmlns:views="clr-namespace:PadForge.Views"
+        common:RecordedKeys.AreInputs="True"
         Title="{Binding Pad_Shift_DialogTitle, Source={x:Static strings:Strings.Instance}}">
 
     <!-- A shift layer (#574), as the Record board draws it: its name and

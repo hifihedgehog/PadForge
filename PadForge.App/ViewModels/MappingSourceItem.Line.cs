@@ -15,16 +15,25 @@ namespace PadForge.ViewModels
     /// </summary>
     public partial class MappingSourceItem : IMappingSourceLine
     {
-        /// <summary>The mark of a button that pushes a stick's axis its
-        /// positive way, and the opposite way.</summary>
+        /// <summary>The mark of a button that pushes a row with two
+        /// directions its positive way, and the opposite way.</summary>
         public const string DirectionPositive = "→ +";
         public const string DirectionNegative = "← −";
 
-        /// <summary>Whether an input is pressed or not, as against moved: a
-        /// button, a hat's direction, a touchpad's press, an NFC tag, a
-        /// voice phrase, a MIDI note, or a step of a MIDI knob. Such an
-        /// input pushes a stick's axis one way, so it carries a direction
-        /// there. The input is given with no flag before it.</summary>
+        /// <summary>Whether an input pushes an axis one way from rest, as
+        /// against moving it both ways: a button, a hat's direction, an NFC
+        /// tag, a voice phrase, a key of an analog keyboard, a MIDI note, a
+        /// step of a MIDI knob, a touch-sensitive cap, a remote aimed off the
+        /// screen, a mouse gesture, a menu's item, Always On, Gyro Engaged, a
+        /// part of another input's range, the rumble a game sends, how bright
+        /// it is for a Joy-Con's camera, the weight on a Balance Board, the
+        /// Ring-Con's squeeze or pull, how far a stick is from its middle, and
+        /// what a touchpad has beside the inputs that move both ways. Such an
+        /// input carries a direction on a row with two. The input is given with
+        /// no flag before it.
+        /// <para>Motion Shake rests at nothing too, and it has no direction to
+        /// carry: its read on an axis takes no Invert
+        /// (SourceEvaluator.EvaluateBipolarKind).</para></summary>
         internal static bool IsButtonClass(string descriptor)
         {
             string d = descriptor?.Trim() ?? string.Empty;
@@ -33,13 +42,35 @@ namespace PadForge.ViewModels
             d = SourceCoercion.ResolveGamepadAlias(d) ?? d;
             return d.StartsWith("Button ", StringComparison.Ordinal)
                 || d.StartsWith("POV ", StringComparison.Ordinal)
-                || d.StartsWith("Touchpad ", StringComparison.Ordinal)
+                || (d.StartsWith("Touchpad ", StringComparison.Ordinal) && !MovesBothWays(d))
                 || SourceCoercion.IsNfcTagDescriptor(d)
                 || SourceCoercion.IsVoicePhraseDescriptor(d)
+                || SourceCoercion.IsAnalogKeyDescriptor(d)
+                || SourceCoercion.IsCapSenseDescriptor(d)
+                || SourceCoercion.IsIrOffscreenDescriptor(d)
+                || SourceCoercion.IsMouseGestureDescriptor(d)
+                || SourceCoercion.IsMenuItemDescriptor(d)
+                || d == SourceCoercion.AlwaysOnDescriptor
+                || d == SourceCoercion.GyroEngagedDescriptor
+                || BoundedReads.IsBounded(d)
+                || SourceCoercion.IsRumbleDescriptor(d)
+                || d == "IR Brightness"
+                || d == "Balance Total Weight"
+                || SourceCoercion.IsRingConDescriptor(d)
+                || SourceCoercion.IsStickRingDescriptor(d)
                 || d.StartsWith("Midi Note ", StringComparison.Ordinal)
                 || (d.StartsWith("Midi CC ", StringComparison.Ordinal)
                     && (d.EndsWith(" Up", StringComparison.Ordinal) || d.EndsWith(" Down", StringComparison.Ordinal)));
         }
+
+        /// <summary>Whether an input of a touchpad moves both ways from its
+        /// middle, as a stick does: a finger's place, the pointer, the finger
+        /// read as a stick, a pinch or a turn.</summary>
+        private static bool MovesBothWays(string touchpadInput)
+            => SourceCoercion.IsTouchpadFingerAxisDescriptor(touchpadInput)
+                || SourceCoercion.IsTouchpadPointerDescriptor(touchpadInput)
+                || (SourceCoercion.TryParseTouchpadGesture(touchpadInput, out _, out string gesture)
+                    && SourceCoercion.IsTouchpadGestureAxis(gesture));
 
         public MappingItem Row => ParentMappingItem;
 
@@ -108,10 +139,10 @@ namespace PadForge.ViewModels
             internal set => SetProperty(ref _lineLetter, value ?? string.Empty);
         }
 
-        /// <summary>Which way the source pushes a stick's axis, on a row
+        /// <summary>Which way the source pushes the row's output, on a row
         /// with two directions.</summary>
         public string LineDirection
-            => ParentMappingItem != null && ParentMappingItem.IsBipolarAxisTarget ? DirectionBadge : string.Empty;
+            => ParentMappingItem != null && ParentMappingItem.HasNegDirection ? DirectionBadge : string.Empty;
 
         private bool _isTrimStick;
 

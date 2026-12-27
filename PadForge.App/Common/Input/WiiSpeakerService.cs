@@ -429,7 +429,9 @@ namespace PadForge.Common.Input
                             DeviceGuid = d.Guid,
                             Slot = d.Slot,
                             HidPath = d.Path,
-                            MacroMixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(MixRate, 2)) { ReadFully = true },
+                            // Its sounds go along to a new number.
+                            MacroMixer = toTeardown.FirstOrDefault(old => old.DeviceGuid == d.Guid)?.MacroMixer
+                                ?? new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(MixRate, 2)) { ReadFully = true },
                         };
                         _sinks.Add(sink);   // visible to routing immediately; thread starts below
                         toBuild.Add(sink);
@@ -446,6 +448,9 @@ namespace PadForge.Common.Input
                         lock (_lock) _sinks.Remove(s);
                     }
                 }
+                List<MixingSampleProvider> outputsGone;
+                lock (_lock) outputsGone = toTeardown.Concat(toBuild).Select(s => s.MacroMixer).Except(_sinks.Select(s => s.MacroMixer)).ToList();
+                foreach (var mixer in outputsGone) SoundMacroService.DropMixer(mixer);
 
                 ReconcileMirrors();
             }

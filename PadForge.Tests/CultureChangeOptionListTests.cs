@@ -1,9 +1,18 @@
+using System.Collections;
+using System.Collections.Concurrent;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using PadForge.Common;
+using PadForge.Common.Input.Twitch;
+using PadForge.Engine;
+using PadForge.Engine.Common;
+using PadForge.Engine.Data;
 using PadForge.Engine.Menus;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 using PadForge.ViewModels;
 
 namespace PadForge.Tests
@@ -81,6 +90,164 @@ namespace PadForge.Tests
             }
             finally
             {
+                Strings.ChangeCulture(before);
+            }
+        }
+
+        /// <summary>The row of a Custom Expression's variable reads in the new
+        /// language: what it follows, what stands there while it follows
+        /// nothing, and the name of its Record button.</summary>
+        [Fact]
+        public void AVariablesRow_IsNamedAgainOnCultureChange()
+        {
+            var before = CultureInfo.CurrentUICulture;
+            try
+            {
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("en"));
+                var macro = new MacroItem();
+                MacroExpressionVariable[] variables = [new(), new() { RawButton = 4 }, new() { Source = MacroTriggerSource.GameTelemetry }];
+                var shown = new (string Text, string Record)[variables.Length];
+                for (int i = 0; i < variables.Length; i++)
+                {
+                    var (row, variable) = (i, variables[i]);
+                    macro.TriggerExpressionVariables.Add(variable);
+                    shown[row] = (variable.DisplaySummary, variable.RecordTooltip);
+                    // A page reads a text again when its row says that it changed.
+                    variable.PropertyChanged += (_, e) =>
+                    {
+                        if (e.PropertyName == nameof(MacroExpressionVariable.DisplaySummary)) shown[row].Text = variable.DisplaySummary;
+                        if (e.PropertyName == nameof(MacroExpressionVariable.RecordTooltip)) shown[row].Record = variable.RecordTooltip;
+                    };
+                }
+                var english = shown.ToArray();
+
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
+
+                Assert.Equal(variables.Select(v => (v.DisplaySummary, v.RecordTooltip)), shown);
+                Assert.All(shown.Zip(english), row =>
+                {
+                    Assert.NotEqual(row.Second.Text, row.First.Text);
+                    Assert.NotEqual(row.Second.Record, row.First.Record);
+                });
+                // The language holds its listeners weakly.
+                GC.KeepAlive(macro);
+            }
+            finally
+            {
+                Strings.ChangeCulture(before);
+            }
+        }
+
+        /// <summary>The live preview on the Devices page names its rows when a
+        /// device is picked. After a language change the axes, the media keys,
+        /// the tags, the phrases and the named buttons kept the old language
+        /// until the device was picked again. A row stays the same row, so one
+        /// that is lit stays lit.</summary>
+        [Theory]
+        [InlineData("joystick")]
+        [InlineData("head tracker")]
+        [InlineData("falcon")]
+        [InlineData("microphone")]
+        [InlineData("nfc reader")]
+        [InlineData("media keys")]
+        [InlineData("twitch chat")]
+        [InlineData("analog keyboard")]
+        [InlineData("dualshock 2")]
+        public void TheRowsOfADevicesPreview_AreNamedAgainOnCultureChange(string device)
+        {
+            // Every list of the page whose rows have a name.
+            static object[] Rows(DevicesViewModel page) => [.. typeof(DevicesViewModel).GetProperties()
+                .Where(p => p.PropertyType.IsGenericType && p.PropertyType.GetGenericTypeDefinition() == typeof(ObservableCollection<>)
+                    && p.PropertyType.GetGenericArguments()[0] is var row && row.Name.EndsWith("DisplayItem", StringComparison.Ordinal)
+                    && row.GetProperty("Name") != null)
+                .SelectMany(p => ((IEnumerable)p.GetValue(page)).Cast<object>())];
+            static string Name(object row) => (string)row.GetType().GetProperty("Name").GetValue(row);
+            var before = CultureInfo.CurrentUICulture;
+            try
+            {
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("en"));
+                var page = Previewing(device);
+                var rows = Rows(page);
+                Assert.NotEmpty(rows);
+                var shown = rows.Select(Name).ToArray();
+                var english = shown.ToArray();
+                for (int i = 0; i < rows.Length; i++)
+                {
+                    int at = i;
+                    // A page reads a name again when its row says that it changed.
+                    ((INotifyPropertyChanged)rows[at]).PropertyChanged += (_, e) =>
+                    {
+                        if (e.PropertyName == "Name") shown[at] = Name(rows[at]);
+                    };
+                }
+
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
+
+                Assert.Equal(Rows(Previewing(device)).Select(Name), shown);
+                Assert.NotEqual(english, shown);
+                Assert.Equal(rows, Rows(page));
+                // The language holds its listeners weakly.
+                GC.KeepAlive(page);
+            }
+            finally
+            {
+                Strings.ChangeCulture(before);
+            }
+        }
+
+        /// <summary>The Devices page with that device picked.</summary>
+        private static DevicesViewModel Previewing(string device)
+        {
+            var page = new DevicesViewModel();
+            switch (device)
+            {
+                case "joystick": page.RebuildRawStateCollections([0, 5, CustomInputState.MaxAxis], [0], 1); break;
+                case "head tracker": page.RebuildRawStateCollections([0, 5], [], 0, isHeadTracker: true); break;
+                case "falcon": page.RebuildRawStateCollections([0, 2], [], 0, isFalcon: true); break;
+                case "microphone": page.RebuildRawStateCollections([], [], 0, voiceButtonBase: 0, isMicrophone: true); break;
+                case "nfc reader": page.RebuildRawStateCollections([], [], 0, isNfc: true); break;
+                case "media keys": page.RebuildRawStateCollections([], [], 0, consumerButtons: MediaKeyChips()); break;
+                case "twitch chat":
+                    page.RebuildRawStateCollections([], [], 0, isTwitchChat: true,
+                        namedObjects: [new DeviceObjectItem { Name = TwitchChatDevice.AnyCommandName, ObjectTypeGuid = ObjectGuid.Button }]);
+                    break;
+                case "analog keyboard":
+                    var keys = new AnalogKeyInputState();
+                    keys.Set(0x2C, 0.5f);
+                    page.UpdateAnalogKeys(keys);
+                    break;
+                case "dualshock 2": page.UpdateBlissBoxPressure(new byte[12]); break;
+                default: throw new ArgumentOutOfRangeException(nameof(device));
+            }
+            return page;
+        }
+
+        private static List<ConsumerButtonDisplayItem> MediaKeyChips() => (List<ConsumerButtonDisplayItem>)typeof(InputService)
+            .GetMethod("BuildConsumerPreviewItems", BindingFlags.NonPublic | BindingFlags.Static)
+            .Invoke(null, [new UserDevice { CapType = InputDeviceType.ConsumerControl }]);
+
+        /// <summary>A media key outside the table has a name made of its
+        /// number. The mapping picker translated its word and the Devices page
+        /// showed it in English in every language.</summary>
+        [Fact]
+        public void AnUnusualMediaKeysChip_ReadsAsInTheMappingPicker()
+        {
+            const ushort usage = 0x0199;
+            var slots = (ConcurrentDictionary<ushort, int>)typeof(RawInputListener)
+                .GetField("_dynamicUsageSlots", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+            var before = CultureInfo.CurrentUICulture;
+            bool added = false;
+            try
+            {
+                Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
+                added = slots.TryAdd(usage, ConsumerUsageTable.Fixed.Length);
+                string picker = MappingDisplayResolver.LocalizeObjectName(ConsumerUsageTable.DynamicName(usage));
+                Assert.NotEqual(ConsumerUsageTable.DynamicName(usage), picker);
+                Assert.Contains(MediaKeyChips(), chip => chip.Name == picker);
+            }
+            finally
+            {
+                if (added) slots.TryRemove(usage, out _);
                 Strings.ChangeCulture(before);
             }
         }

@@ -1407,7 +1407,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Kamēr darbojas dzinējs, glabā atmiņā ieraksta pēdējo minūti problēmai, kas rodas reizi vakarā. Poga Saglabāt pēdējās 60 sekundes to atver, lai jūs izlasītu pirms saglabāšanas.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Saglabāt pēdējās 60 sekundes</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Rakstīt ievadītos burtus un ciparus kā vienu taustiņu</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ieraksts raksta burtu un ciparu taustiņus, ko neviena piesaiste vai makross nelasa, kā vienu taustiņu, katru nospiešanu tās laikā. Katrs cits taustiņš un katrs taustiņš, ko lasa piesaiste vai makross, tiek rakstīts tāds, kāds nospiests.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ieraksts raksta burtu un ciparu taustiņus, ko neviena piesaiste, makross vai cits iestatījums nelasa, kā vienu taustiņu, katru nospiešanu tās laikā. Katrs cits taustiņš un katrs taustiņš, ko lasa piesaiste, makross vai cits iestatījums, tiek rakstīts tāds, kāds nospiests.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ko ierakstīt, pēdējās 60 sekundes, ievadītie burti</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Saglabāt momentuzņēmumu</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, jūsu ierīces un iestatījumi tādi, kādi tie ir tagad, ar to pašu pārskatīšanu.</value></data>
@@ -2606,7 +2606,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Tas no A vai B, kas nospiests stiprāk, ar zīmi</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Izvēlieties avotu no jebkuras šim slotam piešķirtas ierīces.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Pretējais virziens</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Piesaistīts ir tikai šīs sviras ass pozitīvais (+) virziens. Noklikšķiniet, lai pievienotu invertētu otro avotu negatīvajam (−) virzienam.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Piesaistīts ir tikai viens šīs rindas virziens. Noklikšķiniet, lai vēlreiz pievienotu to pašu ievadi pretējam virzienam.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Pirmais avots</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Otrais avots</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Trešais avots</value></data>
@@ -7326,7 +7326,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nav displeja</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Datoram {0} nav pievienots neviens displejs.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nav attēla</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dators {0} nevarēja kodēt attēlu. Ja tajā ir Windows N izdevums, instalējiet tur Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dators {0} nevarēja izveidot attēlu. Ja tajā ir Windows N izdevums, instalējiet tur Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Attēls ir beidzies</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis dators to nevar parādīt</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows iebūvētais H.264 video dekodētājs šeit nedarbojas. Windows N izdevumā instalējiet Media Feature Pack.</value></data>

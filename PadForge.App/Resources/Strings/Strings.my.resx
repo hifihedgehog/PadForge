@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>အင်ဂျင် လည်ပတ်နေစဉ် ညတိုင်း တစ်ကြိမ်သာ ပေါ်သော ပြဿနာအတွက် မှတ်တမ်းတင်ချက်တွင် ပါမည့်အရာ၏ နောက်ဆုံး တစ်မိနစ်ကို မှတ်ဉာဏ်ထဲတွင် ထိန်းထားသည်။ “နောက်ဆုံး 60 စက္ကန့်ကို သိမ်းရန်” က ၎င်းကို မသိမ်းမီ သင် ဖတ်ရန် ဖွင့်ပေးသည်။</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>နောက်ဆုံး 60 စက္ကန့်ကို သိမ်းရန်</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ရိုက်ထည့်သော စာလုံးများနှင့် ဂဏန်းများကို ခလုတ်တစ်ခုအဖြစ် ရေးရန်</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>မည်သည့်မက်ပင်း သို့မဟုတ် မက်ခရိုကမျှ မဖတ်သော စာလုံးနှင့် ဂဏန်း ခလုတ်များကို မှတ်တမ်းတင်ချက်က ခလုတ်တစ်ခုအဖြစ် ရေးပြီး နှိပ်မှုတိုင်းကို ၎င်း၏ ကိုယ်ပိုင်အချိန်ဖြင့် ရေးသည်။ အခြားခလုတ်တိုင်းနှင့် မက်ပင်း သို့မဟုတ် မက်ခရို ဖတ်သော ခလုတ်တိုင်းကို နှိပ်သည့်အတိုင်း ရေးသည်။</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>မည်သည့်မက်ပင်း သို့မဟုတ် မက်ခရို၊ သို့မဟုတ် အခြားဆက်တင်ကမျှ မဖတ်သော စာလုံးနှင့် ဂဏန်း ခလုတ်များကို မှတ်တမ်းတင်ချက်က ခလုတ်တစ်ခုအဖြစ် ရေးပြီး နှိပ်မှုတိုင်းကို ၎င်း၏ ကိုယ်ပိုင်အချိန်ဖြင့် ရေးသည်။ အခြားခလုတ်တိုင်းနှင့် မက်ပင်း သို့မဟုတ် မက်ခရို၊ သို့မဟုတ် အခြားဆက်တင် ဖတ်သော ခလုတ်တိုင်းကို နှိပ်သည့်အတိုင်း ရေးသည်။</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>မှတ်တမ်းတင်မည့်အရာ၊ နောက်ဆုံး 60 စက္ကန့်၊ ရိုက်ထည့်သော စာလုံးများ</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ခဏတာမှတ်တမ်း သိမ်းရန်</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge၊ Windows၊ သင့် စက်ပစ္စည်းများနှင့် ဆက်တင်များကို ယခု အခြေအနေအတိုင်း တူညီသော ပြန်စစ်ခြင်းဖြင့်။</value></data>
@@ -2476,7 +2476,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A သို့မဟုတ် B အနက် ပိုပြင်းစွာ တွန်းထားသည့်ဘက်၊ လက္ခဏာ ပါဝင်သည်</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော မည်သည့်စက်ပစ္စည်းမှမဆို ရင်းမြစ်ကို ရွေးပါ။</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ဆန့်ကျင်ဘက် ဦးတည်ချက်</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ဤစတစ်ဝင်ရိုး၏ အပေါင်း (+) ဦးတည်ချက်ကိုသာ မက်ပင်းလုပ်ထားသည်။ အနုတ် (−) ဦးတည်ချက်အတွက် ပြောင်းပြန်လှန်ထားသော ဒုတိယရင်းမြစ် ထည့်ရန် နှိပ်ပါ။</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ဤအတန်း၏ ဦးတည်ချက်တစ်ခုကိုသာ မက်ပင်းလုပ်ထားသည်။ ဆန့်ကျင်ဘက် ဦးတည်ချက်အတွက် တူညီသော ထည့်သွင်းမှုကို နောက်တစ်ကြိမ် ထည့်ရန် နှိပ်ပါ။</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>ပထမ ရင်းမြစ်</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>ဒုတိယ ရင်းမြစ်</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>တတိယ ရင်းမြစ်</value></data>
@@ -7179,7 +7179,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ဖန်သားပြင် မရှိပါ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} တွင် ဖန်သားပြင် ချိတ်ဆက်မထားပါ။</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ရုပ်ထွက် မရှိပါ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} က ရုပ်ထွက်ကို ကုဒ်မပြောင်းနိုင်ခဲ့ပါ။ ထို PC တွင် Windows N ဗားရှင်း ရှိလျှင် ထိုနေရာတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} က ရုပ်ထွက်ကို မဖန်တီးနိုင်ခဲ့ပါ။ ထို PC တွင် Windows N ဗားရှင်း ရှိလျှင် ထိုနေရာတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ရုပ်ထွက် ပြီးဆုံးသွားသည်</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ဤ PC က မပြသနိုင်ပါ</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows ၏ ကိုယ်ပိုင် H.264 ဗီဒီယို ဒီကုဒ်ဒါသည် ဤနေရာတွင် အလုပ်မလုပ်ပါ။ Windows N ဗားရှင်းတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>

@@ -39,6 +39,7 @@ namespace PadForge.Tests
             Assert.False(HidReportChannel.SetFeatureOnce(keyboard, new byte[] { 0x06, 0x01 }, 2000));
             Assert.False(HidReportChannel.WriteOutputOnce(keyboard, new byte[] { 0x00, 0x05 }, 2000));
             Assert.False(RawHidOutput.Write(keyboard, new byte[] { 0x00, 0x05 }));
+            Assert.Equal(RawHidOutput.Started.Refused, RawHidOutput.Start(keyboard, new byte[] { 0x00, 0x05 }));
             Assert.False(RawHidOutput.WriteOnce(keyboard, new byte[] { 0x00, 0x05 }));
             Assert.False(RawHidOutput.SetFeature(keyboard, new byte[] { 0x06, 0x01 }, stampSonyBtCrc: false));
             using var reader = new VendorHidReader(new VendorHidCollection { Path = keyboard });
@@ -105,6 +106,7 @@ namespace PadForge.Tests
         [Theory]
         [InlineData("HidReportChannel.cs", "private static HidReportChannel Open(string path, bool featureOnly)")]
         [InlineData("RawHidOutput.cs", "public static bool Write(string devicePath, byte[] buf)")]
+        [InlineData("RawHidOutput.cs", "public static Started Start(string devicePath, byte[] buf)")]
         [InlineData("RawHidOutput.cs", "public static bool WriteOnce(string devicePath, byte[] buf, int timeoutMs = 1000)")]
         [InlineData("RawHidOutput.cs", "public static bool SetFeature(string devicePath, byte[] buf, bool stampSonyBtCrc)")]
         [InlineData("RawHidOutput.cs", "public static bool SetFeatureOwnLengthFirst(string devicePath, byte[] report)")]

@@ -135,8 +135,7 @@ namespace PadForge.Tests
             Assert.Contains("BlissBoxRuntime.SetRumble(ud.DevicePath, left, right);", body);
 
             // The SDL calls survive for every other family.
-            Assert.Contains("if (left != 0 || right != 0) dev.SetRumble(left, right);", body);
-            Assert.Contains("else dev.StopRumble();", body);
+            Assert.Contains("taken = left != 0 || right != 0 ? dev.SetRumble(left, right) : dev.StopRumble();", body);
         }
 
         /// <summary>The premise holds: the wrapper really does refuse to rumble
@@ -192,9 +191,10 @@ namespace PadForge.Tests
         {
             string src = InputService();
             var m = Regex.Match(src,
-                @"Buzz\(0, 0\);\s*\r?\n\s*await [^\r\n]+Delay\(200\)[^\r\n]+\r?\n(\s*//[^\r\n]*\r?\n)*\s*var cur = FindUserDevice\(instanceGuid\);\s*\r?\n\s*if \(cur == null \|\| !cur\.IsOnline\) return;\s*\r?\n\s*if \(ResolvePad\(\) >= 0\)\s*\r?\n\s*\{\s*\r?\n\s*Restore\(\);");
+                @"Buzz\(0, 0\);\s*\r?\n\s*await [^\r\n]+Delay\(200\)[^\r\n]+\r?\n(\s*//[^\r\n]*\r?\n)*\s*var cur = FindUserDevice\(instanceGuid\);\s*\r?\n\s*if \(cur == null \|\| !cur\.IsOnline\) return;\s*\r?\n\s*if \(ResolvePad\(\) >= 0\)\s*\r?\n\s*\{\s*\r?\n\s*await End\(\)\.ConfigureAwait\(false\);");
             Assert.True(m.Success,
                 "the unowned lane's revalidation no longer follows a zero write");
+            Assert.Matches(@"Task End\(\)\s*\{\s*Restore\(\);", src);
         }
     }
 }

@@ -205,7 +205,8 @@ namespace PadForge.Tests
         {
             var pad = Device(InputDeviceType.Gamepad, "Pad");
             var row = Record(Guid.Empty, () => { Press(pad, true, 6); pad.InputState.Povs[0] = 9000; });
-            Assert.Equal(new[] { Strings.Instance.Btn_Back, MacroItem.FormatPovTrigger("0:9000") }, row.ComboParts.Select(p => p.Name));
+            Assert.Equal(new[] { Strings.Instance.DevObj_Back, Strings.Instance.DevObj_DPad + " " + Strings.Instance.POV_Right },
+                row.ComboParts.Select(p => p.Name));
 
             var xml = new XmlSerializer(typeof(GlobalMacroData));
             var text = new StringWriter();
@@ -247,21 +248,59 @@ namespace PadForge.Tests
             Assert.Equal(4500, Assert.Single(diagonal.Data.TriggerEntries).PovAngle);
         }
 
+        /// <summary>A thumb crosses a diagonal on its way to a direction. What
+        /// it holds longest is the shortcut's.</summary>
+        [Fact]
+        public void ADirectionReachedOverADiagonal_IsTheDirection()
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            int Recorded(params int[] angles)
+                => Assert.Single(Record(Guid.Empty, angles.Select(angle => (Action)(() => pad.InputState.Povs[0] = angle)).ToArray()).Data.TriggerEntries).PovAngle;
+            Assert.Equal(0, Recorded(4500, 0, 0, 0, 0, 0, -1));
+            Assert.Equal(9000, Recorded(9000, 9000, 9000, 9000, 4500, -1));
+            Assert.Equal(4500, Recorded(0, 4500, 4500, 4500, 4500, 9000, -1));
+        }
+
+        /// <summary>A tag, a phrase and a chat command hold their row's "any"
+        /// button beside their own. The shortcut has their own
+        /// alone.</summary>
+        [Theory]
+        [InlineData(InputDeviceType.Nfc)]
+        [InlineData(InputDeviceType.Microphone)]
+        [InlineData(InputDeviceType.TwitchChat)]
+        public void ANamedButton_IsTheShortcutsOneInput(int type)
+        {
+            var device = Device(type, "Device");
+            int[] Recorded(params int[] held)
+                => Record(Guid.Empty, () => Press(device, true, held), () => Press(device, false, held)).Data.TriggerEntries.Select(e => e.ButtonIndex).ToArray();
+            Assert.Equal(new[] { 3 }, Recorded(0, 3));
+            // Nobody registered this one.
+            Assert.Equal(new[] { 0 }, Recorded(0));
+
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            Assert.Equal(new[] { 0, 3 }, Record(Guid.Empty, () => Press(pad, true, 0, 3), () => Press(pad, false, 0, 3)).Data.TriggerEntries.Select(e => e.ButtonIndex));
+        }
+
         /// <summary>Stop is clicked with the mouse, which is a connected device
         /// as well. The click took the place of the recorded buttons, or the
         /// pointer's way there did, and the shortcut fired at every click from
         /// then on. A click elsewhere is recorded.</summary>
-        [Fact]
-        public void TheClickOnStop_IsNotRecorded()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheClickOnStop_IsNotRecorded(bool swapped)
         {
-            var before = RecordedClick.IsOnAButtonOf;
+            var (before, swap) = (RecordedClick.IsOnAButtonOf, RecordedClick.Swapped);
             bool onStop = true;
             RecordedClick.IsOnAButtonOf = row => onStop && row is ProfileShortcutViewModel { IsRecording: true };
-            try { RecordWithClicks(on => onStop = on); }
-            finally { RecordedClick.IsOnAButtonOf = before; }
+            RecordedClick.Swapped = () => swapped;
+            try { RecordWithClicks(on => onStop = on, swapped ? 2 : 0); }
+            finally { (RecordedClick.IsOnAButtonOf, RecordedClick.Swapped) = (before, swap); }
         }
 
-        private static void RecordWithClicks(Action<bool> pointerOnStop)
+        /// <param name="click">The button that Windows takes as the
+        /// left one.</param>
+        private static void RecordWithClicks(Action<bool> pointerOnStop, int click)
         {
             var pad = Device(InputDeviceType.Gamepad, "Pad");
             var mouse = Device(InputDeviceType.Mouse, "Mouse");
@@ -272,7 +311,7 @@ namespace PadForge.Tests
                 return Record(Guid.Empty, steps).Data.TriggerEntries?.Select(e => (e.DeviceInstanceGuid, e.ButtonIndex)).ToArray();
             }
             var combo = new[] { (pad.InstanceGuid, 6), (pad.InstanceGuid, 7) };
-            void Click() => Press(mouse, true, 0);
+            void Click() => Press(mouse, true, click);
             void Move(int to) => mouse.InputState.Axis[0] = to;
 
             Assert.Equal(combo, Recorded(() => Press(pad, true, 6, 7), () => Press(pad, false, 6, 7), () => Move(65535), () => Move(32768), Click));
@@ -281,8 +320,8 @@ namespace PadForge.Tests
             // Nothing but the click.
             Assert.Null(Recorded(Click));
 
-            Assert.Equal(new[] { (mouse.InstanceGuid, 0), (keyboard.InstanceGuid, 0x11) }, Recorded(
-                () => { pointerOnStop(false); Press(keyboard, true, 0x11); Click(); }, () => { Press(keyboard, false, 0x11); Press(mouse, false, 0); },
+            Assert.Equal(new[] { (mouse.InstanceGuid, click), (keyboard.InstanceGuid, 0x11) }, Recorded(
+                () => { pointerOnStop(false); Press(keyboard, true, 0x11); Click(); }, () => { Press(keyboard, false, 0x11); Press(mouse, false, click); },
                 () => { pointerOnStop(true); Click(); }));
         }
 
@@ -313,6 +352,36 @@ namespace PadForge.Tests
             Answers(light, (0, false), (off, false), (on, true), (100, true));
             var full = Record(Guid.Empty, () => Pull(30), () => Pull(100), () => Pull(40), () => Pull(0));
             Answers(full, (0, false), (55, false), (62, true), (100, true));
+        }
+
+        /// <summary>One notch of the wheel is recorded, whether it stands at a
+        /// look or comes and goes between two, and one notch that way fires
+        /// the shortcut.</summary>
+        [Theory]
+        [InlineData(1, false)]
+        [InlineData(-1, false)]
+        [InlineData(1, true)]
+        [InlineData(-1, true)]
+        public void ANotchOfTheWheel_IsRecorded_AndFiresTheShortcut(int way, bool between)
+        {
+            const int Rest = SdlMouseWrapper.AxisCenter;
+            var mouse = Device(InputDeviceType.Mouse, "Mouse");
+            Array.Fill(mouse.InputState.Axis, Rest);
+            void Turn(int notches) => mouse.InputState.Axis[2] = Rest + notches * 120 * 128;
+            var row = Record(Guid.Empty, () => { }, () =>
+            {
+                Turn(way);
+                if (!between) return;
+                RecordedWheel.LookAll();
+                Turn(0);
+            }, () => Turn(0));
+            Assert.Equal((true, 2), row.Data.TriggerEntries is { Length: 1 } entries ? (entries[0].IsAxis, entries[0].AxisIndex) : (false, 0));
+            bool Fires(int notches)
+            {
+                Turn(notches);
+                return Held(row);
+            }
+            Assert.Equal((true, false, false), (Fires(way), Fires(0), Fires(-way)));
         }
 
         /// <summary>A stick rests in the middle, and the shortcut stays off

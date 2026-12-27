@@ -977,6 +977,7 @@
   <data name="Pad_Formula_Preset_BothPressed_Name" xml:space="preserve"><value>Ka bobedi di tobeditswe</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Tlhopha motswedi mo sedirisiweng sefe le sefe se se abetsweng slot e.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Ntlha e e kgatlhanong</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Go golagantswe ntlha e le nngwe fela ya mola o. Tobetsa go oketsa tsenyo e e tshwanang gape go direla ntlha e e kgatlhanong.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Motswedi wa ntlha</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Motswedi wa bobedi</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Motswedi wa boraro</value></data>
@@ -4648,7 +4649,7 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ga go screen</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ga e na screen e e golagantsweng.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ga go setshwantsho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga e a kgona go encode setshwantsho. Fa e na le kgatiso ya N ya Windows, tsenya Media Feature Pack koo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga e a kgona go dira setshwantsho. Fa e na le kgatiso ya N ya Windows, tsenya Media Feature Pack koo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Setshwantsho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC e ga e kgone go se bontsha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya video ya H.264 ga e dire fa. Mo kgatisong ya N ya Windows, tsenya Media Feature Pack.</value></data>
@@ -4737,4 +4738,5 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya tsibogo</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kafa modumo mongwe le mongwe o golang ka teng go tloga kwa rumble e e bokoa thata go ya kwa go e e maatla thata. 1 ke mola o o tlhamaletseng. Dipalo tse di kwa tlase di oketsa maatla a rumble e e bokoa le e e magareng, mme di tlogela rumble e e tletseng e ntse jaaka e ntse.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Busetsa curve ya tsibogo</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Dikonopo tsa ditlhaka le tsa dinomoro tse di sa balweng ke mapping, macro kgotsa thulaganyo epe e nngwe di kwalwa mo kgatisong e kete ke konopo e le nngwe, mme go tobediwa gongwe le gongwe go kwalwa ka nako ya gone. Dikonopo tse dingwe tsotlhe, le konopo nngwe le nngwe e e balwang ke mapping, macro kgotsa thulaganyo e nngwe, di kwalwa fela jaaka di tobeditswe.</value></data>
 </root>

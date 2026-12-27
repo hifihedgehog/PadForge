@@ -104,7 +104,7 @@ Import adds a new profile and does not load it. Your active profile stays as it 
 | Program and power commands | **Run Program**, named in the preview. |
 | Other commands | Toggle virtual controllers, toggle the window, disconnect, gyro on, off and toggle, gyro recenter, Win + Print Screen, Alt + F4. Crosshair commands 1 to 10 (types 101 to 110) become **Toggle Crosshair** on crosshairs 1 to 10, and the command for every crosshair (type 120) becomes **Toggle Crosshair** on **Every Crosshair** ([Crosshair](../features/crosshair.md)). |
 | Lightbar | Per layer: a solid color, or the rainbow, breath, heartbeat, stroboscope and shimmer patterns, played by an **Always** macro. |
-| Gyro | Gyro mode reads roll and pitch, Tilt mode reads lean. Gyro to a stick on a PlayStation or Nintendo slot drives that slot's motion. |
+| Gyro | Gyro mode reads roll and pitch, Tilt mode reads lean. A stick, the mouse or the gyro mapped to the virtual gyro drives the motion of a PlayStation or Nintendo slot. |
 | Use for UDP server | The profile turns on the DSU motion server while it is loaded. |
 | Stick zones and direction zones | Bounded reads at the file's own zone edges. |
 

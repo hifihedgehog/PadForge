@@ -662,6 +662,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Mgbe engine na-agba, na-ejide na memory nkeji ikpeazụ nke ihe ndekọ na-ejide, maka nsogbu na-abịa otu ugboro n'abalị. Chekwaa sekọnd 60 ikpeazụ na-emepe ya ka ị gụọ ya tupu ị chekwaa ya.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Chekwaa sekọnd 60 ikpeazụ</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Dee mkpụrụ akwụkwọ na nọmba e dere dị ka otu igodo</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ndekọ na-ede igodo mkpụrụ akwụkwọ na nọmba nke mapping, macro ma ọ bụ ntọala ọzọ ọ bụla anaghị agụ dị ka otu igodo, ịpị nke ọ bụla n'oge nke ya. A na-ede igodo ọ bụla ọzọ, na igodo ọ bụla mapping, macro ma ọ bụ ntọala ọzọ na-agụ, dị ka a pịrị ya.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ihe a ga-edekọ, sekọnd 60 ikpeazụ, mkpụrụ akwụkwọ e dere</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ngwaọrụ gị na ntọala dị ka ha dị ugbu a, site n'otu nyocha ahụ.</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log n'akụkụ PadForge.exe, nke ị nwere ike ịgụ ebe ahụ.</value></data>
@@ -5320,7 +5321,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enweghị ihuenyo</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} enweghị ihuenyo ejikọrọ na ya.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Enweghị onyonyo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} enweghị ike ime encoding onyonyo ahụ. Ọ bụrụ na o nwere mbipụta N nke Windows, wụnye Media Feature Pack ebe ahụ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} enweghị ike imepụta onyonyo ahụ. Ọ bụrụ na o nwere mbipụta N nke Windows, wụnye Media Feature Pack ebe ahụ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Onyonyo ahụ agwụla</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC a enweghị ike igosi ya</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder nke Windows n'onwe ya maka vidiyo H.264 anaghị arụ ọrụ ebe a. Na mbipụta N nke Windows, wụnye Media Feature Pack.</value></data>
@@ -5385,4 +5386,5 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve nzaghachi</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Otú ụda ọ bụla si eto site n'ịma jijiji kacha nta ruo nke kacha ike. 1 bụ ahịrị ziri ezi. Uru ndị dị ala karịa na-eme ka ịma jijiji na-adịghị ike na nke dị n'etiti sikwuo ike ma na-ahapụ ịma jijiji zuru oke otú ọ dị.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tọgharịa curve nzaghachi</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Naanị otu ụzọ nke ahịrị a ka e haziri. Pịa ka ị tinye otu ntinye ahụ ugboro ọzọ maka ụzọ nke ọzọ.</value></data>
 </root>

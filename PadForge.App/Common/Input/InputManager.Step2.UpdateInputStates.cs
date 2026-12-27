@@ -810,7 +810,7 @@ namespace PadForge.Common.Input
             // scan found no second record because there never is one, and
             // the first edge rework died on a Bluetooth-path gate that the
             // rebind had already falsified).
-            if (PadForge.Common.DeviceTransport.IsBluetooth(ud.DevicePath, ud.VendorId, ud.ProdId))
+            if (PadForge.Common.DeviceTransport.IsBluetooth(ud.DevicePath, ud.VendorId, ud.ProdId, ud.SdlGuid))
             {
                 // Still Bluetooth-pathed: the wall-charger shape (power with
                 // no USB data), or a pad SDL does not de-dup. Full #162 lane.
@@ -924,15 +924,24 @@ namespace PadForge.Common.Input
 
         /// <summary>Whether a device with no rumble cache needs one. It now
         /// has what UserDevice.LoadFromDevice makes one for, SDL rumble or SDL
-        /// haptics, and had neither when it was loaded. Or it is a wheel
-        /// PadForge's own writers drive, which needs neither. SDL drives a few
-        /// Logitech wheels itself. Any other wheel has haptics there only with
-        /// its maker's driver installed, and so do Fanatec's pedals.</summary>
+        /// haptics, and had neither when it was loaded. Or PadForge's own
+        /// writers drive it, which needs neither.</summary>
         internal static bool NeedsARumbleCache(UserDevice ud)
             => ud != null && ud.ForceFeedbackState == null && ud.Device != null
-               && (ud.Device.HasRumble || ud.Device.HasHaptic
-                   || WheelCenteringFacts.IsNativeWheel(ud.VendorId, ud.ProdId)
-                   || FanatecRawHidWriter.IsFanatecPedal(ud.VendorId, ud.ProdId));
+               && (ud.Device.HasRumble || ud.Device.HasHaptic || HasOwnForceWriter(ud));
+
+        /// <summary>Whether PadForge's own writers play forces on the device,
+        /// which has no rumble and no haptics in SDL then. SDL drives a few
+        /// Logitech wheels itself. Any other wheel has haptics there only with
+        /// its maker's driver installed, and so do Fanatec's pedals.</summary>
+        internal static bool HasOwnForceWriter(UserDevice ud)
+            => ud != null && (WheelCenteringFacts.IsNativeWheel(ud.VendorId, ud.ProdId)
+               || FanatecRawHidWriter.IsFanatecPedal(ud.VendorId, ud.ProdId));
+
+        /// <summary>Whether PadForge plays rumble or forces on the device,
+        /// through SDL or through a writer of its own.</summary>
+        internal static bool PlaysForces(UserDevice ud)
+            => ud != null && (ud.HasForceFeedback || HasOwnForceWriter(ud));
 
         /// <summary>A program's device that takes trigger effects (#600 item
         /// 18) hears the ones the game, a game mod or a macro sent the
@@ -974,6 +983,14 @@ namespace PadForge.Common.Input
             if (ud == null)
                 return;
             if (_remoteWheelOwed) SendOwedRemoteWheel(ud);
+            if (_remotePadOwed) SendOwedRemotePad(ud);
+            // A Sony pad's effect, a player's number and a light are made when
+            // they change. The last one to a pad of another PC can be lost on the
+            // way, so this pass sends it again (RemoteLinkOutputRouter.HeldFrame).
+            // It stands ahead of the gates below, since a pad without motors has a
+            // number and a light too.
+            if (ud.Device is PadForge.Engine.RemoteLink.RemotePeerDevice && !OutputsQuiesced)
+                RemoteLinkOutputRouter.RepeatLastFrames(ud.DevicePath);
             if (ud.ForceFeedbackState == null)
             {
                 // A haptic mouse, keyboard or the Razer Sensa row (#494)
@@ -1113,27 +1130,51 @@ namespace PadForge.Common.Input
             if (settings == null) return;
 
             int slotCount = settings.FindByInstanceGuid(ud.InstanceGuid, _instanceGuidBuffer);
+            // In the focus suspension (RestDevices) a device ends what it plays
+            // as one that no slot has. The branch below asks what the device
+            // holds, so each stop goes out once. The settings of the slot it
+            // has say what it keeps.
+            bool rests = _focusSuspended && slotCount > 0;
+            if (rests) slotCount = 0;
+            // A wheel SDL drives keeps the centering spring of its slot, as one
+            // PadForge drives itself does.
+            bool keepsSpring = rests && ForceFeedbackState.IsGenericWheelSpringCapable(ud.Device);
             long hapticNow = Environment.TickCount64;
             if (slotCount == 0)
             {
                 // A Flydigi Apex pad no slot is assigned (#586): its
                 // triggers hold their last effect and its session its last
-                // rumble until told otherwise, so they are let go once.
-                PadForge.Common.Input.Flydigi.FlydigiApexService.Unassigned(ud.InstanceGuid);
+                // rumble until told otherwise, so they are let go once. In
+                // the suspension the rumble alone stops here, unless a
+                // peer's game plays it. The triggers go on until the service
+                // closes the session of the pad, which goes unread
+                // (FlydigiApexService.StaleAfterMs).
+                if (!rests) PadForge.Common.Input.Flydigi.FlydigiApexService.Unassigned(ud.InstanceGuid);
+                else if (!RemoteLinkOutputRouter.IsClaimedByPeer(ud.DevicePath) && !RemoteLinkOutputRouter.PeerWroteLast(ud.DevicePath))
+                    PadForge.Common.Input.Flydigi.FlydigiApexService.TakeRumble(ud, 0, 0, out _);
                 // A Falcon no slot is assigned holds itself up and does
-                // nothing else (#521), unless a peer's game drives it.
+                // nothing else (#521), unless a peer's game drives it. In the
+                // suspension it keeps its feel (SilenceFalcons).
                 if (isFalcon)
                 {
-                    UnassignFalcon(ud, falcon);
+                    if (!rests) UnassignFalcon(ud, falcon);
                     return;
                 }
                 if (RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath))
                 {
                     // A peer's wheel holds the last frame shipped to it, Vehicle
                     // mode's centering with it, until it is sent a stop frame. The
-                    // vibration lane's stop ships nothing for a wheel, whose frames
-                    // never set it.
-                    if (isVendorFfb && !isFanatecPedal && _appliedWheelFfb.ContainsKey(ud.DevicePath)) StopNativeWheel(ud);
+                    // vibration lane's stop makes none for a wheel, whose frames
+                    // never set it, and repeats the one that went out here. A stop
+                    // frame the link did not take goes again after a pause.
+                    if (isVendorFfb && !isFanatecPedal && _appliedWheelFfb.ContainsKey(ud.DevicePath))
+                    {
+                        if (!WheelRests(ud.DevicePath, hapticNow) && !StopNativeWheel(ud)) _wheelRefusedAt[ud.DevicePath] = hapticNow;
+                    }
+                    // A Falcon on another PC keeps its feel in the suspension.
+                    else if (rests && forceOnHandle)
+                        RemoteLinkOutputRouter.ShipVibration(ud.DevicePath, StillVibration,
+                            PadForge.Common.Input.Falcon.FalconSettings.ToWire(_instanceGuidBuffer[0].GetPadSetting()));
                     else RemoteLinkOutputRouter.StopVibration(ud.DevicePath);
                     return;
                 }
@@ -1148,7 +1189,7 @@ namespace PadForge.Common.Input
                 // cannot reach, and a pad a remote peer is driving (#138) keeps
                 // its output, zero local slots or not: the peer's lease while it
                 // is fresh, and past that whether the peer was the last writer,
-                // since a peer holding an unchanged rumble ships it once.
+                // since a peer holding an unchanged rumble soon sends no more.
                 // Under the device's output gate (#416), the same one a peer's
                 // relayed frame holds from its claim through its write, so the
                 // decision here and the stop are one step against that write.
@@ -1166,38 +1207,48 @@ namespace PadForge.Common.Input
                             ud.ForceFeedbackState.StopDeviceForces(relayed);
                     }
                 }
-                else if (!isVendorFfb && ud.Device != null && ud.ForceFeedbackState.IsActive
+                else if (!isVendorFfb && ud.Device != null && (ud.ForceFeedbackState.IsActive || keepsSpring)
+                    && !StopRests(ud.InstanceGuid, hapticNow)
                     && System.Threading.Monitor.TryEnter(ud.OutputSync))
                 {
                     // A native rumble device also needs a final zero after its
                     // last assignment leaves. Retry next poll if a peer owns
                     // the write gate, without waiting for that device's I/O.
+                    // The zero is recorded once the device has it. One it
+                    // refused goes to it again after a pause. An Xbox pad's
+                    // writer looks for the pad at once the first time, and then
+                    // no oftener than its own cooldown has it.
                     try
                     {
                         if (!RemoteLinkOutputRouter.IsClaimedByPeer(ud.DevicePath)
                             && !RemoteLinkOutputRouter.PeerWroteLast(ud.DevicePath))
                         {
+                            bool taken = true;
                             if (isXboxImpulse)
                             {
-                                XboxImpulseHidWriter.Write(ud, 0, 0, 0, 0, force: true);
-                                ud.ForceFeedbackState.TryRecordXboxImpulseSnapshot(0, 0, 0, 0);
+                                taken = XboxImpulseHidWriter.Write(ud, 0, 0, 0, 0, force: !_stopRefusedAt.ContainsKey(ud.InstanceGuid));
+                                if (taken) ud.ForceFeedbackState.TryRecordXboxImpulseSnapshot(0, 0, 0, 0);
                             }
                             else if (isPadixConverter)
                             {
-                                PadixConverterRawHidWriter.Write(ud.DevicePath, 0, 0);
-                                ud.ForceFeedbackState.TryRecordMotorSnapshot(0, 0);
+                                taken = PadixConverterRawHidWriter.Write(ud.DevicePath, 0, 0);
+                                if (taken) ud.ForceFeedbackState.TryRecordMotorSnapshot(0, 0);
                             }
                             else if (isBlissBox)
                             {
-                                BlissBoxRuntime.SetRumble(ud.DevicePath, 0, 0);
-                                ud.ForceFeedbackState.TryRecordMotorSnapshot(0, 0);
+                                taken = BlissBoxRuntime.SetRumble(ud.DevicePath, 0, 0);
+                                if (taken) ud.ForceFeedbackState.TryRecordMotorSnapshot(0, 0);
                             }
                             else if (isPeripheralHaptic)
                             {
                                 PadForge.Common.Input.Peripherals.PeripheralOutputs.SetMotors(ud.InstanceGuid, 0, 0);
                                 ud.ForceFeedbackState.TryRecordMotorSnapshot(0, 0);
                             }
-                            else ud.ForceFeedbackState.StopDeviceForces(ud.Device);
+                            else if (keepsSpring)
+                                taken = ud.ForceFeedbackState.SetDeviceForces(ud, ud.Device, _instanceGuidBuffer[0].GetPadSetting(), StillVibration);
+                            else taken = ud.ForceFeedbackState.StopDeviceForces(ud.Device);
+                            if (taken) _stopRefusedAt.TryRemove(ud.InstanceGuid, out _);
+                            else _stopRefusedAt[ud.InstanceGuid] = hapticNow;
                         }
                     }
                     finally { System.Threading.Monitor.Exit(ud.OutputSync); }
@@ -1419,26 +1470,11 @@ namespace PadForge.Common.Input
                 // emit the LAST resolving slot's force while both the
                 // == null guard here and the comment there promise the
                 // FIRST, so two slots each running a constant force sent
-                // an order-dependent direction to the wheel. Field set is
-                // kept identical to the copy-out's.
+                // an order-dependent direction to the wheel.
                 if (directionalSource == null
                     && (effective.HasDirectionalData || effective.HasConditionData))
                 {
-                    if (_directionalCaptureScratch == null)
-                        _directionalCaptureScratch = new Vibration();
-                    var dcap = _directionalCaptureScratch;
-                    dcap.HasDirectionalData = effective.HasDirectionalData;
-                    dcap.EffectType = effective.EffectType;
-                    dcap.SignedMagnitude = effective.SignedMagnitude;
-                    dcap.Direction = effective.Direction;
-                    dcap.Period = effective.Period;
-                    dcap.WavePlacement = effective.WavePlacement;
-                    dcap.DeviceGain = effective.DeviceGain;
-                    dcap.HasConditionData = effective.HasConditionData;
-                    dcap.ConditionAxisCount = effective.ConditionAxisCount;
-                    dcap.ConditionAxes = effective.ConditionAxes;
-                    dcap.Beside = effective.Beside;
-                    directionalSource = dcap;
+                    directionalSource = CaptureDirectional(effective, ref _directionalCaptureScratch);
                     // The gain belongs with the force. Reading it from the
                     // first device PROCESSED rather than the first device with
                     // a force meant a slot whose second device produced the
@@ -1563,6 +1599,9 @@ namespace PadForge.Common.Input
                             {
                                 scaled[ci].PositiveCoefficient = (short)System.Math.Clamp(scaled[ci].PositiveCoefficient * s, -10000, 10000);
                                 scaled[ci].NegativeCoefficient = (short)System.Math.Clamp(scaled[ci].NegativeCoefficient * s, -10000, 10000);
+                                // A limit of 0 is none to the writers, so a small one is rounded up.
+                                scaled[ci].PositiveSaturation = (uint)System.Math.Ceiling(scaled[ci].PositiveSaturation * s);
+                                scaled[ci].NegativeSaturation = (uint)System.Math.Ceiling(scaled[ci].NegativeSaturation * s);
                             }
                             _combinedVibration.ConditionAxes = scaled;
                         }
@@ -1611,13 +1650,16 @@ namespace PadForge.Common.Input
             // runs, where the pad's own rumble is off. The trigger levels are
             // not folded into the grips: the dispatcher's Flydigi lane plays
             // them on the triggers. On the pass the writer changes, SDL lets
-            // go of the level it held.
+            // go of the level it held, and when the pad refused that, again
+            // after a pause.
             if (PadForge.Common.Input.Flydigi.FlydigiApexService.IsCandidate(ud.VendorId, ud.ProdId))
             {
                 bool sessionRumbles = PadForge.Common.Input.Flydigi.FlydigiApexService.TakeRumble(
                     ud, (byte)(combinedL >> 8), (byte)(combinedR >> 8), out bool changedHands);
-                if (changedHands && sessionRumbles && ud.Device != null)
-                    ud.ForceFeedbackState.StopDeviceForces(ud.Device);
+                if (sessionRumbles && ud.Device != null
+                    && (changedHands || ud.ForceFeedbackState.IsActive && !StopRests(ud.InstanceGuid, hapticNow))
+                    && !ud.ForceFeedbackState.StopDeviceForces(ud.Device))
+                    _stopRefusedAt[ud.InstanceGuid] = hapticNow;
                 if (sessionRumbles) return;
             }
 
@@ -1745,7 +1787,14 @@ namespace PadForge.Common.Input
                     uint condType = hasCond ? cv.Beside.ConditionType : 0;
                     ConditionSet conditions = hasCond ? cv.Beside.Conditions : default;
                     var fv = hasCond ? ForceBesideCondition(cv) : cv;
-                    short level = ForceFeedbackState.ComputeWheelSteeringLevel(fv, overallGain);
+                    bool peerWheel = RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath);
+                    // A Logitech and a Fanatec wheel run no wave themselves, so they
+                    // are sent its levels, and no level holds up the pass
+                    // (WheelCenteringWriter.StartForce). The pass waits for a
+                    // Thrustmaster to take a rumble's, and a frame to another PC has
+                    // the wave with it (OutputEffectCodec.WheelFrame.Wave).
+                    int levelMs = isThrustmasterWheel || peerWheel ? ForceFeedbackState.HeldLevelMs : ForceFeedbackState.WaveLevelMs;
+                    short level = ForceFeedbackState.ComputeWheelSteeringLevel(fv, overallGain, levelMs);
                     // Condition coefficients + clip scale by device gain too, matching the
                     // constant-force helper (ComputeWheelSteeringLevel) and the SDL path.
                     int condGain = overallGain * cv.DeviceGain / 255;
@@ -1753,7 +1802,10 @@ namespace PadForge.Common.Input
                     // direction). A wheel has no rumble motor, so translate rumble into
                     // an oscillating constant force on the steering axis (a buzz),
                     // mirroring the Sine haptic strategy joysticks get in SetHapticForces.
-                    // Real directional FFB takes precedence; rumble fills in otherwise.
+                    // A game that plays a force plays no rumble, also while the
+                    // force's part on the steering axis is 0: from the front, and
+                    // at a wave's turn from one side to the other. The motor
+                    // levels are the force's own there.
                     // ForceOverall is NOT passed again here. The motors in cv
                     // were already scaled by it (the per-device rumble scale
                     // applies leftGain, rightGain and overallGain), and this
@@ -1764,7 +1816,7 @@ namespace PadForge.Common.Input
                     // touches, so its gain is the first and only application.
                     // A setting of zero still silences, since the scale
                     // already zeroed the motors.
-                    short wheelForce = level != 0 ? level : ForceFeedbackState.ComputeWheelRumbleLevel(fv, 100);
+                    short wheelForce = fv.HasDirectionalData ? level : ForceFeedbackState.ComputeWheelRumbleLevel(fv, 100, levelMs);
                     // Auto-center strength (Wheel group slider). Fanatec has no firmware
                     // autocenter and ftec_set_range's f5 disables its stock spring, so
                     // Fanatec centering is a per-frame software spring (slot 1); Logitech
@@ -1804,10 +1856,12 @@ namespace PadForge.Common.Input
                         acMag = 0;
                     }
                     short gameForce = wheelForce;
-                    wheelForce = WheelCenteringWriter.MergedForce(ud.VendorId, ud.ProdId, gameForce, centeringFrame.Level);
+                    WheelWave wave = wheelTest || isThrustmasterWheel ? default : ForceFeedbackState.WheelWaveOf(fv, overallGain);
+                    bool swings = wave.Peak != 0;
+                    wheelForce = swings ? WheelCenteringWriter.WaveForce(ud.VendorId, ud.ProdId, gameForce, centeringFrame.Level)
+                        : WheelCenteringWriter.MergedForce(ud.VendorId, ud.ProdId, gameForce, centeringFrame.Level);
                     // A peer's frame names one effect, the condition while one plays, so
                     // the waveform beside it goes there as its level.
-                    bool peerWheel = RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath);
                     bool gamePeriodic = !wheelTest && isThrustmasterWheel && !(hasCond && peerWheel) && fv.HasDirectionalData && fv.Period > 0
                         && ForceFeedbackState.IsPeriodicEffect(fv.EffectType);
 
@@ -1851,6 +1905,10 @@ namespace PadForge.Common.Input
                                     : RpmLedMap.Thrustmaster(frac, blinkOn);
                             }
                         }
+                        // Levels the wheel takes for one force are one frame to the
+                        // other PC. Beside a centering force they are not, since the
+                        // two are added there.
+                        if (centeringFrame.Level == 0) gameForce = WheelCenteringWriter.StepOf(ud.VendorId, ud.ProdId, gameForce);
                         // The owner adds the centering force to the game's with its own
                         // writers, so the two ride apart (#588).
                         RemoteLinkOutputRouter.ShipWheel(ud.DevicePath,
@@ -1862,7 +1920,7 @@ namespace PadForge.Common.Input
                             (ushort)peerRange, (ushort)ledMask, ledsOn,
                             rangeLeftToWheel: !WheelRangeLimits.SendsRange(firstPadSetting), forceBeside: hasCond,
                             placement: periodicPeak != 0 ? periodicPlacement : default,
-                            centering: PadForge.Engine.RemoteLink.OutputEffectCodec.CenteringTail.From(centeringFrame));
+                            centering: PadForge.Engine.RemoteLink.OutputEffectCodec.CenteringTail.From(centeringFrame), wave: wave);
                         // Recorded, so a slot that lets the wheel go and an engine
                         // that stops send it the stop frame (StopNativeWheel).
                         _appliedWheelFfb[ud.DevicePath] = ffbSig;
@@ -1873,10 +1931,23 @@ namespace PadForge.Common.Input
                     // A wheel that refused a report gets nothing for a pause, and
                     // its whole state after it (WheelRefused).
                     if (knownFfb && prevFfb.Equals(WheelFfbSig.Unknown) && WheelRests(ud.DevicePath, hapticNow)) return;
+                    // A level that was sent without a wait and did not arrive is
+                    // followed by one that is waited for.
+                    if (knownFfb && prevFfb.Started && RawHidOutput.StartFailed(ud.DevicePath)) prevFfb = prevFfb.WithoutForce();
                     bool taken = true;
                     if (knownFfb && prevFfb.Equals(ffbSig))
                     {
                         // Unchanged — the wheel already holds this force; skip the HID write.
+                        ffbSig = prevFfb;
+                    }
+                    else if (swings && knownFfb && prevFfb.GoesOnWith(ffbSig))
+                    {
+                        // The next level of a wave the wheel is in the midst of. While
+                        // the one before it is still on its way this one is left out,
+                        // and the next pass sends its own.
+                        var start = WheelCenteringWriter.StartForce(ud.DevicePath, ud.VendorId, ud.ProdId, wheelForce);
+                        taken = start != RawHidOutput.Started.Refused;
+                        ffbSig = start == RawHidOutput.Started.Busy ? prevFfb : ffbSig.AsStarted();
                     }
                     else if (isFanatecWheel)
                     {
@@ -2118,7 +2189,9 @@ namespace PadForge.Common.Input
         {
             var scratch = _wheelForceScratch ??= new Vibration();
             var force = v.Beside.Force;
-            scratch.HasDirectionalData = force.SignedMagnitude != 0;
+            // A wave too weak for a level of its own can swing around a
+            // steady force, which is then all of the force there is.
+            scratch.HasDirectionalData = force.SignedMagnitude != 0 || force.WavePlacement.Offset != 0;
             scratch.EffectType = force.EffectType;
             scratch.SignedMagnitude = force.SignedMagnitude;
             scratch.Direction = force.Direction;
@@ -2136,8 +2209,8 @@ namespace PadForge.Common.Input
         /// and a process that dies all end here. A wheel on another PC is sent
         /// a frame with no force and no centering. The caller holds the
         /// device's output gate. Returns false when the wheel refused one of
-        /// the reports: it may hold its force still, so it stays noted for
-        /// another stop.
+        /// the reports, or the link the frame: the wheel may hold its force
+        /// still, so it stays noted for another stop.
         /// </summary>
         private bool StopNativeWheel(UserDevice ud)
         {
@@ -2155,7 +2228,7 @@ namespace PadForge.Common.Input
                 // The auto-center level last shipped rides on, so the stop
                 // changes nothing of the wheel's own centering spring.
                 int ac = _appliedWheelFfb.TryGetValue(path, out var last) ? last.Ac : 0;
-                RemoteLinkOutputRouter.ShipWheel(path, false, false, 0, 0, ac, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                taken = RemoteLinkOutputRouter.ShipWheel(path, false, false, 0, 0, ac, 0, 0, 0, 0, 0, 0, 0, 0, 0,
                     0, 0, false, rangeLeftToWheel: true);
             }
             else
@@ -2165,14 +2238,20 @@ namespace PadForge.Common.Input
                     : pedals ? FanatecRawHidWriter.WritePedalRumble(path, 0, 0)
                     : ThrustmasterRawHidWriter.WriteStop(path);
                 // Spring mode's centering spring stays on a Fanatec base, as it
-                // stays in a Logitech's or a Thrustmaster's firmware.
+                // stays in a Logitech's or a Thrustmaster's firmware. A game's
+                // spring has had the same place on the base, so the user's is
+                // written into it again.
                 bool autoCenter = fanatec && _appliedWheelSettings.TryGetValue(path, out var held) && held.ac > 0;
+                if (autoCenter && _appliedWheelSettings.TryGetValue(path, out var own))
+                    taken &= FanatecRawHidWriter.WriteAutocenter(path, own.ac * 0xffff / 100);
                 taken &= WheelCenteringWriter.Apply(path, ud.VendorId, ud.ProdId, default, 0, autoCenter);
             }
             WheelCenteringWriter.ResetDevice(path);
             _owedRemoteWheel.TryRemove(path, out _);
             if (taken) _appliedWheelFfb.TryRemove(path, out _);
-            else _appliedWheelFfb[path] = WheelFfbSig.Unknown;
+            // A wheel on another PC keeps its note, whose auto-center level
+            // the next stop frame needs.
+            else if (!RemoteLinkOutputRouter.IsPeerPath(path)) _appliedWheelFfb[path] = WheelFfbSig.Unknown;
             ud.Centering.Reset();
             return taken;
         }
@@ -2252,6 +2331,87 @@ namespace PadForge.Common.Input
             finally { System.Threading.Monitor.Exit(ud.OutputSync); }
         }
 
+        /// <summary>A newer frame of the peer is written to the wheel now, so
+        /// the one it had yet to take is not written over it. The caller holds
+        /// the device's output gate.</summary>
+        internal void SettleRemoteWheel(string devicePath)
+        {
+            if (_remoteWheelOwed && !string.IsNullOrEmpty(devicePath)) _owedRemoteWheel.TryRemove(devicePath, out _);
+        }
+
+        /// <summary>Writes a peer's level to Fanatec pedals on this PC. They
+        /// hold it until the next report, as with a level of this PC's own
+        /// games, so one they have is not written again, and the local pass
+        /// writes its own over it once the peer lets go. Returns false when
+        /// they refused it. The caller holds the device's output
+        /// gate.</summary>
+        internal bool WriteRemotePedals(string devicePath, byte throttle, byte brake)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return true;
+            var level = WheelFfbSig.Pedals(throttle, brake);
+            if (_appliedWheelFfb.TryGetValue(devicePath, out var held) && held.Equals(level)) return true;
+            bool taken = FanatecRawHidWriter.WritePedalRumble(devicePath, throttle, brake);
+            _appliedWheelFfb[devicePath] = taken ? level : WheelFfbSig.Unknown;
+            return taken;
+        }
+
+        /// <summary>True while a device that refused its stop is left alone.
+        /// It is asked again <see cref="WheelRefusedPauseMs"/> later, and not
+        /// on every pass.</summary>
+        private bool StopRests(Guid device, long now)
+            => _stopRefusedAt.TryGetValue(device, out long at) && now - at < WheelRefusedPauseMs;
+
+        /// <summary>A peer's frame a pad on this PC refused. The peer sends a
+        /// level when it changes, so the pass writes it again after a pause,
+        /// until the pad takes it or a newer one is there
+        /// (<see cref="SettleRemotePad"/>). The caller holds the device's
+        /// output gate.</summary>
+        /// <param name="again">Writes the frame again.</param>
+        internal void OweRemotePad(string devicePath, Action again)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return;
+            _owedRemotePad[devicePath] = (Environment.TickCount64, again);
+            _remotePadOwed = true;
+        }
+
+        /// <summary>A peer's wave or rumble that a wheel on this PC plays as one
+        /// level after the other: each pass writes the next one, until a newer
+        /// frame is there (<see cref="SettleRemotePad"/>) or the peer lets go.
+        /// The caller holds the device's output gate.</summary>
+        /// <param name="next">Writes the level of the moment.</param>
+        internal void StepRemotePad(string devicePath, Action next)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return;
+            _owedRemotePad[devicePath] = (0, next);
+            _remotePadOwed = true;
+        }
+
+        /// <summary>A newer frame of the peer takes the place of the one the
+        /// pad refused, and of the one it plays step by step.</summary>
+        internal void SettleRemotePad(string devicePath)
+        {
+            if (_remotePadOwed && !string.IsNullOrEmpty(devicePath)) _owedRemotePad.TryRemove(devicePath, out _);
+        }
+
+        /// <summary>The pad's part of <see cref="SendOwedRemoteWheel"/>: without
+        /// the peer the frame is dropped, and the pad gets its stop or its
+        /// slot's level. A frame that is played step by step
+        /// (<see cref="StepRemotePad"/>) stays for the next pass.</summary>
+        private void SendOwedRemotePad(UserDevice ud)
+        {
+            string path = ud.DevicePath;
+            if (string.IsNullOrEmpty(path) || !_owedRemotePad.TryGetValue(path, out var owed)
+                || Environment.TickCount64 - owed.At < WheelRefusedPauseMs || !System.Threading.Monitor.TryEnter(ud.OutputSync)) return;
+            try
+            {
+                if (!_owedRemotePad.TryGetValue(path, out owed)) return;
+                bool goes = !OutputsQuiesced && RemoteLinkOutputRouter.PeerWroteLast(path);
+                if (owed.At != 0 || !goes) _owedRemotePad.TryRemove(path, out _);
+                if (goes) owed.Again();
+            }
+            finally { System.Threading.Monitor.Exit(ud.OutputSync); }
+        }
+
         /// <summary>Stops every native wheel this engine has sent a force
         /// (<see cref="StopNativeWheel"/>), for an engine that stops and a
         /// process that dies.</summary>
@@ -2299,7 +2459,8 @@ namespace PadForge.Common.Input
         // firmware holds the last force until changed — so re-sending an unchanged force
         // every poll is a blocking HID write that halves the poll rate while a wheel is
         // connected (worst at idle: a steady stop/zero force re-sent every tick). Write the
-        // force only when this signature changes.
+        // force only when this signature changes. A wave's levels change it each 2 ms, and
+        // no pass waits for one of them (WheelCenteringWriter.StartForce).
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, WheelFfbSig> _appliedWheelFfb = new();
         private readonly struct WheelFfbSig : System.IEquatable<WheelFfbSig>
         {
@@ -2310,11 +2471,29 @@ namespace PadForge.Common.Input
             public readonly int Peak, Ac, Effect, Period, Cond, Pc, Nc, Off, Db, Ps, Ns, CondGain;
             public readonly WavePlacement Placement;
             public readonly ConditionSet Conditions;
+            /// <summary>The force went out without a wait
+            /// (WheelCenteringWriter.StartForce), so whether it arrived is asked
+            /// later. Two that differ in this alone are equal.</summary>
+            public readonly bool Started;
             public WheelFfbSig(bool hasCond, bool dir, int force, int peak, int ac, int effect, int period, WavePlacement placement,
                 int cond, in ConditionSet conditions, int pc, int nc, int off, int db, int ps, int ns, int condGain)
             { HasCond = hasCond; Dir = dir; Force = force; Peak = peak; Ac = ac; Effect = effect; Period = period; Placement = placement;
               Cond = cond; Conditions = conditions;
               Pc = pc; Nc = nc; Off = off; Db = db; Ps = ps; Ns = ns; CondGain = condGain; }
+            private WheelFfbSig(in WheelFfbSig o, int force, bool started)
+            {
+                this = o;
+                Force = force;
+                Started = started;
+            }
+            public WheelFfbSig AsStarted() => new(this, Force, true);
+            /// <summary>The same with a force that no pass sends, for a level
+            /// that did not arrive.</summary>
+            public WheelFfbSig WithoutForce() => new(this, int.MaxValue, false);
+            /// <summary>Whether the wheel plays a force of this pass's, and
+            /// <paramref name="next"/> is another one with the same effects
+            /// beside it.</summary>
+            public bool GoesOnWith(in WheelFfbSig next) => Force is not (int.MinValue or int.MaxValue) && SameBeside(next);
             /// <summary>What a wheel holds after a writer other than this
             /// pass wrote to it, or after it refused a report: no force this
             /// pass sends compares equal.</summary>
@@ -2327,16 +2506,20 @@ namespace PadForge.Common.Input
             /// beside it.</summary>
             public bool SameForce(in WheelFfbSig o)
                 => Force == o.Force && Peak == o.Peak && Effect == o.Effect && Period == o.Period && Placement == o.Placement;
-            public bool Equals(WheelFfbSig o) => HasCond == o.HasCond && Dir == o.Dir && SameForce(o)
-                && Ac == o.Ac && Cond == o.Cond && Pc == o.Pc && Nc == o.Nc && Off == o.Off
+            /// <summary>The condition effects and the auto-center
+            /// alone.</summary>
+            private bool SameBeside(in WheelFfbSig o)
+                => HasCond == o.HasCond && Ac == o.Ac && Cond == o.Cond && Pc == o.Pc && Nc == o.Nc && Off == o.Off
                 && Db == o.Db && Ps == o.Ps && Ns == o.Ns && CondGain == o.CondGain && Conditions == o.Conditions;
+            public bool Equals(WheelFfbSig o) => Dir == o.Dir && SameForce(o) && SameBeside(o);
             public override bool Equals(object o) => o is WheelFfbSig w && Equals(w);
             public override int GetHashCode() => System.HashCode.Combine(Force, Effect, Period, Pc, Nc, Off, CondGain, Ac);
         }
 
         // When a wheel last refused a report, and how long it is left alone
-        // after that. A wheel that takes none then costs a blocking write in
-        // each pause and not one on every pass.
+        // after that, as is a pad that refused its stop or a peer's frame. A
+        // device that takes none then costs a blocking write in each pause and
+        // not one on every pass.
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, long> _wheelRefusedAt = new();
         private const int WheelRefusedPauseMs = 100;
 
@@ -2346,6 +2529,15 @@ namespace PadForge.Common.Input
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Action> _owedRemoteWheel
             = new(StringComparer.OrdinalIgnoreCase);
         private volatile bool _remoteWheelOwed;
+
+        // The same for a pad (OweRemotePad), with when it refused the frame, or
+        // 0 for one that it plays step by step (StepRemotePad).
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long At, Action Again)> _owedRemotePad
+            = new(StringComparer.OrdinalIgnoreCase);
+        private volatile bool _remotePadOwed;
+
+        // When a device that no slot has refused its stop (StopRests).
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, long> _stopRefusedAt = new();
 
         // Per-slot scratch buffer reused across iterations of the
         // ApplyForceFeedback per-slot loop — the evaluator only writes
@@ -2365,15 +2557,9 @@ namespace PadForge.Common.Input
         // reference let the next slot's Resolve overwrite the captured
         // force in place.
         private Vibration _directionalCaptureScratch;
-        /// <summary>Meter-path twins of <see cref="_directionalCaptureScratch"/>.
-        /// Two of them, because the combined and the selected-device meters can
-        /// capture from different slots in the same pass.</summary>
-        private Vibration _meterDirectionalScratch;
-        private Vibration _meterSelectedDirectionalScratch;
 
-        /// <summary>Copies the directional / condition field set the two
-        /// meter copy-outs read. Same set, same order, so a field added to one
-        /// is visibly missing here.</summary>
+        /// <summary>Copies a vibration's force and condition effect, all of
+        /// it but the motor levels.</summary>
         private static Vibration CaptureDirectional(Vibration src, ref Vibration scratch)
         {
             if (scratch == null) scratch = new Vibration();
@@ -2383,6 +2569,7 @@ namespace PadForge.Common.Input
             scratch.SignedMagnitude = src.SignedMagnitude;
             scratch.Direction = src.Direction;
             scratch.Period = src.Period;
+            scratch.WavePlacement = src.WavePlacement;
             scratch.DeviceGain = src.DeviceGain;
             scratch.ConditionAxisCount = src.ConditionAxisCount;
             scratch.ConditionAxes = src.ConditionAxes;
@@ -2392,6 +2579,10 @@ namespace PadForge.Common.Input
 
         // A slot's force without its main motor levels, for a Falcon.
         private Vibration _falconForceScratch;
+
+        // No force and no rumble, for a device in the focus suspension. Never
+        // written to.
+        private static readonly Vibration StillVibration = new();
 
         // Same shape as _constantForceScratch but for the macro rumble
         // merge layer that runs ahead of constant-force resolution.
@@ -2551,8 +2742,6 @@ namespace PadForge.Common.Input
 
                 ushort bestL = 0, bestR = 0;
                 ushort selL = 0, selR = 0;
-                Vibration directionalSource = null;
-                Vibration selectedDirectional = null;
                 Guid selectedGuid = SelectedDeviceGuids[padIndex];
                 int slotCount = settings != null
                     ? settings.FindByPadIndex(padIndex, _padIndexBuffer) : 0;
@@ -2569,21 +2758,10 @@ namespace PadForge.Common.Input
                     final.RightMotorSpeed = withMacro.RightMotorSpeed;
                     final.LeftTriggerMotorSpeed = raw.LeftTriggerMotorSpeed;
                     final.RightTriggerMotorSpeed = raw.RightTriggerMotorSpeed;
-                    final.HasDirectionalData = withMacro.HasDirectionalData;
-                    final.HasConditionData = withMacro.HasConditionData;
-                    final.EffectType = withMacro.EffectType;
-                    final.SignedMagnitude = withMacro.SignedMagnitude;
-                    final.Direction = withMacro.Direction;
-                    final.Period = withMacro.Period;
-                    final.DeviceGain = withMacro.DeviceGain;
-                    final.ConditionAxisCount = withMacro.ConditionAxisCount;
-                    final.ConditionAxes = withMacro.ConditionAxes;
                     selected.LeftMotorSpeed = 0;
                     selected.RightMotorSpeed = 0;
                     selected.LeftTriggerMotorSpeed = 0;
                     selected.RightTriggerMotorSpeed = 0;
-                    selected.HasDirectionalData = false;
-                    selected.HasConditionData = false;
                     continue;
                 }
 
@@ -2642,16 +2820,6 @@ namespace PadForge.Common.Input
                     if (routedLT > bestLT) bestLT = routedLT;
                     if (routedRT > bestRT) bestRT = routedRT;
 
-                    if (directionalSource == null
-                        && (effective.HasDirectionalData || effective.HasConditionData))
-                        // COPY, never alias, exactly as the hardware path a
-                        // thousand lines up spells out. `effective` is a shared
-                        // per-tick scratch that the NEXT slot's Resolve
-                        // overwrites in place, so holding the reference made
-                        // the copy-out below emit the LAST resolving slot's
-                        // force while the == null guard promises the FIRST.
-                        directionalSource = CaptureDirectional(effective, ref _meterDirectionalScratch);
-
                     // Capture the selected device's own scaled output for
                     // the Force Feedback group meter.
                     if (selectedGuid != Guid.Empty && us.InstanceGuid == selectedGuid)
@@ -2660,8 +2828,6 @@ namespace PadForge.Common.Input
                         selR = scaledR;
                         selLT = (ushort)System.Math.Max(scaledLT, routedLT);
                         selRT = (ushort)System.Math.Max(scaledRT, routedRT);
-                        if (effective.HasDirectionalData || effective.HasConditionData)
-                            selectedDirectional = CaptureDirectional(effective, ref _meterSelectedDirectionalScratch);
                     }
                 }
 
@@ -2673,44 +2839,6 @@ namespace PadForge.Common.Input
                 selected.RightMotorSpeed = selR;
                 selected.LeftTriggerMotorSpeed = selLT;
                 selected.RightTriggerMotorSpeed = selRT;
-
-                // Directional / condition data passes through unchanged
-                // from the first contributing device.
-                if (directionalSource != null)
-                {
-                    final.HasDirectionalData = directionalSource.HasDirectionalData;
-                    final.HasConditionData = directionalSource.HasConditionData;
-                    final.EffectType = directionalSource.EffectType;
-                    final.SignedMagnitude = directionalSource.SignedMagnitude;
-                    final.Direction = directionalSource.Direction;
-                    final.Period = directionalSource.Period;
-                    final.DeviceGain = directionalSource.DeviceGain;
-                    final.ConditionAxisCount = directionalSource.ConditionAxisCount;
-                    final.ConditionAxes = directionalSource.ConditionAxes;
-                }
-                else
-                {
-                    final.HasDirectionalData = false;
-                    final.HasConditionData = false;
-                }
-
-                if (selectedDirectional != null)
-                {
-                    selected.HasDirectionalData = selectedDirectional.HasDirectionalData;
-                    selected.HasConditionData = selectedDirectional.HasConditionData;
-                    selected.EffectType = selectedDirectional.EffectType;
-                    selected.SignedMagnitude = selectedDirectional.SignedMagnitude;
-                    selected.Direction = selectedDirectional.Direction;
-                    selected.Period = selectedDirectional.Period;
-                    selected.DeviceGain = selectedDirectional.DeviceGain;
-                    selected.ConditionAxisCount = selectedDirectional.ConditionAxisCount;
-                    selected.ConditionAxes = selectedDirectional.ConditionAxes;
-                }
-                else
-                {
-                    selected.HasDirectionalData = false;
-                    selected.HasConditionData = false;
-                }
             }
         }
 

@@ -214,6 +214,62 @@ namespace PadForge.Tests
             Assert.InRange(scrolled / 120, 998, 1001);
         }
 
+        /// <summary>A macro that starts at the release runs its Mouse Scroll
+        /// step once, so a full push with Sensitivity 1 is one notch. By the
+        /// length of its one pass it would be two notches at 500 Hz, and at
+        /// 8000 Hz the wheel would turn on every eighth press.</summary>
+        [Theory]
+        [InlineData(500, MacroTriggerMode.ShortPress, false)]
+        [InlineData(1000, MacroTriggerMode.ShortPress, false)]
+        [InlineData(8000, MacroTriggerMode.ShortPress, false)]
+        [InlineData(500, MacroTriggerMode.OnRelease, false)]
+        [InlineData(1000, MacroTriggerMode.OnRelease, false)]
+        [InlineData(8000, MacroTriggerMode.OnRelease, false)]
+        [InlineData(500, MacroTriggerMode.ShortPress, true)]
+        [InlineData(1000, MacroTriggerMode.ShortPress, true)]
+        [InlineData(8000, MacroTriggerMode.ShortPress, true)]
+        [InlineData(8000, MacroTriggerMode.OnRelease, true)]
+        public void AMouseStepAtTheRelease_GoesAsFarAtEveryPollingRate(int hz, MacroTriggerMode mode, bool extended)
+        {
+            var im = new InputManager();
+            im.PassTicks = System.Diagnostics.Stopwatch.Frequency / hz;
+            MacroItem Step(MacroActionType type, float sensitivity)
+            {
+                var m = new MacroItem { IsEnabled = true, TriggerMode = mode, TriggerHoldMs = 60000, ConsumeTriggerButtons = false };
+                if (extended) m.TriggerCustomButtons = "00000001,00000000,00000000,00000000";
+                else m.TriggerButtons = Gamepad.A;
+                m.Actions.Add(new MacroAction { Type = type, AxisTarget = MacroAxisTarget.RightStickX, MouseSensitivity = sensitivity });
+                return m;
+            }
+            var macros = new[] { Step(MacroActionType.MouseMove, 10), Step(MacroActionType.MouseScroll, 1) };
+
+            (int Moved, int Notches) Pass(bool held)
+            {
+                InputManager.DrainPendingMouseMoveForTests();
+                InputManager.DrainPendingScrollForTests();
+                if (extended)
+                {
+                    var raw = RawHidState.Create(8, 32, 1);
+                    raw.Axes[3] = short.MaxValue;
+                    if (held) raw.Buttons[0] = 1;
+                    im.EvaluateSlotMacrosExtended(ref raw, macros);
+                }
+                else
+                {
+                    var gp = new Gamepad { ThumbRX = short.MaxValue, Buttons = held ? Gamepad.A : (ushort)0 };
+                    im.EvaluateSlotMacros(ref gp, macros);
+                }
+                return (InputManager.DrainPendingMouseMoveForTests().Dx, InputManager.DrainPendingScrollForTests().Vertical / 120);
+            }
+            Assert.Equal((0, 0), Pass(held: false));
+            for (int press = 0; press < 3; press++)
+            {
+                Assert.Equal((0, 0), Pass(held: true));
+                Assert.Equal((10, 1), Pass(held: false));
+                Assert.Equal((0, 0), Pass(held: false));
+            }
+        }
+
         /// <summary>The polling loop measures each pass from the start of the
         /// one before it, and the first one after a rest takes the rate's own
         /// length.</summary>

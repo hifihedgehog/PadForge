@@ -408,6 +408,34 @@ public sealed class GameLightReorderTests : GameLightRig
         Assert.Equal((false, 0L), (Is(lane, "_drivingState"), (long)Stamp.GetValue(lane)!));
     }
 
+    /// <summary>One DualSense stands on two slots. The first writes it, and the
+    /// game of the second has put an effect on it through its own lane. That
+    /// game's controller moves to another slot, and the pad goes back to what
+    /// the first slot's card says.</summary>
+    [Fact]
+    public void AnEffectOnAPadOfTwoSlots_EndsWhenItsControllerMovesAway()
+    {
+        var (pad, file) = LocalPad(A);
+        Assign(pad, B, new());
+        Pad(C, DualSense);
+        Opened(pad);
+        DualSensePassthroughDispatcher.ReportSeam = static (path, report) =>
+        {
+            System.IO.File.WriteAllBytes(path, report);
+            return true;
+        };
+        // The left trigger's block in the pad's last report, if it has one.
+        string left() => Report(file) is { Length: > 32 } report && (report[1] & 0x08) != 0 ? Convert.ToHexString(report, 22, 11) : null;
+        int[] before = { A, B, C };
+        var lane = WithLane(before.Select(slot => Create(slot)).ToArray()[1], B);
+        lane.Start();
+        lane.Enqueue(0x02, Payload(left: ProgramOf(B)));
+        Until(() => left() == Convert.ToHexString(ProgramOf(B)), "the pad has the game's effect");
+
+        Reorder(before, A, C, B);
+        Until(() => left() == Off, "the pad has its trigger back");
+    }
+
     // ── What no controller takes along ──
 
     /// <summary>A new controller starts with nothing of the one that had its

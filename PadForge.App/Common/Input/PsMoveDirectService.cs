@@ -259,9 +259,13 @@ namespace PadForge.Common.Input
         private byte _rumble;
         private bool _ledExplicit;
         private bool _outDirty;
-        // When a slot on this PC last lit the sphere, which it does about 30
-        // times a second while it holds the wand.
-        private long? _slotLitMs;
+        // The color a linked PC last asked for, and that PC. It sends a color
+        // that stands once, so this is kept for as long as the two are linked.
+        private (byte R, byte G, byte B, string Peer)? _linked;
+        // A slot of this PC has the wand, so the linked PC's color waits. A
+        // slot that lights the sphere says so, and the number walk says it
+        // either way twice a second.
+        private bool _slotHolds;
         private volatile bool _everGotInput;
 
         // Session model: true once the stream proves ZCM2-sized frames. Sticky
@@ -364,7 +368,7 @@ namespace PadForge.Common.Input
             lock (svc._outLock)
             {
                 svc._ledExplicit = true;
-                svc._slotLitMs = Environment.TickCount64;
+                svc._slotHolds = true;
                 if (svc._r != r || svc._g != g || svc._b != b)
                 {
                     svc._r = r; svc._g = g; svc._b = b; svc._outDirty = true; changed = true;
@@ -375,22 +379,69 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Sphere color from the slot of a linked PC that holds the
-        /// wand. A slot on this PC that lights the sphere keeps it. The color
-        /// claims nothing, so the number of the PC that takes the wand next
-        /// paints over it.</summary>
-        public static bool TrySetPeerLed(uint sdlInstanceId, byte r, byte g, byte b)
+        /// wand. It shows while no slot of this PC has the wand, and waits
+        /// while one has.</summary>
+        public static bool TrySetPeerLed(uint sdlInstanceId, byte r, byte g, byte b, string peer)
         {
             var svc = _current;
             if (svc == null || !svc.IsConnected || svc.InstanceId != sdlInstanceId) return false;
-            lock (svc._outLock)
-            {
-                if (Environment.TickCount64 - svc._slotLitMs < 1000) return false;
-                svc._ledExplicit = false;
-                if (svc._r == r && svc._g == g && svc._b == b) return true;
-                svc._r = r; svc._g = g; svc._b = b; svc._outDirty = true;
-            }
-            svc._writeSignal.Set();
+            lock (svc._outLock) svc._linked = (r, g, b, peer);
+            svc.ShowLinked();
             return true;
+        }
+
+        /// <summary>The number of a linked PC's slot, the one thing older
+        /// versions send. It is that player's color.</summary>
+        public static bool TrySetPeerNumber(uint sdlInstanceId, int oneBasedNumber, string peer)
+        {
+            var (r, g, b) = DefaultSphereColor(oneBasedNumber);
+            return TrySetPeerLed(sdlInstanceId, r, g, b, peer);
+        }
+
+        /// <summary>The wand is not shared any more, so what a linked PC asked
+        /// for goes at the next number walk.</summary>
+        internal static void ForgetLinked(uint sdlInstanceId)
+        {
+            var svc = _current;
+            if (svc == null || svc.InstanceId != sdlInstanceId) return;
+            lock (svc._outLock) svc._linked = null;
+        }
+
+        private void ShowLinked()
+        {
+            lock (_outLock)
+            {
+                if (_slotHolds || _linked is not (byte r, byte g, byte b, _)) return;
+                _ledExplicit = false;
+                if (_r == r && _g == g && _b == b) return;
+                _r = r; _g = g; _b = b; _outDirty = true;
+            }
+            _writeSignal.Set();
+        }
+
+        /// <summary>The number walk's word: the number of the slot of this PC
+        /// that has the wand, or 0 for none. A wand on a slot shows the
+        /// player's color until an explicit LED write claims it. One on none
+        /// shows what a linked PC asked for while that PC is linked, and the
+        /// player's color after that.</summary>
+        internal void SetSlotNumber(int oneBasedNumber)
+        {
+            (byte, byte, byte, string Peer)? linked;
+            lock (_outLock)
+            {
+                _slotHolds = oneBasedNumber > 0;
+                linked = _slotHolds ? null : _linked;
+            }
+            // Asked outside the lock, which the writer takes.
+            if (linked is (_, _, _, string peer) && RemoteLinkOutputRouter.PeerKeepsDevice(null, peer))
+            {
+                ShowLinked();
+                return;
+            }
+            if (linked != null)
+                lock (_outLock)
+                    if (_linked == linked) _linked = null;
+            SetPlayerNumber(oneBasedNumber);
         }
 
         /// <summary>Returns the sphere to the player-color idle floor after
@@ -399,12 +450,14 @@ namespace PadForge.Common.Input
         {
             var svc = _current;
             if (svc == null || !svc.IsConnected || svc.InstanceId != sdlInstanceId) return false;
-            lock (svc._outLock) { svc._ledExplicit = false; svc._slotLitMs = Environment.TickCount64; }
+            lock (svc._outLock) { svc._ledExplicit = false; svc._slotHolds = true; }
             // The 500 ms player-number walk re-asserts the floor color on its
             // next pass via SetPlayerNumber's change detection.
             return true;
         }
 
+        /// <summary>The player's color from the slot of this PC that has the
+        /// wand.</summary>
         public static bool TrySetPlayerNumber(uint sdlInstanceId, int oneBasedNumber)
         {
             var svc = _current;
@@ -1281,7 +1334,7 @@ namespace PadForge.Common.Input
                 _transport = MoveTransport.None;
                 _calibration = null;
                 _calibrationMissingLogged = false;
-                lock (_outLock) { _ledExplicit = false; _rumble = 0; }
+                lock (_outLock) { _ledExplicit = false; _linked = null; _slotHolds = false; _rumble = 0; }
             }
         }
 

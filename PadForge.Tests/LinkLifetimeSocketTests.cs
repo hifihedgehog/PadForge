@@ -244,6 +244,129 @@ namespace PadForge.Tests
             Assert.False(objects.Has7);
         }
 
+        /// <summary>What a device gains while it is shared, or loses, reaches the
+        /// row the other PC keeps for it. A phone's Motion is turned on after the
+        /// link is up, a Joy-Con gets its other half, a pad shows its serial
+        /// number late.</summary>
+        [Fact]
+        public async Task ADeviceThatGainsOrLosesAPartRegistersAgain()
+        {
+            using var consumer = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            using var owner = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            var registered = new ConcurrentQueue<PadForge.Engine.Data.UserDevice>();
+            consumer.DeviceConnected += d =>
+            {
+                var row = new PadForge.Engine.Data.UserDevice();
+                row.LoadFromExternalDevice(d);
+                registered.Enqueue(row);
+            };
+            long revision = 1;
+            var last = LinkLifetimeFixtures.Info("a");
+            var current = new LinkDeviceInventory(revision++, new[] { last });
+            owner.ExposeProvider = () => Volatile.Read(ref current);
+            var status = TraceStatus(("consumer", consumer), ("owner", owner));
+            int port = StartOnFreePort(consumer);
+            StartOnFreePort(owner, port);
+            Assert.True(await owner.ConnectAsync("127.0.0.1", port, current), Why(owner, status));
+            Assert.True(await WaitUntil(() => registered.Count == 1, 5000));
+
+            // As above: the list as it stands registers nothing, the new one once.
+            async Task Push(string name, object with, object without, Func<PadForge.Engine.Data.UserDevice, object> read, Action<RemotePeerDeviceInfo> gain)
+            {
+                foreach (bool gains in new[] { true, false })
+                {
+                    int before = registered.Count;
+                    current = new LinkDeviceInventory(revision++, new[] { last });
+                    owner.PushDeviceList(current);
+                    var info = LinkLifetimeFixtures.Info("a");
+                    if (gains) gain(info);
+                    current = new LinkDeviceInventory(revision++, new[] { info });
+                    owner.PushDeviceList(current);
+                    last = info;
+                    Assert.True(await WaitUntil(() => registered.Count >= before + 1, 5000), name + (gains ? " gained" : " lost"));
+                    Assert.Equal(before + 1, registered.Count);
+                    Assert.Equal(gains ? with : without, read(registered.ToArray()[^1]));
+                }
+            }
+
+            await Push("gyro", true, false, row => row.HasGyro, i => i.HasGyro = true);
+            await Push("accelerometer", true, false, row => row.HasAccel, i => i.HasAccel = true);
+            await Push("left accelerometer", true, false, row => row.HasAccelAux, i => i.HasAccelAux = true);
+            await Push("left gyro", true, false, row => row.HasGyroAux, i => i.HasGyroAux = true);
+            await Push("trigger rumble", true, false, row => row.HasRumbleTriggers, i => i.HasRumbleTriggers = true);
+            await Push("touchpad", 2, 0, row => row.CapTouchpadCount, i =>
+                (i.HasTouchpad, i.NumTouchpads, i.TouchpadFingerCounts) = (true, 2, new[] { 1, 2 }));
+            await Push("raw buttons", 24, 17, row => row.RawButtonCount, i => i.RawButtonCount = 24);
+            await Push("button set", 2, 17, row => row.CapButtonCount, i => i.SupportedButtonIndices = new[] { 0, 1 });
+            await Push("hats", 2, 1, row => row.CapPovCount, i => i.NumHats = 2);
+            // The names of its inputs follow the layout its owner reads it in.
+            await Push("raw read", "Button 4", "Left Shoulder", row => row.DeviceObjects.Single(o => o.IsButton && o.InputIndex == 4).Name,
+                i => i.GamepadLayout = false);
+            await Push("capacitive sensors", 3, 0, row => row.CapSenseChannelMask, i => i.CapSenseChannelMask = 3);
+        }
+
+        /// <summary>A serial number and an SDL identifier that come late are taken
+        /// too. A list without them takes neither away.</summary>
+        [Fact]
+        public async Task ADeviceWhoseIdentifiersComeLateRegistersAgain()
+        {
+            using var consumer = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            using var owner = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            var registered = new ConcurrentQueue<(string Serial, string Guid)>();
+            consumer.DeviceConnected += d => registered.Enqueue((d.SerialNumber, d.SdlGuid));
+            var current = new LinkDeviceInventory(1, new[] { LinkLifetimeFixtures.Info("a") });
+            owner.ExposeProvider = () => Volatile.Read(ref current);
+            var status = TraceStatus(("consumer", consumer), ("owner", owner));
+            int port = StartOnFreePort(consumer);
+            StartOnFreePort(owner, port);
+            Assert.True(await owner.ConnectAsync("127.0.0.1", port, current), Why(owner, status));
+            Assert.True(await WaitUntil(() => registered.Count == 1, 5000));
+
+            const string Guid = "030000004c050000e60c000000006800";
+            var info = LinkLifetimeFixtures.Info("a");
+            (info.SerialNumber, info.SdlGuid) = ("A1B2", Guid);
+            current = new LinkDeviceInventory(2, new[] { info });
+            owner.PushDeviceList(current);
+            Assert.True(await WaitUntil(() => registered.Count == 2, 5000), "the identifiers did not come");
+            Assert.Equal(("A1B2", Guid), registered.ToArray()[1]);
+
+            // The next change is the first thing that registers again.
+            current = new LinkDeviceInventory(3, new[] { LinkLifetimeFixtures.Info("a") });
+            owner.PushDeviceList(current);
+            info = LinkLifetimeFixtures.Info("a");
+            info.HasGyro = true;
+            current = new LinkDeviceInventory(4, new[] { info });
+            owner.PushDeviceList(current);
+            Assert.True(await WaitUntil(() => registered.Count == 3, 5000));
+            Assert.Equal(("A1B2", Guid), registered.ToArray()[2]);
+        }
+
+        /// <summary>What only the owner's reader knows of a device comes with every
+        /// list, also after the first.</summary>
+        [Fact]
+        public async Task WhatOnlyTheOwnerKnowsOfADeviceComesWithALaterListToo()
+        {
+            using var consumer = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            using var owner = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => true);
+            RemotePeerDevice received = null;
+            consumer.DeviceConnected += device => Volatile.Write(ref received, device);
+            var current = new LinkDeviceInventory(1, new[] { LinkLifetimeFixtures.Info("a") });
+            owner.ExposeProvider = () => Volatile.Read(ref current);
+            var status = TraceStatus(("consumer", consumer), ("owner", owner));
+            int port = StartOnFreePort(consumer);
+            StartOnFreePort(owner, port);
+            Assert.True(await owner.ConnectAsync("127.0.0.1", port, current), Why(owner, status));
+            Assert.True(await WaitUntil(() => Volatile.Read(ref received) != null, 5000));
+            Assert.False(received.Info.SendsRelativeTotals);
+
+            var info = LinkLifetimeFixtures.Info("a");
+            (info.ReadsSidewaysWheel, info.LabelFamily, info.OwnsButtonSixteen, info.SendsRelativeTotals) = (false, 4, true, true);
+            current = new LinkDeviceInventory(2, new[] { info });
+            owner.PushDeviceList(current);
+            Assert.True(await WaitUntil(() => received.Info.SendsRelativeTotals, 5000), "the second list brought nothing");
+            Assert.Equal((false, (byte)4, true), (received.ReadsSidewaysWheel, received.Info.LabelFamily, received.Info.OwnsButtonSixteen));
+        }
+
         [Fact]
         public async Task ExhaustionRekeysAndReplaysCurrentInventoryWithAutoReconnectDisabled()
         {

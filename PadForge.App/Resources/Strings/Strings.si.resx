@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>එන්ජිම ධාවනය වන අතරතුර, සවසකට වරක් පමණක් ඇති වන ගැටලුවක් සඳහා, පටිගත කිරීමක අඩංගු දේවල අවසන් මිනිත්තුව මතකයේ තබා ගනී. “අවසන් තත්පර 60 සුරකින්න” ඔබ එය සුරැකීමට පෙර කියවීම සඳහා එය විවෘත කරයි.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>අවසන් තත්පර 60 සුරකින්න</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ටයිප් කළ අකුරු සහ අංක එක් යතුරක් ලෙස ලියන්න</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>කිසිදු සිතියම්ගත කිරීමක් හෝ මැක්‍රෝවක් නොකියවන අකුරු සහ අංක යතුරු, එක් එක් එබීම එහිම වේලාවේදී, පටිගත කිරීමක් එක් යතුරක් ලෙස ලියයි. අනෙක් සෑම යතුරක්ම සහ සිතියම්ගත කිරීමක් හෝ මැක්‍රෝවක් කියවන සෑම යතුරක්ම එබූ ලෙසම ලියැවේ.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>කිසිදු සිතියම්ගත කිරීමක්, මැක්‍රෝවක් හෝ වෙනත් සැකසුමක් නොකියවන අකුරු සහ අංක යතුරු, එක් එක් එබීම එහිම වේලාවේදී, පටිගත කිරීමක් එක් යතුරක් ලෙස ලියයි. අනෙක් සෑම යතුරක්ම සහ සිතියම්ගත කිරීමක්, මැක්‍රෝවක් හෝ වෙනත් සැකසුමක් කියවන සෑම යතුරක්ම එබූ ලෙසම ලියැවේ.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>පටිගත කළ යුතු දේ, අවසන් තත්පර 60, ටයිප් කළ අකුරු</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ස්නැප්ෂොට් එකක් සුරකින්න</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>එම සමාලෝචනය හරහාම, දැන් පවතින ආකාරයට PadForge, Windows, ඔබේ උපාංග සහ සැකසීම්.</value></data>
@@ -2475,7 +2475,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A හෝ B අතරින් වඩා තදින් තල්ලු කළ එක, ලකුණ සමඟ</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති ඕනෑම උපාංගයකින් මූලාශ්‍රය තෝරන්න.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ප්‍රතිවිරුද්ධ දිශාව</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>මෙම ස්ටික් අක්ෂයේ ධන (+) දිශාව පමණක් සිතියම්ගත කර ඇත. ඍණ (−) දිශාව සඳහා ප්‍රතිලෝම කළ දෙවන මූලාශ්‍රයක් එක් කිරීමට ක්ලික් කරන්න.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>මෙම පේළියේ එක් දිශාවක් පමණක් සිතියම්ගත කර ඇත. ප්‍රතිවිරුද්ධ දිශාව සඳහා එම ආදානයම නැවත එක් කිරීමට ක්ලික් කරන්න.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>පළමු මූලාශ්‍රය</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>දෙවන මූලාශ්‍රය</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>තෙවන මූලාශ්‍රය</value></data>
@@ -7182,7 +7182,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>සංදර්ශකයක් නැත</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} වෙත සංදර්ශකයක් සම්බන්ධ කර නැත.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>රූපයක් නැත</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} හට රූපය කේතනය කළ නොහැකි විය. එහි ඇත්තේ Windows හි N සංස්කරණයක් නම්, එහි Media Feature Pack ස්ථාපනය කරන්න.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} හට රූපය සෑදිය නොහැකි විය. එහි ඇත්තේ Windows හි N සංස්කරණයක් නම්, එහි Media Feature Pack ස්ථාපනය කරන්න.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>රූපය අවසන් විය</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>මෙම පරිගණකයට එය පෙන්විය නොහැක</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 වීඩියෝ සඳහා Windows හි ඇති විකේතකය මෙහි ක්‍රියා නොකරයි. Windows හි N සංස්කරණයක නම්, Media Feature Pack ස්ථාපනය කරන්න.</value></data>

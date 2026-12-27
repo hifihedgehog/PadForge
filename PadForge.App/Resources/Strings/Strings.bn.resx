@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>ইঞ্জিন চলার সময় রেকর্ডিংয়ে যা থাকে তার শেষ এক মিনিট মেমরিতে ধরে রাখে, সন্ধ্যায় একবার আসা সমস্যার জন্য। শেষ 60 সেকেন্ড সংরক্ষণ করুন সংরক্ষণের আগে আপনার পড়ার জন্য সেটি খুলে দেয়।</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>শেষ 60 সেকেন্ড সংরক্ষণ করুন</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>টাইপ করা অক্ষর ও সংখ্যা একটি কী হিসেবে লিখুন</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>কোনো ম্যাপিং বা ম্যাক্রো যে অক্ষর ও সংখ্যার কী পড়ে না, রেকর্ডিং সেগুলোকে একটি কী হিসেবে লেখে, প্রতিটি চাপ তার নিজের সময়ে। বাকি প্রতিটি কী, আর ম্যাপিং বা ম্যাক্রো যে কী পড়ে তা চাপা অবস্থায় যেমন, তেমনই লেখা হয়।</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>কোনো ম্যাপিং, ম্যাক্রো বা অন্য সেটিং যে অক্ষর ও সংখ্যার কী পড়ে না, রেকর্ডিং সেগুলোকে একটি কী হিসেবে লেখে, প্রতিটি চাপ তার নিজের সময়ে। বাকি প্রতিটি কী, আর ম্যাপিং, ম্যাক্রো বা অন্য সেটিং যে কী পড়ে তা চাপা অবস্থায় যেমন, তেমনই লেখা হয়।</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>কী রেকর্ড হবে, শেষ 60 সেকেন্ড, টাইপ করা অক্ষর</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>একটি স্ন্যাপশট সংরক্ষণ করুন</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, আপনার ডিভাইস ও সেটিংস এখন যেমন আছে, একই পর্যালোচনার মধ্য দিয়ে।</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A ও B-এর মধ্যে যেটি বেশি জোরে চাপা, চিহ্নসহ</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>এই স্লটে বরাদ্দ করা যেকোনো ডিভাইস থেকে উৎস বেছে নিন।</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ বিপরীত দিক</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>এই স্টিক অক্ষের কেবল ধনাত্মক (+) দিকটি ম্যাপ করা আছে। ঋণাত্মক (−) দিকের জন্য একটি উল্টানো দ্বিতীয় উৎস যোগ করতে ক্লিক করুন।</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>এই সারির কেবল একটি দিক ম্যাপ করা আছে। বিপরীত দিকের জন্য একই ইনপুট আবার যোগ করতে ক্লিক করুন।</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>প্রথম উৎস</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>দ্বিতীয় উৎস</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>তৃতীয় উৎস</value></data>
@@ -7326,7 +7326,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>কোনো ডিসপ্লে নেই</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} পিসিতে কোনো ডিসপ্লে লাগানো নেই।</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>কোনো ছবি নেই</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ছবি এনকোড করতে পারেনি। সেখানে Windows-এর N সংস্করণ থাকলে Media Feature Pack ইনস্টল করুন।</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ছবি তৈরি করতে পারেনি। সেখানে Windows-এর N সংস্করণ থাকলে Media Feature Pack ইনস্টল করুন।</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ছবি শেষ হয়ে গেছে</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>এই পিসি এটি দেখাতে পারছে না</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ভিডিওর জন্য Windows-এর নিজস্ব ডিকোডার এখানে কাজ করছে না। Windows-এর N সংস্করণে Media Feature Pack ইনস্টল করুন।</value></data>

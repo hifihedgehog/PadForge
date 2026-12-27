@@ -279,6 +279,167 @@ namespace PadForge.Common.Input
             => heldColors.ReleaseOwnersNotIn(owner => owner is MacroItem m && m.IsEnabled
                 && macros != null && Array.IndexOf(macros, m) >= 0);
 
+        // The macros of each slot as the last pass had them.
+        private readonly MacroItem[][] _macrosSeen = new MacroItem[MaxPads][];
+
+        /// <summary>Ends what the macros that a slot runs no more still hold
+        /// with no time of its own: a rumble, the pointer fixed in place or
+        /// kept inside a region, a trigger effect, key colors, the gyro they
+        /// turned on or off and a light bar color. Their controller was turned
+        /// off, another profile brought its own macros, or they were deleted,
+        /// so neither the step nor the press that ends it comes. The ones in
+        /// <paramref name="macros"/> keep theirs, also those that can turn
+        /// their controller on again, which run while it is off. Either pass
+        /// calls it when the slot's array is another one than in the pass
+        /// before, which is one compare while nothing changes. The local
+        /// function takes its closure by reference, so it allocates
+        /// nothing.</summary>
+        private void EndHoldsOfMacrosGone(int slot, MacroItem[] macros)
+        {
+            bool Gone(object holder) => holder is MacroItem m && (macros == null || Array.IndexOf(macros, m) < 0);
+            _macrosSeen[slot] = macros;
+            if (Gone(MacroRumbleOverrides[slot].Owner)) MacroRumbleOverrides[slot].Clear();
+            if (Gone(MacroTriggerRumbleOverrides[slot].Owner)) MacroTriggerRumbleOverrides[slot].Clear();
+            MacroTriggerEffects[slot].EndHoldsNotOf(macros);
+            MacroKeyColors[slot].EndHoldsNotOf(macros);
+            if (Gone(_gyroHolder[slot])) EndGyroFromMacro(slot);
+            if (CursorControlService.Active is { } cursor)
+            {
+                if (cursor.PinOwner is MacroItem pins && pins.PadIndex == slot && Gone(pins)) cursor.EndPin();
+                if (cursor.ClampOwner is MacroItem limits && limits.PadIndex == slot && Gone(limits)) cursor.EndClamp();
+            }
+            if (EndMacroColors(slot, macros, timed: false)) UserEffectsDispatcher.NotifyModEffectsChanged(slot);
+        }
+
+        /// <summary>Ends the light bar colors held until the clear on the
+        /// slot's devices, but those of the macros in <paramref name="kept"/>,
+        /// and with <paramref name="timed"/> also the ones with a time. True
+        /// when one ended, which owes the pads a pass: a writer hears of one
+        /// device's settings alone. The number a controller left still has its
+        /// lights until the slots have closed up
+        /// (<see cref="MovePageSettings"/>), and their colors are the
+        /// controller's at its new number, which is a lower one.</summary>
+        private bool EndMacroColors(int slot, MacroItem[] kept, bool timed)
+        {
+            bool ended = false;
+            void End(DeviceSlotConfig light)
+            {
+                if (light == null) return;
+                bool stays = light.MacroOverrideHolder is { } holder
+                    ? kept != null && Array.IndexOf(kept, holder) >= 0
+                    : !timed || light.MacroOverrideExpiresAtUtc <= DateTime.UtcNow;
+                if (stays || MovedAway(light)) return;
+                light.ClearMacroOverride();
+                ended = true;
+            }
+            bool MovedAway(DeviceSlotConfig light)
+            {
+                for (int i = 0; i < slot; i++)
+                    if (_perDeviceSlotConfigs[i] is { } theirs)
+                        foreach (var pair in theirs)
+                            if (ReferenceEquals(pair.Value, light)) return true;
+                return false;
+            }
+            if (_perDeviceSlotConfigs[slot] is { Count: > 0 } lights)
+                foreach (var pair in lights) End(pair.Value);
+            else End(_deviceSlotConfigs[slot]);
+            return ended;
+        }
+
+        /// <summary>Ends everything the macros of a controller that is gone
+        /// hold, the gyro they turned on or off included, and what a button
+        /// toggled there. They run no more, so none holds something again. The
+        /// caller holds the pass off
+        /// (<see cref="EnterMenuPublication"/>).</summary>
+        internal void EndHoldsOfMissingController(int slot)
+        {
+            MacroSnapshots[slot] = null;
+            // InputService.EndHoldsOfMissingControllers ends the sounds.
+            _soundLoops.RemoveAll(loop => loop.Slot == slot);
+            MacroRumbleOverrides[slot].Clear();
+            MacroTriggerRumbleOverrides[slot].Clear();
+            MacroTriggerEffects[slot].Clear();
+            MacroKeyColors[slot].Clear();
+            EndGyroFromMacro(slot);
+            EndToggles(slot);
+            if (CursorControlService.Active is not { } cursor) return;
+            if (cursor.PinOwner is MacroItem pins && pins.PadIndex == slot) cursor.EndPin();
+            if (cursor.ClampOwner is MacroItem limits && limits.PadIndex == slot) cursor.EndClamp();
+        }
+
+        /// <summary>Takes the macros of a controller and what they hold along
+        /// to its new number, as part of <see cref="MoveController"/>. They run
+        /// there until they are made anew. What a macro of the profile before
+        /// still holds ends there in the next pass
+        /// (<see cref="EndHoldsOfMacrosGone"/>).</summary>
+        private void MoveHolds(int was, int now)
+        {
+            for (int i = 0; i < _soundLoops.Count; i++)
+                if (_soundLoops[i] is var loop && loop.Slot == was) _soundLoops[i] = (now, loop.Macro, loop.File, loop.Mode);
+            SoundMacroService.MoveSlot(was, now);
+            Swap(MacroSnapshots, was, now);
+            Swap(MacroRumbleOverrides, was, now);
+            Swap(MacroTriggerRumbleOverrides, was, now);
+            Swap(MacroTriggerEffects, was, now);
+            Swap(MacroKeyColors, was, now);
+            Swap(GyroEngagedFromMacro, was, now);
+            Swap(_macrosGateGyro, was, now);
+            Swap(_gyroHolder, was, now);
+            MacroTriggerEffects[now].MoveTo(now);
+            MacroTriggerEffects[was].MoveTo(was);
+            MacroKeyColors[now].MoveTo(now);
+            MacroKeyColors[was].MoveTo(was);
+            foreach (var macro in MacroSnapshots[now] ?? [])
+                if (macro.PadIndex == was) macro.PadIndex = now;
+        }
+
+        /// <summary>Hands what the macros hold over once the controllers have
+        /// closed up (<see cref="MoveController"/>) and their macros were made
+        /// anew. <paramref name="madeAnew"/> has the new one of each, which
+        /// holds from now on what the old one held. A macro of the profile
+        /// before has none, and what it holds ends in the next pass. What lasts
+        /// until a trigger is released ends, and a trigger still held plays it
+        /// again. The caller holds the pass off
+        /// (<see cref="EnterMenuPublication"/>).</summary>
+        internal void HandHoldsOver(Dictionary<MacroItem, MacroItem> madeAnew)
+        {
+            // Key colors are known by their step, made anew with its macro.
+            var steps = new Dictionary<object, object>();
+            foreach (var (old, made) in madeAnew)
+                foreach (var (step, anew) in old.Actions.Zip(made.Actions)) steps[step] = anew;
+            for (int i = 0; i < MaxPads; i++)
+            {
+                MacroTriggerEffects[i].HandOver(Anew);
+                MacroKeyColors[i].HandOver(steps, Anew);
+                MacroRumbleOverrides[i].Owner = Anew(MacroRumbleOverrides[i].Owner);
+                MacroTriggerRumbleOverrides[i].Owner = Anew(MacroTriggerRumbleOverrides[i].Owner);
+                _gyroHolder[i] = (MacroItem)Anew(_gyroHolder[i]);
+                // Unlike every array a slot can have, so the next pass looks
+                // also where no macro was and none comes.
+                _macrosSeen[i] = Array.Empty<MacroItem>();
+            }
+            if (CursorControlService.Active is { } cursor)
+            {
+                cursor.PinOwner = Anew(cursor.PinOwner);
+                cursor.ClampOwner = Anew(cursor.ClampOwner);
+            }
+            // A looping sound plays on. One that its macro's run, a held trigger
+            // or an open layer keeps ends, since the run is over.
+            for (int i = _soundLoops.Count - 1; i >= 0; i--)
+            {
+                var loop = _soundLoops[i];
+                if (!madeAnew.TryGetValue(loop.Macro, out var made)) continue;
+                if (loop.Macro.IsExecuting || EndsAtALetGo(loop.Macro)) StopLoopAt(i);
+                else
+                {
+                    SoundMacroService.HandOver(loop.Macro, made);
+                    _soundLoops[i] = (loop.Slot, made, loop.File, loop.Mode);
+                }
+            }
+
+            object Anew(object owner) => owner is MacroItem macro ? madeAnew.GetValueOrDefault(macro, macro) : owner;
+        }
+
         /// <summary>
         /// Step 4b: Evaluate macros for all pad slots.
         /// Called after CombineOutputStates and before VirtualDevices.
@@ -291,9 +452,10 @@ namespace PadForge.Common.Input
             MacroPassTick++;
 
             _currentMacroSlotRestricted = false; // global macros emit no keystrokes
-            // A press or a looping sound whose macro was turned off or
-            // removed, or whose step changed, has nobody left to end it.
-            if (_pressDownSent.Count > 0) ReleasePressesNoRunEnds();
+            // A press or a looping sound whose macro was turned off, removed
+            // or given another Fire Mode, or whose step changed, has nobody
+            // left to end it.
+            if (_pressDownSent.Count > 0) ReleasePressesNoRunEnds(MacroSnapshots);
             if (_soundLoops.Count > 0) StopLoopsNoMacroKeeps();
             EvaluateGlobalMacros();
 
@@ -318,6 +480,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < MaxPads; i++)
             {
                 var macros = MacroSnapshots[i];
+                if (!ReferenceEquals(macros, _macrosSeen[i])) EndHoldsOfMacrosGone(i, macros);
                 // An effect held until its macro's trigger releases ends
                 // when that macro leaves the slot or is turned off (#531):
                 // neither reaches the release hook again.
@@ -365,6 +528,8 @@ namespace PadForge.Common.Input
             Array.Clear(_connectionMacros);
             ReconcileLatchedKeys();
             ReconcileLatchedMouseButtons();
+            // The first pass after the focus suspension.
+            RestMacroHolds(false);
         }
 
         // ── ToggleKey latch reconciliation (issue #9 wave 1b) ──
@@ -413,11 +578,11 @@ namespace PadForge.Common.Input
 
         /// <summary>Diffs the desired latched-key set against what is held
         /// down and sends the boundary transitions: one KeyUp per key that
-        /// left the set, one KeyDown per key that entered it. Steady-state
-        /// frames send nothing (the OS keeps an injected key logically down
-        /// until its KeyUp). Internal for the PadForge.Tests dispatch pins
-        /// (audit #2 M4: the hold-pair engine-stop test drives the real
-        /// reconcile with an inert VK).</summary>
+        /// left the set and that no press holds, one KeyDown per key that
+        /// entered it. Steady-state frames send nothing (the OS keeps an
+        /// injected key logically down until its KeyUp). Internal for the
+        /// PadForge.Tests dispatch pins (audit #2 M4: the hold-pair
+        /// engine-stop test drives the real reconcile with an inert VK).</summary>
         internal void ReconcileLatchedKeys()
         {
             if (_latchedKeysDown.Count > 0)
@@ -428,7 +593,9 @@ namespace PadForge.Common.Input
                         _latchReleaseScratch.Add(vk);
                 for (int i = 0; i < _latchReleaseScratch.Count; i++)
                 {
-                    SendKeyInput(_latchReleaseScratch[i], keyUp: true);
+                    // A key that a press still holds comes up with that press.
+                    if (!AnyPendingPressWantsKey(_latchReleaseScratch[i]))
+                        SendKeyInput(_latchReleaseScratch[i], keyUp: true);
                     _latchedKeysDown.Remove(_latchReleaseScratch[i]);
                 }
             }
@@ -453,14 +620,23 @@ namespace PadForge.Common.Input
         /// <summary>Releases every key the ToggleKey reconcile is holding
         /// down. Called when the polling loop exits so an engine stop (or
         /// app shutdown) never strands a latched key logically pressed in
-        /// the OS.</summary>
-        internal void ReleaseAllLatchedMacroKeys()
+        /// the OS.
+        ///
+        /// <para>The idle pass calls it with <paramref name="idle"/>. That
+        /// pass runs the macros that read a device's connection and goes on
+        /// with their runs, so a press one of them is on stays down until its
+        /// own Duration is over, and a looping sound plays on.</para></summary>
+        internal void ReleaseAllLatchedMacroKeys(bool idle = false)
         {
             _currentMacroSlotRestricted = false; // the ups must always deliver
+            // No pass is left to see the release that a loop waits for.
+            if (_soundLoops.Count > 0) StopLoopsNoPassEnds(idle);
+            if (idle && _pressDownSent.Count > 0) ReleasePressesNoRunEnds(_connectionMacros);
+            // A key that a press still holds comes up with that press.
             if (_latchedKeysDown.Count > 0)
             {
                 foreach (var vk in _latchedKeysDown)
-                    SendKeyInput(vk, keyUp: true);
+                    if (!AnyPendingPressWantsKey(vk)) SendKeyInput(vk, keyUp: true);
                 _latchedKeysDown.Clear();
             }
             // v18: mouse-button latches release the same way so an engine
@@ -468,7 +644,7 @@ namespace PadForge.Common.Input
             if (_latchedMouseButtonsDown.Count > 0)
             {
                 foreach (var b in _latchedMouseButtonsDown)
-                    SendMouseButtonInput(b, down: false);
+                    if (!AnyPendingPressWantsMouseButton(b)) SendMouseButtonInput(b, down: false);
                 _latchedMouseButtonsDown.Clear();
             }
             // Press legs owe an up before they re-arm. The loop is gone, so
@@ -476,7 +652,7 @@ namespace PadForge.Common.Input
             // engine stop never strands an injected key or button logically
             // down. Clearing the set wholesale left exactly that behind for
             // any leg caught between its down and its duration.
-            if (_pressDownSent.Count > 0)
+            if (!idle && _pressDownSent.Count > 0)
             {
                 var owed = new ViewModels.MacroAction[_pressDownSent.Count];
                 _pressDownSent.CopyTo(owed);
@@ -737,7 +913,7 @@ namespace PadForge.Common.Input
                         for (int i = 0; i < entries.Count; i++)
                         {
                             var e = entries[i];
-                            if (e.AxisTarget == MacroAxisTarget.None) continue;
+                            if (e.AxisIndex < 0) continue;
                             bool active;
                             if (e.DeviceGuid == Guid.Empty)
                             {
@@ -776,17 +952,27 @@ namespace PadForge.Common.Input
                 // rising edge flips it, and downstream sees the LATCH as
                 // the trigger state, so the WhileHeld-shape evaluation,
                 // holds, and the release-stop all key on "pressed again"
-                // instead of the physical release. Layer close clears the
-                // latch (the gated trigger already reads inactive above,
-                // so a press inside a closed layer cannot flip it either).
+                // instead of the physical release. A press while the
+                // sequence waits at a Combo Break goes on behind it and
+                // leaves the latch on. One that finds no step behind the
+                // break flips it. Layer close clears the latch (the gated
+                // trigger already reads inactive above, so a press inside a
+                // closed layer cannot flip it either).
+                bool pressAtBreak = false;
                 if (macro.TriggerMode == MacroTriggerMode.Toggle)
                 {
-                    bool rawWas = macro.ToggleRawWasActive;
+                    bool press = triggerActive && !macro.ToggleRawWasActive;
                     macro.ToggleRawWasActive = triggerActive;
                     if (!layerOpen)
                         macro.ToggleTriggerLatched = false;
-                    else if (triggerActive && !rawWas)
-                        macro.ToggleTriggerLatched = !macro.ToggleTriggerLatched;
+                    else if (press)
+                    {
+                        pressAtBreak = !macro.IsExecuting && macro.ComboResumeIndex > 0
+                            && macro.ComboResumeIndex < macro.Actions.Count;
+                        macro.ToggleTriggerLatched = pressAtBreak || !macro.ToggleTriggerLatched;
+                        // Any other press starts or ends the sequence at the top.
+                        if (!pressAtBreak && !macro.IsExecuting) macro.ComboResumeIndex = 0;
+                    }
                     triggerActive = macro.ToggleTriggerLatched;
                 }
 
@@ -834,12 +1020,14 @@ namespace PadForge.Common.Input
                         shouldStart = triggerActive;
                         break;
                     case MacroTriggerMode.Toggle:
+                        // #238: WhileHeld-style on the latch (transformed
+                        // above), except at a Combo Break, where only a press
+                        // starts. Toggle's and Turbo's forced until-release
+                        // stop lives in the stop block and their repeat in
+                        // the executor.
+                        shouldStart = triggerActive && (pressAtBreak || macro.ComboResumeIndex == 0);
+                        break;
                     case MacroTriggerMode.Turbo:
-                        // #238: both evaluate WhileHeld-style. Toggle's
-                        // triggerActive is its latch (transformed above);
-                        // Turbo's is the plain held state. Their forced
-                        // until-release stop and repeat pacing live in the
-                        // stop block and AdvanceMacroAction.
                         shouldStart = triggerActive;
                         break;
                     case MacroTriggerMode.Always:
@@ -883,20 +1071,21 @@ namespace PadForge.Common.Input
                         break;
                 }
 
+                // A While Held or Always macro that lets go between two runs
+                // of a part begins at the top next time. One that waits at a
+                // Combo Break keeps its place.
+                if (!triggerActive && wasTriggerActive && !macro.IsExecuting && !macro.AwaitReleaseAfterBreak
+                    && macro.TriggerMode is MacroTriggerMode.WhileHeld or MacroTriggerMode.Always)
+                    macro.ComboResumeIndex = 0;
+
                 // #237 combo break: a parked sequence must not auto-resume
                 // while a hold-shaped trigger is still down; the break
                 // demands a fresh press. The guard opens on the first
                 // inactive tick.
-                // Toggle opens the guard on the RAW release (audit
-                // 2026-07-24): for that mode triggerActive is the latch, so
-                // the guard waited for an UNLATCH, and resuming a parked
-                // sequence cost three presses (latch, unlatch-to-open,
-                // relatch) instead of the documented "press the trigger
-                // again to continue".
-                bool breakGuardOpen = macro.TriggerMode == MacroTriggerMode.Toggle
-                    ? !macro.ToggleRawWasActive
-                    : !triggerActive;
-                if (macro.AwaitReleaseAfterBreak && breakGuardOpen)
+                // Toggle needs no guard: its triggerActive is the latch,
+                // which the break leaves on, and only a press starts it
+                // behind the break (the mode switch above).
+                if (macro.AwaitReleaseAfterBreak && (macro.TriggerMode == MacroTriggerMode.Toggle || !triggerActive))
                     macro.AwaitReleaseAfterBreak = false;
 
                 // Start new execution if triggered and not already executing.
@@ -974,7 +1163,7 @@ namespace PadForge.Common.Input
                      // stops on release"; this makes that true for every
                      // RepeatMode beyond UntilRelease. Until Next Press has
                      // its own end, the next press.
-                     || (AllActionsContinuous(macro) && macro.RepeatMode != MacroRepeatMode.UntilNextPress)) &&
+                     || (PartIsContinuous(macro) && macro.RepeatMode != MacroRepeatMode.UntilNextPress)) &&
                     !triggerActive
                     && !macro.RunReleasedFireToCompletion
                     && !WithinReleaseLinger(macro))
@@ -1369,7 +1558,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < entries.Count; i++)
             {
                 var e = entries[i];
-                if (e.AxisTarget != MacroAxisTarget.None || e.RawButton >= 0
+                if (e.AxisIndex >= 0 || e.RawButton >= 0
                     || !string.IsNullOrEmpty(e.Pov) || !string.IsNullOrEmpty(e.GestureDescriptor))
                     return false;
                 if (string.IsNullOrEmpty(e.SourceDescriptor)) continue;
@@ -1918,26 +2107,28 @@ namespace PadForge.Common.Input
         /// the Up at DurationMs still fired. Keyed by action reference.
         /// What went down stands on the action itself
         /// (<see cref="ViewModels.MacroAction.PressedKeys"/>,
-        /// <see cref="ViewModels.MacroAction.PressedButton"/>). Entries are
+        /// <see cref="ViewModels.MacroAction.PressedButton"/>), and nothing
+        /// does where the slot may not press a key of this PC. Entries are
         /// removed on completion, on macro restart, on engine stop, and by
         /// <see cref="ReleasePressesNoRunEnds"/>. Poll thread only. Internal
         /// for the PadForge.Tests dispatch pins.</summary>
         internal readonly HashSet<ViewModels.MacroAction> _pressDownSent = new();
 
-        /// <summary>Sends the up a press leg still owes, then retires it.
+        /// <summary>Sends the up a press leg owes, then retires it. The up is
+        /// for the keys or the button that went down, which an edit since may
+        /// not name any more.
         ///
         /// <para>A press leg sends its down on the tick it becomes current and
-        /// its up when the duration elapses. Every other way a run can end
-        /// dropped the entry WITHOUT the up, so a macro cut short mid-press
-        /// left the key or button down in the OS with nothing left to release
-        /// it. An engine stop was the plainest case: the method that exists to
-        /// stop exactly that cleared this set wholesale.</para>
+        /// ends here when its duration elapses. So does every other end of a
+        /// run, an engine stop among them: a macro cut short mid-press would
+        /// leave the key or button down in the OS with nothing left to release
+        /// it.</para>
         ///
         /// <para>The up only goes out when nothing else still wants that code
-        /// down. Two macros can hold one key through separate actions and the
-        /// OS keeps a single logical state per key, so releasing on one
-        /// macro's cancellation would end the other's hold too. That would
-        /// trade a stuck key for a dropped one, which is harder to notice.</para></summary>
+        /// down. Two macros can hold one key, each through a press or a toggle
+        /// of its own, and the OS keeps a single logical state per key, so
+        /// releasing at one macro's end would end the other's hold too. Ctrl
+        /// goes up with the last of two shortcuts that overlap.</para></summary>
         private void ReleasePendingPress(ViewModels.MacroAction action)
         {
             if (action == null || !_pressDownSent.Remove(action)) return;
@@ -1995,24 +2186,28 @@ namespace PadForge.Common.Input
         /// a macro off or on another mode ends its run on the UI thread, and
         /// a macro, a controller, a profile or a step that was removed is not
         /// evaluated again, so none of them reaches the drains above. Asked
-        /// at the start of a pass, and only while something is down.</summary>
-        private void ReleasePressesNoRunEnds()
+        /// at the start of a pass, and only while something is down.
+        /// <paramref name="evaluated"/> is each slot's macros that the passes
+        /// go on with: the idle pass goes on with the connection macros
+        /// alone.</summary>
+        private void ReleasePressesNoRunEnds(MacroItem[][] evaluated)
         {
             _pressSweepScratch.Clear();
             foreach (var action in _pressDownSent)
-                if (!ARunIsOnThisPress(action)) _pressSweepScratch.Add(action);
+                if (!ARunIsOnThisPress(action, evaluated)) _pressSweepScratch.Add(action);
             for (int i = 0; i < _pressSweepScratch.Count; i++)
                 ReleasePendingPress(_pressSweepScratch[i]);
             _pressSweepScratch.Clear();
         }
 
         /// <summary>Whether a press will get its up from its own run: the
-        /// step still names what went down, and it is the step an enabled,
-        /// running macro of some slot is on.</summary>
-        private bool ARunIsOnThisPress(ViewModels.MacroAction action)
+        /// step still names what went down, if anything did, and it is the
+        /// step that an enabled, running macro among
+        /// <paramref name="evaluated"/> is on.</summary>
+        private static bool ARunIsOnThisPress(ViewModels.MacroAction action, MacroItem[][] evaluated)
         {
             if (action == null) return false;
-            bool namesWhatIsDown = action.Type switch
+            bool namesWhatIsDown = (action.PressedKeys == null && action.PressedButton == null) || action.Type switch
             {
                 ViewModels.MacroActionType.KeyPress =>
                     action.PressedKeys.AsSpan().SequenceEqual(action.ParsedKeyCodes),
@@ -2022,7 +2217,7 @@ namespace PadForge.Common.Input
             if (!namesWhatIsDown) return false;
             for (int slot = 0; slot < MaxPads; slot++)
             {
-                var macros = MacroSnapshots[slot];
+                var macros = evaluated[slot];
                 if (macros == null) continue;
                 for (int m = 0; m < macros.Length; m++)
                 {
@@ -2045,8 +2240,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Every looping sound a macro started and nothing has ended
-        /// yet, with the slot it plays on. Poll thread only.</summary>
-        private readonly List<(int Slot, MacroItem Macro, string File)> _soundLoops = new();
+        /// yet, with the slot it plays on and the Fire Mode the macro had. Poll
+        /// thread, or with the pass held off.</summary>
+        private readonly List<(int Slot, MacroItem Macro, string File, MacroTriggerMode Mode)> _soundLoops = new();
 
         /// <summary>Remembers a looping sound this macro starts, so that it
         /// ends with the macro.</summary>
@@ -2056,7 +2252,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < _soundLoops.Count; i++)
                 if (ReferenceEquals(_soundLoops[i].Macro, macro) && _soundLoops[i].Slot == macro.PadIndex
                     && string.Equals(_soundLoops[i].File, file, StringComparison.OrdinalIgnoreCase)) return;
-            _soundLoops.Add((macro.PadIndex, macro, file));
+            _soundLoops.Add((macro.PadIndex, macro, file, macro.TriggerMode));
         }
 
         /// <summary>Stops the looping sounds a macro started. One-shots play
@@ -2074,18 +2270,19 @@ namespace PadForge.Common.Input
             SoundMacroService.StopLoopsForMacro(loop.Slot, loop.Macro, loop.File);
         }
 
-        /// <summary>Stops every looping sound whose macro was turned off or
-        /// removed, or has no step left that loops it. Asked at the start of
-        /// a pass, and only while a loop plays.</summary>
+        /// <summary>Stops every looping sound whose macro was turned off,
+        /// removed or given another Fire Mode, or has no step left that loops
+        /// it. Asked at the start of a pass, and only while a loop
+        /// plays.</summary>
         private void StopLoopsNoMacroKeeps()
         {
             for (int i = _soundLoops.Count - 1; i >= 0; i--)
                 if (!AMacroKeepsLoop(_soundLoops[i])) StopLoopAt(i);
         }
 
-        private bool AMacroKeepsLoop((int Slot, MacroItem Macro, string File) loop)
+        private bool AMacroKeepsLoop((int Slot, MacroItem Macro, string File, MacroTriggerMode Mode) loop)
         {
-            if (!loop.Macro.IsEnabled) return false;
+            if (!loop.Macro.IsEnabled || loop.Macro.TriggerMode != loop.Mode) return false;
             bool onASlot = false;
             for (int slot = 0; slot < MaxPads && !onASlot; slot++)
                 onASlot = MacroSnapshots[slot] is { } macros && Array.IndexOf(macros, loop.Macro) >= 0;
@@ -2107,23 +2304,63 @@ namespace PadForge.Common.Input
             return false;
         }
 
-        /// <summary>Ends the looping sounds of a While Held macro whose
-        /// trigger is up, as the Loop option says, and those of an Always
-        /// macro whose layer closed. A run that repeats until the release or
-        /// until the next press ends them itself.</summary>
+        /// <summary>Ends the looping sounds of a macro that has let go, as
+        /// the Loop option says: a While Held or Turbo macro whose trigger is
+        /// up, a Toggle that is off, an Always macro whose layer closed, and
+        /// one that repeats until the release. A run that its release or the
+        /// next press ends takes its sounds along. Parked at a Combo Break a
+        /// macro has no run, so they end here, and it stays parked.</summary>
         private void StopLoopsAtRelease(MacroItem macro)
         {
-            if (macro.TriggerMode is not (MacroTriggerMode.WhileHeld or MacroTriggerMode.Always)) return;
-            if (macro.IsExecuting && macro.RepeatMode is MacroRepeatMode.UntilRelease
-                    or MacroRepeatMode.UntilNextPress) return;
+            if (macro.IsExecuting && (macro.RepeatMode is MacroRepeatMode.UntilRelease or MacroRepeatMode.UntilNextPress
+                    || macro.TriggerMode is MacroTriggerMode.Toggle or MacroTriggerMode.Turbo)) return;
+            if (macro.TriggerMode is not (MacroTriggerMode.WhileHeld or MacroTriggerMode.Always
+                    or MacroTriggerMode.Toggle or MacroTriggerMode.Turbo) && !WaitsForItsRelease(macro)) return;
             StopLoopsOf(macro);
+        }
+
+        /// <summary>Whether a macro that repeats until the release has one to
+        /// wait for: it began with the trigger down, and it runs or is parked
+        /// at a Combo Break.</summary>
+        private static bool WaitsForItsRelease(MacroItem macro)
+            => macro.RepeatMode == MacroRepeatMode.UntilRelease && !macro.RunReleasedFireToCompletion
+                && (macro.IsExecuting || macro.ComboResumeIndex > 0);
+
+        /// <summary>Stops the looping sounds that a held trigger or an open
+        /// layer keeps, when the passes that would see it let go stop. One that
+        /// the next press ends plays on, as one that nothing holds does. With
+        /// <paramref name="idle"/> the macros that read a device's connection
+        /// keep theirs, since the idle pass runs them.</summary>
+        private void StopLoopsNoPassEnds(bool idle)
+        {
+            for (int i = _soundLoops.Count - 1; i >= 0; i--)
+                if (EndsAtALetGo(_soundLoops[i].Macro) && !(idle && RunsInTheIdlePass(_soundLoops[i].Macro)))
+                    StopLoopAt(i);
+        }
+
+        private static bool EndsAtALetGo(MacroItem macro) => macro.TriggerMode switch
+        {
+            MacroTriggerMode.Toggle => false,
+            MacroTriggerMode.Turbo => true,
+            // One that is on in every layer has nothing that lets go.
+            MacroTriggerMode.Always when string.IsNullOrEmpty(macro.LayerMask) => false,
+            MacroTriggerMode.WhileHeld or MacroTriggerMode.Always
+                => !macro.IsExecuting || macro.RepeatMode != MacroRepeatMode.UntilNextPress,
+            _ => WaitsForItsRelease(macro),
+        };
+
+        private bool RunsInTheIdlePass(MacroItem macro)
+        {
+            foreach (var macros in _connectionMacros)
+                if (macros != null && Array.IndexOf(macros, macro) >= 0) return true;
+            return false;
         }
 
         private readonly List<ViewModels.MacroMouseButton> _mouseLatchReleaseScratch = new();
 
         /// <summary>Mouse-button twin of <see cref="ReconcileLatchedKeys"/>
-        /// (v18): one up per button that left the desired set, one down per
-        /// button that entered it.</summary>
+        /// (v18): one up per button that left the desired set and that no
+        /// press holds, one down per button that entered it.</summary>
         private void ReconcileLatchedMouseButtons()
         {
             if (_latchedMouseButtonsDown.Count > 0)
@@ -2134,7 +2371,8 @@ namespace PadForge.Common.Input
                         _mouseLatchReleaseScratch.Add(b);
                 for (int i = 0; i < _mouseLatchReleaseScratch.Count; i++)
                 {
-                    SendMouseButtonInput(_mouseLatchReleaseScratch[i], down: false);
+                    if (!AnyPendingPressWantsMouseButton(_mouseLatchReleaseScratch[i]))
+                        SendMouseButtonInput(_mouseLatchReleaseScratch[i], down: false);
                     _latchedMouseButtonsDown.Remove(_mouseLatchReleaseScratch[i]);
                 }
             }
@@ -2311,9 +2549,10 @@ namespace PadForge.Common.Input
         }
 
         // The idle pass's list of one slot's connection macros, and each
-        // slot's array of them. The interface hands a new snapshot array
-        // 30 times a second, so the array is kept while it holds the same
-        // macros, and the pass allocates only when they change.
+        // slot's array of them. The pass builds the list anew each time, for a
+        // macro turned on or off changes it without a new snapshot array. The
+        // array is kept while it holds the same macros, so the pass allocates
+        // only when they change.
         private readonly List<MacroItem> _connectionMacroScratch = new();
         private readonly MacroItem[][] _connectionMacros = new MacroItem[MaxPads][];
 
@@ -2338,19 +2577,21 @@ namespace PadForge.Common.Input
         /// reads a device's connection, most often made for the moment the
         /// last device drops, is evaluated here too, against the slot's last
         /// state. The engine stays idle, as Home and the state say.
-        /// Latched keys are let go after it by the idle pass, as
-        /// always.</summary>
+        /// The idle pass lets latched keys go after it, and leaves a press
+        /// that one of these macros is on to its run.</summary>
         internal void EvaluateConnectionMacros()
         {
             // A pass of its own, which runs no menu: a cell's stamp from the
             // last active pass is not current here, so a macro a held cell
             // named gets its release.
             MacroPassTick++;
+            PassTicks = Stopwatch.Frequency / IdlePassesPerSecond;
             if (_soundLoops.Count > 0) StopLoopsNoMacroKeeps();
             BeginLatchWants();
             for (int i = 0; i < MaxPads; i++)
             {
                 var macros = MacroSnapshots[i];
+                if (!ReferenceEquals(macros, _macrosSeen[i])) EndHoldsOfMacrosGone(i, macros);
                 _connectionMacroScratch.Clear();
                 if (macros != null)
                     foreach (var macro in macros)
@@ -2378,6 +2619,8 @@ namespace PadForge.Common.Input
             }
             _currentMacroSlotRestricted = false;
             _evalMacros = null;
+            // An engine that idles behind another program rests there as well.
+            RestMacroHolds(SuspendWhenBackground && !HostIsForeground);
         }
 
         /// <summary>Whether an enabled macro has a step that can turn a
@@ -2761,11 +3004,15 @@ namespace PadForge.Common.Input
         /// applied uniformly to any axis index, exactly as before.</summary>
         private static bool TriggerAxisEntryActive(Engine.Data.UserDevice ud, MacroItem.TriggerInputEntry e)
         {
-            if (ud == null || !ud.IsOnline || ud.InputState?.Axis == null) return false;
-            int axIdx = AxisTargetToDeviceIndex(e.AxisTarget);
-            if (axIdx < 0 || axIdx >= ud.InputState.Axis.Length) return false;
+            if (ud == null || !ud.IsOnline || !TryReadAxis(ud, e.AxisIndex, out int value)) return false;
 
-            int av = ud.InputState.Axis[axIdx];
+            return TriggerAxisValueActive(value, e);
+        }
+
+        /// <summary>The entry's test of an axis that stands at
+        /// <paramref name="av"/>.</summary>
+        private static bool TriggerAxisValueActive(int av, MacroItem.TriggerInputEntry e)
+        {
             double thresh = Math.Max(e.DeadZone, 1) / 100.0;
             if (e.HalfAxis)
             {
@@ -2789,13 +3036,54 @@ namespace PadForge.Common.Input
             return av > hi;
         }
 
+        /// <summary>A device-free entry of an "(Any Device)" name holds the
+        /// number the name folds to in the gamepad layout
+        /// (MacroItem.TryBuildTriggerEntry). Only a device in that layout has
+        /// the control there: button 0 of a mouse is no A. False for any
+        /// other device. <paramref name="own"/> is the placement of a
+        /// controller that numbers its inputs its own way and is laid out as
+        /// a gamepad, and null for the rest.</summary>
+        private static bool HasGamepadControls(Engine.Data.UserDevice ud, out Engine.Common.GamepadPlacement own)
+        {
+            own = null;
+            if (!SpeaksGamepadLayout(ud)) return false;
+            own = PlacementOf(ud);
+            return true;
+        }
+
+        /// <summary>The number in a placed input ("Button 7"), or -1 when it
+        /// is none of <paramref name="kind"/>.</summary>
+        private static int OwnNumber(string placed, string kind)
+            => placed != null && placed.StartsWith(kind, StringComparison.Ordinal)
+               && int.TryParse(placed.AsSpan(kind.Length), out int number) ? number : -1;
+
+        private static bool ButtonDown(Engine.Data.UserDevice ud, int button)
+            => ud?.InputState?.Buttons is { } buttons && (uint)button < (uint)buttons.Length && buttons[button];
+
         private bool AnySlotDeviceAxisEntryActive(int slotIndex, MacroItem.TriggerInputEntry e)
         {
             int n = EnsureSlotTriggerDevices(slotIndex);
-            int axIdx = AxisTargetToDeviceIndex(e.AxisTarget);
+            int axIdx = e.AxisIndex;
             for (int i = 0; i < n; i++)
             {
                 var ud = _slotTriggerDeviceScratch[i];
+                if (!HasGamepadControls(ud, out var own)) continue;
+                if (own != null)
+                {
+                    string placed = own.Axis(axIdx);
+                    // A trigger the controller presses as a button stands at
+                    // one of its ends.
+                    int button = OwnNumber(placed, "Button ");
+                    if (button >= 0)
+                    {
+                        if (TriggerAxisValueActive(ButtonDown(ud, button) ? 65535 : 0, e)) return true;
+                        continue;
+                    }
+                    int axis = OwnNumber(placed, "Axis ");
+                    if (axis >= 0 && ud.InputState?.Axis is { } axes && axis < axes.Length
+                        && DeviceHasAxis(ud, axis, ud.InputState) && TriggerAxisValueActive(axes[axis], e)) return true;
+                    continue;
+                }
                 // A device without the axis holds 0 there, which the inverted
                 // and half-axis tests read as deflected (#431 at input grain).
                 // An entry that names its device reads it as it is.
@@ -2809,16 +3097,30 @@ namespace PadForge.Common.Input
         {
             int n = EnsureSlotTriggerDevices(slotIndex);
             for (int i = 0; i < n; i++)
-            {
-                var btns = _slotTriggerDeviceScratch[i].InputState?.Buttons;
-                if (btns != null && rawButton >= 0 && rawButton < btns.Length && btns[rawButton])
-                    return true;
-            }
+                if (TriggerButtonOn(_slotTriggerDeviceScratch[i], rawButton, out _)) return true;
             return false;
         }
 
+        /// <summary>Whether <paramref name="ud"/> holds the button of a
+        /// device-free entry, and the device's own number of it. The "(Any
+        /// Device)" names fold to 0 to 15 without 11, which are a gamepad's
+        /// (<see cref="HasGamepadControls"/>). Any device answers the rest,
+        /// the click of a touchpad (16) among them.</summary>
+        private static bool TriggerButtonOn(Engine.Data.UserDevice ud, int rawButton, out int own)
+        {
+            own = rawButton;
+            if (rawButton is >= 0 and <= 15 and not 11)
+            {
+                if (ud == null || !HasGamepadControls(ud, out var placement)) return false;
+                if (placement != null) own = OwnNumber(placement.Button(rawButton), "Button ");
+            }
+            return ButtonDown(ud, own);
+        }
+
         /// <summary>True when any online device on the slot holds the hat
-        /// within 22.5 degrees of <paramref name="targetCd"/>. The hat reads
+        /// within 22.5 degrees of <paramref name="targetCd"/>. The first hat
+        /// is the D-pad of the "(Any Device)" names, a gamepad's
+        /// (<see cref="HasGamepadControls"/>). The hat reads
         /// in the held frame (#392): the recorder stores the grip-rotated
         /// angle, so the live read rotates the same way.</summary>
         private bool AnySlotDevicePovActive(int slotIndex, int povIdx, int targetCd)
@@ -2827,6 +3129,16 @@ namespace PadForge.Common.Input
             for (int i = 0; i < n; i++)
             {
                 var device = _slotTriggerDeviceScratch[i];
+                if (povIdx == 0)
+                {
+                    if (!HasGamepadControls(device, out var own)) continue;
+                    if (own is { DPad: false })
+                    {
+                        int direction = targetCd switch { 0 => 0, 18000 => 1, 27000 => 2, 9000 => 3, _ => -1 };
+                        if (ButtonDown(device, OwnNumber(own.DPadButton(direction), "Button "))) return true;
+                        continue;
+                    }
+                }
                 var povs = device.InputState?.Povs;
                 if (povs == null || povIdx < 0 || povIdx >= povs.Length || povs[povIdx] < 0)
                     continue;
@@ -3172,39 +3484,50 @@ namespace PadForge.Common.Input
                  or MacroActionType.MagnifierWhileHeld
                  or MacroActionType.TouchControllerWhileHeld;
 
-        /// <summary>True when every action in the macro is continuous, i.e.
-        /// the run can never complete a sequence pass and only a release can
-        /// end it. Used by both stop blocks to give such runs until-release
-        /// semantics regardless of the authored RepeatMode.</summary>
-        private static bool AllActionsContinuous(MacroItem macro)
+        /// <summary>Where the part that a run plays begins: behind the Combo
+        /// Break it went on from, else at the top. A break that is the last
+        /// step has nothing behind it.</summary>
+        private static int PartStart(MacroItem macro)
+            => macro.ComboResumeIndex < macro.Actions.Count ? macro.ComboResumeIndex : 0;
+
+        /// <summary>True when every step from the start of the run's part
+        /// (<see cref="PartStart"/>) is continuous, i.e. the run can never
+        /// complete a sequence pass and only a release can end it. A Combo
+        /// Break further down ends it, so with one this is false. Used by both
+        /// stop blocks to give such runs until-release semantics regardless of
+        /// the authored RepeatMode.</summary>
+        private static bool PartIsContinuous(MacroItem macro)
         {
             var acts = macro.Actions;
             if (acts.Count == 0) return false;
-            for (int i = 0; i < acts.Count; i++)
+            for (int i = PartStart(macro); i < acts.Count; i++)
                 if (!IsContinuousAction(acts[i].Type)) return false;
             return true;
         }
 
         /// <summary>Whether the stop at the release is this run's end: its
-        /// repeat is Until Release, or its steps are all continuous and no
-        /// next press ends them. An On Release run starts with the trigger
-        /// up, so that stop would end it before its first step.</summary>
+        /// repeat is Until Release, or the steps of its part are all
+        /// continuous and no next press ends them. An On Release run starts
+        /// with the trigger up, so that stop would end it before its first
+        /// step.</summary>
         private static bool StopsAtTheRelease(MacroItem macro)
             => macro.RepeatMode == MacroRepeatMode.UntilRelease
-                || (macro.RepeatMode != MacroRepeatMode.UntilNextPress && AllActionsContinuous(macro));
+                || (macro.RepeatMode != MacroRepeatMode.UntilNextPress && PartIsContinuous(macro));
 
         /// <summary>
         /// Advances and executes the macro's action sequence.
         /// Continuous actions (MouseMove, MouseScroll, SystemVolume, AppVolume) all run
-        /// every frame regardless of position — this allows e.g. MouseMove X + MouseMove Y
-        /// in the same macro to both execute simultaneously.
+        /// every frame regardless of position, so that MouseMove X and MouseMove Y in the
+        /// same macro both execute simultaneously. A Combo Break splits the sequence into
+        /// parts of one press each, and a continuous action runs with its own part.
         /// </summary>
         private void ExecuteMacroActions(ref Gamepad gp, MacroItem macro)
         {
-            // 1. Always run ALL continuous actions every frame.
-            for (int i = 0; i < macro.Actions.Count; i++)
+            // 1. Run the continuous actions of the part under way every frame.
+            for (int i = PartStart(macro); i < macro.Actions.Count; i++)
             {
                 var ca = macro.Actions[i];
+                if (ca.Type == MacroActionType.ComboBreak) break;
                 if (!IsContinuousAction(ca.Type)) continue;
                 ExecuteSingleAction(ref gp, macro, ca);
             }
@@ -3227,8 +3550,11 @@ namespace PadForge.Common.Input
 
             // 3. Sequence complete — handle repeat or stop.
             // If all actions are continuous, we stay "executing" and keep running them.
+            // A repeat plays the same part again: what stands behind the
+            // Combo Break the run went on from, or from the top.
+            int first = PartStart(macro);
             bool allContinuous = true;
-            for (int i = 0; i < macro.Actions.Count; i++)
+            for (int i = first; i < macro.Actions.Count; i++)
             {
                 if (!IsContinuousAction(macro.Actions[i].Type))
                 { allContinuous = false; break; }
@@ -3280,7 +3606,7 @@ namespace PadForge.Common.Input
             macro.RemainingRepeats--;
             if (macro.RemainingRepeats > 0 || repeatsUntilRelease)
             {
-                macro.CurrentActionIndex = 0;
+                macro.CurrentActionIndex = first;
                 macro.ActionStartTime = DateTime.UtcNow;
                 goto sequenceRestart; // Re-enter to execute first action this frame
             }
@@ -3289,8 +3615,11 @@ namespace PadForge.Common.Input
                 macro.IsExecuting = false;
                 macro.CurrentActionIndex = 0;
                 // #237: normal completion re-arms the combo from the top
-                // and releases any yield latches.
-                macro.ComboResumeIndex = 0;
+                // and releases any yield latches. A While Held or Always
+                // macro that is still held starts again by itself, with the
+                // same part.
+                macro.ComboResumeIndex = macro.WasTriggerActive
+                    && macro.TriggerMode is MacroTriggerMode.WhileHeld or MacroTriggerMode.Always ? first : 0;
                 if (macro.RunReleasedFireToCompletion) ClearLatchesOfReleasedFire(macro);
                 macro.RunReleasedFireToCompletion = false;
                 ClearAxisYields(macro);
@@ -3316,17 +3645,27 @@ namespace PadForge.Common.Input
         private OutputCause LatchOutputCause(MacroAction a, bool readsPressure)
             => readsPressure && a.PressureScaledRate ? a.LatchCause.And(DeviceAxisCause(a)) : a.LatchCause;
 
+        /// <summary>The idle branch of the polling loop sleeps 50 ms after
+        /// each pass.</summary>
+        private const int IdlePassesPerSecond = 20;
+
         /// <summary>How long the pass under way is, from the start of the one
-        /// before it, in Stopwatch ticks. The polling loop sets it.</summary>
+        /// before it, in Stopwatch ticks. The polling loop sets it for an
+        /// active pass, and <see cref="EvaluateConnectionMacros"/> for an idle
+        /// one.</summary>
         internal long PassTicks = Stopwatch.Frequency / PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassHz;
 
         /// <summary>The pass under way in passes of the default polling rate,
         /// which a Mouse Move or Mouse Scroll step's Sensitivity counts in: 1
-        /// at 1000 Hz, 2 at 500 Hz. A stall counts for 50 ms at most, as it
-        /// does for a mouse mapping.</summary>
-        private float ReferencePasses()
-            => KeyboardMouseVirtualController.ClampSubmitDt((double)PassTicks / Stopwatch.Frequency)
-                * PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassHz;
+        /// at 1000 Hz, 2 at 500 Hz, 50 while the engine idles. A stall counts
+        /// for 50 ms at most, as it does for a mouse mapping. A run that starts
+        /// with the trigger up and plays nothing but such steps ends with its
+        /// one pass, so that pass is a tap's whole move and counts 1 at every
+        /// rate.</summary>
+        private float ReferencePasses(MacroItem macro)
+            => macro.RunReleasedFireToCompletion && PartIsContinuous(macro) ? 1f
+                : KeyboardMouseVirtualController.ClampSubmitDt((double)PassTicks / Stopwatch.Frequency)
+                    * PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassHz;
 
         /// <summary>Executes a single continuous action (no advance logic).</summary>
         private void ExecuteSingleAction(ref Gamepad gp, MacroItem macro, MacroAction action)
@@ -3370,7 +3709,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouse(in gp, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses(macro);
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     bool isY = useDevice
@@ -3384,7 +3723,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouse(in gp, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses(macro);
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     if (delta != 0)
@@ -3519,8 +3858,7 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < entries.Count; i++)
                 {
                     var e = entries[i];
-                    if (e == null || e.AxisTarget == MacroAxisTarget.None) continue;
-                    if (AxisTargetToDeviceIndex(e.AxisTarget) != action.SourceDeviceAxisIndex) continue;
+                    if (e == null || e.AxisIndex != action.SourceDeviceAxisIndex) continue;
                     if (e.DeviceGuid == action.SourceDeviceGuid) { pinned = e; break; }
                     if (e.DeviceGuid == Guid.Empty && anyDevice == null) anyDevice = e;
                 }
@@ -3567,11 +3905,8 @@ namespace PadForge.Common.Input
         {
             if (!action.PressureScaledRate) return 0f;
             if (action.SourceDeviceGuid == Guid.Empty || action.SourceDeviceAxisIndex < 0) return 0f;
-            var device = FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid);
-            if (device == null || device.InputState == null || device.InputState.Axis == null
-                || action.SourceDeviceAxisIndex >= device.InputState.Axis.Length)
-                return 0f;
-            return ResolveTurboPressure01(macro, action, device.InputState.Axis[action.SourceDeviceAxisIndex]);
+            return TryReadAxis(FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid), action.SourceDeviceAxisIndex, out int raw)
+                ? ResolveTurboPressure01(macro, action, raw) : 0f;
         }
 
         /// <summary>Pressure-scaled repeat rate in Hz (#290):
@@ -3789,19 +4124,14 @@ namespace PadForge.Common.Input
                     // swallowed the Down while the Up still fired.
                     if (_pressDownSent.Add(action))
                     {
-                        action.PressedKeys = keyCodes;
+                        action.PressedKeys = _currentMacroSlotRestricted ? null : keyCodes;
                         action.PressedButton = null;
                         for (int k = 0; k < keyCodes.Length; k++)
                             SendKeyInput((ushort)keyCodes[k], keyUp: false);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        // The keys that went down, which an edit since the
-                        // pass began may not name any more.
-                        keyCodes = action.PressedKeys ?? keyCodes;
-                        for (int k = keyCodes.Length - 1; k >= 0; k--)
-                            SendKeyInput((ushort)keyCodes[k], keyUp: true);
-                        _pressDownSent.Remove(action); // re-arm for the next pass
+                        ReleasePendingPress(action); // re-arms it for the next pass
                         AdvanceAction(macro);
                     }
                     break;
@@ -3914,10 +4244,12 @@ namespace PadForge.Common.Input
                 case MacroActionType.ComboBreak:
                     // #237: park the sequence after this fire; the next
                     // trigger press resumes from the following action.
-                    // Hold-shaped triggers must release first (the start
-                    // gate honors AwaitReleaseAfterBreak).
+                    // A trigger that is down on this pass must release first
+                    // (the start gate honors AwaitReleaseAfterBreak). One
+                    // that is up has released, and the very next pass can
+                    // bring its press.
                     macro.ComboResumeIndex = macro.CurrentActionIndex + 1;
-                    macro.AwaitReleaseAfterBreak = true;
+                    macro.AwaitReleaseAfterBreak = macro.WasTriggerActive;
                     macro.IsExecuting = false;
                     macro.CurrentActionIndex = 0;
                     ClearAxisYields(macro);
@@ -3957,13 +4289,12 @@ namespace PadForge.Common.Input
                     {
                         var button = action.MouseButton;
                         action.PressedKeys = null;
-                        action.PressedButton = button;
+                        action.PressedButton = _currentMacroSlotRestricted ? null : button;
                         SendMouseButtonInput(button, down: true);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        SendMouseButtonInput(action.PressedButton ?? action.MouseButton, down: false);
-                        _pressDownSent.Remove(action); // re-arm for the next pass
+                        ReleasePendingPress(action); // re-arms it for the next pass
                         AdvanceAction(macro);
                     }
                     break;
@@ -4224,7 +4555,7 @@ namespace PadForge.Common.Input
                 }
 
                 case MacroActionType.SetGyroEngaged:
-                    SetGyroEngagedFromMacro(macro.PadIndex, action.SetGyroEngagedMode);
+                    SetGyroEngagedFromMacro(macro, action.SetGyroEngagedMode);
                     AdvanceAction(macro);
                     break;
 
@@ -4247,7 +4578,7 @@ namespace PadForge.Common.Input
                     // thread enforces the target each tick while engaged.
                     if (!_currentMacroSlotRestricted)
                         CursorControlService.Active?.TogglePin(
-                        action.CursorPinMode, action.CursorPinX, action.CursorPinY, _currentMacroCause);
+                        action.CursorPinMode, action.CursorPinX, action.CursorPinY, _currentMacroCause, macro);
                     AdvanceAction(macro);
                     break;
                 }
@@ -4267,12 +4598,12 @@ namespace PadForge.Common.Input
                         if (action.LatchDirection == ViewModels.MacroLatchDirection.Toggle)
                             cursor?.ToggleClamp(action.CursorClampMode,
                                 action.CursorClampInsetX, action.CursorClampInsetY,
-                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause);
+                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause, macro);
                         else
                             cursor?.SetClamp(action.LatchDirection == ViewModels.MacroLatchDirection.On,
                                 action.CursorClampMode,
                                 action.CursorClampInsetX, action.CursorClampInsetY,
-                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause);
+                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause, macro);
                     }
                     AdvanceAction(macro);
                     break;
@@ -4850,6 +5181,10 @@ namespace PadForge.Common.Input
         {
             int slotIndex = macro.PadIndex;
             if (slotIndex < 0 || slotIndex >= MaxPads) return;
+            // The colors of a controller that is turned off have ended
+            // (Step 5), and its macros run on until the interface hands over
+            // the ones that can turn a controller on.
+            if (!SettingsManager.SlotEnabled[slotIndex] && !CanTurnAControllerOn(macro)) return;
 
             // Resolve the color ONCE for the whole slot so every device
             // gets the same flash. Sticky always uses Fixed; Reactive resolves
@@ -4900,6 +5235,7 @@ namespace PadForge.Common.Input
                 psCfg.MacroOverrideG = g;
                 psCfg.MacroOverrideB = b;
                 psCfg.MacroOverrideHoldMode = action.LightbarHoldMode;
+                psCfg.MacroOverrideHolder = action.LightbarHoldMode == MacroLightbarHoldMode.Sticky ? macro : null;
                 psCfg.MacroOverrideStartUtc = now;
                 psCfg.MacroOverrideHoldEndUtc = holdEnd;
                 psCfg.MacroOverrideExpiresAtUtc = expiresAt;
@@ -4964,7 +5300,7 @@ namespace PadForge.Common.Input
 
             if (action.RumbleHoldMode == MacroRumbleHoldMode.Sticky)
             {
-                ovr.FireSticky(left, right);
+                ovr.FireSticky(left, right, macro);
             }
             else
             {
@@ -4995,7 +5331,7 @@ namespace PadForge.Common.Input
 
             if (action.RumbleHoldMode == MacroRumbleHoldMode.Sticky)
             {
-                ovr.FireSticky(left, right);
+                ovr.FireSticky(left, right, macro);
             }
             else
             {
@@ -5021,7 +5357,7 @@ namespace PadForge.Common.Input
                 ? Environment.TickCount64 + Math.Max(1, action.TriggerEffectMs)
                 : long.MaxValue;
             object owner = action.TriggerEffectHold == ViewModels.MacroTriggerEffectHold.UntilRelease ? macro : null;
-            MacroTriggerEffects[slotIndex].Play(block, action.TriggerEffectSide, until, owner);
+            MacroTriggerEffects[slotIndex].Play(block, action.TriggerEffectSide, until, owner, macro);
         }
 
         /// <summary>Ends the effects a macro holds until its trigger
@@ -5055,7 +5391,7 @@ namespace PadForge.Common.Input
                 (action.LightbarR << 16) | (action.LightbarG << 8) | action.LightbarB,
                 action.KeyColorStyle, action.KeyColorRest,
                 (action.KeyRestR << 16) | (action.KeyRestG << 8) | action.KeyRestB,
-                now, until, owner);
+                now, until, owner, macro);
         }
 
         /// <summary>Clear Key Colors (#557): ends the key colors running on
@@ -5955,7 +6291,7 @@ namespace PadForge.Common.Input
                         for (int i = 0; i < axisEntries.Count; i++)
                         {
                             var e = axisEntries[i];
-                            if (e.AxisTarget == MacroAxisTarget.None) continue;
+                            if (e.AxisIndex < 0) continue;
                             bool active;
                             if (e.DeviceGuid == Guid.Empty)
                                 active = AnySlotDeviceAxisEntryActive(macro.PadIndex, e);
@@ -5984,17 +6320,27 @@ namespace PadForge.Common.Input
                 // rising edge flips it, and downstream sees the LATCH as
                 // the trigger state, so the WhileHeld-shape evaluation,
                 // holds, and the release-stop all key on "pressed again"
-                // instead of the physical release. Layer close clears the
-                // latch (the gated trigger already reads inactive above,
-                // so a press inside a closed layer cannot flip it either).
+                // instead of the physical release. A press while the
+                // sequence waits at a Combo Break goes on behind it and
+                // leaves the latch on. One that finds no step behind the
+                // break flips it. Layer close clears the latch (the gated
+                // trigger already reads inactive above, so a press inside a
+                // closed layer cannot flip it either).
+                bool pressAtBreak = false;
                 if (macro.TriggerMode == MacroTriggerMode.Toggle)
                 {
-                    bool rawWas = macro.ToggleRawWasActive;
+                    bool press = triggerActive && !macro.ToggleRawWasActive;
                     macro.ToggleRawWasActive = triggerActive;
                     if (!layerOpen)
                         macro.ToggleTriggerLatched = false;
-                    else if (triggerActive && !rawWas)
-                        macro.ToggleTriggerLatched = !macro.ToggleTriggerLatched;
+                    else if (press)
+                    {
+                        pressAtBreak = !macro.IsExecuting && macro.ComboResumeIndex > 0
+                            && macro.ComboResumeIndex < macro.Actions.Count;
+                        macro.ToggleTriggerLatched = pressAtBreak || !macro.ToggleTriggerLatched;
+                        // Any other press starts or ends the sequence at the top.
+                        if (!pressAtBreak && !macro.IsExecuting) macro.ComboResumeIndex = 0;
+                    }
                     triggerActive = macro.ToggleTriggerLatched;
                 }
 
@@ -6041,12 +6387,14 @@ namespace PadForge.Common.Input
                         shouldStart = triggerActive;
                         break;
                     case MacroTriggerMode.Toggle:
+                        // #238: WhileHeld-style on the latch (transformed
+                        // above), except at a Combo Break, where only a press
+                        // starts. Toggle's and Turbo's forced until-release
+                        // stop lives in the stop block and their repeat in
+                        // the executor.
+                        shouldStart = triggerActive && (pressAtBreak || macro.ComboResumeIndex == 0);
+                        break;
                     case MacroTriggerMode.Turbo:
-                        // #238: both evaluate WhileHeld-style. Toggle's
-                        // triggerActive is its latch (transformed above);
-                        // Turbo's is the plain held state. Their forced
-                        // until-release stop and repeat pacing live in the
-                        // stop block and AdvanceMacroAction.
                         shouldStart = triggerActive;
                         break;
                     case MacroTriggerMode.Always:
@@ -6088,17 +6436,16 @@ namespace PadForge.Common.Input
                         break;
                 }
 
+                // The end of a part's repeats, the Gamepad-path twin.
+                if (!triggerActive && wasTriggerActive && !macro.IsExecuting && !macro.AwaitReleaseAfterBreak
+                    && macro.TriggerMode is MacroTriggerMode.WhileHeld or MacroTriggerMode.Always)
+                    macro.ComboResumeIndex = 0;
+
                 // #237 combo break guard, the Gamepad-path twin.
-                // Toggle opens the guard on the RAW release (audit
-                // 2026-07-24): for that mode triggerActive is the latch, so
-                // the guard waited for an UNLATCH, and resuming a parked
-                // sequence cost three presses (latch, unlatch-to-open,
-                // relatch) instead of the documented "press the trigger
-                // again to continue".
-                bool breakGuardOpen = macro.TriggerMode == MacroTriggerMode.Toggle
-                    ? !macro.ToggleRawWasActive
-                    : !triggerActive;
-                if (macro.AwaitReleaseAfterBreak && breakGuardOpen)
+                // Toggle needs no guard: its triggerActive is the latch,
+                // which the break leaves on, and only a press starts it
+                // behind the break (the mode switch above).
+                if (macro.AwaitReleaseAfterBreak && (macro.TriggerMode == MacroTriggerMode.Toggle || !triggerActive))
                     macro.AwaitReleaseAfterBreak = false;
 
                 var triggerCause = MacroTriggerCause(macro, chainCause);
@@ -6162,7 +6509,7 @@ namespace PadForge.Common.Input
                      // stops on release"; this makes that true for every
                      // RepeatMode beyond UntilRelease. Until Next Press has
                      // its own end, the next press.
-                     || (AllActionsContinuous(macro) && macro.RepeatMode != MacroRepeatMode.UntilNextPress)) &&
+                     || (PartIsContinuous(macro) && macro.RepeatMode != MacroRepeatMode.UntilNextPress)) &&
                     !triggerActive
                     && !macro.RunReleasedFireToCompletion
                     && !WithinReleaseLinger(macro))
@@ -6365,10 +6712,11 @@ namespace PadForge.Common.Input
         /// </summary>
         private void ExecuteMacroActionsExtended(ref RawHidState raw, MacroItem macro)
         {
-            // 1. Always run ALL continuous actions every frame.
-            for (int i = 0; i < macro.Actions.Count; i++)
+            // 1. Run the continuous actions of the part under way every frame.
+            for (int i = PartStart(macro); i < macro.Actions.Count; i++)
             {
                 var ca = macro.Actions[i];
+                if (ca.Type == MacroActionType.ComboBreak) break;
                 if (!IsContinuousAction(ca.Type)) continue;
                 ExecuteSingleActionRaw(ref raw, macro, ca);
             }
@@ -6388,8 +6736,11 @@ namespace PadForge.Common.Input
             }
 
             // 3. Sequence complete — handle repeat or stop.
+            // A repeat plays the same part again: what stands behind the
+            // Combo Break the run went on from, or from the top.
+            int first = PartStart(macro);
             bool allContinuous = true;
-            for (int i = 0; i < macro.Actions.Count; i++)
+            for (int i = first; i < macro.Actions.Count; i++)
             {
                 if (!IsContinuousAction(macro.Actions[i].Type))
                 { allContinuous = false; break; }
@@ -6441,7 +6792,7 @@ namespace PadForge.Common.Input
             macro.RemainingRepeats--;
             if (macro.RemainingRepeats > 0 || repeatsUntilRelease)
             {
-                macro.CurrentActionIndex = 0;
+                macro.CurrentActionIndex = first;
                 macro.ActionStartTime = DateTime.UtcNow;
                 goto sequenceRestartRaw; // Re-enter to execute first action this frame
             }
@@ -6450,8 +6801,11 @@ namespace PadForge.Common.Input
                 macro.IsExecuting = false;
                 macro.CurrentActionIndex = 0;
                 // #237: normal completion re-arms the combo from the top
-                // and releases any yield latches.
-                macro.ComboResumeIndex = 0;
+                // and releases any yield latches. A While Held or Always
+                // macro that is still held starts again by itself, with the
+                // same part.
+                macro.ComboResumeIndex = macro.WasTriggerActive
+                    && macro.TriggerMode is MacroTriggerMode.WhileHeld or MacroTriggerMode.Always ? first : 0;
                 if (macro.RunReleasedFireToCompletion) ClearLatchesOfReleasedFire(macro);
                 macro.RunReleasedFireToCompletion = false;
                 ClearAxisYields(macro);
@@ -6500,7 +6854,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouseRaw(in raw, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses(macro);
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     bool isY = useDevice
@@ -6514,7 +6868,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouseRaw(in raw, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses(macro);
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     if (delta != 0)
@@ -6609,19 +6963,14 @@ namespace PadForge.Common.Input
                     // One-shot latch (M5), the Gamepad-path executor's twin.
                     if (_pressDownSent.Add(action))
                     {
-                        action.PressedKeys = keyCodes;
+                        action.PressedKeys = _currentMacroSlotRestricted ? null : keyCodes;
                         action.PressedButton = null;
                         for (int k = 0; k < keyCodes.Length; k++)
                             SendKeyInput((ushort)keyCodes[k], keyUp: false);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        // The keys that went down, which an edit since the
-                        // pass began may not name any more.
-                        keyCodes = action.PressedKeys ?? keyCodes;
-                        for (int k = keyCodes.Length - 1; k >= 0; k--)
-                            SendKeyInput((ushort)keyCodes[k], keyUp: true);
-                        _pressDownSent.Remove(action); // re-arm for the next pass
+                        ReleasePendingPress(action); // re-arms it for the next pass
                         AdvanceAction(macro);
                     }
                     break;
@@ -6735,7 +7084,7 @@ namespace PadForge.Common.Input
                     // Extended twin (#237): park + await re-press, exactly
                     // the Gamepad-path semantics.
                     macro.ComboResumeIndex = macro.CurrentActionIndex + 1;
-                    macro.AwaitReleaseAfterBreak = true;
+                    macro.AwaitReleaseAfterBreak = macro.WasTriggerActive;
                     macro.IsExecuting = false;
                     macro.CurrentActionIndex = 0;
                     ClearAxisYields(macro);
@@ -6773,13 +7122,12 @@ namespace PadForge.Common.Input
                     {
                         var button = action.MouseButton;
                         action.PressedKeys = null;
-                        action.PressedButton = button;
+                        action.PressedButton = _currentMacroSlotRestricted ? null : button;
                         SendMouseButtonInput(button, down: true);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        SendMouseButtonInput(action.PressedButton ?? action.MouseButton, down: false);
-                        _pressDownSent.Remove(action); // re-arm for the next pass
+                        ReleasePendingPress(action); // re-arms it for the next pass
                         AdvanceAction(macro);
                     }
                     break;
@@ -6883,7 +7231,7 @@ namespace PadForge.Common.Input
                 {
                     if (!_currentMacroSlotRestricted)
                         CursorControlService.Active?.TogglePin(
-                        action.CursorPinMode, action.CursorPinX, action.CursorPinY, _currentMacroCause);
+                        action.CursorPinMode, action.CursorPinX, action.CursorPinY, _currentMacroCause, macro);
                     AdvanceAction(macro);
                     break;
                 }
@@ -6901,12 +7249,12 @@ namespace PadForge.Common.Input
                         if (action.LatchDirection == ViewModels.MacroLatchDirection.Toggle)
                             cursor?.ToggleClamp(action.CursorClampMode,
                                 action.CursorClampInsetX, action.CursorClampInsetY,
-                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause);
+                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause, macro);
                         else
                             cursor?.SetClamp(action.LatchDirection == ViewModels.MacroLatchDirection.On,
                                 action.CursorClampMode,
                                 action.CursorClampInsetX, action.CursorClampInsetY,
-                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause);
+                                action.CursorClampOffsetX, action.CursorClampOffsetY, _currentMacroCause, macro);
                     }
                     AdvanceAction(macro);
                     break;
@@ -7129,7 +7477,7 @@ namespace PadForge.Common.Input
                     break;
 
                 case MacroActionType.SetGyroEngaged:
-                    SetGyroEngagedFromMacro(macro.PadIndex, action.SetGyroEngagedMode);
+                    SetGyroEngagedFromMacro(macro, action.SetGyroEngagedMode);
                     AdvanceAction(macro);
                     break;
 
@@ -7763,26 +8111,49 @@ namespace PadForge.Common.Input
             if (action.SourceDeviceGuid == Guid.Empty || action.SourceDeviceAxisIndex < 0)
                 return 0f;
             var device = FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid);
-            if (device == null || device.InputState == null || device.InputState.Axis == null
-                || action.SourceDeviceAxisIndex >= device.InputState.Axis.Length)
-                return 0f;
+            if (!TryReadAxis(device, action.SourceDeviceAxisIndex, out int value)) return 0f;
             source = device;
-            return device.InputState.Axis[action.SourceDeviceAxisIndex] / 65535f;
+            return value / 65535f;
         }
 
-        // "Axis 0", "Axis 1"...: the names the rest rule takes, made once.
+        /// <summary>The value of a device's axis by the index a step or a
+        /// trigger's entry stores: the axes first, then the sliders from
+        /// ProgramAxis.FirstSlider on.
+        /// False when the device is away or has no such axis.</summary>
+        private static bool TryReadAxis(UserDevice device, int index, out int value)
+        {
+            value = 0;
+            var state = device?.InputState;
+            if (state == null || index < 0) return false;
+            bool slider = index >= ProgramAxis.FirstSlider;
+            var values = slider ? state.Sliders : state.Axis;
+            if (slider) index -= ProgramAxis.FirstSlider;
+            if (values == null || index >= values.Length) return false;
+            value = values[index];
+            return true;
+        }
+
+        // "Axis 0", "Axis 1"... and behind them "Slider 0", "Slider 1"...: the
+        // names the rest rule takes, by the index a step stores, made once.
         private static readonly string[] s_axisNames = MakeAxisNames();
 
         private static string[] MakeAxisNames()
         {
-            var names = new string[CustomInputState.MaxAxis];
-            for (int i = 0; i < names.Length; i++) names[i] = "Axis " + i;
+            var names = new string[ProgramAxis.End];
+            for (int i = 0; i < names.Length; i++)
+                names[i] = i < ProgramAxis.FirstSlider ? "Axis " + i : "Slider " + (i - ProgramAxis.FirstSlider);
             return names;
         }
 
+        /// <summary>The name of an axis or slider by the index a step stores,
+        /// or null when the index names none.</summary>
+        internal static string AxisNameOf(int index)
+            => index >= 0 && index < s_axisNames.Length ? s_axisNames[index] : null;
+
         /// <summary>
         /// Reads an axis value from a physical input device as a -1..+1 deflection for mouse movement.
-        /// An axis that rests at one end, a trigger's, pushes one way: 0 at rest, +1 pulled all the way.
+        /// An axis that rests at one end, a trigger's or a pedal's, pushes one way: 0 at rest, +1 pulled
+        /// all the way. A corner of a Balance Board pushes with the weight on it.
         /// </summary>
         private float ReadAxisFromDeviceAsMouse(MacroAction action)
         {
@@ -7793,9 +8164,21 @@ namespace PadForge.Common.Input
             // negative. Mouse move and scroll are continuous, so an offline
             // or unbound source pushed the cursor at full rate every frame.
             if (device == null) return 0f;
+            // The corners of a Balance Board, its axes 0, 1, 3 and 4, count up
+            // from the middle, each from a zero of its own. Until the board has
+            // told its calibration, nothing says where that is.
+            int axis = action.SourceDeviceAxisIndex;
+            if (device.IsBalanceBoard && axis is 0 or 1 or 3 or 4)
+            {
+                var cal = PadForge.Engine.Common.Mapping.SourceCoercion.BalanceCalibrationProvider?.Invoke(device.InstanceGuidString);
+                if (cal == null || cal.Length < 12 || !TryReadAxis(device, axis, out int count)) return 0f;
+                return Math.Max(0f, (count - 32768 - cal[(axis > 2 ? axis - 1 : axis) * 3]) / 32767f);
+            }
+            // The end the axis lay at when it was picked, a pedal's.
+            if (action.SourceDeviceAxisRest != 0) return action.SourceDeviceAxisRest > 0 ? 1f - vol : vol;
             // A trigger's middle is not its rest: read as one, a trigger
             // nobody touches pushed the cursor the other way at full rate.
-            if (AxisRestsAtZero(s_axisNames[action.SourceDeviceAxisIndex], device)) return vol;
+            if (AxisRestsAtZero(s_axisNames[axis], device)) return vol;
             // Convert 0..1 to -1..+1 for symmetric deflection
             return (vol - 0.5f) * 2f;
         }
@@ -8875,6 +9258,16 @@ namespace PadForge.Common.Input
             }
             return false;
         }
+
+        /// <summary>Whether a shortcut reads one of its inputs on
+        /// <paramref name="ud"/>: on the device it names, or on every one it
+        /// can stand for.</summary>
+        internal static bool ReadsOn(Engine.Data.UserDevice ud, GlobalMacroData shortcut, TriggerButtonEntry entry,
+            System.Collections.Generic.List<Engine.Data.UserDevice> devices)
+            => entry.DeviceInstanceGuid == Guid.Empty
+                ? entry.DeviceProductGuid == Guid.Empty || ud.ProductGuid == entry.DeviceProductGuid
+                : ud.InstanceGuid == entry.DeviceInstanceGuid
+                    || (shortcut.TriggerDeviceGuid == Guid.Empty && HasTheInputsOf(ud, entry, devices));
 
         /// <summary>Whether the numbers of a recorded device's inputs mean the
         /// same on <paramref name="ud"/>: on any gamepad for a gamepad, on any

@@ -896,7 +896,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>エンジンの実行中、問題が夜に一度だけ起きるような場合に備えて、記録に含まれる内容の直近 1 分をメモリに保持します。「直近 60 秒を保存」で、保存する前に読めるよう開きます。</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>直近 60 秒を保存</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>入力された文字と数字を 1 つのキーとして記録</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>マッピングやマクロが読み取らない文字キーと数字キーを、それぞれ押した時刻とともに 1 つのキーとして記録します。それ以外のキーと、マッピングやマクロが読み取るキーは、押されたとおりに記録されます。</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>マッピング、マクロ、その他の設定が読み取らない文字キーと数字キーを、それぞれ押した時刻とともに 1 つのキーとして記録します。それ以外のキーと、マッピング、マクロ、その他の設定が読み取るキーは、押されたとおりに記録されます。</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>記録する内容、直近 60 秒、入力された文字</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>スナップショットを保存</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge、Windows、デバイス、設定の現在の状態を、同じ確認を通して保存します。</value></data>
@@ -1443,7 +1443,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>AまたはBのうち強く押された方（符号付き）</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>このスロットに割り当てられた任意のデバイスからソースを選択します。</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ 逆方向</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>このスティック軸の正（+）方向のみがマッピングされています。クリックして負（−）方向の反転した2番目のソースを追加します。</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>この行は一方の方向のみがマッピングされています。クリックして逆方向に同じ入力をもう一度追加します。</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>1番目のソース</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>2番目のソース</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>3番目のソース</value></data>
@@ -7281,7 +7281,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ディスプレイがありません</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} にはディスプレイが接続されていません。</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>映像がありません</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} は映像をエンコードできませんでした。そちらが Windows の N エディションの場合は、Media Feature Pack をインストールしてください。</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} は映像を作成できませんでした。そちらが Windows の N エディションの場合は、Media Feature Pack をインストールしてください。</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>映像が終了しました</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>この PC では表示できません</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ビデオ用の Windows 標準デコーダーが、この PC では動作しません。Windows の N エディションでは、Media Feature Pack をインストールしてください。</value></data>

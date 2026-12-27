@@ -1407,7 +1407,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Kým beží jadro, drží v pamäti poslednú minútu toho, čo obsahuje nahrávka, pre problém, ktorý nastane raz za večer. Uložiť posledných 60 sekúnd ju otvorí, aby ste si ju prečítali pred uložením.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Uložiť posledných 60 sekúnd</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Písmená a číslice zapisovať ako jeden kláves</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nahrávka zapíše písmenové a číselné klávesy, ktoré žiadne mapovanie ani makro nečíta, ako jeden kláves, každé stlačenie v jeho vlastnom čase. Každý iný kláves a každý kláves, ktorý číta mapovanie alebo makro, sa zapíše tak, ako bol stlačený.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nahrávka zapíše písmenové a číselné klávesy, ktoré žiadne mapovanie, makro ani iné nastavenie nečíta, ako jeden kláves, každé stlačenie v jeho vlastnom čase. Každý iný kláves a každý kláves, ktorý číta mapovanie, makro alebo iné nastavenie, sa zapíše tak, ako bol stlačený.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Čo nahrávať, posledných 60 sekúnd, napísané písmená</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Uložiť snímku</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vaše zariadenia a nastavenia, ako sú teraz, cez rovnakú kontrolu.</value></data>
@@ -2606,7 +2606,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>To z A alebo B, ktoré je vychýlené viac, so znamienkom</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Vyberte zdroj z ľubovoľného zariadenia priradeného k tomuto slotu.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Opačný smer</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Namapovaný je iba kladný (+) smer tejto osi páčky. Kliknutím pridáte invertovaný druhý zdroj pre záporný (−) smer.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>V tomto riadku je namapovaný iba jeden smer. Kliknutím pridáte ten istý vstup znova pre opačný smer.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Prvý zdroj</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Druhý zdroj</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Tretí zdroj</value></data>
@@ -7326,7 +7326,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Žiadny displej</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>K počítaču {0} nie je pripojený žiadny displej.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Žiadny obraz</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal zakódovať obraz. Ak má vydanie N systému Windows, nainštalujte tam Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal vytvoriť obraz. Ak má vydanie N systému Windows, nainštalujte tam Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz sa skončil</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tento počítač ho nedokáže zobraziť</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Vlastný dekodér systému Windows pre video H.264 tu nefunguje. Vo vydaní N systému Windows nainštalujte Media Feature Pack.</value></data>

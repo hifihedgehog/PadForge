@@ -13,8 +13,9 @@ namespace PadForge.Common.Input
     ///
     /// <para>An effect ends at its time, when the macro that owns it lets its
     /// trigger go (the until-release hold), at a Stop Adaptive Trigger Effect,
-    /// or with the engine, which drops the whole store, the macro rumble's
-    /// rule.</para>
+    /// with its controller, or with the engine, which drops the whole store,
+    /// the macro rumble's rule. One with no time also ends once the slot runs
+    /// its macro no more.</para>
     /// </summary>
     public sealed class MacroTriggerEffectState
     {
@@ -26,10 +27,13 @@ namespace PadForge.Common.Input
             public long UntilMs;
             /// <summary>The macro whose trigger release ends it, or null.</summary>
             public object Owner;
+            /// <summary>The macro that plays it, or null when none is
+            /// named.</summary>
+            public object Holder;
         }
 
         private readonly object _lock = new();
-        private readonly int _slot;
+        private volatile int _slot;
         private Entry _left, _right;
         private volatile bool _any;
         private volatile bool _owned;
@@ -53,8 +57,9 @@ namespace PadForge.Common.Input
 
         /// <summary>Plays a block on one side or both. <paramref name="untilMs"/>
         /// is long.MaxValue for a hold with no time. <paramref name="owner"/>
-        /// is the macro for the until-release hold.</summary>
-        public void Play(byte[] block, MacroTriggerEffectSide side, long untilMs, object owner)
+        /// is the macro for the until-release hold. <paramref name="holder"/>
+        /// is the macro that plays it, whatever ends it.</summary>
+        public void Play(byte[] block, MacroTriggerEffectSide side, long untilMs, object owner, object holder = null)
         {
             if (block == null || block.Length < 11) return;
             bool changed = false;
@@ -64,23 +69,24 @@ namespace PadForge.Common.Input
                 // every poll. Only a different program wakes the dispatcher:
                 // the firmware holds what was written.
                 if (side != MacroTriggerEffectSide.Left)
-                    changed |= Set(ref _right, block, untilMs, owner);
+                    changed |= Set(ref _right, block, untilMs, owner, holder);
                 if (side != MacroTriggerEffectSide.Right)
-                    changed |= Set(ref _left, block, untilMs, owner);
+                    changed |= Set(ref _left, block, untilMs, owner, holder);
                 Recount();
             }
             if (changed) Changed?.Invoke(_slot);
         }
 
         // Caller holds the lock. True when the side's program changed.
-        private static bool Set(ref Entry entry, byte[] block, long untilMs, object owner)
+        private static bool Set(ref Entry entry, byte[] block, long untilMs, object owner, object holder)
         {
             if (entry != null && entry.Owner == owner && block.AsSpan(0, 11).SequenceEqual(entry.Block.AsSpan(0, 11)))
             {
                 entry.UntilMs = untilMs;
+                entry.Holder = holder;
                 return false;
             }
-            entry = new Entry { Block = (byte[])block.Clone(), UntilMs = untilMs, Owner = owner };
+            entry = new Entry { Block = (byte[])block.Clone(), UntilMs = untilMs, Owner = owner, Holder = holder };
             return true;
         }
 
@@ -128,7 +134,51 @@ namespace PadForge.Common.Input
             if (changed) Changed?.Invoke(_slot);
         }
 
+        /// <summary>Ends the effects with no time whose macro is none of
+        /// <paramref name="macros"/>, the ones the slot runs: the step or the
+        /// release that ends one never comes then. An effect with a time runs
+        /// it out.</summary>
+        internal void EndHoldsNotOf(MacroItem[] macros)
+        {
+            if (!_any) return;
+            bool changed = false;
+            lock (_lock)
+            {
+                if (Gone(_right)) { _right = null; changed = true; }
+                if (Gone(_left)) { _left = null; changed = true; }
+                if (changed) Recount();
+            }
+            if (changed) Changed?.Invoke(_slot);
+
+            bool Gone(Entry e) => e is { UntilMs: long.MaxValue, Holder: { } holder }
+                && (macros == null || Array.IndexOf(macros, holder) < 0);
+        }
+
         public void Clear() => Stop(MacroTriggerEffectSide.Both);
+
+        /// <summary>Hands the effects over once their macros were made anew.
+        /// <paramref name="anew"/> gives the new one of each, which plays its
+        /// effect from now on.</summary>
+        internal void HandOver(Func<object, object> anew)
+        {
+            lock (_lock)
+            {
+                if (_right != null) _right.Holder = anew(_right.Holder);
+                if (_left != null) _left.Holder = anew(_left.Holder);
+            }
+        }
+
+        /// <summary>Takes the number its controller has once the controllers
+        /// close up. The writers of both numbers hear of what it
+        /// holds.</summary>
+        internal void MoveTo(int slot)
+        {
+            int was = _slot;
+            _slot = slot;
+            if (was == slot || !_any) return;
+            Changed?.Invoke(was);
+            Changed?.Invoke(slot);
+        }
 
         /// <summary>Copies of the blocks live at <paramref name="nowMs"/>,
         /// null for a side with none. An effect past its time ends here.</summary>

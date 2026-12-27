@@ -260,6 +260,125 @@ namespace PadForge.Tests
                 () => ch.SendAsync(new byte[] { 2 }, CancellationToken.None));
         }
 
+        /// <summary>Hands a datagram over on the spot, unless it is told to lose
+        /// it.</summary>
+        private sealed class Wire : IDatagramTransport
+        {
+            internal Wire Other;
+            internal volatile bool Cut;
+            internal int Sent;
+            public Action<byte[]> OnDatagram { get; set; }
+
+            public Task SendAsync(byte[] datagram, CancellationToken ct)
+            {
+                Interlocked.Increment(ref Sent);
+                if (!Cut) Other?.OnDatagram(datagram);
+                return Task.CompletedTask;
+            }
+        }
+
+        /// <summary>A person takes minutes for an answer, and UDP says nothing when the
+        /// other PC goes. A PC that confirms is there, however long it says nothing
+        /// else. One that is silent counts as gone, and what waits for it
+        /// ends.</summary>
+        [Fact]
+        public async Task Arq_ASideThatNoLongerConfirms_HasLeft()
+        {
+            using var cts = new CancellationTokenSource(Bound);
+            Wire there = new(), here = new() { Other = there };
+            there.Other = here;
+            using var a = new UdpControlChannel(here, TimeSpan.FromMilliseconds(20))
+                { AskAgainAfter = TimeSpan.FromMilliseconds(20), SilenceLimit = TimeSpan.FromMilliseconds(400) };
+            using var b = new UdpControlChannel(there, TimeSpan.FromMilliseconds(20));
+            await a.SendAsync([1], cts.Token);
+            var answer = a.ReceiveAsync(cts.Token);
+            // Twice the time a side may be silent.
+            while (Volatile.Read(ref here.Sent) < 41) await Task.Delay(5, cts.Token);
+            Assert.False(a.OtherSideLeft || answer.IsCompleted);
+
+            here.Cut = true;
+            var gone = await Assert.ThrowsAsync<LinkConnectionException>(() => answer);
+            Assert.Equal("The other PC no longer answers.", gone.Message);
+            Assert.True(a.OtherSideLeft);
+            await Assert.ThrowsAsync<LinkConnectionException>(() => a.SendAsync([2], cts.Token));
+        }
+
+        /// <summary>Another call waits for this one, so the other side is asked at once
+        /// whether it is there. One that is confirms again, also when it is done.
+        /// One that says nothing has left, long before a silent side counts as gone
+        /// by itself. A side that is done, or whose other side has confirmed nothing
+        /// yet, asks nobody.</summary>
+        [Fact]
+        public async Task Arq_ASideThatIsAsked_AnswersOrHasLeft()
+        {
+            using var cts = new CancellationTokenSource(Bound);
+            Wire there = new(), here = new() { Other = there };
+            there.Other = here;
+            using var a = new UdpControlChannel(here, TimeSpan.FromMilliseconds(20));
+            using var b = new UdpControlChannel(there, TimeSpan.FromMilliseconds(20));
+            Assert.True(await a.AnswersAsync());
+            Assert.Equal(0, here.Sent);
+            await a.SendAsync([1], cts.Token);
+            await b.SendAsync([2], cts.Token);
+            Assert.Equal(new byte[] { 2 }, await a.ReceiveAsync(cts.Token));
+            var more = a.ReceiveAsync(cts.Token);
+            Assert.True(await a.AnswersAsync());
+            b.Dispose();
+            Assert.True(await a.AnswersAsync());
+            Assert.False(more.IsCompleted);
+
+            there.Cut = true;
+            int sent = there.Sent;
+            Assert.True(await b.AnswersAsync());
+            Assert.Equal(sent, there.Sent);
+            Assert.False(await a.AnswersAsync());
+            Assert.True(a.OtherSideLeft && a.WentSilent);
+            Assert.Equal("The other PC no longer answers.", (await Assert.ThrowsAsync<LinkConnectionException>(() => more)).Message);
+            Assert.False(await a.AnswersAsync());
+        }
+
+        /// <summary>A side that says it leaves is gone, and it is not one that went
+        /// silent. When it says so in answer, somebody was there.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task Arq_ASideThatSaysItLeaves_HasNotGoneSilent(bool whileAsked)
+        {
+            using var cts = new CancellationTokenSource(Bound);
+            Wire there = new(), here = new() { Other = there };
+            there.Other = here;
+            using var a = new UdpControlChannel(here);
+            using var b = new UdpControlChannel(there);
+            await a.SendAsync([1], cts.Token);
+            if (whileAsked) here.Other = new Wire { OnDatagram = _ => b.Leave() };
+            else b.Leave();
+            Assert.Equal(whileAsked, await a.AnswersAsync());
+            Assert.True(a.OtherSideLeft);
+            Assert.False(a.WentSilent);
+        }
+
+        /// <summary>The next call of the same two PCs has the same channel number. A
+        /// call that has ended confirms again what it had, and never takes the next
+        /// one's first message for its own.</summary>
+        [Fact]
+        public async Task Arq_ADoneChannel_ConfirmsWhatItHad_AndNoOtherCallsMessage()
+        {
+            var wire = new Wire();
+            var channel = new UdpControlChannel(wire);
+            void Comes(byte seq, params byte[] message) => channel.OnDatagram([UdpControlChannel.TagData, 0, 0, 0, 0, 0, 0, 0, seq, .. message]);
+            Comes(0, 1, 2);
+            Assert.Equal(new byte[] { 1, 2 }, await channel.ReceiveAsync(CancellationToken.None));
+            Assert.Equal(1, wire.Sent);
+            channel.Dispose();
+            Comes(0, 1, 2);
+            Assert.Equal(2, wire.Sent);
+            Comes(0, 3, 4);
+            Assert.Equal(2, wire.Sent);
+            Comes(1, 5);
+            Assert.Equal(3, wire.Sent);
+            await Assert.ThrowsAsync<LinkConnectionException>(() => channel.ReceiveAsync(CancellationToken.None));
+        }
+
         // ── NAT mapping lifetime (#294 field failure 2026-08-10) ──
 
         [Fact]

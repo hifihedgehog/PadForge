@@ -478,7 +478,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Thaum lub engine khiav, nws tuav hauv memory feeb kawg ntawm yam ib qho kev kaw muaj, rau ib qho teeb meem uas tshwm ib zaug ib hmo. Khaws 60 vib nas this kawg qhib nws kom koj nyeem ua ntej koj khaws nws.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Khaws 60 vib nas this kawg</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Sau cov tsiaj ntawv thiab tus lej uas ntaus ua ib lub key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ib qho kev kaw sau cov key tsiaj ntawv thiab tus lej uas tsis muaj mapping los sis macro twg nyeem ua ib lub key, txhua zaus nias raws nws lub sij hawm. Txhua lwm lub key, thiab txhua lub key uas ib qho mapping los sis macro nyeem, raug sau raws li nias.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ib qho kev kaw sau cov key tsiaj ntawv thiab tus lej uas tsis muaj mapping, macro los sis lwm qhov teeb tsa twg nyeem ua ib lub key, txhua zaus nias raws nws lub sij hawm. Txhua lwm lub key, thiab txhua lub key uas ib qho mapping, macro los sis lwm qhov teeb tsa nyeem, raug sau raws li nias.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Yam yuav kaw, 60 vib nas this kawg, cov tsiaj ntawv uas ntaus</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Khaws ib daim snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, koj cov khoom siv thiab kev teeb tsa raws li lawv nyob tam sim no, los ntawm tib qho kev tshuaj xyuas.</value></data>
@@ -1274,7 +1274,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Tus twg ntawm A los yog B raug thawb hnyav dua, nrog lub cim</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Xaiv source los ntawm ib yam khoom siv twg uas muab rau slot no.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Sab tod</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Tsuas yog sab ntxiv (+) ntawm lub stick axis no thiaj muaj mapping. Nyem los ntxiv ib tus source thib ob uas thim rov qab rau sab rho (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Tsuas yog ib sab ntawm kab no thiaj muaj mapping. Nyem los ntxiv tib qho input ntawd dua rau sab tod.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Thawj source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Source thib ob</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Source thib peb</value></data>
@@ -5623,7 +5623,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsis muaj vijtsam</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tsis muaj vijtsam txuas rau.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsis muaj duab</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} encode tsis tau cov duab. Yog nws siv Windows N edition, nruab Media Feature Pack rau ntawm qhov ntawd.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ua tsis tau cov duab. Yog nws siv Windows N edition, nruab Media Feature Pack rau ntawm qhov ntawd.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Cov duab xaus lawm</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Lub PC no qhia tsis tau cov duab</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows tus kheej lub decoder rau video H.264 tsis ua haujlwm ntawm no. Ntawm Windows N edition, nruab Media Feature Pack.</value></data>

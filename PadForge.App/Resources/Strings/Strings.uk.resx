@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Поки працює рушій, тримає в пам'яті останню хвилину того, що містить запис, для проблеми, яка трапляється раз на вечір. «Зберегти останні 60 секунд» відкриває її, щоб ви прочитали, перш ніж зберегти.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Зберегти останні 60 секунд</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Записувати набрані літери та цифри як одну клавішу</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запис фіксує літерні та цифрові клавіші, які не читає жодне зіставлення чи макрос, як одну клавішу, кожне натискання у свій час. Кожна інша клавіша і кожна клавіша, яку читає зіставлення чи макрос, записується як натиснута.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запис фіксує літерні та цифрові клавіші, які не читає жодне зіставлення, макрос чи інше налаштування, як одну клавішу, кожне натискання у свій час. Кожна інша клавіша і кожна клавіша, яку читає зіставлення, макрос чи інше налаштування, записується як натиснута.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Що записувати, останні 60 секунд, набрані літери</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Зберегти знімок</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ваші пристрої та налаштування такими, як зараз, з тим самим переглядом.</value></data>
@@ -2472,7 +2472,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Те з A чи B, що натиснуто сильніше, зі знаком</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Виберіть джерело з будь-якого пристрою, призначеного цьому слоту.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Протилежний напрямок</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Прив'язано лише додатний (+) напрямок цієї осі стіка. Клацніть, щоб додати інвертоване друге джерело для від'ємного (−) напрямку.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Прив'язано лише один напрямок цього рядка. Клацніть, щоб додати той самий вхід ще раз для протилежного напрямку.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Перше джерело</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Друге джерело</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Третє джерело</value></data>
@@ -7197,7 +7197,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Немає дисплея</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>До {0} не підключено жодного дисплея.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Немає зображення</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не може закодувати зображення. Якщо там випуск N Windows, установіть на тому ПК Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не може створити зображення. Якщо там випуск N Windows, установіть на тому ПК Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Зображення завершилося</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Цей ПК не може це показати</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Власний декодер Windows для відео H.264 тут не працює. У випуску N Windows установіть Media Feature Pack.</value></data>

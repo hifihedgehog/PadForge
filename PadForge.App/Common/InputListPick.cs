@@ -17,13 +17,14 @@ namespace PadForge.Common
     }
 
     /// <summary>
-    /// A pick in a list of inputs ends the recording for the input it sets,
-    /// and the next press replaces nothing. The setters do that for a pick
-    /// that changes the input. A pick of the entry the list already shows
-    /// changes nothing, so WPF raises nothing for it and no setter runs
-    /// (dotnet/wpf ComboBox.NotifyComboBoxItemMouseUp and
-    /// KeyboardCloseDropDown), and the press that came next replaced what the
-    /// user had just picked. So the item itself says it was picked.
+    /// A pick in a list of inputs, or in the list of an input's directions,
+    /// ends the recording for the input it sets, and the next press replaces
+    /// nothing. The setters do that for a pick that changes the input. A pick
+    /// of the entry the list already shows changes nothing, so WPF raises
+    /// nothing for it and no setter runs (dotnet/wpf
+    /// ComboBox.NotifyComboBoxItemMouseUp and KeyboardCloseDropDown), and the
+    /// next press would replace what the user has just picked. So the item
+    /// itself says it was picked.
     /// </summary>
     internal static class InputListPick
     {
@@ -43,7 +44,8 @@ namespace PadForge.Common
         private static void Picked(ComboBoxItem item)
         {
             if (ItemsControl.ItemsControlFromItemContainer(item) is not ComboBox list) return;
-            var set = list.GetBindingExpression(Selector.SelectedItemProperty) ?? list.GetBindingExpression(Selector.SelectedValueProperty);
+            var set = list.GetBindingExpression(Selector.SelectedItemProperty) ?? list.GetBindingExpression(Selector.SelectedValueProperty)
+                ?? list.GetBindingExpression(Selector.SelectedIndexProperty);
             if (set != null) (set.ResolvedSource as IRecordedInputs)?.EndRecording(set.ResolvedSourcePropertyName);
             else (Window.GetWindow(list) as IRecordedInputs)?.EndRecording(list.Name);
         }

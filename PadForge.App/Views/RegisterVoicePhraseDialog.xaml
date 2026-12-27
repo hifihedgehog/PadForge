@@ -22,6 +22,7 @@
              moment when its phrase is heard and fires. -->
         <Style x:Key="PhraseItem" TargetType="ListBoxItem" BasedOn="{StaticResource DialogListItem}">
             <Setter Property="AutomationProperties.Name" Value="{Binding Phrase, TargetNullValue=''}"/>
+            <Setter Property="AutomationProperties.HelpText" Value="{Binding Unheard, TargetNullValue=''}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsActive}" Value="True">
                     <Setter Property="Background" Value="{DynamicResource EmberCardPickBrush}"/>
@@ -96,7 +97,22 @@
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="{Binding Phrase}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <StackPanel VerticalAlignment="Center" Margin="0,6">
+                                    <TextBlock Text="{Binding Phrase}" TextTrimming="CharacterEllipsis"/>
+                                    <!-- Under a phrase that is never heard. -->
+                                    <TextBlock Text="{Binding Unheard}" FontSize="13" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Unheard}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
                                 <TextBlock Grid.Column="1" Margin="12,0" Text="{Binding Name}" Style="{StaticResource DialogNote}"
                                            VerticalAlignment="Center" TextWrapping="NoWrap"/>
                                 <Button Grid.Column="2" Style="{StaticResource DialogSmallQuietButton}"

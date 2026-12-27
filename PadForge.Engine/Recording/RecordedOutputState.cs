@@ -40,6 +40,10 @@ namespace PadForge.Engine.Recording
 
         // The keyboard and mouse lane.
         public readonly ulong[] Keys = new ulong[KeyWords];
+        /// <summary>The letter or number among <see cref="Keys"/> that the
+        /// on-screen keyboard typed, or 0, for each word as the capture hands
+        /// it along. A file holds none.</summary>
+        public readonly int[] TypedKeys = new int[KeyWords];
         public int MouseButtons;
         public short MoveX, MoveY, Scroll, ScrollH;
         public float AbsoluteX, AbsoluteY;
@@ -73,6 +77,7 @@ namespace PadForge.Engine.Recording
             Array.Clear(RawButtons);
             for (int i = 0; i < RawHats.Length; i++) RawHats[i] = -1;
             Array.Clear(Keys);
+            Array.Clear(TypedKeys);
             MouseButtons = 0;
             MoveX = MoveY = Scroll = ScrollH = 0;
             AbsoluteX = AbsoluteY = 0f;
@@ -99,6 +104,7 @@ namespace PadForge.Engine.Recording
             Array.Copy(RawButtons, dst.RawButtons, RawButtonWords);
             Array.Copy(RawHats, dst.RawHats, RawHatCount);
             Array.Copy(Keys, dst.Keys, KeyWords);
+            Array.Copy(TypedKeys, dst.TypedKeys, KeyWords);
             dst.MouseButtons = MouseButtons;
             dst.MoveX = MoveX; dst.MoveY = MoveY; dst.Scroll = Scroll; dst.ScrollH = ScrollH;
             dst.AbsoluteX = AbsoluteX; dst.AbsoluteY = AbsoluteY; dst.AbsoluteFlags = AbsoluteFlags;

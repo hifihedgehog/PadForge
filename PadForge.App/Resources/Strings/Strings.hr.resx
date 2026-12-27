@@ -1306,7 +1306,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Dok mehanizam radi, drži u memoriji posljednju minutu onoga što sadrži snimka, za problem koji se javi jednom u večeri. Spremi posljednjih 60 sekundi otvara je da je pročitate prije spremanja.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Spremi posljednjih 60 sekundi</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Zapiši upisana slova i brojeve kao jednu tipku</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Snimka zapisuje slovne i brojčane tipke koje nijedno mapiranje ni makronaredba ne čita kao jednu tipku, svaki pritisak u svoje vrijeme. Svaka druga tipka i svaka tipka koju čita mapiranje ili makronaredba zapisuje se kako je pritisnuta.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Snimka zapisuje slovne i brojčane tipke koje nijedno mapiranje, makronaredba ni druga postavka ne čita kao jednu tipku, svaki pritisak u svoje vrijeme. Svaka druga tipka i svaka tipka koju čita mapiranje, makronaredba ili druga postavka zapisuje se kako je pritisnuta.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Što snimati, posljednjih 60 sekundi, upisana slova</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Spremi snimku stanja</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vaši uređaji i postavke kakvi su sada, kroz isti pregled.</value></data>
@@ -2477,7 +2477,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Onaj od A i B koji je jače pritisnut, s predznakom</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Odaberite izvor s bilo kojeg uređaja dodijeljenog ovom utoru.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Suprotni smjer</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Mapiran je samo pozitivni (+) smjer ove osi palice. Kliknite da biste dodali drugi, obrnuti izvor za negativni (−) smjer.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Mapiran je samo jedan smjer ovog retka. Kliknite da biste isti ulaz ponovno dodali za suprotni smjer.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Prvi izvor</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Drugi izvor</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Treći izvor</value></data>
@@ -7203,7 +7203,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nema zaslona</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Na računalo {0} nije priključen nijedan zaslon.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nema slike</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalo {0} nije moglo kodirati sliku. Ako ima izdanje N sustava Windows, ondje instalirajte Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalo {0} nije moglo stvoriti sliku. Ako ima izdanje N sustava Windows, ondje instalirajte Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Slika je završila</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ovo računalo ne može prikazati sliku</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Vlastiti dekoder sustava Windows za H.264 videozapise ovdje ne radi. Na izdanju N sustava Windows instalirajte Media Feature Pack.</value></data>

@@ -206,7 +206,8 @@ $map = @{
     "settings-record-problem"         = "settings-record-problem"
     "settings-theme-builder"          = "settings-theme-builder"
     # 7.0.0: Remote Play in PadForge, on its page and on another PC, the
-    # game's color, and a menu that a macro or a cell opens.
+    # game's color, a menu that a macro or a cell opens, a mouse that steers
+    # and the SDL Mapping card.
     "extras-remote-play"              = "extras-remote-play"
     "extras-remote-play-zerotier"     = "extras-remote-play-zerotier"
     "extras-remote-play-more"         = "extras-remote-play-more"
@@ -230,6 +231,8 @@ $map = @{
     "pad-lighting-game-color"         = "pad-lighting-game-color"
     "macro-open-menu"                 = "macro-open-menu"
     "menu-open-menu-cell"             = "menu-open-menu-cell"
+    "pad-mouse-steering"              = "pad-mouse-steering"
+    "devices-sdl-mapping"             = "devices-sdl-mapping"
     # Captured before 6.0.0 and encoded one file at a time at a release prep,
     # each under its PNG's own name. Mapped so a full conversion refreshes
     # them with the rest.

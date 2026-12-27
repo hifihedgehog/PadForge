@@ -1428,6 +1428,7 @@
   <data name="Pad_Formula_Preset_BothPressed_Tooltip" xml:space="preserve"><value>Isebenza kuphela xa A no-B zombini zicinezelwe</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Khetha umthombo kuso nasiphi na isixhobo esabelwe kule slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Icala elichaseneyo</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Linye kuphela icala lalo mqolo elinemephu. Cofa ukuze wongeze kwa elo galelo kwakhona kwicala elichaseneyo.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Umthombo wokuqala</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Umthombo wesibini</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Umthombo wesithathu</value></data>
@@ -5302,7 +5303,7 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Akukho sikrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ayinasikrini siqhagamshelweyo.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Akukho mfanekiso</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga uku-encode umfanekiso. Ukuba inoshicilelo lwe-N lwe-Windows, faka i-Media Feature Pack apho.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenza umfanekiso. Ukuba inoshicilelo lwe-N lwe-Windows, faka i-Media Feature Pack apho.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Umfanekiso uphelile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Le PC ayikwazi ukuwubonisa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I-decoder ye-Windows yevidiyo ye-H.264 ayisebenzi apha. Kushicilelo lwe-N lwe-Windows, faka i-Media Feature Pack.</value></data>
@@ -5443,4 +5444,5 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Igophe lempendulo</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Indlela ithowuni nganye ekhula ngayo ukusuka kokona kungcangcazela kubuthathaka ukuya kokona kunamandla. U-1 ngumgca othe ngqo. Amaxabiso asezantsi enza ukungcangcazela okubuthathaka nokuphakathi kube namandla ngakumbi aze akushiye ukungcangcazela okupheleleyo kunjalo.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Seta kwakhona igophe lempendulo</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Irekhodi ibhala amaqhosha oonobumba namanani ekungekho mephu, makhro okanye setingi yimbi iwafundayo njengeqhosha elinye, ucinezelo ngalunye ngexesha lalo. Onke amanye amaqhosha, nawo onke amaqhosha afundwa yimephu, yimakhro okanye yenye isetingi, abhalwa njengoko ecinezelwe.</value></data>
 </root>

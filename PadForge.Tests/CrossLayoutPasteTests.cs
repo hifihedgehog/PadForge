@@ -1040,7 +1040,7 @@ namespace PadForge.Tests
             {
                 // The move is the one a change of the slot's profile makes.
                 foreach (string raw in new[] { "RawBtn0", "RawBtn6", "RawBtn8", "RawBtn14", "RawAxis2", "RawPov0Up", "GyroTiltRange" })
-                    Assert.Equal(NintendoPreviewMap.TranslateRawTarget(raw, from, to), wire(raw));
+                    Assert.Equal(NintendoPreviewMap.TranslateRawTarget(raw, from, to), wire.Of(raw));
             }
         }
 
@@ -1285,6 +1285,58 @@ namespace PadForge.Tests
             // The device's record names its settings by their checksum, and
             // follows it once the entries have moved.
             Assert.Equal(own.PadSettingChecksum, record.PadSettingChecksum);
+        }
+
+        /// <summary>The 2015 Steam Controller's one right click is the right
+        /// stick's click and the right pad's. A copy of its slot onto a wire
+        /// that has both gives a gamepad's stick click to the stick: the row,
+        /// the device's own entry with its deadzone, and the opposite
+        /// pair.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ACopyOfThe2015ControllersRightClickLandsOnTheStick(bool copyFrom)
+        {
+            Arrange(Extended, Extended);
+            Profile(SourceSlot, "steam-controller");
+            Profile(TargetSlot, "steam-deck");
+            SetRows(SourceSlot, Row("RawBtn13", Source(SourcePad, "Button 9")));
+            (SettingsManager.SlotMappingSets[SourceSlot].SocdMode, SettingsManager.SlotMappingSets[SourceSlot].SocdPairs) = ("LastWins", "8:13");
+            Reload(SourceSlot);
+            _vm.Pads[SourceSlot].Mappings.Single(m => m.TargetSettingName == "RawBtn13").MappingDeadZone = 35;
+            AutosavePush();
+
+            Transfer(copyFrom);
+
+            var target = SettingsManager.SlotMappingSets[TargetSlot];
+            Assert.Equal("Button 9", Assert.Single(BaseRow(TargetSlot, "RawBtn9").Sources).Descriptor);
+            Assert.DoesNotContain(target.Rows, r => r.Target == "RawBtn17" && r.Sources.Count > 0);
+            Assert.Equal("8:9", target.SocdPairs);
+            var own = SettingsManager.FindSettingByInstanceGuidAndSlot(TargetPad, TargetSlot).GetPadSetting();
+            Assert.Equal(("Button 9", ""), (own.GetRawMapping("RawBtn9"), own.GetRawMapping("RawBtn17")));
+            Assert.Equal(("35", ""), (own.GetMappingDeadZone("RawBtn9"), own.GetMappingDeadZone("RawBtn17")));
+        }
+
+        /// <summary>A right stick click copied from another layout onto the 2015
+        /// Steam Controller's right click is the stick's on the next preset,
+        /// with an input of the user's as well.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ACopiedRightStickClickStaysTheSticksPastThe2015Controller(bool copyFrom)
+        {
+            Arrange(Xbox, Extended);
+            Profile(TargetSlot, "steam-controller");
+            SetRows(SourceSlot, Row("RightThumbButton", Source(SourcePad, "Button 12")));
+            AutosavePush();
+            Transfer(copyFrom);
+            AutosavePush();
+            Assert.Equal("Button 12", Assert.Single(BaseRow(TargetSlot, "RawBtn13").Sources).Descriptor);
+
+            _vm.Pads[TargetSlot].ProfileId = "steam-deck";
+
+            Assert.Equal("Button 12", Assert.Single(BaseRow(TargetSlot, "RawBtn9").Sources).Descriptor);
+            Assert.DoesNotContain(SettingsManager.SlotMappingSets[TargetSlot].Rows, r => r.Target == "RawBtn17" && r.Sources.Count > 0);
         }
 
         /// <summary>A device's own slice of rows is named on the wire of the

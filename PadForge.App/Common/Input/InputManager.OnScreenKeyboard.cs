@@ -1407,26 +1407,36 @@ namespace PadForge.Common.Input
             return null;
         }
 
-        /// <summary>The label set of the first held controller: SDL's face
-        /// labels (Cross south on PlayStation, B south on Nintendo, A south
-        /// with X east on GameCube), else the vendor, else Xbox.</summary>
+        /// <summary>SDL's face labels of a controller as a label set: Cross
+        /// south on PlayStation, B south on Nintendo, A south with X east on
+        /// GameCube. Another PC's controller has those of its own PC's SDL.
+        /// Null where there are none.</summary>
+        internal static OskFamily? LabelsOf(ISdlInputDevice device)
+        {
+            if (device is PadForge.Engine.RemoteLink.RemotePeerDevice peer)
+                return peer.Info.LabelFamily > 0 ? (OskFamily)(peer.Info.LabelFamily - 1) : null;
+            if (device is not SdlDeviceWrapper w) return null;
+            switch (w.FaceButtonLabel(SDL3.SDL.SDL_GAMEPAD_BUTTON_SOUTH))
+            {
+                case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_CROSS: return OskFamily.PlayStation;
+                case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_B: return OskFamily.Nintendo;
+                case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_A:
+                    return w.FaceButtonLabel(SDL3.SDL.SDL_GAMEPAD_BUTTON_EAST) == SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_X
+                        ? OskFamily.GameCube : OskFamily.Xbox;
+            }
+            return null;
+        }
+
+        /// <summary>The label set of the first held controller: its face
+        /// labels (<see cref="LabelsOf"/>), else the vendor, else
+        /// Xbox.</summary>
         private static OskFamily FamilyOf(Guid[] guids)
         {
             foreach (var g in guids)
             {
                 var ud = FindUserDevice(g);
                 if (ud == null) continue;
-                if (ud.Device is SdlDeviceWrapper w)
-                {
-                    switch (w.FaceButtonLabel(SDL3.SDL.SDL_GAMEPAD_BUTTON_SOUTH))
-                    {
-                        case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_CROSS: return OskFamily.PlayStation;
-                        case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_B: return OskFamily.Nintendo;
-                        case SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_A:
-                            return w.FaceButtonLabel(SDL3.SDL.SDL_GAMEPAD_BUTTON_EAST) == SDL3.SDL.SDL_GAMEPAD_BUTTON_LABEL_X
-                                ? OskFamily.GameCube : OskFamily.Xbox;
-                    }
-                }
+                if (LabelsOf(ud.Device) is { } labels) return labels;
                 if (ud.VendorId == 0x054C) return OskFamily.PlayStation;
                 if (ud.VendorId == 0x057E) return OskFamily.Nintendo;
                 return OskFamily.Xbox;

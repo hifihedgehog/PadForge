@@ -1129,6 +1129,40 @@ namespace PadForge.Tests
             Assert.True(checkedProfiles >= 13, $"only {checkedProfiles} profiles checked");
         }
 
+        /// <summary>Slot 0 with one gamepad on it. The pass that asks for a
+        /// layer always runs for a controller of the slot, and a chord's
+        /// "(Any Device)" second button is read on those.</summary>
+        private sealed class PadOnSlotZero : IDisposable
+        {
+            private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+            private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+            private readonly UserDevice _pad = new()
+            {
+                InstanceGuid = new Guid("13ea3b23-bb17-802d-f268-c194414535f8"),
+                CapType = InputDeviceType.Gamepad,
+                IsOnline = true,
+            };
+
+            public PadOnSlotZero()
+            {
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices.Items.Add(_pad);
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = _pad.InstanceGuid, MapTo = 0 });
+            }
+
+            /// <summary>The layer the pass finds with the gamepad in
+            /// <paramref name="state"/>.</summary>
+            public string Layer(MappingSet set, CustomInputState state)
+            {
+                _pad.InputState = state;
+                return InputManager.ResolveActiveLayerMask(0, set, state, _pad.InstanceGuid.ToString());
+            }
+
+            public void Dispose()
+                => (SettingsManager.UserSettings, SettingsManager.UserDevices) = (_settings, _devices);
+        }
+
         /// <summary>The mechanism above, driven through the REAL resolver
         /// rather than asserted: hold one leg of the chord and the other
         /// button's binding must survive. A same-window positive control
@@ -1137,14 +1171,14 @@ namespace PadForge.Tests
         [Fact]
         public void HoldingOneChordLeg_LeavesTheOtherButtonsBindingAlive()
         {
-            var ProbeGuid = new Guid("13ea3b23-bb17-802d-f268-c194414535f8");
+            using var pad = new PadOnSlotZero();
             var set = SetOf("wasd");
             var quiet = set.ShiftActivators.Single(a => a.LayerMask == "Quiet");
 
             var state = new PadForge.Engine.CustomInputState();
             // Start alone: the gesture's second leg, held by itself.
             state.Buttons[7] = true;   // Gamepad ButtonStart -> Button 7
-            InputManager.ResolveActiveLayerMask(0, set, state, ProbeGuid.ToString());
+            pad.Layer(set, state);
             Assert.False(
                 InputManager.IsSourceSuppressedPostpone(0, "", "Gamepad ButtonStart"),
                 "Start alone is swallowed, so its ordinary binding is dead");
@@ -1152,7 +1186,7 @@ namespace PadForge.Tests
             // Positive control, same window: both legs held IS the gesture,
             // and then the engine does consume them.
             state.Buttons[10] = true;  // Gamepad ButtonGuide -> Button 10
-            InputManager.ResolveActiveLayerMask(0, set, state, ProbeGuid.ToString());
+            pad.Layer(set, state);
             Assert.True(
                 InputManager.IsSourceSuppressedPostpone(0, "", quiet.Descriptor),
                 "the harness cannot observe suppression at all, so the check above proves nothing");
@@ -1228,7 +1262,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheSilenceGesture_EngagesTheQuietLayer_AndOneLegAlone_DoesNot()
         {
-            var probe = new Guid("13ea3b23-bb17-802d-f268-c194414535f8").ToString();
+            using var pad = new PadOnSlotZero();
             var set = SetOf("wasd");
             var quiet = set.ShiftActivators.Single(a => a.LayerMask == "Quiet");
             int holdMs = quiet.DelayMs + 250;
@@ -1236,13 +1270,13 @@ namespace PadForge.Tests
             // Negative control: Start alone, held past the delay.
             var lone = new PadForge.Engine.CustomInputState();
             lone.Buttons[7] = true;                        // Start
-            InputManager.ResolveActiveLayerMask(0, set, lone, probe);
+            pad.Layer(set, lone);
             System.Threading.Thread.Sleep(holdMs);
-            Assert.Equal("Base", InputManager.ResolveActiveLayerMask(0, set, lone, probe));
+            Assert.Equal("Base", pad.Layer(set, lone));
 
             // Release, so the toggle sees a clean rising edge for the chord.
             var idle = new PadForge.Engine.CustomInputState();
-            InputManager.ResolveActiveLayerMask(0, set, idle, probe);
+            pad.Layer(set, idle);
 
             var chord = new PadForge.Engine.CustomInputState();
             chord.Buttons[7] = true;                       // Start
@@ -1250,13 +1284,13 @@ namespace PadForge.Tests
             try
             {
                 // The gesture: both legs, held past the delay.
-                InputManager.ResolveActiveLayerMask(0, set, chord, probe);
+                pad.Layer(set, chord);
                 System.Threading.Thread.Sleep(holdMs);
-                Assert.Equal("Quiet", InputManager.ResolveActiveLayerMask(0, set, chord, probe));
+                Assert.Equal("Quiet", pad.Layer(set, chord));
 
                 // It is a TOGGLE: the layer outlives the release.
-                InputManager.ResolveActiveLayerMask(0, set, idle, probe);
-                Assert.Equal("Quiet", InputManager.ResolveActiveLayerMask(0, set, idle, probe));
+                pad.Layer(set, idle);
+                Assert.Equal("Quiet", pad.Layer(set, idle));
             }
             finally
             {
@@ -1264,12 +1298,12 @@ namespace PadForge.Tests
                 // test that runs after this one. The activator runtime and the
                 // published per-slot mask are process-global, so a test that
                 // engages a layer owns putting it back.
-                InputManager.ResolveActiveLayerMask(0, set, chord, probe);
+                pad.Layer(set, chord);
                 System.Threading.Thread.Sleep(holdMs);
-                InputManager.ResolveActiveLayerMask(0, set, chord, probe);
-                InputManager.ResolveActiveLayerMask(0, set, idle, probe);
+                pad.Layer(set, chord);
+                pad.Layer(set, idle);
                 // And drop the slot's published sets entirely.
-                InputManager.ResolveActiveLayerMask(0, new MappingSet(), idle, probe);
+                pad.Layer(new MappingSet(), idle);
             }
         }
 

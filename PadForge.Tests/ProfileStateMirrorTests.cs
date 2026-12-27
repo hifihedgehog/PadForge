@@ -261,6 +261,34 @@ namespace PadForge.Tests
             Assert.Equal(0, p.DeviceSlotConfigs[0].SlotIndex);
         }
 
+        /// <summary>An older PadForge left the macros and settings of a
+        /// deleted controller in its profiles, at the number it had. They go to
+        /// no other controller when the rest close up over that number. A
+        /// device there keeps its settings and is on none.</summary>
+        [Fact]
+        public void Compaction_GivesNothingOfADeletedControllerToTheNext()
+        {
+            var (p, map) = ArrangeGappyProfile();
+            var (gone, moved, none) = (new ProfileEntry { MapTo = 0 }, new ProfileEntry { MapTo = 3 }, new ProfileEntry { MapTo = -1 });
+            p.Entries = new[] { gone, moved, none };
+            p.Macros = new[] { new MacroData { PadIndex = 0, Name = "Deleted" }, new MacroData { PadIndex = 3, Name = "Rapid Fire" } };
+            p.DeviceSlotConfigs = new[] { 0, 3 }.Select(i => new PadForge.ViewModels.DeviceSlotConfigData { SlotIndex = i, DeviceGuid = i == 3 ? PadGuid : Guid.Empty }).ToArray();
+            p.ExtendedConfigs = new[] { 0, 3 }.Select(i => new PadForge.ViewModels.ExtendedSlotConfigData { SlotIndex = i, ButtonCount = i }).ToArray();
+            p.MidiConfigs = new[] { 0, 3 }.Select(i => new PadForge.ViewModels.MidiSlotConfigData { SlotIndex = i, Channel = i }).ToArray();
+            p.KbmConfigs = new[] { 0, 3 }.Select(i => new PadForge.ViewModels.KbmSlotConfigData { SlotIndex = i, SocdMode = $"{i}" }).ToArray();
+            p.XboxSlotOrder = new[] { 0, 3 };
+
+            InputService.CompactProfileDataInPlace(p, map, InputManager.MaxPads);
+
+            Assert.Equal((-1, 0, -1), (gone.MapTo, moved.MapTo, none.MapTo));
+            Assert.Equal(new[] { (0, "Rapid Fire") }, p.Macros.Select(m => (m.PadIndex, m.Name)));
+            Assert.Equal(new[] { (0, PadGuid) }, p.DeviceSlotConfigs.Select(c => (c.SlotIndex, c.DeviceGuid)));
+            Assert.Equal(new[] { (0, 3) }, p.ExtendedConfigs.Select(c => (c.SlotIndex, c.ButtonCount)));
+            Assert.Equal(new[] { (0, 3) }, p.MidiConfigs.Select(c => (c.SlotIndex, c.Channel)));
+            Assert.Equal(new[] { (0, "3") }, p.KbmConfigs.Select(c => (c.SlotIndex, c.SocdMode)));
+            Assert.Equal(new[] { 0 }, p.XboxSlotOrder);
+        }
+
         [Fact]
         public void Compaction_LeavesLegacyNullMappingSetsNull()
         {

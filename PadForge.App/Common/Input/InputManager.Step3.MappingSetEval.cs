@@ -81,6 +81,40 @@ namespace PadForge.Common.Input
                 if (key.Slot == slotIndex) _stickTrimStates.TryRemove(key, out _);
         }
 
+        /// <summary>Takes what the rows of a controller keep from pass to pass
+        /// along to its new number when the controllers behind a deleted one
+        /// close up: the Toggles, ramps and wheels of its sources, the wheels
+        /// its macros and menus read, the levels its sticks trimmed, the
+        /// presses its bounded inputs hold and the poses its motion is read
+        /// against. The number it leaves keeps nothing. The caller holds the
+        /// pass off (<see cref="EnterMenuPublication"/>) and goes from the
+        /// lowest number up, so nothing is kept at the number a controller
+        /// takes: the one that had it is gone or has moved on.</summary>
+        internal static void MoveRowStates(int was, int now)
+        {
+            foreach (var kept in new[] { _slotSourceKindRuntime, _travelReadRuntimes })
+            {
+                Swap(kept, was, now);
+                kept[now]?.MoveSlot(was, now);
+                kept[was]?.Clear();
+            }
+            foreach (var (key, trim) in _stickTrimStates)
+                if (key.Slot == was && _stickTrimStates.TryRemove(key, out _))
+                    _stickTrimStates[(now, key.Target, key.Layer)] = trim;
+            BoundedReads.MoveSlot(was, now);
+            SourceCoercion.MoveSlot(was, now);
+        }
+
+        /// <summary>Forgets the resting grips the motion of a controller was
+        /// read against, as it is gone. The next controller at its number takes
+        /// the pose its device rests in then. The caller holds the pass off
+        /// (<see cref="EnterMenuPublication"/>).</summary>
+        internal static void ForgetRestingGrips(int slot)
+        {
+            _slotSourceKindRuntime[slot].ResetMotionNeutral();
+            SourceCoercion.ForgetRestingGrips(slot);
+        }
+
         // ─────────────────────────────────────────────
         //  Stick-trim combine state (#155)
         //
@@ -885,63 +919,46 @@ namespace PadForge.Common.Input
         internal static bool IsSourceSuppressedPostpone(int slotIndex, string deviceGuid, string descriptor)
         {
             if (slotIndex < 0 || slotIndex >= _suppressedSourcesBySlot.Length) return false;
-            string canon = null;
-            string guid = deviceGuid ?? "";
-            var set = _suppressedSourcesBySlot[slotIndex];
-            if (set != null && set.Count != 0)
-            {
-                // Key shape mirrors the population loop below.
-                // Tuple key: no per-call string concat on the poll path
-                // (this runs per source per row per tick while an activator
-                // is held). Both member strings already exist.
-                canon = CanonicalPostponeDescriptor(descriptor);
-                if (set.Contains((guid, canon))) return true;
-                // The two directions AddPostponeKey documents, and ONLY those
-                // two. They need separate keys: sharing the empty string for
-                // both made a pinned activator on pad A suppress pad B's
-                // identically-spelled button on the same slot, since B's
-                // fallback could not tell A's twin from an authored
-                // any-device key. Descriptors are device-agnostic strings
-                // ("Button 4"), so that collision is the normal case on a
-                // multi-device slot, not a corner.
-                //
-                // 1. Pinned activator reaching an "(Any device)" ROW.
-                if (guid.Length == 0 && (set.Contains((AnyRowTwinGuid, canon)) || HeldByNumber(set, canon, descriptor)))
-                    return true;
-                // 2. Any-device activator reaching a device-pinned row.
-                if (guid.Length != 0 && (set.Contains(("", canon)) || HeldByName(set, canon, guid))) return true;
-            }
+            var held = _suppressedSourcesBySlot[slotIndex];
             // Consume-armed macro triggers (2026-07-25) ride the same
             // seam: a raw-button / descriptor trigger source that a
             // consume-on macro is currently eating reads as released in
             // every row evaluator, exactly like a postponed activator.
             var consumed = _consumedTriggerSourcesBySlot[slotIndex];
-            if (consumed != null && consumed.Count != 0)
-            {
-                canon ??= CanonicalPostponeDescriptor(descriptor);
-                if (consumed.Contains((guid, canon))) return true;
-                if (guid.Length == 0 && HeldByNumber(consumed, canon, descriptor)) return true;
-            }
-            return false;
+            bool layer = held != null && held.Count != 0, macro = consumed != null && consumed.Count != 0;
+            if (!layer && !macro) return false;
+            // Tuple keys: no per-call string concat on the poll path (this
+            // runs per source per row per tick while an activator is held).
+            // The member strings already exist. A controller's keys are by
+            // its own numbers.
+            string guid = deviceGuid ?? "";
+            string own = InputReadOn(guid, descriptor);
+            return (layer && HoldsBack(held, guid, own, descriptor)) || (macro && HoldsBack(consumed, guid, own, descriptor));
         }
 
-        /// <summary>Whether an "(Any device)" row is held back by an input of
-        /// a device outside the gamepad layout. A row that names the input by
-        /// number reads that device, and a "Gamepad ..." row does not, though
-        /// both key by one number: the left mouse button and a controller's A
-        /// are both Button 0.</summary>
-        private static bool HeldByNumber(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
-            string canon, string descriptor)
-            => set.Contains((NumberedRowTwinGuid, canon))
-               && !SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(descriptor));
-
-        /// <summary>Whether a row pinned to a device is held back by an
-        /// "(Any device)" activator that names a gamepad control. It reads
-        /// devices in the gamepad layout alone.</summary>
-        private static bool HeldByName(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
-            string canon, string deviceGuid)
-            => set.Contains((GamepadNameGuid, canon))
-               && (LookupUserDevice(deviceGuid) is not { } device || SpeaksGamepadLayout(device));
+        /// <summary>Whether the keys in <paramref name="set"/> hold back a
+        /// source that reads <paramref name="descriptor"/>, which is
+        /// <paramref name="own"/> on the device of <paramref name="guid"/>.
+        ///
+        /// <para>A row pinned to a device goes by that device's key, or by
+        /// the one with the empty guid, which is an activator's that names a
+        /// number and no device. The twins that reach an "(Any device)" row
+        /// have guids of their own, so an activator pinned to pad A leaves pad
+        /// B's button of the same number alone.</para>
+        ///
+        /// <para>An "(Any device)" row goes by a name or by a number, and the
+        /// two are one input on a gamepad alone (<see cref="AddRowTwins"/>).
+        /// The left mouse button and a gamepad's A are both Button
+        /// 0.</para></summary>
+        private static bool HoldsBack(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
+            string guid, string own, string descriptor)
+        {
+            if (guid.Length != 0) return set.Contains((guid, own)) || set.Contains(("", own));
+            if (set.Contains((AnyRowTwinGuid, own))) return true;
+            return SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(descriptor))
+                ? set.Contains((NamedRowTwinGuid, own))
+                : set.Contains((NumberedRowTwinGuid, own)) || set.Contains(("", own));
+        }
 
         /// <summary>The hold-back test of one source on a lane:
         /// <see cref="IsSourceSuppressedPostpone(int, string, string)"/> on its
@@ -1015,43 +1032,151 @@ namespace PadForge.Common.Input
         internal const string AnyRowTwinGuid = "(any-row-twin)";
 
         /// <summary>The twin of an input on a device outside the gamepad
-        /// layout, such as a mouse button: it reaches the "(Any device)" rows
-        /// that name the input by number and none that names a gamepad
-        /// control (<see cref="HeldByNumber"/>).</summary>
+        /// layout, such as a mouse button, or on a controller that numbers its
+        /// inputs its own way: it reaches the "(Any device)" rows that name
+        /// the input by number and none that names a gamepad
+        /// control.</summary>
         internal const string NumberedRowTwinGuid = "(numbered-row-twin)";
 
+        /// <summary>The twin of an input on a controller that numbers its
+        /// inputs its own way, by the gamepad control it is: it reaches the
+        /// "(Any device)" rows that name the control and none that names a
+        /// number.</summary>
+        internal const string NamedRowTwinGuid = "(named-row-twin)";
+
         /// <summary>The key of an "(Any device)" activator that names a
-        /// gamepad control, for the rows pinned to a device
-        /// (<see cref="HeldByName"/>).</summary>
+        /// gamepad control. No row is looked up by it.
+        /// <see cref="AddAnyDeviceTwins"/> makes the keys of the slot's
+        /// controllers from it, each by the number it has the control
+        /// at.</summary>
         internal const string GamepadNameGuid = "(gamepad-name)";
 
-        /// <summary>Adds an activator's suppression key in BOTH shapes
-        /// (2026-07-25 audit). One that pins a device adds its own key and a
-        /// twin for the "(Any device)" rows that read that device:
-        /// <see cref="AnyRowTwinGuid"/> when the device is in the gamepad
-        /// layout, else <see cref="NumberedRowTwinGuid"/>. One that pins none
-        /// adds the empty key, which the lookup also tries for a row pinned
-        /// to a device, or for a gamepad name <see cref="GamepadNameGuid"/>
-        /// beside the twin. Before, a layer button on a mouse held back the
-        /// controller's button of the same number: X1 as the layer button
-        /// stopped Y.</summary>
+        /// <summary>Adds an activator's suppression key. One that pins a
+        /// device adds the key of its input there, by the device's own number,
+        /// and the twins for the "(Any device)" rows that read that device
+        /// (<see cref="AddRowTwins"/>). One that pins none adds the empty key,
+        /// which the lookup also tries for a row pinned to a device, or for a
+        /// gamepad name <see cref="GamepadNameGuid"/>. Its twins depend on the
+        /// slot's controllers (<see cref="AddAnyDeviceTwins"/>).</summary>
         internal static void AddPostponeKey(
             System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
             string deviceGuid, string descriptor)
         {
-            string canon = CanonicalPostponeDescriptor(descriptor);
+            // The letters before an axis' name say which half of it the
+            // activator reads, and the rows on that axis key by its name.
+            string input = SplitHalf(descriptor).Input;
             if (!string.IsNullOrEmpty(deviceGuid))
             {
-                set.Add((deviceGuid, canon));
-                set.Add((LookupUserDevice(deviceGuid) is { } device && !SpeaksGamepadLayout(device)
-                    ? NumberedRowTwinGuid : AnyRowTwinGuid, canon));
+                string own = InputReadOn(deviceGuid, input);
+                set.Add((deviceGuid, own));
+                AddRowTwins(set, LookupUserDevice(deviceGuid), own);
             }
-            else if (SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(descriptor)))
+            else
             {
-                set.Add((AnyRowTwinGuid, canon));
-                set.Add((GamepadNameGuid, canon));
+                bool named = SourceCoercion.IsGamepadAliasDescriptor(BoundedReads.InnerOf(input));
+                set.Add((named ? GamepadNameGuid : "", CanonicalPostponeDescriptor(input)));
             }
-            else set.Add(("", canon));
+        }
+
+        /// <summary>Adds the keys for the "(Any device)" rows that read
+        /// <paramref name="own"/>, an input of <paramref name="ud"/> by the
+        /// device's own number.
+        ///
+        /// <para>On a gamepad a name and a number are one input, so one key
+        /// reaches the rows of both. A device outside the gamepad layout feeds
+        /// the rows that name a number: X1 of a mouse as the layer button
+        /// holds back Button 3 and not Y. A controller that numbers its inputs
+        /// its own way (<see cref="PlacementOf"/>) feeds both, by the number
+        /// and by the control it has there: when its A is Button 7, Button 7
+        /// and A are held back, and Start, which is Button 7 on a gamepad, is
+        /// not. A device of the kinds
+        /// InputDeviceType.AnswersAnyDeviceSources leaves out feeds none, a
+        /// phone's menus apart (<see cref="PhoneStandsIn"/>).</para></summary>
+        private static void AddRowTwins(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
+            UserDevice ud, string own)
+        {
+            if (ud == null || IsAnyGamepad(ud))
+            {
+                set.Add((AnyRowTwinGuid, own));
+                return;
+            }
+            if (!InputDeviceType.AnswersAnyDeviceSources(ud.CapType) && ud.CapType != InputDeviceType.WebMenus) return;
+            set.Add((NumberedRowTwinGuid, own));
+            if (!SpeaksGamepadLayout(ud) || PlacementOf(ud) is not { } placement) return;
+            // A stick's ring has its name alone.
+            if (SourceCoercion.IsGamepadAliasDescriptor(own)) set.Add((NamedRowTwinGuid, own));
+            foreach (var (_, position) in SourceCoercion.GamepadAliasTable)
+                if (string.Equals(SourceCoercion.InputAt(placement, position), own, System.StringComparison.OrdinalIgnoreCase))
+                    set.Add((NamedRowTwinGuid, position));
+        }
+
+        // A buffer for the keys that AddAnyDeviceTwins makes others from.
+        [System.ThreadStatic] private static List<(string Guid, string Desc)> _anyDeviceKeysBuf;
+
+        /// <summary>The keys of the activators that name no device.</summary>
+        private static List<(string Guid, string Desc)> AnyDeviceKeys(
+            System.Collections.Generic.HashSet<(string Guid, string Desc)> set)
+        {
+            var keys = _anyDeviceKeysBuf ??= new List<(string Guid, string Desc)>(4);
+            keys.Clear();
+            foreach (var key in set)
+                if (key.Guid.Length == 0 || key.Guid == GamepadNameGuid) keys.Add(key);
+            return keys;
+        }
+
+        /// <summary>Adds what the "(Any device)" activators behind
+        /// <paramref name="keys"/> hold back on the slot's controllers,
+        /// <paramref name="states"/> and <paramref name="owners"/>. A name is
+        /// held back on each of them, by the number the control has there. The
+        /// "(Any device)" rows are held back as by an activator pinned to the
+        /// controller that is pressed (<see cref="AddRowTwins"/>), because a
+        /// number is one control on a gamepad and another on a controller that
+        /// numbers its inputs its own way. With none pressed far enough to
+        /// tell, every one counts.</summary>
+        private static void AddAnyDeviceTwins(System.Collections.Generic.HashSet<(string Guid, string Desc)> set,
+            List<(string Guid, string Desc)> keys, List<CustomInputState> states, List<string> owners)
+        {
+            foreach (var (guid, input) in keys)
+            {
+                bool named = guid.Length != 0, pressed = false;
+                for (int d = 0; d < states.Count && !pressed; d++)
+                {
+                    var ud = LookupUserDevice(owners[d]);
+                    pressed = NumberOn(ud, named, input) is { } own && AwayFromRest(ud, states[d], own);
+                }
+                for (int d = 0; d < states.Count; d++)
+                {
+                    var ud = LookupUserDevice(owners[d]);
+                    if (NumberOn(ud, named, input) is not { } own) continue;
+                    if (named && !string.IsNullOrEmpty(owners[d])) set.Add((owners[d], own));
+                    if (!pressed || AwayFromRest(ud, states[d], own)) AddRowTwins(set, ud, own);
+                }
+            }
+        }
+
+        /// <summary>The input of an "(Any device)" activator by the number it
+        /// has on <paramref name="ud"/>: a number is the same everywhere, and
+        /// a gamepad control is null on a device without one.</summary>
+        private static string NumberOn(UserDevice ud, bool named, string input)
+        {
+            if (!named || ud == null) return input;
+            if (!SpeaksGamepadLayout(ud)) return null;
+            return PlacementOf(ud) is { } placement ? SourceCoercion.InputAt(placement, input) : input;
+        }
+
+        /// <summary>Whether a device's input is away from its rest, by the
+        /// device's own number. One that is no button and no single axis
+        /// counts as away.</summary>
+        private static bool AwayFromRest(UserDevice ud, CustomInputState state, string own)
+        {
+            int button = OwnNumber(own, "Button ");
+            if (button >= 0) return state.Buttons is { } buttons && button < buttons.Length && buttons[button];
+            if (SourceCoercion.NumberedAxesRead(own, out int axis, out _) != 1) return true;
+            int slider = axis - CustomInputState.MaxAxis;
+            int[] values = slider < 0 ? state.Axis : state.Sliders;
+            int index = slider < 0 ? axis : slider;
+            return values != null && index < values.Length
+                && AwayFromRest(values[index], AxisRestsAtZero(own, ud) ? 0 : 32768);
         }
 
         // ── Consume for raw-button / descriptor macro triggers ──
@@ -1161,8 +1286,10 @@ namespace PadForge.Common.Input
                     // (legacy slot-axis targets or per-device axis entries)
                     // stay unconsumed entirely: their gp-based legacy read
                     // does not exist yet at Step 3, and axis thresholds are
-                    // already documented as non-consuming.
-                    if (macro.UsesAxisTrigger || HasAxisEntry(macro)) continue;
+                    // already documented as non-consuming. An axis GATES the
+                    // chord's other members too, since the macro cannot fire
+                    // without it.
+                    if (macro.UsesAxisTrigger) continue;
                     if (macro.UsesRawTrigger && !CheckRawButtonTrigger(macro)) continue;
                     if (macro.UsesPovTrigger && !CheckRawPovTrigger(macro)) continue;
                     if (macro.UsesGestureTrigger && !CheckGestureTrigger(macro)) continue;
@@ -1195,18 +1322,6 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>True when any multi-device trigger entry is an axis
-        /// threshold (audit 2026-07-25, C30). Axis-conditioned triggers do
-        /// not consume, and they must GATE consumption of their chord
-        /// siblings too, since the macro cannot fire without them.</summary>
-        private static bool HasAxisEntry(PadForge.ViewModels.MacroItem macro)
-        {
-            var entries = macro.GetTriggerInputEntries();
-            for (int i = 0; i < entries.Count; i++)
-                if (entries[i].AxisTarget != PadForge.ViewModels.MacroAxisTarget.None) return true;
-            return false;
-        }
-
         private void AddConsumedRawButton(int slot, System.Guid deviceGuid, int rawButton)
         {
             // Bound the intern cache's index (audit 2026-07-25, C28): the
@@ -1214,24 +1329,33 @@ namespace PadForge.Common.Input
             // and an out-of-range value would otherwise size the cache
             // array to it. 255 matches the engine's raw-button ceiling.
             if (rawButton > 255) return;
-            string desc = ConsumeButtonDesc(rawButton);
             if (deviceGuid == System.Guid.Empty)
             {
-                // Device-free entry: any online slot device holding the button.
+                // Device-free entry: any online slot device holding the button,
+                // read as the trigger reads it (AnySlotDeviceButtonDown).
                 int n = EnsureSlotTriggerDevices(slot);
                 for (int d = 0; d < n; d++)
                 {
                     var ud = _slotTriggerDeviceScratch[d];
-                    var btns = ud?.InputState?.Buttons;
-                    if (btns == null || rawButton >= btns.Length || !btns[rawButton]) continue;
-                    AddConsumedInput(slot, ud, desc);
+                    if (TriggerButtonOn(ud, rawButton, out int own)) AddConsumedInput(slot, ud, ConsumeButtonDesc(own));
                 }
                 return;
             }
             var udc = FindSlotDeviceByInstanceGuid(deviceGuid, slot);
             var b = udc?.InputState?.Buttons;
             if (udc == null || !udc.IsOnline || b == null) return;
-            if (rawButton < b.Length && b[rawButton]) AddConsumedInput(slot, udc, desc);
+            if (rawButton < b.Length && b[rawButton]) AddConsumedInput(slot, udc, ConsumeButtonDesc(rawButton));
+        }
+
+        /// <summary>The input that a read of <paramref name="descriptor"/>
+        /// takes on the controller of <paramref name="deviceGuid"/>, as the
+        /// hold-back keys name it. A "Gamepad ..." name is the input the
+        /// controller has there (<see cref="PlacementOf"/>), as in the
+        /// trigger's own read.</summary>
+        private static string InputReadOn(string deviceGuid, string descriptor)
+        {
+            using var placement = SourceCoercion.ReadingDevice(deviceGuid);
+            return CanonicalPostponeDescriptor(descriptor);
         }
 
         private void AddConsumedDescriptor(int slot, System.Guid deviceGuid, PadForge.Engine.Data.MappingSource src)
@@ -1254,7 +1378,7 @@ namespace PadForge.Common.Input
                             ud.InputState, src, DescriptorTriggerThresholdPercent,
                             slot, ud.InstanceGuidString))
                         continue;
-                    AddConsumedInput(slot, ud, desc);
+                    AddConsumedInput(slot, ud, InputReadOn(ud.InstanceGuidString, src.Descriptor));
                 }
                 // (#471) A Web Menus phone alone on the slot reads a menu cell
                 // trigger under its own identity, as the trigger check does.
@@ -1279,29 +1403,20 @@ namespace PadForge.Common.Input
             if (SourceCoercion.EvaluateForButtonTarget(
                     udc.InputState, src, DescriptorTriggerThresholdPercent,
                     slot, udc.InstanceGuidString))
-                AddConsumedInput(slot, udc, desc);
+                AddConsumedInput(slot, udc, InputReadOn(udc.InstanceGuidString, src.Descriptor));
         }
 
         /// <summary>Holds back every row of the slot that reads one consumed
-        /// input: the device's own rows, those of the merged row of its kind
-        /// and back, and the "(Any device)" rows that read the device. An
-        /// any-device row that names a gamepad control reads a device in the
-        /// gamepad layout alone, and one of the kinds
-        /// InputDeviceType.AnswersAnyDeviceSources leaves out feeds none, a
-        /// phone's menus apart (<see cref="PhoneStandsIn"/>).
-        ///
-        /// <para>Before, the key of the any-device rows held back every row
-        /// that names the same number, on any device. A reWASD file that
-        /// unmaps the mouse's X (Axis 0) stopped the controller's left stick
-        /// while the mouse moved, one that unmaps its left button (Button 0)
-        /// released A, and one that unmaps the wheel (Axis 2) let go of the
-        /// left trigger.</para></summary>
-        private void AddConsumedInput(int slot, UserDevice ud, string desc)
+        /// input, <paramref name="own"/> by the device's own number: the
+        /// device's own rows, those of the merged row of its kind and back, and
+        /// the "(Any device)" rows that read it (<see cref="AddRowTwins"/>). The
+        /// mouse's X is Axis 0 and its wheel Axis 2, so an imported profile
+        /// that unmaps them leaves the controller's left stick and left
+        /// trigger alone.</summary>
+        private void AddConsumedInput(int slot, UserDevice ud, string own)
         {
-            AddConsumedKey(slot, ud.InstanceGuidString, desc);
-            if (SpeaksGamepadLayout(ud)) AddConsumedKey(slot, "", desc);
-            else if (InputDeviceType.AnswersAnyDeviceSources(ud.CapType) || ud.CapType == InputDeviceType.WebMenus)
-                AddConsumedKey(slot, NumberedRowTwinGuid, desc);
+            AddConsumedKey(slot, ud.InstanceGuidString, own);
+            AddRowTwins(_consumedScratchBySlot[slot], ud, own);
 
             if (!ud.IsKeyboard && !ud.IsMouse && !ud.IsTouchpad && ud.CapType != InputDeviceType.ConsumerControl) return;
             bool merged = IsMergedRow(ud);
@@ -1310,7 +1425,7 @@ namespace PadForge.Common.Input
             {
                 var other = FindFirstDeviceByInstanceGuid(_slotTriggerGuidScratch[i]);
                 if (other != null && other != ud && other.CapType == ud.CapType && (merged || IsMergedRow(other)))
-                    AddConsumedKey(slot, other.InstanceGuidString, desc);
+                    AddConsumedKey(slot, other.InstanceGuidString, own);
             }
         }
 
@@ -1656,22 +1771,21 @@ namespace PadForge.Common.Input
                 // its held gate and third leg fire the layer's mappings.
                 if (string.Equals(a.Mode, "Cycle", System.StringComparison.Ordinal)
                     && rt.CyclePrevWasDown[i] && !string.IsNullOrEmpty(a.CyclePrevDescriptor))
-                    AddPostponeKey(suppressed, CompanionDevice(a, a.CyclePrevDeviceGuid), a.CyclePrevDescriptor);
+                    AddPostponeKey(suppressed, CompanionDevice(a, a.CyclePrevDeviceGuid, a.CyclePrevDescriptor), a.CyclePrevDescriptor);
                 if (!rt.WasDown[i]) continue;
                 if (!string.IsNullOrEmpty(a.Descriptor))
                     AddPostponeKey(suppressed, a.DeviceGuid, a.Descriptor);
                 if (string.Equals(a.Kind, "Chord", System.StringComparison.Ordinal)
                     && !string.IsNullOrEmpty(a.ChordSecondDescriptor))
                 {
-                    AddPostponeKey(suppressed, CompanionDevice(a, a.ChordSecondDeviceGuid), a.ChordSecondDescriptor);
+                    AddPostponeKey(suppressed, CompanionDevice(a, a.ChordSecondDeviceGuid, a.ChordSecondDescriptor), a.ChordSecondDescriptor);
                 }
-                // The other two legs read against the activator's own device.
-                // The Axis kind's gate was never suppressed, so a wedge layer
-                // held down leaked its own contact key to the foreground app,
-                // and the third leg would have done the same. Only the Axis
-                // kind reads the gate (ReadActivatorInput). One kept from an
-                // Axis activator changed to another kind is no leg, and
-                // suppressing it swallowed a key the layer's rows map.
+                // The other legs read against the activator's own device.
+                // Without them a wedge layer that is held down leaks its own
+                // contact key to the foreground app. Only the Axis kind reads
+                // the gate (ReadActivatorInput). One kept from an Axis
+                // activator changed to another kind is no leg, and
+                // suppressing it would swallow a key the layer's rows map.
                 if (string.Equals(a.Kind, "Axis", System.StringComparison.Ordinal)
                     && !string.IsNullOrEmpty(a.GateDescriptor))
                 {
@@ -1679,6 +1793,13 @@ namespace PadForge.Common.Input
                 }
                 if (!string.IsNullOrEmpty(a.Gate2Descriptor))
                     AddPostponeKey(suppressed, a.DeviceGuid, a.Gate2Descriptor);
+                if (!string.IsNullOrEmpty(a.Gate3Descriptor))
+                    AddPostponeKey(suppressed, a.DeviceGuid, a.Gate3Descriptor);
+            }
+            if (suppressed.Count != 0 && AnyDeviceKeys(suppressed) is { Count: > 0 } anyDevice)
+            {
+                wildcardStates ??= GetSlotDeviceStates(slotIndex, thisDeviceState, thisDeviceGuid, out wildcardOwners);
+                AddAnyDeviceTwins(suppressed, anyDevice, wildcardStates, wildcardOwners);
             }
             PublishKeySetIfChanged(_suppressedSourcesBySlot, suppressed, slotIndex);
 
@@ -1979,10 +2100,13 @@ namespace PadForge.Common.Input
 
                     // Previous button. Read against its own device when it lives
                     // on a different controller than Next (mirrors cross-device
-                    // chord via LookupDeviceState).
+                    // chord via LookupDeviceState), and on every device of the
+                    // slot when it is an "(Any Device)" input.
                     bool prevDown = false;
                     if (wildcardPrevious.HasValue)
                         prevDown = wildcardPrevious.Value;
+                    else if (CompanionReadsAnyDevice(act.CyclePrevDeviceGuid, act.CyclePrevDescriptor))
+                        prevDown = AnyDeviceHolds(act.CyclePrevDescriptor, slotIndex);
                     else if (!string.IsNullOrEmpty(act.CyclePrevDescriptor))
                     {
                         CustomInputState prevState = state;
@@ -2188,12 +2312,12 @@ namespace PadForge.Common.Input
         /// ended, so <see cref="HostGateSatisfied"/> reads the new layer and
         /// would close the gate on it. The rule
         /// <c>LayerExitCommitOpensMacro</c> applies to a macro's trigger: a
-        /// leg that is anything else (a third leg, an Axis activator's gate
-        /// or its input) is another input of the departed layer, at rest
-        /// after it, and keeps the gate closed.</summary>
+        /// leg that is anything else (a third or a fourth leg, an Axis
+        /// activator's gate or its input) is another input of the departed
+        /// layer, at rest after it, and keeps the gate closed.</summary>
         private static bool LayerExitCommitOpensActivator(ShiftActivator act, int slotIndex)
         {
-            if (!string.IsNullOrEmpty(act.Gate2Descriptor)) return false;
+            if (!string.IsNullOrEmpty(act.Gate2Descriptor) || !string.IsNullOrEmpty(act.Gate3Descriptor)) return false;
             long nowMs = MenuClock.NowMs;
             string kind = act.Kind ?? "Button";
             if (kind == "Axis") return false;
@@ -2254,13 +2378,18 @@ namespace PadForge.Common.Input
             if (string.IsNullOrEmpty(act.Descriptor)
                 || string.Equals(act.Mode, "Passive", System.StringComparison.Ordinal)) return false;
 
-            // The third leg, ahead of the kind switch because it belongs to no
-            // kind. A gated wedge spends both of the kind's own legs on the
-            // wedge and its contact window, and the chord partner rides here.
-            // Same shape as the row side's second gate companion.
+            // The third and the fourth leg, ahead of the kind switch because
+            // they belong to no kind. A gated wedge spends both of the kind's
+            // own legs on the wedge and its contact window, and the chord
+            // partner rides here. Same shape as the row side's second gate
+            // companion.
             if (!string.IsNullOrEmpty(act.Gate2Descriptor)
                 && !SourceKindRuntimeReadButtonLikeBool(state, act.Gate2Descriptor,
                     ActivatorLegGuid(act, readGuid, act.Gate2Descriptor), slotIndex))
+                return false;
+            if (!string.IsNullOrEmpty(act.Gate3Descriptor)
+                && !SourceKindRuntimeReadButtonLikeBool(state, act.Gate3Descriptor,
+                    ActivatorLegGuid(act, readGuid, act.Gate3Descriptor), slotIndex))
                 return false;
 
             string kind = act.Kind ?? "Button";
@@ -2272,11 +2401,14 @@ namespace PadForge.Common.Input
                     // first half is read against the activator's own device
                     // state (the pass we're in); second half is looked up
                     // through LookupDeviceState when ChordSecondDeviceGuid is
-                    // set and points to a different device. Falls back to
-                    // the activator's own state when no second-device GUID is
-                    // recorded (same-device chord, the legacy / common case).
+                    // set and points to a different device, and on every
+                    // device of the slot when it is an "(Any Device)" input.
+                    // A numbered input with no device recorded is one of the
+                    // activator's own.
                     bool a = SourceKindRuntimeReadButtonLikeBool(state, act.Descriptor,
                         ActivatorLegGuid(act, readGuid, act.Descriptor), slotIndex);
+                    if (CompanionReadsAnyDevice(act.ChordSecondDeviceGuid, act.ChordSecondDescriptor))
+                        return a && AnyDeviceHolds(act.ChordSecondDescriptor, slotIndex);
                     CustomInputState secondState = state;
                     string secondGuid = ActivatorLegGuid(act, readGuid, act.ChordSecondDescriptor);
                     if (!ChordSecondOnOwnDevice(act))
@@ -2469,9 +2601,35 @@ namespace PadForge.Common.Input
         {
             var src = _syntheticDirectScratch ??= new MappingSource();
             src.Kind = "Direct";
-            src.Descriptor = descriptor ?? "";
+            (src.Descriptor, src.Invert, src.HalfAxis) = SplitHalf(descriptor);
+            // A half of a mouse's wheel is held from one notch on, as a row it
+            // was recorded on is.
+            src.DeadZone = src.HalfAxis && src.Descriptor == RecordedWheel.Descriptor && LookupUserDevice(deviceGuid)?.IsMouse == true
+                ? RecordedWheel.Percent : 50;
             src.DeviceGuid = deviceGuid ?? "";
             return src;
+        }
+
+        /// <summary>The modifiers that name a half of an axis, split.</summary>
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (string Input, bool Invert, bool Half)> s_halves = new();
+
+        /// <summary>An input and the half of it that is read. A modifier
+        /// recorded from an axis has the half before the axis' name
+        /// (RecorderService.PressDescriptor): "HAxis 3", "IHAxis 3". A turn in
+        /// an imported combo has it the same way: "HGyro Roll" and
+        /// "IHGyro Roll" (ImportBuilder.ActivatorFor). Any other text is the
+        /// input itself. Read on every pass, so a text with a half is split
+        /// once.</summary>
+        private static (string Input, bool Invert, bool Half) SplitHalf(string descriptor)
+        {
+            if (string.IsNullOrEmpty(descriptor) || descriptor[0] is not ('I' or 'H')) return (descriptor ?? "", false, false);
+            return s_halves.GetOrAdd(descriptor, static text =>
+            {
+                string input = SourceCoercion.StripLegacyPrefix(text, out bool invert, out bool half);
+                return input.StartsWith("Axis ", System.StringComparison.Ordinal) || input.StartsWith("Slider ", System.StringComparison.Ordinal)
+                    || SourceCoercion.IsGyroDescriptor(input)
+                    ? (input, invert, half) : (text, false, false);
+            });
         }
 
         private static float SourceKindRuntimeReadAxisLikeFloat(CustomInputState state, string descriptor,
@@ -2545,11 +2703,12 @@ namespace PadForge.Common.Input
 
         /// <summary>The end that the axis or slider <paramref name="descriptor"/>
         /// names on the device rests at, for a layer that is saved now
-        /// (ShiftActivator.AxisRest): -1 the low one, 1 the high one, 0
-        /// neither. Nothing says where a wheel's pedal or a flight stick's
-        /// throttle rests, so it is the end the axis is at, within a tenth of
-        /// its range. An axis with a rest PadForge can name goes by that one.
-        /// Null while the device is away.</summary>
+        /// (ShiftActivator.AxisRest) or a macro's axis that is picked now: -1
+        /// the low one, 1 the high one, 0 neither. Nothing says where a
+        /// wheel's pedal or a flight stick's throttle rests, so it is the end
+        /// the axis is at, within a tenth of its range. An axis with a rest
+        /// PadForge can name goes by that one. Null while the device is
+        /// away.</summary>
         internal static int? EndAxisRestsAt(string descriptor, string deviceGuid)
         {
             if (string.IsNullOrEmpty(descriptor) || string.IsNullOrEmpty(deviceGuid)) return 0;
@@ -2562,9 +2721,37 @@ namespace PadForge.Common.Input
                 || CanonicalAxisRestsAtZero(canonical, descriptor, dev))) return 0;
             if (!int.TryParse(canonical.AsSpan(slider ? 7 : 5), out int index) || index < 0
                 || index >= (slider ? CustomInputState.MaxSliders : CustomInputState.MaxAxis)) return 0;
-            int value = PadForge.Services.Automation.AutomationDevices.RestOf(dev, slider ? ProgramAxis.FirstSlider + index : index)
-                ?? (slider ? state.Sliders[index] : state.Axis[index]);
+            return EndAxisRestsAt(dev, slider ? ProgramAxis.FirstSlider + index : index,
+                slider ? state.Sliders[index] : state.Axis[index]);
+        }
+
+        /// <summary>The same for an axis by the index a macro step stores, from
+        /// <paramref name="value"/>, what it read before it was moved.</summary>
+        internal static int EndAxisRestsAt(UserDevice dev, int index, int value)
+        {
+            string name = AxisNameOf(index);
+            if (name == null || (index < ProgramAxis.FirstSlider && CanonicalAxisRestsAtZero(name, name, dev))) return 0;
+            value = PadForge.Services.Automation.AutomationDevices.RestOf(dev, index) ?? value;
             return value <= 6553 ? -1 : value >= 58982 ? 1 : 0;
+        }
+
+        /// <summary>The text an activation input or an Only While stores for
+        /// an input picked from a list, so that it is held while the input is
+        /// pressed and not while it rests. A stick is pressed on its upper
+        /// half ("H"). A pedal that rests at the high end is pressed on its
+        /// way down ("I"). A button, a trigger, a mouse's axis and everything
+        /// that reads as on or off by itself keep their name.</summary>
+        internal static string PressPick(string descriptor, string deviceGuid)
+        {
+            if (string.IsNullOrEmpty(descriptor)) return "";
+            string canonical = SourceCoercion.ResolveGamepadAlias(descriptor) ?? descriptor.Trim();
+            bool slider = canonical.StartsWith("Slider ", System.StringComparison.Ordinal);
+            if (!slider && !canonical.StartsWith("Axis ", System.StringComparison.Ordinal)) return descriptor;
+            var dev = LookupUserDevice(deviceGuid);
+            if (dev?.IsMouse == true) return descriptor;
+            int? end = EndAxisRestsAt(descriptor, deviceGuid);
+            if (end == 1) return "I" + descriptor;
+            return end == -1 || slider || AxisRestsAtZero(descriptor, dev) ? descriptor : "H" + descriptor;
         }
 
         private static bool CanonicalAxisRestsAtZero(string canonical, string descriptor, UserDevice dev)
@@ -2879,7 +3066,7 @@ namespace PadForge.Common.Input
                         if (System.Math.Abs(combined) > 0.10f) StampLayerActivity(slotIndex, row);
                         WriteBipolarAxisTarget(row.Target, combined, ref gp);
                         if (SourceCoercion.PassedEasyAim)
-                            NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, GamepadAxisRowSign(row.Target, invertHeldMulti), invertHeldMulti);
+                            NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, dt, GamepadAxisRowSign(row.Target, invertHeldMulti), invertHeldMulti);
                         multiDone?.Add(row.Target);
                         continue;
                     }
@@ -2900,7 +3087,7 @@ namespace PadForge.Common.Input
                     if (invertHeld) combinedSingle = -combinedSingle;
                     if (System.Math.Abs(combinedSingle) > 0.10f) StampLayerActivity(slotIndex, row);
                     WriteBipolarAxisTarget(row.Target, combinedSingle, ref gp);
-                    if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, rowSign, invertHeld);
+                    if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, dt, rowSign, invertHeld);
                 }
                 else if (kind == TargetKind.Trigger)
                 {
@@ -2982,6 +3169,7 @@ namespace PadForge.Common.Input
                 if (!string.Equals(src.Kind ?? "Direct", "InvertOnHold", System.StringComparison.Ordinal))
                     continue;
                 if (string.IsNullOrEmpty(src.ParamModifier)) continue;
+                string modifier = SplitHalf(src.ParamModifier).Input;
                 string modDev = SourceKindRuntime.KeyDevice(src.ParamModifierDeviceGuid, src);
                 // A row whose value is the same on every pass (slotWide) reads
                 // an "(Any Device)" modifier across the slot. Read on the pass
@@ -3000,7 +3188,7 @@ namespace PadForge.Common.Input
                 string modifierDeviceGuid = modDev.Length == 0 ? fallbackDeviceGuid : modDev;
                 CustomInputState phoneModifierState = null;
                 if (modDev.Length == 0 && !AnswersAnyDevice(fallbackDeviceGuid)
-                    && !TryPhoneForMenuCell(src.ParamModifier, slotIndex, out phoneModifierState, out modifierDeviceGuid))
+                    && !TryPhoneForMenuCell(modifier, slotIndex, out phoneModifierState, out modifierDeviceGuid))
                     continue;
                 // The modifier takes the full Direct read, so a stick ring or
                 // an axis reads a device's missing axes, held at 0, as pushed
@@ -3008,7 +3196,7 @@ namespace PadForge.Common.Input
                 // as held. The pass device answers only with the axes the
                 // modifier reads (#431).
                 if (phoneModifierState == null && modDev.Length == 0
-                    && !HasAxesFor(LookupUserDevice(fallbackDeviceGuid), src.ParamModifier, fallbackState))
+                    && !HasAxesFor(LookupUserDevice(fallbackDeviceGuid), modifier, fallbackState))
                     continue;
                 // One rule holds an activator's input back from every reader
                 // in a row. With "Also Fire Activator's Own Mapping"
@@ -3019,7 +3207,7 @@ namespace PadForge.Common.Input
                 // through KeyHeldBack). With the option on, all three fire. A
                 // trigger a consuming macro eats is held back from all three
                 // the same way.
-                if (IsSourceSuppressedPostpone(slotIndex, modifierDeviceGuid, src.ParamModifier))
+                if (IsSourceSuppressedPostpone(slotIndex, modifierDeviceGuid, modifier))
                     continue;
                 // A pinned modifier whose device is offline reads RELEASED.
                 // Falling back to the pass device's state let an absent
@@ -3057,12 +3245,13 @@ namespace PadForge.Common.Input
         /// frame.</summary>
         private static bool AnyDeviceModifierHeld(MappingSource src, CustomInputState passState, string passDeviceGuid, int slotIndex)
         {
+            string modifier = SplitHalf(src.ParamModifier).Input;
             var states = GetSlotDeviceStates(slotIndex, passState, passDeviceGuid, out var owners);
             for (int d = 0; d < states.Count; d++)
             {
                 string owner = owners[d];
-                if (!HasAxesFor(LookupUserDevice(owner), src.ParamModifier, states[d])) continue;
-                if (IsSourceSuppressedPostpone(slotIndex, owner, src.ParamModifier)) continue;
+                if (!HasAxesFor(LookupUserDevice(owner), modifier, states[d])) continue;
+                if (IsSourceSuppressedPostpone(slotIndex, owner, modifier)) continue;
                 if (SourceKindRuntimeReadButtonLikeBool(states[d], src.ParamModifier, owner, slotIndex)) return true;
             }
             return TryPhoneForMenuCell(src.ParamModifier, slotIndex, out var phoneState, out string phoneGuid)
@@ -3126,6 +3315,95 @@ namespace PadForge.Common.Input
                 if (SourceKindRuntime.ReadKeyOn(state, descriptor, g, slotIndex)) return true;
             }
             return false;
+        }
+
+        // The source an activation input reads as, changed for each read.
+        // The button read never keeps it.
+        [System.ThreadStatic] private static MappingSource _activationRead;
+
+        // The slot's devices for an "(Any Device)" activation input. A buffer
+        // of its own: a chord's second input is read inside the activators'
+        // walk over the slot's devices.
+        [System.ThreadStatic] private static List<string> _activationSpanGuidsBuf;
+
+        /// <summary>The app's <see cref="SourceCoercion.ButtonHeldProvider"/>:
+        /// an activation input (the gyro's Activation Button, Trigger
+        /// Routing's Activator, the audio's Engage Input, the mouse gestures'
+        /// Custom Input) read as pressed, on the half and in the direction its
+        /// prefix names (<see cref="PressPick"/>). A device guid reads that
+        /// device while it is online, and an empty one every device of the
+        /// slot (<see cref="AnyDeviceHolds"/>). No input at all is no
+        /// condition.</summary>
+        internal static bool ActivationHeld(string deviceGuid, string descriptor, int slotIndex)
+        {
+            if (string.IsNullOrEmpty(descriptor)) return true;
+            if (string.IsNullOrEmpty(deviceGuid)) return AnyDeviceHolds(descriptor, slotIndex);
+            var dev = LookupUserDevice(deviceGuid);
+            // Online only, the rule LookupDeviceState keeps: a failed read
+            // marks a device offline without clearing its state.
+            var state = dev != null && dev.IsOnline ? dev.InputState : null;
+            return state != null && HoldsPress(dev, state, descriptor, deviceGuid, slotIndex);
+        }
+
+        /// <summary>The text that Trigger Routing, the audio and the mouse
+        /// gestures read a stored activation input by, taken with their
+        /// settings. 7.0.0 stored a stick of "(Any Device)" without its letter
+        /// and never held it there. It gets the letter that a pick stores now
+        /// (<see cref="PressPick"/>), since a stick at rest holds a whole
+        /// axis. The gyro does not ask here: it read such a stick whole in
+        /// 7.0.0, and goes on so until the stick is picked again. A number
+        /// without a device can be a trigger's, so it stays as
+        /// written.</summary>
+        internal static string AnyDevicePress(string deviceGuid, string descriptor)
+            => string.IsNullOrEmpty(deviceGuid) && SourceCoercion.IsGamepadAliasDescriptor(descriptor)
+                ? PressPick(descriptor, "") : descriptor;
+
+        /// <summary>An "(Any Device)" input read as pressed: held on any
+        /// device of the slot that answers "(Any Device)" and has the inputs
+        /// it reads, the span <see cref="KeyHeld"/> reads such a key across. A
+        /// menu cell reads as the slot's.</summary>
+        private static bool AnyDeviceHolds(string descriptor, int slotIndex)
+        {
+            if (SourceCoercion.IsMenuItemDescriptor(descriptor))
+                return HoldsPress(null, OfflinePinnedRestState, descriptor, "", slotIndex);
+            var settings = SettingsManager.UserSettings;
+            if (slotIndex < 0 || settings?.Items == null) return false;
+            var guids = _activationSpanGuidsBuf ??= new List<string>(4);
+            guids.Clear();
+            // GetSlotDeviceStates's lock order: the guids under
+            // UserSettings.SyncRoot, the devices after it is released.
+            lock (settings.SyncRoot)
+            {
+                for (int i = 0; i < settings.Items.Count; i++)
+                {
+                    var us = settings.Items[i];
+                    if (us != null && us.MapTo == slotIndex) guids.Add(us.InstanceGuidString);
+                }
+            }
+            string input = SourceCoercion.StripPrefixCached(descriptor, out _, out _);
+            for (int i = 0; i < guids.Count; i++)
+            {
+                string g = guids[i];
+                if (!AnswersAnyDevice(g)) continue;
+                var dev = LookupUserDevice(g);
+                var state = dev != null && dev.IsOnline ? dev.InputState : null;
+                if (state != null && HasAxesFor(dev, input, state) && HoldsPress(dev, state, descriptor, g, slotIndex)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>One device's read of an activation input. A mouse's wheel
+        /// moves its axis by less than half its half in one notch, so a half
+        /// of it answers at the recorder's percent.</summary>
+        private static bool HoldsPress(UserDevice dev, CustomInputState state, string descriptor, string deviceGuid, int slotIndex)
+        {
+            var read = _activationRead ??= new MappingSource { Kind = "Direct" };
+            read.Descriptor = SourceCoercion.StripPrefixCached(descriptor, out bool invert, out bool half);
+            read.Invert = invert;
+            read.HalfAxis = half;
+            bool wheel = half && dev?.IsMouse == true && read.Descriptor == RecordedWheel.Descriptor;
+            return SourceCoercion.EvaluateForButtonTarget(state, read,
+                wheel ? RecordedWheel.Percent : 50, slotIndex, deviceGuid);
         }
 
         /// <summary>The app's <see cref="SourceCoercion.KeyHeldBackProvider"/>:
@@ -3233,10 +3511,13 @@ namespace PadForge.Common.Input
         /// gyro often shares that stick. With the gyro's turn counted in, the
         /// gate stayed open after the stick was let go for as long as the turn
         /// went on. So a stick's row that an open gate let a gyro into is read
-        /// again without it, with no time passing, and the gate looks at that.
-        /// </summary>
+        /// again without it, and the gate looks at that. The second read hands
+        /// over the pass's length, <paramref name="dt"/>, as the first did. A
+        /// source that keeps time lets it pass once a frame and answers the
+        /// same again, and one that steers by the mouse returns to the middle
+        /// by the length of the last read.</summary>
         private static void NoteStickWithoutGyro(CustomInputState state, MappingRow row, string thisDeviceGuid,
-            int slotIndex, double rowSign, bool inverted, bool stickX = false)
+            int slotIndex, double dt, double rowSign, bool inverted, bool stickX = false)
         {
             SourceCoercion.PassedEasyAim = false;
             int place = StickAxisPlace(row.Target);
@@ -3245,7 +3526,7 @@ namespace PadForge.Common.Input
             if (CountContributingSources(row) > 1)
             {
                 using var noGyro = new SourceCoercion.GyroMouseLaneScope(true);
-                var values = BuildCustomContribsForBipolarAxis(row, slotIndex, 0, state, thisDeviceGuid, rowSign, stickX);
+                var values = BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid, rowSign, stickX);
                 v = ClampBipolar(row.CombineMode == "Custom"
                     ? EvaluateCustomFloat(row, values)
                     : CombineHelper.CombineAxis(row.CombineMode, values));
@@ -4018,10 +4299,11 @@ namespace PadForge.Common.Input
             // The axis tests below take the axes the family resolves to on
             // this device, a placed port's own included.
             using var placement = SourceCoercion.UsePlacement(PlacementOf(dev));
-            if (!HasAxesFor(dev, GateOnPass(src), state) || !HasAxesFor(dev, src.Gate2Descriptor, state)) return false;
+            if (!HasAxesFor(dev, GateOnPass(src), state) || !HasAxesFor(dev, Gate2OnPass(src), state)) return false;
             if (stickRead && ReadsStickPair(src.Kind))
                 return HasSteeringAxis(dev, src.Descriptor, state) && HasSteeringAxis(dev, src.ParamYDescriptor, state);
-            return !KindReadsDescriptor(src.Kind, stickRead) || HasAxesFor(dev, src.Descriptor, state, stickRead ? src : null);
+            return !KindReadsDescriptor(src.Kind, stickRead) || HasAxesFor(dev, src.Descriptor, state, stickRead ? src : null,
+                src.ParamAxisRelative && SourceEvaluator.IsMouseTravel(src));
         }
 
         /// <summary>The axis a steering read takes from one descriptor
@@ -4063,13 +4345,18 @@ namespace PadForge.Common.Input
                          || SourceKindRuntime.SteeringAxisRead(src.ParamYDescriptor) >= 0
                        : KindReadsDescriptor(src.Kind, stickRead) && SourceCoercion.NumberedAxesRead(src.Descriptor, out _, out _) > 0)
                    || SourceCoercion.NumberedAxesRead(GateOnPass(src), out _, out _) > 0
-                   || SourceCoercion.NumberedAxesRead(src.Gate2Descriptor, out _, out _) > 0);
+                   || SourceCoercion.NumberedAxesRead(Gate2OnPass(src), out _, out _) > 0);
 
-        /// <summary>The first gate as the pass device reads it: none for a
+        /// <summary>The input of the first gate as the pass device reads it,
+        /// without the prefix that says which way it is pressed: none for a
         /// mouse source whose Steer input names a device of its own
         /// (SourceEvaluator's SteerHeld reads it there).</summary>
         private static string GateOnPass(MappingSource src)
-            => src.ParamTravelSteerDeviceGuid == null ? src.GateDescriptor : null;
+            => src.ParamTravelSteerDeviceGuid == null ? SourceCoercion.StripPrefixCached(src.GateDescriptor, out _, out _) : null;
+
+        /// <summary>The input of the second gate, the same way.</summary>
+        private static string Gate2OnPass(MappingSource src)
+            => SourceCoercion.StripPrefixCached(src.Gate2Descriptor, out _, out _);
 
         /// <summary>True when a descriptor <paramref name="src"/> reads on the
         /// pass device names the "Gamepad ..." family: its gates, a steering
@@ -4084,7 +4371,7 @@ namespace PadForge.Common.Input
         {
             if (src == null) return false;
             if (SourceCoercion.IsGamepadAliasDescriptor(GateOnPass(src))
-                || SourceCoercion.IsGamepadAliasDescriptor(src.Gate2Descriptor))
+                || SourceCoercion.IsGamepadAliasDescriptor(Gate2OnPass(src)))
                 return true;
             if (SourceEvaluator.UsesUpDownKeys(src)) return false;
             if (stickRead && ReadsStickPair(src.Kind))
@@ -4162,9 +4449,10 @@ namespace PadForge.Common.Input
 
         /// <summary>The test for one descriptor against a device in hand.
         /// <paramref name="shaping"/> is the source whose deadzone geometry
-        /// may read the axis's partner too.</summary>
+        /// may read the axis's partner too, and <paramref name="moves"/> is
+        /// true for a source that reads how far the axis has gone.</summary>
         private static bool HasAxesFor(UserDevice dev, string descriptor, CustomInputState state,
-            MappingSource shaping = null)
+            MappingSource shaping = null, bool moves = false)
         {
             if (dev == null) return true;
             descriptor = BoundedReads.InnerOf(descriptor);
@@ -4172,7 +4460,7 @@ namespace PadForge.Common.Input
             using var placement = SourceCoercion.UsePlacement(PlacementOf(dev));
             int n = SourceCoercion.NumberedAxesRead(descriptor, out int first, out int second);
             if (n == 0) return true;
-            if (!DeviceHasAxis(dev, first, state) || (n > 1 && !DeviceHasAxis(dev, second, state))) return false;
+            if (!DeviceHasAxis(dev, first, state, moves) || (n > 1 && !DeviceHasAxis(dev, second, state))) return false;
             int partner = n == 1 ? SourceCoercion.CompanionAxisRead(shaping, first) : -1;
             return partner < 0 || DeviceHasAxis(dev, partner, state);
         }
@@ -4181,7 +4469,10 @@ namespace PadForge.Common.Input
         /// data or a rest from the device. Its recorded axes
         /// (<see cref="UserDevice.HasAxis"/>), a Bliss-Box port's pressure
         /// axes (<see cref="BlissBoxRuntime.PressureAxis"/>) and a Remote Link
-        /// gamepad copy's stick axes (<see cref="PeerStickAxis"/>) always do.
+        /// gamepad copy's stick axes (<see cref="PeerStickAxis"/>) always do,
+        /// apart from a listed one without a reading
+        /// (<see cref="HasNoReading"/>), which only a source that reads how
+        /// far it has gone takes (<paramref name="moves"/>).
         /// Another axis it does not list does unless it holds 0 in
         /// <paramref name="state"/>, the filler of a device without the axis:
         /// a gamepad read writes a stick it lacks at center
@@ -4193,10 +4484,28 @@ namespace PadForge.Common.Input
         /// wildcard index 2 is the gamepad's Left Trigger, so a mouse on the
         /// slot held an "(Any Device)" Left Trigger at half pull. Its wheel
         /// still reads through its own "Mouse Scroll" source.</summary>
-        private static bool DeviceHasAxis(UserDevice dev, int axis, CustomInputState state)
+        private static bool DeviceHasAxis(UserDevice dev, int axis, CustomInputState state, bool moves = false)
             => !(axis == 2 && dev.CapType == InputDeviceType.Mouse)
-               && (dev.HasAxis(axis) || BlissBoxRuntime.PressureAxis(dev, axis) || PeerStickAxis(dev, axis)
-                   || HoldsValue(state, axis));
+               && (dev.HasAxis(axis)
+                   ? moves || !HasNoReading(dev, axis)
+                   : BlissBoxRuntime.PressureAxis(dev, axis) || PeerStickAxis(dev, axis) || HoldsValue(state, axis));
+
+        /// <summary>True for a relative axis that DirectInput left out of a
+        /// joystick and PadForge lists behind the joystick's own
+        /// (SdlDeviceWrapper.GetDeviceObjects). How far it has gone is in the
+        /// device's reports, and its place in the state holds a filler, which
+        /// a stick would take for one end. The joystick's copy on another PC
+        /// has it at the same number, past the axes SDL counts on the owner's
+        /// (InputService.SharedAxes). Asked of an axis the device
+        /// lists.</summary>
+        private static bool HasNoReading(UserDevice dev, int axis)
+            => dev.Device switch
+            {
+                SdlDeviceWrapper sdl => axis >= sdl.RawAxisCount && dev.ListsRelativeAxis(axis),
+                PadForge.Engine.RemoteLink.RemotePeerDevice peer => axis >= peer.RawAxisCount
+                    && peer.Info.SendsRelativeTotals && peer.SdlGuid.Length > 0,
+                _ => false,
+            };
 
         /// <summary>A stick axis (0, 1, 3 or 4) of a Remote Link copy of a
         /// gamepad, below the owner's axis count. Every gamepad read fills
@@ -4233,6 +4542,7 @@ namespace PadForge.Common.Input
         {
             if (dev == null || act == null) return true;
             if (!HasAxesFor(dev, act.Descriptor, state) || !HasAxesFor(dev, act.Gate2Descriptor, state)) return false;
+            if (!string.IsNullOrEmpty(act.Gate3Descriptor) && !HasAxesFor(dev, act.Gate3Descriptor, state)) return false;
             string kind = act.Kind ?? "Button";
             if (kind == "Axis") return HasAxesFor(dev, act.GateDescriptor, state);
             if (kind == "Chord" && ChordSecondOnOwnDevice(act)) return HasAxesFor(dev, act.ChordSecondDescriptor, state);
@@ -4241,21 +4551,39 @@ namespace PadForge.Common.Input
 
         /// <summary>The device a companion input (a chord's second input, a
         /// Cycle's Previous button) is read from: its own when it names one,
-        /// else the activator's, as <see cref="ChordSecondOnOwnDevice"/> and
-        /// <see cref="CyclePrevOnOwnDevice"/> read it. Suppressed under its own
-        /// empty guid, a pinned activator's companion suppressed the same key
-        /// on every device.</summary>
-        private static string CompanionDevice(ShiftActivator act, string companionGuid)
-            => string.IsNullOrEmpty(companionGuid) ? act.DeviceGuid : companionGuid;
+        /// none when it is an "(Any Device)" input, else the activator's, as
+        /// <see cref="ChordSecondOnOwnDevice"/> and
+        /// <see cref="CyclePrevOnOwnDevice"/> read it. A numbered input of a
+        /// pinned activator suppressed without a device suppressed the same
+        /// key on every device.</summary>
+        private static string CompanionDevice(ShiftActivator act, string companionGuid, string companion)
+            => string.IsNullOrEmpty(companionGuid) && !CompanionReadsAnyDevice(companionGuid, companion)
+                ? act.DeviceGuid : companionGuid;
+
+        /// <summary>True for a companion input picked from the "(Any Device)"
+        /// group: it names no device, and it is a name and no number. It reads
+        /// every device of the slot (<see cref="AnyDeviceHolds"/>). A button,
+        /// an axis or a hat direction with a number and no device is an input
+        /// of the activator's own device.</summary>
+        private static bool CompanionReadsAnyDevice(string companionGuid, string companion)
+            => string.IsNullOrEmpty(companionGuid) && !string.IsNullOrEmpty(companion)
+               && !companion.StartsWith("Button ", System.StringComparison.OrdinalIgnoreCase)
+               && !companion.StartsWith("Axis ", System.StringComparison.OrdinalIgnoreCase)
+               && !companion.StartsWith("Slider ", System.StringComparison.OrdinalIgnoreCase)
+               && !companion.StartsWith("POV ", System.StringComparison.OrdinalIgnoreCase);
 
         /// <summary>A chord's second half reads the activator's own state
-        /// when it names no other device.</summary>
+        /// when it names no other device and is no "(Any Device)"
+        /// input.</summary>
         private static bool ChordSecondOnOwnDevice(ShiftActivator act)
             => string.IsNullOrEmpty(act.ChordSecondDeviceGuid)
-               || string.Equals(act.ChordSecondDeviceGuid, act.DeviceGuid, System.StringComparison.OrdinalIgnoreCase);
+                ? !CompanionReadsAnyDevice(act.ChordSecondDeviceGuid, act.ChordSecondDescriptor)
+                : string.Equals(act.ChordSecondDeviceGuid, act.DeviceGuid, System.StringComparison.OrdinalIgnoreCase);
 
         /// <summary>A Cycle's Previous button, read from the activator's own
-        /// state because it names no other device.</summary>
+        /// state because it names no other device. That of an "(Any Device)"
+        /// activator is picked across the slot
+        /// (<see cref="PickWildcardPrevious"/>).</summary>
         private static bool CyclePrevOnOwnDevice(ShiftActivator act)
             => string.Equals(act.Mode, "Cycle", System.StringComparison.Ordinal)
                && !string.IsNullOrEmpty(act.CyclePrevDescriptor)
@@ -4592,7 +4920,7 @@ namespace PadForge.Common.Input
                     // each device in the walk below (ReadsKeysOnPassInHand).
                     list.Add(SourceEvaluator.EvaluateForBipolarAxisTarget(
                         currentState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                        evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX));
+                        evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse));
                     continue;
                 }
                 if (posAny || negAny)
@@ -4628,12 +4956,12 @@ namespace PadForge.Common.Input
                             float pv = posPhone || posKeys
                                 ? SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     posState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                                    evaluatedDeviceGuid: posGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX)
+                                    evaluatedDeviceGuid: posGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse)
                                 : 0f;
                             if (negPhone || negKeys)
                                 pv += SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     negState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                                    evaluatedDeviceGuid: negGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
+                                    evaluatedDeviceGuid: negGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse);
                             list.Add(pv);
                             continue;
                         }
@@ -4652,7 +4980,7 @@ namespace PadForge.Common.Input
                         float v = !posAny || HasAxesFor(slotOwners[d], src, slotStates[d], stickRead: true)
                             ? SourceEvaluator.EvaluateForBipolarAxisTarget(
                                 pState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                                evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX)
+                                evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse)
                             : 0f;
                         if (useNeg)
                         {
@@ -4660,7 +4988,7 @@ namespace PadForge.Common.Input
                             if (nState != null && (!negAny || HasAxesFor(slotOwners[d], negSrc, slotStates[d], stickRead: true)))
                                 v += SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     nState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                                    evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
+                                    evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse);
                         }
                         if (System.Math.Abs(v) > System.Math.Abs(best)) best = v;
                     }
@@ -4673,14 +5001,14 @@ namespace PadForge.Common.Input
                 if (devState == null) { list.Add(0f); continue; }
                 float val = SourceEvaluator.EvaluateForBipolarAxisTarget(
                     devState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                    evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
+                    evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse);
                 if (useNeg)
                 {
                     var negState = LookupDeviceStateFast(negSrc.DeviceGuid, currentState, currentDeviceGuid);
                     if (negState != null)
                         val += SourceEvaluator.EvaluateForBipolarAxisTarget(
                             negState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                            evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
+                            evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse);
                 }
                 list.Add(val);
             }
@@ -5616,7 +5944,11 @@ namespace PadForge.Common.Input
             bool invertHeld = IsInvertOnHoldActive(row, state, thisDeviceGuid, slotIndex, isMultiSource || RowValueIgnoresThePass(row));
             double rowSign = invertHeld ? -1.0 : 1.0;
 
-            if (isMultiSource)
+            if (isMultiSource && MouseRowStick(row, slotIndex, out float stickShare))
+            {
+                combined = ClampBipolar(stickShare);
+            }
+            else if (isMultiSource)
             {
                 var positional = BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid, rowSign, stickX);
                 if (positional.Count == 0) return false;
@@ -5661,13 +5993,13 @@ namespace PadForge.Common.Input
                     }
                     combined = ClampBipolar(SourceEvaluator.EvaluateForBipolarAxisTarget(
                         devState, src, slotIndex, targetName, 0, slotRuntime, dt,
-                        evaluatedDeviceGuid: thisDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX));
+                        evaluatedDeviceGuid: thisDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX, motionResponse: row.MotionResponse));
                 }
             }
 
             if (invertHeld) combined = -combined;
             if (System.Math.Abs(combined) > 0.10f) StampLayerActivity(slotIndex, row);
-            if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, rowSign, invertHeld, stickX);
+            if (SourceCoercion.PassedEasyAim) NoteStickWithoutGyro(state, row, thisDeviceGuid, slotIndex, dt, rowSign, invertHeld, stickX);
 
             // Map [-1..+1] → signed short with the same convention legacy
             // MapToThumbAxisWithNeg uses: -1 → short.MinValue, +1 → short.MaxValue.

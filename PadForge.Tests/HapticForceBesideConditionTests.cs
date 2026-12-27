@@ -50,6 +50,13 @@ public sealed class HapticForceBesideConditionTests
 
     private static string[] Pass(HapticEffectFixture h, FfbGame game) => Pass(h, game.Play(new Vibration()));
 
+    /// <summary>What another PC makes of the frame.</summary>
+    private static Vibration Over(Vibration v)
+    {
+        Assert.True(OutputEffectCodec.TryDecode(OutputEffectCodec.EncodeVibration(v), out var effect));
+        return effect.Vibration;
+    }
+
     /// <summary>Whether the device plays the force and the condition effect,
     /// and nothing else.</summary>
     private static void AssertPlays(HapticEffectFixture h, bool force, bool condition, uint type)
@@ -186,27 +193,243 @@ public sealed class HapticForceBesideConditionTests
         Assert.Empty(h.Allocated);
     }
 
-    /// <summary>A device with nothing but a constant force plays a friction
-    /// as rumble while there is no force, and that rumble is a constant force
-    /// too. The game's force takes its place when it comes back as it
-    /// was.</summary>
-    [Fact]
-    public void AForceThatComesBack_TakesTheRumblesPlace()
+    /// <summary>A wheel with nothing but a constant force.</summary>
+    private static HapticEffectFixture ConstantForceOnly()
     {
-        using var h = Device();
+        var h = Device();
         h.Set("HapticFeatures", SDL_HAPTIC_CONSTANT);
         h.Set("HapticStrategy", HapticEffectStrategy.Constant);
+        return h;
+    }
+
+    /// <summary>A device with nothing but a constant force plays the game's
+    /// force beside a friction, and nothing for the friction alone: a constant
+    /// force in its place pushed the wheel to one side for as long as it
+    /// played.</summary>
+    [Fact]
+    public void AFrictionOnADeviceWithoutOne_PushesItNowhere()
+    {
+        using var h = ConstantForceOnly();
         var game = new FfbGame();
         game.Force(5000);
         game.Friction(4000);
         Pass(h, game);
         Assert.Equal(16380, h.Writes[^1].constant.level);
         game.EndForce();
-        Assert.Equal(Update, Pass(h, game));
-        Assert.NotEqual(16380, h.Writes[^1].constant.level);
+        Assert.Equal(End, Pass(h, game));
+        Assert.Equal(Nothing, Pass(h, game));
         game.Force(5000);
-        Assert.Equal(Update, Pass(h, game));
+        Assert.Equal(Start, Pass(h, game));
         Assert.Equal(16380, h.Writes[^1].constant.level);
+    }
+
+    /// <summary>A wave on such a device is the force it is at the moment, to
+    /// either side, by itself and beside a condition effect. It was a steady
+    /// push to one side.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AWaveOnADeviceWithAConstantForceOnly_PushesBothWays(bool spring)
+    {
+        using var h = ConstantForceOnly();
+        var game = new FfbGame();
+        if (spring) game.Spring(6000);
+        // Twenty seconds long, so it stays by its peak for a while.
+        foreach (var (phase, level) in new[] { (9000, 16380), (27000, -16380) })
+        {
+            game.Sine(5000, (ushort)phase, period: 20000);
+            Pass(h, game);
+            Assert.Equal(SDL_HAPTIC_CONSTANT, (uint)h.Writes[^1].type);
+            Assert.InRange((int)h.Writes[^1].constant.level, level - 60, level + 60);
+        }
+        Assert.Single(h.Allocated);
+    }
+
+    /// <summary>Rumble on such a device shakes it to both sides, and ends
+    /// with the rumble.</summary>
+    [Fact]
+    public void RumbleOnADeviceWithAConstantForceOnly_ShakesItBothWays()
+    {
+        using var h = ConstantForceOnly();
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        bool Both() => h.Writes.Any(w => w.constant.level > 0) && h.Writes.Any(w => w.constant.level < 0);
+        while (!Both() && clock.ElapsedMilliseconds < 3000)
+        {
+            Pass(h, new Vibration(40000, 0));
+            System.Threading.Thread.Sleep(5);
+        }
+        Assert.True(Both());
+        Assert.Equal(End, Pass(h, new Vibration()));
+        Assert.Equal(Nothing, Pass(h, new Vibration()));
+    }
+
+    /// <summary>A wheel gets the part of a wave that its one axis can play, as
+    /// it gets a force's. The wave kept its whole strength from any side, and
+    /// from the front as well.</summary>
+    [Theory]
+    [InlineData(8192, 16383)]
+    [InlineData(24576, 16383)]
+    [InlineData(4096, 11585)]
+    [InlineData(28672, 11585)]
+    [InlineData(0, 0)]
+    public void AWaveOnAWheel_IsAsStrongAsItsPartToTheSide(int direction, int strength)
+    {
+        using var h = Device();
+        var game = new FfbGame();
+        game.Sine(5000, direction: (ushort)direction);
+        Pass(h, game);
+        Assert.InRange(h.Writes.Select(w => (int)w.periodic.magnitude).DefaultIfEmpty(0).Last(), System.Math.Max(0, strength - 2), strength + 2);
+        // A stick is told the direction and plays all of it.
+        using var stick = Device(stick: true);
+        Pass(stick, game);
+        Assert.Equal(16383, stick.Writes[^1].periodic.magnitude);
+    }
+
+    /// <summary>Overall Gain scales a spring's limit as it scales the rest of
+    /// the spring.</summary>
+    [Theory]
+    [InlineData("100", 26214, 13107)]
+    [InlineData("50", 13107, 6554)]
+    public void TheOverallGain_ScalesASpringsLimit(string overall, int first, int second)
+    {
+        using var h = Device();
+        h.Settings.ForceOverall = overall;
+        var game = new FfbGame();
+        game.Condition(Spring, 9000, limit: 4000);
+        Pass(h, game);
+        Assert.Equal((first, first), ((int)h.Writes[^1].condition.right_sat0, (int)h.Writes[^1].condition.left_sat0));
+        game.Condition(Spring, 9000, limit: 2000);
+        Pass(h, game);
+        Assert.Equal(second, h.Writes[^1].condition.right_sat0);
+    }
+
+    /// <summary>A saw from the other side falls where it rose, at the same
+    /// point of its cycle. A stick is told the direction instead.</summary>
+    [Theory]
+    [InlineData(false, SDL_HAPTIC_SAWTOOTHDOWN)]
+    [InlineData(true, SDL_HAPTIC_SAWTOOTHUP)]
+    public void ASawFromTheOtherSide_IsMirrored(bool stick, uint type)
+    {
+        using var h = Device(stick);
+        h.Set("HapticFeatures", SDL_HAPTIC_CONSTANT | SDL_HAPTIC_SAWTOOTHUP | SDL_HAPTIC_SAWTOOTHDOWN);
+        var game = new FfbGame();
+        game.Wave((byte)FfbEffectTypes.SawUp, 5000, phase: 4000, direction: 24576);
+        Pass(h, game);
+        Assert.Equal((type, 4000), ((uint)h.Writes[^1].type, (int)h.Writes[^1].periodic.phase));
+    }
+
+    /// <summary>A game's wave on a wheel, alone or beside a stronger spring, on
+    /// this PC or on another one. Each change of it answers what the wheel was
+    /// told: which wave, and where in its cycle it begins.</summary>
+    private sealed class WaveGame(bool spring, bool there) : IDisposable
+    {
+        internal readonly HapticEffectFixture Wheel = Device();
+        /// <summary>The time, and when the game started the wave.</summary>
+        internal long Now = 5000, Began = 5000;
+
+        internal (uint Type, int Phase) Plays(ushort direction, short strength = 3000, uint period = 100, uint type = FfbEffectTypes.SawUp)
+        {
+            Wheel.State.Now = () => Now;
+            Wheel.Set("HapticFeatures", SDL_HAPTIC_SAWTOOTHUP | SDL_HAPTIC_SAWTOOTHDOWN | SDL_HAPTIC_SQUARE | SDL_HAPTIC_SPRING);
+            var wave = new ForceEffect(type, strength, direction, period, new WavePlacement(4000, Began));
+            var v = spring
+                ? new Vibration
+                {
+                    HasDirectionalData = true, EffectType = FfbEffectTypes.Spring, SignedMagnitude = 6000, HasConditionData = true, ConditionAxisCount = 1,
+                    ConditionAxes = [new() { PositiveCoefficient = 6000, NegativeCoefficient = 6000, PositiveSaturation = 10000, NegativeSaturation = 10000 }],
+                    Beside = new WheelEffects(FfbEffectTypes.Spring, default, wave),
+                }
+                : new Vibration
+                {
+                    HasDirectionalData = true, EffectType = type, SignedMagnitude = strength, Direction = direction, Period = period,
+                    WavePlacement = wave.WavePlacement,
+                };
+            Pass(Wheel, there ? Over(v) : v);
+            var told = Wheel.Writes.Last(w => w.type != SDL_HAPTIC_SPRING);
+            return (told.type, told.periodic.phase);
+        }
+
+        public void Dispose() => Wheel.Dispose();
+    }
+
+    /// <summary>A game turns a saw to the other side while it plays. A wheel
+    /// needs the other saw for that, which is a new effect, and a new effect
+    /// begins a cycle of its own. So it is told to begin where the wave is, and
+    /// a later change leaves the wave there.</summary>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ASawTurnedWhileItPlays_GoesOnFromWhereItIs(bool spring, bool there)
+    {
+        using var game = new WaveGame(spring, there);
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHUP, 4000), game.Plays(8192));
+        game.Now += 130;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHDOWN, 4000 + 30 * 360), game.Plays(24576));
+        game.Now += 45;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHDOWN, 4000 + 30 * 360), game.Plays(24576, strength: 5000));
+        game.Now += 35;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHUP, 4000 + 10 * 360), game.Plays(8192, strength: 5000));
+        // 210 ms of a cycle that is 300 ms long now.
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHUP, 4000 + 70 * 360), game.Plays(8192, strength: 5000, period: 300));
+    }
+
+    /// <summary>A saw that the game starts again as it turns it begins its
+    /// cycle, and goes on from there at the next turn.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ASawTurnedAndStartedAgain_BeginsItsCycle(bool spring)
+    {
+        using var game = new WaveGame(spring, there: false);
+        game.Plays(8192);
+        game.Now = game.Began += 130;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHDOWN, 4000), game.Plays(24576));
+        game.Now += 30;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHUP, 4000 + 30 * 360), game.Plays(8192));
+    }
+
+    /// <summary>The next saw begins with its effect: after one that ended,
+    /// after one that had no strength for a while, and after another
+    /// wave.</summary>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void TheNextSaw_BeginsItsCycle(bool spring, bool there)
+    {
+        using var game = new WaveGame(spring, there);
+        game.Plays(8192);
+        game.Now += 30;
+        Pass(game.Wheel, new Vibration());
+        game.Now += 100;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHDOWN, 4000), game.Plays(24576));
+        game.Now += 30;
+        game.Plays(24576, strength: 0);
+        game.Now += 100;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHUP, 4000), game.Plays(8192));
+        game.Now += 30;
+        Assert.Equal((SDL_HAPTIC_SQUARE, 4000), game.Plays(8192, type: FfbEffectTypes.Square));
+        game.Now += 100;
+        Assert.Equal((SDL_HAPTIC_SAWTOOTHDOWN, 4000), game.Plays(24576));
+    }
+
+    /// <summary>A wave whose own strength is next to nothing keeps the steady
+    /// force it swings around, beside a spring as by itself.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AWaveOfNextToNoStrength_KeepsItsSteadyPart(bool spring)
+    {
+        using var h = Device(stick: true);
+        h.Settings.ForceOverall = "20";
+        var game = new FfbGame();
+        game.Sine(2, offset: 5000);
+        if (spring) game.Spring(6000);
+        Pass(h, game);
+        Assert.Equal(3276, h.Writes.Single(w => w.type == SDL_HAPTIC_SINE).periodic.offset);
     }
 
     /// <summary>The game closes, or the device leaves its controller, while
@@ -311,6 +534,108 @@ public sealed class HapticForceBesideConditionTests
         }
     }
 
+    /// <summary>A device that refuses the condition effect once, beside a
+    /// force it goes on playing, is asked again a second later and not on every
+    /// pass. One that has run both at once is no different.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AConditionEffectRefusedForAMoment_ComesBack(bool ranBoth)
+    {
+        long now = 5000;
+        using var h = Device();
+        h.State.Now = () => now;
+        var game = new FfbGame();
+        game.Force(5000);
+        if (ranBoth)
+        {
+            game.Spring(4000);
+            Pass(h, game);
+            AssertPlays(h, force: true, condition: true, SDL_HAPTIC_SPRING);
+            game.EndCondition(Spring);
+        }
+        Pass(h, game);
+        h.FailCreateOfType = (ushort)SDL_HAPTIC_SPRING;
+        game.Spring(4000);
+        Pass(h, game);
+        AssertPlays(h, force: true, condition: false, SDL_HAPTIC_SPRING);
+
+        // It refuses once more, and then it takes the spring.
+        now += 999;
+        Assert.Equal(Nothing, Pass(h, game));
+        now += 1;
+        Assert.Equal(["create"], Pass(h, game));
+        Assert.Equal(Nothing, Pass(h, game));
+        h.FailCreateOfType = null;
+        now += 1000;
+        Assert.Equal(Start, Pass(h, game));
+        AssertPlays(h, force: true, condition: true, SDL_HAPTIC_SPRING);
+        now += 5000;
+        Assert.Equal(Nothing, Pass(h, game));
+
+        // The game ends a spring that is refused, and nothing is asked again.
+        h.FailCreateOfType = (ushort)SDL_HAPTIC_SPRING;
+        h.FailUpdate = true;
+        game.Spring(6000);
+        Pass(h, game);
+        h.FailUpdate = false;
+        game.EndCondition(Spring);
+        Pass(h, game);
+        now += 5000;
+        Assert.Equal(Nothing, Pass(h, game));
+        AssertPlays(h, force: true, condition: false, SDL_HAPTIC_SPRING);
+    }
+
+    /// <summary>The force refused for a moment beside a spring that plays is
+    /// no different.</summary>
+    [Fact]
+    public void AForceRefusedForAMoment_ComesBack()
+    {
+        long now = 5000;
+        using var h = Device();
+        h.State.Now = () => now;
+        h.FailCreateOfType = (ushort)SDL_HAPTIC_CONSTANT;
+        var game = new FfbGame();
+        game.Force(5000);
+        game.Spring(4000);
+        Pass(h, game);
+        AssertPlays(h, force: false, condition: true, SDL_HAPTIC_SPRING);
+
+        now += 999;
+        Assert.Equal(Nothing, Pass(h, game));
+        now += 1;
+        Assert.Equal(["create"], Pass(h, game));
+        Assert.Equal(Nothing, Pass(h, game));
+        h.FailCreateOfType = null;
+        now += 1000;
+        Assert.Equal(Start, Pass(h, game));
+        AssertPlays(h, force: true, condition: true, SDL_HAPTIC_SPRING);
+        now += 5000;
+        Assert.Equal(Nothing, Pass(h, game));
+    }
+
+    /// <summary>A device that holds one effect is not asked again. The force
+    /// has it, and the spring comes when the force ends.</summary>
+    [Fact]
+    public void ADeviceForOneEffect_IsNotAskedAgain()
+    {
+        long now = 5000;
+        using var h = Device(room: 1);
+        h.State.Now = () => now;
+        var game = new FfbGame();
+        game.Force(5000);
+        game.Spring(4000);
+        Pass(h, game);
+        AssertPlays(h, force: true, condition: false, SDL_HAPTIC_SPRING);
+        now += 5000;
+        Assert.Equal(Nothing, Pass(h, game));
+        game.EndForce();
+        Pass(h, game);
+        AssertPlays(h, force: false, condition: true, SDL_HAPTIC_SPRING);
+        now += 5000;
+        Assert.Equal(Nothing, Pass(h, game));
+    }
+
     /// <summary>A device that takes nothing for a moment gets both again at
     /// the next pass that it answers.</summary>
     [Fact]
@@ -391,11 +716,6 @@ public sealed class HapticForceBesideConditionTests
         game.Force(5000);
         game.Spring(coefficient);
         var v = game.Play(new Vibration());
-        static Vibration Over(Vibration v)
-        {
-            Assert.True(OutputEffectCodec.TryDecode(OutputEffectCodec.EncodeVibration(v), out var effect));
-            return effect.Vibration;
-        }
 
         using (var h = Device())
         {

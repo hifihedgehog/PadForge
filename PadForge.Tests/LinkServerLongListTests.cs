@@ -76,8 +76,13 @@ namespace PadForge.Tests
             => Assert.True(await WaitUntil(() => Has(server).SequenceEqual(Ids(pads)), 5000),
                 $"has {string.Join(' ', Has(server))}. " + Traffic(("from", from), ("to", server)));
 
+        /// <summary>Whether the PC that a server is linked with reads it, as the frames for its devices ask.</summary>
+        private static bool ReadsWavePlacement(LinkServer server)
+            => ((LinkConnectionLifetime)Field(OnlyConnection(server), "Lifetime")).PeerReadsWavePlacement;
+
         /// <summary>Versions with fewer capability bytes, or with more, link as before. The one that says that it reads pieces gets a long
-        /// list in pieces, and every other one gets the bytes it always got.</summary>
+        /// list in pieces, and every other one gets the bytes it always got. The one that knows Remote Play runs 7.0.0 or later, which reads
+        /// the steady force that a wave swings around.</summary>
         [Theory]
         [InlineData(new byte[0], false, false)]
         [InlineData(new byte[] { 1, 0 }, false, false)]
@@ -93,6 +98,7 @@ namespace PadForge.Tests
             await LinkAsync(a, b);
             Assert.Equal(playsRemotely, a.KnowsRemotePlay(a.ConnectedFingerprints()[0]));
             Assert.Equal(playsRemotely, b.KnowsRemotePlay(b.ConnectedFingerprints()[0]));
+            Assert.Equal((playsRemotely, true), (ReadsWavePlacement(a), ReadsWavePlacement(b)));
             var reader = Beside(b);
             var sent = new ConcurrentQueue<byte[]>();
             using var between = new Between(a, b);

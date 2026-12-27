@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>ขณะที่เอนจินทำงาน จะเก็บสิ่งที่การบันทึกเก็บไว้ในช่วงนาทีล่าสุดไว้ในหน่วยความจำ สำหรับปัญหาที่เกิดแค่ตอนเย็นละครั้ง บันทึก 60 วินาทีล่าสุดจะเปิดให้คุณอ่านก่อนบันทึก</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>บันทึก 60 วินาทีล่าสุด</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>เขียนตัวอักษรและตัวเลขที่พิมพ์เป็นปุ่มเดียว</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>การบันทึกจะเขียนปุ่มตัวอักษรและตัวเลขที่ไม่มีการแมปหรือแมโครใดอ่านเป็นปุ่มเดียว โดยแต่ละการกดมีเวลาของตัวเอง ปุ่มอื่นทั้งหมด และทุกปุ่มที่การแมปหรือแมโครอ่าน จะเขียนตามที่กดจริง</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>การบันทึกจะเขียนปุ่มตัวอักษรและตัวเลขที่ไม่มีการแมป แมโคร หรือการตั้งค่าอื่นใดอ่านเป็นปุ่มเดียว โดยแต่ละการกดมีเวลาของตัวเอง ปุ่มอื่นทั้งหมด และทุกปุ่มที่การแมป แมโคร หรือการตั้งค่าอื่นอ่าน จะเขียนตามที่กดจริง</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>สิ่งที่จะบันทึก 60 วินาทีล่าสุด ตัวอักษรที่พิมพ์</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>บันทึกสแนปช็อต</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, อุปกรณ์และการตั้งค่าของคุณตามที่เป็นอยู่ตอนนี้ ผ่านการตรวจทานเดียวกัน</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A หรือ B ตัวที่ถูกกดแรงกว่า โดยคงเครื่องหมายไว้</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>เลือกแหล่งที่มาจากอุปกรณ์ใดก็ได้ที่กำหนดให้ช่องนี้</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ทิศทางตรงข้าม</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>มีเพียงทิศทางบวก (+) ของแกนสติ๊กนี้ที่แมปไว้ คลิกเพื่อเพิ่มแหล่งที่มาที่สองแบบกลับทิศสำหรับทิศทางลบ (−)</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>มีเพียงทิศทางเดียวของแถวนี้ที่แมปไว้ คลิกเพื่อเพิ่มอินพุตเดิมอีกครั้งสำหรับทิศทางตรงข้าม</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>แหล่งที่มาแรก</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>แหล่งที่มาที่สอง</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>แหล่งที่มาที่สาม</value></data>
@@ -7326,7 +7326,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ไม่มีจอภาพ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ไม่มีจอภาพต่ออยู่</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ไม่มีภาพ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} เข้ารหัสภาพไม่ได้ หากเครื่องนั้นใช้ Windows รุ่น N ให้ติดตั้ง Media Feature Pack ที่เครื่องนั้น</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} สร้างภาพไม่ได้ หากเครื่องนั้นใช้ Windows รุ่น N ให้ติดตั้ง Media Feature Pack ที่เครื่องนั้น</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>การแสดงภาพสิ้นสุดแล้ว</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>พีซีเครื่องนี้แสดงภาพไม่ได้</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ตัวถอดรหัสวิดีโอ H.264 ของ Windows ใช้งานบนเครื่องนี้ไม่ได้ หากเป็น Windows รุ่น N ให้ติดตั้ง Media Feature Pack</value></data>

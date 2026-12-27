@@ -611,7 +611,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Samtang nagadalagan ang engine, ginatipigan sa memory ang katapusan nga minuto sang ginatipigan sang recording, para sa problema nga nagatabo isa ka beses kada gab-i. Ang Tipigi ang katapusan nga 60 segundo nagabukas sini para basahon mo antes mo ini itipig.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Tipigi ang katapusan nga 60 segundo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Isulat ang gin-type nga mga letra kag numero subong isa ka key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ang recording nagasulat sang mga letra kag numero nga key nga wala ginabasa sang bisan ano nga mapping ukon macro subong isa ka key, ang tagsa ka pindot sa iya kaugalingon nga oras. Ang tanan nga iban nga key, kag ang tagsa ka key nga ginabasa sang mapping ukon macro, ginasulat suno sa pagpindot.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ang recording nagasulat sang mga letra kag numero nga key nga wala ginabasa sang bisan ano nga mapping, macro ukon iban nga setting subong isa ka key, ang tagsa ka pindot sa iya kaugalingon nga oras. Ang tanan nga iban nga key, kag ang tagsa ka key nga ginabasa sang mapping, macro ukon iban nga setting, ginasulat suno sa pagpindot.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ano ang i-record, ang katapusan nga 60 segundo, gin-type nga mga letra</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Magtipig sing snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ang imo mga device kag setting subong sila karon, paagi sa pareho nga review.</value></data>
@@ -1507,7 +1507,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Bisan diin sa A ukon B ang mas makusog nga ginatulod, upod ang sign</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pilia ang source halin sa bisan ano nga device nga naka-assign sa sini nga slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kabaliskad nga direksyon</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ang positibo (+) lang nga direksyon sining stick axis ang may mapping. I-click agod idugang ang ginbaliskad nga ikaduha nga source para sa negatibo (−) nga direksyon.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Isa lang ka direksyon sini nga row ang may mapping. I-click agod idugang liwat ang amo man nga input para sa kabaliskad nga direksyon.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Una nga source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Ikaduha nga source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Ikatlo nga source</value></data>
@@ -6462,7 +6462,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wala sing display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Wala sing naka-connect nga display sa {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Wala sing laragway</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Wala maka-encode ang {0} sang laragway. Kon N edition sang Windows ang ara didto, i-install didto ang Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Wala makahimo ang {0} sang laragway. Kon N edition sang Windows ang ara didto, i-install didto ang Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na ang laragway</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Indi ini mapakita sang sini nga PC</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Wala nagagana diri ang kaugalingon nga decoder sang Windows para sa H.264 nga video. Sa N edition sang Windows, i-install ang Media Feature Pack.</value></data>

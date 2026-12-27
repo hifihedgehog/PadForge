@@ -1681,18 +1681,12 @@ namespace PadForge.Services
                     session.RumbleRight = (int)high;
                     _ = SendJsonAsync(ws, new { type = "rumble", left = (int)low, right = (int)high }, cts.Token, session.SendGate);
                 };
-                // Lightbar + player identity (#296): the phone renders the
-                // slot's LED color and player pips. Driven by the same
-                // identity pass that lights physical pads.
+                // Lightbar (#296): the phone renders the slot's LED color.
+                // Driven by the same identity pass that lights physical pads.
                 device.LedChanged += (r, g, b) =>
                 {
                     if (cts.IsCancellationRequested || ws.State != WebSocketState.Open) return;
                     _ = SendJsonAsync(ws, new { type = "led", r = (int)r, g = (int)g, b = (int)b }, cts.Token, session.SendGate);
-                };
-                device.PlayerIndexChanged += idx =>
-                {
-                    if (cts.IsCancellationRequested || ws.State != WebSocketState.Open) return;
-                    _ = SendJsonAsync(ws, new { type = "player", index = idx }, cts.Token, session.SendGate);
                 };
                 // A drawn DualSense's player row, its brightness and its mute
                 // light, as the Indicator LEDs card sets them.

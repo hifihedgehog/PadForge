@@ -124,6 +124,14 @@ namespace PadForge.Engine.Data
         /// more.</summary>
         [XmlAttribute] public string MotionFilled { get; set; }
 
+        /// <summary>A row on a place two controls share, as the 2015 Steam
+        /// Controller's right click is the right stick's click and the right
+        /// pad's: the control it was before a change of preset made the two
+        /// one, and the inputs it had there, "RightThumbButton=Button 9;Button
+        /// 12". The change that parts the two again reads it. An input the row
+        /// took later is not in it. Null on every other row.</summary>
+        [XmlAttribute] public string CameFrom { get; set; }
+
         /// <summary>The Angle response's stored value.</summary>
         public const string MotionResponseAngle = "Angle";
 
@@ -154,7 +162,10 @@ namespace PadForge.Engine.Data
 
         /// <summary>Copies this row's settings to <paramref name="target"/>:
         /// everything but the target, the layer, the sources and the
-        /// bipolar-pair flag, which each copy lane sets for itself. Every lane
+        /// bipolar-pair flag, which each copy lane sets for itself. A target
+        /// that notes the devices automatic mapping has had on it
+        /// (<see cref="MotionFilled"/>) keeps its own note, which speaks of
+        /// the controller it stands on. Every lane
         /// that copies a row to a row goes through here (the profile clone,
         /// Copy, Paste, Copy From, a device's copy and paste, the layer
         /// copies), so a setting added later reaches all of them.</summary>
@@ -171,7 +182,24 @@ namespace PadForge.Engine.Data
             target.MotionMinSpeed = MotionMinSpeed;
             target.MotionAngle = MotionAngle;
             target.MotionDeadzone = MotionDeadzone;
-            target.MotionFilled = MotionFilled;
+            target.MotionFilled ??= MotionFilled;
+            target.CameFrom = CameFrom;
+        }
+
+        /// <summary>Writes <see cref="CameFrom"/>: the row was
+        /// <paramref name="control"/>, with the inputs it has now.</summary>
+        public void KeepControl(string control)
+            => CameFrom = control + "=" + string.Join(";", (Sources ?? new()).Select(s => s?.Descriptor)
+                .Where(d => !string.IsNullOrEmpty(d)));
+
+        /// <summary>The control <see cref="CameFrom"/> gives
+        /// <paramref name="input"/>, or the row itself without one. Null where
+        /// it says nothing of it.</summary>
+        public string ControlBefore(string input = null)
+        {
+            int at = CameFrom?.IndexOf('=') ?? -1;
+            return at > 0 && (input == null || $";{CameFrom[(at + 1)..]};".Contains($";{input};", StringComparison.Ordinal))
+                ? CameFrom[..at] : null;
         }
 
         /// <summary>True when automatic mapping has had the device on this

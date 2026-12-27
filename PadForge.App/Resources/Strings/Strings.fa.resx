@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>تا وقتی موتور اجرا می‌شود، آخرین یک دقیقه از آنچه یک ضبط دارد را برای مشکلی که شبی یک بار پیش می‌آید در حافظه نگه می‌دارد. «ذخیره 60 ثانیه آخر» آن را باز می‌کند تا پیش از ذخیره بخوانید.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>ذخیره 60 ثانیه آخر</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>نوشتن حروف و عددهای تایپ‌شده به‌صورت یک کلید</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ضبط، کلیدهای حرف و عددی را که هیچ نگاشت یا ماکرویی نمی‌خواند به‌صورت یک کلید می‌نویسد، هر فشار در زمان خودش. هر کلید دیگر و هر کلیدی که نگاشت یا ماکرو می‌خواند به همان صورت فشرده‌شده نوشته می‌شود.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ضبط، کلیدهای حرف و عددی را که هیچ نگاشت، ماکرو یا تنظیم دیگری نمی‌خواند به‌صورت یک کلید می‌نویسد، هر فشار در زمان خودش. هر کلید دیگر و هر کلیدی که نگاشت، ماکرو یا تنظیم دیگری می‌خواند به همان صورت فشرده‌شده نوشته می‌شود.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>چه چیزی ضبط شود، 60 ثانیه آخر، حروف تایپ‌شده</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ذخیره یک تصویر لحظه‌ای</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge، Windows، دستگاه‌ها و تنظیمات شما همان‌گونه که اکنون هستند، با همان بازبینی.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>از میان A و B هر کدام که بیشتر فشرده شده، با حفظ علامت</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>منبع را از میان دستگاه‌های اختصاص‌یافته به این اسلات انتخاب کنید.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ جهت مخالف</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>فقط جهت مثبت (+) این محور استیک نگاشت شده است. برای افزودن منبع دوم معکوس برای جهت منفی (−) کلیک کنید.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>فقط یک جهت این ردیف نگاشت شده است. برای افزودن دوباره همان ورودی برای جهت مخالف کلیک کنید.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>منبع اول</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>منبع دوم</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>منبع سوم</value></data>
@@ -7326,7 +7326,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>نمایشگری نیست</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>هیچ نمایشگری به {0} متصل نیست.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>تصویری نیست</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نتوانست تصویر را کدگذاری کند. اگر نسخه N از Windows دارد، Media Feature Pack را آنجا نصب کنید.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نتوانست تصویر را بسازد. اگر نسخه N از Windows دارد، Media Feature Pack را آنجا نصب کنید.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>تصویر پایان یافت</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>این رایانه نمی‌تواند آن را نشان دهد</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>رمزگشای خود Windows برای ویدیوی H.264 در اینجا کار نمی‌کند. در نسخه N از Windows، Media Feature Pack را نصب کنید.</value></data>

@@ -156,6 +156,10 @@ namespace PadForge.Services
 
         // Read from any thread.
         private volatile bool _recording, _finishing, _keep, _mask;
+
+        /// <summary>Whether the state the recorder follows and the minute kept
+        /// have their typed keys as one key. The recorder's thread.</summary>
+        private bool _masked;
         private volatile RecordingParts _parts = RecordingParts.All;
         private volatile string _currentFile, _lastFile;
         private long _epochTicks, _bytes;
@@ -284,7 +288,7 @@ namespace PadForge.Services
         }
 
         /// <summary>Whether a keyboard's letter and number keys that no
-        /// mapping and no macro reads are written as one key
+        /// mapping, no macro and no other setting reads are written as one key
         /// (<see cref="RecordingCapture.TypedKey"/>). Off unless the user
         /// turns it on. The minute kept follows as it goes on: a file saved
         /// from it says it holds no typed key.</summary>
@@ -301,11 +305,7 @@ namespace PadForge.Services
                 if (!value) return;
                 Post(() =>
                 {
-                    if (_live == null || !ReferenceEquals(_capture, capture)) return;
-                    Flush();
-                    if (_live == null) return;
-                    _rolling?.Mask();
-                    capture.Mask(_live);
+                    if (_live != null && ReferenceEquals(_capture, capture)) Flush();
                 });
             }
         }
@@ -954,7 +954,7 @@ namespace PadForge.Services
         internal static string Notice(bool maskTypedKeys)
             => "Every key and button pressed on every device while this recorded is in this file, keyboards and mice included."
              + (maskTypedKeys
-                ? " Letter and number keys that no mapping or macro reads are written as "
+                ? " Letter and number keys that no mapping, macro or other setting reads are written as "
                   + RecordingControlNames.Input(RecordingControlKind.Keyboard, RecordingField.Button, RecordingCapture.TypedKey)
                   + ", each press at its own time."
                 : string.Empty)
@@ -1139,6 +1139,18 @@ namespace PadForge.Services
             long start = Ticks();
             _lastFlushStart = start;
 
+            // The switch went on. What was taken before is changed first, so
+            // that a release that comes now finds the one key held.
+            bool mask = _mask;
+            if (mask && !_masked)
+            {
+                RefreshKeyMasks(capture);
+                _rolling?.Mask();
+                capture.Mask(_live);
+                _file?.Formatter.Mask(horizon);
+            }
+            _masked = mask;
+
             int count = capture.Ring.Drain(_drain);
             _sideBatch.Clear();
             while (_side.TryDequeue(out var e))
@@ -1171,7 +1183,7 @@ namespace PadForge.Services
                     ref RecordingEntry e = ref _drain[at++];
                     // A pass that ran as the switch went on can still name a
                     // typed key.
-                    if (_mask) capture.Mask(ref e);
+                    if (mask) capture.Mask(ref e);
                     _live.Fold(in e);
                     rolling?.Add(in e);
                     if (file == null) continue;

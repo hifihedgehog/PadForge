@@ -65,7 +65,7 @@ namespace PadForge.Engine.RemoteLink
             while (read < count)
             {
                 int n = await _stream.ReadAsync(buf.AsMemory(read, count - read), ct);
-                if (n == 0) throw new LinkConnectionException("Control channel closed.");
+                if (n == 0) throw new LinkConnectionException("The other PC ended the call.");
                 read += n;
             }
         }

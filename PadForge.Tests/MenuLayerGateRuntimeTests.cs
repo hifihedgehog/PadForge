@@ -784,7 +784,8 @@ namespace PadForge.Tests
 
         /// <summary>Negative controls: an activator hosted on the departed
         /// layer stays off for a press of its own input after the layer ended,
-        /// and one hosted on another layer stays off for the commit.</summary>
+        /// one that waits for a button beside the cell stays off too, and one
+        /// hosted on another layer stays off for the commit.</summary>
         [Fact]
         public void LayerExitCommit_LeavesOtherHostGatedActivatorsClosed()
         {
@@ -796,6 +797,11 @@ namespace PadForge.Tests
             set.ShiftActivators.Add(new ShiftActivator
             {
                 LayerMask = "L3", LayerName = "Elsewhere", Descriptor = "Menu 1 Item 2", Mode = "Toggle", HostLayerMask = "L4",
+            });
+            set.ShiftActivators.Add(new ShiftActivator
+            {
+                LayerMask = "L6", LayerName = "Beside a button", Descriptor = "Menu 1 Item 2", Mode = "Toggle", HostLayerMask = "L1",
+                Gate3Descriptor = "Button 5",
             });
             set.ShiftActivators.Add(new ShiftActivator { LayerMask = "L4", LayerName = "Four", Mode = "Passive" });
             set.ShiftActivators.Add(new ShiftActivator

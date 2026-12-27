@@ -346,8 +346,9 @@ namespace PadForge.Common.Input
 
         /// <summary>The pads that a frame of this lane left a trigger effect on,
         /// and which of the two, by their bits in valid_flag0. The release above
-        /// goes to the slot's pads, and one of these may have left the slot. The
-        /// worker's alone while it runs.</summary>
+        /// goes to the slot's pads, and one of these may have left the slot. Locked
+        /// on itself: the worker notes its frames here, and the release at the
+        /// program's end takes them (<see cref="TakeTriggersOn"/>).</summary>
         private readonly Dictionary<Guid, (DualSenseTarget Pad, byte On)> _triggersOn = new();
 
         /// <summary>Whether a pad has left the slot since the worker's last
@@ -371,24 +372,60 @@ namespace PadForge.Common.Input
         private void NoteTriggers(in DualSenseTarget target, ReadOnlySpan<byte> payload)
         {
             if ((payload[0] & TriggerEffectValidBits) == 0) return;
-            _triggersOn.TryGetValue(target.DeviceGuid, out var was);
-            byte on = Ds5EffectSynthesizer.TriggersOnAfter(was.On, payload[0],
-                payload[RightTriggerModeOffset], payload[LeftTriggerModeOffset]);
-            if (on == 0) _triggersOn.Remove(target.DeviceGuid);
-            else _triggersOn[target.DeviceGuid] = (target, on);
+            lock (_triggersOn)
+            {
+                _triggersOn.TryGetValue(target.DeviceGuid, out var was);
+                byte on = Ds5EffectSynthesizer.TriggersOnAfter(was.On, payload[0],
+                    payload[RightTriggerModeOffset], payload[LeftTriggerModeOffset]);
+                if (on == 0) _triggersOn.Remove(target.DeviceGuid);
+                else _triggersOn[target.DeviceGuid] = (target, on);
+            }
         }
 
         /// <summary>Ends the game's trigger effects on the pads that left the
         /// slot with one on. Nobody else knows of them: the slot's passes do not
         /// write a game's effect to a pad this lane writes, unless one runs in its
         /// grace window.</summary>
-        private void LetGoOfPadsThatLeft()
+        private void LetGoOfPadsThatLeft() => LetGoOf(device => !IsPassthroughTarget(_padIndex, device));
+
+        /// <summary>Ends them on the pads this lane's slot does not write, for a
+        /// lane whose slot another controller takes. The first pass of that
+        /// controller's says everything to the pads its slot writes. One that
+        /// stands on a lower slot too gets nothing from it.</summary>
+        private void LetGoOfPadsAnotherSlotWrites() => LetGoOf(device => !UserEffectsDispatcher.Writes(_padIndex, device));
+
+        private void LetGoOf(Func<Guid, bool> ends)
         {
-            foreach (var (device, (pad, on)) in new List<KeyValuePair<Guid, (DualSenseTarget Pad, byte On)>>(_triggersOn))
+            foreach (var (device, pad, on) in TriggersOn())
             {
-                if (IsPassthroughTarget(_padIndex, device)) continue;
-                _triggersOn.Remove(device);
+                if (!ends(device)) continue;
+                lock (_triggersOn) _triggersOn.Remove(device);
                 UserEffectsDispatcher.EndLaneTriggers(device, pad.DevicePath, pad.IsEdge ? PidEdge : PidStandard, on);
+            }
+        }
+
+        private List<(Guid Device, DualSenseTarget Pad, byte On)> TriggersOn()
+        {
+            var on = new List<(Guid, DualSenseTarget, byte)>();
+            lock (_triggersOn)
+                foreach (var (device, (pad, bits)) in _triggersOn) on.Add((device, pad, bits));
+            return on;
+        }
+
+        /// <summary>The program lets go of every pad while the lanes run. Each
+        /// pad with a game's trigger effect on goes to the caller, which ends it,
+        /// and the lanes forget them.</summary>
+        internal static void TakeTriggersOn(Action<Guid, string, ushort, byte> end)
+        {
+            foreach (var lane in _bySlot.Values)
+            {
+                var on = lane.TriggersOn();
+                if (on.Count == 0) continue;
+                foreach (var (device, pad, bits) in on)
+                {
+                    lock (lane._triggersOn) lane._triggersOn.Remove(device);
+                    end(device, pad.DevicePath, pad.IsEdge ? PidEdge : PidStandard, bits);
+                }
             }
         }
 
@@ -980,10 +1017,15 @@ namespace PadForge.Common.Input
             }
 
             // A deleted slot's rows go before its controller does, so the
-            // release above found none of its pads.
-            if (!_skipShutdownRelease && workerExited)
+            // release above found none of its pads. With no release, the pads
+            // that the slot's next controller does not write are left.
+            if (workerExited)
             {
-                try { LetGoOfPadsThatLeft(); }
+                try
+                {
+                    if (_skipShutdownRelease) LetGoOfPadsAnotherSlotWrites();
+                    else LetGoOfPadsThatLeft();
+                }
                 catch { /* shutdown must not throw */ }
             }
 
@@ -1136,6 +1178,11 @@ namespace PadForge.Common.Input
 
         private void DispatchOne(in Ds5Effect effect)
         {
+            // The program has let go of every pad and its message may still
+            // stand on the screen, so no game's frame goes out any more. A lane
+            // that is disposed writes its own release.
+            if (UserEffectsDispatcher.PadsReleased && !_disposed) return;
+
             // Resolve assigned DualSense physicals on every packet. Lookup
             // is a small linear scan over UserSettings entries with
             // MapTo == padIndex.  Caching via a slot flag is a Commit 1.5
@@ -1349,7 +1396,15 @@ namespace PadForge.Common.Input
             byte[] report = BuildEffectReport(target.IsBt, payload.AsSpan(0, length), rumbleClaim);
             SendReport(target, report);
             NoteTriggers(target, report.AsSpan(PayloadStart(target.IsBt)));
-            if (!RunsAMotor(report.AsSpan(PayloadStart(target.IsBt)))) return;
+            bool runs = RunsAMotor(report.AsSpan(PayloadStart(target.IsBt)));
+            // The pads were let go while this frame went out.
+            if (UserEffectsDispatcher.PadsReleased && !_disposed)
+            {
+                UserEffectsDispatcher.LetGoBehindALane(target.DeviceGuid, target.DevicePath,
+                    target.IsEdge ? PidEdge : PidStandard, motors: runs);
+                return;
+            }
+            if (!runs) return;
             if (IsPassthroughTarget(_padIndex, target.DeviceGuid)) return;
             var stop = new byte[StandardPayloadSize];
             stop[0] = 0x03;

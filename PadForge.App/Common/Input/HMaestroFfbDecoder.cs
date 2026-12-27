@@ -11,11 +11,13 @@ namespace PadForge.Common.Input
     /// aggregates running effects into a single <see cref="Vibration"/> for
     /// the physical FFB device. One instance per Extended virtual controller.
     ///
-    /// Mirrors the v2 vJoy FfbCallback behavior: the dominant running effect
-    /// drives <see cref="Vibration.Direction"/> and <see cref="Vibration.SignedMagnitude"/>;
-    /// running effects are polar-split into left/right motor scalars for
-    /// rumble-only physical devices; condition effects (spring/damper/etc.)
-    /// pass through to <see cref="Vibration.ConditionAxes"/>.
+    /// The forces that run at once are one force (<see cref="ForcesAtOnce"/>).
+    /// It drives <see cref="Vibration.Direction"/> and
+    /// <see cref="Vibration.SignedMagnitude"/>, or a condition effect that is
+    /// stronger does. Running effects are polar-split into left/right motor
+    /// scalars for rumble-only physical devices, and the strongest condition
+    /// effect (spring/damper/etc.) passes through to
+    /// <see cref="Vibration.ConditionAxes"/>.
     ///
     /// Report IDs match the layout in <see cref="HMaestroFfbDescriptor"/>:
     /// 0x11 Set Effect, 0x12 Set Envelope, 0x13 Set Condition, 0x14 Set Periodic,
@@ -268,9 +270,78 @@ namespace PadForge.Common.Input
             if (!_applyDirty)
             {
                 long due = System.Threading.Volatile.Read(ref _nextDueTick);
-                if (due == 0 || Environment.TickCount64 < due) return;
+                if (due == 0 || EffectClock.NowMs < due) return;
             }
             Apply(vib);
+        }
+
+        /// <summary>The constant, ramp and periodic effects of one pass, made
+        /// into the one force a device plays. A game adds a shake or a second
+        /// push to the steering force and expects both, as DirectInput mixes
+        /// them. Steady forces add up as pushes, each from its own side, and a
+        /// wave on their line swings around the sum. Of two waves, and of a
+        /// wave and a steady force from another side, the stronger plays: an
+        /// effect a device runs has one direction and one shape. One force by
+        /// itself is passed on as the game set it.</summary>
+        private struct ForcesAtOnce
+        {
+            private int _steadies;
+            private double _x, _y;
+            private double _steadyMag, _waveMag;
+            private ForceEffect _steady, _wave;
+
+            /// <param name="most">What the effect pushes at the most, unsigned.</param>
+            public void Add(in ForceEffect force, double most)
+            {
+                if (ForceFeedbackState.IsPeriodicEffect(force.EffectType))
+                {
+                    if (most > _waveMag) (_waveMag, _wave) = (most, force);
+                    return;
+                }
+                _steadies++;
+                double from = AngleOf(force.Direction);
+                _x += force.SignedMagnitude * Math.Sin(from);
+                _y += force.SignedMagnitude * Math.Cos(from);
+                if (most > _steadyMag) (_steadyMag, _steady) = (most, force);
+            }
+
+            /// <summary>Whether the device's one force is made of several
+            /// effects.</summary>
+            public readonly bool Mixed => _steadies > 1 || _steadies == 1 && _waveMag > 0;
+
+            public readonly ForceEffect One()
+            {
+                if (!Mixed) return _waveMag > 0 ? _wave : _steady;
+                double sum = Math.Sqrt(_x * _x + _y * _y);
+                if (_waveMag > 0)
+                {
+                    if (OnTheLineOf(_wave.Direction, sum, out double middle))
+                        return _wave with { WavePlacement = _wave.WavePlacement with { Offset = Held(_wave.WavePlacement.Offset + middle) } };
+                    if (_waveMag > Math.Min(sum, 10000)) return _wave;
+                }
+                // The strongest one's side is kept, so the sign turns and not
+                // the direction as the sum goes through zero.
+                if (OnTheLineOf(_steady.Direction, sum, out double level))
+                    return new ForceEffect(FfbEffectTypes.Const, Held(level), _steady.Direction, 0);
+                double side = Math.Atan2(_x, _y);
+                if (side < 0) side += 2.0 * Math.PI;
+                return new ForceEffect(FfbEffectTypes.Const, Held(sum), (ushort)Math.Round(side / (2.0 * Math.PI) * 32767.0), 0);
+            }
+
+            private static double AngleOf(ushort direction) => direction / 32767.0 * 2.0 * Math.PI;
+
+            private static short Held(double level) => (short)Math.Clamp(Math.Round(level), -10000, 10000);
+
+            /// <summary>The steady sum along a direction, signed, and whether
+            /// it lies on that line: to a degree and a half, since games round
+            /// their directions.</summary>
+            private readonly bool OnTheLineOf(ushort direction, double sum, out double along)
+            {
+                double from = AngleOf(direction);
+                along = _x * Math.Sin(from) + _y * Math.Cos(from);
+                double across = _x * Math.Cos(from) - _y * Math.Sin(from);
+                return Math.Abs(across) <= Math.Max(1.0, sum * 0.026);
+            }
         }
 
         public void Apply(Vibration vib)
@@ -287,9 +358,11 @@ namespace PadForge.Common.Input
             uint dominantPeriod = 0;
             WavePlacement dominantWave = default;
             EffectState conditionEffect = null;
-            double forceMag = 0;
+            double conditionMag = 0;
+            short conditionLevel = 0;
+            ForcesAtOnce forces = default;
             ForceEffect force = default;
-            ConditionSet conditions = default;
+            ConditionAxisData spring = default, damper = default, inertia = default, friction = default;
 
             lock (_lock)
             {
@@ -309,7 +382,7 @@ namespace PadForge.Common.Input
                 // governed by their own settings.
                 bool actuatorsOff = (_stateFlags & PidStateFlags.ActuatorsEnabled) == 0;
 
-                long now = Environment.TickCount64;
+                long now = EffectClock.NowMs;
                 bool anyExpired = false;
                 foreach (var kv in _effects)
                 {
@@ -393,14 +466,23 @@ namespace PadForge.Common.Input
 
                     if (isCondition && es.ConditionAxisCount > 0)
                     {
-                        conditionEffect = es;
-                        conditions = conditions.With((uint)es.Type, AxisData(es.ConditionAxes[0], es.Gain));
+                        // A device with room for one gets the strongest.
+                        if (most > conditionMag)
+                        {
+                            conditionMag = most;
+                            conditionLevel = level;
+                            conditionEffect = es;
+                        }
+                        // A wheel has one place for each kind, so the effects
+                        // of one kind are one in it.
+                        var axis = AxisData(es.ConditionAxes[0], es.Gain);
+                        if (es.Type == FfbEffectTypes.Spring) spring = spring.And(axis);
+                        else if (es.Type == FfbEffectTypes.Damper) damper = damper.And(axis);
+                        else if (es.Type == FfbEffectTypes.Inertia) inertia = inertia.And(axis);
+                        else friction = friction.And(axis);
                     }
-                    else if (!isCondition && most > forceMag)
-                    {
-                        forceMag = most;
-                        force = new ForceEffect(type, level, es.Direction, es.Period, wave);
-                    }
+                    else if (!isCondition)
+                        forces.Add(new ForceEffect(type, level, es.Direction, es.Period, wave), most);
 
                     // HID polar direction: where force COMES FROM. Adding 180° converts
                     // "from" to "toward" so a force coming from East (90°) → push West
@@ -414,6 +496,31 @@ namespace PadForge.Common.Input
 
                     leftSum  += mag * leftScale;
                     rightSum += mag * rightScale;
+                }
+
+                force = forces.One();
+                if (forces.Mixed)
+                {
+                    // The strongest of all is the mixed force or a condition
+                    // effect. Forces that cancel each other out are a force of
+                    // none and not the absence of one, which a wheel would
+                    // fill with a rumble's level.
+                    if (conditionMag > Math.Abs((int)force.SignedMagnitude) + Math.Abs((int)force.WavePlacement.Offset))
+                    {
+                        dominantType = (uint)conditionEffect.Type;
+                        dominantSignedMag = conditionLevel;
+                        dominantDir = conditionEffect.Direction;
+                        dominantPeriod = conditionEffect.Period;
+                        dominantWave = default;
+                    }
+                    else
+                    {
+                        dominantType = force.EffectType;
+                        dominantSignedMag = force.SignedMagnitude;
+                        dominantDir = force.Direction;
+                        dominantPeriod = force.Period;
+                        dominantWave = force.WavePlacement;
+                    }
                 }
 
                 if (actuatorsOff)
@@ -468,7 +575,9 @@ namespace PadForge.Common.Input
                 if (conditionEffect != null)
                 {
                     vib.HasConditionData = true;
-                    vib.Beside = new WheelEffects((uint)conditionEffect.Type, conditions, force);
+                    vib.Beside = new WheelEffects((uint)conditionEffect.Type, default(ConditionSet)
+                        .With(FfbEffectTypes.Spring, spring).With(FfbEffectTypes.Damper, damper)
+                        .With(FfbEffectTypes.Inertia, inertia).With(FfbEffectTypes.Friction, friction), force);
                     if (vib.ConditionAxes == null || vib.ConditionAxes.Length < conditionEffect.ConditionAxisCount)
                         vib.ConditionAxes = new ConditionAxisData[conditionEffect.ConditionAxisCount];
                     vib.ConditionAxisCount = conditionEffect.ConditionAxisCount;
@@ -711,8 +820,7 @@ namespace PadForge.Common.Input
             // ms at d[7..10], hundredths of a degree at d[5..6] and the offset
             // at d[3..4], -10000..10000. SideWinder's 6-byte report carries
             // 16-bit ms at d[4..5], 0..255 for 0..360 degrees at d[3] and
-            // -128..127 for the offset at d[2], where none lies between -1 and
-            // 0. Read whichever is in range.
+            // -128..127 for the offset at d[2]. Read whichever is in range.
             uint period = 0;
             int phase = 0, offset = 0;
             if (d.Length >= 11) { period = ReadU32(d, 7); phase = ReadU16(d, 5); offset = ReadI16(d, 3); }
@@ -720,7 +828,7 @@ namespace PadForge.Common.Input
             {
                 period = ReadU16(d, 4);
                 phase = d[3] * 36000 / 255;
-                if (mag8Bit) offset = ((sbyte)d[2] < 0 ? (sbyte)d[2] + 1 : d[2]) * 10000 / 127;
+                if (mag8Bit) offset = OfOneByte((sbyte)d[2]);
             }
 
             var es = GetOrCreateForUpdate(ebi);
@@ -731,6 +839,10 @@ namespace PadForge.Common.Input
             es.Phase = (ushort)(phase < 36000 ? phase : 0);
             es.Offset = Math.Clamp(offset, -10000, 10000);
         }
+
+        /// <summary>A signed value of the SideWinder's one-byte reports,
+        /// -128..127 for -10000..10000. Nothing lies between -1 and 0.</summary>
+        private static short OfOneByte(int value) => (short)((value < 0 ? value + 1 : value) * 10000 / 127);
 
         // Set Constant Force: [EBI][Magnitude:2 signed]. Wire magnitude
         // logical range varies by descriptor (canonical ±10000, SideWinder
@@ -792,28 +904,34 @@ namespace PadForge.Common.Input
         //     96     16   DeadBand (unsigned)
         //    112  total = 14 bytes.
         //
-        // Per-axis routing reads TS[0] and treats it as an axis index
-        // (0 or 1). PBO is the spec-canonical "which parameter block"
-        // selector; if condition effects produce wrong values after a
-        // future HIDMaestro bump, diff this descriptor block against
-        // the new HM version and decide whether to switch axisIdx to PBO.
+        // The SideWinder's report has the same fields in 8 bytes: one byte for
+        // each value, -128..127 for the first three and 0..255 for the rest
+        // (sidewinder-force-feedback-2.json).
+        //
+        // A condition effect on two axes comes in two reports. The parameter
+        // block offset names the axis of each: 0 the first, 1 the second.
+        // Wine's writer sets it so (dlls/dinput/joystick_hid.c,
+        // PID_USAGE_PARAMETER_BLOCK_OFFSET) and the kernel's too
+        // (hid-pidff.c, pidff_set_condition_report). TS[0] is read as the axis
+        // where that field is 0.
         private void DecodeSetCondition(ReadOnlySpan<byte> d)
         {
-            if (d.Length < 14) return;
+            if (d.Length < 8) return;
+            bool wide = d.Length >= 14;
 
             int bit = 0;
             byte   ebi      = (byte)ReadBitsU(d, ref bit, 8);
-            _                = ReadBitsU(d, ref bit, 4); // PBO — see header comment
+            int    pbo      = (int)ReadBitsU(d, ref bit, 4);
             int    ts0      = (int)ReadBitsU(d, ref bit, 2);
             _                = ReadBitsU(d, ref bit, 2); // TS[1]
-            short  cpOffset = (short)ReadBitsS(d, ref bit, 16);
-            short  posCoeff = (short)ReadBitsS(d, ref bit, 16);
-            short  negCoeff = (short)ReadBitsS(d, ref bit, 16);
-            ushort posSatur = (ushort)ReadBitsU(d, ref bit, 16);
-            ushort negSatur = (ushort)ReadBitsU(d, ref bit, 16);
-            ushort deadBand = (ushort)ReadBitsU(d, ref bit, 16);
+            short  cpOffset = wide ? (short)ReadBitsS(d, ref bit, 16) : OfOneByte(ReadBitsS(d, ref bit, 8));
+            short  posCoeff = wide ? (short)ReadBitsS(d, ref bit, 16) : OfOneByte(ReadBitsS(d, ref bit, 8));
+            short  negCoeff = wide ? (short)ReadBitsS(d, ref bit, 16) : OfOneByte(ReadBitsS(d, ref bit, 8));
+            ushort posSatur = wide ? (ushort)ReadBitsU(d, ref bit, 16) : (ushort)(ReadBitsU(d, ref bit, 8) * 10000 / 255);
+            ushort negSatur = wide ? (ushort)ReadBitsU(d, ref bit, 16) : (ushort)(ReadBitsU(d, ref bit, 8) * 10000 / 255);
+            ushort deadBand = wide ? (ushort)ReadBitsU(d, ref bit, 16) : (ushort)(ReadBitsU(d, ref bit, 8) * 10000 / 255);
 
-            int axisIdx = ts0;
+            int axisIdx = pbo != 0 ? pbo : ts0;
             if (axisIdx > 1) axisIdx = 0;
 
             var es = GetOrCreateForUpdate(ebi);
@@ -825,11 +943,14 @@ namespace PadForge.Common.Input
                 PosSatur = posSatur,
                 NegSatur = negSatur,
                 DeadBand = deadBand,
-                IsY = axisIdx == 1,
             };
             if (axisIdx + 1 > es.ConditionAxisCount)
                 es.ConditionAxisCount = axisIdx + 1;
-            es.Magnitude = Math.Max(Math.Abs(posCoeff), Math.Abs(negCoeff));
+            // As strong as its stronger axis.
+            int strongest = 0;
+            for (int i = 0; i < es.ConditionAxisCount; i++)
+                strongest = Math.Max(strongest, Math.Max(Math.Abs((int)es.ConditionAxes[i].PosCoeff), Math.Abs((int)es.ConditionAxes[i].NegCoeff)));
+            es.Magnitude = strongest;
             es.MagnitudeSet = true;
         }
 
@@ -863,7 +984,7 @@ namespace PadForge.Common.Input
                 // Duration expiry clock: a re-Start restarts the effect from
                 // zero per PID semantics. LoopCount rides byte 2 of Effect
                 // Operation (0xFF = infinite repeat).
-                es.StartTicks = Environment.TickCount64;
+                es.StartTicks = EffectClock.NowMs;
                 es.StartsAfter = es.StartDelay;
                 es.LoopCount = d.Length >= 3 ? d[2] : (byte)1;
                 _lastEbi = ebi;
@@ -929,7 +1050,7 @@ namespace PadForge.Common.Input
                     if ((_stateFlags & PidStateFlags.DeviceIsPaused) == 0)
                     {
                         _stateFlags |= PidStateFlags.DeviceIsPaused;
-                        _pauseStartTicks = Environment.TickCount64;
+                        _pauseStartTicks = EffectClock.NowMs;
                     }
                     break;
                 case 6: // device continue: un-freeze effect lifetimes by
@@ -942,7 +1063,7 @@ namespace PadForge.Common.Input
                     if ((_stateFlags & PidStateFlags.DeviceIsPaused) != 0)
                     {
                         _stateFlags &= ~PidStateFlags.DeviceIsPaused;
-                        long now = Environment.TickCount64;
+                        long now = EffectClock.NowMs;
                         foreach (var kv in _effects)
                         {
                             var es = kv.Value;
@@ -1218,7 +1339,7 @@ namespace PadForge.Common.Input
             /// stop is silently discarded (discussion #125).</summary>
             public bool MagnitudeSet;
             public bool Running;
-            public long StartTicks;      // Environment.TickCount64 at Effect Operation Start
+            public long StartTicks;      // EffectClock.NowMs at Effect Operation Start
             public byte LoopCount = 1;   // from Effect Operation; 0xFF = infinite repeat
             public ushort Direction;     // HID logical 0..32767 → 0..360°
             public uint Period;
@@ -1250,7 +1371,6 @@ namespace PadForge.Common.Input
             public ushort PosSatur;
             public ushort NegSatur;
             public ushort DeadBand;
-            public bool IsY;
         }
     }
 }

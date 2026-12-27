@@ -170,6 +170,19 @@ public sealed class HapticConnectionLifetimeTests : IDisposable
         Assert.Equal(2, reconnectOpens);
     }
 
+    /// <summary>The controllers behind a deleted one get new numbers, and
+    /// the sounds of a pad go along.</summary>
+    [Fact]
+    public void ANewNumberKeepsTheMixer()
+    {
+        HapticToneService.Reconcile();
+        var mixer = Field<MixingSampleProvider>(OnlySink(), "MacroMixer");
+        setting.MapTo = 13;
+        HapticToneService.Reconcile();
+        Assert.Equal(13, Field<int>(OnlySink(), "Slot"));
+        Assert.Same(mixer, Field<MixingSampleProvider>(OnlySink(), "MacroMixer"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

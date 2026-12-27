@@ -200,6 +200,11 @@ namespace PadForge.Common.Input
         private readonly object _outLock = new object();
         private readonly AutoResetEvent _writeSignal = new AutoResetEvent(false);
         private byte _ledMask = 0x02;            // player 1 LED by default
+        // The number a linked PC last asked for, and that PC. It sends a number
+        // that stands once, so this is kept for as long as the two are linked.
+        private (int Number, string Peer)? _linked;
+        // A slot of this PC has the pad, so the linked PC's number waits.
+        private bool _slotHolds;
         private byte _rumbleLarge, _rumbleSmall;
         private bool _outDirty;
         private volatile bool _everGotInput;
@@ -350,20 +355,36 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Set the player LED for a relayed player-index frame (#191 over Remote
-        /// Link), but only when this instance id is the DS3 this service is driving.
+        /// Link), but only when this instance id is the DS3 this service is driving. The
+        /// number shows while no slot of this PC has the pad, and waits while one has.
         /// SetPlayerNumber is change-detected, so a repeated value is a no-op.</summary>
-        public static bool TrySetPlayerNumber(uint sdlInstanceId, int oneBasedNumber)
+        public static bool TrySetPeerNumber(uint sdlInstanceId, int oneBasedNumber, string peer)
         {
             var svc = _current;
             if (svc != null && svc.IsConnected && svc.InstanceId == sdlInstanceId)
             {
-                svc.SetPlayerNumber(oneBasedNumber);
+                bool shows;
+                lock (svc._outLock)
+                {
+                    svc._linked = (oneBasedNumber, peer);
+                    shows = !svc._slotHolds;
+                }
+                if (shows) svc.SetPlayerNumber(oneBasedNumber);
                 return true;
             }
             // The Navigation controller has one status LED (hid-sony.c:1656),
             // so a matched Nav accepts the call and changes nothing.
             svc = _currentNav;
             return svc != null && svc.IsConnected && svc.InstanceId == sdlInstanceId;
+        }
+
+        /// <summary>The pad is not shared any more, so the number a linked PC
+        /// asked for goes at the next number walk.</summary>
+        internal static void ForgetLinked(uint sdlInstanceId)
+        {
+            var svc = _current;
+            if (svc == null || svc.InstanceId != sdlInstanceId) return;
+            lock (svc._outLock) svc._linked = null;
         }
 
         private byte _lastBattery = 0xFF;
@@ -401,6 +422,26 @@ namespace PadForge.Common.Input
                 if (changed) { _ledMask = mask; _outDirty = true; }
             }
             if (changed) _writeSignal.Set();
+        }
+
+        /// <summary>The number walk's word: the number of the slot of this PC
+        /// that has the pad, or 0 for none. A pad on no slot shows the number a
+        /// linked PC asked for while that PC is linked.</summary>
+        internal void SetSlotNumber(int oneBasedNumber)
+        {
+            (int Number, string Peer)? linked;
+            lock (_outLock)
+            {
+                _slotHolds = oneBasedNumber > 0;
+                linked = _slotHolds ? null : _linked;
+            }
+            // Asked outside the lock, which the writer takes.
+            if (linked is (int number, string peer) && RemoteLinkOutputRouter.PeerKeepsDevice(null, peer))
+                oneBasedNumber = number;
+            else if (linked != null)
+                lock (_outLock)
+                    if (_linked == linked) _linked = null;
+            SetPlayerNumber(oneBasedNumber);
         }
 
         /// <summary>Begin watching for a DS3 (USB or Bluetooth) and stream it as a virtual
@@ -1345,6 +1386,8 @@ namespace PadForge.Common.Input
                     if (_usbDev != IntPtr.Zero && _usbDev != INVALID_HANDLE) CloseHandle(_usbDev);
                     _usbDev = IntPtr.Zero;
                     _usbInPipe = 0;
+                    _linked = null;
+                    _slotHolds = false;
                 }
                 _transportPath = null;
                 _padAddress = null;

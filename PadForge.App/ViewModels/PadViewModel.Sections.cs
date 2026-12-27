@@ -102,29 +102,32 @@ namespace PadForge.ViewModels
             return first;
         }
 
-        /// <summary>Puts every section back on its first tab and forgets the
-        /// picked control. A deleted slot calls it, so the next controller
-        /// made at this index does not open a section where the deleted one
-        /// left it.</summary>
-        private void ResetSectionMemory() => SetSectionMemory(FirstTabs());
-
-        /// <summary>Where this controller's page stands: its tab, and the tab
-        /// each section was last on.</summary>
-        internal (int Tab, int[] LastTabs) PagePlace
-            => (_selectedConfigTab, (int[])_lastTabOfSection.Clone());
+        /// <summary>Where this controller's page stands: its tab, the tab each
+        /// section was last on, and what narrows its mapping list, the text
+        /// searched for and the choice of Keyboard or Mouse.</summary>
+        internal (int Tab, int[] LastTabs, string Search, string Scope) PagePlace
+            => (_selectedConfigTab, (int[])_lastTabOfSection.Clone(), _mappingInputSearch, _mappingSurfaceScope);
 
         /// <summary>Puts the page where another number's stood. The
         /// controllers behind a deleted one close up, and each keeps its own
         /// place.</summary>
-        internal void TakePagePlace((int Tab, int[] LastTabs) place)
+        internal void TakePagePlace((int Tab, int[] LastTabs, string Search, string Scope) place)
         {
             SelectedConfigTab = place.Tab;
+            MappingInputSearch = place.Search;
+            MappingSurfaceScope = place.Scope;
             SetSectionMemory(place.LastTabs);
         }
 
-        /// <summary>The place of a new controller's page.</summary>
-        internal static (int Tab, int[] LastTabs) FirstPagePlace => (0, FirstTabs());
+        /// <summary>The place of a new controller's page: the first tab
+        /// everywhere, and the whole mapping list. A deleted slot goes back to
+        /// it, so the next controller made at this index does not open where
+        /// the deleted one was left.</summary>
+        internal static (int Tab, int[] LastTabs, string Search, string Scope) FirstPagePlace
+            => (0, FirstTabs(), string.Empty, "All");
 
+        /// <summary>Gives each section the tab it opens on, and forgets the
+        /// picked control.</summary>
         private void SetSectionMemory(int[] lastTabs)
         {
             int oldView = ButtonsViewIndex;

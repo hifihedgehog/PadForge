@@ -1414,7 +1414,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Aniaman ti napigpigsa a maitulak iti A wenno B, agraman ti sign</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pilien ti taudan manipud iti aniaman a device a naituding iti daytoy a slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kabangir a direksion</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ti positibo (+) a direksion laeng daytoy nga axis ti stick ti na-map. I-click tapno inayon ti nabaliktad a maikadua a taudan para iti negatibo (−) a direksion.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Maysa laeng a direksion daytoy a row ti na-map. I-click tapno inayon manen ti isu met laeng nga input para iti kabangir a direksion.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Umuna a taudan</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Maikadua a taudan</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Maikatlo a taudan</value></data>
@@ -5740,7 +5740,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Awan ti display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Awan ti display a nakakonekta iti {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Awan ti ladawan</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Saan a na-encode ti {0} ti ladawan. No addaan daytoy iti N edition ti Windows, ikabil ti Media Feature Pack sadiay.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Saan a naaramid ti {0} ti ladawan. No addaan daytoy iti N edition ti Windows, ikabil ti Media Feature Pack sadiay.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Nagpatingga ti ladawan</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Saan a maipakita daytoy a PC ti ladawan</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Saan nga agandar ditoy ti bukod a decoder ti Windows para iti H.264 a video. Iti N edition ti Windows, ikabil ti Media Feature Pack.</value></data>
@@ -5855,4 +5855,5 @@ Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammal
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurba ti sungbat</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>No kasano a pumigsa ti tunggal tono manipud iti kakapsutan a rumble agingga iti kapigsaan. Ti 1 ket tuwid a linia. Dagiti nababbaba a pateg ket papigsaenda ti nakapsut ken kalalainganna a rumble ken saanda a baliwan ti naan-anay a rumble.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset ti kurba ti sungbat</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Iti recording, maisurat a kas maysa laeng a key dagiti key ti letra ken numero a saan a basaen ti aniaman a mapping, macro wenno sabali a setting, ket maisurat ti tunggal pindot iti bukodna nga oras. Maisurat ti tunggal sabali a key, ken ti tunggal key a basaen ti mapping, macro wenno sabali a setting, a kas iti pannakapindotna.</value></data>
 </root>

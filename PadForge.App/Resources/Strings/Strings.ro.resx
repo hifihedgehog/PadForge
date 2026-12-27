@@ -1407,7 +1407,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Cât timp rulează motorul, ține în memorie ultimul minut din ce conține o înregistrare, pentru o problemă care apare o dată pe seară. Salvare ultimele 60 de secunde îl deschide ca să îl citiți înainte să îl salvați.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Salvare ultimele 60 de secunde</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Scriere litere și cifre tastate ca o singură tastă</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>O înregistrare scrie tastele de litere și cifre pe care nicio mapare sau macrocomandă nu le citește ca o singură tastă, fiecare apăsare la momentul ei. Orice altă tastă și orice tastă citită de o mapare sau de o macrocomandă este scrisă așa cum a fost apăsată.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>O înregistrare scrie tastele de litere și cifre pe care nicio mapare, macrocomandă sau altă setare nu le citește ca o singură tastă, fiecare apăsare la momentul ei. Orice altă tastă și orice tastă citită de o mapare, de o macrocomandă sau de altă setare este scrisă așa cum a fost apăsată.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ce se înregistrează, ultimele 60 de secunde, litere tastate</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Salvare instantaneu</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, dispozitivele și setările dumneavoastră așa cum sunt acum, prin aceeași verificare.</value></data>
@@ -2606,7 +2606,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Cea dintre A și B care este apăsată mai tare, cu semn</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Alegeți sursa de pe orice dispozitiv atribuit acestui slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Direcția opusă</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Este mapată doar direcția pozitivă (+) a acestei axe de stick. Faceți clic pentru a adăuga o a doua sursă inversată pentru direcția negativă (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Este mapată doar o direcție a acestui rând. Faceți clic pentru a adăuga din nou aceeași intrare pentru direcția opusă.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Prima sursă</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>A doua sursă</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>A treia sursă</value></data>
@@ -7326,7 +7326,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Niciun afișaj</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nu are niciun afișaj conectat.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nicio imagine</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nu a putut codifica imaginea. Dacă are o ediție N de Windows, instalați acolo Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nu a putut crea imaginea. Dacă are o ediție N de Windows, instalați acolo Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imaginea s-a încheiat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Acest PC nu o poate afișa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decodorul propriu al Windows pentru video H.264 nu funcționează aici. Pe o ediție N de Windows, instalați Media Feature Pack.</value></data>

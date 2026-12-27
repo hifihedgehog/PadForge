@@ -162,6 +162,19 @@ namespace PadForge.ViewModels
         /// box.</summary>
         internal void TakeProductId(int typed, int presets) => ProductId = typed == presets ? 0 : typed;
 
+        /// <summary>Takes a stored name and stored IDs against the preset the
+        /// slot has. A settings file can hold the preset's own as if the user
+        /// had typed them, and they count as none of the user's here, as in
+        /// the boxes. A preset that is not in the catalog leaves them as they
+        /// are stored.</summary>
+        internal void TakeStoredIdentity(ExtendedSlotConfigData stored, HIDMaestro.HMProfile preset)
+        {
+            TakeProductString(stored.ProductString ?? string.Empty,
+                string.IsNullOrEmpty(preset?.ProductString) ? preset?.Name : preset.ProductString);
+            TakeVendorId(stored.VendorId, preset?.VendorId ?? 0);
+            TakeProductId(stored.ProductId, preset?.ProductId ?? 0);
+        }
+
         /// <summary>Resets every field to its fresh-install default IN
         /// PLACE. The instance must never be replaced: MainWindow wires
         /// its MarkDirty autosave hook to this object's PropertyChanged
@@ -184,6 +197,30 @@ namespace PadForge.ViewModels
             ProductString = string.Empty;
             VendorId = 0;
             ProductId = 0;
+        }
+
+        /// <summary>Takes every value of <paramref name="other"/> IN PLACE,
+        /// for the reason <see cref="ResetToDefaults"/> gives. The sticks and
+        /// the triggers are written when one of them differs, with the
+        /// triggers at 0 on the way, since the two setters clamp against each
+        /// other. A config that has the values already raises
+        /// nothing.</summary>
+        internal void TakeFrom(ExtendedSlotConfig other)
+        {
+            if (ThumbstickCount != other.ThumbstickCount || TriggerCount != other.TriggerCount)
+            {
+                TriggerCount = 0;
+                ThumbstickCount = other.ThumbstickCount;
+                TriggerCount = other.TriggerCount;
+            }
+            PovCount = other.PovCount;
+            ButtonCount = other.ButtonCount;
+            Customize = other.Customize;
+            OemNameOverride = other.OemNameOverride;
+            ForceFeedbackEnabled = other.ForceFeedbackEnabled;
+            ProductString = other.ProductString;
+            VendorId = other.VendorId;
+            ProductId = other.ProductId;
         }
 
         /// <summary>Total Extended axes = ThumbstickCount * 2 + TriggerCount (max 8).</summary>

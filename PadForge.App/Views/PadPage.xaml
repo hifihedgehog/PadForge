@@ -895,7 +895,7 @@
                     <TextBlock Style="{StaticResource LineLabel}" Text="{Binding Pad_Mapping_Ramp_Reverse, Source={x:Static strings:Strings.Instance}}"/>
                     <Slider AutomationProperties.Name="{Binding Pad_Mapping_Ramp_Reverse, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource LineSlider}" Value="{Binding ParamReverseMultiplier, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Minimum="1" Maximum="10" SmallChange="1" LargeChange="1"
                             ToolTip="{Binding Pad_Mapping_Ramp_Reverse_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
-                    <TextBox AutomationProperties.Name="{Binding Pad_Mapping_Ramp_Reverse, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzValueEdit}" Text="{Binding ParamReverseMultiplier, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.0}}"/>
+                    <TextBox AutomationProperties.Name="{Binding Pad_Mapping_Ramp_Reverse, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzValueEdit}" Text="{Binding ParamReverseMultiplier, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"/>
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetSettingCommand}" CommandParameter="ParamReverseMultiplier" SettingLabel="{Binding Pad_Mapping_Ramp_Reverse, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MappingSourceItem_ParamReverseMultiplier_4296"/>
                 </StackPanel>
                 <StackPanel Style="{StaticResource LineGroup}"
@@ -1229,7 +1229,7 @@
                             Value="{Binding ParamRangeOuterPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             Minimum="1" Maximum="100" SmallChange="1" LargeChange="5"/>
                     <TextBox AutomationProperties.Name="{Binding Mapping_SourceOuterRange, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzValueEdit}"
-                             Text="{Binding ParamRangeOuterPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0}}"/>
+                             Text="{Binding ParamRangeOuterPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"/>
                     <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetParamRangeOuterCommand}" SettingLabel="{Binding Mapping_SourceOuterRange, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_Mapping_ParamRangeOuter"/>
                 </StackPanel>
@@ -1240,7 +1240,7 @@
                             Value="{Binding ParamAntiDeadzonePercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             Minimum="0" Maximum="99" SmallChange="1" LargeChange="5"/>
                     <TextBox AutomationProperties.Name="{Binding Mapping_SourceAntiDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzValueEdit}"
-                             Text="{Binding ParamAntiDeadzonePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0}}"/>
+                             Text="{Binding ParamAntiDeadzonePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"/>
                     <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetParamAntiDeadzoneCommand}" SettingLabel="{Binding Mapping_SourceAntiDeadzone, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_Mapping_ParamAntiDeadzone"/>
                 </StackPanel>
@@ -1259,7 +1259,7 @@
                             Value="{Binding ParamStickDeadZoneInnerPercent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             Minimum="0" Maximum="99" SmallChange="1" LargeChange="5"/>
                     <TextBox AutomationProperties.Name="{Binding Mapping_SourceInnerDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzValueEdit}"
-                             Text="{Binding ParamStickDeadZoneInnerPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0}}"/>
+                             Text="{Binding ParamStickDeadZoneInnerPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"/>
                     <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                     <reset:SettingResetButton Margin="6,0,0,0" Command="{Binding ResetParamStickDeadZoneInnerCommand}" SettingLabel="{Binding Mapping_SourceInnerDeadzone, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_Mapping_ParamStickDeadZoneInner"/>
                 </StackPanel>
@@ -5766,7 +5766,7 @@
                                                            ToolTip="{Binding Pad_Steering_StickDeadZone_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <Slider Value="{Binding SteerStickDeadZone, Mode=TwoWay}" Minimum="0" Maximum="90" Style="{StaticResource DzSlider}"
                                                         ToolTip="{Binding Pad_Steering_StickDeadZone_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
-                                                <TextBox Text="{Binding SteerStickDeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0}}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBox Text="{Binding SteerStickDeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetSteerStickDeadZoneCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_StickDeadZone, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
@@ -6565,7 +6565,7 @@
                                                 </TextBlock.Text>
                                             </TextBlock>
                                         </Grid>
-                                        <ui:Button Command="{Binding MouseGestureCustomEngageRecordCommand}"
+                                        <ui:Button common:RecordedKeys.AreInputs="True" Command="{Binding MouseGestureCustomEngageRecordCommand}"
                                                    Style="{StaticResource EmberIconButtonHot}" IsEnabled="{Binding DataContext.MouseGesturesEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <controls:GlyphText Text="{Binding MouseGestureCustomEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                        Foreground="{DynamicResource EmberBrush}"/>
@@ -7258,7 +7258,7 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                             </Grid>
-                                            <ui:Button Command="{Binding LeftTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
+                                            <ui:Button common:RecordedKeys.AreInputs="True" Command="{Binding LeftTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding LeftTriggerRouteActivatorRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
                                                 <ui:Button.ToolTip><TextBlock TextWrapping="Wrap" Text="{Binding LeftTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
@@ -7349,7 +7349,7 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                             </Grid>
-                                            <ui:Button Command="{Binding RightTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
+                                            <ui:Button common:RecordedKeys.AreInputs="True" Command="{Binding RightTriggerRouteActivatorRecordCommand}" Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding RightTriggerRouteActivatorRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
                                                 <ui:Button.ToolTip><TextBlock TextWrapping="Wrap" Text="{Binding RightTriggerRouteActivatorRecordButtonText}"/></ui:Button.ToolTip>
@@ -9227,7 +9227,7 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                             </Grid>
-                                            <ui:Button Command="{Binding GyroAimEngageRecordCommand}"
+                                            <ui:Button common:RecordedKeys.AreInputs="True" Command="{Binding GyroAimEngageRecordCommand}"
                                                        Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding GyroAimEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
@@ -12913,7 +12913,7 @@
                                                     </TextBlock.Text>
                                                 </TextBlock>
                                             </Grid>
-                                            <ui:Button Command="{Binding MirrorEngageRecordCommand}"
+                                            <ui:Button common:RecordedKeys.AreInputs="True" Command="{Binding MirrorEngageRecordCommand}"
                                                        Style="{StaticResource EmberIconButtonHot}">
                                                 <controls:GlyphText Text="{Binding MirrorEngageRecordButtonIcon}" FontFamily="Segoe MDL2 Assets"
                                                            Foreground="{DynamicResource EmberBrush}"/>
@@ -16093,7 +16093,7 @@
                                                     Minimum="1" Maximum="100" Width="180"
                                                     TickPlacement="None" IsSnapToTickEnabled="False"
                                                     VerticalAlignment="Center"/>
-                                            <TextBox Style="{StaticResource FieldValueEdit}" Text="{Binding MouseSensitivity, Mode=TwoWay, StringFormat=F0, UpdateSourceTrigger=LostFocus}"/>
+                                            <TextBox Style="{StaticResource FieldValueEdit}" Text="{Binding MouseSensitivity, Mode=TwoWay, StringFormat={}{0:0.##}, UpdateSourceTrigger=LostFocus}"/>
                                             <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="MouseSensitivity" SettingLabel="{Binding Macro_Sensitivity, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_MouseSensitivity_3214"/>
                                         </controls:FlexLinePanel>
                                         <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}">

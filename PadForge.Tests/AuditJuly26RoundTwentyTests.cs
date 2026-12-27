@@ -21,7 +21,8 @@ namespace PadForge.Tests
     /// up to 3.0 instead of 1.0, tripling the steering force until the
     /// caller's clamp saturated it, and square stopped alternating and
     /// held +1, turning a buzz into a steady pull. Only a reboot cleared
-    /// it. Fixed by moving both clock sites to TickCount64.</para></summary>
+    /// it. The waves run on EffectClock, which counts in 64 bits and does
+    /// not wrap.</para></summary>
     public class AuditJuly26RoundTwentyTests
     {
         // ── Waveform shapes ──────────────────────────────────────────
@@ -79,11 +80,11 @@ namespace PadForge.Tests
         /// which its own neighbor below disproves: the function has no phase
         /// normalization, so an out-of-domain input leaves the range. Those two
         /// tests contradicted each other, and the overclaim is the one that was
-        /// wrong. The function is NOT hardened here on purpose. Since the
-        /// caller moved to TickCount64 no reachable input is out of domain, and
-        /// changing working code for an unreachable hazard is how audit rounds
-        /// inject regressions. The guard belongs here only if a caller ever
-        /// gains the ability to produce one.</para></summary>
+        /// wrong. The function is NOT hardened here on purpose. The caller never
+        /// takes the age of a wave below 0, so no reachable input is out of
+        /// domain, and changing working code for an unreachable hazard is how
+        /// audit rounds inject regressions. The guard belongs here only if a
+        /// caller ever gains the ability to produce one.</para></summary>
         [Theory]
         [InlineData(FfbEffectTypes.Square)]
         [InlineData(FfbEffectTypes.Sine)]
@@ -104,8 +105,8 @@ namespace PadForge.Tests
         /// than as a claim. This is the phase the wrapped 32-bit clock
         /// produced: negative, because C# takes the sign of the dividend.
         /// Triangle triples its output, and both sawtooths leave the range
-        /// in opposite directions. TickCount64 cannot reach these inputs,
-        /// which is the entire point of the change.</summary>
+        /// in opposite directions. The caller never takes the age of a wave
+        /// below 0, so it cannot reach these inputs.</summary>
         [Fact]
         public void NegativePhase_BreaksTheRange_WhichIsWhatTheWrapCaused()
         {
@@ -218,14 +219,10 @@ namespace PadForge.Tests
         {
             var v = new Vibration { LeftTriggerMotorSpeed = 40000, DeviceGain = 255 };
             // Sample across WALL-CLOCK time, not loop iterations. The level is
-            // mag * sin(phase) with phase = TickCount64 % 120 / 120, and
-            // TickCount64 does not advance during a tight 400-iteration loop:
-            // every iteration saw ONE tick, so whenever that tick landed on a
-            // sine zero crossing (% 120 == 0 or 60, about 1.7% of ticks) all
-            // 400 samples truncated to 0 and the test failed. That is the
-            // intermittent this suite carried since round 20; the production
-            // code is right, a zero at an exact zero crossing is what a sine
-            // does (named by TRX hammer, round 34).
+            // mag * sin(phase), and its clock moves by the ms, so a tight loop
+            // can end within one of them. Where that ms lies on one of the
+            // sine's zero crossings, every sample of the loop is 0. A zero at
+            // an exact zero crossing is what a sine does.
             bool nonZeroSeen = false;
             var sw = System.Diagnostics.Stopwatch.StartNew();
             while (!nonZeroSeen && sw.ElapsedMilliseconds < 500)

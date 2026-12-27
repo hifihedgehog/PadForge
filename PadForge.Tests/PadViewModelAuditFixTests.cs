@@ -241,4 +241,114 @@ namespace PadForge.Tests
             throw new InvalidOperationException("no PropertyChanged backing field found");
         }
     }
+
+    /// <summary>Which way each of a row's two recordings asks for: Map All's
+    /// line, its arrow on the picture, and the rule every recording asks. The
+    /// tests change the language, so they run alone.</summary>
+    [Collection("CultureSwitching")]
+    public class RecordingDirectionTests
+    {
+        /// <summary>Map All asks for a row's two ways in turn, and its arrow
+        /// is the way the row takes that press. A stick's Y asks for up
+        /// first, and so does the wheel, whose first press scrolls up. Its
+        /// line showed the arrows of a sideways row for the wheel and for a
+        /// MIDI control.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", "\u2192", "", "\u2190", "Neg")]
+        [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisY", "\u2191", "Neg", "\u2193", "")]
+        [InlineData(VirtualControllerType.Nintendo, "RawAxis3", "\u2191", "Neg", "\u2193", "")]
+        [InlineData(VirtualControllerType.Vr, "VrLStickY", "\u2191", "Neg", "\u2193", "")]
+        [InlineData(VirtualControllerType.KeyboardMouse, "KbmMouseY", "\u2191", "Neg", "\u2193", "")]
+        [InlineData(VirtualControllerType.KeyboardMouse, "KbmScroll", "\u2191", "", "\u2193", "Neg")]
+        [InlineData(VirtualControllerType.KeyboardMouse, "KbmScrollH", "\u2192", "", "\u2190", "Neg")]
+        [InlineData(VirtualControllerType.Midi, "MidiCC0", "\u2191", "", "\u2193", "Neg")]
+        public void MapAllAsksForTheWayTheRowTakes(VirtualControllerType type, string target, string firstArrow, string firstSuffix, string secondArrow, string secondSuffix)
+        {
+            var asked = Asked(type, target);
+            Assert.Equal(new[] { (firstArrow, target + firstSuffix), (secondArrow, target + secondSuffix) }, asked);
+        }
+
+        /// <summary>Which way a row goes does not follow the language. In
+        /// Sesotho a stick's Y row is not named "... Y", and Map All asked
+        /// for its two ways as a sideways row's.</summary>
+        [Theory]
+        [InlineData("st", VirtualControllerType.Nintendo, "RawAxis1")]
+        [InlineData("st", VirtualControllerType.Vr, "VrRStickY")]
+        [InlineData("to", VirtualControllerType.KeyboardMouse, "KbmMouseY")]
+        public void MapAllAsksForTheSameWaysInEveryLanguage(string language, VirtualControllerType type, string target)
+        {
+            var before = System.Globalization.CultureInfo.CurrentUICulture;
+            try
+            {
+                PadForge.Resources.Strings.Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo(language));
+                Assert.Equal(new[] { ("\u2191", target + "Neg"), ("\u2193", target) }, Asked(type, target));
+            }
+            finally { PadForge.Resources.Strings.Strings.ChangeCulture(before); }
+        }
+
+        /// <summary>The arrow and the picture's part of each of a row's two
+        /// steps of Map All.</summary>
+        private static (string Arrow, string Target)[] Asked(VirtualControllerType type, string target)
+        {
+            var vm = new PadViewModel(0) { OutputType = type };
+            vm.RebuildMappings();
+            var step = typeof(PadViewModel).GetMethod("AdvanceMapAll",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            vm.IsMapAllActive = true;
+            vm.MapAllCurrentIndex = vm.Mappings.ToList().FindIndex(m => m.TargetSettingName == target);
+            Assert.True(vm.MapAllCurrentIndex >= 0, target);
+            return new[] { false, true }.Select(second =>
+            {
+                vm.MapAllRecordingNeg = second;
+                step.Invoke(vm, null);
+                string arrow = System.Text.RegularExpressions.Regex.Match(vm.MapAllPromptText, "[\u2190-\u2193]").Value;
+                Assert.Equal(vm.CurrentRecordingTarget, vm.MapAllCurrentTarget);
+                return (arrow, vm.CurrentRecordingTarget);
+            }).ToArray();
+        }
+
+        /// <summary>The rows whose value grows downward are the ones whose
+        /// English name says Y, on every type and preset, with Motion Pitch
+        /// and the wheel. The names are what the page went by before.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Xbox, null)]
+        [InlineData(VirtualControllerType.PlayStation, "dualsense")]
+        [InlineData(VirtualControllerType.Nintendo, "switch-pro")]
+        [InlineData(VirtualControllerType.Extended, null)]
+        [InlineData(VirtualControllerType.Extended, "steam-deck")]
+        [InlineData(VirtualControllerType.Extended, "steam-controller")]
+        [InlineData(VirtualControllerType.Vr, null)]
+        [InlineData(VirtualControllerType.KeyboardMouse, null)]
+        [InlineData(VirtualControllerType.Midi, null)]
+        public void ARowPointsDownWhereItsEnglishNameSaysY(VirtualControllerType type, string preset)
+        {
+            var before = System.Globalization.CultureInfo.CurrentUICulture;
+            try
+            {
+                PadForge.Resources.Strings.Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo("en"));
+                var vm = RestoredPad.Build(0, type, preset);
+                vm.RebuildMappings();
+                var twoWay = vm.Mappings.Where(m => m.HasNegDirection).ToArray();
+                Assert.NotEmpty(twoWay);
+                foreach (var row in twoWay)
+                {
+                    bool byName = row.TargetSettingName.Contains("AxisY") || row.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
+                        || row.TargetSettingName is PadForge.Engine.Data.MappingSetMigrator.MotionPitchTarget or "KbmScroll";
+                    Assert.True(byName == row.PositivePointsDown, $"{row.TargetSettingName} ({row.TargetLabel})");
+                }
+            }
+            finally { PadForge.Resources.Strings.Strings.ChangeCulture(before); }
+        }
+
+        /// <summary>No recording asks a row's translated name which way it
+        /// goes.</summary>
+        [Theory]
+        [InlineData("MainWindow.xaml.cs")]
+        [InlineData("ViewModels", "PadViewModel.cs")]
+        public void NoRecordingAsksTheNameWhichWayARowGoes(params string[] file)
+        {
+            string text = ExtrasPageTests.RepoText(new[] { "PadForge.App" }.Concat(file).ToArray());
+            Assert.DoesNotContain("TargetLabel.EndsWith(", text);
+        }
+    }
 }

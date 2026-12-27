@@ -458,10 +458,10 @@ namespace PadForge.Tests
             int controlAt = AudioControlOffset(HMaestroProfileCatalog.GetProfileById("dualsense")) - 1;
             byte[] Shipped()
             {
-                var targets = (System.Collections.IDictionary)typeof(RemoteLinkOutputRouter)
+                var targets = (ConcurrentDictionary<string, RemoteLinkOutputRouter.Target>)typeof(RemoteLinkOutputRouter)
                     .GetField("_byPath", Static)!.GetValue(null)!;
-                object target = targets[path]!;
-                return (byte[])target.GetType().GetField("Sony", Private)!.GetValue(target)!;
+                // The body stands behind the byte that names the frame.
+                return targets[path].Sony.Sent[1..];
             }
             void Apply()
             {

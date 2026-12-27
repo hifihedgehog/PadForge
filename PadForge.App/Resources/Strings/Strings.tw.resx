@@ -2558,7 +2558,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Display biara nni hɔ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Display biara nka {0} ho.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Mfonini biara nni hɔ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} antumi an-encode mfonini no. Sɛ ɛwɔ Windows N edition a, fa Media Feature Pack gu so wɔ hɔ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} antumi anyɛ mfonini no. Sɛ ɛwɔ Windows N edition a, fa Media Feature Pack gu so wɔ hɔ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Mfonini no aba awiei</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC yi ntumi nkyerɛ</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows ankasa decoder a ɛwɔ hɔ ma H.264 video no nyɛ adwuma wɔ ha. Wɔ Windows N edition so no, fa Media Feature Pack gu so.</value></data>
@@ -2718,4 +2718,6 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reset output a ɛsua koraa</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Sɛnea tone biara yɛ den fi rumble a ɛyɛ mmerɛ koraa so kosi nea ɛyɛ den koraa so. 1 yɛ line a ɛteɛ. Nɔma a ɛsua ma rumble a ɛyɛ mmerɛ ne nea ɛwɔ mfinimfini yɛ den kɛse, na ɛgyaw rumble a edi mũ sɛnea ɛte.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channels, gain, output a ɛsua koraa, response curve, tone ma motor biara</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nkyerɛwde ne nɔma keys a mapping, macro anaa setting foforo biara nkenkan no, recording kyerɛw ne nyinaa sɛ key baako, na ɛkyerɛw bere a wɔmiaa emu biara. Key foforo biara, ne key biara a mapping, macro anaa setting foforo bi kenkan no, ɛkyerɛw no sɛnea wɔmiae.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Row yi kwan baako pɛ na wɔahyehyɛ. Mia so na fa input koro no ara ka ho bio ma kwan a ɛne no bɔ abira.</value></data>
 </root>

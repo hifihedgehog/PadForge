@@ -135,6 +135,8 @@ namespace PadForge.Tests
                 window.IsFullScreen = false;
                 style.RemoveValueChanged(window, Changes);
                 Assert.Equal([true, true], said);
+                // Its edges are the theme's again.
+                Assert.Equal(theme == ApplicationTheme.Dark, SaysItIsDark(window));
             }
             finally { PageRenderDump.ApplyTheme(ApplicationTheme.Dark); }
         });

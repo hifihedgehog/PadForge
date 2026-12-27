@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Motor çalışırken, akşamda bir kez gelen bir sorun için, bir kaydın içerdiklerinin son dakikasını bellekte tutar. Son 60 saniyeyi kaydet bunu kaydetmeden önce okuyabilmeniz için açar.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Son 60 saniyeyi kaydet</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Yazılan harf ve rakamları tek tuş olarak yaz</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Kayıt, hiçbir eşlemenin veya makronun okumadığı harf ve rakam tuşlarını tek bir tuş olarak, her basışı kendi zamanında yazar. Diğer her tuş ve bir eşlemenin veya makronun okuduğu her tuş basıldığı gibi yazılır.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Kayıt, hiçbir eşlemenin, makronun veya başka bir ayarın okumadığı harf ve rakam tuşlarını tek bir tuş olarak, her basışı kendi zamanında yazar. Diğer her tuş ve bir eşlemenin, makronun veya başka bir ayarın okuduğu her tuş basıldığı gibi yazılır.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Neyin kaydedileceği, son 60 saniye, yazılan harfler</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Anlık görüntü kaydet</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, cihazlarınız ve ayarlarınız şu anki hâliyle, aynı inceleme üzerinden.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A veya B'den hangisi daha güçlü itiliyorsa o, işaretiyle birlikte</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Kaynağı bu yuvaya atanmış herhangi bir cihazdan seçin.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Zıt yön</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Bu çubuk ekseninin yalnızca pozitif (+) yönü eşlenmiş. Negatif (−) yön için ters çevrilmiş ikinci bir kaynak eklemek üzere tıklayın.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Bu satırın yalnızca bir yönü eşlenmiş. Aynı girişi zıt yön için bir kez daha eklemek üzere tıklayın.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Birinci kaynak</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>İkinci kaynak</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Üçüncü kaynak</value></data>
@@ -7326,7 +7326,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekran yok</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} bilgisayarına bağlı bir ekran yok.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Görüntü yok</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} görüntüyü kodlayamadı. Orada Windows'un bir N sürümü varsa oraya Medya Özellik Paketi'ni yükleyin.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} görüntüyü oluşturamadı. Orada Windows'un bir N sürümü varsa oraya Medya Özellik Paketi'ni yükleyin.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Görüntü sona erdi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Bu bilgisayar gösteremiyor</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows'un kendi H.264 video kod çözücüsü burada çalışmıyor. Windows'un N sürümlerinde Medya Özellik Paketi'ni yükleyin.</value></data>

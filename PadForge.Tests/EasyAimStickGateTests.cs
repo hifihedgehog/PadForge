@@ -258,6 +258,186 @@ public sealed class EasyAimStickGateTests : IDisposable
     public void AGyroThatIsTheWholeStickStaysOff()
         => Assert.Equal((false, false), Moves(VirtualControllerType.Xbox, "RightThumbAxisX", null));
 
+    /// <summary>A stick that a mouse steers and a gyro aims goes back to
+    /// center by its Centering while the gyro is on, as it does without the
+    /// gyro.</summary>
+    [Theory]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", false)]
+    [InlineData(VirtualControllerType.Xbox, "RightThumbAxisX", true)]
+    [InlineData(VirtualControllerType.Extended, "RawAxis3", true)]
+    public void ASteeredStickCentersWhileTheGyroIsOn(VirtualControllerType type, string target, bool gyro)
+    {
+        SourceCoercion.GyroTuningProvider = (_, _) => new SourceCoercion.GyroTuning
+        {
+            SensH = 1, SensV = 1, OutputCurve = "Linear", Space = "Local", Grip = "Pointing",
+            EasyAimStickThreshold01 = 0.10f, EasyAimStickSide = "Right", EasyAimStickDirection = "Full",
+        };
+        var row = Row(target, "Mouse Travel X");
+        row.Sources[0].ParamTravelCentering = MappingSource.TravelCenteringSpring;
+        if (gyro) row.Sources.Add(new MappingSource { Kind = "Direct", Descriptor = "Gyro Yaw" });
+        SettingsManager.SlotMappingSets[Slot] = new MappingSet { Rows = new List<MappingRow> { row } };
+        var manager = new InputManager();
+        manager.SlotControllerTypes[Slot] = type;
+        if (StickEngine.IsRaw(type))
+        {
+            manager.SlotRawHidSurface[Slot] = true;
+            manager.SlotCustomLayouts[Slot] = LayoutOf(type, 2);
+        }
+        SourceCoercion.SlotStickDeflectionProvider = manager.SlotStickDeflection;
+        var mouse = new UserDevice
+        {
+            InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = new CustomInputState(), CapType = InputDeviceType.Mouse, CapAxeCount = 3,
+        };
+        Array.Fill(mouse.InputState.Axis, 32767);
+        Array.Fill(mouse.InputState.Povs, -1);
+        SettingsManager.UserDevices.Items.Add(mouse);
+        var setting = new UserSetting { InstanceGuid = mouse.InstanceGuid, MapTo = Slot };
+        setting.SetPadSetting(new PadSetting());
+        SettingsManager.UserSettings.Items.Add(setting);
+        int Stick() => type == VirtualControllerType.Xbox ? setting.OutputState.ThumbRX : setting.RawHidOutputState.Axes[3];
+
+        var update = typeof(InputManager).GetMethod("UpdateOutputStates", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var clock = InputManager.FrameSecondsForTest;
+        double now = 1000;
+        InputManager.FrameSecondsForTest = () => now;
+        try
+        {
+            void Pass() { now += 0.010; update.Invoke(manager, null); }
+            Pass();
+            mouse.InputState.MouseRawDX = 400;
+            Pass();
+            mouse.InputState.MouseRawDX = 0;
+            Pass();
+            int turned = Stick();
+            Assert.True(turned > 32767 * 0.12, $"the mouse turned the stick to {turned}");
+            for (int i = 0; i < 300; i++) Pass();
+            Assert.Equal(0, Stick());
+        }
+        finally
+        {
+            InputManager.FrameSecondsForTest = clock;
+        }
+    }
+
+    /// <summary>A stick that winds a wheel unwinds it by the time that
+    /// passes, however many devices the controller has.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void AWoundWheelUnwindsByTheTime_WhateverSharesTheController(int devices)
+        => OnAWheel(devices, anyDevice: false, frame =>
+        {
+            // Three quarters of a turn at full push, then a second at half
+            // push.
+            double wheel = 0;
+            for (int i = 0; i <= 270; i++) wheel = frame(0, i, 1);
+            double wound = wheel;
+            Assert.InRange(wound, 260, 275);
+            for (int i = 0; i < 1000; i++) wheel = frame(0, 270, 0.5);
+            Assert.InRange(wheel, wound - 185, wound - 175);
+        });
+
+    /// <summary>The stick of "(Any Device)" winds the wheel on whichever
+    /// controller of the slot turns it, and the others leave the wheel alone.
+    /// Once it is let go, another one takes the wheel over, and once that one
+    /// is away the wheel comes back.</summary>
+    [Theory]
+    [InlineData(2, 0, 1)]
+    [InlineData(2, 1, 0)]
+    [InlineData(3, 1, 2)]
+    public void AnAnyDeviceWheelTurnsWithTheControllerThatWindsIt(int devices, int winder, int next)
+        => OnAWheel(devices, anyDevice: true, frame =>
+        {
+            double wheel = 0;
+            for (int i = 0; i <= 270; i++) wheel = frame(winder, i, 1);
+            double wound = wheel;
+            Assert.InRange(wound, 260, 275);
+            for (int i = 0; i < 250; i++) wheel = frame(winder, 270, 0.5);
+            Assert.InRange(wheel, wound - 50, wound - 40);
+            // Let go, it comes back by the whole rate.
+            wound = wheel;
+            for (int i = 0; i < 250; i++) wheel = frame(winder, 270, 0);
+            Assert.InRange(wheel, wound - 95, wound - 85);
+            wound = wheel;
+            for (int i = 0; i <= 90; i++) wheel = frame(next, 270 + i, 1);
+            Assert.InRange(wheel, wound + 80, wound + 95);
+            wound = wheel;
+            for (int i = 0; i < 250; i++) wheel = frame(~next, 0, 0);
+            Assert.InRange(wheel, wound - 95, wound - 85);
+        });
+
+    /// <summary>A stick that winds a wheel of 900 degrees and comes back by
+    /// 360 degrees a second, on a slot of some controllers. The frame it hands
+    /// over turns the stick of one controller to an angle, clockwise from up,
+    /// by a push of 0 to 1, leaves the others at rest a little off center, as
+    /// sticks are, runs one millisecond's pass of each device, and returns the
+    /// wheel's angle. A controller given as ~n is away, and no pass reads
+    /// it.</summary>
+    private static void OnAWheel(int devices, bool anyDevice, Action<Func<int, double, double, double>> drive)
+    {
+        const BindingFlags Statics = BindingFlags.Static | BindingFlags.NonPublic;
+        var read = typeof(InputManager).GetMethod("EvaluateBipolarAxisRow", Statics)!;
+        var begin = typeof(InputManager).GetMethod("BeginFrameMultiSourceTracking", Statics)!;
+        var deltas = (double[])typeof(InputManager).GetField("_currentFrameDelta", Statics)!.GetValue(null);
+        var states = new CustomInputState[devices];
+        var guids = new string[devices];
+        for (int i = 0; i < devices; i++)
+        {
+            states[i] = new CustomInputState();
+            Array.Fill(states[i].Axis, 32768);
+            Array.Fill(states[i].Povs, -1);
+            var device = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = states[i], CapType = InputDeviceType.Gamepad };
+            guids[i] = device.InstanceGuidString;
+            SettingsManager.UserDevices.Items.Add(device);
+        }
+        var row = new MappingRow
+        {
+            Target = "RawAxis0", LayerMask = "Base",
+            Sources = new List<MappingSource>
+            {
+                new()
+                {
+                    Kind = "WindingStick", DeviceGuid = anyDevice ? "" : guids[0],
+                    Descriptor = anyDevice ? "Gamepad LeftStickX" : "Axis 0",
+                    ParamYDescriptor = anyDevice ? "Gamepad LeftStickY" : "Axis 1",
+                    ParamWindRangeDeg = 900, ParamWindUnwindRate = 360, ParamWindPower = 1, ParamStickDeadzone = 0,
+                },
+            },
+        };
+        double before = deltas[Slot];
+        try
+        {
+            drive((turned, degrees, push) =>
+            {
+                begin.Invoke(null, null);
+                InputManager.EndDeviceStateMemo();
+                deltas[Slot] = 0.001;
+                double angle = degrees * Math.PI / 180;
+                // The devices of a slot meet by the larger push.
+                int value = 0;
+                for (int i = 0; i < devices; i++)
+                {
+                    double pushed = i == turned ? push : 0;
+                    states[i].Axis[0] = pushed == 0 ? 33000 : (int)(32767.5 + 32767 * pushed * Math.Sin(angle));
+                    states[i].Axis[1] = pushed == 0 ? 32768 : (int)(32767.5 - 32767 * pushed * Math.Cos(angle));
+                }
+                for (int i = 0; i < devices; i++)
+                {
+                    if (i == ~turned) continue;
+                    object[] args = { states[i], row, guids[i], Slot, "RawAxis0", (short)0, false };
+                    Assert.True((bool)read.Invoke(null, args));
+                    if (Math.Abs((int)(short)args[5]) > Math.Abs(value)) value = (short)args[5];
+                }
+                return value / 32767.0 * 450;
+            });
+        }
+        finally
+        {
+            deltas[Slot] = before;
+        }
+    }
+
     [Theory]
     [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", "RightThumbAxisX")]
     [InlineData(VirtualControllerType.Nintendo, "RawAxis0", "RawAxis2")]

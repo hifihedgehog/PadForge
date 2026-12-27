@@ -110,19 +110,47 @@ namespace PadForge.Services.Automation
             return n;
         }
 
+        /// <summary>How many buttons, axes, sliders and hats a device has: its
+        /// record's, or the joystick's own under Force Raw Joystick
+        /// Mode.</summary>
+        internal static (int Buttons, int Axes, int Sliders, int Hats) CountsOf(UserDevice ud)
+        {
+            if (MappingDisplayResolver.RawModeObjects(ud) is not { } raw)
+                return (ud.CapButtonCount, ud.CapAxeCount, SliderCount(ud.DeviceObjects), ud.CapPovCount);
+            int buttons = 0, hats = 0, sliders = SliderCount(raw);
+            foreach (var o in raw)
+            {
+                if (o.IsButton) buttons++;
+                else if (o.IsPov) hats++;
+            }
+            return (buttons, raw.Length - buttons - hats - sliders, sliders, hats);
+        }
+
+        /// <summary>How many buttons a device's state holds: its count, or past
+        /// its last button's index.</summary>
+        internal static int ButtonsOf(UserDevice ud)
+        {
+            if (MappingDisplayResolver.RawModeObjects(ud) is not { } raw)
+                return Math.Max(ud.CapButtonCount, ud.CapButtonIndices is { Length: > 0 } b ? b[^1] + 1 : 0);
+            int end = 0;
+            foreach (var o in raw) if (o.IsButton) end = Math.Max(end, o.InputIndex + 1);
+            return end;
+        }
+
         /// <summary>One row of <c>devices</c>. Read under the device list's
         /// lock by the caller.</summary>
         internal static string Row(UserDevice ud)
         {
+            var (buttons, axes, sliders, hats) = CountsOf(ud);
             var sb = new StringBuilder(160);
             sb.Append("device id=").Append(IdOf(ud.InstanceGuid))
               .Append(" type=").Append(TypeWord(ud.CapType))
               .Append(" online=").Append(ud.IsOnline ? '1' : '0')
               .Append(" name=").Append(AutomationLine.Quote(NameOf(ud)))
-              .Append(" buttons=").Append(ud.CapButtonCount)
-              .Append(" axes=").Append(ud.CapAxeCount)
-              .Append(" sliders=").Append(SliderCount(ud.DeviceObjects))
-              .Append(" hats=").Append(ud.CapPovCount)
+              .Append(" buttons=").Append(buttons)
+              .Append(" axes=").Append(axes)
+              .Append(" sliders=").Append(sliders)
+              .Append(" hats=").Append(hats)
               .Append(" gyro=").Append(ud.HasGyro ? '1' : '0')
               .Append(" accel=").Append(ud.HasAccel ? '1' : '0')
               .Append(" touchpads=").Append(ud.HasTouchpad ? Math.Max(1, ud.CapTouchpadCount) : 0);
@@ -143,7 +171,7 @@ namespace PadForge.Services.Automation
             if (index >= CustomInputState.MaxAxis) return null;
             bool gamepad = ud.Device is SdlDeviceWrapper w
                 ? w.GamepadHandle != IntPtr.Zero && !ud.ForceRawJoystickMode
-                : ud.CapType == InputDeviceType.Gamepad;
+                : ud.CapType == InputDeviceType.Gamepad && !MappingDisplayResolver.ReadsJoystickNumbers(ud);
             if (gamepad && index < 6) return index == 2 || index == 5 ? 0 : 32768;
             if (ud.CapType == InputDeviceType.Mouse && index < 3) return SdlMouseWrapper.AxisCenter;
             return null;
@@ -159,10 +187,13 @@ namespace PadForge.Services.Automation
         {
             string Script(char kind, int index) => script == null ? string.Empty : " script=" + ScriptNames.NameOf(script, kind, index);
             var rows = new List<string>();
-            var objects = ud.DeviceObjects ?? Array.Empty<DeviceObjectItem>();
+            // Under Force Raw Joystick Mode the controls are the joystick's
+            // own, and the record's positions are the gamepad's.
+            var raw = MappingDisplayResolver.RawModeObjects(ud);
+            var objects = raw ?? ud.DeviceObjects ?? Array.Empty<DeviceObjectItem>();
 
             // Axes, from the record's own list, then the sliders.
-            var axisIndices = ud.CapAxisIndices;
+            var axisIndices = raw != null ? Array.Empty<int>() : ud.CapAxisIndices;
             var axes = new SortedDictionary<int, string>();
             if (axisIndices != null) foreach (int i in axisIndices) axes[i] = null;
             else for (int i = 0; i < Math.Min(ud.CapAxeCount, CustomInputState.MaxAxis); i++) axes[i] = null;
@@ -187,7 +218,7 @@ namespace PadForge.Services.Automation
             // Buttons: the record's positions, named where an object names
             // them.
             var buttons = new SortedDictionary<int, string>();
-            var buttonIndices = ud.CapButtonIndices;
+            var buttonIndices = raw != null ? Array.Empty<int>() : ud.CapButtonIndices;
             if (buttonIndices != null) foreach (int i in buttonIndices) buttons[i] = null;
             else for (int i = 0; i < Math.Min(ud.CapButtonCount, CustomInputState.MaxButtons); i++) buttons[i] = null;
             foreach (var o in objects)
@@ -218,7 +249,7 @@ namespace PadForge.Services.Automation
             var relayed = ud.Device as IRelayedFeedbackDevice;
             bool player = ud.Device is ProgramDevice p2 ? p2.Shape.Player : relayed != null;
             bool trigfx = ud.Device is ProgramDevice p3 && p3.Shape.TriggerEffects;
-            rows.Add("feedback rumble=" + (ud.HasForceFeedback ? 1 : 0)
+            rows.Add("feedback rumble=" + (InputManager.PlaysForces(ud) ? 1 : 0)
                 + " trigrumble=" + (ud.HasRumbleTriggers ? 1 : 0)
                 + " light=" + (relayed?.HasLightbar == true ? 1 : 0)
                 + " player=" + (player ? 1 : 0)

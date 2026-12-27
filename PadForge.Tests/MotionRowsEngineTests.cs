@@ -1,4 +1,5 @@
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
@@ -430,6 +431,156 @@ public class MotionRowsEngineTests
         Assert.Equal(0f, rig.Manager.MotionSnapshots[0].GyroYaw, 0.01f);
         Assert.True(rig.Manager.MotionSnapshots[0].HasMotion, "the slot still streams through the other controller");
         Assert.True(keeper.IsOnline);
+    }
+
+    // ── A controller's own turn on the rows ──
+
+    /// <summary>A turn on Motion Yaw or Motion Roll goes to the side it moves
+    /// a stick to, and a stick there goes to the side it is pushed to. Rolling
+    /// the controller rolls the virtual one the same way. The rates are SDL's:
+    /// a turn to the left is a positive yaw, and with the controller held
+    /// upright it is a negative roll, which is a roll to the right when the
+    /// controller lies flat.</summary>
+    [Theory]
+    [InlineData("Gyro Yaw", 0.5f, 0f, true, true)]
+    [InlineData("Gyro Yaw", -0.5f, 0f, false, false)]
+    [InlineData("Gyro Horizontal", 0.5f, 0f, true, true)]
+    [InlineData("Gyro L Yaw", 0.5f, 0f, true, true)]
+    [InlineData("Gyro L Horizontal", 0.5f, 0f, true, true)]
+    [InlineData("Gyro R Yaw", 0.5f, 0f, true, true)]
+    [InlineData("Gyro Roll", 0f, -0.5f, true, false)]
+    [InlineData("Gyro Roll", 0f, 0.5f, false, true)]
+    [InlineData("Gyro L Roll", 0f, -0.5f, true, false)]
+    [InlineData("Axis 0", 0f, 0f, true, true)]
+    public void ATurnOnTheRowsGoesTheWayItMovesAStick(string source, float yaw, float roll, bool turnsLeft, bool rollsLeft)
+    {
+        using var rig = new Rig();
+        SourceCoercion.GyroTuningProvider = (_, _) => new SourceCoercion.GyroTuning
+        {
+            SensH = 1, SensV = 1, OutputCurve = "Linear", Space = "Local", Grip = "Pointing",
+        };
+        var pad = rig.AddDevice(0, gyro: true, accel: true);
+        pad.InputState.Axis[0] = 8192;                                // a stick pushed to the left
+        foreach (var rates in new[] { pad.InputState.Gyro, pad.InputState.GyroAux })
+            (rates[1], rates[2]) = (yaw, roll);
+        rig.Slot(0, VirtualControllerType.PlayStation,
+            Row("LeftThumbAxisX", Source(pad, source)),
+            Row(MappingSetMigrator.MotionYawTarget, Source(pad, source)),
+            Row(MappingSetMigrator.MotionRollTarget, Source(pad, source)));
+        rig.Poll();
+        rig.Poll();
+        var stick = rig.Manager.CombinedOutputStates[0].ThumbLX;
+        var snap = rig.Manager.MotionSnapshots[0];
+        Assert.True(turnsLeft ? stick < 0 : stick > 0, $"the stick reads {stick}");
+        // Positive yaw turns left and positive roll lowers the left side.
+        Assert.True(turnsLeft ? snap.GyroYaw > 1f : snap.GyroYaw < -1f, $"the yaw is {snap.GyroYaw}");
+        Assert.True(rollsLeft ? snap.GyroRoll > 1f : snap.GyroRoll < -1f, $"the roll is {snap.GyroRoll}");
+    }
+
+    /// <summary>The nose goes on Motion Pitch the way it goes by itself. The
+    /// first slot passes the controller's own motion on. The others have the
+    /// row, alone, beside a stick at rest and for any controller, in Speed and
+    /// in Angle. Every slot is read where a game reads it, from its report.
+    /// SDL's pitch is positive with the nose up (SDL_sensor.h). A stick pushed
+    /// up raises the nose in Speed and tips it down in Angle.</summary>
+    /// <param name="speed">Degrees a second the nose rises in Speed.</param>
+    /// <param name="lean">Degrees it stands up in Angle.</param>
+    [Theory]
+    [InlineData("Gyro Pitch", 20.6f, 4.9f)]
+    [InlineData("Gyro L Pitch", 20.6f, 4.9f)]
+    [InlineData("Gyro R Pitch", 20.6f, 4.9f)]
+    [InlineData("Gyro Lean Y", 120f, 28.3f)]
+    [InlineData("Gyro Tilt Y", 360f, 85f)]
+    [InlineData("Axis 1", 360f, -85f)]
+    public void TheNoseGoesOnTheRowTheWayItGoesByItself(string source, float speed, float lean)
+    {
+        const float g = 9.80665f;
+        using var rig = new Rig();
+        var gravity = SourceCoercion.GravityProvider;
+        var tilt = SourceCoercion.GyroTiltGravityProvider;
+        var reading = (X: 0f, Y: g, Z: 0f);
+        try
+        {
+            SourceCoercion.GravityProvider = _ => reading;
+            SourceCoercion.GyroTiltGravityProvider = null;
+            SourceCoercion.ResetGyroLeanNeutral();
+            SourceCoercion.GyroTuningProvider = (_, _) => new SourceCoercion.GyroTuning
+            {
+                SensH = 1, SensV = 1, OutputCurve = "Linear", Space = "Local", Grip = "Pointing",
+            };
+            var pads = new List<UserDevice>();
+            for (int slot = 0; slot < 7; slot++)
+            {
+                pads.Add(rig.AddDevice(slot, gyro: true, accel: true));
+                pads[slot].CapAxeCount = 6;
+                ((Pad)pads[slot].Device).HasGyroAux = true;
+            }
+            rig.Slot(0, VirtualControllerType.PlayStation,
+                Row(MappingSetMigrator.MotionGyroTarget, Source(pads[0], source == "Gyro L Pitch"
+                    ? MappingSetMigrator.MotionGyroAuxSourceDescriptor : MappingSetMigrator.MotionGyroSourceDescriptor)),
+                Row(MappingSetMigrator.MotionAccelTarget, Source(pads[0], MappingSetMigrator.MotionAccelSourceDescriptor)));
+            for (int slot = 1; slot < 7; slot++)
+            {
+                var row = Row(MappingSetMigrator.MotionPitchTarget, Source(pads[slot], source));
+                if (slot % 3 != 1) row.Sources.Add(Source(pads[slot], "Axis 3"));
+                if (slot % 3 == 0) row.Sources[0].DeviceGuid = "";
+                if (slot > 3) row.MotionResponse = MappingRow.MotionResponseAngle;
+                rig.Slot(slot, VirtualControllerType.PlayStation, row);
+            }
+            // The nose stands 30 degrees up or down and still turns that way.
+            void Nose(float up)
+            {
+                reading = (0f, g * MathF.Cos(up * MathF.PI / 6f), -g * MathF.Sin(up * MathF.PI / 6f));
+                foreach (var pad in pads)
+                {
+                    pad.InputState.Gyro[0] = pad.InputState.GyroAux[0] = up * 0.5f;
+                    (pad.InputState.Accel[0], pad.InputState.Accel[1], pad.InputState.Accel[2]) = reading;
+                    pad.InputState.Axis[1] = up > 0f ? 0 : up < 0f ? 65535 : Center;
+                }
+            }
+
+            var wrong = new List<string>();
+            foreach (float up in new[] { 1f, -1f })
+            {
+                Nose(0f);
+                rig.Poll();                                   // the lean takes its resting pose
+                InputManager.RequestMotionRowsReset(-1);
+                Nose(up);
+                for (int i = 0; i < 40; i++) rig.Poll(sleepMs: 5);
+                var own = Reported(rig.Manager.MotionSnapshots[0]);
+                Assert.Equal(up * 28.6f, own.Pitch, 0.1f);
+                Assert.Equal(up * -0.5f, own.AccelZ, 0.01f);
+                for (int slot = 1; slot < 7; slot++)
+                {
+                    var at = Reported(rig.Manager.MotionSnapshots[slot]);
+                    string where = (up > 0f ? "nose up, " : "nose down, ") + (slot > 3 ? "Angle, " : "Speed, ")
+                        + (slot % 3) switch { 1 => "alone", 2 => "beside a stick", _ => "any controller" };
+                    if (slot <= 3 && MathF.Abs(at.Pitch - up * speed) > 0.3f)
+                        wrong.Add($"{where}: the pitch is {at.Pitch}, by itself {own.Pitch}");
+                    if (slot > 3 && MathF.Abs(at.AccelZ + up * MathF.Sin(lean * MathF.PI / 180f)) > 0.01f)
+                        wrong.Add($"{where}: the accelerometer's Z is {at.AccelZ}, by itself {own.AccelZ}");
+                }
+            }
+            Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+        }
+        finally
+        {
+            SourceCoercion.GravityProvider = gravity;
+            SourceCoercion.GyroTiltGravityProvider = tilt;
+            SourceCoercion.ResetGyroLeanNeutral();
+        }
+    }
+
+    /// <summary>The pitch in degrees a second and the accelerometer's Z in g,
+    /// from a DualShock 4's report, with the scales SDL reads it by.</summary>
+    private static (float Pitch, float AccelZ) Reported(MotionSnapshot motion)
+    {
+        var report = new byte[63];
+        Gamepad gp = default;
+        TouchpadState tp = default;
+        SonyReportPackers.ForProfile("dualshock-4-v2")(in gp, in tp, in motion, 100, false, 1u, 0u, report);
+        return (BinaryPrimitives.ReadInt16LittleEndian(report.AsSpan(12)) / 16f,
+            BinaryPrimitives.ReadInt16LittleEndian(report.AsSpan(22)) / 8192f);
     }
 
     // ── With a real controller's motion ──

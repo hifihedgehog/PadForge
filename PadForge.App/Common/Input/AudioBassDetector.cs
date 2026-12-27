@@ -12,7 +12,11 @@ namespace PadForge.Common.Input
     /// </summary>
     public sealed class AudioBassDetector : IDisposable, IMMNotificationClient
     {
-        private WasapiCapture _capture;
+        private StartedCapture _capture;
+
+        /// <summary>Makes the capture of the sound Windows plays. A test puts
+        /// one of its own here.</summary>
+        internal Func<IWaveIn> NewCapture { get; init; } = static () => new FastLoopbackCapture();
         private MMDeviceEnumerator _enumerator;
 
         // Serializes every _capture lifecycle transition. Three parties race
@@ -230,30 +234,24 @@ namespace PadForge.Common.Input
         {
             try
             {
-                _capture = new FastLoopbackCapture();
-                if (!CapturePcmFormat.TryCreate(_capture.WaveFormat, out _))
+                var capture = NewCapture();
+                _capture = new StartedCapture(capture);
+                if (!CapturePcmFormat.TryCreate(capture.WaveFormat, out _))
                 {
                     StopCapture();
                     return false;
                 }
-                int sampleRate = _capture.WaveFormat.SampleRate;
+                int sampleRate = capture.WaveFormat.SampleRate;
                 RecalcAlpha(sampleRate);
                 Array.Clear(_filterStates);
                 Array.Clear(_triggerFilterStates);
 
-                _capture.DataAvailable += OnDataAvailable;
-                _capture.RecordingStopped += OnRecordingStopped;
+                capture.DataAvailable += OnDataAvailable;
+                capture.RecordingStopped += OnRecordingStopped;
 
                 // Start on a thread pool thread to avoid SynchronizationContext capture
-                // which would force callbacks onto the UI thread. The lambda starts
-                // the instance it was queued for, never the field: a restart between
-                // queue and run must not start the replacement capture twice.
-                var cap = _capture;
-                ThreadPool.QueueUserWorkItem(_ =>
-                {
-                    try { cap.StartRecording(); } catch { }
-                });
-
+                // which would force callbacks onto the UI thread.
+                _capture.StartOnThePool();
                 return true;
             }
             catch
@@ -267,11 +265,65 @@ namespace PadForge.Common.Input
         {
             if (_capture != null)
             {
-                try { _capture.StopRecording(); } catch { }
-                _capture.DataAvailable -= OnDataAvailable;
-                _capture.RecordingStopped -= OnRecordingStopped;
-                try { _capture.Dispose(); } catch { }
+                _capture.Recorder.DataAvailable -= OnDataAvailable;
+                _capture.Recorder.RecordingStopped -= OnRecordingStopped;
+                _capture.Drop();
                 _capture = null;
+            }
+        }
+
+        /// <summary>One capture and its start on a pool thread. The start opens
+        /// the sound device, which can take seconds, and a capture must not be
+        /// disposed under the thread that opens it. So a capture dropped during
+        /// its start is disposed by that thread, once the start is over, and
+        /// whoever dropped it does not wait.</summary>
+        internal sealed class StartedCapture(IWaveIn recorder)
+        {
+            private readonly object _gate = new();
+            private bool _starting, _dropped;
+
+            internal IWaveIn Recorder => recorder;
+
+            internal void StartOnThePool()
+            {
+                _starting = true;
+                ThreadPool.QueueUserWorkItem(static capture => capture.Start(), this, preferLocal: false);
+            }
+
+            /// <summary>Starts the capture, unless it was dropped before its
+            /// turn came.</summary>
+            internal void Start()
+            {
+                bool dropped;
+                lock (_gate) dropped = _dropped;
+                if (!dropped)
+                {
+                    try { recorder.StartRecording(); } catch { }
+                }
+                lock (_gate)
+                {
+                    _starting = false;
+                    dropped = _dropped;
+                }
+                if (dropped) End();
+            }
+
+            /// <summary>Lets go of the capture, now or at the end of its
+            /// start.</summary>
+            internal void Drop()
+            {
+                lock (_gate)
+                {
+                    _dropped = true;
+                    if (_starting) return;
+                }
+                End();
+            }
+
+            private void End()
+            {
+                try { recorder.StopRecording(); } catch { }
+                try { recorder.Dispose(); } catch { }
             }
         }
 
@@ -289,7 +341,7 @@ namespace PadForge.Common.Input
         {
             if (e.BytesRecorded == 0) return;
 
-            var waveFormat = (sender as IWaveIn)?.WaveFormat ?? _capture?.WaveFormat;
+            var waveFormat = (sender as IWaveIn)?.WaveFormat ?? _capture?.Recorder.WaveFormat;
             if (!CapturePcmFormat.TryCreate(waveFormat, out var format)) return;
             int channels = format.Channels;
             int frameCount = e.BytesRecorded / format.BlockAlign;

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
 using HIDMaestro;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -225,6 +227,30 @@ namespace PadForge.Tests
             foreach (string removal in new[] { "UninstallHIDMaestroAsync", "UninstallBthPS3Async" })
                 Assert.Matches(@"var pendingStop = _engineStopTask;\s+_startAfterStop = false;",
                     FenceSource.Body(main, "private async Task " + removal + "()"));
+        }
+
+        /// <summary>A program that turns the engine off while it still stops
+        /// takes back the press that starts it after the stop. The program is
+        /// told that the engine is off, so it stays off.</summary>
+        [Fact]
+        public void EngineOffWhileTheEngineStops_LeavesItOff()
+        {
+            const BindingFlags any = Internal | BindingFlags.Public;
+            var window = (MainWindow)RuntimeHelpers.GetUninitializedObject(typeof(MainWindow));
+            var stopping = new TaskCompletionSource();
+            typeof(MainWindow).GetField("_engineStopTask", any).SetValue(window, stopping.Task);
+            var pressed = typeof(MainWindow).GetField("_startAfterStop", any);
+            pressed.SetValue(window, true);
+            var programs = typeof(MainWindow).GetNestedType("AutomationTarget", BindingFlags.NonPublic);
+            var target = Activator.CreateInstance(programs, any, null, new object[] { window }, null);
+            string Turn(bool on) => programs.GetMethod("SetEngine", any).Invoke(target, new object[] { on }).ToString();
+
+            // On is refused while the engine stops, and leaves the press.
+            Assert.Equal("Busy", Turn(on: true));
+            Assert.True((bool)pressed.GetValue(window));
+            Assert.Equal("Done", Turn(on: false));
+            Assert.False((bool)pressed.GetValue(window));
+            stopping.SetResult();
         }
 
         /// <summary>The HIDMaestro row of the Drivers card reads the driver

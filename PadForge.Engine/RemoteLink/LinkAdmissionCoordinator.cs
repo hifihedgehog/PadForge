@@ -40,9 +40,38 @@ namespace PadForge.Engine.RemoteLink
                 && (attempt.Peer == null || !_revoked.TryGetValue(attempt.Peer, out long revoked)
                     || revoked <= attempt.Revision);
 
-        internal async Task BindAsync(LinkAdmission attempt, string fingerprint, bool initiator, bool canonical)
+        /// <summary>Whether a call with such a PC has exchanged keys, brought no
+        /// link yet, and has somebody at its other end.</summary>
+        internal async Task<bool> HasOpenAsync(Func<string, bool> with)
+        {
+            LinkAdmission[] open;
+            lock (_gate) open = _attempts.Where(attempt => attempt.Peer != null && !attempt.Published && Valid(attempt) && with(attempt.Peer)).ToArray();
+            foreach (var attempt in open)
+                if (await AnswersAsync(attempt).ConfigureAwait(false)) return true;
+            return false;
+        }
+
+        /// <summary>Whether somebody is at the other end of a call. One that nobody
+        /// answers in ends by itself and stands in no other's way any
+        /// more.</summary>
+        private async Task<bool> AnswersAsync(LinkAdmission attempt)
+        {
+            if (attempt.Answers is not { } answers || await answers().ConfigureAwait(false)) return true;
+            lock (_gate) attempt.Rejected = true;
+            return false;
+        }
+
+        /// <summary>Takes a call whose keys are exchanged into its PC's place. Of
+        /// two calls with one PC the canonical one stays, and of two alike the first.
+        /// One PC leads two that are alike, and it lets the second in when the first
+        /// is over, so both PCs keep the same one. A program that ends without a word
+        /// leaves its call open here. Before a further call is refused or waits, the
+        /// first one's other end is asked whether it is still there.</summary>
+        /// <returns>Whether the call stood behind another one meanwhile.</returns>
+        internal async Task<bool> BindAsync(LinkAdmission attempt, string fingerprint, bool initiator, bool canonical)
         {
             SemaphoreSlim serial = null;
+            LinkAdmission first;
             lock (_gate)
             {
                 attempt.Peer = fingerprint;
@@ -53,10 +82,15 @@ namespace PadForge.Engine.RemoteLink
                     if (!_initiators.TryGetValue(fingerprint, out serial))
                         _initiators[fingerprint] = serial = new SemaphoreSlim(1, 1);
                 }
+                if (_pending.TryGetValue(fingerprint, out first) && (!Valid(first) || canonical && !first.Canonical)) first = null;
             }
+            bool behind = first != null;
+            if (first != null) await AnswersAsync(first).ConfigureAwait(false);
             if (serial != null)
             {
-                await serial.WaitAsync(attempt.Token).ConfigureAwait(false);
+                var turn = serial.WaitAsync(attempt.Token);
+                behind |= !turn.IsCompleted;
+                await turn.ConfigureAwait(false);
                 lock (_gate)
                 {
                     if (!Valid(attempt))
@@ -81,6 +115,7 @@ namespace PadForge.Engine.RemoteLink
                 _pending[fingerprint] = attempt;
             }
             displaced?.Cancel();
+            return behind;
         }
 
         internal bool TryRun(LinkAdmission attempt, Action action)
@@ -192,6 +227,9 @@ namespace PadForge.Engine.RemoteLink
         internal string Peer;
         internal bool Canonical, Published, Rejected, Ended;
         internal SemaphoreSlim InitiatorLease;
+        /// <summary>Asks the other PC whether it is still there. Null on a way that
+        /// shows by itself when it is not.</summary>
+        internal Func<Task<bool>> Answers;
         internal LinkAdmission(LinkAdmissionCoordinator owner, long revision, long serverEpoch, CancellationToken token)
         {
             _owner = owner;
@@ -200,7 +238,7 @@ namespace PadForge.Engine.RemoteLink
             _cancellation = CancellationTokenSource.CreateLinkedTokenSource(token);
             Token = _cancellation.Token;
         }
-        internal Task BindAsync(string fingerprint, bool initiator, bool canonical)
+        internal Task<bool> BindAsync(string fingerprint, bool initiator, bool canonical)
             => _owner.BindAsync(this, fingerprint, initiator, canonical);
         internal bool TryRun(Action action) => _owner.TryRun(this, action);
         internal bool TryPublish(Func<bool> action) => _owner.TryPublish(this, action);

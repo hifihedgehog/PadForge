@@ -27,7 +27,7 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 4. Add one or more **actions**. The steps that run when the trigger fires.
 5. Pick a **fire mode** and a **repeat mode**.
 
-Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step.
+Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step other than **Show or Hide PadForge**. When the controller is turned off, PadForge lets go of a rumble or a cursor that its resting macros hold. Deleting the controller ends everything its macros hold.
 
 ---
 
@@ -71,7 +71,7 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 1. Click the record icon (tooltip **Record Trigger**).
 2. Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.
 3. Hold the buttons and the D-pad direction you want, all at the same time.
-4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot.
+4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot. With nothing pressed, the trigger stays as it was.
 
 Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
@@ -96,7 +96,7 @@ When the trigger has a **Virtual Controller** axis, a **Threshold** slider appea
 - **Any** measures a stick's push from the middle in either direction, as a percent of that half.
 - A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.
 
-**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead. A stick you pick from **Add from List** comes with **Half** on, as a recorded one does, and counts from half of its way right or down. **Invert** takes the other side. A trigger comes with the whole pull.
+**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead. A stick you pick from **Add from List** comes with **Half** on, as a recorded one does, and counts from half of its way right or down. **Invert** takes the other side. A trigger comes with the whole pull, and a pedal with its whole way from the end it is at when you pick it. A mouse wheel comes with **Half** on too and fires at one notch away from you, and **Invert** takes the turn toward you.
 
 ### Gesture triggers
 
@@ -450,7 +450,7 @@ Play a sound file through the slot's audio output. A Sony pad or Wii Remote play
 
 - **Sound File.** The file to play (.wav, .mp3, .m4a, .aac, .wma, or .flac).
 - **Volume.** Scales the file against the slot's master volume.
-- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off ends the loop as well. One-shots play to the end.
+- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off or giving it another fire mode ends the loop as well. A loop that a held button or an open layer keeps also ends when PadForge stops reading: with **Continue Polling When Window Loses Focus** off and another window in front, or once no virtual controller is left. One-shots play to the end.
 
 **Stop Sounds** ends every macro sound on the slot. Pair it with a looping Play Sound to stop it from another macro. See [Controller Audio](https://padforge.org/docs/features/controller-audio/) for how sounds route to the selected controller, the **Output Path** setting, and sound packages.
 
@@ -460,7 +460,7 @@ Moves the pointer with an axis, faster the further you push it.
 
 - **Sensitivity** (1 to 100). Each step of it is about 1,000 pixels a second at full deflection, at every polling rate. Start with 1 to 3. The default of 10 crosses a 1920-pixel screen in a fifth of a second.
 - With the Virtual Controller source, X axes move horizontally and Y axes move vertically. With the Assigned Devices source the picked device axis always moves the cursor horizontally.
-- A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull.
+- A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull. So does a pedal, from the end it is at when you pick it. A step from PadForge 7.0.0 or earlier can move the cursor while nobody touches its pedal: pick the axis there again.
 - Sub-pixel accumulation keeps the cursor smooth at low sensitivity.
 
 ### Mouse Button Press / Mouse Button Release
@@ -476,7 +476,7 @@ Each fire latches or unlatches a mouse button. A latched button stays held until
 Turns the scroll wheel with an axis, faster the further you push it.
 
 - **Sensitivity** (1 to 100). Each step of it is 1,000 wheel notches a second at full deflection, at every polling rate. Set it to 1 and push gently. For slower scrolling, map the stick to the **Scroll** row of a Keyboard + Mouse controller. Full deflection turns the wheel at about 33 notches a second there.
-- A stick scrolls both ways. A trigger scrolls one way.
+- A stick scrolls both ways. A trigger or a pedal scrolls one way.
 
 ### Mouse Wheel Tick
 
@@ -714,7 +714,7 @@ Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) ca
 | **On** | Forces the bit true. |
 | **Off** | Forces the bit false. |
 
-Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
+Per slot, volatile (resets on profile switch and app restart, and once the slot has no enabled macro with this action). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
 
 Without an **Aim Engage Button** the gyro is on until this action first runs, and from then on the action decides, so **Toggle** turns the gyro off first. A profile switch or a restart of PadForge turns it on again. To start with the gyro off, set the **Aim Engage Button** to an input you never press.
 

@@ -621,6 +621,17 @@ namespace PadForge.Engine.Common.Mapping
             return latch;
         }
 
+        /// <summary>Takes the latches of the reads at slot
+        /// <paramref name="from"/> along to <paramref name="to"/>, the number
+        /// their controller has from now on, so a press held past its release
+        /// threshold stays one. The caller holds the pass off.</summary>
+        public static void MoveSlot(int from, int to)
+        {
+            foreach (var (key, latch) in s_latches)
+                if (key.Slot == from && s_latches.TryRemove(key, out _))
+                    s_latches[(key.Device, to, key.Key)] = latch;
+        }
+
         private static void Set(Latch latch, bool on, long poll)
         {
             if (latch == null) return;

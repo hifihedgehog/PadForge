@@ -147,7 +147,7 @@ namespace PadForge.Tests
             return ((IPEndPoint)tcp.LocalEndpoint, (IPEndPoint)udp.LocalEndPoint);
         }
 
-        private static async Task<bool> WaitUntil(Func<bool> cond, int timeoutMs)
+        internal static async Task<bool> WaitUntil(Func<bool> cond, int timeoutMs)
         {
             var sw = Stopwatch.StartNew();
             while (sw.ElapsedMilliseconds < timeoutMs)

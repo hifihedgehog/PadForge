@@ -5227,7 +5227,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Mana pantalla kanchu</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} mana tinkisqa pantallayuqchu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Mana rikch'ay kanchu</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} mana rikch'ayta codificayta atirqanchu. Windows N ediciónniyuq kaqtinqa, chaypi Media Feature Pack nisqata instalay.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} mana rikch'ayta ruwayta atirqanchu. Windows N ediciónniyuq kaqtinqa, chaypi Media Feature Pack nisqata instalay.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Rikch'ay tukukunña</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kay PC mana rikuchiyta atinchu</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-pa kikin H.264 video decodificadorninqa kaypi mana llamk'anchu. Windows N ediciónpiqa, Media Feature Pack nisqata instalay.</value></data>
@@ -5284,4 +5284,6 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kay menúta pusaq entrada, slotman asignasqa físico controlkunamanta ñawinchasqa. Kaywan kichakun nisqap uranpi kaq qillqa chayta niqtin, menútapas kichan: palancaqa Qallariy zona muertamanta aswan karuman tanqasqa kaqtin, touchpadtaq llamisqa kaqtin.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Kaywan kichakun</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Kikin entradallataq tecladota wisq'an, mana teclado controlpas chayta llamk'achiqtinqa. Ch'usaq kaqtin, tecladopa kikinpa kichaq entradan mana kanchu.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Huk grabacionqa mana mayqin asignacionpa, macropa utaq huk configuracionpa ñawinchasqan letra teclakunata número teclakunatapas huk kikin tecla hinalla qillqan, sapa ñit'iytataq kikin pachanpi. Tukuy wakin teclakunata, asignacionpa, macropa utaq huk configuracionpa ñawinchasqan sapa teclatapas, ñit'isqa kasqanman hina qillqan.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kay filapi huk direccionlla asignasqa kachkan. Kikin entradata contrario direccionpaq watiqmanta yapanaykipaq ñit'iy.</value></data>
 </root>

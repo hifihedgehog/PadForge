@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Reflection;
+using System.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.ViewModels;
@@ -74,6 +75,53 @@ public class VcPublicationTests
         }
         finally { DestroyAll(im); }
         Assert.False(Registry.ContainsKey(Pad));
+    }
+
+    /// <summary>The page can show another device while a worker puts a new
+    /// controller in its slot. Whichever comes first, the controller follows
+    /// the lighting settings of the device that the page shows.</summary>
+    [Theory]
+    [InlineData("before", true)]
+    [InlineData("during", true)]
+    [InlineData("after", true)]
+    [InlineData("before", false)]
+    [InlineData("during", false)]
+    [InlineData("after", false)]
+    public void AControllerFollowsTheDeviceItsPageShows_WheneverItIsPublished(string shownAt, bool hidMaestro)
+    {
+        var im = new InputManager();
+        im._deviceSlotConfigs[Pad] = new DeviceSlotConfig();
+        var shown = new DeviceSlotConfig();
+        using IVirtualController made = hidMaestro ? ConnectedManagedHm() : new Controller();
+        Exception threw = null;
+        var page = new Thread(() =>
+        {
+            try { im.AttachDeviceConfig(Pad, shown); }
+            catch (Exception ex) { threw = ex; }
+        }) { IsBackground = true };
+        // The publication asks for the audio when it has taken the settings and
+        // the controller is not in its slot yet.
+        im.PersonaAudioProvider = _ =>
+        {
+            if (shownAt != "during") return null;
+            page.Start();
+            SpinWait.SpinUntil(() => !page.IsAlive || (page.ThreadState & ThreadState.WaitSleepJoin) != 0, TimeSpan.FromSeconds(30));
+            return null;
+        };
+        try
+        {
+            if (shownAt == "before")
+            {
+                page.Start();
+                Assert.True(page.Join(TimeSpan.FromSeconds(30)));
+            }
+            Assert.True(im.TryPublishCreatedController(Pad, made, out _, out var effects));
+            if (shownAt == "after") page.Start();
+            Assert.True(page.Join(TimeSpan.FromSeconds(30)));
+            Assert.Null(threw);
+            Assert.Same(shown, typeof(UserEffectsDispatcher).GetField("_config", Private)!.GetValue(effects));
+        }
+        finally { DestroyAll(im); }
     }
 
     [Fact]

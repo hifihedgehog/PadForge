@@ -1306,7 +1306,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Yǐnqíng yùnxíng shí, zài nèicún zhōng bǎoliú lùzhì nèiróng de zuìhòu yì fēnzhōng, yòngyú měi wǎn zhǐ chūxiàn yí cì de wèntí. Bǎocún zuìhòu 60 miǎo huì dǎkāi tā, gōng nín zài bǎocún qián yuèdú.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Bǎocún zuìhòu 60 miǎo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Jiāng shūrù de zìmǔ hé shùzì jì wéi tóng yí jiàn</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Lùzhì huì jiāng méiyǒu yìngshè huò hóng dúqǔ de zìmǔ jiàn hé shùzì jiàn jì wéi tóng yí jiàn, měi cì àn xià jìlù gèzì de shíjiān. Qítā suǒyǒu jiàn, yǐjí yìngshè huò hóng dúqǔ de jiàn, dōu àn shíjì àn xià de jiàn jìlù.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Lùzhì huì jiāng méiyǒu yìngshè, hóng huò qítā shèzhì dúqǔ de zìmǔ jiàn hé shùzì jiàn jì wéi tóng yí jiàn, měi cì àn xià jìlù gèzì de shíjiān. Qítā suǒyǒu jiàn, yǐjí yìngshè, hóng huò qítā shèzhì dúqǔ de jiàn, dōu àn shíjì àn xià de jiàn jìlù.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Lùzhì nèiróng, zuìhòu 60 miǎo, shūrù de zìmǔ</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Bǎocún kuàizhào</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, nín de shèbèi hé shèzhì de dāngqián zhuàngtài, jīngguò tóngyàng de shěnchá.</value></data>
@@ -2476,7 +2476,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A hé B zhōng tuīlì gèng qiáng zhě, bǎoliú fúhào</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Cóng fēnpèi zhì cǐ cáowèi de rènyì shèbèi zhōng xuǎnqǔ láiyuán.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Fǎnxiàng</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Cǐ yáogǎn zhóu dāngqián jǐn yìngshè zhèng (+) fāngxiàng. Dānjī kě wèi fù (−) fāngxiàng tiānjiā fǎnxiàng de dì'èr láiyuán.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Cǐ háng jǐn yìngshè le yī gè fāngxiàng. Dānjī kě wèi fǎnxiàng zàicì tiānjiā tóng yí shūrù.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Dìyī láiyuán</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Dì'èr láiyuán</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Dìsān láiyuán</value></data>
@@ -7180,7 +7180,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wú xiǎnshìqì</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} wèi liánjiē xiǎnshìqì.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Wú huàmiàn</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} wúfǎ duì huàmiàn jìnxíng biānmǎ. Rúguǒ tā shǐyòng de shì Windows N bǎn, qǐng zài nà tái diànnǎo shàng ānzhuāng méitǐ gōngnéngbāo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} wúfǎ shēngchéng huàmiàn. Rúguǒ tā shǐyòng de shì Windows N bǎn, qǐng zài nà tái diànnǎo shàng ānzhuāng méitǐ gōngnéngbāo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Huàmiàn yǐ jiéshù</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Cǐ diànnǎo wúfǎ xiǎnshì huàmiàn</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows zì dài de H.264 shìpín jiěmǎqì zài cǐ diànnǎo shàng wúfǎ gōngzuò. Rúguǒ shì Windows N bǎn, qǐng ānzhuāng méitǐ gōngnéngbāo.</value></data>

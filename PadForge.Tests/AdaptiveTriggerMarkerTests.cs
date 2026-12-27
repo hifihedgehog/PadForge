@@ -85,5 +85,13 @@ public sealed class AdaptiveTriggerMarkerTests : IDisposable
         (state.Axis[2], state.Axis[5]) = (0, 0);
         pass.Invoke(service, null);
         Assert.Equal((0.0, 0.0), (pad.DeviceLeftTrigger, pad.DeviceRightTrigger));
+
+        // The device drops off in the middle of a pull.
+        (state.Axis[2], state.Axis[5]) = (65535, 65535);
+        pass.Invoke(service, null);
+        Assert.Equal((1.0, 1.0), (pad.DeviceLeftTrigger, pad.DeviceRightTrigger));
+        device.InputState = null;
+        pass.Invoke(service, null);
+        Assert.Equal((0.0, 0.0), (pad.DeviceLeftTrigger, pad.DeviceRightTrigger));
     }
 }

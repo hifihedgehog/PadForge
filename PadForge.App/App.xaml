@@ -1101,6 +1101,7 @@
                 </DataTemplate.Triggers>
             </DataTemplate>
             <Style x:Key="RecordButton" TargetType="ui:Button" BasedOn="{StaticResource DefaultUiButtonStyle}">
+                <Setter Property="common:RecordedKeys.AreInputs" Value="True"/>
                 <Setter Property="Template" Value="{StaticResource PadUiButtonTemplate}"/>
                 <Setter Property="ContentTemplate" Value="{StaticResource RecordFace}"/>
                 <Setter Property="MinHeight" Value="36"/>

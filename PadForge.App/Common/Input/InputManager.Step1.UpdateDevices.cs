@@ -1503,7 +1503,11 @@ namespace PadForge.Common.Input
                 //    mental model of a specific pairing (DualShock 3, Wii), which
                 //    is a separate, per-device-class decision and is NOT this
                 //    generic path.
-                if (productGuid != Guid.Empty)
+                //    A device that has a place already takes no other one. A
+                //    profile can give it one before this PC meets it, since a
+                //    device with a serial has the same identity on every PC.
+                bool hasPlace = SettingsManager.GetAssignedSlots(instanceGuid).Count > 0;
+                if (productGuid != Guid.Empty && !hasPlace)
                 {
                     // No Guid.Empty exclusion here, unlike the twin lane
                     // above: on this ordinary path the row is RESTAMPED
@@ -1559,7 +1563,7 @@ namespace PadForge.Common.Input
                 //    is set here and at the twin above and nowhere else: a
                 //    row a settings file brings, or one an adoption re-keys,
                 //    is a device already known.
-                TakeForeignAssignment(devices, productGuid, instanceGuid);
+                if (!hasPlace) TakeForeignAssignment(devices, productGuid, instanceGuid);
                 var ud = new UserDevice { InstanceGuid = instanceGuid, HomeOfferPending = true };
                 devices.Items.Add(ud);
                 return ud;
@@ -1570,10 +1574,10 @@ namespace PadForge.Common.Input
         /// assignments of its model that belong to no device here. A profile
         /// from another PC leaves them when it is loaded before its controller
         /// was ever connected (InputService.ApplyProfile): they stand under the
-        /// other PC's identity, which nothing here will ever have. The first
-        /// unit of the model that connects takes them, by the connection order
-        /// of the fallback above. The caller holds the device list's lock and
-        /// has not listed the new device yet.</summary>
+        /// identity the controller had there. The first unit of the model that
+        /// connects takes them, by the connection order of the fallback above.
+        /// The caller holds the device list's lock, has not listed the new
+        /// device yet, and calls for one without a place of its own.</summary>
         private static void TakeForeignAssignment(DeviceCollection devices, Guid productGuid, Guid instanceGuid)
         {
             var settings = SettingsManager.UserSettings;
@@ -1740,6 +1744,7 @@ namespace PadForge.Common.Input
                 _appliedWheelFfb.TryRemove(ud.DevicePath, out _);
                 _wheelRefusedAt.TryRemove(ud.DevicePath, out _);
                 _owedRemoteWheel.TryRemove(ud.DevicePath, out _);
+                _owedRemotePad.TryRemove(ud.DevicePath, out _);
                 LogitechRawHidWriter.ResetDevice(ud.DevicePath);
                 ThrustmasterRawHidWriter.ResetDevice(ud.DevicePath);
                 // A wheel that comes back holds none of the centering it was
@@ -1748,6 +1753,7 @@ namespace PadForge.Common.Input
                 ud.Centering.Reset();
                 RawHidOutput.ResetDevice(ud.DevicePath);
             }
+            _stopRefusedAt.TryRemove(ud.InstanceGuid, out _);
 
             NeutralizeMappedOutputsFor(ud);
             // After NeutralizeMappedOutputsFor took the row offline, so a UI

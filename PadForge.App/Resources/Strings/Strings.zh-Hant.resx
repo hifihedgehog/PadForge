@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>引擎執行期間，在記憶體中保留錄製內容的最近一分鐘，適合一晚才出現一次的問題。「儲存最近 60 秒」會開啟它，讓您先閱讀再儲存。</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>儲存最近 60 秒</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>將輸入的字母和數字寫成同一個按鍵</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>錄製時，沒有任何對應或巨集讀取的字母和數字鍵會寫成同一個按鍵，每次按下仍保有各自的時間。其他所有按鍵，以及對應或巨集讀取的每個按鍵，都會照實際按下的寫入。</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>錄製時，沒有任何對應、巨集或其他設定讀取的字母和數字鍵會寫成同一個按鍵，每次按下仍保有各自的時間。其他所有按鍵，以及對應、巨集或其他設定讀取的每個按鍵，都會照實際按下的寫入。</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>錄製內容、最近 60 秒、輸入的字母</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>儲存快照</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge、Windows、您的裝置和設定目前的狀態，同樣經過檢閱。</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A 或 B 中推得較用力的一方，保留正負號</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>從指派給此插槽的任何裝置中選擇來源。</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ 相反方向</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>此搖桿軸只對應了正（+）方向。按一下即可為負（−）方向加入反轉的第二個來源。</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>此列只對應了一個方向。按一下即可為相反方向再次加入相同的輸入。</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>第一個來源</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>第二個來源</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>第三個來源</value></data>
@@ -7326,7 +7326,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>沒有顯示器</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} 沒有連接顯示器。</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>沒有畫面</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 無法為畫面編碼。如果它使用的是 N 版本的 Windows，請在該電腦上安裝媒體功能套件。</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 無法產生畫面。如果它使用的是 N 版本的 Windows，請在該電腦上安裝媒體功能套件。</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>畫面已結束</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>這部電腦無法顯示</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows 內建的 H.264 視訊解碼器在此無法運作。在 N 版本的 Windows 上，請安裝媒體功能套件。</value></data>

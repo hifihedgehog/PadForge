@@ -48,7 +48,7 @@ namespace PadForge.Common.Input
                 || !Same(a.Ir.X, b.Ir.X) || !Same(a.Ir.Y, b.Ir.Y)
                 || a.Ir.Detected != b.Ir.Detected || a.Ir.Calibrated != b.Ir.Calibrated
                 || a.BatteryPercent != b.BatteryPercent || a.BatteryCharging != b.BatteryCharging
-                || a.OwnButtonSixteen != b.OwnButtonSixteen)
+                || a.OwnButtonSixteen != b.OwnButtonSixteen || !Same(a.RelativeTotals, b.RelativeTotals))
                 return SnapshotDifference.Input;
 
             bool stamps = false;
@@ -112,6 +112,12 @@ namespace PadForge.Common.Input
         }
 
         private static bool Same(int[] a, int[] b)
+        {
+            if (a == null || b == null) return a == b;
+            return a.AsSpan().SequenceEqual(b);
+        }
+
+        private static bool Same(long[] a, long[] b)
         {
             if (a == null || b == null) return a == b;
             return a.AsSpan().SequenceEqual(b);

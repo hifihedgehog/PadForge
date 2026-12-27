@@ -423,6 +423,83 @@ namespace PadForge.Tests
             Assert.False(im.MacroTriggerEffects[0].Any);
         }
 
+        /// <summary>With Continue polling when window loses focus off, PadForge
+        /// rests behind another program, and so do the trigger effects and the
+        /// key colors its macros hold. In front again it shows what a macro
+        /// still holds once a macro pass has run, so an effect whose trigger
+        /// was let go meanwhile never comes back for a moment.</summary>
+        [Theory]
+        [InlineData(MacroTriggerEffectHold.UntilRelease, MacroKeyColorHold.UntilRelease, true, "triggers, keys")]
+        [InlineData(MacroTriggerEffectHold.UntilRelease, MacroKeyColorHold.UntilRelease, false, "")]
+        [InlineData(MacroTriggerEffectHold.UntilStopped, MacroKeyColorHold.UntilCleared, false, "triggers, keys")]
+        [InlineData(MacroTriggerEffectHold.Duration, MacroKeyColorHold.Duration, false, "triggers, keys")]
+        public void BehindAnotherProgram_WhatAMacroHoldsRests(MacroTriggerEffectHold effect, MacroKeyColorHold colors, bool heldStill, string back)
+        {
+            var (devices, settings, on) = (SettingsManager.UserDevices, SettingsManager.UserSettings, SettingsManager.SlotEnabled[0]);
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.SlotEnabled[0] = true;
+            try
+            {
+                var im = new InputManager();
+                im.MacroSnapshots[0] = new[]
+                {
+                    PadMacro(Gamepad.A,
+                        Effect(TriggerEffectCatalog.ResistanceMode, MacroTriggerEffectSide.Both, effect, 60000),
+                        new MacroAction { Type = MacroActionType.SetKeyColors, KeyColorTargets = "k1E", KeyColorStyle = MacroKeyColorStyle.Steady, KeyColorHold = colors, KeyColorMs = 60000 }),
+                };
+                void Pass(bool held)
+                {
+                    im.CombinedOutputStates[0].Buttons = held ? Gamepad.A : (ushort)0;
+                    RunMacroPass.Invoke(im, null);
+                }
+                bool Suspended() => im.ApplyFocusSuspension(() => { }, () => { });
+                string Shown()
+                {
+                    byte[] left = null, right = null;
+                    long now = Environment.TickCount64;
+                    im.MacroTriggerEffectsShown(0)?.Read(now, out left, out right);
+                    bool keys = im.MacroKeyColorsShown(0)?.Compose(null, now) != null;
+                    return string.Join(", ", new[] { left != null && right != null ? "triggers" : null, keys ? "keys" : null }.Where(s => s != null));
+                }
+                for (int i = 0; i < 3; i++) Pass(held: true);
+                Assert.Equal("triggers, keys", Shown());
+
+                var told = new List<string>();
+                MacroTriggerEffectState.Changed = slot => told.Add("triggers " + slot);
+                MacroKeyColorState.Changed = slot => told.Add("keys " + slot);
+                im.SuspendWhenBackground = true;
+                im.HostIsForeground = false;
+                Assert.True(Suspended());
+                Assert.True(Suspended());
+                Assert.Equal("", Shown());
+                Assert.Equal(new[] { "triggers 0", "keys 0" }, told);
+
+                im.HostIsForeground = true;
+                Assert.False(Suspended());
+                Assert.Equal("", Shown());
+                Pass(heldStill);
+                Assert.Equal(back, Shown());
+                Assert.Equal(new[] { "triggers 0", "keys 0", "triggers 0", "keys 0" }, told);
+            }
+            finally
+            {
+                MacroKeyColorState.Changed = null;
+                (SettingsManager.UserDevices, SettingsManager.UserSettings, SettingsManager.SlotEnabled[0]) = (devices, settings, on);
+            }
+        }
+
+        /// <summary>The dispatcher reads both stores as they are shown, and
+        /// the light bar color of a macro rests with them.</summary>
+        [Fact]
+        public void TheDispatcher_ReadsWhatIsShown()
+        {
+            string code = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "PadForge.App", "Services", "InputService.cs"));
+            Assert.Contains("MacroTriggerEffectsProvider = padIndex => _inputManager?.MacroTriggerEffectsShown(padIndex);", code);
+            Assert.Contains("MacroKeyColorsProvider = padIndex => _inputManager?.MacroKeyColorsShown(padIndex);", code);
+            Assert.Contains("DeviceSlotConfig.MacroColorsRest = () => _inputManager?.MacroHoldsRest == true;", code);
+        }
+
         /// <summary>The pass's release sweep costs the poll thread nothing
         /// while no effect is held: no closure per slot per pass.</summary>
         [Fact]

@@ -373,11 +373,38 @@ namespace PadForge.Engine.Data
             return token;
         }
 
+        /// <summary>Gives the rows of a stored set their current names.
+        /// Idempotent; called at every lane persisted MappingSets enter the
+        /// process (settings load, profile apply, legacy merge) so saves of
+        /// an earlier version keep working and re-save upgraded.</summary>
+        public static void UpgradeStoredRows(MappingSet ms)
+        {
+            NormalizeRawSurfaceTargets(ms);
+            RestoreHoldReads(ms);
+        }
+
+        /// <summary>Until 7.0.0 the Mappings page took the H of a "Hold ..."
+        /// read (the Cross Gate D-pad of a Steam import) for the letter that
+        /// says Half, and saved "old ..." with Half on. Such a source gets its
+        /// name back.</summary>
+        private static void RestoreHoldReads(MappingSet ms)
+        {
+            if (ms?.Rows == null) return;
+            foreach (var row in ms.Rows)
+            {
+                if (row?.Sources == null) continue;
+                foreach (var source in row.Sources)
+                {
+                    if (source?.Descriptor?.StartsWith("old ", StringComparison.Ordinal) != true
+                        || Common.Mapping.BoundedReads.Parse("H" + source.Descriptor) == null) continue;
+                    source.Descriptor = "H" + source.Descriptor;
+                    source.HalfAxis = false;
+                }
+            }
+        }
+
         /// <summary>Normalizes every row target in <paramref name="ms"/>
-        /// through <see cref="NormalizeRawToken"/>. Idempotent; called at
-        /// every lane persisted MappingSets enter the process (settings
-        /// load, profile apply, legacy merge) so saves written before the
-        /// grammar rename keep working and re-save upgraded.</summary>
+        /// through <see cref="NormalizeRawToken"/>. Idempotent.</summary>
         public static void NormalizeRawSurfaceTargets(MappingSet ms)
         {
             if (ms?.Rows == null) return;
@@ -662,11 +689,7 @@ namespace PadForge.Engine.Data
         private static bool IsLegacyAnalogAxisDescriptor(string rawDescriptor)
         {
             if (string.IsNullOrWhiteSpace(rawDescriptor)) return false;
-            string s = rawDescriptor.Trim();
-            if (s.StartsWith("IH", StringComparison.OrdinalIgnoreCase)) s = s.Substring(2);
-            else if ((s.StartsWith("H", StringComparison.OrdinalIgnoreCase)
-                      || s.StartsWith("I", StringComparison.OrdinalIgnoreCase))
-                     && s.Length > 1 && !char.IsDigit(s[1])) s = s.Substring(1);
+            string s = Common.Mapping.SourceCoercion.StripLegacyPrefix(rawDescriptor.Trim(), out _, out _);
             return s.StartsWith("Axis", StringComparison.OrdinalIgnoreCase)
                 || s.StartsWith("Slider", StringComparison.OrdinalIgnoreCase);
         }
@@ -683,27 +706,7 @@ namespace PadForge.Engine.Data
         {
             if (string.IsNullOrWhiteSpace(rawDescriptor) || rawDescriptor == "0") return null;
 
-            string s = rawDescriptor.Trim();
-            bool inverted = false;
-            bool halfAxis = false;
-
-            if (s.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            {
-                inverted = true;
-                halfAxis = true;
-                s = s.Substring(2);
-            }
-            else if (s.StartsWith("H", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-            {
-                halfAxis = true;
-                s = s.Substring(1);
-            }
-            else if (s.StartsWith("I", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-            {
-                inverted = true;
-                s = s.Substring(1);
-            }
+            string s = Common.Mapping.SourceCoercion.StripLegacyPrefix(rawDescriptor.Trim(), out bool inverted, out bool halfAxis);
 
             int dz = 50;
             if (!string.IsNullOrEmpty(deadZoneStr) &&
@@ -752,7 +755,7 @@ namespace PadForge.Engine.Data
         /// mode, matching other multi-source analog mappings.
         /// </para>
         /// </summary>
-        public static void EnsureMotionRows(
+        public static bool EnsureMotionRows(
             MappingSet ms,
             int slotType,
             IReadOnlyList<(string DeviceGuid, bool HasGyro, bool HasAccel)> devices)
@@ -762,13 +765,18 @@ namespace PadForge.Engine.Data
         /// admitting a slot whose family is not motion-capable as a whole
         /// but whose active profile is: an Extended slot on a Valve profile,
         /// whose native frame carries gyro and accel.</summary>
-        public static void EnsureMotionRows(
+        /// <param name="look">True to change nothing and only learn the
+        /// answer.</param>
+        /// <returns>True when a motion row gets a source it did not
+        /// have.</returns>
+        public static bool EnsureMotionRows(
             MappingSet ms,
             int slotType,
             bool motionCapableProfile,
-            IReadOnlyList<(string DeviceGuid, bool HasGyro, bool HasAccel)> devices)
+            IReadOnlyList<(string DeviceGuid, bool HasGyro, bool HasAccel)> devices,
+            bool look = false)
         {
-            if (ms == null || devices == null || devices.Count == 0) return;
+            if (ms == null || devices == null || devices.Count == 0) return false;
 
             // Motion-capable slot families only. slotType integer encoding
             // matches the VirtualControllerType enum's underlying values
@@ -776,12 +784,12 @@ namespace PadForge.Engine.Data
             // real IMU surface in HIDMaestro v1.3.18, HM#33). Encoded as
             // int here so PadForge.Engine.Data doesn't need a
             // back-reference to PadForge.Engine for the enum type.
-            if (slotType != 1 && slotType != 5 && !motionCapableProfile) return;
+            if (slotType != 1 && slotType != 5 && !motionCapableProfile) return false;
 
-            EnsureMotionRowForSensor(ms, MotionGyroTarget,  MotionGyroSourceDescriptor,
-                devices, dev => dev.HasGyro);
-            EnsureMotionRowForSensor(ms, MotionAccelTarget, MotionAccelSourceDescriptor,
-                devices, dev => dev.HasAccel);
+            return EnsureMotionRowForSensor(ms, MotionGyroTarget,  MotionGyroSourceDescriptor,
+                    devices, dev => dev.HasGyro, look)
+                | EnsureMotionRowForSensor(ms, MotionAccelTarget, MotionAccelSourceDescriptor,
+                    devices, dev => dev.HasAccel, look);
         }
 
         public static bool IsMotionTarget(string target)
@@ -816,10 +824,10 @@ namespace PadForge.Engine.Data
             return false;
         }
 
-        private static void EnsureMotionRowForSensor(
+        private static bool EnsureMotionRowForSensor(
             MappingSet ms, string target, string descriptor,
             IReadOnlyList<(string DeviceGuid, bool HasGyro, bool HasAccel)> devices,
-            Func<(string DeviceGuid, bool HasGyro, bool HasAccel), bool> capCheck)
+            Func<(string DeviceGuid, bool HasGyro, bool HasAccel), bool> capCheck, bool look)
         {
             // Find or create the target's BASE row.
             //
@@ -846,7 +854,7 @@ namespace PadForge.Engine.Data
 
             // Empty rows disable this channel. Custom rows keep their argument
             // positions, and an Any Device motion source already covers the slot.
-            if (PreservesMotionSources(row)) return;
+            if (PreservesMotionSources(row)) return false;
 
             // Collect already-represented device guids for this target so we
             // don't double-add. Case-insensitive guid match (XML round-trips
@@ -880,12 +888,13 @@ namespace PadForge.Engine.Data
                     Descriptor = descriptor,
                 });
             }
+            if (look) return additions != null;
             string filledList = filled.Count > 0 ? string.Join(";", filled) : null;
 
             if (additions == null)
             {
                 if (row != null) row.MotionFilled = filledList;
-                return;
+                return false;
             }
 
             if (row == null)
@@ -913,6 +922,7 @@ namespace PadForge.Engine.Data
                 row.Sources = grown;
                 row.MotionFilled = filledList;
             }
+            return true;
         }
     }
 }

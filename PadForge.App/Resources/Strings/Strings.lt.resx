@@ -1302,7 +1302,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Kol veikia variklis, atmintyje laiko paskutinę to, ką laiko įrašas, minutę, problemai, kuri pasitaiko kartą per vakarą. Išsaugoti paskutines 60 sekundžių ją atidaro, kad perskaitytumėte prieš išsaugodami.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Išsaugoti paskutines 60 sekundžių</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Rašyti įvestas raides ir skaičius kaip vieną klavišą</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Įrašas raidžių ir skaičių klavišus, kurių nenaudoja joks priskyrimas ar makrokomanda, užrašo kaip vieną klavišą, kiekvieną paspaudimą jo laiku. Kiti klavišai ir kiekvienas klavišas, kurį skaito priskyrimas ar makrokomanda, užrašomi taip, kaip paspausti.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Įrašas raidžių ir skaičių klavišus, kurių nenaudoja joks priskyrimas, makrokomanda ar kitas nustatymas, užrašo kaip vieną klavišą, kiekvieną paspaudimą jo laiku. Kiti klavišai ir kiekvienas klavišas, kurį skaito priskyrimas, makrokomanda ar kitas nustatymas, užrašomi taip, kaip paspausti.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ką įrašyti, paskutinės 60 sekundžių, įvestos raidės</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Išsaugoti momentinę kopiją</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>„PadForge“, „Windows“, jūsų įrenginiai ir nustatymai tokie, kokie yra dabar, per tą pačią peržiūrą.</value></data>
@@ -2465,7 +2465,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Tas iš A ir B, kuris paspaustas stipriau, su ženklu</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pasirinkite šaltinį iš bet kurio šiam lizdui priskirto įrenginio.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Priešinga kryptis</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Priskirta tik teigiama (+) šios svirtelės ašies kryptis. Spustelėkite, kad pridėtumėte invertuotą antrą šaltinį neigiamai (−) krypčiai.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Priskirta tik viena šios eilutės kryptis. Spustelėkite, kad tą pačią įvestį dar kartą pridėtumėte priešingai krypčiai.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Pirmasis šaltinis</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Antrasis šaltinis</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Trečiasis šaltinis</value></data>
@@ -7180,7 +7180,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nėra ekrano</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Prie kompiuterio {0} neprijungtas joks ekranas.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nėra vaizdo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} negalėjo užkoduoti vaizdo. Jei jame yra „Windows“ N leidimas, įdiekite ten „Media Feature Pack“.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} negalėjo sukurti vaizdo. Jei jame yra „Windows“ N leidimas, įdiekite ten „Media Feature Pack“.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Vaizdas baigėsi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis kompiuteris negali jo parodyti</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>„Windows“ H.264 vaizdo dekoderis čia neveikia. Jei naudojate „Windows“ N leidimą, įdiekite „Media Feature Pack“.</value></data>

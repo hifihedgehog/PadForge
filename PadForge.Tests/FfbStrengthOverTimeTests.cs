@@ -64,7 +64,7 @@ namespace PadForge.Tests
             var effects = (IDictionary)typeof(HMaestroFfbDecoder)
                 .GetField("_effects", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(decoder);
             var effect = effects[(byte)1];
-            effect.GetType().GetField("StartTicks").SetValue(effect, Environment.TickCount64 - ms);
+            effect.GetType().GetField("StartTicks").SetValue(effect, EffectClock.NowMs - ms);
             var vibration = new Vibration();
             decoder.Apply(vibration);
             return vibration.HasDirectionalData ? vibration.SignedMagnitude : 0;

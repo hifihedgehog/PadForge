@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>انجن چلنے کے دوران ریکارڈنگ کا آخری ایک منٹ میموری میں رکھتا ہے، ایسے مسئلے کے لیے جو شام میں ایک بار آتا ہے۔ "آخری 60 سیکنڈ محفوظ کریں" اسے کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے پڑھ لیں۔</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>آخری 60 سیکنڈ محفوظ کریں</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ٹائپ کیے گئے حروف اور اعداد ایک کلید کے طور پر لکھیں</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ریکارڈنگ حروف اور اعداد کی وہ کلیدیں جنہیں کوئی میپنگ یا میکرو نہیں پڑھتا ایک کلید کے طور پر لکھتی ہے، ہر دباؤ اپنے وقت پر۔ باقی ہر کلید، اور ہر وہ کلید جسے کوئی میپنگ یا میکرو پڑھتا ہے، جیسی دبائی گئی ویسی لکھی جاتی ہے۔</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ریکارڈنگ حروف اور اعداد کی وہ کلیدیں جنہیں کوئی میپنگ، میکرو یا کوئی دوسری ترتیب نہیں پڑھتی ایک کلید کے طور پر لکھتی ہے، ہر دباؤ اپنے وقت پر۔ باقی ہر کلید، اور ہر وہ کلید جسے کوئی میپنگ، میکرو یا کوئی دوسری ترتیب پڑھتی ہے، جیسی دبائی گئی ویسی لکھی جاتی ہے۔</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>کیا ریکارڈ کریں، آخری 60 سیکنڈ، ٹائپ کیے گئے حروف</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>اسنیپ شاٹ محفوظ کریں</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge، Windows، آپ کے آلات اور ترتیبات جیسے وہ ابھی ہیں، اسی جائزے کے ذریعے۔</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A یا B میں سے جو زیادہ زور سے دبا ہو، علامت سمیت</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>اس سلاٹ کو تفویض کردہ کسی بھی آلے سے ماخذ منتخب کریں۔</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ مخالف سمت</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>اس اسٹک محور کی صرف مثبت (+) سمت میپ ہے۔ منفی (−) سمت کے لیے الٹا کیا ہوا دوسرا ماخذ شامل کرنے کے لیے کلک کریں۔</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>اس قطار کی صرف ایک سمت میپ ہے۔ مخالف سمت کے لیے وہی ان پٹ دوبارہ شامل کرنے کے لیے کلک کریں۔</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>پہلا ماخذ</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>دوسرا ماخذ</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>تیسرا ماخذ</value></data>
@@ -7326,7 +7326,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>کوئی ڈسپلے نہیں</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} سے کوئی ڈسپلے منسلک نہیں۔</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>کوئی تصویر نہیں</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} پر تصویر انکوڈ نہیں ہو سکی۔ اگر وہاں Windows کا N ایڈیشن ہے تو وہاں Media Feature Pack انسٹال کریں۔</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} پر تصویر نہیں بن سکی۔ اگر وہاں Windows کا N ایڈیشن ہے تو وہاں Media Feature Pack انسٹال کریں۔</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>تصویر ختم ہو گئی ہے</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>یہ PC اسے نہیں دکھا سکتا</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ویڈیو کے لیے Windows کا اپنا ڈیکوڈر یہاں کام نہیں کرتا۔ Windows کے N ایڈیشن پر Media Feature Pack انسٹال کریں۔</value></data>

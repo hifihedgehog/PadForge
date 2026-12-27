@@ -561,7 +561,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Samtang nadalagan an engine, gintitipig ha memory an kataposan nga minuto han sulod han recording, para ha problema nga usa la naabot kada gab-i. An Tipiga an Urhi nga 60 Segundo nagbubukas hini para imo basahon antes mo tipigan.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Tipiga an Urhi nga 60 Segundo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Isurat an Ginsurat nga mga Letra ngan Numero sugad nga Usa nga Key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ginsusurat han recording sugad nga usa nga key an mga key han letra ngan numero nga waray mapping o macro nga nagbabasa, kada pindot ha kalugaringon nga oras. An kada iba nga key, ngan an kada key nga ginbabasa han mapping o macro, ginsusurat sugad han pagkapindot.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ginsusurat han recording sugad nga usa nga key an mga key han letra ngan numero nga waray mapping, macro o iba pa nga setting nga nagbabasa, kada pindot ha kalugaringon nga oras. An kada iba nga key, ngan an kada key nga ginbabasa han mapping, macro o iba pa nga setting, ginsusurat sugad han pagkapindot.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ano an irerekord, an kataposan nga 60 segundo, mga ginsurat nga letra</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>An PadForge, Windows, imo mga device ngan setting sugad han ira kahimtang yana, pinaagi han pareho nga pagsusi.</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log ha kilid han PadForge.exe, nga mababasa mo didto.</value></data>
@@ -1438,6 +1438,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Formula_Preset_BothPressed_Tooltip" xml:space="preserve"><value>Mag-fire la kun ginpipidlit an A ngan B nga duha</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pilia an source tikang ha bisan ano nga device nga gin-assign hini nga slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kabaliskad nga direksyon</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Usa la nga direksyon hini nga row an may mapping. Pidlita para idugang utro an pareho nga input para han kabaliskad nga direksyon.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Una nga source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Ikaduha nga source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Ikatulo nga source</value></data>
@@ -5940,7 +5941,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Waray display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Waray display nga nakakonek ha {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Waray imahen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Diri naka-encode an {0} han imahen. Kun N nga edisyon han Windows an aada hito, i-install didto an Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Diri nakahimo an {0} han imahen. Kun N nga edisyon han Windows an aada hito, i-install didto an Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na an imahen</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Diri ini maipapakita hini nga PC</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Diri nagana dinhi an kalugaringon nga decoder han Windows para ha H.264 nga video. Ha N nga edisyon han Windows, i-install an Media Feature Pack.</value></data>

@@ -151,6 +151,8 @@ namespace PadForge.Tests
             ["engine.ReadAxisAsVolume"] = (Live, new[] { "_recordingMacro != null" }),
             ["engine.ReadAxisAsVolumeRaw"] = (Live, new[] { "_recordingMacro != null" }),
             ["engine.HatValue"] = (Live, new[] { "_recordingMacro != null" }),
+            // Where the axis that a macro step records rested.
+            ["engine.EndAxisRestsAt"] = (Live, new[] { "_recordingAxisSourceAction != null" }),
             ["SourceCoercion.LastRingConReadRequestTick"] = (Live, new[] { "_mcuPadOnline" }),
             ["engine.AudioBassDetector"] = (TickWrite, null),
             // The pad settings push (SaveViewModelToPadSetting) tells the read
@@ -180,7 +182,7 @@ namespace PadForge.Tests
             ["BlissBoxRuntime.SetRumble"] = (Slow, null),
             ["engine.OutputsQuiesced"] = (Slow, null),
             ["engine.AxisRestsAtZero"] = (Constant, null),
-            ["SourceCoercion.IsPrefixExemptDescriptor"] = (Constant, null),
+            ["SourceCoercion.StripLegacyPrefix"] = (Constant, null),
             ["SourceCoercion.ResolveGamepadAlias"] = (Constant, null),
             ["SourceCoercion.ComputeTiltCompensatedHeading"] = (Constant, null),
             ["SourceCoercion.ComputeCompassCorrection"] = (Constant, null),

@@ -41,7 +41,7 @@ A part turned off is left out of the next recording, and the file says which par
 
 For a problem that comes once an evening, turn on **Keep the Last 60 Seconds** under More. While the engine runs, PadForge holds the last minute of what a recording holds, in memory only. When the problem happens, click **Save the Last 60 Seconds**, or use the macro action, and the minute opens for you to read like any recording. A mark made with no recording running goes into the minute kept.
 
-**Write Typed Letters and Numbers as One Key**, also under More, writes the letter and number keys that no mapping or macro reads as one key, so a recording does not hold what you typed. Every other key, and every key a mapping or macro reads, is written as pressed.
+**Write Typed Letters and Numbers as One Key**, also under More, writes the letter and number keys that no mapping, macro or other setting reads as one key, so a recording does not hold what you typed. Every other key, and every key a mapping, macro or other setting reads, is written as pressed. Turned on later, it covers the minute already kept too.
 
 ---
 

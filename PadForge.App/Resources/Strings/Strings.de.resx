@@ -896,7 +896,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Hält, solange die Engine läuft, die letzte Minute dessen im Speicher, was eine Aufnahme enthält, für ein Problem, das nur einmal am Abend auftritt. Letzte 60 Sekunden speichern öffnet sie, damit Sie sie lesen können, bevor Sie sie speichern.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Letzte 60 Sekunden speichern</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Getippte Buchstaben und Zahlen als eine Taste schreiben</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Eine Aufnahme schreibt die Buchstaben- und Zahlentasten, die keine Zuordnung und kein Makro liest, als eine Taste, jeden Druck zu seiner eigenen Zeit. Jede andere Taste und jede Taste, die eine Zuordnung oder ein Makro liest, wird wie gedrückt geschrieben.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Eine Aufnahme schreibt die Buchstaben- und Zahlentasten, die keine Zuordnung, kein Makro und keine andere Einstellung liest, als eine Taste, jeden Druck zu seiner eigenen Zeit. Jede andere Taste und jede Taste, die eine Zuordnung, ein Makro oder eine andere Einstellung liest, wird wie gedrückt geschrieben.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Was aufgenommen wird, die letzten 60 Sekunden, getippte Buchstaben</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Eine Momentaufnahme speichern</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, Ihre Geräte und Einstellungen, so wie sie jetzt sind, mit derselben Durchsicht.</value></data>
@@ -1443,7 +1443,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Welche von A oder B stärker gedrückt wird, mit Vorzeichen</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Wählen Sie die Quelle aus einem Gerät, das diesem Slot zugewiesen ist.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Gegenrichtung</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Nur die positive (+) Richtung dieser Stick-Achse ist gemappt. Klicken, um eine invertierte zweite Quelle für die negative (−) Richtung hinzuzufügen.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Nur eine Richtung dieser Zeile ist zugeordnet. Klicken, um dieselbe Eingabe noch einmal für die Gegenrichtung hinzuzufügen.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Erste Quelle</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Zweite Quelle</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Dritte Quelle</value></data>
@@ -7281,7 +7281,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Keine Anzeige</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>An {0} ist keine Anzeige angeschlossen.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kein Bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnte das Bild nicht kodieren. Läuft dort eine N-Edition von Windows, installieren Sie dort das Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnte das Bild nicht erzeugen. Läuft dort eine N-Edition von Windows, installieren Sie dort das Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Das Bild wurde beendet</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dieser PC kann es nicht zeigen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Der Windows-eigene Decoder für H.264-Video funktioniert hier nicht. Installieren Sie auf einer N-Edition von Windows das Media Feature Pack.</value></data>

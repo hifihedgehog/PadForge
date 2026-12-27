@@ -115,7 +115,7 @@ namespace PadForge.Engine.RemoteLink
         public byte Slot { get; set; }
 
         /// <summary>The mappable inputs forwarded from the peer device's own
-        /// GetDeviceObjects(). When null/empty, a gamepad shape is synthesized.</summary>
+        /// GetDeviceObjects(). When null/empty, they are made from the counts above.</summary>
         public DeviceObjectItem[] DeviceObjects { get; set; }
 
         /// <summary>The owner's REAL set of usable button indices, sparse.
@@ -200,6 +200,33 @@ namespace PadForge.Engine.RemoteLink
         /// other device, while the owner has none, and from a peer that predates
         /// the v15 tail, where the board reads from its raw counts.</summary>
         public string BalanceCalibration { get; set; }
+
+        /// <summary>The owner's <see cref="ISdlInputDevice.ReadsSidewaysWheel"/>:
+        /// false for a mouse row whose reader hands one wheel, a touchpad's
+        /// mouse or a TouchSense mouse. True for every other device and from a
+        /// peer that predates the v16 tail, as every reader answers unless it
+        /// says otherwise.</summary>
+        public bool ReadsSidewaysWheel { get; set; } = true;
+
+        /// <summary>The letters on the pad's face buttons, as the owner reads
+        /// them from SDL: 0 not said, 1 Xbox, 2 PlayStation, 3 Nintendo, 4
+        /// GameCube. Not said from a peer that predates the v16 tail, where the
+        /// vendor ID stands in.</summary>
+        public byte LabelFamily { get; set; }
+
+        /// <summary>True for a program's device that declares button 16 beside
+        /// a touchpad on the owner's PC (ProgramDevice.OwnsButtonSixteen), so
+        /// its first pad's click is not button 16. False from a peer that
+        /// predates the v16 tail.</summary>
+        public bool OwnsButtonSixteen { get; set; }
+
+        /// <summary>True when the owner's frames carry what this device's
+        /// relative axes have added up to
+        /// (<see cref="CustomInputState.RelativeTotals"/>). A relative axis's
+        /// own reading is its last movement, held, so a frame without the
+        /// totals says nothing of how far it went. False from a peer that
+        /// predates the v16 tail.</summary>
+        public bool SendsRelativeTotals { get; set; }
 
         internal RemotePeerDeviceInfo CloneForSlot(byte slot)
         {
@@ -388,6 +415,8 @@ namespace PadForge.Engine.RemoteLink
         /// it a shared Wii Balance Board weighed its raw counts, up to the whole
         /// range with nobody on it.</summary>
         public string BalanceCalibration => Info.BalanceCalibration;
+        /// <summary>The owner's, carried by the device list's v16 tail.</summary>
+        public bool ReadsSidewaysWheel => Info.ReadsSidewaysWheel;
         /// <summary>The owner's answer, carried by the device list's v13 tail.
         /// Without it a shared Bluetooth DualShock 4 offered no voice phrases,
         /// its peer:// path failing the Bluetooth test its owner's row passes.</summary>
@@ -495,11 +524,11 @@ namespace PadForge.Engine.RemoteLink
             {
                 PadForge.Engine.InputDeviceType.Keyboard => PadForge.Engine.SdlKeyboardWrapper.KeyObjects(_supportedButtonIndices),
                 PadForge.Engine.InputDeviceType.Mouse => PadForge.Engine.SdlMouseWrapper.MouseObjects(),
-                _ => SynthesizeGamepadObjects(),
+                _ => SynthesizeObjects(),
             };
         }
 
-        private DeviceObjectItem[] SynthesizeGamepadObjects()
+        private DeviceObjectItem[] SynthesizeObjects()
         {
             // Emit every advertised axis, not just the first 6. A remote wheel /
             // flight stick exposes more than 6 axes (NumAxes is carried on the
@@ -530,6 +559,11 @@ namespace PadForge.Engine.RemoteLink
             var supported = _supportedButtonIndices;
             bool sparse = supported != null;
             int povs = Math.Max(NumHats, 0);
+            // The names are a gamepad's where the owner reads the device in SDL's
+            // gamepad layout (GamepadLayout, or the type where it says nothing).
+            // Any other device, a pad the owner reads raw among them, has its
+            // joystick's numbers, and its objects are named by them.
+            bool gamepad = Info.GamepadLayout ?? Info.InputDeviceType == PadForge.Engine.InputDeviceType.Gamepad;
             int buttonSlots = sparse ? supported.Length : buttons;
             int axisSlots = axesSparse ? supportedAxes.Length : axes;
             var items = new DeviceObjectItem[axisSlots + buttonSlots + povs];
@@ -548,7 +582,7 @@ namespace PadForge.Engine.RemoteLink
                     item.ObjectTypeGuid = StandardAxisGuids[i];
                     // The shared table, so the label matches the owner's exact
                     // string and LocalizeObjectName's literal switch hits.
-                    item.Name = GamepadObjectNames.Axis(i);
+                    item.Name = gamepad ? GamepadObjectNames.Axis(i) : $"Axis {i}";
                 }
                 else if (i < CustomInputState.MaxAxis)
                 {
@@ -579,7 +613,7 @@ namespace PadForge.Engine.RemoteLink
                 {
                     InputIndex = i,
                     ObjectTypeGuid = ObjectGuid.Button,
-                    Name = GamepadButtonLabel(i, NumButtons),
+                    Name = gamepad ? GamepadButtonLabel(i, NumButtons) : $"Button {i}",
                     ObjectType = DeviceObjectTypeFlags.PushButton,
                     Offset = (offset++) * 4
                 };
@@ -589,7 +623,7 @@ namespace PadForge.Engine.RemoteLink
                 {
                     InputIndex = i,
                     ObjectTypeGuid = ObjectGuid.PovController,
-                    Name = povs > 1 ? $"D-Pad {i + 1}" : "D-Pad",
+                    Name = !gamepad ? $"POV {i}" : povs > 1 ? $"D-Pad {i + 1}" : "D-Pad",
                     ObjectType = DeviceObjectTypeFlags.PointOfViewController,
                     Offset = (offset++) * 4
                 };
@@ -630,9 +664,6 @@ namespace PadForge.Engine.RemoteLink
             ObjectGuid.XAxis, ObjectGuid.YAxis, ObjectGuid.ZAxis,
             ObjectGuid.RxAxis, ObjectGuid.RyAxis, ObjectGuid.RzAxis
         };
-
-        private static readonly string[] StandardAxisNames =
-            { "Left X", "Left Y", "Left Trigger", "Right X", "Right Y", "Right Trigger" };
 
         private static string Short(string fingerprintHex)
             => string.IsNullOrEmpty(fingerprintHex) ? "anon"

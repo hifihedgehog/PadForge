@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Մեխանիզմի աշխատանքի ընթացքում հիշողության մեջ պահում է գրառման վերջին րոպեն՝ այն խնդրի համար, որն առաջանում է երեկոյան մեկ անգամ։ «Պահել վերջին 60 վայրկյանը»-ն այն բացում է՝ կարդալու համար, նախքան պահելը։</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Պահել վերջին 60 վայրկյանը</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Տառերն ու թվերը գրել որպես մեկ ստեղն</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Գրառումը տառային և թվային այն ստեղները, որոնք ոչ մի կապակցում կամ մակրո չի կարդում, գրում է որպես մեկ ստեղն՝ յուրաքանչյուր սեղմումը իր ժամանակով։ Մնացած բոլոր ստեղները և այն ստեղները, որոնք կապակցումը կամ մակրոն կարդում է, գրվում են ինչպես սեղմվել են։</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Գրառումը տառային և թվային այն ստեղները, որոնք ոչ մի կապակցում, մակրո կամ այլ կարգավորում չի կարդում, գրում է որպես մեկ ստեղն՝ յուրաքանչյուր սեղմումը իր ժամանակով։ Մնացած բոլոր ստեղները և այն ստեղները, որոնք կապակցումը, մակրոն կամ այլ կարգավորումը կարդում է, գրվում են ինչպես սեղմվել են։</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ինչ գրառել, վերջին 60 վայրկյանը, մուտքագրված տառերը</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Պահել ակնթարթային պատկեր</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge-ը, Windows-ը, ձեր սարքերը և կարգավորումները՝ ինչպես են հիմա, նույն վերանայմամբ։</value></data>
@@ -2477,7 +2477,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A-ից կամ B-ից այն, որն ավելի ուժեղ է սեղմված, նշանով</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Ընտրեք աղբյուրն այս սլոթին նշանակված ցանկացած սարքից։</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Հակադիր ուղղություն</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Այս ձողի առանցքի միայն դրական (+) ուղղությունն է կապակցված։ Սեղմեք՝ բացասական (−) ուղղության համար շրջված երկրորդ աղբյուր ավելացնելու համար։</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Այս տողի միայն մեկ ուղղությունն է կապակցված։ Սեղմեք, որպեսզի նույն մուտքը կրկին ավելացնեք հակադիր ուղղության համար։</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Առաջին աղբյուր</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Երկրորդ աղբյուր</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Երրորդ աղբյուր</value></data>
@@ -7158,7 +7158,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Էկրան չկա</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} համակարգչին էկրան միացված չէ։</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Պատկեր չկա</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկարողացավ կոդավորել պատկերը։ Եթե այնտեղ Windows-ի N խմբագրությունն է, տեղադրեք Media Feature Pack-ը այնտեղ։</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկարողացավ ստեղծել պատկերը։ Եթե այնտեղ Windows-ի N խմբագրությունն է, տեղադրեք Media Feature Pack-ը այնտեղ։</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Պատկերն ավարտվել է</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Այս համակարգիչը չի կարող ցույց տալ այն</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ի սեփական H.264 տեսանյութի ապակոդավորիչն այստեղ չի աշխատում։ Windows-ի N խմբագրությունում տեղադրեք Media Feature Pack-ը։</value></data>

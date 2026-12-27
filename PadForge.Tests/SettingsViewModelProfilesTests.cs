@@ -86,17 +86,18 @@ namespace PadForge.Tests
                 Assert.Contains(name, changed);
             Assert.True(vm.HasCombo);
             Assert.Equal(four, vm.ComboNote);
-            // No device is known here, so a key is its button's number.
-            string eleven = string.Format(s.Macro_Btn_Format, 11), six = string.Format(s.Macro_Btn_Format, 6);
-            Assert.Equal(new[] { eleven, six }, vm.ComboParts.Select(p => p.Name));
+            // No device is known here, so a key is its button's number, as an
+            // input list counts.
+            string ten = string.Format(s.DevObj_Button, 10), five = string.Format(s.DevObj_Button, 5);
+            Assert.Equal(new[] { ten, five }, vm.ComboParts.Select(p => p.Name));
             Assert.All(vm.ComboParts, p => Assert.Equal(string.Empty, p.DeviceTail));
-            Assert.Equal(eleven + " + " + six + " " + four, vm.ButtonComboDisplay);
+            Assert.Equal(ten + " + " + five + " " + four, vm.ButtonComboDisplay);
 
             // Recorded: the keys alone.
             vm.SetLearnedButtons(data.TriggerEntries);
             Assert.False(vm.IsRecording);
             Assert.Equal(string.Empty, vm.ComboNote);
-            Assert.Equal(eleven + " + " + six, vm.ButtonComboDisplay);
+            Assert.Equal(ten + " + " + five, vm.ButtonComboDisplay);
 
             // Cleared: None again.
             changed.Clear();

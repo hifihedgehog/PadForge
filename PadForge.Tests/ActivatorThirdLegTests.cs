@@ -4,18 +4,20 @@ using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.Engine.Touchpad;
 using Xunit;
 
 namespace PadForge.Tests
 {
     /// <summary>
-    /// A shift activator has three AND legs. The first two belong to the
+    /// A shift activator has four AND legs. The first two belong to the
     /// kinds: Chord reads its second descriptor, Axis reads its gate. A
     /// trackpad wedge chorded with a button needs one more, because the wedge
     /// and its contact window already spend both. Without the third leg the
     /// translator's chord partner was dropped on the activator path only, so
     /// a key press on the chord waited for the partner while a layer or mode
-    /// shift on the same chord engaged without it.
+    /// shift on the same chord engaged without it. The fourth is the last
+    /// input of an imported combo of four.
     /// </summary>
     public class ActivatorThirdLegTests
     {
@@ -145,6 +147,66 @@ namespace PadForge.Tests
                 "PadForge.Engine", "Touchpad", "TouchpadGestureAutoArm.cs"));
 
             Assert.Contains("Classify(act.Gate2Descriptor, ref need)", src);
+        }
+
+        /// <summary>The same for a gesture on the fourth leg.</summary>
+        [Fact]
+        public void AGestureOnTheFourthLegArmsItsFamily()
+        {
+            var set = new MappingSet { Authoritative = true };
+            set.ShiftActivators.Add(new ShiftActivator { Descriptor = "Button 0", Gate3Descriptor = "Touchpad 0 SwipeUp" });
+            Assert.True(TouchpadGestureAutoArm.Apply(TouchpadGestureSettings.Default(), set).EnableFourWaySwipes);
+        }
+
+        /// <summary>A combo of four opens its layer on every kind while all
+        /// four are held, and ends it when any one of them lets go. The rows
+        /// on its inputs stay out while it is held, the fourth's as the
+        /// others'.</summary>
+        [Theory]
+        [InlineData("Chord")]
+        [InlineData("Axis")]
+        [InlineData("Button")]
+        public void TheFourthLegCountsAsTheOthersDo(string kind)
+        {
+            const int slot = 14;
+            InputManager.ClearAllShiftRuntime();
+            try
+            {
+                var set = new MappingSet();
+                set.ShiftActivators.Add(new ShiftActivator
+                {
+                    LayerMask = "Combo", Kind = kind, Descriptor = kind == "Axis" ? "Axis 0" : "Button 0",
+                    ChordSecondDescriptor = "Button 1", GateDescriptor = "Button 1",
+                    Gate2Descriptor = "Button 2", Gate3Descriptor = "Button 3",
+                });
+                // A Button activator reads neither a second input nor a gate.
+                int[] legs = kind == "Button" ? new[] { 0, 2, 3 } : new[] { 0, 1, 2, 3 };
+
+                string LayerWithout(int leg)
+                {
+                    var state = new CustomInputState();
+                    state.Axis[0] = 32768;
+                    foreach (int held in legs)
+                    {
+                        if (held == leg) continue;
+                        if (held == 0 && kind == "Axis") state.Axis[0] = 65535;
+                        else state.Buttons[held] = true;
+                    }
+                    return InputManager.ResolveActiveLayerMask(slot, set, state, "");
+                }
+
+                foreach (int leg in legs)
+                {
+                    Assert.Equal("Combo", LayerWithout(-1));
+                    foreach (int held in legs)
+                        Assert.True(InputManager.IsSourceSuppressedPostpone(slot, "", held == 0 && kind == "Axis" ? "Axis 0" : "Button " + held));
+                    Assert.Equal("Base", LayerWithout(leg));
+                }
+            }
+            finally
+            {
+                InputManager.ClearAllShiftRuntime();
+            }
         }
 
         /// <summary>A memberwise clone carries every field, which is why the

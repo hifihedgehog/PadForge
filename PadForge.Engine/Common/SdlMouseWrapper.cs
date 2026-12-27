@@ -205,7 +205,7 @@ namespace PadForge.Engine
         /// five buttons. Shared with a mouse shared over Remote Link
         /// (RemotePeerDevice), so its objects carry the same names and types
         /// as a local mouse's.</summary>
-        internal static DeviceObjectItem[] MouseObjects()
+        public static DeviceObjectItem[] MouseObjects()
         {
             var items = new DeviceObjectItem[MouseAxes + MouseButtons];
             int index = 0;

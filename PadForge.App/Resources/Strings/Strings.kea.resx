@@ -1793,7 +1793,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Kel ki sta más kargadu entri A o B, ku sinal</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Skodji fonti di kualker dispozitivu atribuídu a es slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Diréson opostu</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Só diréson pozitivu (+) di es eixu di stick ki sta mapiadu. Klika pa adisiona un sugundu fonti invertidu pa diréson negativu (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Só un diréson di es linha ki sta mapiadu. Klika pa adisiona mesmu entrada otu bes pa diréson opostu.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Primeru fonti</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Sugundu fonti</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Terseru fonti</value></data>
@@ -6314,7 +6314,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sen ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ka ten nenhun ekran konektadu.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sen imajen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ka konsigi kodifika imajen. Si e ten un edison N di Windows, instala Media Feature Pack la.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ka konsigi faze imajen. Si e ten un edison N di Windows, instala Media Feature Pack la.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imajen kaba</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Es PC ka pode mostra-l</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodifikador di Windows pa vídiu H.264 ka ta funsiona li. Na un edison N di Windows, instala Media Feature Pack.</value></data>
@@ -6366,7 +6366,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Timenti motor sta ta roda, ta guarda na memória últimu minutu di kuzé ki un gravason ta guarda, pa un prublema ki ta parse un bês pa noti. Guarda últimus 60 sigundu ta abri-l pa bu lé-l antis di bu guarda-l.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Guarda últimus 60 sigundu</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skrebe létras i númerus skritu suma un tekla</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un gravason ta skrebe teklas di létra i di númeru ki nenhun mapiamentu o makru ka ta lé suma un tekla, kada primida na se propi ora. Tudu otu tekla, i tudu tekla ki un mapiamentu o makru ta lé, ta skritu sima el foi primidu.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un gravason ta skrebe teklas di létra i di númeru ki nenhun mapiamentu, makru o otu konfigurason ka ta lé suma un tekla, kada primida na se propi ora. Tudu otu tekla, i tudu tekla ki un mapiamentu, makru o otu konfigurason ta lé, ta skritu sima el foi primidu.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Kuzé ki ta grava, últimus 60 sigundu, létras skritu</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Guarda un kaptura</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, bu dispozitivus i konfigurasons sima es sta gosi, atravez di mésmu revison.</value></data>

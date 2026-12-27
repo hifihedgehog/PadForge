@@ -3409,7 +3409,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ʻAʻohe papakaumaka</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>ʻAʻohe papakaumaka i hoʻopili ʻia iā {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ʻAʻohe kiʻi</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>ʻAʻole i hiki iā {0} ke encode i ke kiʻi. Inā he mana N o Windows kona, e hoʻokomo iā Media Feature Pack ma laila.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>ʻAʻole i hiki iā {0} ke hana i ke kiʻi. Inā he mana N o Windows kona, e hoʻokomo iā Media Feature Pack ma laila.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ua pau ke kiʻi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ʻAʻole hiki i kēia PC ke hōʻike</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ʻAʻole hana ka decoder ponoʻī o Windows no ke wikiō H.264 ma ʻaneʻi. Ma kekahi mana N o Windows, e hoʻokomo iā Media Feature Pack.</value></data>
@@ -3513,4 +3513,6 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ke ʻano o ka piʻi ʻana o kēlā me kēia kani mai ka haʻalulu nāwaliwali loa a hiki i ka haʻalulu ikaika loa. He laina pololei ʻo 1. Hoʻoikaika nā helu haʻahaʻa aʻe i ka haʻalulu nāwaliwali a me ka haʻalulu waena, a waiho i ka haʻalulu piha e like me kona ʻano.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Hoʻonohonoho hou i ka piʻo pane</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Hāmeʻa hoʻopuka, nā channel, ikaika, hoʻopuka haʻahaʻa loa, piʻo pane, he kani no kēlā me kēia mīkini</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>I loko o ka hoʻopaʻa ʻana, kākau ʻia ma ke ʻano he pihi hoʻokahi nā pihi hua a me nā pihi helu i heluhelu ʻole ʻia e kekahi mapping, macro a i ʻole hoʻonohonoho ʻē aʻe, a kākau ʻia kēlā me kēia kaomi ma kona manawa ponoʻī. Kākau ʻia nā pihi ʻē aʻe a pau, a me nā pihi a pau i heluhelu ʻia e kekahi mapping, macro a i ʻole hoʻonohonoho ʻē aʻe, e like me ke kaomi ʻia ʻana.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Hoʻokahi wale nō ʻaoʻao o kēia lālani i hoʻonohonoho ʻia. E kaomi e hoʻohui hou i ka hoʻokomo like no ka ʻaoʻao ʻē aʻe.</value></data>
 </root>

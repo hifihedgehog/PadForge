@@ -208,15 +208,18 @@ namespace PadForge.ViewModels
         /// <summary>The line's Steer input: on the device the line names for
         /// it, from that device's last published state, or on the mouse's own
         /// buttons, where an input of the source's own device is, and an
-        /// "(Any Device)" one is read here too. The read of the gate is kept
-        /// while the gate stays.</summary>
+        /// "(Any Device)" one is read here too. The letter in front of a stick
+        /// or a pedal says where it is pressed, as the engine reads it
+        /// (SourceEvaluator.GateHeld). The read of the gate is kept while the
+        /// gate stays.</summary>
         private bool SteerHeld(CustomInputState state)
         {
             string gate = _source?.GateDescriptor;
             if (string.IsNullOrEmpty(gate)) return false;
             if (_gateRead == null || !ReferenceEquals(_gateReadKey, gate))
             {
-                _gateRead = new MappingSource { Kind = "Direct", Descriptor = gate.Trim() };
+                string input = SourceCoercion.StripLegacyPrefix(gate.Trim(), out bool invert, out bool half);
+                _gateRead = new MappingSource { Kind = "Direct", Descriptor = input, Invert = invert, HalfAxis = half };
                 _gateReadKey = gate;
             }
             string device = _source.ParamTravelSteerDeviceGuid;

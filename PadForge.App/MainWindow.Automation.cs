@@ -503,6 +503,9 @@ namespace PadForge
                 var state = _window.ReadEngineState();
                 if (!on)
                 {
+                    // A press of Home's button that waits for the stop would
+                    // start the engine again.
+                    _window._startAfterStop = false;
                     if (state is AutomationEngineState.Running or AutomationEngineState.Idle) _window.StopEngine();
                     return EngineChange.Done;
                 }

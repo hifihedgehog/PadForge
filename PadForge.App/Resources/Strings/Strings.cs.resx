@@ -1407,7 +1407,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Dokud běží jádro, drží v paměti poslední minutu toho, co obsahuje nahrávka, pro problém, který se objeví jednou za večer. Tlačítko Uložit posledních 60 sekund ji otevře, abyste si ji přečetli před uložením.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Uložit posledních 60 sekund</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Psaná písmena a číslice zapisovat jako jednu klávesu</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nahrávka zapíše klávesy písmen a číslic, které žádné mapování ani makro nečte, jako jednu klávesu, každý stisk v jeho čase. Všechny ostatní klávesy a každá klávesa, kterou mapování nebo makro čte, se zapíšou tak, jak byly stisknuty.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nahrávka zapíše klávesy písmen a číslic, které žádné mapování, makro ani jiné nastavení nečte, jako jednu klávesu, každý stisk v jeho čase. Všechny ostatní klávesy a každá klávesa, kterou mapování, makro nebo jiné nastavení čte, se zapíšou tak, jak byly stisknuty.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Co nahrávat, posledních 60 sekund, psaná písmena</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Uložit snímek</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vaše zařízení a nastavení tak, jak jsou teď, stejnou kontrolou.</value></data>
@@ -2606,7 +2606,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>To z A nebo B, které je vychýlené víc, včetně znaménka</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Vyberte zdroj z libovolného zařízení přiřazeného k tomuto slotu.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Opačný směr</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Namapovaný je jen kladný (+) směr této osy páčky. Kliknutím přidáte invertovaný druhý zdroj pro záporný (−) směr.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Namapovaný je jen jeden směr tohoto řádku. Kliknutím přidáte stejný vstup znovu pro opačný směr.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>První zdroj</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Druhý zdroj</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Třetí zdroj</value></data>
@@ -7326,7 +7326,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Žádný monitor</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>K počítači {0} není připojen žádný monitor.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Žádný obraz</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal zakódovat obraz. Pokud má edici Windows N, nainstalujte na něm sadu Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal vytvořit obraz. Pokud má edici Windows N, nainstalujte na něm sadu Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz skončil</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tento počítač to nedokáže zobrazit</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodér videa H.264, který je součástí systému Windows, tady nefunguje. V edici Windows N nainstalujte sadu Media Feature Pack.</value></data>

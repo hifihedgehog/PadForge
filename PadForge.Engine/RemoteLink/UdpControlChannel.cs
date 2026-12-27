@@ -47,6 +47,20 @@ namespace PadForge.Engine.RemoteLink
     /// handshake plus device lists), so stop-and-wait's one in-flight message
     /// per direction is ample and keeps the logic auditable.
     ///
+    /// LEAVING: UDP says nothing when the other side goes, and a person can take
+    /// two minutes for an answer, so the channel finds it out in two ways. A side
+    /// that leaves sends an empty DATA (<see cref="Leave"/>). A version that does
+    /// not know it reads it as a bad message, and ends the call as well. And each
+    /// side sends its last confirmed DATA again every two seconds, which every
+    /// version confirms again while its channel stands, even one whose queue is
+    /// full. After fifteen seconds without a datagram the other side counts as gone.
+    /// Another call that waits for this one does not wait that long: it has the
+    /// other side asked at once (<see cref="AnswersAsync"/>), and its own when its
+    /// turn has come.
+    ///
+    /// A channel that is done delivers nothing more and still ACKs, for as long as
+    /// its owner feeds it, so a side whose last ACK was lost gets it again.
+    ///
     /// FAILURE CONTRACT: a send that is canceled or faults mid-flight leaves
     /// the peer's expected sequence unknowable, so the channel POISONS itself
     /// (all later operations throw). That matches how the handshake uses it: a
@@ -62,6 +76,12 @@ namespace PadForge.Engine.RemoteLink
         /// receiver stops ACKing (the peer retransmits), bounding memory
         /// against a flooding peer.</summary>
         private const int MaxQueuedMessages = 64;
+        /// <summary>All that one channel takes. A handshake has four messages, and
+        /// a list at most 255 pieces.</summary>
+        private const int MaxMessages = 1024;
+        /// <summary>How often <see cref="AnswersAsync"/> asks, once for each
+        /// retransmit time. That makes two seconds.</summary>
+        private const int AsksForAnAnswer = 7;
 
         private readonly IDatagramTransport _transport;
         private readonly TimeSpan _retransmit;
@@ -77,9 +97,26 @@ namespace PadForge.Engine.RemoteLink
         // Receive side: in-order delivery queue + dedup of the next expected
         // seq. Bounded so a peer cannot grow memory without us reading.
         private readonly Channel<byte[]> _delivered = Channel.CreateBounded<byte[]>(MaxQueuedMessages);
-        private uint _expectedSeq;
+        /// <summary>A hash of each message the other side has sent, by its seq. The
+        /// next one's seq is their count. The next call of the same two PCs has the
+        /// same channel id, and its first message must not be confirmed for the
+        /// one this channel had.</summary>
+        private readonly List<int> _had = new();
         private readonly object _recvLock = new();
         private volatile bool _dead;
+
+        // Whether the other side is still there.
+        private volatile bool _left;
+        private bool _leftByWord, _saidSo;
+        private byte[] _confirmed;      // the last DATA the other side has confirmed
+        private long _unansweredSince;  // Environment.TickCount64, 0 while nothing waits for an answer
+        private Timer _watch;           // from the first send to the end of the channel
+
+        /// <summary>How often a side asks for an answer. A test sets its own, and
+        /// the next one.</summary>
+        internal TimeSpan AskAgainAfter { get; init; } = TimeSpan.FromSeconds(2);
+        /// <summary>How long the other side may say nothing.</summary>
+        internal TimeSpan SilenceLimit { get; init; } = TimeSpan.FromSeconds(15);
 
         /// <param name="channelId">Per-connection id scoping the sequence space
         /// (derive from the punch nonce so both sides agree and stale traffic
@@ -98,14 +135,22 @@ namespace PadForge.Engine.RemoteLink
 
         public bool SendsDatagrams => true;
 
+        public bool OtherSideLeft => _left;
+
+        /// <summary>Whether it stopped answering, without a word that it
+        /// leaves.</summary>
+        internal bool WentSilent => _left && !_leftByWord;
+
         /// <summary>A stable channel id from a shared punch nonce (first four
         /// bytes, big-endian), so both peers compute the same value.</summary>
         public static uint ChannelIdFromNonce(byte[] nonce)
             => nonce != null && nonce.Length >= 4 ? BinaryPrimitives.ReadUInt32BigEndian(nonce) : 0u;
 
+        /// <param name="message">An empty one says that this side leaves, and
+        /// waits for the other side to confirm it.</param>
         public async Task SendAsync(byte[] message, CancellationToken ct)
         {
-            if (_dead) throw new LinkConnectionException("Control channel is closed.");
+            if (_dead || _left) throw Ended();
             if (message.Length > _maxMessage) throw new LinkConnectionException("Control message too large.");
             // One outstanding message per direction: the next SendAsync waits
             // for the current one's ACK, which is what makes the receiver's
@@ -114,26 +159,32 @@ namespace PadForge.Engine.RemoteLink
             bool acked = false;
             try
             {
-                if (_dead) throw new LinkConnectionException("Control channel is closed.");
+                if (_dead || _left) throw Ended();
                 uint seq = _sendSeq;
-                var dg = new byte[HeaderLen + message.Length];
-                dg[0] = TagData;
-                BinaryPrimitives.WriteUInt32BigEndian(dg.AsSpan(1), _channelId);
-                BinaryPrimitives.WriteUInt32BigEndian(dg.AsSpan(5), seq);
-                message.CopyTo(dg, HeaderLen);
+                byte[] dg = Data(seq, message);
 
                 var ackTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-                lock (_recvLock) { _ackTcs = ackTcs; _awaitingAck = seq; }
+                lock (_recvLock)
+                {
+                    _ackTcs = ackTcs;
+                    _awaitingAck = seq;
+                    if (message.Length == 0) _saidSo = true;
+                    if (!_dead) _watch ??= new Timer(_ => Watch(), null, AskAgainAfter, AskAgainAfter);
+                }
 
                 while (!ct.IsCancellationRequested && !_dead)
                 {
-                    await _transport.SendAsync(dg, ct).ConfigureAwait(false);
+                    await AskAsync(dg, ct).ConfigureAwait(false);
                     using var timer = CancellationTokenSource.CreateLinkedTokenSource(ct);
                     timer.CancelAfter(_retransmit);
                     try
                     {
                         acked = await ackTcs.Task.WaitAsync(timer.Token).ConfigureAwait(false);
-                        if (acked) { _sendSeq = seq + 1; return; }
+                        if (acked)
+                        {
+                            lock (_recvLock) { _sendSeq = seq + 1; _confirmed = dg; }
+                            return;
+                        }
                         // The TCS only ever completes true or canceled; a
                         // false result cannot occur, but fall through safely.
                         break;
@@ -147,7 +198,7 @@ namespace PadForge.Engine.RemoteLink
                         break; // caller cancel or dispose: poisoned below
                     }
                 }
-                if (_dead) throw new LinkConnectionException("Control channel is closed.");
+                if (_dead) throw Ended();
                 ct.ThrowIfCancellationRequested();
                 throw new LinkConnectionException("Control channel send failed.");
             }
@@ -170,7 +221,86 @@ namespace PadForge.Engine.RemoteLink
         public async Task<byte[]> ReceiveAsync(CancellationToken ct)
         {
             try { return await _delivered.Reader.ReadAsync(ct).ConfigureAwait(false); }
-            catch (ChannelClosedException) { throw new LinkConnectionException("Control channel is closed."); }
+            catch (ChannelClosedException) { throw Ended(); }
+        }
+
+        private LinkConnectionException Ended() => new(_leftByWord ? "The other PC ended the call."
+            : _left ? "The other PC no longer answers." : "Control channel is closed.");
+
+        private byte[] Data(uint seq, byte[] message)
+        {
+            var dg = new byte[HeaderLen + message.Length];
+            dg[0] = TagData;
+            BinaryPrimitives.WriteUInt32BigEndian(dg.AsSpan(1), _channelId);
+            BinaryPrimitives.WriteUInt32BigEndian(dg.AsSpan(5), seq);
+            message.CopyTo(dg, HeaderLen);
+            return dg;
+        }
+
+        /// <summary>Sends a DATA, which the other side has to answer.</summary>
+        private Task AskAsync(byte[] dg, CancellationToken ct)
+        {
+            Interlocked.CompareExchange(ref _unansweredSince, Environment.TickCount64, 0);
+            return _transport.SendAsync(dg, ct);
+        }
+
+        private void Watch()
+        {
+            long since = Interlocked.Read(ref _unansweredSince);
+            if (since != 0 && Environment.TickCount64 - since >= SilenceLimit.TotalMilliseconds)
+            {
+                _left = true;
+                Poison();
+                return;
+            }
+            byte[] again;
+            lock (_recvLock) again = _confirmed;
+            if (again != null) _ = AskAsync(again, CancellationToken.None);
+        }
+
+        /// <summary>Asks the other side now whether it is still there. One that
+        /// says nothing to seven asks in two seconds counts as gone, and the
+        /// channel ends as it does after <see cref="SilenceLimit"/>. One that
+        /// answers with the word that it leaves was there, and
+        /// <see cref="OtherSideLeft"/> tells. A channel that is done, or that the
+        /// other side has confirmed nothing on yet, asks nothing.</summary>
+        internal async Task<bool> AnswersAsync()
+        {
+            for (int asked = 0; asked < AsksForAnAnswer; asked++)
+            {
+                byte[] again;
+                lock (_recvLock) again = _confirmed;
+                if (_dead || again == null) return !_left;
+                await AskAsync(again, CancellationToken.None).ConfigureAwait(false);
+                await Task.Delay(_retransmit).ConfigureAwait(false);
+                if (Interlocked.Read(ref _unansweredSince) == 0) return true;
+            }
+            if (_dead) return !_left;
+            _left = true;
+            Poison();
+            return false;
+        }
+
+        /// <summary>Tells the other side that this one leaves, and waits for no
+        /// answer. It works on a channel that is done, as long as its socket is
+        /// open.</summary>
+        internal void Leave()
+        {
+            uint seq;
+            bool onItsWay;
+            lock (_recvLock)
+            {
+                if (_left || _saidSo) return;
+                _saidSo = true;
+                onItsWay = _ackTcs != null;
+                seq = onItsWay ? _awaitingAck : _sendSeq;
+            }
+            for (int copy = 0; copy < 3; copy++)
+            {
+                _ = _transport.SendAsync(Data(seq, []), CancellationToken.None);
+                // The message on its way can have arrived, and then the next number counts.
+                if (onItsWay) _ = _transport.SendAsync(Data(seq + 1, []), CancellationToken.None);
+            }
         }
 
         /// <summary>Feeds one inbound control datagram from the owner's receive
@@ -180,12 +310,13 @@ namespace PadForge.Engine.RemoteLink
         /// (adversarial review findings 10/11).</summary>
         public void OnDatagram(byte[] dg)
         {
-            if (_dead || dg == null || dg.Length < HeaderLen) return;
+            if (dg == null || dg.Length < HeaderLen) return;
             byte tag = dg[0];
             if (tag != TagData && tag != TagAck) return;
             uint chan = BinaryPrimitives.ReadUInt32BigEndian(dg.AsSpan(1));
             if (chan != _channelId) return; // stale traffic from an earlier attempt
             uint seq = BinaryPrimitives.ReadUInt32BigEndian(dg.AsSpan(5));
+            Interlocked.Exchange(ref _unansweredSince, 0);
 
             if (tag == TagAck)
             {
@@ -199,30 +330,32 @@ namespace PadForge.Engine.RemoteLink
             // Oversized DATA is a protocol violation; drop without ACK.
             if (dg.Length - HeaderLen > _maxMessage) return;
 
-            bool ack = false;
+            bool ack = false, leaves = false;
             lock (_recvLock)
             {
-                if (seq == _expectedSeq)
+                if (seq == _had.Count && seq < MaxMessages)
                 {
+                    leaves = dg.Length == HeaderLen && !_dead;
                     // Queue first, advance only on success: a full queue means
                     // no ACK, so the peer retransmits later instead of the
-                    // message vanishing (finding 17's bound).
-                    var payload = dg.AsSpan(HeaderLen).ToArray();
-                    if (_delivered.Writer.TryWrite(payload))
+                    // message vanishing (finding 17's bound). A channel that is
+                    // done has nobody to queue for.
+                    if (leaves || _dead || _delivered.Writer.TryWrite(dg.AsSpan(HeaderLen).ToArray()))
                     {
-                        _expectedSeq++;
+                        _had.Add(HashOf(dg));
                         ack = true;
                     }
                 }
-                else if (SeqBefore(seq, _expectedSeq))
+                else if (seq < _had.Count)
                 {
                     // Already delivered: re-ACK so the retransmitting sender
                     // stops. Never re-deliver.
-                    ack = true;
+                    ack = _had[(int)seq] == HashOf(dg);
                 }
                 // seq beyond expected cannot happen under stop-and-wait (the
                 // peer holds its next message until this one's ACK arrives);
                 // drop without ACK.
+                if (leaves) _leftByWord = _left = true;
             }
             if (ack)
             {
@@ -232,10 +365,16 @@ namespace PadForge.Engine.RemoteLink
                 BinaryPrimitives.WriteUInt32BigEndian(ackDg.AsSpan(5), seq);
                 _ = _transport.SendAsync(ackDg, CancellationToken.None);
             }
+            // What came before it stays there to read.
+            if (leaves) Poison();
         }
 
-        // RFC 1982-style: is a strictly before b in u32 serial space.
-        private static bool SeqBefore(uint a, uint b) => (int)(a - b) < 0;
+        private static int HashOf(byte[] dg)
+        {
+            var hash = new HashCode();
+            hash.AddBytes(dg.AsSpan(HeaderLen));
+            return hash.ToHashCode();
+        }
 
         /// <summary>True when a datagram's first byte is a control tag (so a
         /// shared receive loop can split control from LinkSession data).</summary>
@@ -247,7 +386,9 @@ namespace PadForge.Engine.RemoteLink
             _dead = true;
             _delivered.Writer.TryComplete();
             TaskCompletionSource<bool> tcs;
-            lock (_recvLock) tcs = _ackTcs;
+            Timer watch;
+            lock (_recvLock) { tcs = _ackTcs; watch = _watch; _watch = null; }
+            watch?.Dispose();
             tcs?.TrySetCanceled();
         }
 

@@ -487,6 +487,22 @@ namespace PadForge.Common.Input
                 }
             }
 
+            /// <summary>Gives each controller in the lists its new number when
+            /// the ones behind a deleted one close up.
+            /// <paramref name="oldToNew"/> has the number each controller had and
+            /// the one it has now. Every controller keeps its place in the
+            /// order.</summary>
+            public static void Renumber(Dictionary<int, int> oldToNew)
+            {
+                lock (OrderSync)
+                    foreach (var type in Engine.VirtualControllerGroups.InOrder)
+                    {
+                        var list = GetOrderFor(type);
+                        for (int i = 0; i < list.Count; i++)
+                            list[i] = oldToNew.GetValueOrDefault(list[i], list[i]);
+                    }
+            }
+
             /// <summary>
             /// Reconcile each group's order list against the current
             /// engine-side topology (<see cref="SlotCreated"/> and the supplied
@@ -1380,12 +1396,15 @@ namespace PadForge.Common.Input
                 {
                     // A target the pad has no pressure for (-1, an original
                     // Xbox controller's D-pad), or a port's pressure axis its
-                    // object list lacks, keeps the field's empty default.
+                    // object list lacks, keeps the field's empty default. A
+                    // port lists none of them once its DualShock 2 has left,
+                    // and the rows made for that one read them still.
+                    bool listed = pressureAxes.Any(axis => axis >= 0 && HasAxis(axis));
                     string Axis(int i, string unset)
                     {
                         if (pressureAxes[i] < 0) return unset;
                         string source = "Axis " + pressureAxes[i].ToString(System.Globalization.CultureInfo.InvariantCulture);
-                        return (placement != null ? OnDevice(source) : source) ?? unset;
+                        return (placement != null && listed ? OnDevice(source) : source) ?? unset;
                     }
                     ps.PressureButtonA = Axis(0, ps.PressureButtonA);
                     ps.PressureButtonB = Axis(1, ps.PressureButtonB);
@@ -1543,11 +1562,12 @@ namespace PadForge.Common.Input
         /// finds from == to and no-ops; only a live user change leaves the
         /// stamp behind the new value, which is exactly the translate case.
         ///
-        /// Everything the slot names by a raw position moves: each device's
-        /// own entries (<see cref="MoveRawEntries"/>), the rows of every
-        /// layer (<see cref="MoveRawRows"/>) and the buttons its SOCD pairs
-        /// name (<see cref="MoveSocdPairs"/>). A copy of another slot's
-        /// table onto this wire owes the same move
+        /// Everything the slot names by a raw position moves: the rows of
+        /// every layer (<see cref="MoveRawRows"/>), and after them, since
+        /// they can go where the rows went (<see cref="MoveAfterRows"/>),
+        /// the buttons its SOCD pairs name (<see cref="MoveSocdPairs"/>) and
+        /// each device's own entries (<see cref="MoveRawEntries"/>). A copy
+        /// of another slot's table onto this wire owes the same move
         /// (InputService.RawLanding.ByRole).
         /// </summary>
         public static void TranslateNintendoRawMappings(int padIndex, string toProfileId)
@@ -1573,24 +1593,7 @@ namespace PadForge.Common.Input
             if (Models2D.NintendoPreviewMap.SameWireFamily(fromProfileId, toProfileId))
                 return;
 
-            Func<string, string> move = name =>
-                Models2D.NintendoPreviewMap.TranslateRawTarget(name, fromProfileId, toProfileId);
-
-            foreach (var us in GetSettingsForSlot(padIndex))
-            {
-                // The rows a Bliss-Box port's owed default leaves alone are
-                // named on the same wire, so they move with it. A row the new
-                // pad lacks is gone.
-                if (us?.BlissBoxKeptTargets is { } keptTargets)
-                    us.BlissBoxKeptTargets = keptTargets
-                        .Select(move)
-                        .Where(k => k != null)
-                        .Distinct(StringComparer.Ordinal)
-                        .ToArray();
-
-                var ps = us?.GetPadSetting();
-                if (MoveRawEntries(ps, move)) us.PadSettingChecksum = ps.PadSettingChecksum;
-            }
+            var move = new Models2D.NintendoPreviewMap.WireMove(fromProfileId, toProfileId);
 
             // The grid does NOT read PadSetting raw entries. It reads the
             // slot's MappingSet rows, which are keyed by the same raw target
@@ -1607,7 +1610,25 @@ namespace PadForge.Common.Input
             // costs one stale tick, the same trade every other set
             // replacement in this codebase makes.
             if (set?.Rows != null) set.Rows = MoveRawRows(set.Rows, move);
-            if (!string.IsNullOrEmpty(set?.SocdPairs)) set.SocdPairs = MoveSocdPairs(set.SocdPairs, move);
+            if (!string.IsNullOrEmpty(set?.SocdPairs)) set.SocdPairs = MoveSocdPairs(set.SocdPairs, MoveAfterRows(move, set.Rows));
+
+            foreach (var us in GetSettingsForSlot(padIndex))
+            {
+                if (us == null) continue;
+                // The rows a Bliss-Box port's owed default leaves alone are
+                // named on the same wire, so they move with it. A row the new
+                // pad lacks is gone.
+                if (us.BlissBoxKeptTargets is { } keptTargets)
+                    us.BlissBoxKeptTargets = keptTargets
+                        .Select(MoveAfterRows(move, set?.Rows, us.InstanceGuid))
+                        .Where(k => k != null)
+                        .Distinct(StringComparer.Ordinal)
+                        .ToArray();
+
+                var ps = us.GetPadSetting();
+                if (MoveRawEntries(ps, MoveAfterRows(move, set?.Rows, us.InstanceGuid, ps)))
+                    us.PadSettingChecksum = ps.PadSettingChecksum;
+            }
         }
 
         /// <summary>True for the name of a raw position: a raw button, a
@@ -1693,15 +1714,20 @@ namespace PadForge.Common.Input
         /// two targets on one, in one layer, the first that has a source
         /// keeps it, the rule a copy between two layouts keeps
         /// (InputService.ReplaceBaseRowsTranslated). Left as two, the grid
-        /// would show one and the engine read both. Two rows the table
-        /// already held on one target are no doing of the move and stay
-        /// two, on the index that target moves to.</para>
+        /// would show one and the engine read both. The row notes which of
+        /// the two it was (MappingRow.CameFrom), and the move onto a wire
+        /// that has both again puts its inputs back
+        /// (<see cref="ByControl"/>). Two rows the table already held on one
+        /// target are no doing of the move and stay two, on the index that
+        /// target moves to.</para>
         /// </summary>
         internal static List<Engine.Data.MappingRow> MoveRawRows(IList<Engine.Data.MappingRow> rows,
-            Func<string, string> move)
+            Models2D.NintendoPreviewMap.WireMove move)
         {
             var kept = new List<Engine.Data.MappingRow>(rows?.Count ?? 0);
             if (rows == null) return kept;
+            var parts = Models2D.NintendoPreviewMap.SharedPlaceOf(move.From);
+            var joins = Models2D.NintendoPreviewMap.SharedPlaceOf(move.To);
             // The row that holds each target of a layer, with the target it
             // came from: rows that came from one target were two before the
             // move, and rows from two targets are the move's doing.
@@ -1709,24 +1735,128 @@ namespace PadForge.Common.Input
             foreach (var row in rows)
             {
                 if (row == null || string.IsNullOrEmpty(row.Target)) continue;
+                if (row.Target != parts?.Raw) Land(row, move.Of(row.Target));
+                else
+                    foreach (var (part, control) in ByControl(row, parts))
+                        Land(part, Models2D.NintendoPreviewMap.ToRaw(control, move.To));
+            }
+            return kept;
+
+            void Land(Engine.Data.MappingRow row, string dst)
+            {
+                if (dst == null) return;   // role absent on the target pad, or an orphan
                 string from = row.Target;
-                string dst = move(from);
-                if (dst == null) continue;   // role absent on the target pad, or an orphan
+                if (dst == joins?.Raw) row.KeepControl(Models2D.NintendoPreviewMap.ToPreview(from, move.From));
+                else row.CameFrom = null;
                 var key = (string.IsNullOrEmpty(row.LayerMask) ? "Base" : row.LayerMask, dst);
                 if (landed.TryGetValue(key, out var there)
                     && !string.Equals(there.From, from, StringComparison.Ordinal))
                 {
-                    if (HasSource(kept[there.At]) || !HasSource(row)) continue;
+                    if (HasSource(kept[there.At]) || !HasSource(row)) return;
                     row.Target = dst;
                     kept[there.At] = row;
                     landed[key] = (there.At, from);
-                    continue;
+                    return;
                 }
                 row.Target = dst;
                 landed.TryAdd(key, (kept.Count, from));
                 kept.Add(row);
             }
-            return kept;
+        }
+
+        /// <summary>A row on the place two controls share, as the rows of the
+        /// two: the row itself where its inputs belong to one of them
+        /// (<see cref="ControlOf"/>), and a row for each where both have some.
+        /// A row that combines its inputs in the user's own way stays whole and
+        /// goes with its first one. A row without an input goes to the control
+        /// it was before. With none noted it is the pad's click, whose name the
+        /// place has, and on a layer that switches the place off
+        /// (MappingRow.NoInherit) it switches both off.</summary>
+        private static IEnumerable<(Engine.Data.MappingRow Row, string Control)> ByControl(
+            Engine.Data.MappingRow row, Models2D.NintendoPreviewMap.SharedPlace place)
+        {
+            var read = (row.Sources ?? new()).Where(s => s != null
+                && !PadForge.Engine.Common.Mapping.SourceEvaluator.IsUnmappedDirect(s)).ToList();
+            var stick = read.Where(s => ControlOf(row, s.DeviceGuid, s.Descriptor, place) == place.Shares).ToList();
+            Engine.Data.MappingRow Beside(List<Engine.Data.MappingSource> sources)
+            {
+                var beside = new Engine.Data.MappingRow { Target = row.Target, LayerMask = row.LayerMask, Sources = sources };
+                row.CopySettingsTo(beside);
+                return beside;
+            }
+
+            if (read.Count == 0)
+            {
+                string before = row.ControlBefore();
+                if (before == null && row.NoInherit) yield return (Beside(new()), place.Shares);
+                yield return (row, before ?? place.Named);
+            }
+            else if (stick.Count == 0 || stick.Count == read.Count || !DeviceService.CombinesAsMade(row))
+                yield return (row, stick.Contains(read[0]) ? place.Shares : place.Named);
+            else
+            {
+                var part = Beside(stick);
+                row.Sources = row.Sources.Except(stick).ToList();
+                yield return (part, place.Shares);
+                yield return (row, place.Named);
+            }
+        }
+
+        /// <summary>Which of the two controls of a shared place an input on its
+        /// row belongs to: the one it was on before the two became one
+        /// (MappingRow.CameFrom). An input that was on neither is the right
+        /// stick's click where it is its device's (<see cref="StickClickOf"/>),
+        /// and else the pad's, whose name the place has.</summary>
+        internal static string ControlOf(Engine.Data.MappingRow row, string deviceGuid, string input,
+            Models2D.NintendoPreviewMap.SharedPlace place)
+        {
+            if (row?.ControlBefore(string.IsNullOrEmpty(input) ? null : input) is { } before) return before;
+            var ud = Guid.TryParse(deviceGuid, out var device) ? FindDeviceByInstanceGuid(device) : null;
+            return input == "Gamepad RightStick" || (!string.IsNullOrEmpty(input) && input == StickClickOf(ud))
+                ? place.Shares : place.Named;
+        }
+
+        /// <summary>The input the automap puts on the right stick's click for a
+        /// device, empty for one that has none. No device, and one this PC does
+        /// not know, is read as a gamepad. For a Bliss-Box port whose controller
+        /// left, or has no such click, it is that of the one its rows were made
+        /// for (UserSetting.BlissBoxMappedFor).</summary>
+        internal static string StickClickOf(UserDevice ud)
+        {
+            if (ud == null) return "Button 9";
+            const string deck = "steam-deck";   // a wire with a place for each of the two clicks
+            string place = Models2D.NintendoPreviewMap.ToRaw("RightThumbButton", deck);
+            string click = CreateDefaultPadSetting(ud, Engine.VirtualControllerType.Extended, deck).GetRawMapping(place);
+            if (click.Length > 0 || !Common.Input.BlissBoxRuntime.IsLocalPort(ud) || UserSettings is not { } settings) return click;
+            UserSetting[] rows;
+            lock (settings.SyncRoot) rows = settings.Items.Where(us => us?.InstanceGuid == ud.InstanceGuid).ToArray();
+            return rows.Select(Common.Input.BlissBoxRuntime.MappedFor).Where(map => map != null)
+                .Select(map => CreateDefaultPadSetting(ud, Engine.VirtualControllerType.Extended, deck, null, map).GetRawMapping(place))
+                .FirstOrDefault(input => input.Length > 0) ?? click;
+        }
+
+        /// <summary>The move of what a slot keeps beside its rows, for after
+        /// they have landed (<see cref="MoveRawRows"/>): a device's own entries,
+        /// the targets its Bliss-Box port keeps and the buttons of the SOCD
+        /// pairs. The place two controls share is two places on the new wire,
+        /// and its name goes where the rows took the input it stands for: the
+        /// one the device has there in <paramref name="own"/>, else any of the
+        /// device's, or of the slot's without a <paramref name="device"/>. Where
+        /// no row has it, the name goes to the right stick's click, and with an
+        /// input that belongs to the pad's (<see cref="ControlOf"/>) to that
+        /// one.</summary>
+        internal static Func<string, string> MoveAfterRows(Models2D.NintendoPreviewMap.WireMove move,
+            IEnumerable<Engine.Data.MappingRow> landed, Guid? device = null, PadSetting own = null)
+        {
+            if (Models2D.NintendoPreviewMap.SharedPlaceOf(move.From) is not { } place) return move.Of;
+            string input = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(own?.GetRawMapping(place.Raw), out _, out _);
+            string stick = Models2D.NintendoPreviewMap.ToRaw(place.Shares, move.To);
+            string pad = Models2D.NintendoPreviewMap.ToRaw(place.Named, move.To);
+            bool Landed(string target)
+                => DeviceService.ReadsOnBase(landed, device, t => t == target, i => input.Length == 0 || i == input);
+            bool toPad = !Landed(stick) && (Landed(pad)
+                || (input.Length > 0 && ControlOf(null, device?.ToString(), input, place) == place.Named));
+            return name => name == place.Raw ? (toPad ? pad : stick) : move.Of(name);
         }
 
         /// <summary>True when a row has a source that reads an input, a
@@ -1811,9 +1941,10 @@ namespace PadForge.Common.Input
         /// Called when switching virtual controller type so mappings match the new type.
         /// What else is set on each device stays (PadSetting.KeepSettingsOf).
         /// </summary>
-        /// <param name="extended">The slot's Extended layout, threaded through
-        /// so an unlettered Extended slot gets a raw automap rather than the
-        /// standard gamepad fields its surface never reads.</param>
+        /// <param name="extended">The Extended layout of
+        /// <paramref name="profileId"/>, threaded through so an unlettered
+        /// Extended slot gets a raw automap rather than the standard gamepad
+        /// fields its surface never reads.</param>
         /// <param name="newType">Whether the slot's type changes, which starts
         /// the dead zones over.</param>
         public static void ReAutoMapSlot(int padIndex, Engine.VirtualControllerType outputType,

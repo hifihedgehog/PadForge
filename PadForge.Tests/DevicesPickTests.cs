@@ -252,6 +252,35 @@ namespace PadForge.Tests
             Assert.Empty(vm.BatchSlotItems);
         }
 
+        /// <summary>A profile or the other PC can take the device off while the
+        /// question stands. A yes then has nothing left to take off, and puts
+        /// nothing on.</summary>
+        [Fact]
+        public void AYesForADeviceThatIsOffByNow_PutsItNotBackOn()
+        {
+            var (vm, r) = Setup();
+            lock (SettingsManager.UserSettings.SyncRoot)
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = r[1].InstanceGuid, MapTo = 3 });
+            vm.SetPicked(new[] { r[1] });
+            var toggled = new List<int>();
+            vm.ToggleSlotRequested += (_, slot) => toggled.Add(slot);
+            vm.ConfirmUnassign = (_, _) => true;
+            vm.ToggleSlotCommand.Execute(3);
+            Assert.Equal(new[] { 3 }, toggled);
+
+            vm.ConfirmUnassign = (_, _) =>
+            {
+                lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Clear();
+                return true;
+            };
+            vm.ToggleSlotCommand.Execute(3);
+            Assert.Equal(new[] { 3 }, toggled);
+
+            // A click on a chip that is off asks nothing and puts the device on.
+            vm.ToggleSlotCommand.Execute(3);
+            Assert.Equal(new[] { 3, 3 }, toggled);
+        }
+
         /// <summary>A click on a batch chip, or an assignment made anywhere
         /// else, changes the chips' states in place: the same items stay, so a
         /// chip pressed from the keyboard keeps the focus. A controller made

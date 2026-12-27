@@ -278,6 +278,19 @@ namespace PadForge.Tests
             Assert.Equal((title, line), (card.Title, card.Line));
         }
 
+        /// <summary>A PC sends no picture without an encoder, while another
+        /// program has its port, over a connection that could not be secured
+        /// and from a display that gives none. The page and the window that
+        /// shows another PC say the same of it, and it is so for each.</summary>
+        [Fact]
+        public void APcThatSendsNoPicture_BlamesNoSingleCause()
+        {
+            const string line = "STUDY could not send the picture. If it has an N edition of Windows, install the Media Feature Pack there.";
+            var card = Allowed().Hear("""{"type":"ended","why":"failed","seconds":0}""").Card;
+            Assert.Equal(("No Picture", line), (card.Title, card.Line));
+            Assert.Equal(line, string.Format(LocaleFiles.Read("Strings.resx")["Watch_Failed_Line_Format"], "STUDY"));
+        }
+
         /// <summary>A PC whose access code was replaced refuses the page and
         /// each of its sockets. No socket says why, so a press of Play also asks
         /// for the page, and the PC's own page about the code comes up. Any

@@ -369,6 +369,61 @@ public class SteeringAngleRumbleTests
         Assert.Equal(((ushort)0, (ushort)0), rig.Output.Sent.Last());
     }
 
+    /// <summary>A game's rumble gets one stop when PadForge comes to rest
+    /// behind another program and nothing more while it rests, and its level
+    /// again when PadForge is back in front. The pad rumbled on for as long as
+    /// the other program was there.</summary>
+    [Fact]
+    public void FocusSuspensionStopsAGamesRumbleOnce()
+    {
+        using var rig = new Rig();
+        rig.Assignment.SetPadSetting(new PadSetting());
+        rig.Manager.VibrationStates[0] = new Vibration(40000, 20000);
+        rig.Feedback();
+        var level = rig.Output.Sent.Last();
+        Assert.NotEqual(((ushort)0, (ushort)0), level);
+        int before = rig.Output.Sent.Count;
+        rig.Manager.SuspendWhenBackground = true;
+        rig.Manager.HostIsForeground = false;
+        for (int i = 0; i < 3; i++)
+        {
+            Assert.True(rig.Manager.ApplyFocusSuspension(() => { }, () => { }));
+            Assert.Equal((before + 1, ((ushort)0, (ushort)0)), (rig.Output.Sent.Count, rig.Output.Sent.Last()));
+        }
+        rig.Manager.HostIsForeground = true;
+        Assert.False(rig.Manager.ApplyFocusSuspension(() => { }, () => { }));
+        rig.Feedback();
+        Assert.Equal(level, rig.Output.Sent.Last());
+    }
+
+    /// <summary>A wheel that SDL drives lets go of a game's force behind
+    /// another program and has the centering spring of its slot there, as a
+    /// wheel that PadForge drives itself has. The force went on pulling.</summary>
+    [Fact]
+    public void FocusSuspensionLeavesAnSdlWheelItsCenteringSpring()
+    {
+        using var rig = new Rig();
+        using var wheel = new HapticEffectFixture();
+        wheel.Set("JoystickType", SDL3.SDL.SDL_JoystickType.SDL_JOYSTICK_TYPE_WHEEL);
+        rig.Assignment.SetPadSetting(new PadSetting { AutoCenterStrength = "40" });
+        (rig.Device.Device, rig.Device.ForceFeedbackState) = (wheel.Device, wheel.State);
+        rig.Manager.VibrationStates[0] = wheel.Directional();
+        rig.Feedback();
+        Assert.True(wheel.PlayingType(SDL3.SDL.SDL_HAPTIC_CONSTANT));
+        rig.Manager.SuspendWhenBackground = true;
+        rig.Manager.HostIsForeground = false;
+        Assert.True(rig.Manager.ApplyFocusSuspension(() => { }, () => { }));
+        Assert.False(wheel.PlayingType(SDL3.SDL.SDL_HAPTIC_CONSTANT));
+        Assert.True(wheel.PlayingType(SDL3.SDL.SDL_HAPTIC_SPRING));
+        int calls = wheel.Calls.Count;
+        Assert.True(rig.Manager.ApplyFocusSuspension(() => { }, () => { }));
+        Assert.Equal(calls, wheel.Calls.Count);
+        rig.Manager.HostIsForeground = true;
+        Assert.False(rig.Manager.ApplyFocusSuspension(() => { }, () => { }));
+        rig.Feedback();
+        Assert.True(wheel.PlayingType(SDL3.SDL.SDL_HAPTIC_CONSTANT));
+    }
+
     [Fact]
     public void TwoAssignedSourcesUseTheCombinedVirtualAxis()
     {

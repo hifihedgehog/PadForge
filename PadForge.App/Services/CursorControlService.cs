@@ -93,12 +93,18 @@ namespace PadForge.Services
         // What turned the pin and the clamp on, which every write they make
         // carries (ProgramInputGate).
         private OutputCause _pinCause, _clampCause;
+        // The macro that holds each, for the macro pass, which ends the hold
+        // of one that its slot runs no more. Null while nothing is held.
+        private object _pinOwner, _clampOwner;
         private int _pinX, _pinY;
 
         private volatile bool _isClamped;
         private CursorClampMode _clampMode;
         private int _clampInsetX, _clampInsetY;
         private int _clampOffsetX, _clampOffsetY;
+
+        // Whether both rest behind another program (InputManager.RestMacroHolds).
+        private volatile bool _holdsRest;
 
         /// <summary>The active service instance so the macro evaluator (a separate
         /// object) can reach the cursor-write operations (#108 recenter, and later
@@ -166,10 +172,26 @@ namespace PadForge.Services
         internal int TickCount => System.Threading.Volatile.Read(ref _tickCount);
         internal bool SamplerIdle => _samplerIdle;
 
-        /// <summary>Whether something consumes Mouse Position or a pin or
-        /// clamp is engaged.</summary>
+        /// <summary>Whether a macro holds the pointer now: a pin or clamp is
+        /// engaged and does not rest.</summary>
+        internal bool PointerHeld => !_holdsRest && (_isPinned || _isClamped);
+
+        /// <summary>Lets the pointer go while PadForge rests behind another
+        /// program, or takes it back as the pin and the clamp have it. Poll
+        /// thread.</summary>
+        internal void RestHolds(bool rest)
+        {
+            _holdsRest = rest;
+            if (!PointerHeld) return;
+            // The barrier pairs with the one in Tick, as TogglePin's does.
+            System.Threading.Interlocked.MemoryBarrier();
+            WakeSampler();
+        }
+
+        /// <summary>Whether something consumes Mouse Position or a macro holds
+        /// the pointer.</summary>
         private bool SamplerWanted()
-            => _isPinned || _isClamped
+            => PointerHeld
                 || Environment.TickCount64 - System.Threading.Volatile.Read(ref _lastProviderReadMs) <= ProviderIdleMs;
 
         private void WakeSampler()
@@ -185,7 +207,7 @@ namespace PadForge.Services
             System.Threading.Interlocked.Increment(ref _tickCount);
             // Demand gate: the monitor+cursor syscalls (and the 200 Hz wake
             // itself) run only while something consumes Mouse Position or a
-            // pin/clamp is engaged.
+            // pin/clamp holds the pointer.
             if (!SamplerWanted())
             {
                 if (!_samplerIdle)
@@ -210,8 +232,11 @@ namespace PadForge.Services
             // Enforce the cursor-write contracts before sampling so the published
             // sample reflects the post-write position (#109 pin, #110 clamp). One
             // thread owns both the read and the writes, so they cannot race.
-            EnforcePin(r);
-            EnforceClamp(r);
+            if (PointerHeld)
+            {
+                EnforcePin(r);
+                EnforceClamp(r);
+            }
 
             if (!GetCursorPos(out POINT p)) return;
 
@@ -293,11 +318,13 @@ namespace PadForge.Services
         /// the pin at (<paramref name="x"/>, <paramref name="y"/>) for the selected
         /// axes; the next 200 Hz tick starts writing the cursor there before
         /// sampling. A second call releases it. Config is published before the
-        /// enable flag so the timer never reads a half-set target.</summary>
-        internal void TogglePin(CursorPinMode mode, int x, int y, OutputCause cause)
+        /// enable flag so the timer never reads a half-set target.
+        /// <paramref name="owner"/> is the macro that holds it.</summary>
+        internal void TogglePin(CursorPinMode mode, int x, int y, OutputCause cause, object owner)
         {
             if (_disposed) return;
-            if (_isPinned) { _isPinned = false; return; }
+            if (_isPinned) { EndPin(); return; }
+            _pinOwner = owner;
             _pinCause = cause;
             _pinMode = mode;
             _pinX = x;
@@ -311,12 +338,20 @@ namespace PadForge.Services
             WakeSampler();
         }
 
+        /// <summary>The macros that hold the pin and the clamp, or null, and
+        /// the end of each hold. Poll thread, or the interface while it holds
+        /// the pass off (InputManager.EnterMenuPublication).</summary>
+        internal object PinOwner { get => _pinOwner; set => _pinOwner = value; }
+        internal object ClampOwner { get => _clampOwner; set => _clampOwner = value; }
+        internal void EndPin() { _isPinned = false; _pinOwner = null; }
+        internal void EndClamp() { _isClamped = false; _clampOwner = null; }
+
         /// <summary>Toggles the cursor region clamp (issue #110). First call engages
         /// the clamp with the given per-edge insets for the selected axes; each tick
         /// then keeps the cursor inside the inset rectangle, writing only when a
         /// clamped axis is outside. A second call releases it.</summary>
-        internal void ToggleClamp(CursorClampMode mode, int insetX, int insetY, int offsetX, int offsetY, OutputCause cause)
-            => SetClamp(!_isClamped, mode, insetX, insetY, offsetX, offsetY, cause);
+        internal void ToggleClamp(CursorClampMode mode, int insetX, int insetY, int offsetX, int offsetY, OutputCause cause, object owner)
+            => SetClamp(!_isClamped, mode, insetX, insetY, offsetX, offsetY, cause, owner);
 
         /// <summary>Sets the clamp to an explicit state. The toggle above flips,
         /// which is right for a one-button clamp and wrong for an engage and
@@ -325,10 +360,11 @@ namespace PadForge.Services
         /// dropped, leaving the cursor trapped with nothing holding the trigger.
         /// An explicit state is idempotent, so a repeated engage or an orphaned
         /// release still lands where the trigger says.</summary>
-        internal void SetClamp(bool engaged, CursorClampMode mode, int insetX, int insetY, int offsetX, int offsetY, OutputCause cause)
+        internal void SetClamp(bool engaged, CursorClampMode mode, int insetX, int insetY, int offsetX, int offsetY, OutputCause cause, object owner)
         {
             if (_disposed) return;
-            if (!engaged) { _isClamped = false; return; }
+            if (!engaged) { EndClamp(); return; }
+            _clampOwner = owner;
             _clampCause = cause;
             _clampMode = mode;
             _clampInsetX = insetX;

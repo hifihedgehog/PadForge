@@ -9,7 +9,8 @@ namespace PadForge.Engine
     /// run at full strength across the hold window then fade linearly
     /// to zero across the fade window; Sticky holds at full strength
     /// until <see cref="Clear"/> runs (driven by
-    /// <c>MacroActionType.RumbleStop</c>).
+    /// <c>MacroActionType.RumbleStop</c>, or by the end of its controller or
+    /// of its macro).
     ///
     /// <para>One instance per pad slot lives on <c>InputManager</c>.
     /// The macro evaluator writes to it via <see cref="FireReactive"/>
@@ -37,6 +38,12 @@ namespace PadForge.Engine
         private HoldMode _mode = HoldMode.Reactive;
         private byte _strengthLeftPct;
         private byte _strengthRightPct;
+
+        /// <summary>The macro that holds a Sticky rumble, or null. Its hold
+        /// ends when the slot runs that macro no more, its controller turned
+        /// off or gone or its profile left, since no step stops it then. Poll
+        /// thread, or the interface while it holds the pass off.</summary>
+        public object Owner { get; set; }
 
         /// <summary>True while the override is producing non-zero
         /// motor output. Reactive holds expire at <c>_expiresAtUtc</c>;
@@ -67,6 +74,7 @@ namespace PadForge.Engine
             _strengthLeftPct = leftPct > 100 ? (byte)100 : leftPct;
             _strengthRightPct = rightPct > 100 ? (byte)100 : rightPct;
             _mode = HoldMode.Reactive;
+            Owner = null;
             _startUtc = DateTime.UtcNow;
             _holdEndUtc = _startUtc.AddMilliseconds(holdMs);
             _expiresAtUtc = _holdEndUtc.AddMilliseconds(fadeMs);
@@ -74,8 +82,9 @@ namespace PadForge.Engine
 
         /// <summary>Latches a Sticky hold at full strength until
         /// <see cref="Clear"/>. Re-firing replaces the previous strength
-        /// values without disturbing the active flag.</summary>
-        public void FireSticky(byte leftPct, byte rightPct)
+        /// values without disturbing the active flag.
+        /// <paramref name="owner"/> is the macro that holds it.</summary>
+        public void FireSticky(byte leftPct, byte rightPct, object owner = null)
         {
             if (leftPct == 0 && rightPct == 0)
             {
@@ -85,6 +94,7 @@ namespace PadForge.Engine
             _strengthLeftPct = leftPct > 100 ? (byte)100 : leftPct;
             _strengthRightPct = rightPct > 100 ? (byte)100 : rightPct;
             _mode = HoldMode.Sticky;
+            Owner = owner;
             _startUtc = DateTime.UtcNow;
             _holdEndUtc = DateTime.MaxValue;
             _expiresAtUtc = DateTime.MaxValue;
@@ -100,6 +110,7 @@ namespace PadForge.Engine
             _expiresAtUtc = DateTime.MinValue;
             _strengthLeftPct = 0;
             _strengthRightPct = 0;
+            Owner = null;
         }
 
         /// <summary>Layers <paramref name="ovr"/>'s current motor values

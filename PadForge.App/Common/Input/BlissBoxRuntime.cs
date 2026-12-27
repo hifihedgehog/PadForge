@@ -516,6 +516,22 @@ namespace PadForge.Common.Input
                 : null;
         }
 
+        /// <summary>Where the controller that a port's rows on a slot are for
+        /// puts its inputs: the one in the port, and with nothing in it the
+        /// one the rows were last made for
+        /// (<see cref="UserSetting.BlissBoxMappedFor"/>). A change of preset
+        /// asks here, so with the port empty the rows move, and a row the user
+        /// cleared stays cleared, as with the controller still in it. Null for
+        /// any other device, for a port no controller was in yet, and for an
+        /// empty one in Force Raw Joystick Mode.</summary>
+        internal static BlissBoxGamepadMap MapFor(UserSetting us, UserDevice ud)
+            => GamepadMapFor(ud) ?? (ReadsRawHere(ud) && !ud.ForceRawJoystickMode ? MappedFor(us) : null);
+
+        /// <summary>The controller an assignment's rows were last made for,
+        /// whatever is in the port now.</summary>
+        internal static BlissBoxGamepadMap MappedFor(UserSetting us)
+            => BlissBoxControllers.GamepadMapFromKey(us?.BlissBoxMappedFor);
+
         /// <summary>True for a Bliss-Box port on this PC, connected or cached.
         /// A Remote Link copy, live or cached (a peer:// path), follows its
         /// owner's switch and shape instead.</summary>
@@ -573,20 +589,28 @@ namespace PadForge.Common.Input
 
         /// <summary>Records what a default built for <paramref name="ud"/> on
         /// assignment <paramref name="us"/> leaves its port or its Wii Remote
-        /// owed. A fresh default replaces whatever the assignment owed, kept
-        /// targets included. A fill of an existing setting adds the default to
-        /// it.</summary>
+        /// owed, and the inputs any device listed for it
+        /// (<see cref="UserSetting.AutoMappedInputs"/>). A fresh default
+        /// replaces whatever the assignment owed, kept targets included. A
+        /// fill of an existing setting adds to it. The controller in a port is
+        /// noted with it (<see cref="UserSetting.BlissBoxMappedFor"/>), and a
+        /// fill with nothing in the port leaves the one its rows are
+        /// from.</summary>
         internal static void NoteOwedDefault(UserSetting us, UserDevice ud, bool fresh)
         {
             if (us == null) return;
             bool owed = DefaultOwed(ud) || ExtensionOwed(ud);
+            var map = ud is { ForceRawJoystickMode: false } ? GamepadMapFor(ud) : null;
+            if (fresh || map != null) us.BlissBoxMappedFor = map?.Key;
             if (fresh)
             {
                 us.BlissBoxOwed = owed ? BlissBoxOwedMapping.Default : BlissBoxOwedMapping.None;
                 us.BlissBoxKeptTargets = null;
+                us.AutoMappedInputs = null;
             }
             else if (owed)
                 us.BlissBoxOwed |= BlissBoxOwedMapping.Default;
+            us.AutoMappedInputs = AutoMappedInputs.With(us.AutoMappedInputs, ud);
         }
 
         /// <summary>True for a port's axes that rest at 0 and travel one way,

@@ -1876,7 +1876,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Esor display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Esor display a riri ngeni {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Esor sasing</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ese tongeni encode ewe sasing. Ika a wor eú N edition an Windows won, install ewe Media Feature Pack ikenan.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ese tongeni féri ewe sasing. Ika a wor eú N edition an Windows won, install ewe Media Feature Pack ikenan.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ewe sasing a wes</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ei PC ese tongeni pwári</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Pwisin decoder an Windows ren H.264 video ese angang ikei. Won eú N edition an Windows, install ewe Media Feature Pack.</value></data>
@@ -2029,4 +2029,6 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channel, gain, output kúkkún seni meinisin, curve ren chechchech, eú tone ren iteiten motor</value></data>
   <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Akkota ewe base color an ewe lightbar me ifa usun an angang ren audio won ewe physical controller mi assign. Ekkewe setting an ewe chón áeá ra angang lupwen esor urumwot a nemeni ewe lightbar.</value></data>
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Lupwen a akkota ngeni Player Number, me esor urumwot a nemeni ewe saram, ewe controller a pwári nampaan chón urumwot an ewe virtual controller: ewe color an Sony ren ena chón urumwot won ewe lightbar (1 blue, 2 red, 3 green, 4 pink) me ekkewe kúkkún saram won eú DualSense mi tipeew ngeni ena nampa. Device meinisin won ewe chök virtual controller ra pwári ewe chök nampa. Pwal eú mode ka akkota ikei a siwili ewe color an ewe chón urumwot, me Off a kúnaaló unusen ewe saram.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ren ekkewe key ren letter me nampa minne esor mapping, macro are pwal eú setting a álleani, eú recording a makkei ir meinisin usun eú chök key, nge iteiten tiki a mak lón pwisin an fansoun. Ekkoch key meinisin, me key meinisin minne eú mapping, macro are pwal eú setting a álleani, ra mak usun met ka tiki.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Eú chök direction an ei row a map. Click pwe kopwe apachaatá sefál ewe chök input ren ewe pwal eú direction.</value></data>
 </root>

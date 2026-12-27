@@ -231,6 +231,48 @@ namespace PadForge.Tests
             Assert.Equal(2, looks);
         }
 
+        // ── A wheel PadForge drives itself ──
+
+        /// <summary>A wheel or a set of pedals whose maker's driver is not
+        /// installed reports no rumble to SDL, and PadForge plays every force
+        /// on it all the same. Its Devices row says so. Another wheel without
+        /// rumble says it has none. PadForge's forces are what a controller
+        /// sends the wheel, so Test Rumble waits until it is on one.</summary>
+        [Theory]
+        [InlineData(0x046D, 0xC24F, true)]   // Logitech G29
+        [InlineData(0x046D, 0xC266, true)]   // Logitech G923 for PlayStation
+        [InlineData(0x0EB7, 0x183B, true)]   // Fanatec ClubSport Pedals V3
+        [InlineData(0x1234, 0x5678, false)]
+        public void AWheelPadForgeDrivesItself_WearsTheRumbleChip(int vid, int pid, bool plays)
+        {
+            var web = new PadForge.Engine.WebControllerDevice("own-forces-" + Guid.NewGuid().ToString("N"), "Wheel") { HasRumble = false };
+            var ud = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductName = "Wheel", VendorId = (ushort)vid, ProdId = (ushort)pid,
+                CapType = PadForge.Engine.InputDeviceType.Driving, Device = web, IsOnline = true,
+                DevicePath = $@"\\?\hid#vid_{vid:x4}&pid_{pid:x4}#1",
+            };
+            Assert.False(ud.HasForceFeedback);
+            Assert.Equal(plays, InputManager.NeedsARumbleCache(ud));
+
+            var service = new InputService(new MainViewModel());
+            var populate = typeof(InputService).GetMethod("PopulateDeviceRow", Fields) ?? throw new MissingMethodException("PopulateDeviceRow");
+            var row = new DeviceRowViewModel();
+            populate.Invoke(service, new object[] { row, ud, new[] { ud } });
+            Assert.Equal(plays, row.HasRumble);
+
+            Assert.False(row.CanTestRumble);
+            bool raised = false;
+            row.PropertyChanged += (_, e) => raised |= e.PropertyName == nameof(DeviceRowViewModel.CanTestRumble);
+            row.SetAssignedSlots(new List<int> { 0 });
+            Assert.Equal((plays, true), (row.CanTestRumble, raised));
+            // SDL rumbles a pad without a controller.
+            web.HasRumble = true;
+            row.SetAssignedSlots(new List<int>());
+            populate.Invoke(service, new object[] { row, ud, new[] { ud } });
+            Assert.Equal((true, true, true), (ud.HasForceFeedback, row.HasRumble, row.CanTestRumble));
+        }
+
         // ── A program's device with rumble ──
 
         /// <summary>A program's device that declares rumble is a rumble

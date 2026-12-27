@@ -885,7 +885,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Lapho injini isebenza, igcina enkumbulweni umzuzu wokugcina walokho okuqoshiwe okuqukethe, ngenkinga eyenzeka kanye ngobusuku. Londoloza imizuzwana engu-60 yokugcina ikuvula ukuze ukufunde ngaphambi kokuthi ukulondoloze.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Londoloza imizuzwana engu-60 yokugcina</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Bhala izinhlamvu nezinombolo ezithayiphiwe njengokhiye oyedwa</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Okuqoshiwe kubhala okhiye bezinhlamvu nezinombolo abangafundwa ukumepha noma i-macro njengokhiye oyedwa, ukucindezela ngakunye ngesikhathi sakho. Bonke abanye okhiye, nabo bonke okhiye abafundwa ukumepha noma i-macro, babhalwa njengoba becindezelwe.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Okuqoshiwe kubhala okhiye bezinhlamvu nezinombolo abangafundwa ukumepha, i-macro noma esinye isilungiselelo njengokhiye oyedwa, ukucindezela ngakunye ngesikhathi sakho. Bonke abanye okhiye, nabo bonke okhiye abafundwa ukumepha, i-macro noma esinye isilungiselelo, babhalwa njengoba becindezelwe.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Okufanele kuqoshwe, imizuzwana engu-60 yokugcina, izinhlamvu ezithayiphiwe</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Londoloza i-snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>I-PadForge, i-Windows, amadivayisi akho nezilungiselelo njengoba zinjalo manje, ngokubuyekeza okufanayo.</value></data>
@@ -1836,7 +1836,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Noma yikuphi phakathi kuka-A no-B okucindezelwe kakhulu, nophawu</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Khetha umthombo kunoma iyiphi idivayisi eyabelwe lesi sikhala.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Indlela ephambene</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kumephwe kuphela indlela ye-(+) yale eksisi yenduku. Chofoza ukuze wengeze umthombo wesibili ophendulwe wendlela ye-(−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kumephwe indlela eyodwa kuphela yalo mugqa. Chofoza ukuze uphinde wengeze okokufaka okufanayo kwendlela ephambene.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Umthombo wokuqala</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Umthombo wesibili</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Umthombo wesithathu</value></data>
@@ -6230,7 +6230,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Asikho isikrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ayinaso isikrini esixhunyiwe.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Asikho isithombe</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga uku-encode isithombe. Uma inenguqulo N ye-Windows, faka i-Media Feature Pack lapho.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenza isithombe. Uma inenguqulo N ye-Windows, faka i-Media Feature Pack lapho.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Isithombe siphelile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Le PC ayikwazi ukusibonisa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I-decoder ye-Windows uqobo yevidiyo ye-H.264 ayisebenzi lapha. Kunguqulo N ye-Windows, faka i-Media Feature Pack.</value></data>

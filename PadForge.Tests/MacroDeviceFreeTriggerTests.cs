@@ -57,6 +57,9 @@ namespace PadForge.Tests
             {
                 InstanceGuid = DevGuid,
                 ProductName = "B9 Pad",
+                // Every device that is online has the type it reports, and one
+                // with paddles is read in the gamepad layout.
+                CapType = InputDeviceType.Gamepad,
                 IsOnline = true,
                 InputState = state,
             };
@@ -365,9 +368,9 @@ namespace PadForge.Tests
             var mixed = MacroWithEntries(AnyDeviceEntry(descriptor),
                 new MacroItem.TriggerInputEntry { DeviceGuid = DevGuid, RawButton = 3 });
             Assert.Contains(sentinel + " [" + picked + "]", mixed.TriggerDisplayText);
-            // A named device's button keeps its device's naming (it lists
-            // no objects, so the number).
-            Assert.EndsWith(": " + string.Format(s.Macro_Button_Format, 3), mixed.TriggerInputItems.Last().Label);
+            // A named device's button keeps its device's naming. The pad has
+            // no object list, so it is the name every gamepad's has.
+            Assert.EndsWith(": Y", mixed.TriggerInputItems.Last().Label);
         }
     }
 }

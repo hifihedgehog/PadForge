@@ -5338,7 +5338,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Palibe sikirini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ilibe sikirini yolumikizidwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Palibe chithunzi</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} sinathe ku-encode chithunzi. Ngati ili ndi Windows ya mtundu wa N, ikani Media Feature Pack kumeneko.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} sinathe kupanga chithunzi. Ngati ili ndi Windows ya mtundu wa N, ikani Media Feature Pack kumeneko.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Chithunzi chatha</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC iyi singathe kuchionetsa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya kanema wa H.264 sikugwira ntchito pano. Pa Windows ya mtundu wa N, ikani Media Feature Pack.</value></data>
@@ -5470,4 +5470,6 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya kayankhidwe</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Momwe mawu aliwonse amakulira kuchokera pa kunjenjemera kofooka kwambiri mpaka kwamphamvu kwambiri. 1 ndi mzere wowongoka. Manambala otsika amalimbitsa kunjenjemera kofooka ndi kwapakati, ndipo amasiya kunjenjemera kwamphamvu kwambiri monga kulili.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Bwezeretsani curve ya kayankhidwe</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Zojambulidwa zimalemba ngati kiyi imodzi makiyi a zilembo ndi manambala omwe sawerengedwa ndi mapping, macro kapena zokonda zina, kudina kulikonse pa nthawi yake. Makiyi ena onse, ndi kiyi iliyonse yowerengedwa ndi mapping, macro kapena zokonda zina, amalembedwa monga momwe adindidwira.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Mbali imodzi yokha ya mzere uwu ndi yomwe ili ndi mapping. Dinani kuti muwonjezere cholowetsa chomwecho kachiwiri pa mbali yotsutsana.</value></data>
 </root>

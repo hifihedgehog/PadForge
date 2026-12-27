@@ -514,22 +514,24 @@ namespace PadForge.Common.Input
                 ResolveThumbDeadZoneShape(slotIndex, left: false, ps));
         }
 
-        /// <summary>Test seam for <see cref="ApplyKbmStickSpeed"/>.</summary>
-        internal static void ApplyKbmStickSpeedForTest(ref short x, ref short y, double sens)
-            => ApplyKbmStickSpeed(ref x, ref y, sens);
-
         /// <summary>Test seam for <see cref="EnsureRawShape"/>, so a guard
         /// test can size a RawHidState the way Step 3 does.</summary>
         internal static void EnsureRawShapeForTest(ref RawHidState raw, CustomControllerLayout cfg)
             => EnsureRawShape(ref raw, cfg);
 
+        /// <summary>The highest Speed the Mouse Movement and Scroll Wheel
+        /// cards take (<see cref="PadForge.ViewModels.StickConfigItem.Sensitivity"/>).
+        /// A higher one in an edited file counts as this.</summary>
+        internal const double MaxKbmStickSpeed = 5.0;
+
         /// <summary>Per-stick speed multiplier for the KEYBOARD AND MOUSE
         /// lane only, called from <see cref="MapInputToKbmRaw"/>: stick 0 is
         /// mouse movement (MouseDeltaX/Y) and stick 1 is the scroll wheel
-        /// (ScrollDelta). Both are rate outputs, so a multiplier is the
-        /// natural control and there is no fixed full-scale for it to clamp
-        /// against the way there is on a gamepad stick, where the per-axis
-        /// response curves own the shaping instead.
+        /// (ScrollDelta, ScrollDeltaH). Both are rate outputs, so a multiplier
+        /// is the natural control: a full push at Speed 2 is 65534, and the
+        /// mouse moves twice as fast as at Speed 1. A gamepad stick has a
+        /// fixed full scale instead, and its per-axis response curves own the
+        /// shaping.
         ///
         /// <para>Deliberately NOT called from MapInputToExtendedRaw. That
         /// function serves Extended and Nintendo raw-HID slots, whose sticks
@@ -537,19 +539,8 @@ namespace PadForge.Common.Input
         /// put the call there by mistake, which scaled exactly the sticks the
         /// owner had ruled out while still leaving the KBM rate outputs
         /// untouched.</para></summary>
-        private static void ApplyKbmStickSpeed(ref short x, ref short y, double sens)
-        {
-            if (sens <= 0 || Math.Abs(sens - 1.0) < 1e-6) return;
-            x = ClampAxisToShort(x * sens);
-            y = ClampAxisToShort(y * sens);
-        }
-
-        private static short ClampAxisToShort(double v)
-        {
-            if (v > short.MaxValue) return short.MaxValue;
-            if (v < short.MinValue) return short.MinValue;
-            return (short)v;
-        }
+        internal static int ApplyKbmStickSpeed(short value, double sens)
+            => sens <= 0 || Math.Abs(sens - 1.0) < 1e-6 ? value : (int)(value * Math.Min(sens, MaxKbmStickSpeed));
 
         /// <summary>Effective per-thumb deadzone shape: the device
         /// PadSetting's own shape, which the Dead Zone Shape control
@@ -639,26 +630,9 @@ namespace PadForge.Common.Input
         {
             var result = new MappingDescriptor();
 
-            string s = descriptor.Trim();
-
-            // Check for invert/half prefix.
-            if (s.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            {
-                result.Inverted = true;
-                result.HalfAxis = true;
-                s = s.Substring(2);
-            }
-            else if (s.StartsWith("H", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-            {
-                result.HalfAxis = true;
-                s = s.Substring(1);
-            }
-            else if (s.StartsWith("I", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-            {
-                result.Inverted = true;
-                s = s.Substring(1);
-            }
+            string s = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor.Trim(), out bool inverted, out bool halfAxis);
+            result.Inverted = inverted;
+            result.HalfAxis = halfAxis;
 
             // Split remaining into parts.
             string[] parts = s.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -866,16 +840,18 @@ namespace PadForge.Common.Input
                 // aim asks for 8 px/s for each unit of the speed knob at
                 // every rate. Scaled by this pass's length as well, the
                 // cursor's speed followed the rate: twice as fast at 500
-                // passes a second as at 1000.
+                // passes a second as at 1000. Above a speed of 150 full aim
+                // is past full scale, which this lane carries as it does for
+                // a stick's Speed (ApplyKbmStickSpeed).
                 float scale = outMag * 32767f * (speed * 100f / 15f)
                     * (float)PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassSeconds / mag;
                 if (irDroveMouseX)
-                    raw.MouseDeltaX = (short)Math.Clamp((int)(ax * scale), short.MinValue, short.MaxValue);
+                    raw.MouseDeltaX = (int)(ax * scale);
                 // The VC negates MouseDeltaY into screen-Y (positive = up
                 // convention on the lane); aim Y is screen-aligned
                 // (positive = down), so negate here for aim-down = cursor-down.
                 if (irDroveMouseY)
-                    raw.MouseDeltaY = (short)Math.Clamp(-(int)(ay * scale), short.MinValue, short.MaxValue);
+                    raw.MouseDeltaY = -(int)(ay * scale);
                 return;
             }
 
@@ -930,75 +906,233 @@ namespace PadForge.Common.Input
             => IsInvertOnHoldActive(row, state, thisDeviceGuid, slotIndex,
                 CountContributingSources(row) > 1 || RowValueIgnoresThePass(row));
 
-        /// <summary>A mouse row's values on the pass in hand, as its Average
-        /// or formula reads them, and what they come to. The gyro, the finger
-        /// and the flick stick stand at zero until their lane puts them
-        /// in.</summary>
-        private sealed class MouseRowValues
+        /// <summary>One frame of a mouse row whose Average or formula reads
+        /// motion: the gyro, a finger, a flick stick.</summary>
+        private sealed class MouseRowMotion
         {
+            public long Frame = -1;
             public MappingRow Row;
+            /// <summary>The device whose pass read the row and sends
+            /// <see cref="Counts"/>.</summary>
+            public string Pass;
+            /// <summary>Whether anything moved. With no motion the row is read
+            /// as every other row is.</summary>
+            public bool Moved;
+            /// <summary>What the row sends as a deflection, where 1 is a stick
+            /// at its end.</summary>
+            public float Stick;
+            /// <summary>What it sends as mouse counts, right and down
+            /// positive.</summary>
+            public float Counts;
+            /// <summary>The value of each source without the motion, and the
+            /// motion of each, where 1 is a gyro's turn of 500 degrees a
+            /// second.</summary>
+            public readonly System.Collections.Generic.List<float> Others = new(8), Motion = new(8);
             public readonly System.Collections.Generic.List<float> Values = new(8);
-            public float Combined;
         }
 
-        [ThreadStatic] private static MouseRowValues _mouseXValues, _mouseYValues;
+        /// <summary>By slot, the Mouse X row and the Mouse Y row.</summary>
+        private static readonly MouseRowMotion[,] _mouseRowMotion = new MouseRowMotion[MaxPads, 2];
 
-        /// <summary><para>The counts a mouse row's Combine leaves of one gyro,
-        /// finger or flick stick source, right and down positive. Their
-        /// counts go to the pointer on lanes of their own and add to what the
-        /// row's other sources give. Strongest and Combined leave it at that:
-        /// the gyro aims while the stick turns. An Average and a formula read
-        /// them beside the others, where 1 is a gyro's turn of 500 degrees a
-        /// second, as on a stick row, and a faster turn reads above it. The
-        /// lane gets what its source changes in the row's value.</para>
-        /// <para>Two such sources on one row go in one after the other, so
-        /// what their lanes get adds up to the row's value for any
-        /// formula.</para></summary>
-        private static float CombineMouseCounts(bool forX, MappingRow row, int sourceIndex, float counts,
-            CustomInputState state, string thisDeviceGuid, int slotIndex, bool inverted, float dt)
+        /// <summary>True for a mouse row that reads its motion beside its
+        /// other sources. Strongest and Combined do not: their motion goes out
+        /// on the lanes below and adds to what the other sources give, so the
+        /// gyro aims while the stick turns.</summary>
+        private static bool CombinesMotion(MappingRow row)
+            => row.CombineMode is "Custom" or "Average" && CountContributingSources(row) > 1;
+
+        /// <summary><para>Reads a mouse row whose Average or formula takes the
+        /// motion in (<see cref="CombinesMotion"/>), and returns the counts it
+        /// sends, right and down positive. In the row 1 is a stick at its end,
+        /// or a gyro's turn of 500 degrees a second as on a stick row, and a
+        /// faster turn reads above it.</para>
+        /// <para>A stick at its end does not move the pointer at the speed of
+        /// that turn. So the row's value goes out in two shares, each in the
+        /// unit of the sources it came from (<see cref="SplitMouseRow"/>), and
+        /// the sticks' share takes the row's place on the deflection lane
+        /// (<see cref="MouseRowStick"/>).</para>
+        /// <para>The first pass that comes to the row in a frame reads it with
+        /// the motion of every device it names, which a formula compares side
+        /// by side. That pass sends the counts, since the lanes sum the
+        /// passes.</para></summary>
+        private static float TickCombinedMouseRow(bool forX, CustomInputState state, MappingRow row,
+            string thisDeviceGuid, int slotIndex)
         {
-            if (counts == 0f || row.CombineMode is not ("Custom" or "Average") || CountContributingSources(row) < 2)
-                return counts;
-            float unit = SourceCoercion.MouseCountsPerUnit(dt);
-            if (unit <= 0f) return counts;
-
-            var read = forX ? _mouseXValues ??= new MouseRowValues() : _mouseYValues ??= new MouseRowValues();
-            if (!ReferenceEquals(read.Row, row))
+            if ((uint)slotIndex >= MaxPads) return 0f;
+            var read = _mouseRowMotion[slotIndex, forX ? 0 : 1] ??= new MouseRowMotion();
+            if (read.Frame != _stickTrimFrameSeq || !ReferenceEquals(read.Row, row))
             {
+                read.Frame = _stickTrimFrameSeq;
                 read.Row = row;
-                read.Values.Clear();
-                using (new SourceCoercion.GyroMouseLaneScope(true))
-                using (new SourceCoercion.TouchMouseLaneScope(true))
-                    read.Values.AddRange(BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid,
-                        inverted ? -1.0 : 1.0));
-                read.Combined = CombineMouseRow(read);
+                read.Pass = thisDeviceGuid;
+                read.Moved = ReadMouseRowMotion(read, forX, state, thisDeviceGuid, slotIndex);
+            }
+            return read.Moved && string.Equals(read.Pass, thisDeviceGuid, StringComparison.OrdinalIgnoreCase) ? read.Counts : 0f;
+        }
+
+        /// <summary>Fills in this frame's shares. False on a frame without
+        /// motion.</summary>
+        private static bool ReadMouseRowMotion(MouseRowMotion read, bool forX, CustomInputState state,
+            string thisDeviceGuid, int slotIndex)
+        {
+            float dt = (float)CurrentFrameDelta(slotIndex);
+            float unit = SourceCoercion.MouseCountsPerUnit(dt);
+            if (unit <= 0f) return false;
+
+            var row = read.Row;
+            var sources = row.Sources;
+            bool moved = false;
+            read.Motion.Clear();
+            for (int i = 0; i < sources.Count; i++)
+            {
+                // The builder below leaves modifiers out of the values too.
+                if (IsRowModifierSource(sources[i])) continue;
+                float counts = MouseMotionCounts(sources[i], i, row, forX, state, thisDeviceGuid, slotIndex, dt);
+                moved |= counts != 0f;
+                read.Motion.Add(counts / unit);
+            }
+            if (!moved) return false;
+
+            bool inverted = LaneRowInverted(row, state, thisDeviceGuid, slotIndex);
+            read.Others.Clear();
+            using (new SourceCoercion.GyroMouseLaneScope(true))
+            using (new SourceCoercion.TouchMouseLaneScope(true))
+                read.Others.AddRange(BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid,
+                    inverted ? -1.0 : 1.0));
+            // The editor swapped the sources between the two walks.
+            if (read.Others.Count != read.Motion.Count) return false;
+
+            (read.Stick, float motion) = SplitMouseRow(read);
+            // A layer row turning the cursor is that layer's output
+            // (#206 auto-cancel), the mark the row evaluators stamp.
+            if (motion != 0f) StampLayerActivity(slotIndex, row);
+            read.Counts = (inverted ? -motion : motion) * unit;
+            return true;
+        }
+
+        /// <summary>The counts one source of a combined mouse row moves by on
+        /// this frame, right and down positive. A pinned source is read on its
+        /// own device, and an "(Any Device)" one on every device of the slot
+        /// that has the input, whose motion adds up as the lanes add it. 0 for
+        /// a source that gives no motion.</summary>
+        private static float MouseMotionCounts(PadForge.Engine.Data.MappingSource src, int index, MappingRow row, bool forX,
+            CustomInputState state, string thisDeviceGuid, int slotIndex, float dt)
+        {
+            // The three lanes' own tests.
+            if (src == null || string.IsNullOrEmpty(src.Descriptor) || !KindReadsDescriptor(src.Kind, stickRead: true)) return 0f;
+            bool gyro = src.Descriptor.StartsWith("Gyro ", StringComparison.Ordinal);
+            bool finger = SourceCoercion.IsTouchpadFingerAxisDescriptor(src.Descriptor);
+            bool flick = forX && SourceCoercion.IsFlickStickDescriptor(src.Descriptor);
+            if ((!gyro && !finger && !flick) || IsSourceSuppressedPostpone(slotIndex, src, stickRead: true)) return 0f;
+
+            float Counts(CustomInputState device, string guid)
+            {
+                if (flick)
+                    return _slotSourceKindRuntime[slotIndex] is { } runtime
+                        ? FlickCounts(runtime, row, index, src, device, slotIndex, dt) : 0f;
+                if (gyro)
+                {
+                    // Nose left and nose up count up here, and the screen
+                    // counts right and down.
+                    var (yaw, pitch) = SourceCoercion.ReadGyroMouseCounts(device, src, slotIndex, guid, dt, forX);
+                    return forX ? -yaw : -pitch;
+                }
+                long now = System.Diagnostics.Stopwatch.GetTimestamp();
+                long freq = System.Diagnostics.Stopwatch.Frequency;
+                var (x, y) = SourceCoercion.ReadTouchpadMouseCounts(device, src, slotIndex, guid, dt, forX, now, freq);
+                // A finger down inside the source's window is output whatever
+                // it does, as on the touchpad lane.
+                if (SourceCoercion.TouchpadMouseFingerEngaged(device, src.Descriptor)) StampLayerActivity(slotIndex, row);
+                return forX ? x : y;
             }
 
-            // Its place among the values: the builder leaves modifiers out.
-            int place = 0;
-            var sources = row.Sources;
-            for (int i = 0; i < sourceIndex && i < sources.Count; i++)
-                if (!IsRowModifierSource(sources[i])) place++;
-            if (place >= read.Values.Count) return counts;
+            if (!string.IsNullOrEmpty(src.DeviceGuid))
+                return LookupDeviceState(src.DeviceGuid) is { } own ? Counts(own, src.DeviceGuid) : 0f;
 
-            float before = read.Combined;
-            read.Values[place] += counts / unit;
-            read.Combined = CombineMouseRow(read);
-            return (read.Combined - before) * unit;
+            float sum = 0f;
+            var states = GetSlotDeviceStates(slotIndex, state, thisDeviceGuid, out var owners);
+            for (int i = 0; i < states.Count; i++)
+            {
+                if (!AnswersAnyDeviceRead(owners[i], src, states[i])) continue;
+                sum += Counts(states[i], owners[i]);
+                // A flick stick ticks once a frame, on the first stick that
+                // answers.
+                if (flick) break;
+            }
+            return sum;
         }
 
-        private static float CombineMouseRow(MouseRowValues read)
+        /// <summary><para>The two shares of a combined mouse row's value: the
+        /// deflection its sticks, keys and buttons send, and the motion. An
+        /// Average gives the motion what it adds to the rest.</para>
+        /// <para>A formula can add the two, take one in place of the other, or
+        /// let one change the other. So its value is held against the value it
+        /// has without the motion and the one it has with the motion alone. A
+        /// value that one of them gives goes out as that one, a sum goes out
+        /// as its parts, and a value that is neither goes out in the
+        /// proportion of the two.</para></summary>
+        private static (float Stick, float Motion) SplitMouseRow(MouseRowMotion read)
         {
+            float value = MouseRowValue(read, 1f);
+            float stick = MouseRowValue(read, 0f);
+            if (read.Row.CombineMode != "Custom") return (stick, value - stick);
+
+            const float Near = 1e-6f;
+            static bool Same(float a, float b) => MathF.Abs(a - b) <= Near;
+            static bool PartOf(float part, float whole) => part * whole >= 0f && MathF.Abs(part) <= MathF.Abs(whole) + Near;
+            // Whether the value grows with the motion: read again with the
+            // motion a little smaller, a fixed value stays what it is.
+            bool Follows() => value != MouseRowValue(read, 63f / 64f);
+
+            float motion = MouseRowValue(read, 1f, others: false);
+            if (Same(motion, 0f))
+                return Same(stick, 0f) && Follows() ? (0f, value) : (value, 0f);
+            if (Same(stick, 0f)) return (0f, value);
+            if (Same(value, stick)) return (stick, 0f);
+            if (Same(value, motion) && Follows()) return (0f, motion);
+            if (PartOf(value - stick, motion)) return (stick, value - stick);
+            if (PartOf(value - motion, stick)) return (value - motion, motion);
+            if (stick * motion > 0f) return (value * (stick / (stick + motion)), value * (motion / (stick + motion)));
+            return value * stick > 0f ? (value, 0f) : (0f, value);
+        }
+
+        /// <summary>The row's value with <paramref name="scale"/> of its
+        /// motion, and with its other sources as they stand or at
+        /// rest.</summary>
+        private static float MouseRowValue(MouseRowMotion read, float scale, bool others = true)
+        {
+            read.Values.Clear();
+            for (int i = 0; i < read.Motion.Count; i++)
+                read.Values.Add((others ? read.Others[i] : 0f) + read.Motion[i] * scale);
             float v = read.Row.CombineMode == "Custom"
                 ? EvaluateCustomFloat(read.Row, read.Values)
                 : CombineHelper.CombineAxis(read.Row.CombineMode, read.Values);
             return float.IsFinite(v) ? v : 0f;
         }
 
+        /// <summary>The deflection a mouse row sends on a frame that read its
+        /// motion (<see cref="TickCombinedMouseRow"/>), on any device's pass.
+        /// False for every other row and frame.</summary>
+        private static bool MouseRowStick(MappingRow row, int slotIndex, out float stick)
+        {
+            stick = 0f;
+            if ((uint)slotIndex >= MaxPads) return false;
+            for (int axis = 0; axis < 2; axis++)
+            {
+                if (_mouseRowMotion[slotIndex, axis] is not { Moved: true } read
+                    || !ReferenceEquals(read.Row, row) || read.Frame != _stickTrimFrameSeq) continue;
+                stick = read.Stick;
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>Sums the gyro rate lane for both mouse axes. Mirrors
         /// <see cref="TickFlickStickSources"/>: walks the active row for each
         /// mouse target and takes only the sources whose output is calibrated
-        /// counts rather than a deflection.</summary>
+        /// counts rather than a deflection. A row that combines its motion
+        /// sends all of it on this lane
+        /// (<see cref="TickCombinedMouseRow"/>).</summary>
         private static (float X, float Y) TickGyroMouseSources(
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid, int slotIndex)
         {
@@ -1017,6 +1151,14 @@ namespace PadForge.Common.Input
                 if (shiftSuppressed) continue;
                 var sources = row?.Sources;
                 if (sources == null) continue;
+                if (CombinesMotion(row))
+                {
+                    // This lane counts left and up.
+                    float counts = TickCombinedMouseRow(forX, state, row, thisDeviceGuid, slotIndex);
+                    if (forX) gx -= counts;
+                    else gy -= counts;
+                    continue;
+                }
                 bool flip = LaneRowInverted(row, state, thisDeviceGuid, slotIndex);
 
                 for (int i = 0; i < sources.Count; i++)
@@ -1044,10 +1186,6 @@ namespace PadForge.Common.Input
                         .ReadGyroMouseCounts(devState, src, slotIndex,
                             string.IsNullOrEmpty(src.DeviceGuid) ? thisDeviceGuid : src.DeviceGuid,
                             dt, forX);
-                    // Nose left and nose up count up here, and the screen
-                    // counts right and down.
-                    if (forX) cx = -CombineMouseCounts(true, row, i, -cx, state, thisDeviceGuid, slotIndex, flip, dt);
-                    else cy = -CombineMouseCounts(false, row, i, -cy, state, thisDeviceGuid, slotIndex, flip, dt);
                     // A layer row turning the cursor is that layer's output
                     // (#206 auto-cancel), the mark the row evaluators stamp.
                     if (cx != 0f || cy != 0f) StampLayerActivity(slotIndex, row);
@@ -1078,7 +1216,7 @@ namespace PadForge.Common.Input
                     slotIndex, out bool shiftSuppressed);
                 if (shiftSuppressed) continue;
                 var sources = row?.Sources;
-                if (sources == null) continue;
+                if (sources == null || CombinesMotion(row)) continue;
                 bool flip = LaneRowInverted(row, state, thisDeviceGuid, slotIndex);
 
                 for (int i = 0; i < sources.Count; i++)
@@ -1100,8 +1238,6 @@ namespace PadForge.Common.Input
                         .ReadTouchpadMouseCounts(devState, src, slotIndex,
                             string.IsNullOrEmpty(src.DeviceGuid) ? thisDeviceGuid : src.DeviceGuid,
                             dt, forX, now, freq);
-                    if (forX) cx = CombineMouseCounts(true, row, i, cx, state, thisDeviceGuid, slotIndex, flip, dt);
-                    else cy = CombineMouseCounts(false, row, i, cy, state, thisDeviceGuid, slotIndex, flip, dt);
                     // A finger down inside the source's window is output
                     // whatever it does, the touchpad rows' own mark for #206
                     // auto-cancel. Outside it the source reads nothing, so a
@@ -1145,22 +1281,22 @@ namespace PadForge.Common.Input
         /// frame-sequence gap detection re-arms on the next engage, and no
         /// residual counts are emitted. No legacy per-key descriptor leg:
         /// the family is newer than the MappingSet grid, so no pre-grid
-        /// config can carry it.
+        /// config can carry it. A row that combines its motion sends it from
+        /// <see cref="TickCombinedMouseRow"/>.
         /// </summary>
         private static int TickFlickStickSources(
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid, int slotIndex)
         {
             var row = FindActiveRowForTarget(mappingSet, "KbmMouseX", slotIndex, out _);
             var sources = row?.Sources;
-            if (sources == null || sources.Count == 0) return 0;
+            if (sources == null || sources.Count == 0 || CombinesMotion(row)) return 0;
 
             var runtime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             if (runtime == null) return 0;
             double dt = CurrentFrameDelta(slotIndex);
-            bool inverted = LaneRowInverted(row, state, thisDeviceGuid, slotIndex);
 
-            double counts = 0;
+            int counts = 0;
             for (int i = 0; i < sources.Count; i++)
             {
                 var src = sources[i];
@@ -1192,42 +1328,34 @@ namespace PadForge.Common.Input
                     // from another device's axes.
                     if (devState == null) continue;
                 }
-                int flicked = runtime.TickFlickStick(slotIndex, "KbmMouseX", i, src, devState,
-                    dt, _stickTrimFrameSeq, row.LayerMask);
-                // The source's own direction, as the bipolar evaluator turns
-                // every other source and the gyro and touch lanes theirs.
-                if (PadForge.Engine.Common.Mapping.SourceCoercion.InvertConsumedByHalfAxisRead(src)
-                        ? src.InvertOutput : src.Invert)
-                    flicked = -flicked;
-                // A flick or a turn is the layer's output (#206 auto-cancel),
-                // and so is a stick held past the flick threshold between
-                // them, the way a touchpad row counts a resting finger.
-                if (flicked != 0 || runtime.IsFlickEngaged(slotIndex, "KbmMouseX", i, row.LayerMask))
-                    StampLayerActivity(slotIndex, row);
-                counts += CombineMouseCounts(true, row, i, flicked, state, thisDeviceGuid, slotIndex, inverted, (float)dt);
+                counts += FlickCounts(runtime, row, i, src, devState, slotIndex, dt);
             }
             // The row's Invert on Hold flips the flick part with the rest of
             // the row.
-            if (inverted) counts = -counts;
-
-            // An Average or a formula leaves parts of a count, which wait for
-            // the next frame. A second device's pass gets the first one's
-            // answer, as TickFlickStick replays its own.
-            int whole = (int)counts;
-            if (whole == counts) return whole;
-            ref var flick = ref _combinedFlick[slotIndex];
-            if (flick.Frame != _stickTrimFrameSeq)
-            {
-                double total = counts + flick.Remainder;
-                flick = (_stickTrimFrameSeq, total - (int)total, (int)total);
-            }
-            return flick.Counts;
+            if (LaneRowInverted(row, state, thisDeviceGuid, slotIndex)) counts = -counts;
+            return counts;
         }
 
-        /// <summary>By slot, the frame a combined flick was last counted on,
-        /// the part of a count it left, and the counts it sent.</summary>
-        private static readonly (long Frame, double Remainder, int Counts)[] _combinedFlick
-            = new (long Frame, double Remainder, int Counts)[MaxPads];
+        /// <summary>One flick stick source's counts on this frame. A second
+        /// read in the frame gets the first one's answer
+        /// (TickFlickStick).</summary>
+        private static int FlickCounts(SourceKindRuntime runtime, MappingRow row, int index,
+            PadForge.Engine.Data.MappingSource src, CustomInputState devState, int slotIndex, double dt)
+        {
+            int flicked = runtime.TickFlickStick(slotIndex, "KbmMouseX", index, src, devState,
+                dt, _stickTrimFrameSeq, row.LayerMask);
+            // The source's own direction, as the bipolar evaluator turns
+            // every other source and the gyro and touch lanes theirs.
+            if (PadForge.Engine.Common.Mapping.SourceCoercion.InvertConsumedByHalfAxisRead(src)
+                    ? src.InvertOutput : src.Invert)
+                flicked = -flicked;
+            // A flick or a turn is the layer's output (#206 auto-cancel),
+            // and so is a stick held past the flick threshold between
+            // them, the way a touchpad row counts a resting finger.
+            if (flicked != 0 || runtime.IsFlickEngaged(slotIndex, "KbmMouseX", index, row.LayerMask))
+                StampLayerActivity(slotIndex, row);
+            return flicked;
+        }
 
         /// <summary>Finds the "IR Pointer" source feeding a KBM mouse target, so
         /// the Wii pointer can be routed as an ABSOLUTE cursor position
@@ -3165,10 +3293,6 @@ namespace PadForge.Common.Input
             bool irPointerDrivesMouse = false;
             bool irDroveMouseX = false, irDroveMouseY = false;
 
-            // The three lanes below read their rows' values anew on each pass.
-            if (_mouseXValues != null) _mouseXValues.Row = null;
-            if (_mouseYValues != null) _mouseYValues.Row = null;
-
             // Flick stick (#225): exact-counts mouse X lane, additive and
             // independent of the velocity/absolute chain below. Evaluated
             // here (not in the bipolar combine) because its output is
@@ -3184,7 +3308,9 @@ namespace PadForge.Common.Input
             // motion moved sixteen times as far at a 1 ms poll as at 16 ms.
             // Evaluated here rather than in the bipolar combine so a row
             // mixing gyro with a stick still sums the stick normally, with
-            // the combine below scoped to skip gyro so it counts once.
+            // the combine below scoped to skip gyro so it counts once. A row
+            // that reads its motion through an Average or a formula sends it
+            // here too, and the combine gives what its sticks send.
             (raw.MouseGyroX, raw.MouseGyroY) =
                 TickGyroMouseSources(state, mappingSet, thisDeviceGuid, slotIndex);
 
@@ -3195,6 +3321,9 @@ namespace PadForge.Common.Input
             // it every poll until the next one arrives.
             (raw.MouseTouchX, raw.MouseTouchY) =
                 TickTouchpadMouseSources(state, mappingSet, thisDeviceGuid, slotIndex);
+
+            // The two ways of the mouse, up to the card's Speed below.
+            short mouseX = 0, mouseY = 0;
 
             // Map mouse X axis (bidirectional)
             {
@@ -3238,10 +3367,10 @@ namespace PadForge.Common.Input
                 else if (EvaluateMouseAxisWithoutGyro(state, mappingSet, thisDeviceGuid,
                         slotIndex, "KbmMouseX", out short msxValue))
                 {
-                    raw.MouseDeltaX = msxValue;
+                    mouseX = msxValue;
                 }
                 else if (!string.IsNullOrEmpty(posDesc) || !string.IsNullOrEmpty(negDesc))
-                    raw.MouseDeltaX = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
+                    mouseX = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
             }
 
             // Map mouse Y axis (bidirectional)
@@ -3283,27 +3412,27 @@ namespace PadForge.Common.Input
                     // physical-up → cursor-up — matching the legacy single-descriptor
                     // path below and the gamepad ThumbLY path. A per-source Invert
                     // still flips direction from there.
-                    raw.MouseDeltaY = NegateAxis(msyValue);
+                    mouseY = NegateAxis(msyValue);
                 }
                 else if (!string.IsNullOrEmpty(posDesc) || !string.IsNullOrEmpty(negDesc))
                 {
-                    raw.MouseDeltaY = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
+                    mouseY = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
                     // For a full analog axis (no neg descriptor), SDL Y convention has
                     // positive=down. KBM convention: KbmMouseY positive=UP (matching
                     // gamepad path's NegateAxis on ThumbLY). Negate so the VC's
                     // screen-Y negation produces correct cursor direction.
                     if (string.IsNullOrWhiteSpace(negDesc))
-                        raw.MouseDeltaY = NegateAxis(raw.MouseDeltaY);
+                        mouseY = NegateAxis(mouseY);
                 }
             }
 
             // Snapshot pre-deadzone values for the Sticks group's preview.
-            raw.PreDzMouseDeltaX = raw.MouseDeltaX;
-            raw.PreDzMouseDeltaY = raw.MouseDeltaY;
+            raw.PreDzMouseDeltaX = mouseX;
+            raw.PreDzMouseDeltaY = mouseY;
 
             // ── Center offsets (applied before deadzone, same as gamepad path) ──
-            raw.MouseDeltaX = ApplyCenterOffset(raw.MouseDeltaX, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0)));
-            raw.MouseDeltaY = ApplyCenterOffset(raw.MouseDeltaY, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0)));
+            mouseX = ApplyCenterOffset(mouseX, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetX, 0)));
+            mouseY = ApplyCenterOffset(mouseY, CenterOffsetRaw(TryParseDoubleStatic(ps.LeftThumbCenterOffsetY, 0)));
 
             // ── Mouse movement deadzone + sensitivity (uses Left Thumb settings) ──
             // SAFETY FLOOR. The stored default for these is "0", and a stick
@@ -3337,7 +3466,7 @@ namespace PadForge.Common.Input
             double kbmDzY = TryParseDoubleStatic(ps.LeftThumbDeadZoneY, 0);
             if (kbmDzX <= 0) kbmDzX = KbmMouseDefaultDeadZonePercent;
             if (kbmDzY <= 0) kbmDzY = KbmMouseDefaultDeadZonePercent;
-            ApplyDeadZone(ref raw.MouseDeltaX, ref raw.MouseDeltaY,
+            ApplyDeadZone(ref mouseX, ref mouseY,
                 kbmDzX,
                 kbmDzY,
                 TryParseDoubleStatic(ps.LeftThumbAntiDeadZoneX, 0),
@@ -3353,8 +3482,9 @@ namespace PadForge.Common.Input
             // Mouse-movement speed (Sticks group, stick 0 on a KBM slot).
             // Applied after the deadzone / range / curve stage so the Sticks
             // group's speed scales what the mapping table produced.
-            ApplyKbmStickSpeed(ref raw.MouseDeltaX, ref raw.MouseDeltaY,
-                TryParseDoubleStatic(ps.LeftThumbSensitivity, 1));
+            double mouseSpeed = TryParseDoubleStatic(ps.LeftThumbSensitivity, 1);
+            raw.MouseDeltaX = ApplyKbmStickSpeed(mouseX, mouseSpeed);
+            raw.MouseDeltaY = ApplyKbmStickSpeed(mouseY, mouseSpeed);
 
             // Stick trackball (#291): feed the post-deadzone, post-curve,
             // post-speed deflection to the coast tracker every poll. On a
@@ -3387,6 +3517,7 @@ namespace PadForge.Common.Input
                 irPointerDrivesMouse, irDroveMouseX, irDroveMouseY);
 
             // Map scroll axis (bidirectional)
+            short scroll = 0;
             {
                 string posDesc = ps.GetKbmMapping("KbmScroll");
                 string negDesc = ps.GetKbmMapping("KbmScrollNeg");
@@ -3396,29 +3527,29 @@ namespace PadForge.Common.Input
                     // KbmScroll convention is positive = UP; the MappingSet evaluator
                     // returns SDL positive = down, so negate to default physical-up →
                     // scroll-up (same fix as MouseDeltaY). Per-source Invert overrides.
-                    raw.ScrollDelta = NegateAxis(scrollValue);
+                    scroll = NegateAxis(scrollValue);
                 }
                 else if (!string.IsNullOrEmpty(posDesc) || !string.IsNullOrEmpty(negDesc))
                 {
-                    raw.ScrollDelta = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
+                    scroll = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
                     // Full analog axis: SDL Y positive=down, but KbmScroll positive=UP.
                     // Negate so physical up → scroll up (same fix as MouseDeltaY).
                     if (string.IsNullOrWhiteSpace(negDesc))
-                        raw.ScrollDelta = NegateAxis(raw.ScrollDelta);
+                        scroll = NegateAxis(scroll);
                 }
             }
 
             // Snapshot pre-deadzone scroll for stick preview.
-            raw.PreDzScrollDelta = raw.ScrollDelta;
+            raw.PreDzScrollDelta = scroll;
 
             // The scroll wheel's center offset, before its deadzone as on the mouse.
-            raw.ScrollDelta = ApplyScrollOffset(raw.ScrollDelta, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0)));
+            scroll = ApplyScrollOffset(scroll, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetY, 0)));
 
             // ── Scroll deadzone + sensitivity (uses Right Thumb settings, scroll on Y axis) ──
             // Scroll is a signed bidirectional axis. Use stick deadzone with X=0.
             {
                 short scrollX = 0;
-                ApplyDeadZone(ref scrollX, ref raw.ScrollDelta,
+                ApplyDeadZone(ref scrollX, ref scroll,
                     TryParseDoubleStatic(ps.RightThumbDeadZoneX, 0),
                     TryParseDoubleStatic(ps.RightThumbDeadZoneY, 0),
                     TryParseDoubleStatic(ps.RightThumbAntiDeadZoneX, 0),
@@ -3432,9 +3563,8 @@ namespace PadForge.Common.Input
                     Common.CurveLut.GetOrBuild(ps.RightThumbSensitivityCurveY),
                     ParseDeadZoneShape(ps.RightThumbDeadZoneShape));
                 // Scroll speed (Sticks group, stick 1 on a KBM slot). scrollX is
-                // the dummy the deadzone call needs; only ScrollDelta ships.
-                ApplyKbmStickSpeed(ref scrollX, ref raw.ScrollDelta,
-                    TryParseDoubleStatic(ps.RightThumbSensitivity, 1));
+                // the dummy the deadzone call needs, and nothing sends it.
+                raw.ScrollDelta = ApplyKbmStickSpeed(scroll, TryParseDoubleStatic(ps.RightThumbSensitivity, 1));
             }
 
             // ── Horizontal scroll (issue #154, office-mouse tilt wheel) ──
@@ -3443,27 +3573,28 @@ namespace PadForge.Common.Input
             // MOUSEEVENTF_HWHEEL's positive, so no sign correction is needed on
             // either path (the vertical negation exists only because scroll-up
             // opposes SDL's Y-positive-down).
+            short scrollH = 0;
             {
                 string posDesc = ps.GetKbmMapping("KbmScrollH");
                 string negDesc = ps.GetKbmMapping("KbmScrollHNeg");
                 if (TryEvaluateMappingSetBipolarAxis(state, mappingSet, thisDeviceGuid,
                         slotIndex, "KbmScrollH", out short scrollHValue))
                 {
-                    raw.ScrollDeltaH = scrollHValue;
+                    scrollH = scrollHValue;
                 }
                 else if (!string.IsNullOrEmpty(posDesc) || !string.IsNullOrEmpty(negDesc))
                 {
-                    raw.ScrollDeltaH = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
+                    scrollH = MapToThumbAxisWithNeg(state, posDesc, negDesc, thisDeviceGuid, slotIndex);
                 }
             }
 
-            raw.PreDzScrollDeltaH = raw.ScrollDeltaH;
-            raw.ScrollDeltaH = ApplyScrollOffset(raw.ScrollDeltaH, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0)));
+            raw.PreDzScrollDeltaH = scrollH;
+            scrollH = ApplyScrollOffset(scrollH, CenterOffsetRaw(TryParseDoubleStatic(ps.RightThumbCenterOffsetX, 0)));
 
             // Horizontal scroll deadzone: same Right Thumb settings, H on the X axis.
             {
                 short scrollHy = 0;
-                ApplyDeadZone(ref raw.ScrollDeltaH, ref scrollHy,
+                ApplyDeadZone(ref scrollH, ref scrollHy,
                     TryParseDoubleStatic(ps.RightThumbDeadZoneX, 0),
                     TryParseDoubleStatic(ps.RightThumbDeadZoneY, 0),
                     TryParseDoubleStatic(ps.RightThumbAntiDeadZoneX, 0),
@@ -3480,9 +3611,8 @@ namespace PadForge.Common.Input
                 // This was the one rate lane that skipped the knob, so the
                 // Sticks group speed moved mouse and vertical scroll while the
                 // tilt wheel kept running at 1x. scrollHy is the dummy the
-                // deadzone call needs; only ScrollDeltaH ships.
-                ApplyKbmStickSpeed(ref raw.ScrollDeltaH, ref scrollHy,
-                    TryParseDoubleStatic(ps.RightThumbSensitivity, 1));
+                // deadzone call needs, and nothing sends it.
+                raw.ScrollDeltaH = ApplyKbmStickSpeed(scrollH, TryParseDoubleStatic(ps.RightThumbSensitivity, 1));
             }
 
             return raw;
@@ -3506,8 +3636,8 @@ namespace PadForge.Common.Input
         ///     same row.
         ///
         ///   STICK-TO-CURSOR — Sources[0] is anything else (axis, button,
-        ///     POV). The combined value is integrated per frame as
-        ///     cursor velocity, exactly like the legacy single-source
+        ///     POV). The combined value is the finger's speed over the time
+        ///     of the pass, at the sensitivity of the legacy single-source
         ///     stick-to-cursor path.
         ///
         /// Mode detection looks at the FIRST source's descriptor (or the
@@ -3703,9 +3833,11 @@ namespace PadForge.Common.Input
             }
             else
             {
-                // Stick-to-cursor: combined bipolar value is integrated as
-                // per-frame cursor velocity. Same sensitivity as the legacy
-                // path so existing configs feel identical after the upgrade.
+                // Stick-to-cursor: the combined bipolar value is the finger's
+                // speed. A stick at its end crosses 0.015 of the pad in a
+                // millisecond, the step of the legacy path at its 1000 passes
+                // a second, so existing configs feel the same at every rate.
+                // A pass that comes late moves the finger by 50 ms at most.
                 float stickX = xViaMappingSet
                     ? xCombined / 32768f
                     : MapToThumbAxisWithNeg(state, legacyXDesc, null, thisDeviceGuid, slotIndex) / 32768f;
@@ -3713,8 +3845,10 @@ namespace PadForge.Common.Input
                     ? yCombined / 32768f
                     : MapToThumbAxisWithNeg(state, legacyYDesc, null, thisDeviceGuid, slotIndex) / 32768f;
                 const float sensitivity = 0.015f;
-                outX = Math.Clamp(prevX + stickX * sensitivity, 0f, 1f);
-                outY = Math.Clamp(prevY + stickY * sensitivity, 0f, 1f);
+                double passSeconds = Math.Min(CurrentFrameDelta(slotIndex), 0.05);
+                float step = sensitivity * (float)(passSeconds / SourceCoercion.ReferencePassSeconds);
+                outX = Math.Clamp(prevX + stickX * step, 0f, 1f);
+                outY = Math.Clamp(prevY + stickY * step, 0f, 1f);
 
                 // Contact: explicit mapping wins; else implicit-on-deflection
                 // (matches legacy stick-to-cursor behavior).

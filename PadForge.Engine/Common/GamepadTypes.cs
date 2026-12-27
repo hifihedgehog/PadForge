@@ -208,21 +208,28 @@
     /// <summary>
     /// Raw keyboard + mouse output state for the KeyboardMouse virtual controller type.
     /// Key states are packed into 4 × 64-bit words = 256 virtual key codes.
-    /// Mouse axes are signed short range for delta movement per frame.
+    /// The mouse's movement and the wheel's turn are a stick's push, 32767 at
+    /// full, times the Speed of its card: at Speed 5 they are up to five times
+    /// as far.
     /// </summary>
     public struct KbmRawState
     {
         /// <summary>256 virtual key states packed into 4 ulongs.</summary>
         public ulong Keys0, Keys1, Keys2, Keys3;
 
-        /// <summary>Mouse X delta (signed, pixels per frame).</summary>
-        public short MouseDeltaX;
+        /// <summary>The mouse's movement sideways, positive to the right:
+        /// 32767 is a full push at Speed 1. The KBM virtual controller turns
+        /// it into pixels a second.</summary>
+        public int MouseDeltaX;
 
-        /// <summary>Mouse Y delta (signed, pixels per frame).</summary>
-        public short MouseDeltaY;
+        /// <summary>The mouse's movement up and down, positive = up. See
+        /// <see cref="MouseDeltaX"/>.</summary>
+        public int MouseDeltaY;
 
-        /// <summary>Mouse scroll delta (signed, positive = up).</summary>
-        public short ScrollDelta;
+        /// <summary>The wheel's turn, positive = up: 32767 is a full push at
+        /// Speed 1. The KBM virtual controller turns it into notches a
+        /// second.</summary>
+        public int ScrollDelta;
 
         /// <summary>Mouse button states: bit 0 = LMB, bit 1 = RMB, bit 2 = MMB, bit 3 = X1, bit 4 = X2.</summary>
         public byte MouseButtons;
@@ -240,7 +247,7 @@
         /// #154, the office-mouse tilt wheel). Same signed-axis semantics as
         /// <see cref="ScrollDelta"/>; the KBM virtual controller sends it as
         /// MOUSEEVENTF_HWHEEL.</summary>
-        public short ScrollDeltaH;
+        public int ScrollDeltaH;
         public short PreDzScrollDeltaH;
 
         /// <summary>Absolute pointer aim, normalized [-1..+1] screen-aligned
@@ -266,9 +273,9 @@
         /// counts-per-360, positive = rightward turn. The KBM virtual
         /// controller forwards these to the injector 1:1, bypassing the
         /// <see cref="MouseDeltaX"/> velocity lane's sensitivity scale and
-        /// short clamp (a 180-degree flick at 14400 counts/360 needs ~7200
+        /// its top speed (a 180-degree flick at 14400 counts/360 needs ~7200
         /// counts inside ~100 ms, far past what the velocity lane can
-        /// represent).</summary>
+        /// reach).</summary>
         public int MouseFlickX;
 
         /// <summary>Gyro mouse motion in exact mouse counts for this poll,
@@ -276,7 +283,9 @@
         /// value is calibrated counts, not a [-1..+1] deflection. Fractional
         /// because the sub-count part is what small rotations live in; the
         /// KBM controller carries the remainder. See
-        /// SourceCoercion.ReadGyroMouseCounts.</summary>
+        /// SourceCoercion.ReadGyroMouseCounts. A mouse row whose Average or
+        /// formula reads motion sends all of it here, a finger's and a
+        /// flick's too.</summary>
         public float MouseGyroX;
         public float MouseGyroY;
 
@@ -382,6 +391,11 @@
             return copy;
         }
 
+        /// <summary>The value farther from 0, and <paramref name="a"/> when
+        /// both are as far. In 64 bits, where the lowest value has a
+        /// distance too: Math.Abs throws on it.</summary>
+        private static int Farther(int a, int b) => Math.Abs((long)a) >= Math.Abs((long)b) ? a : b;
+
         /// <summary>
         /// Combines two KBM states. Keys and mouse buttons are OR'd.
         /// Mouse deltas take the largest magnitude value.
@@ -394,13 +408,13 @@
                 Keys1 = a.Keys1 | b.Keys1,
                 Keys2 = a.Keys2 | b.Keys2,
                 Keys3 = a.Keys3 | b.Keys3,
-                MouseDeltaX = Math.Abs(a.MouseDeltaX) >= Math.Abs(b.MouseDeltaX) ? a.MouseDeltaX : b.MouseDeltaX,
-                MouseDeltaY = Math.Abs(a.MouseDeltaY) >= Math.Abs(b.MouseDeltaY) ? a.MouseDeltaY : b.MouseDeltaY,
+                MouseDeltaX = Farther(a.MouseDeltaX, b.MouseDeltaX),
+                MouseDeltaY = Farther(a.MouseDeltaY, b.MouseDeltaY),
                 // Flick counts: max-abs like the deltas. Every device pass in
                 // a frame replays the SAME per-row counts (TickFlickStick's
                 // frame-sequence guard), so max-abs merges duplicates without
                 // double-counting.
-                MouseFlickX = Math.Abs(a.MouseFlickX) >= Math.Abs(b.MouseFlickX) ? a.MouseFlickX : b.MouseFlickX,
+                MouseFlickX = Farther(a.MouseFlickX, b.MouseFlickX),
                 // Counts SUM rather than taking the larger: two gyros aimed
                 // at one slot each contribute their real motion, the way two
                 // hands on one controller would.
@@ -413,13 +427,13 @@
                 // are no duplicates to merge away.
                 MouseStickCoastX = a.MouseStickCoastX + b.MouseStickCoastX,
                 MouseStickCoastY = a.MouseStickCoastY + b.MouseStickCoastY,
-                ScrollDelta = Math.Abs(a.ScrollDelta) >= Math.Abs(b.ScrollDelta) ? a.ScrollDelta : b.ScrollDelta,
+                ScrollDelta = Farther(a.ScrollDelta, b.ScrollDelta),
                 MouseButtons = (byte)(a.MouseButtons | b.MouseButtons),
-                PreDzMouseDeltaX = Math.Abs(a.PreDzMouseDeltaX) >= Math.Abs(b.PreDzMouseDeltaX) ? a.PreDzMouseDeltaX : b.PreDzMouseDeltaX,
-                PreDzMouseDeltaY = Math.Abs(a.PreDzMouseDeltaY) >= Math.Abs(b.PreDzMouseDeltaY) ? a.PreDzMouseDeltaY : b.PreDzMouseDeltaY,
-                PreDzScrollDelta = Math.Abs(a.PreDzScrollDelta) >= Math.Abs(b.PreDzScrollDelta) ? a.PreDzScrollDelta : b.PreDzScrollDelta,
-                ScrollDeltaH = Math.Abs(a.ScrollDeltaH) >= Math.Abs(b.ScrollDeltaH) ? a.ScrollDeltaH : b.ScrollDeltaH,
-                PreDzScrollDeltaH = Math.Abs(a.PreDzScrollDeltaH) >= Math.Abs(b.PreDzScrollDeltaH) ? a.PreDzScrollDeltaH : b.PreDzScrollDeltaH,
+                PreDzMouseDeltaX = (short)Farther(a.PreDzMouseDeltaX, b.PreDzMouseDeltaX),
+                PreDzMouseDeltaY = (short)Farther(a.PreDzMouseDeltaY, b.PreDzMouseDeltaY),
+                PreDzScrollDelta = (short)Farther(a.PreDzScrollDelta, b.PreDzScrollDelta),
+                ScrollDeltaH = Farther(a.ScrollDeltaH, b.ScrollDeltaH),
+                PreDzScrollDeltaH = (short)Farther(a.PreDzScrollDeltaH, b.PreDzScrollDeltaH),
                 // Absolute pointer: whichever side is tracking wins (only one
                 // IR-pointing device feeds a slot in practice). Per axis, so
                 // a mixed mapping's un-driven coordinate never masks the

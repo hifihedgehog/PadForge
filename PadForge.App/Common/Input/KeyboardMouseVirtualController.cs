@@ -172,15 +172,16 @@ namespace PadForge.Common.Input
             => seconds <= 0 ? 0f : (float)Math.Min(seconds, 0.05);
 
         /// <summary>Pixels one submit contributes for a stick deflection:
-        /// deflection fraction x full-scale px/s x dt. Pure, so the rate
+        /// deflection fraction x full-scale px/s x dt. The fraction is above
+        /// 1 when the card's Speed is. Pure, so the rate
         /// contract (time-based, poll-rate-independent, DS4Windows-scaled)
         /// is directly testable.</summary>
-        internal static float MouseStickPixels(short deflection, float dtSeconds)
+        internal static float MouseStickPixels(int deflection, float dtSeconds)
             => deflection / 32767.0f * MouseFullScalePxPerSec * dtSeconds;
 
         /// <summary>The scroll twin of <see cref="MouseStickPixels"/>, in
         /// wheel notches.</summary>
-        internal static float ScrollStickNotches(short deflection, float dtSeconds)
+        internal static float ScrollStickNotches(int deflection, float dtSeconds)
             => deflection / 32767.0f * ScrollFullScaleNotchesPerSec * dtSeconds;
 
         // SOCD cleaner (discussion #205, Snap Tap). Transforms the logical

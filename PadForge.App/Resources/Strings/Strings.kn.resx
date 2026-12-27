@@ -1302,7 +1302,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>ಎಂಜಿನ್ ಚಲಿಸುತ್ತಿರುವಾಗ, ಸಂಜೆಗೊಮ್ಮೆ ಬರುವ ಸಮಸ್ಯೆಗಾಗಿ, ರೆಕಾರ್ಡಿಂಗ್ ಹಿಡಿದಿಡುವ ಕೊನೆಯ ನಿಮಿಷವನ್ನು ಮೆಮೊರಿಯಲ್ಲಿ ಇರಿಸುತ್ತದೆ. ಕೊನೆಯ 60 ಸೆಕೆಂಡುಗಳನ್ನು ಉಳಿಸಿ ಅದನ್ನು ಉಳಿಸುವ ಮೊದಲು ನೀವು ಓದಲು ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>ಕೊನೆಯ 60 ಸೆಕೆಂಡುಗಳನ್ನು ಉಳಿಸಿ</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ಟೈಪ್ ಮಾಡಿದ ಅಕ್ಷರ ಮತ್ತು ಸಂಖ್ಯೆಗಳನ್ನು ಒಂದೇ ಕೀಯಾಗಿ ಬರೆಯಿರಿ</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ಯಾವುದೇ ಮ್ಯಾಪಿಂಗ್ ಅಥವಾ ಮ್ಯಾಕ್ರೋ ಓದದ ಅಕ್ಷರ ಮತ್ತು ಸಂಖ್ಯೆ ಕೀಲಿಗಳನ್ನು ರೆಕಾರ್ಡಿಂಗ್ ಒಂದೇ ಕೀ ಎಂದು ಬರೆಯುತ್ತದೆ, ಪ್ರತಿ ಒತ್ತುವಿಕೆ ತನ್ನದೇ ಸಮಯದಲ್ಲಿ. ಉಳಿದ ಎಲ್ಲಾ ಕೀಲಿಗಳು ಮತ್ತು ಮ್ಯಾಪಿಂಗ್ ಅಥವಾ ಮ್ಯಾಕ್ರೋ ಓದುವ ಪ್ರತಿ ಕೀ ಒತ್ತಿದಂತೆಯೇ ಬರೆಯಲ್ಪಡುತ್ತದೆ.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ಯಾವುದೇ ಮ್ಯಾಪಿಂಗ್, ಮ್ಯಾಕ್ರೋ ಅಥವಾ ಇತರ ಸೆಟ್ಟಿಂಗ್ ಓದದ ಅಕ್ಷರ ಮತ್ತು ಸಂಖ್ಯೆ ಕೀಲಿಗಳನ್ನು ರೆಕಾರ್ಡಿಂಗ್ ಒಂದೇ ಕೀ ಎಂದು ಬರೆಯುತ್ತದೆ, ಪ್ರತಿ ಒತ್ತುವಿಕೆ ತನ್ನದೇ ಸಮಯದಲ್ಲಿ. ಉಳಿದ ಎಲ್ಲಾ ಕೀಲಿಗಳು ಮತ್ತು ಮ್ಯಾಪಿಂಗ್, ಮ್ಯಾಕ್ರೋ ಅಥವಾ ಇತರ ಸೆಟ್ಟಿಂಗ್ ಓದುವ ಪ್ರತಿ ಕೀ ಒತ್ತಿದಂತೆಯೇ ಬರೆಯಲ್ಪಡುತ್ತದೆ.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>ಏನನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಬೇಕು, ಕೊನೆಯ 60 ಸೆಕೆಂಡುಗಳು, ಟೈಪ್ ಮಾಡಿದ ಅಕ್ಷರಗಳು</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಉಳಿಸಿ</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ನಿಮ್ಮ ಸಾಧನಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್ಸ್ ಈಗ ಇರುವಂತೆ, ಅದೇ ಪರಿಶೀಲನೆಯ ಮೂಲಕ.</value></data>
@@ -2470,7 +2470,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A ಅಥವಾ B ಯಲ್ಲಿ ಯಾವುದು ಹೆಚ್ಚು ಬಲವಾಗಿ ತಳ್ಳಲ್ಪಟ್ಟಿದೆಯೋ, ಚಿಹ್ನೆಯೊಂದಿಗೆ</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಲಾದ ಯಾವುದೇ ಸಾಧನದಿಂದ ಮೂಲವನ್ನು ಆರಿಸಿ.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ವಿರುದ್ಧ ದಿಕ್ಕು</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ಈ ಸ್ಟಿಕ್ ಅಕ್ಷದ ಧನಾತ್ಮಕ (+) ದಿಕ್ಕು ಮಾತ್ರ ಮ್ಯಾಪ್ ಆಗಿದೆ. ಋಣಾತ್ಮಕ (−) ದಿಕ್ಕಿಗೆ ವಿಲೋಮಗೊಳಿಸಿದ ಎರಡನೇ ಮೂಲವನ್ನು ಸೇರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ಈ ಸಾಲಿನ ಒಂದು ದಿಕ್ಕು ಮಾತ್ರ ಮ್ಯಾಪ್ ಆಗಿದೆ. ವಿರುದ್ಧ ದಿಕ್ಕಿಗೆ ಅದೇ ಇನ್‌ಪುಟ್ ಅನ್ನು ಮತ್ತೆ ಸೇರಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>ಮೊದಲ ಮೂಲ</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>ಎರಡನೇ ಮೂಲ</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>ಮೂರನೇ ಮೂಲ</value></data>
@@ -7198,7 +7198,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ ಇಲ್ಲ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಯಾವ ಡಿಸ್‌ಪ್ಲೇ ಕೂಡ ಸಂಪರ್ಕಿಸಿಲ್ಲ.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ಚಿತ್ರವಿಲ್ಲ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಚಿತ್ರವನ್ನು ಎನ್ಕೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಅದರಲ್ಲಿ Windows ನ N ಆವೃತ್ತಿ ಇದ್ದರೆ, ಅಲ್ಲಿ Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ಗೆ ಚಿತ್ರವನ್ನು ತಯಾರಿಸಲು ಆಗಲಿಲ್ಲ. ಅದರಲ್ಲಿ Windows ನ N ಆವೃತ್ತಿ ಇದ್ದರೆ, ಅಲ್ಲಿ Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ಚಿತ್ರ ಕೊನೆಗೊಂಡಿದೆ</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ಈ PC ಅದನ್ನು ತೋರಿಸಲಾಗದು</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ವೀಡಿಯೊಗಾಗಿ Windows ನ ಸ್ವಂತ ಡಿಕೋಡರ್ ಇಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. Windows ನ N ಆವೃತ್ತಿಯಲ್ಲಿ, Media Feature Pack ಸ್ಥಾಪಿಸಿ.</value></data>

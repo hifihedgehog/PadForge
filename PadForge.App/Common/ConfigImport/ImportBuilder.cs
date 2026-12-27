@@ -698,13 +698,15 @@ namespace PadForge.Common.ConfigImport
         }
 
         /// <summary>The input drives this output on this layer. Direction
-        /// outputs read negative through the source's output flip.</summary>
+        /// outputs read negative through the source's output flip, and a
+        /// direction of the gyro turns it by the half it names
+        /// (<see cref="GyroHalfGoesNegative"/>).</summary>
         public void Bind(string layer, ImportInput input, ImportOutput output, IReadOnlyList<ImportInput> gates = null,
             bool replacesNative = false)
         {
             var src = input.ToSource();
             if (output.Kind is ImportOutputKind.PadStick or ImportOutputKind.MouseAxis or ImportOutputKind.Wheel)
-                SetOutputDirection(src, output.Negative);
+                SetOutputDirection(src, output.Negative != GyroHalfGoesNegative(src, output.Target));
             var reads = new List<(string, string)> { input.Native };
             if (gates != null)
             {
@@ -792,6 +794,23 @@ namespace PadForge.Common.ConfigImport
                 src.Invert = negative;
         }
 
+        /// <summary>True for a direction of the gyro that moves
+        /// <paramref name="target"/> left or up by itself. A row reads a turn
+        /// both ways, whichever half the input names, so that half decides the
+        /// sign. The upper half moves the pointer left or up. It moves a
+        /// stick's X and the sideways wheel left, all but Gyro Pitch's
+        /// (SourceEvaluator.ShouldFlipForAxisFrame).</summary>
+        private static bool GyroHalfGoesNegative(MappingSource src, string target)
+        {
+            if (!src.HalfAxis || !SourceCoercion.IsGyroDescriptor(src.Descriptor)
+                || SourceCoercion.InvertConsumedByHalfAxisRead(src)) return false;
+            bool upper = target is "KbmMouseX" or "KbmMouseY"
+                || (target is "LeftThumbAxisX" or "RightThumbAxisX" or "KbmScrollH"
+                    && !SourceCoercion.IsGyroPitchAxisDescriptor(src.Descriptor));
+            // Invert still names the input's half here, the lower one.
+            return upper != src.Invert;
+        }
+
         /// <summary>Removes what an input does on a layer. On Base the
         /// bindings go. On another layer the input also stops inheriting
         /// Base.</summary>
@@ -854,35 +873,86 @@ namespace PadForge.Common.ConfigImport
         /// taking the larger one.</summary>
         public void SumRow(string target) => _sumRows.Add(target);
 
-        /// <summary>The layer activator an input makes: a button, a chord of
-        /// two with a gate for a third, or an axis read past its threshold.</summary>
-        public static ShiftActivator ActivatorFor(IReadOnlyList<ImportInput> inputs, string mode, string layer)
+        /// <summary>The inputs an activator reads for a combo, its own one
+        /// first, or null when it cannot read them all. An activator reads
+        /// four. An input that counts only with a second read
+        /// (<see cref="ImportInput.Gate"/>), a touchpad's diagonal, is two of
+        /// them. Only the activator's own input has fields for a direction and
+        /// a threshold, so an axis in a combo is that input and the others are
+        /// its gates. Its zone takes one of the gates and reads by itself, so
+        /// with two more inputs the zone alone is the last of a chord. A gate
+        /// and a chord's inputs behind the second read the activator's own
+        /// device, and only a chord's second input names another. So a combo
+        /// over two devices is a chord on the device with more of its inputs,
+        /// or with a button, and the other device has one of them.</summary>
+        private static List<ImportInput> ActivatorInputs(IReadOnlyList<ImportInput> inputs, out bool axis)
         {
+            var all = inputs.SelectMany(i => i.Gate.Length == 0 ? new[] { i }
+                : new[] { i, new ImportInput { Descriptor = i.Gate, DeviceGuid = i.DeviceGuid } }).ToList();
+            axis = false;
+            if (all.Count is 0 or > 4) return null;
+            var own = all.GroupBy(i => i.DeviceGuid).OrderByDescending(g => g.Count()).ThenBy(g => g.First().IsAnalog).First().ToList();
+            bool oneDevice = own.Count == all.Count, two = all.Count < 3;
+            if (all.Count - own.Count > 1) return null;
+            all = oneDevice
+                ? all.OrderBy(i => !i.IsAnalog ? 2 : i.Band.Length == 0 ? 0 : two ? 1 : 3).ToList()
+                : own.Take(1).Concat(all.Except(own)).Concat(own.Skip(1)).ToList();
+            axis = oneDevice && all[0].IsAnalog && (two || all[0].Band.Length == 0);
+            return all;
+        }
+
+        /// <summary>Whether one activator can read a combo.</summary>
+        public static bool ActivatorReads(IReadOnlyList<ImportInput> inputs) => ActivatorInputs(inputs, out _) != null;
+
+        /// <summary>The layer activator an input or a combo makes: a button, a
+        /// chord, or an axis read past its threshold, with a gate for each
+        /// further input. Null for a combo no activator can read
+        /// (<see cref="ActivatorInputs"/>).</summary>
+        public static ShiftActivator ActivatorFor(IReadOnlyList<ImportInput> combo, string mode, string layer)
+        {
+            // A gate and a chord's inputs are a text alone, in which letters
+            // before the name of a mouse's axis or of a turn are the half that
+            // is read.
+            static string Read(ImportInput input) => input.Band.Length > 0 ? input.Band
+                : input.HalfAxis && (input.IsMouse || SourceCoercion.IsGyroDescriptor(input.Descriptor))
+                    ? (input.Invert ? "IH" : "H") + input.Descriptor
+                : input.Descriptor;
+            if (ActivatorInputs(combo, out bool axis) is not { } inputs) return null;
+            string Further(int i) => i < inputs.Count ? Read(inputs[i]) : "";
             var first = inputs[0];
             var act = new ShiftActivator
             {
                 DeviceGuid = first.DeviceGuid ?? "",
-                Descriptor = first.Descriptor,
+                Descriptor = axis || inputs.Count == 1 ? first.Descriptor : Read(first),
                 Mode = mode,
                 LayerMask = layer,
             };
-            if (first.Gate.Length > 0) act.GateDescriptor = first.Gate;
             if (first.Band.Length > 0) act.GateDescriptor = first.Band;
-            if (first.IsAnalog)
+            if (axis)
             {
                 act.Kind = "Axis";
                 act.AxisHalf = first.HalfAxis;
                 act.AxisInvert = first.Invert;
+                // Without a zone an axis counts from half of its way, which is
+                // 250 degrees a second for a gyro. A turn counts from the 45
+                // degrees a second at which it presses a row, 9 percent of the
+                // 500 that fill its axis.
                 if (first.DeadZone > 0) act.AxisThreshold = first.DeadZone / 100.0;
-                if (inputs.Count > 1) act.GateDescriptor = inputs[1].Descriptor;
-                if (inputs.Count > 2) act.Gate2Descriptor = inputs[2].Descriptor;
+                else if (SourceCoercion.IsGyroDescriptor(first.Descriptor)
+                    && !SourceCoercion.IsGravityTiltFamilyDescriptor(first.Descriptor))
+                    act.AxisThreshold = 45.0 / 500;
+                int next = 1;
+                if (first.Band.Length == 0) act.GateDescriptor = Further(next++);
+                act.Gate2Descriptor = Further(next++);
+                act.Gate3Descriptor = Further(next);
             }
             else if (inputs.Count > 1)
             {
                 act.Kind = "Chord";
                 act.ChordSecondDeviceGuid = inputs[1].DeviceGuid ?? "";
-                act.ChordSecondDescriptor = inputs[1].Descriptor;
-                if (inputs.Count > 2) act.Gate2Descriptor = inputs[2].Descriptor;
+                act.ChordSecondDescriptor = Further(1);
+                act.Gate2Descriptor = Further(2);
+                act.Gate3Descriptor = Further(3);
             }
             return act;
         }
@@ -1285,9 +1355,13 @@ namespace PadForge.Common.ConfigImport
             }
 
             // Two activators that read alike are one: abstract sources make a
-            // file's two controllers the same input.
+            // file's two controllers the same input. Everything that says when
+            // the layer opens is part of that, so two directions of one stick
+            // or a tap and a long press of one button are two.
             var activators = _activators
-                .GroupBy(a => (a.Descriptor, a.DeviceGuid, a.Mode, a.LayerMask, a.HostLayerMask, a.Kind, a.ChordSecondDescriptor))
+                .GroupBy(a => (a.Descriptor, a.DeviceGuid, a.Mode, a.LayerMask, a.HostLayerMask, a.Kind,
+                    a.ChordSecondDescriptor, a.ChordSecondDeviceGuid, a.GateDescriptor, a.Gate2Descriptor, a.Gate3Descriptor,
+                    a.AxisHalf, a.AxisInvert, a.AxisThreshold, a.DelayMs, a.DoublePressMs, a.FireOnRelease))
                 .Select(g => g.First())
                 .ToList();
 

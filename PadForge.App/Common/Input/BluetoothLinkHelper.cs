@@ -335,6 +335,15 @@ namespace PadForge.Common.Input
         public static bool IsJoyConPair(ushort vendorId, ushort productId)
             => vendorId == 0x057E && productId == 0x2008;
 
+        /// <summary>That pair with both halves in the charging grip, on its
+        /// cable. SDL gives it the same ids and path, and the bus in its GUID
+        /// tells: Bluetooth when a half is wireless, USB when neither is
+        /// (SDL_hidapijoystick.c:1315-1319, 1154-1159). A pair with no GUID on
+        /// record counts as wireless.</summary>
+        public static bool IsDockedJoyConPair(ushort vendorId, ushort productId, string sdlGuid)
+            => IsJoyConPair(vendorId, productId)
+               && Recording.RecorderReaderPlan.Bus(sdlGuid) == Recording.RecorderReaderPlan.BusUsb;
+
         /// <summary>The Switch 2 family, mirroring SDL usb_ids.h:202-206 in
         /// full (Joy-Con 2 L/R/pair, Pro 2, NSO GameCube), never a hand-picked
         /// subset.</summary>

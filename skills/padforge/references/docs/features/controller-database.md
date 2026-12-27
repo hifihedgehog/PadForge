@@ -6,7 +6,7 @@
 PadForge reads gamepads through SDL, which knows a controller's layout from a mapping: one row that says which button is A, which axis is the left stick, and so on. SDL carries its own rows, PadForge's build adds the community SDL_GameControllerDB, and you can download newer community rows or add your own. The panel of a gamepad or joystick shows which row it reads through.
 
 <!-- SCREENSHOT: devices-sdl-mapping -->
-![The SDL Mapping card of a DualSense with More open. SDL’s own driver reads this controller, so its mapping has “*” for a name](https://padforge.org/docs/images/devices-sdl-mapping.png)
+![The SDL Mapping card of a DualSense with More open](https://padforge.org/docs/images/devices-sdl-mapping.png)
 
 ---
 

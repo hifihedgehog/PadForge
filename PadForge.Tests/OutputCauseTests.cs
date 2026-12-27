@@ -176,6 +176,50 @@ namespace PadForge.Tests
             Assert.True(im.CombinedKbmCauses[0].Key(F14).IsOwn);
         }
 
+        /// <summary>A row with an Only While input goes out while that input
+        /// is held, so a program that holds it feeds the row, with the
+        /// person's own button down. A program that holds another input does
+        /// not.</summary>
+        [Theory]
+        [InlineData("Button 3", "", 9)]
+        [InlineData("IButton 3", "", 9)]
+        [InlineData("", "Button 3", 9)]
+        [InlineData("Button 4", "Button 5", 0)]
+        public void ARowThatWaitsForWhatAProgramHolds_IsTheProgramsToo(string onlyWhile, string second, int session)
+        {
+            var im = new InputManager();
+            var set = new MappingSet();
+            set.Rows.Add(Row(Key(F13), Pad.ToString(), "Button 0"));
+            set.Rows.Add(Row(Key(F14), Pad.ToString(), "Button 0"));
+            (set.Rows[1].Sources[0].GateDescriptor, set.Rows[1].Sources[0].Gate2Descriptor) = (onlyWhile, second);
+            ControlHolds.Publish(new Dictionary<Guid, ControlHolds.DeviceHolds>
+            {
+                [Pad] = new ControlHolds.DeviceHolds(new[] { (3, true) }, null, null) { Owner = 9 },
+            });
+            im.NoteProgramMarks(OwnPad(), State(0));
+            im.WorkOutSlotCauses(0, set, new[] { Pad });
+            Assert.True(im.CombinedKbmCauses[0].Key(F13).IsOwn);
+            Assert.Equal((session == 0, session), (im.CombinedKbmCauses[0].Key(F14).IsOwn, im.CombinedKbmCauses[0].Key(F14).Session));
+        }
+
+        /// <summary>A mouse can steer while an input of another device is held.
+        /// Where that device is a program's, so is the row.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AMouseThatSteersByAnInputOfAProgramsDevice_IsTheProgramsToo(bool programs)
+        {
+            var im = new InputManager();
+            var set = new MappingSet();
+            set.Rows.Add(Row(Key(F13), Pad.ToString(), "Mouse Travel X"));
+            set.Rows[0].Sources[0].GateDescriptor = "Button 0";
+            set.Rows[0].Sources[0].ParamTravelSteerDeviceGuid = (programs ? Script : Pad).ToString();
+            im.NoteProgramMarks(OwnPad(), State(0));
+            im.NoteProgramMarks(ProgramPad(8), State(0));
+            im.WorkOutSlotCauses(0, set, new[] { Pad, Script });
+            Assert.Equal(!programs, im.CombinedKbmCauses[0].Key(F13).IsOwn);
+        }
+
         /// <summary>A device a program feeds costs the poll thread no
         /// allocation per pass: the devices of a slot come as a list, and
         /// "(Any Device)" rows read every one of them.</summary>
@@ -332,6 +376,76 @@ namespace PadForge.Tests
             im.WorkOutSlotCauses(0, set, both);
             Assert.True(im.CombinedKbmCauses[0].Key(F18).IsOwn);
         }
+
+        /// <summary>A layer that a program's input helps to hold is the
+        /// program's, wherever the layer reads that input: a chord's second
+        /// input and a Cycle's Previous on the device they name, and on every
+        /// device of the controller when they are picked from "(Any Device)".
+        /// One with a number and no device is an input of the first one's
+        /// device.</summary>
+        [Theory]
+        [InlineData(false, true, "Button 1", true)]
+        [InlineData(false, false, "Gamepad ButtonB", true)]
+        [InlineData(false, false, "Button 1", false)]
+        [InlineData(true, true, "Button 1", true)]
+        [InlineData(true, false, "Gamepad ButtonB", true)]
+        [InlineData(true, false, "Button 1", false)]
+        public void ALayersOtherInput_IsTheProgramsWhereTheLayerReadsIt(bool previous, bool named, string input, bool programs)
+        {
+            var im = new InputManager();
+            var set = new MappingSet();
+            set.Rows.Add(Row(Key(F18), Pad.ToString(), "Button 0"));
+            var act = new ShiftActivator { DeviceGuid = Pad.ToString(), Descriptor = "Button 2", Mode = "Toggle" };
+            string device = named ? Script.ToString() : "";
+            if (previous) (act.CyclePrevDeviceGuid, act.CyclePrevDescriptor) = (device, input);
+            else (act.ChordSecondDeviceGuid, act.ChordSecondDescriptor) = (device, input);
+            set.ShiftActivators.Add(act);
+            var rtType = typeof(InputManager).GetNestedType("ShiftRuntime", BindingFlags.NonPublic);
+            object rt = Activator.CreateInstance(rtType, true);
+            rtType.GetMethod("EnsureSize").Invoke(rt, new object[] { 1 });
+            ((bool[])rtType.GetField("ToggleOn").GetValue(rt))[0] = true;
+            ShiftRuntimes.SetValue(rt, 0);
+
+            im.NoteProgramMarks(OwnPad(), State(0, 2));
+            im.NoteProgramMarks(ProgramPad(3), State(1));
+            im.WorkOutSlotCauses(0, set, new[] { Pad, Script });
+            Assert.Equal(programs, !im.CombinedKbmCauses[0].Key(F18).IsOwn);
+        }
+
+        /// <summary>A program holds one button of the person's own controller.
+        /// A layer that asks for that button beside its own input is the
+        /// program's.</summary>
+        [Theory]
+        [InlineData(nameof(ShiftActivator.GateDescriptor))]
+        [InlineData(nameof(ShiftActivator.Gate2Descriptor))]
+        [InlineData(nameof(ShiftActivator.Gate3Descriptor))]
+        public void ALayersFurtherInput_IsTheProgramsToo(string further)
+        {
+            var im = new InputManager();
+            var set = new MappingSet();
+            set.Rows.Add(Row(Key(F18), Pad.ToString(), "Button 0"));
+            var act = new ShiftActivator { DeviceGuid = Pad.ToString(), Kind = "Axis", Descriptor = "Button 2", Mode = "Toggle" };
+            set.ShiftActivators.Add(act);
+            var rtType = typeof(InputManager).GetNestedType("ShiftRuntime", BindingFlags.NonPublic);
+            object rt = Activator.CreateInstance(rtType, true);
+            rtType.GetMethod("EnsureSize").Invoke(rt, new object[] { 1 });
+            ((bool[])rtType.GetField("ToggleOn").GetValue(rt))[0] = true;
+            ShiftRuntimes.SetValue(rt, 0);
+            ControlHolds.Publish(new Dictionary<Guid, ControlHolds.DeviceHolds>
+            {
+                [Pad] = new ControlHolds.DeviceHolds(new[] { (1, true) }, null, null) { Owner = 3 },
+            });
+
+            bool Programs()
+            {
+                NextPass(im, State(0, 2), set);
+                return !im.CombinedKbmCauses[0].Key(F18).IsOwn;
+            }
+            Assert.False(Programs());
+            typeof(ShiftActivator).GetProperty(further).SetValue(act, "Button 1");
+            Assert.True(Programs());
+        }
+
             // ── The notices ──
 
         [Fact]

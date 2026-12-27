@@ -1407,7 +1407,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>While the engine runs, holds in memory the last minute of what a recording holds, for a problem that comes once an evening. Save the Last 60 Seconds opens it for you to read before you save it.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Save the Last 60 Seconds</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Write Typed Letters and Numbers as One Key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>A recording writes the letter and number keys that no mapping or macro reads as one key, each press at its own time. Every other key, and every key a mapping or macro reads, is written as pressed.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>A recording writes the letter and number keys that no mapping, macro or other setting reads as one key, each press at its own time. Every other key, and every key a mapping, macro or other setting reads, is written as pressed.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>What to record, the last 60 seconds, typed letters</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Save a Snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, your devices and settings as they are now, through the same review.</value></data>
@@ -2607,7 +2607,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Whichever of A or B is pushed harder, with sign</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pick the source from any device assigned to this slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Opposite Direction</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Only the positive (+) direction of this stick axis is mapped. Click to add an inverted second source for the negative (−) direction.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Only one direction of this row is mapped. Click to add the same input again for the opposite direction.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>First source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Second source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Third source</value></data>
@@ -7403,7 +7403,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No Display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} has no display attached.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>No Picture</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not encode the picture. If it has an N edition of Windows, install the Media Feature Pack there.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not send the picture. If it has an N edition of Windows, install the Media Feature Pack there.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>The Picture Has Ended</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.</value></data>

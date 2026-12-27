@@ -16,6 +16,8 @@ using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Engine.Privacy;
 using PadForge.Engine.Recording;
+using PadForge.Services.Automation;
+using PadForge.Services.Plugins;
 using PadForge.ViewModels;
 
 namespace PadForge.Services
@@ -435,7 +437,7 @@ namespace PadForge.Services
                 RecordingCodec.AppendFact(sb, "fingers", string.Join(",", fingers));
 
             var live = device.Device;
-            RecordingCodec.AppendFact(sb, "rumble", device.HasForceFeedback || device.HasPeripheralHaptics ? 1 : 0);
+            RecordingCodec.AppendFact(sb, "rumble", InputManager.PlaysForces(device) || device.HasPeripheralHaptics ? 1 : 0);
             RecordingCodec.AppendFact(sb, "triggers", device.HasRumbleTriggers ? 1 : 0);
             RecordingCodec.AppendFact(sb, "gamepad", live != null && live.GamepadHandle != IntPtr.Zero ? 1 : 0);
             RecordingCodec.AppendFact(sb, "raw", device.ForceRawJoystickMode ? 1 : 0);
@@ -639,13 +641,20 @@ namespace PadForge.Services
         }
 
         // ─────────────────────────────────────────────
-        //  The keys a mapping or a macro reads
+        //  The keys something reads
         // ─────────────────────────────────────────────
 
+        /// <summary>The settings of the plugins that run. A test gives its
+        /// own.</summary>
+        internal virtual IEnumerable<PluginSettingSet> PluginSettings()
+            => PluginsController.Current?.Manager.Snapshot().Select(run => run.Settings) ?? Enumerable.Empty<PluginSettingSet>();
+
         /// <summary>
-        /// The key indexes of a keyboard that a mapping row, a layer's
-        /// input, a menu or a macro names, as 256 bits, or an analog
-        /// keyboard's key codes the same way, as many as there are codes.
+        /// The key indexes of a keyboard that something reads: a mapping row, a
+        /// layer's input, a menu, a macro and its formula, the gyro's inputs, a
+        /// trigger's activator, a mouse gesture's own input, the audio's
+        /// button, a profile shortcut or a plugin's input. As 256 bits, or an
+        /// analog keyboard's key codes the same way, as many as there are codes.
         /// With the switch that hides typed letters and numbers on, the keys
         /// set here are still written as pressed.
         /// </summary>
@@ -677,11 +686,53 @@ namespace PadForge.Services
                             if (!analog) KeyUse.Set(bits, entry.RawButton);
                             else if (SourceCoercion.TryParseAnalogKey(entry.SourceDescriptor, out int code)) KeyUse.Set(bits, code);
                         }
+                        // A formula holds a button by its number.
                         foreach (var variable in Snapshot(new List<MacroExpressionVariable>(macro.TriggerExpressionVariables)))
-                            if (variable != null) KeyUse.Collect(variable, guid, bits, word);
+                            if (!analog && variable?.DeviceGuid == keyboard.InstanceGuid) KeyUse.Set(bits, variable.RawButton);
                     }
                 }
             }
+
+            var slots = new HashSet<int>();
+            // With no device named an input is read on every device of its
+            // controller (InputManager.ActivationHeld).
+            void ReadsOn(int slot, string device, string input)
+            {
+                if (string.IsNullOrEmpty(device) ? slots.Contains(slot) : string.Equals(device, guid, StringComparison.OrdinalIgnoreCase))
+                    KeyUse.Named(input, bits, word);
+            }
+            var settings = SettingsManager.UserSettings;
+            if (settings != null)
+                lock (settings.SyncRoot)
+                {
+                    slots.UnionWith(settings.Items.Where(row => row?.InstanceGuid == keyboard.InstanceGuid).Select(row => row.MapTo));
+                    foreach (var row in settings.Items)
+                    {
+                        if (row == null || row.MapTo < 0 || row.GetPadSetting() is not { } pad) continue;
+                        ReadsOn(row.MapTo, pad.GyroAimEngageDeviceGuid, pad.GyroAimEngageButton);
+                        ReadsOn(row.MapTo, null, pad.GyroActivation);
+                        ReadsOn(row.MapTo, pad.LeftTriggerRouteActivatorDeviceGuid, pad.LeftTriggerRouteActivator);
+                        ReadsOn(row.MapTo, pad.RightTriggerRouteActivatorDeviceGuid, pad.RightTriggerRouteActivator);
+                        if (pad.MouseGestureSettings is not { } gestures) continue;
+                        foreach (var gesture in gestures)
+                            ReadsOn(row.MapTo, gesture?.Settings?.CustomEngageDeviceGuid, gesture?.Settings?.CustomEngageButton);
+                    }
+                }
+            if (Main?.Pads is { } pads)
+                foreach (var pad in pads)
+                    foreach (var config in pad.PerDeviceSlotConfigs.Values)
+                        ReadsOn(pad.PadIndex, config?.AudioMirrorEngageDeviceGuid, config?.AudioMirrorEngageButton);
+            if (!analog && SettingsManager.GlobalMacros is { } shortcuts && SettingsManager.UserDevices is { } devices)
+                lock (devices.SyncRoot)
+                    foreach (var shortcut in shortcuts)
+                        foreach (var entry in shortcut?.TriggerEntries ?? Array.Empty<TriggerButtonEntry>())
+                            if (entry is { IsAxis: false, PovIndex: < 0 } && InputManager.ReadsOn(keyboard, shortcut, entry, devices.Items))
+                                KeyUse.Set(bits, entry.ButtonIndex);
+            string id = AutomationDevices.IdOf(keyboard.InstanceGuid) + " ";
+            foreach (var plugin in PluginSettings())
+                foreach (var setting in plugin.Declarations())
+                    if (setting.Kind == PluginSettingKind.Input && plugin.ValueOf(setting.Device, setting.Key) is { } input
+                        && input.StartsWith(id, StringComparison.Ordinal)) KeyUse.Named(input.Substring(id.Length), bits, word);
             return bits;
         }
 
@@ -715,6 +766,14 @@ namespace PadForge.Services
             internal static void Set(ulong[] bits, int index)
             {
                 if ((uint)index < (uint)bits.Length * 64) bits[index >> 6] |= 1UL << (index & 63);
+            }
+
+            /// <summary>Sets the keys a text names.</summary>
+            internal static void Named(string text, ulong[] bits, Regex word)
+            {
+                if (string.IsNullOrEmpty(text)) return;
+                foreach (Match match in word.Matches(text))
+                    if (int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int index)) Set(bits, index);
             }
 
             internal static void Collect(object root, string deviceGuid, ulong[] bits, Regex word = null)
@@ -782,9 +841,7 @@ namespace PadForge.Services
                 // An input beside another device's GUID alone is that
                 // device's. Beside this one's, or beside none, it counts.
                 if (texts == null || (namesOther && !namesDevice)) return;
-                foreach (string text in texts)
-                    foreach (Match match in word.Matches(text))
-                        if (int.TryParse(match.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int index)) Set(bits, index);
+                foreach (string text in texts) Named(text, bits, word);
             }
         }
 

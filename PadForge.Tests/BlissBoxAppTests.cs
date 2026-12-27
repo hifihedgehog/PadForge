@@ -1131,7 +1131,7 @@ namespace PadForge.Tests
             int gate = phase.IndexOf("if (!System.Threading.Monitor.TryEnter(ud.OutputSync)) return false;", StringComparison.Ordinal);
             int stop = phase.IndexOf("try { stopped = wrapper.StopSdlRumble(); }", StringComparison.Ordinal);
             Assert.True(gate > 0 && stop > gate);
-            Assert.Contains("lock (ud.OutputSync)\n                                {\n                                    // Again under the gate, which a relayed\n                                    // frame may have held past the quiesce.\n                                    if (_inputManager?.OutputsQuiesced == true && (left != 0 || right != 0)) return;\n                                    if (left != 0 || right != 0) dev.SetRumble(left, right);",
+            Assert.Contains("lock (ud.OutputSync)\n                                {\n                                    // Again under the gate, which a relayed\n                                    // frame may have held past the quiesce.\n                                    if (_inputManager?.OutputsQuiesced == true && (left != 0 || right != 0)) return;\n                                    taken = left != 0 || right != 0 ? dev.SetRumble(left, right) : dev.StopRumble();",
                 Repo("PadForge.App", "Services", "InputService.cs"));
         }
 
@@ -1241,11 +1241,11 @@ namespace PadForge.Tests
             // A Remote Link peer's row has no port on this PC, so it takes the
             // owner's shape: its pressure axes rest at 0 while the owner reads
             // the port raw. The owner sends no object list for a joystick, so
-            // the peer's names for axes 2 and 5 are a gamepad's triggers
-            // whatever the pad is, and a DualShock's axes there are centered on
-            // the owner. From an owner that sends no rest mask (the device
-            // list's v10 tail), the peer counts them centered too, as it does
-            // for every raw joystick.
+            // the peer names its axes by their numbers. Axes 2 and 5 are the
+            // triggers of some controllers, and a DualShock's axes there are
+            // centered on the owner. From an owner that sends no rest mask (the
+            // device list's v10 tail), the peer counts them centered too, as it
+            // does for every raw joystick.
             UserDevice Row(int type, byte? mask = null)
             {
                 var device = new PadForge.Engine.RemoteLink.RemotePeerDevice(new PadForge.Engine.RemoteLink.RemotePeerDeviceInfo
@@ -1266,7 +1266,7 @@ namespace PadForge.Tests
                 };
             }
             var raw = Row(InputDeviceType.Joystick);
-            Assert.Contains(raw.DeviceObjects, item => item.InputIndex == 2 && item.Name == "Left Trigger");
+            Assert.Contains(raw.DeviceObjects, item => item.InputIndex == 2 && item.Name == "Axis 2");
             Assert.True(InputManager.AxisRestsAtZero("Axis 8", raw));
             Assert.False(InputManager.AxisRestsAtZero("Axis 2", raw));
             Assert.False(InputManager.AxisRestsAtZero("Axis 0", raw));
@@ -1540,13 +1540,13 @@ namespace PadForge.Tests
             Assert.Contains("            UpdateDevicePanelLines(selected, ud);\n            if (ShowsNoRawState(devVm, selected, ud)) return;\n\n            // Build the structural layout from cached capabilities.", code);
             // Identify hands back the level the row's snapshot holds, which a
             // Remote Link peer's steady level would otherwise lose.
-            Assert.Contains("                        Buzz(65535, 65535);\n                        await System.Threading.Tasks.Task.Delay(500).ConfigureAwait(false);\n                        Restore();", code);
+            Assert.Contains("                        Buzz(65535, 65535);\n                        await System.Threading.Tasks.Task.Delay(500).ConfigureAwait(false);\n                        await End().ConfigureAwait(false);", code);
             // SDL resends its last level every 2 s (SDL_joystick.c), so on an
             // Xbox One+ pad the level goes through the raw writer after an SDL
             // stop, under the gate relayed frames take.
             Assert.Contains("bool impulse = !peer && !padix && !blissBox", code);
             Assert.Contains("lock (row.OutputSync)", code);
-            Assert.Contains("Buzz(0, 0);\n                                ushort lt = fs?.LeftTriggerMotorSpeed ?? 0, rt = fs?.RightTriggerMotorSpeed ?? 0;\n                                if (_inputManager?.OutputsQuiesced == true && (left | right | lt | rt) != 0) return;\n                                PadForge.Common.Input.XboxImpulseHidWriter.Write(row, left, right, lt, rt, force: true);", code);
+            Assert.Contains("Buzz(0, 0);\n                                ushort lt = fs?.LeftTriggerMotorSpeed ?? 0, rt = fs?.RightTriggerMotorSpeed ?? 0;\n                                if (_inputManager?.OutputsQuiesced == true && (left | right | lt | rt) != 0) return;\n                                taken &= PadForge.Common.Input.XboxImpulseHidWriter.Write(row, left, right, lt, rt, force: true);", code);
             // A row removed during the last pulse gets a stop, as does a peer
             // row, whose level belongs to the relay.
             Assert.Contains("if (row == null || peer) { Buzz(0, 0); return; }", code);
@@ -1760,8 +1760,8 @@ namespace PadForge.Tests
             Assert.Contains("bool padix = !peer && PadForge.Engine.PadixConverterIdentity", code);
             Assert.Contains("bool blissBox = !peer && PadForge.Engine.Common.BlissBox.BlissBoxApi", code);
             // The train goes through the relay instead, and ends with a stop
-            // that drops the relay's record.
-            Assert.Contains("if (peer)\n                            {\n                                PadForge.Common.Input.RemoteLinkOutputRouter.ShipIdentify(\n                                    ud.DevicePath, left, right);", code);
+            // the relay records.
+            Assert.Contains("if (peer)\n                            {\n                                taken = PadForge.Common.Input.RemoteLinkOutputRouter.ShipIdentify(\n                                    ud.DevicePath, left, right);", code);
             Assert.Contains("if (row == null || peer) { Buzz(0, 0); return; }", code);
         }
 

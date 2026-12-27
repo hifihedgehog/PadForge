@@ -68,11 +68,14 @@ namespace PadForge.Tests
             Assert.Equal(0.75f, v, precision: 5);
         }
 
+        /// <summary>On a stick the brightness pushes one way from rest, and
+        /// Invert turns it to the other.</summary>
         [Fact]
         public void BipolarRead_IsUnipolarIntensity()
         {
             float v = SourceCoercion.EvaluateForBipolarAxisTarget(State(0.8f), Src());
             Assert.Equal(0.8f, v, precision: 5);
+            Assert.Equal(-0.8f, SourceCoercion.EvaluateForBipolarAxisTarget(State(0.8f), Src(invert: true)), precision: 5);
         }
 
         [Fact]

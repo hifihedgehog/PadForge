@@ -416,12 +416,20 @@ namespace PadForge.Tests
                 var sticks = gamepad.Pad.GetSteerableSticks();
                 Assert.False(RecorderService.IsVirtualWheelSteeringRow(gamepad.Row(sticks[0].XTarget)));
             }
-            // A wheel whose own axis is on none of its sticks has no
-            // steering row: the T80's stick reads Rx, and its wheel X.
-            using (var t80 = new MouseSession(VirtualControllerType.Extended, "thrustmaster-t80"))
-            {
-                Assert.All(t80.Pad.Mappings, m => Assert.False(RecorderService.IsVirtualWheelSteeringRow(m)));
-            }
+        }
+
+        /// <summary>A wheel that declares no stick for its own axis has it on
+        /// the page's first stick: the T80 declares another pair of axes as
+        /// one, and the Driving Force none.</summary>
+        [Theory]
+        [InlineData("thrustmaster-t80")]
+        [InlineData("logitech-driving-force")]
+        public void AWheelThatDeclaresNoStickForItsAxis_RecordsMouseTravelX(string preset)
+        {
+            using var session = new MouseSession(VirtualControllerType.Extended, preset);
+            var stick = session.Pad.GetSteerableSticks()[0];
+            Assert.Equal(new[] { stick.XTarget }, session.Pad.Mappings.Where(RecorderService.IsVirtualWheelSteeringRow).Select(m => m.TargetSettingName));
+            Assert.Equal("Mouse Travel X", session.Record(stick.XTarget, 0, 65535));
         }
     }
 }

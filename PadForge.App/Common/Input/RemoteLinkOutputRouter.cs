@@ -16,12 +16,19 @@ namespace PadForge.Common.Input
             public readonly RemotePeerDevice Owner;
             public readonly string DeviceId;
             internal readonly object Gate = new();
-            internal byte[] Sony;
-            internal (ushort, ushort, ushort, ushort, int, bool)? Vibration;
+            internal readonly HeldFrame Vibration = new(), Wheel = new(), Sony = new(firstGapMs: 60);
+            /// <summary>The player's number, the guide light and the color of a
+            /// PS Move's sphere.</summary>
+            internal readonly HeldFrame Number = new(), GuideLight = new(), Sphere = new(firstGapMs: 60);
+            /// <summary>What the last frames set going: the slots' level or
+            /// force, a pulse of Identify, and a wheel's force, condition or
+            /// centering.</summary>
+            internal bool Runs, Pulses, WheelRuns;
             /// <summary>The Falcon settings the last Vibration frame carried
             /// (#521), null for any other device.</summary>
             internal OutputEffectCodec.FalconTail? Falcon;
-            internal byte[] Wheel;
+            /// <summary>The auto-center level of the last Wheel frame.</summary>
+            internal int WheelAc;
             internal (float Hz, float Amp)? Tone;
             internal int? Player;
             internal int? Guide;
@@ -30,6 +37,9 @@ namespace PadForge.Common.Input
             internal long RingConDemandMs;
             internal long IrDemandMs;
             internal long MidiInputDemandMs;
+            /// <summary>The other PC reads the steady force a wave swings
+            /// around (<see cref="LinkConnectionLifetime.PeerReadsWavePlacement"/>).</summary>
+            internal bool ReadsWavePlacement => Connection?.PeerReadsWavePlacement != false;
             internal Target(string fingerprint, byte slot, LinkConnectionLifetime connection, RemotePeerDevice owner)
             {
                 Fingerprint = fingerprint;
@@ -40,7 +50,65 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>
+        /// The last frame of a kind sent to a device, and when it goes out
+        /// again. The link has no acknowledgement and no retry, so a frame can
+        /// be lost and nobody learns of it. While a force moves, its next frame
+        /// makes up for that. The last one after a change has none behind it, a
+        /// stop above all, so it goes out three times more: 20, 60 and 140 ms
+        /// after the change.
+        /// </summary>
+        /// <param name="firstGapMs">How long the frame waits before the first
+        /// of the three. The frames of a Sony pad or a PS Move whose light
+        /// moves follow each other 31 to 47 ms apart (UserEffectsDispatcher), so
+        /// the last one waits 60 ms and goes out after 60, 100 and 180
+        /// ms.</param>
+        internal sealed class HeldFrame(int firstGapMs = 20)
+        {
+            private const int Times = 3;
+            private readonly int[] _gapsMs = [firstGapMs, 40, 80];
+            internal byte[] Sent { get; private set; }
+            private long _sentAt, _restsUntil;
+            private int _repeats = Times;
+
+            /// <summary>One of the three is still to go out.</summary>
+            internal bool Repeats => _repeats < Times;
+
+            /// <summary>The link refused a frame a moment ago
+            /// (<see cref="Refused"/>).</summary>
+            internal bool Rests(long now) => now < _restsUntil;
+
+            /// <summary>Whether the frame goes out again now: one of the three,
+            /// or its renewal each <paramref name="renewMs"/>, where 0 is
+            /// none.</summary>
+            internal bool IsDue(long now, int renewMs)
+                => !Rests(now) && (Repeats && now - _sentAt >= _gapsMs[_repeats] || renewMs > 0 && now - _sentAt >= renewMs);
+
+            internal void Changed(byte[] frame, long now)
+            {
+                Sent = frame;
+                _sentAt = now;
+                _restsUntil = 0;
+                _repeats = 0;
+            }
+
+            internal void SentAgain(long now)
+            {
+                _sentAt = now;
+                if (Repeats) _repeats++;
+            }
+
+            /// <summary>The link refuses a frame while the network adapter is
+            /// away for a moment. A stop and a repeat are tried again after a
+            /// pause and not on every pass.</summary>
+            internal void Refused(long now) => _restsUntil = now + 100;
+
+            internal void EndRepeats() => _repeats = Times;
+        }
+
         private static readonly ConcurrentDictionary<string, Target> _byPath = new(StringComparer.Ordinal);
+        /// <summary>The clock the repeats of a frame go by.</summary>
+        internal static Func<long> Clock = static () => Environment.TickCount64;
         public static Action<string, byte, byte[]> SendOutput { get; set; }
         public static Action<string, byte, byte[]> SendAudio { get; set; }
         public static Action<string, byte, byte[]> SendSourceDemand { get; set; }
@@ -147,10 +215,34 @@ namespace PadForge.Common.Input
             lock (target.Gate)
             {
                 if (body.Length == 0) return true;
-                if (target.Sony != null && body.SequenceEqual(target.Sony)) return true;
-                if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeSonyEffect(body))) return false;
-                target.Sony = body.ToArray();
-                return true;
+                // The body stands behind the byte that names the frame.
+                if (target.Sony.Sent is { } last && body.SequenceEqual(last.AsSpan(1))) return true;
+                return ShipChange(target, target.Sony, OutputEffectCodec.EncodeSonyEffect(body));
+            }
+        }
+
+        /// <summary>Sends the last frames of a device again when they are due
+        /// (<see cref="HeldFrame"/>): a Sony pad's effect, the player's number,
+        /// the guide light and the color of a PS Move's sphere. Each is made
+        /// when it changes and not on every pass, so the force pass asks for
+        /// their repeats. A force or a level is repeated by the call that ships
+        /// it.</summary>
+        public static void RepeatLastFrames(string path)
+        {
+            if (!_byPath.TryGetValue(path, out var target)) return;
+            if (!(target.Sony.Repeats || target.Number.Repeats || target.GuideLight.Repeats || target.Sphere.Repeats)) return;
+            lock (target.Gate)
+            {
+                SendAgain(target, target.Sony);
+                // The number paints the sphere there, so the color goes out
+                // again behind it and is repeated from there on.
+                if (SendAgain(target, target.Number) && target.Light != null)
+                {
+                    Dispatch(target, LinkMessageType.Output, target.Sphere.Sent);
+                    target.Sphere.Changed(target.Sphere.Sent, Clock());
+                }
+                SendAgain(target, target.GuideLight);
+                SendAgain(target, target.Sphere);
             }
         }
 
@@ -166,42 +258,88 @@ namespace PadForge.Common.Input
 
         private static bool ShipVibration(Target target, Vibration vibration, OutputEffectCodec.FalconTail? falcon)
         {
-            int signature = vibration.HasDirectionalData || vibration.HasConditionData
-                ? unchecked((int)(vibration.EffectType * 31 + (uint)vibration.SignedMagnitude * 7
-                    + vibration.Direction * 13 + vibration.Period)) : 0;
-            bool active = vibration.LeftMotorSpeed != 0 || vibration.RightMotorSpeed != 0
-                || vibration.LeftTriggerMotorSpeed != 0 || vibration.RightTriggerMotorSpeed != 0
-                || vibration.HasDirectionalData || vibration.HasConditionData;
-            var key = (vibration.LeftMotorSpeed, vibration.RightMotorSpeed, vibration.LeftTriggerMotorSpeed,
-                vibration.RightTriggerMotorSpeed, signature, active);
-            if (!vibration.HasDirectionalData && !vibration.HasConditionData && target.Vibration == key
-                && Nullable.Equals(target.Falcon, falcon)) return true;
-            if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeVibration(vibration, falcon))) return false;
-            target.Vibration = key;
+            // Written on the stack and compared there, as a wheel's frame is.
+            Span<byte> frame = stackalloc byte[OutputEffectCodec.VibrationFrameMax];
+            int length = OutputEffectCodec.EncodeVibration(frame, vibration, falcon, target.ReadsWavePlacement);
+            bool force = vibration.HasDirectionalData || vibration.HasConditionData;
+            if (!ShipHeld(target, target.Vibration, frame[..length], force ? ForceRenewMs : 0)) return false;
+            target.Runs = force || vibration.LeftMotorSpeed != 0 || vibration.RightMotorSpeed != 0
+                || vibration.LeftTriggerMotorSpeed != 0 || vibration.RightTriggerMotorSpeed != 0;
             target.Falcon = falcon;
             return true;
         }
 
+        /// <summary>How often a force or a condition effect that stands on a pad
+        /// goes out again. It keeps the other PC's hold on the pad
+        /// (<see cref="OutputLeaseMs"/>), so a slot there does not take the pad
+        /// back under a force that still plays, and it reaches a pad that
+        /// refused it before.</summary>
+        private const int ForceRenewMs = 100;
+
+        /// <summary>Sends a force frame that is another than the last one, and
+        /// the last one again when it is due (<see cref="HeldFrame"/>), from the
+        /// array it went out in. Answers false when the link refused a new
+        /// frame, which the next pass then sends. The caller holds the target's
+        /// gate.</summary>
+        private static bool ShipHeld(Target target, HeldFrame held, ReadOnlySpan<byte> frame, int renewMs)
+        {
+            if (held.Sent != null && frame.SequenceEqual(held.Sent))
+            {
+                SendAgain(target, held, renewMs);
+                return true;
+            }
+            return ShipChange(target, held, frame.ToArray());
+        }
+
+        /// <summary>Sends a frame that is another than the last one of its kind.
+        /// Answers false when the link refused it, and then the last one stays.
+        /// The caller holds the target's gate.</summary>
+        private static bool ShipChange(Target target, HeldFrame held, byte[] frame)
+        {
+            if (!Dispatch(target, LinkMessageType.Output, frame)) return false;
+            held.Changed(frame, Clock());
+            return true;
+        }
+
+        /// <summary>Sends the last frame of a kind again when it is due. Answers
+        /// whether it went out.</summary>
+        private static bool SendAgain(Target target, HeldFrame held, int renewMs = 0)
+        {
+            if (!held.Repeats && renewMs == 0) return false;
+            long now = Clock();
+            if (!held.IsDue(now, renewMs)) return false;
+            bool sent = Dispatch(target, LinkMessageType.Output, held.Sent);
+            if (sent) held.SentAgain(now);
+            else held.Refused(now);
+            return sent;
+        }
+
+        /// <summary>Stops what the slots left running on a peer row that has no
+        /// slot any more. Answers whether a stop went out. With nothing running
+        /// it sends the last frames that are due again, a wheel's too, whose
+        /// stop goes out once from StopNativeWheel.</summary>
         public static bool StopVibration(string path)
         {
             if (!_byPath.TryGetValue(path, out var target)) return false;
             lock (target.Gate)
             {
-                // A stop is never deduped away. Every other sticky family folds
-                // a repeat, which is right for a held state and wrong for this
-                // one: the output lane has no acknowledgement and no retry, so a
-                // dropped datagram carrying a stop left the peer's pad running
-                // until something else changed the value. A pad left rumbling is
-                // the one case here with a hardware consequence. The latch gate
-                // is unchanged, so a target with nothing running still answers
-                // false and ships nothing. A Novint Falcon the slots held runs
-                // its feel with no force playing (#521), so its stop is owed
-                // too, and it tells the owner the slots let the Falcon go.
+                // A Novint Falcon the slots held runs its feel with no force
+                // playing (#521), so its stop is owed too, and it tells the
+                // owner the slots let the Falcon go.
                 bool falconHeld = target.Falcon is { Assigned: true };
-                if (target.Vibration is not { Item6: true } && !falconHeld) return false;
-                target.Vibration = default;
-                return ShipVibration(target, new Vibration(),
-                    falconHeld ? OutputEffectCodec.FalconTail.Unassigned : target.Falcon);
+                if (!target.Runs && !falconHeld)
+                {
+                    SendAgain(target, target.Vibration);
+                    SendAgain(target, target.Wheel);
+                    return false;
+                }
+                // A stop the link refuses stays owed.
+                long now = Clock();
+                if (target.Vibration.Rests(now)) return false;
+                if (ShipVibration(target, new Vibration(),
+                    falconHeld ? OutputEffectCodec.FalconTail.Unassigned : target.Falcon)) return true;
+                target.Vibration.Refused(now);
+                return false;
             }
         }
 
@@ -209,39 +347,52 @@ namespace PadForge.Common.Input
         /// (#293), sent past the record of what this lane last sent. The poll
         /// sends such a row a stop whenever that record shows a level
         /// (InputManager.Step2), so a recorded pulse ended about a
-        /// millisecond after it went out. A zero drops the record, so a slot
-        /// the row gained during the train sends its level again instead of
-        /// taking it as already sent.</summary>
+        /// millisecond after it went out. A stop that is still to be repeated
+        /// would cut the pulse short, so its repeats end here. A zero is
+        /// recorded and repeated as any stop, and a slot the row gained during
+        /// the train sends its level again behind it.</summary>
         public static bool ShipIdentify(string path, ushort left, ushort right)
         {
             if (!_byPath.TryGetValue(path, out var target)) return false;
             lock (target.Gate)
             {
-                if (left == 0 && right == 0) target.Vibration = default;
-                return Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeVibration(
-                    new Vibration { LeftMotorSpeed = left, RightMotorSpeed = right }));
+                bool pulse = left != 0 || right != 0;
+                if (pulse) target.Vibration.EndRepeats();
+                byte[] frame = OutputEffectCodec.EncodeVibration(new Vibration { LeftMotorSpeed = left, RightMotorSpeed = right });
+                if (!Dispatch(target, LinkMessageType.Output, frame)) return false;
+                target.Pulses = pulse;
+                if (pulse) return true;
+                target.Vibration.Changed(frame, Clock());
+                target.Runs = false;
+                return true;
             }
         }
 
         public static bool ShipWheel(string path, bool hasCond, bool dir, short force, short peak,
             int ac, uint effect, int period, short pc, short nc, short off, int db, int ps, int ns,
             int condGain, ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            OutputEffectCodec.CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
+            OutputEffectCodec.CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default, WheelWave wave = default)
         {
             if (!_byPath.TryGetValue(path, out var target)) return false;
+            if (!target.ReadsWavePlacement)
+            {
+                // Such a PC gets the stronger of the wave and its steady
+                // force (OutputEffectCodec.WithoutPlacement).
+                if (Math.Abs((int)placement.Offset) > Math.Abs((int)peak))
+                    (force, peak, effect, period) = (placement.Offset, 0, FfbEffectTypes.Const, 0);
+                placement = default;
+            }
             // The poll ships the frame on every pass. It is written into a
             // buffer on the stack and compared there, and an array is made
             // only for a frame that goes out.
             Span<byte> frame = stackalloc byte[OutputEffectCodec.WheelFrameMax];
             int length = OutputEffectCodec.EncodeWheel(frame, hasCond, dir, force, peak, ac, effect,
-                period, pc, nc, off, db, ps, ns, condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement);
-            ReadOnlySpan<byte> payload = frame[..length];
+                period, pc, nc, off, db, ps, ns, condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement, wave);
             lock (target.Gate)
             {
-                if (target.Wheel != null && payload.SequenceEqual(target.Wheel)) return true;
-                byte[] sent = payload.ToArray();
-                if (!Dispatch(target, LinkMessageType.Output, sent)) return false;
-                target.Wheel = sent;
+                if (!ShipHeld(target, target.Wheel, frame[..length], renewMs: 0)) return false;
+                target.WheelRuns = hasCond || force != 0 || peak != 0 || placement.Offset != 0 || wave.Peak != 0 || !centering.IsEmpty;
+                target.WheelAc = ac;
                 return true;
             }
         }
@@ -264,13 +415,23 @@ namespace PadForge.Common.Input
             lock (target.Gate)
             {
                 if (target.Player == number) return true;
-                if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodePlayerIndex(number))) return false;
+                if (!ShipChange(target, target.Number, OutputEffectCodec.EncodePlayerIndex(number))) return false;
                 target.Player = number;
                 // The number paints a PS Move's sphere, so its color goes out
                 // again behind it.
                 target.Light = null;
                 return true;
             }
+        }
+
+        /// <summary>Sends number 0 to a pad on another PC that was sent a
+        /// number or a color, once. It rests with that number's light or color
+        /// there, as a pad of that PC's own without a slot does.</summary>
+        internal static void LetGoOfPlayer(string path)
+        {
+            if (!_byPath.TryGetValue(path, out var target)) return;
+            lock (target.Gate)
+                if (target.Player is > 0 || target.Light != null) ShipPlayerIndex(path, 0);
         }
 
         public static bool ShipGuideLed(string path, int percent)
@@ -280,7 +441,7 @@ namespace PadForge.Common.Input
             lock (target.Gate)
             {
                 if (target.Guide == percent) return true;
-                if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeGuideLed(percent))) return false;
+                if (!ShipChange(target, target.GuideLight, OutputEffectCodec.EncodeGuideLed(percent))) return false;
                 target.Guide = percent;
                 return true;
             }
@@ -293,7 +454,7 @@ namespace PadForge.Common.Input
             lock (target.Gate)
             {
                 if (target.Light == (red, green, blue)) return true;
-                if (!Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeLight(red, green, blue))) return false;
+                if (!ShipChange(target, target.Sphere, OutputEffectCodec.EncodeLight(red, green, blue))) return false;
                 target.Light = (red, green, blue);
                 return true;
             }
@@ -303,7 +464,73 @@ namespace PadForge.Common.Input
             => pcm != null && _byPath.TryGetValue(path, out var target)
                 && Dispatch(target, LinkMessageType.Audio, pcm);
 
+        /// <summary>The thread that ends the link, while it does
+        /// (<see cref="StopEverything"/>).</summary>
+        private static System.Threading.Thread _ending;
+
+        /// <summary>
+        /// Tells everything this PC drives on another PC to stop, and then
+        /// takes the senders away. The other PC gets no word that the link
+        /// ends. It notices after 15 seconds, and until then a wheel would pull
+        /// and a pad would shake there. Nothing can repeat a stop once the
+        /// senders are gone, so each one goes out three times at once. No other
+        /// thread's frame goes out from the first of them on, so no force of a
+        /// game that plays on lands behind them. A device that holds nothing
+        /// gets none, since the other PC may play on it itself.
+        /// </summary>
+        /// <param name="sonyPads">Stops the Sony pads that still shake, whose
+        /// frames UserEffectsDispatcher makes. It comes last, so a pad's stop
+        /// lands behind the frame of it that was still to be repeated.</param>
+        internal static void StopEverything(Action sonyPads)
+        {
+            System.Threading.Volatile.Write(ref _ending, System.Threading.Thread.CurrentThread);
+            try
+            {
+                foreach (var target in _byPath.Values)
+                    lock (target.Gate) Stop(target);
+                sonyPads();
+            }
+            catch { /* the link ends whatever a device does */ }
+            finally
+            {
+                SendOutput = null;
+                SendSourceDemand = null;
+                SendAudio = null;
+                SendScopedOutput = null;
+                SendScopedAudio = null;
+                SendScopedDemand = null;
+                System.Threading.Volatile.Write(ref _ending, null);
+            }
+        }
+
+        /// <summary>The stops of one device: a wheel's with its auto-center
+        /// level, a pad's or a Falcon's, and a tone's. A stop that has repeats
+        /// left may not have arrived, so it goes out too, and so does the last
+        /// effect of a Sony pad.</summary>
+        private static void Stop(Target target)
+        {
+            if (target.WheelRuns || target.Wheel.Repeats)
+                Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeWheel(false, false, 0, 0, target.WheelAc,
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false, rangeLeftToWheel: true));
+            if (target.Runs || target.Pulses || target.Vibration.Repeats || target.Falcon is { Assigned: true })
+                Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeVibration(new Vibration(),
+                    target.Falcon == null ? null : OutputEffectCodec.FalconTail.Unassigned));
+            if (target.Tone is { Amp: > 0 })
+                Dispatch(target, LinkMessageType.Output, OutputEffectCodec.EncodeHapticTone(0, 0));
+            if (target.Sony.Repeats) Dispatch(target, LinkMessageType.Output, target.Sony.Sent);
+        }
+
         private static bool Dispatch(Target target, LinkMessageType type, byte[] payload)
+        {
+            var ending = System.Threading.Volatile.Read(ref _ending);
+            if (ending == null) return Send(target, type, payload);
+            if (ending != System.Threading.Thread.CurrentThread) return false;
+            bool sent = false;
+            for (int i = 0; i < 3; i++) sent |= Send(target, type, payload);
+            return sent;
+        }
+
+        private static bool Send(Target target, LinkMessageType type, byte[] payload)
         {
             if (target.Connection != null)
             {
@@ -338,11 +565,11 @@ namespace PadForge.Common.Input
         // wins while active and the local pipeline resumes only after the remote falls
         // quiet (~OutputLeaseMs), when it isn't writing anyway. The realistic lend case
         // (device not also mapped locally) has no local writer, so there's no fight at all.
-        // Known edge: a remote that sets a sticky state once (held lightbar) then goes
-        // silent lets the lease lapse — the deduped ship sends it once — and the local
-        // pipeline can repaint it. Closing that needs a map-time explicit lease (new
-        // protocol); demand-expiry is the first cut. Keyed case-insensitively since the
-        // stamp and the check resolve the device path from different sites.
+        // Known edge: a remote that sets a sticky state (held lightbar) and sends no more
+        // than its repeats (HeldFrame) lets the lease lapse, and the local pipeline can
+        // repaint it. Closing that needs a map-time explicit lease (new protocol).
+        // Demand-expiry is the first cut. Keyed case-insensitively since the stamp and
+        // the check resolve the device path from different sites.
         private static readonly ConcurrentDictionary<string, long> _outputLease = new(StringComparer.OrdinalIgnoreCase);
         private const long OutputLeaseMs = 3000;
 
@@ -396,10 +623,11 @@ namespace PadForge.Common.Input
         }
 
         // Who wrote the device's output last, and which peer (#402). A peer
-        // holding an unchanged rumble ships it once (the dedup above), so its
-        // lease lapses while its rumble is still meant. The owner's zero-slot
-        // stop asks this, not the lease, before ending a rumble on a device
-        // with no local assignments: peer-written output is the peer's to end.
+        // holding an unchanged rumble sends no more than its repeats
+        // (HeldFrame), so its lease lapses while its rumble is still meant. The
+        // owner's zero-slot stop asks this, not the lease, before ending a rumble
+        // on a device with no local assignments: peer-written output is the
+        // peer's to end.
         // Released when the local pipeline takes over (the lease policy: a
         // mapped local output may take the device back once the lease lapses),
         // when the peer's last session drops, when the device stops being

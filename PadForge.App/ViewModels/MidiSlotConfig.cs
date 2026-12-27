@@ -128,6 +128,10 @@ namespace PadForge.ViewModels
             OutputPortChosen = false;
         }
 
+        /// <summary>The settings as they are now, for a reader that goes on
+        /// while these are written anew. Nothing writes to the copy.</summary>
+        internal MidiSlotConfig Copy() => (MidiSlotConfig)MemberwiseClone();
+
         /// <summary>Returns CC numbers array: sequential from StartCc for CcCount entries.</summary>
         public int[] GetCcNumbers()
         {

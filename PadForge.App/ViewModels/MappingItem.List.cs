@@ -63,14 +63,15 @@ namespace PadForge.ViewModels
             private set => SetProperty(ref _lineLetter, value ?? string.Empty);
         }
 
-        /// <summary>Which way the first source pushes a stick's axis: a
-        /// button, a hat's direction or a touchpad's press on a row with
-        /// two directions. The same mark an added source carries.</summary>
+        /// <summary>Which way the first source pushes the row's output,
+        /// where the row has two directions and the source pushes one way
+        /// (<see cref="MappingSourceItem.IsButtonClass"/>). The same mark an
+        /// added source carries.</summary>
         public string LineDirection
         {
             get
             {
-                if (!IsBipolarAxisTarget || !IsPrimaryDescriptor) return string.Empty;
+                if (!HasNegDirection || !IsPrimaryDescriptor) return string.Empty;
                 if (!MappingSourceItem.IsButtonClass(StripLegacyPrefix(SourceDescriptor))) return string.Empty;
                 return IsInverted ? MappingSourceItem.DirectionNegative : MappingSourceItem.DirectionPositive;
             }
@@ -454,7 +455,7 @@ namespace PadForge.ViewModels
             }
             else if (holder.IsInvertOnHoldKind)
             {
-                AddKeyTag(tags, line, MappingSourceItem.ParamRecordTarget.Modifier, s.Pad_Row_Modifier, holder.ParamModifier,
+                AddKeyTag(tags, line, MappingSourceItem.ParamRecordTarget.Modifier, s.Pad_Row_Modifier, holder.ParamModifierInput,
                     holder.ParamModifierInputChoice?.DisplayName, holder.ParamModifierReadDevice, mode);
             }
         }

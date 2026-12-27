@@ -236,6 +236,9 @@ namespace PadForge.Views
             InitializeComponent();
             _existing = existing;
             _recorder = recorder;
+            // A click on a button of this window is no input of its
+            // recording (RecordedClick).
+            DataContext = recorder;
             _padIndex = padIndex;
             // Whether the Shift Layer Flyout is on, which is when the
             // Flyout row shows (#581).

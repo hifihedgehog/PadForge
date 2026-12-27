@@ -19,6 +19,7 @@ namespace PadForge.Tests
         {
             private readonly Channel<byte[]> _input, _output;
             private Duplex(Channel<byte[]> input, Channel<byte[]> output) { _input = input; _output = output; }
+            public bool OtherSideLeft { get; set; }
             public Task SendAsync(byte[] message, CancellationToken token) => _output.Writer.WriteAsync(message, token).AsTask();
             public async Task<byte[]> ReceiveAsync(CancellationToken token) => await _input.Reader.ReadAsync(token);
             internal static (Duplex A, Duplex B) Pair()
@@ -202,6 +203,28 @@ namespace PadForge.Tests
             Assert.Equal(1, prompts);
             Assert.False(trustB.IsTrusted(identityA.PublicKey));
             Assert.False(b.HasConnections);
+        }
+
+        /// <summary>The other PC can answer and leave before this one has put its
+        /// question. The question comes up all the same, so both users have seen the
+        /// six digits. Only a call that stood behind another one asks nobody then
+        /// (LinkCallsCrossTests).</summary>
+        [Fact]
+        public async Task ACallBehindNoOther_AsksWhereTheOtherPcHasLeft()
+        {
+            using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            var (identityA, identityB) = Identities();
+            using LinkServer a = Server(identityA, new PeerTrustStore()), b = Server(identityB, new PeerTrustStore());
+            var (channelA, channelB) = Duplex.Pair();
+            channelA.OtherSideLeft = true;
+            int prompts = 0;
+            var passive = LinkConnection.RunResponderAsync(channelB, identityB, new PeerTrustStore(), Exposure(b), Array.Empty<byte>(),
+                _ => true, "t", stop.Token);
+            var active = LinkConnection.RunInitiatorAsync(channelA, identityA, new PeerTrustStore(), Exposure(a), Array.Empty<byte>(),
+                _ => { prompts++; return false; }, "t", stop.Token);
+            try { await Assert.ThrowsAsync<LinkConnectionException>(() => active); }
+            finally { stop.Cancel(); await Record.ExceptionAsync(() => passive); }
+            Assert.Equal(1, prompts);
         }
 
         [Fact]

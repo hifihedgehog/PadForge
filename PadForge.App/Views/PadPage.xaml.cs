@@ -410,14 +410,15 @@ namespace PadForge.Views
 
         /// <summary>Escape lets go of the picked control, for a hand on the
         /// keyboard. Not while a control records: a key may be the input it
-        /// waits for. Not from a box being typed into either: the box is in
-        /// the picked control's bar, which would close under the edit.</summary>
+        /// waits for. Not by the key that was recorded, which can still be
+        /// held. Not from a box being typed into either: the box is in the
+        /// picked control's bar, which would close under the edit.</summary>
         private void PadPage_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Escape || e.Handled) return;
             if (EscapeBelongsToTheBox(e.OriginalSource)) return;
             if (DataContext is not PadViewModel vm || !vm.IsButtonsPictureView || vm.PickedRow == null) return;
-            if (vm.IsMapAllActive || !string.IsNullOrEmpty(vm.CurrentRecordingTarget)) return;
+            if (RecordedKeys.IsInput(e) || vm.IsMapAllActive || !string.IsNullOrEmpty(vm.CurrentRecordingTarget)) return;
             vm.PickedTarget = null;
             e.Handled = true;
         }
@@ -3591,14 +3592,24 @@ namespace PadForge.Views
             Engine.Data.ShiftActivator replacement)
         {
             using var publication = PadForge.Services.InputService.EnterMenuEdit();
+            bool otherKind = (existing.Kind ?? "Button") != (replacement.Kind ?? "Button");
+            // An imported combo names the half of an axis it reads with
+            // letters before the axis (ImportBuilder.ActivatorFor). The window
+            // lists the axis alone, so one that stays picked keeps its half.
+            string Picked(string stored, string storedDevice, string input, string device)
+                => !otherKind && !string.IsNullOrEmpty(input) && string.Equals(storedDevice ?? "", device ?? "", StringComparison.OrdinalIgnoreCase)
+                    && Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(stored, out _, out _) == input ? stored : input;
+            string descriptor = Picked(existing.Descriptor, existing.DeviceGuid, replacement.Descriptor, replacement.DeviceGuid);
+            string chordSecond = Picked(existing.ChordSecondDescriptor, existing.ChordSecondDeviceGuid,
+                replacement.ChordSecondDescriptor, replacement.ChordSecondDeviceGuid);
             bool runtimeChanged = existing.LayerMask != replacement.LayerMask
                 || existing.DeviceGuid != replacement.DeviceGuid
-                || existing.Descriptor != replacement.Descriptor
+                || existing.Descriptor != descriptor
                 || existing.Mode != replacement.Mode
                 || existing.Kind != replacement.Kind
                 || existing.InheritUnmapped != replacement.InheritUnmapped
                 || existing.ChordSecondDeviceGuid != replacement.ChordSecondDeviceGuid
-                || existing.ChordSecondDescriptor != replacement.ChordSecondDescriptor
+                || existing.ChordSecondDescriptor != chordSecond
                 || existing.AxisThreshold != replacement.AxisThreshold
                 || existing.AxisRest != replacement.AxisRest
                 || existing.HostLayerMask != replacement.HostLayerMask
@@ -3611,17 +3622,29 @@ namespace PadForge.Views
                 || existing.AutoCancelMs != replacement.AutoCancelMs
                 || existing.PostponeMapping != replacement.PostponeMapping
                 || existing.FireOnRelease != replacement.FireOnRelease;
+            // An imported layer can read half an axis, and can ask for one to
+            // three more inputs to be held. Its window has no row for those.
+            // They belong to the input they came with, so another input starts
+            // without them.
+            bool otherInput = otherKind
+                || (existing.Descriptor ?? "") != (descriptor ?? "")
+                || !string.Equals(existing.DeviceGuid ?? "", replacement.DeviceGuid ?? "", StringComparison.OrdinalIgnoreCase);
             void Apply()
             {
+                if (otherInput)
+                {
+                    existing.AxisHalf = existing.AxisInvert = false;
+                    existing.GateDescriptor = existing.Gate2Descriptor = existing.Gate3Descriptor = "";
+                }
                 existing.LayerName = replacement.LayerName;
                 existing.LayerMask = replacement.LayerMask;
                 existing.DeviceGuid = replacement.DeviceGuid;
-                existing.Descriptor = replacement.Descriptor;
+                existing.Descriptor = descriptor;
                 existing.Mode = replacement.Mode;
                 existing.Kind = replacement.Kind;
                 existing.InheritUnmapped = replacement.InheritUnmapped;
                 existing.ChordSecondDeviceGuid = replacement.ChordSecondDeviceGuid;
-                existing.ChordSecondDescriptor = replacement.ChordSecondDescriptor;
+                existing.ChordSecondDescriptor = chordSecond;
                 existing.AxisThreshold = replacement.AxisThreshold;
                 existing.AxisRest = replacement.AxisRest;
                 existing.HostLayerMask = replacement.HostLayerMask;
@@ -4677,16 +4700,7 @@ namespace PadForge.Views
                 Strings.Instance.Pad_ClearMappings,
                 Strings.Instance.Pad_ClearMappingsConfirm,
                 Strings.Instance.Pad_ClearAll);
-            if (confirmed)
-            {
-                vm.ClearMappingsCommand.Execute(null);
-                // Clear All on the Base layer is the user's word on every
-                // row, empty ones included, so no Bliss-Box port owes the slot
-                // its default after. A shift layer's rows carry no default.
-                if ((string.IsNullOrEmpty(vm.ActiveLayerMask) || vm.ActiveLayerMask == "Base")
-                    && PadForge.Services.DeviceService.CancelOwedMappingForSlot(vm.PadIndex))
-                    (Application.Current.MainWindow as MainWindow)?.SettingsService?.MarkDirty();
-            }
+            if (confirmed) vm.ClearMappingsCommand.Execute(null);
         }
 
         private void CalibrateCenter_Click(object sender, RoutedEventArgs e)
@@ -5035,6 +5049,10 @@ namespace PadForge.Views
                 vm.ExtendedConfig.TakeVendorId(ParseHexId(ExtendedVidBox.Text), preset.VendorId);
             else if (sender == ExtendedPidBox)
                 vm.ExtendedConfig.TakeProductId(ParseHexId(ExtendedPidBox.Text), preset.ProductId);
+            // An entry that stores nothing changes nothing, so no change
+            // fills the box again. It shows what is stored, as the count
+            // boxes do after an entry.
+            SyncExtendedConfigBar();
         }
 
         /// <summary>Parses a "0xVVVV" / "VVVV" hex VID/PID entry to 0..0xFFFF.
@@ -6144,7 +6162,7 @@ namespace PadForge.Views
                 ud = SettingsManager.UserDevices.Items.Find(d => d.InstanceGuid == sel.InstanceGuid);
             }
 
-            var clone = Engine.Data.PassthroughCloneGenerator.Generate(ud);
+            var clone = CloneOf(ud);
             if (clone.Rows.Count == 0)
             {
                 ConfirmDialog.Notice(Window.GetWindow(this), Strings.Instance.Pad_ExtendedClone_Title,
@@ -6184,6 +6202,12 @@ namespace PadForge.Views
 
             ApplyPassthroughClone(vm, sel.InstanceGuid, deviceName, clone);
         }
+
+        /// <summary>The clone of a device, made over the inputs its input list
+        /// holds: the joystick's own numbers under Force Raw Joystick
+        /// Mode.</summary>
+        internal static Engine.Data.PassthroughCloneGenerator.CloneResult CloneOf(PadForge.Engine.Data.UserDevice ud)
+            => Engine.Data.PassthroughCloneGenerator.Generate(ud, Common.MappingDisplayResolver.RawModeObjects(ud));
 
         /// <summary>
         /// Applies a generated <see cref="Engine.Data.PassthroughCloneGenerator.CloneResult"/>
@@ -6361,15 +6385,7 @@ namespace PadForge.Views
 
         if (demote)
         {
-            bool inv = false, half = false;
-            string clean = oldDesc;
-            if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            { inv = true; half = true; clean = clean.Substring(2); }
-            else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(clean))
-            { inv = true; clean = clean.Substring(1); }
-            else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-            { half = true; clean = clean.Substring(1); }
+            string clean = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(oldDesc, out bool inv, out bool half);
 
             bool duplicate = false;
             foreach (var existing in mi.ExtraSources)
@@ -6801,8 +6817,8 @@ namespace PadForge.Views
         }
 
         /// <summary>
-        /// Populates the axis index picker ComboBox with axis-type DeviceObjects
-        /// from the device selected in SourceDeviceGuid.
+        /// Populates the axis index picker ComboBox with the axes of the device
+        /// selected in SourceDeviceGuid (<see cref="AxesOf"/>).
         /// </summary>
         private void DeviceAxisIndexPicker_DropDownOpened(object sender, EventArgs e)
         {
@@ -6824,19 +6840,25 @@ namespace PadForge.Views
             lock (SettingsManager.UserDevices.SyncRoot)
                 ud = SettingsManager.UserDevices.Items
                     .Find(d => d.InstanceGuid == action.SourceDeviceGuid);
-            if (ud?.DeviceObjects == null)
-            {
-                cb.ItemsSource = null;
-                return;
-            }
+            cb.ItemsSource = AxesOf(ud);
+        }
 
+        /// <summary>The axes a macro's axis picker lists for a device, or null
+        /// for one with no object list.</summary>
+        internal static List<AxisPickerItem> AxesOf(PadForge.Engine.Data.UserDevice ud)
+        {
+            var objects = Common.MappingDisplayResolver.ObjectsOf(ud);
+            if (objects == null) return null;
             var axes = new List<AxisPickerItem>();
-            foreach (var obj in ud.DeviceObjects)
+            foreach (var obj in objects)
             {
+                // A slider is an axis too and counts from 0 again, so it takes
+                // the number behind the axes that the step's readers know.
                 if (obj.IsAxis)
-                    axes.Add(new AxisPickerItem(obj.InputIndex, Common.MappingDisplayResolver.LocalizeObjectName(obj.Name)));
+                    axes.Add(new AxisPickerItem(obj.IsSlider ? ProgramAxis.FirstSlider + obj.InputIndex : obj.InputIndex,
+                        Common.MappingDisplayResolver.LocalizeObjectName(obj.Name)));
             }
-            cb.ItemsSource = axes;
+            return axes;
         }
 
         /// <summary>Holds a macro action's device and axis pair across a
@@ -6848,15 +6870,22 @@ namespace PadForge.Views
         /// defect at the app-volume and microphone pickers, both of which
         /// capture and restore by hand. This is the same guard, as a scope so
         /// every path through a picker gets it rather than only the ones
-        /// someone remembered.</para></summary>
+        /// someone remembered.</para>
+        ///
+        /// <para>Each fill makes its entries anew. A device or an axis with
+        /// another name by then is another entry, and the picker drops the one
+        /// it had picked. The guard has it read the stored value again, which
+        /// picks the new entry.</para></summary>
         private readonly struct PickerSelectionGuard : IDisposable
         {
+            private readonly ComboBox _cb;
             private readonly MacroAction _action;
             private readonly Guid _guid;
             private readonly int _axisIndex;
 
             public PickerSelectionGuard(ComboBox cb)
             {
+                _cb = cb;
                 _action = cb?.DataContext as MacroAction;
                 _guid = _action?.SourceDeviceGuid ?? Guid.Empty;
                 _axisIndex = _action?.SourceDeviceAxisIndex ?? -1;
@@ -6867,6 +6896,7 @@ namespace PadForge.Views
                 if (_action == null) return;
                 if (_action.SourceDeviceGuid != _guid) _action.SourceDeviceGuid = _guid;
                 if (_action.SourceDeviceAxisIndex != _axisIndex) _action.SourceDeviceAxisIndex = _axisIndex;
+                _cb.GetBindingExpression(Selector.SelectedValueProperty)?.UpdateTarget();
             }
         }
 
@@ -6916,7 +6946,25 @@ namespace PadForge.Views
                 if (ReferenceEquals(_action, action)) return;
                 if (_action != null) _action.PropertyChanged -= OnActionPropertyChanged;
                 _action = action;
-                if (_action != null) _action.PropertyChanged += OnActionPropertyChanged;
+                if (_action == null) return;
+                _known = (_action.SourceDeviceGuid, _action.SourceDeviceAxisIndex);
+                _action.PropertyChanged += OnActionPropertyChanged;
+            }
+
+            // The device and axis the step is known to read. Only another
+            // pair is a pick, so a step that is merely shown asks nothing.
+            private (Guid Device, int Axis) _known;
+
+            /// <summary>Stores the end the axis just picked rests at, which is
+            /// the one it is at now. Mouse Move and Mouse Scroll push from
+            /// there.</summary>
+            private void NoteAxisRest()
+            {
+                var picked = (Device: _action.SourceDeviceGuid, Axis: _action.SourceDeviceAxisIndex);
+                if (picked == _known) return;
+                _known = picked;
+                _action.SourceDeviceAxisRest = PadForge.Common.Input.InputManager.EndAxisRestsAt(
+                    PadForge.Common.Input.InputManager.AxisNameOf(picked.Axis), picked.Device.ToString()) ?? 0;
             }
 
             private bool _repopulating;
@@ -6924,6 +6972,8 @@ namespace PadForge.Views
             private void OnActionPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
             {
                 if (_repopulating) return;
+                if (_axisPicker && e.PropertyName is nameof(MacroAction.SourceDeviceGuid) or nameof(MacroAction.SourceDeviceAxisIndex))
+                    NoteAxisRest();
                 // Guid change invalidates the axis list (new device, new
                 // axes) and is also the recorder's first write. Index change
                 // matters only when the list was never built (recorded with

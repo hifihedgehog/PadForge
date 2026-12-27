@@ -169,6 +169,76 @@ namespace PadForge.Tests
             Assert.True(f.Fired(2));
         }
 
+        /// <summary>An activator from an imported file can read half an axis,
+        /// and can ask for one or two more inputs to be held. The layer's
+        /// window has no row for those, and they belong to the input they
+        /// came with: another input starts without them, and any other change
+        /// leaves them.</summary>
+        [Theory]
+        [InlineData("LayerName", false)]
+        [InlineData("Mode", false)]
+        [InlineData("AxisThreshold", false)]
+        [InlineData("Descriptor", true)]
+        [InlineData("DeviceGuid", true)]
+        [InlineData("Kind", true)]
+        public void AnotherInput_StartsWithoutTheOldOnesHalfAndGates(string changed, bool cleared)
+        {
+            using var f = new MenuAuditFixture();
+            var second = f.AddDevice();
+            f.Activator.Kind = "Axis"; f.Activator.Descriptor = "Axis 2";
+            f.Activator.AxisHalf = f.Activator.AxisInvert = true;
+            f.Activator.GateDescriptor = "Button 4"; f.Activator.Gate2Descriptor = "Button 5"; f.Activator.Gate3Descriptor = "Button 6";
+            f.Activator.DoublePressMs = 350; f.Activator.ReleaseDelayMs = 90;
+
+            PadPage.ApplyShiftActivatorEdit(0, f.Activator, new ShiftActivator
+            {
+                LayerMask = f.Activator.LayerMask, LayerName = changed == "LayerName" ? "Renamed" : f.Activator.LayerName,
+                Mode = changed == "Mode" ? "Toggle" : f.Activator.Mode,
+                AxisThreshold = changed == "AxisThreshold" ? 0.7 : f.Activator.AxisThreshold,
+                Kind = changed == "Kind" ? "Button" : f.Activator.Kind,
+                Descriptor = changed == "Descriptor" ? "Axis 3" : f.Activator.Descriptor,
+                DeviceGuid = changed == "DeviceGuid" ? second.InstanceGuidString : f.Activator.DeviceGuid,
+            });
+
+            Assert.Equal(cleared ? (false, false, "", "", "") : (true, true, "Button 4", "Button 5", "Button 6"),
+                (f.Activator.AxisHalf, f.Activator.AxisInvert, f.Activator.GateDescriptor, f.Activator.Gate2Descriptor, f.Activator.Gate3Descriptor));
+            // How a press is timed belongs to the layer, not to the input.
+            Assert.Equal((350, 90), (f.Activator.DoublePressMs, f.Activator.ReleaseDelayMs));
+        }
+
+        /// <summary>A combo from an imported file names the half of an axis
+        /// it reads with letters before the axis. The layer's window lists the
+        /// axis alone and hands that back when it is saved, so an axis that
+        /// stays picked keeps its half, and another one starts
+        /// whole.</summary>
+        [Theory]
+        [InlineData("IHAxis 2", "Axis 2")]
+        [InlineData("HGyro Roll", "Gyro Roll")]
+        public void AnAxisThatStaysPicked_KeepsItsHalf(string stored, string listed)
+        {
+            using var f = new MenuAuditFixture();
+            var (first, second) = (f.Activator, f.Activator.Clone());
+            first.Kind = second.Kind = "Chord";
+            (first.Descriptor, first.ChordSecondDescriptor) = (stored, "Button 3");
+            (second.Descriptor, second.ChordSecondDescriptor) = ("Button 3", stored);
+            first.Gate2Descriptor = second.Gate2Descriptor = "Button 5";
+
+            void Save(ShiftActivator into, string input, string chord) => PadPage.ApplyShiftActivatorEdit(0, into, new ShiftActivator
+            {
+                LayerMask = into.LayerMask, LayerName = "Renamed", Mode = into.Mode, DeviceGuid = into.DeviceGuid,
+                Kind = "Chord", Descriptor = input, ChordSecondDescriptor = chord,
+            });
+            Save(first, listed, "Button 3");
+            Save(second, "Button 3", listed);
+            Assert.Equal((stored, "Button 3", "Button 5"), (first.Descriptor, first.ChordSecondDescriptor, first.Gate2Descriptor));
+            Assert.Equal(("Button 3", stored, "Button 5"), (second.Descriptor, second.ChordSecondDescriptor, second.Gate2Descriptor));
+
+            Save(first, "Axis 1", "Button 3");
+            Save(second, "Button 3", "Axis 1");
+            Assert.Equal(("Axis 1", ""), (first.Descriptor, first.Gate2Descriptor));
+            Assert.Equal(("Axis 1", "Button 5"), (second.ChordSecondDescriptor, second.Gate2Descriptor));
+        }
+
         [Fact]
         public void LayerDelete_CancelsBeforeTheNextPublication()
         {

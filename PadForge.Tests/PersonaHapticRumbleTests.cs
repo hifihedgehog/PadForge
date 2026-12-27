@@ -544,6 +544,41 @@ namespace PadForge.Tests
                 "the trigger provider's main-motor route reads the same rumble");
         }
 
+        /// <summary>A Sony pad's own timer goes on while PadForge rests behind
+        /// another program, so what the timer asks for is silence until PadForge
+        /// is back in front. The pad rumbled on.</summary>
+        [Fact]
+        public void BehindAnotherProgram_ASonyPadIsToldNoRumble()
+        {
+            var device = AddDevice(0, 0x054C, 0x0CE6);
+            Feed(0, LfeOutputState.Pack(40000, 20000, 0, 0));
+            var scratch = new PersonaHapticRumble.DeviceScratch();
+            (byte, byte) Told() => PersonaHapticRumble.ForDevice(_im, 0, device.InstanceGuid, Environment.TickCount64, scratch);
+            var level = Told();
+            Assert.NotEqual(((byte)0, (byte)0), level);
+            _im.SuspendWhenBackground = true;
+            _im.HostIsForeground = false;
+            Assert.True(_im.ApplyFocusSuspension(() => { }, () => { }));
+            Assert.Equal(((byte)0, (byte)0), Told());
+            _im.HostIsForeground = true;
+            Assert.False(_im.ApplyFocusSuspension(() => { }, () => { }));
+            Assert.Equal(level, Told());
+
+            // The timer's three providers ask the same first.
+            string svc = Source("Services", "InputService.cs");
+            foreach (string provider in new[] { "SlotRumbleForDeviceProvider = (padIndex, deviceGuid) =>",
+                         "SlotRawRumbleProvider = padIndex =>", "SlotImpulseTriggerForDeviceProvider = (padIndex, deviceGuid) =>" })
+            {
+                int start = svc.IndexOf("UserEffectsDispatcher." + provider, StringComparison.Ordinal);
+                Assert.True(start > 0, provider);
+                Assert.Contains("_inputManager.RumbleRests", svc.Substring(start, 700));
+            }
+            // So does a game's own rumble on its way through to the pad.
+            int through = svc.IndexOf("UserEffectsDispatcher.MainMotorRedirectProvider = (padIndex, deviceGuid) =>", StringComparison.Ordinal);
+            Assert.True(through > 0);
+            Assert.Contains("if (manager.RumbleRests) return (true, true);", svc.Substring(through, 300));
+        }
+
         private static string Source(params string[] parts)
             => File.ReadAllText(Path.Combine(new[] { BassShakerPersonaHapticsTests.RepoRoot(), "PadForge.App" }.Concat(parts).ToArray()));
     }

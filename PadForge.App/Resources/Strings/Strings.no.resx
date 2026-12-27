@@ -1407,7 +1407,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Mens motoren kjører, holdes det siste minuttet av det et opptak inneholder i minnet, for et problem som kommer én gang i løpet av en kveld. Lagre de siste 60 sekundene åpner det så du kan lese det før du lagrer det.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Lagre de siste 60 sekundene</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skriv bokstaver og tall som én tast</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Et opptak skriver bokstav- og talltastene som ingen tilordning eller makro leser, som én tast, hvert trykk med sitt eget tidspunkt. Alle andre taster, og alle taster en tilordning eller makro leser, skrives slik de ble trykket.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Et opptak skriver bokstav- og talltastene som ingen tilordning, makro eller annen innstilling leser, som én tast, hvert trykk med sitt eget tidspunkt. Alle andre taster, og alle taster en tilordning, makro eller annen innstilling leser, skrives slik de ble trykket.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Hva som skal tas opp, de siste 60 sekundene, skrevne bokstaver</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Lagre et øyeblikksbilde</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, enhetene dine og innstillingene slik de er nå, gjennom samme gjennomgang.</value></data>
@@ -2606,7 +2606,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Den av A og B som er presset hardest, med fortegn</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Velg kilden fra en hvilken som helst enhet som er tilordnet dette sporet.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Motsatt retning</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Bare den positive (+) retningen av denne stikkeaksen er tilordnet. Klikk for å legge til en invertert ekstra kilde for den negative (−) retningen.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Bare én retning på denne raden er tilordnet. Klikk for å legge til den samme inndataen en gang til for motsatt retning.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Første kilde</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Andre kilde</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Tredje kilde</value></data>
@@ -7326,7 +7326,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skjerm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skjerm tilkoblet.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ikke noe bilde</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunne ikke kode bildet. Hvis den har en N-utgave av Windows, installer Media Feature Pack der.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunne ikke lage bildet. Hvis den har en N-utgave av Windows, installer Media Feature Pack der.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Bildet er avsluttet</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Denne PC-en kan ikke vise det</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ egen dekoder for H.264-video fungerer ikke her. På en N-utgave av Windows må du installere Media Feature Pack.</value></data>

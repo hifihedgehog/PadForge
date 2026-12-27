@@ -146,7 +146,7 @@ namespace PadForge.Tests
         /// numbers, and every InputManager.cs member they and Step 2 call.</summary>
         internal static readonly string[] InputManagerMembers =
         {
-            "IsGyroEngaged", "UpdateDs3PlayerNumber", "UpdateMovePlayerNumber", "RefreshGyroEngageCfg", "AMacroSetsGyro",
+            "IsGyroEngaged", "UpdateDs3PlayerNumber", "UpdateMovePlayerNumber", "RefreshGyroEngageCfg", "AMacroSetsGyro", "EndGyroFromMacro",
             "UpdateGyroEngageStates", "UpdateHapticMirrorEngageStates", "UpdateTriggerRouteEngageStates",
             "FindRouteCell", "ParseRouteSource", "RouteSideActive", "ParseRouteScale", "ApplyTriggerRouting",
             "RouteMain", "MarkRedirect", "SettleRouteActivator", "GetAssignedSlotsSnapshot",
@@ -175,6 +175,9 @@ namespace PadForge.Tests
             new("Step2.UpdateInputStates", "RemoteWheelRests", "WheelRests(devicePath, Environment.TickCount64);", 1, "FF-22"),
             new("Step2.UpdateInputStates", "OweRemoteWheel", "if (refused) WheelRefused(devicePath, Environment.TickCount64);", 1, "FF-22"),
             new("Step2.UpdateInputStates", "SendOwedRemoteWheel", "WheelRests(path, Environment.TickCount64)", 1, "FF-22"),
+            // The same for a frame a pad refused.
+            new("Step2.UpdateInputStates", "OweRemotePad", "_owedRemotePad[devicePath] = (Environment.TickCount64, again);", 1, "FF-22"),
+            new("Step2.UpdateInputStates", "SendOwedRemotePad", "Environment.TickCount64 - owed.At < WheelRefusedPauseMs", 1, "FF-22"),
             new("Step2.UpdateInputStates", "ComputeFinalVibrationStates", "long meterNow = Environment.TickCount64;", 1, "S2-3"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "long readStart = QuietPassCount.Armed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;", 1, "Q-1"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "_quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);", 1, "Q-1"),

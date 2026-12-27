@@ -300,7 +300,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Ni cakacaka tiko na engine, e maroroya ena memory na miniti vakaotioti ni ka e tu ena dua na rekodi, me baleta e dua na leqa e yaco vakadua ena dua na yakavi. E dolava na Maroroya na 60 na sekodi sa oti mo wilika ni bera ni o maroroya.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Maroroya na 60 na sekodi sa oti</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Vola na matanivola kei na naba e vola me dua ga na key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>E vola e dua na rekodi na key ni matanivola kei na naba e sega ni wilika e dua na mapping se macro me dua ga na key, ena gauna ni tabaka yadua. Na key tale eso kece, kei na key kece e wilika e dua na mapping se macro, e vola me vaka e tabaki.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>E vola e dua na rekodi na key ni matanivola kei na naba e sega ni wilika e dua na mapping, macro se dua tale na setting me dua ga na key, ena gauna ni tabaka yadua. Na key tale eso kece, kei na key kece e wilika e dua na mapping, macro se dua tale na setting, e vola me vaka e tabaki.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Na ka me katoni, na 60 na sekodi vakaotioti, na matanivola e vola</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>Na PadForge, na Windows, na nomu iyaya kei na setting me vaka era tu ena gauna oqo, ena vakadikevi vata ga.</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>Na diagnostics.log e yasa ni PadForge.exe, o rawa ni wilika e kea.</value></data>
@@ -3382,7 +3382,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sega na sikirini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>E sega ni dua na sikirini e semati ki na {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sega na iyaloyalo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>E sega ni rawa ni encodetaka na iyaloyalo na {0}. Ke tu kina e dua na Windows N, vakacuruma kina na Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>E sega ni rawa ni cakava na iyaloyalo na {0}. Ke tu kina e dua na Windows N, vakacuruma kina na Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Sa oti na iyaloyalo</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E sega ni rawa ni vakaraitaka na PC oqo</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E sega ni cakacaka eke na decoder ni Windows me baleta na vidio H.264. Ena dua na Windows N, vakacuruma na Media Feature Pack.</value></data>
@@ -3464,4 +3464,5 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Na ivakarau ni kena tubu na domo yadua mai na yavavala malumalumu duadua ki na yavavala kaukauwa duadua. Na 1 e laini dodonu. Na naba lailai sobu e vakaukauwataka na yavavala malumalumu kei na kena e veimama, ka sega ni veisautaka na yavavala taucoko.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Vakalesuya na Curve ni sauma</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Iyaya ni output, channel, kaukauwa, output lailai duadua, curve ni sauma, e dua na domo ni motor yadua</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>E dua ga na yasana ni laini oqo e map. Kiliki mo vakuria tale na input vata ga oya me baleta na yasana veibasai.</value></data>
 </root>

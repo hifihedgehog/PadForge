@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -67,6 +68,40 @@ namespace PadForge.Tests
             var row = new DeviceRowViewModel { InstanceGuid = id };
             vm.Devices.Devices.Add(row);
             vm.Devices.SelectedDevice = row;
+        }
+
+        /// <summary>A program's slider shows under Test Inputs beside its
+        /// axes and moves there, as the input list of a row offers it. It
+        /// showed nowhere.</summary>
+        [Fact]
+        public void AProgramsSlider_ShowsBesideItsAxesAndMoves()
+        {
+            var program = new ProgramDevice(Guid.NewGuid(), Guid.NewGuid(), "program://sliders", "Throttle",
+                new ProgramDeviceShape { Axes = new[] { new ProgramAxis(2, "", 32768), new ProgramAxis(ProgramAxis.FirstSlider + 1, "", 0) } });
+            var state = new CustomInputState();
+            state.Axis[2] = 10000;
+            state.Sliders[1] = 40000;
+            var vm = new MainViewModel();
+            var service = new InputService(vm);
+            var ud = Device(Guid.NewGuid(), InputDeviceType.Program, true, state);
+            ud.Device = program;
+            ud.DeviceObjects = program.GetDeviceObjects();
+            Open(vm, ud.InstanceGuid);
+            Tick(service);
+            var strings = PadForge.Resources.Strings.Strings.Instance;
+            Assert.Equal(new[] { string.Format(strings.Devices_Axis_Format, 2), string.Format(strings.DevObj_Slider, 1) },
+                vm.Devices.RawAxes.Select(a => a.Name));
+            Assert.Equal(new[] { 10000, 40000 }, vm.Devices.RawAxes.Select(a => a.RawValue));
+            Assert.Equal(40000 / 65535.0, vm.Devices.RawAxes[1].NormalizedValue, 6);
+            state.Sliders[1] = 65535;
+            Tick(service);
+            Assert.Equal(1.0, vm.Devices.RawAxes[1].NormalizedValue, 6);
+
+            // Disconnected, the row keeps both.
+            ud.InputState = null;
+            ud.CapAxisIndices = new[] { 2 };
+            ud.Device = null;
+            Assert.Equal(new[] { 2, ProgramAxis.FirstSlider + 1 }, InputService.ResolveAxisIndices(ud));
         }
 
         /// <summary>A DualSense moving under Driven by, then a
@@ -297,26 +332,48 @@ namespace PadForge.Tests
         /// start, before any device connects, so the shortcut's own device
         /// reads "not connected" there. When it connects, the walk of the
         /// device list renames the entry in place, and the box keeps its
-        /// pick.</summary>
+        /// pick. A paddle, which has only its number until then, gets the
+        /// name the pad gives it, and a walk that changes no name draws no
+        /// key anew.</summary>
         [Fact]
         public void AShortcutsDeviceEntry_FollowsTheDeviceConnecting()
         {
             var s = PadForge.Resources.Strings.Strings.Instance;
             var pad = Device(Guid.NewGuid(), InputDeviceType.Gamepad, false, null);
             pad.InstanceName = "Stored pad";
-            var vm = new ProfileShortcutViewModel(new GlobalMacroData { TriggerDeviceGuid = pad.InstanceGuid }, null, null);
+            var vm = new ProfileShortcutViewModel(new GlobalMacroData
+            {
+                TriggerDeviceGuid = pad.InstanceGuid,
+                TriggerEntries = new[] { new TriggerButtonEntry { ButtonIndex = 12, DeviceInstanceGuid = pad.InstanceGuid } },
+            }, null, null);
             var entry = Assert.Single(vm.DeviceChoices, c => c.DeviceGuid == pad.InstanceGuid);
             Assert.Equal(string.Format(s.Profiles_ShortcutDevice_NotConnected_Format, "Stored pad"), entry.DisplayName);
+            string key = Assert.Single(vm.ComboParts).Name;
+            Assert.Equal(string.Format(s.DevObj_Button, 12), key);
+            int drawn = 0;
+            vm.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName != nameof(ProfileShortcutViewModel.ComboParts)) return;
+                drawn++;
+                key = Assert.Single(vm.ComboParts).Name;
+            };
 
             pad.IsOnline = true;
-            vm.RefreshDeviceNames();
+            pad.DeviceObjects = new[]
+            {
+                new DeviceObjectItem { InputIndex = 12, Name = "Right Paddle 1", ObjectTypeGuid = ObjectGuid.Button, ObjectType = DeviceObjectTypeFlags.PushButton },
+            };
+            vm.RefreshNames();
             Assert.Same(entry, Assert.Single(vm.DeviceChoices, c => c.DeviceGuid == pad.InstanceGuid));
             Assert.Equal("Stored pad", entry.DisplayName);
             Assert.Equal(pad.InstanceGuid, vm.TriggerDeviceGuid);
+            Assert.Equal(MappingDisplayResolver.LocalizeObjectName("Right Paddle 1"), key);
+            Assert.Equal(1, drawn);
 
             pad.IsOnline = false;
-            vm.RefreshDeviceNames();
+            vm.RefreshNames();
             Assert.Equal(string.Format(s.Profiles_ShortcutDevice_NotConnected_Format, "Stored pad"), entry.DisplayName);
+            Assert.Equal(1, drawn);
         }
     }
 }

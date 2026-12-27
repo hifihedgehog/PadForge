@@ -34,6 +34,7 @@ namespace PadForge.Tests
             });
             var device = new UserDevice();
             device.LoadFromExternalDevice(peer);
+            using var still = new StillLinkClock();
             var packets = new List<byte[]>();
             RemoteLinkOutputRouter.Register(peer.DevicePath, "terminal-owner", 7);
             RemoteLinkOutputRouter.SendOutput = (fingerprint, slot, bytes) =>

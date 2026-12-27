@@ -254,7 +254,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 2. A macro set to **Toggle** latches: the first press turns the actions on, and holds and repeats stay active until the second press. Tap the trigger again to release it.
 3. Turn off the macro's **Enabled** switch to stop it.
 4. Delete the macro if it is no longer needed.
-5. Turn the controller off on its sidebar pill. Its macros rest with it, except one with a **Profile Shortcut** step.
+5. Turn the controller off on its sidebar pill. Its macros rest with it, except one with a **Profile Shortcut** step other than **Show or Hide PadForge**.
 
 ---
 

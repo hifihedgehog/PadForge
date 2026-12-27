@@ -113,14 +113,7 @@ namespace PadForge.Common
             // pad-0 click).
             {
                 string t = mapping.SourceDescriptor;
-                string tPrefix = "";
-                if (t.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-                { tPrefix = t.Substring(0, 2); t = t.Substring(2); }
-                else if (t.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && t.Length > 1 && !char.IsDigit(t[1])
-                         && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(t))
-                { tPrefix = t.Substring(0, 1); t = t.Substring(1); }
-                else if (t.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && t.Length > 1 && !char.IsDigit(t[1]))
-                { tPrefix = t.Substring(0, 1); t = t.Substring(1); }
+                string tPrefix = SplitLegacyPrefix(ref t);
                 if (t.StartsWith("Touchpad", System.StringComparison.Ordinal)
                     || t.StartsWith("Gyro ", System.StringComparison.Ordinal)
                     || t.StartsWith("Menu ", System.StringComparison.Ordinal)
@@ -174,14 +167,7 @@ namespace PadForge.Common
                 return;
 
             string s = mapping.SourceDescriptor;
-            string prefix = "";
-            if (s.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-            { prefix = s.Substring(0, 2); s = s.Substring(2); }
-            else if (s.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
-            else if (s.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
+            string prefix = SplitLegacyPrefix(ref s);
 
             string[] parts = s.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length < 2 || !int.TryParse(parts[1], out int index))
@@ -249,14 +235,7 @@ namespace PadForge.Common
             // exactly where these labels matter.
             {
                 string t = mapping.NegSourceDescriptor;
-                string tPrefix = "";
-                if (t.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-                { tPrefix = t.Substring(0, 2); t = t.Substring(2); }
-                else if (t.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && t.Length > 1 && !char.IsDigit(t[1])
-                         && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(t))
-                { tPrefix = t.Substring(0, 1); t = t.Substring(1); }
-                else if (t.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && t.Length > 1 && !char.IsDigit(t[1]))
-                { tPrefix = t.Substring(0, 1); t = t.Substring(1); }
+                string tPrefix = SplitLegacyPrefix(ref t);
                 if (t.StartsWith("Touchpad", System.StringComparison.Ordinal)
                     || t.StartsWith("Gyro ", System.StringComparison.Ordinal)
                     || t.StartsWith("Menu ", System.StringComparison.Ordinal)
@@ -306,6 +285,18 @@ namespace PadForge.Common
                 mapping.SetResolvedNegText(resolved2);
         }
 
+        /// <summary>The name of an input that is stored to be pressed (an
+        /// Only While, the gyro's Activation Button and their like), read
+        /// without its device: "Axis 0" for a stick that is stored as
+        /// "HAxis 0". The letter that says which way the input is pressed is
+        /// no part of its name. Empty for no input.</summary>
+        internal static string PressedInputText(string descriptor)
+        {
+            if (string.IsNullOrEmpty(descriptor)) return string.Empty;
+            string input = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out _, out _);
+            return ResolveDescriptorText(input, System.Array.Empty<DeviceObjectItem>(), padPrefixAlways: true) ?? input;
+        }
+
         /// <summary>
         /// Resolves a descriptor string to a human-readable name using device object metadata.
         /// Returns null if no match found. <paramref name="padPrefixAlways"/>
@@ -320,14 +311,7 @@ namespace PadForge.Common
             if (bounded != null) return BoundedReadText(bounded, objects, padPrefixAlways);
 
             string s = descriptor;
-            string prefix = "";
-            if (s.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-            { prefix = s.Substring(0, 2); s = s.Substring(2); }
-            else if (s.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
-            else if (s.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
+            string prefix = SplitLegacyPrefix(ref s);
 
             // "Menu {id} Item {k}" (#9 B-17): a radial / touch menu cell's
             // hover-commit fire. The label keeps the RAW cell index (the
@@ -853,7 +837,9 @@ namespace PadForge.Common
         /// entry with that descriptor on that device (the empty guid matching
         /// the "(Any device)" group), else that device's own entry for an
         /// abstract name (<see cref="PinnedAliasCanonical"/>), else null.
-        /// Both comparisons ignore case.</summary>
+        /// Both comparisons ignore case. An activation input stores which way
+        /// it is pressed ahead of the name (InputManager.PressPick), and the
+        /// entry is found by the name.</summary>
         internal static InputChoice FindChoiceOnDevice(
             System.Collections.Generic.IEnumerable<InputChoice> choices, string descriptor, string deviceGuid)
         {
@@ -871,7 +857,9 @@ namespace PadForge.Common
                     && string.Equals(c.Descriptor, canonical, System.StringComparison.OrdinalIgnoreCase))
                     canonicalMatch = c;
             }
-            return canonicalMatch;
+            if (canonicalMatch != null) return canonicalMatch;
+            string input = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out bool invert, out bool half);
+            return invert || half ? FindChoiceOnDevice(choices, input, deviceGuid) : null;
         }
 
         /// <summary>The picker's device-independent "(Any device)" group
@@ -1060,22 +1048,13 @@ namespace PadForge.Common
         }
 
         /// <summary>Takes the legacy Invert/Half prefix ("IH", "I" or "H")
-        /// off a row descriptor and returns it, empty when there is none. The
-        /// same three-way split the family blocks inline, the IR exemption
-        /// included.</summary>
+        /// off a row descriptor and returns it, empty when there is
+        /// none.</summary>
         private static string SplitLegacyPrefix(ref string descriptor)
         {
             string s = descriptor ?? "";
-            string prefix = "";
-            if (s.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-                prefix = s.Substring(0, 2);
-            else if (s.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-                prefix = s.Substring(0, 1);
-            else if (s.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-                prefix = s.Substring(0, 1);
-            descriptor = s.Substring(prefix.Length);
-            return prefix;
+            descriptor = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(s, out _, out _);
+            return s.Substring(0, s.Length - descriptor.Length);
         }
 
         /// <summary>The device's own name for the read an abstract
@@ -1584,14 +1563,7 @@ namespace PadForge.Common
         internal static string ResolveRawNumberedText(string descriptor)
         {
             string s = descriptor;
-            string prefix = "";
-            if (s.StartsWith("IH", System.StringComparison.OrdinalIgnoreCase))
-            { prefix = s.Substring(0, 2); s = s.Substring(2); }
-            else if (s.StartsWith("I", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
-            else if (s.StartsWith("H", System.StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-            { prefix = s.Substring(0, 1); s = s.Substring(1); }
+            string prefix = SplitLegacyPrefix(ref s);
 
             // Bundled motion-passthrough descriptors carry no integer index.
             if (s.StartsWith("Motion ", System.StringComparison.Ordinal))
@@ -1832,11 +1804,12 @@ namespace PadForge.Common
                 return list.ToArray();
             }
 
-            if (ud.DeviceObjects != null && ud.DeviceObjects.Length > 0)
+            var objects = ObjectsOf(ud);
+            if (objects != null && objects.Length > 0)
             {
                 bool useRaw = UseRawNumberedNaming(ud);
 
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                 {
                     if (!obj.IsAxis || obj.IsSlider) continue;
                     string descriptor = $"Axis {obj.InputIndex}";
@@ -1846,7 +1819,7 @@ namespace PadForge.Common
                     list.Add(new InputChoice { Descriptor = descriptor, DisplayName = display });
                 }
 
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                 {
                     if (!obj.IsSlider) continue;
                     string descriptor = $"Slider {obj.InputIndex}";
@@ -1856,7 +1829,7 @@ namespace PadForge.Common
                     list.Add(new InputChoice { Descriptor = descriptor, DisplayName = display });
                 }
 
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                 {
                     if (!obj.IsButton) continue;
                     string descriptor = $"Button {obj.InputIndex}";
@@ -1867,7 +1840,7 @@ namespace PadForge.Common
                 }
 
                 string[] povDirs = { "Up", "Right", "Down", "Left" };
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                 {
                     if (!obj.IsPov) continue;
                     foreach (string dir in povDirs)
@@ -1883,12 +1856,16 @@ namespace PadForge.Common
             }
             else
             {
-                bool isGamepad = !UseRawNumberedNaming(ud);
-
-                string[] gpAxisNames = isGamepad
-                    ? new[] { si.DevObj_LeftStickX, si.DevObj_LeftStickY, si.DevObj_LeftTrigger,
-                              si.DevObj_RightStickX, si.DevObj_RightStickY, si.DevObj_RightTrigger }
-                    : null;
+                // No object list, so the record's counts and positions say
+                // which inputs there are. A gamepad, a mouse and a keyboard
+                // have the names every one of their kind gives them, and any
+                // other device has its numbers.
+                var names = NamesOf(ud);
+                void Add(string descriptor) => list.Add(new InputChoice
+                {
+                    Descriptor = descriptor,
+                    DisplayName = ResolveDescriptorText(descriptor, names) ?? ResolveRawNumberedText(descriptor),
+                });
 
                 // The sparse slot list, for the same reason the buttons use
                 // one below: a pad whose report layout numbers axes it has no
@@ -1902,33 +1879,9 @@ namespace PadForge.Common
                 var sparseAxes = ud.Device?.SupportedAxisIndices;
                 if (sparseAxes == null || sparseAxes.Length == 0) sparseAxes = ud.CapAxisIndices;
                 if (sparseAxes != null && sparseAxes.Length > 0)
-                {
-                    foreach (int i in sparseAxes)
-                    {
-                        string display = (gpAxisNames != null && i < gpAxisNames.Length)
-                            ? gpAxisNames[i]
-                            : string.Format(si.DevObj_AxisN, i);
-                        list.Add(new InputChoice { Descriptor = $"Axis {i}", DisplayName = display });
-                    }
-                }
+                    foreach (int i in sparseAxes) Add($"Axis {i}");
                 else
-                {
-                    for (int i = 0; i < ud.CapAxeCount; i++)
-                    {
-                        string display = (gpAxisNames != null && i < gpAxisNames.Length)
-                            ? gpAxisNames[i]
-                            : string.Format(si.DevObj_AxisN, i);
-                        list.Add(new InputChoice { Descriptor = $"Axis {i}", DisplayName = display });
-                    }
-                }
-
-                string[] gpBtnNames = isGamepad
-                    ? new[] { "A", "B", "X", "Y",
-                              si.DevObj_LeftShoulder, si.DevObj_RightShoulder,
-                              si.DevObj_Back, si.DevObj_Start,
-                              si.DevObj_LeftStickButton, si.DevObj_RightStickButton,
-                              si.DevObj_Guide }
-                    : null;
+                    for (int i = 0; i < ud.CapAxeCount; i++) Add($"Axis {i}");
 
                 // The sparse slot list, so devices that populate only
                 // specific slots (e.g., TouchpadOverlayDevice with just slot
@@ -1950,42 +1903,15 @@ namespace PadForge.Common
                     if (sparse != null && sparse.Length == 0) sparse = null;
                 }
                 if (sparse != null)
-                {
-                    foreach (int i in sparse)
-                    {
-                        string display = (gpBtnNames != null && i < gpBtnNames.Length)
-                            ? gpBtnNames[i]
-                            : string.Format(si.DevObj_Button, i);
-                        list.Add(new InputChoice { Descriptor = $"Button {i}", DisplayName = display });
-                    }
-                }
+                    foreach (int i in sparse) Add($"Button {i}");
                 else
                 {
                     int btnCount = System.Math.Max(ud.CapButtonCount, ud.RawButtonCount);
-                    for (int i = 0; i < btnCount; i++)
-                    {
-                        string display = (gpBtnNames != null && i < gpBtnNames.Length)
-                            ? gpBtnNames[i]
-                            : string.Format(si.DevObj_Button, i);
-                        list.Add(new InputChoice { Descriptor = $"Button {i}", DisplayName = display });
-                    }
+                    for (int i = 0; i < btnCount; i++) Add($"Button {i}");
                 }
 
                 for (int i = 0; i < ud.CapPovCount; i++)
-                {
-                    foreach (string dir in new[] { "Up", "Right", "Down", "Left" })
-                    {
-                        string dirDisplay = ResolvePovDirection(dir);
-                        string display = isGamepad && i == 0
-                            ? $"{si.DevObj_DPad} {dirDisplay}"
-                            : string.Format(si.Mapping_POV_Format, i, dirDisplay);
-                        list.Add(new InputChoice
-                        {
-                            Descriptor = $"POV {i} {dir}",
-                            DisplayName = display
-                        });
-                    }
-                }
+                    foreach (string dir in new[] { "Up", "Right", "Down", "Left" }) Add($"POV {i} {dir}");
             }
 
             // The abstract "Gamepad ..." names (issue #9) are offered only in
@@ -2026,8 +1952,10 @@ namespace PadForge.Common
                 // the stick axes per device through the Gamepad alias table
                 // and the tuning rides the Flick Stick card in the Sticks
                 // group. Each compound source reads a PAIR of canonical axes.
-                bool leftStickOk = AxisSupported("Axis 0") && AxisSupported("Axis 1");
-                bool rightStickOk = AxisSupported("Axis 3") && AxisSupported("Axis 4");
+                // A Wii Balance Board's load cells come on those axes, and it
+                // has no stick.
+                bool leftStickOk = !ud.IsBalanceBoard && AxisSupported("Axis 0") && AxisSupported("Axis 1");
+                bool rightStickOk = !ud.IsBalanceBoard && AxisSupported("Axis 3") && AxisSupported("Axis 4");
                 if (rightStickOk)
                     list.Add(new InputChoice { Descriptor = PadForge.Engine.Common.Mapping.SourceCoercion.FlickStickRightDescriptor, DisplayName = si.Mapping_FlickStickRight });
                 if (leftStickOk)
@@ -2311,10 +2239,11 @@ namespace PadForge.Common
                 // own units. Every mouse reader carries the wheel's
                 // (CustomInputState.MouseRawWheel). The sideways wheel's
                 // (MouseRawWheelH) comes from the Raw Input mouse, All Mice
-                // (Merged), a mouse bound to WinUSB and a Remote Link peer's,
-                // and not from a touchpad's mouse or a TouchSense mouse, whose
-                // readers hand one wheel (ISdlInputDevice.ReadsSidewaysWheel).
-                // A mouse that is away is offered both.
+                // (Merged) and a mouse bound to WinUSB, and not from a
+                // touchpad's mouse or a TouchSense mouse, whose readers hand
+                // one wheel (ISdlInputDevice.ReadsSidewaysWheel). A Remote Link
+                // peer's mouse has what its reader on that PC hands. A mouse
+                // that is away is offered both.
                 list.Add(new InputChoice { Descriptor = PadForge.Engine.Common.Mapping.SourceCoercion.WheelTravelDescriptor, DisplayName = si.Mapping_WheelTravel });
                 if (ud.Device?.ReadsSidewaysWheel ?? true)
                     list.Add(new InputChoice { Descriptor = PadForge.Engine.Common.Mapping.SourceCoercion.WheelTravelSidewaysDescriptor, DisplayName = si.Mapping_WheelTravelSideways });
@@ -2513,6 +2442,116 @@ namespace PadForge.Common
             }
 
             return list.ToArray();
+        }
+
+        /// <summary>A device's inputs by the numbers it is read with: its
+        /// object list, or the joystick's own numbers under Force Raw Joystick
+        /// Mode.</summary>
+        internal static DeviceObjectItem[] ObjectsOf(UserDevice ud)
+            => RawModeObjects(ud) ?? ud?.DeviceObjects;
+
+        /// <summary>The objects that name a device's inputs: its own
+        /// (<see cref="ObjectsOf"/>), and without an object list those every
+        /// gamepad, mouse or keyboard has. A record has no list before PadForge
+        /// first opens the device, nor when a version before 2.4.0 saved it.
+        /// Empty where the list counts and for no known device.</summary>
+        internal static DeviceObjectItem[] NamesOf(UserDevice ud)
+            => ObjectsOf(ud) is { Length: > 0 } own ? own
+                : ud == null || UseRawNumberedNaming(ud) ? System.Array.Empty<DeviceObjectItem>() : ObjectsOfKind(ud.CapType);
+
+        /// <summary>A device's axis by the name its input list gives it
+        /// (<see cref="BuildInputChoices"/>), or null when it names none
+        /// there.</summary>
+        internal static string AxisName(UserDevice ud, int index)
+        {
+            if (ud == null) return null;
+            if (UseRawNumberedNaming(ud)) return string.Format(Strings.Instance.DevObj_AxisN, index);
+            foreach (var o in ud.DeviceObjects ?? System.Array.Empty<DeviceObjectItem>())
+                if (o.IsAxis && !o.IsSlider && o.InputIndex == index && !string.IsNullOrEmpty(o.Name))
+                    return LocalizeObjectName(o.Name);
+            return null;
+        }
+
+        /// <summary>The name a device's input list gives an input
+        /// (<see cref="BuildInputChoices"/>): its number where the list counts,
+        /// and for no known device.</summary>
+        internal static string InputName(UserDevice ud, string descriptor)
+        {
+            var objects = ud == null || UseRawNumberedNaming(ud) ? System.Array.Empty<DeviceObjectItem>() : NamesOf(ud);
+            return ResolveDescriptorText(descriptor, objects) ?? ResolveRawNumberedText(descriptor);
+        }
+
+        // The ways a hat points, clockwise from the top.
+        private static readonly string[] HatWays = { "Up", "UpRight", "Right", "DownRight", "Down", "DownLeft", "Left", "UpLeft" };
+
+        /// <summary>The way a hat points as an input, "POV 0 UpRight", from the
+        /// hundredths of a degree a device reports.</summary>
+        internal static string HatDescriptor(int hat, int angle)
+            => "POV " + hat + " " + HatWays[(System.Math.Max(angle, 0) % 36000 + 2250) / 4500 % 8];
+
+        /// <summary>The inputs every gamepad, mouse or keyboard has, and none
+        /// for another kind of device.</summary>
+        private static DeviceObjectItem[] ObjectsOfKind(int capType)
+        {
+            return capType switch
+            {
+                InputDeviceType.Gamepad =>
+                [
+                    .. Enumerable.Range(0, 6).Select(i => Named(GamepadObjectNames.Axis(i), i, ObjectGuid.ZAxis, DeviceObjectTypeFlags.AbsoluteAxis)),
+                    .. Enumerable.Range(0, 11).Select(i => Named(GamepadObjectNames.Button(i), i, ObjectGuid.Button, DeviceObjectTypeFlags.PushButton)),
+                    Named("D-Pad", 0, ObjectGuid.PovController, DeviceObjectTypeFlags.PointOfViewController),
+                ],
+                InputDeviceType.Mouse => SdlMouseWrapper.MouseObjects(),
+                InputDeviceType.Keyboard => SdlKeyboardWrapper.KeyObjects(Enumerable.Range(0, CustomInputState.MaxButtons).ToArray()),
+                _ => System.Array.Empty<DeviceObjectItem>(),
+            };
+
+            static DeviceObjectItem Named(string name, int index, System.Guid type, DeviceObjectTypeFlags flags)
+                => new() { InputIndex = index, ObjectTypeGuid = type, ObjectType = flags, Name = name };
+        }
+
+        /// <summary>
+        /// Whether Force Raw Joystick Mode reads a device by other numbers than
+        /// its object list has. That mode reads a joystick SDL opened as a
+        /// gamepad by the joystick's numbers (SdlDeviceWrapper.GetJoystickState),
+        /// and the object list names the gamepad's positions. A pad that is away
+        /// answers from its record. A phone's pad, a linked PC's and a Bliss-Box
+        /// port have one set of numbers, the list's.
+        /// </summary>
+        internal static bool ReadsJoystickNumbers(UserDevice ud)
+        {
+            if (ud?.ForceRawJoystickMode != true || !UseRawNumberedNaming(ud)) return false;
+            return ud.Device is { } device
+                ? device.GamepadHandle != System.IntPtr.Zero
+                : ud.CapType == InputDeviceType.Gamepad && !string.IsNullOrEmpty(ud.SdlGuid)
+                    && ud.DevicePath?.StartsWith("peer://", System.StringComparison.Ordinal) != true;
+        }
+
+        /// <summary>The inputs a pad has under Force Raw Joystick Mode, or null
+        /// when its own object list holds (<see cref="ReadsJoystickNumbers"/>).
+        /// The buttons are the ones the Devices page shows.</summary>
+        internal static DeviceObjectItem[] RawModeObjects(UserDevice ud)
+        {
+            if (!ReadsJoystickNumbers(ud)) return null;
+            var device = ud.Device;
+            int axes = device != null ? System.Math.Min(UserDevice.RawModeAxisSpan(device), device.RawAxisCount)
+                : ud.HasExtraGenericAxes ? ud.RawAxisCount : 6;
+            axes = System.Math.Min(axes, CustomInputState.MaxAxis + CustomInputState.MaxSliders);
+
+            var objects = new System.Collections.Generic.List<DeviceObjectItem>();
+            // An axis from MaxAxis up is stored as a slider, by its place there.
+            for (int i = 0; i < axes; i++)
+                objects.Add(i < CustomInputState.MaxAxis
+                    ? Named("Axis", i, ObjectGuid.ZAxis, DeviceObjectTypeFlags.AbsoluteAxis)
+                    : Named("Slider", i - CustomInputState.MaxAxis, ObjectGuid.Slider, DeviceObjectTypeFlags.AbsoluteAxis));
+            foreach (int i in PadForge.Services.InputService.ResolveButtonIndices(ud))
+                objects.Add(Named("Button", i, ObjectGuid.Button, DeviceObjectTypeFlags.PushButton));
+            for (int i = 0; i < ud.CapPovCount; i++)
+                objects.Add(Named("POV", i, ObjectGuid.PovController, DeviceObjectTypeFlags.PointOfViewController));
+            return objects.ToArray();
+
+            static DeviceObjectItem Named(string kind, int index, System.Guid type, DeviceObjectTypeFlags flags)
+                => new() { InputIndex = index, ObjectTypeGuid = type, ObjectType = flags, Name = kind + " " + index };
         }
 
         /// <summary>

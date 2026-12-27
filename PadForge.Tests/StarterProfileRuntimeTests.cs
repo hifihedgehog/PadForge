@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -209,7 +210,9 @@ namespace PadForge.Tests
 
         /// <summary>The two presses a starter keeps for its own switch: Back
         /// holds Emulation's hotkeys, and a click of the right stick turns
-        /// Space Sim's Precision on and off. The game gets neither.</summary>
+        /// Space Sim's Precision on and off. No row sends either to the game.
+        /// Emulation sends a tap of Back as a macro
+        /// (Emulation_ATapOfBackIsSelect_AndBackHeldIsTheHotkeyAlone).</summary>
         private static readonly string[] s_kept = { "emulation: ButtonBack", "spacesim: RightThumbButton" };
 
         /// <summary>
@@ -332,6 +335,64 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>
+        /// Emulation: a tap of Back is the console's Select, and Back held is
+        /// the hotkey and nothing else.
+        ///
+        /// <para>Back opens the hotkeys on its press, and a button that opens
+        /// a layer gives up its own press. So a macro sends Select, which no
+        /// other button of the starter does. RetroArch lets a tap of its
+        /// hotkey button through too, for the same reason.</para>
+        /// </summary>
+        [Fact]
+        public void Emulation_ATapOfBackIsSelect_AndBackHeldIsTheHotkeyAlone()
+        {
+            var profile = StarterProfileCatalog.Find("emulation").Build();
+            using var rig = new SlotQuietTests.Rig(new[] { DevGuid },
+                InputService.CloneMappingSetDeep(profile.SlotMappingSets[0]), () => new PadSetting()) { MsPerPass = 20 };
+            rig.Pads[0].Row.CapAxeCount = 6;
+            SettingsManager.SlotCreated[1] = true;
+            SettingsManager.SlotMappingSets[1] = InputService.CloneMappingSetDeep(profile.SlotMappingSets[1]);
+            var setting = new UserSetting { InstanceGuid = DevGuid, MapTo = 1 };
+            setting.SetPadSetting(new PadSetting());
+            SettingsManager.UserSettings.Items.Add(setting);
+            for (int slot = 0; slot < 2; slot++)
+            {
+                var type = (VirtualControllerType)profile.SlotControllerTypes[slot];
+                rig.Im.SlotControllerTypes[slot] = type;
+                rig.Im.MacroSnapshots[slot] = profile.Macros.Where(m => m.PadIndex == slot)
+                    .Select(m => SettingsService.LoadMacroFromData(m, type, null)).ToArray();
+            }
+            var macros = rig.Im.MacroSnapshots[0];
+            var runMacros = typeof(InputManager).GetMethod("EvaluateMacros", BindingFlags.Instance | BindingFlags.NonPublic);
+
+            var state = new CustomInputState();
+            (bool Select, bool SaveState) Pass(params string[] held)
+            {
+                Reset(state);
+                foreach (string button in held) Assert.True(Press(state, button), button);
+                Put(rig.Pads[0].Pad, state);
+                rig.Pass();
+                runMacros.Invoke(rig.Im, null);
+                return (Sent(rig.Im, 0, "ButtonBack"), Sent(rig.Im, 1, "KbmKey71"));
+            }
+            const string back = "Gamepad ButtonBack", rb = "Gamepad RightShoulder";
+
+            Assert.Equal((false, false), Pass());
+            for (int i = 0; i < 5; i++) Assert.Equal((false, false), Pass(back));
+            Assert.Equal((true, false), Pass());
+            // The press lasts as long as its step and ends by itself.
+            Assert.True(SpinWait.SpinUntil(() => !Pass().Select, 10000));
+
+            Assert.Equal((false, false), Pass(back));
+            // Half a second later, by the macro's own clock.
+            foreach (var macro in macros) macro.TriggerHoldStartUtc -= TimeSpan.FromMilliseconds(500);
+            Assert.Equal((false, true), Pass(back, rb));
+            Assert.Equal((false, false), Pass(back));
+            Assert.Equal((false, false), Pass());
+            Assert.Equal((false, false), Pass());
+        }
+
         private static void Put(WebControllerDevice pad, CustomInputState state)
         {
             for (int i = 0; i < 16; i++) pad.UpdateButton(i, state.Buttons[i]);
@@ -345,7 +406,7 @@ namespace PadForge.Tests
         {
             var kbm = im.CombinedKbmRawStates[slot];
             var pad = im.CombinedOutputStates[slot];
-            bool Far(short v) => Math.Abs((int)v) > short.MaxValue / 2;
+            bool Far(int v) => Math.Abs(v) > short.MaxValue / 2;
             if (target.StartsWith("KbmKey", StringComparison.Ordinal))
                 return kbm.GetKey(Convert.ToByte(target.Substring(6), 16));
             if (target.StartsWith("KbmMBtn", StringComparison.Ordinal))

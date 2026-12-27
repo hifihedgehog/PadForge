@@ -328,7 +328,7 @@ namespace PadForge.Views
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
-            if (ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Dark) SayDark();
+            if (ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Dark) SayDark(true);
             HwndSource.FromHwnd(Handle)?.AddHook((IntPtr hwnd, int message, IntPtr wParam, IntPtr lParam, ref bool handled) =>
             {
                 handled |= HoldsOff(message, wParam);
@@ -340,10 +340,10 @@ namespace PadForge.Views
         /// and for a frame or two at a new size, with white, or with black once
         /// the window has said that it is dark. The main window's backdrop says
         /// so for it, and this window has none.</summary>
-        private void SayDark()
+        private void SayDark(bool dark)
         {
-            int dark = 1;
-            _ = DwmSetWindowAttribute(Handle, DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int));
+            int said = dark ? 1 : 0;
+            _ = DwmSetWindowAttribute(Handle, DWMWA_USE_IMMERSIVE_DARK_MODE, ref said, sizeof(int));
         }
 
         /// <summary>Windows asks the window in front before it starts the screen
@@ -436,7 +436,7 @@ namespace PadForge.Views
                 if (value)
                 {
                     // The picture lies on black in a light theme too.
-                    SayDark();
+                    SayDark(true);
                     _before = WindowState;
                     WindowStyle = WindowStyle.None;
                     foreach (var state in MainWindow.FullScreenEnterPath(WindowState)) WindowState = state;
@@ -450,6 +450,7 @@ namespace PadForge.Views
                     // keep the place it had over the taskbar.
                     WindowState = WindowState.Normal;
                     WindowState = _before;
+                    SayDark(ApplicationThemeManager.GetAppTheme() == ApplicationTheme.Dark);
                 }
                 Head.Visibility = value ? Visibility.Collapsed : Visibility.Visible;
                 // wpf-ui's title bar takes the pointer where it was, even while

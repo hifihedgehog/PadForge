@@ -1708,7 +1708,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Name" xml:space="preserve"><value>Esun mas fuerte ta gana</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Skohe e fuente for di kualke aparato asigná na e slot aki.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Direkshon opuesto</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Solamente e direkshon positivo (+) di e eje di stick aki ta asigná. Klik pa agregá un di dos fuente invertí pa e direkshon negativo (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Solamente un direkshon di e fila aki ta asigná. Klik pa agregá e mesun entrada un biaha mas pa e direkshon opuesto.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Promé fuente</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Di dos fuente</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Di tres fuente</value></data>
@@ -6307,7 +6307,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No tin pantaya</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no tin pantaya konektá.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>No tin imágen</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no por a kodifiká e imágen. Si e tin un edishon N di Windows, instalá Media Feature Pack einan.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no por a traha e imágen. Si e tin un edishon N di Windows, instalá Media Feature Pack einan.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>E imágen a kaba</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E PC aki no por mustr'é</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E dekodifikadó di Windows mes pa video H.264 no ta funshoná aki. Riba un edishon N di Windows, instalá Media Feature Pack.</value></data>
@@ -6359,7 +6359,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Miéntras e motor ta kore, e ta tene den memoria e último minüt di loke un grabashon ta kontené, pa un problema ku ta bin un biaha pa anochi. Warda e último 60 sekònde ta habri e pa bo lesa promé ku bo warda e.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Warda e último 60 sekònde</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skirbi lèter i number tipiá komo un tekla</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un grabashon ta skirbi e teklanan di lèter i number ku ningun asignashon òf makro no ta lesa komo un tekla, kada primi na su mes momento. Tur otro tekla, i tur tekla ku un asignashon òf makro ta lesa, ta wòrdu skirbí manera e a wòrdu primí.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Un grabashon ta skirbi e teklanan di lèter i number ku ningun asignashon, makro òf otro konfigurashon no ta lesa komo un tekla, kada primi na su mes momento. Tur otro tekla, i tur tekla ku un asignashon, makro òf otro konfigurashon ta lesa, ta wòrdu skirbí manera e a wòrdu primí.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Kiko pa graba, e último 60 sekònde, lèter tipiá</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, bo aparatonan i konfigurashon manera nan ta awor, via e mesun revishon.</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log banda di PadForge.exe, ku bo por lesa einan.</value></data>

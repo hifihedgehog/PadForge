@@ -14,6 +14,7 @@ using PadForge.Engine.RemoteLink;
 using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
+using RelativeHidAxes = PadForge.Engine.Common.RelativeHidAxes;
 
 namespace PadForge.Tests
 {
@@ -914,6 +915,88 @@ namespace PadForge.Tests
             Assert.Equal((short)0, gp.ThumbRX);
         }
 
+        /// <summary>A spinner's axis that DirectInput left out stands in the
+        /// device's list behind SDL's, and no read fills it. What the state
+        /// holds there is a filler, which a stick takes for one end, so a row
+        /// from "(Any Device)" with its number reads the slot's other
+        /// controller alone. A row marked as moving relatively reads how far
+        /// the spinner has gone. The spinner's copy on another PC reads the
+        /// same.</summary>
+        [Theory]
+        [InlineData(3, false)]
+        [InlineData(5, false)]
+        [InlineData(3, true)]
+        [InlineData(5, true)]
+        public void AnAxisDirectInputLeftOut_IsReadByItsMovementAlone(int axis, bool onAnotherPc)
+        {
+            const string path = @"\\?\HID#VID_1234&PID_567B#left-out";
+            static RelativeHidAxes.Value Hid(int usage, bool relative) => new(0x01, (ushort)usage, 0, 8, -127, relative);
+            var layout = RelativeHidAxes.Build(path, [.. Enumerable.Range(0x30, axis).Select(usage => Hid(usage, false)), Hid(0x37, true)]);
+            var totals = SourceCoercion.RelativeAxisTotalProvider;
+            using var spinner = new SdlDeviceWrapper();
+            void Set(string name, object value) => typeof(SdlDeviceWrapper).GetProperty(name).SetValue(spinner, value);
+            try
+            {
+                SourceCoercion.RelativeAxisTotalProvider = InputManager.RelativeAxisTotal;
+                RelativeHidAxes.RegisterForTest(layout);
+                Set(nameof(SdlDeviceWrapper.SdlDevicePath), path);
+                Set(nameof(SdlDeviceWrapper.SdlGuid), "03000000341200007b56000000000000");
+                Set(nameof(SdlDeviceWrapper.RawAxisCount), axis);
+                Set(nameof(SdlDeviceWrapper.NumAxes), axis);
+                Set(nameof(SdlDeviceWrapper.SupportedAxisIndices), Enumerable.Range(0, axis).ToArray());
+                var device = new UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), Device = spinner, CapType = InputDeviceType.Joystick, IsOnline = true,
+                    DeviceObjects = spinner.GetDeviceObjects(),
+                };
+                if (onAnotherPc)
+                {
+                    SettingsManager.UserDevices.Items.Add(device);
+                    var list = (IReadOnlyList<RemotePeerDeviceInfo>)typeof(InputService)
+                        .GetMethod("BuildExposedDevices", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .Invoke(new InputService(new MainViewModel()), null);
+                    SettingsManager.UserDevices.Items.Clear();
+                    device = Row(Peer(LinkConnection.DecodeDeviceList(LinkConnection.EncodeDeviceList(list, "")).Single()));
+                }
+                else Assign(device);
+                Assert.True(device.HasAxis(axis));
+
+                Gamepad Read()
+                {
+                    var state = new CustomInputState();
+                    if (onAnotherPc)
+                    {
+                        InputService.AddRelativeTotals(state, spinner);
+                        state = CustomInputStateCodec.Decode(CustomInputStateCodec.Encode(state, default));
+                    }
+                    device.InputState = state;
+                    return Pass(device);
+                }
+                var moving = Any("Axis " + axis);
+                moving.ParamAxisRelative = true;
+                AddRow("LeftThumbAxisX", Any("Axis " + axis));
+                AddRow("LeftTrigger", AnyNegativeHalf("Axis " + axis));
+                AddRow("RightThumbAxisX", moving);
+
+                Read();
+                Read();
+                for (int i = 0; i < 10; i++) RelativeHidAxes.Add(layout, value => value.Relative ? 100u : 0u);
+                var gp = Read();
+                // A thousand counts are half of the way to full lock.
+                Assert.InRange(gp.ThumbRX, (short)16000, (short)16700);
+                Assert.Equal((0, 0), ((int)gp.ThumbLX, (int)gp.LeftTrigger));
+
+                var pad = Pad();
+                pad.InputState.Axis[axis] = 65535;
+                Assert.Equal((short)32767, Pass(pad).ThumbLX);
+            }
+            finally
+            {
+                RelativeHidAxes.ForgetForTest(path);
+                SourceCoercion.RelativeAxisTotalProvider = totals;
+            }
+        }
+
         [Fact]
         public void AnAxisADeviceDoesNotList_ReadsWhileItHoldsAValue()
         {
@@ -1420,6 +1503,27 @@ namespace PadForge.Tests
             Assert.False(Pass(pad).IsButtonPressed(Gamepad.B));
         }
 
+        /// <summary>A layer that waits for a stick beside its button stays
+        /// off on a touchpad, whose zeroed axes read as a stick pushed to the
+        /// rim.</summary>
+        [Fact]
+        public void AnActivatorsFourthInput_ReadsRestFromADeviceWithoutItsAxes()
+        {
+            var tp = Touchpad();
+            var act = new ShiftActivator
+            {
+                DeviceGuid = "", Descriptor = "Button 0", Mode = "Hold", LayerMask = "Lean",
+                Gate3Descriptor = SourceCoercion.LeftStickRingDescriptor,
+            };
+            _set.ShiftActivators.Add(act);
+            AddLayerRow("ButtonB", "Lean", Named(tp, "Button 2"));
+            tp.InputState.Buttons[0] = tp.InputState.Buttons[1] = tp.InputState.Buttons[2] = true;
+            Assert.False(Pass(tp).IsButtonPressed(Gamepad.B));
+
+            act.Gate3Descriptor = "Button 1";
+            Assert.True(Pass(tp).IsButtonPressed(Gamepad.B));
+        }
+
         // ── Menus and the Web Menus phone ───────────────────────────────
 
         [Fact]
@@ -1521,7 +1625,9 @@ namespace PadForge.Tests
             while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln"))) d = d.Parent;
             Assert.NotNull(d);
             string src = System.IO.File.ReadAllText(System.IO.Path.Combine(d.FullName, "PadForge.App", "Services", "InputService.cs"));
-            Assert.Contains("SupportedAxisIndices = RawModeAxes(ud, dev) ?? dev.SupportedAxisIndices,", src);
+            Assert.Contains("int[] axes = RawModeAxes(ud, dev) ?? dev.SupportedAxisIndices;", src);
+            Assert.Contains("int[] axes = SharedAxes(ud, dev);", src);
+            Assert.Contains("SupportedAxisIndices = axes,", src);
         }
 
         // ── The Gamepad names on a Bliss-Box port read raw (#469) ────────

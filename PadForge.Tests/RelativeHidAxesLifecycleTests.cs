@@ -66,6 +66,47 @@ namespace PadForge.Tests
             Assert.Equal(3, total);
         }
 
+        /// <summary>A controller whose reports carry no relative value has no
+        /// total. The polling thread asks for one on every pass once Moves
+        /// Relatively is on for one of its axes.</summary>
+        [Fact]
+        public void AControllerWithNoRelativeValue_HasNoTotal()
+        {
+            RelativeHidAxes.BuildSeam = _ => (null, Path);
+            Assert.Null(RelativeHidAxes.LayoutFor(Handle));
+            Assert.True(RelativeHidAxes.IsKnown(Path));
+            Assert.False(RelativeHidAxes.TryGetTotal(Path, 0, 2, out _));
+        }
+
+        /// <summary>A controller whose cable was loose for a moment counts on
+        /// from where it was, so a linked PC never sees its way go back to 0.
+        /// One that comes back with another number of values starts from
+        /// 0.</summary>
+        [Fact]
+        public void AControllerThatComesBack_GoesOnCounting()
+        {
+            int values = 1;
+            RelativeHidAxes.BuildSeam = _ =>
+                (RelativeHidAxes.Build(Path, new RelativeHidAxes.Value[] { new(0x01, 0x30, 0, 8, -127, true), new(0x01, 0x31, 0, 8, -127, true) }[..values]), null);
+            void Turn(uint by) => RelativeHidAxes.Add(RelativeHidAxes.LayoutFor(Handle), _ => by);
+            long? Total(int axis) => RelativeHidAxes.TryGetTotal(Path, axis, values, out long total) ? total : null;
+
+            Turn(100);
+            Assert.Equal(100, Total(0));
+            RelativeHidAxes.Forget(Handle);
+            Assert.Null(Total(0));
+            Turn(3);
+            Assert.Equal(103, Total(0));
+            RelativeHidAxes.Forget(Handle);
+            RelativeHidAxes.LayoutFor(Handle);
+            Assert.Equal(103, Total(0));
+
+            RelativeHidAxes.Forget(Handle);
+            values = 2;
+            Turn(5);
+            Assert.Equal(new long?[] { 5, 5 }, new[] { Total(0), Total(1) });
+        }
+
         [Fact]
         public void ThePollingThreadListsNoDevice_AndAControllerWithNoRelativeValueIsReadOnce()
         {

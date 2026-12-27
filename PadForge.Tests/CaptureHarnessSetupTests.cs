@@ -1746,6 +1746,22 @@ namespace PadForge.Tests
         }
 
         /// <summary>
+        /// Each shot a recipe of capture_all.ps1 names, in a call or in a
+        /// table's Shot column, has a row in convert_screenshots.ps1, the
+        /// table that makes the repo's JPG. A shot without one is taken at
+        /// each prep, and its JPG never follows.
+        /// </summary>
+        [Fact]
+        public void EachShotOfARecipeHasItsRowInTheConversion()
+        {
+            string Script(string name) => File.ReadAllText(AuditDelta20260823Tests.FindRepoFile(Path.Combine("tools", name))).Replace("\r\n", "\n");
+            var shots = Regex.Matches(Script("capture_all.ps1"), "\\b(?:(?:Cap|Cap-Device|Want) |Shot = )\"([a-z0-9-]+)\"").Select(m => m.Groups[1].Value).ToHashSet();
+            var rows = Regex.Matches(Script("convert_screenshots.ps1"), "(?m)^    ([\"'])([a-z0-9-]+)\\1\\s+= ([\"'])[a-z0-9-]+\\3$").Select(m => m.Groups[2].Value).ToHashSet();
+            Assert.True(shots.Count >= 200, "only " + shots.Count + " shots read");
+            Assert.Empty(shots.Except(rows).OrderBy(s => s, StringComparer.Ordinal));
+        }
+
+        /// <summary>
         /// No frame is taken under a dialog a recipe left open. Every dialog
         /// of PadForge 6 is a DialogWindow shown modally, which disables the
         /// main window while it is up. The 6.0.0 run left the Clone Device

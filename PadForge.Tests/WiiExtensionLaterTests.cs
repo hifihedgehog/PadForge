@@ -107,14 +107,18 @@ namespace PadForge.Tests
         }
 
         /// <summary>What the device walk does for a device that came back
-        /// (InputService.CompleteOwedBlissBoxMappings). True when a row
+        /// (InputService.CompleteOwedBlissBoxMappings, then
+        /// InputService.MapWhatDevicesGained). True when a row
         /// changed.</summary>
         private static bool Walk(UserDevice ud, VirtualControllerType type = VirtualControllerType.Xbox)
         {
-            if (!BlissBoxRuntime.OwedDefaultReady(ud, out var map) || !DeviceService.PortHasOwedMapping(ud)) return false;
-            Assert.Null(map);
-            DeviceService.AutoMapIdentifiedPort(ud, map, _ => Shape(type), out bool mapped);
-            return mapped;
+            bool mapped = false;
+            if (BlissBoxRuntime.OwedDefaultReady(ud, out var map) && DeviceService.PortHasOwedMapping(ud))
+            {
+                Assert.Null(map);
+                DeviceService.AutoMapIdentifiedPort(ud, map, _ => Shape(type), out mapped);
+            }
+            return DeviceService.MapAddedInputs(_ => Shape(type)) | mapped;
         }
 
         /// <summary>Every row a setting holds, by its target.</summary>
@@ -205,6 +209,74 @@ namespace PadForge.Tests
             Assert.Equal(string.Empty, ps.LeftShoulder);
         }
 
+        public static IEnumerable<object[]> EveryType()
+            => Enum.GetValues<VirtualControllerType>().Select(type => new object[] { type });
+
+        /// <summary>A Classic Controller plugged in where a Nunchuk was has a
+        /// right stick, a right shoulder and a right trigger of its own. The
+        /// remote ends as an assignment made with it plugged in leaves
+        /// it.</summary>
+        [Theory]
+        [MemberData(nameof(EveryType))]
+        public void ASecondExtensionIsMappedAsTheFirst(VirtualControllerType type)
+        {
+            var ud = Remote(Alone);
+            var us = Assign(ud, type);
+            Plug(ud, Nunchuk);
+            Assert.True(Walk(ud, type));
+            Plug(ud, Classic);
+            Assert.True(Walk(ud, type));
+            var (_, profile, extended) = Shape(type);
+            Assert.Equal(Rows(SettingsManager.CreateDefaultPadSetting(ud, type, profile, extended)), Rows(us.GetPadSetting()));
+            Assert.Equal(us.GetPadSetting().PadSettingChecksum, us.PadSettingChecksum);
+            Assert.False(Walk(ud, type));
+        }
+
+        /// <summary>So is one that follows the Nunchuk the remote was assigned
+        /// with.</summary>
+        [Theory]
+        [MemberData(nameof(EveryType))]
+        public void AnExtensionAfterTheOneItWasAssignedWithIsMapped(VirtualControllerType type)
+        {
+            var ud = Remote(Nunchuk);
+            var us = Assign(ud, type);
+            Assert.False(Walk(ud, type));
+            Plug(ud, Classic);
+            Assert.True(Walk(ud, type));
+            var (_, profile, extended) = Shape(type);
+            Assert.Equal(Rows(SettingsManager.CreateDefaultPadSetting(ud, type, profile, extended)), Rows(us.GetPadSetting()));
+        }
+
+        /// <summary>A row of the Nunchuk's that the user cleared stays clear
+        /// when the Classic Controller comes, whose input it would
+        /// read.</summary>
+        [Fact]
+        public void ARowClearedBetweenTwoExtensionsStaysClear()
+        {
+            var ud = Remote(Alone);
+            var ps = Assign(ud).GetPadSetting();
+            Plug(ud, Nunchuk);
+            Assert.True(Walk(ud));
+            ps.LeftShoulder = string.Empty;
+            Plug(ud, Classic);
+            Assert.True(Walk(ud));
+            Assert.Equal((string.Empty, "Button 5", "Axis 3"), (ps.LeftShoulder, ps.RightShoulder, ps.RightThumbAxisX));
+        }
+
+        /// <summary>A Balance Board shares the remote's product. It has no
+        /// default, before and after.</summary>
+        [Fact]
+        public void ABalanceBoardGetsNoRows()
+        {
+            var ud = Remote(Nunchuk);
+            ud.ProductName = "Nintendo Wii Balance Board";
+            var us = Assign(ud);
+            string rows = Rows(us.GetPadSetting());
+            Plug(ud, Classic);
+            Assert.False(Walk(ud));
+            Assert.Equal(rows, Rows(us.GetPadSetting()));
+        }
+
         /// <summary>A remote put on a controller by an earlier version, one
         /// assigned with its Nunchuk in, and one read raw keep what they
         /// have.</summary>
@@ -214,6 +286,7 @@ namespace PadForge.Tests
             var before = Remote(Alone);
             var us = Assign(before);
             us.BlissBoxOwed = BlissBoxOwedMapping.None;
+            us.AutoMappedInputs = null;
             string rows = Rows(us.GetPadSetting());
             Plug(before, Nunchuk);
             Assert.False(Walk(before));

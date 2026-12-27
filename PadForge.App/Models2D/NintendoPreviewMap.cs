@@ -141,6 +141,21 @@ public static class NintendoPreviewMap
            && map.TryGetValue(previewName, out var real)
             ? real : previewName;
 
+    /// <summary>The place two controls share on a wire: its raw target, the
+    /// role the table names it by, and the role that reaches it by its alias
+    /// (<see cref="Aliases"/>).</summary>
+    public sealed record SharedPlace(string Raw, string Named, string Shares);
+
+    /// <summary>The shared place of a profile's wire, the 2015 Steam
+    /// Controller's right click. Null on every other wire, where each control
+    /// has a place of its own.</summary>
+    public static SharedPlace SharedPlaceOf(string profileId)
+    {
+        if (!Aliases.TryGetValue(FamilyOf(profileId), out var map)) return null;
+        var (shares, named) = map.Single();
+        return new SharedPlace(ToRaw(named, profileId), named, shares);
+    }
+
     // Steam Controller 2026 (steam-controller-2). Two sticks, a real D-pad
     // reported as four buttons (sc2-research HID_REPORT_FORMAT.md, the
     // TritonButtons table, verbatim from SDL3's controller_structs.h), four
@@ -392,6 +407,16 @@ public static class NintendoPreviewMap
             return null;
         }
         return ToRaw(role, toProfileId);   // null when the target pad lacks the role
+    }
+
+    /// <summary>The move of a slot's raw names from one lettered profile's
+    /// wire onto another's.</summary>
+    public sealed record WireMove(string From, string To)
+    {
+        /// <summary>A raw target's name on the new wire
+        /// (<see cref="TranslateRawTarget"/>), null where that wire has no such
+        /// control.</summary>
+        public string Of(string rawName) => TranslateRawTarget(rawName, From, To);
     }
 
     /// <summary>Raw grid target back to the preview element name (Neg

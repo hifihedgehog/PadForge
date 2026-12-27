@@ -1200,7 +1200,7 @@ namespace PadForge.Engine.Recording
                     if ((uint)index < RecordedOutputState.RawHatCount) s.RawHats[index] = a;
                     break;
                 case RecordingField.KbmKeys:
-                    if ((uint)index < RecordedOutputState.KeyWords) s.Keys[index] = ((ulong)(uint)b << 32) | (uint)a;
+                    if ((uint)index < RecordedOutputState.KeyWords) (s.Keys[index], s.TypedKeys[index]) = (((ulong)(uint)b << 32) | (uint)a, c);
                     break;
                 case RecordingField.KbmMouseButtons: s.MouseButtons = a; break;
                 case RecordingField.KbmMove: s.MoveX = (short)a; s.MoveY = (short)b; break;

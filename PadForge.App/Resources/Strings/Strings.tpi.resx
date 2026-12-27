@@ -1498,6 +1498,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Wanem A o B yu presim strong moa, wantaim sain</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Makim sors long wanem masin i stap long dispela slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Narapela rot</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Wanpela rot tasol bilong dispela lain i gat mapin. Klikim bilong putim wankain input gen long narapela rot.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Namba wan sors</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Namba tu sors</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Namba tri sors</value></data>
@@ -5772,7 +5773,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>I no gat skrin</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} i no gat skrin i konek long en.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>I no gat piksa</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no inap enkodim piksa. Sapos em i gat N edition bilong Windows, instolim Media Feature Pack long hap.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no inap wokim piksa. Sapos em i gat N edition bilong Windows, instolim Media Feature Pack long hap.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Piksa i pinis</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dispela PC i no inap soim piksa</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder bilong Windows yet bilong H.264 vidio i no wok hia. Long N edition bilong Windows, instolim Media Feature Pack.</value></data>
@@ -6054,4 +6055,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Tambuim {0}</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ol menu insait long en i kamap ol menu bilong ol yet. Wanwan i op taim yu lusim long slot bilong en.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Em i mekim wok bilong slot i lait taim yu lusim o taim lea i pinis. PadForge i no yusim baten Apply bilong reWASD.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekoding i raitim ol ki bilong leta na namba we i no gat mapin, macro o narapela seting i ritim, olsem wanpela ki tasol, na wanwan pres i stap long taim bilong em yet. Olgeta arapela ki, na olgeta ki we wanpela mapin, macro o narapela seting i ritim, rekoding i raitim olsem yu presim.</value></data>
 </root>

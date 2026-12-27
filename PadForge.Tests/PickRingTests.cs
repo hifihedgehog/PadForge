@@ -1109,7 +1109,7 @@ namespace PadForge.Tests
         /// own click. A lone recording is canceled first, the way its Stop
         /// cancels it, and Map All runs on. Escape lets go too, though not
         /// while a control records, when a key may be the input it waits
-        /// for.</summary>
+        /// for, and not by the key that was recorded.</summary>
         [Fact]
         public void AClickOnNoControl_AndEscape_LetGoOfThePick()
         {
@@ -1149,7 +1149,7 @@ namespace PadForge.Tests
             Assert.Matches(@"if \(down is not Point at \|\| _pictureClickActed \|\| _pictureDragged\) return;\s*if \(!IsPictureClick\(at, e\.GetPosition\(PictureHost\)\)\) return;\s*if \(!IsBarePicture\(e\.OriginalSource as DependencyObject\)\) return;\s*LetGoOfThePick\(\);", code);
             Assert.Matches(@"if \(IsAControlOverThePicture\(at\)\) return false;\s*if \(ReferenceEquals\(at, PictureHost\)\) return true;", code);
             Assert.Matches(@"if \(DataContext is not PadViewModel vm \|\| !vm\.IsButtonsPictureView \|\| vm\.IsMapAllActive\) return;\s*if \(vm\.PickedRow == null\) return;\s*string recording = vm\.CurrentRecordingTarget;\s*if \(!string\.IsNullOrEmpty\(recording\)\)\s*ControllerElementRecordRequested\?\.Invoke\(this, recording\);\s*vm\.PickedTarget = null;", code);
-            Assert.Matches(@"if \(e\.Key != Key\.Escape \|\| e\.Handled\) return;\s*if \(EscapeBelongsToTheBox\(e\.OriginalSource\)\) return;\s*if \(DataContext is not PadViewModel vm \|\| !vm\.IsButtonsPictureView \|\| vm\.PickedRow == null\) return;\s*if \(vm\.IsMapAllActive \|\| !string\.IsNullOrEmpty\(vm\.CurrentRecordingTarget\)\) return;\s*vm\.PickedTarget = null;\s*e\.Handled = true;", code);
+            Assert.Matches(@"if \(e\.Key != Key\.Escape \|\| e\.Handled\) return;\s*if \(EscapeBelongsToTheBox\(e\.OriginalSource\)\) return;\s*if \(DataContext is not PadViewModel vm \|\| !vm\.IsButtonsPictureView \|\| vm\.PickedRow == null\) return;\s*if \(RecordedKeys\.IsInput\(e\) \|\| vm\.IsMapAllActive \|\| !string\.IsNullOrEmpty\(vm\.CurrentRecordingTarget\)\) return;\s*vm\.PickedTarget = null;\s*e\.Handled = true;", code);
 
             // With the bar gone the picture takes back the room it kept for
             // it: left as it was, it stayed small over an empty band. The

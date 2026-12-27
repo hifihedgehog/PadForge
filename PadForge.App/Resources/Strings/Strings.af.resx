@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Terwyl die enjin loop, hou dit die laaste minuut van wat 'n opname bevat in geheue, vir 'n probleem wat een keer 'n aand kom. Stoor die laaste 60 sekondes maak dit oop sodat jy dit kan lees voordat jy dit stoor.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Stoor die laaste 60 sekondes</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skryf getikte letters en syfers as een sleutel</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>'n Opname skryf die letter- en syfersleutels wat geen toewysing of makro lees nie as een sleutel, elke druk op sy eie tyd. Elke ander sleutel, en elke sleutel wat 'n toewysing of makro lees, word geskryf soos gedruk.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>'n Opname skryf die letter- en syfersleutels wat geen toewysing, makro of ander instelling lees nie as een sleutel, elke druk op sy eie tyd. Elke ander sleutel, en elke sleutel wat 'n toewysing, makro of ander instelling lees, word geskryf soos gedruk.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Wat om op te neem, die laaste 60 sekondes, getikte letters</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Stoor 'n kiekie</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, jou toestelle en instellings soos hulle nou is, deur dieselfde hersiening.</value></data>
@@ -2476,7 +2476,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Watter van A of B ook al harder gedruk is, met teken</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Kies die bron van enige toestel wat aan hierdie gleuf toegewys is.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Teenoorgestelde rigting</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Net die positiewe (+) rigting van hierdie stokkie-as is toegewys. Klik om 'n omgekeerde tweede bron vir die negatiewe (−) rigting by te voeg.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Net een rigting van hierdie ry is toegewys. Klik om dieselfde invoer weer vir die teenoorgestelde rigting by te voeg.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Eerste bron</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Tweede bron</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Derde bron</value></data>
@@ -7009,7 +7009,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Geen skerm nie</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} het geen skerm gekoppel nie.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Geen beeld nie</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon nie die beeld enkodeer nie. As dit 'n N-uitgawe van Windows het, installeer die Media Feature Pack daar.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon nie die beeld maak nie. As dit 'n N-uitgawe van Windows het, installeer die Media Feature Pack daar.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Die beeld is beëindig</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Hierdie rekenaar kan dit nie wys nie</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows se eie dekodeerder vir H.264-video werk nie hier nie. Installeer die Media Feature Pack op 'n N-uitgawe van Windows.</value></data>

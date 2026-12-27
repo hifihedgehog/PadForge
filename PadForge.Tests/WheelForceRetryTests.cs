@@ -165,6 +165,10 @@ namespace PadForge.Tests
                         typeof(InputService).GetMethod("ApplyRemoteOutput", Private)!.Invoke(_link, new object[] { effect, _shared, _wheel, null, null });
             }
 
+            /// <summary>Whether the wheel is left alone after a report it
+            /// refused.</summary>
+            public bool Rests => _manager.RemoteWheelRests(_wheel.DevicePath);
+
             /// <summary>The other PC lets the wheel go.</summary>
             public void PeerLeaves() => RemoteLinkOutputRouter.ReleaseDevice(_wheel.DevicePath);
 
@@ -285,6 +289,29 @@ namespace PadForge.Tests
             rig.Takes = _ => true;
             rig.Forget();
             rig.RunUntil(() => rig.Taken.Count >= newest.Count);
+            rig.RunFor(150);
+            Assert.Equal(newest, rig.Taken);
+        }
+
+        /// <summary>The next frame comes when the pause is over and before a
+        /// pass has written the one that waits. The wheel gets the new one, and
+        /// the old one does not come behind it.</summary>
+        [Theory]
+        [MemberData(nameof(Wheels))]
+        public void AfterThePause_ANewFrameTakesTheWaitingOnesPlace(int vendor, int product)
+        {
+            var healthy = LinkedWheel(vendor, product);
+            healthy.FromPeer(-9000);
+            var newest = new List<string>(healthy.Taken);
+
+            var rig = LinkedWheel(vendor, product);
+            rig.Takes = _ => false;
+            rig.FromPeer(20000);
+            Assert.True(rig.Rests);
+            rig.Takes = _ => true;
+            rig.Forget();
+            Assert.True(SpinWait.SpinUntil(() => !rig.Rests, 5000));
+            rig.FromPeer(-9000);
             rig.RunFor(150);
             Assert.Equal(newest, rig.Taken);
         }

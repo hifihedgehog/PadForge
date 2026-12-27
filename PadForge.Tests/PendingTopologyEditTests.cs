@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Threading.Tasks;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Engine.RemoteLink;
 using PadForge.Services;
@@ -146,6 +147,107 @@ namespace PadForge.Tests
                 Assert.Equal("61", first.ForceOverall);
                 Assert.Equal("50", ps.ForceOverall);
                 Assert.Equal(50, SettingsManager.SlotMappingSets[1].Rows.Single(r => r.Target == "ButtonA").Sources[0].DeadZone);
+            }
+            finally
+            {
+                SettingsService.AfterMappingSetsRefreshed = oldHook;
+                InputService.VmMappingsStale = oldStale;
+                InputService.SuppressMappingEditPush = oldReload;
+            }
+        }
+
+        /// <summary>The Motion Steering, Gyro Tilt and Flick Stick cards are
+        /// one per device. A value the user changes there reaches the device's
+        /// inputs on every layer, whichever layer the page has open. A value
+        /// he leaves alone, another device's inputs and a row without such an
+        /// input stay as they are: an import gives each layer its
+        /// own.</summary>
+        [Theory]
+        [InlineData("Base", "Shift1")]
+        [InlineData("Shift1", "Base")]
+        [InlineData("Shift1", "Shift2")]
+        public void MotionAndFlickCards_ReachTheirInputsOnEveryLayer(string open, string other)
+        {
+            var oldHook = SettingsService.AfterMappingSetsRefreshed;
+            bool oldStale = InputService.VmMappingsStale, oldReload = InputService.SuppressMappingEditPush;
+            try
+            {
+                InputService.VmMappingsStale = InputService.SuppressMappingEditPush = false;
+                var (vm, _, settings, _, remote, bSetting) = ArrangePendingTopologyEdit();
+                var b = vm.Pads[1];
+                var stored = Assign(remote.InstanceGuid, 1).GetPadSetting();
+                stored.SetRawMapping("FlickStickDots", "7000");
+                stored.SetRawMapping("FlickStickTime", "0.5");
+                var set = SettingsManager.SlotMappingSets[1];
+                foreach (string layer in new[] { "Shift1", "Shift2" })
+                    set.ShiftActivators.Add(new ShiftActivator { LayerMask = layer, LayerName = layer, Mode = "Hold", Descriptor = "Button 9" });
+                b.RebuildLayerTabs(set.ShiftActivators);
+                b.ActiveLayerMask = open;
+                Assert.Equal(open, b.ActiveLayerMask);
+                Assert.True(b.MappingsViewLoaded);
+
+                // Each input holds an import's own numbers for its layer.
+                MappingSource From(Guid device, string input) => new()
+                {
+                    DeviceGuid = device.ToString(), Descriptor = input,
+                    ParamMotionInnerDz = 11, ParamMotionOuterDz = 88, ParamControllerOrientation = "Right",
+                    ParamTiltRangeDeg = 33, ParamTiltInnerDz = 3, ParamFlickCountsPer360 = 5000, ParamFlickTime = 0.2, ParamFlickThreshold = 0.8,
+                };
+                MappingRow Row(string target, params MappingSource[] sources)
+                {
+                    var row = new MappingRow { Target = target, LayerMask = other, Sources = sources.ToList() };
+                    set.Rows.RemoveAll(r => r.LayerMask == other && r.Target == target);
+                    set.Rows.Add(row);
+                    return row;
+                }
+                MappingRow Both(string target, string input) => Row(target, From(OtherGuid, input), From(remote.InstanceGuid, input));
+                // On a trigger, since a save with a shift layer open writes the
+                // Base rows of the sticks again for their steering.
+                var lean = Both("LeftTrigger", SourceCoercion.MotionLeanDescriptor);
+                var leanAux = Both("LeftThumbAxisY", SourceCoercion.MotionLeanAuxDescriptor);
+                var tilt = Both("RightThumbAxisX", SourceCoercion.GyroTiltXDescriptor);
+                var flick = Both("RightThumbAxisY", SourceCoercion.FlickStickRightDescriptor);
+                var plain = Row("ButtonB", From(OtherGuid, "Button 3"));
+                var plainSources = plain.Sources;
+                var engineReads = lean.Sources;
+
+                string[] Say() => new[] { lean, leanAux }.SelectMany(row => row.Sources.Select(s => $"{s.ParamMotionInnerDz} {s.ParamMotionOuterDz} {s.ParamControllerOrientation}"))
+                    .Concat(tilt.Sources.Select(s => FormattableString.Invariant($"{s.ParamTiltRangeDeg} {s.ParamTiltInnerDz}")))
+                    .Concat(flick.Sources.Select(s => FormattableString.Invariant($"{s.ParamFlickCountsPer360} {s.ParamFlickTime} {s.ParamFlickThreshold}"))).ToArray();
+
+                // The page of the first device opens, and nothing is changed.
+                SettingsService.LoadFlickStickCard(b, bSetting, OtherGuid);
+                settings.PushUiExtraSourcesIntoSlotMappingSets();
+                Assert.Equal(new[] { "11 88 Right", "11 88 Right", "11 88 Right", "11 88 Right", "33 3", "33 3", "5000 0.2 0.8", "5000 0.2 0.8" }, Say());
+                Assert.Same(engineReads, lean.Sources);
+
+                // The user changes some of the numbers.
+                b.MotionSteerInnerDz = 22; b.MotionSteerOrientIndex = 1;
+                b.GyroTiltRangeDeg = 41;
+                b.FlickCountsPer360 = 9000; b.FlickTime = 0.35;
+                Assert.Equal("Left", b.MotionSteerOrient);
+                settings.PushUiExtraSourcesIntoSlotMappingSets();
+                Assert.Equal(new[] { "22 88 Left", "11 88 Right", "22 88 Left", "11 88 Right", "41 3", "33 3", "9000 0.35 0.8", "5000 0.2 0.8" }, Say());
+
+                // The engine reads a row's list as one piece, so the list it
+                // may hold is never written.
+                Assert.NotSame(engineReads, lean.Sources);
+                Assert.Equal(11, engineReads[0].ParamMotionInnerDz);
+                Assert.Same(plainSources, plain.Sources);
+
+                // Nothing more is changed, so nothing is written.
+                var said = lean.Sources;
+                settings.PushUiExtraSourcesIntoSlotMappingSets();
+                Assert.Same(said, lean.Sources);
+
+                // The page goes to the other device, and the user sets a value
+                // back to what the first device had.
+                SettingsService.LoadFlickStickCard(b, stored, remote.InstanceGuid);
+                Assert.Equal((7000.0, 0.5), (b.FlickCountsPer360, b.FlickTime));
+                b.FlickTime = 0.35;
+                settings.PushUiExtraSourcesIntoSlotMappingSets();
+                Assert.Equal(new[] { "9000 0.35 0.8", "5000 0.35 0.8" }, Say()[6..]);
+                Assert.Same(said, lean.Sources);
             }
             finally
             {

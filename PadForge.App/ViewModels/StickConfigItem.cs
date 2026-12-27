@@ -198,7 +198,7 @@ namespace PadForge.ViewModels
         public double Sensitivity
         {
             get => _sensitivity;
-            set => SetProperty(ref _sensitivity, Math.Clamp(value, 0.1, 5.0));
+            set => SetProperty(ref _sensitivity, Math.Clamp(value, 0.1, Common.Input.InputManager.MaxKbmStickSpeed));
         }
 
         private string _sensitivityCurveX = "0,0;1,1";

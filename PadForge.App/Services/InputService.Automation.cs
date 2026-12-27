@@ -56,18 +56,33 @@ namespace PadForge.Services
         /// services are told 0 when no slot holds their pad
         /// (InputManager.UpdateDs3PlayerNumber). A web pad that draws a
         /// DualSense puts its player row and its mute light out as well.
+        /// A PS Move or a DualShock 3 on another PC is told number 0, since
+        /// that PC goes on with what it was sent last for as long as the two
+        /// are linked (PsMoveDirectService, Ds3DirectService).
         /// </summary>
         /// <param name="held">The devices a virtual controller holds.</param>
         internal static void LetGoOfUnheldRelayedDevices(DeviceCollection devices, ICollection<Guid> held)
         {
             if (devices == null || held == null) return;
             List<PadForge.Engine.IRelayedFeedbackDevice> loose = null;
+            List<string> peers = null;
             lock (devices.SyncRoot)
             {
                 foreach (var ud in devices.Items)
-                    if (ud != null && ud.IsOnline && ud.Device is ProgramDevice or WebControllerDevice && !held.Contains(ud.InstanceGuid))
-                        (loose ??= new List<PadForge.Engine.IRelayedFeedbackDevice>()).Add((PadForge.Engine.IRelayedFeedbackDevice)ud.Device);
+                {
+                    if (ud == null || !ud.IsOnline) continue;
+                    if (ud.Device is ProgramDevice or WebControllerDevice)
+                    {
+                        if (!held.Contains(ud.InstanceGuid))
+                            (loose ??= new List<PadForge.Engine.IRelayedFeedbackDevice>()).Add((PadForge.Engine.IRelayedFeedbackDevice)ud.Device);
+                    }
+                    else if (ud.VendorId == 0x054C && ud.ProdId is 0x0268 or 0x03D5
+                        && RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath) && !held.Contains(ud.InstanceGuid))
+                        (peers ??= new List<string>()).Add(ud.DevicePath);
+                }
             }
+            if (peers != null)
+                foreach (string path in peers) RemoteLinkOutputRouter.LetGoOfPlayer(path);
             if (loose == null) return;
             // Outside the list's lock: each event is a line queued to the
             // program's session or the page's socket.

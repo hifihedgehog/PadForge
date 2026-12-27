@@ -79,8 +79,9 @@ namespace PadForge.Common.Input
     /// there, and one that turns them off or to a color hides it. An
     /// action ends at its time, when the macro that owns it lets its
     /// trigger go (the until-release hold), at a Clear Key Colors that
-    /// names one of its lights, or with the engine, which drops the whole
-    /// store.</para>
+    /// names one of its lights, with its controller, or with the engine,
+    /// which drops the whole store. One with no time also ends once the slot
+    /// runs its macro no more.</para>
     /// </summary>
     public sealed class MacroKeyColorState
     {
@@ -91,6 +92,9 @@ namespace PadForge.Common.Input
             public object Action;
             /// <summary>The macro whose trigger release ends it, or null.</summary>
             public object Owner;
+            /// <summary>The macro of the action, or null when none is
+            /// named.</summary>
+            public object Holder;
             public KeyColorTarget[] Targets;
             public int Rgb;
             public MacroKeyColorStyle Style;
@@ -104,7 +108,7 @@ namespace PadForge.Common.Input
         }
 
         private readonly object _lock = new();
-        private readonly int _slot;
+        private volatile int _slot;
         private readonly List<Entry> _entries = new();
         private volatile bool _any;
         private volatile bool _owned;
@@ -130,15 +134,16 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Starts an action, or starts it over when it runs already: its
         /// lights go on top. <paramref name="untilMs"/> is long.MaxValue for
-        /// a hold with no time, and <paramref name="owner"/> is the macro for
-        /// the until-release hold. A macro that repeats while held fires its
-        /// actions on every poll, so an action fired again unchanged wakes
-        /// nothing, the way a held trigger effect does: a hold keeps running
-        /// as it is, and a timed action starts over where it is in the list
-        /// or on top, for the writer its time keeps alive to paint.
+        /// a hold with no time, <paramref name="owner"/> is the macro for
+        /// the until-release hold, and <paramref name="holder"/> is the
+        /// action's macro, whatever ends it. A macro that repeats while held
+        /// fires its actions on every poll, so an action fired again unchanged
+        /// wakes nothing, the way a held trigger effect does: a hold keeps
+        /// running as it is, and a timed action starts over where it is in the
+        /// list or on top, for the writer its time keeps alive to paint.
         /// </summary>
         internal void Play(object action, KeyColorTarget[] targets, int rgb, MacroKeyColorStyle style,
-            MacroKeyColorRest rest, int restRgb, long nowMs, long untilMs, object owner)
+            MacroKeyColorRest rest, int restRgb, long nowMs, long untilMs, object owner, object holder = null)
         {
             if (action == null || targets == null || targets.Length == 0) return;
             lock (_lock)
@@ -171,6 +176,7 @@ namespace PadForge.Common.Input
                 {
                     Action = action,
                     Owner = owner,
+                    Holder = holder,
                     Targets = (KeyColorTarget[])targets.Clone(),
                     Rgb = rgb & 0xFFFFFF,
                     Style = style,
@@ -201,7 +207,59 @@ namespace PadForge.Common.Input
             if (changed) Changed?.Invoke(_slot);
         }
 
+        /// <summary>Ends the actions with no time whose macro is none of
+        /// <paramref name="macros"/>, the ones the slot runs: the step or the
+        /// release that ends one never comes then. An action with a time runs
+        /// it out.</summary>
+        internal void EndHoldsNotOf(MacroItem[] macros)
+        {
+            if (!_any) return;
+            bool changed = false;
+            lock (_lock)
+            {
+                // No lambda: it would capture the array, and a method with one
+                // makes its closure before the return above.
+                for (int i = _entries.Count - 1; i >= 0; i--)
+                {
+                    var e = _entries[i];
+                    if (e.UntilMs != long.MaxValue || e.Holder == null
+                        || (macros != null && Array.IndexOf(macros, e.Holder) >= 0)) continue;
+                    _entries.RemoveAt(i);
+                    changed = true;
+                }
+                if (changed) Recount();
+            }
+            if (changed) Changed?.Invoke(_slot);
+        }
+
         public void Clear() => Clear(null);
+
+        /// <summary>Hands the actions over once their macros were made anew.
+        /// <paramref name="steps"/> has the new one of each step, so an action
+        /// still starts over in place when its step runs again.
+        /// <paramref name="anew"/> gives the new one of each macro, which holds
+        /// its colors from now on.</summary>
+        internal void HandOver(IReadOnlyDictionary<object, object> steps, Func<object, object> anew)
+        {
+            lock (_lock)
+                foreach (var e in _entries)
+                {
+                    e.Action = steps.GetValueOrDefault(e.Action, e.Action);
+                    e.Holder = anew(e.Holder);
+                }
+        }
+
+        /// <summary>Takes the number its controller has once the controllers
+        /// close up. The writers of both numbers hear of what it
+        /// holds.</summary>
+        internal void MoveTo(int slot)
+        {
+            int was = _slot;
+            _slot = slot;
+            if (was == slot || !_any) return;
+            Changed?.Invoke(was);
+            Changed?.Invoke(slot);
+        }
 
         /// <summary>Ends the actions a macro holds until its trigger
         /// releases.</summary>

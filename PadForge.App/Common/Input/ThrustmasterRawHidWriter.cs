@@ -282,8 +282,11 @@ namespace PadForge.Common.Input
             int centerHid = ToHid(offset, 100), halfHid = ToHid(deadband, 100);
             int rBand = Clamp16(centerHid + halfHid);
             int lBand = Clamp16(centerHid - halfHid);
-            int rSat = satPos == 0 ? maxSat : (int)((long)satPos * 0xffff / 10000) * maxSat / 0xffff;
-            int lSat = satNeg == 0 ? maxSat : (int)((long)satNeg * 0xffff / 10000) * maxSat / 0xffff;
+            // The gain scales what the effect reaches at its limit, as it scales
+            // the coefficients. A limit of 0 is none, so a small one is rounded up.
+            int Limit(int sat) => ((sat == 0 ? maxSat : (int)((long)sat * 0xffff / 10000) * maxSat / 0xffff) * gainPct + 99) / 100;
+            int rSat = Limit(satPos);
+            int lSat = Limit(satNeg);
 
             byte[] payload = BuildConditionUpload((short)rCoeff, (short)lCoeff, (short)rBand, (short)lBand,
                 (ushort)rSat, (ushort)lSat, (ushort)maxSat, type, effectId);
@@ -330,12 +333,12 @@ namespace PadForge.Common.Input
             int steeringOffsetS16 = 0)
         {
             if (string.IsNullOrEmpty(devicePath)) return false;
-            int waveform = WaveformCode(ffbType);
-            if (waveform == 0 || periodMs <= 0) return false;   // not a periodic effect
+            if (WaveformCode(ffbType) == 0 || periodMs <= 0) return false;   // not a periodic effect
 
             int signed = Math.Clamp(steeringPeakS16, -0x7fff, 0x7fff);
-            // The wheel takes positive magnitudes only, so a negative one is half a turn.
-            if (signed < 0) { signed = -signed; phase += 18000; }
+            // The wheel takes positive magnitudes only, so a negative one is the wave turned round.
+            if (signed < 0) { signed = -signed; (ffbType, phase) = PadForge.Engine.ForceFeedbackState.TurnedRound(ffbType, phase); }
+            int waveform = WaveformCode(ffbType);
             if (signed == 0 && steeringOffsetS16 == 0) return WriteStop(devicePath);
             ushort mag = (ushort)signed;
             // Past its range with the wave on top, the wheel misbehaves

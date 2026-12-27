@@ -397,6 +397,43 @@ namespace PadForge.Tests
             public bool HasAccelAux { get; set; }
         }
 
+        /// <summary>Settings pasted on one device leave the row's memory of
+        /// the slot's other devices alone. The list came along with the
+        /// other controller's row, so the device the user had taken off came
+        /// back at the next start.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SettingsPastedOnOneDevice_LeaveATakenOffDeviceOff(bool accel)
+        {
+            using var rig = new Rig();
+            var c = rig.AddDevice(10);
+            var d = rig.AddDevice(20);
+            SettingsService.AfterMappingSetsRefreshed();
+            Assert.Equal(2, rig.Row(accel).Sources.Count);
+            // The user takes C off the row.
+            rig.Row(accel).Sources = rig.Row(accel).Sources.Where(s => s.DeviceGuid == d.InstanceGuidString).ToList();
+            SettingsService.AfterMappingSetsRefreshed();
+            Assert.Equal(d.InstanceGuidString, Assert.Single(rig.Row(accel).Sources).DeviceGuid);
+
+            // D takes the settings of a device on another controller.
+            string other = Guid.NewGuid().ToString();
+            InputService.ApplyMultiSourceRowsToCurrentDevice(0, d.InstanceGuid, new List<MappingRow>
+            {
+                new()
+                {
+                    Target = rig.Row(accel).Target, LayerMask = "Base", MotionFilled = other,
+                    Sources = { new MappingSource { DeviceGuid = other, Descriptor = Rig.Descriptor(accel) } },
+                },
+            });
+            SettingsService.AfterMappingSetsRefreshed();
+            Assert.Equal(d.InstanceGuidString, Assert.Single(rig.Row(accel).Sources).DeviceGuid);
+            // A device that joins later is still put on the row.
+            var later = rig.AddDevice(30);
+            SettingsService.AfterMappingSetsRefreshed();
+            Assert.Equal(new[] { d.InstanceGuidString, later.InstanceGuidString }, rig.Row(accel).Sources.Select(s => s.DeviceGuid));
+        }
+
         private sealed class Rig : IDisposable
         {
             private readonly SettingsCollection savedSettings = SettingsManager.UserSettings;

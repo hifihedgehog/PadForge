@@ -242,7 +242,7 @@ namespace PadForge.Tests
             int idle = manager.IndexOf("if (BeginIdlePoll())", StringComparison.Ordinal);
             int global = manager.IndexOf("EvaluateGlobalMacros();", idle, StringComparison.Ordinal);
             int connection = manager.IndexOf("EvaluateConnectionMacros();", idle, StringComparison.Ordinal);
-            int release = manager.IndexOf("ReleaseAllLatchedMacroKeys();", idle, StringComparison.Ordinal);
+            int release = manager.IndexOf("ReleaseAllLatchedMacroKeys(idle: true);", idle, StringComparison.Ordinal);
             Assert.True(idle > 0 && global > idle && connection > global && release > connection);
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             Assert.Contains("bool idle = !s_benchStayAwake && !_inputManager.RatePickHolds && !anyActive && !remoteSharing && !teardownPending;", service, StringComparison.Ordinal);
@@ -282,9 +282,9 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The idle pass picks a slot's connection macros out of a
-        /// snapshot the interface replaces 30 times a second, and allocates
-        /// nothing while the macros it picks stay the same.</summary>
+        /// <summary>The idle pass picks a slot's connection macros out of its
+        /// snapshot each time, and allocates nothing while the macros it picks
+        /// stay the same, whichever array holds them.</summary>
         [Fact]
         public void TheIdlePass_AllocatesNothing_WhileTheSlotsConnectionMacrosStayTheSame()
         {
@@ -323,6 +323,177 @@ namespace PadForge.Tests
                     .Invoke(im, null);
                 Assert.All(arrays, a => Assert.Null(a));
             });
+        }
+
+        /// <summary>One idle pass's macros and the release behind them, as
+        /// the polling loop runs them. The pad is the person's own, so a
+        /// window with rights in front of the test run holds nothing.</summary>
+        private static void IdlePass(InputManager im)
+        {
+            im.SlotMacroCauses[0] = OutputCause.Own;
+            im.EvaluateConnectionMacros();
+            im.ReleaseAllLatchedMacroKeys(idle: true);
+            InputManager.FlushPendingInput();
+        }
+
+        /// <summary>Gives <paramref name="body"/> a step that presses an
+        /// inert key or the mouse's X2 button for a minute, and how often it
+        /// went down and came up since.</summary>
+        private static void WithAPress(bool mouse, Action<MacroAction, Func<(int Down, int Up)>> body)
+        {
+            const int inert = 0xFC; // VK_NONAME, on no keyboard
+            var sent = new List<InputManager.InjectedEvent>();
+            InputManager.FlushPendingInput();
+            InputManager.SentForTest = batch => { lock (sent) sent.AddRange(batch); };
+            try
+            {
+                body(mouse
+                    ? new MacroAction { Type = MacroActionType.MouseButtonPress, MouseButton = MacroMouseButton.X2, DurationMs = 60000 }
+                    : new MacroAction { Type = MacroActionType.KeyPress, KeyCode = inert, KeyString = "", DurationMs = 60000 },
+                () =>
+                {
+                    // KEYEVENTF_KEYUP is 2. X2 goes down as 0x80 and up as 0x100.
+                    lock (sent)
+                        return mouse
+                            ? (sent.Count(e => !e.Keyboard && (e.Flags & 0x80) != 0), sent.Count(e => !e.Keyboard && (e.Flags & 0x100) != 0))
+                            : (sent.Count(e => e.Keyboard && e.Vk == inert && (e.Flags & 2) == 0), sent.Count(e => e.Keyboard && e.Vk == inert && (e.Flags & 2) != 0));
+                });
+            }
+            finally
+            {
+                InputManager.SentForTest = null;
+                InputManager.FlushPendingInput();
+            }
+        }
+
+        /// <summary>A Key Press or Mouse Button Press step of a connection
+        /// macro goes down once and comes up once, when its time is over. Let
+        /// go by each idle pass and pressed again by the next, a key held for
+        /// a second would be typed hundreds of times.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void APressInTheIdlePass_GoesDownOnceAndUpOnce(bool mouse, bool extended)
+        {
+            WithIdleConnectionMacro((im, macro, first, second) => WithAPress(mouse, (press, sent) =>
+            {
+                macro.RepeatMode = MacroRepeatMode.Once;
+                macro.Actions.Clear();
+                macro.Actions.Add(press);
+                im.SlotRawHidSurface[0] = extended;
+                im.CombinedRawHidStates[0] = RawHidState.Create(8, 32, 1);
+                im.MacroSnapshots[0] = first;
+                IdlePass(im);
+                Assert.Equal((0, 0), sent());
+
+                SettingsManager.UserDevices.Items[0].IsOnline = false;
+                for (int i = 0; i < 5; i++)
+                {
+                    im.MacroSnapshots[0] = i % 2 == 0 ? second : first;
+                    IdlePass(im);
+                }
+                Assert.Equal((1, 0), sent());
+
+                macro.ActionStartTime = DateTime.UtcNow.AddMinutes(-2);
+                for (int i = 0; i < 3; i++) IdlePass(im);
+                Assert.Equal((1, 1), sent());
+                Assert.False(macro.IsExecuting);
+            }));
+        }
+
+        /// <summary>A Mouse Move and a Mouse Scroll step of a connection
+        /// macro go as far in a second of idle passes, twenty of them, as in
+        /// a second of the full pass: Sensitivity times 1000 at full push of
+        /// a stick that no controller is assigned to.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMouseStepInTheIdlePass_GoesAsFarAsInTheFullPass(bool extended)
+        {
+            var stick = Device("T.16000M", StickPath, online: true, InputDeviceType.Joystick);
+            stick.InputState = new CustomInputState();
+            Array.Fill(stick.InputState.Axis, 32768);
+            stick.InputState.Axis[0] = 65535;
+            WithIdleConnectionMacro((im, macro, first, second) =>
+            {
+                MacroAction Step(MacroActionType type, float sensitivity) => new()
+                {
+                    Type = type, MouseSensitivity = sensitivity, AxisSource = MacroAxisSource.InputDevice,
+                    SourceDeviceGuid = stick.InstanceGuid, SourceDeviceAxisIndex = 0,
+                };
+                macro.Actions.Clear();
+                macro.Actions.Add(Step(MacroActionType.MouseMove, 10));
+                macro.Actions.Add(Step(MacroActionType.MouseScroll, 1));
+                im.SlotRawHidSurface[0] = extended;
+                im.CombinedRawHidStates[0] = RawHidState.Create(8, 32, 1);
+                im.SlotMacroCauses[0] = OutputCause.Own;
+                InputManager.DrainPendingMouseMoveForTests();
+                InputManager.DrainPendingScrollForTests();
+                (int Moved, int Notches) ASecond()
+                {
+                    int moved = 0, scrolled = 0;
+                    for (int pass = 0; pass < 20; pass++)
+                    {
+                        im.MacroSnapshots[0] = pass % 2 == 0 ? second : first;
+                        im.EvaluateConnectionMacros();
+                        moved += InputManager.DrainPendingMouseMoveForTests().Dx;
+                        scrolled += InputManager.DrainPendingScrollForTests().Vertical;
+                    }
+                    return (moved, scrolled / 120);
+                }
+
+                // The gamepad is connected, so the macro rests.
+                Assert.Equal((0, 0), ASecond());
+                Assert.Single(SettingsManager.UserDevices.Items, d => d.CapType == InputDeviceType.Gamepad).IsOnline = false;
+                var (moved, notches) = ASecond();
+                Assert.InRange(moved, 9990, 10010);
+                Assert.InRange(notches, 998, 1001);
+            });
+
+            // An idle pass is 50 ms long, a twentieth of a second.
+            string manager = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "InputManager.cs").Replace("\r\n", "\n");
+            int idle = manager.IndexOf("if (BeginIdlePoll())", StringComparison.Ordinal);
+            int suspended = manager.IndexOf("if (BeginSuspendedPass())", idle, StringComparison.Ordinal);
+            Assert.True(idle > 0 && suspended > idle);
+            Assert.Single(System.Text.RegularExpressions.Regex.Matches(manager[idle..suspended], @"Thread\.Sleep\(50\);"));
+        }
+
+        /// <summary>What no run of the idle pass will end still comes up at
+        /// once: the press of a connection macro that is turned off, and the
+        /// press of a macro that waits for the controllers to come
+        /// back.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void APressNoIdlePassEnds_ComesUpAtOnce(bool connection)
+        {
+            WithIdleConnectionMacro((im, macro, first, _) => WithAPress(mouse: false, (press, sent) =>
+            {
+                var pressing = connection ? macro : first[0];
+                pressing.RepeatMode = MacroRepeatMode.Once;
+                pressing.Actions.Clear();
+                pressing.Actions.Add(press);
+                if (connection) first[0].IsEnabled = false; else macro.IsEnabled = false;
+                im.MacroSnapshots[0] = first;
+                var run = typeof(InputManager).GetMethod("EvaluateMacros", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                void Active(ushort buttons)
+                {
+                    im.CombinedOutputStates[0].Buttons = buttons;
+                    im.SlotMacroCauses[0] = OutputCause.Own;
+                    run.Invoke(im, null);
+                    InputManager.FlushPendingInput();
+                }
+                Active(0);
+                if (connection) SettingsManager.UserDevices.Items[0].IsOnline = false;
+                Active(Gamepad.B);
+                Assert.Equal((1, 0), sent());
+
+                if (connection) macro.IsEnabled = false;
+                for (int i = 0; i < 3; i++) IdlePass(im);
+                Assert.Equal((1, 1), sent());
+            }));
         }
 
         /// <summary>A menu cell that names a connection macro and was held on

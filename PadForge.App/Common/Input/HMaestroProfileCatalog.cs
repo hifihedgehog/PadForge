@@ -216,6 +216,58 @@ namespace PadForge.Common.Input
             && (string.Equals(p.Type, "keyboard", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(p.Type, "mouse", StringComparison.OrdinalIgnoreCase));
 
+        /// <summary>The sticks a picked preset gives the Extended page rows
+        /// for, in the order of the rows: the ones HIDMaestro lists
+        /// (HMProfile.Sticks), with two differences. A wheel has a stick that
+        /// turns it. HIDMaestro pairs the wheel with the clutch pedal and lists
+        /// no stick for a wheel that names no clutch, so that stick is added
+        /// here, in front. Its second way rests in the middle, so it is the
+        /// report's Y only where the report has no third axis and no other row
+        /// moves Y. And a stick on an axis of one of the preset's triggers is
+        /// none: HIDMaestro lists the pedals of some wheels both ways, and the
+        /// triggers are the rows that move them.</summary>
+        internal static List<HMSimpleStick> SticksOf(HMProfile profile)
+        {
+            var triggers = profile.Triggers;
+            var sticks = profile.Sticks.Where(s => !triggers.Any(t => t.Axis == s.XAxis || t.Axis == s.YAxis)).ToList();
+            var wheel = WheelAxisOf(profile);
+            var report = profile.AvailableAxes;
+            if (wheel != HMAxis.None && report.Contains(wheel) && !Moved(wheel))
+            {
+                // With no third axis Y holds both pedals and rests in the middle.
+                // With one it holds a single pedal, or none, and rests released.
+                var second = report.Count == 2 && wheel != HMAxis.Y && report.Contains(HMAxis.Y) && !Moved(HMAxis.Y) ? HMAxis.Y : HMAxis.None;
+                sticks.Insert(0, new HMSimpleStick { XAxis = wheel, YAxis = second });
+            }
+            return sticks;
+
+            bool Moved(HMAxis axis) => triggers.Any(t => t.Axis == axis) || sticks.Any(s => s.XAxis == axis || s.YAxis == axis);
+        }
+
+        /// <summary>The list behind the rows of a controller with this many
+        /// sticks, on the preset's own report: the page's (SticksOf) or
+        /// HIDMaestro's (HMProfile.Sticks). A controller keeps the number of
+        /// sticks it was saved with. More than the page's list has, where
+        /// HIDMaestro's is longer, or fewer, where it is shorter, means that
+        /// the controller was saved with HIDMaestro's list, and its rows keep
+        /// what they moved. Stick 3 of a PhoenixRC adapter that was saved with
+        /// three moves Rx and Dial, and the one stick of a Thrustmaster T80
+        /// that was saved with one moves Rx and Ry.</summary>
+        internal static IReadOnlyList<HMSimpleStick> SticksFor(int count,
+            IReadOnlyList<HMSimpleStick> shown, IReadOnlyList<HMSimpleStick> declared)
+            => (declared.Count > shown.Count ? count > shown.Count : count < shown.Count) ? declared : shown;
+
+        /// <summary>The axis a virtual wheel turns: the one the preset's layout
+        /// names for its wheel, and X where the layout names none, the axis
+        /// every wheel preset that names one names. None for a preset that is
+        /// no wheel.</summary>
+        internal static HMAxis WheelAxisOf(HMProfile profile)
+        {
+            if (!string.Equals(profile.Type, "wheel", StringComparison.OrdinalIgnoreCase)) return HMAxis.None;
+            var axis = profile.AsWheel()?.Wheel?.Axis ?? HMAxis.None;
+            return axis != HMAxis.None ? axis : HMAxis.X;
+        }
+
         /// <summary>Direct lookup by stable profile ID slug, or null if not loaded.</summary>
         public static HMProfile GetProfileById(string id)
         {

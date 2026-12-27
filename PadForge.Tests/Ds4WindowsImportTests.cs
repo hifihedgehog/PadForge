@@ -483,6 +483,42 @@ namespace PadForge.Tests
             Assert.Equal(2, p.SlotMappingSets[0].ShiftActivators.Count);
         }
 
+        /// <summary>The upper part of the touchpad and two fingers on it are
+        /// held while the touchpad is clicked there, and they shift the way
+        /// they press. In Touch button mode the touch is enough.</summary>
+        [Theory]
+        [InlineData(19, "TouchTop", false)]
+        [InlineData(20, "TouchMulti", false)]
+        [InlineData(19, "TouchTop", true)]
+        [InlineData(20, "TouchMulti", true)]
+        public void ATouchRegionThatShifts_OpensItsLayerOnTheClick(int index, string spot, bool byTouch)
+        {
+            var layers = Profile((byTouch ? "<TouchpadButtonMode>Touch</TouchpadButtonMode>" : "")
+                + $"""<ShiftControl><Button><Square Trigger="{index}">B Button</Square></Button></ShiftControl>""").SlotMappingSets[0];
+            string Open(bool touched, bool clicked)
+            {
+                var fired = SourceCoercion.TouchpadGestureFiredProvider;
+                var pad = RewasdImportTests.Connected(InputDeviceType.Gamepad);
+                // The canonical place of the touchpad's click.
+                pad.InputState.Buttons[16] = clicked;
+                string open = null;
+                try
+                {
+                    SourceCoercion.TouchpadGestureFiredProvider = (_, _, touchpad, name) => touched && touchpad == 0 && name == spot;
+                    RewasdImportTests.WithDevices(() => open = RewasdImportTests.OpenLayerOver(layers, pad), pad);
+                    return open;
+                }
+                finally
+                {
+                    SourceCoercion.TouchpadGestureFiredProvider = fired;
+                    InputManager.ClearAllShiftRuntime();
+                }
+            }
+            string layer = "Shift" + index;
+            Assert.Equal((layer, byTouch ? layer : "Base", "Base", "Base"),
+                (Open(true, true), Open(true, false), Open(false, true), Open(false, false)));
+        }
+
         [Fact]
         public void ShiftMacro_ReplacingABaseMacro_MakesTheLayerStopInheriting()
         {

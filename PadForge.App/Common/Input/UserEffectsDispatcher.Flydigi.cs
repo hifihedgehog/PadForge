@@ -72,8 +72,10 @@ namespace PadForge.Common.Input
         /// <summary>Hands the pad's session both triggers' blocks for this
         /// pass. True when either shows an effect that is not PadForge's
         /// own.</summary>
+        /// <param name="impulseShown">Set when a trigger is in the time of a
+        /// game's trigger rumble.</param>
         private bool DriveFlydigiTriggers(UserDevice ud, FlydigiApexSession session, DeviceSlotConfig devCfg,
-            Guid testTarget, long nowMs)
+            Guid testTarget, long nowMs, ref bool impulseShown)
         {
             Span<byte> left = stackalloc byte[11];
             Span<byte> right = stackalloc byte[11];
@@ -94,6 +96,7 @@ namespace PadForge.Common.Input
                 && nowMs - lastRight < ImpulseAtLingerMs;
             bool leftLinger = targeted && _impulseLastNonZeroTickLeft.TryGetValue(ud.InstanceGuid, out long lastLeft)
                 && nowMs - lastLeft < ImpulseAtLingerMs;
+            if (rightLinger || leftLinger) impulseShown = true;
             float steerVib = targeted ? SteeringTriggerVibProvider?.Invoke(_padIndex) ?? 0f : 0f;
             float steerRes = targeted ? SteeringAtResistanceProvider?.Invoke(_padIndex) ?? 0f : 0f;
 

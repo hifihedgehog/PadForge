@@ -76,15 +76,13 @@ namespace PadForge.Tests
 
         // C85: a held button read from an offline device.
 
-        /// <summary>A failed read marks a device offline without clearing its
-        /// state, so reading the record anyway resurrects whatever was held at
-        /// the moment the read failed. The mapping path applies the online
-        /// rule and records why; this provider did not.</summary>
+        /// <summary>The provider is the read that asks a device only while it
+        /// is online (ActivationInputTests.AnOfflineDeviceHoldsNothing runs
+        /// it).</summary>
         [Fact]
         public void TheHeldButtonProviderReadsOnlineDevicesOnly()
         {
-            Assert.Contains("if (ud == null || !ud.IsOnline || ud.InputState == null) return false;",
-                InputService());
+            Assert.Contains("SourceCoercion.ButtonHeldProvider = InputManager.ActivationHeld;", InputService());
         }
 
         // C84: the reported poll rate ignored a profile override.
@@ -119,10 +117,13 @@ namespace PadForge.Tests
             int staticGlobal = Regex.Matches(src, @"_inputManagerStatic\?\.ResetMenuRuntime\(\);").Count;
             Assert.Equal(0, staticGlobal);
 
-            // The whole-profile swap keeps it, which is what it is for, and
-            // it is the only site left holding it.
+            // The whole-profile swap keeps it, which is what it is for. So does
+            // the step that gives the controllers their new numbers after a
+            // deletion, ahead of the swap that brings the pages along. No other
+            // site holds it.
             int anyGlobal = Regex.Matches(src, @"ResetMenuRuntime\(\);").Count;
-            Assert.Equal(1, anyGlobal);
+            Assert.Equal(2, anyGlobal);
+            Assert.Contains("_inputManager?.ResetMenuRuntime();", FenceSource.Body(src, "private void MoveControllers("));
             Assert.Contains("_inputManager?.ResetMenuRuntime();", src);
         }
     }

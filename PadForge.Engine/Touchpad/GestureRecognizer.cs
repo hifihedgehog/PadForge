@@ -708,11 +708,11 @@ namespace PadForge.Engine.Touchpad
                 long startTs = ctx.FingerStartTimestampsMs[pIdx];
                 long elapsed = nowMs - startTs;
 
-                // Tap branch: short, no significant motion.
+                // Tap branch: short, and never far from where it touched down.
                 if (inBoxAllowed
                     && settings.EnableTaps
                     && elapsed <= settings.TapTimeWindowMs
-                    && dist <= settings.TapMaxMotion)
+                    && FarthestFromStart(path) <= settings.TapMaxMotion)
                 {
                     long gap = startTs - ctx.LastTapEndTimestampMs;
                     if (gap > settings.MultiTapGapMs) ctx.RecentTapCount = 0;
@@ -789,8 +789,8 @@ namespace PadForge.Engine.Touchpad
                     long elapsed = nowMs - startTs;
                     if (elapsed <= settings.TapTimeWindowMs
                         && firstPath != null && secondPath != null
-                        && (firstPath[firstPath.Count - 1] - firstPath[0]).Length() <= settings.TapMaxMotion
-                        && (secondPath[secondPath.Count - 1] - secondPath[0]).Length() <= settings.TapMaxMotion)
+                        && FarthestFromStart(firstPath) <= settings.TapMaxMotion
+                        && FarthestFromStart(secondPath) <= settings.TapMaxMotion)
                     {
                         ctx.FiredGesturesThisFrame.Add($"Touchpad {padIdx} TwoFingerTap");
                     }
@@ -853,7 +853,7 @@ namespace PadForge.Engine.Touchpad
                     Vector2 d = p[p.Count - 1] - p[0];
                     sumDelta += d;
                     contributing++;
-                    if (d.Length() > settings.TapMaxMotion) allShort = false;
+                    if (FarthestFromStart(p) > settings.TapMaxMotion) allShort = false;
                     if (d.Length() >= settings.SwipeDistanceThreshold)
                     {
                         if (firstNorm == Vector2.Zero) firstNorm = Vector2.Normalize(d);
@@ -894,6 +894,17 @@ namespace PadForge.Engine.Touchpad
                 }
                 MaybeFireShape(padIdx, ctx, settings, shapeTemplates, fingerCount);
             }
+        }
+
+        /// <summary>How far a finger went from where it touched down, at the
+        /// farthest point of its path. A circle, or a flick there and back,
+        /// ends where it began and is no tap.</summary>
+        private static float FarthestFromStart(List<Vector2> path)
+        {
+            float farthest = 0f;
+            for (int i = 1; i < path.Count; i++)
+                farthest = MathF.Max(farthest, (path[i] - path[0]).LengthSquared());
+            return MathF.Sqrt(farthest);
         }
 
         /// <summary>Records a fired single-finger gesture under its whole-pad

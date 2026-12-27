@@ -174,7 +174,10 @@ namespace PadForge.Tests
         /// <summary>When an orphaned setting already occupies the
         /// destination (newGuid, slot), the migration drops the old row
         /// instead of rewriting it into a duplicate, which would have
-        /// shadowed the live PadSetting and double-fired samplers.</summary>
+        /// shadowed the live PadSetting and double-fired samplers. The device
+        /// finds its entry by its path here (#562). By its model alone, a
+        /// device with a place of its own takes no other's
+        /// (ProfileRuntimeSwitchTests).</summary>
         [Fact]
         public void Adoption_DropsTheOrphanInsteadOfDuplicating()
         {
@@ -191,7 +194,7 @@ namespace PadForge.Tests
             }
 
             var im = new InputManager();
-            im.FindOrCreateUserDevice(newGuid, ProductGuid);
+            im.FindOrCreateUserDevice(newGuid, ProductGuid, pathGuid: oldGuid);
 
             lock (SettingsManager.UserSettings.SyncRoot)
             {

@@ -106,34 +106,30 @@ namespace PadForge.Tests
         [InlineData(1.0, 10000, 10000)]
         [InlineData(2.0, 10000, 20000)]
         [InlineData(0.5, 10000, 5000)]
-        public void SpeedMultiplier_ScalesARateOutput(double sens, short input, short expected)
+        public void SpeedMultiplier_ScalesARateOutput(double sens, short input, int expected)
+            => Assert.Equal(expected, InputManager.ApplyKbmStickSpeed(input, sens));
+
+        /// <summary>A rate has no full scale to stop at. The highest Speed is
+        /// the card's own, and a higher one in an edited file counts as
+        /// that.</summary>
+        [Theory]
+        [InlineData(5.0)]
+        [InlineData(9.0)]
+        public void SpeedMultiplier_GoesPastAFullPush_UpToTheCardsHighestSpeed(double sens)
         {
-            short x = input, y = input;
-            InputManager.ApplyKbmStickSpeedForTest(ref x, ref y, sens);
-            Assert.Equal(expected, x);
-            Assert.Equal(expected, y);
+            Assert.Equal(163835, InputManager.ApplyKbmStickSpeed(short.MaxValue, sens));
+            Assert.Equal(-163840, InputManager.ApplyKbmStickSpeed(short.MinValue, sens));
+            Assert.Equal(InputManager.MaxKbmStickSpeed, new PadForge.ViewModels.StickConfigItem(0, "") { Sensitivity = sens }.Sensitivity);
         }
 
-        [Fact]
-        public void SpeedMultiplier_ClampsRatherThanWrapping()
+        [Theory]
+        [InlineData(1.0)]
+        [InlineData(0.0)]
+        [InlineData(-2.0)]
+        public void SpeedMultiplier_IsANoOpAtOneAndAtNonPositive(double sens)
         {
-            short x = 30000, y = -30000;
-            InputManager.ApplyKbmStickSpeedForTest(ref x, ref y, 5.0);
-            Assert.Equal(short.MaxValue, x);
-            Assert.Equal(short.MinValue, y);
-        }
-
-        [Fact]
-        public void SpeedMultiplier_IsANoOpAtOneAndAtNonPositive()
-        {
-            short x = 1234, y = -4321;
-            InputManager.ApplyKbmStickSpeedForTest(ref x, ref y, 1.0);
-            Assert.Equal(1234, x);
-            Assert.Equal(-4321, y);
-
-            InputManager.ApplyKbmStickSpeedForTest(ref x, ref y, 0);
-            Assert.Equal(1234, x);
-            Assert.Equal(-4321, y);
+            Assert.Equal(1234, InputManager.ApplyKbmStickSpeed(1234, sens));
+            Assert.Equal(-4321, InputManager.ApplyKbmStickSpeed(-4321, sens));
         }
     }
 }

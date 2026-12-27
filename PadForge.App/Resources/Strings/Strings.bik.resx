@@ -342,7 +342,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Mientras nagdadalagan an engine, itinatago sa memory an huring minuto kan laog nin sarong recording, para sa problema na minsan sana kada banggi nangyayari. Binubukasan ini kan I-save an huring 60 segundo tanganing basahon mo bago mo i-save.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>I-save an huring 60 segundo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Isurat an mga letra asin numero na itinype bilang sarong key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Isinusurat kan recording an mga key nin letra asin numero na dai binabasa nin mapping o macro bilang sarong key, an lambang pindot sa sadiri kaining oras. An gabos na ibang key, asin an lambang key na binabasa nin mapping o macro, isinusurat siring sa pagkapindot.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Isinusurat kan recording an mga key nin letra asin numero na dai binabasa nin mapping, macro o iba pang setting bilang sarong key, an lambang pindot sa sadiri kaining oras. An gabos na ibang key, asin an lambang key na binabasa nin mapping, macro o iba pang setting, isinusurat siring sa pagkapindot.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>An ire-record, an huring 60 segundo, mga letrang itinype</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>I-save an sarong snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>An PadForge, Windows, an saimong mga device asin setting siring sa kamugtakan ninda ngunyan, paagi sa parehong review.</value></data>
@@ -1064,6 +1064,7 @@
   <data name="Pad_Formula_Preset_Difference_Name" xml:space="preserve"><value>Diperensya</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pilion an source hali sa arin man na device na naka-assign sa slot na ini.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kabaliktad na direksyon</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Sarong direksyon sana kan linya na ini an naka-map. Mag-click para idugang giraray an parehong input para sa kabaliktad na direksyon.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Enot na source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Ikaduwang source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Ikatulong source</value></data>
@@ -5877,7 +5878,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Mayong display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Mayong display na nakakonektar sa {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Mayong ladawan</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dai na-encode kan {0} an ladawan. Kun N edition kan Windows an yaon diyan, i-install duman an Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dai nagibo kan {0} an ladawan. Kun N edition kan Windows an yaon diyan, i-install duman an Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na an ladawan</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dai ini maipahiling kan PC na ini</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dai gumagana digdi an sadiring decoder kan Windows para sa H.264 na video. Sa N edition kan Windows, i-install an Media Feature Pack.</value></data>

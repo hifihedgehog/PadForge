@@ -764,7 +764,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Taem enjin i ran, i holem long memori las minit blong samting we wan rekoding i holem, blong wan problem we i kam wan taem long wan naet. Seivem ol las 60 seken i openem blong yu ridim bifo we yu seivem.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Seivem ol las 60 seken</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Raetem ol leta mo namba we yu taepem olsem wan ki</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Wan rekoding i raetem ol ki blong leta mo namba we i no gat mapping o makro i ridim olsem wan ki, evri pres long taem blong hem. Evri narafala ki, mo evri ki we wan mapping o makro i ridim, i raet olsem yu presem.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Wan rekoding i raetem ol ki blong leta mo namba we i no gat mapping, makro o narafala seting i ridim olsem wan ki, evri pres long taem blong hem. Evri narafala ki, mo evri ki we wan mapping, makro o narafala seting i ridim, i raet olsem yu presem.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Wanem blong rekodem, ol las 60 seken, ol leta we yu taepem</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Seivem wan snapsot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ol divaes mo ol seting blong yu olsem we oli stap naoia, tru long sem lukluk.</value></data>
@@ -1700,7 +1700,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Eni long A o B we i presem strong moa, wetem saen blong hem</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pikim sos long eni divaes we yu putum long slot ia.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Narasaed direksen</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Direksen pozitif (+) nomo blong aksis blong stik ia i gat mapping. Klik blong ademap wan seken sos we i invert, blong direksen negatif (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Wan direksen nomo blong lae ia i gat mapping. Klik blong ademap sem input bakegen blong narasaed direksen.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Fes sos</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Seken sos</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Namba tri sos</value></data>
@@ -6296,7 +6296,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>I no gat skrin</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} i no gat skrin we i konek long hem.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>I no gat pikja</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no save enkodem pikja. Sapos hem i gat wan N vesen blong Windows, instolem Media Feature Pack long hem.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no save mekem pikja. Sapos hem i gat wan N vesen blong Windows, instolem Media Feature Pack long hem.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Pikja i finis</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ia i no save soem</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoda blong Windows blong H.264 video i no wok long ples ia. Long wan N vesen blong Windows, instolem Media Feature Pack.</value></data>

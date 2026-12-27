@@ -144,7 +144,7 @@ namespace PadForge.Tests
             Assert.Contains("private void ExecuteSingleActionRaw(ref RawHidState raw, MacroItem macro, MacroAction action)", ev);
             Assert.Contains("private void ExecuteRepeatKeyWhileHeld(MacroItem macro, MacroAction action)", ev);
             // The absolute read stays for the volume and mouse actions.
-            Assert.Contains("return device.InputState.Axis[action.SourceDeviceAxisIndex] / 65535f;", ev);
+            Assert.Contains("return value / 65535f;", ev);
             Assert.True(CountOf(ev, "ReadAxisFromDevice(action)") >= 4);
         }
 
@@ -168,6 +168,22 @@ namespace PadForge.Tests
             Assert.Equal(1f, R(m, a, 0), 3);
             Assert.Equal(0f, R(m, a, 65535), 3);
             Assert.Equal(0f, R(m, a, 32768), 3);
+        }
+
+        /// <summary>An axis past a gamepad's six and a slider direct the
+        /// pressure the same way, each by its own number.</summary>
+        [Theory]
+        [InlineData("Axis 6", 6)]
+        [InlineData("Slider 1", 25)]
+        public void ANumberedAxis_DirectsThePressureToo(string descriptor, int axis)
+        {
+            Assert.True(MacroItem.TryBuildTriggerEntry(new InputChoice { Descriptor = descriptor, DeviceGuid = Dev.ToString() }, out var entry));
+            (entry.HalfAxis, entry.Invert) = (true, true);
+            var m = new MacroItem();
+            m.SetTriggerInputEntries(new List<MacroItem.TriggerInputEntry> { entry });
+            Assert.Equal(0.5f, R(m, Source(axis), 16384), 3);
+            Assert.Equal(0f, R(m, Source(axis), 49152), 3);
+            Assert.Equal(16384f / 65535f, R(m, Source(axis - 1), 16384), 4);
         }
 
         private static string RepoText(params string[] parts)

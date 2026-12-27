@@ -1306,7 +1306,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Ndërsa punon motori, mban në kujtesë minutën e fundit të asaj që përmban një regjistrim, për një problem që vjen një herë në mbrëmje. Ruaj 60 sekondat e fundit e hap që ta lexosh para se ta ruash.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Ruaj 60 sekondat e fundit</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Shkruaj shkronjat dhe numrat e shtypur si një tast</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Një regjistrim i shkruan tastet e shkronjave dhe numrave që asnjë hartëzim apo makro nuk i lexon si një tast, çdo shtypje në kohën e vet. Çdo tast tjetër, dhe çdo tast që e lexon një hartëzim ose makro, shkruhet siç u shtyp.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Një regjistrim i shkruan tastet e shkronjave dhe numrave që asnjë hartëzim, makro apo cilësim tjetër nuk i lexon si një tast, çdo shtypje në kohën e vet. Çdo tast tjetër, dhe çdo tast që e lexon një hartëzim, makro ose cilësim tjetër, shkruhet siç u shtyp.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Çfarë regjistrohet, 60 sekondat e fundit, shkronjat e shtypura</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Ruaj një pamje të çastit</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, pajisjet dhe cilësimet e tua siç janë tani, përmes të njëjtit shqyrtim.</value></data>
@@ -2477,7 +2477,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Cilido nga A ose B që shtyhet më fort, me shenjë</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Zgjidh burimin nga cilado pajisje e caktuar në këtë slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Drejtimi i kundërt</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Vetëm drejtimi pozitiv (+) i këtij boshti të levës është i hartëzuar. Kliko për të shtuar një burim të dytë të përmbysur për drejtimin negativ (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Vetëm një drejtim i këtij rreshti është i hartëzuar. Kliko për të shtuar përsëri të njëjtën hyrje për drejtimin e kundërt.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Burimi i parë</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Burimi i dytë</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Burimi i tretë</value></data>
@@ -7182,7 +7182,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nuk ka ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nuk ka asnjë ekran të lidhur.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nuk ka figurë</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nuk mundi ta kodonte figurën. Nëse ka një edicion N të Windows, instalo atje Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nuk mundi ta krijonte figurën. Nëse ka një edicion N të Windows, instalo atje Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Figura mbaroi</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ky PC nuk mund ta shfaqë</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoduesi i vetë Windows për video H.264 nuk funksionon këtu. Në një edicion N të Windows, instalo Media Feature Pack.</value></data>

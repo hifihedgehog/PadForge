@@ -308,7 +308,8 @@ namespace PadForge.Services
         }
 
         // A pin with its controller named reads that controller, whichever
-        // row's PadSetting holds it. With none named it reads this row.
+        // row's PadSetting holds it. With none named it reads every device
+        // of the virtual controller, this row's too.
         private static bool NamesItsOwnController(PadSetting ps, string property) => property switch
         {
             nameof(PadSetting.GyroAimEngageButton) => !string.IsNullOrEmpty(ps.GyroAimEngageDeviceGuid),

@@ -1309,6 +1309,493 @@ namespace PadForge.Tests
             Assert.Equal("Gamepad ButtonA", act.ChordSecondDescriptor);
         }
 
+        /// <summary>A trigger in a combo that opens a layer counts from where
+        /// reWASD's trigger does, an eighth of its travel, first or second in
+        /// the combo.</summary>
+        [Theory]
+        [InlineData(5, 51)]
+        [InlineData(51, 5)]
+        public void ATriggerInAJumpsCombo_CountsFromItsZone(int one, int other)
+        {
+            // 5 is the left bumper and 51 the left trigger.
+            string set = "{\"deviceId\":1,\"buttonId\":" + one + "},{\"deviceId\":1,\"buttonId\":" + other + "}";
+            var p = Profile(File(shifts: OneLayer, masks: "[{\"id\":1,\"set\":[" + set + "]}]", mappings: "[" + Jump(1, 1) + "]"));
+            var layers = p.SlotMappingSets[0];
+            Assert.Single(layers.ShiftActivators);
+
+            string Open(bool bumper, int percent)
+            {
+                var state = Centered();
+                state.Buttons[4] = bumper;
+                state.Axis[2] = 65535 * percent / 100;
+                InputManager.ClearAllShiftRuntime();
+                try { return InputManager.ResolveActiveLayerMask(0, layers, state, ""); }
+                finally { InputManager.ClearAllShiftRuntime(); }
+            }
+            Assert.Equal("Shift1", Open(true, 20));
+            Assert.Equal("Shift1", Open(true, 100));
+            Assert.Equal("Base", Open(true, 5));
+            Assert.Equal("Base", Open(true, 0));
+            Assert.Equal("Base", Open(false, 100));
+        }
+
+        /// <summary>A stick's direction in a combo that opens a layer counts
+        /// from its zone on, in every place of the combo. A stick that is
+        /// centered by hand rests a little off, and that is no push, or the
+        /// button alone would open the layer.</summary>
+        [Theory]
+        [InlineData(new[] { 5, 47 })]
+        [InlineData(new[] { 47, 5 })]
+        [InlineData(new[] { 5, 1, 47 })]
+        [InlineData(new[] { 5, 47, 1 })]
+        [InlineData(new[] { 47, 5, 1 })]
+        public void AStickInAJumpsCombo_CountsFromItsZone(int[] combo)
+        {
+            // 5 is the left bumper, 1 is A and 47 is the right stick up.
+            string set = string.Join(",", combo.Select(id => "{\"deviceId\":1,\"buttonId\":" + id + "}"));
+            var p = Profile(File(shifts: OneLayer, masks: "[{\"id\":1,\"set\":[" + set + "]}]", mappings: "[" + Jump(1, 1) + "]"));
+            var layers = p.SlotMappingSets[0];
+            Assert.Single(layers.ShiftActivators);
+
+            // The combo's inputs name no device, so they are read on the
+            // devices of the controller.
+            var (settings, devices) = (SettingsManager.UserSettings, SettingsManager.UserDevices);
+            var pad = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = true, CapType = InputDeviceType.Gamepad };
+            string Open(int[] buttons, int up)
+            {
+                var state = pad.InputState = Centered();
+                foreach (int button in buttons) state.Buttons[button] = true;
+                state.Axis[4] = Up(up);
+                InputManager.ClearAllShiftRuntime();
+                try { return InputManager.ResolveActiveLayerMask(0, layers, state, ""); }
+                finally { InputManager.ClearAllShiftRuntime(); }
+            }
+            try
+            {
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserDevices.Items.Add(pad);
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = pad.InstanceGuid, MapTo = 0 });
+                // The canonical buttons: A is 0 and the left bumper is 4.
+                int[] held = combo.Contains(1) ? new[] { 4, 0 } : new[] { 4 };
+                Assert.Equal("Shift1", Open(held, 75));
+                Assert.Equal("Base", Open(held, 0));
+                Assert.Equal("Base", Open(held, 4));
+                Assert.Equal("Base", Open(Array.Empty<int>(), 75));
+                if (held.Length > 1) Assert.Equal("Base", Open(new[] { 4 }, 75));
+            }
+            finally
+            {
+                (SettingsManager.UserSettings, SettingsManager.UserDevices) = (settings, devices);
+            }
+        }
+
+        /// <summary>The layers of a file with one jump, on the combo of these
+        /// inputs of a device.</summary>
+        private static MappingSet LayersOpenedBy(int device, int[] combo, string hardware = PadAndKbm)
+            => LayersOpenedBy(combo.Select(id => (device, id)), hardware);
+
+        /// <summary>The same for a combo whose inputs each name their
+        /// device.</summary>
+        private static MappingSet LayersOpenedBy(IEnumerable<(int Device, int Id)> combo, string hardware = PadAndKbm)
+        {
+            string set = string.Join(",", combo.Select(i => "{\"deviceId\":" + i.Device + ",\"buttonId\":" + i.Id + "}"));
+            return Profile(File(shifts: OneLayer, hardware: hardware, masks: "[{\"id\":1,\"set\":[" + set + "]}]",
+                mappings: "[" + Jump(1, 1) + "]")).SlotMappingSets[0];
+        }
+
+        private static string OpenLayer(MappingSet layers, CustomInputState state, string device)
+        {
+            InputManager.ClearAllShiftRuntime();
+            try { return InputManager.ResolveActiveLayerMask(0, layers, state, device); }
+            finally { InputManager.ClearAllShiftRuntime(); }
+        }
+
+        /// <summary>One notch of the mouse's wheel opens the layer it is bound
+        /// to, alone or with the button of its combo held, and a notch the
+        /// other way does not. 2 is the right mouse button, 171 the wheel up
+        /// and 172 the wheel down.</summary>
+        [Theory]
+        [InlineData(new[] { 2, 171 }, 1)]
+        [InlineData(new[] { 171, 2 }, 1)]
+        [InlineData(new[] { 171 }, 1)]
+        [InlineData(new[] { 2, 172 }, -1)]
+        [InlineData(new[] { 172, 2 }, -1)]
+        [InlineData(new[] { 172 }, -1)]
+        public void ANotchOfTheWheel_OpensItsLayer(int[] combo, int way)
+        {
+            var layers = LayersOpenedBy(23, combo);
+            string Open(bool right, int notches)
+            {
+                var state = Wheel(notches);
+                state.Buttons[2] = right;
+                return OpenLayer(layers, state, AllMice);
+            }
+            Assert.Equal("Shift1", Open(true, way));
+            Assert.Equal("Base", Open(true, -way));
+            Assert.Equal("Base", Open(true, 0));
+            Assert.Equal(combo.Length > 1 ? "Base" : "Shift1", Open(false, way));
+        }
+
+        /// <summary>A mouse that lies still, with its wheel turned this many
+        /// notches up.</summary>
+        private static CustomInputState Wheel(int notches)
+        {
+            var state = Centered();
+            state.Axis[0] = state.Axis[1] = SdlMouseWrapper.AxisCenter;
+            state.Axis[2] = SdlMouseWrapper.AxisCenter + 15360 * notches;
+            return state;
+        }
+
+        /// <summary>Runs with these devices, and no others, on the first
+        /// controller.</summary>
+        internal static void WithDevices(Action run, params UserDevice[] devices)
+        {
+            var (settings, known) = (SettingsManager.UserSettings, SettingsManager.UserDevices);
+            try
+            {
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices = new DeviceCollection();
+                foreach (var device in devices)
+                {
+                    SettingsManager.UserDevices.Items.Add(device);
+                    SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = 0 });
+                }
+                run();
+            }
+            finally
+            {
+                (SettingsManager.UserSettings, SettingsManager.UserDevices) = (settings, known);
+            }
+        }
+
+        internal static UserDevice Connected(int type, string guid = null) => new()
+        {
+            InstanceGuid = guid == null ? Guid.NewGuid() : Guid.Parse(guid),
+            IsOnline = true,
+            CapType = type,
+            InputState = Centered(),
+        };
+
+        /// <summary>The layer a frame finds open, in which each device has its
+        /// turn.</summary>
+        internal static string OpenLayerOver(MappingSet layers, params UserDevice[] devices)
+        {
+            InputManager.ClearAllShiftRuntime();
+            string open = "";
+            foreach (var device in devices)
+                open = InputManager.ResolveActiveLayerMask(0, layers, device.InputState, device.InstanceGuidString);
+            return open;
+        }
+
+        /// <summary>A combo over two devices opens its layer while all of its
+        /// inputs are held, in whatever order the file has them, and the wheel
+        /// is held for a notch its own way alone. The rows on the wheel rest
+        /// while the layer's combo has it. 5 and 6 are the bumpers, 51 is the
+        /// left trigger, 29 the left Ctrl key, 2 the right mouse button, 171
+        /// the wheel up and 172 the wheel down.</summary>
+        [Theory]
+        [InlineData(new[] { 5, 172 }, -1)]
+        [InlineData(new[] { 172, 5 }, -1)]
+        [InlineData(new[] { 5, 171 }, 1)]
+        [InlineData(new[] { 171, 5 }, 1)]
+        [InlineData(new[] { 29, 172 }, -1)]
+        [InlineData(new[] { 51, 172 }, -1)]
+        [InlineData(new[] { 5, 6, 172 }, -1)]
+        [InlineData(new[] { 172, 5, 6 }, -1)]
+        [InlineData(new[] { 5, 2, 172 }, -1)]
+        public void AComboOfTheWheelAndAnotherDevice_OpensItsLayerAtANotchItsWay(int[] combo, int way)
+        {
+            var layers = LayersOpenedBy(combo.Select(id => (id switch { 2 or 171 or 172 => 23, 29 => 11, _ => 1 }, id)));
+            int[] buttons = combo.Where(id => id is not (171 or 172)).ToArray();
+            var pad = Connected(InputDeviceType.Gamepad);
+            var keyboard = Connected(InputDeviceType.Keyboard, AllKeyboards);
+            var mouse = Connected(InputDeviceType.Mouse, AllMice);
+            (string Layer, bool RowsRest) Open(int notches, params int[] held)
+            {
+                pad.InputState = Centered();
+                pad.InputState.Axis[2] = held.Contains(51) ? 65535 : 0;
+                pad.InputState.Axis[5] = 0;
+                pad.InputState.Buttons[4] = held.Contains(5);
+                pad.InputState.Buttons[5] = held.Contains(6);
+                keyboard.InputState.Buttons[0xA2] = held.Contains(29);
+                mouse.InputState = Wheel(notches);
+                mouse.InputState.Buttons[2] = held.Contains(2);
+                try
+                {
+                    return (OpenLayerOver(layers, pad, keyboard, mouse), InputManager.IsSourceSuppressedPostpone(0, AllMice, "Axis 2"));
+                }
+                finally { InputManager.ClearAllShiftRuntime(); }
+            }
+            WithDevices(() =>
+            {
+                Assert.Equal((("Shift1", true), ("Base", false), ("Base", false)),
+                    (Open(way, buttons), Open(-way, buttons), Open(0, buttons)));
+                foreach (int missing in buttons)
+                    Assert.Equal(("Base", false), Open(way, buttons.Where(id => id != missing).ToArray()));
+            }, pad, keyboard, mouse);
+        }
+
+        /// <summary>The mouse's movement counts in its direction too, from
+        /// half of the axis on, where a row on it presses. 64 is the mouse
+        /// up.</summary>
+        [Fact]
+        public void AComboOfABumperAndAMouseMovement_OpensItsLayerInItsDirection()
+        {
+            var layers = LayersOpenedBy(new[] { (1, 5), (23, 64) });
+            var pad = Connected(InputDeviceType.Gamepad);
+            var mouse = Connected(InputDeviceType.Mouse, AllMice);
+            string Open(int y)
+            {
+                pad.InputState.Buttons[4] = true;
+                mouse.InputState = Wheel(0);
+                mouse.InputState.Axis[1] = y;
+                try { return OpenLayerOver(layers, pad, mouse); }
+                finally { InputManager.ClearAllShiftRuntime(); }
+            }
+            WithDevices(() => Assert.Equal(("Shift1", "Base", "Base"), (Open(0), Open(65535), Open(SdlMouseWrapper.AxisCenter))),
+                pad, mouse);
+        }
+
+        /// <summary>A turn of the controller opens the layer it is bound to
+        /// from 45 degrees a second on, where a row on the same turn presses,
+        /// and a turn the other way does not. 5 is the left bumper and 71 the
+        /// roll to the right, which is a negative one on SDL's axes.</summary>
+        [Theory]
+        [InlineData(new[] { 5, 71 })]
+        [InlineData(new[] { 71, 5 })]
+        [InlineData(new[] { 71 })]
+        public void ATurnOfTheGyro_OpensItsLayer(int[] combo)
+        {
+            var layers = LayersOpenedBy(1, combo);
+            string Open(bool bumper, float degreesASecond) => ThroughMotion(state =>
+            {
+                state.Buttons[4] = bumper;
+                return OpenLayer(layers, state, "");
+            }, Flat, Flat, roll: -degreesASecond * MathF.PI / 180f);
+            Assert.Equal("Shift1", Open(true, 60));
+            Assert.Equal("Base", Open(true, -60));
+            Assert.Equal("Base", Open(true, 40));
+            Assert.Equal(combo.Length > 1 ? "Base" : "Shift1", Open(false, 60));
+        }
+
+        /// <summary>In Tilt mode the same input is how far the controller
+        /// leans, and it opens the layer from 45 degrees on.</summary>
+        [Fact]
+        public void ATilt_OpensItsLayerFromHalfOfItsWay()
+        {
+            var layers = LayersOpenedBy(1, new[] { 5, 71 }, TiltPad);
+            string Open(float degrees)
+            {
+                float angle = degrees * MathF.PI / 180f;
+                return ThroughMotion(state =>
+                {
+                    state.Buttons[4] = true;
+                    return OpenLayer(layers, state, "");
+                }, Flat, (-G * MathF.Sin(angle), G * MathF.Cos(angle), 0f));
+            }
+            Assert.Equal("Shift1", Open(55));
+            Assert.Equal("Base", Open(35));
+            Assert.Equal("Base", Open(-55));
+        }
+
+        /// <summary>Inputs written as a device and an id each, "1:5 11:29".
+        /// Device 1 is the gamepad, 11 the keyboard and 23 the mouse.</summary>
+        private static (int Device, int Id)[] Inputs(string combo)
+            => combo.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(i => i.Split(':'))
+                .Select(i => (int.Parse(i[0]), int.Parse(i[1]))).ToArray();
+
+        /// <summary>A mask of these inputs.</summary>
+        private static string Combo(int id, string inputs)
+            => "{\"id\":" + id + ",\"set\":[" + string.Join(",", Inputs(inputs).Select(i =>
+                "{\"deviceId\":" + i.Device + ",\"buttonId\":" + i.Id + "}")) + "]}";
+
+        /// <summary>The layers of a file in which each of these combos opens
+        /// the one layer.</summary>
+        private static MappingSet LayersOpenedByEach(params string[] combos)
+            => Profile(File(shifts: OneLayer, masks: "[" + string.Join(",", combos.Select((c, i) => Combo(i + 1, c))) + "]",
+                mappings: "[" + string.Join(",", combos.Select((_, i) => Jump(i + 1, 1))) + "]")).SlotMappingSets[0];
+
+        /// <summary>The layer that is open while these inputs are held at once
+        /// and no others, with a gamepad, a keyboard and a mouse on the
+        /// controller.</summary>
+        private static string LayerWhileHeld(MappingSet layers, string held)
+        {
+            var pad = Connected(InputDeviceType.Gamepad);
+            var keyboard = Connected(InputDeviceType.Keyboard, AllKeyboards);
+            var mouse = Connected(InputDeviceType.Mouse, AllMice);
+            pad.InputState.Axis[2] = pad.InputState.Axis[5] = 0;
+            mouse.InputState = Wheel(0);
+            var touched = new List<string>();
+            // 60 degrees a second.
+            const float Turn = 60 * MathF.PI / 180f;
+            float pitch = 0, roll = 0;
+            foreach (var input in Inputs(held))
+                switch (input)
+                {
+                    case (1, 1): pad.InputState.Buttons[0] = true; break;
+                    case (1, 2): pad.InputState.Buttons[1] = true; break;
+                    case (1, 5): pad.InputState.Buttons[4] = true; break;
+                    case (1, 6): pad.InputState.Buttons[5] = true; break;
+                    case (1, 40): pad.InputState.Axis[1] = 0; break;
+                    case (1, 41): pad.InputState.Axis[1] = 65535; break;
+                    case (1, 47): pad.InputState.Axis[4] = 0; break;
+                    case (1, 51): pad.InputState.Axis[2] = 65535; break;
+                    case (1, 68): pitch = Turn; break;
+                    case (1, 69): pitch = -Turn; break;
+                    // A roll to the right is a negative one on SDL's axes.
+                    case (1, 70): roll = Turn; break;
+                    case (1, 71): roll = -Turn; break;
+                    case (1, 91): touched.Add("DPadUp"); break;
+                    case (1, 93): touched.Add("DPadLeft"); break;
+                    case (1, 95): touched.AddRange(new[] { "DPadUp", "DPadLeft" }); break;
+                    case (11, 29): keyboard.InputState.Buttons[0xA2] = true; break;
+                    case (23, 171): mouse.InputState.Axis[2] = SdlMouseWrapper.AxisCenter + 15360; break;
+                    case (23, 172): mouse.InputState.Axis[2] = SdlMouseWrapper.AxisCenter - 15360; break;
+                    default: throw new ArgumentException("This input is not one of the devices' here: " + input, nameof(held));
+                }
+            var fired = SourceCoercion.TouchpadGestureFiredProvider;
+            string open = null;
+            try
+            {
+                SourceCoercion.TouchpadGestureFiredProvider = (_, _, touchpad, name) => touchpad == 0 && touched.Contains(name);
+                WithDevices(() => open = ThroughMotion(state =>
+                {
+                    state.Gyro.CopyTo(pad.InputState.Gyro, 0);
+                    try { return OpenLayerOver(layers, pad, keyboard, mouse); }
+                    finally { InputManager.ClearAllShiftRuntime(); }
+                }, Flat, Flat, pitch: pitch, roll: roll), pad, keyboard, mouse);
+            }
+            finally { SourceCoercion.TouchpadGestureFiredProvider = fired; }
+            return open;
+        }
+
+        /// <summary>A diagonal of the touchpad opens its layer while both of
+        /// its directions are pressed, alone and in every place of a combo.
+        /// 95 is the left touchpad up and to the left, 91 up and 93 to the
+        /// left. 5 and 6 are the bumpers, 51 the left trigger, 47 the right
+        /// stick up and 29 the left Ctrl key.</summary>
+        [Theory]
+        [InlineData("1:95", "")]
+        [InlineData("1:5 1:95", "1:5")]
+        [InlineData("1:95 1:5", "1:5")]
+        [InlineData("1:95 1:5 1:6", "1:5 1:6")]
+        [InlineData("1:51 1:95", "1:51")]
+        [InlineData("1:95 1:51 1:5", "1:51 1:5")]
+        [InlineData("1:47 1:95", "1:47")]
+        [InlineData("11:29 1:95", "11:29")]
+        [InlineData("1:95 11:29", "11:29")]
+        public void ATouchpadsDiagonal_OpensItsLayerOnBothOfItsDirections(string combo, string others)
+        {
+            var layers = LayersOpenedByEach(combo);
+            Assert.Equal(("Shift1", "Base", "Base"), (LayerWhileHeld(layers, combo),
+                LayerWhileHeld(layers, "1:91 " + others), LayerWhileHeld(layers, "1:93 " + others)));
+            if (others.Length > 0)
+                Assert.Equal(("Base", "Base"), (LayerWhileHeld(layers, "1:95"), LayerWhileHeld(layers, others)));
+        }
+
+        /// <summary>A combo of four, as many as reWASD puts in one, opens its
+        /// layer while all four are held, on one device and with one of them on
+        /// another device. 1 is A, 2 is B, 71 a roll to the right and 171 the
+        /// wheel up.</summary>
+        [Theory]
+        [InlineData("1:5 1:6 1:1 1:2")]
+        [InlineData("1:51 1:5 1:6 1:1")]
+        [InlineData("1:5 1:51 1:6 1:1")]
+        [InlineData("1:47 1:5 1:6 1:1")]
+        [InlineData("1:5 1:6 1:71 1:1")]
+        [InlineData("1:5 1:6 1:1 11:29")]
+        [InlineData("11:29 1:5 1:6 1:1")]
+        [InlineData("23:171 1:5 1:6 1:1")]
+        public void AComboOfFour_OpensItsLayerWhileAllAreHeld(string combo)
+        {
+            var layers = LayersOpenedByEach(combo);
+            string[] inputs = combo.Split(' ');
+            Assert.Equal("Shift1", LayerWhileHeld(layers, combo));
+            Assert.All(inputs, missing => Assert.Equal("Base", LayerWhileHeld(layers, string.Join(' ', inputs.Where(i => i != missing)))));
+        }
+
+        /// <summary>A layer reads four inputs, and one of them can be on
+        /// another device. A combo past that opens nothing, since with one
+        /// input left out it would open too easily, and the report names it. A
+        /// touchpad's diagonal is two inputs. 2 is the right mouse
+        /// button.</summary>
+        [Theory]
+        [InlineData("1:95 1:5 1:6 1:1", "Left touchpad Up-Left + LB + RB + A")]
+        [InlineData("1:5 1:6 11:29 23:2", "LB + RB + Keyboard LControl + Mouse Right")]
+        [InlineData("1:5 1:6 11:29 11:42", "LB + RB + Keyboard LControl + Keyboard LShift")]
+        [InlineData("1:5 11:29 23:2", "LB + Keyboard LControl + Mouse Right")]
+        public void AComboPastWhatALayerReads_OpensNothing_AndTheReportNamesIt(string combo, string named)
+        {
+            var jump = Import(File(shifts: OneLayer, masks: "[" + Combo(1, combo) + "]",
+                mappings: "[" + Jump(1, 1) + "," + Jump(1, 0, "release", "onetime", 1) + "]"));
+            // A layer can name its input itself.
+            var own = Import(File(shifts: OneLayer.Replace("}", "," + Combo(1, combo)[8..], StringComparison.Ordinal)));
+            Assert.All(new[] { jump, own }, r =>
+            {
+                Assert.Equal("Passive", Assert.Single(r.Profile.SlotMappingSets[0].ShiftActivators).Mode);
+                var line = Assert.Single(r.Report.Entries, e => e.ReasonKey == ImportReasons.ControllerSetting);
+                Assert.Equal((TranslationStatus.Skipped, named), (line.Status, Assert.Single(line.ReasonArgs)));
+            });
+        }
+
+        /// <summary>A turn of the controller opens its layer its own way alone
+        /// wherever the combo has it: behind a trigger, behind a key and beside
+        /// another turn. 68 and 69 are a pitch up and down, 70 and 71 a roll to
+        /// the left and to the right.</summary>
+        [Theory]
+        [InlineData("1:51 1:71", "1:51 1:70")]
+        [InlineData("1:51 1:70", "1:51 1:71")]
+        [InlineData("1:71 1:51", "1:70 1:51")]
+        [InlineData("11:29 1:71", "11:29 1:70")]
+        [InlineData("1:71 11:29", "1:70 11:29")]
+        [InlineData("1:68 1:71", "1:68 1:70")]
+        [InlineData("1:68 1:71", "1:69 1:71")]
+        [InlineData("1:5 11:29 1:71", "1:5 11:29 1:70")]
+        public void ATurnInACombo_OpensItsLayerItsOwnWay(string combo, string otherWay)
+        {
+            var layers = LayersOpenedByEach(combo);
+            Assert.Equal(("Shift1", "Base"), (LayerWhileHeld(layers, combo), LayerWhileHeld(layers, otherWay)));
+        }
+
+        /// <summary>Two inputs into one layer each open it, also when they are
+        /// two directions of one stick, wheel or turn, or two combos that part
+        /// at their last input. 40 and 41 are the left stick up and
+        /// down.</summary>
+        [Theory]
+        [InlineData("1:40", "1:41")]
+        [InlineData("1:70", "1:71")]
+        [InlineData("23:171", "23:172")]
+        [InlineData("1:51 1:5", "1:51 1:6")]
+        [InlineData("1:5 1:6 1:1", "1:5 1:6 1:2")]
+        [InlineData("1:91", "1:95 1:5")]
+        public void TwoWaysIntoOneLayer_EachOpenIt(string one, string other)
+        {
+            var layers = LayersOpenedByEach(one, other);
+            Assert.Equal(("Shift1", "Shift1", "Base"),
+                (LayerWhileHeld(layers, one), LayerWhileHeld(layers, other), LayerWhileHeld(layers, "")));
+        }
+
+        /// <summary>The same input of the file's two controllers is one input
+        /// here, so it is one way into the layer.</summary>
+        [Fact]
+        public void OneInputOfTwoControllers_IsOneActivator()
+        {
+            var p = Profile(File(shifts: OneLayer, masks: "[" + Mask(1, 1, 71) + "," + Mask(2, 2, 71) + "]",
+                mappings: "[" + Jump(1, 1) + "," + Jump(2, 1) + "]",
+                hardware: """[{"id":1,"name":"gamepad","convertToVirtual":true},{"id":2,"name":"gamepad"}]"""));
+            Assert.Equal("Gyro Roll", Assert.Single(p.SlotMappingSets[0].ShiftActivators).Descriptor);
+        }
+
+        /// <summary>A mask without inputs opens nothing, and the rest of the
+        /// file comes across.</summary>
+        [Fact]
+        public void AMaskWithoutInputs_OpensNothing()
+        {
+            var layers = LayersOpenedByEach("", "1:5");
+            Assert.Equal(("Shift1", "Base"), (LayerWhileHeld(layers, "1:5"), LayerWhileHeld(layers, "")));
+        }
+
         [Fact]
         public void ALayerOverridesByInput_NotByOutput()
         {
@@ -2840,6 +3327,42 @@ namespace PadForge.Tests
             Assert.False(ButtonRead(wheelUp, down));
         }
 
+        /// <summary>One notch of the wheel presses the row it is bound to, and
+        /// a notch the other way does not. 171 is the wheel up and 172 the
+        /// wheel down.</summary>
+        [Theory]
+        [InlineData(171, 1)]
+        [InlineData(172, -1)]
+        public void ANotchOfTheWheel_PressesItsRow(int id, int way)
+        {
+            var p = Profile(File(masks: "[" + Mask(1, 23, id) + "]", mappings: "[" + Map(1, PadOut(4)) + "]"));
+            var wheel = Row(p, "ButtonY").Sources.Single(s => s.Descriptor == "Axis 2");
+            Assert.Equal((true, false, false),
+                (ButtonRead(Wheel(way), wheel), ButtonRead(Wheel(-way), wheel), ButtonRead(Wheel(0), wheel)));
+        }
+
+        /// <summary>One notch of the wheel starts the macro it is bound to,
+        /// and a notch the other way does not.</summary>
+        [Theory]
+        [InlineData(171, 1)]
+        [InlineData(172, -1)]
+        public void ANotchOfTheWheel_StartsItsMacro(int id, int way)
+        {
+            var p = Profile(File(masks: "[" + Mask(1, 23, id) + "]", mappings: "[" + Map(1, PadOut(4), mode: "onetime") + "]"));
+            var mouse = Connected(InputDeviceType.Mouse, AllMice);
+            bool PressesY(int notches)
+            {
+                mouse.InputState = Wheel(notches);
+                var macros = new[] { SettingsService.LoadMacroFromData(Assert.Single(p.Macros), VirtualControllerType.Xbox, null) };
+                var engine = new InputManager();
+                engine.MacroSnapshots[0] = macros;
+                var pad = new Gamepad();
+                engine.EvaluateSlotMacros(ref pad, macros);
+                return (pad.Buttons & Gamepad.Y) != 0;
+            }
+            WithDevices(() => Assert.Equal((true, false, false), (PressesY(way), PressesY(-way), PressesY(0))), mouse);
+        }
+
         [Fact]
         public void ACurveEndingAtAThirdOfTravel_ReachesFullOutputThere()
         {
@@ -3272,8 +3795,45 @@ namespace PadForge.Tests
             else Assert.True(screen > 0f, $"a roll to the right should move the cursor right, moved {screen}");
         }
 
-        /// <summary>A mapping from the gyro's own stick axis to a stick or
-        /// the mouse, with the output's "inverted" flag.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AGyroMotionSource_TurnsRightOnARollToTheRight(bool inverted)
+        {
+            // The same help, for the virtual controller's own gyro: Motion Yaw
+            // turns right for a positive value.
+            var r = Import(File(virtualType: "ds4", mappings: GyroTo("x", "gyro", inverted)));
+            var src = GyroSourceOn(r.Profile, "MotionYaw");
+            Assert.Equal("Gyro Roll", src.Descriptor);
+            float turn = GyroStickSignProbe.AtRate(s => SourceEvaluator.EvaluateForBipolarAxisTarget(s, src, 0, "MotionYaw", 0, null, 0.016, ""), roll: -2f);
+            if (inverted) Assert.True(turn < 0f, $"inverted: a roll to the right should turn left, gave {turn}");
+            else Assert.True(turn > 0f, $"a roll to the right should turn right, gave {turn}");
+        }
+
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void AGyroMotionSource_RaisesTheNoseOnTheNoseUp(bool tilt, bool inverted)
+        {
+            // The same help, in both modes: the nose up looks up. The import
+            // leaves the row in Speed, where a value below zero raises the
+            // virtual controller's nose (MotionRowsModel).
+            var r = Import(File(virtualType: "ds4", hardware: tilt ? TiltPad : PadAndKbm, mappings: GyroTo("y", "gyro", inverted)));
+            Assert.Equal("", Row(r.Profile, "MotionPitch").MotionResponse);
+            var src = GyroSourceOn(r.Profile, "MotionPitch");
+            Assert.Equal(tilt ? "Gyro Lean Y" : "Gyro Pitch", src.Descriptor);
+            float s70 = MathF.Sin(70 * MathF.PI / 180f), c70 = MathF.Cos(70 * MathF.PI / 180f);
+            float turn = ThroughMotion(s => SourceEvaluator.EvaluateForBipolarAxisTarget(s, src, 0, "MotionPitch", 0, null, 0.016, ""),
+                Flat, tilt ? (0f, G * c70, -G * s70) : Flat, pitch: tilt ? 0f : 2f);
+            if (inverted) Assert.True(turn > 0f, $"inverted: the nose up should lower the nose, gave {turn}");
+            else Assert.True(turn < 0f, $"the nose up should raise the nose, gave {turn}");
+        }
+
+        /// <summary>A mapping from the gyro's own stick axis to a stick, the
+        /// mouse or the virtual gyro, with the output's "inverted"
+        /// flag.</summary>
         private static string GyroTo(string axis, string toStick, bool inverted = false)
             => "[{\"condition\":{\"hardware\":{\"deviceId\":1,\"stick\":\"gyro\",\"axis\":\"" + axis + "\"}},"
              + "\"hardware\":{\"stick\":\"" + toStick + "\",\"axis\":\"" + axis + "\""
@@ -3310,6 +3870,67 @@ namespace PadForge.Tests
             Assert.False(src.Invert);
             float screen = GyroStickSignProbe.AtRate(s => GyroStickSignProbe.ScreenCounts(s, src, forX: false), pitch: 2f);
             Assert.True(screen < 0f, $"nose up should move the cursor up, moved {screen}");
+        }
+
+        // reWASD's directions of the gyro, two and two, and the turn each
+        // names in rad/s on SDL's axes.
+        private static readonly (int Id, string Name, float Pitch, float Yaw, float Roll)[] GyroDirections =
+        {
+            (68, "Gyro Up", 2f, 0f, 0f), (69, "Gyro Down", -2f, 0f, 0f),
+            (70, "Gyro Left", 0f, 0f, 2f), (71, "Gyro Right", 0f, 0f, -2f),
+            (72, "Gyro Lean Left", 0f, 2f, 0f), (73, "Gyro Lean Right", 0f, -2f, 0f),
+        };
+
+        // The rows a direction can move, with the step that moves each left
+        // or up and the one that moves it right or down.
+        private static readonly (string Target, string Negative, string Positive)[] MovedRows =
+        {
+            ("LeftThumbAxisX", PadStep(42), PadStep(43)), ("LeftThumbAxisY", PadStep(40), PadStep(41)),
+            ("RightThumbAxisX", PadStep(49), PadStep(50)), ("RightThumbAxisY", PadStep(47), PadStep(48)),
+            ("KbmMouseX", MouseStep("direction", "left"), MouseStep("direction", "right")),
+            ("KbmMouseY", MouseStep("direction", "up"), MouseStep("direction", "down")),
+            ("KbmScrollH", MouseStep("wheel", "left"), MouseStep("wheel", "right")),
+            ("KbmScroll", MouseStep("wheel", "up"), MouseStep("wheel", "down")),
+        };
+
+        private static string PadStep(int id) => "[{\"gamepad\":{\"id\":1,\"buttonId\":" + id + "}}]";
+        private static string MouseStep(string what, string way) => "[{\"mouse\":{\"" + what + "\":\"" + way + "\"}}]";
+
+        /// <summary>What a row gives on a turn, right and down positive. The
+        /// pointer adds its sources up, and the others take them by the row's
+        /// own rule.</summary>
+        private static float RowOnATurn(MappingRow row, (int Id, string Name, float Pitch, float Yaw, float Roll) turn)
+            => GyroStickSignProbe.AtRate(state => row.Target is "KbmMouseX" or "KbmMouseY"
+                    ? row.Sources.Sum(s => GyroStickSignProbe.ScreenCounts(state, s, forX: row.Target == "KbmMouseX"))
+                    : CombineHelper.CombineAxis(row.CombineMode, row.Sources.Select((s, i) =>
+                        SourceEvaluator.EvaluateForBipolarAxisTarget(state, s, 0, row.Target, i, null, 0.016, "")).ToList()),
+                turn.Pitch, turn.Yaw, turn.Roll);
+
+        /// <summary>A direction of the gyro moves a stick, the pointer or a
+        /// wheel the way the file binds it, by itself and beside its opposite
+        /// in either order.</summary>
+        [Fact]
+        public void AGyroDirection_MovesTheWayTheFileBindsIt()
+        {
+            var wrong = new List<string>();
+            foreach (var (target, negative, positive) in MovedRows)
+                for (int i = 0; i < GyroDirections.Length; i++)
+                {
+                    var turn = GyroDirections[i];
+                    float Alone(string step) => RowOnATurn(Row(Profile(File(masks: GyroMasks(turn.Id), mappings: "[" + Map(1, step) + "]")), target), turn);
+                    float left = Alone(negative), right = Alone(positive);
+                    if (!(left < 0f)) wrong.Add($"{turn.Name} bound left or up on {target}: {left}");
+                    if (!(right > 0f)) wrong.Add($"{turn.Name} bound right or down on {target}: {right}");
+
+                    // Beside its opposite, this one first in the file.
+                    var other = GyroDirections[i ^ 1];
+                    var both = Row(Profile(File(masks: GyroMasks(turn.Id, other.Id),
+                        mappings: "[" + Map(1, negative) + "," + Map(2, positive) + "]")), target);
+                    float first = RowOnATurn(both, turn), second = RowOnATurn(both, other);
+                    if (first != left || second != -left)
+                        wrong.Add($"{turn.Name} and {other.Name} together on {target}: {first} and {second}, {left} alone");
+                }
+            Assert.True(wrong.Count == 0, wrong.Count + " wrong\n" + string.Join("\n", wrong));
         }
 
         [Theory]

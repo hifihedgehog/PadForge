@@ -1305,7 +1305,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>ሞተሩ በሚሄድበት ጊዜ ቀረጻ የሚይዘውን የመጨረሻውን ደቂቃ በማህደረ ትውስታ ውስጥ ይይዛል፣ በምሽት አንድ ጊዜ ለሚመጣ ችግር። «የመጨረሻዎቹን 60 ሰከንዶች አስቀምጥ» ከማስቀመጥዎ በፊት እንዲያነቡት ይከፍተዋል።</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>የመጨረሻዎቹን 60 ሰከንዶች አስቀምጥ</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>የተተየቡ ፊደሎችን እና ቁጥሮችን እንደ አንድ ቁልፍ ጻፍ</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ቀረጻ ምንም ማዛመጃ ወይም ማክሮ የማያነባቸውን የፊደል እና የቁጥር ቁልፎች እንደ አንድ ቁልፍ ይጽፋል፣ እያንዳንዱን ጭነት በራሱ ጊዜ። ሌላ እያንዳንዱ ቁልፍ፣ እና ማዛመጃ ወይም ማክሮ የሚያነበው እያንዳንዱ ቁልፍ፣ እንደተጫነ ይጻፋል።</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ቀረጻ ምንም ማዛመጃ፣ ማክሮ ወይም ሌላ ቅንብር የማያነባቸውን የፊደል እና የቁጥር ቁልፎች እንደ አንድ ቁልፍ ይጽፋል፣ እያንዳንዱን ጭነት በራሱ ጊዜ። ሌላ እያንዳንዱ ቁልፍ፣ እና ማዛመጃ፣ ማክሮ ወይም ሌላ ቅንብር የሚያነበው እያንዳንዱ ቁልፍ፣ እንደተጫነ ይጻፋል።</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>ምን እንደሚቀዳ፣ የመጨረሻዎቹ 60 ሰከንዶች፣ የተተየቡ ፊደሎች</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ቅጽበታዊ ቅጂ አስቀምጥ</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge፣ Windows፣ መሣሪያዎችዎ እና ቅንብሮችዎ አሁን ባሉበት ሁኔታ፣ በተመሳሳዩ ግምገማ በኩል።</value></data>
@@ -2473,7 +2473,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>ከA ወይም B የበለጠ የተገፋው፣ ከምልክቱ ጋር</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>ምንጩን ለዚህ ቦታ ከተመደበ ከማንኛውም መሣሪያ ምረጥ።</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ተቃራኒ አቅጣጫ</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>የዚህ የስቲክ ዘንግ አዎንታዊ (+) አቅጣጫ ብቻ ነው የተዛመደው። ለአሉታዊ (−) አቅጣጫ የተገለበጠ ሁለተኛ ምንጭ ለማከል ጠቅ አድርግ።</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>የዚህ ረድፍ አንድ አቅጣጫ ብቻ ነው የተዛመደው። ለተቃራኒው አቅጣጫ ያንኑ ግብዓት እንደገና ለማከል ጠቅ አድርግ።</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>የመጀመሪያ ምንጭ</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>ሁለተኛ ምንጭ</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>ሦስተኛ ምንጭ</value></data>
@@ -7159,7 +7159,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ማሳያ የለም</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ምንም የተገናኘ ማሳያ የለውም።</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ምስል የለም</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ምስሉን ኢንኮድ ማድረግ አልቻለም። እዚያ ያለው የWindows N እትም ከሆነ፣ Media Feature Packን እዚያ ይጫኑ።</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ምስሉን መፍጠር አልቻለም። እዚያ ያለው የWindows N እትም ከሆነ፣ Media Feature Packን እዚያ ይጫኑ።</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ምስሉ አብቅቷል</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ይህ ፒሲ ምስሉን ማሳየት አይችልም</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>የWindows የራሱ የH.264 ቪዲዮ ዲኮደር እዚህ አይሠራም። በWindows N እትም ላይ፣ Media Feature Packን ይጫኑ።</value></data>

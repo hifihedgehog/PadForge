@@ -1302,7 +1302,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Mentre el motor s'executa, guarda a la memòria l'últim minut del que conté una gravació, per a un problema que apareix un cop per vespre. Desa els últims 60 segons l'obre perquè el llegeixis abans de desar-lo.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Desa els últims 60 segons</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Escriu les lletres i els números tecleats com una sola tecla</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Una gravació escriu les tecles de lletres i números que cap assignació ni macro llegeix com una sola tecla, cada pulsació al seu moment. Totes les altres tecles, i totes les que llegeix una assignació o una macro, s'escriuen tal com es premen.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Una gravació escriu les tecles de lletres i números que cap assignació, macro ni altre paràmetre llegeix com una sola tecla, cada pulsació al seu moment. Totes les altres tecles, i totes les que llegeix una assignació, una macro o un altre paràmetre, s'escriuen tal com es premen.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Què gravar, els últims 60 segons, lletres tecleades</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Desa una instantània</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, els teus dispositius i la configuració tal com són ara, amb la mateixa revisió.</value></data>
@@ -2473,7 +2473,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>El que estigui més premut d'A o B, amb signe</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Tria la font de qualsevol dispositiu assignat a aquesta ranura.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Direcció oposada</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Només hi ha assignada la direcció positiva (+) d'aquest eix de la palanca. Fes clic per afegir una segona font invertida per a la direcció negativa (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Només hi ha assignada una direcció d'aquesta fila. Fes clic per tornar a afegir la mateixa entrada per a la direcció oposada.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Primera font</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Segona font</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Tercera font</value></data>
@@ -7224,7 +7224,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sense pantalla</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no té cap pantalla connectada.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sense imatge</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no ha pogut codificar la imatge. Si té una edició N de Windows, instal·la-hi el Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no ha pogut generar la imatge. Si té una edició N de Windows, instal·la-hi el Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>La imatge s'ha acabat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Aquest PC no la pot mostrar</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>El descodificador de vídeo H.264 del mateix Windows no funciona aquí. En una edició N de Windows, instal·la el Media Feature Pack.</value></data>

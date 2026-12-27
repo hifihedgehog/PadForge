@@ -9,6 +9,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 using PadForge.Engine;
 using PadForge.ViewModels;
 using PadForge.Views;
@@ -132,6 +133,37 @@ namespace PadForge.Tests
                     Assert.True(dialog.GamepadOnly);
                 }
                 finally { dialog.Close(); }
+            });
+        }
+
+        /// <summary>The question closes by itself once the other PC has said no,
+        /// hung up or gone, since no answer has an effect then. One that comes too
+        /// late is not put.</summary>
+        [Fact]
+        public void TheRemotePairQuestionCloses_WhenItsCallIsOver()
+        {
+            DialogTestHost.Run(() =>
+            {
+                var service = new PadForge.Services.InputService(new MainViewModel());
+                using var over = new System.Threading.CancellationTokenSource();
+                var pending = new PadForge.Engine.RemoteLink.PendingPairing
+                    { Sas = "482915", PeerFingerprintHex = "A1B2C3D4E5F6071829304A5B6C7D8E9F", Over = over.Token };
+                int opened = 0;
+                bool closed = false;
+                Action<RemoteLinkPairDialog> opening = dialog =>
+                {
+                    opened++;
+                    dialog.Closed += (_, _) => closed = true;
+                    over.Cancel();
+                    var frame = new DispatcherFrame();
+                    dialog.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, () => frame.Continue = false);
+                    Dispatcher.PushFrame(frame);
+                    throw new OperationCanceledException();     // before anything is shown
+                };
+                var ask = typeof(PadForge.Services.InputService).GetMethod("ShowPairDialog", Own);
+                for (int i = 0; i < 2; i++) Assert.Equal((false, false, false), ask.Invoke(service, new object[] { pending, opening }));
+                Assert.True(closed, "the question stayed open");
+                Assert.Equal(1, opened);
             });
         }
 

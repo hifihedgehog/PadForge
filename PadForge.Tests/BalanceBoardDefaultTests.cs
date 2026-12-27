@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.ViewModels;
 using Xunit;
@@ -59,6 +60,27 @@ namespace PadForge.Tests
             // A Classic Controller's sticks are sticks, on the same axes.
             Assert.Equal(new[] { "Axis 0", "Axis 1", "Axis 3", "Axis 4" },
                 Inputs(Pad("Nintendo Wii Remote with Classic Controller", 0, 1, 3, 4), type, profile).Distinct().OrderBy(d => d));
+        }
+
+        /// <summary>Nor does the board offer what a whole stick gives, its
+        /// outer ring and the flick stick. Its cells do not rest in the
+        /// middle, so a ring stood a third out with nobody on the board. The
+        /// four corners and the board's own inputs stay.</summary>
+        [Fact]
+        public void TheBoard_OffersNoWholeStick()
+        {
+            string[] whole =
+            {
+                SourceCoercion.FlickStickLeftDescriptor, SourceCoercion.FlickStickRightDescriptor,
+                SourceCoercion.LeftStickRingDescriptor, SourceCoercion.RightStickRingDescriptor,
+            };
+            string[] Offered(UserDevice ud) => PadForge.Common.MappingDisplayResolver.BuildInputChoices(ud).Select(c => c.Descriptor).ToArray();
+
+            var board = Offered(Board());
+            Assert.Empty(board.Intersect(whole));
+            foreach (string own in new[] { "Axis 0", "Axis 4", "Balance Lean X", "Balance Lean Y" })
+                Assert.Contains(own, board);
+            Assert.Equal(whole.OrderBy(d => d), Offered(Pad("Nintendo Wii Remote with Classic Controller", 0, 1, 3, 4)).Intersect(whole).OrderBy(d => d));
         }
 
         /// <summary>A board known from an earlier session, whose inputs are

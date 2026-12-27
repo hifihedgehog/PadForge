@@ -896,7 +896,7 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Houdt zolang de engine draait de laatste minuut van wat een opname bevat in het geheugen, voor een probleem dat maar één keer per avond optreedt. De laatste 60 seconden opslaan opent die minuut zodat je haar kunt lezen voordat je haar opslaat.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>De laatste 60 seconden opslaan</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Getypte letters en cijfers als één toets schrijven</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Een opname schrijft de letter- en cijfertoetsen die geen koppeling of macro leest als één toets, elke druk op zijn eigen tijdstip. Elke andere toets en elke toets die een koppeling of macro leest, wordt geschreven zoals ingedrukt.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Een opname schrijft de letter- en cijfertoetsen die geen koppeling, macro of andere instelling leest als één toets, elke druk op zijn eigen tijdstip. Elke andere toets en elke toets die een koppeling, macro of andere instelling leest, wordt geschreven zoals ingedrukt.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Wat op te nemen, de laatste 60 seconden, getypte letters</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Een momentopname opslaan</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, je apparaten en instellingen zoals ze nu zijn, via dezelfde controle.</value></data>
@@ -1443,7 +1443,7 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Welke van A of B harder ingedrukt is, met teken</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Kies de bron van elk apparaat dat aan dit slot is toegewezen.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ tegengestelde richting</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Alleen de positieve (+) richting van deze stickas is toegewezen. Klik om een omgekeerde tweede bron voor de negatieve (−) richting toe te voegen.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Slechts één richting van deze rij is toegewezen. Klik om dezelfde invoer nogmaals toe te voegen voor de tegengestelde richting.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Eerste bron</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Tweede bron</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Derde bron</value></data>
@@ -7285,7 +7285,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Geen beeldscherm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Op {0} is geen beeldscherm aangesloten.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Geen beeld</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon het beeld niet coderen. Als daar een N-editie van Windows op staat, installeer dan het Media Feature Pack op die pc.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon het beeld niet maken. Als daar een N-editie van Windows op staat, installeer dan het Media Feature Pack op die pc.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Het beeld is beëindigd</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Deze pc kan het niet tonen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>De eigen decoder van Windows voor H.264-video werkt hier niet. Installeer op een N-editie van Windows het Media Feature Pack.</value></data>

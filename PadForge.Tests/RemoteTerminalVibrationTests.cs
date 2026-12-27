@@ -11,12 +11,23 @@ using PadForge.ViewModels;
 
 namespace PadForge.Tests
 {
+    /// <summary>Stands the clock that says when a device's last frame goes to
+    /// the other PC again, so a test counts the frames of its changes however
+    /// long its steps take.</summary>
+    internal sealed class StillLinkClock : IDisposable
+    {
+        private readonly Func<long> _clock = RemoteLinkOutputRouter.Clock;
+        public StillLinkClock() => RemoteLinkOutputRouter.Clock = static () => 1000;
+        public void Dispose() => RemoteLinkOutputRouter.Clock = _clock;
+    }
+
     [Collection("SettingsManagerStatics")]
     public sealed class RemoteTerminalVibrationTests
     {
         [Fact]
         public void LastConsumerAssignmentStopsTheOwnerAndASurvivingAssignmentDoesNot()
         {
+            using var still = new StillLinkClock();
             var savedSettings = SettingsManager.UserSettings;
             var savedSend = RemoteLinkOutputRouter.SendOutput;
             var savedMembership = RemoteLinkOutputRouter.IsPeerConnected;
@@ -84,6 +95,7 @@ namespace PadForge.Tests
         [Fact]
         public void ARouteThatNeverSentVibrationDoesNotClaimTheOwnerBySendingZero()
         {
+            using var still = new StillLinkClock();
             string path = "peer://owner/unused-" + Guid.NewGuid().ToString("N");
             var saved = RemoteLinkOutputRouter.SendOutput;
             int sent = 0;
@@ -111,6 +123,7 @@ namespace PadForge.Tests
             // The poll sends a peer row with no slot a stop whenever the
             // relay's record shows a level, so a pulse recorded there ended
             // about a millisecond after it went out.
+            using var still = new StillLinkClock();
             var savedSettings = SettingsManager.UserSettings;
             var savedSend = RemoteLinkOutputRouter.SendOutput;
             var peer = NewPeer(triggerMotors: false);
@@ -148,8 +161,9 @@ namespace PadForge.Tests
         public void AnIdentifyStopLetsASlotWriterSendItsLevelAgain()
         {
             // A slot the peer row gained during the train sends its level, and
-            // the train's stop then ends it at the owner. Kept, the record
-            // would take the writer's next frame as already sent.
+            // the train's stop then ends it at the owner. The stop is on record
+            // then, and not the level, which the writer's next frame would
+            // take as already sent.
             string path = "peer://owner/identify-" + Guid.NewGuid().ToString("N");
             var saved = RemoteLinkOutputRouter.SendOutput;
             int sent = 0;

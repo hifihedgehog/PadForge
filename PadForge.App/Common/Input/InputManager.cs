@@ -645,10 +645,11 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Per-slot adaptive trigger programs played by
         /// <c>MacroActionType.TriggerEffect</c> and ended by
-        /// <c>TriggerEffectStop</c> (issue #531). Read by the effect
-        /// dispatcher's Sony pass, after a game's own write and a game mod's
-        /// hold, and by the trigger-vibration translation for Xbox pads. Lives
-        /// with the engine, like <see cref="MacroRumbleOverrides"/>.
+        /// <c>TriggerEffectStop</c> (issue #531). Read through
+        /// <see cref="MacroTriggerEffectsShown"/> by the effect dispatcher's
+        /// Sony pass, after a game's own write and a game mod's hold, and by
+        /// the trigger-vibration translation for Xbox pads. Lives with the
+        /// engine, like <see cref="MacroRumbleOverrides"/>.
         /// </summary>
         public MacroTriggerEffectState[] MacroTriggerEffects { get; } = InitMacroTriggerEffects();
 
@@ -661,10 +662,11 @@ namespace PadForge.Common.Input
 
         /// <summary>
         /// Per-slot key colors played by <c>MacroActionType.SetKeyColors</c>
-        /// and ended by <c>ClearKeyColors</c> (#557). Read by the effect
-        /// dispatcher when it lights the slot's keyboards, mice and lighting
-        /// rows, over the Lighting group's key colors. Lives with the engine,
-        /// like <see cref="MacroTriggerEffects"/>.
+        /// and ended by <c>ClearKeyColors</c> (#557). Read through
+        /// <see cref="MacroKeyColorsShown"/> by the effect dispatcher when it
+        /// lights the slot's keyboards, mice and lighting rows, over the
+        /// Lighting group's key colors. Lives with the engine, like
+        /// <see cref="MacroTriggerEffects"/>.
         /// </summary>
         public MacroKeyColorState[] MacroKeyColors { get; } = InitMacroKeyColors();
 
@@ -673,6 +675,46 @@ namespace PadForge.Common.Input
             var arr = new MacroKeyColorState[MaxPads];
             for (int i = 0; i < arr.Length; i++) arr[i] = new MacroKeyColorState(i);
             return arr;
+        }
+
+        // Whether what macros hold rests (RestMacroHolds).
+        private volatile bool _macroHoldsRest;
+        internal bool MacroHoldsRest => _macroHoldsRest;
+
+        /// <summary>The trigger effects that a slot's devices show: its store,
+        /// and null while the focus suspension rests it. Any thread.</summary>
+        internal MacroTriggerEffectState MacroTriggerEffectsShown(int slot)
+            => !_macroHoldsRest && slot >= 0 && slot < MaxPads ? MacroTriggerEffects[slot] : null;
+
+        /// <summary>The key colors that a slot's devices show, by the same
+        /// rule.</summary>
+        internal MacroKeyColorState MacroKeyColorsShown(int slot)
+            => !_macroHoldsRest && slot >= 0 && slot < MaxPads ? MacroKeyColors[slot] : null;
+
+        /// <summary>Takes the trigger effects, the key colors and the light bar
+        /// colors of macros off the devices and lets the pointer go that they
+        /// hold, or gives it all back. The stores, the lighting settings and
+        /// the cursor service keep it meanwhile, and what has a time runs it
+        /// on. The focus suspension takes it as it starts. The first macro pass
+        /// after it gives it back at its end, when a macro whose trigger was
+        /// let go has ended its own. The idle pass, which comes ahead of that
+        /// suspension, does both by itself. Poll thread.</summary>
+        private void RestMacroHolds(bool rest)
+        {
+            if (_macroHoldsRest == rest) return;
+            _macroHoldsRest = rest;
+            CursorControlService.Active?.RestHolds(rest);
+            for (int i = 0; i < MaxPads; i++)
+            {
+                if (MacroTriggerEffects[i].Any) MacroTriggerEffectState.Changed?.Invoke(i);
+                if (MacroKeyColors[i].Any) MacroKeyColorState.Changed?.Invoke(i);
+                foreach (var light in EnumerateSlotDeviceConfigs(i))
+                {
+                    if (light.MacroOverrideExpiresAtUtc <= DateTime.UtcNow) continue;
+                    UserEffectsDispatcher.NotifyModEffectsChanged(i);
+                    break;
+                }
+            }
         }
 
         /// <summary>
@@ -769,15 +811,24 @@ namespace PadForge.Common.Input
         /// <summary>Per-slot gyro engage state contributed by the
         /// <c>SetGyroEngaged</c> macro action. Written from the macro
         /// evaluator (<c>Step4b.EvaluateMacros</c>), read alongside
-        /// <see cref="GyroEngagedFromButton"/> by the gyro evaluators.</summary>
+        /// <see cref="GyroEngagedFromButton"/> by the gyro evaluators.
+        /// Cleared with <see cref="_macrosGateGyro"/> when the slot runs the
+        /// macro that set it no more, when none of its macros sets the gyro
+        /// any more, or with the controller, so the gyro never stays on for a
+        /// step nobody can run.</summary>
         public volatile bool[] GyroEngagedFromMacro = new bool[MaxPads];
 
         /// <summary>Set once a macro sets the gyro on a slot with no engage
         /// button: from then on <see cref="GyroEngagedFromMacro"/> decides
         /// there alone. Until then the gyro is on, as nothing gates it.
-        /// Cleared when no macro of the slot sets the gyro any more, so it
-        /// never stays off for a step nobody can run.</summary>
+        /// Cleared with that bit, so the gyro never stays off for a step
+        /// nobody can run.</summary>
         private readonly bool[] _macrosGateGyro = new bool[MaxPads];
+
+        /// <summary>The macro that set each slot's gyro last, or null while
+        /// none has. Poll thread, or the interface while it holds the pass
+        /// off.</summary>
+        private readonly ViewModels.MacroItem[] _gyroHolder = new ViewModels.MacroItem[MaxPads];
 
         /// <summary>Per-slot gyro activation lane: false while the slot's
         /// Gyro card activation (<c>PadSetting.GyroActivation</c>) says the
@@ -817,12 +868,6 @@ namespace PadForge.Common.Input
         private readonly Dictionary<GyroActivationEntry, (bool Prev, bool On)>[] _activationToggled
             = new Dictionary<GyroActivationEntry, (bool Prev, bool On)>[MaxPads];
         private readonly bool[] _prevGyroEngagedResolved = new bool[MaxPads];
-
-        /// <summary>Reused scratch for the device-free gyro-engage walk
-        /// (P1): filled under the settings lock, read outside it, cleared
-        /// per use so the per-tick per-slot list allocation is gone. Poll
-        /// thread only.</summary>
-        private readonly List<string> _gyroEngageGuidScratch = new();
 
         /// <summary>Whether ANY device on the slot has its left / right route
         /// engaged (issue #102). A summary, not the gate: the route is settled
@@ -1491,8 +1536,10 @@ namespace PadForge.Common.Input
         /// Player LED idle floor for the bridged DS3 (#191 parity): of the
         /// virtual controllers the pad feeds, the smallest displayed player
         /// number picks its lit LED (SlotOrders.GetIdentityPlayerNumber),
-        /// wrapping past 4 like SDL's PS3 driver. Unmapped keeps LED 1.
-        /// Rate-limited to twice a second; SetPlayerNumber itself is
+        /// wrapping past 4 like SDL's PS3 driver. Unmapped shows the number
+        /// a linked PC sent for the pad, and LED 1 without one
+        /// (Ds3DirectService.SetSlotNumber).
+        /// Rate-limited to twice a second; the setter itself is
         /// change-detected, so steady state costs two short lock walks and
         /// no device I/O.
         /// </summary>
@@ -1522,20 +1569,20 @@ namespace PadForge.Common.Input
                     }
                 }
             }
-            if (guid == Guid.Empty) { svc.SetPlayerNumber(0); return; }
+            if (guid == Guid.Empty) { svc.SetSlotNumber(0); return; }
 
             // Identity precedence: the shared fold over every slot the
             // pad feeds (smallest displayed number wins), same winner
             // every other identity writer computes.
-            svc.SetPlayerNumber(SettingsManager.SlotOrders.GetIdentityPlayerNumber(guid));
+            svc.SetSlotNumber(SettingsManager.SlotOrders.GetIdentityPlayerNumber(guid));
         }
 
         private long _movePlayerNumberTick;
 
         /// <summary>The same idle floor for the bridged PS Move (#277): the
         /// sphere shows the player's default color until an explicit LED write
-        /// claims it. Same 500 ms cadence and change-detected setter as the
-        /// DS3's walk.</summary>
+        /// claims it, and on no slot the color of a linked PC. Same 500 ms
+        /// cadence and change-detected setter as the DS3's walk.</summary>
         private void UpdateMovePlayerNumber()
         {
             var svc = _psMoveDirect;
@@ -1561,8 +1608,8 @@ namespace PadForge.Common.Input
                     }
                 }
             }
-            if (guid == Guid.Empty) { svc.SetPlayerNumber(0); return; }
-            svc.SetPlayerNumber(SettingsManager.SlotOrders.GetIdentityPlayerNumber(guid));
+            if (guid == Guid.Empty) { svc.SetSlotNumber(0); return; }
+            svc.SetSlotNumber(SettingsManager.SlotOrders.GetIdentityPlayerNumber(guid));
         }
 
         /// <summary>
@@ -2513,8 +2560,10 @@ namespace PadForge.Common.Input
                                 // than leave it stuck down while PadForge is
                                 // inactive. Latch bits stay set on the actions;
                                 // the desired-set rebuild re-asserts them when
-                                // the pipeline wakes. No-op when nothing is held.
-                                ReleaseAllLatchedMacroKeys();
+                                // the pipeline wakes. A press that a connection
+                                // macro is on stays down for its own run to
+                                // end. No-op when nothing is held.
+                                ReleaseAllLatchedMacroKeys(idle: true);
                                 // No slot macro or row runs, so the hooks
                                 // eat no layer-gated input.
                                 PublishLayerGatedHookKeys(evaluating: false);
@@ -2573,13 +2622,13 @@ namespace PadForge.Common.Input
                     long passStart = Stopwatch.GetTimestamp();
                     _pollLoad.BeginPass(passStart, passStart - schedule.Due);
 
-                    // Above the rate the per-pass rules were written at, the
-                    // evaluator is told how long this pass is, from the
-                    // start of the one before it. The first pass after a
-                    // rest takes the rate's own length.
-                    double shortPassSeconds = 0;
-                    if (rateHz > Engine.Common.Mapping.SourceCoercion.ReferencePassHz)
-                        shortPassSeconds = lastPassStart != 0
+                    // At any rate but the one the per-pass rules were
+                    // written at, the evaluator is told how long this pass
+                    // is, from the start of the one before it. The first
+                    // pass after a rest takes the rate's own length.
+                    double passSeconds = 0;
+                    if (rateHz != Engine.Common.Mapping.SourceCoercion.ReferencePassHz)
+                        passSeconds = lastPassStart != 0
                             ? (passStart - lastPassStart) / (double)Stopwatch.Frequency
                             : 1.0 / rateHz;
                     long passGap = lastPassStart != 0 ? passStart - lastPassStart : 0;
@@ -2603,7 +2652,7 @@ namespace PadForge.Common.Input
                         // step once per poll no matter how many mapping rows
                         // read the same source (the Gyro group's smoothing is
                         // per-device-per-slot, not per-row).
-                        Engine.Common.Mapping.SourceCoercion.BeginPollFrame(pollRun, shortPassSeconds);
+                        Engine.Common.Mapping.SourceCoercion.BeginPollFrame(pollRun, passSeconds);
 
                         long enumMs = 0;
                         // A change of the Bliss-Box switch runs the sweep now,
@@ -2845,6 +2894,13 @@ namespace PadForge.Common.Input
         /// the Sony effects provider gate on this flag.</summary>
         public volatile bool OutputsQuiesced;
 
+        /// <summary>Whether no rumble goes to this PC's Sony pads: the outputs
+        /// are quiet for good (<see cref="OutputsQuiesced"/>), or the focus
+        /// suspension rests them. Their dispatcher asks for the rumble on a
+        /// timer of its own, which runs on through the suspension. Any
+        /// thread.</summary>
+        internal bool RumbleRests => OutputsQuiesced || Volatile.Read(ref _focusSuspended);
+
         /// <summary>Last-chance hardware quiet for abnormal exits
         /// (crash handler, ProcessExit). The Steam Deck's 0xEB rumble
         /// command has no duration field and no firmware timeout in any
@@ -3003,7 +3059,6 @@ namespace PadForge.Common.Input
             public Dictionary<string, GyroActivationEntry> Activation;
             public MappingSet ActivationSet;
             public bool RecenterOnEngage;
-            public string[] SlotGuids = System.Array.Empty<string>();
         }
         private readonly GyroEngageCfg[] _gyroEngageCfg = new GyroEngageCfg[MaxPads];
         private long _gyroEngageCfgRefreshTick;
@@ -3027,16 +3082,12 @@ namespace PadForge.Common.Input
                 // wins (per-slot ergonomic, storage order, see the method
                 // doc above), and the first with an activation, the same
                 // way. Any device asking for the re-center turns it on.
-                // Slot guids are captured for the device-free descriptor
-                // walks.
-                _gyroEngageGuidScratch.Clear();
                 lock (settings.SyncRoot)
                 {
                     for (int i = 0; i < settings.Items.Count; i++)
                     {
                         var us = settings.Items[i];
                         if (us == null || us.MapTo != slot) continue;
-                        _gyroEngageGuidScratch.Add(us.InstanceGuidString);
                         var ps = us.GetPadSetting();
                         if (ps == null) continue;
                         if (activation.Length == 0 && !string.IsNullOrEmpty(ps.GyroActivation))
@@ -3049,7 +3100,6 @@ namespace PadForge.Common.Input
                         cfg.Mode = string.IsNullOrEmpty(ps.GyroAimEngageMode) ? "Hold" : ps.GyroAimEngageMode;
                     }
                 }
-                cfg.SlotGuids = _gyroEngageGuidScratch.ToArray();
 
                 // An import's gyro stamps are folded into the device's own
                 // Gyro card when the device is assigned
@@ -3068,7 +3118,10 @@ namespace PadForge.Common.Input
                 if (!ReferenceEquals(_gyroEngageCfg[slot]?.Activation, cfg.Activation))
                     _activationToggled[slot] = null;
 
-                if (_macrosGateGyro[slot] && !AMacroSetsGyro(slot)) _macrosGateGyro[slot] = false;
+                // With no macro left that sets the gyro, the button alone
+                // decides again.
+                if ((_macrosGateGyro[slot] || GyroEngagedFromMacro[slot]) && !AMacroSetsGyro(slot))
+                    EndGyroFromMacro(slot);
 
                 _gyroEngageCfg[slot] = cfg;
             }
@@ -3094,9 +3147,12 @@ namespace PadForge.Common.Input
 
         /// <summary>Set Gyro Engaged: turns the slot's macro bit on or off,
         /// or the other way round. With no engage button the gyro is on until
-        /// the first such step runs, so a toggle turns it off then.</summary>
-        private void SetGyroEngagedFromMacro(int slot, ViewModels.MacroSetGyroEngagedMode mode)
+        /// the first such step runs, so a toggle turns it off then. It stays as
+        /// <paramref name="macro"/> sets it while the slot runs that
+        /// macro.</summary>
+        private void SetGyroEngagedFromMacro(ViewModels.MacroItem macro, ViewModels.MacroSetGyroEngagedMode mode)
         {
+            int slot = macro.PadIndex;
             if ((uint)slot >= MaxPads) return;
             bool noButton = _gyroEngageCfg[slot] is { Descriptor.Length: 0 };
             bool on = GyroEngagedFromMacro[slot] || (noButton && !_macrosGateGyro[slot]);
@@ -3107,6 +3163,15 @@ namespace PadForge.Common.Input
                 _ => !on,
             };
             if (noButton) _macrosGateGyro[slot] = true;
+            _gyroHolder[slot] = macro;
+        }
+
+        /// <summary>The slot's gyro is as if no Set Gyro Engaged had run: the
+        /// button alone decides, and without one it is on.</summary>
+        private void EndGyroFromMacro(int slot)
+        {
+            _macrosGateGyro[slot] = GyroEngagedFromMacro[slot] = false;
+            _gyroHolder[slot] = null;
         }
 
         /// <summary>Settles each slot's <see cref="GyroEngagedFromButton"/>
@@ -3148,7 +3213,6 @@ namespace PadForge.Common.Input
                 {
                     GyroEngagedFromButton[slot] = false;
                     GyroActivationOn[slot] = true;
-                    _macrosGateGyro[slot] = false;
                     _prevAimEngageButtonDown[slot] = false;
                     _activationToggled[slot] = null;
                     _prevGyroEngagedResolved[slot] = false;
@@ -3162,27 +3226,10 @@ namespace PadForge.Common.Input
                 // held. Steam spells this gyro_button_invert; it used to
                 // ride a hidden per-slot flag no card could reach.
 
-                bool buttonDown = false;
-                if (descriptor.Length > 0)
-                {
-                    if (deviceGuid.Length > 0)
-                    {
-                        buttonDown = SourceCoercion.ButtonHeldProvider?.Invoke(deviceGuid, descriptor, slot) ?? false;
-                    }
-                    else
-                    {
-                        // Device-free (workshop) descriptor: any slot device
-                        // holding it engages. The guid list comes from the
-                        // 250 ms snapshot; the provider reads device state
-                        // and must never nest inside UserSettings.SyncRoot
-                        // (lock-order discipline), which the snapshot walk
-                        // already honors.
-                        var guids = cfg.SlotGuids;
-                        for (int i = 0; i < guids.Length && !buttonDown; i++)
-                            buttonDown = SourceCoercion.ButtonHeldProvider?.Invoke(
-                                guids[i], descriptor, slot) ?? false;
-                    }
-                }
+                // With no device named, any device on the slot that has the
+                // input and holds it engages (ActivationHeld).
+                bool buttonDown = descriptor.Length > 0
+                    && (SourceCoercion.ButtonHeldProvider?.Invoke(deviceGuid, descriptor, slot) ?? false);
 
                 if (mode == "Toggle")
                 {
@@ -3223,12 +3270,9 @@ namespace PadForge.Common.Input
                     if (entry != null && entry.Buttons.Length > 0)
                     {
                         bool held = entry.All;
-                        var guids = cfg.SlotGuids;
                         for (int a = 0; a < entry.Buttons.Length; a++)
                         {
-                            bool one = false;
-                            for (int g = 0; g < guids.Length && !one; g++)
-                                one = SourceCoercion.ButtonHeldProvider?.Invoke(guids[g], entry.Buttons[a], slot) ?? false;
+                            bool one = SourceCoercion.ButtonHeldProvider?.Invoke("", entry.Buttons[a], slot) ?? false;
                             if (entry.All && !one) { held = false; break; }
                             if (!entry.All && one) { held = true; break; }
                         }
@@ -3331,7 +3375,7 @@ namespace PadForge.Common.Input
                                 {
                                     var c = cfgs[i];
                                     var cell = HapticToneService.GetOrCreateEngageCell(slot, c.Device);
-                                    entries[i] = (c.Mode, c.EngageDeviceGuid, c.Button, c.ReleaseMs, cell);
+                                    entries[i] = (c.Mode, c.EngageDeviceGuid, AnyDevicePress(c.EngageDeviceGuid, c.Button), c.ReleaseMs, cell);
                                     _mirrorEngageNewCells.Add(cell);
                                 }
                             }
@@ -3436,10 +3480,10 @@ namespace PadForge.Common.Input
                                 cell.ScaleRight = ParseRouteScale(p.RightTriggerRouteScale);
                                 cell.RedirectLeft = p.LeftTriggerRouteMode == "Redirect";
                                 cell.RedirectRight = p.RightTriggerRouteMode == "Redirect";
-                                cell.ActLeft = p.LeftTriggerRouteActivator;
+                                cell.ActLeft = AnyDevicePress(p.LeftTriggerRouteActivatorDeviceGuid, p.LeftTriggerRouteActivator);
                                 cell.ActLeftGuid = p.LeftTriggerRouteActivatorDeviceGuid;
                                 cell.ActLeftMode = p.LeftTriggerRouteActivatorMode;
-                                cell.ActRight = p.RightTriggerRouteActivator;
+                                cell.ActRight = AnyDevicePress(p.RightTriggerRouteActivatorDeviceGuid, p.RightTriggerRouteActivator);
                                 cell.ActRightGuid = p.RightTriggerRouteActivatorDeviceGuid;
                                 cell.ActRightMode = p.RightTriggerRouteActivatorMode;
                                 _routeRowScratch.Add(cell);
@@ -3676,8 +3720,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < MaxPads; i++)
             {
                 GyroEngagedFromButton[i] = false;
-                GyroEngagedFromMacro[i] = false;
-                _macrosGateGyro[i] = false;
+                EndGyroFromMacro(i);
                 GyroActivationOn[i] = true;
                 _prevAimEngageButtonDown[i] = false;
                 _activationToggled[i] = null;
@@ -3713,6 +3756,70 @@ namespace PadForge.Common.Input
             // on a profile switch) would be re-applied from the STALE old-profile
             // snapshot for up to 250 ms.
             _triggerRouteCfgRefreshTick = 0;
+        }
+
+        /// <summary>Ends what a button toggled at one number: the gyro, by its
+        /// engage button and by its activation, and the trigger routes of its
+        /// devices. The caller holds the pass off
+        /// (<see cref="EnterMenuPublication"/>).</summary>
+        private void EndToggles(int slot)
+        {
+            GyroEngagedFromButton[slot] = _prevAimEngageButtonDown[slot] = _prevGyroEngagedResolved[slot] = false;
+            _activationToggled[slot] = null;
+            _gyroEngageCfg[slot] = null;
+            TriggerRouteEngagedLeft[slot] = TriggerRouteEngagedRight[slot] = false;
+            _triggerRouteCfg[slot] = null;
+            foreach (var cell in _routeCellsPrev)
+                if (cell.Slot == slot) _routeCells.TryRemove((slot, cell.Device), out _);
+            _routeCellsPrev.RemoveWhere(cell => cell.Slot == slot);
+        }
+
+        /// <summary>Takes a controller along to its new number when the ones
+        /// behind a deleted one close up: what its page brought, its macros
+        /// with what they hold, what a button toggled there and the tilt of its
+        /// devices. What its rows keep is static and goes along by
+        /// <see cref="MoveRowStates"/>. The caller holds the pass off
+        /// (<see cref="EnterMenuPublication"/>) and goes from the lowest number
+        /// up, so nothing is held at the number a controller takes: the one
+        /// that had it is gone or has moved on. Its empty stores go to the
+        /// number the controller leaves.</summary>
+        internal void MoveController(int was, int now)
+        {
+            MovePageSettings(was, now);
+            MoveHolds(was, now);
+            MoveToggles(was, now);
+            MoveGyroTiltGravity(was, now);
+        }
+
+        private static void Swap<T>(T[] kept, int a, int b) => (kept[a], kept[b]) = (kept[b], kept[a]);
+
+        /// <summary>Takes what a button toggled on a controller
+        /// (<see cref="EndToggles"/>) along to its new number, as part of
+        /// <see cref="MoveController"/>. The last state of each button goes
+        /// along, so one still held flips nothing back, and so does whether the
+        /// gyro was engaged, so it does not re-center. The settings go along
+        /// until the next pass reads them anew, since the toggles of an
+        /// activation belong to the entries read before. Layers are left out:
+        /// InputService.MoveControllers ends all of them.</summary>
+        private void MoveToggles(int was, int now)
+        {
+            Swap(GyroEngagedFromButton, was, now);
+            Swap(_prevAimEngageButtonDown, was, now);
+            Swap(_prevGyroEngagedResolved, was, now);
+            Swap(GyroActivationOn, was, now);
+            Swap(_gyroEngageCfg, was, now);
+            Swap(_gyroActivationParsed, was, now);
+            Swap(_activationToggled, was, now);
+            Swap(TriggerRouteEngagedLeft, was, now);
+            Swap(TriggerRouteEngagedRight, was, now);
+            Swap(_triggerRouteCfg, was, now);
+            foreach (var cell in _triggerRouteCfg[now] ?? [])
+            {
+                _routeCells.TryRemove((was, cell.Device), out _);
+                cell.Slot = now;
+                _routeCells[(now, cell.Device)] = cell;
+            }
+            _gyroEngageCfgRefreshTick = _triggerRouteCfgRefreshTick = 0;
         }
 
         // ─────────────────────────────────────────────
@@ -4761,6 +4868,7 @@ namespace PadForge.Common.Input
                     }
                     catch (Exception ex) { RaiseEngineError("Focus-suspend macro-key release", ex); }
                 }
+                RestMacroHolds(true);
                 Engine.SdlDiagLog.WriteLine("ENGINE suspended: unfocused and background polling disabled");
             }
 
@@ -4771,6 +4879,7 @@ namespace PadForge.Common.Input
             PadForge.Common.Input.Peripherals.PeripheralOutputs.SilenceHaptics(keepRelayed: true);
             // #521: a Falcon takes the edge too, its feel kept.
             SilenceFalcons();
+            RestDevices();
             try
             {
                 if (submitControllers == null) UpdateVirtualDevices();
@@ -4784,6 +4893,33 @@ namespace PadForge.Common.Input
             catch (Exception ex) { RaiseEngineError("Focus-suspend DSU delivery", ex); }
             return true;
         }
+
+        /// <summary>Ends what the devices play in the focus suspension, which
+        /// runs no Step 2: a wheel, a stick or a pad would go on with the last
+        /// force or rumble it was given. Each suspended pass takes every online
+        /// device through Step 2's feedback, which stops what a device still
+        /// holds. So a stop goes out once, one that a device refused goes
+        /// again, and what a peer's game plays on a device goes on.</summary>
+        private void RestDevices()
+        {
+            var devices = SettingsManager.UserDevices?.Items;
+            if (devices == null) return;
+            int count = 0;
+            lock (SettingsManager.UserDevices.SyncRoot)
+            {
+                if (_deviceSnapshotBuffer.Length < devices.Count)
+                    _deviceSnapshotBuffer = new UserDevice[devices.Count];
+                for (int i = 0; i < devices.Count; i++)
+                    if (devices[i].IsOnline) _deviceSnapshotBuffer[count++] = devices[i];
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var ud = _deviceSnapshotBuffer[i];
+                try { WriteFeedback(ud); }
+                catch (Exception ex) { RaiseDeviceError($"Error writing feedback for device {ud.ResolvedName}", ex); }
+            }
+        }
+
         /// <summary>Zeroes every combined output surface Step 5 submits.
         ///
         /// <para>The focus-suspend neutral edge: called once when the engine

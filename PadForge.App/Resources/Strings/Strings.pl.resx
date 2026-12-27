@@ -1407,7 +1407,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Gdy silnik działa, trzyma w pamięci ostatnią minutę tego, co zawiera nagranie, na wypadek problemu, który pojawia się raz na wieczór. Przycisk Zapisz ostatnie 60 sekund otwiera ją, abyś mógł ją przeczytać przed zapisem.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Zapisz ostatnie 60 sekund</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Zapisuj wpisane litery i cyfry jako jeden klawisz</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nagranie zapisuje litery i cyfry, których nie odczytuje żadne mapowanie ani makro, jako jeden klawisz, każde naciśnięcie w swoim czasie. Każdy inny klawisz i każdy klawisz odczytywany przez mapowanie lub makro jest zapisywany tak, jak go naciśnięto.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nagranie zapisuje litery i cyfry, których nie odczytuje żadne mapowanie, makro ani inne ustawienie, jako jeden klawisz, każde naciśnięcie w swoim czasie. Każdy inny klawisz i każdy klawisz odczytywany przez mapowanie, makro lub inne ustawienie jest zapisywany tak, jak go naciśnięto.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Co nagrywać, ostatnie 60 sekund, wpisane litery</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Zapisz migawkę</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, twoje urządzenia i ustawienia, takie jak w tej chwili, z tym samym przeglądem.</value></data>
@@ -2606,7 +2606,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>To z A lub B, które jest mocniej wychylone, ze znakiem</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Wybierz źródło z dowolnego urządzenia przypisanego do tego slotu.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Przeciwny kierunek</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Zmapowany jest tylko dodatni (+) kierunek tej osi drążka. Kliknij, aby dodać odwrócone drugie źródło dla kierunku ujemnego (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Zmapowany jest tylko jeden kierunek tego wiersza. Kliknij, aby dodać to samo wejście jeszcze raz dla przeciwnego kierunku.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Pierwsze źródło</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Drugie źródło</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Trzecie źródło</value></data>
@@ -7326,7 +7326,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Brak wyświetlacza</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nie ma podłączonego wyświetlacza.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Brak obrazu</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nie może zakodować obrazu. Jeśli ma system Windows w wersji N, zainstaluj na nim Pakiet funkcji multimedialnych.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nie może utworzyć obrazu. Jeśli ma system Windows w wersji N, zainstaluj na nim Pakiet funkcji multimedialnych.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz się zakończył</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ten komputer nie może tego pokazać</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Wbudowany w system Windows dekoder wideo H.264 tutaj nie działa. W systemie Windows w wersji N zainstaluj Pakiet funkcji multimedialnych.</value></data>

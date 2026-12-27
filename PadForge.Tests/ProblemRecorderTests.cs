@@ -131,7 +131,7 @@ namespace PadForge.Tests
             var times = RecorderTestKit.Events(path).Where(e => e.Layer == 'I' && e.Subject == "D1" && e.Payload.StartsWith(one, StringComparison.Ordinal)).Select(e => e.Seconds).ToList();
             Assert.Equal(times.Distinct().Count(), times.Count);
             Assert.Equal(new[] { "MouseLeft=1" }, Tokens(path, "D2"));
-            Assert.Contains("Letter and number keys that no mapping or macro reads are written as KeyTyped",
+            Assert.Contains("Letter and number keys that no mapping, macro or other setting reads are written as KeyTyped",
                 RecorderTestKit.Lines(path)[3]);
         }
 
@@ -299,7 +299,7 @@ namespace PadForge.Tests
             capture.Advance(0.001);
             capture.Input(analog, held);
             string text = RecorderTestKit.Text(recorder.SaveLastMinute(wait: true).Path);
-            Assert.Contains("Letter and number keys that no mapping or macro reads are written as KeyTyped", text);
+            Assert.Contains("Letter and number keys that no mapping, macro or other setting reads are written as KeyTyped", text);
             Assert.DoesNotContain("KeyS=", text);
             Assert.Contains("KeyTyped=1", text);
             Assert.Contains("KeySpace=1", text);
@@ -353,6 +353,171 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "kk1=0x0000000000800000", "kk3=0x0000010000000000", "kk1=0x0000000000820000", "kk3=0x0000000000000000" },
                 RecorderTestKit.Events(path).Where(e => e.Layer == RecordingCodec.LayerOutput)
                     .SelectMany(e => e.Payload.Split(' ')).Where(t => t.StartsWith("kk", StringComparison.Ordinal)));
+        }
+
+        /// <summary>The switch goes on after keys were typed on screen through
+        /// a slot: the minute kept has its keyboard as a recording has it that
+        /// began with the switch on, also where the last keys were still on
+        /// their way to the recorder. The layout in use says which key a place
+        /// types, so a digit of the number pad is hidden as well.</summary>
+        [Theory]
+        [InlineData(false, 0x45)]
+        [InlineData(true, 0x45)]
+        [InlineData(false, 0x67)]
+        [InlineData(true, 0x67)]
+        public void TheMinuteKept_HoldsNoKeyTypedOnScreen_OnceTheSwitchIsOn(bool onTheirWay, int held)
+        {
+            string[] Keys(bool fromTheStart)
+            {
+                using var host = new RecorderTestHost();
+                var recorder = new ProblemRecorder(host) { FrozenClock = Stopwatch.GetTimestamp(), MaskTypedKeys = fromTheStart, KeepLastMinute = true };
+                recorder.WaitForFlush();
+                var capture = recorder.CaptureForTest;
+                void Poll(byte typed, params byte[] mapped)
+                {
+                    capture.Advance(0.001);
+                    var keys = new KbmRawState();
+                    foreach (byte key in mapped) keys.SetKey(key, true);
+                    if (typed != 0 && !keys.GetKey(typed)) capture.TypedOnScreen(0, typed);
+                    if (typed != 0) keys.SetKey(typed, true);
+                    capture.OutKbm(0, in keys);
+                    capture.EndPass();
+                }
+                Poll(0, 0x57);
+                Poll(0x51, 0x57);
+                Poll(0, 0x57);
+                Poll(0x35, 0x57);
+                Poll(0, 0x57);
+                // Q typed, then sent by a mapping, then both.
+                Poll(0x51);
+                Poll(0, 0x51);
+                Poll(0x51, 0x51);
+                Poll(0);
+                // Every letter and digit, beside a mapping's key and alone.
+                foreach (int key in Enumerable.Range(0, 256).Where(RecordingCapture.IsTypedKeyIndex))
+                {
+                    Poll((byte)key, 0x57);
+                    Poll((byte)key);
+                    Poll(0);
+                }
+                Poll((byte)held, 0x57);
+                if (!onTheirWay) recorder.WaitForFlush();
+                recorder.MaskTypedKeys = true;
+                Poll((byte)held, 0x57);
+                Poll(0, 0x57);
+                string path = recorder.SaveLastMinute(wait: true).Path;
+                Assert.Contains("Letter and number keys that no mapping, macro or other setting reads are written as KeyTyped", RecorderTestKit.Text(path));
+                return RecorderTestKit.Events(path).Where(e => e.Layer == RecordingCodec.LayerOutput).Select(e => e.Payload).ToArray();
+            }
+            var masked = Keys(fromTheStart: true);
+            Assert.Contains(masked, payload => payload.Contains("kk3=0x0000010000000000", StringComparison.Ordinal));
+            // The letters and digits have the first two words, where only a
+            // mapping's Q and W may stand.
+            Assert.Equal(new[] { "kk1=0x0000000000000000", "kk1=0x0000000000020000", "kk1=0x0000000000800000" },
+                masked.SelectMany(payload => payload.Split(' ')).Where(t => t.StartsWith("kk0", StringComparison.Ordinal)
+                    || t.StartsWith("kk1", StringComparison.Ordinal)).Distinct().Order(StringComparer.Ordinal));
+            Assert.Equal(masked, Keys(fromTheStart: false));
+        }
+
+        /// <summary>A letter let go just before the switch goes on: its release
+        /// is the one key's, and no key stays held.</summary>
+        [Fact]
+        public void ALetterLetGoAsTheSwitchGoesOn_LeavesNoKeyHeld()
+        {
+            using var host = new RecorderTestHost();
+            var keyboard = RecorderTestKit.Keyboard();
+            host.DeviceList.Add(keyboard);
+            var recorder = new ProblemRecorder(host) { FrozenClock = Stopwatch.GetTimestamp(), KeepLastMinute = true };
+            recorder.WaitForFlush();
+            var capture = recorder.CaptureForTest;
+            var state = new CustomInputState();
+            capture.Input(keyboard, state);
+            capture.Advance(0.001);
+            state.Buttons[0x53] = true;
+            capture.Input(keyboard, state);
+            recorder.WaitForFlush();
+            capture.Advance(0.001);
+            state.Buttons[0x53] = false;
+            capture.Input(keyboard, state);
+            recorder.MaskTypedKeys = true;
+            recorder.WaitForFlush();
+            Assert.True(recorder.Start().Ok);
+            string text = RecorderTestKit.Text(recorder.Stop(wait: true).Path);
+            Assert.DoesNotMatch("Key[A-Za-z]+=1", text.Substring(text.IndexOf("== Events ==", StringComparison.Ordinal)));
+        }
+
+        /// <summary>The switch goes on while a recording runs, with a letter
+        /// held on a keyboard, on an analog keyboard and on the screen. What
+        /// the file says from then on names none of them, while they are held
+        /// and once they are let go, the frames of every five seconds
+        /// included, and no key stays down in it. A letter held since before
+        /// the recording began is no different, and keys that are no letters
+        /// keep their names.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ALetterHeldAsTheSwitchGoesOn_IsTheOneKeyInTheFileThatRuns(bool heldBefore)
+        {
+            using var host = new RecorderTestHost();
+            var keyboard = RecorderTestKit.Keyboard();
+            var analog = AnalogKeyboard();
+            host.DeviceList.Add(keyboard);
+            host.DeviceList.Add(analog);
+            var recorder = new ProblemRecorder(host) { FrozenClock = Stopwatch.GetTimestamp(), KeepLastMinute = heldBefore };
+            recorder.WaitForFlush();
+            // One pass: S typed on all three, Space held on both keyboards, and
+            // W sent by a mapping.
+            void Poll(double seconds, bool typed)
+            {
+                var capture = recorder.CaptureForTest;
+                capture.Advance(seconds);
+                var keys = new CustomInputState();
+                keys.Buttons[0x20] = true;
+                keys.Buttons[0x53] = typed;
+                capture.Input(keyboard, keys);
+                var depths = new CustomInputState { AnalogKeys = new AnalogKeyInputState() };
+                depths.AnalogKeys.Set(AnalogKeyCodes.Space, 0.25f);
+                if (typed) depths.AnalogKeys.Set(AnalogKeyCodes.S, 0.5f);
+                capture.Input(analog, depths);
+                var sent = new KbmRawState();
+                sent.SetKey(0x57, true);
+                sent.SetKey(0x53, typed);
+                if (typed) capture.TypedOnScreen(0, 0x53);
+                capture.OutKbm(0, in sent);
+                capture.EndPass();
+                recorder.WaitForFlush();
+            }
+            if (heldBefore) Poll(0.001, typed: true);
+            Assert.True(recorder.Start().Ok);
+            if (!heldBefore) Poll(0.001, typed: true);
+            recorder.MaskTypedKeys = true;
+            recorder.WaitForFlush();
+            for (int i = 0; i < 12; i++) Poll(1, typed: true);
+            for (int i = 0; i < 12; i++) Poll(1, typed: false);
+            string path = recorder.Stop(wait: true).Path;
+
+            var later = RecorderTestKit.Events(path).Where(e => e.Seconds > 0.5).ToList();
+            Assert.Contains(later, e => e.Subject == "D1" && e.Payload.StartsWith("full", StringComparison.Ordinal));
+            Assert.DoesNotContain(later, e => e.Payload.Contains("KeyS=", StringComparison.Ordinal));
+            Assert.Equal(new[] { AnalogKeyCodes.Space, RecordingCapture.TypedKey }, AnalogCodesIn(string.Join(' ', later.Select(e => e.Payload))));
+            // W is bit 23 of the second word, S bit 19.
+            Assert.Equal(new[] { "kk1=0x0000000000800000" }, later.SelectMany(e => e.Payload.Split(' '))
+                .Where(t => t.StartsWith("kk1=", StringComparison.Ordinal)).Distinct());
+
+            // The one key is down in the state the file itself gives, from the
+            // switch until the letter is let go, and no key is after that.
+            foreach (var frame in RecorderTestKit.PassFrames(path, 1))
+            {
+                Assert.False(frame.State.Buttons[0x53], "S at " + frame.Microseconds);
+                Assert.Equal(frame.Microseconds < 12_500_000, frame.State.Buttons[RecordingCapture.TypedKey]);
+                Assert.True(frame.State.Buttons[0x20]);
+            }
+            foreach (var frame in RecorderTestKit.PassFrames(path, 2))
+            {
+                Assert.Equal(0f, frame.State.AnalogKeys.Get(AnalogKeyCodes.S));
+                Assert.Equal(frame.Microseconds < 12_500_000 ? 0.5f : 0f, frame.State.AnalogKeys.Get(RecordingCapture.TypedKey));
+                Assert.Equal(0.25f, frame.State.AnalogKeys.Get(AnalogKeyCodes.Space));
+            }
         }
 
         /// <summary>The shape a mapping source has: a device and an input.</summary>

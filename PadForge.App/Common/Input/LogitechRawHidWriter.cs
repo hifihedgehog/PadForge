@@ -138,13 +138,31 @@ namespace PadForge.Common.Input
             string key = devicePath + "#" + slot;
             int op = OpFor(devicePath, key, slot, 0x00);    // refresh : download
             if (op == 0) return false;
+            bool ok = RawHidOutput.Write(devicePath, ConstantReport(slot, op, levelS16));
+            if (ok) _loaded[key] = 0x00;
+            return ok;
+        }
+
+        /// <summary>The next level of a constant force that a slot holds, sent
+        /// without a wait (RawHidOutput.Start).</summary>
+        public static RawHidOutput.Started StartConstantForce(string devicePath, int slot, int levelS16)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return RawHidOutput.Started.Refused;
+            string key = devicePath + "#" + slot;
+            int op = OpFor(devicePath, key, slot, 0x00);
+            if (op == 0) return RawHidOutput.Started.Refused;
+            var start = RawHidOutput.Start(devicePath, ConstantReport(slot, op, levelS16));
+            if (start == RawHidOutput.Started.Taken) _loaded[key] = 0x00;
+            return start;
+        }
+
+        private static byte[] ConstantReport(int slot, int op, int levelS16)
+        {
             byte[] cmd = new byte[7];
             cmd[0] = (byte)((0x10 << slot) | op);
             cmd[1] = 0x00;                                  // FF_CONSTANT effect type
             cmd[2 + slot] = TranslateForce(levelS16);       // force at index 2+slot
-            bool ok = RawHidOutput.Write(devicePath, BuildReport(cmd));
-            if (ok) _loaded[key] = 0x00;
-            return ok;
+            return BuildReport(cmd);
         }
 
         /// <summary>Stops a slot's effect (op 0x3) and clears its loaded state.</summary>

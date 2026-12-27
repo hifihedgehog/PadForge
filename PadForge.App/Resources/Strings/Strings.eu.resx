@@ -1306,7 +1306,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Motorra martxan dagoen bitartean, grabaketa batek duenaren azken minutua memorian gordetzen du, arratsaldean behin gertatzen den arazo baterako. Gorde azken 60 segundoak botoiak irekitzen du gorde aurretik irakur dezazun.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Gorde azken 60 segundoak</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Idatzi letrak eta zenbakiak tekla bakar gisa</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Grabaketa batek mapaketa edo makro batek irakurtzen ez dituen letra- eta zenbaki-teklak tekla bakar gisa idazten ditu, sakatze bakoitza bere unean. Gainerako tekla guztiak, eta mapaketa edo makro batek irakurtzen dituen guztiak, sakatu bezala idazten dira.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Grabaketa batek mapaketa, makro edo beste ezarpen batek irakurtzen ez dituen letra- eta zenbaki-teklak tekla bakar gisa idazten ditu, sakatze bakoitza bere unean. Gainerako tekla guztiak, eta mapaketa, makro edo beste ezarpen batek irakurtzen dituen guztiak, sakatu bezala idazten dira.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Zer grabatu, azken 60 segundoak, idatzitako letrak</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Gorde argazki bat</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, zure gailuak eta ezarpenak orain dauden bezala, berrikuspen beraren bidez.</value></data>
@@ -2476,7 +2476,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A edo B, gehiago sakatuta dagoena, zeinuarekin</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Aukeratu iturburua zirrikitu honi esleitutako edozein gailutatik.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kontrako norabidea</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Palanka-ardatz honen norabide positiboa (+) soilik dago esleituta. Egin klik alderantzikatutako bigarren iturburu bat gehitzeko norabide negatiborako (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Errenkada honetan norabide bakarra dago esleituta. Egin klik sarrera bera berriro gehitzeko kontrako norabiderako.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Lehen iturburua</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Bigarren iturburua</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Hirugarren iturburua</value></data>
@@ -7191,7 +7191,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pantailarik ez</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez du pantailarik konektatuta.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Irudirik ez</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ezin izan du irudia kodetu. Windows-en N edizio bat badu, instalatu han Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ezin izan du irudia sortu. Windows-en N edizio bat badu, instalatu han Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Irudia amaitu da</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC honek ezin du erakutsi</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 bideorako Windows-en deskodetzailea ez dabil hemen. Windows-en N edizio batean, instalatu Media Feature Pack.</value></data>

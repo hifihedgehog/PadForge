@@ -722,6 +722,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Gumana amasegonda 60 ya nyuma</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Bika amasegonda 60 ya nyuma</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Andika inyuguti n'imibare byanditswe nk'urufunguzo rumwe</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Imfunguzo z'inyuguti n'iz'imibare zidasomwa n'ihuza, macro cyangwa irindi genamiterere zandikwa mu byafashwe nk'urufunguzo rumwe, kandi buri kanda ryandikwa ku gihe cyaryo. Urundi rufunguzo rwose, n'urufunguzo rwose rusomwa n'ihuza, macro cyangwa irindi genamiterere, byandikwa uko byakanzwe.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ibyo gufata, amasegonda 60 ya nyuma, inyuguti zanditswe</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Bika ifoto y'uko bimeze</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ibikoresho byawe n'igenamiterere uko bimeze ubu, binyuze mu isuzuma rimwe.</value></data>
@@ -1429,6 +1430,7 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_Formula_Preset_AUnlessIdle_Tooltip" xml:space="preserve"><value>Koresha A, ariko niba A ituje, koresha B</value></data>
   <data name="Pad_Formula_Preset_BothPressed_Name" xml:space="preserve"><value>Byombi bikanzwe</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Icyerekezo kinyuranye</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Icyerekezo kimwe gusa cy'uyu murongo ni cyo gihujwe. Kanda kugira ngo icyinjizwa gisanzweho ucyongereho ubwa kabiri ku cyerekezo kinyuranye.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Inkomoko ya mbere</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Inkomoko ya kabiri</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Inkomoko ya gatatu</value></data>
@@ -4582,7 +4584,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nta ecran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nta ecran icometse kuri {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nta shusho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ntiyashoboye gukora encoding y'ishusho. Niba ifite Windows yo mu bwoko bwa N, yishyiremo Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ntiyashoboye gukora ishusho. Niba ifite Windows yo mu bwoko bwa N, yishyiremo Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ishusho yarangiye</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Iyi PC ntishobora kuyerekana</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ubwayo ya videwo ya H.264 ntikora hano. Kuri Windows yo mu bwoko bwa N, shyiramo Media Feature Pack.</value></data>

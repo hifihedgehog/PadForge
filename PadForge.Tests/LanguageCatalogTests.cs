@@ -149,6 +149,26 @@ namespace PadForge.Tests
             Assert.Equal(baseKeys.IsSubsetOf(keys), language.IsComplete);
         }
 
+        /// <summary>The guide's Settings page lists every language with how
+        /// many of PadForge's strings it has. Counted here from the files, as
+        /// the column above is, so a string added to PadForge or to a
+        /// translation takes the page along. A failure gives each row as it has
+        /// to read. The page is a copy of the documentation site's, where the
+        /// rows change first.</summary>
+        [Fact]
+        public void TheGuidesLanguageTableCountsWhatTheFilesHold()
+        {
+            string page = ExtrasPageTests.RepoText("skills", "padforge", "references", "docs", "features", "settings.md").Replace("\r\n", "\n");
+            int english = KeysOf("Strings.resx").Count;
+            string Row(LanguageInfo l) => $"| {l.EnglishName} | {l.NativeName} | `{l.Tag}` | "
+                + (l.IsComplete ? "all" : KeysOf(LocaleFiles.FileOf(l)).Count + " of " + english) + (l.IsRightToLeft ? ", right to left" : "") + " |";
+            var rows = Regex.Matches(page, @"(?m)^\| [^|\n]+ \| [^|\n]+ \| `[^`\n]+` \| [^|\n]+ \|$").Select(m => m.Value).ToHashSet();
+            Assert.Equal(LanguageCatalog.All.Count, rows.Count);
+            var stale = LanguageCatalog.All.Select(Row).Where(r => !rows.Contains(r)).ToList();
+            Assert.True(stale.Count == 0, stale.Count + " rows of the page have to read:\n" + string.Join("\n", stale));
+            Assert.Contains($"The interface comes in {LanguageCatalog.All.Count} languages, {LanguageCatalog.All.Count(l => l.IsComplete)} of them complete.", page);
+        }
+
         /// <summary>Every translation reaches the build as a satellite
         /// resource. MSBuild leaves a tag it does not know in the main
         /// assembly, where no culture finds it, unless the project names

@@ -28,6 +28,9 @@ namespace PadForge.Engine.RemoteLink
         private readonly PeerTrustStore _trust;
         private readonly Func<PendingPairing, PairingApproval> _approve;
         private readonly Func<string> _nowUtc;
+        /// <summary>This PC's clock. A test gives two PCs clocks that
+        /// differ.</summary>
+        internal Func<DateTimeOffset> Clock { get; init; } = () => DateTimeOffset.UtcNow;
         private readonly byte[] _caps;
 
         private readonly object _lock = new();
@@ -53,6 +56,8 @@ namespace PadForge.Engine.RemoteLink
             var exposure = source is LinkExposureSnapshot prepared ? new LinkExposureSnapshot(prepared)
                 : new LinkExposureSnapshot(source) { ServerGeneration = Volatile.Read(ref _lifecycleVersion) };
             exposure.AdmissionFactory ??= _admissions.Capture();
+            exposure.ExchangeTime ??= KeyExchangeTime;
+            exposure.Clock ??= Clock;
             return exposure;
         }
         private readonly List<LinkPeerConnection> _connections = new();
@@ -124,9 +129,9 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>How many of those places one address may hold, so that one
         /// alone cannot keep the others out.</summary>
         private const int MaxPendingFromOneAddress = 4;
-        /// <summary>How long a PC that connected may take to exchange keys. No
-        /// person is asked before that, so a connection that says nothing gives
-        /// its place back soon. A test sets its own.</summary>
+        /// <summary>How long two PCs may take to exchange keys, whichever of them
+        /// called. No person is asked before that, so a connection that says
+        /// nothing gives its place back soon. A test sets its own.</summary>
         internal TimeSpan KeyExchangeTime { get; init; } = TimeSpan.FromSeconds(10);
         private static readonly long IdleDropTicks = System.Diagnostics.Stopwatch.Frequency * 15; // 15s of no datagrams
 
@@ -158,6 +163,22 @@ namespace PadForge.Engine.RemoteLink
         public event Action<LinkStatus> StatusChanged;
 
         public enum LinkStatusKind { Listening, Stopped, StartFailed, PeerTimedOut, ConnectFailed, LinkRejected, PeerConnected }
+
+        /// <summary>How a call to another PC ended.</summary>
+        public enum CallEnd
+        {
+            /// <summary>The two PCs did not get to each other this way. Another way
+            /// can.</summary>
+            NotReached,
+            /// <summary>They did, and no link came of it: somebody said no or
+            /// nothing, or one of them left. Or another call of the two PCs is
+            /// open. Another way leads to the same people.</summary>
+            Answered,
+            /// <summary>They did, and then the other PC stopped answering. A call
+            /// that waited for this one goes out by itself.</summary>
+            WentSilent,
+            Linked,
+        }
 
         public readonly struct LinkStatus
         {
@@ -857,80 +878,179 @@ namespace PadForge.Engine.RemoteLink
         /// with the OTHER's candidate endpoints, a shared nonce, and complementary
         /// handshake roles (the lower fingerprint passes handshakeAsInitiator
         /// true). Both spray and both listen, so both NATs open even when neither
-        /// is full-cone. Returns true on success (the peer is Registered), false
-        /// on punch failure so the caller can fall back to Connect by Address.
-        /// Held open up to <paramref name="punchTimeout"/> so a human delay
-        /// between the two people clicking Connect still lands. When the
-        /// always-on responder already answers the peer on this nonce, the call
-        /// waits for that session instead of starting a second one on its
-        /// channel, returns true when it connected, and dials once it
-        /// failed.</summary>
+        /// is full-cone. Returns true on success (the peer is Registered).
+        /// <see cref="CallByPunchAsync"/> tells the two ways to fail
+        /// apart.</summary>
         public async Task<bool> ConnectByPunchAsync(
             IReadOnlyList<IPEndPoint> candidates, byte[] sharedNonce, bool handshakeAsInitiator,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, TimeSpan? punchTimeout = null,
             CancellationToken ct = default)
+            => await CallByPunchAsync(candidates, sharedNonce, handshakeAsInitiator, exposeLocal, punchTimeout, null, ct)
+                .ConfigureAwait(false) == CallEnd.Linked;
+
+        /// <summary><see cref="ConnectByPunchAsync"/> with how the call ended, so
+        /// the caller goes on to the relay only when the other PC was not
+        /// reached. Held open up to <paramref name="punchTimeout"/> so a human
+        /// delay between the two people clicking Connect still lands. One session
+        /// runs on a nonce at a time: while another dial of this PC runs on it, or
+        /// the always-on responder answers the peer on it, the call waits for that
+        /// one and ends as it does, and dials once that one has reached nobody or
+        /// its PC is gone. Two PCs have one call at a time: one that is open on
+        /// another way, whoever made it, answers this one too.</summary>
+        /// <param name="issuedAt">When the peer's call was issued that this one
+        /// goes back to, from the DHT. The poll reads it late, and a call with the
+        /// peer that has ended since then was that one.</param>
+        public Task<CallEnd> CallByPunchAsync(
+            IReadOnlyList<IPEndPoint> candidates, byte[] sharedNonce, bool handshakeAsInitiator,
+            IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, TimeSpan? punchTimeout = null,
+            DateTimeOffset? issuedAt = null, CancellationToken ct = default)
         {
-            string key = sharedNonce is { Length: HolePuncher.NonceLen } ? Convert.ToHexString(sharedNonce) : null;
-            if (key != null)
-            {
-                while (true)
-                {
-                    Task<bool> answering;
-                    lock (_punchNoncesLock)
-                    {
-                        // Held in the same lock the responder checks, so no
-                        // answer can start between this look and the hold.
-                        if (!_autoSessions.TryGetValue(key, out answering))
-                        {
-                            HoldPunchNonce(key);
-                            break;
-                        }
-                    }
-                    try { if (await answering.WaitAsync(ct).ConfigureAwait(false)) return true; }
-                    catch (OperationCanceledException) { return false; }
-                }
-            }
-            try
-            {
-                return await PunchConnectAsync(handshakeAsInitiator, candidates, sharedNonce, exposeLocal,
-                    punchTimeout ?? TimeSpan.FromSeconds(30), ct).ConfigureAwait(false);
-            }
-            finally
-            {
-                if (key != null) lock (_punchNoncesLock) ReleasePunchNonce(key);
-            }
+            if (sharedNonce is not { Length: HolePuncher.NonceLen }) return Task.FromResult(CallEnd.NotReached);
+            string key = Convert.ToHexString(sharedNonce);
+            // A session reset asks nobody, so no other call answers it.
+            string pair = exposeLocal is LinkExposureSnapshot { Reconnect: not null } ? null : key;
+            return OneCallAsync(key, pair, issuedAt,
+                () => PunchConnectAsync(handshakeAsInitiator, candidates, sharedNonce, exposeLocal,
+                    punchTimeout ?? TimeSpan.FromSeconds(30), ct), ct);
         }
 
         // Nonces we are already auto-responding to, so a spray (many probes per
         // second) starts exactly one responder session.
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> _autoResponding = new();
 
-        // The nonces this PC's own punch sessions run with, each with its count
-        // of holds. ConnectByPunchAsync holds once no answer of the responder
-        // runs on the nonce, and PunchConnectAsync once its socket and nonce
-        // pass its first check, and each releases in its finally. A
-        // ConnectByPunchAsync that ends while it waits on an answer never
-        // holds. The always-on responder answers none of
-        // them: every session's punch sink already sees each probe that
-        // reaches the socket, and a second session on the nonce would share
-        // the first one's channel id and take its control datagrams. Both PCs
-        // list each other as paired, so the PC whose pass dials hears the
-        // answering PC's probes, which carry the pass's own nonce.
-        private readonly Dictionary<string, int> _punchNonces = new(StringComparer.Ordinal);
-        // The responder's sessions by nonce, each with its outcome, so a dial
-        // on a nonce the responder already answers waits for that session
-        // (ConnectByPunchAsync) instead of starting a second one.
-        private readonly Dictionary<string, Task<bool>> _autoSessions = new(StringComparer.Ordinal);
+        // The punch sessions that run on this PC, dialed and answered, by their
+        // nonce, and the relay calls it makes by the relay key they call, each with
+        // its end. Two PCs have one nonce for every call between them, and the
+        // channel id comes from it, so a second session would take the first one's
+        // control datagrams. The always-on responder answers no nonce in here:
+        // every session's punch sink already sees each probe that reaches the
+        // socket. Both PCs list each other as paired, so the PC whose pass dials
+        // hears the answering PC's probes, which carry the pass's own nonce.
+        private readonly Dictionary<string, Task<CallEnd>> _calls = new(StringComparer.Ordinal);
+        // The call with each PC that last ended after both had exchanged keys, by the nonce of their codes. A call stays in the
+        // DHT for three minutes, and one issued up to At was that one and is not answered again. At is its end, or the exchange
+        // of the keys when the other PC went silent: that one can have started again and called since. Ahead is by how much the
+        // other PC's clock, which gives the issue, is ahead of this one's. A version that does not tell its clock counts as
+        // having this PC's.
+        private readonly Dictionary<string, (DateTimeOffset At, TimeSpan Ahead, bool WentSilent)> _callsEnded = new(StringComparer.Ordinal);
+        // A record from a clock that is two minutes ahead, the most it may be, counts as fresh for five.
+        private static readonly TimeSpan CallsEndedKept = TimeSpan.FromMinutes(5);
         private readonly object _punchNoncesLock = new();
 
-        // Callers hold _punchNoncesLock.
-        private void HoldPunchNonce(string key)
-            => _punchNonces[key] = _punchNonces.TryGetValue(key, out int holds) ? holds + 1 : 1;
+        /// <summary>What names the calls between this PC and another one: the nonce
+        /// that both derive from each other's codes.</summary>
+        private string PairOf(byte[] fingerprint) => Convert.ToHexString(LinkCode.TwoWayPunchNonce(_identity.Fingerprint, fingerprint));
 
-        private void ReleasePunchNonce(string key)
+        private Task<bool> HasOpenCallAsync(string pair)
+            => pair == null ? Task.FromResult(false) : _admissions.HasOpenAsync(peer => PairOf(Convert.FromHexString(peer)) == pair);
+
+        /// <summary>Whether a call of these two PCs is open, or has had its answer
+        /// since then. A further one would ask the same two people
+        /// again.</summary>
+        private async Task<bool> HasAnswerAsync(string pair, DateTimeOffset since)
         {
-            if (_punchNonces.TryGetValue(key, out int holds) && holds > 1) _punchNonces[key] = holds - 1;
-            else _punchNonces.Remove(key);
+            if (pair == null) return false;
+            if (await HasOpenCallAsync(pair).ConfigureAwait(false)) return true;
+            lock (_punchNoncesLock) return _callsEnded.TryGetValue(pair, out var ended) && !ended.WentSilent && since <= ended.At;
+        }
+
+        /// <param name="key">What only one call at a time can use: the nonce of a
+        /// punch, or the relay key that a code names.</param>
+        /// <param name="pair">What names the calls of the two PCs
+        /// (<see cref="PairOf"/>). Null when the caller does not know it.</param>
+        /// <param name="dial">Null when the other PC called anew and this session
+        /// made way. The answer to that call is the one to wait for then.</param>
+        private async Task<CallEnd> OneCallAsync(string key, string pair, DateTimeOffset? issuedAt, Func<Task<CallEnd?>> dial, CancellationToken ct)
+        {
+            var began = Clock();
+            while (true)
+            {
+                var own = new TaskCompletionSource<CallEnd>(TaskCreationOptions.RunContinuationsAsynchronously);
+                Task<CallEnd> running;
+                lock (_punchNoncesLock)
+                {
+                    if (issuedAt is { } issued && _callsEnded.TryGetValue(key, out var ended) && issued - ended.Ahead <= ended.At) return CallEnd.Answered;
+                    // Entered in the same lock the responder checks, so no answer
+                    // can start between this look and the entry.
+                    if (!_calls.TryGetValue(key, out running)) _calls[key] = own.Task;
+                }
+                CallEnd? end = null;
+                if (running != null)
+                {
+                    // Asked whether its other PC is still there, it ends soon when
+                    // nobody is.
+                    await HasOpenCallAsync(pair).ConfigureAwait(false);
+                    try { end = await running.WaitAsync(ct).ConfigureAwait(false); }
+                    catch (OperationCanceledException) { return CallEnd.NotReached; }
+                    if (end is CallEnd.NotReached or CallEnd.WentSilent) continue;
+                }
+                else
+                {
+                    try
+                    {
+                        if (await HasAnswerAsync(pair, began).ConfigureAwait(false)) end = CallEnd.Answered;
+                        // While this one reached nobody, another call of the two PCs
+                        // can have come.
+                        else if ((end = await dial().ConfigureAwait(false)) == CallEnd.NotReached
+                            && await HasAnswerAsync(pair, began).ConfigureAwait(false)) end = CallEnd.Answered;
+                    }
+                    finally { EndCall(key, own, end); }
+                }
+                if (end is { } known) return known;
+            }
+        }
+
+        /// <summary>After the session's own cleanup, so a dial that waited registers
+        /// its channel only once this one let go.</summary>
+        private void EndCall(string key, TaskCompletionSource<CallEnd> call, CallEnd? end)
+        {
+            lock (_punchNoncesLock) _calls.Remove(key);
+            call.TrySetResult(end ?? CallEnd.NotReached);
+        }
+
+        private void NoteCallEnded(LinkExposureSnapshot exposure)
+        {
+            if (exposure?.Peer is not { } peer) return;
+            var now = Clock();
+            lock (_punchNoncesLock)
+            {
+                foreach (string old in _callsEnded.Where(call => now - call.Value.At > CallsEndedKept).Select(call => call.Key).ToArray())
+                    _callsEnded.Remove(old);
+                var at = exposure.WentSilent ? now - System.Diagnostics.Stopwatch.GetElapsedTime(peer.At) : now;
+                string pair = PairOf(peer.Fingerprint);
+                // A silent call ends long before it is noticed, and another one of
+                // the two can have had its answer since.
+                if (exposure.WentSilent && _callsEnded.TryGetValue(pair, out var later) && at < later.At) return;
+                _callsEnded[pair] = (at, peer.Ahead, exposure.WentSilent);
+            }
+        }
+
+        /// <summary>How a call ended that brought no link.</summary>
+        private static CallEnd EndOf(LinkExposureSnapshot exposure)
+            => exposure?.Peer == null ? CallEnd.NotReached : exposure.WentSilent ? CallEnd.WentSilent : CallEnd.Answered;
+
+        /// <summary>Says why a call brought no link. One that gave way to another
+        /// call with the same PC says nothing: the question of that one is open, or
+        /// its link is up.</summary>
+        private void SayWhyItFailed(LinkExposureSnapshot exposure, string why)
+        {
+            if (exposure?.Peer is { } peer)
+            {
+                string fingerprint = Convert.ToHexString(peer.Fingerprint);
+                if (_admissions.HasPending(fingerprint)) return;
+                lock (_lock)
+                    if (_connections.Any(link => link.EstablishedTicks >= peer.At
+                        && string.Equals(link.PeerFingerprintHex, fingerprint, StringComparison.OrdinalIgnoreCase))) return;
+            }
+            StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.ConnectFailed, message: why));
+        }
+
+        /// <summary>Takes a call's channel off the socket, at once or when it has
+        /// confirmed long enough what the other PC sends again.</summary>
+        private static void LetGo(IDisposable registration, LinkExposureSnapshot exposure)
+        {
+            if (exposure is not { StaysFor.Ticks: > 0 }) registration?.Dispose();
+            else _ = Task.Delay(exposure.StaysFor).ContinueWith(_ => registration.Dispose(), TaskScheduler.Default);
         }
 
         /// <summary>The paired peers whose internet reconnect dial this host
@@ -1012,38 +1132,32 @@ namespace PadForge.Engine.RemoteLink
                 }
 
                 string key = Convert.ToHexString(nonce);
-                TaskCompletionSource<bool> answered;
+                TaskCompletionSource<CallEnd> answered;
                 lock (_punchNoncesLock)
                 {
-                    // A session of this PC's own already runs with the nonce
-                    // and hears this probe through its punch sink.
-                    if (_punchNonces.ContainsKey(key)) return;
+                    // A session already runs with the nonce and hears this probe
+                    // through its punch sink.
+                    if (_calls.ContainsKey(key)) return;
                     if (!_autoResponding.TryAdd(key, 0)) return; // one session per nonce
-                    answered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-                    _autoSessions[key] = answered.Task;
+                    answered = new TaskCompletionSource<CallEnd>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    _calls[key] = answered.Task;
                 }
 
                 SdlDiagLog.WriteLine($"PUNCH auto-respond: dial from {from}, role={(asInitiator ? "init" : "resp")}");
                 _ = Task.Run(async () =>
                 {
-                    bool connected = false;
+                    CallEnd? end = null;
                     try
                     {
                         var expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
-                        connected = await PunchConnectAsync(asInitiator, new[] { from }, nonce, expose,
+                        end = await PunchConnectAsync(asInitiator, new[] { from }, nonce, expose,
                             TimeSpan.FromSeconds(20), _cts?.Token ?? CancellationToken.None).ConfigureAwait(false);
                     }
                     catch { }
                     finally
                     {
-                        lock (_punchNoncesLock)
-                        {
-                            _autoSessions.Remove(key);
-                            _autoResponding.TryRemove(key, out _);
-                        }
-                        // After the session's cleanup, so a dial that waited
-                        // registers its own channel only once this one let go.
-                        answered.TrySetResult(connected);
+                        _autoResponding.TryRemove(key, out _);
+                        EndCall(key, answered, end);
                     }
                 });
             }
@@ -1069,24 +1183,41 @@ namespace PadForge.Engine.RemoteLink
             return list;
         }
 
-        private async Task<bool> PunchConnectAsync(
+        /// <summary>One punch session. The caller has entered it in
+        /// <see cref="_calls"/>. Null when the peer called anew meanwhile.</summary>
+        private async Task<CallEnd?> PunchConnectAsync(
             bool isInitiator, IReadOnlyList<IPEndPoint> candidates, byte[] sharedNonce,
             IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, TimeSpan punchTimeout, CancellationToken ct)
         {
             var sock = _udp;
-            if (sock == null || sharedNonce == null || sharedNonce.Length != 16) return false;
+            if (sock == null || sharedNonce == null || sharedNonce.Length != 16) return CallEnd.NotReached;
 
             var punchAdapter = new UdpPunchAdapter(sock);
             IPEndPoint peerEp = null;
             var controlAdapter = new UdpControlAdapter(sock, () => peerEp);
             uint channelId = UdpControlChannel.ChannelIdFromNonce(sharedNonce);
-            string nonceKey = Convert.ToHexString(sharedNonce);
-            lock (_punchNoncesLock) HoldPunchNonce(nonceKey);
+            LinkExposureSnapshot expose = null;
+            var calledAnew = new CancellationTokenSource();
+            int probesOfANewCall = 0;
 
             int probesIn = 0;
             int punchKey = Interlocked.Increment(ref _punchSinkCounter);
             _punchSinks[punchKey] = (from, dg) =>
             {
+                // A PC stops probing before it exchanges keys. One that probes a
+                // second later calls anew: its PadForge closed or crashed with the
+                // question open, and this session waits for nobody. An answer here
+                // would settle its punch on a session that cannot take its keys, so
+                // it gets none before this one has made way.
+                if (Volatile.Read(ref expose)?.Peer is { } reached)
+                {
+                    if (dg[0] == HolePuncher.TagPing && HolePuncher.TryParseProbe(dg, out _, out _, out var called)
+                        && called.AsSpan().SequenceEqual(sharedNonce) && from.Address.Equals(peerEp?.Address)
+                        && System.Diagnostics.Stopwatch.GetElapsedTime(reached.At) >= TimeSpan.FromSeconds(1)
+                        && Interlocked.Increment(ref probesOfANewCall) == 2)
+                        _ = calledAnew.CancelAsync();
+                    return;
+                }
                 // Learn the peer endpoint from the first punch datagram so the
                 // control adapter knows where to send once the handshake starts.
                 if (peerEp == null) { peerEp = from; SdlDiagLog.WriteLine($"PUNCH {(isInitiator ? "init" : "resp")}: first probe from {from}"); }
@@ -1099,8 +1230,8 @@ namespace PadForge.Engine.RemoteLink
             try
             {
                 using var timeout = new CancellationTokenSource(punchTimeout + TimeSpan.FromSeconds(HandshakeTimeoutSeconds + 5));
-                using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, _cts?.Token ?? CancellationToken.None, timeout.Token);
-                var expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, _cts?.Token ?? CancellationToken.None, timeout.Token, calledAnew.Token);
+                Volatile.Write(ref expose, PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>()));
 
                 // Our own endpoints, so the punch can never target or accept
                 // itself. Two machines behind ONE router share a public IP, so
@@ -1121,22 +1252,24 @@ namespace PadForge.Engine.RemoteLink
                 if (punched?.Connection == null)
                 {
                     SdlDiagLog.WriteLine($"PUNCH {(isInitiator ? "init" : "resp")}: FAILED, {probesIn} inbound probes seen (0 = peer's NAT dropped our probes or peer not armed)");
-                    return false;
+                    return CallEnd.NotReached;
                 }
                 SdlDiagLog.WriteLine($"PUNCH {(isInitiator ? "init" : "resp")}: connected via {punched.PeerEndpoint}");
-                return Register(punched.Connection, client: null, peerUdpEndpoint: punched.PeerEndpoint, exposeLocal: expose);
+                return Register(punched.Connection, client: null, peerUdpEndpoint: punched.PeerEndpoint, exposeLocal: expose)
+                    ? CallEnd.Linked : CallEnd.Answered;
             }
             catch (Exception ex)
             {
                 SdlDiagLog.WriteLine($"PUNCH {(isInitiator ? "init" : "resp")}: exception {ex.GetType().Name} {ex.Message}");
-                StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.ConnectFailed, message: ex.Message));
-                return false;
+                if (calledAnew.IsCancellationRequested) return null;
+                SayWhyItFailed(expose, ex.Message);
+                return EndOf(expose);
             }
             finally
             {
                 _punchSinks.TryRemove(punchKey, out _);
-                controlRegistration.Dispose();
-                lock (_punchNoncesLock) ReleasePunchNonce(nonceKey);
+                LetGo(controlRegistration, expose);
+                if (!calledAnew.IsCancellationRequested) NoteCallEnded(expose);
             }
         }
 
@@ -1310,6 +1443,7 @@ namespace PadForge.Engine.RemoteLink
             var adapter = new RelayControlAdapter(relay, callerKey);
             string callerHex = Convert.ToHexString(callerKey);
             var listenRegistration = _relayListenSinks.Register(callerHex, dg => adapter.OnDatagram?.Invoke(dg));
+            LinkExposureSnapshot expose = null;
             try
             {
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
@@ -1317,16 +1451,27 @@ namespace PadForge.Engine.RemoteLink
                 // person. The accept loop is no longer blocked meanwhile, so a
                 // long wait here costs nothing.
                 timeout.CancelAfter(TimeSpan.FromMinutes(3));
-                var expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                 var result = await PunchedConnection.ConnectRelayOnChannelAsync(
                     adapter, rdv.Channel, asInitiator,
                     _identity, _trust, expose, _caps, _approve, _nowUtc(), timeout.Token).ConfigureAwait(false);
-                if (result == null) { SdlDiagLog.WriteLine("RELAY listen: handshake did not complete"); return; }
+                if (result == null) throw new LinkConnectionException("Nobody answered in time.");
                 SdlDiagLog.WriteLine("RELAY listen: handshake complete");
                 Register(result, client: null, peerUdpEndpoint: null, exposeLocal: expose,
                     relayPeerKey: callerKey, relayClient: relay);
             }
-            finally { listenRegistration.Dispose(); }
+            catch (Exception ex) when (expose?.Peer != null)
+            {
+                SdlDiagLog.WriteLine($"RELAY listen: call failed {ex.GetType().Name} {ex.Message}");
+                // This PC can have called the other one at the same time and taken
+                // this call for its answer. The line waits for the end then.
+                if (IsRunning && !ct.IsCancellationRequested) SayWhyItFailed(expose, ex.Message);
+            }
+            finally
+            {
+                LetGo(listenRegistration, expose);
+                NoteCallEnded(expose);
+            }
         }
 
         /// <summary>
@@ -1339,15 +1484,37 @@ namespace PadForge.Engine.RemoteLink
         public async Task<bool> ConnectByCodeRelayAsync(
             Dht.CodeRendezvous.RelayRendezvous rdv, IReadOnlyList<RemotePeerDeviceInfo> exposeLocal,
             TimeSpan? timeout = null, CancellationToken ct = default)
+            => await CallByCodeRelayAsync(rdv, exposeLocal, timeout, ct).ConfigureAwait(false) == CallEnd.Linked;
+
+        /// <summary><see cref="ConnectByCodeRelayAsync"/> with how the call ended.
+        /// One that the host answered and that brought no link says why through
+        /// <see cref="StatusChanged"/>. A code's channel is the same for every call,
+        /// so a second one waits as in <see cref="CallByPunchAsync"/>.</summary>
+        /// <param name="sharedNonce">The nonce of the two PCs, as in
+        /// <see cref="CallByPunchAsync"/>. With it a call of the two that is open on
+        /// another way answers this one too.</param>
+        public Task<CallEnd> CallByCodeRelayAsync(
+            Dht.CodeRendezvous.RelayRendezvous rdv, IReadOnlyList<RemotePeerDeviceInfo> exposeLocal,
+            TimeSpan? timeout = null, CancellationToken ct = default, byte[] sharedNonce = null)
         {
-            if (rdv == null) return false;
+            if (rdv == null) return Task.FromResult(CallEnd.NotReached);
+            string pair = sharedNonce == null ? null : Convert.ToHexString(sharedNonce);
+            return OneCallAsync(Convert.ToHexString(rdv.PublicKey), pair, null, () => CodeRelayConnectAsync(rdv, exposeLocal, pair, timeout, ct), ct);
+        }
+
+        private async Task<CallEnd?> CodeRelayConnectAsync(
+            Dht.CodeRendezvous.RelayRendezvous rdv, IReadOnlyList<RemotePeerDeviceInfo> exposeLocal, string pair,
+            TimeSpan? timeout, CancellationToken ct)
+        {
+            var began = Clock();
             // The caller keeps its own ephemeral identity (only the host needs
             // the derived one), so two callers never collide on the relay.
             var host = await EnsureDialRelayAsync(rdv.Host, ct).ConfigureAwait(false);
             var relay = _relayDial;
-            if (host == null || relay == null) return false;
+            if (host == null || relay == null) return CallEnd.NotReached;
 
-            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, _cts?.Token ?? CancellationToken.None);
+            var life = _cts?.Token ?? CancellationToken.None;
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct, life);
             linked.CancelAfter(timeout ?? TimeSpan.FromSeconds(45));
             SdlDiagLog.WriteLine($"RELAY dial: {host} host-key={Convert.ToHexString(rdv.PublicKey).Substring(0, 16)} chan={rdv.Channel:X8}");
 
@@ -1358,6 +1525,7 @@ namespace PadForge.Engine.RemoteLink
             System.Buffers.Binary.BinaryPrimitives.WriteUInt32BigEndian(hello.AsSpan(1), rdv.Channel);
             var ackTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             var ackRegistration = _relayAckWaiters.Register(rdv.Channel, () => ackTcs.TrySetResult(true));
+            LinkExposureSnapshot expose = null;
             try
             {
                 using var helloCts = CancellationTokenSource.CreateLinkedTokenSource(linked.Token);
@@ -1371,8 +1539,10 @@ namespace PadForge.Engine.RemoteLink
                     }
                 });
                 try { await ackTcs.Task.WaitAsync(linked.Token).ConfigureAwait(false); }
-                catch (OperationCanceledException) { SdlDiagLog.WriteLine("RELAY dial: host never answered"); return false; }
+                catch (OperationCanceledException) { SdlDiagLog.WriteLine("RELAY dial: host never answered"); return CallEnd.NotReached; }
                 finally { helloCts.Cancel(); }
+                // The host can have called this PC in the meantime.
+                if (await HasAnswerAsync(pair, began).ConfigureAwait(false)) return CallEnd.Answered;
                 SdlDiagLog.WriteLine("RELAY dial: host answered, handshaking");
                 // First contact waits for a person on each side from here on, and
                 // the host gives them as long.
@@ -1387,21 +1557,27 @@ namespace PadForge.Engine.RemoteLink
                 });
                 try
                 {
-                    var expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                    expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                     var result = await PunchedConnection.ConnectRelayOnChannelAsync(
                         adapter, rdv.Channel, asInitiator,
                         _identity, _trust, expose, _caps, _approve, _nowUtc(), linked.Token).ConfigureAwait(false);
-                    if (result == null) { SdlDiagLog.WriteLine("RELAY dial: handshake did not complete"); return false; }
+                    if (result == null) throw new LinkConnectionException("Nobody answered in time.");
                     SdlDiagLog.WriteLine("RELAY dial: handshake complete");
                     return Register(result, client: null, peerUdpEndpoint: null, exposeLocal: expose,
-                        relayPeerKey: rdv.PublicKey, relayClient: relay);
+                        relayPeerKey: rdv.PublicKey, relayClient: relay) ? CallEnd.Linked : CallEnd.Answered;
                 }
-                finally { controlRegistration.Dispose(); }
+                finally
+                {
+                    LetGo(controlRegistration, expose);
+                    NoteCallEnded(expose);
+                }
             }
             catch (Exception ex)
             {
                 SdlDiagLog.WriteLine($"RELAY dial: exception {ex.GetType().Name} {ex.Message}");
-                return false;
+                // Whoever canceled the call or turned Remote Link off knows why it ended.
+                if (expose?.Peer != null && !ct.IsCancellationRequested && !life.IsCancellationRequested) SayWhyItFailed(expose, ex.Message);
+                return EndOf(expose);
             }
             finally { ackRegistration.Dispose(); }
         }
@@ -1550,9 +1726,10 @@ namespace PadForge.Engine.RemoteLink
                 {
                     if (Convert.ToHexString(src) == peerHex) adapter.OnDatagram?.Invoke(dg);
                 });
+                LinkExposureSnapshot expose = null;
                 try
                 {
-                    var expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                    expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                     // A re-key brings a condition of its own.
                     expose.Reconnect ??= new LinkReconnectAuthorization(peerIdentityPublicKey, () => _trust.IsTrusted(peerIdentityPublicKey));
                     var result = await PunchedConnection.ConnectRelayOnChannelAsync(
@@ -1563,7 +1740,7 @@ namespace PadForge.Engine.RemoteLink
                     return Register(result, client: null, peerUdpEndpoint: null, exposeLocal: expose,
                         relayPeerKey: rdv.PublicKey, relayClient: relay);
                 }
-                finally { controlRegistration.Dispose(); }
+                finally { LetGo(controlRegistration, expose); }
             }
             catch (Exception ex)
             {
@@ -1599,13 +1776,14 @@ namespace PadForge.Engine.RemoteLink
             var adapter = new RelayControlAdapter(relay, callerKey);
             string callerHex = Convert.ToHexString(callerKey);
             var listenRegistration = _relayListenSinks.Register(callerHex, dg => adapter.OnDatagram?.Invoke(dg));
+            LinkExposureSnapshot expose = null;
             try
             {
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 // Nobody is asked here, and no caller waits longer. The same
                 // PC's next call is answered once this one has ended.
                 timeout.CancelAfter(TimeSpan.FromSeconds(30));
-                var expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                expose = PrepareExposure(ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                 var result = await PunchedConnection.ConnectRelayOnChannelAsync(
                     adapter, chan, asInitiator,
                     _identity, _trust, expose, _caps, _ => false, _nowUtc(), timeout.Token).ConfigureAwait(false);
@@ -1614,7 +1792,13 @@ namespace PadForge.Engine.RemoteLink
                 Register(result, client: null, peerUdpEndpoint: null, exposeLocal: expose,
                     relayPeerKey: callerKey, relayClient: relay);
             }
-            finally { listenRegistration.Dispose(); }
+            finally
+            {
+                // A caller that is refused here has no question open, so its list is
+                // on its way already.
+                if (expose?.StaysFor > TimeSpan.FromSeconds(3)) expose.StaysFor = TimeSpan.FromSeconds(3);
+                LetGo(listenRegistration, expose);
+            }
         }
 
         /// <summary>Relay-lane connect (#294): the UNMODIFIED authenticated
@@ -1642,6 +1826,7 @@ namespace PadForge.Engine.RemoteLink
             byte[] peerKey = peerRelayKey;
             System.Threading.CancellationTokenSource helloCts = null;
             IDisposable controlRegistration = null;
+            LinkExposureSnapshot expose = null;
             try
             {
                 if (peerKey == null)
@@ -1681,7 +1866,7 @@ namespace PadForge.Engine.RemoteLink
                     if (Convert.ToHexString(src) == peerKeyHex) adapter.OnDatagram?.Invoke(dg);
                 });
 
-                var expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
+                expose = PrepareExposure(exposeLocal ?? ExposeProvider?.Invoke() ?? Array.Empty<RemotePeerDeviceInfo>());
                 var result = await PunchedConnection.ConnectRelayAsync(
                     adapter, sharedNonce, handshakeAsInitiator,
                     _identity, _trust, expose, _caps, _approve, _nowUtc(), linked.Token).ConfigureAwait(false);
@@ -1704,7 +1889,7 @@ namespace PadForge.Engine.RemoteLink
             {
                 try { helloCts?.Cancel(); } catch { }
                 helloCts?.Dispose();
-                controlRegistration?.Dispose();
+                LetGo(controlRegistration, expose);
             }
         }
 
@@ -2145,7 +2330,7 @@ namespace PadForge.Engine.RemoteLink
                 conn.Lifetime = new LinkConnectionLifetime(conn.PeerFingerprintHex, exposure,
                     () => { lock (_lock) return _connections.Contains(conn); },
                     (type, slot, stamp, payload) => SendConnectionFrame(conn, type, slot, stamp, payload),
-                    result.PeerReadsFullLists);
+                    result.PeerReadsFullLists, peerReadsWavePlacement: KnowsStreams(result.PeerCapabilities));
                 if (!conn.Lifetime.AcceptPeerInventory(result.RemoteDevices.Select(device => device.Info).ToArray(),
                     0, true, out _))
                 {
@@ -2452,8 +2637,12 @@ namespace PadForge.Engine.RemoteLink
                     // device row's CapType), which the rest rule and the
                     // gamepad naming read, so a type the owner changed (a
                     // Bliss-Box port its switch reopens, #469) registers
-                    // again rather than refreshing in place alone.
-                    bool typeChanged = existing.Info.InputDeviceType != info.InputDeviceType;
+                    // again rather than refreshing in place alone. So does a
+                    // layout the owner changed (Force Raw Joystick Mode set on
+                    // a wheel SDL opened as its gamepad): the row's object
+                    // list names its inputs by it.
+                    bool typeChanged = existing.Info.InputDeviceType != info.InputDeviceType
+                        || existing.Info.GamepadLayout != info.GamepadLayout;
                     bool touchCapabilitiesChanged = info.NumTouchpads > 0 &&
                         (existing.Info.TouchpadPressureSupported != info.TouchpadPressureSupported
                         || existing.Info.TouchpadClickSupported != info.TouchpadClickSupported);
@@ -2475,6 +2664,25 @@ namespace PadForge.Engine.RemoteLink
                     // until it registered again.
                     bool rumbleChanged = existing.Info.HasRumble != info.HasRumble
                         || existing.Info.HasHaptic != info.HasHaptic;
+                    // So is everything else the row takes from the device when it
+                    // registers: the buttons, the hats, the trigger motors, the
+                    // sensors, the touchpads and the two identifiers. A phone whose
+                    // Motion is pressed after the link is up gains its gyro then.
+                    bool partsChanged = existing.Info.RawButtonCount != info.RawButtonCount
+                        || existing.Info.NumButtons != info.NumButtons
+                        || existing.Info.NumHats != info.NumHats
+                        || !SameKeys(existing.Info.SupportedButtonIndices, info.SupportedButtonIndices)
+                        || existing.Info.HasRumbleTriggers != info.HasRumbleTriggers
+                        || existing.Info.HasGyro != info.HasGyro
+                        || existing.Info.HasAccel != info.HasAccel
+                        || existing.Info.HasGyroAux != info.HasGyroAux
+                        || existing.Info.HasAccelAux != info.HasAccelAux
+                        || existing.Info.HasTouchpad != info.HasTouchpad
+                        || info.NumTouchpads > 0 && (existing.Info.NumTouchpads != info.NumTouchpads
+                            || !SameKeys(existing.Info.TouchpadFingerCounts, info.TouchpadFingerCounts))
+                        || existing.Info.CapSenseChannelMask != info.CapSenseChannelMask
+                        || !string.IsNullOrEmpty(info.SerialNumber) && existing.Info.SerialNumber != info.SerialNumber
+                        || !string.IsNullOrEmpty(info.SdlGuid) && existing.Info.SdlGuid != info.SdlGuid;
                     existing.LinkSlot = info.Slot;
                     existing.SetConnected(info.Online); // same device, just active/inactive (+ maybe a new slot)
                     // Refresh relayed metadata in place: the owner's named
@@ -2496,6 +2704,8 @@ namespace PadForge.Engine.RemoteLink
                     }
                     if (!string.IsNullOrEmpty(info.SerialNumber))
                         existing.Info.SerialNumber = info.SerialNumber;
+                    if (!string.IsNullOrEmpty(info.SdlGuid))
+                        existing.Info.SdlGuid = info.SdlGuid;
                     // Capability bits refresh with the metadata (audit
                     // 2026-07-25, C41): a capability appearing after
                     // connect (a Joy-Con pair joining, a reader arming
@@ -2526,9 +2736,7 @@ namespace PadForge.Engine.RemoteLink
                     existing.Info.SupportedAxisIndices = info.SupportedAxisIndices;
                     existing.RefreshSupportedSets();
                     existing.Info.InputDeviceType = info.InputDeviceType;
-                    // Read live by the "(Any Device)" Gamepad names, so a
-                    // layout the owner changes (Force Raw Joystick Mode set on
-                    // a wheel SDL opened as its gamepad) needs no registration.
+                    // Read live by the "(Any Device)" Gamepad names.
                     existing.Info.GamepadLayout = info.GamepadLayout;
                     // Read live by the picker and the rest rule: an analog
                     // keyboard's list grows as it reports new keys, and a port's
@@ -2546,11 +2754,15 @@ namespace PadForge.Engine.RemoteLink
                     existing.Info.Ds3Identity = info.Ds3Identity;
                     // The owner's driver can have it only after the first list.
                     existing.Info.BalanceCalibration = info.BalanceCalibration;
+                    existing.Info.ReadsSidewaysWheel = info.ReadsSidewaysWheel;
+                    existing.Info.LabelFamily = info.LabelFamily;
+                    existing.Info.OwnsButtonSixteen = info.OwnsButtonSixteen;
+                    existing.Info.SendsRelativeTotals = info.SendsRelativeTotals;
                     if (keysChanged) notifications.Add(() => DeviceKeyOrderChanged?.Invoke(existing));
                     next[info.Slot] = existing;
                     // Re-register only when the slot moved, so the slot-stamped output route refreshes,
                     // or when what registration recorded changed.
-                    if (slotChanged || typeChanged || touchCapabilitiesChanged || axesChanged || rumbleChanged)
+                    if (slotChanged || typeChanged || touchCapabilitiesChanged || axesChanged || rumbleChanged || partsChanged)
                         notifications.Add(() => DeviceConnected?.Invoke(existing));
                 }
                 else

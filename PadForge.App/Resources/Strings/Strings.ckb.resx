@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>تا بزوێنەر کار دەکات، دوایین خولەکی ئەوەی تۆمارێک لەخۆی دەگرێت لە بیرگەدا ڕادەگرێت، بۆ کێشەیەک کە ئێوارەیەک جارێک دێت. «پاشەکەوتکردنی دوایین 60 چرکە» دەیکاتەوە بۆ ئەوەی پێش پاشەکەوتکردن بیخوێنیتەوە.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>پاشەکەوتکردنی دوایین 60 چرکە</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>نووسینی پیت و ژمارە نووسراوەکان وەک یەک کلیل</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>تۆمارێک ئەو کلیلە پیت و ژمارانەی کە هیچ بەستنەوە یان ماکرۆیەک نایانخوێنێتەوە وەک یەک کلیل دەنووسێت، هەر داگرتنێک لە کاتی خۆیدا. هەموو کلیلێکی تر، و هەموو کلیلێک کە بەستنەوە یان ماکرۆیەک دەیخوێنێتەوە، وەک داگیراو دەنووسرێت.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>تۆمارێک ئەو کلیلە پیت و ژمارانەی کە هیچ بەستنەوە، ماکرۆ یان ڕێکخستنێکی تر نایانخوێنێتەوە وەک یەک کلیل دەنووسێت، هەر داگرتنێک لە کاتی خۆیدا. هەموو کلیلێکی تر، و هەموو کلیلێک کە بەستنەوە، ماکرۆ یان ڕێکخستنێکی تر دەیخوێنێتەوە، وەک داگیراو دەنووسرێت.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>چی تۆمار بکرێت، دوایین 60 چرکە، پیتە نووسراوەکان</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>پاشەکەوتکردنی دۆخی ئێستا</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge، Windows، ئامێرەکان و ڕێکخستنەکانت وەک ئێستا هەن، بە هەمان پێداچوونەوە.</value></data>
@@ -2472,7 +2472,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>هەر کامێک لە A یان B زیاتر پاڵ نرابێت، لەگەڵ نیشانەکەی</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>سەرچاوەکە لە هەر ئامێرێکی دیاریکراو بۆ ئەم شوێنە هەڵبژێرە.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ئاراستەی پێچەوانە</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>تەنها ئاراستەی ئەرێنی (+) ی ئەم تەوەری ستیکە بەستراوەتەوە. کلیک بکە بۆ زیادکردنی سەرچاوەیەکی دووەمی پێچەوانەکراو بۆ ئاراستەی نەرێنی (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>تەنها یەک ئاراستەی ئەم ڕیزە بەستراوەتەوە. کلیک بکە بۆ زیادکردنی هەمان تێخراو جارێکی تر بۆ ئاراستەی پێچەوانە.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>یەکەم سەرچاوە</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>دووەم سەرچاوە</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>سێیەم سەرچاوە</value></data>
@@ -7181,7 +7181,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>شاشە نییە</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} هیچ شاشەیەکی پێوە نەبەستراوە.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>وێنە نییە</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نەیتوانی وێنەکە کۆد بکات. ئەگەر وەشانی N ی Windows ی هەیە، Media Feature Pack لەوێ دابمەزرێنە.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نەیتوانی وێنەکە دروست بکات. ئەگەر وەشانی N ی Windows ی هەیە، Media Feature Pack لەوێ دابمەزرێنە.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>وێنەکە کۆتایی هات</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ئەم کۆمپیوتەرە ناتوانێت پیشانی بدات</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>دیکۆدەری خودی Windows بۆ ڤیدیۆی H.264 لێرە کار ناکات. لەسەر وەشانی N ی Windows، Media Feature Pack دابمەزرێنە.</value></data>

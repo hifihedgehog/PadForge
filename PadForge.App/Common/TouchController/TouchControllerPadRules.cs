@@ -54,8 +54,8 @@ namespace PadForge.Common.TouchController
         /// last of the gamepad layout's extended buttons, which is as far as
         /// the device's slot range reaches (TouchControllerDevice.LastExtendedButton,
         /// TouchControllerDevice.NumButtons and RawButtonCount). A mapping
-        /// recorded by pressing a control reads only the buttons below
-        /// RawButtonCount, so a higher button could not be recorded. Slot 16
+        /// recorded by pressing a control reads only the buttons the device
+        /// lists or counts, so a higher button could not be recorded. Slot 16
         /// is the touch area's click, which a button cannot be: a button
         /// there would press nothing, so it is not kept.</summary>
         public const int MaxButtonCode = TouchControllerDevice.LastExtendedButton;

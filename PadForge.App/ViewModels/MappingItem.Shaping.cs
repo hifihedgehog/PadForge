@@ -195,27 +195,23 @@ namespace PadForge.ViewModels
 
         /// <summary>The gate in words. An import's zone test (a stick's
         /// sector or ring, a trigger's pull band) reads as the range it
-        /// checks.</summary>
-        public string GateText => GateWords(_gateDescriptor);
-        public string Gate2Text => GateWords(_gate2Descriptor);
-
-        private static string GateWords(string descriptor)
-            => string.IsNullOrEmpty(descriptor) ? string.Empty
-                : PadForge.Common.MappingDisplayResolver.ResolveDescriptorText(descriptor,
-                    Array.Empty<global::PadForge.Engine.DeviceObjectItem>(), padPrefixAlways: true) ?? descriptor;
+        /// checks. The prefix that says which way the input is pressed is no
+        /// part of its name.</summary>
+        public string GateText => PadForge.Common.MappingDisplayResolver.PressedInputText(_gateDescriptor);
+        public string Gate2Text => PadForge.Common.MappingDisplayResolver.PressedInputText(_gate2Descriptor);
 
         /// <summary>The gate's picker: a pick replaces the gate, and the
         /// picker itself holds nothing.</summary>
         public InputChoice GatePick
         {
             get => null;
-            set { if (value != null) GateDescriptor = value.Descriptor ?? string.Empty; }
+            set { if (value != null) GateDescriptor = global::PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid); }
         }
 
         public InputChoice Gate2Pick
         {
             get => null;
-            set { if (value != null) Gate2Descriptor = value.Descriptor ?? string.Empty; }
+            set { if (value != null) Gate2Descriptor = global::PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid); }
         }
 
         /// <summary>The object whose shaping and gates the line under the

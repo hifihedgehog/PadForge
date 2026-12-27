@@ -870,6 +870,27 @@ namespace PadForge.Tests
             Assert.Equal("ok", client.Final("sub " + id + " buttons"));
         }
 
+        /// <summary>A pad under Force Raw Joystick Mode tells every button its
+        /// controls name, past the gamepad's last position too, on a read and
+        /// to a subscription.</summary>
+        [Fact]
+        public void APadReadRaw_TellsEveryButtonItsControlsName()
+        {
+            using var rig = new AutomationPipeRig(AutomationLevel.Read);
+            var pad = rig.AddDevice(InputDeviceType.Gamepad);
+            pad.SdlGuid = "030057564c050000e60c000000006800";
+            pad.RawButtonCount = 30;
+            pad.ForceRawJoystickMode = true;
+            pad.InputState.Buttons[25] = true;
+            string id = AutomationPipeRig.IdOf(pad);
+            using var client = rig.Open();
+            Assert.StartsWith("ok b=00000002 ", client.Final("read " + id));
+            Assert.Equal("ok", client.Final("sub " + id + " state"));
+            rig.Pass(pad);
+            Assert.Contains("b=00000002 ", Assert.Single(client.Drain(300)));
+            Assert.Contains("button index=25 name=\"Button 25\" script=Button25", client.Ask("caps " + id));
+        }
+
         [Fact]
         public void AShortId_IsTheSameForADeviceEveryRun_AndNamesNothingPrivate()
         {

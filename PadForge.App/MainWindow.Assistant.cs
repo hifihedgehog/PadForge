@@ -412,9 +412,12 @@ namespace PadForge
 
             /// <summary>The rows of a controller as its page shows them: the
             /// stored rows mirrored into its view first, as a visit to its
-            /// page does (BindPadPage).</summary>
+            /// page does (BindPadPage). The edits of the call before are
+            /// written to the stored rows ahead of that, since the page's next
+            /// tick may not have come yet.</summary>
             private IReadOnlyList<MappingItem> RowsOf(PadViewModel pad)
             {
+                _w._settingsService?.FlushPendingDeviceEdits();
                 if (_w._settingsService != null) _w._settingsService.MirrorOnly(() => InputService.RefreshMappingsToViewModel(pad));
                 else InputService.RefreshMappingsToViewModel(pad);
                 return pad.RowsOfSlot.ToList();
@@ -757,6 +760,11 @@ namespace PadForge
                     // A press the row still waited for would replace the input
                     // given here.
                     if (!string.IsNullOrWhiteSpace(edit.Source) || edit.NegativeSource != null) row.StopRecording();
+                    // The other direction given here takes the place of the
+                    // one that stands, which the row knows only as long as
+                    // its first input is the old one.
+                    bool otherWay = !string.IsNullOrWhiteSpace(edit.NegativeSource);
+                    if (otherWay) row.RememberOpposite();
                     if (edit.Source != null)
                     {
                         string source = edit.Source.Trim();
@@ -784,6 +792,7 @@ namespace PadForge
                         if (edit.Inverted is bool inv) row.IsInverted = inv;
                         if (edit.HalfAxis is bool half) row.IsHalfAxis = half && row.ReadsHalf;
                     }
+                    if (otherWay) row.DropOpposite();
                     if (edit.NegativeSource != null) row.LoadNegDescriptor(edit.NegativeSource.Trim());
                     if (edit.DeadZone is int dead) row.MappingDeadZone = dead;
                 }

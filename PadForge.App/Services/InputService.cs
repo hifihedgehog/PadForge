@@ -188,8 +188,9 @@ namespace PadForge.Services
         // not trigger a punch on every poll.
         private PadForge.Engine.RemoteLink.Dht.DhtPresenceStore _dhtStore;
         private System.Threading.Timer _rdvPollTimer;
-        // A rendezvous poll takes ~14 s against the live DHT while the timer
-        // fires every 5 s, so overlapping polls would pile up.
+        // Reading the slot takes ~14 s against the live DHT while the timer
+        // fires every 5 s, so overlapping polls would pile up. A poll that has
+        // read a call and answers it holds up no other.
         private int _rdvPolling;
         /// <summary>A code of this PC that others can still use, with the listener
         /// that answers it on the relay.</summary>
@@ -209,12 +210,14 @@ namespace PadForge.Services
         /// that was just copied works that long at least.</summary>
         private static readonly TimeSpan CodeRest = TimeSpan.FromHours(6);
         /// <summary>Test seams: the clock of the codes, this PC's address in its own
-        /// network, the DHT's socket, and the wait before the DHT's names are asked
-        /// for again.</summary>
+        /// network, the DHT's socket, the wait before the DHT's names are asked for
+        /// again, and how long a call by code looks for a direct way before it takes
+        /// the relay.</summary>
         internal Func<DateTimeOffset> CodeClock = () => DateTimeOffset.UtcNow;
         internal Func<int, System.Net.IPEndPoint> LanAddress = LocalLanEndpoint;
         internal Func<PadForge.Engine.RemoteLink.Dht.IKrpcTransport> OpenDht = () => new PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport();
         internal TimeSpan NamesWait = TimeSpan.FromSeconds(15);
+        internal TimeSpan DirectWait = TimeSpan.FromSeconds(20);
         private System.Threading.CancellationTokenSource _identityRelayCts;
         private string _lastHandledCall;
         private readonly List<(RemotePeerDeviceInfo info, ISdlInputDevice source, UserDevice ud, RemoteDeltaAccumulator acc, byte slot)> _remoteLinkExposed = new();
@@ -564,6 +567,9 @@ namespace PadForge.Services
         private List<MacroItem.TriggerInputEntry> _recordedInputEntries;
         private RecordedCombo<MacroItem.TriggerInputEntry> _recordedCombo;
         private Dictionary<Guid, RecordedKnobs> _recordedKnobs;
+        /// <summary>The wheels of the mice the trigger's recording listens
+        /// to.</summary>
+        private RecordedWheel _recordedWheel;
 
         // ── Per-device axis-deflection tracking for multi-device combos ──
         // Buttons + POVs are rebuilt each frame from current state; axes
@@ -1157,7 +1163,7 @@ namespace PadForge.Services
             UserEffectsDispatcher.SlotRumbleForDeviceProvider = (padIndex, deviceGuid) =>
             {
                 if (_inputManager == null) return ((byte)0, (byte)0);
-                if (_inputManager.OutputsQuiesced) return ((byte)0, (byte)0);
+                if (_inputManager.RumbleRests) return ((byte)0, (byte)0);
                 if (padIndex < 0 || padIndex >= InputManager.MaxPads) return ((byte)0, (byte)0);
 
                 // Cross-slot combine, reference shape = the non-Sony
@@ -1315,10 +1321,12 @@ namespace PadForge.Services
             // The main motors a device's Trigger Routing silences, for the
             // rumble a game sends to a virtual DualSense. The providers above
             // apply the same redirect to the rumble they send. The
-            // pass-through lane asks from its own thread.
+            // pass-through lane asks from its own thread. While rumble rests
+            // the game's is silent on both motors.
             UserEffectsDispatcher.MainMotorRedirectProvider = (padIndex, deviceGuid) =>
             {
                 if (_inputManager is not { } manager) return default;
+                if (manager.RumbleRests) return (true, true);
                 manager.GetTriggerRouteMainRedirect(padIndex, deviceGuid, out bool left, out bool right);
                 return (left, right);
             };
@@ -1327,7 +1335,7 @@ namespace PadForge.Services
             // dispatch tick — see SlotRawRumbleProvider docs.
             UserEffectsDispatcher.SlotRawRumbleProvider = padIndex =>
             {
-                if (_inputManager == null) return ((byte)0, (byte)0);
+                if (_inputManager == null || _inputManager.RumbleRests) return ((byte)0, (byte)0);
                 if (padIndex < 0 || padIndex >= InputManager.MaxPads) return ((byte)0, (byte)0);
                 var raw = _inputManager.VibrationStates[padIndex];
                 if (raw == null) return ((byte)0, (byte)0);
@@ -1356,25 +1364,24 @@ namespace PadForge.Services
                 (_inputManager != null && padIndex >= 0 && padIndex < InputManager.MaxPads)
                     ? _inputManager.GetSteeringTrigVib(padIndex) : 0f;
 
-            // Adaptive trigger effects macros play (#531): the slot's store,
-            // and the wake-up that has the dispatcher write a change.
-            UserEffectsDispatcher.MacroTriggerEffectsProvider = padIndex =>
-                (_inputManager != null && padIndex >= 0 && padIndex < InputManager.MaxPads)
-                    ? _inputManager.MacroTriggerEffects[padIndex] : null;
+            // Adaptive trigger effects macros play (#531): the slot's store
+            // while it is shown, and the wake-up that has the dispatcher write
+            // a change.
+            UserEffectsDispatcher.MacroTriggerEffectsProvider = padIndex => _inputManager?.MacroTriggerEffectsShown(padIndex);
             MacroTriggerEffectState.Changed = UserEffectsDispatcher.NotifyModEffectsChanged;
-            // Key colors macros play (#557): the slot's store, and the
-            // wake-up that paints a change.
-            UserEffectsDispatcher.MacroKeyColorsProvider = padIndex =>
-                (_inputManager != null && padIndex >= 0 && padIndex < InputManager.MaxPads)
-                    ? _inputManager.MacroKeyColors[padIndex] : null;
+            // Key colors macros play (#557): the slot's store while it is
+            // shown, and the wake-up that paints a change.
+            UserEffectsDispatcher.MacroKeyColorsProvider = padIndex => _inputManager?.MacroKeyColorsShown(padIndex);
             MacroKeyColorState.Changed = UserEffectsDispatcher.NotifyMacroKeyColorsChanged;
+            // A light bar color a macro set rests with them.
+            DeviceSlotConfig.MacroColorsRest = () => _inputManager?.MacroHoldsRest == true;
             // A shift layer engaging or letting go repaints a keyboard whose
             // key colors differ by layer (#557).
             InputManager.EngagedLayerChanged = UserEffectsDispatcher.NotifyKeyLayersChanged;
 
             UserEffectsDispatcher.SlotImpulseTriggerForDeviceProvider = (padIndex, deviceGuid) =>
             {
-                if (_inputManager == null) return ((byte)0, (byte)0);
+                if (_inputManager == null || _inputManager.RumbleRests) return ((byte)0, (byte)0);
                 if (padIndex < 0 || padIndex >= InputManager.MaxPads) return ((byte)0, (byte)0);
                 if (padIndex >= _mainVm.Pads.Count) return ((byte)0, (byte)0);
                 // No output-VC gate (#102): game-written impulse triggers only arrive
@@ -1745,36 +1752,10 @@ namespace PadForge.Services
             };
             PadForge.ViewModels.PadViewModel.MagCalibrationToggle = ToggleMagCalibration;
 
-            // Aim Engage button gate — reads the named device's
-            // current button state via SourceCoercion's existing bool
-            // reader. The synthetic MappingSource carries just the
-            // device + descriptor; tuning fields don't matter here
-            // because we read at the boolean level.
-            // Reused across polls (mutate-in-place). EvaluateForButtonTarget/ReadAsBool
-            // are pure reads that never retain the source reference, and this provider
-            // is invoked only from the poll thread's engage reads (the gyro / trigger
-            // route / haptic mirror settles plus the mouse-gesture custom activation
-            // composer inside the Step 2 walk, #216, all sequential on that one
-            // thread), non-reentrant. Allocating a
-            // MappingSource per activator per poll was pure GC churn. Kind is
-            // fixed; only Guid/Descriptor change per call. Default DeadZone(50) matches
-            // the threshold arg, Invert(false) matches the old literal.
-            var buttonHeldSynth = new PadForge.Engine.Data.MappingSource { Kind = "Direct" };
-            PadForge.Engine.Common.Mapping.SourceCoercion.ButtonHeldProvider = (deviceGuid, descriptor, slotIndex) =>
-            {
-                if (string.IsNullOrEmpty(descriptor)) return true; // unconfigured = pass-through
-                if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return false;
-                var ud = FindUserDevice(g);
-                // Online only, the rule the mapping path applies and records:
-                // a failed read marks a device offline without clearing its
-                // state, so reading it anyway resurrects whatever was held at
-                // the moment the read failed.
-                if (ud == null || !ud.IsOnline || ud.InputState == null) return false;
-                buttonHeldSynth.DeviceGuid = deviceGuid;
-                buttonHeldSynth.Descriptor = descriptor;
-                return PadForge.Engine.Common.Mapping.SourceCoercion.EvaluateForButtonTarget(
-                    ud.InputState, buttonHeldSynth, 50, slotIndex);
-            };
+            // The activation inputs: the gyro's Activation Button, Trigger
+            // Routing's Activator, the audio's Engage Input and the mouse
+            // gestures' Custom Input.
+            PadForge.Engine.Common.Mapping.SourceCoercion.ButtonHeldProvider = InputManager.ActivationHeld;
 
             // NFC controller-reader providers (issue #241): the Engine
             // wrapper resolves a tag UID and surfaces the tag buttons
@@ -2845,6 +2826,7 @@ namespace PadForge.Services
                 MacroTriggerEffectState.Changed = null;
                 UserEffectsDispatcher.MacroKeyColorsProvider = null;
                 MacroKeyColorState.Changed = null;
+                DeviceSlotConfig.MacroColorsRest = null;
                 InputManager.EngagedLayerChanged = null;
                 UserEffectsDispatcher.TestRumbleTargetGuidProvider = null;
                 UserEffectsDispatcher.SlotBatteryPercentProvider = null;
@@ -3324,14 +3306,15 @@ namespace PadForge.Services
                     {
                         UserDevice ud = FindUserDevice(selected.InstanceGuid);
                         // The marker on the Adaptive Triggers graphs is the
-                        // device's own trigger. The Xbox and PlayStation types
-                        // gave it above, out of their two trigger rows, which
-                        // no other type has.
-                        if (ud?.InputState is { } own
-                            && _inputManager.SlotControllerTypes[i] is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation))
+                        // device's own trigger, at rest while the device is
+                        // gone. The Xbox and PlayStation types gave it above,
+                        // out of their two trigger rows, which no other type
+                        // has.
+                        if (_inputManager.SlotControllerTypes[i] is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation))
                         {
-                            padVm.DeviceLeftTrigger = InputManager.AxisRestsAtZero("Axis 2", ud) ? own.Axis[2] / 65535.0 : 0;
-                            padVm.DeviceRightTrigger = InputManager.AxisRestsAtZero("Axis 5", ud) ? own.Axis[5] / 65535.0 : 0;
+                            var own = ud?.InputState;
+                            padVm.DeviceLeftTrigger = own != null && InputManager.AxisRestsAtZero("Axis 2", ud) ? own.Axis[2] / 65535.0 : 0;
+                            padVm.DeviceRightTrigger = own != null && InputManager.AxisRestsAtZero("Axis 5", ud) ? own.Axis[5] / 65535.0 : 0;
                         }
                         // The device's own touchpad for the Touchpad card's
                         // live view (the sections pass of #574), read as the
@@ -3921,7 +3904,7 @@ namespace PadForge.Services
                         if (ud != null && ud.IsOnline && ud.VendorId == 0x057E
                             && (ud.ProdId == 0x2007 || ud.ProdId == 0x2008 || ud.ProdId == 0x2009)
                             && PadForge.Common.DeviceTransport.IsBluetooth(
-                                ud.DevicePath, ud.VendorId, ud.ProdId))
+                                ud.DevicePath, ud.VendorId, ud.ProdId, ud.SdlGuid))
                         {
                             capable = true;
                             // A peer's live NFC mapping on this shared device
@@ -5454,41 +5437,31 @@ namespace PadForge.Services
             {
                 var remoteItems = new System.Collections.Generic.List<ConsumerButtonDisplayItem>();
                 foreach (var obj in remote.GetDeviceObjects())
-                {
-                    if (!obj.IsButton) continue;
-                    remoteItems.Add(new ConsumerButtonDisplayItem
-                    {
-                        Index = obj.InputIndex,
-                        Name = PadForge.Common.MappingDisplayResolver.LocalizeObjectName(obj.Name),
-                    });
-                }
+                    if (obj.IsButton) remoteItems.Add(ConsumerChip(obj.InputIndex, obj.Name));
                 return remoteItems;
             }
 
             var items = new System.Collections.Generic.List<ConsumerButtonDisplayItem>(
                 PadForge.Engine.Common.ConsumerUsageTable.Fixed.Length);
             for (int i = 0; i < PadForge.Engine.Common.ConsumerUsageTable.Fixed.Length; i++)
-            {
-                items.Add(new ConsumerButtonDisplayItem
-                {
-                    Index = i,
-                    Name = PadForge.Common.MappingDisplayResolver.LocalizeObjectName(
-                        PadForge.Engine.Common.ConsumerUsageTable.Fixed[i].Name),
-                });
-            }
+                items.Add(ConsumerChip(i, PadForge.Engine.Common.ConsumerUsageTable.Fixed[i].Name));
             for (int i = PadForge.Engine.Common.ConsumerUsageTable.Fixed.Length;
                  i < PadForge.Engine.Common.ConsumerUsageTable.TotalSlots; i++)
             {
                 ushort usage = PadForge.Engine.RawInputListener.GetDynamicSlotUsage(i);
                 if (usage == 0) continue; // no oddball usage seen this session
-                items.Add(new ConsumerButtonDisplayItem
-                {
-                    Index = i,
-                    Name = PadForge.Engine.Common.ConsumerUsageTable.DynamicName(usage),
-                });
+                items.Add(ConsumerChip(i, PadForge.Engine.Common.ConsumerUsageTable.DynamicName(usage)));
             }
             return items;
         }
+
+        /// <summary>A Consumer Control button's chip, its name translated the
+        /// way the mapping picker translates it.</summary>
+        private static ConsumerButtonDisplayItem ConsumerChip(int index, string name) => new()
+        {
+            Index = index,
+            Wording = () => PadForge.Common.MappingDisplayResolver.LocalizeObjectName(name),
+        };
 
         private long _lastBatteryUiRefreshTick;
         private long _lastGatedDashboardTick;
@@ -6708,10 +6681,12 @@ namespace PadForge.Services
             for (int i = 0; i < devVm.RawAxes.Count; i++)
             {
                 var item = devVm.RawAxes[i];
-                int slot = item.Index;
-                if ((uint)slot >= (uint)state.Axis.Length) continue;
-                item.RawValue = state.Axis[slot];
-                item.NormalizedValue = state.Axis[slot] / 65535.0;
+                int slot = item.Index, slider = slot - CustomInputState.MaxAxis;
+                var values = slider < 0 ? state.Axis : state.Sliders;
+                int at = slider < 0 ? slot : slider;
+                if ((uint)at >= (uint)values.Length) continue;
+                item.RawValue = values[at];
+                item.NormalizedValue = values[at] / 65535.0;
             }
 
             // Update button states in-place.
@@ -6752,12 +6727,9 @@ namespace PadForge.Services
                     {
                         ushort usage = PadForge.Engine.RawInputListener.GetDynamicSlotUsage(slot);
                         if (usage == 0) break;
-                        devVm.ConsumerButtons.Add(new ConsumerButtonDisplayItem
-                        {
-                            Index = slot,
-                            Name = PadForge.Engine.Common.ConsumerUsageTable.DynamicName(usage),
-                            IsPressed = slot < state.Buttons.Length && state.Buttons[slot],
-                        });
+                        var chip = ConsumerChip(slot, PadForge.Engine.Common.ConsumerUsageTable.DynamicName(usage));
+                        chip.IsPressed = slot < state.Buttons.Length && state.Buttons[slot];
+                        devVm.ConsumerButtons.Add(chip);
                     }
                 }
             }
@@ -7105,8 +7077,14 @@ namespace PadForge.Services
                     // deadband measured from that target's own rest: 1500 of
                     // 32767 is 4.6 percent of full scale, and 2 of the control
                     // change's 64-count half-range is 4.7 percent.
+                    // A place on the touchpad stays where the finger left it, so
+                    // its row is lit while that finger is down.
                     bool isMidiCc = target.StartsWith("MidiCC", StringComparison.Ordinal);
-                    mapping.IsInputActive = mapping.IsTargetDiscrete
+                    mapping.IsInputActive = mapping.IsTouchpadAxisTarget
+                        ? target is "TouchpadX2" or "TouchpadY2"
+                            ? _inputManager.CombinedTouchpadStates[padIndex].Down1
+                            : _inputManager.CombinedTouchpadStates[padIndex].Down0
+                        : mapping.IsTargetDiscrete
                         ? combined.Value != 0
                         : isMidiCc
                             ? Math.Abs(combined.Value - 64) > 2
@@ -7503,20 +7481,6 @@ namespace PadForge.Services
         private static bool PovInDirection(int centidegrees, string dir)
             => PadForge.Engine.Common.Mapping.SourceCoercion.PovMatches(centidegrees, dir);
 
-        /// <summary>A descriptor without the legacy flag before it: "IH",
-        /// "I" (inverted) or "H" (half).</summary>
-        private static string StripInputFlags(string s)
-        {
-            if (s.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                return s.Substring(2);
-            if (s.StartsWith("I", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1])
-                && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-                return s.Substring(1);
-            if (s.StartsWith("H", StringComparison.OrdinalIgnoreCase) && s.Length > 1 && !char.IsDigit(s[1]))
-                return s.Substring(1);
-            return s;
-        }
-
         /// <summary>Where an axis or a slider is in a device's state, as
         /// <see cref="ReadMappedValue"/> reads it: its index among the axes,
         /// or among the sliders when <paramref name="slider"/> is set. A
@@ -7527,7 +7491,8 @@ namespace PadForge.Services
             slider = false;
             if (string.IsNullOrEmpty(descriptor)) return -1;
             string canonical = PadForge.Engine.Common.Mapping.SourceCoercion.ResolveGamepadAlias(descriptor) ?? descriptor;
-            string[] parts = StripInputFlags(canonical.Trim()).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(canonical.Trim(), out _, out _)
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length < 2 || !int.TryParse(parts[1], out int index) || index < 0) return -1;
             if (parts[0].Equals("axis", StringComparison.OrdinalIgnoreCase))
                 return index < CustomInputState.MaxAxis ? index : -1;
@@ -7548,7 +7513,7 @@ namespace PadForge.Services
             if (string.IsNullOrEmpty(descriptor))
                 return 0;
 
-            string s = StripInputFlags(descriptor.Trim());
+            string s = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor.Trim(), out _, out _);
 
             // Touchpad descriptors: "Touchpad N Finger M X/Y/Down" or "Touchpad N Click".
             if (s.StartsWith("Touchpad", StringComparison.Ordinal))
@@ -8651,9 +8616,13 @@ namespace PadForge.Services
                 }
             }
 
-            // A press is waited for to replace the input its row holds now.
+            // A press is waited for to replace the input its row holds now,
+            // or that of one added to it, told from others like it by its
+            // place among them.
             var recording = padVm.Mappings.FirstOrDefault(m => m.RecordsAnySource);
             string recorded = recording?.InputsKey;
+            var line = recording?.ExtraSources.FirstOrDefault(s => s?.IsRecording == true);
+            int place = line == null ? 0 : recording.ExtraSources.TakeWhile(s => s != line).Count(s => line.ReadsAs(s));
 
             foreach (var mapping in padVm.Mappings)
             {
@@ -8763,8 +8732,11 @@ namespace PadForge.Services
             }
 
             // Other inputs came with a paste, a profile or a layer, and the
-            // press would replace those.
-            if (recording != null && recording.InputsKey != recorded) recording.StopRecording(anySource: true);
+            // press would replace those. The added inputs were made anew, so
+            // the recording of one goes on for the one in its place.
+            if (recording != null && (recording.InputsKey != recorded
+                || line != null && Views.PadPage.Recorder?.GoOnFor(line, recording.ExtraSources.Where(line.ReadsAs).ElementAtOrDefault(place)) != true))
+                recording.RaiseStopRecording();
 
             // Mappings now mirror the slot's authoritative MappingSet. Clears the
             // stale flag so SaveViewModelToPadSetting may persist mappings again
@@ -9057,7 +9029,9 @@ namespace PadForge.Services
         /// straight from the active profile's PadSetting (issue #200), without
         /// depending on the engine being started. Used by both the runtime
         /// provider and the mapping-picker build so the two agree. Returns
-        /// Default() when nothing is stored for the pair.</summary>
+        /// Default() when nothing is stored for the pair, and a copy where the
+        /// stored Custom Input is read by another text
+        /// (InputManager.AnyDevicePress).</summary>
         private static PadForge.Engine.Mouse.MouseGestureSettings ResolveMouseGestureSettingsForSlot(
             int slotIndex, System.Guid deviceGuid)
         {
@@ -9085,7 +9059,13 @@ namespace PadForge.Services
                 if (entry == null) continue;
                 if (!string.Equals(entry.DeviceGuid, guidStr, StringComparison.OrdinalIgnoreCase))
                     continue;
-                return entry.Settings ?? PadForge.Engine.Mouse.MouseGestureSettings.Default();
+                var stored = entry.Settings;
+                if (stored == null) return PadForge.Engine.Mouse.MouseGestureSettings.Default();
+                string press = InputManager.AnyDevicePress(stored.CustomEngageDeviceGuid, stored.CustomEngageButton);
+                if (press == stored.CustomEngageButton) return stored;
+                var read = stored.Clone();
+                read.CustomEngageButton = press;
+                return read;
             }
             return PadForge.Engine.Mouse.MouseGestureSettings.Default();
         }
@@ -9608,7 +9588,7 @@ namespace PadForge.Services
             // the rows.
             var landing = copiedFrom is { } copied ? LandingOf(copied, SlotLayoutOf(padVm)) : RawLanding.AsTheyStand;
             if (landing != RawLanding.AsTheyStand
-                && SettingsManager.MoveRawEntries(ps, EntryMoveOf(copiedFrom.Value, SlotLayoutOf(padVm))))
+                && SettingsManager.MoveRawEntries(ps, EntryMoveOf(copiedFrom.Value, SlotLayoutOf(padVm), padIndex, targetGuid, ps)))
                 us.PadSettingChecksum = ps.PadSettingChecksum;
 
             // Multi-source rows only round-trip when source and target
@@ -9928,11 +9908,11 @@ namespace PadForge.Services
         public static Engine.Data.MappingSet CloneMappingSetDeep(Engine.Data.MappingSet src)
         {
             if (src == null) return null;
-            // Profile-apply lane of the raw-grammar migration: profiles
-            // saved before the rename carry legacy targets; the source
-            // normalizes in place (idempotent) so the clone below copies
-            // current grammar.
-            PadForge.Engine.Data.MappingSetMigrator.NormalizeRawSurfaceTargets(src);
+            // Profile-apply lane of the rows' migration: a profile saved
+            // earlier carries old names, and the source is brought up to
+            // date in place (idempotent) so the clone below copies the
+            // current ones.
+            PadForge.Engine.Data.MappingSetMigrator.UpgradeStoredRows(src);
             var copy = new Engine.Data.MappingSet
             {
                 // Workshop-import ownership survives profile snapshot / apply
@@ -10186,9 +10166,10 @@ namespace PadForge.Services
         /// <param name="wire">The move the copied pairs owe where the copy
         /// came whole from another wire of the same pads
         /// (<see cref="WireMoveOf"/>): a raw slot's pairs name their buttons
-        /// by wire index.</param>
+        /// by wire index. They follow the slot's rows, which have landed
+        /// (SettingsManager.MoveAfterRows).</param>
         public static void ApplySlotSetExtrasJson(int padIndex, string json, bool sameLayout,
-            Func<string, string> wire = null)
+            Models2D.NintendoPreviewMap.WireMove wire = null)
         {
             if (string.IsNullOrEmpty(json)) return;
             var sets = SettingsManager.SlotMappingSets;
@@ -10205,7 +10186,9 @@ namespace PadForge.Services
             if (sameLayout)
             {
                 ms.SocdMode = snap.SocdMode ?? "";
-                ms.SocdPairs = (wire != null ? SettingsManager.MoveSocdPairs(snap.SocdPairs, wire) : snap.SocdPairs) ?? "";
+                ms.SocdPairs = (wire != null
+                    ? SettingsManager.MoveSocdPairs(snap.SocdPairs, SettingsManager.MoveAfterRows(wire, ms.Rows))
+                    : snap.SocdPairs) ?? "";
             }
             ms.KeepAwakeEnabled = snap.KeepAwakeEnabled;
             ms.KeepAwakeAxis = snap.KeepAwakeAxis ?? "";
@@ -10414,25 +10397,22 @@ namespace PadForge.Services
                && LandingOf(from, to) != RawLanding.ByPlacement;
 
         /// <summary>The move a table copied whole owes its raw names
-        /// (<see cref="RawLanding.ByRole"/>): a raw target's name on the
-        /// target slot's wire, null where that wire has no such control.
-        /// Null when the copy owes none.</summary>
-        internal static Func<string, string> WireMoveOf(SlotLayout from, SlotLayout to)
-        {
-            if (LandingOf(from, to) != RawLanding.ByRole) return null;
-            string fromWire = from.ProfileId, toWire = to.ProfileId;
-            return name => Models2D.NintendoPreviewMap.TranslateRawTarget(name, fromWire, toWire);
-        }
+        /// (<see cref="RawLanding.ByRole"/>), from the copied slot's wire onto
+        /// the target slot's. Null when the copy owes none.</summary>
+        internal static Models2D.NintendoPreviewMap.WireMove WireMoveOf(SlotLayout from, SlotLayout to)
+            => LandingOf(from, to) == RawLanding.ByRole ? new(from.ProfileId, to.ProfileId) : null;
 
         /// <summary>The move a copied device's own raw entries owe: by role
-        /// with a table copied whole (<see cref="WireMoveOf"/>), by
-        /// placement with one whose Base rows land that way
+        /// with a table copied whole (<see cref="WireMoveOf"/>), after the rows
+        /// of the target slot, which have landed (SettingsManager.MoveAfterRows),
+        /// by placement with one whose Base rows land that way
         /// (<see cref="TranslateTarget"/>). Null when they stand as they
         /// are.</summary>
-        private static Func<string, string> EntryMoveOf(SlotLayout from, SlotLayout to)
+        private static Func<string, string> EntryMoveOf(SlotLayout from, SlotLayout to, int padIndex, Guid device, PadSetting own)
             => LandingOf(from, to) switch
             {
-                RawLanding.ByRole => WireMoveOf(from, to),
+                RawLanding.ByRole => SettingsManager.MoveAfterRows(WireMoveOf(from, to),
+                    SettingsManager.SlotMappingSets?.ElementAtOrDefault(padIndex)?.Rows, device, own),
                 RawLanding.ByPlacement => name => TranslateTarget(name, from, to),
                 _ => null,
             };
@@ -10596,12 +10576,15 @@ namespace PadForge.Services
         /// <summary>The copied slot's Base rows under the target's names
         /// for their controls (<see cref="TranslateRow"/>), in the order they
         /// land. Where two land on one control, the first with a source
-        /// keeps it. New rows: the copied ones are left as they
-        /// were.</summary>
+        /// keeps it. On the place two controls share a row is the right
+        /// stick's click, the only one of the two another layout has, and it
+        /// says so for a later change of preset (MappingRow.CameFrom). New
+        /// rows: the copied ones are left as they were.</summary>
         private static List<MappingRow> TranslatedBaseRows(IList<MappingRow> rows, SlotLayout from, SlotLayout to, int padIndex)
         {
             var translated = new List<MappingRow>();
             var landed = new Dictionary<string, int>(StringComparer.Ordinal);
+            var shared = to.HasRoles ? Models2D.NintendoPreviewMap.SharedPlaceOf(to.ProfileId) : null;
             foreach (var r in rows)
             {
                 if (r == null || !IsBaseRow(r)) continue;
@@ -10609,6 +10592,8 @@ namespace PadForge.Services
                 // A motion row emptied by the retarget is left out, as on a
                 // shared layout: an empty one would switch the channel off.
                 if (rc == null || LostEveryMotionInput(r, rc)) continue;
+                if (rc.Target == shared?.Raw) rc.KeepControl(shared.Shares);
+                else rc.CameFrom = null;
                 if (!landed.TryGetValue(rc.Target, out int at))
                 {
                     landed[rc.Target] = translated.Count;
@@ -10789,7 +10774,7 @@ namespace PadForge.Services
                 bool slider = type == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.Slider;
                 if (!slider && type != PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.Axis) continue;
 
-                RestsOn(source, padIndex, ref slotDevices, out bool atZero, out bool inMiddle);
+                RestsOn(source.Descriptor, source.DeviceGuid, padIndex, ref slotDevices, out bool atZero, out bool inMiddle);
                 if (copiedRestsInMiddle ? !inMiddle : !atZero || source.Invert) continue;
                 if (!slider)
                 {
@@ -10811,21 +10796,22 @@ namespace PadForge.Services
             return !dropped || HasSource(rc);
         }
 
-        /// <summary>Where an axis source rests on the target slot, on the
-        /// devices it reads: its own controller, or for "(Any Device)" each
+        /// <summary>Where an axis rests on the slot, on the devices a source
+        /// reads it from: its own controller, or for "(Any Device)" each
         /// controller on the slot (Common.Input.InputManager.AxisRestsAtZero
         /// for each, the rule the engine and the recorder share). A slider
-        /// rests at zero on every device.</summary>
-        private static void RestsOn(MappingSource source, int padIndex, ref List<UserDevice> slotDevices,
+        /// rests at zero on every device. <paramref name="slotDevices"/> keeps
+        /// the slot's devices for the caller's next source.</summary>
+        internal static void RestsOn(string descriptor, string deviceGuid, int padIndex, ref List<UserDevice> slotDevices,
             out bool atZero, out bool inMiddle)
         {
             atZero = inMiddle = false;
             IReadOnlyList<UserDevice> devices;
-            if (!string.IsNullOrEmpty(source.DeviceGuid))
+            if (!string.IsNullOrEmpty(deviceGuid))
             {
                 devices = new[]
                 {
-                    Guid.TryParse(source.DeviceGuid, out var guid) ? SettingsManager.FindDeviceByInstanceGuid(guid) : null,
+                    Guid.TryParse(deviceGuid, out var guid) ? SettingsManager.FindDeviceByInstanceGuid(guid) : null,
                 };
             }
             else
@@ -10841,7 +10827,7 @@ namespace PadForge.Services
             }
             foreach (var device in devices)
             {
-                if (Common.Input.InputManager.AxisRestsAtZero(source.Descriptor, device)) atZero = true;
+                if (Common.Input.InputManager.AxisRestsAtZero(descriptor, device)) atZero = true;
                 else inMiddle = true;
             }
         }
@@ -11135,7 +11121,7 @@ namespace PadForge.Services
         /// (<see cref="WireMoveOf"/>): its rows, on every layer, and the
         /// buttons its SOCD pairs name move by role before the table is
         /// installed.</summary>
-        public static void ReplaceSlotMappingSet(int targetSlot, int sourceSlot, Func<string, string> wire = null)
+        public static void ReplaceSlotMappingSet(int targetSlot, int sourceSlot, Models2D.NintendoPreviewMap.WireMove wire = null)
         {
             var sets = SettingsManager.SlotMappingSets;
             if (sets == null) return;
@@ -11220,7 +11206,7 @@ namespace PadForge.Services
             if (wire != null)
             {
                 copy.Rows = SettingsManager.MoveRawRows(copy.Rows, wire);
-                copy.SocdPairs = SettingsManager.MoveSocdPairs(copy.SocdPairs, wire) ?? "";
+                copy.SocdPairs = SettingsManager.MoveSocdPairs(copy.SocdPairs, SettingsManager.MoveAfterRows(wire, copy.Rows)) ?? "";
             }
             sets[targetSlot] = copy;
 
@@ -11365,23 +11351,8 @@ namespace PadForge.Services
             // just swapped to the new device's per-device entry inside
             // BindDeviceConfigForDevice. Re-attach the slot's dispatcher
             // so it follows the new anchor (and re-subscribes its inner
-            // OnConfigChanged to the right instance). Both dispatcher
-            // owners need this: HM-backed slots keep theirs inside the
-            // HM VC, KBM / MIDI slots inside Step 5's parallel array.
-            // Same if / else split as the create-time attach.
-            if (_inputManager != null && padVm.PadIndex >= 0 && padVm.PadIndex < InputManager.MaxPads)
-            {
-                var anchor = padVm.DeviceConfig;
-                if (anchor != null)
-                {
-                    var vcs = _inputManager.GetVirtualControllers();
-                    if (vcs != null && padVm.PadIndex < vcs.Length
-                        && vcs[padVm.PadIndex] is HMaestroVirtualController hmVc)
-                        hmVc.AttachDeviceConfig(anchor);
-                    else
-                        _inputManager.AttachNonHmDeviceConfig(padVm.PadIndex, anchor);
-                }
-            }
+            // OnConfigChanged to the right instance).
+            _inputManager?.AttachDeviceConfig(padVm.PadIndex, padVm.DeviceConfig);
 
             // Steering is per assigned device: each source reads the selected device's live
             // StickConfigs or another device's PadSetting. Re-stamp the in-memory MappingSet
@@ -11658,7 +11629,9 @@ namespace PadForge.Services
         /// completed whichever way the switch stands when the port comes
         /// back. A Wii Remote assigned with nothing plugged into it comes here
         /// too: SDL lists it again with its Nunchuk or Classic
-        /// Controller.</summary>
+        /// Controller. A port whose rows are from before PadForge noted their
+        /// controller takes the one in it now
+        /// (<see cref="DeviceService.NoteMappedFor"/>).</summary>
         private void CompleteOwedBlissBoxMappings()
         {
             var placed = new List<(UserDevice Device, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap Map)>();
@@ -11680,6 +11653,9 @@ namespace PadForge.Services
                     _settingsService?.MarkDirty();
                     if (mapped) RefreshAfterDeviceAssignmentChange();
                 }
+                bool noted = false;
+                foreach (var (device, map) in placed) noted |= DeviceService.NoteMappedFor(device, map);
+                if (noted) _settingsService?.MarkDirty();
             }
             catch { /* the port keeps whatever it had */ }
         }
@@ -11704,6 +11680,32 @@ namespace PadForge.Services
                 if (filled != null)
                     foreach (int slot in filled)
                         if (slot < _mainVm.Pads.Count) _mainVm.Pads[slot].RebuildMappings();
+            }
+            catch { /* the next device walk asks again */ }
+        }
+
+        /// <summary>Maps what a device on a slot has gained since it was
+        /// assigned, as an assignment made now would: controls it did not list
+        /// then (<see cref="DeviceService.MapAddedInputs"/>) and a motion
+        /// sensor (<see cref="SettingsService.LacksMotionRows"/>). The grids'
+        /// pending edits are flushed first, so a row the user emptied a moment
+        /// ago stays empty. One look over the slots and their devices when
+        /// nothing came.</summary>
+        private void MapWhatDevicesGained()
+        {
+            try
+            {
+                if (_settingsService == null) return;
+                bool controls = DeviceService.AnyAddedInputs(), motion = _settingsService.LacksMotionRows();
+                if (!controls && !motion) return;
+                _settingsService.FlushPendingDeviceEdits();
+                bool mapped = controls && DeviceService.MapAddedInputs(slot =>
+                {
+                    var pad = _mainVm.Pads[slot];
+                    return (pad.OutputType, pad.ProfileId, pad.ExtendedConfig);
+                });
+                if (mapped || motion) RefreshAfterDeviceAssignmentChange();
+                _settingsService.MarkDirty();
             }
             catch { /* the next device walk asks again */ }
         }
@@ -11943,10 +11945,11 @@ namespace PadForge.Services
                 RefreshVoiceObjects();
                 RefreshChatObjects();
                 UpdatePadDeviceInfo();
-                // A profile shortcut's Device box names its device as
-                // connected or not (ProfileShortcutViewModel.ChoiceName).
-                foreach (var shortcut in _mainVm.Settings.ProfileShortcuts)
-                    shortcut.RefreshDeviceNames();
+                // A macro's inputs and a profile shortcut's keys have the names
+                // a device that connected gives them, and the shortcut's Device
+                // box names its device as connected or not
+                // (ProfileShortcutViewModel.ChoiceName).
+                NameMacroInputsAgain();
                 // Before the offers, which are for controllers nothing uses.
                 GiveWatchersControllers();
                 // After the rosters, so "slot has devices" and "already on
@@ -11967,6 +11970,9 @@ namespace PadForge.Services
                 // A plain DualShock 3 slot's pressure the settings load could
                 // not read from a saved record, now that the pad is here.
                 CompleteOwedDualShock3Pressure();
+                // The Touch Controller's next pad, a phone that has begun to
+                // send its motion.
+                MapWhatDevicesGained();
 
                 // Persist only when the device registry ACTUALLY changed.
                 //
@@ -13857,6 +13863,7 @@ namespace PadForge.Services
         private async Task PollCodeRendezvousAsync()
         {
             if (System.Threading.Interlocked.Exchange(ref _rdvPolling, 1) != 0) return;
+            bool reading = true;
             try
             {
                 var store = _dhtStore;
@@ -13880,6 +13887,8 @@ namespace PadForge.Services
                 string callKey = Convert.ToHexString(call.CallerFingerprintPrefix) + ":" + seq;
                 if (string.Equals(_lastHandledCall, callKey, StringComparison.Ordinal)) return;
                 _lastHandledCall = callKey;
+                System.Threading.Interlocked.Exchange(ref _rdvPolling, 0);
+                reading = false;
 
                 var nonce = PadForge.Engine.RemoteLink.LinkCode.TwoWayPunchNonce(identity.Fingerprint, call.CallerFingerprintPrefix);
                 bool asInitiator = PadForge.Engine.RemoteLink.LinkCode.IsHandshakeInitiator(identity.Fingerprint, call.CallerFingerprintPrefix);
@@ -13887,21 +13896,15 @@ namespace PadForge.Services
                     $"RDV call RECEIVED from {Convert.ToHexString(call.CallerFingerprintPrefix)} " +
                     $"endpoints=[{string.Join(",", call.Candidates)}] -> punching back");
 
+                // A caller that finds no direct path (CGNAT on either side) goes on
+                // to the relay this PC's code names, where StartCodeRelayListener
+                // waits for it.
                 var expose = BuildExposedDevices();
-                bool punched = await server.ConnectByPunchAsync(call.Candidates, nonce, asInitiator, expose,
-                    punchTimeout: TimeSpan.FromSeconds(15)).ConfigureAwait(false);
-                if (!punched && call.RelayKey != null)
-                {
-                    // No direct path (CGNAT on either side). The caller armed
-                    // the relay lane and published its relay key, so join its
-                    // relay, announce ourselves, and handshake through it.
-                    PadForge.Engine.SdlDiagLog.WriteLine("RDV punch failed -> relay lane via " + (call.RelayHost ?? "(default)"));
-                    await server.ConnectByRelayAsync(call.RelayHost, call.RelayKey, nonce, asInitiator, expose,
-                        timeout: TimeSpan.FromSeconds(60)).ConfigureAwait(false);
-                }
+                await server.CallByPunchAsync(call.Candidates, nonce, asInitiator, expose,
+                    punchTimeout: TimeSpan.FromSeconds(15), issuedAt: call.IssuedAt).ConfigureAwait(false);
             }
             catch (Exception ex) { PadForge.Engine.SdlDiagLog.WriteLine("RDV poll failed: " + ex.Message); }
-            finally { System.Threading.Interlocked.Exchange(ref _rdvPolling, 0); }
+            finally { if (reading) System.Threading.Interlocked.Exchange(ref _rdvPolling, 0); }
         }
 
         /// <summary>This PC's real LAN address for the same-network punch
@@ -14036,18 +14039,19 @@ namespace PadForge.Services
                         // Not yet paired — list it under the paired manager with a Pair button.
                         nearbyUnpaired.Add(new ViewModels.RemoteLinkNearbyPeer(p.Name, hostPort, p.FingerprintHex, false, connected, OnUserCallsPeer));
                 }
-                _mainVm.Settings.SetNearbyUnpaired(nearbyUnpaired);
-                _mainVm.Settings.UpdatePeerOnlineStatus(connectedFps);
-                _mainVm.Settings.UpdatePeerReachability(reachable);
                 // A host name was just learned -> persist it + rebuild so the new name + default
                 // show. The Save runs here on the UI thread, not on the background discovery
                 // thread (an off-thread Save races the UI-thread save and reads VM
-                // collections off-thread) (#138 F09).
+                // collections off-thread) (#138 F09). A row made anew has no address, so
+                // this comes before the rows are told where each PC is.
                 if (trustDirty)
                 {
                     try { _settingsService?.Save(); } catch { }
                     _mainVm.Settings.RefreshTrustedPeers(trust?.Peers, connectedFps);
                 }
+                _mainVm.Settings.SetNearbyUnpaired(nearbyUnpaired);
+                _mainVm.Settings.UpdatePeerOnlineStatus(connectedFps);
+                _mainVm.Settings.UpdatePeerReachability(reachable);
             });
         }
 
@@ -14099,6 +14103,9 @@ namespace PadForge.Services
 
         private void StopRemoteLink()
         {
+            // First, while the link still carries a frame: what plays on the
+            // devices of other PCs is told to stop, and the senders go.
+            RemoteLinkOutputRouter.StopEverything(UserEffectsDispatcher.StopPadsOnOtherPcs);
             _remoteLinkStream?.Dispose();
             _remoteLinkStream = null;
             _remoteLinkSyncTimer?.Dispose();
@@ -14133,12 +14140,6 @@ namespace PadForge.Services
                 ReportRemoteLinkShared();
                 _remoteDeltaAccs.Clear();
             }
-            RemoteLinkOutputRouter.SendOutput = null;
-            RemoteLinkOutputRouter.SendSourceDemand = null;
-            RemoteLinkOutputRouter.SendAudio = null;
-            RemoteLinkOutputRouter.SendScopedOutput = null;
-            RemoteLinkOutputRouter.SendScopedAudio = null;
-            RemoteLinkOutputRouter.SendScopedDemand = null;
             RemoteLinkOutputRouter.Clear();
             _remoteWheelOneShot.Clear();
             if (_linkDiscovery != null)
@@ -14297,7 +14298,10 @@ namespace PadForge.Services
         {
             try
             {
+                if (pending.Over.IsCancellationRequested) return (false, false, false);
                 var dlg = new Views.RemoteLinkPairDialog(pending.Sas, pending.PeerFingerprintHex);
+                // The other PC can say no or leave first.
+                using var over = pending.Over.Register(() => _dispatcher.BeginInvoke(() => dlg.Close()));
                 opening?.Invoke(dlg);
                 var owner = System.Windows.Application.Current?.MainWindow;
                 if (owner != null && owner.IsLoaded) dlg.Owner = owner;
@@ -14379,9 +14383,9 @@ namespace PadForge.Services
 
                 await PublishCodeCallRequestAsync(entry, server);
 
-                bool ok = await server.ConnectByPunchAsync(candidates, nonce, asInitiator, expose,
-                    punchTimeout: TimeSpan.FromSeconds(20));
-                if (!ok)
+                var end = await server.CallByPunchAsync(candidates, nonce, asInitiator, expose,
+                    punchTimeout: DirectWait);
+                if (end == LinkServer.CallEnd.NotReached)
                 {
                     // No direct path. Dial the relay identity the HOST'S CODE
                     // derives. Deterministic: both sides compute it from the
@@ -14390,9 +14394,10 @@ namespace PadForge.Services
                     // case work regardless of ISP or NAT type.
                     var rdv = PadForge.Engine.RemoteLink.Dht.CodeRendezvous.DeriveRelay(entry);
                     if (rdv != null)
-                        ok = await server.ConnectByCodeRelayAsync(rdv, expose, TimeSpan.FromSeconds(45));
+                        end = await server.CallByCodeRelayAsync(rdv, expose, TimeSpan.FromSeconds(45), sharedNonce: nonce);
                 }
-                if (!ok)
+                // After an answer the line has the reason already.
+                if (end == LinkServer.CallEnd.NotReached)
                     _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkStatus = Strings.Instance.RemoteLink_StatusPunchFailed);
                 return;
             }
@@ -14400,7 +14405,11 @@ namespace PadForge.Services
             string host = entry;
             int port = _mainVm.Dashboard.RemoteLinkPort;
             int colon = host.LastIndexOf(':');
-            if (colon > 0 && int.TryParse(host.Substring(colon + 1), out int p)) { host = host.Substring(0, colon); port = p; }
+            if (colon > 0 && int.TryParse(host.Substring(colon + 1), out int p) && p is > 0 and <= System.Net.IPEndPoint.MaxPort)
+            {
+                host = host.Substring(0, colon);
+                port = p;
+            }
 
             _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkStatus = string.Format(Strings.Instance.RemoteLink_StatusConnecting, host, port));
             await server.ConnectAsync(host, port, expose);
@@ -14420,6 +14429,25 @@ namespace PadForge.Services
             for (int i = 0; i < span; i++) axes[i] = i;
             return axes;
         }
+
+        /// <summary>The axes a device ships: the ones it reads, and behind a
+        /// joystick's own the relative ones DirectInput left out, at the
+        /// numbers the device's own row lists them at
+        /// (SdlDeviceWrapper.GetDeviceObjects). Its frames bring how far those
+        /// have gone (<see cref="AddRelativeTotals"/>).</summary>
+        private static int[] SharedAxes(UserDevice ud, ISdlInputDevice dev)
+        {
+            int[] axes = RawModeAxes(ud, dev) ?? dev.SupportedAxisIndices;
+            if (dev is not SdlDeviceWrapper sdl || sdl.GamepadHandle != IntPtr.Zero) return axes;
+            int leftOut = Math.Min(RelativeHidAxes.LeftOutRelative(sdl.SdlDevicePath, sdl.RawAxisCount),
+                CustomInputState.MaxAxis - sdl.RawAxisCount);
+            return leftOut > 0 ? [.. axes, .. Enumerable.Range(sdl.RawAxisCount, leftOut)] : axes;
+        }
+
+        /// <summary>The button twin of <see cref="RawModeAxes"/>: the
+        /// joystick's own buttons, the ones the Devices page shows.</summary>
+        private static int[] RawModeButtons(UserDevice ud, ISdlInputDevice dev)
+            => ud.ForceRawJoystickMode && dev.GamepadHandle != IntPtr.Zero ? ResolveButtonIndices(ud) : null;
 
         /// <summary>The device class a peer's copy of the row takes. A pad
         /// SDL opened as its gamepad and its owner reads raw (Force Raw
@@ -14527,6 +14555,7 @@ namespace PadForge.Services
                                 // And the names a program gave its device (#600).
                                 || devType == InputDeviceType.Program)
                                 try { objects = dev.GetDeviceObjects(); } catch { }
+                            int[] axes = SharedAxes(ud, dev);
                             var info = new RemotePeerDeviceInfo
                             {
                                 Slot = slot,
@@ -14543,8 +14572,8 @@ namespace PadForge.Services
                                 // standardized 22-slot space for every SDL
                                 // gamepad, so without this the consumer listed
                                 // slots the pad does not physically have.
-                                SupportedButtonIndices = dev.SupportedButtonIndices,
-                                SupportedAxisIndices = RawModeAxes(ud, dev) ?? dev.SupportedAxisIndices,
+                                SupportedButtonIndices = RawModeButtons(ud, dev) ?? dev.SupportedButtonIndices,
+                                SupportedAxisIndices = axes,
                                 SdlGuid = dev.SdlGuid,
                                 RawAxisCount = dev.RawAxisCount,
                                 HasExtraGenericAxes = dev.HasExtraGenericAxes,
@@ -14578,7 +14607,7 @@ namespace PadForge.Services
                                 // so advertising it invited perpetual demand traffic
                                 // for sources that can never fire.
                                 HasNfcReader = ud.HasNfcReader
-                                    && PadForge.Common.DeviceTransport.IsBluetooth(ud.DevicePath, ud.VendorId, ud.ProdId),
+                                    && PadForge.Common.DeviceTransport.IsBluetooth(ud.DevicePath, ud.VendorId, ud.ProdId, ud.SdlGuid),
                                 HasTouchpad = dev.HasTouchpad,
                                 NumTouchpads = dev.NumTouchpads,
                                 TouchpadFingerCounts = dev.TouchpadFingerCounts,
@@ -14620,6 +14649,16 @@ namespace PadForge.Services
                                 // And a Wii Balance Board's own calibration, or
                                 // the peer weighs its raw counts (#146).
                                 BalanceCalibration = dev.BalanceCalibration,
+                                // What the reader here knows of the device and
+                                // nothing above says.
+                                ReadsSidewaysWheel = dev.ReadsSidewaysWheel,
+                                LabelFamily = (byte)(InputManager.LabelsOf(dev) is { } letters ? (int)letters + 1 : 0),
+                                OwnsButtonSixteen = dev is PadForge.Engine.ProgramDevice program
+                                    && PadForge.Engine.ProgramDevice.OwnsButtonSixteen(program.Shape),
+                                // A joystick's frames have them (AddRelativeTotals).
+                                SendsRelativeTotals = devType != InputDeviceType.Mouse && devType != InputDeviceType.Keyboard
+                                    && (dev.RawAxisCount > 0 || dev.NumAxes > 0 || axes is { Length: > 0 })
+                                    && !InputManager.InSdlGamepadLayout(ud.ForceRawJoystickMode, dev, dev.GetInputDeviceType()),
                             };
                             list.Add(info);
                             // Reuse the device's delta accumulator across
@@ -14656,6 +14695,11 @@ namespace PadForge.Services
                     {
                         RemoteLinkOutputRouter.ReleaseDevice(old.ud.DevicePath);
                         UserEffectsDispatcher.NoteDeviceUnshared(old.ud.InstanceGuid);
+                        if (old.source != null)
+                        {
+                            PsMoveDirectService.ForgetLinked(old.source.SdlInstanceId);
+                            Ds3DirectService.ForgetLinked(old.source.SdlInstanceId);
+                        }
                     }
                 _remoteLinkExposed.Clear();
                 _remoteLinkExposed.AddRange(sources);
@@ -14719,6 +14763,23 @@ namespace PadForge.Services
             foreach (var e in _remoteLinkExposedSnapshot) e.acc.Discard();
         }
 
+        /// <summary>Gives a shared controller's frame how far its relative axes
+        /// have gone (#600), which the other PC has no reports to read from.
+        /// SDL's axis holds the last movement alone. A device SDL opened as a
+        /// gamepad has none here either
+        /// (<see cref="InputManager.RelativeAxisTotal"/>). An axis DirectInput
+        /// left out has no reading, and a stick takes the 0 in its place for
+        /// one end, so it goes out at the codec's rest for its number.</summary>
+        internal static void AddRelativeTotals(CustomInputState frame, ISdlInputDevice source)
+        {
+            if (source is not SdlDeviceWrapper sdl || sdl.GamepadHandle != IntPtr.Zero) return;
+            frame.RelativeTotals = RelativeHidAxes.TotalsOf(sdl.SdlDevicePath, sdl.RawAxisCount)
+                ?? RelativeHidAxes.TotalsOf(sdl.DevicePath, sdl.RawAxisCount);
+            if (frame.RelativeTotals == null) return;
+            for (int i = sdl.RawAxisCount; i < CustomInputState.MaxAxis; i++)
+                if (frame.RelativeTotals[i] != CustomInputState.NoTotal) frame.Axis[i] = CustomInputStateCodec.AxisNeutral(i);
+        }
+
         private void RemoteLinkStreamTick()
         {
             var server = _linkServer;
@@ -14742,6 +14803,7 @@ namespace PadForge.Services
                 if (snap == null || !e.ud.IsOnline) continue;
                 var s = snap.Clone();
                 e.acc.DrainInto(s, ReadsAsMouse(e.source));
+                AddRelativeTotals(s, e.source);
                 var caps = new CustomInputStateCodec.Caps(e.source.HasGyro, e.source.HasAccel, e.source.HasAccelAux, e.source.HasGyroAux);
                 server.PushLocalFrame(recipients, e.info.PeerLocalDeviceId, s, caps, ts);
             }
@@ -14882,7 +14944,7 @@ namespace PadForge.Services
                     && !v.HasDirectionalData && !v.HasConditionData,
                 OutputEffectCodec.Kind.HapticTone => effect.HapticToneAmp <= 0f,
                 OutputEffectCodec.Kind.Wheel => !effect.Wheel.HasCond && effect.Wheel.Force == 0
-                    && effect.Wheel.Peak == 0 && effect.Wheel.Centering.IsEmpty,
+                    && effect.Wheel.Peak == 0 && effect.Wheel.Wave.Peak == 0 && effect.Wheel.Centering.IsEmpty,
                 _ => false,
             };
 
@@ -14927,6 +14989,17 @@ namespace PadForge.Services
                 // would be left to release what it wrote.
                 if (!RemoteLinkOutputRouter.ClaimOutput(ud?.DevicePath ?? source.DevicePath, peerFingerprint)) return;
             }
+            WriteRemoteOutput(effect, source, ud, peerFingerprint, toneTicket);
+        }
+
+        /// <summary>Writes a peer's frame to the device it is for. The force
+        /// pass comes here too, with a frame the device refused
+        /// (InputManager.OweRemotePad), and claims nothing for it: the peer's
+        /// hold on the device runs from its last frame. The caller holds the
+        /// device's output gate.</summary>
+        private void WriteRemoteOutput(OutputEffectCodec.OutputEffect effect, ISdlInputDevice source, UserDevice ud,
+            string peerFingerprint, LinkEffectTicket toneTicket)
+        {
             try
             {
                 var handle = source.GamepadHandle;
@@ -14957,13 +15030,14 @@ namespace PadForge.Services
                         // through the device's real SDL handle per its capabilities. A Fanatec
                         // pedal has no usable SDL rumble, so re-route it through the raw-HID
                         // pedal writer (as the local path does) instead of dropping it (#138 F31).
+                        // The peer sends a level when it changes, so one the device refuses is
+                        // owed to it until it takes that one or the next frame.
+                        string path = ud?.DevicePath ?? source.DevicePath;
+                        bool taken = true;
+                        _inputManager?.SettleRemotePad(path);
                         if (FanatecRawHidWriter.IsFanatecPedal(source.VendorId, source.ProductId))
                         {
-                            byte brake    = (byte)(effect.Vibration.LeftMotorSpeed >> 8);  // XInput left  -> brake
-                            byte throttle = (byte)(effect.Vibration.RightMotorSpeed >> 8); // XInput right -> throttle
-                            FanatecRawHidWriter.WritePedalRumble(source.DevicePath, throttle, brake);
-                            // The local pass writes its own level over it once the peer lets go.
-                            _inputManager?.NoteRemoteWheelWrite(source.DevicePath);
+                            ApplyRemotePedals(source, effect.Vibration);
                         }
                         else if (ud != null
                             && PadForge.Engine.PadixConverterIdentity.IsPlayStationConverter(ud.VendorId, ud.ProdId))
@@ -14977,8 +15051,9 @@ namespace PadForge.Services
                                 && ud.ForceFeedbackState.TryRecordMotorSnapshot(
                                     pvib.LeftMotorSpeed, pvib.RightMotorSpeed))
                             {
-                                PadForge.Common.Input.PadixConverterRawHidWriter.Write(
+                                taken = PadForge.Common.Input.PadixConverterRawHidWriter.Write(
                                     ud.DevicePath, pvib.LeftMotorSpeed, pvib.RightMotorSpeed);
+                                if (!taken) ud.ForceFeedbackState.MarkDirectWriteFailed();
                             }
                         }
                         else if (ud != null
@@ -14993,8 +15068,9 @@ namespace PadForge.Services
                                 && ud.ForceFeedbackState.TryRecordMotorSnapshot(
                                     bvib.LeftMotorSpeed, bvib.RightMotorSpeed))
                             {
-                                PadForge.Common.Input.BlissBoxRuntime.SetRumble(
+                                taken = PadForge.Common.Input.BlissBoxRuntime.SetRumble(
                                     ud.DevicePath, bvib.LeftMotorSpeed, bvib.RightMotorSpeed);
+                                if (!taken) ud.ForceFeedbackState.MarkDirectWriteFailed();
                             }
                         }
                         else if (ud != null
@@ -15036,9 +15112,10 @@ namespace PadForge.Services
                                     vib.LeftMotorSpeed, vib.RightMotorSpeed,
                                     vib.LeftTriggerMotorSpeed, vib.RightTriggerMotorSpeed))
                             {
-                                PadForge.Common.Input.XboxImpulseHidWriter.Write(
+                                taken = PadForge.Common.Input.XboxImpulseHidWriter.Write(
                                     ud, vib.LeftMotorSpeed, vib.RightMotorSpeed,
                                     vib.LeftTriggerMotorSpeed, vib.RightTriggerMotorSpeed);
+                                if (!taken) ud.ForceFeedbackState.MarkDirectWriteFailed();
                             }
                         }
                         else if (source is PadForge.Common.Input.Falcon.FalconDevice falcon)
@@ -15052,8 +15129,15 @@ namespace PadForge.Services
                         }
                         else
                         {
-                            ud?.ForceFeedbackState?.SetDeviceForces(ud, source, _remoteApplyPs, effect.Vibration);
+                            taken = ud?.ForceFeedbackState?.SetDeviceForces(ud, source, _remoteApplyPs, effect.Vibration) != false;
+                            // The peer sends a wave ten times a second and a
+                            // rumble when it changes, and tells no moment of
+                            // either. A wheel that gets one as a level after
+                            // the other takes each level from the pass.
+                            if (taken && ud?.ForceFeedbackState?.PlaysInSteps == true)
+                                _inputManager?.StepRemotePad(path, NextRemoteStep(effect, ud, peerFingerprint, toneTicket));
                         }
+                        if (!taken) _inputManager?.OweRemotePad(path, RemoteOutputAgain(effect, source, ud, peerFingerprint, toneTicket));
                         break;
 
                     case OutputEffectCodec.Kind.Wheel:
@@ -15091,15 +15175,15 @@ namespace PadForge.Services
                             // fallback cannot produce a second writer. Routing only to
                             // the service dropped the relayed number for every wired
                             // DS3, which the local path lights through that wrapper.
-                            if (!PadForge.Common.Input.Ds3DirectService.TrySetPlayerNumber(source.SdlInstanceId, n)
+                            if (!PadForge.Common.Input.Ds3DirectService.TrySetPeerNumber(source.SdlInstanceId, n, peerFingerprint)
                                 && source is PadForge.Engine.SdlDeviceWrapper ds3Wrap && n > 0)
                                 ds3Wrap.SetPlayerIndex(n - 1);
                         }
                         else if (source.VendorId == 0x054C && source.ProductId == 0x03D5)
                         {
                             // PS Move (#277): the sphere shows the player's
-                            // default color until an explicit LED write claims it.
-                            PadForge.Common.Input.PsMoveDirectService.TrySetPlayerNumber(source.SdlInstanceId, n);
+                            // default color until the peer's card sends another.
+                            PadForge.Common.Input.PsMoveDirectService.TrySetPeerNumber(source.SdlInstanceId, n, peerFingerprint);
                         }
                         break;
                     }
@@ -15127,12 +15211,60 @@ namespace PadForge.Services
                         // The peer's Lighting card on a PS Move's sphere (#277).
                         if (source.VendorId == 0x054C && source.ProductId == 0x03D5)
                             PadForge.Common.Input.PsMoveDirectService.TrySetPeerLed(source.SdlInstanceId,
-                                effect.Light.R, effect.Light.G, effect.Light.B);
+                                effect.Light.R, effect.Light.G, effect.Light.B, peerFingerprint);
                         break;
                 }
             }
             catch { /* a malformed frame must never take down the receive thread */ }
         }
+
+        /// <summary>Writes a peer's frame to a pad on this PC that refused it.
+        /// It goes to the wrapper the row holds then. A pad that was
+        /// unplugged and came back has a fresh one, and the wrapper that
+        /// refused the frame is closed.</summary>
+        private Action RemoteOutputAgain(OutputEffectCodec.OutputEffect effect, ISdlInputDevice source, UserDevice ud,
+            string peerFingerprint, LinkEffectTicket toneTicket)
+            => () => WriteRemoteOutput(effect, ud?.Device ?? source, ud, peerFingerprint, toneTicket);
+
+        /// <summary>Writes the level of this moment of a wave or a rumble that
+        /// a peer plays on a wheel with a constant force alone
+        /// (<see cref="ForceFeedbackState.PlaysInSteps"/>). It goes to the
+        /// wrapper the row holds now, which can be a fresh one since the frame
+        /// came. One the wheel refuses waits as any frame it refuses
+        /// does.</summary>
+        private Action NextRemoteStep(OutputEffectCodec.OutputEffect effect, UserDevice ud,
+            string peerFingerprint, LinkEffectTicket toneTicket)
+            => () =>
+            {
+                if (ud.Device is { } device && ud.ForceFeedbackState?.SetDeviceForces(ud, device, _remoteApplyPs, effect.Vibration) == false)
+                    _inputManager?.OweRemotePad(ud.DevicePath, RemoteOutputAgain(effect, device, ud, peerFingerprint, toneTicket));
+            };
+
+        /// <summary>Writes a peer's level to Fanatec pedals on this PC. They
+        /// hold it as a wheel holds its force, so one they refused, and one that
+        /// comes in the pause behind that, goes to them as
+        /// <see cref="ApplyRemoteWheel"/> does it.</summary>
+        private void ApplyRemotePedals(ISdlInputDevice source, Vibration level)
+        {
+            string path = source.DevicePath;
+            byte brake    = (byte)(level.LeftMotorSpeed >> 8);  // XInput left  -> brake
+            byte throttle = (byte)(level.RightMotorSpeed >> 8); // XInput right -> throttle
+            if (_inputManager == null)
+            {
+                FanatecRawHidWriter.WritePedalRumble(path, throttle, brake);
+                return;
+            }
+            bool rests = _inputManager.RemoteWheelRests(path);
+            if (!rests)
+            {
+                _inputManager.SettleRemoteWheel(path);
+                if (_inputManager.WriteRemotePedals(path, throttle, brake)) return;
+            }
+            _inputManager.OweRemoteWheel(path, RemotePedalsAgain(source, level), refused: !rests);
+        }
+
+        private Action RemotePedalsAgain(ISdlInputDevice source, Vibration level)
+            => () => ApplyRemotePedals(source, level);
 
         /// <summary>Writes a peer's wheel frame to a wheel on this PC. The peer
         /// sends one only when something in it changed, so a frame the wheel
@@ -15147,6 +15279,8 @@ namespace PadForge.Services
                 _inputManager.OweRemoteWheel(path, RemoteWheelAgain(source, w), refused: false);
                 return;
             }
+            _inputManager?.SettleRemoteWheel(path);
+            _inputManager?.SettleRemotePad(path);
             if (WriteRemoteWheel(source, w)) return;
             _remoteWheelOneShot.TryRemove(source.InstanceGuid, out _);
             _inputManager?.OweRemoteWheel(path, RemoteWheelAgain(source, w), refused: true);
@@ -15154,6 +15288,35 @@ namespace PadForge.Services
 
         private Action RemoteWheelAgain(ISdlInputDevice source, OutputEffectCodec.WheelFrame w)
             => () => ApplyRemoteWheel(source, w);
+
+        /// <summary>Sends a wheel the level of this moment of a peer's wave,
+        /// which it is in the midst of, as the pass does it for a wave of this
+        /// PC's games (WheelCenteringWriter.StartForce). When the wheel refuses
+        /// one, the whole frame waits, as any frame it refuses does.</summary>
+        /// <param name="force">The force the wheel was sent last.</param>
+        private Action NextRemoteWaveLevel(ISdlInputDevice source, OutputEffectCodec.WheelFrame w, WheelWave wave, short centeringLevel, short force)
+        {
+            string path = source.DevicePath;
+            ushort vid = source.VendorId, pid = source.ProductId;
+            int holds = WheelCenteringWriter.WireForce(vid, pid, force);
+            return () =>
+            {
+                short next = WheelCenteringWriter.WaveForce(vid, pid, wave.LevelNow(ForceFeedbackState.WaveLevelMs), centeringLevel);
+                int wire = WheelCenteringWriter.WireForce(vid, pid, next);
+                if (wire == holds && !RawHidOutput.StartFailed(path)) return;
+                switch (WheelCenteringWriter.StartForce(path, vid, pid, next))
+                {
+                    case RawHidOutput.Started.Taken:
+                        holds = wire;
+                        break;
+                    case RawHidOutput.Started.Refused:
+                        _inputManager?.SettleRemotePad(path);
+                        _remoteWheelOneShot.TryRemove(source.InstanceGuid, out _);
+                        _inputManager?.OweRemoteWheel(path, RemoteWheelAgain(source, w), refused: true);
+                        break;
+                }
+            };
+        }
 
         /// <summary>Re-encode a relayed wheel frame with the owner's own per-vendor writer
         /// (the vendor PID quantization + report sizing + stateful upload/play caches must
@@ -15193,6 +15356,11 @@ namespace PadForge.Services
             });
             short gameForce = w.HasCond && !w.ForceBeside && ForceFeedbackState.IsConditionEffect(w.Effect) ? (short)0 : w.Force;
             short force = WheelCenteringWriter.MergedForce(vid, pid, gameForce, centering.Level);
+            // A wave that the wheel cannot run itself: this PC plays it, and the
+            // frame's force is its level at the moment the frame left.
+            WheelWave wave = isTm ? default : WheelCenteringWriter.PeerWave(path, w.Wave);
+            if (wave.Peak != 0)
+                force = WheelCenteringWriter.WaveForce(vid, pid, wave.LevelNow(ForceFeedbackState.WaveLevelMs), centering.Level);
 
             // Per-frame FFB (force / condition / periodic).
             bool taken;
@@ -15263,6 +15431,7 @@ namespace PadForge.Services
                 if (!taken) return false;
             }
             _remoteWheelOneShot[source.InstanceGuid] = (range, w.Ac, w.LedMask, w.LedValid, local);
+            if (wave.Peak != 0) _inputManager?.StepRemotePad(path, NextRemoteWaveLevel(source, w, wave, centering.Level, force));
             return true;
         }
 
@@ -16159,16 +16328,15 @@ namespace PadForge.Services
         /// virtual device whose PID exists on no PnP node, so it searches the
         /// physical children's PIDs instead; the halves are what games see.
         /// Per SDL usb_ids.h: gen-1 pair 0x2008 has children 0x2006 (Left) and
-        /// 0x2007 (Right); pair PID 0x2068 covers a real Switch 2 pair (children
-        /// 0x2067 Left / 0x2066 Right) AND a gen-1 pair docked in the charging
-        /// grip, whose only PnP node is the grip itself (0x200E), so all three
-        /// are searched.</summary>
+        /// 0x2007 (Right), or, docked in the charging grip, the grip's own
+        /// nodes (0x200E), so all three are searched. The Switch 2 pair 0x2068
+        /// has children 0x2067 (Left) and 0x2066 (Right).</summary>
         private static List<string> FindInstanceIdsForDevice(UserDevice ud)
         {
             var pidLookups = (ud.VendorId, ud.ProdId) switch
             {
-                (0x057E, 0x2008) => new ushort[] { 0x2006, 0x2007 },
-                (0x057E, 0x2068) => new ushort[] { 0x2067, 0x2066, 0x200E },
+                (0x057E, 0x2008) => new ushort[] { 0x2006, 0x2007, 0x200E },
+                (0x057E, 0x2068) => new ushort[] { 0x2067, 0x2066 },
                 _ => new[] { (ushort)ud.ProdId },
             };
             var realIds = new List<string>();
@@ -16248,9 +16416,9 @@ namespace PadForge.Services
                     }
                 }
                 // A program's device or a web pad no slot holds is let go of
-                // (#600): it shows no player and no light of PadForge's.
-                // Outside the settings lock, as the device list's lock comes
-                // first.
+                // (#600): it shows no player and no light of PadForge's. So is
+                // a PS Move or a DualShock 3 of another PC. Outside the
+                // settings lock, as the device list's lock comes first.
                 LetGoOfUnheldRelayedDevices(SettingsManager.UserDevices, guids);
                 foreach (var guid in guids)
                 {
@@ -17777,7 +17945,7 @@ namespace PadForge.Services
         {
             index = -1;
             var e = OnlyTriggerEntry(macro, device);
-            if (e == null || e.RawButton < 0 || e.AxisTarget != MacroAxisTarget.None
+            if (e == null || e.RawButton < 0 || e.AxisIndex >= 0
                 || !string.IsNullOrEmpty(e.SourceDescriptor)) return false;
             index = e.RawButton;
             return true;
@@ -17786,8 +17954,8 @@ namespace PadForge.Services
         /// <summary>The wheel turns or the movement of the mouse
         /// <paramref name="device"/> that alone trigger a macro, by the rules
         /// of <see cref="MacroTriggerConsumesKey"/>. The editor saves a wheel
-        /// trigger as the axis in the wheel's place (InputManager
-        /// AxisTargetToDeviceIndex), an import as "Axis 2". A macro that does
+        /// trigger as the axis in the wheel's place (TriggerInputEntry
+        /// AxisIndex), an import as "Axis 2". A macro that does
         /// something on movement watches the mouse, as a mouse gesture does,
         /// and leaves it to the pointer: holding it would stop the mouse for
         /// one press. A macro with no actions is there to hold its trigger
@@ -17798,8 +17966,7 @@ namespace PadForge.Services
         {
             var e = OnlyTriggerEntry(macro, device);
             if (e == null || e.RawButton >= 0) return MouseParts.None;
-            string input = e.AxisTarget == MacroAxisTarget.None ? e.SourceDescriptor
-                : "Axis " + InputManager.AxisTargetToDeviceIndex(e.AxisTarget);
+            string input = e.AxisIndex < 0 ? e.SourceDescriptor : InputManager.AxisNameOf(e.AxisIndex);
             if (PadForge.Engine.Common.Mapping.SourceCoercion.IsMouseTravelDescriptor(input)) return MouseParts.None;
             var parts = MouseMotionConsume.PartsRead(input, press: true, e.HalfAxis, e.Invert, e.Bidirectional);
             return macro.Actions.Count > 0 ? parts & MouseParts.Wheels : parts;
@@ -17902,8 +18069,9 @@ namespace PadForge.Services
             // A gate or a modifier is read as held or not, whatever it is.
             void AddHeld(string descriptor, bool anyDevice)
             {
+                descriptor = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out bool invert, out bool half);
                 AddDescriptor(descriptor);
-                AddParts(MouseMotionConsume.PartsRead(descriptor, press: true, anyDevice: anyDevice));
+                AddParts(MouseMotionConsume.PartsRead(descriptor, press: true, half, invert, anyDevice: anyDevice));
             }
 
             // A key reads the controller it names, or any controller when it
@@ -17961,7 +18129,7 @@ namespace PadForge.Services
                                 if (string.Equals(src.Kind, "InvertOnHold", StringComparison.Ordinal))
                                 {
                                     if (ReadsHere(src.ParamModifierDeviceGuid, src, out bool anyModifier))
-                                        AddHeld(src.ParamModifier, anyModifier);
+                                        AddHeld(PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(src.ParamModifier, out _, out _), anyModifier);
                                     continue;
                                 }
                                 if (PadForge.Engine.Common.Mapping.SourceEvaluator.UsesUpDownKeys(src))
@@ -18405,11 +18573,12 @@ namespace PadForge.Services
             // program's device that declares rumble (#600) is rumbled as a
             // pad is, whatever its class (RelaysRumble).
             row.HasRumble = (rumbleClass
-                && (ud.HasForceFeedback || ud.HasRumbleTriggers || sonyLightbarPad
+                && (InputManager.PlaysForces(ud) || ud.HasRumbleTriggers || sonyLightbarPad
                     || switch2Pad
                     || PadForge.Common.Input.HapticToneService.DeviceHasHaptics(ud)))
                 || RelaysRumble(ud)
                 || PadForge.Common.Input.Peripherals.PeripheralOutputs.IsHapticPeripheral(ud);
+            row.RumblesOnlyOnAController = !ud.HasForceFeedback && InputManager.HasOwnForceWriter(ud);
             // An Xbox Elite's paddle route that is off says why, read from
             // SDL at this refresh (#600). Reading only: nothing here touches
             // how the paddles are read.
@@ -18640,10 +18809,12 @@ namespace PadForge.Services
         public void RescanWiiControllers() => _inputManager?.RescanWiiControllers();
 
         /// <summary>
-        /// Repopulates the source dropdown choices for all pads.
-        /// Called when ForceRawJoystickMode changes to refresh display names.
+        /// Names the inputs again that every controller's source lists and
+        /// macros and the profile shortcuts show. Called when a device's
+        /// switches or controllers change, since ForceRawJoystickMode gives a
+        /// pad's inputs other names.
         /// </summary>
-        public void RefreshMappingDropdowns()
+        public void RefreshInputNames()
         {
             for (int i = 0; i < _mainVm.Pads.Count; i++)
             {
@@ -18652,6 +18823,19 @@ namespace PadForge.Services
                 if (selected != null && selected.InstanceGuid != Guid.Empty)
                     PopulateAvailableInputs(padVm, FindUserDevice(selected.InstanceGuid));
             }
+            NameMacroInputsAgain();
+        }
+
+        /// <summary>Names the inputs again that every controller's macros and
+        /// the profile shortcuts show. Each says so only where a name is
+        /// another one.</summary>
+        private void NameMacroInputsAgain()
+        {
+            foreach (var padVm in _mainVm.Pads)
+                foreach (var macro in padVm.Macros)
+                    macro.RefreshInputNames();
+            foreach (var shortcut in _mainVm.Settings.ProfileShortcuts)
+                shortcut.RefreshNames();
         }
 
         /// <summary>Player/World Space gyro: low-pass-filters every
@@ -19649,7 +19833,11 @@ namespace PadForge.Services
                         foreach (var act in mac.Actions)
                         {
                             if (act == null) continue;
+                            // The page takes a new device for a pick and asks
+                            // where the axis is now. This is the device it had.
+                            int rest = act.SourceDeviceAxisRest;
                             act.SourceDeviceGuid = Map(act.SourceDeviceGuid);
+                            act.SourceDeviceAxisRest = rest;
                             act.DisconnectDeviceGuid = Map(act.DisconnectDeviceGuid);
                         }
                     }
@@ -19773,7 +19961,7 @@ namespace PadForge.Services
                             // answer by Bluetooth-mode PID, see
                             // DeviceTransport.
                             TransportGlyph = DeviceTransport.IsBluetooth(
-                                    ud?.DevicePath, ud?.VendorId ?? (ushort)0, ud?.ProdId ?? (ushort)0)
+                                    ud?.DevicePath, ud?.VendorId ?? (ushort)0, ud?.ProdId ?? (ushort)0, ud?.SdlGuid)
                                 ? "" : string.Empty
                         });
                     }
@@ -20035,8 +20223,22 @@ namespace PadForge.Services
         ///
         /// <para>Raw passthrough keeps the dense range, matching the button
         /// side: it deliberately bypasses the gamepad-aware filter.</para>
+        ///
+        /// <para>The device's sliders come after its axes, slider n at
+        /// <see cref="CustomInputState.MaxAxis"/> + n.</para>
         /// </summary>
         internal static int[] ResolveAxisIndices(UserDevice ud)
+        {
+            int[] axes = ResolveOwnAxisIndices(ud);
+            if (ud.DeviceObjects == null) return axes;
+            System.Collections.Generic.List<int> all = null;
+            foreach (var o in ud.DeviceObjects)
+                if (o != null && o.IsSlider && (uint)o.InputIndex < CustomInputState.MaxSliders)
+                    (all ??= new(axes)).Add(CustomInputState.MaxAxis + o.InputIndex);
+            return all?.ToArray() ?? axes;
+        }
+
+        private static int[] ResolveOwnAxisIndices(UserDevice ud)
         {
             int max = CustomInputState.MaxAxis;
 
@@ -20084,8 +20286,7 @@ namespace PadForge.Services
             {
                 // Plain loop: FirstOrDefault allocates a closure +
                 // delegate + enumerator per call inside the lock, and
-                // this is the ButtonHeldProvider body, invoked per
-                // engage-descriptor read per poll tick.
+                // the providers here call it on the poll thread.
                 for (int i = 0; i < devices.Count; i++)
                 {
                     var d = devices[i];
@@ -20448,6 +20649,8 @@ namespace PadForge.Services
                                 2 * (200 + 200) + 500 + IdentifyClaimSlackMs);
                             identifying = true;
                         }
+                        // Whether the pad took the last write of the train.
+                        bool taken = true;
                         void Buzz(ushort left, ushort right)
                         {
                             // The crash path's quiesce ends every level, a
@@ -20469,17 +20672,17 @@ namespace PadForge.Services
                             // the snapshot would take a repeat as unchanged.
                             if (peer)
                             {
-                                PadForge.Common.Input.RemoteLinkOutputRouter.ShipIdentify(
+                                taken = PadForge.Common.Input.RemoteLinkOutputRouter.ShipIdentify(
                                     ud.DevicePath, left, right);
                             }
                             else if (padix)
                             {
-                                PadForge.Common.Input.PadixConverterRawHidWriter.Write(
+                                taken = PadForge.Common.Input.PadixConverterRawHidWriter.Write(
                                     ud.DevicePath, left, right);
                             }
                             else if (blissBox)
                             {
-                                PadForge.Common.Input.BlissBoxRuntime.SetRumble(ud.DevicePath, left, right);
+                                taken = PadForge.Common.Input.BlissBoxRuntime.SetRumble(ud.DevicePath, left, right);
                             }
                             else if (peripheral)
                             {
@@ -20505,8 +20708,7 @@ namespace PadForge.Services
                                     // Again under the gate, which a relayed
                                     // frame may have held past the quiesce.
                                     if (_inputManager?.OutputsQuiesced == true && (left != 0 || right != 0)) return;
-                                    if (left != 0 || right != 0) dev.SetRumble(left, right);
-                                    else dev.StopRumble();
+                                    taken = left != 0 || right != 0 ? dev.SetRumble(left, right) : dev.StopRumble();
                                 }
                             }
                         }
@@ -20515,8 +20717,8 @@ namespace PadForge.Services
                             var row = FindUserDevice(instanceGuid);
                             // A row removed during the last pulse would leave
                             // that pulse running. A peer row's level belongs to
-                            // the relay, whose record the stop drops, so a slot
-                            // the row gained sends its level again at the next
+                            // the relay, which records the stop, so a slot the
+                            // row gained sends its level again at the next
                             // poll.
                             if (row == null || peer) { Buzz(0, 0); return; }
                             // Under the row's gate, so a writer's level cannot
@@ -20537,7 +20739,19 @@ namespace PadForge.Services
                                 Buzz(0, 0);
                                 ushort lt = fs?.LeftTriggerMotorSpeed ?? 0, rt = fs?.RightTriggerMotorSpeed ?? 0;
                                 if (_inputManager?.OutputsQuiesced == true && (left | right | lt | rt) != 0) return;
-                                PadForge.Common.Input.XboxImpulseHidWriter.Write(row, left, right, lt, rt, force: true);
+                                taken &= PadForge.Common.Input.XboxImpulseHidWriter.Write(row, left, right, lt, rt, force: true);
+                            }
+                        }
+                        // The end of the train. Nothing writes a row with no slot
+                        // behind it, so a level the pad refused goes to it again,
+                        // half a second long.
+                        async System.Threading.Tasks.Task End()
+                        {
+                            Restore();
+                            for (int i = 0; i < 5 && !taken; i++)
+                            {
+                                await System.Threading.Tasks.Task.Delay(100).ConfigureAwait(false);
+                                Restore();
                             }
                         }
                         for (int i = 0; i < 2; i++)
@@ -20555,13 +20769,13 @@ namespace PadForge.Services
                             if (cur == null || !cur.IsOnline) return;
                             if (ResolvePad() >= 0)
                             {
-                                Restore();
+                                await End().ConfigureAwait(false);
                                 return;
                             }
                         }
                         Buzz(65535, 65535);
                         await System.Threading.Tasks.Task.Delay(500).ConfigureAwait(false);
-                        Restore();
+                        await End().ConfigureAwait(false);
                     }
                 }
                 catch { /* identify is best-effort */ }
@@ -20597,11 +20811,13 @@ namespace PadForge.Services
                || Views.PadPage.Recorder?.IsRecording == true;
         private int _recordingVariablePadIndex;
         private DateTime _recordingVariableStartTime;
-        /// <summary>Snapshot of axis values at the start of variable recording.
-        /// Used to detect deflection rather than absolute axis position.</summary>
-        private Dictionary<Guid, int[]> _recordingVariableAxisBaseline;
-        /// <summary>Snapshot of POV values at recording start (for the same reason).</summary>
-        private Dictionary<Guid, int[]> _recordingVariablePovBaseline;
+        /// <summary>What each device read as the variable's recording began.
+        /// An axis counts by its way from there, and a button or a hat that was
+        /// held counts once it was let go.</summary>
+        private Dictionary<Guid, CustomInputState> _recordingVariableBaseline;
+        /// <summary>The wheels of the mice the variable's recording listens
+        /// to.</summary>
+        private RecordedWheel _recordingVariableWheel;
         /// <summary>Snapshot of the slot's combined virtual controller output
         /// at the start of an OutputController-source recording — baseline for
         /// detecting "what changed".</summary>
@@ -20620,6 +20836,9 @@ namespace PadForge.Services
         private int _recordingAxisSourcePadIndex;
         private DateTime _recordingAxisSourceStart;
         private Dictionary<Guid, int[]> _recordingAxisSourceBaseline;
+        /// <summary>The wheels of the mice the action's recording listens
+        /// to.</summary>
+        private RecordedWheel _recordingAxisSourceWheel;
         /// <summary>The device axis the action read when its recording
         /// began.</summary>
         private (Guid Device, int Axis) _recordingAxisSourceBefore;
@@ -20629,6 +20848,7 @@ namespace PadForge.Services
         public void StartMacroActionAxisRecording(ViewModels.MacroAction action, int padIndex)
         {
             if (action == null) return;
+            OneRecording.Begin(StopMacroActionAxisRecording);
             if (_recordingAxisSourceAction != null && _recordingAxisSourceAction != action)
                 StopMacroActionAxisRecording();
 
@@ -20649,6 +20869,9 @@ namespace PadForge.Services
                         _recordingAxisSourceBaseline[ud.InstanceGuid] = (int[])ud.InputState.Axis.Clone();
                 }
             }
+            _recordingAxisSourceWheel?.Dispose();
+            // A key is no axis.
+            _recordingAxisSourceWheel = new RecordedWheel(_recordingAxisSourceBaseline.Keys.Select(FindUserDevice), _ => false);
         }
 
         /// <summary>Stops an axis-source recording session without writing.</summary>
@@ -20658,6 +20881,27 @@ namespace PadForge.Services
             _recordingAxisSourceAction.IsRecordingSource = false;
             _recordingAxisSourceAction = null;
             _recordingAxisSourceBaseline = null;
+            _recordingAxisSourceWheel?.Dispose();
+            _recordingAxisSourceWheel = null;
+        }
+
+        /// <summary>The axis of a device that is farthest from where it stood
+        /// when a recording began, or -1 while none is past the deflection
+        /// threshold. A mouse's wheel is, from one notch.</summary>
+        private static int DeflectedAxis(UserDevice ud, CustomInputState now, int[] before, RecordedWheel wheel)
+        {
+            int detected = -1;
+            float bestDelta = 0f;
+            int limit = Math.Min(now.Axis.Length, before.Length);
+            for (int a = 0; a < limit; a++)
+            {
+                bool isWheel = ud.IsMouse && a == RecordedWheel.Axis;
+                int moved = Math.Abs(isWheel ? wheel.Take(ud.InstanceGuid, now) : now.Axis[a] - before[a]);
+                float deltaNorm = moved / 65535f;
+                if (isWheel ? moved <= RecordedWheel.Threshold : deltaNorm < ExpressionVariableAxisDeflectionThreshold) continue;
+                if (deltaNorm > bestDelta) { bestDelta = deltaNorm; detected = a; }
+            }
+            return detected;
         }
 
         /// <summary>Per-UI-tick poll for the axis-source recorder: the first
@@ -20683,23 +20927,19 @@ namespace PadForge.Services
             for (int sIdx = 0; sIdx < slotSettings.Count; sIdx++)
             {
                 var ud = FindUserDevice(slotSettings[sIdx].InstanceGuid);
-                var axes = ud?.InputState?.Axis;
-                if (axes == null) continue;
+                var state = ud?.InputState;
+                if (state?.Axis == null) continue;
                 if (!_recordingAxisSourceBaseline.TryGetValue(ud.InstanceGuid, out var baseAxes)) continue;
 
-                int detected = -1;
-                float bestDelta = 0f;
-                int limit = Math.Min(axes.Length, baseAxes.Length);
-                for (int a = 0; a < limit; a++)
-                {
-                    float deltaNorm = Math.Abs(axes[a] - baseAxes[a]) / 65535f;
-                    if (deltaNorm > bestDelta) { bestDelta = deltaNorm; detected = a; }
-                }
-                if (detected >= 0 && bestDelta >= ExpressionVariableAxisDeflectionThreshold)
+                int detected = DeflectedAxis(ud, state, baseAxes, _recordingAxisSourceWheel);
+                if (detected >= 0)
                 {
                     var action = _recordingAxisSourceAction;
                     action.SourceDeviceGuid = ud.InstanceGuid;
                     action.SourceDeviceAxisIndex = detected;
+                    // Last, since the page takes the two above for a pick and
+                    // asks where the axis is now, which is where it was moved to.
+                    action.SourceDeviceAxisRest = InputManager.EndAxisRestsAt(ud, detected, baseAxes[detected]);
                     StopMacroActionAxisRecording();
                     return;
                 }
@@ -20713,14 +20953,14 @@ namespace PadForge.Services
         public void StartExpressionVariableRecording(MacroExpressionVariable variable, int padIndex)
         {
             if (variable == null) return;
+            OneRecording.Begin(StopExpressionVariableRecording);
             if (_recordingVariable != null && _recordingVariable != variable)
                 StopExpressionVariableRecording();
 
             _recordingVariable = variable;
             _recordingVariablePadIndex = padIndex;
             _recordingVariableStartTime = DateTime.UtcNow;
-            _recordingVariableAxisBaseline = new Dictionary<Guid, int[]>();
-            _recordingVariablePovBaseline = new Dictionary<Guid, int[]>();
+            _recordingVariableBaseline = new Dictionary<Guid, CustomInputState>();
             _recordingVariableOutputBaselineSet = false;
             variable.LiveText = Strings.Instance.Macro_RecordHint;
             variable.IsRecording = true;
@@ -20736,8 +20976,9 @@ namespace PadForge.Services
             _recordingVariable.LiveText = "";
             _recordingVariable.IsRecording = false;
             _recordingVariable = null;
-            _recordingVariableAxisBaseline = null;
-            _recordingVariablePovBaseline = null;
+            _recordingVariableBaseline = null;
+            _recordingVariableWheel?.Dispose();
+            _recordingVariableWheel = null;
         }
 
         private void CaptureExpressionVariableBaseline()
@@ -20755,12 +20996,14 @@ namespace PadForge.Services
                 for (int i = 0; i < slotSettings.Count; i++)
                 {
                     var ud = FindUserDevice(slotSettings[i].InstanceGuid);
-                    if (ud?.InputState?.Axis != null)
-                        _recordingVariableAxisBaseline[ud.InstanceGuid] = (int[])ud.InputState.Axis.Clone();
-                    if (ud?.InputState?.Povs != null)
-                        _recordingVariablePovBaseline[ud.InstanceGuid] = (int[])ud.InputState.Povs.Clone();
+                    if (ud?.InputState is { } state) _recordingVariableBaseline[ud.InstanceGuid] = state.Clone();
                 }
             }
+            _recordingVariableWheel?.Dispose();
+            // A variable takes no analog key, but one can press the button of
+            // the virtual controller that it takes.
+            _recordingVariableWheel = new RecordedWheel(_recordingVariableBaseline.Keys.Select(FindUserDevice),
+                device => device.CapType == InputDeviceType.Keyboard || _recordingVariable.Source == MacroTriggerSource.OutputController);
             // Output-controller baseline — used when the variable's Source
             // is OutputController so we can detect "first changed button /
             // first axis deflected past threshold" against the slot's
@@ -20811,6 +21054,11 @@ namespace PadForge.Services
             {
                 var ud = FindUserDevice(slotSettings[sIdx].InstanceGuid);
                 if (ud?.InputState == null) continue;
+                if (_recordingVariableBaseline.TryGetValue(ud.InstanceGuid, out var before))
+                {
+                    RecorderService.LetGo(before, ud.InputState);
+                    RecordedClick.TakeOut(ud, before.Buttons, ud.InputState.Buttons, _recordingVariable);
+                }
 
                 // 1. First-button-pressed wins.
                 var buttons = ud.InputState.Buttons;
@@ -20818,7 +21066,7 @@ namespace PadForge.Services
                 {
                     for (int b = 0; b < buttons.Length; b++)
                     {
-                        if (buttons[b])
+                        if (buttons[b] && before?.Buttons[b] != true)
                         {
                             // Voice phrase pulses (#317) co-stamp the Any
                             // slot and the phrase's own slot in the same
@@ -20838,7 +21086,7 @@ namespace PadForge.Services
                                     or PadForge.Engine.InputDeviceType.Nfc && b == 0))
                             {
                                 for (int j = buttons.Length - 1; j > b; j--)
-                                    if (buttons[j]) { b = j; break; }
+                                    if (buttons[j] && before?.Buttons[j] != true) { b = j; break; }
                             }
                             FinalizeExpressionVariableInputDevice(ud.InstanceGuid, rawButton: b, pov: null, axis: MacroAxisTarget.None);
                             return;
@@ -20852,12 +21100,10 @@ namespace PadForge.Services
                 var povs = ud.InputState.Povs;
                 if (povs != null)
                 {
-                    _recordingVariablePovBaseline.TryGetValue(ud.InstanceGuid, out var basePovs);
                     for (int p = 0; p < povs.Length; p++)
                     {
                         int now = povs[p];
-                        int wasCentered = basePovs == null || p >= basePovs.Length || basePovs[p] < 0 ? 1 : 0;
-                        if (now >= 0 && wasCentered == 1)
+                        if (now >= 0 && !(before?.Povs[p] >= 0))
                         {
                             int held = PadForge.Engine.Common.Mapping.SourceCoercion.GripPov(ud.InstanceGuidString, padIndex, now);
                             FinalizeExpressionVariableInputDevice(ud.InstanceGuid, rawButton: -1, pov: $"{p}:{held}", axis: MacroAxisTarget.None);
@@ -20867,18 +21113,11 @@ namespace PadForge.Services
                 }
 
                 // 3. Axis deflection past threshold from baseline.
-                var axes = ud.InputState.Axis;
-                if (axes != null && _recordingVariableAxisBaseline.TryGetValue(ud.InstanceGuid, out var baseAxes))
+                var state = ud.InputState;
+                if (state.Axis != null && before != null)
                 {
-                    int detected = -1;
-                    float bestDelta = 0f;
-                    int limit = Math.Min(axes.Length, baseAxes.Length);
-                    for (int a = 0; a < limit; a++)
-                    {
-                        float deltaNorm = Math.Abs(axes[a] - baseAxes[a]) / 65535f;
-                        if (deltaNorm > bestDelta) { bestDelta = deltaNorm; detected = a; }
-                    }
-                    if (detected >= 0 && bestDelta >= ExpressionVariableAxisDeflectionThreshold)
+                    int detected = DeflectedAxis(ud, state, before.Axis, _recordingVariableWheel);
+                    if (detected >= 0)
                     {
                         MacroAxisTarget axTarget = detected switch
                         {
@@ -20998,6 +21237,7 @@ namespace PadForge.Services
         public void StartMacroTriggerRecording(MacroItem macro, int padIndex)
         {
             // Stop any existing recording.
+            OneRecording.Begin(StopMacroTriggerRecording);
             if (_recordingMacro != null)
                 StopMacroTriggerRecording();
 
@@ -21011,17 +21251,22 @@ namespace PadForge.Services
             _recordedAxisDirections = new Dictionary<MacroAxisTarget, MacroAxisDirection>();
             _recordedPovs = new HashSet<string>();
             _recordedInputEntries = new List<MacroItem.TriggerInputEntry>();
-            _recordedCombo = new RecordedCombo<MacroItem.TriggerInputEntry>(IsPartOfRecorded);
+            _recordedCombo = new RecordedCombo<MacroItem.TriggerInputEntry>(IsTheRecorded, HatAngle);
             _recordedKnobs = new Dictionary<Guid, RecordedKnobs>();
             _perDeviceAxisBaseline = new Dictionary<Guid, int[]>();
             _perDeviceAxisCandidates = new Dictionary<Guid, AxisCandidate>();
             _recordedPerDeviceAxisEntries = new List<MacroItem.TriggerInputEntry>();
+            // The slot's keyboards press the virtual controller's buttons too,
+            // so their keys are inputs with either source.
+            var slotSettings = SettingsManager.UserSettings?.FindByPadIndex(padIndex);
+            if (slotSettings != null)
+                _recordedWheel = new RecordedWheel(slotSettings.Select(setting => FindUserDevice(setting.InstanceGuid)));
             // For InputDevice source, snapshot every assigned device's axis
             // baseline so the per-tick scan can detect deflection from rest.
             // Skip keyboards (no axes) and mice (delta-not-positional axes).
+            // A mouse's wheel is watched on its own.
             if (macro.TriggerSource == MacroTriggerSource.InputDevice)
             {
-                var slotSettings = SettingsManager.UserSettings?.FindByPadIndex(padIndex);
                 if (slotSettings != null)
                 {
                     foreach (var setting in slotSettings)
@@ -21056,14 +21301,25 @@ namespace PadForge.Services
             });
 
         /// <summary>
-        /// Stops the current macro trigger recording session and writes the
-        /// accumulated trigger data to the MacroItem.
+        /// Stops the current macro trigger recording session and writes what
+        /// it recorded to the MacroItem. With nothing recorded the trigger
+        /// stays as it was. Clear is what empties it.
         /// </summary>
         public void StopMacroTriggerRecording()
         {
             if (_recordingMacro == null)
                 return;
 
+            if (_recordedInputEntries?.Count > 0 || _recordedButtons != 0 || _recordedCustomButtons?.Any(w => w != 0) == true
+                || _recordedAxisTargets?.Count > 0 || _recordedPovs?.Count > 0)
+                WriteRecordedTrigger();
+            EndMacroTriggerRecording();
+        }
+
+        /// <summary>Writes the recorded buttons, keys, axes, hats and controls
+        /// over the macro's trigger.</summary>
+        private void WriteRecordedTrigger()
+        {
             // Save recorded axis triggers (can combine with buttons).
             var axisTargets = _recordedAxisTargets?.Count > 0
                 ? _recordedAxisTargets.ToArray()
@@ -21088,13 +21344,11 @@ namespace PadForge.Services
                 : Array.Empty<string>();
 
             // Preserve gesture entries added via the trigger dropdown
-            // (#177): recording can never produce them (the recorder
-            // scans raw buttons / POVs / axes only), so every branch
-            // below that rewrites the entry list would otherwise
-            // silently wipe a picked gesture. That includes a recording
-            // stopped with nothing captured and the OutputController
-            // paths. Gestures survive every re-record; the Clear button
-            // remains the way to remove them.
+            // (#177): a recording takes no gesture, so every branch
+            // below, which rewrites the entry list, would otherwise
+            // silently wipe a picked one. Gestures survive every
+            // re-record. The Clear button remains the way to remove
+            // them.
             var priorGestures = new List<MacroItem.TriggerInputEntry>();
             foreach (var prior in _recordingMacro.GetTriggerInputEntries())
                 if (prior != null && !string.IsNullOrEmpty(prior.GestureDescriptor))
@@ -21171,7 +21425,11 @@ namespace PadForge.Services
                 _recordingMacro.TriggerCustomButtonWords = new uint[4];
                 _recordingMacro.SetTriggerInputEntries(outputEntries);
             }
+        }
 
+        /// <summary>Ends the session and lets go of what it held.</summary>
+        private void EndMacroTriggerRecording()
+        {
             _recordingMacro.RecordingLiveText = "";
             _recordingMacro.IsRecordingTrigger = false;
             _recordingMacro = null;
@@ -21185,6 +21443,8 @@ namespace PadForge.Services
             _recordedInputEntries = null;
             _recordedCombo = null;
             _recordedKnobs = null;
+            _recordedWheel?.Dispose();
+            _recordedWheel = null;
             _perDeviceAxisBaseline = null;
             _perDeviceAxisCandidates = null;
             _recordedPerDeviceAxisEntries = null;
@@ -21195,15 +21455,22 @@ namespace PadForge.Services
         }
 
         /// <summary>Whether an input held now is a recorded one, the same
-        /// button, hat and direction or named input of the same
-        /// device.</summary>
-        private static bool IsPartOfRecorded(MacroItem.TriggerInputEntry held, MacroItem.TriggerInputEntry recorded)
+        /// button, hat or named input of the same device. The virtual
+        /// controller's hats are four directions each, of which two make a
+        /// diagonal.</summary>
+        private static bool IsTheRecorded(MacroItem.TriggerInputEntry held, MacroItem.TriggerInputEntry recorded)
             => held.DeviceGuid == recorded.DeviceGuid && held.RawButton == recorded.RawButton
                && string.Equals(held.SourceDescriptor, recorded.SourceDescriptor, StringComparison.Ordinal)
                && (string.Equals(held.Pov, recorded.Pov, StringComparison.Ordinal)
-                   || (MacroItem.ParsePovTrigger(held.Pov, out int hat, out int angle)
-                       && MacroItem.ParsePovTrigger(recorded.Pov, out int recordedHat, out int recordedAngle)
-                       && hat == recordedHat && RecordedHat.IsPartOf(angle, recordedAngle)));
+                   || (HatAngle(held) >= 0 && HatAngle(recorded) >= 0
+                       && MacroItem.ParsePovTrigger(held.Pov, out int hat, out _)
+                       && MacroItem.ParsePovTrigger(recorded.Pov, out int recordedHat, out _) && hat == recordedHat));
+
+        /// <summary>The way a device's hat points, and -1 for any other
+        /// input.</summary>
+        private static int HatAngle(MacroItem.TriggerInputEntry input)
+            => input.DeviceGuid != MacroItem.TriggerInputEntry.VirtualController
+               && MacroItem.ParsePovTrigger(input.Pov, out _, out int angle) ? angle : -1;
 
         /// <summary>The slot's own buttons that the recording holds, one bit
         /// each, by the same rule as a device's inputs.</summary>
@@ -21230,7 +21497,10 @@ namespace PadForge.Services
         /// <see cref="MacroAxisHoldCycles"/> consecutive frames before it's
         /// added to <see cref="_recordedPerDeviceAxisEntries"/>; that prevents
         /// stick-noise false positives. Keyboards / mice are skipped at
-        /// baseline-capture time (no held-position axes).</summary>
+        /// baseline-capture time (no held-position axes). A notch of a
+        /// mouse's wheel is added where the buttons are read. An axis past the
+        /// six is picked from Add from List: a DualShock 3 has the pressures of
+        /// its buttons there, and a press would record its axis too.</summary>
         private void DetectPerDeviceAxisDeflections()
         {
             if (_perDeviceAxisBaseline == null || _perDeviceAxisCandidates == null) return;
@@ -21321,8 +21591,8 @@ namespace PadForge.Services
 
         /// <summary>
         /// Called each UI tick during macro trigger recording.
-        /// When TriggerSource is InputDevice, reads raw button state from individual
-        /// devices mapped to the pad slot; the first device to press a button "locks in".
+        /// When TriggerSource is InputDevice, reads the state of every device mapped to
+        /// the pad slot, and what is held together on them is the combination.
         /// When TriggerSource is OutputController, reads from the combined Xbox-mapped state.
         /// </summary>
         private void UpdateMacroTriggerRecording()
@@ -21441,8 +21711,9 @@ namespace PadForge.Services
                             // wrapper's RawButtonCount with NumButtons via Max
                             // (keyboards report ~256 = full VK range, mice report
                             // their button count, controllers report their physical
-                            // button count).
-                            int wrapperCount = ud.RawButtonCount > 0 ? ud.RawButtonCount : buttons.Length;
+                            // button count), or by the highest number the device
+                            // lists past it (UserDevice.ButtonSpan).
+                            int wrapperCount = ud.RawButtonCount > 0 ? ud.ButtonSpan : buttons.Length;
                             int count = Math.Min(buttons.Length, wrapperCount);
                             // Standalone microphone rows (#317): a recognition
                             // stamps the Any Phrase button (0) and the phrase's
@@ -21459,7 +21730,7 @@ namespace PadForge.Services
                             for (int i = 0; i < count; i++)
                             {
                                 if (i == 0 && skipMicAny) continue;
-                                if (i == 0 && buttons[0] && ud.IsMouse && RecordedClick.IsOnAButtonOf(_recordingMacro)) continue;
+                                if (buttons[i] && RecordedClick.Is(ud, i, _recordingMacro)) continue;
                                 if (buttons[i])
                                     currentEntries.Add(new MacroItem.TriggerInputEntry
                                     {
@@ -21468,9 +21739,9 @@ namespace PadForge.Services
                                     });
                             }
 
-                            // Voice phrase pulses (#317) ride above
-                            // RawButtonCount on a microphone-bearing pad, so
-                            // the capped scan above never sees them. Scan the
+                            // Voice phrase pulses (#317) ride above every
+                            // number a microphone-bearing pad lists, so the
+                            // capped scan above never sees them. Scan the
                             // voice range and record the canonical descriptor
                             // entry, the same form the trigger dropdown adds.
                             // The phrase's own slot beats the Any slot, which
@@ -21526,6 +21797,25 @@ namespace PadForge.Services
                                         Pov = $"{p}:{PadForge.Engine.Common.Mapping.SourceCoercion.GripPov(ud.InstanceGuidString, _recordingPadIndex, povs[p])}"
                                     });
                             }
+                        }
+
+                        // One notch of a mouse's wheel, as the half it was
+                        // turned to, which is off at rest. It stays in the
+                        // recording as an axis does. The pointer's own axes
+                        // carry the way to Stop, and are none of the inputs.
+                        if (ud.IsMouse)
+                        {
+                            int turnedWheel = _recordedWheel?.Take(ud.InstanceGuid, ud.InputState) ?? 0;
+                            if (Math.Abs(turnedWheel) > RecordedWheel.Threshold
+                                && !_recordedPerDeviceAxisEntries.Any(e => e.DeviceGuid == ud.InstanceGuid && e.AxisTarget == MacroAxisTarget.LeftTrigger))
+                                _recordedPerDeviceAxisEntries.Add(new MacroItem.TriggerInputEntry
+                                {
+                                    DeviceGuid = ud.InstanceGuid,
+                                    AxisTarget = MacroAxisTarget.LeftTrigger,
+                                    HalfAxis = true,
+                                    Invert = turnedWheel < 0,
+                                    DeadZone = RecordedWheel.Percent
+                                });
                         }
 
                         // A MIDI device's keys, and its knobs and pedals,
@@ -21601,7 +21891,7 @@ namespace PadForge.Services
                             }
                             else if (!string.IsNullOrEmpty(entry.Pov))
                             {
-                                inputs.Add(MacroItem.FormatPovTrigger(entry.Pov));
+                                inputs.Add(MacroItem.FormatPovTrigger(entry.Pov, entry.DeviceGuid));
                             }
                             else if (!string.IsNullOrEmpty(entry.SourceDescriptor))
                             {
@@ -21618,7 +21908,7 @@ namespace PadForge.Services
                                 if (entry.HalfAxis && entry.Bidirectional) tags.Add(Strings.Instance.Pad_Either.ToLowerInvariant());
                                 if (entry.Invert && !(entry.HalfAxis && entry.Bidirectional)) tags.Add(Strings.Instance.Macro_Axis_Inverted);
                                 string tagText = tags.Count > 0 ? $" ({string.Join(", ", tags)})" : "";
-                                inputs.Add($"{entry.AxisTarget.DisplayName()} > {entry.DeadZone}%{tagText}");
+                                inputs.Add($"{MacroItem.AxisLabel(entry.AxisTarget, entry.DeviceGuid)} > {entry.DeadZone}%{tagText}");
                             }
                         }
                         string deviceName = ResolveDeviceName(grp.Key);
@@ -21778,7 +22068,7 @@ namespace PadForge.Services
         private static DeviceObjectItem[] ResolveDeviceObjects(Guid deviceGuid)
         {
             if (deviceGuid == Guid.Empty) return null;
-            return SettingsManager.FindDeviceByInstanceGuid(deviceGuid)?.DeviceObjects;
+            return MappingDisplayResolver.NamesOf(SettingsManager.FindDeviceByInstanceGuid(deviceGuid));
         }
 
         // ─────────────────────────────────────────────
@@ -21831,7 +22121,10 @@ namespace PadForge.Services
                         PadSettingChecksum = ps.PadSettingChecksum,
                         BlissBoxOwed = us.BlissBoxOwed,
                         BlissBoxKeptTargets = us.BlissBoxKeptTargets,
+                        BlissBoxMappedFor = us.BlissBoxMappedFor,
                         DualShock3PressureOwed = us.DualShock3PressureOwed,
+                        AutoMappedInputs = us.AutoMappedInputs,
+                        UnmappedInputs = us.UnmappedInputs,
                     });
 
                     if (seen.Add(ps.PadSettingChecksum))
@@ -22023,7 +22316,10 @@ namespace PadForge.Services
         /// apply that shifted snapshot. ApplyProfile already knows how
         /// to drive the full PadViewModel rebuild — reusing it keeps
         /// the per-property copy logic (config classes, mappings, per-
-        /// device tuning) in one place.
+        /// device tuning) in one place. It takes many passes' time, so the
+        /// engine's side of each controller moves ahead of it in one hold
+        /// (<see cref="MoveControllers"/>), and ApplyProfile finds every
+        /// controller at its new number.
         /// </remarks>
         internal bool CompactSlotsForGaps()
         {
@@ -22059,13 +22355,23 @@ namespace PadForge.Services
                 var oldVolumes = new int[_mainVm.Pads.Count];
                 for (int i = 0; i < oldVolumes.Length; i++)
                     oldVolumes[i] = _mainVm.Pads[i].SoundMasterVolume;
-                // So does where each controller's page stands.
+                // So does where each controller's page stands, with what
+                // narrows its mapping list, and so do the devices its input
+                // pickers leave out.
                 var places = _mainVm.Pads.Select(pad => pad.PagePlace).ToArray();
+                var hidden = _mainVm.Pads.Select(pad => pad.HiddenPickerDeviceKeys.ToArray()).ToArray();
+                // And what its macros hold. The macros and the lighting
+                // settings are made anew below, so these are the ones of
+                // before.
+                var macros = _mainVm.Pads.Select(pad => pad.Macros.ToArray()).ToArray();
+                var lights = _mainVm.Pads.Select(pad => pad.PerDeviceSlotConfigs.ToArray()).ToArray();
 
                 // Apply the shifted snapshot. ApplyProfile rebuilds every
                 // PadViewModel from the new layout. The recursion guard
                 // suppresses the ApplyProfile→CompactSlotsForGaps tail call.
+                MoveControllers(oldToNew);
                 ApplyProfile(snap);
+                HandHoldsOver(oldToNew, macros, lights);
 
                 // The simulated poses of the Motion Pitch, Yaw and Roll rows
                 // (#475) are keyed by slot index, which just moved.
@@ -22092,8 +22398,12 @@ namespace PadForge.Services
                     _mainVm.Pads[i].SoundMasterVolume = newVolumes[i];
                 var from = oldToNew.ToDictionary(move => move.Value, move => move.Key);
                 for (int i = 0; i < places.Length; i++)
-                    _mainVm.Pads[i].TakePagePlace(from.TryGetValue(i, out int old)
-                        ? places[old] : PadViewModel.FirstPagePlace);
+                {
+                    bool moved = from.TryGetValue(i, out int old);
+                    _mainVm.Pads[i].TakePagePlace(moved ? places[old] : PadViewModel.FirstPagePlace);
+                    var keys = moved ? hidden[old] : Array.Empty<string>();
+                    if (!_mainVm.Pads[i].HiddenPickerDeviceKeys.SetEquals(keys)) _mainVm.Pads[i].SetHiddenPickerDeviceKeys(keys);
+                }
 
                 // Persist the compacted layout so the file no longer has gaps.
                 _settingsService?.MarkDirty();
@@ -22103,6 +22413,106 @@ namespace PadForge.Services
             {
                 _compactingSlots = false;
             }
+        }
+
+        /// <summary>Ends what the macros of each controller that is gone still
+        /// hold or play, what a button toggled on it, and the resting grip its
+        /// motion is read against: it was deleted, or the profile applied or the
+        /// settings file read again has no controller at its number.</summary>
+        internal void EndHoldsOfMissingControllers()
+        {
+            var gone = Enumerable.Range(0, InputManager.MaxPads).Where(i => !SettingsManager.SlotCreated[i]).ToList();
+            using (EnterMenuEdit())
+                foreach (int i in gone)
+                {
+                    InputManager.ForgetRestingGrips(i);
+                    _inputManager?.EndHoldsOfMissingController(i);
+                }
+            foreach (int i in gone) SoundMacroService.EndSlot(i);
+            // A light bar color stands in the lighting settings of a device.
+            foreach (var light in gone.SelectMany(i => _mainVm.Pads[i].PerDeviceSlotConfigs.Values))
+                light.ClearMacroOverride();
+        }
+
+        /// <summary>Gives each controller its new number in the engine, ahead
+        /// of the pages (<see cref="CompactSlotsForGaps"/>): its mappings and
+        /// devices, its type and settings, whether it is on, its place in the
+        /// order, what its rows keep from pass to pass, its macros with what
+        /// they hold, and what a button toggled. All of it is one hold of the
+        /// pass, so no pass finds a number with a part of its controller: a
+        /// Toggle stays on, a press counts, and the macros run at the new number
+        /// until they are made anew there. ApplyProfile then brings the same
+        /// controllers to the same numbers.</summary>
+        private void MoveControllers(Dictionary<int, int> oldToNew)
+        {
+            using var hold = EnterMenuEdit();
+            // The mappings meet the layers and menus of the controller before
+            // at the new number, so those end first, as ApplyProfile ends them
+            // ahead of a profile's mappings.
+            InputManager.ClearAllShiftRuntime();
+            _inputManager?.ResetMenuRuntime();
+            for (int was = 0; was < InputManager.MaxPads; was++)
+            {
+                if (!oldToNew.TryGetValue(was, out int now) || now == was) continue;
+                if (SettingsManager.SlotMappingSets is { } sets && was < sets.Length)
+                    (sets[was], sets[now]) = (sets[now], sets[was]);
+                var (created, enabled) = (SettingsManager.SlotCreated, SettingsManager.SlotEnabled);
+                (created[was], created[now]) = (created[now], created[was]);
+                (enabled[was], enabled[now]) = (enabled[now], enabled[was]);
+                InputManager.MoveRowStates(was, now);
+                _inputManager?.MoveController(was, now);
+            }
+            SettingsManager.SlotOrders.Renumber(oldToNew);
+            if (SettingsManager.UserSettings is not { } settings) return;
+            lock (settings.SyncRoot)
+                foreach (var us in settings.Items)
+                    if (oldToNew.TryGetValue(us.MapTo, out int now)) us.MapTo = now;
+        }
+
+        /// <summary>Hands what each controller's macros hold over to the ones
+        /// made anew from them, once the slots have closed up
+        /// (<see cref="CompactSlotsForGaps"/>), and has the engine read the
+        /// pages' own settings again. <paramref name="macros"/> and
+        /// <paramref name="lights"/> are the macros and the lighting settings
+        /// from before, by old number. The pass is held off, so the last run of
+        /// an old macro and the first of its new one find the holds where they
+        /// belong.</summary>
+        private void HandHoldsOver(Dictionary<int, int> oldToNew, MacroItem[][] macros,
+            KeyValuePair<Guid, DeviceSlotConfig>[][] lights)
+        {
+            var madeAnew = new Dictionary<MacroItem, MacroItem>();
+            foreach (var (was, now) in oldToNew)
+                foreach (var (old, made) in macros[was].Zip(_mainVm.Pads[now].Macros))
+                    madeAnew[old] = made;
+            using (EnterMenuEdit())
+            {
+                SyncMacroSnapshots();
+                _inputManager?.HandHoldsOver(madeAnew);
+
+                // A light bar color stands in the lighting settings of a
+                // device. All are read before one is written, as a device can be
+                // on two controllers, and the new macro holds what the old one
+                // held. One whose macro has no new one stays behind, since the
+                // pass that ends such holds can be over by now.
+                var colors = oldToNew
+                    .SelectMany(move => lights[move.Key], (move, light) => (At: (move.Value, light.Key), light.Value.MacroOverride))
+                    .ToDictionary(held => held.At, held => held.MacroOverride);
+                for (int i = 0; i < _mainVm.Pads.Count; i++)
+                {
+                    var pad = _mainVm.Pads[i];
+                    foreach (var (device, light) in pad.PerDeviceSlotConfigs)
+                    {
+                        var color = colors.GetValueOrDefault((i, device));
+                        if (color.Holder != null && !madeAnew.TryGetValue(color.Holder, out color.Holder)) color = default;
+                        light.MacroOverride = color;
+                    }
+                    if (_inputManager is { } engine)
+                        (engine._midiConfigs[i], engine._kbmConfigs[i], engine._perDeviceSlotConfigs[i]) =
+                            (pad.MidiConfig, pad.KbmConfig, pad.PerDeviceSlotConfigs);
+                }
+            }
+            // The colors of a device the page does not show ask for no pass.
+            UserEffectsDispatcher.RequestFullRefreshAll();
         }
 
         /// <summary>The index the controller at <paramref name="slotIndex"/>
@@ -22173,55 +22583,32 @@ namespace PadForge.Services
             if (p.SlotProfileIds != null) p.SlotProfileIds = newProfileIds;
             p.SlotModel3DAppearances = newAppearances;
 
+            // What stands at a number without a controller goes to none. An
+            // older PadForge left the macros and settings of a deleted
+            // controller there, and kept at that number they would go to the
+            // controller that takes it. A device keeps its own settings and is
+            // on no controller.
             if (p.Entries != null)
-            {
                 foreach (var entry in p.Entries)
-                    if (oldToNew.TryGetValue(entry.MapTo, out var ni))
-                        entry.MapTo = ni;
-            }
-            if (p.ExtendedConfigs != null)
-            {
-                foreach (var cfg in p.ExtendedConfigs)
-                    if (oldToNew.TryGetValue(cfg.SlotIndex, out var ni))
-                        cfg.SlotIndex = ni;
-            }
-            if (p.DeviceSlotConfigs != null)
-            {
-                foreach (var cfg in p.DeviceSlotConfigs)
-                    if (oldToNew.TryGetValue(cfg.SlotIndex, out var ni))
-                        cfg.SlotIndex = ni;
-            }
-            if (p.Macros != null)
-            {
-                // BuildMacroData stamps the real slot index, so a macro
-                // whose slot shifts must move with it. Left unmapped, the
-                // healed profile's macros land on the pre-compaction pad
-                // index: LoadMacros places straight into Pads[PadIndex] and
-                // drops anything out of range, so a macro from a high gappy
-                // slot moves to the wrong pad or vanishes.
-                foreach (var m in p.Macros)
-                    if (oldToNew.TryGetValue(m.PadIndex, out var ni))
-                        m.PadIndex = ni;
-            }
-            if (p.MidiConfigs != null)
-            {
-                foreach (var cfg in p.MidiConfigs)
-                    if (oldToNew.TryGetValue(cfg.SlotIndex, out var ni))
-                        cfg.SlotIndex = ni;
-            }
-            if (p.KbmConfigs != null)
-            {
-                foreach (var cfg in p.KbmConfigs)
-                    if (oldToNew.TryGetValue(cfg.SlotIndex, out var ni))
-                        cfg.SlotIndex = ni;
-            }
-            RemapSlotOrder(p.XboxSlotOrder, oldToNew);
-            RemapSlotOrder(p.PlayStationSlotOrder, oldToNew);
-            RemapSlotOrder(p.NintendoSlotOrder, oldToNew);
-            RemapSlotOrder(p.ExtendedSlotOrder, oldToNew);
-            RemapSlotOrder(p.KeyboardMouseSlotOrder, oldToNew);
-            RemapSlotOrder(p.MidiSlotOrder, oldToNew);
-            RemapSlotOrder(p.VrSlotOrder, oldToNew);
+                    entry.MapTo = oldToNew.GetValueOrDefault(entry.MapTo, -1);
+            p.ExtendedConfigs = AtNewNumbers(p.ExtendedConfigs, oldToNew, cfg => cfg.SlotIndex, (cfg, i) => cfg.SlotIndex = i);
+            p.DeviceSlotConfigs = AtNewNumbers(p.DeviceSlotConfigs, oldToNew, cfg => cfg.SlotIndex, (cfg, i) => cfg.SlotIndex = i);
+            // BuildMacroData stamps the real slot index, so a macro whose slot
+            // shifts must move with it. Left unmapped, the healed profile's
+            // macros land on the pre-compaction pad index: LoadMacros places
+            // straight into Pads[PadIndex] and drops anything out of range, so
+            // a macro from a high gappy slot moves to the wrong pad or
+            // vanishes.
+            p.Macros = AtNewNumbers(p.Macros, oldToNew, m => m.PadIndex, (m, i) => m.PadIndex = i);
+            p.MidiConfigs = AtNewNumbers(p.MidiConfigs, oldToNew, cfg => cfg.SlotIndex, (cfg, i) => cfg.SlotIndex = i);
+            p.KbmConfigs = AtNewNumbers(p.KbmConfigs, oldToNew, cfg => cfg.SlotIndex, (cfg, i) => cfg.SlotIndex = i);
+            p.XboxSlotOrder = AtNewNumbers(p.XboxSlotOrder, oldToNew);
+            p.PlayStationSlotOrder = AtNewNumbers(p.PlayStationSlotOrder, oldToNew);
+            p.NintendoSlotOrder = AtNewNumbers(p.NintendoSlotOrder, oldToNew);
+            p.ExtendedSlotOrder = AtNewNumbers(p.ExtendedSlotOrder, oldToNew);
+            p.KeyboardMouseSlotOrder = AtNewNumbers(p.KeyboardMouseSlotOrder, oldToNew);
+            p.MidiSlotOrder = AtNewNumbers(p.MidiSlotOrder, oldToNew);
+            p.VrSlotOrder = AtNewNumbers(p.VrSlotOrder, oldToNew);
         }
 
         /// <summary>
@@ -22247,13 +22634,19 @@ namespace PadForge.Services
             return (map, needs);
         }
 
-        private static void RemapSlotOrder(int[] arr, Dictionary<int, int> oldToNew)
+        /// <summary>The settings of the controllers in the map, each with its
+        /// new number.</summary>
+        private static T[] AtNewNumbers<T>(T[] settings, Dictionary<int, int> oldToNew, Func<T, int> at, Action<T, int> put)
         {
-            if (arr == null) return;
-            for (int i = 0; i < arr.Length; i++)
-                if (oldToNew.TryGetValue(arr[i], out var ni))
-                    arr[i] = ni;
+            var kept = settings?.Where(one => oldToNew.ContainsKey(at(one))).ToArray();
+            foreach (var one in kept ?? Array.Empty<T>()) put(one, oldToNew[at(one)]);
+            return kept;
         }
+
+        /// <summary>A group's order with the new number of each controller in
+        /// the map.</summary>
+        private static int[] AtNewNumbers(int[] order, Dictionary<int, int> oldToNew)
+            => order?.Where(oldToNew.ContainsKey).Select(was => oldToNew[was]).ToArray();
 
         /// <summary>Merges the profile's custom touchpad gestures with
         /// the in-box shape catalog and hands the combined list to the
@@ -22509,21 +22902,25 @@ namespace PadForge.Services
         }
 
         /// <summary>For <see cref="ApplyProfile"/>, the devices of this PC that
-        /// the profile's entries name (Own) and the others that may take an
-        /// entry of their model (Free), a connected one first. Keyboards, mice
-        /// and touchpads are left out: all of one kind share a product, so it
-        /// names no model, and which one is meant is the user's to say.</summary>
-        private static (HashSet<Guid> Own, List<(Guid Instance, Guid Product)> Free) DevicesForForeignEntries(ProfileData profile)
+        /// the profile's entries name (Own), the ones that are connected (On)
+        /// and the ones no entry names that may take the entry of a device this
+        /// PC never had (Free), a connected one first. Keyboards, mice and
+        /// touchpads are left out of Free: all of one kind share a product, so
+        /// it names no model, and which one is meant is the user's to
+        /// say.</summary>
+        private static (HashSet<Guid> Own, HashSet<Guid> On, List<(Guid Instance, Guid Product)> Free) DevicesForEntries(ProfileData profile)
         {
             var own = new HashSet<Guid>();
+            var on = new HashSet<Guid>();
             var free = new List<(Guid Instance, Guid Product)>();
             var devices = SettingsManager.UserDevices;
-            if (devices == null || profile.Entries == null) return (own, free);
+            if (devices == null || profile.Entries == null) return (own, on, free);
             var named = new HashSet<Guid>(profile.Entries.Where(e => e != null).Select(e => e.InstanceGuid));
             lock (devices.SyncRoot)
             {
                 foreach (var ud in devices.Items.Where(d => d != null).OrderByDescending(d => d.IsOnline))
                 {
+                    if (ud.IsOnline) on.Add(ud.InstanceGuid);
                     if (named.Contains(ud.InstanceGuid)) own.Add(ud.InstanceGuid);
                     else if (ud.InstanceGuid != Guid.Empty && ud.ProductGuid != Guid.Empty
                         && ud.CapType is not (InputDeviceType.Keyboard or InputDeviceType.Mouse
@@ -22531,7 +22928,7 @@ namespace PadForge.Services
                         free.Add((ud.InstanceGuid, ud.ProductGuid));
                 }
             }
-            return (own, free);
+            return (own, on, free);
         }
 
         /// <summary>
@@ -22663,6 +23060,10 @@ namespace PadForge.Services
                         _mainVm.Pads[i].ProfileId = profile.SlotProfileIds[i];
                     }
                 }
+                // While the slots close up, the engine's side of each
+                // controller is at its new number already (MoveControllers),
+                // and the light a macro set follows afterward (HandHoldsOver).
+                if (!_compactingSlots) EndHoldsOfMissingControllers();
             }
 
             var slotAppearances = SlotAppearancePersistence.ResolveProfile(profile, _mainVm.Pads);
@@ -22688,20 +23089,25 @@ namespace PadForge.Services
             var deviceGuidRemap = new System.Collections.Generic.Dictionary<string, string>(
                 StringComparer.OrdinalIgnoreCase);
 
-            // The devices an entry of another PC may take, read ahead of the
-            // settings' lock: a connecting device takes the two locks in the
-            // other order (InputManager.FindOrCreateUserDevice).
-            var known = DevicesForForeignEntries(profile);
+            // The devices are read ahead of the settings' lock: a connecting
+            // device takes the two locks in the other order
+            // (InputManager.FindOrCreateUserDevice).
+            var known = DevicesForEntries(profile);
 
             lock (SettingsManager.UserSettings.SyncRoot)
             {
                 var assignments = new System.Collections.Generic.Dictionary<UserSetting,
-                    (int MapTo, PadSetting Ps, BlissBoxOwedMapping Owed, string[] Kept, bool Ds3PressureOwed)>();
+                    (int MapTo, PadSetting Ps, BlissBoxOwedMapping Owed, string[] Kept, string MappedFor, string AutoMapped, string Unmapped,
+                        bool Ds3PressureOwed)>();
                 var consumed = new System.Collections.Generic.HashSet<UserSetting>();
 
                 if (profile.Entries != null && profile.Entries.Length > 0 &&
                     profile.PadSettings != null && profile.PadSettings.Length > 0)
                 {
+                    // The devices the profile gives a place by name.
+                    var placed = new System.Collections.Generic.HashSet<Guid>(
+                        profile.Entries.Where(e => e.MapTo >= 0).Select(e => e.InstanceGuid));
+
                     // The assigned entries first. A parked one of the same
                     // model would otherwise take the only controller of that
                     // model here, and the assigned one would find none.
@@ -22746,49 +23152,64 @@ namespace PadForge.Services
                             }
                         }
 
-                        if (us == null && entry.ProductGuid != Guid.Empty)
+                        // Another device of the model stands in for one that
+                        // is not here: a Bluetooth pad that came back under a
+                        // new InstanceGuid, or a pad of a profile from another
+                        // PC. A connected one also stands in for one that is
+                        // off, since nobody can tell which of two identical
+                        // pads came out of the drawer (step 2 of
+                        // InputManager.FindOrCreateUserDevice). The entry of a
+                        // device that is connected, or that an earlier entry
+                        // found here, stays that device's. A device the profile
+                        // places itself, or that already stands in, takes no
+                        // other entry. Without that a switch gave one of two
+                        // connected pads the places of both.
+                        if (us == null && entry.ProductGuid != Guid.Empty
+                            && !known.On.Contains(entry.InstanceGuid)
+                            && !consumed.Any(c => c.InstanceGuid == entry.InstanceGuid))
                         {
+                            bool isKnown = known.Own.Contains(entry.InstanceGuid);
+                            bool MayStandIn(Guid device) => (!isKnown || known.On.Contains(device))
+                                && !placed.Contains(device) && !consumed.Any(c => c.InstanceGuid == device);
                             us = SettingsManager.UserSettings.Items
-                                .FirstOrDefault(s => s.ProductGuid == entry.ProductGuid && !consumed.Contains(s));
+                                .Where(s => s.ProductGuid == entry.ProductGuid && MayStandIn(s.InstanceGuid))
+                                .OrderByDescending(s => known.On.Contains(s.InstanceGuid))
+                                .FirstOrDefault();
 
-                            // The same product, a different instance: a
-                            // Bluetooth pad that came back with a new
-                            // InstanceGuid. The assignment below rebinds the
-                            // slot to it, but the mapping sets cloned at the
-                            // top of this method still name the OLD instance,
-                            // and sources / activators / menus all require an
-                            // exact-or-empty guid match at evaluation. Without
-                            // a remap the profile applies "successfully" and
-                            // the reconnected pad drives nothing. Recorded
-                            // here, applied after the loop.
+                            // A profile from another PC names a controller this
+                            // PC never had. One of its model that is known here
+                            // and was never assigned has no row, and takes the
+                            // entry too, ahead of the row of one that is off.
+                            if (entry.MapTo >= 0 && !isKnown && (us == null || !known.On.Contains(us.InstanceGuid)))
+                            {
+                                Guid free = known.Free
+                                    .Where(d => d.Product == entry.ProductGuid && MayStandIn(d.Instance)
+                                        && (us == null || known.On.Contains(d.Instance)))
+                                    .Select(d => d.Instance)
+                                    .FirstOrDefault();
+                                if (free != Guid.Empty)
+                                {
+                                    us = SettingsManager.UserSettings.Items.FirstOrDefault(s => s.InstanceGuid == free);
+                                    if (us == null)
+                                    {
+                                        us = new UserSetting { InstanceGuid = free, ProductGuid = entry.ProductGuid };
+                                        SettingsManager.UserSettings.Items.Add(us);
+                                    }
+                                }
+                            }
+
+                            // The assignment below rebinds the slot to it, but
+                            // the mapping sets cloned at the top of this method
+                            // still name the OLD instance, and sources /
+                            // activators / menus all require an exact-or-empty
+                            // guid match at evaluation. Without a remap the
+                            // profile applies "successfully" and the pad drives
+                            // nothing. Recorded here, applied after the loop.
                             if (us != null && us.InstanceGuid != entry.InstanceGuid
                                 && entry.InstanceGuid != Guid.Empty)
                             {
                                 deviceGuidRemap[entry.InstanceGuid.ToString().ToLowerInvariant()] =
                                     us.InstanceGuid.ToString().ToLowerInvariant();
-                            }
-                        }
-
-                        // A profile from another PC, whose controller is
-                        // known here and was never assigned: the settings hold
-                        // no row of its model, so the controller itself takes
-                        // the entry. Without this the entry stood under the
-                        // other PC's identity, and the controller of the same
-                        // model that was connected here drove nothing.
-                        if (us == null && entry.MapTo >= 0 && entry.ProductGuid != Guid.Empty
-                            && !known.Own.Contains(entry.InstanceGuid))
-                        {
-                            Guid free = known.Free
-                                .Where(d => d.Product == entry.ProductGuid && !consumed.Any(c => c.InstanceGuid == d.Instance))
-                                .Select(d => d.Instance)
-                                .FirstOrDefault();
-                            if (free != Guid.Empty)
-                            {
-                                us = new UserSetting { InstanceGuid = free, ProductGuid = entry.ProductGuid };
-                                SettingsManager.UserSettings.Items.Add(us);
-                                if (entry.InstanceGuid != Guid.Empty)
-                                    deviceGuidRemap[entry.InstanceGuid.ToString().ToLowerInvariant()] =
-                                        free.ToString().ToLowerInvariant();
                             }
                         }
 
@@ -22804,7 +23225,7 @@ namespace PadForge.Services
 
                         consumed.Add(us);
                         assignments[us] = (entry.MapTo, template.CloneDeep(), entry.BlissBoxOwed, entry.BlissBoxKeptTargets,
-                            entry.DualShock3PressureOwed);
+                            entry.BlissBoxMappedFor, entry.AutoMappedInputs, entry.UnmappedInputs, entry.DualShock3PressureOwed);
                     }
                 }
 
@@ -22830,7 +23251,10 @@ namespace PadForge.Services
                         // reused row never keeps the outgoing profile's.
                         us.BlissBoxOwed = assign.Owed;
                         us.BlissBoxKeptTargets = assign.Kept;
+                        us.BlissBoxMappedFor = assign.MappedFor;
                         us.DualShock3PressureOwed = assign.Ds3PressureOwed;
+                        us.AutoMappedInputs = assign.AutoMapped;
+                        us.UnmappedInputs = assign.Unmapped;
                     }
                     else if (us.MapTo >= 0)
                     {
@@ -22903,18 +23327,12 @@ namespace PadForge.Services
                         // other over one axis budget, so writing sticks against a
                         // leftover trigger count silently drops the last stick.
                         cfg.TriggerCount = 0;
-                        // Triggers to zero FIRST: the two setters clamp against each
-                        // other over one axis budget, so writing sticks against a
-                        // leftover trigger count silently drops the last stick.
-                        cfg.TriggerCount = 0;
                         cfg.ThumbstickCount = cfgData.ThumbstickCount;
                         cfg.TriggerCount = cfgData.TriggerCount;
                         cfg.PovCount = cfgData.PovCount;
                         cfg.ButtonCount = cfgData.ButtonCount;
                         cfg.OemNameOverride = cfgData.OemNameOverride;
-                        cfg.ProductString = cfgData.ProductString ?? string.Empty;
-                        cfg.VendorId = cfgData.VendorId;
-                        cfg.ProductId = cfgData.ProductId;
+                        cfg.TakeStoredIdentity(cfgData, HMaestroProfileCatalog.GetProfileById(_mainVm.Pads[idx].ProfileId));
                         cfg.Customize = cfgData.Customize;
                         cfg.ForceFeedbackEnabled = cfgData.ForceFeedbackEnabled;
                     }
@@ -22958,9 +23376,10 @@ namespace PadForge.Services
                 foreach (var cfgData in profile.KbmConfigs)
                 {
                     int idx = cfgData.SlotIndex;
+                    // A controller of another type keeps them for when it is a
+                    // Keyboard + Mouse one again (SnapshotKbmConfigs).
                     if (idx >= 0 && idx < _mainVm.Pads.Count &&
-                        SettingsManager.SlotCreated[idx] &&
-                        _mainVm.Pads[idx].OutputType == VirtualControllerType.KeyboardMouse)
+                        SettingsManager.SlotCreated[idx])
                     {
                         var cfg = _mainVm.Pads[idx].KbmConfig;
                         cfg.Surfaces = cfgData.Surfaces;
@@ -22983,7 +23402,7 @@ namespace PadForge.Services
             // after the Extended configs above so each macro rebuilds with
             // the correct per-pad button style and count.
             if (profile.Macros != null)
-                _settingsService?.LoadMacros(profile.Macros);
+                _settingsService?.LoadMacros(profile.Macros, keepSounds: _compactingSlots);
 
             // The head tracking service toggles ride profiles with a
             // no-opinion default: a non-null leg sets the toggle through the
@@ -23169,19 +23588,27 @@ namespace PadForge.Services
                 // reloads the menu editor edits the OUTGOING profile's
                 // orphaned entries, and one SOCD / Bass Shakers edit
                 // reserializes the STALE rows into the INCOMING profile's
-                // live set (cross-profile corruption). RebuildMappings
-                // runs the trio too, but only on an OutputType change;
-                // the same-type switch is the common case and was bare.
+                // live set (cross-profile corruption). The Keep Awake card
+                // would show the settings of the profile before.
+                // RebuildMappings runs the four too, but only on an
+                // OutputType change; the same-type switch is the common
+                // case and was bare.
                 padVm.ReloadMenus();
                 padVm.ReloadRumbleAudio();
                 padVm.ReloadSocd();
+                padVm.ReloadKeepAwake();
 
                 // Transition-to-empty: a pad the incoming profile does
                 // not create must drop its per-device config dictionary,
                 // or a later slot created at this index resurrects the
-                // outgoing profile's per-device state via GetOrAdd.
+                // outgoing profile's per-device state via GetOrAdd. The
+                // settings a controller holds under its number go the same
+                // way.
                 if (!(i < SettingsManager.SlotCreated.Length && SettingsManager.SlotCreated[i]))
+                {
                     padVm.ClearPerDeviceConfigsForUncreatedSlot();
+                    padVm.ResetSlotOwnedConfigs();
+                }
             }
             }
             finally { VmMappingsStale = false; }
@@ -23225,6 +23652,8 @@ namespace PadForge.Services
                 // already placed, which no port change would complete until
                 // the next one.
                 _dispatcher?.BeginInvoke(new Action(CompleteOwedBlissBoxMappings));
+                // One saved before a device gained something lacks its rows.
+                _dispatcher?.BeginInvoke(new Action(MapWhatDevicesGained));
 
                 // Whoever watches plays on in the new profile. One that names
                 // their controllers keeps them where it has them. The offers
@@ -23947,6 +24376,9 @@ namespace PadForge.Services
         /// </summary>
         public void OnSlotDeleted(int padIndex, VirtualControllerType deletedType, int oldGroupPosition, bool deletedSlotHadActiveVc = true)
         {
+            // The press would go to the controller that takes this number.
+            OneRecording.End();
+            EndHoldsOfMissingControllers();
             _settingsService?.InvalidateAssignmentSnapshot();
             if (_inputManager != null && deletedSlotHadActiveVc)
             {

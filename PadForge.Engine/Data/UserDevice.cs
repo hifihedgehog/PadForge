@@ -173,7 +173,9 @@ namespace PadForge.Engine.Data
         /// SdlDeviceWrapper.GetJoystickState reads: the gamepad's six, or
         /// every raw axis when it carries extra generic ones. SDL reads an
         /// axis past the joystick's own count as centered, never as the
-        /// zeroed filler past the span. Otherwise the device's object list
+        /// zeroed filler past the span. The axes of
+        /// <see cref="UnmappedRawInputs"/>, which the recorded list names,
+        /// read in that mode too. Otherwise the device's object list
         /// answers when it names anything: it carries a Bliss-Box port's
         /// pressure axes, which no count covers. A row without objects
         /// answers from <see cref="CapAxisIndices"/>, else
@@ -191,7 +193,8 @@ namespace PadForge.Engine.Data
             if (position >= (slider ? CustomInputState.MaxSliders : CustomInputState.MaxAxis)) return false;
             var device = Device;
             if (ForceRawJoystickMode && device != null && device.GamepadHandle != IntPtr.Zero)
-                return index < RawModeAxisSpan(device);
+                return index < RawModeAxisSpan(device)
+                    || (_capAxisIndices is { } listed && Array.IndexOf(listed, index) >= 0);
             var objects = ObjectAxes();
             if (((slider ? objects.Sliders : objects.Axes) & (1u << position)) != 0) return true;
             if (objects.Listed) return false;
@@ -201,6 +204,12 @@ namespace PadForge.Engine.Data
             if (sparse != null && sparse.Length > 0) return Array.IndexOf(sparse, index) >= 0;
             return index < CapAxeCount || unknown;
         }
+
+        /// <summary>True when the device's object list names axis
+        /// <paramref name="index"/> as a relative one: a mouse's, or the one
+        /// a joystick's driver left out (SdlDeviceWrapper.GetDeviceObjects).</summary>
+        public bool ListsRelativeAxis(int index)
+            => (uint)index < CustomInputState.MaxAxis && (ObjectAxes().Relative & (1u << index)) != 0;
 
         /// <summary>The axes SdlDeviceWrapper.GetJoystickState reads for a
         /// gamepad-opened device under Force Raw Joystick Mode, from 0: the
@@ -241,6 +250,7 @@ namespace PadForge.Engine.Data
             internal readonly DeviceObjectItem[] Source;
             internal readonly uint Axes;
             internal readonly uint Sliders;
+            internal readonly uint Relative;
             internal readonly bool Listed;
 
             internal ObjectAxisSet(DeviceObjectItem[] source)
@@ -248,6 +258,8 @@ namespace PadForge.Engine.Data
                 Source = source;
                 Listed = source != null && source.Length > 0;
                 AxisObjectMasks(source, out Axes, out Sliders);
+                if (Axes != 0)
+                    AxisObjectMasks(Array.FindAll(source, item => item?.ObjectType == DeviceObjectTypeFlags.RelativeAxis), out Relative, out _);
             }
         }
 
@@ -301,6 +313,25 @@ namespace PadForge.Engine.Data
         /// <see cref="RawButtonCount"/>.</summary>
         public int RawAxisCount { get; set; }
 
+        /// <summary>One past the highest button number the device reads, or 0
+        /// while its raw count is unknown. The recorded list goes past the raw
+        /// count on a Wii Remote, whose own buttons read at 32 to 38 beside an
+        /// extension, and on the devices of
+        /// <see cref="UnmappedRawInputs"/>.</summary>
+        [XmlIgnore]
+        public int ButtonSpan => Span(RawButtonCount, _capButtonIndices);
+
+        /// <summary>The axis twin of <see cref="ButtonSpan"/>.</summary>
+        [XmlIgnore]
+        public int AxisSpan => Span(RawAxisCount, _capAxisIndices);
+
+        private static int Span(int raw, int[] listed)
+        {
+            if (raw > 0 && listed != null)
+                foreach (int i in listed) raw = Math.Max(raw, i + 1);
+            return raw;
+        }
+
         /// <summary>Device carries raw axes past the standard six that should
         /// surface as generic "Axis N" sources. Not derivable from the counts:
         /// it excludes devices whose extras are already sensor sources.</summary>
@@ -336,17 +367,30 @@ namespace PadForge.Engine.Data
         [XmlElement]
         public bool HasGyroAux { get; set; }
 
+        /// <summary>Whether the device has one of these names, which its driver
+        /// gives it. A device of another PC carries that PC's name in
+        /// parentheses behind its own (LinkConnection.RunAsync).</summary>
+        private bool IsNamed(params ReadOnlySpan<string> names)
+        {
+            var own = ProductName.AsSpan().Trim();
+            bool shared = DevicePath?.StartsWith("peer://", StringComparison.OrdinalIgnoreCase) == true;
+            foreach (string name in names)
+                if (own.StartsWith(name, StringComparison.OrdinalIgnoreCase)
+                    && (own.Length == name.Length || shared && own[name.Length..].StartsWith(" ("))) return true;
+            return false;
+        }
+
         /// <summary>Whether the device is a Wii Remote configuration that carries
         /// the IR camera (issue #146): the bare remote, or the remote with a
         /// Nunchuk or a Classic Controller. Identity-derived from VID + name
-        /// (<see cref="WiiRemoteIdentity.CarriesIrCamera"/>), so it is correct
+        /// (<see cref="WiiRemoteIdentity.IrCameraConfigurations"/>), so it is correct
         /// whether the remote is online or offline. The Wii U Pro, the Balance
         /// Board, and a remote with a guitar, drum kit, turntable, Taiko drum,
         /// tablet or Shinkansen controller have no IR axes. Computed, not
         /// stored, so a stale persisted value can never linger. Gates whether
         /// the "IR Pointer X/Y" mapping sources are offered for this device.</summary>
         [XmlIgnore]
-        public bool HasIrCamera => WiiRemoteIdentity.CarriesIrCamera(VendorId, ProductName);
+        public bool HasIrCamera => VendorId == WiiRemoteIdentity.NintendoVid && IsNamed(WiiRemoteIdentity.IrCameraConfigurations);
 
         /// <summary>Whether the device is a Wii Balance Board, whose four corner
         /// load cells drive the derived "Balance Total Weight / Lean X / Lean Y"
@@ -361,7 +405,7 @@ namespace PadForge.Engine.Data
         /// Identity-derived from VID + name like the two properties above, so it
         /// is correct online or offline. The SDL driver names it exactly
         /// "Nintendo Switch Joy-Con (R)" (SDL_hidapi_switch.c:2833/2874), so the
-        /// match is exact equality, not a suffix test: the Switch 2 right
+        /// match is the whole name (<see cref="IsNamed"/>), not a suffix test: the Switch 2 right
         /// Joy-Con is "Nintendo Switch 2 Joy-Con (R)" under the same Nintendo
         /// VID (SDL_ble_switch2joystick.c:1581) and has a mouse sensor, not an
         /// IR camera, so a suffix match would offer a dead source there. The
@@ -370,7 +414,7 @@ namespace PadForge.Engine.Data
         /// the "IR Brightness" mapping source is offered for this device.</summary>
         [XmlIgnore]
         public bool HasJoyConIr => VendorId == 0x057E
-            && (string.Equals(ProductName, "Nintendo Switch Joy-Con (R)", StringComparison.OrdinalIgnoreCase)
+            && (IsNamed("Nintendo Switch Joy-Con (R)")
                 // Combined gen-1 pair (#275, SDL#26): the right half's camera
                 // now posts on the pair. This leg keys on the PID rather than
                 // the name, because SDL's combined synthesis gives the gen-1
@@ -396,15 +440,14 @@ namespace PadForge.Engine.Data
 
         /// <summary>Whether the device is a Joy-Con 2 (L or R), whose optical
         /// mouse sensor drives the "Mouse Motion X/Y" sources (issue #154).
-        /// Identity-derived like the gates above, exact-equality against the
+        /// Identity-derived like the gates above, by the whole of the
         /// BLE driver's names (SDL_ble_switch2joystick.c:1578/:1581) so no
         /// suffix collision is possible. The Switch 2 Pro and GameCube have no
         /// mouse sensor, and the gen-1 Joy-Cons carry a camera instead.
         /// Computed, not stored. Gates the picker offering.</summary>
         [XmlIgnore]
         public bool HasJoyCon2Mouse => VendorId == 0x057E
-            && (string.Equals(ProductName, "Nintendo Switch 2 Joy-Con (L)", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(ProductName, "Nintendo Switch 2 Joy-Con (R)", StringComparison.OrdinalIgnoreCase));
+            && IsNamed("Nintendo Switch 2 Joy-Con (L)", "Nintendo Switch 2 Joy-Con (R)");
 
         /// <summary>Whether the device is a Logitech WingMan Warrior, whose
         /// spin dial drives the "Mouse Motion X" source
@@ -412,7 +455,7 @@ namespace PadForge.Engine.Data
         /// above (<see cref="SpinDialIdentity"/>). Computed, not stored.
         /// Gates the picker offering.</summary>
         [XmlIgnore]
-        public bool HasSpinDial => SpinDialIdentity.HasSpinDial(ProductName);
+        public bool HasSpinDial => IsNamed(SpinDialIdentity.WingManWarrior);
 
         /// <summary>Whether the device has an NFC reader the SDL fork can
         /// drive (issue #241/#248, SDL#15): the classic Switch right

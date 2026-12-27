@@ -392,6 +392,78 @@ public sealed class SourceSwitchesTests : IDisposable
         Assert.True(wrong.Count == 0, $"{target}: {wrong.Count} of the page's answers are wrong.\n" + string.Join("\n", wrong.Take(60)));
     }
 
+    /// <summary>Another input picked for an added source keeps Half where the
+    /// new input has the switch, and turns it off where it has none. Half
+    /// stayed on behind a dimmed box there and went on halving the
+    /// input.</summary>
+    [Theory]
+    [InlineData("LeftThumbAxisX", MappingCategory.LeftStick, "Axis 1", true)]
+    [InlineData("LeftThumbAxisX", MappingCategory.LeftStick, "Mouse Position X", false)]
+    [InlineData("LeftThumbAxisX", MappingCategory.LeftStick, "Button 3", false)]
+    [InlineData("ButtonA", MappingCategory.Buttons, "Motion Lean", false)]
+    [InlineData("ButtonA", MappingCategory.Buttons, "Axis 4", true)]
+    public void AnotherInputKeepsHalfOnlyWhereItHasTheSwitch(string target, MappingCategory category, string picked, bool half)
+    {
+        var row = new MappingItem(target, target, category);
+        row.LoadDescriptor("Button 9");
+        var added = MappingSourceItem.FromDomain(new MappingSource { Descriptor = "Axis 0", HalfAxis = true, Invert = true });
+        row.ExtraSources.Add(added);
+        Assert.True(added.HalfAxis);
+        added.SelectedInput = new InputChoice { Descriptor = picked, DeviceGuid = Device, DeviceLabel = "Pad" };
+        Assert.Equal(picked, added.Descriptor);
+        Assert.Equal((half, half), (added.HalfAxis, added.IsHalfAxisApplicable));
+        // Which way it pushes is the row's, whatever the input.
+        Assert.True(added.Invert);
+    }
+
+    /// <summary>A finger's place on a touchpad row is read as a place in
+    /// every mode but Toggle, which reads its input as a press past the
+    /// deadzone. The Deadzone slider stood on all four rows and changed
+    /// nothing.</summary>
+    [Theory]
+    [InlineData("TouchpadX1")]
+    [InlineData("TouchpadY1")]
+    [InlineData("TouchpadX2")]
+    [InlineData("TouchpadY2")]
+    public void TheDeadzoneStandsOnAPlaceRowOnlyWhereItIsRead(string target)
+    {
+        var wrong = new List<string>();
+        var kept = new HashSet<string>();
+        foreach (string input in Inputs)
+            foreach (string mode in Modes)
+            {
+                (MappingSource Source, SourceKindRuntime Runtime) With(int deadZone)
+                {
+                    var src = Source(input, mode, false);
+                    src.DeadZone = deadZone;
+                    return (src, new SourceKindRuntime());
+                }
+                var runs = new[] { With(10), With(90) };
+                bool reads = false;
+                foreach (double at in Run)
+                {
+                    Move(at, pointerRow: false);
+                    // The movement loads both sides of a balance board alike.
+                    if (input == "Balance Lean X")
+                        (_state.Axis[0], _state.Axis[3]) = ((int)(32768 + (1 - at) * 16000), (int)(32768 + (1 + at) * 16000));
+                    var sent = runs.Select(run =>
+                    {
+                        run.Runtime.FrameSeq++;
+                        return Send(run.Source, target, Lane.Axis, run.Runtime);
+                    }).ToArray();
+                    reads |= Math.Abs(sent[0] - sent[1]) > 1e-5;
+                }
+                foreach (var (which, line) in Lines(input, mode, false, target, MappingCategory.Touchpad))
+                {
+                    if (!line.ShowsLineDeadZone) continue;
+                    if (reads) kept.Add(which + " " + mode);
+                    else wrong.Add($"{input} ({which}, {mode})");
+                }
+            }
+        Assert.True(wrong.Count == 0, $"{target}: the slider stands and changes nothing on\n" + string.Join("\n", wrong));
+        Assert.Equal(new[] { "added Toggle", "first Toggle" }, kept.OrderBy(k => k));
+    }
+
     /// <summary>A saved value on a row that does not read it stays saved: the
     /// page loads it, offers no switch for it, and saves it again.</summary>
     [Fact]

@@ -1978,7 +1978,7 @@ namespace PadForge.Common.ConfigImport
                 if (descriptor == null) { inputs = null; break; }
                 inputs.Add(new ImportInput { Control = "ds:disinv:" + index, Label = descriptor, Descriptor = descriptor });
             }
-            if (inputs == null || inputs.Count > 3)
+            if (inputs == null || !ImportBuilder.ActivatorReads(inputs))
             {
                 _b.Partial(ImportReasons.ControllerSetting, "Touchpad", "", "", "TouchDisInvTriggers");
                 return;

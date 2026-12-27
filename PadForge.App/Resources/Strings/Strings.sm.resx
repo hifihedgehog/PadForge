@@ -4254,7 +4254,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Leai se lau</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>E leai se lau o fesoʻotaʻi i {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Leai se ata</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Na lē mafai e {0} ona encode le ata. Afai o loʻo i ai se lomiga N o Windows i lena PC, faʻapipiʻi i ai le Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Na lē mafai e {0} ona fai le ata. Afai o loʻo i ai se lomiga N o Windows i lena PC, faʻapipiʻi i ai le Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ua uma le ata</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E lē mafai e lenei PC ona faʻaali</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E lē o galue iinei le decoder a Windows mo vitio H.264. I se lomiga N o Windows, faʻapipiʻi le Media Feature Pack.</value></data>
@@ -4403,4 +4403,6 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Piʻo o le tali</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>O le ala e siʻitia ai leo taʻitasi mai le gatete aupito vaivai i le gatete aupito malosi. O le 1 o se laina saʻo. O numera e maualalo ifo e faʻamalosia ai le gatete vaivai ma le gatete feololo, ae tuʻu pea le gatete atoa e pei ona iai.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Toe setiina le piʻo o le tali</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>I se puʻega, o ki o mataitusi ma numera e lē faitauina e se mapping, se macro po o se isi seti e tusia uma o le ki lava e tasi, ma e tusia ʻoʻomiga taʻitasi i o latou lava taimi. O isi ki uma, ma ki uma e faitauina e se mapping, se macro po o se isi seti, e tusia e pei ona ʻoʻomi ai.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>E naʻo le itu e tasi o lenei laina ua faʻafesoʻotaʻia. Kiliki e toe faʻaopoopo ai le input lava lea e tasi mo le itu faʻafeagai.</value></data>
 </root>

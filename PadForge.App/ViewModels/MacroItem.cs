@@ -24,7 +24,7 @@ namespace PadForge.ViewModels
     /// Step 4 (combining). When the trigger condition is met, the macro's
     /// actions are injected into the Gamepad state.
     /// </summary>
-    public partial class MacroItem : ObservableObject
+    public partial class MacroItem : ObservableObject, Common.IRecordedInputs
     {
         // ─────────────────────────────────────────────
         //  Identity
@@ -46,6 +46,34 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(InlineIntervalToolTip));
             _outputChannelOptions = null;
             OnPropertyChanged(nameof(OutputChannelOptions));
+            if (_triggerExpressionVariables == null) return;
+            foreach (var variable in _triggerExpressionVariables)
+                variable?.OnCultureChanged();
+        }
+
+        // The names of the trigger's inputs as a page last read them.
+        private string _inputNamesShown;
+
+        private string InputNames() => string.Join('\n', GetTriggerInputEntries().Select(FormatTriggerEntryLabel));
+
+        /// <summary>Names the inputs of the trigger and of its expression's
+        /// variables again: on each walk of the device list
+        /// (InputService.OnDevicesUpdated), where a device that connected gives
+        /// its inputs their names, and at a switch of Force Raw Joystick Mode.
+        /// A notice marks the settings changed and makes the page's rows anew,
+        /// so there is one only where a page shows another name.</summary>
+        internal void RefreshInputNames()
+        {
+            string names = _inputNamesShown == null ? null : InputNames();
+            if (names != _inputNamesShown)
+            {
+                _inputNamesShown = names;
+                OnPropertyChanged(nameof(TriggerDisplayText));
+                OnPropertyChanged(nameof(TriggerInputItems));
+            }
+            if (_triggerExpressionVariables == null) return;
+            foreach (var variable in _triggerExpressionVariables)
+                variable?.RefreshInputName();
         }
 
         // Cached OutputController-dropdown items for the variable rows.
@@ -322,14 +350,14 @@ namespace PadForge.ViewModels
                             {
                                 inputs.Add(ButtonOrPovLabel(entry, objects));
                             }
-                            else if (entry.AxisTarget != MacroAxisTarget.None)
+                            else if (entry.AxisIndex >= 0)
                             {
                                 var tags = new List<string>();
                                 if (entry.HalfAxis) tags.Add(Strings.Instance.Macro_Axis_Half);
                                 if (entry.HalfAxis && entry.Bidirectional) tags.Add(Strings.Instance.Pad_Either.ToLowerInvariant());
                                 if (entry.Invert && !(entry.HalfAxis && entry.Bidirectional)) tags.Add(Strings.Instance.Macro_Axis_Inverted);
                                 string tagText = tags.Count > 0 ? $" ({string.Join(", ", tags)})" : "";
-                                inputs.Add($"{entry.AxisTarget.DisplayName()} > {entry.DeadZone}%{tagText}");
+                                inputs.Add($"{AxisLabel(entry)} > {entry.DeadZone}%{tagText}");
                             }
                             else if (!string.IsNullOrEmpty(entry.GestureDescriptor))
                             {
@@ -365,13 +393,13 @@ namespace PadForge.ViewModels
                         {
                             parts.Add(ButtonOrPovLabel(entry, objects));
                         }
-                        else if (entry.AxisTarget != MacroAxisTarget.None)
+                        else if (entry.AxisIndex >= 0)
                         {
                             var tags = new List<string>();
                             if (entry.HalfAxis) tags.Add(Strings.Instance.Macro_Axis_Half);
                             if (entry.Invert)   tags.Add(Strings.Instance.Macro_Axis_Inverted);
                             string tagText = tags.Count > 0 ? $" ({string.Join(", ", tags)})" : "";
-                            parts.Add($"{entry.AxisTarget.DisplayName()} > {entry.DeadZone}%{tagText}");
+                            parts.Add($"{AxisLabel(entry)} > {entry.DeadZone}%{tagText}");
                         }
                         else if (!string.IsNullOrEmpty(entry.GestureDescriptor))
                         {
@@ -408,7 +436,7 @@ namespace PadForge.ViewModels
 
                     // POV part(s).
                     foreach (var pov in _triggerPovs)
-                        parts.Add(FormatPovTrigger(pov));
+                        parts.Add(FormatPovTrigger(pov, _triggerDeviceGuid));
                 }
 
                 // Legacy slot-combined button parts render even when the
@@ -475,8 +503,7 @@ namespace PadForge.ViewModels
         private static DeviceObjectItem[] ResolveDeviceObjects(Guid deviceGuid)
         {
             if (deviceGuid == Guid.Empty) return null;
-            var ud = SettingsManager.FindDeviceByInstanceGuid(deviceGuid);
-            return ud?.DeviceObjects;
+            return PadForge.Common.MappingDisplayResolver.NamesOf(SettingsManager.FindDeviceByInstanceGuid(deviceGuid));
         }
 
         /// <summary>A raw button's label in a trigger's text: the device
@@ -489,6 +516,26 @@ namespace PadForge.ViewModels
             => obj != null && !string.IsNullOrEmpty(obj.Name)
                 ? PadForge.Common.MappingDisplayResolver.LocalizeObjectName(obj.Name)
                 : string.Format(Strings.Instance.Macro_Button_Format, index);
+
+        /// <summary>An axis's label in a macro's text: the name its device's
+        /// input list gives it, "Mouse Scroll" for a mouse's wheel and "Axis 2"
+        /// for a joystick
+        /// (<see cref="PadForge.Common.MappingDisplayResolver.AxisName"/>), or the
+        /// virtual controller's for an entry of that controller, of any device
+        /// or of one PadForge does not know.</summary>
+        internal static string AxisLabel(MacroAxisTarget axis, Guid device)
+            => PadForge.Common.MappingDisplayResolver.AxisName(
+                    device == Guid.Empty ? null : SettingsManager.FindDeviceByInstanceGuid(device), InputManager.AxisTargetToDeviceIndex(axis))
+                ?? axis.DisplayName();
+
+        /// <summary>The label of an entry's axis: the names above for the six
+        /// of the gamepad layout, and for any other axis or a slider the name
+        /// its device's input list gives it.</summary>
+        internal static string AxisLabel(TriggerInputEntry entry)
+            => entry.AxisTarget != MacroAxisTarget.None
+                ? AxisLabel(entry.AxisTarget, entry.DeviceGuid)
+                : PadForge.Common.MappingDisplayResolver.InputName(
+                    SettingsManager.FindDeviceByInstanceGuid(entry.DeviceGuid), InputManager.AxisNameOf(entry.AxisIndex));
 
         /// <summary>A raw button's or a D-pad direction's label in a trigger's
         /// text: for a device-free entry the name Add from List's "(Any
@@ -511,7 +558,7 @@ namespace PadForge.ViewModels
                 return picked;
             if (entry.RawButton >= 0)
                 return ButtonLabel(objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == entry.RawButton), entry.RawButton);
-            return FormatPovTrigger(entry.Pov);
+            return FormatPovTrigger(entry.Pov, entry.DeviceGuid);
         }
 
         /// <summary>The name of the "(Any device)" choice that becomes this
@@ -536,15 +583,18 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>
-        /// Formats a stored POV trigger ("povIndex:centidegrees") to display text ("POV 0 Up").
+        /// Formats a stored POV trigger ("povIndex:centidegrees") as the input
+        /// list of its device names the direction
+        /// (<see cref="MappingDisplayResolver.InputName"/>): "D-Pad Up" on a
+        /// gamepad, and "POV 0 Up" on a joystick and where PadForge does not
+        /// know the device. A hat at rest is no input of that list.
         /// </summary>
-        internal static string FormatPovTrigger(string stored)
+        internal static string FormatPovTrigger(string stored, Guid device)
         {
-            if (string.IsNullOrEmpty(stored)) return stored;
-            var split = stored.Split(':');
-            if (split.Length != 2 || !int.TryParse(split[0], out int idx) || !int.TryParse(split[1], out int cd))
-                return stored;
-            return string.Format(Strings.Instance.Macro_POV_Format, idx, CentidegreesToDirection(cd));
+            if (!ParsePovTrigger(stored, out int idx, out int cd)) return stored;
+            return cd < 0
+                ? string.Format(Strings.Instance.Macro_POV_Format, idx, Strings.Instance.POV_Centered)
+                : MappingDisplayResolver.InputName(SettingsManager.FindDeviceByInstanceGuid(device), MappingDisplayResolver.HatDescriptor(idx, cd));
         }
 
         /// <summary>
@@ -558,21 +608,6 @@ namespace PadForge.ViewModels
             return split.Length == 2
                 && int.TryParse(split[0], out povIndex)
                 && int.TryParse(split[1], out centidegrees);
-        }
-
-        private static string CentidegreesToDirection(int centidegrees)
-        {
-            if (centidegrees < 0) return Strings.Instance.POV_Centered;
-            centidegrees %= 36000;
-            if (centidegrees >= 33750 || centidegrees < 2250) return Strings.Instance.POV_Up;
-            if (centidegrees < 6750) return Strings.Instance.POV_UpRight;
-            if (centidegrees < 11250) return Strings.Instance.POV_Right;
-            if (centidegrees < 15750) return Strings.Instance.POV_DownRight;
-            if (centidegrees < 20250) return Strings.Instance.POV_Down;
-            if (centidegrees < 24750) return Strings.Instance.POV_DownLeft;
-            if (centidegrees < 29250) return Strings.Instance.POV_Left;
-            if (centidegrees < 33750) return Strings.Instance.POV_UpLeft;
-            return Strings.Instance.POV_Up;
         }
 
         // ─────────────────────────────────────────────
@@ -706,7 +741,7 @@ namespace PadForge.ViewModels
 
         /// <summary>One entry in the multi-device trigger combo. Exactly one
         /// of <see cref="RawButton"/>, <see cref="Pov"/>, or
-        /// <see cref="AxisTarget"/> is populated per entry. Axis entries
+        /// <see cref="AxisIndex"/> is populated per entry. Axis entries
         /// carry the same Invert / HalfAxis / DeadZone fields the merge-
         /// mapping system uses on its axis-to-button sources — no per-axis
         /// classification (the engine treats any axis index uniformly with
@@ -881,13 +916,33 @@ namespace PadForge.ViewModels
                         Bidirectional = _bidirectional,
                     };
 
-            /// <summary>Axis target on the device's standard SDL gamepad layout
-            /// (0=LX, 1=LY, 2=LT, 3=RX, 4=RY, 5=RT). <c>None</c> if not an axis entry.</summary>
-            private MacroAxisTarget _axisTarget = MacroAxisTarget.None;
+            /// <summary>The device's axis by the number a step stores: an index
+            /// of Axis[], or ProgramAxis.FirstSlider and up for its Sliders[].
+            /// -1 if this entry isn't an axis.</summary>
+            private int _axisIndex = -1;
+            public int AxisIndex
+            {
+                get => _axisIndex;
+                set { if (SetProperty(ref _axisIndex, value)) OnPropertyChanged(nameof(AxisTarget)); }
+            }
+
+            /// <summary><see cref="AxisIndex"/> by its name in the standard SDL
+            /// gamepad layout (0=LX, 1=LY, 2=LT, 3=RX, 4=RY, 5=RT), the six that a
+            /// device-free entry can hold. <c>None</c> for any other axis of a
+            /// device and if this entry isn't an axis.</summary>
             public MacroAxisTarget AxisTarget
             {
-                get => _axisTarget;
-                set => SetProperty(ref _axisTarget, value);
+                get => _axisIndex switch
+                {
+                    0 => MacroAxisTarget.LeftStickX,
+                    1 => MacroAxisTarget.LeftStickY,
+                    2 => MacroAxisTarget.LeftTrigger,
+                    3 => MacroAxisTarget.RightStickX,
+                    4 => MacroAxisTarget.RightStickY,
+                    5 => MacroAxisTarget.RightTrigger,
+                    _ => MacroAxisTarget.None,
+                };
+                set => AxisIndex = InputManager.AxisTargetToDeviceIndex(value);
             }
 
             /// <summary>When true the axis reads as a half-axis: only the
@@ -988,6 +1043,9 @@ namespace PadForge.ViewModels
             /// (e.g. <c>in:GUID:ax:LeftStickX:1:0:50:1</c>). The trailing
             /// Bidirectional field is optional. The parser defaults it to 0
             /// when reading older XML written before the flag existed.
+            /// An axis that has no name in the gamepad layout writes
+            /// <c>axn</c> and its <see cref="AxisIndex"/> in place of
+            /// <c>ax</c> and the name.
             /// Descriptor entries write <c>sd:{descriptor}</c> when
             /// unstamped and the v15 <c>sdh:h:i:b:dz:{descriptor}</c> form
             /// when a half selector or explicit threshold rides along.
@@ -999,8 +1057,11 @@ namespace PadForge.ViewModels
             {
                 get
                 {
-                    if (AxisTarget != MacroAxisTarget.None)
-                        return $"in:{DeviceGuid}:ax:{AxisTarget}:{(HalfAxis ? 1 : 0)}:{(Invert ? 1 : 0)}:{DeadZone}:{(Bidirectional ? 1 : 0)}";
+                    if (AxisIndex >= 0)
+                    {
+                        string axis = AxisTarget != MacroAxisTarget.None ? $"ax:{AxisTarget}" : $"axn:{AxisIndex}";
+                        return $"in:{DeviceGuid}:{axis}:{(HalfAxis ? 1 : 0)}:{(Invert ? 1 : 0)}:{DeadZone}:{(Bidirectional ? 1 : 0)}";
+                    }
                     if (!string.IsNullOrEmpty(Pov)) return $"in:{DeviceGuid}:pov:{Pov}";
                     if (RawButton >= 0) return $"in:{DeviceGuid}:btn:{RawButton}";
                     // Gesture descriptors ride as the spec tail so colons in
@@ -1097,8 +1158,19 @@ namespace PadForge.ViewModels
                             entry.DescriptorDeadZone = sdz;
                         return entry;
                     case "ax":
-                        if (!Enum.TryParse<MacroAxisTarget>(parts[3], out var at) || at == MacroAxisTarget.None) return null;
-                        entry.AxisTarget = at;
+                    case "axn":
+                        if (parts[2] == "ax")
+                        {
+                            if (!Enum.TryParse<MacroAxisTarget>(parts[3], out var at) || at == MacroAxisTarget.None) return null;
+                            entry.AxisTarget = at;
+                        }
+                        else
+                        {
+                            // A number means an axis on its own device alone.
+                            if (g == Guid.Empty || !int.TryParse(parts[3], out int number)
+                                || number < 0 || number >= ProgramAxis.End) return null;
+                            entry.AxisIndex = number;
+                        }
                         // New format: parts[4]=HalfAxis(0/1), parts[5]=Invert(0/1), parts[6]=DeadZone(1-100).
                         // Legacy migration: if parts[4] is "Positive"/"Negative"/"Any" (older direction-based
                         // spec), map it to HalfAxis + Invert and use parts[5] as deadzone, parts[6] as invert.
@@ -1135,23 +1207,28 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>Whether the device is a program's whose shape declares
-        /// button 16 beside a touchpad, so its first pad's click is not
-        /// button 16 (ProgramDevice.OwnsButtonSixteen). False for a device
-        /// that is not online.</summary>
+        /// <summary>Whether the device is a program's, on this PC or on
+        /// another, whose shape declares button 16 beside a touchpad, so its
+        /// first pad's click is not button 16 (ProgramDevice.OwnsButtonSixteen).
+        /// False for a device that is not online.</summary>
         private static bool ButtonSixteenIsOwn(Guid device)
             => device != Guid.Empty
-               && PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(device)?.Device is PadForge.Engine.ProgramDevice program
-               && PadForge.Engine.ProgramDevice.OwnsButtonSixteen(program.Shape);
+               && PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(device)?.Device switch
+               {
+                   PadForge.Engine.ProgramDevice program => PadForge.Engine.ProgramDevice.OwnsButtonSixteen(program.Shape),
+                   PadForge.Engine.RemoteLink.RemotePeerDevice peer => peer.Info.OwnsButtonSixteen,
+                   _ => false,
+               };
 
         /// <summary>Converts a picker <see cref="InputChoice"/> into a
         /// <see cref="TriggerInputEntry"/> for the macro trigger dropdown
         /// (#177). Returns false for descriptors the trigger engine has
-        /// no entry shape for (finger position axes, sliders, continuous
-        /// gesture axes). Buttons, POV directions, gamepad-layout axes 0-5,
-        /// the touchpad click (raw button 16), bool-valued touchpad
-        /// gestures, gyro axes, "Finger M Down", MIDI notes, CCs and
-        /// encoder detents, and IR Offscreen all convert.
+        /// no entry shape for (finger position axes, continuous gesture
+        /// axes). Buttons, POV directions, gamepad-layout axes 0-5, every
+        /// other axis and slider of a named device, the touchpad click (raw
+        /// button 16), bool-valued touchpad gestures, gyro axes, "Finger M
+        /// Down", MIDI notes, CCs and encoder detents, and IR Offscreen all
+        /// convert.
         /// An empty <see cref="InputChoice.DeviceGuid"/> converts too
         /// (#9 B-9): it is the picker's "(Any device)" group and stores
         /// <see cref="Guid.Empty"/>, the persisted "the device on the
@@ -1197,27 +1274,31 @@ namespace PadForge.ViewModels
                 return false;
             }
 
-            if (d.StartsWith("Axis ", StringComparison.Ordinal)
-                && int.TryParse(d.Substring(5), out int ax) && ax >= 0 && ax <= 5)
+            // The first six axes are the gamepad layout's, which a device-free
+            // entry can hold too. Any other axis and a slider belong to the
+            // one device that has them.
+            bool slider = d.StartsWith("Slider ", StringComparison.Ordinal);
+            if ((slider || d.StartsWith("Axis ", StringComparison.Ordinal))
+                && int.TryParse(d.Substring(slider ? 7 : 5), out int ax) && ax >= 0
+                && ax < (slider ? CustomInputState.MaxSliders : CustomInputState.MaxAxis)
+                && (g != Guid.Empty || (!slider && ax <= 5)))
             {
+                var device = g == Guid.Empty ? null : SettingsManager.FindDeviceByInstanceGuid(g);
+                int end = InputManager.EndAxisRestsAt(choice.Descriptor, choice.DeviceGuid) ?? 0;
                 entry = new TriggerInputEntry
                 {
                     DeviceGuid = g,
-                    AxisTarget = ax switch
-                    {
-                        0 => MacroAxisTarget.LeftStickX,
-                        1 => MacroAxisTarget.LeftStickY,
-                        2 => MacroAxisTarget.LeftTrigger,
-                        3 => MacroAxisTarget.RightStickX,
-                        4 => MacroAxisTarget.RightStickY,
-                        _ => MacroAxisTarget.RightTrigger,
-                    },
-                    // A stick rests in the middle, half the way along the
-                    // whole axis, so the whole axis counts while nobody
-                    // touches it. The recorder takes a stick's half too.
-                    HalfAxis = !InputManager.AxisRestsAtZero(choice.Descriptor,
-                        g == Guid.Empty ? null : SettingsManager.FindDeviceByInstanceGuid(g)),
+                    AxisIndex = slider ? ProgramAxis.FirstSlider + ax : ax,
+                    // A stick and a mouse's axis rest in the middle, half the
+                    // way along the whole axis, so the whole axis, or its
+                    // inverse, counts while nobody touches it. The recorder
+                    // takes a half too. A pedal that lies at one end counts
+                    // its whole way from there.
+                    HalfAxis = end == 0 && !InputManager.AxisRestsAtZero(choice.Descriptor, device),
+                    Invert = end > 0,
                 };
+                // One notch of a mouse's wheel does not reach half of a half.
+                if (entry.AxisIndex == RecordedWheel.Axis && device?.IsMouse == true) entry.DeadZone = RecordedWheel.Percent;
                 return true;
             }
 
@@ -1530,7 +1611,7 @@ namespace PadForge.ViewModels
             {
                 var entries = GetTriggerInputEntries();
                 for (int i = 0; i < entries.Count; i++)
-                    if (entries[i].AxisTarget != MacroAxisTarget.None)
+                    if (entries[i].AxisIndex >= 0)
                         yield return entries[i];
             }
         }
@@ -1552,7 +1633,7 @@ namespace PadForge.ViewModels
             {
                 var entries = GetTriggerInputEntries();
                 for (int i = 0; i < entries.Count; i++)
-                    if (entries[i].AxisTarget != MacroAxisTarget.None) return true;
+                    if (entries[i].AxisIndex >= 0) return true;
                 return false;
             }
         }
@@ -1603,14 +1684,15 @@ namespace PadForge.ViewModels
         {
             get
             {
+                _inputNamesShown = InputNames();
                 foreach (var entry in GetTriggerInputEntries())
                 {
                     var captured = entry;
                     yield return new MacroTriggerInputItem(
                         FormatTriggerEntryLabel(captured),
                         new RelayCommand(() => RemoveTriggerEntry(captured)),
-                        captured.AxisTarget != MacroAxisTarget.None ? captured : null,
-                        captured.AxisTarget == MacroAxisTarget.None
+                        captured.AxisIndex >= 0 ? captured : null,
+                        captured.AxisIndex < 0
                             && PadForge.Engine.Common.Mapping.SourceCoercion.IsThresholdedButtonFamily(captured.SourceDescriptor)
                                 ? captured : null);
                 }
@@ -1681,12 +1763,12 @@ namespace PadForge.ViewModels
             {
                 input = ButtonOrPovLabel(entry, objects);
             }
-            else if (entry.AxisTarget != MacroAxisTarget.None)
+            else if (entry.AxisIndex >= 0)
             {
                 // Just the axis name. The deadzone / invert / half read off the
                 // inline controls on this same row, so repeating them here would
                 // only clutter the label.
-                input = entry.AxisTarget.DisplayName();
+                input = AxisLabel(entry);
             }
             else if (!string.IsNullOrEmpty(entry.GestureDescriptor))
             {
@@ -1711,9 +1793,9 @@ namespace PadForge.ViewModels
             return !string.IsNullOrEmpty(deviceName) ? $"{deviceName}: {input}" : input;
         }
 
-        /// <summary>Stops an active trigger recording so a removal, or an
-        /// input picked from the list, isn't immediately rewritten by the
-        /// recorder on the next polling tick
+        /// <summary>Stops an active trigger recording before a removal, an
+        /// input picked from the list or a direction. The recorder writes what
+        /// it has when it ends, and the edit comes on top of that
         /// (the same guard <see cref="ClearTriggerCommand"/> uses).</summary>
         internal void StopRecordingBeforeTriggerEdit()
         {
@@ -2406,7 +2488,7 @@ namespace PadForge.ViewModels
                 if (_triggerAxisTargets.Length > 0) return true;
                 var entries = GetTriggerInputEntries();
                 for (int i = 0; i < entries.Count; i++)
-                    if (entries[i].AxisTarget != MacroAxisTarget.None) return true;
+                    if (entries[i].AxisIndex >= 0) return true;
                 return false;
             }
         }
@@ -2424,6 +2506,7 @@ namespace PadForge.ViewModels
             {
                 _triggerAxisDirections = value ?? Array.Empty<MacroAxisDirection>();
                 OnPropertyChanged(nameof(TriggerAxisDirections));
+                OnPropertyChanged(nameof(TriggerAxisDirectionIndex));
                 OnPropertyChanged(nameof(TriggerDisplayText));
             }
         }
@@ -2455,7 +2538,9 @@ namespace PadForge.ViewModels
 
         /// <summary>
         /// UI-facing index for the first trigger axis direction (0=Any, 1=Positive, 2=Negative).
-        /// Sets all trigger axis directions uniformly for simplicity.
+        /// Sets all trigger axis directions uniformly for simplicity. A
+        /// recording ends first, and the axes it has recorded take the
+        /// direction too.
         /// </summary>
         [System.Xml.Serialization.XmlIgnore]
         public int TriggerAxisDirectionIndex
@@ -2463,11 +2548,21 @@ namespace PadForge.ViewModels
             get => _triggerAxisDirections.Length > 0 ? (int)_triggerAxisDirections[0] : 0;
             set
             {
+                StopRecordingBeforeTriggerEdit();
                 var dir = (MacroAxisDirection)Math.Clamp(value, 0, 2);
                 var dirs = new MacroAxisDirection[_triggerAxisTargets.Length];
                 Array.Fill(dirs, dir);
                 TriggerAxisDirections = dirs;
             }
+        }
+
+        // The direction the list shows is set again, and what the recording
+        // has taken by now gets it like any other direction picked.
+        void Common.IRecordedInputs.EndRecording(string picker)
+        {
+            if (!IsRecordingTrigger || picker != nameof(TriggerAxisDirectionIndex)) return;
+            int shown = TriggerAxisDirectionIndex;
+            TriggerAxisDirectionIndex = shown;
         }
 
         // ─────────────────────────────────────────────
@@ -2821,8 +2916,9 @@ namespace PadForge.ViewModels
         public bool ToggleRawWasActive { get; set; }
 
         /// <summary>The Toggle mode's latch (#238): flipped on each raw
-        /// rising edge, presented downstream as the trigger state, cleared
-        /// on disable, mode switch, and layer close. Runtime only.</summary>
+        /// rising edge but one that goes on behind a Combo Break, presented
+        /// downstream as the trigger state, cleared on disable, mode switch,
+        /// and layer close. Runtime only.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool ToggleTriggerLatched { get; set; }
 
@@ -2830,7 +2926,10 @@ namespace PadForge.ViewModels
         /// index the NEXT start resumes from. 0 = start from the top. Set
         /// by a <see cref="MacroActionType.ComboBreak"/> action, cleared on
         /// normal sequence completion, UntilRelease stop, disable, profile
-        /// switch, engine stop, and app restart (volatile).</summary>
+        /// switch, engine stop, and app restart (volatile). A run repeats from
+        /// it, so the part behind the last break repeats, and a While Held or
+        /// Always macro keeps it over its completions until it lets
+        /// go.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public int ComboResumeIndex { get; set; }
 
@@ -2839,7 +2938,8 @@ namespace PadForge.ViewModels
         /// Always) must not auto-resume through the break, so the start
         /// gate stays closed until the trigger reads inactive once. The press
         /// that ends an Until Next Press run sets it for the same
-        /// reason.</summary>
+        /// reason. A Toggle macro goes on at a press alone, so for it the next
+        /// pass clears this.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool AwaitReleaseAfterBreak { get; set; }
 
@@ -2859,11 +2959,9 @@ namespace PadForge.ViewModels
         public RelayCommand ClearTriggerCommand =>
             _clearTriggerCommand ??= new RelayCommand(() =>
             {
-                // If a recording is active, stop it first. Otherwise the
-                // InputService recorder keeps writing _recordedInputEntries
-                // back to the macro every polling tick and the cleared
-                // axis entries reappear on the next frame — that's the
-                // "had to hit Clear twice" bug.
+                // A recording that runs ends first. It writes what it has
+                // recorded to the trigger when it ends, and the clear comes
+                // on top of that.
                 if (IsRecordingTrigger)
                 {
                     IsRecordingTrigger = false;
@@ -6023,8 +6121,9 @@ namespace PadForge.ViewModels
 
         /// <summary>The keys a Key Press step sent down last. Its up names
         /// these, also when the step was edited in between. Null when it
-        /// pressed a mouse button. Poll thread only. Never
-        /// serialized.</summary>
+        /// pressed a mouse button, and for a controller of another PC that may
+        /// press no key here, whose steps send nothing. Poll thread only.
+        /// Never serialized.</summary>
         internal int[] PressedKeys;
 
         /// <summary>The mouse button a Mouse Button Press step sent down
@@ -6292,10 +6391,9 @@ namespace PadForge.ViewModels
         public RelayCommand ClearSourceCommand =>
             _clearSourceCommand ??= new RelayCommand(() =>
             {
-                // Stop an active recording first, the way the trigger Clear
-                // does. A running recorder writes the source back every
-                // polling tick, so clearing under it put the axis straight
-                // back and the user had to hit Clear twice.
+                // A recording that waits ends first, the way it does at the
+                // trigger's Clear. It takes the first axis that moves, and
+                // that one would stand here again right after the clear.
                 if (IsRecordingSource)
                 {
                     IsRecordingSource = false;
@@ -6717,7 +6815,8 @@ namespace PadForge.ViewModels
 
         private int _sourceDeviceAxisIndex = -1;
 
-        /// <summary>For InputDevice axis source: which axis index to read from the device's InputState.Axis[].</summary>
+        /// <summary>For InputDevice axis source: which axis to read from the device's InputState, an
+        /// index of Axis[], or ProgramAxis.FirstSlider and up for its Sliders[].</summary>
         public int SourceDeviceAxisIndex
         {
             get => _sourceDeviceAxisIndex;
@@ -6729,6 +6828,18 @@ namespace PadForge.ViewModels
             }
         }
 
+        private int _sourceDeviceAxisRest;
+
+        /// <summary>For InputDevice axis source on MouseMove/MouseScroll: the end of its range the axis
+        /// rests at, -1 the low one, 1 the high one, 0 neither. A wheel's pedal does not say which, so
+        /// picking or recording the axis stores the end it is at, and the step pushes with the travel
+        /// from there. With 0 the axis pushes both ways from its middle.</summary>
+        public int SourceDeviceAxisRest
+        {
+            get => _sourceDeviceAxisRest;
+            set => SetProperty(ref _sourceDeviceAxisRest, Math.Clamp(value, -1, 1));
+        }
+
         /// <summary>Human-readable display text for the action list.</summary>
         public string DisplayText
         {
@@ -6738,9 +6849,10 @@ namespace PadForge.ViewModels
                 string btnText = _buttonStyle == MacroButtonStyle.Numbered
                     ? MacroButtonNames.FormatCustomButtons(_customButtonWords, _extendedProfileId)
                     : MacroButtonNames.FormatButtons(_buttonFlags, _buttonStyle, _extendedProfileId);
-                string axisLabel = _axisSource == MacroAxisSource.InputDevice
-                    ? string.Format(Strings.Instance.Macro_DeviceAxis_Format, _sourceDeviceAxisIndex)
-                    : _axisTarget.DisplayName();
+                string axisLabel = _axisSource != MacroAxisSource.InputDevice ? _axisTarget.DisplayName()
+                    : _sourceDeviceAxisIndex >= ProgramAxis.FirstSlider
+                        ? string.Format(Strings.Instance.DevObj_Slider, _sourceDeviceAxisIndex - ProgramAxis.FirstSlider)
+                        : string.Format(Strings.Instance.Macro_DeviceAxis_Format, _sourceDeviceAxisIndex);
                 // Yield marker for the axis holds (discussion #237). Only
                 // the three yield-capable arms append it.
                 string yieldMark = _axisYieldToPhysical
@@ -7323,7 +7435,9 @@ namespace PadForge.ViewModels
 
         /// <summary>Latching trigger (discussion #238, the reWASD / Steam
         /// "Toggle" activation mode): the first press latches the trigger
-        /// ACTIVE, the next press releases it. Downstream the macro
+        /// ACTIVE, the next press releases it. A press while the macro waits
+        /// at a <see cref="MacroActionType.ComboBreak"/> goes on behind it
+        /// and releases nothing. Downstream the macro
         /// evaluates exactly like <see cref="WhileHeld"/> against the
         /// latch, and the release-stop applies on unlatch regardless of
         /// RepeatMode, so holds and repeats stay active until the button
@@ -7755,11 +7869,16 @@ namespace PadForge.ViewModels
         /// <summary>Combo break (discussion #237, reWASD's "Combo break"
         /// block). Divides the action list into parts: reaching the break
         /// ends this fire and parks the sequence, and the NEXT trigger
-        /// press resumes from the action after the break. Completing the
-        /// final action (or an UntilRelease stop) re-arms from the top.
+        /// press resumes from the action after the break. An action runs
+        /// with its own part, a continuous one too, and a repeat plays the
+        /// part under way again. Completing the final action (or an
+        /// UntilRelease stop) re-arms from the top, for a WhileHeld or
+        /// Always trigger once it lets go.
         /// Hold-shaped triggers must be RELEASED and pressed again to
         /// continue (a WhileHeld trigger never auto-resumes through a
-        /// break). Park position is volatile: it resets on app restart,
+        /// break). A Toggle macro stays on at a break, and repeats the part
+        /// behind the last one until the next press turns it off. Park
+        /// position is volatile: it resets on app restart,
         /// profile switch, and macro disable (idle and engine restarts
         /// within a session deliberately preserve it, so a combo does
         /// not lose its place because the engine napped). At the tail
@@ -8571,38 +8690,59 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Short human-readable summary for the variable row UI.
-        /// Resolves device-aware names (e.g. real button label "X" instead
-        /// of "Button 13") when the device is online.</summary>
+        /// An input has the name the input list gives it (e.g. the button
+        /// label "X" instead of "Button 13"), and its number while PadForge
+        /// does not know the device.</summary>
         [System.Xml.Serialization.XmlIgnore]
-        public string DisplaySummary
+        public string DisplaySummary => _summaryShown = Summary();
+
+        // The summary as the page last read it.
+        private string _summaryShown;
+
+        private string Summary()
         {
-            get
+            if (_isRecording) return string.IsNullOrEmpty(_liveText) ? Strings.Instance.Macro_RecordHint : _liveText;
+            if (!IsBound) return Strings.Instance.Macro_NotSet;
+            if (_source == MacroTriggerSource.OutputController)
+                return _outputChannel.ToString();
+            if (_source == MacroTriggerSource.GameTelemetry)
+                return TelemetryChannelNames.DisplayName(_telemetryChannel, _telemetryVariable);
+            if (_source == MacroTriggerSource.ScriptValue)
+                return _scriptValue;
+            if (_source == MacroTriggerSource.DeviceConnection)
+                return ConnectionDeviceName(_deviceGuid);
+
+            string devName = ResolveDeviceName();
+            string prefix = string.IsNullOrEmpty(devName) ? "" : devName + " · ";
+
+            if (_rawButton >= 0)
             {
-                if (_isRecording) return string.IsNullOrEmpty(_liveText) ? Strings.Instance.Macro_RecordHint : _liveText;
-                if (!IsBound) return Strings.Instance.Macro_NotSet;
-                if (_source == MacroTriggerSource.OutputController)
-                    return _outputChannel.ToString();
-                if (_source == MacroTriggerSource.GameTelemetry)
-                    return TelemetryChannelNames.DisplayName(_telemetryChannel, _telemetryVariable);
-                if (_source == MacroTriggerSource.ScriptValue)
-                    return _scriptValue;
-                if (_source == MacroTriggerSource.DeviceConnection)
-                    return ConnectionDeviceName(_deviceGuid);
-
-                string devName = ResolveDeviceName();
-                string prefix = string.IsNullOrEmpty(devName) ? "" : devName + " · ";
-
-                if (_rawButton >= 0)
-                {
-                    var objects = ResolveDeviceObjects();
-                    var obj = objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == _rawButton);
-                    string label = MacroItem.ButtonLabel(obj, _rawButton);
-                    return prefix + label;
-                }
-                if (!string.IsNullOrEmpty(_pov)) return prefix + MacroItem.FormatPovTrigger(_pov);
-                if (_axisTarget != MacroAxisTarget.None) return prefix + _axisTarget.DisplayName();
-                return "";
+                var objects = ResolveDeviceObjects();
+                var obj = objects?.FirstOrDefault(o => o.IsButton && o.InputIndex == _rawButton);
+                string label = MacroItem.ButtonLabel(obj, _rawButton);
+                return prefix + label;
             }
+            if (!string.IsNullOrEmpty(_pov)) return prefix + MacroItem.FormatPovTrigger(_pov, _deviceGuid);
+            if (_axisTarget != MacroAxisTarget.None) return prefix + MacroItem.AxisLabel(_axisTarget, _deviceGuid);
+            return "";
+        }
+
+        /// <summary>Says the row's texts again in the language that was
+        /// picked. Its macro listens for the change.</summary>
+        internal void OnCultureChanged()
+        {
+            OnPropertyChanged(nameof(DisplaySummary));
+            OnPropertyChanged(nameof(RecordTooltip));
+        }
+
+        /// <summary>Says the summary again when the page shows another one
+        /// (<see cref="MacroItem.RefreshInputNames"/>).</summary>
+        internal void RefreshInputName()
+        {
+            string summary = _summaryShown == null ? null : Summary();
+            if (summary == _summaryShown) return;
+            _summaryShown = summary;
+            OnPropertyChanged(nameof(DisplaySummary));
         }
 
         /// <summary>A device as the Devices list names it, or its ID when
@@ -8649,8 +8789,7 @@ namespace PadForge.ViewModels
         private DeviceObjectItem[] ResolveDeviceObjects()
         {
             if (_deviceGuid == Guid.Empty) return null;
-            var ud = SettingsManager.FindDeviceByInstanceGuid(_deviceGuid);
-            return ud?.DeviceObjects;
+            return PadForge.Common.MappingDisplayResolver.NamesOf(SettingsManager.FindDeviceByInstanceGuid(_deviceGuid));
         }
 
         // ── Recording state for the per-row Record button ──
@@ -8704,8 +8843,8 @@ namespace PadForge.ViewModels
             _clearBindingCommand ??= new RelayCommand(() =>
             {
                 // Same rule as the trigger and action-source Clear buttons:
-                // a running recorder refills the binding every polling tick,
-                // so it has to be stopped before the clear.
+                // a recording that waits takes the next input used, so it
+                // ends before the clear.
                 if (IsRecording)
                 {
                     IsRecording = false;

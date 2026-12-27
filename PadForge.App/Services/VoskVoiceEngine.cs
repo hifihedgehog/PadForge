@@ -275,6 +275,7 @@ namespace PadForge.Services
                         case ModelLoad.Loaded:
                             _model = cached;
                             Volatile.Write(ref _state, 2);
+                            RaiseChanged();
                             Engine.SdlDiagLog.WriteLine("VOICE vosk model loaded from cache");
                             return;
                         case ModelLoad.Unusable:

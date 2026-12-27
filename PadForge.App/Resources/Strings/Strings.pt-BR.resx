@@ -896,7 +896,7 @@ Há uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Enquanto o motor está em execução, guarda na memória o último minuto do que uma gravação contém, para um problema que aparece uma vez por noite. Salvar os Últimos 60 Segundos o abre para você ler antes de salvar.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Salvar os Últimos 60 Segundos</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Gravar Letras e Números Digitados como Uma Só Tecla</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Uma gravação escreve como uma só tecla as teclas de letras e números que nenhum mapeamento ou macro lê, cada toque em seu próprio momento. Toda outra tecla, e toda tecla que um mapeamento ou macro lê, é gravada como foi pressionada.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Uma gravação escreve como uma só tecla as teclas de letras e números que nenhum mapeamento, macro ou outra configuração lê, cada toque em seu próprio momento. Toda outra tecla, e toda tecla que um mapeamento, macro ou outra configuração lê, é gravada como foi pressionada.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>O que gravar, os últimos 60 segundos, letras digitadas</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Salvar um Instantâneo</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>O PadForge, o Windows, seus dispositivos e configurações como estão agora, pela mesma revisão.</value></data>
@@ -1443,7 +1443,7 @@ Há uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Qualquer um dos A ou B que for pressionado com mais força, com sinal</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Escolha a fonte de qualquer dispositivo atribuído a este slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Direção Oposta</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Apenas a direção positiva (+) deste eixo de analógico está mapeada. Clique para adicionar uma segunda fonte invertida para a direção negativa (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Apenas uma direção desta linha está mapeada. Clique para adicionar a mesma entrada novamente para a direção oposta.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Primeira fonte</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Segunda fonte</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Terceira fonte</value></data>
@@ -7275,7 +7275,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sem Monitor</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} não tem nenhum monitor conectado.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Sem Imagem</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} não conseguiu codificar a imagem. Se houver uma edição N do Windows lá, instale o Media Feature Pack nesse PC.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} não conseguiu gerar a imagem. Se houver uma edição N do Windows lá, instale o Media Feature Pack nesse PC.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>A Imagem Foi Encerrada</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Este PC Não Consegue Mostrar a Imagem</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>O decodificador de vídeo H.264 do próprio Windows não funciona aqui. Em uma edição N do Windows, instale o Media Feature Pack.</value></data>

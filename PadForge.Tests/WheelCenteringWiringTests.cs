@@ -463,11 +463,14 @@ public sealed class WheelCenteringWiringTests(ITestOutputHelper output)
     public void APeerWheelGetsItsStop_WhenItsSlotLetsGoAndWhenTheEngineStops()
     {
         string pass = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "InputManager.Step2.UpdateInputStates.cs");
-        int ship = pass.IndexOf("centering: PadForge.Engine.RemoteLink.OutputEffectCodec.CenteringTail.From(centeringFrame));", StringComparison.Ordinal);
+        int ship = pass.IndexOf("centering: PadForge.Engine.RemoteLink.OutputEffectCodec.CenteringTail.From(centeringFrame), wave: wave);", StringComparison.Ordinal);
         int recorded = pass.IndexOf("_appliedWheelFfb[ud.DevicePath] = ffbSig;", ship, StringComparison.Ordinal);
         int peerReturn = pass.IndexOf("return;", ship, StringComparison.Ordinal);
         Assert.True(ship > 0 && recorded > ship && recorded < peerReturn, "the pass does not record a shipped peer wheel");
-        Assert.Contains("if (isVendorFfb && !isFanatecPedal && _appliedWheelFfb.ContainsKey(ud.DevicePath)) StopNativeWheel(ud);", pass);
+        int noted = pass.IndexOf("if (isVendorFfb && !isFanatecPedal && _appliedWheelFfb.ContainsKey(ud.DevicePath))", StringComparison.Ordinal);
+        int stop = pass.IndexOf("StopNativeWheel(ud)", noted + 1, StringComparison.Ordinal);
+        int otherwise = pass.IndexOf("else RemoteLinkOutputRouter.StopVibration(ud.DevicePath);", noted + 1, StringComparison.Ordinal);
+        Assert.True(noted > 0 && stop > noted && stop < otherwise, "a peer's wheel that no slot has is not sent its stop");
     }
 
     /// <summary>Vehicle mode's centering runs for a wheel on a slot that is

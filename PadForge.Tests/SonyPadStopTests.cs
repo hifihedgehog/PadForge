@@ -125,6 +125,27 @@ public sealed class SonyPadStopTests : GameLightRig
         if (model == DualSense) Assert.Equal(0, stop[where switch { Where.AnotherPc => 1, Where.Usb => 2, _ => 4 }]);
     }
 
+    /// <summary>PadForge stops, or Remote Link is turned off, while a pad on
+    /// another PC shakes. That PC would go on with the last report for 15
+    /// seconds, so the pad's stop goes out before the link does, three times,
+    /// and no report of the game follows it.</summary>
+    [Theory]
+    [InlineData(DualSense)]
+    [InlineData(DualShock4)]
+    public void APadOnAnotherPc_StopsBeforeTheLinkEnds(int model)
+    {
+        var pad = Add(First, model, Where.AnotherPc);
+        using var dispatcher = Start(First);
+        Assert.True(pad.Is(Shaking), "the pad shakes: " + pad.Last);
+        var service = new PadForge.Services.InputService(new MainViewModel());
+        typeof(PadForge.Services.InputService).GetMethod("StopRemoteLink",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(service, null);
+        var reports = pad.Reports();
+        Assert.True(reports.Count > 3, reports.Count + " reports");
+        Assert.All(reports[^3..], report => Assert.Equal(Stopped, pad.Said(report) with { Bar = null }));
+        Assert.Equal(Shaking, pad.Said(reports[^4]) with { Bar = null });
+    }
+
     /// <summary>A slot's rows go before its controller does when the user
     /// deletes it.</summary>
     [Fact]
@@ -340,6 +361,57 @@ public sealed class SonyPadStopTests : GameLightRig
         }
         else dispatcher.ApplyOnce();
         Until(() => LeftEffect(pad) == 0, "the effect ends");
+    }
+
+    /// <summary>The program ends in an error, and its message stands on the
+    /// screen while the game plays on. The game's effect is off before the call
+    /// returns, and no frame of the game reaches the pad after it. An engine
+    /// that starts again forwards them.</summary>
+    [Theory]
+    [InlineData(Where.Usb)]
+    [InlineData(Where.Bluetooth)]
+    public void AGamesTriggerEffect_EndsWhenTheProgramEndsInAnError(Where where)
+    {
+        rumbles = false;
+        var pad = Add(First, DualSense, where);
+        Start(First);
+        using var lane = Play(pad);
+        UserEffectsDispatcher.ReleaseAudioRoutes();
+        Assert.Equal(0, LeftEffect(pad));
+
+        // The worker takes the second frame once it is done with the first.
+        foreach (byte mode in new byte[] { 0x21, 0x25 })
+        {
+            lane.Enqueue(0x02, Payload(left: [mode, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+            Until(() => !(bool)typeof(DualSensePassthroughDispatcher).GetField("_hasLatest", Own)!.GetValue(lane)!, "the worker takes the frame");
+        }
+        Assert.Equal(0, LeftEffect(pad));
+
+        UserEffectsDispatcher.ResumeAudioRoutes();
+        lane.Enqueue(0x02, Payload(left: Program));
+        Until(() => LeftEffect(pad) == Program[0], "the pad has the game's effect again");
+    }
+
+    /// <summary>The error comes while a frame of the game is on its way to the
+    /// pad. What that frame turned on is off once it has landed.</summary>
+    [Fact]
+    public void AGamesFrameOnItsWay_LeavesNoEffectOnWhenTheProgramEndsInAnError()
+    {
+        rumbles = false;
+        var pad = Add(First, DualSense, Where.Usb);
+        Start(First);
+        using var lane = Play(pad);
+        int landed = 0;
+        DualSensePassthroughDispatcher.ReportSeam = (path, report) =>
+        {
+            UserEffectsDispatcher.ReleaseAudioRoutes();
+            File.WriteAllBytes(path, report);
+            Interlocked.Increment(ref landed);
+            return true;
+        };
+        lane.Enqueue(0x02, Payload(left: [0x25, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+        Until(() => Volatile.Read(ref landed) == 1, "the frame lands");
+        Until(() => LeftEffect(pad) == 0, "the effect is off");
     }
 
     /// <summary>A second slot has the pad as well, with an effect on its card.

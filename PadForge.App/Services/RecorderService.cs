@@ -40,17 +40,6 @@ namespace PadForge.Services
         /// </summary>
         private const int AxisThreshold = 16384;
 
-        /// <summary>The axis of a mouse that its wheel turns.</summary>
-        private const int MouseWheelAxis = 2;
-
-        /// <summary>How far a mouse's wheel turns, in percent of its axis' way
-        /// from rest, before it is recorded, and before the button it is
-        /// recorded on is pressed: a little over half a notch. A notch moves
-        /// the axis 15,360, which is less than <see cref="AxisThreshold"/> and
-        /// less than the 50 percent a row starts with. A wheel at rest reads
-        /// its middle exactly.</summary>
-        private const int WheelPercent = 25;
-
         /// <summary>
         /// Minimum number of poll cycles an axis must be held past the threshold
         /// before being accepted. Prevents accidental detection from noise.
@@ -75,6 +64,9 @@ namespace PadForge.Services
         /// <summary>What each MIDI device's knobs, faders and pedals have
         /// done since its baseline.</summary>
         private readonly Dictionary<Guid, RecordedKnobs> _knobs = new();
+
+        /// <summary>The wheels of the devices that record.</summary>
+        private RecordedWheel _wheel;
         private DispatcherTimer _timer;
         private bool _disposed;
 
@@ -160,11 +152,49 @@ namespace PadForge.Services
         private ParamTarget _paramTarget = ParamTarget.None;
 
         /// <summary>
-        /// When true, the recorder waits for all buttons and POVs to return to neutral
-        /// before detecting new inputs. Used for follow-up recordings where the previous
-        /// input may still be physically held.
+        /// The looks left in which a follow-up recording waits for the press that
+        /// ended the recording before it to be let go, 0 when it waits for nothing.
+        /// What was held before that press is not waited for.
         /// </summary>
-        private bool _waitForRelease;
+        private int _waitForRelease;
+
+        /// <summary>The longest wait for a release, a second at one look every
+        /// 33 ms. A switch that stays on is never let go.</summary>
+        private const int ReleaseLooks = 30;
+
+        /// <summary>How a mapping recording ended: its input, the input's
+        /// device, and what each device held when it began.</summary>
+        private sealed record Ending(string Input, Guid Device, Dictionary<Guid, CustomInputState> Held);
+
+        /// <summary>How the last mapping recording ended, for the one it may
+        /// go on to.</summary>
+        private Ending _ended;
+
+        /// <summary>In a follow-up recording, how the one before it ended,
+        /// else null.</summary>
+        private Ending _follows;
+
+        /// <summary>True when an input that is held as the recording begins
+        /// counts once it is let go and pressed again. In a follow-up and in
+        /// Map All it is the press of the recording before.</summary>
+        private bool _letsGo;
+
+        /// <summary>Where the axes and MIDI controllers of each device rest, as
+        /// the first recording of a Map All found them, and the controllers it
+        /// has taken whole. What is held into a later one is away from its
+        /// rest, and its way back is no press (<see cref="GoAlong"/>,
+        /// <see cref="RecordedKnobs"/>). A mouse has none, whose axes are away
+        /// only while it moves.</summary>
+        private readonly Dictionary<Guid, (CustomInputState State, HashSet<int> Knobs)> _rests = new();
+
+        /// <summary>Notes where the devices rest that this Map All has not
+        /// heard before.</summary>
+        private void NoteRests()
+        {
+            foreach (var (device, state) in _baselines)
+                if (!_isMouseByDevice[device] && !_rests.ContainsKey(device))
+                    _rests[device] = (state.Clone(), new HashSet<int>());
+        }
 
         /// <summary>When non-null, recording is targeting a freeform
         /// consumer (e.g. the Shift activator dialog's input picker)
@@ -177,6 +207,7 @@ namespace PadForge.Services
         // a second input held with the first as a combination. It ends when
         // the first input is let go, or when a second one goes down.
         private bool _pressMode;
+        private bool _freeformAsPress;
         /// <summary>A press recording that takes a touchpad gesture (Opens
         /// With, #566).</summary>
         private bool _pressTakesGestures;
@@ -195,8 +226,9 @@ namespace PadForge.Services
         /// <summary>Raised when a mapping is successfully recorded.</summary>
         public event EventHandler<RecordingResult> RecordingCompleted;
 
-        /// <summary>Raised when recording times out without detection.</summary>
-        public event EventHandler RecordingTimedOut;
+        /// <summary>Raised when recording times out without detection, or
+        /// cannot start, with the index of the slot it was for.</summary>
+        public event EventHandler<int> RecordingTimedOut;
 
         /// <summary>Raised when a mapping row's recording cannot start, with
         /// the slot's index and the reason the status line shows too: none
@@ -234,9 +266,11 @@ namespace PadForge.Services
         /// <param name="mapping">The mapping item to record a source for.</param>
         /// <param name="padIndex">The pad index (0–15) to read input from.</param>
         /// <remarks>The recording listens to every device of the slot, or to
-        /// <see cref="ListenOnly"/> when a cell click names one.</remarks>
+        /// <see cref="ListenOnly"/> when a cell click names one. A pair that
+        /// stands on the row gives way to what is recorded.</remarks>
         public void StartRecording(MappingItem mapping, int padIndex, bool negRecording = false)
         {
+            mapping?.RememberOpposite();
             StartRecordingInternal(mapping, extraSource: null, padIndex,
                 neutralizeBaseline: false, negRecording, ParamTarget.None, followUp: false);
         }
@@ -245,7 +279,8 @@ namespace PadForge.Services
         /// the other half of an axis. It listens to the devices the recording
         /// before it listened to, so a pair begun from a cell's device ends on
         /// that device. It waits for the input that ended the first half to be
-        /// let go, which may still be held.</summary>
+        /// let go, a second at most, and does not take it again. The prompt,
+        /// which names the direction, is the caller's.</summary>
         public void StartFollowUpRecording(MappingItem mapping, int padIndex, bool negRecording = false)
         {
             StartRecordingInternal(mapping, extraSource: null, padIndex,
@@ -282,7 +317,8 @@ namespace PadForge.Services
         /// is the write target in <see cref="CompleteRecording"/>.
         /// Pass <paramref name="followUp"/>=true for the Down key a completed
         /// Up key prompts for: it listens to the devices the Up key's
-        /// recording listened to.</summary>
+        /// recording listened to, and does not take the Up key's input
+        /// again.</summary>
         public void StartRecordingExtraSourceParam(MappingItem parent,
             MappingSourceItem extraSource, int padIndex, ParamTarget target, bool followUp = false)
         {
@@ -296,20 +332,22 @@ namespace PadForge.Services
         /// captured (deviceGuid, descriptor) is delivered to
         /// <paramref name="onComplete"/>. Used by the shift activator
         /// dialog so the user can Record an activator input from the
-        /// same controller they're configuring.</summary>
-        public void StartRecordingFreeform(int padIndex, Action<string, string> onComplete)
+        /// same controller they're configuring. With
+        /// <paramref name="asPress"/> the descriptor of an axis says which way
+        /// it was pushed (<see cref="PressDescriptor"/>), for an input that is
+        /// read as held or not. With <paramref name="goesOn"/> it is the next
+        /// one of the On-Screen Keyboard's Map All, and what is still held
+        /// from the one before counts once it is let go and pressed
+        /// again.</summary>
+        public void StartRecordingFreeform(int padIndex, Action<string, string> onComplete, bool asPress = false, bool goesOn = false)
         {
             if (onComplete == null) return;
 
-            // Cancel any in-flight recording (MappingItem-based or freeform).
-            // A row's ends as at its Stop, and Map All with it, or its button
-            // and the picture would go on showing a recording it has lost.
-            if (_activeMapping != null && _activePadIndex >= 0 && _activePadIndex < _mainVm.Pads.Count)
-                _mainVm.Pads[_activePadIndex].StopMapAll();
-            if (_activeMapping != null) CancelRecording();
-            if (_freeformCallback != null) CancelRecording();
+            OneRecording.Begin(EndRunning);
+            if (!goesOn) EndRunning();
 
             _freeformCallback = onComplete;
+            _freeformAsPress = asPress;
             _activePadIndex = padIndex;
             _paramTarget = ParamTarget.None;
             _negRecording = false;
@@ -350,13 +388,17 @@ namespace PadForge.Services
                 _freeformCallback = null;
                 _activePadIndex = -1;
                 _mainVm.SetStatus(Strings.Instance.Status_NoDeviceToRecord, persist: true);
-                RecordingTimedOut?.Invoke(this, EventArgs.Empty);
+                RecordingTimedOut?.Invoke(this, padIndex);
                 return;
             }
 
             _recordingStartTime = DateTime.UtcNow;
             SnapshotGestureBaseline();
-            _waitForRelease = false;
+            _waitForRelease = 0;
+            _follows = null;
+            _letsGo = goesOn;
+            NoteRests();
+            _wheel = new RecordedWheel(_activeDevices.Values);
 
             _timer = new DispatcherTimer(DispatcherPriority.Input)
             {
@@ -364,6 +406,37 @@ namespace PadForge.Services
             };
             _timer.Tick += PollTick;
             _timer.Start();
+        }
+
+        /// <summary>Ends the recording that runs as its Stop does, and Map
+        /// All with it, or its button and the picture would go on showing a
+        /// recording it has lost. Every click that starts a recording comes
+        /// through here first. What a recording still asks for after a press,
+        /// an axis' other direction or a mode's next key, and Map All's next
+        /// row go on from the one before and do not.</summary>
+        internal void EndRunning()
+        {
+            for (int i = 0; i < _mainVm.Pads.Count; i++)
+            {
+                var pad = _mainVm.Pads[i];
+                if ((_activeMapping != null && i == _activePadIndex) || pad.IsMapAllActive || !string.IsNullOrEmpty(pad.CurrentRecordingTarget))
+                    pad.StopMapAll();
+            }
+            CancelRecording();
+            _rests.Clear();
+        }
+
+        /// <summary>A reload made a row's added inputs anew. The recording of
+        /// <paramref name="was"/> goes on for <paramref name="now"/>, which
+        /// took its place. False when nothing did, or when the recording is
+        /// not of that input.</summary>
+        internal bool GoOnFor(MappingSourceItem was, MappingSourceItem now)
+        {
+            if (now == null || _activeExtraSource != was) return false;
+            was.IsRecording = false;
+            now.IsRecording = true;
+            _activeExtraSource = now;
+            return true;
         }
 
         /// <summary>One recorded press for a keyboard control or Opens With
@@ -383,11 +456,12 @@ namespace PadForge.Services
         /// device's input keeps its device. A touchpad gesture records only
         /// when <paramref name="takesGestures"/> is set, for Opens With: the
         /// keyboard holds the touchpad at rest, so a gesture never fires
-        /// while it is open.</summary>
-        public void StartRecordingPress(int padIndex, Action<RecordedPress> onComplete, bool takesGestures = false)
+        /// while it is open. <paramref name="goesOn"/> is
+        /// <see cref="StartRecordingFreeform"/>'s.</summary>
+        public void StartRecordingPress(int padIndex, Action<RecordedPress> onComplete, bool takesGestures = false, bool goesOn = false)
         {
             if (onComplete == null) return;
-            StartRecordingFreeform(padIndex, (_, _) => { });
+            StartRecordingFreeform(padIndex, (_, _) => { }, goesOn: goesOn);
             if (_freeformCallback == null) return;
             _pressMode = true;
             _pressTakesGestures = takesGestures;
@@ -398,7 +472,9 @@ namespace PadForge.Services
         }
 
         /// <summary>A recorded input in the form a press reads: an axis as the
-        /// half pushed toward, with the same rule as a mapping row's button.</summary>
+        /// half pushed toward, with the same rule as a mapping row's button. A
+        /// mouse's axis is a half both ways: the whole of it reads half at
+        /// rest, which would hold the press.</summary>
         private string PressDescriptor(MapType type, int index, string povDirection, bool axisPositive, Guid device)
         {
             string d = BuildDescriptor(type, index, povDirection);
@@ -406,7 +482,7 @@ namespace PadForge.Services
             bool inverted = !axisPositive;
             bool isMouse = _isMouseByDevice.TryGetValue(device, out bool m) && m;
             bool half = type == MapType.Axis
-                && (isMouse ? inverted : !InputManager.AxisRestsAtZero(d, FindUserDevice(device)));
+                && (isMouse || !InputManager.AxisRestsAtZero(d, FindUserDevice(device)));
             return (inverted ? "I" : "") + (half ? "H" : "") + d;
         }
 
@@ -620,6 +696,7 @@ namespace PadForge.Services
             _listenedOnly = only;
             if (mapping == null)
                 return;
+            OneRecording.Begin(EndRunning);
 
             // Cancel any existing recording (MappingItem-based or freeform,
             // matching the freeform starter above: a live freeform session
@@ -678,7 +755,7 @@ namespace PadForge.Services
                 string noDevice = Strings.Instance.Status_NoDeviceToRecord;
                 _mainVm.SetStatus(noDevice, persist: true);
                 RecordingRefused?.Invoke(padIndex, noDevice);
-                RecordingTimedOut?.Invoke(this, EventArgs.Empty);
+                RecordingTimedOut?.Invoke(this, padIndex);
                 return;
             }
 
@@ -701,17 +778,26 @@ namespace PadForge.Services
                 string noSensor = string.Format(Strings.Instance.Status_NoMotionSensorToRecord_Format, mapping.TargetLabel);
                 _mainVm.SetStatus(noSensor, persist: true);
                 RecordingRefused?.Invoke(padIndex, noSensor);
-                RecordingTimedOut?.Invoke(this, EventArgs.Empty);
+                RecordingTimedOut?.Invoke(this, padIndex);
                 return;
             }
 
             _recordingStartTime = DateTime.UtcNow;
             SnapshotGestureBaseline();
 
-            // For follow-up recordings, wait for the previous input to be released
-            // before detecting new presses. This prevents the same POV/button from
-            // being immediately re-detected when it's still physically held.
-            _waitForRelease = neutralizeBaseline;
+            // The other half of an axis waits for the press that ended the
+            // first to be let go. A press moves more than its button: the
+            // button's pressure, or a second button farther down a trigger.
+            _waitForRelease = neutralizeBaseline ? ReleaseLooks : 0;
+            _follows = followUp ? _ended : null;
+            bool mapAll = _mainVm.Pads[padIndex].IsMapAllActive;
+            _letsGo = followUp || mapAll;
+            if (mapAll) NoteRests();
+            else _rests.Clear();
+            // A motion row hears no key, and a pressure row those of an analog
+            // keyboard alone.
+            _wheel = new RecordedWheel(_activeDevices.Values, device => _motionKind == 0
+                && (!_analogOnly || device.CapType == PadForge.Engine.InputDeviceType.AnalogKeyboard));
 
             _knobs.Clear();
 
@@ -730,9 +816,12 @@ namespace PadForge.Services
 
             // Prompt persists through the decay sweep: every session ends in
             // a recorded / canceled / timed-out write, so it cannot burn in.
-            _mainVm.SetStatus(string.Format(_motionKind != 0
-                ? Strings.Instance.Status_RecordingMotionPrompt_Format
-                : Strings.Instance.Status_RecordingPrompt_Format, mapping.TargetLabel), persist: true);
+            // The second press of an axis has its own, with the direction it
+            // is for, which stands already.
+            if (!followUp)
+                _mainVm.SetStatus(string.Format(_motionKind != 0
+                    ? Strings.Instance.Status_RecordingMotionPrompt_Format
+                    : Strings.Instance.Status_RecordingPrompt_Format, mapping.TargetLabel), persist: true);
         }
 
         /// <summary>
@@ -876,6 +965,80 @@ namespace PadForge.Services
             return winner;
         }
 
+        /// <summary>Whether a device holds a button, a hat, a note or an
+        /// analog key that was up in <paramref name="before"/>.</summary>
+        private static bool HoldsAPress(CustomInputState now, CustomInputState before)
+        {
+            for (int i = 0; i < CustomInputState.MaxButtons; i++)
+                if (now.Buttons[i] && before?.Buttons[i] != true) return true;
+            for (int i = 0; i < CustomInputState.MaxPovs; i++)
+                if (now.Povs[i] >= 0 && (before == null || before.Povs[i] < 0)) return true;
+            if (now.Midi?.Notes is { } notes)
+                for (int i = 0; i < notes.Length; i++)
+                    if (notes[i] && before?.Midi?.Notes[i] != true) return true;
+            if (now.AnalogKeys is { } keys)
+                for (int i = 0; i < keys.Count; i++)
+                    if (keys.Depths[i] >= AnalogKeyRecordDepth
+                        && !(before?.AnalogKeys?.Get(keys.Codes[i]) >= AnalogKeyRecordDepth)) return true;
+            return false;
+        }
+
+        /// <summary>Takes what is up now out of a recording's baseline, so
+        /// that its next press counts.</summary>
+        internal static void LetGo(CustomInputState baseline, CustomInputState now)
+        {
+            for (int i = 0; i < CustomInputState.MaxButtons; i++) baseline.Buttons[i] &= now.Buttons[i];
+            for (int i = 0; i < CustomInputState.MaxPovs; i++)
+                if (now.Povs[i] < 0) baseline.Povs[i] = -1;
+            if (baseline.Midi?.Notes is { } notes && now.Midi?.Notes is { } playing)
+                for (int i = 0; i < notes.Length; i++) notes[i] &= playing[i];
+            if (baseline.AnalogKeys is { } keys)
+                for (int i = keys.Count - 1; i >= 0; i--)
+                    if (!(now.AnalogKeys?.Get(keys.Codes[i]) >= AnalogKeyRecordDepth)) keys.Remove(keys.Codes[i]);
+        }
+
+        /// <summary>Takes the way back of what was held as a recording began
+        /// out of its baseline. An axis, a slider or a pitch wheel that began
+        /// away from <paramref name="rest"/> takes its baseline along until it
+        /// is back there, so that its next press counts. Pushed on to the
+        /// other side of its rest, it is pressed there.</summary>
+        internal static void GoAlong(CustomInputState baseline, CustomInputState now, CustomInputState rest)
+        {
+            for (int i = 0; i < CustomInputState.MaxAxis; i++)
+                baseline.Axis[i] = Along(baseline.Axis[i], now.Axis[i], rest.Axis[i], AxisThreshold);
+            for (int i = 0; i < CustomInputState.MaxSliders; i++)
+                baseline.Sliders[i] = Along(baseline.Sliders[i], now.Sliders[i], rest.Sliders[i], AxisThreshold);
+            if (baseline.Midi != null && now.Midi != null)
+                baseline.Midi.PitchBend = Along(baseline.Midi.PitchBend, now.Midi.PitchBend,
+                    rest.Midi?.PitchBend ?? MidiInputState.PitchBendCenter, MidiPitchThreshold);
+        }
+
+        private static int Along(int baseline, int now, int rest, int threshold)
+        {
+            int began = baseline - rest, away = now - rest;
+            if (Math.Abs(began) <= threshold) return baseline;
+            return Math.Abs(away) > threshold && Math.Sign(away) == Math.Sign(began) ? now : rest;
+        }
+
+        /// <summary>The input whose MIDI controller a device's recording does
+        /// not take again: what ended the recording before a follow-up, and
+        /// the whole controller that a press recording has as its first
+        /// input.</summary>
+        private string TakenBefore(Guid device)
+            => _pressFirstRaw != null
+                ? device == _pressFirstDevice ? string.Join(' ', _pressFirstRaw.Split(' ').Take(3)) : null
+                : device == _follows?.Device ? _follows.Input : null;
+
+        /// <summary>What a click works this recording on: the row, the source
+        /// added to it, the control of the on-screen keyboard and the menu it
+        /// is in, the controller with its picture, its list and Map All, and
+        /// the layer dialog, which shows the recorder itself.</summary>
+        private object[] WorkedBy()
+        {
+            var pad = _activePadIndex >= 0 && _activePadIndex < _mainVm.Pads.Count ? _mainVm.Pads[_activePadIndex] : null;
+            return new object[] { _activeMapping, _activeExtraSource, pad, pad?.SelectedMenu, pad?.SelectedMenu?.RecordingKeyboardRow, this };
+        }
+
         /// <summary>
         /// Called ~30 times per second while recording. Compares current state
         /// against the baseline to detect which input changed.
@@ -905,8 +1068,9 @@ namespace PadForge.Services
             if ((DateTime.UtcNow - _recordingStartTime).TotalSeconds >= TimeoutSeconds)
             {
                 string label = _activeMapping?.TargetLabel ?? "";
+                int slot = _activePadIndex;
                 CancelRecording();
-                RecordingTimedOut?.Invoke(this, EventArgs.Empty);
+                RecordingTimedOut?.Invoke(this, slot);
                 if (!string.IsNullOrEmpty(label))
                     _mainVm.StatusText = string.Format(Strings.Instance.Status_RecordingTimedOut_Format, label);
                 return;
@@ -947,28 +1111,18 @@ namespace PadForge.Services
                     continue;
                 }
 
-                // ── Wait-for-release phase: skip detection until all buttons/POVs are neutral ──
-                if (_waitForRelease)
-                {
-                    bool anyHeld = false;
-                    for (int i = 0; i < CustomInputState.MaxButtons && !anyHeld; i++)
-                        anyHeld = current.Buttons[i];
-                    for (int i = 0; i < CustomInputState.MaxPovs && !anyHeld; i++)
-                        anyHeld = current.Povs[i] >= 0;
-                    // MIDI notes held at record start must clear too, so an
-                    // already-pressed key isn't captured the instant recording
-                    // begins (mirrors the button release-wait).
-                    if (!anyHeld && current.Midi?.Notes != null)
-                        for (int i = 0; i < current.Midi.Notes.Length && !anyHeld; i++)
-                            anyHeld = current.Midi.Notes[i];
-                    // Analog keys (#468) pressed past the recording
-                    // threshold at record start must clear too, the same
-                    // release-wait.
-                    if (!anyHeld && current.AnalogKeys != null)
-                        for (int i = 0; i < current.AnalogKeys.Count && !anyHeld; i++)
-                            anyHeld = current.AnalogKeys.Depths[i] >= AnalogKeyRecordDepth;
+                CustomInputState begunWith = null;
+                _follows?.Held.TryGetValue(dg, out begunWith);
+                // What ended the recording before is not its second half too.
+                bool Again(string input) => _follows != null && _follows.Device == dg && _follows.Input == input;
+                // A press that outlasted the wait below, until the look that
+                // finds it let go.
+                bool outlasted = _follows != null && HoldsAPress(baseline, begunWith);
 
-                    if (anyHeld) { anyDeviceStillHeld = true; continue; }
+                // ── Wait-for-release phase: skip detection until the press is let go ──
+                if (_waitForRelease > 0)
+                {
+                    if (_waitForRelease > 1 && HoldsAPress(current, begunWith)) { anyDeviceStillHeld = true; continue; }
 
                     // Everything released — capture fresh baseline and reset axis tracking.
                     _baselines[dg] = current;
@@ -980,6 +1134,9 @@ namespace PadForge.Services
                     }
                     continue;
                 }
+                if (_letsGo) LetGo(baseline, current);
+                if (_rests.TryGetValue(dg, out var resting)) GoAlong(baseline, current, resting.State);
+                if (ud.IsMouse) RecordedClick.TakeOut(ud, baseline.Buttons, current.Buttons, WorkedBy());
 
                 // ── Touchpad click rides Buttons[16] (FirstPadClicked: a
                 //     program's device whose button 16 is its own keeps it on
@@ -995,7 +1152,7 @@ namespace PadForge.Services
                 // A pressure row skips every button-class capture below
                 // (see _analogOnly), so its press records the analog read.
                 bool digital = !_analogOnly;
-                if (digital && hasTouchpad && current.FirstPadClicked && !baseline.FirstPadClicked)
+                if (digital && hasTouchpad && current.FirstPadClicked && !baseline.FirstPadClicked && !Again("Touchpad 0 Click"))
                 {
                     CompleteRecordingWithDescriptor("Touchpad 0 Click", dg);
                     return;
@@ -1018,11 +1175,11 @@ namespace PadForge.Services
                     for (int i = vBase; i < CustomInputState.MaxButtons; i++)
                         if (current.Buttons[i] && !baseline.Buttons[i])
                             bestVoice = i;
-                    if (bestVoice >= 0)
+                    string phrase = bestVoice < 0 ? null : PadForge.Engine.Common.Mapping.SourceCoercion
+                        .VoicePhraseDescriptorForButton(bestVoice - vBase);
+                    if (phrase != null && !Again(phrase))
                     {
-                        CompleteRecordingWithDescriptor(
-                            PadForge.Engine.Common.Mapping.SourceCoercion
-                                .VoicePhraseDescriptorForButton(bestVoice - vBase), dg);
+                        CompleteRecordingWithDescriptor(phrase, dg);
                         return;
                     }
                 }
@@ -1046,6 +1203,7 @@ namespace PadForge.Services
                             bestMic = i;
                     if (bestMic >= 0)
                     {
+                        if (Again("Button " + bestMic)) continue;
                         CompleteRecording(MapType.Button, bestMic, null, axisPositive: false, winningDevice: dg);
                         return;
                     }
@@ -1062,7 +1220,7 @@ namespace PadForge.Services
                     if (ud.HasVoicePhrases
                         && i >= PadForge.Engine.Common.Mapping.SourceCoercion.VoicePhraseButtonBase)
                         break;
-                    if (current.Buttons[i] && !baseline.Buttons[i])
+                    if (current.Buttons[i] && !baseline.Buttons[i] && !Again("Button " + i))
                     {
                         CompleteRecording(MapType.Button, i, null, axisPositive: false, winningDevice: dg);
                         return;
@@ -1080,6 +1238,7 @@ namespace PadForge.Services
                         string direction = CentidegreesToDirection(
                             PadForge.Engine.Common.Mapping.SourceCoercion.GripPov(
                                 dg.ToString(), _activePadIndex, current.Povs[i]));
+                        if (Again($"POV {i} {direction}")) continue;
                         CompleteRecording(MapType.POV, i, direction, axisPositive: false, winningDevice: dg);
                         return;
                     }
@@ -1102,7 +1261,8 @@ namespace PadForge.Services
                         float depth = keys.Depths[i];
                         if (depth < bestDepth) continue;
                         float before = baseline.AnalogKeys?.Get(keys.Codes[i]) ?? 0f;
-                        if (before >= AnalogKeyRecordDepth) continue;
+                        if (before >= AnalogKeyRecordDepth
+                            || Again(PadForge.Engine.Common.Mapping.SourceCoercion.AnalogKeyDescriptor(keys.Codes[i]))) continue;
                         bestDepth = depth;
                         bestCode = keys.Codes[i];
                     }
@@ -1123,7 +1283,7 @@ namespace PadForge.Services
                 if (digital && (!_pressMode || _pressTakesGestures) && (hasTouchpad || ud.IsTouchpad))
                 {
                     string gestureDesc = DetectNewGestureFire(dg);
-                    if (gestureDesc != null)
+                    if (gestureDesc != null && !Again(gestureDesc))
                     {
                         CompleteRecordingWithDescriptor(gestureDesc, dg);
                         return;
@@ -1151,7 +1311,7 @@ namespace PadForge.Services
                         bool noteFired = false;
                         for (int i = 0; digital && i < current.Midi.Notes.Length; i++)
                         {
-                            if (current.Midi.Notes[i] && !baseline.Midi.Notes[i])
+                            if (current.Midi.Notes[i] && !baseline.Midi.Notes[i] && !Again($"Midi Note {i}"))
                             {
                                 CompleteRecordingWithDescriptor($"Midi Note {i}", dg);
                                 noteFired = true;
@@ -1174,7 +1334,7 @@ namespace PadForge.Services
                     // An endless knob's step (button-class) or a controller
                     // that moved, told apart over the ticks.
                     if (!_knobs.TryGetValue(dg, out var knobs) || knobs.Baseline != baseline.Midi)
-                        _knobs[dg] = knobs = new RecordedKnobs(baseline.Midi);
+                        _knobs[dg] = knobs = new RecordedKnobs(baseline.Midi, TakenBefore(dg), resting.State?.Midi, resting.Knobs);
                     string turned = knobs.Look(current.Midi, digital);
                     if (turned != null)
                     {
@@ -1189,18 +1349,35 @@ namespace PadForge.Services
                     }
                 }
 
-                // Param recording (Incremental Up/Down, InvertOnHold Modifier)
-                // captures what ReadButtonLikeBool can actually read: the
-                // on/off inputs above, and nothing analog. An axis capture
-                // would land in ParamUp / ParamDown / ParamModifier as
+                // An Up or Down key captures what SourceKindRuntime.ReadKey can
+                // actually read: the on/off inputs above, and nothing analog.
+                // An axis capture would land in ParamUp / ParamDown as
                 // "Axis N" and silently do nothing, which is the "I have to
                 // record 3-4 times before it works" symptom (early tries get
                 // captured by stick drift on whichever axis crosses the
                 // detection threshold first, and later tries hit the real
                 // button). A stick or touchpad ring is a key too, and it is
                 // picked from the list on every row: a recording sees a push
-                // to the rim as its axis.
-                if (_paramTarget != ParamTarget.None) continue;
+                // to the rim as its axis. The modifier of Invert on Hold takes
+                // the full read of a button's row, so it records an axis as
+                // that row does.
+                if (_paramTarget is ParamTarget.Up or ParamTarget.Down) continue;
+
+                // A press moves axes of its own, a button's pressure or the
+                // trigger the button sits on. A follow-up takes no axis of a
+                // device while it holds one. The axes of a press that
+                // outlasted the wait are at rest once it is let go, and until
+                // then the baseline goes with them.
+                if (outlasted || (_follows != null && HoldsAPress(current, begunWith)))
+                {
+                    if (outlasted)
+                    {
+                        current.Axis.CopyTo(baseline.Axis, 0);
+                        current.Sliders.CopyTo(baseline.Sliders, 0);
+                    }
+                    _axisCandidates.Remove(dg);
+                    continue;
+                }
 
                 // ── Check axes (requires hold confirmation) ──
                 int bestAxisIndex = -1;
@@ -1211,10 +1388,14 @@ namespace PadForge.Services
 
                 for (int i = 0; i < CustomInputState.MaxAxis; i++)
                 {
-                    int signedDelta = current.Axis[i] - baseline.Axis[i];
+                    // The hand on the mouse moves the pointer all the time, and
+                    // that way holds no modifier.
+                    if (isMouse && i < RecordedWheel.Axis && _paramTarget != ParamTarget.None) continue;
+                    bool wheel = isMouse && i == RecordedWheel.Axis;
+                    int signedDelta = wheel ? _wheel.Take(dg, current) : current.Axis[i] - baseline.Axis[i];
                     int delta = Math.Abs(signedDelta);
-                    int threshold = isMouse && i == MouseWheelAxis ? 32767 * WheelPercent / 100 : AxisThreshold;
-                    if (delta > threshold && delta > bestAxisDelta)
+                    int threshold = wheel ? RecordedWheel.Threshold : AxisThreshold;
+                    if (delta > threshold && delta > bestAxisDelta && !Again("Axis " + i))
                     {
                         bestAxisDelta = delta;
                         bestAxisIndex = i;
@@ -1227,7 +1408,7 @@ namespace PadForge.Services
                 {
                     int signedDelta = current.Sliders[i] - baseline.Sliders[i];
                     int delta = Math.Abs(signedDelta);
-                    if (delta > AxisThreshold && delta > bestAxisDelta)
+                    if (delta > AxisThreshold && delta > bestAxisDelta && !Again("Slider " + i))
                     {
                         bestAxisDelta = delta;
                         bestAxisIndex = i;
@@ -1277,8 +1458,8 @@ namespace PadForge.Services
 
             // After processing all devices, exit wait-for-release mode
             // once every device has cleared.
-            if (_waitForRelease && !anyDeviceStillHeld)
-                _waitForRelease = false;
+            if (_waitForRelease > 0)
+                _waitForRelease = anyDeviceStillHeld ? _waitForRelease - 1 : 0;
         }
 
         // ─────────────────────────────────────────────
@@ -1306,7 +1487,9 @@ namespace PadForge.Services
                     return;
                 }
                 var fb = _freeformCallback;
-                string fbDesc = BuildDescriptor(type, index, povDirection);
+                string fbDesc = _freeformAsPress
+                    ? PressDescriptor(type, index, povDirection, axisPositive, winningDevice)
+                    : BuildDescriptor(type, index, povDirection);
                 string fbGuid = winningDevice == Guid.Empty
                     ? "" : winningDevice.ToString().ToLowerInvariant();
                 CleanupTimer();
@@ -1325,6 +1508,7 @@ namespace PadForge.Services
 
             // Build the descriptor string.
             string descriptor = BuildDescriptor(type, index, povDirection);
+            _ended = new Ending(descriptor, winningDevice, new(_baselines));
 
             // Snapshot recording target before cleanup.
             var mapping = _activeMapping;
@@ -1337,6 +1521,11 @@ namespace PadForge.Services
             // into shouldInvert.)
             bool negRec = _negRecording;
             var paramTarget = _paramTarget;
+            int slot = _activePadIndex;
+            // The modifier of Invert on Hold keeps the half of an axis that was
+            // pushed before the axis' own name.
+            string key = paramTarget == ParamTarget.Modifier
+                ? PressDescriptor(type, index, povDirection, axisPositive, winningDevice) : descriptor;
 
             // Stop recording.
             if (extraSource != null) extraSource.IsRecording = false;
@@ -1376,6 +1565,14 @@ namespace PadForge.Services
             if (type == MapType.Axis || type == MapType.Slider)
                 shouldInvert = ShouldAutoInvert(mapping, axisPositive, negRec);
 
+            // An axis drives a row with two directions both ways, and so does
+            // a slider over its travel. Motion Pitch, Yaw and Roll read a
+            // slider or a gamepad's trigger from rest, one way
+            // (InputManager.SourceRestsAtZero), so it is one half of a pair
+            // there.
+            bool oneWay = mapping.IsMotionAxisRow && InputManager.AxisRestsAtZero(descriptor, winningUserDevice);
+            bool whole = !oneWay && (type == MapType.Axis || (type == MapType.Slider && mapping.HasNegDirection));
+
             string finalDescriptor;
             // Device the input fired on. Empty only if no device was ever
             // collected (handled earlier — recording would have aborted), so
@@ -1399,12 +1596,13 @@ namespace PadForge.Services
                 // reads, an Incremental or Ramp source its Up and Down keys
                 // and an Invert on Hold source its modifier
                 // (MappingSourceItem.FollowKeysDevice).
-                extraSource.SetParamKey(ToRecordTarget(paramTarget), descriptor, winningGuidStr);
-                finalDescriptor = descriptor;
+                extraSource.SetParamKey(ToRecordTarget(paramTarget), key, winningGuidStr);
+                finalDescriptor = key;
                 _mainVm.StatusText = string.Format(
                     Strings.Instance.Status_Recorded_Format, mapping.TargetLabel, finalDescriptor);
                 RecordingCompleted?.Invoke(this, new RecordingResult
                 {
+                    PadIndex = slot,
                     Mapping = mapping,
                     ExtraSource = extraSource,
                     Descriptor = finalDescriptor,
@@ -1433,8 +1631,9 @@ namespace PadForge.Services
                     // Same half rule as the primary path.
                     extraSource.HalfAxis = RecordsAHalf(mapping, descriptor, type,
                         winningUserDevice, winningIsMouse, shouldInvert, extraSource.Kind);
-                    if (extraSource.HalfAxis && winningIsMouse && index == MouseWheelAxis && extraSource.DeadZone == 50)
-                        extraSource.DeadZone = WheelPercent;
+                    if (extraSource.HalfAxis && winningIsMouse && index == RecordedWheel.Axis && extraSource.DeadZone == 50
+                        && ReadsAsAPress(mapping, extraSource.Kind))
+                        extraSource.DeadZone = RecordedWheel.Percent;
                 }
                 else
                 {
@@ -1466,18 +1665,26 @@ namespace PadForge.Services
                 // device assignment for the row (NOT the device picked in the header).
                 if (type == MapType.Axis || type == MapType.Slider)
                 {
+                    // The opposite half of a pair is stored turned round, which
+                    // points a press its way
+                    // (MappingItem.PromoteNegDescriptorToExtraSource). A slider
+                    // or a trigger that is this half points there already.
+                    if (negRec && !whole) shouldInvert = !shouldInvert;
+                    bool replacesOpposite = whole || mapping.OppositeIsTheSame(descriptor, winningGuidStr);
                     // A centered axis on a button-like target records the half
                     // the user pushed (H prefix, IH for the negative half),
                     // which is off at rest. See RecordsAHalf.
                     bool half = RecordsAHalf(mapping, descriptor, type,
                         winningUserDevice, winningIsMouse, shouldInvert, mapping.PrimaryKindSource?.Kind);
                     descriptor = (shouldInvert ? "I" : "") + (half ? "H" : "") + descriptor;
-                    // Turned toward the user, the wheel is read as the half
-                    // below its middle, and one notch does not reach the 50
-                    // percent a row starts with. A dead zone that was set
-                    // stays.
-                    if (half && winningIsMouse && index == MouseWheelAxis && mapping.MappingDeadZone == 50)
-                        mapping.MappingDeadZone = WheelPercent;
+                    // A wheel read as one half presses at 50 percent of it on
+                    // a row as it starts, which one notch does not reach. A
+                    // dead zone that was set stays, and a trigger's own row
+                    // reads the depth.
+                    if (half && winningIsMouse && index == RecordedWheel.Axis && mapping.MappingDeadZone == 50
+                        && ReadsAsAPress(mapping, mapping.PrimaryKindSource?.Kind))
+                        mapping.MappingDeadZone = RecordedWheel.Percent;
+                    if (replacesOpposite) mapping.DropOpposite();
                 }
                 if (!string.IsNullOrEmpty(winningGuidStr))
                 {
@@ -1496,32 +1703,34 @@ namespace PadForge.Services
 
             RecordingCompleted?.Invoke(this, new RecordingResult
             {
+                PadIndex = slot,
                 Mapping = mapping,
                 ExtraSource = extraSource,
                 Descriptor = finalDescriptor,
-                Type = type,
+                Type = whole ? MapType.Axis : oneWay ? MapType.Slider : type,
             });
         }
 
         /// <summary>True for the steering axis of a virtual wheel: the stick
         /// axis of an Extended slot that carries the wheel's own HID axis,
-        /// on a slot whose HIDMaestro profile is a wheel. The axis is the one
-        /// the profile's layout names for its wheel, and X where the layout
-        /// names none, the axis every wheel profile that names one names. An
-        /// Extended slot lays out its rows by stick, so the row is found
-        /// through the profile's sticks, and a wheel whose axis is on none
-        /// of them has no such row.</summary>
+        /// on a slot whose HIDMaestro profile is a wheel
+        /// (HMaestroProfileCatalog.WheelAxisOf). An Extended slot lays out its
+        /// rows by stick, so the row is found through the sticks behind them
+        /// (HMaestroProfileCatalog.SticksFor).</summary>
         internal static bool IsVirtualWheelSteeringRow(MappingItem mapping)
         {
             var pad = mapping?.Owner;
             if (pad == null || pad.OutputType != VirtualControllerType.Extended) return false;
             var profile = HMaestroProfileCatalog.GetProfileById(pad.ProfileId);
-            if (profile == null || !string.Equals(profile.Type, "wheel", StringComparison.OrdinalIgnoreCase))
-                return false;
-            var wheelAxis = profile.AsWheel()?.Wheel?.Axis ?? HIDMaestro.HMAxis.None;
-            if (wheelAxis == HIDMaestro.HMAxis.None) wheelAxis = HIDMaestro.HMAxis.X;
-            var profileSticks = profile.Sticks;
+            if (profile == null) return false;
+            var wheelAxis = HMaestroProfileCatalog.WheelAxisOf(profile);
+            if (wheelAxis == HIDMaestro.HMAxis.None) return false;
             var slotSticks = pad.GetSteerableSticks();
+            // With Customize on the report is made from the slot's counts, and
+            // its first stick turns the wheel whatever their number.
+            var pageSticks = HMaestroProfileCatalog.SticksOf(profile);
+            var profileSticks = pad.ExtendedConfig.Customize ? pageSticks
+                : HMaestroProfileCatalog.SticksFor(slotSticks.Count, pageSticks, profile.Sticks);
             for (int g = 0; g < profileSticks.Count && g < slotSticks.Count; g++)
             {
                 string target = profileSticks[g].XAxis == wheelAxis ? slotSticks[g].XTarget
@@ -1542,20 +1751,28 @@ namespace PadForge.Services
         /// (<paramref name="sourceKind"/>), which read the trigger lane's pull
         /// as pressed past a threshold. A gamepad trigger or a slider rests at
         /// 0 (InputManager.AxisRestsAtZero) and keeps the full axis. A mouse's
-        /// relative axis rests at the middle too, but its positive direction
-        /// keeps the full axis, which fires on any movement and was never
-        /// pressed at rest. Its negative direction takes the half, the #200
-        /// fix.</summary>
+        /// relative axis rests at the middle too, but on a button its positive
+        /// direction keeps the full axis, which fires on any movement and was
+        /// never pressed at rest. Its negative direction takes the half, the
+        /// #200 fix. On a trigger's row both take it, whatever the source: the
+        /// full axis at rest is the trigger half pulled.</summary>
         private static bool RecordsAHalf(MappingItem mapping, string descriptor, MapType type,
             UserDevice device, bool isMouse, bool inverted, string sourceKind)
         {
-            if (type != MapType.Axis) return false;
-            if (!IsButtonLikeRecordingTarget(mapping.TargetSettingName)
-                && !(IsPressKind(sourceKind) && IsTriggerRecordingTarget(mapping)))
-                return false;
+            // A row with two directions, a VR stick and a MIDI CC among them,
+            // takes the axis whole.
+            if (type != MapType.Axis || mapping.HasNegDirection) return false;
+            if (isMouse && IsTriggerRecordingTarget(mapping)) return true;
+            if (!ReadsAsAPress(mapping, sourceKind)) return false;
             if (isMouse) return inverted;
             return !InputManager.AxisRestsAtZero(descriptor, device);
         }
+
+        /// <summary>Whether a source of this kind on this row is read as
+        /// pressed or not.</summary>
+        private static bool ReadsAsAPress(MappingItem mapping, string sourceKind)
+            => IsButtonLikeRecordingTarget(mapping.TargetSettingName)
+               || (IsPressKind(sourceKind) && IsTriggerRecordingTarget(mapping));
 
         /// <summary>Whether a press recorded on an added line pushes the row its
         /// negative way. A line that holds a press on a row with two directions
@@ -1657,6 +1874,7 @@ namespace PadForge.Services
 
             if (_activeMapping == null)
                 return;
+            _ended = new Ending(descriptor, winningDevice, new(_baselines));
 
             var mapping = _activeMapping;
             var extraSource = _activeExtraSource;
@@ -1665,6 +1883,7 @@ namespace PadForge.Services
             // stored Invert=true so the press drives the axis to -1.
             bool negRec = _negRecording;
             var paramTarget = _paramTarget;
+            int slot = _activePadIndex;
 
             if (extraSource != null) extraSource.IsRecording = false;
             else mapping.IsRecording = false;
@@ -1695,6 +1914,7 @@ namespace PadForge.Services
                     Strings.Instance.Status_Recorded_Format, mapping.TargetLabel, finalDescriptor);
                 RecordingCompleted?.Invoke(this, new RecordingResult
                 {
+                    PadIndex = slot,
                     Mapping = mapping,
                     ExtraSource = extraSource,
                     Descriptor = finalDescriptor,
@@ -1729,6 +1949,7 @@ namespace PadForge.Services
                     mapping.PrimarySourceDeviceLabel = ResolveDeviceLabel(winningDevice);
                 }
                 mapping.LoadDescriptor(descriptor);
+                if (MidiAxisClass(descriptor)) mapping.DropOpposite();
                 // E7 authoring default, the primary-path twin above.
                 mapping.ApplyScrollUpAuthoringDefault(mapping.SourceDescriptor);
                 finalDescriptor = mapping.SourceDescriptor;
@@ -1739,6 +1960,7 @@ namespace PadForge.Services
 
             RecordingCompleted?.Invoke(this, new RecordingResult
             {
+                PadIndex = slot,
                 Mapping = mapping,
                 ExtraSource = extraSource,
                 Descriptor = finalDescriptor,
@@ -1808,8 +2030,10 @@ namespace PadForge.Services
             if (PadForge.Engine.Data.MappingSetMigrator.IsMotionAxisTarget(target))
                 return negRecording ? axisPositive : !axisPositive;
 
-            // Extended bidirectional stick axes (HasNegDirection): same logic as gamepad sticks.
-            if (target.StartsWith("RawAxis", StringComparison.Ordinal) && mapping.HasNegDirection)
+            // Every other row with two directions but the mouse and scroll rows
+            // below: the sticks of an Extended, Nintendo or VR slot and a MIDI
+            // CC. Same logic as gamepad sticks.
+            if (mapping.HasNegDirection && !target.StartsWith("Kbm", StringComparison.Ordinal))
                 return negRecording ? axisPositive : !axisPositive;
 
             // KBM bidirectional axes: never auto-invert. The full analog axis
@@ -1853,7 +2077,10 @@ namespace PadForge.Services
         }
 
         /// <summary>
-        /// Converts a centidegrees POV value to a cardinal direction string.
+        /// Converts a centidegrees POV value to the direction the pickers
+        /// list. A thumb between two directions is on one of them, the next
+        /// clockwise where it is in the middle, and that direction reads as
+        /// held there (SourceCoercion.PovMatches).
         /// </summary>
         private static string CentidegreesToDirection(int centidegrees)
         {
@@ -1862,18 +2089,10 @@ namespace PadForge.Services
             // Normalize to 0–35999.
             centidegrees = centidegrees % 36000;
 
-            // 8-way detection with 45-degree (4500 centidegrees) sectors.
-            // 0=N, 4500=NE, 9000=E, 13500=SE, 18000=S, 22500=SW, 27000=W, 31500=NW
-            if (centidegrees >= 33750 || centidegrees < 2250) return "Up";
-            if (centidegrees >= 2250 && centidegrees < 6750) return "UpRight";
-            if (centidegrees >= 6750 && centidegrees < 11250) return "Right";
-            if (centidegrees >= 11250 && centidegrees < 15750) return "DownRight";
-            if (centidegrees >= 15750 && centidegrees < 20250) return "Down";
-            if (centidegrees >= 20250 && centidegrees < 24750) return "DownLeft";
-            if (centidegrees >= 24750 && centidegrees < 29250) return "Left";
-            if (centidegrees >= 29250 && centidegrees < 33750) return "UpLeft";
-
-            return "Up"; // Fallback
+            // Four sectors of 90 degrees. 0=N, 9000=E, 18000=S, 27000=W
+            if (centidegrees >= 31500 || centidegrees < 4500) return "Up";
+            if (centidegrees < 13500) return "Right";
+            return centidegrees < 22500 ? "Down" : "Left";
         }
 
         // ─────────────────────────────────────────────
@@ -1882,6 +2101,8 @@ namespace PadForge.Services
 
         private void CleanupTimer()
         {
+            _wheel?.Dispose();
+            _wheel = null;
             if (_timer != null)
             {
                 _timer.Stop();
@@ -1906,6 +2127,10 @@ namespace PadForge.Services
     /// </summary>
     public class RecordingResult
     {
+        /// <summary>The slot that was recorded for. The page shown may be
+        /// another one by the time the input comes.</summary>
+        public int PadIndex { get; set; }
+
         /// <summary>The mapping item that was recorded.</summary>
         public MappingItem Mapping { get; set; }
 
@@ -1918,7 +2143,10 @@ namespace PadForge.Services
         /// <summary>The descriptor string assigned (e.g., "Button 0", "Axis 1").</summary>
         public string Descriptor { get; set; }
 
-        /// <summary>The detected input type.</summary>
+        /// <summary>The detected input type. Axis stands for every input that
+        /// drives a row with two directions both ways, a slider and a MIDI
+        /// control too. A gamepad's trigger on a Motion row drives it one way,
+        /// as a slider does there, and is given as Slider.</summary>
         public MapType Type { get; set; }
 
         /// <summary>True when the recording only updated a Param field

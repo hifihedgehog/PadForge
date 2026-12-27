@@ -307,6 +307,9 @@ namespace PadForge.Tests
             Assert.True(VoskModelStore.IsUnpacking);
         }
 
+        /// <summary>A model that was unpacked before is ready at once, and the
+        /// store says so: a phrase that was registered while it loaded is
+        /// checked then.</summary>
         [Fact]
         public void WithACachedModelThatLoads_TheStoreIsReady_WithThatModel()
         {
@@ -314,12 +317,21 @@ namespace PadForge.Tests
             string cache = CachedModelFolder();
             var made = NullModel();
             bool unpackStarted = false;
+            var heard = new System.Collections.Generic.List<bool>();
+            void Hear() => heard.Add(VoskModelStore.IsReady && ReferenceEquals(made, VoskModelStore.Model));
             VoskModelStore.CreateModel = _ => made;
             VoskModelStore.ReadNativeHandle = _ => new IntPtr(1);
             VoskModelStore.StartUnpack = () => unpackStarted = true;
 
-            VoskModelStore.EnsureStarted();
+            VoskModelStore.Changed += Hear;
+            try
+            {
+                VoskModelStore.EnsureStarted();
+                VoskModelStore.EnsureStarted();
+            }
+            finally { VoskModelStore.Changed -= Hear; }
 
+            Assert.Equal(new[] { true }, heard);
             Assert.True(VoskModelStore.IsReady);
             Assert.Same(made, VoskModelStore.Model);
             Assert.True(Directory.Exists(cache));

@@ -162,14 +162,18 @@ namespace PadForge.Engine
         /// </summary>
         private HashSet<int> _mappedRawButtonIndices;
 
+        /// <summary>The raw inputs of a device read as a gamepad that neither
+        /// the mapping nor the raw passthrough carries, or null.</summary>
+        private UnmappedRawInputs _unmappedRawInputs;
+
         /// <summary>
         /// Sparse list of button positions that this device actually exposes.
         /// For SDL3-recognized gamepads: 0-10 always, plus 11-21 only when
         /// <c>SDL_GamepadHasButton</c> reports the corresponding extended
         /// button (Misc1, paddles, Touchpad, Misc2-6) is present, plus any
         /// raw passthrough indices ≥22 that aren't already consumed by the
-        /// gamepad mapping, and 32-38 for a Wii Remote's own buttons beside
-        /// its extension.
+        /// gamepad mapping, 32-38 for a Wii Remote's own buttons beside its
+        /// extension, and the positions of <see cref="UnmappedRawInputs"/>.
         /// For raw joystick devices: 0..NumButtons-1.
         /// Computed once at <see cref="Open"/> time and used by the Devices
         /// preview to avoid showing button slots the device doesn't have.
@@ -181,7 +185,8 @@ namespace PadForge.Engine
 
         /// <summary>The axis twin of <see cref="SupportedButtonIndices"/>: the
         /// standard slots this pad physically has (SDL_GamepadHasAxis) plus the
-        /// real extras. Shipped to Remote Link consumers via the v7 tail so a
+        /// real extras and the positions of <see cref="UnmappedRawInputs"/>.
+        /// Shipped to Remote Link consumers via the v7 tail so a
         /// stickless pad never advertises phantom stick axes remotely.</summary>
         public int[] SupportedAxisIndices { get; private set; }
 
@@ -199,8 +204,10 @@ namespace PadForge.Engine
         /// or a GameCube pad, CROSS on a PlayStation pad and B on a Nintendo
         /// pad. East is X on a GameCube pad and B on an Xbox pad. UNKNOWN for
         /// a device opened as a raw joystick. Each is read once, on the poll
-        /// thread, since a pad's face style never changes while it is open
-        /// (SDL_gamepad.c keeps it on the gamepad).</summary>
+        /// thread or for the list another PC is sent, since a pad's face style
+        /// never changes while it is open (SDL_gamepad.c keeps it on the
+        /// gamepad). SDL takes its joystick lock for the read, so any thread
+        /// may ask.</summary>
         public int FaceButtonLabel(int button)
         {
             if (button < SDL_GAMEPAD_BUTTON_SOUTH || button > SDL_GAMEPAD_BUTTON_NORTH) return SDL_GAMEPAD_BUTTON_LABEL_UNKNOWN;
@@ -729,7 +736,9 @@ namespace PadForge.Engine
                 // Parse the gamepad mapping to find which raw button indices are
                 // already consumed. These will be excluded from the extra raw button
                 // passthrough to avoid double-reporting (e.g., DS3 b11→RB, b12→Guide).
-                _mappedRawButtonIndices = ParseMappedButtonIndices(GameController);
+                string mapping = GetGamepadMapping(GameController);
+                _mappedRawButtonIndices = ParseMappedButtonIndices(mapping);
+                _unmappedRawInputs = UnmappedRawInputs.For(VendorId, ProductId, SdlGuid, RawButtonCount, RawAxisCount, mapping);
             }
             else
             {
@@ -737,6 +746,7 @@ namespace PadForge.Engine
                 NumButtons = RawButtonCount;
                 NumHats = SDL_GetNumJoystickHats(Joystick);
                 _mappedRawButtonIndices = null;
+                _unmappedRawInputs = null;
             }
 
             SupportedButtonIndices = ComputeSupportedButtonIndices();
@@ -2124,12 +2134,12 @@ namespace PadForge.Engine
         /// return. Axes 0 to 5, buttons 0 to 21 with position 16 left to the
         /// touchpad block when the device has a touchpad, the raw buttons past
         /// 21 the mapping leaves free, a Wii Remote's own buttons beside its
-        /// extension (<see cref="WiiRemoteIdentity.OwnButtonsPosition"/>), and
-        /// POV 0 from the D-pad.
+        /// extension (<see cref="WiiRemoteIdentity.OwnButtonsPosition"/>), the
+        /// buttons of <paramref name="unmapped"/>, and POV 0 from the D-pad.
         /// </summary>
         internal static void ReadSnapshotControls(in SDL_GamepadSnapshot snapshot, CustomInputState state,
             bool[] extPresent, bool hasTouchpad, int rawCount, HashSet<int> mappedRawButtons,
-            bool wiiRemoteButtons = false)
+            bool wiiRemoteButtons = false, UnmappedRawInputs unmapped = null)
         {
             // --- Axes ---
             // Read standardized gamepad axes and reorder to match the auto-mapping layout:
@@ -2223,6 +2233,11 @@ namespace PadForge.Engine
                     state.Buttons[WiiRemoteIdentity.OwnButtonsPosition + i] =
                         snapshot.JoystickButton(WiiRemoteIdentity.OwnButtonsRaw + i);
 
+            // --- Raw buttons below 22 that the mapping leaves out ---
+            if (unmapped != null)
+                foreach (int raw in unmapped.Buttons)
+                    state.Buttons[UnmappedRawInputs.ButtonsPosition + raw] = snapshot.JoystickButton(raw);
+
             // --- D-pad → POV[0] ---
             // Synthesize a POV hat from the four D-pad buttons.
             bool up = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_UP);
@@ -2255,7 +2270,7 @@ namespace PadForge.Engine
             // The sticks, triggers, buttons, raw buttons past the mapping and
             // the D-pad, from the snapshot GetCurrentState took.
             ReadSnapshotControls(in snapshot, state, _extButtonPresent, HasTouchpad,
-                RawButtonCount, _mappedRawButtonIndices, HasWiiRemoteButtons);
+                RawButtonCount, _mappedRawButtonIndices, HasWiiRemoteButtons, _unmappedRawInputs);
 
             // --- Extra raw axes ---
             // Append raw joystick axes beyond the six standardized gamepad axes,
@@ -2272,6 +2287,9 @@ namespace PadForge.Engine
                 for (int i = 6; i < extraCount; i++)
                     state.Axis[i] = (ushort)(SDL_GetJoystickAxis(Joystick, i) - short.MinValue);
             }
+
+            // --- Raw axes below 6 that the mapping leaves out ---
+            _unmappedRawInputs?.ReadAxes(Joystick, state);
 
             // --- Sensors (gyro / accelerometer) ---
             if (HasGyro)
@@ -2510,10 +2528,9 @@ namespace PadForge.Engine
         /// Parses the SDL gamepad mapping string to find which raw button indices (bN)
         /// are consumed by the mapping. Returns a set of those indices.
         /// </summary>
-        private static HashSet<int> ParseMappedButtonIndices(IntPtr gameController)
+        private static HashSet<int> ParseMappedButtonIndices(string mapping)
         {
             var indices = new HashSet<int>();
-            string mapping = GetGamepadMapping(gameController);
             if (mapping == null) return indices;
 
             // Mapping format: "GUID,name,a:b2,b:b1,...,platform:Windows,"
@@ -2596,6 +2613,7 @@ namespace PadForge.Engine
                 for (int i = 0; i < WiiRemoteIdentity.OwnButtonCount; i++)
                     state.Buttons[WiiRemoteIdentity.OwnButtonsPosition + i] =
                         SDL_GetJoystickButton(Joystick, WiiRemoteIdentity.OwnButtonsRaw + i);
+            _unmappedRawInputs?.CopyFromRaw(state);
 
             // --- Sensors ---
             // A device opened as a joystick only, and a gamepad read raw
@@ -3131,7 +3149,8 @@ namespace PadForge.Engine
             int extraAxisCount = HasExtraGenericAxes
                 ? Math.Max(0, Math.Min(RawAxisCount, CustomInputState.MaxAxis) - NumAxes)
                 : 0;
-            int totalObjects = NumAxes + extraAxisCount + NumHats + btnCount + remoteButtons;
+            int totalObjects = NumAxes + extraAxisCount + NumHats + btnCount + remoteButtons
+                + (_unmappedRawInputs == null ? 0 : _unmappedRawInputs.Axes.Length + _unmappedRawInputs.Buttons.Length);
             var items = new DeviceObjectItem[totalObjects];
             int index = 0;
 
@@ -3240,6 +3259,21 @@ namespace PadForge.Engine
                 }
             }
 
+            // The raw axes below 6 that the mapping leaves out, at the
+            // positions GetGamepadState gives them.
+            foreach (int raw in _unmappedRawInputs?.Axes ?? Array.Empty<int>())
+            {
+                int position = UnmappedRawInputs.AxesPosition + raw;
+                items[index++] = new DeviceObjectItem
+                {
+                    InputIndex = position,
+                    ObjectTypeGuid = ObjectGuid.ZAxis,
+                    Name = $"Axis {position}",
+                    ObjectType = DeviceObjectTypeFlags.AbsoluteAxis,
+                    Offset = position * 4,
+                };
+            }
+
             // --- Hats ---
             for (int i = 0; i < NumHats; i++)
             {
@@ -3291,6 +3325,20 @@ namespace PadForge.Engine
             for (int i = 0; i < remoteButtons; i++)
             {
                 int position = WiiRemoteIdentity.OwnButtonsPosition + i;
+                items[index++] = new DeviceObjectItem
+                {
+                    InputIndex = position,
+                    ObjectTypeGuid = ObjectGuid.Button,
+                    Name = $"Button {position}",
+                    ObjectType = DeviceObjectTypeFlags.PushButton,
+                    Offset = (NumAxes + NumHats + position) * 4,
+                };
+            }
+
+            // The raw buttons below 22 that the mapping leaves out, likewise.
+            foreach (int raw in _unmappedRawInputs?.Buttons ?? Array.Empty<int>())
+            {
+                int position = UnmappedRawInputs.ButtonsPosition + raw;
                 items[index++] = new DeviceObjectItem
                 {
                     InputIndex = position,
@@ -3609,6 +3657,8 @@ namespace PadForge.Engine
                 : NumAxes;
             for (int i = 6; i < top; i++)
                 if (IsRealExtraAxis(i)) list.Add(i);
+            foreach (int raw in _unmappedRawInputs?.Axes ?? Array.Empty<int>())
+                list.Add(UnmappedRawInputs.AxesPosition + raw);
             return list.ToArray();
         }
 
@@ -3647,7 +3697,9 @@ namespace PadForge.Engine
         /// 0-10, while a DualSense Edge reports 0-10 plus its actual
         /// paddle / Mute / touchpad slots. Raw passthrough indices ≥22 are
         /// included only when not already consumed by the gamepad mapping
-        /// (matches <see cref="GetGamepadState"/>'s passthrough loop).
+        /// (matches <see cref="GetGamepadState"/>'s passthrough loop), and the
+        /// buttons of <see cref="UnmappedRawInputs"/> follow at their own
+        /// positions.
         /// Non-gamepad devices get a dense 0..NumButtons-1 list.
         /// </summary>
         private int[] ComputeSupportedButtonIndices()
@@ -3700,6 +3752,8 @@ namespace PadForge.Engine
                 for (int i = 0; i < max; i++)
                     list.Add(i);
             }
+            foreach (int raw in _unmappedRawInputs?.Buttons ?? Array.Empty<int>())
+                list.Add(UnmappedRawInputs.ButtonsPosition + raw);
 
             return list.ToArray();
         }

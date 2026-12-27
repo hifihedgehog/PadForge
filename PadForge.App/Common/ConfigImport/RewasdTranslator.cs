@@ -525,6 +525,8 @@ namespace PadForge.Common.ConfigImport
                     DeviceGuid = ImportBuilder.AllMiceGuid,
                     HalfAxis = true,
                     Invert = lower,
+                    // One notch of the wheel does not reach half of its way.
+                    DeadZone = axis == RecordedWheel.Axis ? RecordedWheel.Percent : 0,
                     IsMouse = true,
                     IsAnalog = true,
                 };
@@ -898,7 +900,8 @@ namespace PadForge.Common.ConfigImport
                 if (!_masks.TryGetValue(Int(maskRef, "id"), out var m)) continue;
                 if (!Has(m, "set", out var set) || set.ValueKind != JsonValueKind.Array) continue;
                 var inputs = InputsOf(set, 0, out _);
-                if (inputs != null) _engagedBy.Add((Int(jump, "layer"), ControlOf(inputs)));
+                if (inputs != null && ImportBuilder.ActivatorReads(inputs))
+                    _engagedBy.Add((Int(jump, "layer"), ControlOf(inputs)));
             }
         }
 
@@ -918,16 +921,20 @@ namespace PadForge.Common.ConfigImport
                 if (inputs == null)
                 {
                     _b.Skipped(reason, _b.LayerName(mask), unknown, unknown);
+                    continue;
                 }
-                else if (inputs.Count > 0)
+                if (inputs.Count == 0) continue;
+                var act = ImportBuilder.ActivatorFor(inputs, type == "toggle" ? "Toggle" : "Hold", mask);
+                if (act == null)
                 {
-                    var act = ImportBuilder.ActivatorFor(inputs, type == "toggle" ? "Toggle" : "Hold", mask);
-                    _b.AddActivator(act);
-                    _engagedBy.Add((id, ControlOf(inputs)));
-                    _b.Clean(_b.LayerName(mask), LabelOf(inputs), act.Mode);
-                    if (SetHasExtended(set))
-                        _b.Partial(ImportReasons.ControllerSetting, _b.LayerName(mask), "", "", "extended");
+                    _b.Skipped(ImportReasons.ControllerSetting, _b.LayerName(mask), LabelOf(inputs), LabelOf(inputs));
+                    continue;
                 }
+                _b.AddActivator(act);
+                _engagedBy.Add((id, ControlOf(inputs)));
+                _b.Clean(_b.LayerName(mask), LabelOf(inputs), act.Mode);
+                if (SetHasExtended(set))
+                    _b.Partial(ImportReasons.ControllerSetting, _b.LayerName(mask), "", "", "extended");
             }
         }
 
@@ -1337,19 +1344,21 @@ namespace PadForge.Common.ConfigImport
             // the engine writes a stick's Y negated, so on a stick the row
             // would push down. Invert turns it up, and the file's own
             // "inverted" flips it back. The mouse lane already moves the
-            // cursor up for the nose up.
+            // cursor up for the nose up, and Motion Pitch already raises the
+            // virtual nose (SourceEvaluator.ShouldFlipForAxisFrame).
             if (stick == "gyro" && axis == "y" && toStick is "left" or "right")
                 src.Invert = !src.Invert;
             // The same help: "and to roll your gamepad to the right to look
             // right". PadForge's Gyro Roll is SDL's roll negated
             // (SourceCoercion.ReadTunedGyroRate), positive for a roll to the
-            // right. A stick X row turns that left (the axis-frame flip in
-            // SourceEvaluator.ShouldFlipForAxisFrame), and so does the mouse
-            // lane (negated into screen space, KeyboardMouseVirtualController).
+            // right. A stick X row and Motion Yaw turn that left (the
+            // axis-frame flip in SourceEvaluator.ShouldFlipForAxisFrame), and
+            // so does the mouse lane (negated into screen space,
+            // KeyboardMouseVirtualController).
             // Invert turns it right. Tilt mode's Gyro Lean X already pushes
             // right for the right edge down.
             if (stick == "gyro" && axis == "x" && src.Descriptor == "Gyro Roll"
-                && toStick is "left" or "right" or "mouse")
+                && (toStick is "left" or "right" or "mouse" || (toStick == "gyro" && toAxis == "X")))
                 src.Invert = !src.Invert;
             if (toStick == "mouse")
             {
@@ -2186,6 +2195,11 @@ namespace PadForge.Common.ConfigImport
             if (toShift != 0 && (held || toggled) && type is "single" or "start" or "long" or "double" or "release")
             {
                 var act = ImportBuilder.ActivatorFor(inputs, held ? "Hold" : "Toggle", target);
+                if (act == null)
+                {
+                    _b.Skipped(ImportReasons.ControllerSetting, path, label, LabelOf(inputs));
+                    return;
+                }
                 act.DelayMs = Int(jump, "delay");
                 act.PostponeMapping = Flag(jump, "postpone");
                 if (hostShift != 0) act.HostLayerMask = host;

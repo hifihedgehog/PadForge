@@ -816,6 +816,33 @@ namespace PadForge.Common.Input
         internal IReadOnlyDictionary<Guid, DeviceSlotConfig>[] _perDeviceSlotConfigs
             = new IReadOnlyDictionary<Guid, DeviceSlotConfig>[MaxPads];
 
+        /// <summary>Takes what a controller's page brought along to its new
+        /// number, as part of <see cref="MoveController"/>: its type, its preset
+        /// with the layout and the customization, and its settings for MIDI, for
+        /// keyboard and mouse and for the lights of its devices. They decide
+        /// which rows a pass reads. The settings go as copies, because the
+        /// pages' own are written anew while the controllers close up, and
+        /// InputService.HandHoldsOver brings those back. The page itself hands
+        /// over the lights of the device it shows
+        /// (<see cref="AttachDeviceConfig"/>). The number it leaves keeps its
+        /// values until the next UI pass.</summary>
+        private void MovePageSettings(int was, int now)
+        {
+            SlotControllerTypes[now] = SlotControllerTypes[was];
+            SlotProfileIds[now] = SlotProfileIds[was];
+            SlotCustomLayouts[now] = SlotCustomLayouts[was];
+            SlotRawHidSurface[now] = SlotRawHidSurface[was];
+            SlotExtendedCustomize[now] = SlotExtendedCustomize[was];
+            SlotOemOverrideEnabled[now] = SlotOemOverrideEnabled[was];
+            SlotOemOverrideLabel[now] = SlotOemOverrideLabel[was];
+            SlotExtendedFfbEnabled[now] = SlotExtendedFfbEnabled[was];
+            SlotExtendedVendorId[now] = SlotExtendedVendorId[was];
+            SlotExtendedProductId[now] = SlotExtendedProductId[was];
+            _midiConfigs[now] = _midiConfigs[was]?.Copy();
+            _kbmConfigs[now] = _kbmConfigs[was]?.Copy();
+            _perDeviceSlotConfigs[now] = _perDeviceSlotConfigs[was]?.ToDictionary();
+        }
+
         // Parallel non-HM dispatcher ownership. HM-backed slots get their
         // UserEffectsDispatcher created inside HMaestroVirtualController.
         // AttachDeviceConfig and disposed in HM's Disconnect — that
@@ -828,23 +855,34 @@ namespace PadForge.Common.Input
         private readonly UserEffectsDispatcher[] _nonHmDispatchers
             = new UserEffectsDispatcher[MaxPads];
 
-        /// <summary>Non-HM mirror of
-        /// <see cref="HMaestroVirtualController.AttachDeviceConfig"/>.
-        /// Rebinds the slot's parallel dispatcher to
-        /// <paramref name="config"/> so it follows the slot's DeviceConfig
-        /// anchor when that anchor is REPLACED (device-selection switch,
-        /// profile apply). The dispatcher holds a direct PropertyChanged
-        /// subscription to the instance it was built with, so without this
-        /// it stays wired to the orphaned config and every later lighting /
-        /// trigger edit on a KBM / MIDI slot is silently dropped.
-        /// Never constructs: a null entry means the slot is HM-backed (the
-        /// HM VC owns that dispatcher) or has no VC at all, and building one
-        /// here would give an HM slot a second writer.</summary>
-        public void AttachNonHmDeviceConfig(int padIndex, DeviceSlotConfig config)
+        /// <summary>Makes <paramref name="config"/> the slot's DeviceConfig
+        /// anchor and rebinds the slot's dispatcher to it, when the anchor is
+        /// REPLACED (device-selection switch, profile apply). The dispatcher
+        /// holds a direct PropertyChanged subscription to the instance it was
+        /// built with, so without this it stays wired to the orphaned config
+        /// and every later lighting / trigger edit on the slot is silently
+        /// dropped. An HM-backed slot has its dispatcher inside the HM VC
+        /// (<see cref="HMaestroVirtualController.AttachDeviceConfig"/>), a KBM /
+        /// MIDI slot has it in the parallel array.
+        /// The anchor changes under the lifecycle lock, where a worker
+        /// publishes the controller it made with the anchor it finds. So that
+        /// controller is in its slot here, or is built with this config.
+        /// The parallel array is never filled here: a null entry means the
+        /// slot is HM-backed (the HM VC owns that dispatcher) or has no VC at
+        /// all, and building one here would give an HM slot a second
+        /// writer.</summary>
+        public void AttachDeviceConfig(int padIndex, DeviceSlotConfig config)
         {
             if (config == null) return;
-            if (padIndex < 0 || padIndex >= _nonHmDispatchers.Length) return;
-            _nonHmDispatchers[padIndex]?.Rebind(config);   // Rebind runs ApplyOnce internally
+            if (padIndex < 0 || padIndex >= MaxPads) return;
+            IVirtualController vc;
+            lock (_vcLifecycleLock)
+            {
+                _deviceSlotConfigs[padIndex] = config;
+                vc = _virtualControllers[padIndex];
+            }
+            if (vc is HMaestroVirtualController hm) hm.AttachDeviceConfig(config);
+            else _nonHmDispatchers[padIndex]?.Rebind(config);   // Rebind runs ApplyOnce internally
         }
 
         /// <summary>Re-binds each live non-HM dispatcher to its slot's
@@ -1491,6 +1529,22 @@ namespace PadForge.Common.Input
                         $"VCTRACE slot={padIndex} createFailed CLEAR ({clearReason})");
                 }
 
+                // A pad keeps the last light it was given once its writer is
+                // gone, so the colors of macros end here, while the writer of a
+                // controller that is turned off or deleted still gives the pads
+                // their own back. This stands above every teardown below, since
+                // a profile that turns a controller off can give its number
+                // another type as well. The macros that can turn a controller
+                // on run on while theirs is off, and keep a color they hold
+                // until the clear.
+                bool off = !SettingsManager.SlotCreated[padIndex] || !SettingsManager.SlotEnabled[padIndex];
+                if (vc != null && off)
+                {
+                    var kept = SettingsManager.SlotCreated[padIndex] && MacroSnapshots[padIndex] is { } macros
+                        ? Array.FindAll(macros, CanTurnAControllerOn) : null;
+                    if (EndMacroColors(padIndex, kept, timed: true)) UserEffectsDispatcher.TryApplyOnce(padIndex);
+                }
+
                 // Detect controller type change — destroy old if type differs.
                 if (vc != null && vc.Type != SlotControllerTypes[padIndex])
                 {
@@ -1603,7 +1657,7 @@ namespace PadForge.Common.Input
                 // Slot deleted or disabled by user — destroy immediately.
                 // The grace period only applies to transient device disconnects
                 // (slot still created + enabled, but physical device offline).
-                if (vc != null && (!SettingsManager.SlotCreated[padIndex] || !SettingsManager.SlotEnabled[padIndex]))
+                if (vc != null && off)
                 {
                     bool wasHmHere = vc is HMaestroVirtualController;
                     DestroyVirtualController(padIndex,
@@ -3498,7 +3552,7 @@ namespace PadForge.Common.Input
                 int userPovs = layout.Povs;
                 int userButtons = layout.Buttons;
 
-                int profSticks = baseProfile.StickCount;
+                int profSticks = HMaestroProfileCatalog.SticksOf(baseProfile).Count;
                 int profTriggers = baseProfile.TriggerCount;
                 int profPovs = baseProfile.HasHat ? 1 : 0;
                 int profButtons = baseProfile.ButtonCount;

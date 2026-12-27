@@ -51,6 +51,7 @@ namespace PadForge.Tests
             {
                 InstanceGuid = DevGuid,
                 ProductName = "Wii Remote",
+                CapType = InputDeviceType.Gamepad,
                 IsOnline = true,
                 InputState = state,
             };

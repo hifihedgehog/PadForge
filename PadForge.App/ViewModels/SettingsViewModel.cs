@@ -1600,9 +1600,9 @@ namespace PadForge.ViewModels
         private bool _problemRecordingHideTypedKeys;
 
         /// <summary>A recording writes a keyboard's letter and number keys
-        /// that no mapping and no macro reads as one key, each press at its
-        /// own time. Persisted. Default off: a recording holds every key as
-        /// pressed.</summary>
+        /// that no mapping, no macro and no other setting reads as one key,
+        /// each press at its own time. Persisted. Default off: a recording
+        /// holds every key as pressed.</summary>
         public bool ProblemRecordingHideTypedKeys
         {
             get => _problemRecordingHideTypedKeys;

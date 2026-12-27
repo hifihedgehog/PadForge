@@ -65,15 +65,12 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(BatchTitle));
             OnPropertyChanged(nameof(BatchKinds));
             OnPropertyChanged(nameof(BatchMore));
-            // The chips keep their items through a language change, so their
-            // names follow it here.
-            foreach (var item in AnalogKeys)
-                item.Name = PadForge.Common.MappingDisplayResolver.AnalogKeyDisplayName(item.Code);
-            var pressureNames = PadForge.Engine.Common.BlissBox.BlissBoxControllers.PressureNames;
-            foreach (var item in BlissBoxPressure)
-                if (item.Code >= 0 && item.Code < pressureNames.Count)
-                    item.Name = PadForge.Common.MappingDisplayResolver.LocalizeObjectName(
-                        PressureButton(pressureNames[item.Code]));
+            // The live preview keeps its rows through a language change, so
+            // their names follow it here.
+            foreach (var rows in new IEnumerable<NamedDisplayItem>[]
+                { RawAxes, ConsumerButtons, HandheldButtons, NfcTags, VoicePhrases, AnalogKeys, BlissBoxPressure })
+                foreach (var row in rows)
+                    row.NameAgain();
         }
 
         // ─────────────────────────────────────────────
@@ -466,7 +463,7 @@ namespace PadForge.ViewModels
                     {
                         Code = code,
                         Rank = rank,
-                        Name = PadForge.Common.MappingDisplayResolver.AnalogKeyDisplayName(code),
+                        Wording = () => PadForge.Common.MappingDisplayResolver.AnalogKeyDisplayName(code),
                     });
                 }
             }
@@ -526,13 +523,15 @@ namespace PadForge.ViewModels
                 BlissBoxPressure.Clear();
                 var names = PadForge.Engine.Common.BlissBox.BlissBoxControllers.PressureNames;
                 for (int i = 0; i < pressure.Length && i < names.Count; i++)
+                {
+                    string button = PressureButton(names[i]);
                     BlissBoxPressure.Add(new AnalogKeyDisplayItem
                     {
                         Code = i,
                         Rank = i,
-                        Name = PadForge.Common.MappingDisplayResolver.LocalizeObjectName(
-                            PressureButton(names[i])),
+                        Wording = () => PadForge.Common.MappingDisplayResolver.LocalizeObjectName(button),
                     });
+                }
             }
             for (int i = 0; i < BlissBoxPressure.Count; i++)
                 BlissBoxPressure[i].Depth = pressure[i] / 255.0;
@@ -596,7 +595,7 @@ namespace PadForge.ViewModels
             VoicePhrases.Clear();
             if (buttonBase < 0) return;
             VoicePhrases.Add(new NfcTagDisplayItem
-            { Name = Strings.Instance.Voice_AnyPhrase, Uid = string.Empty, Button = buttonBase });
+            { Wording = () => Strings.Instance.Voice_AnyPhrase, Uid = string.Empty, Button = buttonBase });
             foreach (var v in PadForge.Common.Input.VoicePhraseRegistry.Phrases)
                 VoicePhrases.Add(new NfcTagDisplayItem
                 { Name = v.Name, Uid = v.Phrase, Button = buttonBase + v.Button });
@@ -811,7 +810,7 @@ namespace PadForge.ViewModels
                 if (o.ObjectTypeGuid != PadForge.Engine.ObjectGuid.Button) continue;
                 HandheldButtons.Add(new NfcTagDisplayItem
                 {
-                    Name = PadForge.Common.MappingDisplayResolver.LocalizeObjectName(o.Name),
+                    Wording = () => PadForge.Common.MappingDisplayResolver.LocalizeObjectName(o.Name),
                     Uid = string.Empty,
                     Button = o.InputIndex,
                 });
@@ -834,7 +833,7 @@ namespace PadForge.ViewModels
         public void RebuildNfcTags()
         {
             NfcTags.Clear();
-            NfcTags.Add(new NfcTagDisplayItem { Name = Strings.Instance.Mapping_NfcAnyTag, Uid = string.Empty, Button = 0 });
+            NfcTags.Add(new NfcTagDisplayItem { Wording = () => Strings.Instance.Mapping_NfcAnyTag, Uid = string.Empty, Button = 0 });
             foreach (var t in PadForge.Common.Input.NfcTagRegistry.Tags)
                 NfcTags.Add(new NfcTagDisplayItem { Name = t.Name, Uid = t.Uid, Button = t.Button });
         }
@@ -1091,19 +1090,21 @@ namespace PadForge.ViewModels
                 // Sparse, like the button list: Index is the real slot in
                 // state.Axis[] and the label shows that same number, so a pad
                 // with gaps reads "Axis 6, Axis 7, Axis 10" rather than
-                // renumbering its inputs.
+                // renumbering its inputs. A slot past the axes is a slider
+                // (InputService.ResolveAxisIndices).
                 int axisCount = axisIndices?.Count ?? 0;
                 for (int i = 0; i < axisCount; i++)
                 {
                     int slot = axisIndices[i];
                     // Head tracker axes carry their names (#355), like the
                     // picker: Head Yaw reads better than Axis 0.
-                    string axisName = isHeadTracker ? HeadTrackerAxisName(slot)
+                    string AxisName() => slot >= Engine.CustomInputState.MaxAxis ? string.Format(Strings.Instance.DevObj_Slider, slot - Engine.CustomInputState.MaxAxis)
+                        : isHeadTracker ? HeadTrackerAxisName(slot)
                         : isFalcon ? FalconAxisName(slot)
                         // Telemetry axes carry their names too (#531): Speed,
                         // Brake, a custom variable's own.
                         : isGameTelemetry ? NamedAxis(namedObjects, slot) : null;
-                    RawAxes.Add(new AxisDisplayItem { Index = slot, Name = axisName ?? string.Format(Strings.Instance.Devices_Axis_Format, slot) });
+                    RawAxes.Add(new AxisDisplayItem { Index = slot, Wording = () => AxisName() ?? string.Format(Strings.Instance.Devices_Axis_Format, slot) });
                 }
             }
 
@@ -1339,10 +1340,13 @@ namespace PadForge.ViewModels
                 slotIndex =>
                 {
                     var device = _selectedDevice;
-                    if (device != null && SettingsManager.GetAssignedSlots(device.InstanceGuid).Contains(slotIndex)
-                        && !MayUnassign(ActiveSlotItems.FirstOrDefault(c => c.PadIndex == slotIndex), slotIndex, new[] { device }))
+                    bool Assigned() => device != null && SettingsManager.GetAssignedSlots(device.InstanceGuid).Contains(slotIndex);
+                    bool takesOff = Assigned();
+                    if (takesOff && !MayUnassign(ActiveSlotItems.FirstOrDefault(c => c.PadIndex == slotIndex), slotIndex, new[] { device }))
                         return;
-                    ToggleSlotRequested?.Invoke(this, slotIndex);
+                    // A profile or another PC can take the device off while the
+                    // question stands, and the toggle would put it on again.
+                    if (!takesOff || Assigned()) ToggleSlotRequested?.Invoke(this, slotIndex);
                     RefreshSlotButtons();
                 },
                 _ => HasSelectedDevice);
@@ -1559,11 +1563,39 @@ namespace PadForge.ViewModels
         public string TypeGlyph => SlotTypeIconMap.GlyphFor(_vcType);
     }
 
+    /// <summary>A row of the live preview with a name.</summary>
+    public abstract class NamedDisplayItem : ObservableObject
+    {
+        private string _name = string.Empty;
+        public string Name
+        {
+            get => _name;
+            set => SetProperty(ref _name, value);
+        }
+
+        private readonly Func<string> _wording;
+        /// <summary>Makes the name in the language of the moment. A name the
+        /// user gave has none.</summary>
+        internal Func<string> Wording
+        {
+            init
+            {
+                _wording = value;
+                Name = value();
+            }
+        }
+
+        /// <summary>The language changed.</summary>
+        internal void NameAgain()
+        {
+            if (_wording != null) Name = _wording();
+        }
+    }
+
     /// <summary>Visual display item for a single axis value.</summary>
-    public class AxisDisplayItem : ObservableObject
+    public class AxisDisplayItem : NamedDisplayItem
     {
         public int Index { get; set; }
-        public string Name { get; set; } = string.Empty;
 
         private double _normalizedValue;
         /// <summary>Axis value normalized to 0.0–1.0 range.</summary>
@@ -1622,19 +1654,12 @@ namespace PadForge.ViewModels
 
     /// <summary>One key chip in an analog keyboard's live preview (issue
     /// #468): the key's name and how far it is pressed.</summary>
-    public class AnalogKeyDisplayItem : ObservableObject
+    public class AnalogKeyDisplayItem : NamedDisplayItem
     {
         public int Code { get; set; }
 
         /// <summary>Position in the keyboard's key order, for insertion.</summary>
         public int Rank { get; set; }
-
-        private string _name = string.Empty;
-        public string Name
-        {
-            get => _name;
-            set => SetProperty(ref _name, value);
-        }
 
         private double _depth;
         /// <summary>0 at rest, 1 at the bottom of the press.</summary>
@@ -1662,14 +1687,11 @@ namespace PadForge.ViewModels
     /// (issue #168): a canonical button ("Play/Pause", "Voice Command", the
     /// reporter's OK), highlighting while held. Shown instead of the numbered
     /// grid, the same replacement the NFC reader got in #150.</summary>
-    public class ConsumerButtonDisplayItem : ObservableObject
+    public class ConsumerButtonDisplayItem : NamedDisplayItem
     {
         /// <summary>Slot index into <c>state.Buttons[]</c> (the canonical
         /// ConsumerUsageTable index, persistence-stable).</summary>
         public int Index { get; set; }
-
-        /// <summary>Localized button name.</summary>
-        public string Name { get; set; } = string.Empty;
 
         private bool _isPressed;
         /// <summary>Whether the button is currently held.</summary>
@@ -1682,9 +1704,8 @@ namespace PadForge.ViewModels
 
     /// <summary>One row in the NFC reader's live tag preview (issue #150): a
     /// registered tag (or "Any NFC Tag"), highlighting while its button pulses.</summary>
-    public class NfcTagDisplayItem : ObservableObject
+    public class NfcTagDisplayItem : NamedDisplayItem
     {
-        public string Name { get; set; } = string.Empty;
         public string Uid { get; set; } = string.Empty;
         /// <summary>Stable raw-button index this tag occupies (0 = Any NFC Tag).</summary>
         public int Button { get; set; }

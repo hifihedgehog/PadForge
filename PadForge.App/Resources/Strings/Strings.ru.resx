@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Пока работает движок, хранит в памяти последнюю минуту того, что содержит запись, на случай проблемы, которая случается раз за вечер. Кнопка «Сохранить последние 60 секунд» открывает ее, чтобы вы прочитали перед сохранением.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Сохранить последние 60 секунд</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Записывать набранные буквы и цифры как одну клавишу</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запись фиксирует буквенные и цифровые клавиши, которые не читает ни одно сопоставление и ни один макрос, как одну клавишу, каждое нажатие в свое время. Все остальные клавиши и все клавиши, которые читает сопоставление или макрос, записываются как нажатые.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запись фиксирует буквенные и цифровые клавиши, которые не читает ни одно сопоставление, ни один макрос и ни одна другая настройка, как одну клавишу, каждое нажатие в свое время. Все остальные клавиши и все клавиши, которые читает сопоставление, макрос или другая настройка, записываются как нажатые.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Что записывать, последние 60 секунд, набранные буквы</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Сохранить снимок</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ваши устройства и настройки в их нынешнем виде, с той же проверкой перед сохранением.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>То из A и B, что нажато сильнее, со знаком</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Выберите источник с любого устройства, назначенного этому слоту.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Противоположное направление</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Назначено только положительное (+) направление этой оси стика. Нажмите, чтобы добавить второй, инвертированный источник для отрицательного (−) направления.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>В этой строке назначено только одно направление. Нажмите, чтобы еще раз добавить тот же элемент ввода для противоположного направления.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Первый источник</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Второй источник</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Третий источник</value></data>
@@ -7326,7 +7326,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нет дисплея</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>К {0} не подключен ни один дисплей.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Нет изображения</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не удалось закодировать изображение. Если там установлена редакция N Windows, установите на том ПК Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не удалось создать изображение. Если там установлена редакция N Windows, установите на том ПК Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Показ изображения завершен</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Этот ПК не может это показать</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Встроенный декодер Windows для видео H.264 здесь не работает. В редакции N Windows установите Media Feature Pack.</value></data>

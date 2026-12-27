@@ -17,9 +17,8 @@ namespace PadForge.Converters
         {
             string descriptor = values.Length > 0 ? values[0] as string : null;
             string empty = values.Length > 1 ? values[1] as string ?? string.Empty : string.Empty;
-            if (string.IsNullOrEmpty(descriptor)) return empty;
-            return PadForge.Common.MappingDisplayResolver.ResolveDescriptorText(descriptor,
-                Array.Empty<PadForge.Engine.DeviceObjectItem>(), padPrefixAlways: true) ?? descriptor;
+            return string.IsNullOrEmpty(descriptor) ? empty
+                : PadForge.Common.MappingDisplayResolver.PressedInputText(descriptor);
         }
 
         public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)

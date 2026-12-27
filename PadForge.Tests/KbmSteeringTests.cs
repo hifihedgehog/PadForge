@@ -25,6 +25,10 @@ namespace PadForge.Tests
         private static readonly Guid Pad = new("c3010002-1111-2222-3333-444444444444");
         private static readonly string[] Targets = { "KbmMouseX", "KbmMouseY", "KbmScrollH", "KbmScroll" };
 
+        /// <summary>A gamepad's two sticks. Its axes 2 and 5 are the triggers,
+        /// which rest at 0.</summary>
+        private static readonly int[] StickAxes = { 0, 1, 3, 4 };
+
         private readonly SettingsCollection _settings = SettingsManager.UserSettings;
         private readonly DeviceCollection _devices = SettingsManager.UserDevices;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
@@ -86,8 +90,8 @@ namespace PadForge.Tests
 
         private static MappingSource Input(string descriptor) => new() { Kind = "Direct", Descriptor = descriptor };
 
-        /// <summary>A Keyboard + Mouse controller whose four rows read axes 0
-        /// to 3, the first with the given sources, open in the editor.</summary>
+        /// <summary>A Keyboard + Mouse controller whose four rows read the two
+        /// sticks, the first with the given sources, open in the editor.</summary>
         private PadViewModel Controller(params MappingSource[] mouseX)
         {
             var set = new MappingSet { Rows = new List<MappingRow>() };
@@ -95,7 +99,7 @@ namespace PadForge.Tests
                 set.Rows.Add(new MappingRow
                 {
                     Target = Targets[i], LayerMask = "Base",
-                    Sources = i == 0 && mouseX.Length > 0 ? mouseX.ToList() : new List<MappingSource> { Input("Axis " + i) },
+                    Sources = i == 0 && mouseX.Length > 0 ? mouseX.ToList() : new List<MappingSource> { Input("Axis " + StickAxes[i]) },
                 });
             SettingsManager.SlotMappingSets[Slot] = set;
             var pad = _vm.Pads[Slot];
@@ -112,15 +116,16 @@ namespace PadForge.Tests
         private static (string Kind, string X, string Y)[] Held(string target)
             => Sources(target).Select(s => (string.IsNullOrEmpty(s.Kind) ? "Direct" : s.Kind, s.Descriptor, s.ParamYDescriptor ?? "")).ToArray();
 
-        /// <summary>What the slot's rows send for the four axes, X to the
-        /// right and Y up.</summary>
+        /// <summary>What the slot's rows send for the two sticks' axes, X to
+        /// the right and Y up, with both triggers released.</summary>
         private static KbmRawState Sent(params double[] axes)
         {
             var state = new CustomInputState();
             Array.Fill(state.Axis, 32768);
+            state.Axis[2] = state.Axis[5] = 0;
             Array.Fill(state.Povs, -1);
             for (int i = 0; i < axes.Length; i++)
-                state.Axis[i] = (int)Math.Clamp(Math.Round(32767.5 + axes[i] * 32767.5), 0, 65535);
+                state.Axis[StickAxes[i]] = (int)Math.Clamp(Math.Round(32767.5 + axes[i] * 32767.5), 0, 65535);
             return (KbmRawState)typeof(InputManager).GetMethods(BindingFlags.Static | BindingFlags.NonPublic)
                 .Single(m => m.Name == "MapInputToKbmRaw" && m.GetParameters().Length == 5)
                 .Invoke(null, new object[] { state, new PadSetting(), SettingsManager.SlotMappingSets[Slot], Pad.ToString(), Slot });
@@ -134,8 +139,8 @@ namespace PadForge.Tests
             _service.PushUiExtraSourcesIntoSlotMappingSets();
             Assert.Equal(new[] { ("WindingStick", "Axis 0", "Axis 1") }, Held("KbmMouseX"));
             Assert.Equal(new[] { ("Direct", "Axis 1", "") }, Held("KbmMouseY"));
-            Assert.Equal(new[] { ("Direct", "Axis 2", "") }, Held("KbmScrollH"));
-            Assert.Equal(new[] { ("Direct", "Axis 3", "") }, Held("KbmScroll"));
+            Assert.Equal(new[] { ("Direct", "Axis 3", "") }, Held("KbmScrollH"));
+            Assert.Equal(new[] { ("Direct", "Axis 4", "") }, Held("KbmScroll"));
 
             // Three quarters of a turn to the right leave the stick pointing
             // to the left, where its own axis would move the mouse left. The
@@ -163,7 +168,7 @@ namespace PadForge.Tests
             pad.StickConfigs[1].SteeringModeIndex = mode;
             _service.PushUiExtraSourcesIntoSlotMappingSets();
             foreach (var target in Targets)
-                Assert.Equal(target == steered ? new[] { (kind, "Axis 2", "Axis 3") } : new[] { ("Direct", "Axis " + Array.IndexOf(Targets, target), "") }, Held(target));
+                Assert.Equal(target == steered ? new[] { (kind, "Axis 3", "Axis 4") } : new[] { ("Direct", "Axis " + StickAxes[Array.IndexOf(Targets, target)], "") }, Held(target));
 
             // Sideways, or straight up: the steered row reads the angle, and
             // the other reads its own axis as before.
@@ -207,10 +212,13 @@ namespace PadForge.Tests
         /// whatever the game gets from the other one. A player clears that
         /// row, since winding the stick moves it as well, or puts a trigger
         /// or a button on it. The wheel read the other direction out of the
-        /// row and stopped.</summary>
+        /// row and stopped. A trigger stands there by its number too, and
+        /// without a device it is one on the slot's gamepad.</summary>
         [Theory]
         [InlineData("")]
         [InlineData("Gamepad RightTrigger")]
+        [InlineData("Axis 2")]
+        [InlineData("Axis 5")]
         [InlineData("Button 3")]
         public void TheWheelTurns_WhateverTheOtherRowHolds(string onTheOtherRow)
         {
@@ -230,7 +238,23 @@ namespace PadForge.Tests
                 sent = Sent(Math.Sin(i * Math.PI / 12), -Math.Cos(i * Math.PI / 12));
                 if (onTheOtherRow == "") Assert.Equal(0, sent.MouseDeltaY);
             }
-            Assert.True(sent.MouseDeltaX > 30000, $"three quarters of a turn to the right sent {sent.MouseDeltaX}");
+            // A released trigger holds its row all the way over, and the two
+            // rows share the circle of the mouse's stick.
+            int atTheLock = onTheOtherRow is "" or "Button 3" ? 30000 : 23000;
+            Assert.True(sent.MouseDeltaX > atTheLock, $"three quarters of a turn to the right sent {sent.MouseDeltaX}");
+        }
+
+        /// <summary>Axis 2 of a joystick is no trigger. A stick mapped as its
+        /// axes 0 and 2 winds the wheel with both.</summary>
+        [Fact]
+        public void AJoysticksAxis2_StaysTheWheelsOtherDirection()
+        {
+            SettingsManager.UserDevices.Items[0].CapType = InputDeviceType.Joystick;
+            var pad = Controller();
+            pad.StickConfigs[0].SteeringModeIndex = 1;
+            pad.Mappings.Single(m => m.TargetSettingName == "KbmMouseY").SourceDescriptor = "Axis 2";
+            _service.PushUiExtraSourcesIntoSlotMappingSets();
+            Assert.Equal(new[] { ("WindingStick", "Axis 0", "Axis 2") }, Held("KbmMouseX"));
         }
 
         /// <summary>An edit while a layer is open stamps the steering onto

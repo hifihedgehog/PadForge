@@ -54,8 +54,8 @@ namespace PadForge.Tests
         {
             string source = File.ReadAllText(Path.Combine(Root(),
                 "PadForge.App", "Common", "Input", "FanatecRawHidWriter.cs"));
-            var writes = Regex.Matches(source, @"RawHidOutput\.Write\w*\(\s*devicePath\s*,\s*([^;]*)");
-            Assert.True(writes.Count >= 8, writes.Count.ToString());
+            var writes = Regex.Matches(source, @"RawHidOutput\.(?:Write\w*|Start)\(\s*devicePath\s*,\s*([^;]*)");
+            Assert.True(writes.Count >= 9, writes.Count.ToString());
             foreach (Match w in writes)
             {
                 string payload = w.Groups[1].Value.TrimStart();

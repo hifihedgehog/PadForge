@@ -54,6 +54,7 @@ namespace PadForge.Tests
             {
                 InstanceGuid = DevGuid,
                 ProductName = "V12 Pad",
+                CapType = InputDeviceType.Gamepad,
                 IsOnline = true,
                 InputState = state,
             };

@@ -47,6 +47,21 @@ namespace PadForge.Views
                         new System.ComponentModel.PropertyChangedEventArgs(nameof(IsActive)));
                 }
             }
+            private string _unheard;
+            /// <summary>The sentence under a phrase that is never heard, which
+            /// names the word that the speech model does not know. Null while
+            /// the model knows every word or is not loaded.</summary>
+            public string Unheard
+            {
+                get => _unheard;
+                set
+                {
+                    if (_unheard == value) return;
+                    _unheard = value;
+                    PropertyChanged?.Invoke(this,
+                        new System.ComponentModel.PropertyChangedEventArgs(nameof(Unheard)));
+                }
+            }
             public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
 
             public override string ToString() => Phrase;
@@ -87,6 +102,7 @@ namespace PadForge.Views
             // the dialog opens before the service or across its restart.
             _heardHandler = OnPhraseHeard;
             VoiceMacroService.PhraseHeard += _heardHandler;
+            VoskModelStore.Changed += OnModelChanged;
 
             Loaded += (_, _) => PhraseBox.Focus();
             Closed += (s, e) => Unsubscribe();
@@ -110,7 +126,35 @@ namespace PadForge.Views
                 try { VoiceMacroService.PhraseHeard -= _heardHandler; } catch { }
             }
             _heardHandler = null;
+            VoskModelStore.Changed -= OnModelChanged;
         }
+
+        /// <summary>The phrases this window put in the list. Until the speech
+        /// model is loaded nothing knows which words it has, so they are asked
+        /// about once more when it is there. A phrase that was in the list
+        /// before keeps its place and its mappings, and its row says that it is
+        /// never heard.</summary>
+        private readonly System.Collections.Generic.List<string> _added = new();
+
+        // Any thread. Hop before touching controls.
+        private void OnModelChanged() => Dispatcher.BeginInvoke(new Action(AskAgain));
+
+        private void AskAgain()
+        {
+            foreach (string phrase in _added)
+            {
+                if (VoicePhraseRegistry.ButtonForPhrase(phrase) < 0 || Unheard(phrase) is not { } unheard) continue;
+                VoicePhraseRegistry.Remove(phrase);
+                RefreshList();
+                ShowLine(unheard);
+            }
+            foreach (var row in _rows) row.Unheard = Unheard(row.Phrase);
+        }
+
+        /// <summary>The sentence that names the word of a phrase that the speech
+        /// model does not know, or null (<see cref="UnknownWord"/>).</summary>
+        private string Unheard(string phrase)
+            => UnknownWord(phrase) is { } unknown ? string.Format(Strings.Instance.Import_Tr_UnknownInput, unknown) : null;
 
         /// <summary>The line before anything is heard: that it waits for
         /// speech, or that listening is off and where to turn it on.</summary>
@@ -213,13 +257,13 @@ namespace PadForge.Views
             // A phrase with a word that the model does not know never fires,
             // so it is refused with that word named, and the boxes keep what
             // was typed.
-            string unknown = UnknownWord(phrase);
-            if (unknown != null)
+            if (Unheard(phrase) is { } unheard)
             {
-                ShowLine(string.Format(Strings.Instance.Import_Tr_UnknownInput, unknown));
+                ShowLine(unheard);
                 PhraseBox.Focus();
                 return;
             }
+            if (VoicePhraseRegistry.ButtonForPhrase(phrase) < 0) _added.Add(phrase);
             string name = VoicePhraseRegistry.Register(phrase, NameBox.Text);
             if (name == null)
             {
@@ -260,7 +304,7 @@ namespace PadForge.Views
                 try { row.FlashTimer?.Stop(); } catch { }
             _rows.Clear();
             foreach (var p in VoicePhraseRegistry.Phrases)
-                _rows.Add(new PhraseRow { Phrase = p.Phrase, Name = p.Name });
+                _rows.Add(new PhraseRow { Phrase = p.Phrase, Name = p.Name, Unheard = Unheard(p.Phrase) });
             PhraseListBox.ItemsSource = _rows;
             PhrasesBlock.Visibility = _rows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         }

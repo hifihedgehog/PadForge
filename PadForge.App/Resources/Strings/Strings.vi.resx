@@ -1407,7 +1407,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Khi bộ máy chạy, giữ trong bộ nhớ phút gần nhất của những gì một bản ghi chứa, cho sự cố chỉ xảy ra mỗi buổi tối một lần. Lưu 60 giây gần nhất mở nó để bạn đọc trước khi lưu.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Lưu 60 giây gần nhất</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ghi chữ và số đã gõ thành một phím</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Bản ghi ghi các phím chữ và số mà không ánh xạ hay macro nào đọc thành một phím, mỗi lần nhấn vào thời điểm riêng của nó. Mọi phím khác, và mọi phím mà ánh xạ hoặc macro đọc, được ghi đúng như đã nhấn.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Bản ghi ghi các phím chữ và số mà không ánh xạ, macro hay thiết lập khác nào đọc thành một phím, mỗi lần nhấn vào thời điểm riêng của nó. Mọi phím khác, và mọi phím mà ánh xạ, macro hoặc thiết lập khác đọc, được ghi đúng như đã nhấn.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ghi những gì, 60 giây gần nhất, chữ đã gõ</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Lưu một ảnh chụp nhanh</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, các thiết bị và thiết lập của bạn như hiện tại, qua cùng bước xem lại.</value></data>
@@ -2606,7 +2606,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Bên nào trong A hoặc B được đẩy mạnh hơn, kèm dấu</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Chọn nguồn từ bất kỳ thiết bị nào đã gán cho khe này.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Hướng ngược lại</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Chỉ hướng dương (+) của trục cần analog này được ánh xạ. Nhấp để thêm nguồn thứ hai đảo ngược cho hướng âm (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Chỉ một hướng của hàng này được ánh xạ. Nhấp để thêm lại chính đầu vào đó cho hướng ngược lại.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Nguồn thứ nhất</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Nguồn thứ hai</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Nguồn thứ ba</value></data>
@@ -7326,7 +7326,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Không có màn hình hiển thị</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} không gắn màn hình hiển thị nào.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Không có hình ảnh</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} không mã hóa được hình ảnh. Nếu PC đó dùng phiên bản N của Windows, hãy cài Media Feature Pack trên PC đó.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} không tạo được hình ảnh. Nếu PC đó dùng phiên bản N của Windows, hãy cài Media Feature Pack trên PC đó.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Hình ảnh đã kết thúc</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC này không hiển thị được</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Bộ giải mã video H.264 của Windows không hoạt động trên PC này. Trên phiên bản N của Windows, hãy cài Media Feature Pack.</value></data>

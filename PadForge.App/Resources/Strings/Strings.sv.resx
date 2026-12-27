@@ -1407,7 +1407,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Medan motorn körs hålls den senaste minuten av det en inspelning innehåller i minnet, för ett problem som kommer en gång per kväll. Spara de senaste 60 sekunderna öppnar den så att du kan läsa den innan du sparar den.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Spara de senaste 60 sekunderna</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skriv bokstäver och siffror som en enda tangent</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>En inspelning skriver de bokstavs- och siffertangenter som ingen mappning eller något makro läser som en tangent, varje tryck vid sin egen tidpunkt. Alla andra tangenter, och varje tangent som en mappning eller ett makro läser, skrivs som de trycktes.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>En inspelning skriver de bokstavs- och siffertangenter som ingen mappning, något makro eller någon annan inställning läser som en tangent, varje tryck vid sin egen tidpunkt. Alla andra tangenter, och varje tangent som en mappning, ett makro eller en annan inställning läser, skrivs som de trycktes.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Vad som ska spelas in, de senaste 60 sekunderna, skrivna bokstäver</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Spara en ögonblicksbild</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, dina enheter och inställningar som de är just nu, genom samma granskning.</value></data>
@@ -2606,7 +2606,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Den av A och B som trycks hårdast, med tecken</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Välj källan från valfri enhet som är tilldelad den här platsen.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Motsatt riktning</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Endast den positiva (+) riktningen på den här spakaxeln är mappad. Klicka för att lägga till en inverterad andra källa för den negativa (−) riktningen.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Endast en riktning på den här raden är mappad. Klicka för att lägga till samma inmatning igen för motsatt riktning.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Första källan</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Andra källan</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Tredje källan</value></data>
@@ -7326,7 +7326,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skärm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skärm ansluten.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ingen bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunde inte koda bilden. Om den har en N-utgåva av Windows, installera Media Feature Pack där.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunde inte skapa bilden. Om den har en N-utgåva av Windows, installera Media Feature Pack där.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Bilden har avslutats</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Den här datorn kan inte visa den</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows egen avkodare för H.264-video fungerar inte här. Installera Media Feature Pack på en N-utgåva av Windows.</value></data>

@@ -2953,6 +2953,25 @@ namespace PadForge.Tests
             Assert.Equal(expected, offered);
         }
 
+        /// <summary>A Joy-Con pair has no node of its own. Hiding it takes the
+        /// nodes of its two Joy-Cons, and the charging grip's when both are
+        /// docked in it, where the grip is the only node there is. A Switch 2
+        /// pair has its own two and no grip.</summary>
+        [Theory]
+        [InlineData(0x2008, new[] { 0x2006, 0x2007 }, new[] { 0x2006, 0x2007 })]
+        [InlineData(0x2008, new[] { 0x200E }, new[] { 0x200E })]
+        [InlineData(0x2068, new[] { 0x2066, 0x2067, 0x200E }, new[] { 0x2066, 0x2067 })]
+        public void AJoyConPairIsHiddenThroughTheNodesOfItsHalves(int pair, int[] present, int[] hidden)
+        {
+            static string NodeOf(int pid) => $@"HID\VID_057E&PID_{pid:X4}\7&1&0&0000";
+            HidHideController.OwnerChainSeam = _ => null;
+            HidHideController.PresentHidNodesSeam = () => present.Select(NodeOf).ToArray();
+            var ids = (List<string>)typeof(InputService)
+                .GetMethod("FindInstanceIdsForDevice", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(null, new object[] { new UserDevice { VendorId = 0x057E, ProdId = (ushort)pair } });
+            Assert.Equal(hidden.Select(NodeOf).OrderBy(id => id), ids.OrderBy(id => id));
+        }
+
         private const string LocalPadPath = "XInput#0";
 
         /// <summary>A local XInput pad set to hide, and a second pad of

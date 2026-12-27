@@ -120,7 +120,7 @@ namespace PadForge.Tests
             Assert.Contains("if (!isXboxImpulse && !isVendorFfb && !isPadixConverter && !isBlissBox && !isPeripheralHaptic)", code);
             Assert.Contains("else if ((isXboxImpulse || isPadixConverter || isBlissBox || isPeripheralHaptic) && ud.Device == null)", code);
             // The unassign final zero goes through the writer, not StopDeviceForces.
-            Assert.Contains("else if (isPadixConverter)\n                            {\n                                PadixConverterRawHidWriter.Write(ud.DevicePath, 0, 0);", code);
+            Assert.Contains("else if (isPadixConverter)\n                            {\n                                taken = PadixConverterRawHidWriter.Write(ud.DevicePath, 0, 0);", code);
             // The dispatch returns before SetDeviceForces. Its levels carry
             // Fold Trigger Rumble into Main Motors (#469 review), which
             // SetDeviceForces applies on SDL's path.

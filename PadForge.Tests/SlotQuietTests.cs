@@ -913,6 +913,7 @@ namespace PadForge.Tests
             ["TrimDeadzone"] = "StickTrim only", ["TrimRate"] = "StickTrim only", ["TrimResetOnRelease"] = "StickTrim only",
             ["MotionResponse"] = "motion rows only", ["MotionSpeed"] = "motion rows only", ["MotionMinSpeed"] = "motion rows only",
             ["MotionAngle"] = "motion rows only", ["MotionDeadzone"] = "motion rows only", ["MotionFilled"] = "motion rows only",
+            ["CameFrom"] = "read by a change of preset, by no pass",
             ["Sources"] = "each source checked",
         };
 

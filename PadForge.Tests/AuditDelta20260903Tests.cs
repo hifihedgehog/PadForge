@@ -408,10 +408,15 @@ namespace PadForge.Tests
             string src = Src(Path.Combine(
                 "PadForge.Engine", "Common", "Mapping", "SourceCoercion.cs"));
             // The static lean read, which names its sensor, and the Gyro
-            // Lean read, the body's alone. No other call composes a key.
+            // Lean read, the body's alone. Two more calls take a grip from
+            // one slot's key to another's, when its controller moves there,
+            // or drop it with its controller.
+            // No other call composes a key.
             Assert.Equal(1, CountOf(src, "LeanNeutralKey(deviceGuid, slotIndex, aux)"));
             Assert.Equal(1, CountOf(src, "LeanNeutralKey(deviceGuid, slotIndex)"));
-            Assert.Equal(3, CountOf(src, "LeanNeutralKey("));
+            Assert.Equal(1, CountOf(src, "LeanNeutralKey(device, from, aux)"));
+            Assert.Equal(1, CountOf(src, "LeanNeutralKey(device, slot, aux)"));
+            Assert.Equal(5, CountOf(src, "LeanNeutralKey("));
         }
 
         // -- Round two: the surface mode has to survive being written -----

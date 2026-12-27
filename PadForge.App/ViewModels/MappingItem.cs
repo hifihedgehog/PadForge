@@ -211,7 +211,7 @@ namespace PadForge.ViewModels
         {
             if (msi == null) return;
             msi.ParentMappingItem = this;
-            msi.ParentTargetIsDiscrete = IsTargetDiscrete;
+            msi.ParentTargetIsDiscrete = IsTargetDiscrete && !IsTouchpadAxisTarget;
             msi.ParentTargetIsTrigger = IsGamepadTriggerTarget;
             msi.ParentTargetTakesRapidTrigger = IsRapidTriggerTarget;
             // An extra source learns its row's target here, so a Rapid
@@ -238,7 +238,9 @@ namespace PadForge.ViewModels
         /// targeting a button gets a per-mapping deadzone slider; an
         /// axis-source row targeting a stick axis does not. Pushed to
         /// each ExtraSource so the per-source deadzone visibility on
-        /// extras matches.</summary>
+        /// extras matches. A touchpad X/Y row counts here for its live
+        /// value, and reads the deadzone in Toggle alone, so its extras
+        /// are told no.</summary>
         public bool IsTargetDiscrete => IsDiscreteTarget(TargetSettingName);
 
         /// <summary><see cref="IsTargetDiscrete"/> by the target's
@@ -302,8 +304,9 @@ namespace PadForge.ViewModels
 
         /// <summary>True when the row's output is a press Rapid Trigger can
         /// drive: a button-class target or a virtual trigger. The touchpad
-        /// X/Y rows count as discrete for the deadzone, but they read every
-        /// source as a position, so Rapid Trigger would do nothing there.</summary>
+        /// X/Y rows count as discrete for their live value, but they read
+        /// every source as a position, so Rapid Trigger would do nothing
+        /// there.</summary>
         public bool IsRapidTriggerTarget =>
             (IsTargetDiscrete && !IsTouchpadAxisTarget) || IsGamepadTriggerTarget;
 
@@ -454,6 +457,11 @@ namespace PadForge.ViewModels
             // carry no mode of its own. Give it the default, as the first
             // extra source's add does.
             if (IsMultiSource) EnsureCombineModeDefault();
+            // The load made the added lines anew. The other half of the pair
+            // that is being recorded (RememberOpposite) is the first of them
+            // that reads as the noted one.
+            if (_opposite != null && !ExtraSources.Contains(_opposite))
+                _opposite = ExtraSources.FirstOrDefault(s => _opposite.ReadsAs(s) && s.Invert == _opposite.Invert);
         }
 
         /// <summary>Keeps the primary off an option the gate no longer offers. When
@@ -486,7 +494,8 @@ namespace PadForge.ViewModels
                 OnPropertyChanged(nameof(IsPrimaryDirect));
                 OnPropertyChanged(nameof(IsPrimaryDescriptor));
                 RaiseSwitchFacts();
-                // A trigger row shows its deadzone only in Rapid Trigger (#482).
+                // A trigger row shows its deadzone only in Rapid Trigger (#482),
+                // and a touchpad X/Y row only in Toggle.
                 OnPropertyChanged(nameof(IsDeadZoneApplicable));
                 OnPropertyChanged(nameof(IsMultiSource));
                 OnPropertyChanged(nameof(PrimaryKindLabel));
@@ -618,7 +627,9 @@ namespace PadForge.ViewModels
         /// </summary>
         public string NegSettingName { get; }
 
-        /// <summary>Whether this mapping supports a negative direction (stick axes only).</summary>
+        /// <summary>Whether the row has two directions: a stick's axis, the
+        /// mouse and scroll rows, a MIDI CC, and Motion Pitch, Yaw and
+        /// Roll.</summary>
         public bool HasNegDirection => NegSettingName != null;
 
         /// <summary>Which of several like controls the row belongs to, on a
@@ -1144,14 +1155,7 @@ namespace PadForge.ViewModels
                 }
 
                 // Strip I/H prefixes for matching.
-                string clean = _sourceDescriptor;
-                if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                    clean = clean.Substring(2);
-                else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1])
-                         && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(clean))
-                    clean = clean.Substring(1);
-                else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-                    clean = clean.Substring(1);
+                string clean = StripLegacyPrefix(_sourceDescriptor);
 
                 string wantGuid = (_primarySourceDeviceGuid ?? "").ToLowerInvariant();
                 // An abstract "Gamepad ..." name stored with a concrete device
@@ -1306,23 +1310,7 @@ namespace PadForge.ViewModels
         public void LoadDescriptor(string descriptor)
         {
             string d = descriptor ?? string.Empty;
-            bool inv = false;
-            bool half = false;
-
-            if (d.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            {
-                inv = true;
-                half = true;
-            }
-            else if (d.StartsWith("I", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(d))
-            {
-                inv = true;
-            }
-            else if (d.StartsWith("H", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1]))
-            {
-                half = true;
-            }
+            PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(d, out bool inv, out bool half);
 
             // Set flags first (without triggering RebuildDescriptor).
             _isInverted = inv;
@@ -1341,22 +1329,29 @@ namespace PadForge.ViewModels
         /// vertical scroll target read DOWN (Step 3's documented negation,
         /// which the Workshop translator compensates for with SCROLL_UP =>
         /// Invert). A user attaching a plain press expects scroll UP, so
-        /// direction-free press-class sources (buttons, POV directions,
-        /// touchpad clicks / finger downs) get Invert stamped as the
-        /// authoring default. Hydration and existing rows are untouched
-        /// (no migration), the user can uncheck for scroll down, and
-        /// KbmScrollNeg (the explicit down leg) plus horizontal scroll
+        /// every input that pushes one way from rest
+        /// (<see cref="MappingSourceItem.IsButtonClass"/>) gets Invert
+        /// stamped as the authoring default. Hydration and existing rows are
+        /// untouched (no migration), the user can uncheck for scroll down,
+        /// and KbmScrollNeg (the explicit down leg) plus horizontal scroll
         /// are never stamped.</summary>
         public void ApplyScrollUpAuthoringDefault(string descriptor)
         {
-            if (!string.Equals(TargetSettingName, "KbmScroll", StringComparison.Ordinal)) return;
+            if (StartsInverted(descriptor)) IsInverted = true;
+        }
+
+        /// <summary>Whether the row gives a press put on it Invert to start
+        /// with (<see cref="ApplyScrollUpAuthoringDefault"/>).</summary>
+        private bool StartsInverted(string descriptor)
+        {
+            if (!string.Equals(TargetSettingName, "KbmScroll", StringComparison.Ordinal)) return false;
             var cls = PadForge.Engine.Common.Mapping.SourceCoercion.ClassifyDescriptor(descriptor ?? "");
-            if (cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.Button
+            return cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.Button
                 || cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.PovDirection
                 || cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.TouchpadButton
                 || cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.NfcTag
-                || cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.VoicePhrase)
-                IsInverted = true;
+                || cls == PadForge.Engine.Common.Mapping.SourceCoercion.SourceType.VoicePhrase
+                || MappingSourceItem.IsButtonClass(StripLegacyPrefix(descriptor));
         }
 
         /// <summary>The primary descriptor with any legacy I/H invert/half
@@ -1367,17 +1362,7 @@ namespace PadForge.ViewModels
         /// string made the matching slider/checkbox vanish the moment the
         /// user checked Invert or Half.</summary>
         private static string StripLegacyPrefix(string descriptor)
-        {
-            string d = descriptor ?? string.Empty;
-            if (d.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                return d.Substring(2);
-            if (d.StartsWith("I", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1])
-                && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(d))
-                return d.Substring(1);
-            if (d.StartsWith("H", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1]))
-                return d.Substring(1);
-            return d;
-        }
+            => PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out _, out _);
 
         /// <summary>
         /// Loads a negative-direction descriptor, parsing any I/H prefixes.
@@ -1396,9 +1381,11 @@ namespace PadForge.ViewModels
         /// trigger a load-time migration. The new ExtraSource inherits its device
         /// origin from <see cref="PrimarySourceDeviceGuid"/>, which
         /// <c>RecorderService.CompleteRecording</c> reliably stamps
-        /// with the device that physically fired. Does nothing when
-        /// the Neg is empty or when an equivalent extra already exists
-        /// on the row.</summary>
+        /// with the device that physically fired. The other way of the
+        /// pair this one replaces (<see cref="RememberOpposite"/>) takes
+        /// the input, and stays the source it is with its mode and
+        /// settings. Adds nothing when the Neg is empty or when an
+        /// equivalent extra already exists on the row.</summary>
         public void PromoteNegDescriptorToExtraSource()
         {
             string neg = NegSourceDescriptor;
@@ -1406,15 +1393,7 @@ namespace PadForge.ViewModels
 
             // Strip the legacy I/H prefix off the descriptor — the
             // new schema stores Invert/HalfAxis as separate flags.
-            bool inv = false, half = false;
-            string clean = neg;
-            if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-            { inv = true; half = true; clean = clean.Substring(2); }
-            else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(clean))
-            { inv = true; clean = clean.Substring(1); }
-            else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-            { half = true; clean = clean.Substring(1); }
+            string clean = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(neg, out bool inv, out bool half);
 
             // The Neg pair's effective Invert is FLIPPED relative to
             // the primary's invert encoding — same convention as the
@@ -1440,26 +1419,93 @@ namespace PadForge.ViewModels
                     // already-present source skipped it, so a re-add of an
                     // existing Neg left both carriers populated.
                     NegSourceDescriptor = string.Empty;
+                    if (!ReferenceEquals(existing, _opposite)) DropOpposite();
+                    _opposite = existing;
                     return;
                 }
             }
 
-            ExtraSources.Insert(0, new MappingSourceItem
+            if (_opposite != null && ExtraSources.Contains(_opposite))
             {
-                Kind = "Direct",
-                DeviceGuid = deviceGuid,
-                DeviceLabel = deviceLabel,
-                Descriptor = clean,
-                Invert = effectiveInvert,
-                HalfAxis = half,
-                DeadZone = MappingDeadZone,
-            });
+                _opposite.DeviceGuid = deviceGuid;
+                _opposite.DeviceLabel = deviceLabel;
+                _opposite.Descriptor = clean;
+                _opposite.Invert = effectiveInvert;
+                _opposite.HalfAxis = half;
+                _opposite.SyncSelectedInputFromState(AvailableInputs);
+            }
+            else
+            {
+                _opposite = new MappingSourceItem
+                {
+                    Kind = "Direct",
+                    DeviceGuid = deviceGuid,
+                    DeviceLabel = deviceLabel,
+                    Descriptor = clean,
+                    Invert = effectiveInvert,
+                    HalfAxis = half,
+                    DeadZone = MappingDeadZone,
+                };
+                ExtraSources.Insert(0, _opposite);
+            }
 
             // Clear the legacy field so the save path doesn't double-
             // emit the Neg (once from NegSourceDescriptor, once from
-            // ExtraSources). The freshly-inserted ExtraSource is the
-            // sole carrier going forward.
+            // ExtraSources). The ExtraSource is the sole carrier going
+            // forward.
             NegSourceDescriptor = string.Empty;
+        }
+
+        /// <summary>The added source that is the other way of the row's first
+        /// one, noted while a recording may replace the two.</summary>
+        private MappingSourceItem _opposite;
+
+        /// <summary>Notes which added source is the other way of the row's
+        /// first one, before an input is recorded or written in its place.
+        /// Afterwards the row can no longer tell. The two are a pair when
+        /// each pushes one way (<see cref="PushesOneWay"/>), the ways are
+        /// opposite, and they are on one device or are all the row holds. A
+        /// first source that is still empty counts as one: its half of the
+        /// pair was never recorded. One slider that stands on a stick both ways
+        /// is a pair as well. Any other source is one the user put beside the
+        /// pair, and it stays.</summary>
+        internal void RememberOpposite()
+        {
+            var other = HasNegDirection && IsPrimaryDescriptor && ExtraSources.Count > 0 ? ExtraSources[0] : null;
+            string first = StripLegacyPrefix(_sourceDescriptor);
+            bool oneDevice = string.Equals(other?.DeviceGuid ?? "", _primarySourceDeviceGuid ?? "", StringComparison.OrdinalIgnoreCase);
+            bool pair = other != null && !other.IsKindDescriptorless && other.Invert != _isInverted
+                && (PushesOneWay(other.Descriptor, other.DeviceGuid)
+                    ? (first.Length == 0 || PushesOneWay(first, _primarySourceDeviceGuid)) && (ExtraSources.Count == 1 || oneDevice)
+                    : first.StartsWith("Slider ", StringComparison.Ordinal) && other.Descriptor == first && oneDevice);
+            _opposite = pair ? other : null;
+        }
+
+        /// <summary>Whether an input pushes this row one way from rest: a
+        /// press on any row, and on Motion Pitch, Yaw and Roll a slider or a
+        /// gamepad's trigger too, which they read from its rest at
+        /// zero.</summary>
+        private bool PushesOneWay(string descriptor, string deviceGuid)
+            => MappingSourceItem.IsButtonClass(descriptor)
+                || (IsMotionAxisRow && global::PadForge.Common.Input.InputManager.SourceRestsAtZero(descriptor, deviceGuid));
+
+        /// <summary>Whether the noted source is <paramref name="input"/> of
+        /// that device, the slider or trigger that is recorded in the place of
+        /// the first one. The same input both ways adds up to nothing, so the
+        /// noted source goes at once and does not wait for the press that
+        /// takes its place.</summary>
+        internal bool OppositeIsTheSame(string input, string deviceGuid)
+            => _opposite != null && (SourceCoercion.ResolveGamepadAlias(_opposite.Descriptor) ?? _opposite.Descriptor) == input
+                && (string.IsNullOrEmpty(_opposite.DeviceGuid)
+                    || string.Equals(_opposite.DeviceGuid, deviceGuid, StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>Takes the noted source off the row, as its Remove does: a
+        /// whole axis covers both ways, and so replaces both sources of a
+        /// pair.</summary>
+        internal void DropOpposite()
+        {
+            RemoveExtraSourceCommand.Execute(_opposite);
+            _opposite = null;
         }
 
         /// <summary>Whether the axis value should be inverted.</summary>
@@ -1688,7 +1734,8 @@ namespace PadForge.ViewModels
         /// (button, d-pad, POV, key, note) — NOT an axis-to-axis mapping.
         /// A gamepad trigger row in Rapid Trigger (#482) counts too: that
         /// mode turns the trigger into a press, and the deadzone is its
-        /// actuation point.
+        /// actuation point. So does a touchpad X/Y row in Toggle, the one
+        /// mode that reads a press there.
         /// </summary>
         public bool IsDeadZoneApplicable
         {
@@ -1714,6 +1761,10 @@ namespace PadForge.ViewModels
                         && PadForge.Engine.Common.Mapping.SourceCoercion.IsRapidTriggerSource(desc);
                 if (Engine.Data.MappingSetMigrator.IsPressureTarget(t))
                     return false;
+                // A finger's place on the touchpad reads every source as a
+                // place, but for the press that Toggle waits for.
+                if (IsTouchpadAxis(t))
+                    return PrimaryKindSource?.IsToggleKind == true;
 
                 return true;
             }
@@ -1864,22 +1915,15 @@ namespace PadForge.ViewModels
             if (string.IsNullOrEmpty(_sourceDescriptor))
                 return;
 
-            // Engine-owned families ("IR Pointer X/Y", "IR Brightness") do not
-            // use the legacy I/H prefix encoding: their names legitimately start
-            // with 'I', so stripping would corrupt them and prefixing would
-            // produce an unrecognizable "IIR Pointer X". Their Invert rides the
-            // mapping-set row flag instead.
+            // Engine-owned families ("IR Pointer X/Y", "IR Brightness") and the
+            // Hold read do not use the legacy I/H prefix encoding: their names
+            // legitimately start with one of its letters. Their Invert rides
+            // the mapping-set row flag instead.
             if (PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(_sourceDescriptor))
                 return;
 
             // Strip existing prefixes.
-            string clean = _sourceDescriptor;
-            if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                clean = clean.Substring(2);
-            else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-                clean = clean.Substring(1);
-            else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-                clean = clean.Substring(1);
+            string clean = StripLegacyPrefix(_sourceDescriptor);
 
             // Rebuild with new prefixes.
             string prefix = "";
@@ -1930,8 +1974,20 @@ namespace PadForge.ViewModels
         internal void StopRecording(bool anySource = false)
         {
             if (anySource ? RecordsAnySource : IsRecording || PrimaryKindSource?.IsRecording == true)
-                StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+                RaiseStopRecording();
         }
+
+        /// <summary>Ends the row's own recording when it writes
+        /// <paramref name="source"/> too, as that of a pair writes the other
+        /// way. The keys of a mode go into the first source alone.</summary>
+        internal void StopRecordingOver(MappingSourceItem source)
+        {
+            if (IsPrimaryDescriptor && ReferenceEquals(source, _opposite)) StopRecording();
+        }
+
+        /// <summary>Ends the recording the row was in, also after a reload
+        /// took the added input it was for out of the row.</summary>
+        internal void RaiseStopRecording() => StopRecordingRequested?.Invoke(this, EventArgs.Empty);
 
         void Common.IRecordedInputs.EndRecording(string picker)
         {
@@ -2046,9 +2102,11 @@ namespace PadForge.ViewModels
 
         /// <summary>True when this row's Target is a bipolar stick axis
         /// (LeftThumbAxisX/Y, RightThumbAxisX/Y) or one of the Motion
-        /// Pitch, Yaw and Roll rows (#475). Drives the per-source
-        /// direction-badge visibility — badges only make sense for the
-        /// "+/−" interpretation of button sources on a bipolar axis.</summary>
+        /// Pitch, Yaw and Roll rows (#475). Two sources of one device that
+        /// push such a row both ways share a formula letter
+        /// (<see cref="FoldedPairIndex"/>), and its live bar rests in the
+        /// middle (<see cref="IsCenteredValue"/>). A row whose sources carry
+        /// a direction is any with <see cref="HasNegDirection"/>.</summary>
         public bool IsBipolarAxisTarget =>
             string.Equals(TargetSettingName, "LeftThumbAxisX", StringComparison.Ordinal)
          || string.Equals(TargetSettingName, "LeftThumbAxisY", StringComparison.Ordinal)
@@ -2057,12 +2115,35 @@ namespace PadForge.ViewModels
          || Engine.Data.MappingSetMigrator.IsMotionAxisTarget(TargetSettingName);
 
         /// <summary>True on a row whose positive value points down: a stick's
-        /// Y on every controller type, Mouse Y, the scroll wheel, and Motion
-        /// Pitch, which takes a stick's Y. The slot's own layout says which
-        /// raw axis is one.</summary>
+        /// Y on every controller type, Mouse Y, the scroll wheel, Motion
+        /// Pitch, which takes a stick's Y, and a touchpad's Y, which counts
+        /// from the pad's top edge. The slot's own layout says which raw axis
+        /// is one.</summary>
         internal bool PositivePointsDown
             => TargetSettingName is VrLayout.LStickY or VrLayout.RStickY or MappingSetMigrator.MotionPitchTarget
+                or "TouchpadY1" or "TouchpadY2"
             || Owner?.GetSteerableSticks().Any(stick => stick.YTarget == TargetSettingName) == true;
+
+        /// <summary>Whether the row's Record and Map All ask for its opposite
+        /// direction first, and whether an axis is recorded for that
+        /// direction: up comes before down, and on a row that points down up
+        /// is the opposite. A press on the scroll wheel starts with Invert and
+        /// scrolls up, so the wheel's own direction is up already.</summary>
+        internal bool RecordsOppositeFirst
+            => HasNegDirection && PositivePointsDown && !StartsInverted("Button 0");
+
+        /// <summary>Which way a row with two directions goes for a press
+        /// recorded as its own direction or as its opposite one: Map All's
+        /// arrow and the word of the window's prompt. A row that points down
+        /// goes up and down, and so does a MIDI CC, which up raises. Any other
+        /// row goes right and left.</summary>
+        internal (string Arrow, string Word) WayOf(bool opposite)
+        {
+            if (!PositivePointsDown && !TargetSettingName.StartsWith("MidiCC", StringComparison.Ordinal))
+                return opposite ? ("\u2190", Strings.Instance.Status_DirectionLeft) : ("\u2192", Strings.Instance.Status_DirectionRight);
+            return opposite == RecordsOppositeFirst
+                ? ("\u2191", Strings.Instance.Status_DirectionUp) : ("\u2193", Strings.Instance.Status_DirectionDown);
+        }
 
         /// <summary>True when this row's Target is one of the touchpad
         /// X/Y position axes (TouchpadX1/Y1/X2/Y2). The Custom formula
@@ -2077,26 +2158,27 @@ namespace PadForge.ViewModels
         internal static bool IsTouchpadAxis(string target)
             => target is "TouchpadX1" or "TouchpadY1" or "TouchpadX2" or "TouchpadY2";
 
-        /// <summary>True when this is a bipolar axis row with exactly one
-        /// button-class primary source set to Invert=false (i.e. only
-        /// the positive direction is mapped). Surfaces a small inline
-        /// hint nudging the user to map the opposite direction. Once
-        /// they add a second source — or change Invert — the hint
-        /// disappears.</summary>
+        /// <summary>True when this is a row with two directions whose one
+        /// source pushes one way, the way the row gave it, so that only one
+        /// direction is mapped. Surfaces a small inline hint nudging the
+        /// user to map the opposite direction. Once they add a second
+        /// source, or change Invert, the hint disappears.</summary>
         public bool ShouldShowEmptyDirectionHint
         {
             get
             {
-                if (!IsBipolarAxisTarget) return false;
+                if (!HasNegDirection) return false;
                 if (ExtraSources != null && ExtraSources.Count > 0) return false;
                 if (string.IsNullOrEmpty(_sourceDescriptor)) return false;
                 if (!string.IsNullOrEmpty(_negSourceDescriptor)) return false;
-                if (_isInverted) return false; // user explicitly inverted; assume intentional
+                string clean = StripLegacyPrefix(_sourceDescriptor);
+                // Turned around by hand, the row has the way the user wants.
+                if (_isInverted != StartsInverted(clean)) return false;
 
                 // An input that is pressed pushes one way. An axis moves
                 // both ways on its own. The same test puts the direction on
                 // the line, so the two never disagree.
-                return MappingSourceItem.IsButtonClass(_sourceDescriptor);
+                return MappingSourceItem.IsButtonClass(clean);
             }
         }
 
@@ -2737,8 +2819,8 @@ namespace PadForge.ViewModels
         private RelayCommand _addOppositeDirectionCommand;
         /// <summary>Companion to the empty-direction hint. Adds an
         /// extra source that mirrors the primary descriptor / device
-        /// but with Invert=true so a single button-mapped bipolar axis
-        /// row gets its negative direction with one click. Only
+        /// but with the other Invert, so a row with two directions and
+        /// one button gets its other direction with one click. Only
         /// meaningful when <see cref="ShouldShowEmptyDirectionHint"/>
         /// is true.</summary>
         public RelayCommand AddOppositeDirectionCommand =>
@@ -2747,21 +2829,14 @@ namespace PadForge.ViewModels
                 // Strip any I/H prefix from the primary so the mirror
                 // source descriptor matches the un-prefixed form the
                 // ExtraSources picker expects.
-                string clean = _sourceDescriptor ?? "";
-                if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                    clean = clean.Substring(2);
-                else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1])
-                         && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(clean))
-                    clean = clean.Substring(1);
-                else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-                    clean = clean.Substring(1);
+                string clean = StripLegacyPrefix(_sourceDescriptor);
 
                 ExtraSources.Add(new MappingSourceItem
                 {
                     Kind = "Direct",
                     DeviceGuid = _primarySourceDeviceGuid ?? "",
                     Descriptor = clean,
-                    Invert = true,
+                    Invert = !_isInverted,
                 });
                 OnPropertyChanged(nameof(IsMultiSource));
                 OnPropertyChanged(nameof(ShouldShowEmptyDirectionHint));

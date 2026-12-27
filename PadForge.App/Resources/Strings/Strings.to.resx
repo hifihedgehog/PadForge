@@ -3203,7 +3203,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ʻIkai ha sikilini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>ʻOku ʻikai ha sikilini ʻoku fakafehokotaki ki he {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ʻIkai ha fakatātā</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe he {0} ʻo encode ʻa e fakatātā. Kapau ʻoku ʻi ai ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack ʻi ai.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe he {0} ʻo ngaohi ʻa e fakatātā. Kapau ʻoku ʻi ai ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack ʻi ai.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kuo ngata ʻa e fakatātā</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ʻOku ʻikai lava ʻe he PC ko ʻeni ʻo fakahā ia</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ʻOku ʻikai ngāue ʻi heni ʻa e decoder ʻa Windows ki he vitiō H.264. ʻI ha N edition ʻo Windows, fokotuʻu ʻa e Media Feature Pack.</value></data>
@@ -3354,4 +3354,6 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Piko ʻo e tali</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ko e anga ʻo e tupu ʻa e leʻo taki taha mei he rumble vaivai taha ki he mālohi taha. Ko e 1 ko ha laine hangatonu. ʻOku ngaohi ʻe he ngaahi mataʻifika māʻulalo ange ʻa e rumble vaivai mo e lotoloto ke mālohi ange, kae ʻikai liliu ʻa e rumble kakato.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Fakafoki ʻa e piko ʻo e tali</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ʻOku tohi ʻe ha lekooti ko e kī pē ʻe taha ʻa e ngaahi kī mataʻitohi mo e fika ʻoku ʻikai lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, pea tohi ʻa e lomi taki taha ʻi hono taimi ʻoʻona. ʻOku tohi ʻa e kī kehe kotoa pē, mo e kī kotoa pē ʻoku lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, ʻo hangē ko hono lomiʻi.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ko e tafaʻaki pē ʻe taha ʻo e laine ni kuo mape. Lomi ke toe tānaki ʻa e input tatau ki he tafaʻaki fehangahangai.</value></data>
 </root>

@@ -102,8 +102,9 @@ namespace PadForge.Common.Recording
         /// signature and its path, or none and why, in the line's words. The
         /// signatures are SDL's: 0 DirectInput (SDL_dinputjoystick.c:1095-1105),
         /// h HIDAPI (SDL_hidapijoystick.c:852, 1159) and the Bluetooth LE Switch 2
-        /// driver (SDL_ble_switch2joystick.c:1599), x XInput (SDL_xinputjoystick.c:
-        /// 186), g GameInput (SDL_gameinputjoystick.cpp:456), v virtual
+        /// driver (SDL_ble_switch2joystick.c:1599), x XInput
+        /// (SDL_xinputjoystick.c, CreateXInputDevice), g GameInput
+        /// (SDL_gameinputjoystick.cpp:456), v virtual
         /// (SDL_virtualjoystick.c:320), l BLE GATT (SDL_blegattjoystick.c:1339),
         /// s serial (SDL_serialjoystick.c:1448-1451), d DJI TCP
         /// (SDL_djitcpjoystick.c:734), b RFCOMM (SDL_rfcommjoystick.c:932), i iCade
@@ -169,7 +170,7 @@ namespace PadForge.Common.Recording
         /// DualSense's mute are left out: the DualSense driver calls mute Misc1
         /// (SDL_gamepad.c:1689-1691) where the row calls the touchpad click
         /// Misc1, and PadForge's touchpad block decides the touchpad position
-        /// (SdlDeviceWrapper.cs:2247-2346).
+        /// (SdlDeviceWrapper.GetGamepadState).
         /// </summary>
         internal static readonly ProvenControl[] SonyPad =
         {
@@ -220,7 +221,7 @@ namespace PadForge.Common.Recording
         /// SDL's mapping when PadForge reads the gamepad layout. The counts
         /// SDL keeps must match the replay's, a kind that does not is left out
         /// (a device read through a mapping keeps no raw hat count,
-        /// SdlDeviceWrapper.cs:697, so its hats go unchecked).
+        /// SdlDeviceWrapper.Open, so its hats go unchecked).
         /// </summary>
         internal static ReaderPlan DirectInputPlan(IReadOnlyList<DiObject> objects, IReadOnlyList<HidControl> controls,
             string mappingText, bool gamepadLayout, bool extraAxes, bool touchpad, int rawAxes, int rawButtons,
@@ -336,7 +337,8 @@ namespace PadForge.Common.Recording
                         long full = Linear(values[c], control);
                         // SDL_GetGamepadAxis takes the joystick axis's whole
                         // range to 0..32767 (SDL_gamepad.c:4072-4076), and
-                        // PadForge spreads that to 0..65535 (SdlDeviceWrapper.cs:2128).
+                        // PadForge spreads that to 0..65535
+                        // (SdlDeviceWrapper.ReadSnapshotControls).
                         short sdl = (short)(full - 32768);
                         int trigger = (int)((float)(sdl - RecorderReaderMatch.AxisMin) / (RecorderReaderMatch.AxisMax - RecorderReaderMatch.AxisMin) * RecorderReaderMatch.AxisMax);
                         expected.Add(new(p.Field, p.Index, (int)(trigger * 65535L / 32767)));
@@ -361,7 +363,8 @@ namespace PadForge.Common.Recording
                 }
             }
             // Windows makes Guide of Back and Start held together, and
-            // PadForge lets that Guide go (SdlDeviceWrapper.cs:2149-2150).
+            // PadForge lets that Guide go
+            // (SdlDeviceWrapper.ReadSnapshotControls).
             if (guide >= 0 && back == true && start == true && expected[guide].Value == 1)
                 expected[guide] = expected[guide] with { Value = 0 };
             return expected;

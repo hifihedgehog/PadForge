@@ -67,10 +67,9 @@ namespace PadForge.Tests
         private static double Seconds(long ticks) => ticks / (double)Second;
 
         /// <summary>The pass length the loop hands the evaluator: the
-        /// pass's own above the reference rate, and none at or under
-        /// it.</summary>
-        private static double ShortPass(int hz, double passSeconds)
-            => hz > SourceCoercion.ReferencePassHz ? passSeconds : 0;
+        /// pass's own at every rate but the reference one.</summary>
+        private static double PassLength(int hz, double passSeconds)
+            => hz != SourceCoercion.ReferencePassHz ? passSeconds : 0;
 
         private static int s_slot = 7300;
         private static int NewSlot() => System.Threading.Interlocked.Increment(ref s_slot);
@@ -224,6 +223,9 @@ namespace PadForge.Tests
             int slotIndex, string evaluatedDeviceGuid, out float bipolar);
 
         [Theory]
+        [InlineData(125)]
+        [InlineData(250)]
+        [InlineData(500)]
         [InlineData(1000)]
         [InlineData(2000)]
         [InlineData(4000)]
@@ -261,7 +263,7 @@ namespace PadForge.Tests
                     // 0.002 of it a report for 0.4 s.
                     long report = Math.Min((long)(t / 0.004), reports);
                     pad.FingerX[0] = 0.2f + perReport * report;
-                    SourceCoercion.BeginPollFrame(0, ShortPass(hz, dt));
+                    SourceCoercion.BeginPollFrame(0, PassLength(hz, dt));
                     Assert.True(read(state, src, descriptor, slot, device, out float deflection));
                     spent += deflection * dt;
                 }
@@ -280,11 +282,58 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void APassOfAMillisecondOrMoreReadsTheMovementItself()
+        public void AStickMovesAVirtualFingerAsFar()
         {
-            // At the rates the engine had before, nothing changes: 250
-            // passes a second read a report's movement for their whole
-            // 4 ms, as they always did.
+            const BindingFlags Statics = BindingFlags.Static | BindingFlags.NonPublic;
+            var map = typeof(InputManager).GetMethod("MapInputToTouchpad", Statics);
+            var deltas = (double[])typeof(InputManager).GetField("_currentFrameDelta", Statics).GetValue(null);
+            const int slot = 3;
+            double saved = deltas[slot];
+            var set = new MappingSet();
+            foreach (var (target, axis) in new[] { ("TouchpadX1", 0), ("TouchpadY1", 1), ("TouchpadX2", 0), ("TouchpadY2", 1) })
+                set.Rows.Add(new MappingRow
+                {
+                    Target = target, LayerMask = "Base",
+                    Sources = new List<MappingSource> { new() { Kind = "Direct", Descriptor = "Axis " + axis } },
+                });
+            var state = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            Array.Fill(state.Povs, -1);
+            // A quarter to the right and an eighth up.
+            state.Axis[0] = 32768 + 8192;
+            state.Axis[1] = 32768 - 4096;
+            try
+            {
+                foreach (int hz in new[] { 125, 250, 500, 1000, 2000, 4000, 10000 })
+                {
+                    var finger = new TouchpadState { X0 = 0.1f, Y0 = 0.9f, X1 = 0.1f, Y1 = 0.9f };
+                    var starts = PassStarts(hz, 0.16);
+                    for (int i = 1; i < starts.Count; i++)
+                    {
+                        deltas[slot] = Seconds(starts[i] - starts[i - 1]);
+                        finger = (TouchpadState)map.Invoke(null, new object[] { state, new PadSetting(), finger, set, "", slot });
+                    }
+                    // 0.015 of the pad a millisecond at full push.
+                    double ms = Seconds(starts[^1] - starts[0]) * 1000;
+                    foreach (double x in new[] { finger.X0, finger.X1 }) Assert.InRange(x, 0.1 + ms * 0.015 * 0.249, 0.1 + ms * 0.015 * 0.251);
+                    foreach (double y in new[] { finger.Y0, finger.Y1 }) Assert.InRange(y, 0.9 - ms * 0.015 * 0.126, 0.9 - ms * 0.015 * 0.124);
+                }
+
+                // A pass that comes late moves the finger by 50 ms and no more.
+                deltas[slot] = 3;
+                var late = (TouchpadState)map.Invoke(null, new object[] { state, new PadSetting(), new TouchpadState { X0 = 0.1f, Y0 = 0.9f }, set, "", slot });
+                Assert.InRange(late.X0, 0.1 + 50 * 0.015 * 0.249, 0.1 + 50 * 0.015 * 0.251);
+            }
+            finally
+            {
+                deltas[slot] = saved;
+            }
+        }
+
+        [Fact]
+        public void APassOfAMillisecondReadsTheMovementItself()
+        {
+            // The rate the deflection's scale was set at.
             var delta = typeof(SourceCoercion).GetNestedType("TouchpadAxisDelta", BindingFlags.NonPublic);
             object tracker = Activator.CreateInstance(delta);
             var spend = delta.GetMethod("Spend");
@@ -308,7 +357,7 @@ namespace PadForge.Tests
             float settled = 0f;
             for (int i = 1; i < starts.Count && Seconds(starts[i]) <= 0.020; i++)
             {
-                SourceCoercion.BeginPollFrame(0, ShortPass(hz, Seconds(starts[i] - starts[i - 1])));
+                SourceCoercion.BeginPollFrame(0, PassLength(hz, Seconds(starts[i] - starts[i - 1])));
                 settled = SourceCoercion.ApplyGyroSmoothing(device, slot, 0, 10f, 0.9f);
             }
             // Twenty milliseconds of a weight of 0.9 a millisecond. Applied
@@ -333,15 +382,15 @@ namespace PadForge.Tests
             {
                 SourceCoercion.IrPointerModeProvider = (dev, slot) => (1, 35f);
                 string device = "fps-rate-" + Guid.NewGuid().ToString("N");
-                short Aim()
+                int Aim()
                 {
                     var raw = new KbmRawState { MouseAbsValid = true, MouseAbsX = 1f, MouseAbsY = 0f };
                     InputManager.ApplyPointerMode(ref raw, device, 0, true, true, true);
                     return raw.MouseDeltaX;
                 }
-                short first = Aim();
+                int first = Aim();
                 System.Threading.Thread.Sleep(8);
-                short later = Aim();
+                int later = Aim();
                 Assert.Equal(first, later);
                 // Full aim at the default speed of 35: 8 px/s for each unit,
                 // 280 px/s, what 1000 passes a second gave before.
@@ -423,14 +472,14 @@ namespace PadForge.Tests
             Assert.Contains("HoldFineClock(ref fineClock, rateHz > FineClockAboveHz);", loop);
         }
 
-        // ── The loop tells the evaluator about a short pass ──
+        // ── The loop tells the evaluator how long a pass is ──
 
         [Fact]
-        public void TheLoopHandsTheEvaluatorAPassShorterThanTheReference()
+        public void TheLoopHandsTheEvaluatorThePassAtEveryRateButTheReference()
         {
             string loop = Read("PadForge.App/Common/Input/InputManager.cs");
-            Assert.Contains("if (rateHz > Engine.Common.Mapping.SourceCoercion.ReferencePassHz)", loop);
-            Assert.Contains("Engine.Common.Mapping.SourceCoercion.BeginPollFrame(pollRun, shortPassSeconds);", loop);
+            Assert.Contains("if (rateHz != Engine.Common.Mapping.SourceCoercion.ReferencePassHz)", loop);
+            Assert.Contains("Engine.Common.Mapping.SourceCoercion.BeginPollFrame(pollRun, passSeconds);", loop);
             Assert.Equal(1000, SourceCoercion.ReferencePassHz);
             Assert.Equal(0.001, SourceCoercion.ReferencePassSeconds);
         }

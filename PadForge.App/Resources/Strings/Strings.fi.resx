@@ -1407,7 +1407,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Kun moottori on käynnissä, pitää muistissa viimeisen minuutin siitä, mitä tallenne sisältää, ongelmaa varten, joka tulee kerran illassa. Tallenna viimeiset 60 sekuntia avaa sen luettavaksi ennen kuin tallennat sen.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Tallenna viimeiset 60 sekuntia</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Kirjoita kirjaimet ja numerot yhtenä näppäimenä</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Tallenne kirjoittaa kirjain- ja numeronäppäimet, joita mikään määritys tai makro ei lue, yhtenä näppäimenä, kunkin painalluksen omalla ajalla. Kaikki muut näppäimet ja kaikki näppäimet, joita määritys tai makro lukee, kirjoitetaan sellaisina kuin ne painettiin.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Tallenne kirjoittaa kirjain- ja numeronäppäimet, joita mikään määritys, makro tai muu asetus ei lue, yhtenä näppäimenä, kunkin painalluksen omalla ajalla. Kaikki muut näppäimet ja kaikki näppäimet, joita määritys, makro tai muu asetus lukee, kirjoitetaan sellaisina kuin ne painettiin.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Mitä tallennetaan, viimeiset 60 sekuntia, kirjoitetut kirjaimet</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Tallenna tilannevedos</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, laitteesi ja asetuksesi sellaisina kuin ne nyt ovat, saman tarkastuksen kautta.</value></data>
@@ -2606,7 +2606,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A tai B sen mukaan, kumpi on painettu voimakkaammin, etumerkki mukaan lukien</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Valitse lähde mistä tahansa tähän paikkaan liitetystä laitteesta.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Vastakkainen suunta</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Tästä sauvan akselista on määritetty vain positiivinen (+) suunta. Lisää negatiiviselle (−) suunnalle käänteinen toinen lähde napsauttamalla.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Tästä rivistä on määritetty vain yksi suunta. Lisää sama syöte uudelleen vastakkaiselle suunnalle napsauttamalla.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Ensimmäinen lähde</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Toinen lähde</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Kolmas lähde</value></data>
@@ -7326,7 +7326,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ei näyttöä</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tietokoneeseen {0} ei ole liitetty näyttöä.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ei kuvaa</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ei pystynyt koodaamaan kuvaa. Jos siinä on Windowsin N-versio, asenna sinne Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ei pystynyt muodostamaan kuvaa. Jos siinä on Windowsin N-versio, asenna sinne Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kuva on päättynyt</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tämä tietokone ei voi näyttää sitä</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsin oma H.264-videon purkaja ei toimi tässä. Jos käytössä on Windowsin N-versio, asenna Media Feature Pack.</value></data>

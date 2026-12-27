@@ -45,6 +45,18 @@ namespace PadForge.Tests
         }
     }
 
+    /// <summary>A recording asks neither what is under the bench's pointer
+    /// nor how its mouse has its buttons: a test that clicks says so.</summary>
+    internal static class RecordedClickOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set()
+        {
+            RecordedClick.IsOnAButtonOf = _ => false;
+            RecordedClick.Swapped = () => false;
+        }
+    }
+
     /// <summary>No audio service is opened and no thread waits on their
     /// notices.</summary>
     internal static class AudioServiceWatchOffLimits

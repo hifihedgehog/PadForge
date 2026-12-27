@@ -1352,6 +1352,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Name" xml:space="preserve"><value>Ka toa te mea kaha ake</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Kōwhiria te puna mai i tētahi pūrere kua tautapatia ki tēnei slot.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Ahunga tauaro</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kotahi anake te ahunga o tēnei rārangi kua maheretia. Pāwhiri kia tāpirihia anō taua tāuru tonu mō te ahunga tauaro.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Puna tuatahi</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Puna tuarua</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Puna tuatoru</value></data>
@@ -5211,7 +5212,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kāore he mata</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kāore he mata e hono ana ki a {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kāore he pikitia</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Kāore i taea e {0} te whakawaehere i te pikitia. Mēnā he putanga N o Windows tōna, tāutahia te Media Feature Pack i reira.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Kāore i taea e {0} te hanga i te pikitia. Mēnā he putanga N o Windows tōna, tāutahia te Media Feature Pack i reira.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Kua mutu te pikitia</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kāore e taea e tēnei PC te whakaatu</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kāore te wetewaehere ake a Windows mō te ataata H.264 e mahi i konei. Mēnā he putanga N o Windows, tāutahia te Media Feature Pack.</value></data>
@@ -5275,4 +5276,5 @@ Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana k
   <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ka huaki i tētahi o ngā tahua o tēnei slot pērā i te mea kua pēhia tōna Ka tuwhera mā. Ka kati te tahua i tuwhera i tēnei slot, ā, ka kati te tahua hou i runga i ōna ake tautuhinga. I te wā kāore tōna paparanga i te hohe, kāore he mea e puta. Ka tuwhera a Mōwhiti porowhita, a Tukutuku pā, a Hotbar rānei i te wā anake e taea ana e tētahi pūrere i tēnei slot te urungi i te tahua.</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Kua noho ōna tahua o roto hei tahua motuhake. Ka tuwhera ia tahua ina tukuna e koe i tōna tūranga.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ka whakahohea te kōwhiringa ina tukuna e koe, ina mutu rānei te paparanga. Kāore te pātene Apply a reWASD e whakamahia.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ka tuhia e te hopunga hei pātuhi kotahi ngā pātuhi reta me ngā pātuhi tau kāore e pānuitia ana e tētahi mapping, macro, tautuhinga kē atu rānei, ā, ka tuhia ia pēhinga ki tōna ake wā. Ko ērā atu pātuhi katoa, me ngā pātuhi katoa e pānuitia ana e tētahi mapping, macro, tautuhinga kē atu rānei, ka tuhia ko te pātuhi tonu i pēhia.</value></data>
 </root>

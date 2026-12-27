@@ -39,6 +39,26 @@ public sealed class SlotTypeChangeTests
                 "The switch authored no raw automap for an unlettered Extended profile.");
         });
 
+    /// <summary>The rows follow the layout of the preset the controller gets,
+    /// not of the one it had. A Nintendo controller has no trigger axis, so
+    /// its layout put the right stick where Custom has the left trigger, and
+    /// an Xbox controller's stands at eleven buttons.</summary>
+    [Theory]
+    [InlineData(VirtualControllerType.Nintendo)]
+    [InlineData(VirtualControllerType.Xbox)]
+    [InlineData(VirtualControllerType.KeyboardMouse)]
+    public void ASwitchToExtendedMapsAsANewExtendedControllerDoes(VirtualControllerType from)
+        => SwitchAnXboxSlot(VirtualControllerType.Extended, [new PadSetting()], (vm, _, devices) =>
+        {
+            static string Rows(PadSetting ps) => string.Join(", ", (ps.RawMappingEntries ?? [])
+                .Where(e => !string.IsNullOrEmpty(e.Value)).Select(e => e.Key + "=" + e.Value).Order(StringComparer.Ordinal));
+            var made = new PadViewModel(1) { OutputType = VirtualControllerType.Extended };
+            Assert.Equal(Rows(SettingsManager.CreateDefaultPadSetting(SettingsManager.FindDeviceByInstanceGuid(devices[0].InstanceGuid),
+                VirtualControllerType.Extended, made.ProfileId, made.ExtendedConfig)), Rows(devices[0].GetPadSetting()));
+            Assert.Equal((2, 2, 1, 16), (vm.Pads[0].ExtendedConfig.ThumbstickCount, vm.Pads[0].ExtendedConfig.TriggerCount,
+                vm.Pads[0].ExtendedConfig.PovCount, vm.Pads[0].ExtendedConfig.ButtonCount));
+        }, from, buttons: 17);
+
     /// <summary>A new type writes the rows anew and starts the dead zones
     /// over (PadViewModel.ResetDeadZoneSettings). Everything else set on a
     /// device stays, on the device the page shows and on every other one.
@@ -110,12 +130,12 @@ public sealed class SlotTypeChangeTests
     }
 
     static void SwitchAnXboxSlot(VirtualControllerType type, PadSetting[] onTheSlot,
-        Action<MainViewModel, SettingsService, UserSetting[]> check)
+        Action<MainViewModel, SettingsService, UserSetting[]> check, VirtualControllerType from = VirtualControllerType.Xbox, int buttons = 12)
     {
         Exception error = null;
         var thread = new Thread(() =>
         {
-            try { SwitchAnXboxSlotHere(type, onTheSlot, check); } catch (Exception ex) { error = ex; }
+            try { SwitchAnXboxSlotHere(type, onTheSlot, check, from, buttons); } catch (Exception ex) { error = ex; }
         }) { IsBackground = true };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
@@ -124,7 +144,7 @@ public sealed class SlotTypeChangeTests
     }
 
     static void SwitchAnXboxSlotHere(VirtualControllerType type, PadSetting[] onTheSlot,
-        Action<MainViewModel, SettingsService, UserSetting[]> check)
+        Action<MainViewModel, SettingsService, UserSetting[]> check, VirtualControllerType from, int buttons)
     {
         var oldSettings = SettingsManager.UserSettings;
         var oldDevices = SettingsManager.UserDevices;
@@ -151,7 +171,7 @@ public sealed class SlotTypeChangeTests
             var objects = new List<DeviceObjectItem>();
             for (int i = 0; i < 6; i++)
                 objects.Add(new DeviceObjectItem { InputIndex = i, ObjectType = DeviceObjectTypeFlags.AbsoluteAxis });
-            for (int i = 0; i < 12; i++)
+            for (int i = 0; i < buttons; i++)
                 objects.Add(new DeviceObjectItem { InputIndex = i, ObjectType = DeviceObjectTypeFlags.PushButton });
             objects.Add(new DeviceObjectItem { InputIndex = 0, ObjectType = DeviceObjectTypeFlags.PointOfViewController });
             foreach (var ps in onTheSlot)
@@ -172,7 +192,7 @@ public sealed class SlotTypeChangeTests
             var vm = new MainViewModel();
             var settings = new SettingsService(vm);
             input = new InputService(vm) { SettingsService = settings };
-            vm.Pads[0].OutputType = VirtualControllerType.Xbox;
+            vm.Pads[0].OutputType = from;
             // The controller's page shows the first device, as it does before
             // a user changes the type.
             input.RefreshDeviceList();

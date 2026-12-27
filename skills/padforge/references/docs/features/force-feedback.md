@@ -139,7 +139,7 @@ Some devices (racing wheels, arcade sticks, flight sticks) have no rumble motors
 |---|---|---|
 | 1st | Left/Right effects | Two independent vibration channels, closest to dual-motor rumble. |
 | 2nd | Sine wave effects | Periodic vibration. Slow oscillation for the heavy motor, fast buzz for the light one. |
-| 3rd | Constant force effects | Steady force matching the stronger motor. Less nuanced but still usable. |
+| 3rd | Constant force effects | A force that swings to both sides, as strong as the stronger motor: slowly for the heavy motor, fast for the light one. |
 
 No setup. If a device supports neither rumble nor haptics, vibration is skipped.
 
@@ -152,7 +152,7 @@ For haptic devices, PadForge preserves force direction instead of collapsing it 
 - **Joysticks** with two or more haptic axes receive true 2D directional forces. A leftward force pushes harder on the left side.
 - **Racing wheels** with one axis receive forces projected onto the steering axis. A rightward force pushes the wheel clockwise.
 
-Directional forces apply to constant, ramp, and all periodic effects (sine, square, triangle, sawtooth up and down). If a device lacks the requested effect, PadForge falls back to scalar rumble.
+Directional forces apply to constant, ramp, and all periodic effects (sine, square, triangle, sawtooth up and down). If a device lacks the requested effect, PadForge falls back to scalar rumble. A device whose rumble is a constant force gets a wave as a constant force that swings to both sides, and a spring, damper, friction or inertia it lacks not at all.
 
 ---
 
@@ -169,7 +169,7 @@ Position- or velocity-dependent forces used in racing and flight sims. Unlike ru
 
 Overall Gain scales condition effect strength. Wheels and force feedback sticks feel these best. Standard gamepads receive them as scalar rumble.
 
-A wheel or a force feedback stick plays a game's force and one of these effects together. One whose driver holds a single effect plays the force, and the other effect while no force plays. A Logitech or Thrustmaster wheel takes a spring, a damper and a friction at once (see [Wheel](https://padforge.org/docs/features/wheel/)).
+A wheel, a force feedback stick or a Novint Falcon plays a game's force and the strongest of these effects together. One whose driver holds a single effect plays the force, and the other effect while no force plays. A Logitech or Thrustmaster wheel takes a spring, a damper and a friction at once (see [Wheel](https://padforge.org/docs/features/wheel/)).
 
 ---
 
@@ -177,7 +177,7 @@ A wheel or a force feedback stick plays a game's force and one of these effects 
 
 When a slot uses **Extended** output, force feedback flows through the DirectInput pipeline.
 
-- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it. Each effect plays at the strength the game gave it and after its own start delay. A wave begins where the game set it and swings around the steady force the game put under it.
+- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it. Each effect plays at the strength the game gave it and after its own start delay. A wave begins where the game set it and swings around the steady force the game put under it. On a wheel, a force feedback stick or a Novint Falcon, steady forces that play at once add up, and a wave on the same line swings around their sum. Of two waves, or of a wave and a steady force from another side, the stronger plays. Over [Remote Link](../guides/remote-link.md), a PC with a PadForge older than 7.0.0 plays the stronger of a wave and the steady force under it.
 - PadForge turns those effects into rumble or haptic output on your physical controller.
 - Overall Gain applies to every effect. Left Motor, Right Motor, and Swap Left and Right Motors apply when an effect reaches the pad as rumble. Directional and condition forces on a wheel or force feedback stick use Overall Gain alone.
 

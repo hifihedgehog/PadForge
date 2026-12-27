@@ -335,7 +335,7 @@ namespace PadForge.Services
             if (place > 0) RecordingCodec.AppendFact(sb, "xinput", place);
             // Any other device's second reader, or none and why (#600 item 32).
             else RecordingCodec.AppendFact(sb, "second", RecorderReaders.SecondFact(device));
-            if (!device.HasForceFeedback) return;
+            if (!InputManager.PlaysForces(device)) return;
             string driver = ForceDriver(device.VendorId, device.ProdId);
             if (driver != null) RecordingCodec.AppendFact(sb, "ffdriver", driver);
             int axes = MotorAxes(device.Device);

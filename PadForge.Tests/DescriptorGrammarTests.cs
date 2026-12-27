@@ -1,39 +1,246 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
+using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
+using SourceType = PadForge.Engine.Common.Mapping.SourceCoercion.SourceType;
 
 namespace PadForge.Tests
 {
     /// <summary>
     /// The 1k identifier-grammar guard (issue #146 hardware bring-up,
     /// 2026-07-01): descriptor families whose names legitimately begin with
-    /// 'I' ("IR Pointer X/Y", "IR Brightness") must survive every legacy
+    /// 'I' ("IR Pointer X/Y", "IR Brightness") or with 'H' (the "Hold" read
+    /// of an imported Cross Gate D-pad) must survive every legacy
     /// I/H prefix normalizer byte-identical. The legacy-to-set migrator once
     /// read "IR Pointer X" as Invert + "R Pointer X" and persisted the
     /// mangled descriptor, killing the pointer while the camera tracked
     /// perfectly. These tests pin the exemption predicate, the migrator
-    /// round-trip, and the evaluator's intact handling, plus the legacy
-    /// prefix grammar's continued correct operation for real prefixes.
+    /// round-trip, the page's round-trip, and the evaluator's intact
+    /// handling, plus the legacy prefix grammar's continued correct
+    /// operation for real prefixes.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class DescriptorGrammarTests
     {
+        /// <summary>The upper direction of a Cross Gate D-pad on the left
+        /// stick, as a Steam Workshop import writes it.</summary>
+        private const string CrossGate = "Hold 20 0 31.77 29.27 Y- - Gamepad LeftStickRing";
+
         // ─── The exemption predicate itself ───
 
         [Theory]
         [InlineData("IR Pointer X", true)]
         [InlineData("IR Pointer Y", true)]
         [InlineData("IR Brightness", true)]
+        [InlineData(CrossGate, true)]
         [InlineData("IAxis 2", false)]      // real Invert prefix
+        [InlineData("HAxis 2", false)]      // real Half prefix
         [InlineData("IHAxis 2", false)]     // real Invert+Half prefix
         [InlineData("Axis 2", false)]
         [InlineData("Balance Lean X", false)] // no I/H collision, needs no exemption
         [InlineData("", false)]
-        public void IsPrefixExemptDescriptor_MatchesExactlyTheIFamilies(string descriptor, bool expected)
+        public void IsPrefixExemptDescriptor_MatchesExactlyTheFamiliesOnAnIOrAnH(string descriptor, bool expected)
         {
             Assert.Equal(expected, SourceCoercion.IsPrefixExemptDescriptor(descriptor));
+        }
+
+        // ─── Every name PadForge writes ───
+
+        /// <summary>One name or more of every family.</summary>
+        private static readonly Dictionary<SourceType, string[]> Names = new()
+        {
+            [SourceType.Button] = new[] { "Button 3", "Gamepad ButtonA" },
+            [SourceType.Axis] = new[] { "Axis 2", "Gamepad LeftStickX" },
+            [SourceType.Slider] = new[] { "Slider 0" },
+            [SourceType.PovDirection] = new[] { "POV 0 Up", "Gamepad DPadUp" },
+            [SourceType.TouchpadButton] = new[] { "Touchpad 0 Click", "Touchpad 0 Finger 0 Down" },
+            [SourceType.Gyro] = new[] { "Gyro Pitch", "Gyro R Pitch" },
+            [SourceType.TouchpadGesture] = new[] { "Touchpad 0 SwipeUp" },
+            [SourceType.Motion] = new[] { "Motion Gyro", SourceCoercion.MotionLeanDescriptor },
+            [SourceType.Midi] = new[] { "Midi Note 60", "Midi CC 7", "Midi Pitch Bend" },
+            [SourceType.MouseCursor] = new[] { "Mouse Position X" },
+            [SourceType.IrPointer] = new[] { "IR Pointer X", "IR Pointer Y" },
+            [SourceType.BalanceBoard] = new[] { "Balance Total Weight" },
+            [SourceType.JoyConIr] = new[] { "IR Brightness" },
+            [SourceType.JoyCon2Mouse] = new[] { "Mouse Motion X" },
+            [SourceType.MouseGesture] = new[] { "Mouse Gesture Left" },
+            [SourceType.IrOffscreen] = new[] { "IR Offscreen" },
+            [SourceType.FlickStick] = new[] { SourceCoercion.FlickStickRightDescriptor },
+            [SourceType.TouchpadPointer] = new[] { "Touchpad 0 Pointer X" },
+            [SourceType.MenuItem] = new[] { "Menu 2 Item 5" },
+            [SourceType.StickRing] = new[] { SourceCoercion.RightStickRingDescriptor },
+            [SourceType.GyroLean] = new[] { SourceCoercion.GyroLeanXDescriptor, SourceCoercion.GyroTiltXDescriptor },
+            [SourceType.CapSense] = new[] { "Gamepad LeftStickTouch" },
+            [SourceType.Rumble] = new[] { "Rumble Low" },
+            [SourceType.NfcTag] = new[] { "Any NFC Tag", "NFC Tag 1" },
+            [SourceType.VoicePhrase] = new[] { "Any Voice Phrase", "Voice Phrase 1" },
+            [SourceType.RingCon] = new[] { SourceCoercion.RingConSqueezeDescriptor, SourceCoercion.RingConPullDescriptor },
+            [SourceType.AnalogKey] = new[] { "Analog Key 30" },
+            [SourceType.MouseTravel] = new[] { "Mouse Travel X", SourceCoercion.WheelTravelDescriptor },
+        };
+
+        public static TheoryData<string> Letters => new() { "", "I", "H", "IH" };
+
+        /// <summary>The letters for Invert and Half stand before a name, and no
+        /// name PadForge writes itself loses its own first letter to them. A
+        /// family without a name in the list fails, and so does a bounded read
+        /// made later.</summary>
+        [Theory]
+        [MemberData(nameof(Letters))]
+        public void NoNameLosesItsFirstLetter(string letters)
+        {
+            foreach (var type in Enum.GetValues<SourceType>().Where(type => type != SourceType.Unmapped))
+                foreach (string name in Names[type])
+                    Assert.Equal((type, name), (SourceCoercion.ClassifyDescriptor(name), name));
+            var bounded = typeof(BoundedReads).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
+                .Where(write => write.ReturnType == typeof(string) && write.Name != nameof(BoundedReads.InnerOf))
+                .Select(write => (string)write.Invoke(null, write.GetParameters().Select(p => p.ParameterType == typeof(string)
+                    ? "Gamepad LeftStickRing" : Activator.CreateInstance(p.ParameterType)).ToArray()))
+                .ToList();
+            Assert.Contains(bounded, name => name.StartsWith("Hold ", StringComparison.Ordinal));
+            Assert.All(Names.Values.SelectMany(names => names).Concat(bounded), name =>
+            {
+                string clean = SourceCoercion.StripLegacyPrefix(letters + name, out bool invert, out bool half);
+                Assert.Equal((name, letters.Contains('I'), letters.Contains('H')), (clean, invert, half));
+            });
+        }
+
+        // ─── The page: shown and saved ───
+
+        /// <summary>A row of an imported Cross Gate D-pad is shown on the
+        /// Mappings page and saved, which every visit to the page does. Its
+        /// input stays the one that was imported, and Invert is the only thing
+        /// a click on Invert changes.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ThePageKeepsACrossGateWhole(bool inverted)
+        {
+            var (settings, devices, sets) = (SettingsManager.UserSettings, SettingsManager.UserDevices, SettingsManager.SlotMappingSets);
+            var (created, hook) = (SettingsManager.SlotCreated[0], SettingsService.AfterMappingSetsRefreshed);
+            var (stale, suppressed) = (InputService.VmMappingsStale, InputService.SuppressMappingEditPush);
+            try
+            {
+                var pad = Guid.NewGuid();
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices.Items.Add(new UserDevice
+                {
+                    InstanceGuid = pad, ProductName = "Device", IsOnline = true,
+                    CapType = InputDeviceType.Gamepad, CapAxeCount = 6, CapButtonCount = 11, CapPovCount = 1,
+                });
+                var assigned = new UserSetting { InstanceGuid = pad, MapTo = 0 };
+                assigned.SetPadSetting(new PadSetting());
+                SettingsManager.UserSettings.Items.Add(assigned);
+                SettingsManager.SlotCreated[0] = true;
+                SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+                SettingsManager.SlotMappingSets[0] = new MappingSet
+                {
+                    Rows = new()
+                    {
+                        new MappingRow
+                        {
+                            Target = "ButtonA", LayerMask = "Base",
+                            Sources = new() { new MappingSource { DeviceGuid = pad.ToString(), Descriptor = CrossGate, Invert = inverted } },
+                        },
+                    },
+                };
+                InputService.VmMappingsStale = InputService.SuppressMappingEditPush = false;
+                var vm = new MainViewModel();
+                var service = new SettingsService(vm);
+                (string, bool, bool) Stored()
+                {
+                    service.FlushPendingDeviceEdits();
+                    var source = SettingsManager.SlotMappingSets[0].Rows.Single(r => r.Target == "ButtonA").Sources.Single();
+                    return (source.Descriptor, source.Invert, source.HalfAxis);
+                }
+
+                InputService.RefreshMappingsToViewModel(vm.Pads[0]);
+                var row = vm.Pads[0].Mappings.Single(m => m.TargetSettingName == "ButtonA");
+                Assert.Equal((inverted, false), (row.IsInverted, row.IsHalfAxis));
+                Assert.Equal((CrossGate, inverted, false), Stored());
+                row.IsInverted = !inverted;
+                Assert.Equal((CrossGate, !inverted, false), Stored());
+
+                // The row read again, as the next visit to the page does.
+                InputService.RefreshMappingsToViewModel(vm.Pads[0]);
+                Assert.Equal((CrossGate, !inverted, false), Stored());
+            }
+            finally
+            {
+                (SettingsManager.UserSettings, SettingsManager.UserDevices, SettingsManager.SlotMappingSets) = (settings, devices, sets);
+                (SettingsManager.SlotCreated[0], SettingsService.AfterMappingSetsRefreshed) = (created, hook);
+                (InputService.VmMappingsStale, InputService.SuppressMappingEditPush) = (stale, suppressed);
+            }
+        }
+
+        /// <summary>A row the page of 7.0.0 saved from an imported Cross Gate
+        /// D-pad gets its input back, when the settings load and when its
+        /// profile is applied. Every other input stays as it was
+        /// saved.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ASavedCrossGateGetsItsLetterBack(bool profile)
+        {
+            var saved = new MappingSet
+            {
+                Rows = new()
+                {
+                    new MappingRow
+                    {
+                        Target = "ButtonA", LayerMask = "Base",
+                        Sources = new()
+                        {
+                            new MappingSource { Descriptor = CrossGate.Substring(1), HalfAxis = true },
+                            new MappingSource { Descriptor = CrossGate.Substring(1), HalfAxis = true, Invert = true },
+                            new MappingSource { Descriptor = "old name", HalfAxis = true },
+                            new MappingSource { Descriptor = "Axis 2", HalfAxis = true, Invert = true },
+                        },
+                    },
+                },
+            };
+            var sets = SettingsManager.SlotMappingSets;
+            try
+            {
+                SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+                if (profile) SettingsManager.SlotMappingSets[0] = InputService.CloneMappingSetDeep(saved);
+                else SettingsService.LoadOrMigrateSlotMappingSetsForTest(new[] { saved });
+                Assert.Equal(new[] { (CrossGate, false, false), (CrossGate, true, false), ("old name", false, true), ("Axis 2", true, true) },
+                    SettingsManager.SlotMappingSets[0].Rows.Single().Sources.Select(s => (s.Descriptor, s.Invert, s.HalfAxis)));
+            }
+            finally { SettingsManager.SlotMappingSets = sets; }
+        }
+
+        /// <summary>An input that works only while a direction of a Cross Gate
+        /// D-pad is held, as an import writes it.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ACrossGateHoldsAGateOpen(bool second)
+        {
+            string device = Guid.NewGuid().ToString();
+            var state = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            state.Buttons[3] = true;
+            var gated = new MappingSource { Descriptor = "Button 3" };
+            if (second) gated.Gate2Descriptor = CrossGate; else gated.GateDescriptor = CrossGate;
+            bool Reads(int up, long now)
+            {
+                state.Axis[1] = up;
+                BoundedReads.StepPulls(Guid.Parse(device), device, state, now);
+                return SourceEvaluator.EvaluateForButtonTarget(state, gated, 50, 0, "ButtonA", 0, new SourceKindRuntime(), 0.001, device);
+            }
+            Assert.False(Reads(32768, 0));
+            Assert.True(Reads(0, 1000));
+            Assert.False(Reads(32768, 2000));
         }
 
         // ─── Migrator round-trip: the layer that corrupted the descriptor ───
@@ -51,6 +258,7 @@ namespace PadForge.Tests
         [InlineData("Mouse Motion Y")]
         [InlineData("Ring-Con Squeeze")]
         [InlineData("Ring-Con Pull")]
+        [InlineData(CrossGate)]
         public void BuildFromLegacy_KeepsExemptDescriptorsIntact_NoPhantomInvert(string descriptor)
         {
             var ps = new PadSetting { LeftThumbAxisX = descriptor };
@@ -60,8 +268,9 @@ namespace PadForge.Tests
             var row = ms.Rows.FirstOrDefault(r => r.Target == "LeftThumbAxisX");
             Assert.NotNull(row);
             var src = Assert.Single(row.Sources);
-            Assert.Equal(descriptor, src.Descriptor); // byte-identical, leading I intact
+            Assert.Equal(descriptor, src.Descriptor); // byte-identical, first letter intact
             Assert.False(src.Invert);                 // no phantom Invert from the eaten prefix
+            Assert.False(src.HalfAxis);               // nor a phantom Half
         }
 
         [Fact]

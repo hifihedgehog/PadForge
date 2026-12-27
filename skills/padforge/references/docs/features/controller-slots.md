@@ -314,7 +314,7 @@ The [DSU/Cemuhook motion protocol](https://padforge.org/docs/reference/dsu-motio
 
 Click the power flame on a controller's sidebar pill, or the state pill on its [Home](dashboard.md#controller-state) card, to turn it on or off. The page header's power button does the same, with the state word beside it. The flame's fill and glow show the controller's state.
 
-A controller that is turned off sends nothing. Its [macros](../guides/macros.md) and the keys of its [menus](../guides/menus.md) rest with it, also while another controller is on. A macro with a **Profile Shortcut** step goes on, so that it can turn the controllers on again.
+A controller that is turned off sends nothing. Its [macros](../guides/macros.md) and the keys of its [menus](../guides/menus.md) rest with it, also while another controller is on. A macro with a **Profile Shortcut** step other than **Show or Hide PadForge** goes on, so that it can turn the controllers on again.
 
 | Flame | Meaning |
 |-------|---------|

@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Додека работи моторот, ја држи во меморија последната минута од она што го содржи снимањето, за проблем што се јавува еднаш навечер. Зачувај ги последните 60 секунди ја отвора за да ја прочитате пред да ја зачувате.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Зачувај ги последните 60 секунди</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Запишувај впишани букви и бројки како еден тастер</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Снимањето ги запишува тастерите за букви и бројки што ниедно мапирање или макро не ги чита како еден тастер, секој притисок во свое време. Секој друг тастер и секој тастер што го чита мапирање или макро се запишува како притиснат.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Снимањето ги запишува тастерите за букви и бројки што ниедно мапирање, макро или друга поставка не ги чита како еден тастер, секој притисок во свое време. Секој друг тастер и секој тастер што го чита мапирање, макро или друга поставка се запишува како притиснат.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Што да се снима, последните 60 секунди, впишани букви</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Зачувај снимка</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, вашите уреди и поставки како што се сега, преку истиот преглед.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Оној од A или B што е притиснат посилно, со знакот</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Изберете го изворот од кој било уред доделен на овој слот.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Спротивна насока</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Мапирана е само позитивната (+) насока на оваа оска на палката. Кликнете за да додадете втор, инвертиран извор за негативната (−) насока.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Мапирана е само едната насока на овој ред. Кликнете за да го додадете истиот влез уште еднаш за спротивната насока.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Прв извор</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Втор извор</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Трет извор</value></data>
@@ -7326,7 +7326,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нема монитор</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>На {0} нема приклучен монитор.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Нема слика</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можеше да ја кодира сликата. Ако има издание N на Windows, таму инсталирајте го Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можеше да ја направи сликата. Ако има издание N на Windows, таму инсталирајте го Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Сликата заврши</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Овој компјутер не може да ја прикаже сликата</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Сопствениот декодер на Windows за видео H.264 не работи овде. На издание N на Windows инсталирајте го Media Feature Pack.</value></data>

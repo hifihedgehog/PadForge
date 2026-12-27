@@ -49,9 +49,10 @@ namespace PadForge.Common.Input
     /// </list>
     ///
     /// <para>Every effect is written only when it changes. The wheel holds
-    /// what it was last sent, and each write is a blocking HID report. The
-    /// first frame a Logitech or a Fanatec wheel gets writes every slot, a
-    /// stop to each empty one, so nothing an earlier run left is in them.</para>
+    /// what it was last sent, and each write is a blocking HID report, but for
+    /// a wave's levels (<see cref="StartForce"/>). The first frame a Logitech
+    /// or a Fanatec wheel gets writes every slot, a stop to each empty one, so
+    /// nothing an earlier run left is in them.</para>
     /// </summary>
     internal static class WheelCenteringWriter
     {
@@ -75,6 +76,10 @@ namespace PadForge.Common.Input
         /// wheel holds, as last written by <see cref="WriteGameForce"/>, and
         /// the gain they went out with.</summary>
         private static readonly ConcurrentDictionary<string, (ConditionSet Conditions, int Gain)> _gameConditions = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>When the wave of another PC's game that a wheel plays
+        /// began here (<see cref="PeerWave"/>).</summary>
+        private static readonly ConcurrentDictionary<string, long> _peerWaves = new(StringComparer.OrdinalIgnoreCase);
 
         private const int Unknown = -1;
 
@@ -127,6 +132,7 @@ namespace PadForge.Common.Input
             _applied.TryRemove(devicePath, out _);
             _fanatecCondition.TryRemove(devicePath, out _);
             _gameConditions.TryRemove(devicePath, out _);
+            _peerWaves.TryRemove(devicePath, out _);
         }
 
         /// <summary>The pass wrote a Fanatec base's spring slot itself, to
@@ -206,6 +212,43 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>The next level of a wave on a Logitech or a Fanatec wheel
+        /// that holds the one before it. Neither runs a wave itself, so it gets
+        /// a level each 2 ms, and the pass does not wait for each to
+        /// arrive (RawHidOutput.Start). A level of 0 stops the effect, and one
+        /// in the midst of a wave is the neutral 1 (<see cref="WaveForce"/>),
+        /// as lg4ff_update_slot sends it.</summary>
+        public static RawHidOutput.Started StartForce(string devicePath, ushort vendorId, ushort productId, short force)
+            => LogitechRawHidWriter.IsLogitechWheel(vendorId, productId)
+                ? LogitechRawHidWriter.StartConstantForce(devicePath, 0, force)
+                : FanatecRawHidWriter.StartWheelConstantForce(devicePath, force, productId);
+
+        /// <summary>The force of a wave's moment as such a wheel is sent it,
+        /// with the centering force added.</summary>
+        public static short WaveForce(ushort vendorId, ushort productId, short level, short centeringLevel)
+        {
+            short force = MergedForce(vendorId, productId, level, centeringLevel);
+            return force == 0 ? (short)1 : force;
+        }
+
+        /// <summary>The wave of a peer's frame with the moment it began here,
+        /// which the frame does not tell. The frames that follow go on from
+        /// that moment until one has no wave. A game that turns its wave up or
+        /// down, or makes it faster, does not start it anew, and a wave that
+        /// began again with each frame would never come to its other
+        /// side.</summary>
+        public static WheelWave PeerWave(string devicePath, WheelWave wave)
+        {
+            if (string.IsNullOrEmpty(devicePath)) return default;
+            if (wave.Peak == 0)
+            {
+                _peerWaves.TryRemove(devicePath, out _);
+                return default;
+            }
+            long began = _peerWaves.GetOrAdd(devicePath, static _ => EffectClock.NowMs);
+            return wave with { Placement = wave.Placement with { At = began } };
+        }
+
         /// <summary>The slot a Logitech wheel has a kind of condition effect
         /// in, a game's or centering's.</summary>
         private static int LogitechSlotOf(uint kind)
@@ -277,6 +320,20 @@ namespace PadForge.Common.Input
             if (FanatecRawHidWriter.IsFanatecWheel(vendorId, productId) && FanatecRawHidWriter.IsFanatecHighRes(productId))
                 return level;
             return (level + 0x8000) >> 8;
+        }
+
+        /// <summary>The level a peer's wheel is sent for <paramref name="level"/>:
+        /// the lowest of the 256 that are one force to a wheel with eight bits
+        /// (<see cref="WireForce"/>), or 1 where that is 0, which would stop the
+        /// effect. Any other wheel is sent the level itself. The other PC's
+        /// writer makes the same bytes of both.</summary>
+        public static short StepOf(ushort vendorId, ushort productId, short level)
+        {
+            if (level == 0 || ThrustmasterRawHidWriter.IsThrustmasterWheel(vendorId, productId)
+                || FanatecRawHidWriter.IsFanatecWheel(vendorId, productId) && FanatecRawHidWriter.IsFanatecHighRes(productId))
+                return level;
+            int lowest = (level + 0x8000 & 0xFF00) - 0x8000;
+            return lowest == 0 ? (short)1 : (short)lowest;
         }
 
         /// <summary>Writes what changed of centering's effects.

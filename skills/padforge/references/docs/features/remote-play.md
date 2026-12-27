@@ -612,7 +612,7 @@ If the Remote Play page says **HTTPS could not be set up, so PadForge cannot rec
 |---|---|
 | On the device: **No Picture**, **The picture does not get here from GAMING-PC.** | The page came through and the picture did not. Allow UDP on the same port in your firewall. Leave a guest Wi-Fi, and turn off a VPN. |
 | On the PC: **Another program or Windows holds UDP port 8080, so no picture can be sent. Choose another port under More.** | Change **Web Controller Port** under **More** and scan the new QR code. |
-| On the device: **No Picture**, **GAMING-PC could not encode the picture. If it has an N edition of Windows, install the Media Feature Pack there.** | Press **Try Again**. If that does not help and the PC runs another edition, restart PadForge there and update the driver of its graphics card. |
+| On the device: **No Picture**, **GAMING-PC could not send the picture. If it has an N edition of Windows, install the Media Feature Pack there.** | Press **Try Again**. If that does not help and the PC runs another edition, restart PadForge there and update the driver of its graphics card. |
 | On the device: **No Display** | The PC has no screen connected. Connect one. |
 | On the device: **This Browser Cannot Show It** | Update the browser or use another one. On an iPhone, Lockdown Mode turns the picture off. |
 | On the device: **Tap to Play** or **Click to Play** | The browser plays nothing by itself, for example on a phone that saves power. Press **Play**. |

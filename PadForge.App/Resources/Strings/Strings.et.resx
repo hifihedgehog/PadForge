@@ -1306,7 +1306,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Hoiab mootori töötamise ajal mälus viimast minutit sellest, mida salvestis sisaldab, probleemi jaoks, mis tuleb korra õhtus. Nupp Salvesta viimased 60 sekundit avab selle, et saaksite selle enne salvestamist läbi lugeda.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Salvesta viimased 60 sekundit</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Kirjuta trükitud tähed ja numbrid ühe klahvina</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Salvestis kirjutab tähe- ja numbriklahvid, mida ükski vastendus ega makro ei loe, ühe klahvina, iga vajutus oma ajal. Iga muu klahv ja iga klahv, mida vastendus või makro loeb, kirjutatakse nii, nagu see vajutati.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Salvestis kirjutab tähe- ja numbriklahvid, mida ükski vastendus, makro ega muu säte ei loe, ühe klahvina, iga vajutus oma ajal. Iga muu klahv ja iga klahv, mida vastendus, makro või muu säte loeb, kirjutatakse nii, nagu see vajutati.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Mida salvestada, viimased 60 sekundit, trükitud tähed</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Salvesta hetktõmmis</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, teie seadmed ja sätted sellisena, nagu need praegu on, sama ülevaatuse kaudu.</value></data>
@@ -2472,7 +2472,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>See, kumb A-st ja B-st on tugevamalt vajutatud, koos märgiga</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Valige allikas mis tahes sellele pesale määratud seadmest.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Vastassuund</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Selle kangitelje puhul on vastendatud ainult positiivne (+) suund. Klõpsake, et lisada negatiivse (−) suuna jaoks ümberpööratud teine allikas.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Sellel real on vastendatud ainult üks suund. Klõpsake, et lisada sama sisend uuesti vastassuuna jaoks.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Esimene allikas</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Teine allikas</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Kolmas allikas</value></data>
@@ -7214,7 +7214,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekraan puudub</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Arvutiga {0} pole ühtegi ekraani ühendatud.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pilt puudub</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Arvuti {0} ei suutnud pilti kodeerida. Kui selles on Windowsi N-väljaanne, installige sinna Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Arvuti {0} ei suutnud pilti luua. Kui selles on Windowsi N-väljaanne, installige sinna Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Pilt on lõppenud</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>See arvuti ei saa seda näidata</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsi enda H.264-video dekooder siin ei tööta. Windowsi N-väljaande korral installige Media Feature Pack.</value></data>

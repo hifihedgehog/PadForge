@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using PadForge.Controls;
+using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -657,18 +658,20 @@ namespace PadForge.Tests
             Assert.Equal(string.Empty, Added(button, keys, "Keyboard", "Button 33").LineDirection);
 
             // What counts as pressed, as against moved.
-            foreach (string pressed in new[] { "Button 5", "POV 0 Up", "Touchpad 0 Click", "Midi Note 60", "Midi CC 7 Up", "Midi CC 7 Down" })
+            foreach (string pressed in new[] { "Button 5", "POV 0 Up", "Touchpad 0 Click", "Midi Note 60", "Midi CC 7 Up", "Midi CC 7 Down", "Analog Key 26", "Gamepad ButtonA" })
                 Assert.True(MappingSourceItem.IsButtonClass(pressed), pressed);
             foreach (string moved in new[] { "Axis 2", "Slider 0", "Midi CC 7", "Midi Pitch Bend", "", null })
                 Assert.False(MappingSourceItem.IsButtonClass(moved), moved ?? "null");
         }
 
         /// <summary>A piano key on a stick's row pushes it one way, so the
-        /// line says which, and the row offers a key for the other way. A
-        /// knob that turns through its whole range moves both ways and gets
-        /// neither.</summary>
+        /// line says which, and the row offers a key for the other way. So
+        /// does a key of an analog keyboard, which goes down from rest and no
+        /// further. A knob that turns through its whole range moves both ways
+        /// and gets neither.</summary>
         [Theory]
         [InlineData("Midi Note 60", true)]
+        [InlineData("Analog Key 26", true)]
         [InlineData("Midi CC 7 Up", true)]
         [InlineData("Midi CC 7 Down", true)]
         [InlineData("Button 68", true)]
@@ -685,6 +688,182 @@ namespace PadForge.Tests
             var button = Row(vm, "ButtonA");
             First(button, pad, "Piano", input);
             Assert.False(button.ShouldShowEmptyDirectionHint);
+        }
+
+        /// <summary>A finger's place, the touchpad's pointer and its four
+        /// axes go both ways, as a stick does. They carry no direction, and
+        /// the row offers no second input for the other way. The rest of a
+        /// touchpad pushes one way: its click, a finger on it, how hard it
+        /// is pressed, how far from the middle it is touched and a
+        /// gesture.</summary>
+        [Theory]
+        [InlineData("Touchpad 0 Finger 0 X", false)]
+        [InlineData("Touchpad 0 Finger 1 Y", false)]
+        [InlineData("Touchpad 0 Finger 0 Y Left", false)]
+        [InlineData("Touchpad 0 Pointer X", false)]
+        [InlineData("Touchpad 0 Pointer Y", false)]
+        [InlineData("Touchpad 0 StickX", false)]
+        [InlineData("Touchpad 0 StickY", false)]
+        [InlineData("Touchpad 0 PinchAxis", false)]
+        [InlineData("Touchpad 0 RotateAxis", false)]
+        [InlineData("Touchpad 0 Click", true)]
+        [InlineData("Touchpad 0 Finger 0 Down", true)]
+        [InlineData("Touchpad 0 Finger 0 Pressure", true)]
+        [InlineData("Touchpad 0 Finger 0 Ring", true)]
+        [InlineData("Touchpad 0 SwipeUp", true)]
+        public void ATouchpadInputHasADirectionOnlyWhereItPushesOneWay(string input, bool oneWay)
+        {
+            var (vm, pad, _, _) = Slot();
+            var stick = Row(vm, "LeftThumbAxisX");
+            First(stick, pad, "DualSense Wireless Controller", input);
+            string way = oneWay ? MappingSourceItem.DirectionPositive : string.Empty;
+            Assert.Equal((way, oneWay), (stick.LineDirection, stick.ShouldShowEmptyDirectionHint));
+            Assert.Equal(way, Added(stick, pad, "DualSense Wireless Controller", input).LineDirection);
+        }
+
+        /// <summary>The inputs that are on or off and are no button by name:
+        /// a touch-sensitive cap, a Wii Remote pointed off the screen, a
+        /// mouse gesture, a menu item, the two constant ones and a part of a
+        /// stick or a trigger that an imported layout reads.</summary>
+        public static IEnumerable<object[]> OnOrOff => Engine.Common.Mapping.SourceCoercion.CapSenseTable.Select(c => c.Descriptor)
+            .Concat(new[]
+            {
+                "IR Offscreen", "Mouse Gesture Left", "Mouse Gesture Right", "Mouse Gesture Up", "Mouse Gesture Down", "Mouse Gesture Click",
+                "Menu 1 Item 2", Engine.Common.Mapping.SourceCoercion.AlwaysOnDescriptor, Engine.Common.Mapping.SourceCoercion.GyroEngagedDescriptor,
+                "Sector 90 67.5 30 Gamepad LeftStickRing",
+            }).Select(input => new object[] { input });
+
+        /// <summary>Such an input pushes a stick one way, all of it or none,
+        /// so its line says which way and the row offers the other.</summary>
+        [Theory]
+        [MemberData(nameof(OnOrOff))]
+        public void AnInputThatIsOnOrOffSaysWhichWayItPushes(string input)
+        {
+            var (vm, pad, _, _) = Slot();
+            var stick = Row(vm, "LeftThumbAxisX");
+            First(stick, pad, "Pad", input);
+            Assert.Equal((MappingSourceItem.DirectionPositive, true), (stick.LineDirection, stick.ShouldShowEmptyDirectionHint));
+            Assert.Equal(MappingSourceItem.DirectionNegative, Added(stick, pad, "Pad", input, invert: true).LineDirection);
+        }
+
+        /// <summary>An input that reads how much of something there is rests at
+        /// nothing and pushes a stick one way as well: a game's rumble, the
+        /// brightness a Joy-Con's camera sees, the weight on a Balance Board,
+        /// the Ring-Con squeezed or pulled and how far a stick is from its
+        /// middle. One that leans both ways has no direction to show, and
+        /// neither has Motion Shake, whose push no Invert turns
+        /// around.</summary>
+        [Theory]
+        [InlineData("Rumble Low", true)]
+        [InlineData("Rumble High", true)]
+        [InlineData("Rumble Trigger Left", true)]
+        [InlineData("Rumble Trigger Right", true)]
+        [InlineData("IR Brightness", true)]
+        [InlineData("Balance Total Weight", true)]
+        [InlineData("Ring-Con Squeeze", true)]
+        [InlineData("Ring-Con Pull", true)]
+        [InlineData("Gamepad LeftStickRing", true)]
+        [InlineData("Gamepad RightStickRing", true)]
+        [InlineData("Balance Lean X", false)]
+        [InlineData("Motion Shake", false)]
+        public void AnInputThatReadsHowMuchSaysWhichWayItPushes(string input, bool oneWay)
+        {
+            var (vm, pad, _, _) = Slot();
+            var stick = Row(vm, "LeftThumbAxisX");
+            First(stick, pad, "Pad", input);
+            Assert.Equal((oneWay ? MappingSourceItem.DirectionPositive : "", oneWay), (stick.LineDirection, stick.ShouldShowEmptyDirectionHint));
+            Assert.Equal(oneWay ? MappingSourceItem.DirectionNegative : "", Added(stick, pad, "Pad", input, invert: true).LineDirection);
+        }
+
+        /// <summary>A stick's distance from its middle pushes the way its mark
+        /// says.</summary>
+        [Theory]
+        [InlineData("Gamepad LeftStickRing")]
+        [InlineData("Gamepad RightStickRing")]
+        public void AStickRingPushesTheWayItsMarkSays(string input)
+        {
+            var held = new Engine.CustomInputState();
+            Array.Fill(held.Axis, 65535);
+            float Push(bool inverted) => Engine.Common.Mapping.SourceEvaluator.EvaluateForBipolarAxisTarget(held,
+                new MappingSource { Kind = "Direct", Descriptor = input, Invert = inverted }, 0, "LeftThumbAxisX", 0, null, 0);
+            Assert.Equal((1f, -1f), (Push(false), Push(true)));
+        }
+
+        public static IEnumerable<object[]> TwoWayRows => new[]
+        {
+            new object[] { VirtualControllerType.Xbox, "LeftThumbAxisX" },
+            new object[] { VirtualControllerType.PlayStation, MappingSetMigrator.MotionPitchTarget },
+            new object[] { VirtualControllerType.Extended, "RawAxis0" },
+            new object[] { VirtualControllerType.Nintendo, "RawAxis1" },
+            new object[] { VirtualControllerType.Vr, VrLayout.LStickX },
+            new object[] { VirtualControllerType.Vr, VrLayout.RStickY },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmMouseX" },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmMouseY" },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmScroll" },
+            new object[] { VirtualControllerType.KeyboardMouse, "KbmScrollH" },
+            new object[] { VirtualControllerType.Midi, "MidiCC0" },
+        };
+
+        /// <summary>A button picked on any row with two ways says which way
+        /// it pushes and offers the other, and the source the offer adds
+        /// pushes there. On the wheel a picked button scrolls up, so there
+        /// the added one scrolls down.</summary>
+        [Theory]
+        [MemberData(nameof(TwoWayRows))]
+        public void AButtonOnAnyRowWithTwoWaysOffersTheOtherWay(VirtualControllerType type, string target)
+        {
+            var vm = new PadViewModel(0) { OutputType = type };
+            vm.RebuildMappings();
+            Guid keys = Guid.NewGuid();
+            var row = Row(vm, target);
+            row.SelectedInput = new InputChoice { Descriptor = "Button 0", DeviceGuid = GuidText(keys), DeviceLabel = "Keyboard" };
+            bool up = target == "KbmScroll";
+            Assert.Equal((up, up ? MappingSourceItem.DirectionNegative : MappingSourceItem.DirectionPositive), (row.IsInverted, row.LineDirection));
+            Assert.True(row.ShouldShowEmptyDirectionHint);
+
+            row.AddOppositeDirectionCommand.Execute(null);
+            var other = Assert.Single(row.ExtraSources);
+            Assert.Equal(up ? MappingSourceItem.DirectionPositive : MappingSourceItem.DirectionNegative, other.LineDirection);
+            Assert.False(row.ShouldShowEmptyDirectionHint);
+            var held = new Engine.CustomInputState();
+            held.Buttons[0] = true;
+            float Push(bool inverted) => Engine.Common.Mapping.SourceEvaluator.EvaluateForBipolarAxisTarget(held,
+                new MappingSource { Kind = "Direct", Descriptor = "Button 0", Invert = inverted }, 0, target, 0, null, 0);
+            Assert.Equal(-Push(row.IsInverted), Push(other.Invert));
+
+            // Turned around by hand, the row takes the way it has as meant.
+            row.ExtraSources.Clear();
+            row.IsInverted = !row.IsInverted;
+            Assert.False(row.ShouldShowEmptyDirectionHint);
+        }
+
+        /// <summary>A button that a settings file holds with Half on is a
+        /// button to the line's direction and to the offer alike.</summary>
+        [Fact]
+        public void AButtonSavedWithHalfHasADirectionAndTheOffer()
+        {
+            var (vm, _, keys, _) = Slot();
+            var stick = Row(vm, "LeftThumbAxisX");
+            First(stick, keys, "Keyboard", "HButton 5");
+            Assert.Equal((MappingSourceItem.DirectionPositive, true), (stick.LineDirection, stick.ShouldShowEmptyDirectionHint));
+        }
+
+        /// <summary>A formula knows two sources of one device that push a VR
+        /// stick both ways as a and b, as the engine reads them there. On a
+        /// gamepad stick the two share a letter.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Vr, VrLayout.LStickX, 2)]
+        [InlineData(VirtualControllerType.KeyboardMouse, "KbmMouseX", 2)]
+        [InlineData(VirtualControllerType.Xbox, "LeftThumbAxisX", 1)]
+        public void APairOfButtonsHasTheLettersTheEngineGivesIt(VirtualControllerType type, string target, int letters)
+        {
+            var vm = new PadViewModel(0) { OutputType = type };
+            vm.RebuildMappings();
+            Guid keys = Guid.NewGuid();
+            var row = Row(vm, target);
+            First(row, keys, "Keyboard", "Button 1");
+            Added(row, keys, "Keyboard", "Button 2", invert: true);
+            Assert.Equal(letters, row.PositionalSourceCount);
         }
 
         /// <summary>The two directions the line shows are the ones the stick

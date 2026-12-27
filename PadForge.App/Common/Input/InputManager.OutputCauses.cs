@@ -420,8 +420,10 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>The cause of a row's sources: a program's when any can
-        /// read a control a program fed. An "(Any Device)" source reads
-        /// every device of the slot.</summary>
+        /// read a control a program fed. The inputs a source waits for, its
+        /// Only While and a mouse's Steer, are read as well, each on the device
+        /// the evaluator reads it on (SourceEvaluator.SteerHeld). An "(Any
+        /// Device)" source reads every device of the slot.</summary>
         internal OutputCause RowCause(IList<MappingSource> sources, IReadOnlyList<Guid> devices)
         {
             var cause = OutputCause.Own;
@@ -436,18 +438,25 @@ namespace PadForge.Common.Input
                 cause = cause.And(ReadCause(src.ParamDownDeviceGuid ?? src.DeviceGuid, src.ParamDown, devices, false));
                 cause = cause.And(ReadCause(src.ParamModifierDeviceGuid ?? src.DeviceGuid, src.ParamModifier, devices, false));
                 cause = cause.And(ReadCause(src.DeviceGuid, src.ParamYDescriptor, devices, false));
+                cause = cause.And(ReadCause(src.ParamTravelSteerDeviceGuid ?? src.DeviceGuid, src.GateDescriptor, devices, false));
+                cause = cause.And(ReadCause(src.DeviceGuid, src.Gate2Descriptor, devices, false));
             }
             return cause;
         }
 
-        /// <summary>The cause of a shift activator's reads.</summary>
+        /// <summary>The cause of a shift activator's reads. A chord's second
+        /// input and a Cycle's Previous button count on the device the engine
+        /// reads them from (<see cref="CompanionDevice"/>).</summary>
         internal OutputCause ActivatorCause(ShiftActivator act, IReadOnlyList<Guid> devices)
         {
             var cause = ReadCause(act.DeviceGuid, act.Descriptor, devices, false);
-            cause = cause.And(ReadCause(act.DeviceGuid, act.ChordSecondDescriptor, devices, false));
-            cause = cause.And(ReadCause(act.DeviceGuid, act.CyclePrevDescriptor, devices, false));
+            cause = cause.And(ReadCause(CompanionDevice(act, act.ChordSecondDeviceGuid, act.ChordSecondDescriptor),
+                act.ChordSecondDescriptor, devices, false));
+            cause = cause.And(ReadCause(CompanionDevice(act, act.CyclePrevDeviceGuid, act.CyclePrevDescriptor),
+                act.CyclePrevDescriptor, devices, false));
             cause = cause.And(ReadCause(act.DeviceGuid, act.GateDescriptor, devices, false));
-            return cause.And(ReadCause(act.DeviceGuid, act.Gate2Descriptor, devices, false));
+            cause = cause.And(ReadCause(act.DeviceGuid, act.Gate2Descriptor, devices, false));
+            return cause.And(ReadCause(act.DeviceGuid, act.Gate3Descriptor, devices, false));
         }
 
         /// <summary>Source kinds that read their device with no

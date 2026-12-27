@@ -1302,7 +1302,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Injini ikiendesha, huweka kwenye kumbukumbu dakika ya mwisho ya kile ambacho rekodi hubeba, kwa tatizo linalokuja mara moja jioni. Hifadhi Sekunde 60 za Mwisho huifungua ili uisome kabla ya kuihifadhi.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Hifadhi Sekunde 60 za Mwisho</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Andika Herufi na Namba Zilizoandikwa kama Kitufe Kimoja</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekodi huandika vitufe vya herufi na namba ambavyo hakuna ramani wala makro inayovisoma kama kitufe kimoja, kila mbonyezo kwa wakati wake. Kila kitufe kingine, na kila kitufe ambacho ramani au makro husoma, huandikwa kama kilivyobonyezwa.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekodi huandika vitufe vya herufi na namba ambavyo hakuna ramani, makro wala mpangilio mwingine unaovisoma kama kitufe kimoja, kila mbonyezo kwa wakati wake. Kila kitufe kingine, na kila kitufe ambacho ramani, makro au mpangilio mwingine husoma, huandikwa kama kilivyobonyezwa.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Cha kurekodi, sekunde 60 za mwisho, herufi zilizoandikwa</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Hifadhi Picha ya Hali</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vifaa vyako na mipangilio kama ilivyo sasa, kupitia ukaguzi uleule.</value></data>
@@ -2471,7 +2471,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Yoyote kati ya A au B iliyosukumwa kwa nguvu zaidi, pamoja na alama</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Chagua chanzo kutoka kwa kifaa chochote kilichokabidhiwa nafasi hii.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Mwelekeo Kinyume</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ni mwelekeo chanya (+) tu wa mhimili huu wa kijiti ulio na ramani. Bofya ili kuongeza chanzo cha pili kilichogeuzwa kwa mwelekeo hasi (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ni mwelekeo mmoja tu wa safu hii ulio na ramani. Bofya ili kuongeza tena ingizo lilelile kwa mwelekeo kinyume.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Chanzo cha kwanza</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Chanzo cha pili</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Chanzo cha tatu</value></data>
@@ -7186,7 +7186,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Hakuna Skrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} haina skrini iliyounganishwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Hakuna Picha</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haikuweza kusimba picha. Ikiwa ina toleo la N la Windows, sakinisha Media Feature Pack huko.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haikuweza kutengeneza picha. Ikiwa ina toleo la N la Windows, sakinisha Media Feature Pack huko.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Picha Imeisha</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Hii Haiwezi Kuionyesha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kisimbuzi cha Windows yenyewe cha video ya H.264 hakifanyi kazi hapa. Kwenye toleo la N la Windows, sakinisha Media Feature Pack.</value></data>

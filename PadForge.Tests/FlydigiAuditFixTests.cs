@@ -61,7 +61,7 @@ namespace PadForge.Tests
             return reply;
         }
 
-        private static FlydigiApexRuntimeTests.ScriptedPad Apex5Pad()
+        internal static FlydigiApexRuntimeTests.ScriptedPad Apex5Pad()
         {
             var pad = new FlydigiApexRuntimeTests.ScriptedPad { InputLength = 32, OutputLength = 32 };
             pad.Respond = report => report[0] == 0x03 && report[3] == 0x01
@@ -158,6 +158,54 @@ namespace PadForge.Tests
             byte[] left = Proto.Apex5Trigger(FlydigiTriggerCommand.Off(FlydigiTriggerSide.Left));
             Assert.True(SpinWait.SpinUntil(() => pad.WritesOf(w => Is(w, left)).Count > 0, 3000),
                 "the unassigned pad's triggers were not released");
+        }
+
+        /// <summary>A pad that a slot has stops its rumble at once when
+        /// PadForge comes to rest behind another program. Its triggers are not
+        /// let go with it: they go on until the service closes the pad's
+        /// session, which goes unread for three seconds
+        /// (FlydigiApexService.StaleAfterMs).</summary>
+        [Fact]
+        public void BehindAnotherProgram_TheRumbleStopsAndTheTriggersStay()
+        {
+            var pad = Apex5Pad();
+            string path = @"\\?\hid#vid_37d7&pid_2501#audit-i";
+            var session = Open(pad, path, FlydigiApexModel.Apex5);
+            var (settings, devices) = (SettingsManager.UserSettings, SettingsManager.UserDevices);
+            var manager = new InputManager();
+            try
+            {
+                var row = new PadForge.Engine.Data.UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), DevicePath = path, VendorId = 0x37D7, ProdId = 0x2501, IsOnline = true,
+                    Device = System.Reflection.DispatchProxy.Create<PadForge.Engine.ISdlInputDevice, SteeringAngleRumbleTests.OutputStub>(),
+                    ForceFeedbackState = new PadForge.Engine.ForceFeedbackState(),
+                };
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserDevices.Items.Add(row);
+                var setting = new PadForge.Engine.Data.UserSetting { InstanceGuid = row.InstanceGuid, MapTo = 0 };
+                setting.SetPadSetting(new PadForge.Engine.Data.PadSetting());
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserSettings.Items.Add(setting);
+                FlydigiApexService.AddForTest(row.InstanceGuid, path, session);
+                manager.VibrationStates[0] = new PadForge.Engine.Vibration(40000, 20000);
+                typeof(InputManager).GetMethod("ApplyForceFeedback", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+                    .Invoke(manager, new object[] { row });
+                byte[] level = Proto.Apex5Rumble(40000 >> 8, 20000 >> 8), none = Proto.Apex5Rumble(0, 0);
+                Assert.True(SpinWait.SpinUntil(() => pad.WritesOf(w => Is(w, level)).Count > 0, 3000), "the pad did not rumble");
+                lock (pad.Gate) pad.Writes.Clear();
+
+                manager.SuspendWhenBackground = true;
+                manager.HostIsForeground = false;
+                Assert.True(manager.ApplyFocusSuspension(() => { }, () => { }));
+                Assert.True(SpinWait.SpinUntil(() => pad.WritesOf(w => Is(w, none)).Count > 0, 3000), "the rumble went on");
+                Assert.True(manager.ApplyFocusSuspension(() => { }, () => { }));
+                Assert.Empty(pad.WritesOf(w => Is(w, Proto.Apex5Trigger(FlydigiTriggerCommand.Off(FlydigiTriggerSide.Left)))));
+            }
+            finally
+            {
+                (SettingsManager.UserSettings, SettingsManager.UserDevices) = (settings, devices);
+            }
         }
 
         /// <summary>An Apex 6 Pro's grips take a block of samples every

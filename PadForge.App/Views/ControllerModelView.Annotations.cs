@@ -399,8 +399,8 @@ namespace PadForge.Views
         /// collect-descriptors switch in InputService): Incremental and
         /// Ramped read the Up/Down keys, InvertOnHold reads only its modifier
         /// key, everything else reads the descriptor. Inv/Half
-        /// prefixes only apply to the descriptor feed; the param feeds are
-        /// bare keys.</summary>
+        /// prefixes apply to the descriptor feed and to a modifier recorded
+        /// from an axis. The Up and Down keys are bare keys.</summary>
         private void AppendAnnotationSourceWires(List<AnnotationWireRow> rows, MappingSourceItem src)
         {
             if (src == null)
@@ -438,9 +438,14 @@ namespace PadForge.Views
         private void AppendAnnotationParamWire(List<AnnotationWireRow> rows,
             string descriptor, string readDevice, InputChoice choice)
         {
-            string name = (choice?.DisplayName ?? descriptor ?? string.Empty).Trim();
+            string input = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out bool invert, out bool half);
+            string name = (choice?.DisplayName ?? input).Trim();
             if (name.Length == 0)
                 return;
+            // A modifier recorded from an axis is the half that was pushed.
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            if (invert) name = (half ? s.Mapping_InvHalf : s.Mapping_Inv) + " " + name;
+            else if (half) name = s.Mapping_Half + " " + name;
             AppendAnnotationWire(rows, readDevice, choice?.DeviceLabel, name);
         }
 

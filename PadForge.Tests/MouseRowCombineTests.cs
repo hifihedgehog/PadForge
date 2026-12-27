@@ -188,4 +188,125 @@ public sealed class MouseRowCombineTests : IDisposable
         Assert.True(alone > 0, $"the finger alone moves the pointer by {alone}");
         Assert.Equal(alone, Send(either).Counts, 3);
     }
+
+    /// <summary>What a row of a stick and a gyro sends on one frame, each
+    /// share where 1 is its own full value: the stick at its end, and a turn
+    /// of 500 degrees a second.</summary>
+    private (double Stick, double Gyro) Shares(string target, string formula, bool gyroFirst, double stick, double gyro)
+    {
+        BeginFrame.Invoke(null, null);
+        FrameDeltas[Slot] = FrameSeconds;
+        SourceCoercion.BeginPollFrame();
+        bool x = target == "KbmMouseX";
+        int axis = x ? 0 : 1;
+        _state.Axis[axis] = (int)Math.Round(32767.5 + stick * 32767.5);
+        _state.Gyro[x ? 1 : 0] = (float)(-gyro * 500 * Math.PI / 180);
+        string of = "Axis " + axis, by = x ? Gyro : Pitch;
+        var set = gyroFirst ? Row(target, "Custom", formula, by, of) : Row(target, "Custom", formula, of, by);
+        var raw = (KbmRawState)Map.Invoke(null, new object[] { _state, new PadSetting(), set, "", Slot });
+        double unit = SourceCoercion.MouseCountsPerUnit((float)FrameSeconds);
+        return x ? (raw.PreDzMouseDeltaX / 32767.0, -raw.MouseGyroX / unit) : (-raw.PreDzMouseDeltaY / 32767.0, -raw.MouseGyroY / unit);
+    }
+
+    /// <summary>A formula's value goes out in the units of the sources it
+    /// came from. A gyro that takes a stick's place takes nothing of the
+    /// stick's back at its own speed, a gyro that slows a stick moves no
+    /// pointer, and a gyro that does not reach a threshold sends
+    /// nothing.</summary>
+    [Theory]
+    // One in place of the other.
+    [InlineData("a != 0 ? a : b", true, 1, 0.001, 0, 0.001)]
+    [InlineData("a != 0 ? a : b", true, 0.5, 0.6, 0, 0.6)]
+    [InlineData("a != 0 ? a : b", true, 0.5, -0.6, 0, -0.6)]
+    [InlineData("a != 0 ? a : b", true, 0.7, 0, 0.7, 0)]
+    [InlineData("abs(a) > 0.2 ? a : b", false, 1, 0.6, 1, 0)]
+    [InlineData("abs(a) > 0.2 ? a : b", false, 0.03, 0.6, 0, 0.6)]
+    [InlineData("max(abs(a), abs(b)) * sign(a + b)", false, 0.3, -0.5, 0, -0.5)]
+    [InlineData("max(abs(a), abs(b)) * sign(a + b)", true, 0.3, -0.5, 0, -0.5)]
+    [InlineData("max(abs(a), abs(b)) * sign(a + b)", false, 0.5, -0.3, 0.5, 0)]
+    // Both together.
+    [InlineData("clamp(a + b, -1, 1)", false, 0.4, 0.3, 0.4, 0.3)]
+    [InlineData("clamp(a + b, -1, 1)", false, 0.8, 0.5, 0.8, 0.2)]
+    [InlineData("clamp(a + b, -1, 1)", false, 1, -0.5, 1, -0.5)]
+    [InlineData("a - b", false, 0.4, 0.2, 0.4, -0.2)]
+    [InlineData("a - b", true, 0.4, 0.2, -0.4, 0.2)]
+    [InlineData("a * 0.7 + b * 0.3", false, 0.5, 0.6, 0.35, 0.18)]
+    [InlineData("a * 0.7 + b * 0.3", true, 0.5, 0.6, 0.15, 0.42)]
+    [InlineData("a != 0 ? a * 0.5 + b * 0.1 : b", true, 0.5, 0.6, 0.05, 0.3)]
+    // One of the two alone.
+    [InlineData("a * 0.5", false, 0.8, 0.6, 0.4, 0)]
+    [InlineData("a * 0.5", true, 0.8, 0.6, 0, 0.3)]
+    [InlineData("-a", true, 0.8, 0.6, 0, -0.6)]
+    // One changes the other.
+    [InlineData("a * (1 - abs(b))", false, 1, 0.3, 0.7, 0)]
+    [InlineData("a * (1 + abs(b))", false, 0.5, 0.4, 0.7, 0)]
+    [InlineData("a * (1 + abs(b))", true, 0.5, 0.4, 0, 0.6)]
+    [InlineData("a * b", false, 0.5, 0.6, 0, 0.3)]
+    [InlineData("(a > 0) && (b > 0) ? 1 : 0", false, 0.5, 0.6, 1, 0)]
+    // A threshold in degrees a second: 0.5 is a turn of 250.
+    [InlineData("b > 0.5 ? b : 0", false, 0, 0.45, 0, 0)]
+    [InlineData("b > 0.5 ? b : 0", false, 0, 0.55, 0, 0.55)]
+    public void EachShareKeepsTheUnitOfItsSource(string formula, bool gyroFirst, double stick, double gyro, double stickShare, double gyroShare)
+    {
+        foreach (string target in new[] { "KbmMouseX", "KbmMouseY" })
+        {
+            var sent = Shares(target, formula, gyroFirst, stick, gyro);
+            Assert.True(Math.Abs(sent.Stick - stickShare) < 0.002 && Math.Abs(sent.Gyro - gyroShare) < 0.002,
+                $"{target}, {formula}: the stick sends {sent.Stick:F4} for {stickShare}, the gyro {sent.Gyro:F4} for {gyroShare}");
+        }
+    }
+
+    /// <summary>The counts one frame sends of a row that reads the motion of
+    /// two devices, the passes of both added up as the slot adds them.</summary>
+    private double SendOfTwo(MappingSet set, UserDevice[] pads)
+    {
+        KbmRawState sum = default;
+        for (int i = 0; i < pads.Length; i++)
+        {
+            var raw = (KbmRawState)Map.Invoke(null,
+                new object[] { pads[i].InputState, new PadSetting(), set, pads[i].InstanceGuidString, Slot });
+            sum = i == 0 ? raw : KbmRawState.Combine(sum, raw);
+        }
+        return -sum.MouseGyroX + sum.MouseTouchX;
+    }
+
+    /// <summary>A formula reads the motion of two devices side by side, on
+    /// whichever pass it is read.</summary>
+    [Theory]
+    [InlineData("Custom", "max(a, b)", 0.5, 0.2, 0.5)]
+    [InlineData("Custom", "max(a, b)", 0.2, 0.5, 0.5)]
+    [InlineData("Custom", "abs(b) > 0 ? b : a", 0.5, 0.2, 0.2)]
+    [InlineData("Custom", "abs(b) > 0 ? b : a", 0.5, 0, 0.5)]
+    [InlineData("Custom", "a + b", 0.5, 0.2, 0.7)]
+    [InlineData("Average", "", 0.5, 0.2, 0.35)]
+    [InlineData("MaxAbs", "", 0.5, 0.2, 0.7)]
+    public void AFormulaReadsTheMotionOfTwoDevicesTogether(string combine, string formula, double first, double second, double sent)
+    {
+        var pads = new UserDevice[2];
+        for (int i = 0; i < 2; i++)
+        {
+            var state = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            Array.Fill(state.Povs, -1);
+            state.Gyro[1] = (float)(-(i == 0 ? first : second) * 500 * Math.PI / 180);
+            SettingsManager.UserDevices.Items.Add(pads[i] = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state, CapType = InputDeviceType.Gamepad,
+            });
+            var setting = new UserSetting { InstanceGuid = pads[i].InstanceGuid, MapTo = Slot, IsEnabled = true };
+            setting.SetPadSetting(new PadSetting());
+            SettingsManager.UserSettings.Items.Add(setting);
+        }
+        var set = Row("KbmMouseX", combine, formula, Gyro, Gyro);
+        for (int i = 0; i < 2; i++) set.Rows[0].Sources[i].DeviceGuid = pads[i].InstanceGuidString;
+        double unit = SourceCoercion.MouseCountsPerUnit((float)FrameSeconds);
+        for (int frame = 0; frame < 3; frame++)
+        {
+            BeginFrame.Invoke(null, null);
+            InputManager.EndDeviceStateMemo();
+            FrameDeltas[Slot] = FrameSeconds;
+            SourceCoercion.BeginPollFrame();
+            Assert.Equal(sent, SendOfTwo(set, frame == 2 ? pads.Reverse().ToArray() : pads) / unit, 3);
+        }
+    }
 }

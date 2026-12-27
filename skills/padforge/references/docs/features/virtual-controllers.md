@@ -292,12 +292,13 @@ Automap binds the advertised gamepad buttons for the two clicks: "Button 16" is 
 
 #### Switching Extended profiles
 
-The three Valve wires share almost no indices, so a profile change has to move the existing bindings and then fill what the new wire added. The `PadViewModel.ProfileId` setter does both (`PadViewModel.cs`):
+The three Valve wires share almost no indices, so a profile change has to move the existing bindings and then fill what the new wire added. A numbered wire has no roles to move by, so a device on one is mapped again instead. The `PadViewModel.ProfileId` setter does all three (`PadViewModel.cs`):
 
 1. **Translate.** `SettingsManager.TranslateNintendoRawMappings` moves everything the slot names by a raw position, by role: the rows of every layer (`MoveRawRows`), each device's raw mappings with the deadzone and Bidirectional entries kept under the same target (`MoveRawEntries`), and the buttons the SOCD pairs name (`MoveSocdPairs`). A pair with a button the new wire lacks is dropped. Where two rows of one layer land on one target, the first with a source keeps it. Deck to 2015 without it left Steam on `RawBtn10`, which is the left grip over there, and a left pad click on `RawBtn16`, past the end of that 14-button wire. Both sides must be lettered: `NintendoPreviewMap.ButtonTable` falls back to the Switch Pro table for an id it does not know, so a numbered Extended profile is never translated.
-2. **Automap the additions.** `DeviceService.FillEmptyAutoMappingsForSlot` fills the targets the outgoing wire never had. The 2026 pad's D-pad is four discrete buttons at 18-21 and the Deck's wire ends at 17. The fill is additive, so a binding the user authored or deliberately cleared on this wire survives.
+2. **Map untouched devices again.** When either profile is numbered, `DeviceService.MapUntouchedDevicesAgain` maps a device again if the two automaps differ for it and every raw row it has is still the one the automap made. One row the user bound, tuned, put on a shift layer or set to combine its inputs another way keeps all of that device's rows at their numbers. A profile without a row for the device, such as one without any control, puts it on the Custom profile's rows (`RawDefault`). They show nowhere there, and the next profile maps the device from them. `UserSetting.UnmappedInputs` keeps the inputs whose row the user cleared while the slot is on a profile without a control for them. It is saved with the assignment and in a profile's entry. A row that reads the input, Clear All, a finished Map All, a paste, a change of type and a new assignment drop it, and a loaded profile brings its own.
+3. **Automap the additions.** `DeviceService.FillEmptyAutoMappingsForSlot` fills the targets the outgoing wire never had. The 2026 pad's D-pad is four discrete buttons at 18-21 and the Deck's wire ends at 17. The fill is additive, so a binding the user authored or deliberately cleared on this wire survives.
 
-Both halves key on the wire stamp, never on the setter's previous value. Every restore, apply and import path calls `SettingsManager.StampNintendoWire` before assigning the view model, so `stamp == incoming` means the data already belongs to that profile and neither step runs. Creating a slot stamps its profile, a type change stamps the new category's default before it assigns the profile, deleting a slot clears its stamp, and an unknown stamp adopts the next profile assigned without moving anything. `PadForge.Tests/ValveProfileSwitchTests.cs` pins it.
+All three key on the wire stamp, never on the setter's previous value. Every restore, apply and import path calls `SettingsManager.StampNintendoWire` before assigning the view model, so `stamp == incoming` means the data already belongs to that profile and no step runs. Creating a slot stamps its profile, a type change stamps the new category's default before it assigns the profile, deleting a slot clears its stamp, and an unknown stamp adopts the next profile assigned without moving anything. `PadForge.Tests/ValveProfileSwitchTests.cs` pins it.
 
 A Valve slot also draws its own body instead of the Extended schematic. `PadPage`'s Extended test defers to `HMaestroProfileCatalog.HasDedicatedArt` (`PadPage.xaml.cs`), and a profile change re-runs `ApplyViewMode`. The meshes are covered on [3D Model System](https://padforge.org/docs/reference/3d-model-system/).
 
@@ -340,7 +341,7 @@ These six, the Bluetooth forms of the Joy-Cons and the Nintendo Switch Online pa
 |---|---|---|
 | `_ctx` | `HMContext` | Shared HM SDK context owned by `InputManager` (`InputManager.Step5.VirtualDevices.cs`, `_hmaestroContext`). One instance per process. |
 | `_profile` | `HMProfile` | Profile handle resolved via `_hmaestroContext.GetProfile(profileId) ?? HMaestroProfileCatalog.GetProfileById(profileId)`, optionally rebuilt via `HMProfileBuilder.FromProfile` for descriptor overrides (Extended + Customize only). |
-| `_cachedProfileSticks`, `_cachedProfileTriggers` | `IReadOnlyList<HMSimpleStick/Trigger>` | Ctor-cached layout lists. `HMProfile.Sticks` / `.Triggers` allocate fresh lists per access, and the raw submit path read both on every pass (about 115 KB/s at 1000 Hz in the allocation trace). Layout is immutable per profile. |
+| `_cachedProfileSticks`, `_cachedProfileTriggers` | `IReadOnlyList<HMSimpleStick/Trigger>` | Ctor-cached layout lists. The sticks are `HMaestroProfileCatalog.SticksOf(profile)`, the ones the Extended page has rows for: HIDMaestro's list without a stick on the axis of a trigger, and with a stick in front that turns the wheel on a wheel whose list has none. `BuildRawHidState` takes HIDMaestro's own list (`_declaredSticks`) for a controller saved with a number of sticks that only that list gives (`HMaestroProfileCatalog.SticksFor`). `HMProfile.Sticks` / `.Triggers` allocate fresh lists per access, and the raw submit path read both on every pass (about 115 KB/s at 1000 Hz in the allocation trace). Layout is immutable per profile. |
 | `_type` | `VirtualControllerType` | Reported through `Type` so `SlotControllerTypes`-based counting keeps working. |
 | `_identityKey` | `string` | The durable identity key handed to HIDMaestro (1.8.0, HM#60), or null. See [Constructor](#constructor). |
 | `_controller` | `HMController` | Live HM device returned by `_ctx.CreateController(_profile, _identityKey)`. Null until `Connect()`. |
@@ -353,7 +354,7 @@ These six, the Bluetooth forms of the Joy-Cons and the Nintendo Switch Online pa
 | `_dispatcherLock` | `object` | Orders `AttachDeviceConfig` (UI thread) against `Disconnect` (the poll thread's destroy pass) so a teardown cannot race an attach into a zombie dispatcher. `PrepareDeviceEffectsForPublication`, `ReApplyUserEffects` and `RetargetToPads` take it too. |
 | `_inboundRumblePack` | `long` | Controller-local packed game-feedback state for the rumble-to-audio feature (issue #236). See [Inbound game-feedback pack](#inbound-game-feedback-pack-issue-236). |
 | `_axLeftStickX` .. `_axRightTrigger` | `HMAxis` | Cached wire-axis keys for the profile's first two sticks and two triggers, resolved once at construction from `_profile.AxisMap` so the per-pass hot path avoids re-walking the layout lists. `HMAxis.None` means the slot doesn't exist on the profile and the hot path skips it. |
-| `_axLeftTriggerField`, `_axRightTriggerField` | `HMAxis` | Secondary mirror targets for the trigger rows' own wire-field keys (X360 reads triggers from Vx/Vy while its canonical positions are Z/Rz). `HMAxis.None` when they coincide with the canonical key. Both positions are written so every HM SDK lane reads live trigger values (discussion #130). |
+| `_axLeftTriggerField`, `_axRightTriggerField` | `HMAxis` | Secondary mirror targets for the trigger rows' own wire-field keys (X360 reads triggers from Vx/Vy while its canonical positions are Z/Rz). `HMAxis.None` when another row moves that axis: either trigger's canonical key, a stick the profile declares, or the right stick at `Rx` and `Ry`. Both positions are written so every HM SDK lane reads live trigger values (discussion #130). |
 | `_axesScratch` | `Dictionary<HMAxis, float>` | Reused per-call axes dict, allocated once and seeded at construction with every declared axis at rest (sticks 0.5, triggers 0), so the hot path stays allocation-free and never `Clear()`s away extra-axis seeds. |
 | `_lastSubmittedGp`, `_lastSubmitTick`, `_hasSubmitted` | `Gamepad`, `long`, `bool` | Idle-dedup memory for the plain `SubmitGamepadState` path (in practice Xbox slots), compared field-by-field against a 16 ms keepalive (`SubmitKeepaliveMs = 16`). |
 | `_lastRawAxes`, `_lastRawButtons`, `_lastRawPovs`, `_lastRawHadMotion`, `_lastRawSubmitTick`, `_hasRawSubmitted` | arrays + flags | Idle-dedup memory for the raw path: content compare on the pooled arrays (`RawFrameUnchanged` / `StoreRawFrame`). |
@@ -435,7 +436,7 @@ Guarded by `_disposed`. Calls `Disconnect()`. The FFB decoder, if present, is re
 
 ### TickFfb()
 
-`HMaestroVirtualController.cs`. Re-evaluates PID effect state on the engine clock by calling `_ffbDecoder.ApplyIfDue(_motors)`. The `OutputReceived` handler only applies the decoder when the game sends a report, but effect durations expire on the DEVICE clock. Without this per-tick pass, the last computed vibration latches on the physical pad the moment a game goes quiet (discussion #125). `ApplyIfDue` is recompute-gated: it runs the full `Apply` only when effect state changed or a finite effect's expiry is due, so the steady-state poll-tick cost is two reads.
+`HMaestroVirtualController.cs`. Re-evaluates PID effect state on the engine clock by calling `_ffbDecoder.ApplyIfDue(_motors)`. The `OutputReceived` handler only applies the decoder when the game sends a report, but effect durations expire on the DEVICE clock. Without this per-tick pass, the last computed vibration latches on the physical pad the moment a game goes quiet (discussion #125). `ApplyIfDue` is recompute-gated: it runs the full `Apply` only when effect state changed or when a finite effect's expiry, the end of a start delay or the next step of a moving strength is due, so the steady-state poll-tick cost is two reads.
 
 After the apply, it publishes the decoder's `LastComputedMotors` pair into `_inboundRumblePack`, so PID and vendor FFB feed the bass shakers exactly like the Xbox and Sony motor lanes. The pair comes from the decoder's own game-authored compute, never from the shared `Vibration` array, which keeps test rumble and macro rumble out by provenance.
 
@@ -468,7 +469,7 @@ What the resend still does: each one advances `SeqNo`, so the companion skips it
 | `LeftTrigger` | `_axLeftTrigger` (+ `_axLeftTriggerField`) | `gp.LeftTrigger / 65535f` |
 | `RightTrigger` | `_axRightTrigger` (+ `_axRightTriggerField`) | `gp.RightTrigger / 65535f` |
 
-Trigger values are mirrored to both the canonical key and the trigger row's own wire-field key when they differ, so every HM SDK lane reads live values instead of the 0.5 seed (discussion #130).
+Trigger values are mirrored to both the canonical key and the trigger row's own wire-field key, unless another row moves that one, so every HM SDK lane reads live values instead of the 0.5 seed (discussion #130).
 
 **Buttons.** `MapButtons` (`HMaestroVirtualController.cs`) translates 18 buttons to `HMButton` flags: A, B, X, Y, LeftBumper, RightBumper, Back, Start, LeftStick, RightStick, Guide, Touchpad (`gp.Buttons & 0x0800`) from the 16-bit mask, plus six separate bools: Share, Misc1 (DualSense mic mute), LeftPaddle / RightPaddle (Edge back paddles), and LeftPaddle2 / RightPaddle2 (Edge front Fn). HM silently drops any of these on profiles whose descriptor doesn't declare that button position, because since v1.5.1 the buttonMaps carry an explicit -1 for undeclared bits.
 
@@ -599,11 +600,11 @@ The Xbox Series BT 0..100 magnitude scaled by 655 was verified against HM's own 
 
 Decodes HID PID 1.0 effect reports delivered through `HMOutputPacket` and aggregates running effects into a single `Vibration` for the physical FFB device. One instance per FFB-capable virtual controller (the synthetic Custom profile, or a catalog profile with the FFB block in its descriptor).
 
-The dispatch logic mirrors the v2 vJoy `FfbCallback` semantics:
+The dispatch logic builds on the v2 vJoy `FfbCallback` semantics:
 
-- Dominant running effect drives `Vibration.Direction` and `Vibration.SignedMagnitude`.
+- The forces that run at once are made one force. It drives `Vibration.Direction` and `Vibration.SignedMagnitude`, unless a condition effect is stronger.
 - Running effects polar-split into left/right motor scalars for rumble-only physical devices.
-- Condition effects pass through to `Vibration.ConditionAxes`.
+- The strongest condition effect passes through to `Vibration.ConditionAxes`.
 
 ### Report-ID dispatch
 
@@ -654,11 +655,11 @@ Step 1 carries the magnitude, a wave's offset, phase and period, the two ends of
 
 `Apply` aggregates running effects into the supplied `Vibration`:
 
-1. For each running effect whose start delay has passed, take its strength now (`StrengthAt`). A ramp goes in a straight line from its start to its end over the duration. An envelope takes the strength from the attack level up to full, and at the end from full to the fade level. Both move in steps of 10 ms, and every other effect holds its magnitude. For a strength that is not zero: gain-scale it (`Math.Abs(strength) * (es.Gain / 255.0)`), pick dominant by gain-scaled magnitude, to which a wave adds the size of its offset, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`. A wave whose strength is zero and whose offset is not goes on as a constant force of the offset, and it moves no motor.
+1. For each running effect whose start delay has passed, take its strength now (`StrengthAt`). A ramp goes in a straight line from its start to its end over the duration. An envelope takes the strength from the attack level up to full, and at the end from full to the fade level. Both move in steps of 10 ms, and every other effect holds its magnitude. For a strength that is not zero: gain-scale it (`Math.Abs(strength) * (es.Gain / 255.0)`), hand a force to `ForcesAtOnce` and keep the strongest condition effect, each measured by its gain-scaled magnitude, to which a wave adds the size of its offset, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`. A wave whose strength is zero and whose offset is not goes on as a constant force of the offset, and it moves no motor. `ForcesAtOnce.One()` then makes one force of them: constant forces and ramps add up as vectors, held to 10000, a wave on their line takes the sum into its offset, and of two waves, or of a wave and a sum from another side, the stronger plays.
 2. Apply device-level gain: `* (_deviceGain / 255.0)`.
 3. Scale 0..10000 to 0..65535 and clamp. Write to `vib.LeftMotorSpeed` and `vib.RightMotorSpeed`.
-4. If any effect was running, set `vib.HasDirectionalData = true` and populate `EffectType`, `SignedMagnitude`, `Direction`, `Period`, `WavePlacement`, `DeviceGain` from the dominant effect. The signed magnitude carries the effect's own gain, and so does a wave's offset. `WavePlacement` holds the offset, where in its cycle the wave begins, and when. `ForceFeedbackState` consumes these to drive `SDL_HapticEffect` on physical FFB devices.
-5. If a Spring / Damper / Inertia / Friction effect is running, populate `vib.ConditionAxes` from its `ConditionAxisCount` axes, scaled by the effect's own gain, then `vib.HasConditionData = true`. `ForceFeedbackState.SetConditionHapticForces` maps these to `SDL_HapticCondition`. `vib.Beside` holds the effects by kind and the force beside them, for a wheel or a stick, which plays them side by side.
+4. If any effect was running, set `vib.HasDirectionalData = true` and populate `EffectType`, `SignedMagnitude`, `Direction`, `Period`, `WavePlacement`, `DeviceGain` from the stronger of that one force and the strongest condition effect. The signed magnitude carries the effect's own gain, and so does a wave's offset. `WavePlacement` holds the offset, where in its cycle the wave begins, and when. `ForceFeedbackState` consumes these to drive `SDL_HapticEffect` on physical FFB devices.
+5. If a Spring / Damper / Inertia / Friction effect is running, populate `vib.ConditionAxes` from the `ConditionAxisCount` axes of the strongest one, scaled by the effect's own gain, then `vib.HasConditionData = true`. `ForceFeedbackState.SetConditionHapticForces` maps these to `SDL_HapticCondition`. `vib.Beside` holds the effects by kind and the force beside them, for a wheel or a stick, which plays them side by side.
 
 The "where force COMES FROM" to "toward" 180-degree shift is per HID PID 1.0: a force coming from East (90 degrees) pushes West, biasing the left motor.
 
@@ -1022,8 +1023,8 @@ Cursor and scroll speeds are time-based rates, not per-poll amounts. The old con
 | Helper | Signature | Contract |
 |---|---|---|
 | `ClampSubmitDt` | `float ClampSubmitDt(double seconds)` | Seconds credited to one submit: never negative, capped at 50 ms so a stall (debugger, suspend) resumes gently instead of spending the whole gap as one giant delta (`KeyboardMouseVirtualController.cs`). |
-| `MouseStickPixels` | `float MouseStickPixels(short deflection, float dtSeconds)` | `deflection / 32767 * MouseFullScalePxPerSec * dt`. Pure, so the rate contract is directly testable. |
-| `ScrollStickNotches` | `float ScrollStickNotches(short deflection, float dtSeconds)` | The scroll twin, in wheel notches. |
+| `MouseStickPixels` | `float MouseStickPixels(int deflection, float dtSeconds)` | `deflection / 32767 * MouseFullScalePxPerSec * dt`. The fraction is above 1 when the card's Speed is. Pure, so the rate contract is directly testable. |
+| `ScrollStickNotches` | `float ScrollStickNotches(int deflection, float dtSeconds)` | The scroll twin, in wheel notches. |
 
 ### Properties
 
@@ -1164,14 +1165,14 @@ No-op. Keyboard/mouse has no rumble feedback.
 public struct KbmRawState
 {
     public ulong Keys0, Keys1, Keys2, Keys3;   // 256 VK codes packed into 4 x 64-bit words
-    public short MouseDeltaX;                    // Mouse X delta (signed, post-deadzone)
-    public short MouseDeltaY;                    // Mouse Y delta (signed, post-deadzone)
-    public short ScrollDelta;                    // Scroll delta (positive = up, post-deadzone)
+    public int MouseDeltaX;                      // Mouse X delta (signed, post-deadzone, 32767 = full push at Speed 1)
+    public int MouseDeltaY;                      // Mouse Y delta (signed, post-deadzone, 32767 = full push at Speed 1)
+    public int ScrollDelta;                      // Scroll delta (positive = up, post-deadzone, 32767 = full push at Speed 1)
     public byte MouseButtons;                    // Bit 0=LMB, 1=RMB, 2=MMB, 3=X1, 4=X2
     public short PreDzMouseDeltaX;               // Mouse X before deadzone (for UI preview only)
     public short PreDzMouseDeltaY;               // Mouse Y before deadzone (for UI preview only)
     public short PreDzScrollDelta;               // Scroll before deadzone (for UI preview only)
-    public short ScrollDeltaH;                   // Horizontal scroll, positive = right (issue #154)
+    public int ScrollDeltaH;                     // Horizontal scroll, positive = right (issue #154)
     public short PreDzScrollDeltaH;              // Horizontal scroll before deadzone (UI preview)
     public float MouseAbsX, MouseAbsY;           // Absolute pointer aim, [-1..+1] (issue #146, Wii IR)
     public bool MouseAbsValid;                   // True while the camera sees the sensor bar (any-axis OR)

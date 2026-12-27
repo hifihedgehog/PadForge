@@ -151,7 +151,7 @@ namespace PadForge.ViewModels
             {
                 if (value == null) return;
                 if (MouseGestureCustomEngageRecording) FireMouseGestureCustomEngageRecord();
-                MouseGestureCustomEngageButton = value.Descriptor ?? "";
+                MouseGestureCustomEngageButton = global::PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid);
                 MouseGestureCustomEngageDeviceGuid = value.DeviceGuid ?? "";
             }
         }

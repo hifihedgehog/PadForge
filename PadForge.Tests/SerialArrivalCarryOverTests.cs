@@ -133,7 +133,7 @@ namespace PadForge.Tests
         /// on, the SDL fork learns its serial and connects the joystick again
         /// under a new SDL id on the same path (SDL_hidapi_flydigi.c:1137-1140
         /// at 7bd9f13988), as upstream SDL's PS4 dongle does when its pad
-        /// comes back (SDL_hidapi_ps4.c:1403-1421 at 878e0fc5d). When Step 1
+        /// comes back (HIDAPI_DriverPS4_UpdateDevice at 878e0fc5d). When Step 1
         /// sees the new joystick before the old row's debounce ends, the
         /// arrival keeps the path row, with its assignments, and not the
         /// first offline row of its model.</summary>

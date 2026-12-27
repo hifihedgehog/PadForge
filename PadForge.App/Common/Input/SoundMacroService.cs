@@ -27,7 +27,8 @@ namespace PadForge.Common.Input
     ///
     /// <para><b>Loop lifecycle.</b> A looping sound stops on (a) a SoundStop
     /// action, (b) the owning While-Held / Until-Release macro's trigger
-    /// release, (c) Stop All in the Audio group, (d) engine stop. One-shots
+    /// release, (c) Stop All in the Audio group, (d) another profile's macros,
+    /// (e) the end of the last output it plays on, (f) engine stop. One-shots
     /// play out and self-remove from their mixers.</para>
     /// </summary>
     public static class SoundMacroService
@@ -156,11 +157,12 @@ namespace PadForge.Common.Input
             {
                 DropEndedOutput_NoLock(slot);
                 // Loop idempotence: an Until-Release macro restarts its action
-                // list every cycle while held — re-firing a loop this macro
-                // already has running for this file must not stack a second
-                // instance.
+                // list every cycle while held. Re-firing a loop this macro
+                // already has running for this file, or still reads the file
+                // of, must not stack a second instance.
                 if (loop && macroKey != null)
                 {
+                    if (_pending.Count > 0 && _pending.Exists(p => p.IsLoopOf(slot, macroKey, filePath))) return;
                     foreach (var a in _active[slot])
                     {
                         if (a.Loop && ReferenceEquals(a.MacroKey, macroKey)
@@ -177,38 +179,39 @@ namespace PadForge.Common.Input
                 return;
             }
 
-            // Uncached loop: the decode runs async, so a trigger release that calls
+            // Uncached: the decode runs async, so a trigger release that calls
             // StopLoopsForMacro DURING the decode window finds nothing to stop (the
             // loop isn't registered yet) and the loop would then start after the stop
             // and play forever. Register the request as pending so StopLoopsForMacro
             // can cancel it, and only start if it's still pending when decode finishes.
-            if (loop && macroKey != null)
-                lock (_lock) _pendingLoops.Add((slot, macroKey, filePath));
+            var pending = new PendingSound { Slot = slot, MacroKey = macroKey, FilePath = filePath, Loop = loop };
+            lock (_lock) _pending.Add(pending);
 
             Task.Run(() =>
             {
                 var decoded = DecodeAndCache(filePath);
-                bool stillWanted = true;
-                if (loop && macroKey != null)
-                {
-                    lock (_lock)
-                    {
-                        int idx = _pendingLoops.FindIndex(p =>
-                            p.slot == slot && ReferenceEquals(p.macroKey, macroKey)
-                            && string.Equals(p.filePath, filePath, StringComparison.OrdinalIgnoreCase));
-                        if (idx >= 0) _pendingLoops.RemoveAt(idx);
-                        else stillWanted = false;   // a release canceled it mid-decode
-                    }
-                }
-                if (decoded != null && stillWanted)
-                    StartSound(slot, macroKey, decoded, filePath, volumePct, loop);
+                lock (_lock)
+                    if (!_pending.Remove(pending)) return;   // a stop canceled it mid-decode
+                if (decoded != null)
+                    StartSound(pending.Slot, pending.MacroKey, decoded, filePath, volumePct, loop);
             });
         }
 
-        // Uncached looping playbacks whose decode is in flight. StopLoopsForMacro
-        // removes matching entries so the pending start aborts instead of orphaning
-        // a forever-loop. Guarded by _lock.
-        private static readonly List<(int slot, object macroKey, string filePath)> _pendingLoops = new();
+        /// <summary>A sound whose file is still being read. It starts at the
+        /// number and for the macro that stand here once it is read, and not at
+        /// all once a stop took it off the list. Guarded by _lock.</summary>
+        private sealed class PendingSound
+        {
+            public int Slot;
+            public object MacroKey;
+            public string FilePath;
+            public bool Loop;
+
+            public bool IsLoopOf(int slot, object macroKey, string filePath)
+                => Loop && Slot == slot && ReferenceEquals(MacroKey, macroKey)
+                    && (filePath == null || string.Equals(FilePath, filePath, StringComparison.OrdinalIgnoreCase));
+        }
+        private static readonly List<PendingSound> _pending = new();
 
         /// <summary>Short generated beep (880 Hz, 200 ms) for the Audio group's
         /// Test button. Plays a short beep through ONLY the assigned device
@@ -270,8 +273,7 @@ namespace PadForge.Common.Input
             {
                 // Cancel any in-flight uncached decode for this macro's loops, so a
                 // decode that finishes after this release can't start an orphan loop.
-                _pendingLoops.RemoveAll(p => p.slot == slot && ReferenceEquals(p.macroKey, macroKey)
-                    && (filePath == null || string.Equals(p.filePath, filePath, StringComparison.OrdinalIgnoreCase)));
+                _pending.RemoveAll(p => p.IsLoopOf(slot, macroKey, filePath));
 
                 var list = _active[slot];
                 for (int i = list.Count - 1; i >= 0; i--)
@@ -292,11 +294,62 @@ namespace PadForge.Common.Input
             if ((uint)slot >= MaxPads) return;
             lock (_lock)
             {
-                _pendingLoops.RemoveAll(p => p.slot == slot);   // cancel in-flight decodes too
+                _pending.RemoveAll(p => p.Slot == slot);   // cancel in-flight decodes too
                 foreach (var a in _active[slot])
                     RemovePlacements_NoLock(a);
                 _active[slot].Clear();
             }
+        }
+
+        /// <summary>Ends every sound of a controller that is gone, and closes
+        /// the output they had on this PC.</summary>
+        internal static void EndSlot(int slot)
+        {
+            StopSlot(slot);
+            lock (_lock) TeardownSlotOutput_NoLock(slot);
+        }
+
+        /// <summary>Takes a controller's sounds along to its new number, with
+        /// the output they have on this PC. What the number had goes to the one
+        /// the controller leaves. The volume comes from the page
+        /// (<see cref="SetSlotVolume"/>).</summary>
+        internal static void MoveSlot(int was, int now)
+        {
+            lock (_lock)
+            {
+                (_active[was], _active[now]) = (_active[now], _active[was]);
+                (_outputs[was], _outputs[now]) = (_outputs[now], _outputs[was]);
+                (_controllerRouted[was], _controllerRouted[now]) = (_controllerRouted[now], _controllerRouted[was]);
+                foreach (var sound in _pending)
+                    if (sound.Slot == was) sound.Slot = now;
+            }
+        }
+
+        /// <summary>Gives the sounds of a macro to the one made anew from it,
+        /// which stops them from now on.</summary>
+        internal static void HandOver(object was, object now)
+        {
+            lock (_lock)
+            {
+                foreach (var sound in _active.SelectMany(sounds => sounds))
+                    if (ReferenceEquals(sound.MacroKey, was)) sound.MacroKey = now;
+                foreach (var sound in _pending)
+                    if (ReferenceEquals(sound.MacroKey, was)) sound.MacroKey = now;
+            }
+        }
+
+        /// <summary>Takes the speaker of a controller away from the sounds that
+        /// play on it, once the speaker is gone. A sound that played nowhere
+        /// else has ended, so a loop starts again when its macro plays it
+        /// again.</summary>
+        internal static void DropMixer(MixingSampleProvider mixer)
+        {
+            lock (_lock)
+                foreach (var sounds in _active)
+                {
+                    foreach (var sound in sounds) sound.Placements.RemoveAll(p => p.Mixer == mixer);
+                    sounds.RemoveAll(sound => sound.Placements.Count == 0);
+                }
         }
 
         /// <summary>Stops all macro sounds and releases their audio clients.</summary>
@@ -304,7 +357,7 @@ namespace PadForge.Common.Input
         {
             lock (_lock)
             {
-                _pendingLoops.Clear();   // cancel every in-flight decode
+                _pending.Clear();   // cancel every in-flight decode
                 for (int s = 0; s < MaxPads; s++)
                 {
                     foreach (var a in _active[s]) RemovePlacements_NoLock(a);

@@ -1407,7 +1407,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Medtem ko mehanizem deluje, v pomnilniku hrani zadnjo minuto tistega, kar vsebuje posnetek, za težavo, ki se pojavi enkrat na večer. Shrani zadnjih 60 sekund jo odpre, da jo preberete, preden jo shranite.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Shrani zadnjih 60 sekund</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Zapiši vtipkane črke in številke kot eno tipko</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Posnetek črkovne in številske tipke, ki jih nobena preslikava ali makro ne bere, zapiše kot eno tipko, vsak pritisk ob svojem času. Vsaka druga tipka in vsaka tipka, ki jo bere preslikava ali makro, je zapisana, kot je bila pritisnjena.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Posnetek črkovne in številske tipke, ki jih nobena preslikava, makro ali druga nastavitev ne bere, zapiše kot eno tipko, vsak pritisk ob svojem času. Vsaka druga tipka in vsaka tipka, ki jo bere preslikava, makro ali druga nastavitev, je zapisana, kot je bila pritisnjena.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Kaj posneti, zadnjih 60 sekund, vtipkane črke</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Shrani posnetek stanja</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, vaše naprave in nastavitve, kakršni so zdaj, z istim pregledom.</value></data>
@@ -2606,7 +2606,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Tisti od A in B, ki je pritisnjen močneje, s predznakom</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Izberite vir iz katere koli naprave, dodeljene tej reži.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Nasprotna smer</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Preslikana je le pozitivna (+) smer te osi palice. Kliknite, da dodate drugi, obrnjeni vir za negativno (−) smer.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Preslikana je le ena smer te vrstice. Kliknite, da isti vnos dodate še enkrat za nasprotno smer.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Prvi vir</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Drugi vir</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Tretji vir</value></data>
@@ -7326,7 +7326,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ni zaslona</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Računalnik {0} nima priključenega zaslona.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ni slike</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalnik {0} ni mogel kodirati slike. Če ima izdajo N sistema Windows, tam namestite Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalnik {0} ni mogel ustvariti slike. Če ima izdajo N sistema Windows, tam namestite Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Slika se je končala</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ta računalnik je ne more prikazati</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Lastni dekodirnik sistema Windows za video H.264 tukaj ne deluje. V izdaji N sistema Windows namestite Media Feature Pack.</value></data>

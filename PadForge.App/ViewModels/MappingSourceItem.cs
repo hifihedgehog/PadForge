@@ -59,7 +59,8 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(IsToggleKind));
                     OnPropertyChanged(nameof(IsRapidTriggerKind));
                     // A trigger row shows the deadzone only for Rapid Trigger,
-                    // and a press reads the depth there alone.
+                    // and a press reads the depth there alone. A touchpad X/Y
+                    // row shows it only for Toggle.
                     OnPropertyChanged(nameof(IsDeadZoneApplicable));
                     RaiseSwitchFacts();
                     OnPropertyChanged(nameof(UsesUpDownKeys));
@@ -671,13 +672,19 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>The modifier's input as its list names it. A modifier
+        /// recorded from an axis has the half that was pushed before it, which
+        /// stays when the list writes back the entry it shows.</summary>
+        internal string ParamModifierInput
+            => PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(_paramModifier, out _, out _);
+
         public InputChoice ParamModifierInputChoice
         {
-            get => ResolveParamChoice(_paramModifier, _paramModifierDeviceGuid);
+            get => ResolveParamChoice(ParamModifierInput, _paramModifierDeviceGuid);
             set
             {
                 // See ParamUpInputChoice: don't let an unresolved picker wipe the key (#160).
-                if (value == null || IsStoredKey(value, _paramModifier, _paramModifierDeviceGuid)) return;
+                if (value == null || IsStoredKey(value, ParamModifierInput, _paramModifierDeviceGuid)) return;
                 StopRecording();
                 SetParamKey(ParamRecordTarget.Modifier, value.Descriptor, value.DeviceGuid ?? "");
             }
@@ -877,18 +884,16 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>True when the descriptor is button-class (button,
-        /// POV direction, or touchpad click) — bool-yielding sources for
-        /// which a direction badge on a bipolar-axis target makes sense.
-        /// Axis / Slider sources encode their own sign so they get no
-        /// direction badge.</summary>
+        /// <summary>True when the source pushes one way from rest, as a
+        /// button does (<see cref="IsButtonClass"/>). Such a source has a
+        /// direction on a row with two. An axis or a slider carries its own
+        /// sign and has none.</summary>
         public bool IsButtonClassDescriptor => IsButtonClass(_descriptor);
 
         /// <summary>"→ +" or "← −" for button-class sources, depending
-        /// on the Invert flag. Empty for non-button-class sources. The
-        /// XAML-level visibility check still gates this on the parent
-        /// MappingItem.IsBipolarAxisTarget so the badge only renders on
-        /// stick-axis rows.</summary>
+        /// on the Invert flag. Empty for non-button-class sources.
+        /// <see cref="LineDirection"/> shows it on the rows that have two
+        /// directions (<see cref="MappingItem.HasNegDirection"/>).</summary>
         public string DirectionBadge
         {
             get
@@ -1113,10 +1118,12 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Whether the source's deadzone acts on this row: any
-        /// button-class target, or a virtual trigger in Rapid Trigger (#482),
-        /// where the deadzone is the actuation point.</summary>
+        /// button-class target, a virtual trigger in Rapid Trigger (#482),
+        /// where the deadzone is the actuation point, or a touchpad X/Y row in
+        /// Toggle, which waits for a press.</summary>
         private bool TakesThreshold(string desc)
             => _parentTargetIsDiscrete
+            || (IsToggleKind && ParentMappingItem?.IsTouchpadAxisTarget == true)
             || (_parentTargetIsTrigger && IsRapidTriggerKind
                 && PadForge.Engine.Common.Mapping.SourceCoercion.IsRapidTriggerSource(StripFlagPrefix(desc)));
 
@@ -1405,6 +1412,10 @@ namespace PadForge.ViewModels
                     {
                         OnPropertyChanged(nameof(Descriptor));
                         RaiseDescriptorFacts();
+                        // Half stays only on an input that shows its switch.
+                        // The engine reads it on others too, and there it
+                        // would act with the box dimmed.
+                        if (_halfAxis && !IsHalfAxisApplicable) HalfAxis = false;
                     }
                 }
             }
@@ -1550,12 +1561,14 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Ends a recording into the source, or into one of its
-        /// keys. What the user picks, clears or removes stays that way, and
-        /// the next press no longer replaces it. The recorder's own write
-        /// comes after its recording has ended.</summary>
+        /// keys, and the row's own when that writes this source too. What the
+        /// user picks, clears or removes stays that way, and the next press
+        /// no longer replaces it. The recorder's own write comes after its
+        /// recording has ended.</summary>
         internal void StopRecording()
         {
             if (IsRecording) StopRecordingRequested?.Invoke(this, EventArgs.Empty);
+            else ParentMappingItem?.StopRecordingOver(this);
         }
 
         void Common.IRecordedInputs.EndRecording(string picker)
@@ -1577,6 +1590,11 @@ namespace PadForge.ViewModels
                 return string.Join(" ", inputs.Where(i => !string.IsNullOrEmpty(i.Input)).Select(i => i.Device + " " + i.Input));
             }
         }
+
+        /// <summary>Whether another source has the same mode and reads the
+        /// same input.</summary>
+        internal bool ReadsAs(MappingSourceItem other) => other != null && Kind == other.Kind
+            && string.Equals(InputKey, other.InputKey, StringComparison.OrdinalIgnoreCase);
 
         private RelayCommand _clearCommand;
         /// <summary>Mirrors <see cref="MappingItem.ClearCommand"/>:

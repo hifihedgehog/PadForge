@@ -22,6 +22,7 @@ namespace PadForge.Common.Input
         private readonly HMContext _ctx;
         private readonly HMProfile _profile;
         private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleStick> _cachedProfileSticks;
+        private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleStick> _declaredSticks;
         private readonly System.Collections.Generic.IReadOnlyList<HIDMaestro.HMSimpleTrigger> _cachedProfileTriggers;
         private readonly VirtualControllerType _type;
         private HMController _controller;
@@ -384,11 +385,11 @@ namespace PadForge.Common.Input
             // that stick on Rx and Ry. From HIDMaestro 2.4.1 its axis map
             // names Z and Rz for that stick and Rx and Ry for L2 and R2,
             // which its report 0x01 sends at bytes 18 and 19.
-            var declaredSticks = _profile.Sticks;
+            _declaredSticks = _profile.Sticks;
             HMAxis StickAxis(int stick, bool y, HMAxis convention)
             {
-                if (declaredSticks == null || stick >= declaredSticks.Count) return convention;
-                return y ? declaredSticks[stick].YAxis : declaredSticks[stick].XAxis;
+                if (_declaredSticks == null || stick >= _declaredSticks.Count) return convention;
+                return y ? _declaredSticks[stick].YAxis : _declaredSticks[stick].XAxis;
             }
             _axLeftStickX  = ResolveAxisByRole("leftStickX",  StickAxis(0, false, HMAxis.X));
             _axLeftStickY  = ResolveAxisByRole("leftStickY",  StickAxis(0, true, HMAxis.Y));
@@ -426,7 +427,9 @@ namespace PadForge.Common.Input
                 extSpec != null && extSpec.AlwaysArmed && extSpec.ReportIdByte != 0
                 && SonyReportPackers.ForProfile(_profile.Id) == null;
 
-            _cachedProfileSticks = _profile.Sticks;
+            // The sticks of the page's raw rows. BuildRawHidState takes the
+            // declared ones for a controller that was saved with those.
+            _cachedProfileSticks = HMaestroProfileCatalog.SticksOf(_profile);
             _cachedProfileTriggers = _profile.Triggers;
 
             var profTriggers = _cachedProfileTriggers;
@@ -434,8 +437,17 @@ namespace PadForge.Common.Input
                 ? profTriggers[0].Axis : HMAxis.None;
             _axRightTriggerField = (profTriggers != null && profTriggers.Count > 1)
                 ? profTriggers[1].Axis : HMAxis.None;
-            if (_axLeftTriggerField  == _axLeftTrigger || HeldByStick(_axLeftTriggerField))  _axLeftTriggerField  = HMAxis.None;
-            if (_axRightTriggerField == _axRightTrigger || HeldByStick(_axRightTriggerField)) _axRightTriggerField = HMAxis.None;
+            // A mirror lands on no axis that another row moves: a declared
+            // stick's, the right stick's at the XInput convention, or either
+            // trigger's canonical position. The Xbox 360 flight stick declares
+            // one stick, and its throttle and rudder on Rx and Ry, which are
+            // the right stick to a program that reads XInput. A trigger
+            // mirrored there would hold that stick in a corner.
+            bool MovedByARow(HMAxis axis)
+                => axis == _axLeftTrigger || axis == _axRightTrigger
+                   || axis == _axRightStickX || axis == _axRightStickY || HeldByStick(axis);
+            if (MovedByARow(_axLeftTriggerField))  _axLeftTriggerField  = HMAxis.None;
+            if (MovedByARow(_axRightTriggerField)) _axRightTriggerField = HMAxis.None;
 
             // Seed the hot-path scratch dict so HM's encoder receives
             // sensible rest values for every declared axis. Sticks center
@@ -456,10 +468,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>True for an axis a stick the profile declares holds
-        /// (HMProfile.Sticks). A stick the profile does not declare takes the
-        /// XInput convention and holds no axis against a declared trigger:
-        /// the Xbox 360 flight stick declares one stick and its throttle and
-        /// rudder on Rx and Ry, which stay theirs.</summary>
+        /// (HMProfile.Sticks). A right stick the profile does not declare sits
+        /// at the XInput convention's Rx and Ry, which this does not know
+        /// of.</summary>
         private bool HeldByStick(HMAxis axis)
         {
             if (axis == HMAxis.None) return false;
@@ -1575,13 +1586,13 @@ namespace PadForge.Common.Input
             }
 
             // HM v1.3.9: address every analog axis the profile exposes
-            // by HMAxis key. Drive _profile.Sticks / _profile.Triggers
+            // by HMAxis key. Drive the profile's sticks and triggers
             // directly — those are the SDK's authoritative per-row
             // surface. raw.Axes is HID-convention (Y+ = down), so both
             // stick X and stick Y use the same plain ToHmRange shift,
             // no additional Y inversion vs. the basic SubmitGamepadState
             // path's XInput→HID flip.
-            var profileSticks = _cachedProfileSticks;
+            var profileSticks = HMaestroProfileCatalog.SticksFor(sticks, _cachedProfileSticks, _declaredSticks);
             var profileTriggers = _cachedProfileTriggers;
             _axesScratch.Clear();
             int sticksToWrite = System.Math.Min(sticks, profileSticks.Count);

@@ -67,7 +67,7 @@ The same box still takes a plain address. Type `192.168.1.20:27500` to name a ho
 
 Start pairing from one side. Both screens show a six-digit code. Check that the two codes match, then confirm on both. The code is derived from the key exchange itself, so a match rules out anyone sitting in the middle of it.
 
-The question closes when nobody answers it within two minutes. Three can wait at once. After three noes in a row, PadForge turns new questions away for 30 seconds, and for twice as long after each further no, up to 32 minutes. A pairing that you start on this PC is never turned away.
+The question closes when nobody answers it within two minutes. It also closes when the other PC says no or ends the call. Three can wait at once. After three noes in a row, PadForge turns new questions away for 30 seconds, and for twice as long after each further no, up to 32 minutes. A pairing that you start on this PC is never turned away.
 
 Pairing only happens once per pair of PCs. To add another PC, pair it the same way. A PC can hold many trusted peers at once.
 

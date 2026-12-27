@@ -1266,21 +1266,20 @@ namespace PadForge.Services.Automation
 
         private static DeviceSummary Summarize(UserDevice ud)
         {
-            int sliders = 0;
-            if (ud.DeviceObjects != null) foreach (var o in ud.DeviceObjects) if (o.IsSlider) sliders++;
+            var (buttons, axes, sliders, hats) = AutomationDevices.CountsOf(ud);
             return new DeviceSummary
             {
                 Id = AutomationDevices.IdOf(ud.InstanceGuid),
                 Name = OutsideText.Of(AssistantTools.DeviceName(ud)),
                 Kind = KindOf(ud),
                 Online = ud.IsOnline,
-                Buttons = ud.CapButtonCount,
-                Axes = ud.CapAxeCount,
+                Buttons = buttons,
+                Axes = axes,
                 Sliders = sliders,
-                Hats = ud.CapPovCount,
+                Hats = hats,
                 Gyro = ud.HasGyro,
                 Touchpad = ud.HasTouchpad,
-                Rumble = ud.HasForceFeedback,
+                Rumble = InputManager.PlaysForces(ud),
                 Controllers = ControllersOf(ud.InstanceGuid),
                 Hidden = ud.HidHideEnabled,
                 FromProgram = ud.CapType == InputDeviceType.Program,
@@ -1411,15 +1410,9 @@ namespace PadForge.Services.Automation
                 }
             }
             if (a.Live && ud.IsOnline && AutomationDevices.CopyState(ud) is { } state)
-                detail.State = StateOf(state, ButtonsOf(ud), AutomationSessions.RestsOf(ud, null));
+                detail.State = StateOf(state, AutomationDevices.ButtonsOf(ud), AutomationSessions.RestsOf(ud, null));
             return detail;
         }
-
-        /// <summary>How many buttons a device's state holds, as the pipe's
-        /// read of it counts them (AutomationSessions.Read): its count, or
-        /// past its last button's index.</summary>
-        internal static int ButtonsOf(UserDevice ud)
-            => Math.Max(ud.CapButtonCount, ud.CapButtonIndices is { Length: > 0 } b ? b[^1] + 1 : 0);
 
         /// <summary>A device's state in plain units (#600), each axis read
         /// against its rest.</summary>
@@ -1597,9 +1590,9 @@ namespace PadForge.Services.Automation
         private static InputResult Found(UserDevice ud, string kind, int index, int value)
         {
             string name = null;
-            if (ud.DeviceObjects != null)
+            if (PadForge.Common.MappingDisplayResolver.ObjectsOf(ud) is { } objects)
             {
-                foreach (var o in ud.DeviceObjects)
+                foreach (var o in objects)
                 {
                     bool match = kind switch
                     {

@@ -229,6 +229,12 @@ namespace PadForge.ViewModels
         /// stick stops/starts steering at once instead of after the 2s autosave.</summary>
         public Action SteeringModeChangedCallback { get; set; }
 
+        /// <summary>Wired by MainWindow to write the edits of the pages to the
+        /// stored rows and settings now, for a change that reads them. The next
+        /// tick writes them otherwise, up to a quarter of a second
+        /// later.</summary>
+        public Action CommitEditsCallback { get; set; }
+
         private int _slotNumber;
         /// <summary>One-based sequential number among active slots, for display.</summary>
         public int SlotNumber
@@ -388,6 +394,10 @@ namespace PadForge.ViewModels
                     bool liveRetarget = !string.IsNullOrEmpty(fromWire)
                         && !string.IsNullOrEmpty(value)
                         && !string.Equals(fromWire, value, System.StringComparison.OrdinalIgnoreCase);
+                    // The stored rows move and fill below, and the page then
+                    // shows them again. An edit of the last tick is in them
+                    // first, or it would be lost.
+                    if (liveRetarget) CommitEditsCallback?.Invoke();
                     // An unknown stamp adopts this profile and moves nothing,
                     // the contract SettingsManager documents for it. Without
                     // the adopt a null stamp stayed null, and every later
@@ -409,7 +419,8 @@ namespace PadForge.ViewModels
                     bool bothLettered = Models2D.NintendoPreviewMap.IsLettered(value)
                         && Models2D.NintendoPreviewMap.IsLettered(fromWire);
                     // What the user cleared is read while the rows are still
-                    // the outgoing preset's, for the fill below.
+                    // the outgoing preset's, for the rows made below and for
+                    // the presets after this one.
                     var cleared = liveRetarget && _outputType is VirtualControllerType.Extended or VirtualControllerType.Nintendo
                         ? DeviceService.RowsTheUserCleared(PadIndex, _outputType, fromWire, _extendedConfig, value) : null;
                     if (liveRetarget
@@ -448,20 +459,21 @@ namespace PadForge.ViewModels
                         // over the truth.
                         if (liveRetarget)
                         {
-                            // Between a numbered preset and one with named
-                            // rows nothing moved above, so a device whose rows
-                            // are still the automap's is mapped again. The
-                            // config is the outgoing preset's until the sync
-                            // below.
-                            if (_outputType == VirtualControllerType.Extended
-                                && Models2D.NintendoPreviewMap.IsLettered(value)
-                                    != Models2D.NintendoPreviewMap.IsLettered(fromWire))
+                            // Nothing moved above unless both presets have
+                            // named rows. A numbered preset's rows follow how
+                            // many sticks and triggers it has, so a device
+                            // whose rows are still the automap's is mapped
+                            // again. The config is the outgoing preset's until
+                            // the sync below.
+                            ExtendedSlotConfig layout = null;
+                            if (_outputType == VirtualControllerType.Extended)
                             {
-                                var layout = new ExtendedSlotConfig();
+                                layout = new ExtendedSlotConfig();
                                 SeedExtendedConfigFromProfile(layout);
-                                DeviceService.MapUntouchedDevicesAgain(PadIndex, fromWire, _extendedConfig, value, layout);
+                                if (!bothLettered)
+                                    DeviceService.MapUntouchedDevicesAgain(PadIndex, fromWire, _extendedConfig, value, layout, cleared);
                             }
-                            DeviceService.FillEmptyAutoMappingsForSlot(PadIndex, _outputType, value, cleared);
+                            DeviceService.FillEmptyAutoMappingsForSlot(PadIndex, _outputType, value, cleared, layout);
                             SettingsService.RefreshMappingSetsFromLegacy();
                         }
 
@@ -530,17 +542,18 @@ namespace PadForge.ViewModels
         /// Populates ExtendedConfig's layout counts from the active HIDMaestro
         /// profile so the dynamic Extended mapping grid auto-sizes to match
         /// the profile's actual HID descriptor. Counts come from
-        /// HMProfile's v1.3.9 simple-view properties (StickCount /
-        /// TriggerCount) which derive from the profile's Layout block
-        /// when authored, falling back to the descriptor-shape classifier
-        /// otherwise. POVs come from HasHat; buttons from ButtonCount.
+        /// HMProfile's v1.3.9 simple view (the sticks through
+        /// HMaestroProfileCatalog.SticksOf, and TriggerCount), which derives
+        /// from the profile's Layout block when authored, falling back to the
+        /// descriptor-shape classifier otherwise. POVs come from HasHat;
+        /// buttons from ButtonCount.
         ///
         /// <para>The earlier <c>AxisCount / 2</c> formula assumed every
         /// profile fit the canonical "two sticks then trailing triggers"
         /// gamepad convention. That breaks on wheels (Logitech G25 reports
         /// 4 axes that are actually 1 stick + 2 triggers, not 2 + 0),
         /// flight sticks (1 stick + throttle, not 0.5 stick + ...), and
-        /// every other non-gamepad shape. v1.3.9's StickCount/TriggerCount
+        /// every other non-gamepad shape. v1.3.9's sticks and triggers
         /// account for the descriptor's role tags (HMSimpleStick is paired
         /// X+Y, HMSimpleTrigger is single-axis) so the row count finally
         /// matches the physical device.</para>
@@ -559,9 +572,13 @@ namespace PadForge.ViewModels
             => SeedExtendedConfigFromProfile(_extendedConfig);
 
         internal void SeedExtendedConfigFromProfile(ExtendedSlotConfig target)
+            => SeedExtendedConfigFromProfile(target, AvailableProfiles?.FirstOrDefault(p =>
+                string.Equals(p.Id, _profileId, System.StringComparison.OrdinalIgnoreCase)));
+
+        /// <summary>The same for a preset the slot does not have yet, as when
+        /// its type is about to change. Null leaves the target as it is.</summary>
+        internal static void SeedExtendedConfigFromProfile(ExtendedSlotConfig target, HIDMaestro.HMProfile profile)
         {
-            var profile = AvailableProfiles?.FirstOrDefault(p =>
-                string.Equals(p.Id, _profileId, System.StringComparison.OrdinalIgnoreCase));
             if (profile == null) return;
 
             // Triggers to zero FIRST. The two setters clamp against each
@@ -572,7 +589,7 @@ namespace PadForge.ViewModels
             // own ResetToDefaults and the page's apply both order it this way
             // for this reason.
             target.TriggerCount = 0;
-            target.ThumbstickCount = profile.StickCount;
+            target.ThumbstickCount = HMaestroProfileCatalog.SticksOf(profile).Count;
             target.TriggerCount = profile.TriggerCount;
             target.PovCount = profile.HasHat ? 1 : 0;
             int buttons = profile.ButtonCount;
@@ -1870,7 +1887,7 @@ namespace PadForge.ViewModels
         /// <summary>Slot-level InputChoice list for the macro trigger
         /// dropdown (#177): the subset of <see cref="SlotAvailableInputs"/>
         /// that converts to a <c>MacroItem.TriggerInputEntry</c> (raw
-        /// buttons, POV directions, gamepad-layout axes, touchpad click,
+        /// buttons, POV directions, axes and sliders, touchpad click,
         /// and touchpad gestures). Populated beside SlotAvailableInputs
         /// by <c>InputService.PopulateAvailableInputs</c>, so the same
         /// Touchpad group enable gates that govern the mapping picker
@@ -3132,6 +3149,8 @@ namespace PadForge.ViewModels
         /// </summary>
         public void RebuildMappings()
         {
+            // The press a row waits for would go into a row that is gone.
+            foreach (var row in Mappings) row.StopRecording(anySource: true);
             // A Clear names no row it drops, so the rows let go of the slot
             // here, as a row taken out alone does (OnMappingsChangedForList).
             foreach (var row in Mappings)
@@ -4235,7 +4254,7 @@ namespace PadForge.ViewModels
                 // A recording under way ends, as at a second press of Record,
                 // or the next press would replace the pick.
                 if (GyroAimEngageRecording) FireGyroAimEngageRecord();
-                GyroAimEngageButton = value.Descriptor ?? "";
+                GyroAimEngageButton = PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid);
                 GyroAimEngageDeviceGuid = value.DeviceGuid ?? "";
             }
         }
@@ -4278,9 +4297,11 @@ namespace PadForge.ViewModels
 
         // What the last press of Calibrate Magnetometer did, and for which
         // device: its capture runs, or was stored at this time, or was not.
-        private Guid _magCalDevice;
-        private bool _magCalRuns;
-        private DateTime? _magCalStored;
+        // A device has one capture whichever controller's page it was started
+        // on, so the pages share this.
+        private static Guid _magCalDevice;
+        private static bool _magCalRuns;
+        private static DateTime? _magCalStored;
         private bool IsMagCalDevice => _magCalDevice != Guid.Empty && _magCalDevice == SelectedMappedDevice?.InstanceGuid;
 
         /// <summary>True while the figure-8 magnetometer capture of the
@@ -4725,7 +4746,7 @@ namespace PadForge.ViewModels
             {
                 if (value == null) return;
                 if (LeftTriggerRouteActivatorRecording) FireLeftTriggerRouteActivatorRecord();
-                LeftTriggerRouteActivator = value.Descriptor ?? "";
+                LeftTriggerRouteActivator = PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid);
                 LeftTriggerRouteActivatorDeviceGuid = value.DeviceGuid ?? "";
             }
         }
@@ -4826,7 +4847,7 @@ namespace PadForge.ViewModels
             {
                 if (value == null) return;
                 if (RightTriggerRouteActivatorRecording) FireRightTriggerRouteActivatorRecord();
-                RightTriggerRouteActivator = value.Descriptor ?? "";
+                RightTriggerRouteActivator = PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid);
                 RightTriggerRouteActivatorDeviceGuid = value.DeviceGuid ?? "";
             }
         }
@@ -5667,8 +5688,6 @@ namespace PadForge.ViewModels
         public void ResetAllSettings()
         {
             Model3DAppearances = "";
-            KbmConfig.ResetToDefaults();
-            NotifyKbmSurfacesChanged();
             ResetDeadZoneSettings();
             LeftSensitivityCurveX = "0,0;1,1";
             LeftSensitivityCurveY = "0,0;1,1";
@@ -5702,6 +5721,11 @@ namespace PadForge.ViewModels
             // sounds go with them. A looping sound would be unstoppable.
             PadForge.Common.Input.SoundMacroService.StopSlot(PadIndex);
             Macros.Clear();
+            // So do the volume of those sounds and the devices the input
+            // pickers leave out. Both are the controller's, kept under its
+            // number outside every profile.
+            SoundMasterVolume = 100;
+            SetHiddenPickerDeviceKeys(null);
 
             // The slot's entire MappingSet is slot-scoped state and dies
             // with the slot. This used to scrub it one field at a time
@@ -5743,11 +5767,11 @@ namespace PadForge.ViewModels
             // Page navigation state is per-VC too. Without these, the next
             // VC created at this index opened straight onto the deleted
             // VC's tab (owner re-report 2026-08-02: "takes me to the
-            // mapping tab to the exact scrolled location"), and the stale
+            // mapping tab to the exact scrolled location") with its list
+            // still narrowed to what was searched for there, and the stale
             // MappingsViewLoaded let the grid-to-domain writer treat the
             // dead grid as a source of truth inside the delete window.
-            SelectedConfigTab = 0;
-            ResetSectionMemory();
+            TakePagePlace(FirstPagePlace);
             MappingsViewLoaded = false;
             // The ViewModel half of the shift-layer clear above. Menus,
             // rumble-audio and SOCD each get their reload here; layers had
@@ -5767,18 +5791,46 @@ namespace PadForge.ViewModels
             _perDeviceSlotConfigs.Clear();
             DeviceConfig = new DeviceSlotConfig();
 
-            // The two SLOT-owned configs, which no load mirror can reach. They
-            // persist under the slot index rather than the device, so a
-            // deleted slot's product string, identifiers, force-feedback flag
-            // and whole MIDI bundle survived the delete, and the next save
-            // wrote them under whatever new slot took that index. The app-wide
-            // reset already calls both for this reason; this path did not.
-            //
-            // At the tail, in place, and never by replacing the instance: the
-            // count setters fire rebuilds, the window above is already
-            // quiesced, and the instances are subscribed to once at startup.
-            MidiConfig.ResetToDefaults();
-            ExtendedConfig.ResetToDefaults();
+            // At the tail: the count setters fire rebuilds, and the window
+            // above is already quiesced.
+            ResetSlotOwnedConfigs();
+        }
+
+        /// <summary>Gives the page the Keyboard + Mouse, MIDI and layout
+        /// settings of a new controller of its type and preset. A controller
+        /// holds them under its number and not on a device, so no load mirror
+        /// reaches them, and the next controller at the number would have the
+        /// settings of the one before it. The layout is the preset's own:
+        /// a new controller of the type and the preset the page still has
+        /// changes neither, so nothing else would bring it.
+        /// <para>In place, and never by replacing an instance, which is
+        /// subscribed to once at startup. A page that has the settings already
+        /// raises nothing, so a profile change runs this for every number it
+        /// leaves without a controller.</para></summary>
+        internal void ResetSlotOwnedConfigs()
+        {
+            if (Changes(KbmConfig, KbmConfig.ResetToDefaults)) NotifyKbmSurfacesChanged();
+            if (Changes(MidiConfig, MidiConfig.ResetToDefaults) && _outputType == VirtualControllerType.Midi) RebuildMappings();
+            var layout = new ExtendedSlotConfig();
+            if (_outputType is VirtualControllerType.Extended or VirtualControllerType.Nintendo)
+            {
+                SeedExtendedConfigFromProfile(layout);
+                // As the preset's setter leaves it.
+                layout.Customize = string.Equals(_profileId, HMaestroProfileCatalog.CustomProfileId, System.StringComparison.Ordinal);
+            }
+            ExtendedConfig.TakeFrom(layout);
+        }
+
+        /// <summary>Whether <paramref name="write"/> changed a value of
+        /// <paramref name="config"/>.</summary>
+        private static bool Changes(System.ComponentModel.INotifyPropertyChanged config, System.Action write)
+        {
+            bool changed = false;
+            void Heard(object sender, System.ComponentModel.PropertyChangedEventArgs e) => changed = true;
+            config.PropertyChanged += Heard;
+            write();
+            config.PropertyChanged -= Heard;
+            return changed;
         }
 
         /// <summary>Audit 2026-07-18 (transition-to-empty): clears the
@@ -7055,7 +7107,7 @@ namespace PadForge.ViewModels
                 var cfg = DeviceConfig;
                 if (cfg == null) return;
                 if (MirrorEngageRecording) FireMirrorEngageRecord();
-                cfg.AudioMirrorEngageButton = value.Descriptor ?? "";
+                cfg.AudioMirrorEngageButton = PadForge.Common.Input.InputManager.PressPick(value.Descriptor, value.DeviceGuid);
                 cfg.AudioMirrorEngageDeviceGuid = value.DeviceGuid ?? "";
                 OnPropertyChanged(nameof(MirrorEngageSelectedInput));
             }
@@ -9064,6 +9116,12 @@ namespace PadForge.ViewModels
                 }
                 CurrentRecordingTarget = null;
             }
+            // A clear of every row on the Base layer is the user's word on each
+            // of them, the empty ones included, so nothing a device of the slot
+            // is still owed is filled after it. A shift layer's rows carry no
+            // default.
+            if (every && ActiveLayerMask == "Base" && DeviceService.CancelOwedMappingForSlot(PadIndex))
+                ConfigItemDirtyCallback?.Invoke();
 
             foreach (var m in cleared)
             {
@@ -9260,10 +9318,20 @@ namespace PadForge.ViewModels
                 if (!live) return;
             }
 
+            Views.PadPage.Recorder?.EndRunning();
             IsMapAllActive = true;
             MapAllCurrentIndex = 0;
             _mapAllCommand?.NotifyCanExecuteChanged();
             AdvanceMapAll();
+        }
+
+        /// <summary>Map All has asked the user for every row of the grid. On
+        /// the Base layer a later preset goes by the rows as they are then, and
+        /// by nothing cleared before
+        /// (<see cref="PadForge.Engine.Data.UserSetting.UnmappedInputs"/>).</summary>
+        private void ForgetUnmappedInputs()
+        {
+            if (ActiveLayerMask == "Base" && DeviceService.ForgetUnmappedInputs(PadIndex)) ConfigItemDirtyCallback?.Invoke();
         }
 
         private void AdvanceMapAll()
@@ -9272,6 +9340,7 @@ namespace PadForge.ViewModels
 
             if (MapAllCurrentIndex >= Mappings.Count)
             {
+                ForgetUnmappedInputs();
                 StopMapAll();
                 return;
             }
@@ -9300,10 +9369,8 @@ namespace PadForge.ViewModels
             if (mapping.HasNegDirection)
                 SelectedConfigTab = 0;
 
-            // Detect Y axis: standard controllers use "AxisY" in the setting name,
-            // custom Extended uses "Stick N Y" in the label (setting name is "RawAxisN").
-            bool isYAxis = mapping.TargetSettingName.Contains("AxisY")
-                        || mapping.TargetLabel.EndsWith(" Y", StringComparison.Ordinal);
+            // A Y axis asks for up first, which is its neg descriptor.
+            bool oppositeFirst = mapping.RecordsOppositeFirst;
 
             if (MapAllRecordingNeg)
             {
@@ -9311,10 +9378,10 @@ namespace PadForge.ViewModels
                 // X: second=left (neg). Y: second=down (pos, because NegateAxis inverts).
                 // Keep MapAllRecordingNeg=true until MapAllRecordRequested fires, so the
                 // handler can distinguish Y second phase from Y first phase.
-                string dirHint = isYAxis ? "(\u2193)" : "(\u2190)";
+                string dirHint = $"({mapping.WayOf(!oppositeFirst).Arrow})";
                 // Y: second phase targets pos descriptor (down in game).
                 // X: second phase targets neg descriptor (left).
-                string target = isYAxis ? mapping.TargetSettingName : mapping.NegSettingName;
+                string target = oppositeFirst ? mapping.TargetSettingName : mapping.NegSettingName;
                 MapAllCurrentTarget = target;
                 CurrentRecordingTarget = target;
                 MapAllPromptText = string.Format(Strings.Instance.Pad_MapPrompt_Format, $"{mapping.TargetLabel} {dirHint}") + $"  ({MapAllCurrentIndex + 1}/{Mappings.Count})";
@@ -9326,11 +9393,11 @@ namespace PadForge.ViewModels
                 {
                     // First phase: natural primary direction.
                     // X: first=right (pos). Y: first=up (neg, because NegateAxis inverts).
-                    suffix = isYAxis ? " (\u2191)" : " (\u2192)";
+                    suffix = $" ({mapping.WayOf(oppositeFirst).Arrow})";
                 }
                 // Y: first phase targets neg descriptor (up in game).
                 // X: first phase targets pos descriptor (right).
-                string target = (mapping.HasNegDirection && isYAxis) ? mapping.NegSettingName : mapping.TargetSettingName;
+                string target = oppositeFirst ? mapping.NegSettingName : mapping.TargetSettingName;
                 MapAllCurrentTarget = target;
                 CurrentRecordingTarget = target;
                 MapAllPromptText = string.Format(Strings.Instance.Pad_MapPrompt_Format, $"{mapping.TargetLabel}{suffix}") + $"  ({MapAllCurrentIndex + 1}/{Mappings.Count})";
@@ -9493,6 +9560,8 @@ namespace PadForge.ViewModels
         /// </summary>
         public void UpdateDeviceState(Gamepad gp)
         {
+            // Speed belongs to the cards of a Keyboard + Mouse controller.
+            bool hasSpeed = OutputType == VirtualControllerType.KeyboardMouse;
             DeviceRawLeftTrigger = gp.LeftTrigger;
             DeviceRawRightTrigger = gp.RightTrigger;
             DeviceLeftTrigger = gp.LeftTrigger / 65535.0;
@@ -9502,10 +9571,10 @@ namespace PadForge.ViewModels
             DeviceRawThumbLY = gp.ThumbLY;
             DeviceRawThumbRX = gp.ThumbRX;
             DeviceRawThumbRY = gp.ThumbRY;
-            DeviceThumbLX = (gp.ThumbLX - (double)short.MinValue) / 65535.0;
-            DeviceThumbLY = 1.0 - ((gp.ThumbLY - (double)short.MinValue) / 65535.0);
-            DeviceThumbRX = (gp.ThumbRX - (double)short.MinValue) / 65535.0;
-            DeviceThumbRY = 1.0 - ((gp.ThumbRY - (double)short.MinValue) / 65535.0);
+            DeviceThumbLX = PlaceOnAxis(gp.ThumbLX);
+            DeviceThumbLY = 1.0 - PlaceOnAxis(gp.ThumbLY);
+            DeviceThumbRX = PlaceOnAxis(gp.ThumbRX);
+            DeviceThumbRY = 1.0 - PlaceOnAxis(gp.ThumbRY);
 
             // Sync live values to dynamic config items (full processing pipeline for preview)
             if (StickConfigs.Count > 0)
@@ -9520,7 +9589,8 @@ namespace PadForge.ViewModels
                     LeftSensitivityCurveX, LeftSensitivityCurveY,
                     (DeadZoneShape)LeftDeadZoneShape,
                     StickConfigs[0].SupportsBoundaryCalibration
-                        ? BoundaryFromOffsetCenter(LeftThumbBoundaryMap, LeftCenterOffsetX, LeftCenterOffsetY) : null);
+                        ? BoundaryFromOffsetCenter(LeftThumbBoundaryMap, LeftCenterOffsetX, LeftCenterOffsetY) : null,
+                    speed: hasSpeed ? LeftStickSensitivity : 1.0);
                 StickConfigs[0].LiveX = lvx;
                 StickConfigs[0].LiveY = lvy;
                 StickConfigs[0].RawX = (short)Math.Clamp((lox - 0.5) * 2.0 * 32767, short.MinValue, short.MaxValue);
@@ -9547,9 +9617,10 @@ namespace PadForge.ViewModels
                     RightSensitivityCurveX, RightSensitivityCurveY,
                     (DeadZoneShape)RightDeadZoneShape,
                     StickConfigs[1].SupportsBoundaryCalibration
-                        ? BoundaryFromOffsetCenter(RightThumbBoundaryMap, RightCenterOffsetX, RightCenterOffsetY) : null);
+                        ? BoundaryFromOffsetCenter(RightThumbBoundaryMap, RightCenterOffsetX, RightCenterOffsetY) : null,
+                    speed: hasSpeed ? RightStickSensitivity : 1.0);
                 double rvx, rox, rvy, roy;
-                if (OutputType == VirtualControllerType.KeyboardMouse)
+                if (hasSpeed)
                 {
                     // The scroll wheel. Step 3 tunes its two ways apart, and a
                     // way at rest takes no center offset (ApplyScrollOffset).
@@ -9589,6 +9660,13 @@ namespace PadForge.ViewModels
             }
         }
 
+        /// <summary>A signed axis value as a place from 0 to 1. The middle of
+        /// the two ends lies between two values, and a stick at rest reads 0,
+        /// so 0 is the middle. A place beside it is a push to the anti-dead
+        /// zone, which lifts every push, and the engine sends none.</summary>
+        private static double PlaceOnAxis(short value)
+            => value == 0 ? 0.5 : (value - (double)short.MinValue) / 65535.0;
+
         /// <summary>The boundary as Step 3 reads it, seen from the stick's
         /// offset center. The offsets are the page's percentages, in the frame
         /// the map was captured in.</summary>
@@ -9599,6 +9677,9 @@ namespace PadForge.ViewModels
         /// <summary>
         /// Processes both stick axes together through the shape-aware deadzone pipeline.
         /// Uses the same algorithms as Step3's ApplyDeadZone for preview consistency.
+        /// <paramref name="speed"/> is the factor Step 3 puts on the pair at the
+        /// end (ApplyKbmStickSpeed). The numbers and the dot take it too, and
+        /// stop at a full push.
         /// </summary>
         private static (double visualX, double outputX, double visualY, double outputY)
             ProcessStickForPreview(
@@ -9610,8 +9691,17 @@ namespace PadForge.ViewModels
                 string curveX, string curveY,
                 DeadZoneShape shape,
                 double[] boundaryLut = null,
-                bool boundaryMapInInputFrame = false)
+                bool boundaryMapInInputFrame = false,
+                double speed = 1.0)
         {
+            // How much farther the dot goes for the speed. The pair stops at
+            // the rim together, so a fast diagonal keeps its direction.
+            double DotSpeed(double x, double y)
+            {
+                double reach = Math.Sqrt(x * x + y * y);
+                return speed <= 1.0 || reach <= 0 ? speed : Math.Max(1.0, Math.Min(speed, 1.0 / reach));
+            }
+
             // Convert to signed [-1, 1]. Step 3 clamps the axis after its
             // center offset, so the preview does as well.
             double sx = Math.Clamp((adjNormX - 0.5) * 2.0, -1.0, 1.0);
@@ -9681,8 +9771,11 @@ namespace PadForge.ViewModels
                 double oAx = PostDzForPreview(remAxC, antiDeadZoneX, linear, remAxC);
                 double oAy = PostDzForPreview(remAyC, antiDeadZoneY, linear, remAyC);
 
-                double outPosX = Math.Clamp(0.5 + signX * oAx * 0.5, 0.0, 1.0);
-                double outPosY = Math.Clamp(0.5 + signY * oAy * 0.5, 0.0, 1.0);
+                double outPosX = Math.Clamp(0.5 + signX * oAx * speed * 0.5, 0.0, 1.0);
+                double outPosY = Math.Clamp(0.5 + signY * oAy * speed * 0.5, 0.0, 1.0);
+                double dotAxial = DotSpeed(oAx, oAy);
+                oAx *= dotAxial;
+                oAy *= dotAxial;
 
                 // Visual: each axis jumps to its DZ boundary, scales outward.
                 // In the cross arms, the zeroed axis stays at center (snapped to axis).
@@ -9742,8 +9835,13 @@ namespace PadForge.ViewModels
             double outX = PostDzForPreview(remCx, antiDeadZoneX * rampFactor, linear, pairMag);
             double outY = PostDzForPreview(remCy, antiDeadZoneY * rampFactor, linear, pairMag);
 
-            double outputPosX = Math.Clamp(0.5 + signX * outX * 0.5, 0.0, 1.0);
-            double outputPosY = Math.Clamp(0.5 + signY * outY * 0.5, 0.0, 1.0);
+            double outputPosX = Math.Clamp(0.5 + signX * outX * speed * 0.5, 0.0, 1.0);
+            double outputPosY = Math.Clamp(0.5 + signY * outY * speed * 0.5, 0.0, 1.0);
+            double dotSpeed = DotSpeed(outX, outY);
+            outX *= dotSpeed;
+            outY *= dotSpeed;
+            double dotPosX = Math.Clamp(0.5 + signX * outX * 0.5, 0.0, 1.0);
+            double dotPosY = Math.Clamp(0.5 + signY * outY * 0.5, 0.0, 1.0);
 
             // ── Shape-specific visual mapping ──
             // Principle: dot at center inside red zones, axis-constrained in yellow zones,
@@ -9757,8 +9855,8 @@ namespace PadForge.ViewModels
             {
                 bool xZeroed = magX < dzXn * magY;
                 bool yZeroed = magY < dzYn * magX;
-                double visX = xZeroed ? 0.5 : outputPosX;
-                double visY = yZeroed ? 0.5 : outputPosY;
+                double visX = xZeroed ? 0.5 : dotPosX;
+                double visY = yZeroed ? 0.5 : dotPosY;
                 return (visX, outputPosX, visY, outputPosY);
             }
 
@@ -9856,7 +9954,7 @@ namespace PadForge.ViewModels
 
             // ── Radial (non-scaled): output position directly ──
             // Natural boundary jump: raw magnitude at DZ edge ≈ DZ radius.
-            return (outputPosX, outputPosX, outputPosY, outputPosY);
+            return (dotPosX, outputPosX, dotPosY, outputPosY);
         }
 
         /// <summary>Preview twin of the engine's ApplyPostDeadZone (#330):
@@ -10215,8 +10313,8 @@ namespace PadForge.ViewModels
                 if (hasX) stick.HardwareRawX = hwAxes[stick.AxisXIndex];
                 if (hasY) stick.HardwareRawY = hwAxes[stick.AxisYIndex];
 
-                double normX = hasX ? (hwAxes[stick.AxisXIndex] - (double)short.MinValue) / 65535.0 : 0.5;
-                double normY = hasY ? (hwAxes[stick.AxisYIndex] - (double)short.MinValue) / 65535.0 : 0.5;
+                double normX = hasX ? PlaceOnAxis(hwAxes[stick.AxisXIndex]) : 0.5;
+                double normY = hasY ? PlaceOnAxis(hwAxes[stick.AxisYIndex]) : 0.5;
 
                 // Cold input dot: raw hardware position, no offset (sibling of
                 // the gamepad path in UpdateDeviceState). This path never wrote

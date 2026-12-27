@@ -3005,7 +3005,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tewali ssirini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} terina ssirini eyungiddwako.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tewali kifaananyi</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tesobodde ku-encode kifaananyi. Bw'eba erina Windows N edition, teeka Media Feature Pack ku PC eyo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tesobodde kukola kifaananyi. Bw'eba erina Windows N edition, teeka Media Feature Pack ku PC eyo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Ekifaananyi kiwedde</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC eno tesobola kukiraga</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows yennyini eya vidiyo za H.264 tekola wano. Ku Windows N edition, teekamu Media Feature Pack.</value></data>
@@ -3130,4 +3130,6 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Engeri buli ddoboozi gye lyeyongera okuva ku kukankana okusinga obunafu okutuuka ku kukankana okusinga amaanyi. 1 lukoloboze lugolokofu. Emiwendo egya wansi gyongera amaanyi g'okukankana okunafu n'okwa wakati, ne gireka okukankana okujjuvu nga bwe kuli.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Zzaawo curve y'okwanukula</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ekifulumya eddoboozi, channels, gain, amaanyi agasembayo obutono, curve y'okwanukula, eddoboozi lya buli motor</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mu kukwata, kiizi z'ennukuta n'ez'ennamba ezitasomebwa kugatta, macro oba nsengeka ndala yonna ziwandiikibwa zonna nga kiizi emu, nga buli kunyiga kuwandiikibwa mu budde bwakwo. Kiizi endala zonna, ne buli kiizi esomebwa okugatta, macro oba ensengeka endala, ziwandiikibwa nga bwe zinyigiddwa.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Oludda lumu lwokka olw'olunyiriri luno lwe luteekeddwako ekiyingizibwa. Nyiga okugattako ekiyingizibwa kye kimu nate ku ludda olulala.</value></data>
 </root>

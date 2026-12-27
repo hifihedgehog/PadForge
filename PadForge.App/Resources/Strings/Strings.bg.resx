@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Докато двигателят работи, държи в паметта последната минута от онова, което съдържа един запис, за проблем, който се появява веднъж вечер. „Запази последните 60 секунди“ я отваря, за да я прочетете, преди да я запазите.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Запази последните 60 секунди</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Записване на въведените букви и цифри като един клавиш</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Записът записва буквените и цифровите клавиши, които никое съпоставяне или макрос не чете, като един клавиш, всяко натискане в своето време. Всеки друг клавиш и всеки клавиш, който съпоставяне или макрос чете, се записва както е натиснат.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Записът записва буквените и цифровите клавиши, които никое съпоставяне, макрос или друга настройка не чете, като един клавиш, всяко натискане в своето време. Всеки друг клавиш и всеки клавиш, който съпоставяне, макрос или друга настройка чете, се записва както е натиснат.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Какво да се записва, последните 60 секунди, въведените букви</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Запази моментна снимка</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, вашите устройства и настройки такива, каквито са сега, през същия преглед.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Този от A и B, който е отклонен по-силно, със знака му</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Изберете източника от което и да е устройство, назначено към този слот.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Противоположна посока</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Съпоставена е само положителната (+) посока на тази ос на стика. Щракнете, за да добавите втори, обърнат източник за отрицателната (−) посока.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Съпоставена е само едната посока на този ред. Щракнете, за да добавите същия вход още веднъж за противоположната посока.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Първи източник</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Втори източник</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Трети източник</value></data>
@@ -7326,7 +7326,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Няма дисплей</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Към {0} не е свързан дисплей.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Няма картина</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можа да кодира картината. Ако там Windows е издание N, инсталирайте на него Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можа да създаде картината. Ако там Windows е издание N, инсталирайте на него Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Картината приключи</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Този компютър не може да я покаже</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Собственият декодер на Windows за видео H.264 не работи тук. При издание N на Windows инсталирайте Media Feature Pack.</value></data>

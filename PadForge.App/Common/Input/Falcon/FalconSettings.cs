@@ -107,9 +107,9 @@ namespace PadForge.Common.Input.Falcon
     /// The game's force for one Falcon at one poll (issue #521): the slot's
     /// motors after PadForge's strength, motor swap, audio mix and trigger
     /// fold, with the Overall strength taken back out so the force model can
-    /// apply it to newtons, and the directional or condition effect an
-    /// Extended slot's game is playing. Immutable, so the haptic thread reads
-    /// it without a lock.
+    /// apply it to newtons, and the force and the condition effect an Extended
+    /// slot's game is playing. Immutable, so the haptic thread reads it
+    /// without a lock.
     /// </summary>
     internal sealed class FalconGameForce
     {
@@ -120,6 +120,7 @@ namespace PadForge.Common.Input.Falcon
         public double Light { get; }
 
         public bool HasEffect { get; }
+        /// <summary>The force's kind.</summary>
         public uint EffectType { get; }
         /// <summary>Signed, -1 to 1, with the game's device gain applied.</summary>
         public double Magnitude { get; }
@@ -129,13 +130,17 @@ namespace PadForge.Common.Input.Falcon
         public uint PeriodMs { get; }
         /// <summary>The offset has the game's device gain applied.</summary>
         public WavePlacement WavePlacement { get; }
+        /// <summary>The kind of the condition effect that plays beside the
+        /// force, or 0 without one.</summary>
+        public uint ConditionType { get; }
         /// <summary>Condition axes, X then Y, with the game's device gain
         /// in <see cref="ConditionGain"/>. Null without a condition.</summary>
         public ConditionAxisData[] Axes { get; }
         public double ConditionGain { get; }
 
         public FalconGameForce(double heavy, double light, bool hasEffect, uint effectType, double magnitude,
-            double directionRad, uint periodMs, ConditionAxisData[] axes, double conditionGain, WavePlacement placement = default)
+            double directionRad, uint periodMs, ConditionAxisData[] axes, double conditionGain, WavePlacement placement = default,
+            uint conditionType = 0)
         {
             Heavy = Math.Clamp(heavy, 0, 1);
             Light = Math.Clamp(light, 0, 1);
@@ -147,15 +152,15 @@ namespace PadForge.Common.Input.Falcon
             WavePlacement = placement;
             Axes = axes;
             ConditionGain = Math.Clamp(conditionGain, 0, 1);
+            if (conditionType == 0 && ForceFeedbackState.IsConditionEffect(effectType)) conditionType = effectType;
+            ConditionType = axes != null && axes.Length > 0 ? conditionType : 0;
         }
 
-        public bool IsCondition => HasEffect && Axes != null && Axes.Length > 0
-            && EffectType is FfbEffectTypes.Spring or FfbEffectTypes.Damper
-                or FfbEffectTypes.Inertia or FfbEffectTypes.Friction;
+        public bool IsCondition => HasEffect && ConditionType != 0;
 
         /// <summary>A game's spring plays, which takes the place of the
         /// Joystick feel's centering spring.</summary>
-        public bool GameSpring => IsCondition && EffectType == FfbEffectTypes.Spring;
+        public bool GameSpring => IsCondition && ConditionType == FfbEffectTypes.Spring;
 
         /// <summary>The snapshot for a combined vibration, the copy-out Step 2
         /// makes for every direct writer. <paramref name="overall"/> is the
@@ -166,21 +171,29 @@ namespace PadForge.Common.Input.Falcon
             double unscale = overall > 0.001 ? 1.0 / overall : 0.0;
             double heavy = left / 65535.0 * unscale;
             double light = right / 65535.0 * unscale;
-            bool condition = v.HasConditionData && v.ConditionAxisCount > 0 && v.ConditionAxes != null
-                && v.EffectType is FfbEffectTypes.Spring or FfbEffectTypes.Damper
-                    or FfbEffectTypes.Inertia or FfbEffectTypes.Friction;
+            var force = v.HasDirectionalData
+                ? new ForceEffect(v.EffectType, v.SignedMagnitude, v.Direction, v.Period, v.WavePlacement) : default;
+            uint condition = 0;
             ConditionAxisData[] axes = null;
-            if (condition)
+            if (v.HasConditionData && v.ConditionAxisCount > 0 && v.ConditionAxes != null)
             {
-                axes = new ConditionAxisData[Math.Min(v.ConditionAxisCount, v.ConditionAxes.Length)];
-                Array.Copy(v.ConditionAxes, axes, axes.Length);
+                // Beside names the condition effect's kind and the force that
+                // plays with it. A frame that names none is from a PC of an
+                // earlier version and has the strongest effect alone.
+                condition = v.Beside.ConditionType;
+                if (condition != 0) force = v.Beside.Force;
+                else if (ForceFeedbackState.IsConditionEffect(v.EffectType)) (condition, force) = (v.EffectType, default);
+                if (condition != 0)
+                {
+                    axes = new ConditionAxisData[Math.Min(v.ConditionAxisCount, v.ConditionAxes.Length)];
+                    Array.Copy(v.ConditionAxes, axes, axes.Length);
+                }
             }
-            bool has = condition || v.HasDirectionalData;
             double gain = v.DeviceGain / 255.0;
-            return new FalconGameForce(heavy, light, has, has ? v.EffectType : 0,
-                v.SignedMagnitude / 10000.0 * gain,
-                v.Direction / 32767.0 * 2.0 * Math.PI, v.Period, axes, gain,
-                v.WavePlacement with { Offset = (short)(v.WavePlacement.Offset * gain) });
+            return new FalconGameForce(heavy, light, condition != 0 || v.HasDirectionalData, force.EffectType,
+                force.SignedMagnitude / 10000.0 * gain,
+                force.Direction / 32767.0 * 2.0 * Math.PI, force.Period, axes, gain,
+                force.WavePlacement with { Offset = (short)(force.WavePlacement.Offset * gain) }, condition);
         }
     }
 }

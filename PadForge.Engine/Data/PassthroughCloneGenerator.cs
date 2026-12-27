@@ -29,7 +29,9 @@ namespace PadForge.Engine.Data
     /// axis layout (<c>ExtendedSlotConfig.ComputeAxisLayout</c>, replicated
     /// below) places trigger slots at the same flat indices the gamepad uses,
     /// so identity holds there too: a standard 6-axis pad clones as
-    /// RawAxis0..5 ← Axis 0..5 with 2 and 5 as triggers.</para>
+    /// RawAxis0..5 ← Axis 0..5 with 2 and 5 as triggers. Force Raw Joystick
+    /// Mode reads a gamepad by the joystick's numbers, and it clones as a raw
+    /// device then.</para>
     ///
     /// <para>Extended tops out at 8 axes, 128 buttons, and 4 POVs (DirectInput
     /// limits); anything the device exposes beyond those caps is reported as
@@ -106,13 +108,16 @@ namespace PadForge.Engine.Data
         /// <summary>
         /// Builds the identity clone for <paramref name="ud"/>. Never returns null;
         /// a device with no inputs yields an empty layout and no rows.
+        /// <paramref name="rawNumbers"/> holds the joystick's own inputs while
+        /// Force Raw Joystick Mode reads the device by them
+        /// (<c>MappingDisplayResolver.RawModeObjects</c>), and is null otherwise.
         /// </summary>
-        public static CloneResult Generate(UserDevice ud)
+        public static CloneResult Generate(UserDevice ud, DeviceObjectItem[] rawNumbers = null)
         {
             var result = new CloneResult();
             if (ud == null) return result;
 
-            EnumerateInputs(ud, out var axisDescriptors, out var triggerDescriptors,
+            EnumerateInputs(ud, rawNumbers, out var axisDescriptors, out var triggerDescriptors,
                 out var buttonDescriptors, out var povInputIndices);
 
             // ── Axes → Extended stick + trigger slots ──
@@ -194,16 +199,18 @@ namespace PadForge.Engine.Data
 
         /// <summary>
         /// Produces the ordered source-descriptor lists the clone maps from,
-        /// mirroring <c>MappingDisplayResolver.BuildInputChoices</c>: when the
-        /// device has enumerated <see cref="UserDevice.DeviceObjects"/> they drive
-        /// the order and indices (axes, then sliders, then buttons, then hats);
+        /// mirroring <c>MappingDisplayResolver.BuildInputChoices</c>: the
+        /// joystick's own numbers when they are given, or the device's enumerated
+        /// <see cref="UserDevice.DeviceObjects"/>, drive the order and indices
+        /// (axes, then sliders, then buttons, then hats);
         /// otherwise the capability counts are the fallback. Gamepad trigger axes
         /// (positions 2 and 5) split into their own list so they land on Extended
-        /// trigger slots. Kept in the Engine so the generator is unit-testable
-        /// without the App layer.
+        /// trigger slots, and a joystick's own numbers have none. Kept in the
+        /// Engine so the generator is unit-testable without the App layer.
         /// </summary>
         internal static void EnumerateInputs(
             UserDevice ud,
+            DeviceObjectItem[] rawNumbers,
             out List<string> axisDescriptors,
             out List<string> triggerDescriptors,
             out List<string> buttonDescriptors,
@@ -215,24 +222,25 @@ namespace PadForge.Engine.Data
             povInputIndices = new List<int>();
             if (ud == null) return;
 
-            if (ud.DeviceObjects != null && ud.DeviceObjects.Length > 0)
+            var objects = rawNumbers ?? ud.DeviceObjects;
+            if (objects != null && objects.Length > 0)
             {
                 // Axes first (non-slider), then sliders. Both feed Extended axes.
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                 {
                     if (obj == null || !obj.IsAxis || obj.IsSlider) continue;
-                    if (IsGamepadTriggerAxis(ud, obj.InputIndex))
+                    if (rawNumbers == null && IsGamepadTriggerAxis(ud, obj.InputIndex))
                         triggerDescriptors.Add($"Axis {obj.InputIndex}");
                     else
                         axisDescriptors.Add($"Axis {obj.InputIndex}");
                 }
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                     if (obj != null && obj.IsSlider)
                         axisDescriptors.Add($"Slider {obj.InputIndex}");
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                     if (obj != null && obj.IsButton)
                         buttonDescriptors.Add($"Button {obj.InputIndex}");
-                foreach (var obj in ud.DeviceObjects)
+                foreach (var obj in objects)
                     if (obj != null && obj.IsPov)
                         povInputIndices.Add(obj.InputIndex);
                 return;

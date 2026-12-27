@@ -302,7 +302,13 @@ namespace PadForge.Views
         /// canceling or timing out left the shortcut with no trigger at all.</summary>
         private TriggerButtonEntry[] _preRecordEntries;
         private Dictionary<Guid, int[]> _recordAxisBaselines;
+        /// <summary>The wheels of the mice that are connected.</summary>
+        private RecordedWheel _recordWheel;
         private const float AxisRecordDeltaThreshold = 0.25f;
+        /// <summary>How far a mouse's wheel turns before it is recorded, and
+        /// the shortcut's point from the middle: a little over half a
+        /// notch.</summary>
+        private const float WheelDelta = RecordedWheel.Threshold / 65535f;
         private DateTime _recordStartTime;
         private const double RecordTimeoutSeconds = 5;
 
@@ -324,13 +330,15 @@ namespace PadForge.Views
                 return;
             }
 
-            // Cancel any in-progress recording on another shortcut.
+            // Cancel any in-progress recording on another shortcut, and end
+            // one of another recorder.
             if (_recordingShortcut != null)
                 CancelRecording();
+            OneRecording.Begin(StopRecording);
 
             _recordingShortcut = shortcut;
             _lastRecordedEntries = null;
-            _recordedCombo = new RecordedCombo<TriggerButtonEntry>(IsPartOf);
+            _recordedCombo = new RecordedCombo<TriggerButtonEntry>(IsTheRecorded, input => input.PovIndex < 0 ? -1 : input.PovAngle);
             _preRecordEntries = shortcut.Data.TriggerEntries;
             shortcut.IsRecording = true;
             shortcut.Data.TriggerEntries = null;
@@ -347,6 +355,9 @@ namespace PadForge.Views
                         if (ud.IsOnline && ud.InputState?.Axis != null)
                             _recordAxisBaselines[ud.InstanceGuid] = (int[])ud.InputState.Axis.Clone();
                     }
+                    var picked = shortcut.Data.TriggerDeviceGuid;
+                    _recordWheel = new RecordedWheel(devices, device => device.CapType == PadForge.Engine.InputDeviceType.Keyboard
+                        && (picked == Guid.Empty || device.InstanceGuid == picked));
                 }
             }
 
@@ -359,13 +370,11 @@ namespace PadForge.Views
         }
 
         /// <summary>Whether an input held now is a recorded one: the same
-        /// button, axis and way, or hat and direction, on the same
-        /// device.</summary>
-        private static bool IsPartOf(TriggerButtonEntry held, TriggerButtonEntry recorded)
+        /// button, axis and way, or hat, on the same device.</summary>
+        private static bool IsTheRecorded(TriggerButtonEntry held, TriggerButtonEntry recorded)
             => held.DeviceInstanceGuid == recorded.DeviceInstanceGuid
                && held.IsAxis == recorded.IsAxis && held.AxisIndex == recorded.AxisIndex && held.AxisDirection == recorded.AxisDirection
-               && held.ButtonIndex == recorded.ButtonIndex && held.PovIndex == recorded.PovIndex
-               && (held.PovIndex < 0 || RecordedHat.IsPartOf(held.PovAngle, recorded.PovAngle));
+               && held.ButtonIndex == recorded.ButtonIndex && held.PovIndex == recorded.PovIndex;
 
         private void StopRecording()
         {
@@ -393,6 +402,8 @@ namespace PadForge.Views
             _recordingShortcut = null;
             _lastRecordedEntries = null;
             _recordAxisBaselines = null;
+            _recordWheel?.Dispose();
+            _recordWheel = null;
             InputService?.SetSuppressGlobalMacros(false);
         }
 
@@ -446,7 +457,7 @@ namespace PadForge.Views
                     {
                         if (buttons[i])
                         {
-                            if (i == 0 && ud.IsMouse && RecordedClick.IsOnAButtonOf(_recordingShortcut)) continue;
+                            if (RecordedClick.Is(ud, i, _recordingShortcut) || RecordedAny.IsBesideItsOwn(ud, buttons, i)) continue;
                             entries.Add(new TriggerButtonEntry
                             {
                                 ButtonIndex = i,
@@ -493,9 +504,10 @@ namespace PadForge.Views
                             if (i >= axes.Length || i >= baseline.Length) continue;
                             // The way of the pointer to Stop is no input.
                             if (ud.IsMouse && i < 2) continue;
-                            float rawDelta = (axes[i] - baseline[i]) / 65535f;
+                            bool wheel = ud.IsMouse && i == RecordedWheel.Axis;
+                            float rawDelta = (wheel ? _recordWheel?.Take(ud.InstanceGuid, ud.InputState) ?? 0 : axes[i] - baseline[i]) / 65535f;
                             float absDelta = Math.Abs(rawDelta);
-                            if (absDelta >= AxisRecordDeltaThreshold)
+                            if (absDelta >= (wheel ? WheelDelta : AxisRecordDeltaThreshold))
                             {
                                 // Determine direction from baseline movement.
                                 var direction = rawDelta > 0
@@ -508,8 +520,11 @@ namespace PadForge.Views
                                 // This ensures the center rest position (~0.5) doesn't trigger.
                                 // A trigger rests at 0, so one recorded with a light pull fires
                                 // from a light pull, and from 0.6 at the latest. A wheel's pedal
-                                // can read as the center until it is first touched.
-                                float triggerThreshold = direction == AxisTriggerDirection.Positive
+                                // can read as the center until it is first touched. A mouse's
+                                // wheel fires from one notch, and may have gone back already.
+                                float triggerThreshold = wheel
+                                    ? 0.5f + Math.Sign(rawDelta) * WheelDelta
+                                    : direction == AxisTriggerDirection.Positive
                                     ? PadForge.Common.Input.InputManager.AxisRestsAtZero("Axis " + i, ud)
                                         ? Math.Min(0.6f, currentNormalized - 0.05f)
                                         : Math.Max(0.6f, currentNormalized - 0.05f)   // Must be well above center
@@ -536,7 +551,7 @@ namespace PadForge.Views
             // point lies there or beyond.
             foreach (var held in entries)
                 if (held.IsAxis && held.AxisDirection == AxisTriggerDirection.Positive && held.AxisThreshold <= 0.6f
-                    && combo.Find(k => IsPartOf(held, k)) is { } kept && kept.AxisThreshold < held.AxisThreshold)
+                    && combo.Find(k => IsTheRecorded(held, k)) is { } kept && kept.AxisThreshold < held.AxisThreshold)
                     kept.AxisThreshold = held.AxisThreshold;
             if (entries.Count > 0)
             {
@@ -564,6 +579,8 @@ namespace PadForge.Views
             _recordingShortcut?.CancelRecording();
             _recordingShortcut = null;
             _recordAxisBaselines = null;
+            _recordWheel?.Dispose();
+            _recordWheel = null;
             InputService?.SetSuppressGlobalMacros(false);
         }
     }

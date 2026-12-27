@@ -13,7 +13,9 @@ namespace PadForge.Common.Recording
         /// words, a device read through SDL's gamepad layout by that layout,
         /// and any other device by its controls' numbers. A device that is
         /// no SDL device and reports itself as a gamepad uses the gamepad
-        /// layout too, as Automation's rests do (AutomationDevices.RestOf).</summary>
+        /// layout too, as Automation's rests do (AutomationDevices.RestOf),
+        /// and so does a gamepad that is away, unless Force Raw Joystick Mode
+        /// reads it by its joystick's numbers.</summary>
         internal static RecordingControlKind Of(UserDevice device)
         {
             if (device == null) return RecordingControlKind.Generic;
@@ -22,7 +24,7 @@ namespace PadForge.Common.Recording
             var live = device.Device;
             bool gamepad = live is SdlDeviceWrapper wrapper
                 ? wrapper.GamepadHandle != IntPtr.Zero && !device.ForceRawJoystickMode
-                : device.CapType == InputDeviceType.Gamepad;
+                : device.CapType == InputDeviceType.Gamepad && !MappingDisplayResolver.ReadsJoystickNumbers(device);
             return gamepad ? RecordingControlKind.Gamepad : RecordingControlKind.Generic;
         }
 

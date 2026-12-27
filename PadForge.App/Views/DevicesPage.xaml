@@ -1045,7 +1045,7 @@
                                                        Click="IdentifyDevice_Click"
                                                        Content="{Binding Pad_TestRumble, Source={x:Static strings:Strings.Instance}}"
                                                        ToolTip="{Binding Devices_IdentifyTooltip, Source={x:Static strings:Strings.Instance}}"
-                                                       Visibility="{Binding SelectedDevice.HasRumble, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       Visibility="{Binding SelectedDevice.CanTestRumble, Converter={StaticResource BoolToVisibilityConverter}}"
                                                        AutomationProperties.AutomationId="Devices_TestRumble">
                                                 <ui:Button.Icon>
                                                     <controls:DecorativeStrokeIcon Data="{StaticResource SectionRumbleGeometry}" Size="14" StrokeWidth="1.8"/>

@@ -4090,7 +4090,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ga go sekrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ga e na sekrini se se kgokagantšwego.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ga go seswantšho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga se ya kgona go encode seswantšho. Ge e na le kgatišo ya N ya Windows, tsenya Media Feature Pack moo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga se ya kgona go dira seswantšho. Ge e na le kgatišo ya N ya Windows, tsenya Media Feature Pack moo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Seswantšho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ye ga e kgone go se bontšha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ka boyona ya bidio ya H.264 ga e šome mo. Go kgatišo ya N ya Windows, tsenya Media Feature Pack.</value></data>
@@ -4178,4 +4178,6 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ka fao modumo o mongwe le o mongwe o golago ka gona go tloga go rumble ye e fokolago kudu go fihla go ye matla kudu. 1 ke mothaladi wo o otlologilego. Dipalo tša ka fase di dira gore rumble ye e fokolago le ya magareng di be le maatla go feta, gomme di tlogela rumble ka botlalo bjalo ka ge e le.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Bušetša kgokolo ya karabelo</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Sedirišwa sa go bapala modumo, dikanale, maatla, tšweletšo ya bonnyane, kgokolo ya karabelo, modumo wa motor ye nngwe le ye nngwe</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Dikhii tša ditlhaka le dinomoro tšeo di sa balwego ke mapping, macro goba peakanyo ye nngwe, rekhoto e di ngwala bjalo ka khii e tee, go tobetša go gongwe le go gongwe ka nako ya gona. Dikhii tše dingwe ka moka, le khii ye nngwe le ye nngwe yeo e balwago ke mapping, macro goba peakanyo ye nngwe, di ngwalwa ka moo di tobeditšwego ka gona.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ke tšhupatsela e tee fela ya mothaladi wo yeo e mapilwego. Klika go oketša tsenyo yona yeo gape bakeng sa tšhupatsela ye e lwantšhanago.</value></data>
 </root>

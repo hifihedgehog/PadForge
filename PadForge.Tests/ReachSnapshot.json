@@ -3644,6 +3644,7 @@
   "Views/RegisterVoicePhraseDialog.xaml \u003CButton\u003E name:RegisterBtn = Free",
   "Views/RegisterVoicePhraseDialog.xaml \u003CListBox\u003E name:PhraseListBox = Free",
   "Views/RegisterVoicePhraseDialog.xaml \u003CTextBlock\u003E Text:Phrase = Free",
+  "Views/RegisterVoicePhraseDialog.xaml \u003CTextBlock\u003E Text:Unheard = Free",
   "Views/RegisterVoicePhraseDialog.xaml \u003CTextBlock\u003E Text:Name = Free",
   "Views/RegisterVoicePhraseDialog.xaml \u003CButton\u003E content:Common_Remove = Free",
   "Views/RegisterVoicePhraseDialog.xaml \u003CCheckBox\u003E name:EnabledBox = Free",

@@ -146,6 +146,14 @@ namespace PadForge.Common.Input
         /// Command: <c>[slot&lt;&lt;4|1] 08 [TRANSLATE_FORCE] …</c>, disable
         /// flips byte[0] to <c>(slot&lt;&lt;4|3)</c>.</summary>
         public static bool WriteWheelConstantForce(string devicePath, int levelS16, ushort pid)
+            => RawHidOutput.Write(devicePath, BuildWheelReport(ConstantCommand(levelS16, pid)));
+
+        /// <summary>The next level of a constant force, sent without a wait
+        /// (RawHidOutput.Start).</summary>
+        public static RawHidOutput.Started StartWheelConstantForce(string devicePath, int levelS16, ushort pid)
+            => RawHidOutput.Start(devicePath, BuildWheelReport(ConstantCommand(levelS16, pid)));
+
+        private static byte[] ConstantCommand(int levelS16, ushort pid)
         {
             const int slot = 0;
             byte[] cmd = new byte[7];
@@ -174,7 +182,7 @@ namespace PadForge.Common.Input
                     cmd[2] = TranslateForce(levelS16); // TRANSLATE_FORCE(level, 8)
                 }
             }
-            return RawHidOutput.Write(devicePath, BuildWheelReport(cmd));
+            return cmd;
         }
 
         // ── Wheel condition effects: spring (slot 1, cmd 0x0b) / damper +

@@ -9,7 +9,8 @@ namespace PadForge.Engine.Common.Mapping
     /// Toggle, Rapid Trigger, and the steering and flick kinds) and for the
     /// Mouse Travel input, which holds a position.
     /// Lives on the polling-thread side of Step 3; cleared on profile
-    /// switch and on app restart.
+    /// switch and on app restart, and moved along with a controller that gets
+    /// another number (<see cref="MoveSlot"/>).
     ///
     /// <para>
     /// Stateless source kinds (Direct, InvertOnHold) do not allocate
@@ -96,7 +97,9 @@ namespace PadForge.Engine.Common.Mapping
         /// <summary>Lock-edge transition reported to the lock-feedback layer.</summary>
         public enum LockEdge : byte { None, Enter, Exit }
         private enum LockSide : byte { None, Left, Right }
-        private struct WindingState { public double AngleDeg; public double LastX, LastY; }
+        // Device is the controller that winds the wheel, and the Last fields
+        // and Seq are its last read and that read's frame.
+        private struct WindingState { public double AngleDeg; public double LastX, LastY, LastLen; public long Seq; public string Device; }
         private struct LockState { public LockSide Side; public LockEdge PendingEdge; public bool PendingLeft; public double LastAbs; }
 
         // Signed winding accumulator per row (deg, NOT clamped. Overshoot is intentional).
@@ -396,6 +399,26 @@ namespace PadForge.Engine.Common.Mapping
             _rapidTriggerState = Without(_rapidTriggerState, slot, null);
         }
 
+        /// <summary>Takes what the rows at <paramref name="from"/> keep along
+        /// to <paramref name="to"/>, the number their controller has from now
+        /// on. A captured resting grip is kept by device and needs no other
+        /// key. The caller holds the pass off, so no frame falls between the
+        /// two numbers and every state goes on where it was.</summary>
+        public void MoveSlot(int from, int to)
+        {
+            _windingState = Moved(_windingState, from, to);
+            _lockState = Moved(_lockState, from, to);
+            _mouseTravelState = Moved(_mouseTravelState, from, to);
+            _mouseSteerState = Moved(_mouseSteerState, from, to);
+            _flickState = Moved(_flickState, from, to);
+            _incrementalAccum = Moved(_incrementalAccum, from, to);
+            _rampedAccum = Moved(_rampedAccum, from, to);
+            _incrementalReplay = Moved(_incrementalReplay, from, to);
+            _rampedReplay = Moved(_rampedReplay, from, to);
+            _toggleState = Moved(_toggleState, from, to);
+            _rapidTriggerState = Moved(_rapidTriggerState, from, to);
+        }
+
         /// <summary>Drops steering state for one (slot, target). The
         /// finer-grained twin of <see cref="ResetForSlot"/>, which is what
         /// the row-replacement path actually calls: PadForge replaces a
@@ -485,6 +508,29 @@ namespace PadForge.Engine.Common.Mapping
                 if (!(kv.Key.slot == slot && (target == null || kv.Key.target == target)))
                     copy.Add(kv.Key, kv.Value);
             return copy;
+        }
+
+        /// <summary>The entries of slot <paramref name="from"/> under
+        /// <paramref name="to"/>, for the caller to publish whole, as
+        /// <see cref="Clear"/> does.</summary>
+        private static Dictionary<(int slot, string target, int srcIdx), TVal> Moved<TVal>(
+            Dictionary<(int slot, string target, int srcIdx), TVal> dict, int from, int to)
+        {
+            var moved = new Dictionary<(int slot, string target, int srcIdx), TVal>(dict.Count);
+            foreach (var (key, kept) in dict)
+                if (key.slot == from) moved.Add((to, key.target, key.srcIdx), kept);
+            return moved;
+        }
+
+        /// <summary>The overload above for the stores keyed by the row's layer
+        /// too.</summary>
+        private static Dictionary<(int slot, string target, string layer, int srcIdx), TVal> Moved<TVal>(
+            Dictionary<(int slot, string target, string layer, int srcIdx), TVal> dict, int from, int to)
+        {
+            var moved = new Dictionary<(int slot, string target, string layer, int srcIdx), TVal>(dict.Count);
+            foreach (var (key, kept) in dict)
+                if (key.slot == from) moved.Add((to, key.target, key.layer, key.srcIdx), kept);
+            return moved;
         }
 
         /// <summary>
@@ -836,15 +882,33 @@ namespace PadForge.Engine.Common.Mapping
 
         /// <summary>Accumulating winding-stick steering. Stick rotation winds a
         /// virtual wheel; full lock at <c>ParamWindRangeDeg</c> of accrued travel.
-        /// Returns the X-channel value in [-1, +1].</summary>
+        /// Returns the X-channel value in [-1, +1].
+        /// <para>An "(Any Device)" stick is read on every controller of the
+        /// slot, and they share the one wheel. One controller winds it at a
+        /// time, and the others leave it alone. A stick pushed farther takes
+        /// it over, and so does any once that controller is no longer read.
+        /// Where another controller's stick stood is no travel of its
+        /// own.</para></summary>
+        /// <param name="deviceGuid">The controller whose stick this read
+        /// takes.</param>
         public double TickWindingStick(int slotIndex, string target, int sourceIndex,
-            MappingSource src, CustomInputState state, double deltaSeconds)
+            MappingSource src, CustomInputState state, double deltaSeconds, string deviceGuid = null)
         {
             if (src == null || state == null) return 0;
             var key = (slotIndex, target ?? "", sourceIndex);
             var (x, y, len) = ReadStick2D(state, src.Descriptor, src.ParamYDescriptor, Clamp01(src.ParamStickDeadzone));
 
-            _windingState.TryGetValue(key, out var ws);
+            if (!_windingState.TryGetValue(key, out var ws)) ws.Seq = -1;
+            if (ws.Device != deviceGuid)
+            {
+                if (len <= ws.LastLen && FrameSeq - ws.Seq <= 1) return WheelOutput(key, src, ws.AngleDeg);
+                ws.Device = deviceGuid;
+                ws.LastX = ws.LastY = 0;
+            }
+            // The wheel unwinds by the frame's time once, however many of the
+            // slot's devices read it and however often.
+            if (ws.Seq == FrameSeq) deltaSeconds = 0;
+            ws.Seq = FrameSeq;
 
             // Accrue the signed angular travel since last frame, scaled by deflection.
             // atan2 is scale-invariant, so the deadzone-scaled stick gives the true angle.
@@ -888,16 +952,21 @@ namespace PadForge.Engine.Common.Mapping
                 else ws.AngleDeg -= unwind * Math.Sign(ws.AngleDeg);
             }
 
-            ws.LastX = x; ws.LastY = y;
+            ws.LastX = x; ws.LastY = y; ws.LastLen = len;
             _windingState[key] = ws;
+            return WheelOutput(key, src, ws.AngleDeg);
+        }
 
-            // Remap accrued angle to output. The accumulator is NOT clamped at the
-            // range; only the output saturates, so an overwind holds lock until it
-            // unwinds back through the overshoot (intentional, matches JSM).
+        /// <summary>Remaps the accrued angle of a winding stick to its output.
+        /// The accumulator is NOT clamped at the range. Only the output
+        /// saturates, so an overwind holds lock until it unwinds back through
+        /// the overshoot (intentional, matches JSM).</summary>
+        private double WheelOutput((int slot, string target, int srcIdx) key, MappingSource src, double angleDeg)
+        {
             double range = src.ParamWindRangeDeg <= 0 ? 900 : src.ParamWindRangeDeg;
             double power = src.ParamWindPower == 0 ? 1 : src.ParamWindPower;
-            double remapped = Math.Min(Math.Pow(Math.Abs(ws.AngleDeg) / range * 2.0, power), 1.0);
-            double output = Math.Sign(ws.AngleDeg) * remapped;
+            double remapped = Math.Min(Math.Pow(Math.Abs(angleDeg) / range * 2.0, power), 1.0);
+            double output = Math.Sign(angleDeg) * remapped;
             UpdateLock(key, output);
             return output;
         }
@@ -1137,8 +1206,9 @@ namespace PadForge.Engine.Common.Mapping
         /// <summary>The counts an axis marked as moving relatively adds this
         /// pass on one device: the change in the running total of its HID
         /// reports' movements where the device's reports carry it
-        /// (<see cref="SourceCoercion.RelativeAxisTotalProvider"/>), and
-        /// otherwise the change in the axis's own reading, taken the short
+        /// (<see cref="SourceCoercion.RelativeAxisTotalProvider"/>, and for
+        /// another PC's device <see cref="CustomInputState.RelativeTotals"/>),
+        /// and otherwise the change in the axis's own reading, taken the short
         /// way round, for a device whose axis is a running total itself. A
         /// device's first read, and its first after a frame without one,
         /// adds nothing, since a running total starts anywhere.</summary>
@@ -1149,7 +1219,13 @@ namespace PadForge.Engine.Common.Mapping
             string key = deviceKey ?? string.Empty;
             long reading;
             bool hid;
-            if (SourceCoercion.RelativeAxisTotalProvider?.Invoke(key, slider, index) is long total)
+            int axis = slider ? CustomInputState.MaxAxis + index : index;
+            if (state?.RelativeTotals is { } totals && axis < totals.Length && totals[axis] != CustomInputState.NoTotal)
+            {
+                reading = totals[axis];
+                hid = true;
+            }
+            else if (SourceCoercion.RelativeAxisTotalProvider?.Invoke(key, slider, index) is long total)
             {
                 reading = total;
                 hid = true;
@@ -1939,7 +2015,8 @@ namespace PadForge.Engine.Common.Mapping
         }
 
         // The directions of a hat key (TryParseHatKey).
-        private const int HatUp = 0, HatRight = 1, HatDown = 2, HatLeft = 3;
+        private const int HatUp = 0, HatRight = 1, HatDown = 2, HatLeft = 3,
+            HatUpRight = 4, HatDownRight = 5, HatDownLeft = 6, HatUpLeft = 7;
 
         /// <summary>The index and direction of a "POV N Dir" key, parsed as
         /// the key reader has always parsed it: <paramref name="s"/> split on
@@ -1980,16 +2057,20 @@ namespace PadForge.Engine.Common.Mapping
 
         /// <summary>The hat direction <paramref name="word"/> names once
         /// lowercased by the invariant culture, or -1. Lowercasing keeps a
-        /// word's length, so only two to five letters can name one.</summary>
+        /// word's length, so only two to nine letters can name one.</summary>
         private static int HatDirection(ReadOnlySpan<char> word)
         {
-            if (word.Length < 2 || word.Length > 5) return -1;
-            Span<char> buffer = stackalloc char[5];
+            if (word.Length < 2 || word.Length > 9) return -1;
+            Span<char> buffer = stackalloc char[9];
             ReadOnlySpan<char> lower = buffer.Slice(0, word.ToLowerInvariant(buffer));
             if (lower.SequenceEqual("up".AsSpan())) return HatUp;
             if (lower.SequenceEqual("right".AsSpan())) return HatRight;
             if (lower.SequenceEqual("down".AsSpan())) return HatDown;
             if (lower.SequenceEqual("left".AsSpan())) return HatLeft;
+            if (lower.SequenceEqual("upright".AsSpan())) return HatUpRight;
+            if (lower.SequenceEqual("downright".AsSpan())) return HatDownRight;
+            if (lower.SequenceEqual("downleft".AsSpan())) return HatDownLeft;
+            if (lower.SequenceEqual("upleft".AsSpan())) return HatUpLeft;
             return -1;
         }
 
@@ -2084,6 +2165,10 @@ namespace PadForge.Engine.Common.Mapping
                         HatRight => n >= 4500 && n <= 13500,
                         HatDown  => n >= 13500 && n <= 22500,
                         HatLeft  => n >= 22500 && n <= 31500,
+                        HatUpRight   => n >= 2250 && n <= 6750,
+                        HatDownRight => n >= 11250 && n <= 15750,
+                        HatDownLeft  => n >= 20250 && n <= 24750,
+                        HatUpLeft    => n >= 29250 && n <= 33750,
                         _        => false,
                     };
                 }

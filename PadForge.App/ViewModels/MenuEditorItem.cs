@@ -1525,6 +1525,10 @@ namespace PadForge.ViewModels
 
         public RelayCommand ResetHostCommand => _resetHost ??= new RelayCommand(() =>
         {
+            // The next press would replace what is reset here.
+            StopRecording(MenuRecordTarget.Host);
+            StopRecording(MenuRecordTarget.CustomX);
+            StopRecording(MenuRecordTarget.CustomY);
             // Write the MODEL default directly, never by list index: a
             // never-lie entry for an out-of-grammar descriptor can extend
             // the list, so positions are not fixed.

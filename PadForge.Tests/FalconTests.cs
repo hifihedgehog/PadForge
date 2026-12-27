@@ -285,6 +285,125 @@ namespace PadForge.Tests
             Assert.Equal(-2.0, fy, 9);
         }
 
+        /// <summary>A damper, an inertia and a friction have a center and a
+        /// dead band as a spring has: the speed or the acceleration at which
+        /// they push nowhere, and the room around it. A whole range is 0.4 m/s
+        /// or 40 m/s2, where they reach 8 N at full strength. The handle got
+        /// them around rest, whatever the game asked for.</summary>
+        [Theory]
+        [InlineData(FfbEffectTypes.Damper, 0.4, 0.4)]
+        [InlineData(FfbEffectTypes.Inertia, 0.4, 0.4)]
+        [InlineData(FfbEffectTypes.Friction, 1.0, 1.0)]
+        public void ADamperAnInertiaAndAFriction_HaveACenterAndADeadBand(uint type, double past, double below)
+        {
+            var axis = Full();
+            axis.Offset = 5000;
+            axis.DeadBand = 1000;
+            double At(double ofTheRange) => FalconEffects.Condition(type, axis, 0, ofTheRange * 0.4, ofTheRange * 40, 1.0);
+            Assert.Equal(0.0, At(0.5), 9);
+            Assert.Equal(0.0, At(0.59), 9);
+            Assert.Equal(0.0, At(0.41), 9);
+            Assert.Equal(-past, At(1.0), 9);
+            Assert.Equal(below, At(0.0), 9);
+        }
+
+        /// <summary>A limit of 0 is no limit, as on a wheel. The device's gain
+        /// scales what an effect reaches at its limit as it scales the
+        /// rest.</summary>
+        [Fact]
+        public void ALimitOfZeroIsNone_AndTheGainScalesALimit()
+        {
+            var axis = Full();
+            axis.PositiveSaturation = axis.NegativeSaturation = 0;
+            Assert.Equal(-0.5, FalconEffects.Condition(FfbEffectTypes.Spring, axis, 0.5, 0, 0, 1.0), 9);
+            axis.PositiveSaturation = axis.NegativeSaturation = 4000;
+            Assert.Equal(-0.4, FalconEffects.Condition(FfbEffectTypes.Spring, axis, 1.0, 0, 0, 1.0), 9);
+            Assert.Equal(-0.2, FalconEffects.Condition(FfbEffectTypes.Spring, axis, 1.0, 0, 0, 0.5), 9);
+        }
+
+        /// <summary>A game's force and its spring move the handle together,
+        /// whichever is the stronger, on this PC and on another one. The
+        /// stronger played alone.</summary>
+        [Theory]
+        [InlineData(2000)]
+        [InlineData(7000)]
+        public void AForceAndASpring_MoveTheHandleTogether(short coefficient)
+        {
+            var game = new FfbGame();
+            game.Force(5000);
+            game.Spring(coefficient);
+            var here = game.Play(new Vibration());
+            Assert.True(OutputEffectCodec.TryDecode(OutputEffectCodec.EncodeVibration(here), out var there));
+            foreach (var v in new[] { here, there.Vibration })
+            {
+                var plays = FalconGameForce.From(v, 0, 0, 1);
+                Assert.True(plays.GameSpring);
+                double Push(double offset) => FalconEffects.Render(plays, offset, 0, 0, 0, 0, 0, 8.0, 0).Fy;
+                // From the right, so to the left, and the spring's pull on top.
+                Assert.Equal(-4.0, Push(0), 2);
+                Assert.Equal(-4.0 - coefficient / 10000.0 * 0.5 * 8.0, Push(0.5), 2);
+            }
+            // Alone each is what it was.
+            game.EndForce();
+            var spring = FalconGameForce.From(game.Play(new Vibration()), 0, 0, 1);
+            Assert.Equal(0.0, FalconEffects.Render(spring, 0, 0, 0, 0, 0, 0, 8.0, 0).Fy, 9);
+            game.EndSpring();
+            game.Force(5000);
+            var force = FalconGameForce.From(game.Play(new Vibration()), 0, 0, 1);
+            Assert.False(force.GameSpring);
+            Assert.Equal(-4.0, FalconEffects.Render(force, 0.5, 0, 0, 0, 0, 0, 8.0, 0).Fy, 2);
+        }
+
+        /// <summary>A force that changes beside a spring that does not reaches
+        /// the haptic thread, and a pass that changes nothing hands over
+        /// nothing new.</summary>
+        [Fact]
+        public void AChangedForceBesideAStillSpring_IsHandedOver()
+        {
+            using var falcon = new FalconDevice(new ScriptedFalcon(), 0, 0, 82);
+            var ps = new PadSetting();
+            var game = new FfbGame();
+            FalconGameForce Handed()
+            {
+                falcon.Publish(ps, game.Play(new Vibration()), 0, 0);
+                return falcon.Handoff.Game;
+            }
+            game.Spring(7000);
+            game.Force(5000);
+            var first = Handed();
+            Assert.Same(first, Handed());
+            game.Force(-3000);
+            var second = Handed();
+            Assert.NotSame(first, second);
+            Assert.Equal(2.4, FalconEffects.Render(second, 0, 0, 0, 0, 0, 0, 8.0, 0).Fy, 2);
+            Assert.Same(second, Handed());
+        }
+
+        /// <summary>A spring that changes on its other axis alone reaches the
+        /// haptic thread too.</summary>
+        [Fact]
+        public void AChangedSecondAxis_IsHandedOver()
+        {
+            using var falcon = new FalconDevice(new ScriptedFalcon(), 0, 0, 82);
+            var ps = new PadSetting();
+            FalconGameForce Handed(short second)
+            {
+                falcon.Publish(ps, new Vibration
+                {
+                    HasConditionData = true, EffectType = FfbEffectTypes.Spring, ConditionAxisCount = 2, DeviceGain = 255,
+                    ConditionAxes = new[]
+                    {
+                        new ConditionAxisData { PositiveCoefficient = 7000, NegativeCoefficient = 7000 },
+                        new ConditionAxisData { PositiveCoefficient = second, NegativeCoefficient = second },
+                    },
+                }, 0, 0);
+                return falcon.Handoff.Game;
+            }
+            var first = Handed(3000);
+            Assert.Same(first, Handed(3000));
+            Assert.NotSame(first, Handed(4000));
+        }
+
         [Fact]
         public void TheMotors_ComeBackFromOverall_SoTheForceModelAppliesItOnce()
         {
@@ -313,7 +432,7 @@ namespace PadForge.Tests
                 falcon.Publish(new PadSetting(), new Vibration
                 {
                     HasDirectionalData = true, EffectType = FfbEffectTypes.Square, SignedMagnitude = 10000,
-                    Direction = 8192, Period = 20000, WavePlacement = new WavePlacement(phase, Environment.TickCount64 - ms),
+                    Direction = 8192, Period = 20000, WavePlacement = new WavePlacement(phase, EffectClock.NowMs - ms),
                 }, 0, 0);
                 Assert.True(SpinWait.SpinUntil(() => Math.Abs(link.LastForce.Item2) > 1, 3000), "nothing pushed the handle");
                 Assert.Equal(side, Math.Sign(link.LastForce.Item2));
@@ -335,7 +454,7 @@ namespace PadForge.Tests
             var v = game.Play(new Vibration());
             v.DeviceGain = 128;
             var force = FalconGameForce.From(v, 0, 0, 1);
-            double now = Environment.TickCount64;
+            double now = EffectClock.NowMs;
             double Push(double ms) => FalconEffects.Render(force, 0, 0, 0, 0, 0, 0, 8.0, ms).Fy;
             // Half of 8 N, at half the device's gain, and from the east it pushes left.
             Assert.Equal(-4.0 * 128 / 255, (Push(now) + Push(now + 50)) / 2, 2);
@@ -1144,6 +1263,7 @@ namespace PadForge.Tests
             });
             var remote = new UserDevice();
             remote.LoadFromExternalDevice(peer);
+            using var still = new StillLinkClock();
             var frames = new System.Collections.Generic.List<OutputEffectCodec.OutputEffect>();
             var service = new InputService(new MainViewModel());
             RemoteLinkOutputRouter.Register(peer.DevicePath, "owner", 0);
@@ -1241,6 +1361,7 @@ namespace PadForge.Tests
         public void AChangedFalconSetting_ShipsTheFrameAgain()
         {
             string path = "peer://owner/falcon-" + Guid.NewGuid().ToString("N");
+            using var still = new StillLinkClock();
             var saved = RemoteLinkOutputRouter.SendOutput;
             var tails = new System.Collections.Generic.List<OutputEffectCodec.FalconTail?>();
             RemoteLinkOutputRouter.SendOutput = (_, _, bytes) =>
@@ -1431,6 +1552,9 @@ namespace PadForge.Tests
                 state.SignedMagnitude = 8000;
                 state.Period = 40;
                 state.DeviceGain = 255;
+                // Where the wave begins, and the steady force it swings around.
+                var placed = type == FfbEffectTypes.Sine ? new WavePlacement(9000, 0, 1000) : default;
+                state.WavePlacement = placed;
                 if (type == FfbEffectTypes.Spring)
                 {
                     state.HasConditionData = true;
@@ -1442,6 +1566,7 @@ namespace PadForge.Tests
                     } };
                 }
                 Assert.Equal((0.0, 0.0, true), Handle());
+                Assert.Equal((placed, placed), (falcon.Handoff.Game.WavePlacement, shipped.WavePlacement));
 
                 // A macro's rumble joins the force.
                 manager.MacroRumbleOverrides[0].FireSticky(50, 0);

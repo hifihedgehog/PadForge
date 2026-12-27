@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Хөдөлгүүр ажиллаж байх үед бичлэгт орох зүйлсийн сүүлийн нэг минутыг санах ойд байлгана. Орой бүр нэг удаа гардаг асуудалд зориулсан. Сүүлийн 60 секундийг хадгалах товч үүнийг хадгалахаас өмнө уншихад тань зориулж нээнэ.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Сүүлийн 60 секундийг хадгалах</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Бичсэн үсэг ба тоог нэг товч болгон бичих</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Бичлэг нь ямар ч оноолт эсвэл макро уншдаггүй үсэг ба тооны товчнуудыг нэг товч болгон, дарсан бүрийг өөрийн цагт нь бичнэ. Бусад бүх товч болон оноолт эсвэл макро уншдаг бүх товчийг дарсан ёсоор нь бичнэ.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Бичлэг нь ямар ч оноолт, макро эсвэл өөр тохиргоо уншдаггүй үсэг ба тооны товчнуудыг нэг товч болгон, дарсан бүрийг өөрийн цагт нь бичнэ. Бусад бүх товч болон оноолт, макро эсвэл өөр тохиргоо уншдаг бүх товчийг дарсан ёсоор нь бичнэ.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Юуг бичих, сүүлийн 60 секунд, бичсэн үсэг</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Агшин зураг хадгалах</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, таны төхөөрөмж ба тохиргоо одоогийн байдлаараа, мөн адил хянан үзэлтээр дамжина.</value></data>
@@ -2477,7 +2477,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A, B-ийн аль хүчтэй дарагдсан нь, тэмдгийн хамт</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Энэ слотод оноосон аль ч төхөөрөмжөөс эх үүсвэрийг сонгоно уу.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Эсрэг чиглэл</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Энэ стикийн тэнхлэгийн зөвхөн эерэг (+) чиглэлийг оноосон. Сөрөг (−) чиглэлд урвуулсан хоёр дахь эх үүсвэр нэмэхийн тулд дарна уу.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Энэ мөрийн зөвхөн нэг чиглэлийг оноосон. Эсрэг чиглэлд ижил оролтыг дахин нэмэхийн тулд дарна уу.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Эхний эх үүсвэр</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Хоёр дахь эх үүсвэр</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Гурав дахь эх үүсвэр</value></data>
@@ -7195,7 +7195,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Дэлгэц алга</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} компьютерт дэлгэц холбогдоогүй байна.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Дүрс алга</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} дүрсийг кодлож чадсангүй. Хэрэв тэр компьютер Windows-ийн N хувилбартай бол тэнд Media Feature Pack суулгана уу.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} дүрсийг үүсгэж чадсангүй. Хэрэв тэр компьютер Windows-ийн N хувилбартай бол тэнд Media Feature Pack суулгана уу.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Дүрс дууссан</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Энэ компьютер дүрсийг харуулж чадахгүй</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ийн өөрийн H.264 видео декодер энд ажиллахгүй байна. Windows-ийн N хувилбар дээр Media Feature Pack суулгана уу.</value></data>

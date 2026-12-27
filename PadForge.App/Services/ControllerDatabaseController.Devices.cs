@@ -286,7 +286,7 @@ namespace PadForge.Services
                 sets.Add(set);
                 var ud = DeviceOf(instance);
                 var lines = ControllerDatabaseLayout.Places(set, device, readAsGamepad, row,
-                    d => (ud?.DeviceObjects is { Length: > 0 } objects ? MappingDisplayResolver.ResolveDescriptorText(d, objects) : null) ?? d);
+                    d => (MappingDisplayResolver.ObjectsOf(ud) is { Length: > 0 } objects ? MappingDisplayResolver.ResolveDescriptorText(d, objects) : null) ?? d);
                 places.Add((PadName(pad), lines.Select(l => l with { Target = TargetLabel(pad, l.Target) }).ToList()));
             }
             var unused = readAsGamepad ? ControllerDatabaseLayout.FieldsNotUsed(row, sets, device) : new List<string>();
@@ -1087,6 +1087,9 @@ namespace PadForge.Services
                     var ps = item.PadSetting.CloneDeep();
                     us.SetPadSetting(ps);
                     us.PadSettingChecksum = ps.PadSettingChecksum;
+                    // The rows from before say nothing about what they were
+                    // made over.
+                    us.AutoMappedInputs = null;
                 }
                 var sets = SettingsManager.SlotMappingSets;
                 if (sets != null && item.Slot < sets.Length)

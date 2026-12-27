@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>أثناء عمل المحرك، يحتفظ في الذاكرة بآخر دقيقة مما يحويه التسجيل، لمشكلة تحدث مرة في المساء. «حفظ آخر 60 ثانية» يفتحها لتقرأها قبل أن تحفظها.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>حفظ آخر 60 ثانية</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>كتابة الأحرف والأرقام المطبوعة كمفتاح واحد</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>يكتب التسجيل مفاتيح الأحرف والأرقام التي لا يقرؤها أي تعيين أو ماكرو على أنها مفتاح واحد، وكل ضغطة في وقتها. أما كل مفتاح آخر، وكل مفتاح يقرؤه تعيين أو ماكرو، فيُكتب كما ضُغط.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>يكتب التسجيل مفاتيح الأحرف والأرقام التي لا يقرؤها أي تعيين أو ماكرو أو إعداد آخر على أنها مفتاح واحد، وكل ضغطة في وقتها. أما كل مفتاح آخر، وكل مفتاح يقرؤه تعيين أو ماكرو أو إعداد آخر، فيُكتب كما ضُغط.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>ما يُسجَّل، وآخر 60 ثانية، والأحرف المطبوعة</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>حفظ لقطة</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge وWindows وأجهزتك وإعداداتك كما هي الآن، عبر المراجعة نفسها.</value></data>
@@ -2477,7 +2477,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>أيهما مدفوع بقوة أكبر، A أو B، مع الإشارة</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>اختر المصدر من أي جهاز معين لهذه الخانة.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ الاتجاه المعاكس</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>لم يتم تعيين سوى الاتجاه الموجب (+) لمحور العصا هذا. انقر لإضافة مصدر ثان معكوس للاتجاه السالب (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>لم يتم تعيين سوى اتجاه واحد من هذا الصف. انقر لإضافة المدخل نفسه مرة أخرى للاتجاه المعاكس.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>المصدر الأول</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>المصدر الثاني</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>المصدر الثالث</value></data>
@@ -7210,7 +7210,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>لا توجد شاشة</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>لا توجد شاشة متصلة بالكمبيوتر {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>لا توجد صورة</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>تعذر على {0} ترميز الصورة. إذا كان عليه إصدار N من Windows، فثبّت Media Feature Pack هناك.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>تعذر على {0} إنشاء الصورة. إذا كان عليه إصدار N من Windows، فثبّت Media Feature Pack هناك.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>انتهت الصورة</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>لا يستطيع هذا الكمبيوتر عرضها</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>وحدة فك ترميز فيديو H.264 الخاصة بنظام Windows لا تعمل هنا. في إصدار N من Windows، ثبّت Media Feature Pack.</value></data>

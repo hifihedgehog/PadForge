@@ -172,11 +172,11 @@ namespace PadForge.Tests
             Assert.False(m.ToggleRawWasActive);
         }
 
-        /// <summary>R7 (lens 1m): the combined gen-1 Joy-Con pair is
-        /// Bluetooth by construction (Joy-Cons only combine wirelessly), but
-        /// its synthetic SDL path carries no BT marker, so the transport
-        /// gate refused it and its NFC reader never armed while the picker
-        /// still offered the pair's tag sources.</summary>
+        /// <summary>R7 (lens 1m): the combined gen-1 Joy-Con pair is on
+        /// Bluetooth unless SDL's GUID says otherwise, but its synthetic SDL
+        /// path carries no BT marker, so the transport gate refused it and
+        /// its NFC reader never armed while the picker still offered the
+        /// pair's tag sources.</summary>
         [Fact]
         public void CombinedJoyConPair_ClassifiesAsBluetooth()
         {
@@ -187,6 +187,45 @@ namespace PadForge.Tests
             // depends on that half).
             Assert.False(PadForge.Common.DeviceTransport.IsBluetooth(
                 @"\\?\HID#VID_057E&PID_2009#6&abc&0&0000", 0x057E, 0x2009));
+        }
+
+        private const string WirelessPair = "050000007e0500000820000000006800";
+        private const string DockedPair = "030000007e0500000820000000006800";
+
+        /// <summary>A pair docked in the charging grip carries the wireless
+        /// pair's product and path. Its GUID names the USB bus, and no
+        /// Bluetooth fact holds for it: neither the link shown, nor the NFC
+        /// reader, nor the tones, which go to a Joy-Con's own node.</summary>
+        [Fact]
+        public void ADockedJoyConPair_IsNotOnBluetooth()
+        {
+            const string path = "nintendo_joycons_combined";
+            Assert.True(PadForge.Common.DeviceTransport.IsBluetooth(path, 0x057E, 0x2008, WirelessPair));
+            Assert.False(PadForge.Common.DeviceTransport.IsBluetooth(path, 0x057E, 0x2008, DockedPair));
+            Assert.Equal(PadForge.Common.DeviceLink.Bluetooth, PadForge.Common.DeviceTransport.LinkOf(path, 0x057E, 0x2008, WirelessPair));
+            Assert.Equal(PadForge.Common.DeviceLink.None, PadForge.Common.DeviceTransport.LinkOf(path, 0x057E, 0x2008, DockedPair));
+
+            UserDevice Pair(string guid) => new() { VendorId = 0x057E, ProdId = 0x2008, DevicePath = path, SdlGuid = guid };
+            Assert.True(HapticToneService.DeviceHasHaptics(Pair(WirelessPair)));
+            Assert.True(HapticToneService.DeviceHasHaptics(Pair(null)));
+            Assert.False(HapticToneService.DeviceHasHaptics(Pair(DockedPair)));
+        }
+
+        /// <summary>The pair keeps its record, path and product when it is
+        /// docked, so its row learns of it from the GUID alone.</summary>
+        [Fact]
+        public void ADockedJoyConPairsRow_ShowsNoBluetoothLink()
+        {
+            var row = new DeviceRowViewModel { VendorId = 0x057E, ProductId = 0x2008, DevicePath = "nintendo_joycons_combined", SdlGuid = WirelessPair };
+            Assert.Equal((true, PadForge.Common.DeviceLink.Bluetooth, true), (row.IsBluetoothLink, row.Link, row.ShowRegisterNfcTag));
+            var raised = new System.Collections.Generic.HashSet<string>();
+            row.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            row.SdlGuid = DockedPair;
+            Assert.Equal((false, PadForge.Common.DeviceLink.None, false), (row.IsBluetoothLink, row.Link, row.ShowRegisterNfcTag));
+            Assert.Superset(new System.Collections.Generic.HashSet<string>
+            {
+                nameof(row.IsBluetoothLink), nameof(row.Link), nameof(row.ShowRegisterNfcTag), nameof(row.LineFacts),
+            }, raised);
         }
     }
 }

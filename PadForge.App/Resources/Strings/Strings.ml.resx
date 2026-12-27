@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>എഞ്ചിൻ പ്രവർത്തിക്കുമ്പോൾ, ഒരു റെക്കോർഡിംഗിലുള്ളതിന്റെ അവസാന മിനിറ്റ് മെമ്മറിയിൽ സൂക്ഷിക്കുന്നു, സായാഹ്നത്തിൽ ഒരിക്കൽ വരുന്ന പ്രശ്നത്തിനായി. അവസാന 60 സെക്കൻഡ് സേവ് ചെയ്യുക അത് സേവ് ചെയ്യുന്നതിന് മുമ്പ് വായിക്കാൻ തുറക്കുന്നു.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>അവസാന 60 സെക്കൻഡ് സേവ് ചെയ്യുക</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ടൈപ്പ് ചെയ്ത അക്ഷരങ്ങളും അക്കങ്ങളും ഒരൊറ്റ കീ ആയി എഴുതുക</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ഒരു മാപ്പിംഗോ മാക്രോയോ വായിക്കാത്ത അക്ഷര, അക്ക കീകൾ ഒരൊറ്റ കീ ആയി ഒരു റെക്കോർഡിംഗ് എഴുതുന്നു, ഓരോ അമർത്തലും അതിന്റെ സ്വന്തം സമയത്ത്. മറ്റെല്ലാ കീകളും, ഒരു മാപ്പിംഗോ മാക്രോയോ വായിക്കുന്ന എല്ലാ കീകളും, അമർത്തിയതുപോലെ എഴുതുന്നു.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ഒരു മാപ്പിംഗോ മാക്രോയോ മറ്റേതെങ്കിലും ക്രമീകരണമോ വായിക്കാത്ത അക്ഷര, അക്ക കീകൾ ഒരൊറ്റ കീ ആയി ഒരു റെക്കോർഡിംഗ് എഴുതുന്നു, ഓരോ അമർത്തലും അതിന്റെ സ്വന്തം സമയത്ത്. മറ്റെല്ലാ കീകളും, ഒരു മാപ്പിംഗോ മാക്രോയോ മറ്റേതെങ്കിലും ക്രമീകരണമോ വായിക്കുന്ന എല്ലാ കീകളും, അമർത്തിയതുപോലെ എഴുതുന്നു.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>എന്ത് റെക്കോർഡ് ചെയ്യണം, അവസാന 60 സെക്കൻഡ്, ടൈപ്പ് ചെയ്ത അക്ഷരങ്ങൾ</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>ഒരു സ്നാപ്ഷോട്ട് സേവ് ചെയ്യുക</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, നിങ്ങളുടെ ഉപകരണങ്ങൾ, ക്രമീകരണങ്ങൾ എന്നിവ ഇപ്പോഴത്തെ നിലയിൽ, അതേ പരിശോധനയിലൂടെ.</value></data>
@@ -2475,7 +2475,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A അല്ലെങ്കിൽ B-യിൽ കൂടുതൽ ശക്തമായി തള്ളിയത്, ചിഹ്നത്തോടെ</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>ഈ സ്ലോട്ടിലേക്ക് നൽകിയ ഏതെങ്കിലും ഉപകരണത്തിൽ നിന്ന് ഉറവിടം തിരഞ്ഞെടുക്കുക.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ വിപരീത ദിശ</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ഈ സ്റ്റിക്ക് ആക്സിസിന്റെ പോസിറ്റീവ് (+) ദിശ മാത്രമേ മാപ്പ് ചെയ്തിട്ടുള്ളൂ. നെഗറ്റീവ് (−) ദിശയ്ക്കായി വിപരീതമാക്കിയ രണ്ടാമത്തെ ഉറവിടം ചേർക്കാൻ ക്ലിക്ക് ചെയ്യുക.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ഈ വരിയുടെ ഒരു ദിശ മാത്രമേ മാപ്പ് ചെയ്തിട്ടുള്ളൂ. വിപരീത ദിശയ്ക്കായി അതേ ഇൻപുട്ട് വീണ്ടും ചേർക്കാൻ ക്ലിക്ക് ചെയ്യുക.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>ആദ്യ ഉറവിടം</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>രണ്ടാമത്തെ ഉറവിടം</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>മൂന്നാമത്തെ ഉറവിടം</value></data>
@@ -7205,7 +7205,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ഡിസ്പ്ലേ ഇല്ല</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} എന്ന PC യിൽ ഡിസ്പ്ലേ ഘടിപ്പിച്ചിട്ടില്ല.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>ദൃശ്യമില്ല</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} എന്ന PC ക്ക് ദൃശ്യം എൻകോഡ് ചെയ്യാനായില്ല. അതിൽ Windows-ന്റെ N പതിപ്പാണെങ്കിൽ, അവിടെ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} എന്ന PC ക്ക് ദൃശ്യം ഉണ്ടാക്കാനായില്ല. അതിൽ Windows-ന്റെ N പതിപ്പാണെങ്കിൽ, അവിടെ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>ദൃശ്യം അവസാനിച്ചു</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ഈ PC ക്ക് അത് കാണിക്കാനാവില്ല</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 വീഡിയോയ്ക്കുള്ള Windows-ന്റെ സ്വന്തം ഡീകോഡർ ഇവിടെ പ്രവർത്തിക്കുന്നില്ല. Windows-ന്റെ N പതിപ്പിൽ Media Feature Pack ഇൻസ്റ്റാൾ ചെയ്യുക.</value></data>

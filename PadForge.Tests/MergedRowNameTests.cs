@@ -1,7 +1,9 @@
 using System;
 using System.Globalization;
+using System.Reflection;
 using System.Windows.Threading;
 using PadForge.Common.Input;
+using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -144,6 +146,87 @@ namespace PadForge.Tests
                 Assert.Equal(name, new MacroItem.TriggerInputEntry { DeviceGuid = ud.InstanceGuid }.DeviceLabel);
             }
             finally { Strings.ChangeCulture(before); }
+        }
+
+        /// <summary>A macro's device picker keeps the device it names when
+        /// that device has another name by the time the list opens. The list
+        /// then holds a new entry for it, and the box went empty with a red
+        /// frame around it. The axis picker does the same. A device or an axis
+        /// that has left the list leaves the box empty, without a frame, and
+        /// the action keeps it.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMacrosPicker_KeepsItsPickWhenTheNameChanged(bool axis) => RunSta(() =>
+        {
+            var ud = Row(@"\\?\hid#vid_054c&pid_0ce6", "DualSense Wireless Controller");
+            ud.DeviceObjects = new[]
+            {
+                new DeviceObjectItem { InputIndex = 0, Name = "X Axis", ObjectType = DeviceObjectTypeFlags.AbsoluteAxis },
+                new DeviceObjectItem { InputIndex = 3, Name = "Z Axis", ObjectType = DeviceObjectTypeFlags.AbsoluteAxis },
+            };
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices.Items.Add(ud);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = ud.InstanceGuid, MapTo = 0 });
+
+            const BindingFlags own = BindingFlags.Instance | BindingFlags.NonPublic;
+            var page = (PadForge.Views.PadPage)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(PadForge.Views.PadPage));
+            typeof(PadForge.Views.PadPage).GetField("_currentPadVm", own).SetValue(page, new PadViewModel(0));
+            var open = typeof(PadForge.Views.PadPage).GetMethod(axis ? "DeviceAxisIndexPicker_DropDownOpened" : "DeviceAxisPicker_DropDownOpened", own);
+            var action = new MacroAction { SourceDeviceGuid = ud.InstanceGuid, SourceDeviceAxisIndex = 3 };
+            var picker = new System.Windows.Controls.ComboBox
+            {
+                DataContext = action,
+                DisplayMemberPath = axis ? "DisplayName" : "Name",
+                SelectedValuePath = axis ? "InputIndex" : "InstanceGuid",
+            };
+            picker.SetBinding(System.Windows.Controls.Primitives.Selector.SelectedValueProperty,
+                new System.Windows.Data.Binding(axis ? nameof(MacroAction.SourceDeviceAxisIndex) : nameof(MacroAction.SourceDeviceGuid))
+                { Mode = System.Windows.Data.BindingMode.TwoWay });
+            object stored = axis ? 3 : ud.InstanceGuid;
+            void Opens(string why)
+            {
+                open.Invoke(page, new object[] { picker, EventArgs.Empty });
+                Assert.False(System.Windows.Controls.Validation.GetHasError(picker), why);
+                Assert.Equal(stored, picker.SelectedValue);
+                Assert.NotNull(picker.SelectedItem);
+                Assert.Equal((ud.InstanceGuid, 3), (action.SourceDeviceGuid, action.SourceDeviceAxisIndex));
+            }
+            Opens("the first time");
+            ud.DisplayName = "Blue pad";
+            ud.DeviceObjects[1].Name = "Right Stick X";
+            Opens("after the name changed");
+            string shown = axis ? (string)picker.SelectedItem.GetType().GetProperty("DisplayName").GetValue(picker.SelectedItem)
+                : ((PadForge.Views.PadPage.AxisPickerDevice)picker.SelectedItem).Name;
+            Assert.Equal(axis ? PadForge.Common.MappingDisplayResolver.LocalizeObjectName("Right Stick X") : "Blue pad", shown);
+            // The pick still goes both ways.
+            picker.SelectedIndex = 0;
+            Assert.Equal((ud.InstanceGuid, axis ? 0 : 3), (action.SourceDeviceGuid, action.SourceDeviceAxisIndex));
+            action.SourceDeviceAxisIndex = 3;
+            if (axis) Assert.Equal(3, picker.SelectedValue);
+
+            ud.DeviceObjects = new[] { ud.DeviceObjects[0] };
+            SettingsManager.UserSettings.Items.Clear();
+            open.Invoke(page, new object[] { picker, EventArgs.Empty });
+            Assert.False(System.Windows.Controls.Validation.GetHasError(picker));
+            Assert.Null(picker.SelectedItem);
+            Assert.Equal((ud.InstanceGuid, 3), (action.SourceDeviceGuid, action.SourceDeviceAxisIndex));
+        });
+
+        private static void RunSta(Action body)
+        {
+            Exception failure = null;
+            var thread = new System.Threading.Thread(() =>
+            {
+                try { body(); }
+                catch (Exception ex) { failure = ex; }
+            });
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.IsBackground = true;
+            thread.Start();
+            Assert.True(thread.Join(30000), "the body did not end");
+            if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
         }
 
         /// <summary>The name the Devices page shows for the one row there is,

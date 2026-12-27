@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Όσο εκτελείται η μηχανή, κρατά στη μνήμη το τελευταίο λεπτό όσων περιέχει μια εγγραφή, για πρόβλημα που εμφανίζεται μία φορά το βράδυ. Το «Αποθήκευση των τελευταίων 60 δευτερολέπτων» το ανοίγει για να το διαβάσετε πριν το αποθηκεύσετε.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Αποθήκευση των τελευταίων 60 δευτερολέπτων</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Εγγραφή πληκτρολογημένων γραμμάτων και αριθμών ως ένα πλήκτρο</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Μια εγγραφή γράφει ως ένα πλήκτρο τα πλήκτρα γραμμάτων και αριθμών που καμία αντιστοίχιση ή μακροεντολή δεν διαβάζει, κάθε πάτημα στη δική του στιγμή. Κάθε άλλο πλήκτρο, και κάθε πλήκτρο που διαβάζει μια αντιστοίχιση ή μακροεντολή, γράφεται όπως πατήθηκε.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Μια εγγραφή γράφει ως ένα πλήκτρο τα πλήκτρα γραμμάτων και αριθμών που καμία αντιστοίχιση, μακροεντολή ή άλλη ρύθμιση δεν διαβάζει, κάθε πάτημα στη δική του στιγμή. Κάθε άλλο πλήκτρο, και κάθε πλήκτρο που διαβάζει μια αντιστοίχιση, μακροεντολή ή άλλη ρύθμιση, γράφεται όπως πατήθηκε.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Τι θα εγγραφεί, τα τελευταία 60 δευτερόλεπτα, πληκτρολογημένα γράμματα</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Αποθήκευση στιγμιότυπου</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>Το PadForge, τα Windows, οι συσκευές και οι ρυθμίσεις σας όπως είναι τώρα, με την ίδια ανασκόπηση.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Όποιο από τα A ή B πατιέται πιο δυνατά, με το πρόσημό του</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Επιλέξτε την πηγή από οποιαδήποτε συσκευή έχει ανατεθεί σε αυτή την υποδοχή.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Αντίθετη κατεύθυνση</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Έχει αντιστοιχιστεί μόνο η θετική (+) κατεύθυνση αυτού του άξονα μοχλού. Κάντε κλικ για να προσθέσετε μια αντεστραμμένη δεύτερη πηγή για την αρνητική (−) κατεύθυνση.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Έχει αντιστοιχιστεί μόνο μία κατεύθυνση αυτής της γραμμής. Κάντε κλικ για να προσθέσετε ξανά την ίδια είσοδο για την αντίθετη κατεύθυνση.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Πρώτη πηγή</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Δεύτερη πηγή</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Τρίτη πηγή</value></data>
@@ -7326,7 +7326,7 @@
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Καμία οθόνη</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν έχει συνδεδεμένη οθόνη.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Καμία εικόνα</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν μπόρεσε να κωδικοποιήσει την εικόνα. Αν έχει έκδοση N των Windows, εγκαταστήστε εκεί το Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν μπόρεσε να δημιουργήσει την εικόνα. Αν έχει έκδοση N των Windows, εγκαταστήστε εκεί το Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Η εικόνα τερματίστηκε</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν μπορεί να την εμφανίσει</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Ο αποκωδικοποιητής των ίδιων των Windows για βίντεο H.264 δεν λειτουργεί εδώ. Σε έκδοση N των Windows, εγκαταστήστε το Media Feature Pack.</value></data>

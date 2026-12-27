@@ -250,10 +250,10 @@ namespace PadForge.Common.Recording
         public int RumbleA, RumbleB;
         public bool FlickMoving, GyroMoving, TouchMoving, CoastMoving;
 
-        /// <summary>The letters and numbers the on-screen keyboard typed into
-        /// this slot's keyboard, by key index in two words, and the pass it
-        /// typed them on.</summary>
-        public ulong TypedDigits, TypedLetters;
+        /// <summary>The letter or number the on-screen keyboard typed into
+        /// this slot's keyboard, by key index, and the pass it typed it
+        /// on.</summary>
+        public int Typed;
         public long TypedPass = -1;
     }
 
@@ -268,8 +268,8 @@ namespace PadForge.Common.Recording
     ///
     /// <para>Everything a device reports is recorded as it is, a keyboard's
     /// keys and a mouse's buttons included. One switch, off unless the user
-    /// turns it on, writes the letter and number keys that no mapping and no
-    /// macro reads as one key that is no key
+    /// turns it on, writes the letter and number keys that no mapping, no
+    /// macro and no other setting reads as one key that is no key
     /// (<see cref="TypedKey"/>), each press and release at its own time. An
     /// analog keyboard's typed keys are that key too, as deep as the deepest
     /// of them.</para>
@@ -638,6 +638,12 @@ namespace PadForge.Common.Recording
         /// thread.</summary>
         internal void Mask(ref RecordingEntry e, RecordingState seen = null)
         {
+            if (e.Field == RecordingField.KbmKeys)
+            {
+                ulong word = WithoutTyped(e.Index, ((ulong)(uint)e.B << 32) | (uint)e.A, e.C);
+                (e.A, e.B, e.C) = ((int)(uint)word, (int)(uint)(word >> 32), 0);
+                return;
+            }
             if (e.Field != RecordingField.Button && e.Field != RecordingField.AnalogKey) return;
             var track = _tracks[e.Subject];
             int written = Written(track, e.Field, e.Index);
@@ -647,27 +653,59 @@ namespace PadForge.Common.Recording
                 e.A = Bits(Deepest(track, keys));
         }
 
+        /// <summary>One word of a virtual keyboard's keys with the letter or
+        /// number typed on screen as the one key. <paramref name="typed"/> is
+        /// the number <see cref="OutKbm"/> puts beside the word: the typed key
+        /// beside the word that has it and beside the last, which has
+        /// <see cref="TypedKey"/>, and 0 beside every other.</summary>
+        private static ulong WithoutTyped(int word, ulong keys, int typed)
+            => typed == 0 ? keys
+                : word == TypedKey >> 6 ? keys | 1UL << (TypedKey & 63)
+                : keys & ~(1UL << (typed & 63));
+
         /// <summary>The same for a state: its typed keys become the one
         /// key.</summary>
         internal void Mask(RecordingState state)
         {
+            foreach (var output in state.Controllers) Mask(output);
             int count = DeviceCount;
-            for (int d = 0; d < count; d++)
+            for (int d = 0; d < count; d++) Mask(d, state.Devices[d]);
+        }
+
+        /// <summary>The same for the frame of one virtual controller. Answers
+        /// whether it held a typed key.</summary>
+        internal static bool Mask(RecordedOutputState output)
+        {
+            bool held = false;
+            for (int i = 0; output != null && i < RecordedOutputState.KeyWords; i++)
             {
-                var s = state.Devices[d];
-                if (s == null) continue;
-                for (int i = 0; i < s.Buttons.Length; i++)
-                {
-                    if (!s.Buttons[i] || Written(_tracks[d], RecordingField.Button, i) == i) continue;
-                    s.Buttons[i] = false;
-                    s.Buttons[TypedKey] = true;
-                }
-                if (s.AnalogKeys is not { } keys) continue;
-                float deepest = Deepest(_tracks[d], keys);
-                for (int k = keys.Count - 1; k >= 0; k--)
-                    if (Written(_tracks[d], RecordingField.AnalogKey, keys.Codes[k]) != keys.Codes[k]) keys.Remove(keys.Codes[k]);
-                if (deepest > 0) keys.Set(TypedKey, deepest);
+                held |= output.TypedKeys[i] != 0;
+                (output.Keys[i], output.TypedKeys[i]) = (WithoutTyped(i, output.Keys[i], output.TypedKeys[i]), 0);
             }
+            return held;
+        }
+
+        /// <summary>The same for the state of the device on
+        /// <paramref name="track"/>. Answers whether it held a typed
+        /// key.</summary>
+        internal bool Mask(int track, CustomInputState s)
+        {
+            if (s == null) return false;
+            var t = _tracks[track];
+            bool held = false;
+            for (int i = 0; i < s.Buttons.Length; i++)
+            {
+                if (!s.Buttons[i] || Written(t, RecordingField.Button, i) == i) continue;
+                s.Buttons[i] = false;
+                s.Buttons[TypedKey] = held = true;
+            }
+            if (s.AnalogKeys is not { } keys) return held;
+            float deepest = Deepest(t, keys);
+            for (int k = keys.Count - 1; k >= 0; k--)
+                if (Written(t, RecordingField.AnalogKey, keys.Codes[k]) != keys.Codes[k]) keys.Remove(keys.Codes[k]);
+            if (deepest <= 0) return held;
+            keys.Set(TypedKey, deepest);
+            return true;
         }
 
         private float Deepest(InputTrack t, AnalogKeyInputState keys)
@@ -1143,21 +1181,25 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>A key the on-screen keyboard types into a slot's keyboard
-        /// on this pass. No mapping sends it, so with the switch on the
-        /// slot's frame holds a letter or a number as
-        /// <see cref="TypedKey"/>. Poll thread only.</summary>
+        /// on this pass, which has one letter or number at most: each report
+        /// takes a pass and holds one key beside its modifiers. No mapping
+        /// sends it, so with the switch on the slot's frame holds a letter or a
+        /// number as <see cref="TypedKey"/>. With it off the frame's change
+        /// says which it is, for a minute kept that the switch then hides it in
+        /// (<see cref="Mask(ref RecordingEntry, RecordingState)"/>). Poll
+        /// thread only.</summary>
         internal void TypedOnScreen(int slot, int key)
         {
             if (!IsTypedKeyIndex(key)) return;
             var track = _outputs[slot];
-            if (track.TypedPass != _pass)
-            {
-                track.TypedPass = _pass;
-                track.TypedDigits = track.TypedLetters = 0;
-            }
-            if (key < 64) track.TypedDigits |= 1UL << key;
-            else track.TypedLetters |= 1UL << (key - 64);
+            track.TypedPass = _pass;
+            track.Typed = key;
         }
+
+        /// <summary>The end of the field a movement of the mouse or a turn of
+        /// the wheel has in the file, when it is beyond it: a full push at a
+        /// Speed above 1 is.</summary>
+        private static short Held(int value) => (short)Math.Clamp(value, short.MinValue, short.MaxValue);
 
         internal void OutKbm(int slot, in KbmRawState k)
         {
@@ -1167,32 +1209,41 @@ namespace PadForge.Common.Recording
             var ring = Ring;
             long now = 0;
             ulong keys0 = k.Keys0, keys1 = k.Keys1, keys3 = k.Keys3;
-            if (MaskTypedKeys && track.TypedPass == _pass && ((keys0 & track.TypedDigits) | (keys1 & track.TypedLetters)) != 0)
+            int typed = 0, typed0 = 0, typed1 = 0;
+            if (track.TypedPass == _pass && k.GetKey((byte)track.Typed))
             {
-                keys0 &= ~track.TypedDigits;
-                keys1 &= ~track.TypedLetters;
-                keys3 |= 1UL << (TypedKey - 192);
+                typed = track.Typed;
+                if (typed < 64) typed0 = typed;
+                else typed1 = typed;
+                if (MaskTypedKeys)
+                {
+                    keys0 = WithoutTyped(0, keys0, typed0);
+                    keys1 = WithoutTyped(1, keys1, typed1);
+                    keys3 = WithoutTyped(3, keys3, typed);
+                    typed = typed0 = typed1 = 0;
+                }
             }
-            Keys(ring, ref now, slot, 0, keys0, last);
-            Keys(ring, ref now, slot, 1, keys1, last);
-            Keys(ring, ref now, slot, 2, k.Keys2, last);
-            Keys(ring, ref now, slot, 3, keys3, last);
+            Keys(ring, ref now, slot, 0, keys0, typed0, last);
+            Keys(ring, ref now, slot, 1, keys1, typed1, last);
+            Keys(ring, ref now, slot, 2, k.Keys2, 0, last);
+            Keys(ring, ref now, slot, 3, keys3, typed, last);
             if (k.MouseButtons != last.MouseButtons)
             {
                 last.MouseButtons = k.MouseButtons;
                 ring.Push(Now(ref now), RecordingField.KbmMouseButtons, slot, 0, k.MouseButtons);
             }
-            if (k.MouseDeltaX != last.MoveX || k.MouseDeltaY != last.MoveY)
+            short moveX = Held(k.MouseDeltaX), moveY = Held(k.MouseDeltaY), scroll = Held(k.ScrollDelta), scrollH = Held(k.ScrollDeltaH);
+            if (moveX != last.MoveX || moveY != last.MoveY)
             {
-                last.MoveX = k.MouseDeltaX;
-                last.MoveY = k.MouseDeltaY;
-                ring.Push(Now(ref now), RecordingField.KbmMove, slot, 0, k.MouseDeltaX, k.MouseDeltaY);
+                last.MoveX = moveX;
+                last.MoveY = moveY;
+                ring.Push(Now(ref now), RecordingField.KbmMove, slot, 0, moveX, moveY);
             }
-            if (k.ScrollDelta != last.Scroll || k.ScrollDeltaH != last.ScrollH)
+            if (scroll != last.Scroll || scrollH != last.ScrollH)
             {
-                last.Scroll = k.ScrollDelta;
-                last.ScrollH = k.ScrollDeltaH;
-                ring.Push(Now(ref now), RecordingField.KbmScroll, slot, 0, k.ScrollDelta, k.ScrollDeltaH);
+                last.Scroll = scroll;
+                last.ScrollH = scrollH;
+                ring.Push(Now(ref now), RecordingField.KbmScroll, slot, 0, scroll, scrollH);
             }
             int absoluteFlags = (k.MouseAbsValid ? 1 : 0) | (k.MouseAbsXValid ? 2 : 0) | (k.MouseAbsYValid ? 4 : 0);
             if (Bits(k.MouseAbsX) != Bits(last.AbsoluteX) || Bits(k.MouseAbsY) != Bits(last.AbsoluteY) || absoluteFlags != last.AbsoluteFlags)
@@ -1231,11 +1282,12 @@ namespace PadForge.Common.Recording
             ring.Commit();
         }
 
-        private void Keys(RecordingRing ring, ref long now, int slot, int word, ulong value, RecordedOutputState last)
+        private void Keys(RecordingRing ring, ref long now, int slot, int word, ulong value, int typed, RecordedOutputState last)
         {
-            if (value == last.Keys[word]) return;
+            if (value == last.Keys[word] && typed == last.TypedKeys[word]) return;
             last.Keys[word] = value;
-            ring.Push(Now(ref now), RecordingField.KbmKeys, slot, word, (int)(uint)value, (int)(uint)(value >> 32));
+            last.TypedKeys[word] = typed;
+            ring.Push(Now(ref now), RecordingField.KbmKeys, slot, word, (int)(uint)value, (int)(uint)(value >> 32), typed);
         }
 
         internal void OutMidi(int slot, in MidiRawState midi)

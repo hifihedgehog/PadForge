@@ -294,7 +294,7 @@ namespace PadForge.ViewModels
                 _picking = false;
                 if (device != null) Write(device + " " + control);
                 OnPropertyChanged(nameof(InputText));
-            });
+            }, row: this);
         }
 
         /// <summary>Ends the wait for a press, which would replace what a

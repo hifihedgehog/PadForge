@@ -97,6 +97,33 @@ namespace PadForge.Tests
             Assert.Equal(2.345, property.GetValue(stick));
         });
 
+        /// <summary>A box shows the decimals its slider sets and its setting
+        /// keeps. These six showed a rounded number, another one than was
+        /// stored. A whole number still reads as one.</summary>
+        [Theory]
+        [InlineData("SteerStickDeadZone")]
+        [InlineData("ParamReverseMultiplier")]
+        [InlineData("ParamRangeOuterPercent")]
+        [InlineData("ParamAntiDeadzonePercent")]
+        [InlineData("ParamStickDeadZoneInnerPercent")]
+        [InlineData("MouseSensitivity")]
+        public void ABoxShowsTheDecimalsItsSliderSets(string name) => RunSta(() =>
+        {
+            var boxes = Boxes().Where(box => box.Path.Split('.').Last() == name).ToArray();
+            Assert.NotEmpty(boxes);
+            foreach (var box in boxes)
+            {
+                string format = Regex.Match(box.Options, @"StringFormat=(?:\{\})?(\{[^}]*\}|[^,}]+)").Groups[1].Value;
+                Assert.NotEqual("", format);
+                foreach (var (value, shown) in new[] { (12.4, "12.4"), (1.25, "1.25"), (12.0, "12") })
+                {
+                    var text = new TextBox();
+                    text.SetBinding(TextBox.TextProperty, new Binding { Source = value, Mode = BindingMode.OneTime, StringFormat = format });
+                    Assert.Equal((format, shown), (format, text.Text));
+                }
+            }
+        });
+
         private static void RunSta(Action body)
         {
             Exception failure = null;

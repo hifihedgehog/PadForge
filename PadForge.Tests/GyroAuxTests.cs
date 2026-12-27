@@ -127,6 +127,48 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A turn scrolls sideways, moves the finger of a virtual
+        /// touchpad, and turns the virtual controller, to the side it moves a
+        /// stick and the pointer to.</summary>
+        [Theory]
+        [InlineData("KbmScrollH")]
+        [InlineData(MappingSetMigrator.MotionYawTarget)]
+        [InlineData("TouchpadX1")]
+        [InlineData("TouchpadX2")]
+        public void ATurnGoesTheSameWayOnEverySidewaysRow(string target)
+        {
+            var (tuning, bias, engage, gravity) = (SourceCoercion.GyroTuningProvider, SourceCoercion.GyroBiasProvider,
+                SourceCoercion.AimEngageStateProvider, SourceCoercion.GravityProvider);
+            try
+            {
+                SourceCoercion.GyroTuningProvider = null;
+                SourceCoercion.GyroBiasProvider = null;
+                SourceCoercion.AimEngageStateProvider = null;
+                SourceCoercion.ResetGyroLeanNeutral();
+                var up = (0f, 9.8f, 0f);
+                SourceCoercion.GravityProvider = _ => up;
+                var state = StateWith(2f, 2f, 2f, 2f, 2f, 2f);
+                float On(string source, string row) => SourceEvaluator.EvaluateForBipolarAxisTarget(state, Src(source), 0, row, 0, null, 0.016, Dev);
+                // The lean counts from the grip of its first read.
+                Assert.Equal(0f, On("Gyro Lean X", target));
+                up = (-4.9f, 8.5f, 0f);
+                foreach (string source in new[] { "Gyro Yaw", "Gyro Roll", "Gyro Horizontal", "Gyro L Yaw", "Gyro Pitch", "Gyro Lean X" })
+                {
+                    float stick = On(source, "LeftThumbAxisX");
+                    Assert.True(stick != 0f, $"{source} reads nothing");
+                    Assert.True(On(source, target) == stick, $"{source}: {On(source, target)} on {target}, {stick} on a stick");
+                }
+            }
+            finally
+            {
+                SourceCoercion.GyroTuningProvider = tuning;
+                SourceCoercion.GyroBiasProvider = bias;
+                SourceCoercion.AimEngageStateProvider = engage;
+                SourceCoercion.GravityProvider = gravity;
+                SourceCoercion.ResetGyroLeanNeutral();
+            }
+        }
+
         // ── Isolation: the test that actually proves the feature ──
 
         /// <summary>Distinct primary and aux vectors in ONE state must produce

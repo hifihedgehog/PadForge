@@ -1306,7 +1306,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Tra bydd yr injan yn rhedeg, yn dal yn y cof funud ddiwethaf yr hyn y mae recordiad yn ei ddal, ar gyfer problem sy'n dod unwaith gyda'r nos. Mae Cadw'r 60 Eiliad Diwethaf yn ei agor i chi ei ddarllen cyn i chi ei gadw.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Cadw'r 60 Eiliad Diwethaf</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ysgrifennu Llythrennau a Rhifau a Deipiwyd fel Un Fysell</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mae recordiad yn ysgrifennu'r bysellau llythrennau a rhifau nad oes mapiad na macro yn eu darllen fel un fysell, pob gwasg ar ei hamser ei hun. Ysgrifennir pob bysell arall, a phob bysell y mae mapiad neu facro yn ei darllen, fel y'i gwasgwyd.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mae recordiad yn ysgrifennu'r bysellau llythrennau a rhifau nad oes mapiad, macro na gosodiad arall yn eu darllen fel un fysell, pob gwasg ar ei hamser ei hun. Ysgrifennir pob bysell arall, a phob bysell y mae mapiad, macro neu osodiad arall yn ei darllen, fel y'i gwasgwyd.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Beth i'w recordio, y 60 eiliad diwethaf, llythrennau a deipiwyd</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Cadw Ciplun</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, eich dyfeisiau a'ch gosodiadau fel y maent nawr, drwy'r un adolygiad.</value></data>
@@ -2475,7 +2475,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Pa un bynnag o A neu B a wthir galetaf, gyda'r arwydd</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Dewiswch y ffynhonnell o unrhyw ddyfais sydd wedi'i neilltuo i'r slot hwn.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Cyfeiriad Cyferbyniol</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Dim ond cyfeiriad positif (+) echelin y ffon hon sydd wedi'i fapio. Cliciwch i ychwanegu ail ffynhonnell wrthdroëdig ar gyfer y cyfeiriad negatif (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Dim ond un cyfeiriad o'r rhes hon sydd wedi'i fapio. Cliciwch i ychwanegu'r un mewnbwn eto ar gyfer y cyfeiriad cyferbyniol.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Ffynhonnell gyntaf</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Ail ffynhonnell</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Trydedd ffynhonnell</value></data>
@@ -7210,7 +7210,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Dim Arddangosfa</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nid oes arddangosfa wedi'i chysylltu â {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Dim Llun</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ni allai {0} amgodio'r llun. Os oes ganddo rifyn N o Windows, gosodwch y Media Feature Pack yno.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ni allai {0} wneud y llun. Os oes ganddo rifyn N o Windows, gosodwch y Media Feature Pack yno.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Mae'r Llun wedi Dod i Ben</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ni All y PC Hwn ei Ddangos</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Nid yw datgodiwr Windows ei hun ar gyfer fideo H.264 yn gweithio yma. Ar rifyn N o Windows, gosodwch y Media Feature Pack.</value></data>

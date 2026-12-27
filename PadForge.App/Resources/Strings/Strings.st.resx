@@ -1305,6 +1305,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Efe kapa efe ho A kapa B e sutumeditsweng ka matla, le letshwao</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Kgetha mohlodi ho tswa sesebedisweng sefe kapa sefe se abetsweng slot ena.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Nqa e fapaneng</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ke nqa e le nngwe feela ya mola ona e hokahantsweng. Tobetsa ho eketsa input yona eo hape bakeng sa nqa e fapaneng.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Mohlodi wa pele</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Mohlodi wa bobedi</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Mohlodi wa boraro</value></data>
@@ -5273,7 +5274,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ha ho skrini</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ha e na skrini se hokahantsweng.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Ha ho setshwantsho</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ha e a kgona ho encode setshwantsho. Haeba e na le Windows ya mofuta wa N, kenya Media Feature Pack moo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ha e a kgona ho etsa setshwantsho. Haeba e na le Windows ya mofuta wa N, kenya Media Feature Pack moo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Setshwantsho se fedile</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ena e ke ke ya se bontsha</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya video ya H.264 ha e sebetse mona. Ho Windows ya mofuta wa N, kenya Media Feature Pack.</value></data>
@@ -5437,4 +5438,5 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya karabelo</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kamoo modumo ka mong o holang kateng ho tloha ho thothomeleng ho fokolang ka ho fetisisa ho isa ho ho matla ka ho fetisisa. 1 ke mola o otlolohileng. Dipalo tse tlase di matlafatsa ho thothomela ho fokolang le ho mahareng, mme di siya ho thothomela ho feletseng ho le jwalo.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset curve ya karabelo</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekotong, dinotlolo tsa ditlhaku le dinomoro tseo ho seng mapping, macro kapa setting e nngwe e di balang di ngolwa e le senotlolo se le seng, mme tobetso ka nngwe e ngolwa ka nako ya yona. Senotlolo se seng le se seng se setseng, le senotlolo se seng le se seng se balwang ke mapping, macro kapa setting e nngwe, se ngolwa kamoo se tobeditsweng kateng.</value></data>
 </root>

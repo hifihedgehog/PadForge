@@ -271,6 +271,9 @@
     }
 
     var lastMotionTs = 0;
+    // The pull of the ground, along with every push, comes from an iPhone with its
+    // sign turned: flat with the screen up it reads 9.8 down, and other phones 9.8 up.
+    var pull = window.CSS && window.CSS.supports && window.CSS.supports("-webkit-touch-callout", "none") ? -1 : 1;
     function onMotion(e) {
         // ~60 Hz cap: browsers may fire faster on some Androids.
         var now = (window.performance && performance.now) ? performance.now() : Date.now();
@@ -279,14 +282,15 @@
 
         var rr = e.rotationRate || {};
         var ag = e.accelerationIncludingGravity || {};
-        // Device frame: beta = about device X, gamma = about device Y,
-        // alpha = about device Z. Same axes for the accelerometer.
-        var gx = rr.beta || 0, gy = rr.gamma || 0, gz = rr.alpha || 0;
-        var ax = ag.x || 0, ay = ag.y || 0, az = ag.z || 0;
+        // The phone's own frame: X to its right, Y to its top, Z out of the
+        // screen. Here alpha is the rate about X, beta about Y and gamma about Z.
+        // The orientation event gives the same three names to other axes.
+        var gx = rr.alpha || 0, gy = rr.beta || 0, gz = rr.gamma || 0;
+        var ax = pull * (ag.x || 0), ay = pull * (ag.y || 0), az = pull * (ag.z || 0);
 
         // Rotate device X/Y into the current screen frame. Z is the rotation
-        // axis, unchanged. Angle is how far the SCREEN is rotated from the
-        // device's natural orientation.
+        // axis, unchanged. Angle is how far the phone is turned counterclockwise
+        // from the way it is held upright, so at 90 its top points to the left.
         var angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
         var g = rotateToScreen(gx, gy, angle);
         var a = rotateToScreen(ax, ay, angle);
@@ -300,9 +304,9 @@
 
     function rotateToScreen(x, y, angle) {
         switch (((angle % 360) + 360) % 360) {
-            case 90:  return { x: y,  y: -x };
+            case 90:  return { x: -y, y: x };
             case 180: return { x: -x, y: -y };
-            case 270: return { x: -y, y: x };
+            case 270: return { x: y,  y: -x };
             default:  return { x: x,  y: y };
         }
     }

@@ -589,6 +589,58 @@ namespace PadForge.Tests
             Assert.False(mapped);
         }
 
+        /// <summary>An assignment names the controller its rows were made for:
+        /// the one that brought the owed default, or for rows from before
+        /// PadForge noted it the first one identified. Another controller in
+        /// the port and a fill with nothing in it leave the name, and a fresh
+        /// default takes it off with the rows.</summary>
+        [Fact]
+        public void AnAssignmentNamesTheControllerItsRowsWereMadeFor()
+        {
+            using var statics = new Statics();
+            BlissBoxApi.Enabled = true;
+            var port = Port(12);
+            var us = statics.AssignFresh(port, 2);
+            Assert.False(DeviceService.NoteMappedFor(port, Map(27, Gen4)));
+            Assert.Null(us.BlissBoxMappedFor);
+            Assert.Null(BlissBoxRuntime.MapFor(us, port));
+
+            Assert.True(DeviceService.AutoMapIdentifiedPort(port, Map(121, Gen4), XboxSlot, out _));
+            Assert.Equal("121 4 8", us.BlissBoxMappedFor);
+            Assert.Same(Map(121, Gen4), BlissBoxRuntime.MapFor(us, port));
+            Assert.False(DeviceService.NoteMappedFor(port, Map(27, Gen4)));
+            BlissBoxRuntime.NoteOwedDefault(us, port, fresh: false);
+            Assert.Equal("121 4 8", us.BlissBoxMappedFor);
+            port.ForceRawJoystickMode = true;
+            Assert.Null(BlissBoxRuntime.MapFor(us, port));
+            port.ForceRawJoystickMode = false;
+
+            BlissBoxRuntime.NoteOwedDefault(us, port, fresh: true);
+            Assert.Null(us.BlissBoxMappedFor);
+            us.BlissBoxOwed = BlissBoxOwedMapping.None;
+            Assert.True(DeviceService.NoteMappedFor(port, Map(27, Gen4)));
+            Assert.Equal("27 4 8", us.BlissBoxMappedFor);
+        }
+
+        /// <summary>The text that names a controller finds its placement again,
+        /// for every type code, and any other text finds none.</summary>
+        [Fact]
+        public void AControllersNameFindsItsPlacementAgain()
+        {
+            int placed = 0;
+            for (int type = 0; type < 256; type++)
+                foreach (byte major in new byte[] { 2, 3, 4 })
+                    foreach (int first in new[] { -1, FirstPressure, 30 })
+                        if (BlissBoxControllers.GamepadMap((byte)type, major, first) is { } map)
+                        {
+                            Assert.Same(map, BlissBoxControllers.GamepadMapFromKey(map.Key));
+                            placed++;
+                        }
+            Assert.True(placed > 50);
+            foreach (string text in new[] { null, "", " ", "121", "121 4", "121 4 8 1", "a 4 8", "300 4 8", "-1 4 8", "121 4 x" })
+                Assert.Null(BlissBoxControllers.GamepadMapFromKey(text));
+        }
+
         [Fact]
         public void AnEmptySettingKeepsItsTuningWhenTheMappingFills()
         {
@@ -805,6 +857,33 @@ namespace PadForge.Tests
             Assert.Equal(BlissBoxOwedMapping.None, other.BlissBoxOwed);
         }
 
+        /// <summary>A clear of every row on the Base layer is the user's word
+        /// on each of them, the empty ones included, whether the page or an
+        /// assistant clears them, so nothing a port owed the controller is
+        /// filled after it. A clear of a shift layer's rows, or of one row,
+        /// leaves the port's default owed.</summary>
+        [Theory]
+        [InlineData("page", true)]
+        [InlineData("assistant", true)]
+        [InlineData("shift layer", false)]
+        [InlineData("one row", false)]
+        public void AClearOfEveryRowDropsWhatAPortOwesTheController(string how, bool drops)
+        {
+            using var statics = new Statics();
+            var us = statics.Assign(Port(), 0, new PadSetting(), BlissBoxOwedMapping.Default);
+            var elsewhere = statics.Assign(Port(), 1, new PadSetting(), BlissBoxOwedMapping.Default);
+            bool saves = false;
+            var vm = new PadViewModel(0) { ConfigItemDirtyCallback = () => saves = true };
+            vm.RebuildMappings();
+            if (how == "shift layer") vm.ActiveLayerMask = "Shift";
+
+            if (how == "page") vm.ClearMappingsCommand.Execute(null);
+            else vm.ClearMappingRows(how == "one row" ? vm.Mappings.Take(1) : vm.Mappings);
+
+            Assert.Equal((drops ? BlissBoxOwedMapping.None : BlissBoxOwedMapping.Default, drops), (us.BlissBoxOwed, saves));
+            Assert.Equal(BlissBoxOwedMapping.Default, elsewhere.BlissBoxOwed);
+        }
+
         /// <summary>Only a default built with nothing to place the port's
         /// controls through is owed: a local port read raw with no controller
         /// identified, or read through SDL from a row cached in the raw shape.
@@ -900,7 +979,9 @@ namespace PadForge.Tests
             {
                 BlissBoxOwed = BlissBoxOwedMapping.Default | BlissBoxOwedMapping.Pressure,
                 BlissBoxKeptTargets = new[] { "ButtonA", MappingSetMigrator.PressureTargets[0] },
+                BlissBoxMappedFor = "121 4 8",
             }, out _);
+            Assert.Equal("121 4 8", us.BlissBoxMappedFor);
             Assert.Equal(BlissBoxOwedMapping.Default | BlissBoxOwedMapping.Pressure, us.BlissBoxOwed);
             Assert.Equal(new[] { "ButtonA", MappingSetMigrator.PressureTargets[0] }, us.BlissBoxKeptTargets);
             RoundTrip(new UserSetting(), out string plain);
@@ -910,7 +991,9 @@ namespace PadForge.Tests
             {
                 BlissBoxOwed = BlissBoxOwedMapping.Pressure,
                 BlissBoxKeptTargets = new[] { "ButtonB" },
+                BlissBoxMappedFor = "27 3 -1",
             }, out _);
+            Assert.Equal("27 3 -1", entry.BlissBoxMappedFor);
             Assert.Equal(BlissBoxOwedMapping.Pressure, entry.BlissBoxOwed);
             Assert.Equal(new[] { "ButtonB" }, entry.BlissBoxKeptTargets);
             RoundTrip(new ProfileEntry(), out string plainEntry);
@@ -972,6 +1055,7 @@ namespace PadForge.Tests
             string complete = Body(src, "private void CompleteOwedBlissBoxMappings()");
             Assert.Contains("BlissBoxRuntime.OwedDefaultReady(ud, out var map)", complete);
             Assert.Contains("AutoMapIdentifiedPorts(placed, out bool mapped)", complete);
+            Assert.Contains("DeviceService.NoteMappedFor(device, map)", complete);
             Assert.Contains("_settingsService?.MarkDirty();", complete);
             Assert.Contains("if (mapped) RefreshAfterDeviceAssignmentChange();", complete);
 
@@ -1014,11 +1098,12 @@ namespace PadForge.Tests
             Assert.Contains("Cleared?.Invoke(this, EventArgs.Empty);",
                 Handler(item, "_clearCommand ??= new RelayCommand(() =>", "});"));
 
+            // The page's Clear All and an assistant's are one clear, which
+            // drops what is owed.
             string page = System.IO.File.ReadAllText(RepoPath("PadForge.App", "Views", "PadPage.xaml.cs"));
-            string clearAll = Body(page, "private void ClearAllMappings_Click(");
-            Assert.True(clearAll.IndexOf("vm.ClearMappingsCommand.Execute(null);", StringComparison.Ordinal)
-                < clearAll.IndexOf("DeviceService.CancelOwedMappingForSlot(vm.PadIndex)", StringComparison.Ordinal));
-            Assert.Contains("vm.ActiveLayerMask == \"Base\")", clearAll);
+            Assert.Contains("vm.ClearMappingsCommand.Execute(null);", Body(page, "private void ClearAllMappings_Click("));
+            string assistant = System.IO.File.ReadAllText(RepoPath("PadForge.App", "MainWindow.Assistant.cs"));
+            Assert.Contains("pad.ClearMappingRows(pad.Mappings);", Body(assistant, "public void ClearMappings(int number)"));
 
             string devices = System.IO.File.ReadAllText(RepoPath("PadForge.App", "Services", "DeviceService.cs"));
             string hiding = Body(devices, "private void OnDeviceHidingChanged(");
@@ -1052,6 +1137,7 @@ namespace PadForge.Tests
             {
                 Assert.Contains("BlissBoxOwed = us.BlissBoxOwed,", builder);
                 Assert.Contains("BlissBoxKeptTargets = us.BlissBoxKeptTargets,", builder);
+                Assert.Contains("BlissBoxMappedFor = us.BlissBoxMappedFor,", builder);
                 Assert.Contains("DualShock3PressureOwed = us.DualShock3PressureOwed,", builder);
             }
             string apply = Body(input, "public void ApplyProfile(ProfileData profile)");
@@ -1060,6 +1146,7 @@ namespace PadForge.Tests
             Assert.Contains("us.DualShock3PressureOwed = assign.Ds3PressureOwed;", apply);
             Assert.Contains("us.BlissBoxOwed = assign.Owed;", apply);
             Assert.Contains("us.BlissBoxKeptTargets = assign.Kept;", apply);
+            Assert.Contains("us.BlissBoxMappedFor = assign.MappedFor;", apply);
         }
 
         private static int CountOf(string text, string value)

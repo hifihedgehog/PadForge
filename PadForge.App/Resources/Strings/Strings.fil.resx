@@ -1306,7 +1306,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Habang tumatakbo ang engine, itinatago sa memory ang huling minuto ng laman ng isang recording, para sa problemang isang beses lang dumarating kada gabi. Binubuksan ito ng I-save ang Huling 60 Segundo para mabasa mo bago mo i-save.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>I-save ang Huling 60 Segundo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Isulat ang mga Tinipang Letra at Numero bilang Iisang Key</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Isinusulat ng recording ang mga key ng letra at numero na hindi binabasa ng anumang mapping o macro bilang iisang key, bawat pindot sa sarili nitong oras. Ang bawat ibang key, at ang bawat key na binabasa ng mapping o macro, ay isinusulat na pinindot.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Isinusulat ng recording ang mga key ng letra at numero na hindi binabasa ng anumang mapping, macro o iba pang setting bilang iisang key, bawat pindot sa sarili nitong oras. Ang bawat ibang key, at ang bawat key na binabasa ng mapping, macro o iba pang setting, ay isinusulat na pinindot.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ano ang ire-record, ang huling 60 segundo, mga tinipang letra</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Mag-save ng Snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>Ang PadForge, Windows, ang mga device at setting mo sa kasalukuyan, sa parehong pagsusuri.</value></data>
@@ -2477,7 +2477,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Alinman sa A o B na mas malakas ang tulak, kasama ang sign</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Piliin ang source mula sa anumang device na nakatalaga sa slot na ito.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Kabilang Direksyon</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ang positibong (+) direksyon lang ng stick axis na ito ang naka-map. I-click para magdagdag ng inverted na pangalawang source para sa negatibong (−) direksyon.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Isang direksyon lang ng row na ito ang naka-map. I-click para idagdag ulit ang parehong input para sa kabilang direksyon.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Unang source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Pangalawang source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Pangatlong source</value></data>
@@ -7028,7 +7028,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Walang Display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Walang nakakabit na display ang {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Walang Video</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Hindi na-encode ng {0} ang video. Kung N edition ng Windows ang gamit nito, i-install doon ang Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Hindi nagawa ng {0} ang video. Kung N edition ng Windows ang gamit nito, i-install doon ang Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na ang Video</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Hindi Ito Maipakita ng PC na Ito</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Hindi gumagana rito ang sariling decoder ng Windows para sa H.264 video. Sa N edition ng Windows, i-install ang Media Feature Pack.</value></data>

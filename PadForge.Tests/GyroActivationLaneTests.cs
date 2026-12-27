@@ -371,6 +371,47 @@ namespace PadForge.Tests
             Assert.True(Engaged());
         }
 
+        /// <summary>A gyro that a macro turned on goes off with the last
+        /// macro that could turn it off, and with the controller, so that the
+        /// Aim Engage Button alone engages it again.</summary>
+        [Theory]
+        [InlineData("removed")]
+        [InlineData("off")]
+        [InlineData("deleted")]
+        public void WithNoMacroLeft_TheButtonAloneEngages(string how)
+        {
+            var on = GyroMacro(MacroSetGyroEngagedMode.On, raw: false);
+            var other = GyroMacro(MacroSetGyroEngagedMode.Off, raw: false);
+            _im.MacroSnapshots[0] = new[] { on, other };
+            bool Engaged() { Settle(); return _im.IsGyroEngaged(0); }
+            void Refresh()
+            {
+                Stamp("");
+                _device.GetPadSetting().GyroAimEngageButton = "Gamepad ButtonB";
+            }
+            Refresh();
+            Assert.False(Engaged());
+            Fire(on, raw: false);
+            Assert.True(Engaged());
+            other.IsEnabled = false;
+            Refresh();
+            Assert.True(Engaged());
+
+            if (how == "removed") _im.MacroSnapshots[0] = Array.Empty<MacroItem>();
+            else if (how == "off") on.IsEnabled = false;
+            else
+            {
+                SettingsManager.SlotCreated[0] = false;
+                _im.EndHoldsOfMissingController(0);
+                Settle();
+                SettingsManager.SlotCreated[0] = true;
+            }
+            Refresh();
+            Assert.False(Engaged());
+            _down.Add("Gamepad ButtonB");
+            Assert.True(Engaged());
+        }
+
         /// <summary>The gyro evaluators ask the engage provider, and the
         /// provider answers with the same method the re-center reads.</summary>
         [Fact]

@@ -896,7 +896,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>引擎运行时，在内存中保留录制内容的最近一分钟，用于每晚才出现一次的问题。“保存最近 60 秒”会打开它，供你在保存前阅读。</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>保存最近 60 秒</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>把输入的字母和数字记为同一个键</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>录制时，没有被任何映射或宏读取的字母键和数字键都记为同一个键，每次按下仍保留各自的时间。其他所有按键，以及被映射或宏读取的所有按键，都按实际按下的记录。</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>录制时，没有被任何映射、宏或其他设置读取的字母键和数字键都记为同一个键，每次按下仍保留各自的时间。其他所有按键，以及被映射、宏或其他设置读取的所有按键，都按实际按下的记录。</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>录制哪些内容、最近 60 秒、输入的字母</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>保存快照</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge、Windows、你的设备和设置当前的样子，同样要先经过审阅。</value></data>
@@ -1443,7 +1443,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A 和 B 中推力更强者，保留符号</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>从分配至此插槽的任意设备中选取来源。</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ 反向</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>此摇杆轴当前仅映射正 (+) 方向。单击可为负 (-) 方向添加反转的第二来源。</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>此行仅映射了一个方向。单击可为反向再次添加同一个输入。</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>第一来源</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>第二来源</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>第三来源</value></data>
@@ -7281,7 +7281,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>无显示器</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} 未连接显示器。</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>无画面</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 无法对画面进行编码。如果它使用的是 Windows N 版，请在那台电脑上安装媒体功能包。</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 无法生成画面。如果它使用的是 Windows N 版，请在那台电脑上安装媒体功能包。</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>画面已结束</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>此电脑无法显示画面</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows 自带的 H.264 视频解码器在此电脑上无法工作。如果是 Windows N 版，请安装媒体功能包。</value></data>

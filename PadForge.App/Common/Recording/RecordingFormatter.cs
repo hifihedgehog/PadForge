@@ -277,6 +277,33 @@ namespace PadForge.Common.Recording
 
         private static string ControllerAlias(int slot) => PrivacyScrubber.ControllerAlias(slot);
 
+        /// <summary>Goes on with the typed keys as the one key
+        /// (<see cref="RecordingCapture.TypedKey"/>), for a switch that goes
+        /// on while the file is written. Each device and virtual controller
+        /// that holds a letter or a number gets a full frame that says so,
+        /// behind the last line and not before <paramref name="from"/>, so no
+        /// later frame names what is held and its release finds the one key
+        /// down. The lines before it stay as they are.</summary>
+        internal void Mask(long from)
+        {
+            Close();
+            long at = Math.Max(_epoch, Math.Max(_ticks, from));
+            for (int i = 0; i < _devices.Length; i++)
+            {
+                var line = _devices[i];
+                if (line == null || !_capture.Mask(i, line.Mirror) || !line.Online) continue;
+                line.NextFull = at;
+                if (at < _nextFullAny) _nextFullAny = at;
+            }
+            for (int i = 0; i < _controllers.Length; i++)
+            {
+                var line = _controllers[i];
+                if (line == null || !RecordingCapture.Mask(line.Mirror) || !line.Has) continue;
+                line.NextFull = at;
+                if (at < _nextFullAny) _nextFullAny = at;
+            }
+        }
+
         // ─────────────────────────────────────────────
         //  The capture's entries
         // ─────────────────────────────────────────────
@@ -300,6 +327,15 @@ namespace PadForge.Common.Recording
             {
                 if (e.Subject >= _controllers.Length) return;
                 controller = _controllers[e.Subject] ??= new ControllerLine();
+                // The same keys, one of them typed on screen now or no longer
+                // (RecordingCapture.OutKbm): the file says keys alone, and
+                // Mask goes by which one it is.
+                if (e.Field == RecordingField.KbmKeys && controller.Has && e.Index < RecordedOutputState.KeyWords
+                    && controller.Mirror.Keys[e.Index] == (((ulong)(uint)e.B << 32) | (uint)e.A))
+                {
+                    controller.Mirror.TypedKeys[e.Index] = e.C;
+                    return;
+                }
             }
 
             if (!_open || _ticks != e.Ticks || _layer != layer || _subjectKind != kind || _subject != e.Subject)

@@ -1494,12 +1494,15 @@ namespace PadForge.Tests
             new object[] { VirtualControllerType.Vr, "VrLStickY" },
             new object[] { VirtualControllerType.KeyboardMouse, "KbmMouseY" },
             new object[] { VirtualControllerType.KeyboardMouse, "KbmScroll" },
+            new object[] { VirtualControllerType.PlayStation, "TouchpadY1" },
+            new object[] { VirtualControllerType.PlayStation, "TouchpadY2" },
         };
 
         /// <summary>The Up key of a Ramp or Incremental source goes the way
         /// the stick does that its picker asks for. A stick's Y, Mouse Y, the
-        /// scroll wheel and Motion Pitch take a positive value as down, so
-        /// Up pushed them down. A source put on one of the two kinds there
+        /// scroll wheel, Motion Pitch and a finger's Y on the touchpad take a
+        /// positive value as down, so Up pushed them down. A source put on
+        /// one of the two kinds there
         /// starts with Invert on, with its checkbox showing, and one that
         /// was saved without it keeps its direction until the box is
         /// checked.</summary>

@@ -24,9 +24,9 @@ namespace PadForge.Tests
     /// to Rx and Ry and the triggers to Z and Rz, so the pad's right stick
     /// followed the triggers and the right stick itself went nowhere.</para>
     ///
-    /// <para>A trigger is kept off a stick the profile declares, and only
-    /// such a stick: a stick the profile does not declare takes the XInput
-    /// convention and gives way to a declared trigger on the same key.</para>
+    /// <para>A trigger is kept off a stick the profile declares, and off the
+    /// right stick of a profile that declares one stick alone. That stick is
+    /// on Rx and Ry, the XInput convention.</para>
     /// </summary>
     public class FixedLayoutStickKeyTests
     {
@@ -59,6 +59,43 @@ namespace PadForge.Tests
 
         private static float At(HMGamepadState s, HMAxis axis, float rest)
             => s.Axes.TryGetValue(axis, out float v) ? v : rest;
+
+        /// <summary>The Xbox 360 flight stick declares one stick, and its
+        /// throttle and rudder on Rx and Ry, where a program that reads
+        /// XInput finds the right stick. Those two axes are the right
+        /// stick's and rest at the middle, and the triggers move Z and Rz
+        /// alone.</summary>
+        [Fact]
+        public void TheFlightStick_HasItsRightStickAndItsTriggersApart()
+        {
+            var p = Assert.Single(HMaestroProfileCatalog.XboxProfiles, x => x.Id == "xbox-360-flight-stick");
+            foreach (var (gp, want) in new[]
+                     {
+                         (new Gamepad(), "0.5 0.5 0 0"),
+                         (new Gamepad { ThumbRX = 32767 }, "1 0.5 0 0"),
+                         (new Gamepad { ThumbRY = 32767 }, "0.5 0 0 0"),
+                         (new Gamepad { LeftTrigger = 65535 }, "0.5 0.5 1 0"),
+                         (new Gamepad { RightTrigger = 65535 }, "0.5 0.5 0 1"),
+                     })
+            {
+                var rec = new Recorder();
+                var shell = (HMContext)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(HMContext));
+                var vc = new HMaestroVirtualController(shell, p, VirtualControllerType.Xbox)
+                {
+                    CreateControllerSeam = (_, _) => null,
+                    SubmitTargetSeam = () => rec,
+                };
+                try
+                {
+                    vc.Connect();
+                    vc.SubmitGamepadState(gp);
+                    var s = rec.Last();
+                    string Say(HMAxis axis, float rest) => Math.Round(At(s, axis, rest), 2).ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    Assert.Equal(want, $"{Say(HMAxis.Rx, 0.5f)} {Say(HMAxis.Ry, 0.5f)} {Say(HMAxis.Z, 0f)} {Say(HMAxis.Rz, 0f)}");
+                }
+                finally { vc.Dispose(); }
+            }
+        }
 
         [Fact]
         public void EveryXboxAndPlayStationProfile_GetsItsSticksAndTriggersAtItsOwnKeys()
@@ -116,11 +153,11 @@ namespace PadForge.Tests
                             Check("right stick X", sticks[1].XAxis, 0.375f);
                             Check("right stick Y", sticks[1].YAxis, 0.5f);
                         }
-                        // A declared trigger keeps its own key too. The Xbox
-                        // 360 flight stick declares one stick and its
-                        // throttle and rudder on Rx and Ry, where an
-                        // undeclared right stick must not land over them.
-                        var triggers = p.Triggers;
+                        // A declared trigger keeps its own key too, but for
+                        // the Xbox 360 flight stick, whose throttle and rudder
+                        // are declared on the right stick's axes
+                        // (TheFlightStick_HasItsRightStickAndItsTriggersApart).
+                        var triggers = p.Id == "xbox-360-flight-stick" ? Array.Empty<HMSimpleTrigger>() : p.Triggers;
                         if (triggers.Count > 0) Check("left trigger", triggers[0].Axis, 1.0f);
                         if (triggers.Count > 1) Check("right trigger", triggers[1].Axis, 0.0f);
                     }

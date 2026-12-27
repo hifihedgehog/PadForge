@@ -157,6 +157,7 @@ namespace PadForge.Common.Input.Falcon
         private short _gameMagnitude;
         private ushort _gameDirection;
         private byte _gameGain;
+        private WheelEffects _gameBeside;
         private ConditionAxisData[] _gameAxes = Array.Empty<ConditionAxisData>();
 
         /// <summary>Step 2's hand-off for a Falcon its slots drive: the first
@@ -216,9 +217,10 @@ namespace PadForge.Common.Input.Falcon
             bool same = _gameValid && left == _gameLeft && right == _gameRight && overall == _gameOverall
                 && v.HasDirectionalData == _gameDirectional && v.HasConditionData == _gameCondition
                 && v.EffectType == _gameType && v.SignedMagnitude == _gameMagnitude && v.Direction == _gameDirection
-                && v.Period == _gamePeriod && v.WavePlacement == _gameWavePlacement && v.DeviceGain == _gameGain && count == _gameAxes.Length;
+                && v.Period == _gamePeriod && v.WavePlacement == _gameWavePlacement && v.DeviceGain == _gameGain
+                && v.Beside == _gameBeside && count == _gameAxes.Length;
             for (int i = 0; same && i < count; i++)
-                same = SameAxis(v.ConditionAxes[i], _gameAxes[i]);
+                same = v.ConditionAxes[i] == _gameAxes[i];
             if (same) return _game;
 
             _gameLeft = left;
@@ -232,18 +234,12 @@ namespace PadForge.Common.Input.Falcon
             _gamePeriod = v.Period;
             _gameWavePlacement = v.WavePlacement;
             _gameGain = v.DeviceGain;
+            _gameBeside = v.Beside;
             _gameAxes = count == 0 ? Array.Empty<ConditionAxisData>() : v.ConditionAxes.AsSpan(0, count).ToArray();
             _game = FalconGameForce.From(v, left, right, overall);
             _gameValid = true;
             return _game;
         }
-
-        // Field by field: the struct's own Equals boxes its argument, which
-        // would allocate at the poll rate.
-        private static bool SameAxis(in ConditionAxisData a, in ConditionAxisData b)
-            => a.PositiveCoefficient == b.PositiveCoefficient && a.NegativeCoefficient == b.NegativeCoefficient
-               && a.Offset == b.Offset && a.DeadBand == b.DeadBand
-               && a.PositiveSaturation == b.PositiveSaturation && a.NegativeSaturation == b.NegativeSaturation;
 
         /// <summary>Starts a four-second sweep: move the handle to every
         /// extreme. The forces rest while it runs. <paramref name="done"/>
@@ -377,9 +373,9 @@ namespace PadForge.Common.Input.Falcon
             // resets the writes' count.
             int readFailures = 0, writeFailures = 0;
             var clock = Stopwatch.StartNew();
-            // The force model's time goes on from this tick, which a wave's
-            // start is told in.
-            double startedAt = Environment.TickCount64;
+            // The force model's time goes on from this moment, on the clock
+            // that a wave's start is told in.
+            double startedAt = EffectClock.NowMs;
             double last = clock.Elapsed.TotalMilliseconds;
             double nextRate = last + 1000;
             double calibrationEnd = 0;

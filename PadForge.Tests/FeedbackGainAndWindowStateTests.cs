@@ -75,10 +75,15 @@ namespace PadForge.Tests
         public void TheWheelBuzzAppliesTheOverallGainOnlyOnce()
         {
             string src = Step2();
-            Assert.Contains("ForceFeedbackState.ComputeWheelRumbleLevel(fv, 100)", src);
-            Assert.DoesNotContain("ComputeWheelRumbleLevel(fv, overallGain)", src);
+            Assert.Contains("ForceFeedbackState.ComputeWheelRumbleLevel(fv, 100, levelMs)", src);
+            Assert.DoesNotContain("ComputeWheelRumbleLevel(fv, overallGain", src);
             // The directional reads keep theirs.
-            Assert.Contains("ComputeWheelSteeringLevel(fv, overallGain)", src);
+            Assert.Contains("ComputeWheelSteeringLevel(fv, overallGain, levelMs)", src);
+            // The wave behind the level is told the setting for its force, and
+            // leaves it out of a rumble's.
+            Assert.Contains("ForceFeedbackState.WheelWaveOf(fv, overallGain)", src);
+            var rumble = new Vibration { LeftMotorSpeed = 40000, DeviceGain = 255 };
+            Assert.Equal(20000, ForceFeedbackState.WheelWaveOf(rumble, 50).Peak);
         }
 
         /// <summary>The helper itself is unchanged, so a zero gain still

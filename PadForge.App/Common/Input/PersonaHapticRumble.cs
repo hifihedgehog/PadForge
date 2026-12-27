@@ -150,7 +150,7 @@ namespace PadForge.Common.Input
         internal static (byte right, byte left) ForDevice(InputManager im, int padIndex, Guid device,
             long nowMs, DeviceScratch scratch)
         {
-            if (im == null || scratch == null || im.OutputsQuiesced) return (0, 0);
+            if (im == null || scratch == null || im.RumbleRests) return (0, 0);
             if ((uint)padIndex >= InputManager.MaxPads) return (0, 0);
             ushort maxL = 0, maxR = 0;
             bool sawRow = false;

@@ -203,6 +203,7 @@ namespace PadForge.Tests
             finally
             {
                 (SettingsManager.UserSettings, SettingsManager.UserDevices, PadViewModel.MagCalibrationToggle) = (settings, devices, toggle);
+                ForgetTheCapture();
             }
 
             // A field of 300 around a bias of 20, read 32 times.
@@ -216,6 +217,46 @@ namespace PadForge.Tests
                 Set("_magCalMinY", 0f); Set("_magCalMaxY", 0f);
                 Set("_magCalMinZ", 0f); Set("_magCalMaxZ", 0f);
             }
+        }
+
+        /// <summary>One capture runs in the program, so every controller the
+        /// device drives says that it runs and how it ended. The second
+        /// page's button read Calibrate Magnetometer while the first page's
+        /// capture ran, and a press there ended it.</summary>
+        [Fact]
+        public void EveryControllerOfTheDeviceShowsTheOneCapture()
+        {
+            var toggle = PadViewModel.MagCalibrationToggle;
+            try
+            {
+                bool? answer = null;
+                PadViewModel.MagCalibrationToggle = _ => answer;
+                var device = new PadViewModel.MappedDeviceInfo { InstanceGuid = Guid.NewGuid() };
+                PadViewModel first = new(0) { SelectedMappedDevice = device }, second = new(1) { SelectedMappedDevice = device },
+                    other = new(2) { SelectedMappedDevice = new PadViewModel.MappedDeviceInfo { InstanceGuid = Guid.NewGuid() } };
+                first.MagCalibrateCommand.Execute(null);
+                Assert.Equal((true, true, false), (first.MagCalibrating, second.MagCalibrating, other.MagCalibrating));
+
+                // Finished on the second page, it has ended on the first.
+                answer = false;
+                second.MagCalibrateCommand.Execute(null);
+                Assert.Equal((false, false), (first.MagCalibrating, second.MagCalibrating));
+                Assert.Equal((Strings.Instance.Automation_Result_NotDone, Strings.Instance.Automation_Result_NotDone, ""),
+                    (first.MagCalibrationLabel, second.MagCalibrationLabel, other.MagCalibrationLabel));
+            }
+            finally
+            {
+                PadViewModel.MagCalibrationToggle = toggle;
+                ForgetTheCapture();
+            }
+        }
+
+        /// <summary>The capture is the program's, so a test that starts one
+        /// takes it back.</summary>
+        private static void ForgetTheCapture()
+        {
+            foreach (var (field, none) in new[] { ("_magCalDevice", (object)Guid.Empty), ("_magCalRuns", false), ("_magCalStored", null) })
+                typeof(PadViewModel).GetField(field, BindingFlags.Static | BindingFlags.NonPublic)?.SetValue(null, none);
         }
 
         [Fact]

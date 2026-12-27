@@ -1306,7 +1306,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Մինչ շարժիչը կ՚աշխատի, յիշողութեան մէջ կը պահէ արձանագրման պարունակութեան վերջին մէկ վայրկեանը՝ իրիկուան մէկ անգամ պատահող խնդիրի մը համար։ «Պահել վերջին 60 երկվայրկեանը» զայն կը բանայ, որպէսզի կարդաք, նախքան պահելը։</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Պահել վերջին 60 երկվայրկեանը</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Մուտքագրուած տառերն ու թիւերը գրել իբրեւ մէկ ստեղն</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Արձանագրումը այն տառի եւ թիւի ստեղները, որոնք ոչ մէկ համապատասխանեցում կամ մաքրօ կը կարդայ, կը գրէ իբրեւ մէկ ստեղն, ամէն սեղմում՝ իր ժամանակին։ Միւս բոլոր ստեղները, եւ համապատասխանեցումի կամ մաքրօի կարդացած ամէն ստեղն, կը գրուին ինչպէս սեղմուած են։</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Արձանագրումը այն տառի եւ թիւի ստեղները, որոնք ոչ մէկ համապատասխանեցում, մաքրօ կամ այլ կարգաւորում կը կարդայ, կը գրէ իբրեւ մէկ ստեղն, ամէն սեղմում՝ իր ժամանակին։ Միւս բոլոր ստեղները, եւ համապատասխանեցումի, մաքրօի կամ այլ կարգաւորումի կարդացած ամէն ստեղն, կը գրուին ինչպէս սեղմուած են։</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ինչ արձանագրել, վերջին 60 երկվայրկեանը, մուտքագրուած տառեր</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Պահել ակնթարթ մը</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge-ը, Windows-ը, ձեր սարքերն ու կարգաւորումները՝ ինչպէս որ են հիմա, նոյն վերանայումով։</value></data>
@@ -2472,7 +2472,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A-էն կամ B-էն այն, որ աւելի ուժգին սեղմուած է, նշանով</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Ընտրեցէք աղբիւրը այս խցիկին նշանակուած որեւէ սարքէ։</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Հակառակ ուղղութիւն</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Այս լծակի առանցքին միայն դրական (+) ուղղութիւնն է համապատասխանեցուած։ Կտտացուցէք՝ բացասական (−) ուղղութեան համար շրջուած երկրորդ աղբիւր մը աւելցնելու համար։</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Այս տողին միայն մէկ ուղղութիւնը համապատասխանեցուած է։ Կտտացուցէք՝ նոյն մուտքը անգամ մը եւս աւելցնելու հակառակ ուղղութեան համար։</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Առաջին աղբիւր</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Երկրորդ աղբիւր</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Երրորդ աղբիւր</value></data>
@@ -7156,7 +7156,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Պաստառ չկայ</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} համակարգիչին միացած պաստառ չկայ։</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Պատկեր չկայ</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկրցաւ պատկերը կոդաւորել։ Եթէ ան Windows-ի N հրատարակութիւն մը ունի, հոն տեղադրեցէք Media Feature Pack-ը։</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկրցաւ պատկերը պատրաստել։ Եթէ ան Windows-ի N հրատարակութիւն մը ունի, հոն տեղադրեցէք Media Feature Pack-ը։</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Պատկերը վերջացաւ</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Այս համակարգիչը չի կրնար զայն ցուցադրել</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 տեսանիւթի համար Windows-ի սեփական վերծանիչը հոս չ՚աշխատիր։ Windows-ի N հրատարակութեան մը վրայ տեղադրեցէք Media Feature Pack-ը։</value></data>

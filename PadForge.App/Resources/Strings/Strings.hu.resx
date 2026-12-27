@@ -1407,7 +1407,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Amíg a motor fut, a memóriában tartja a felvétel tartalmának utolsó percét, olyan hibához, amely csak esténként egyszer jelentkezik. Az Utolsó 60 másodperc mentése megnyitja, hogy mentés előtt elolvashassa.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Utolsó 60 másodperc mentése</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Begépelt betűk és számok egyetlen billentyűként</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>A felvétel azokat a betű- és számbillentyűket, amelyeket semmilyen leképezés vagy makró nem olvas, egyetlen billentyűként rögzíti, minden lenyomást a saját idejével. Minden más billentyűt, és minden olyat, amelyet leképezés vagy makró olvas, lenyomottként rögzít.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>A felvétel azokat a betű- és számbillentyűket, amelyeket semmilyen leképezés, makró vagy más beállítás nem olvas, egyetlen billentyűként rögzíti, minden lenyomást a saját idejével. Minden más billentyűt, és minden olyat, amelyet leképezés, makró vagy más beállítás olvas, lenyomottként rögzít.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Mit rögzítsen, az utolsó 60 másodperc, a begépelt betűk</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Pillanatkép mentése</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>A PadForge, a Windows, az eszközei és a beállításai a jelenlegi állapotukban, ugyanazzal az átnézéssel.</value></data>
@@ -2606,7 +2606,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Az A és a B közül az, amelyiket erősebben nyomják, előjellel együtt</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Válassza ki a forrást a foglalathoz rendelt bármelyik eszközről.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Ellentétes irány</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ennek a kartengelynek csak a pozitív (+) iránya van hozzárendelve. Kattintson ide, hogy megfordított második forrást adjon hozzá a negatív (−) irányhoz.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ennek a sornak csak az egyik iránya van hozzárendelve. Kattintson ide, hogy ugyanazt a bemenetet még egyszer hozzáadja az ellentétes irányhoz.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Első forrás</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Második forrás</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Harmadik forrás</value></data>
@@ -7326,7 +7326,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nincs kijelző</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>A(z) {0} géphez nincs kijelző csatlakoztatva.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Nincs kép</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>A(z) {0} nem tudta kódolni a képet. Ha N kiadású Windows fut rajta, telepítse ott a Media Feature Pack csomagot.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>A(z) {0} nem tudta előállítani a képet. Ha N kiadású Windows fut rajta, telepítse ott a Media Feature Pack csomagot.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>A kép véget ért</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ez a számítógép nem tudja megjeleníteni</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>A Windows saját H.264 videodekódere itt nem működik. N kiadású Windows esetén telepítse a Media Feature Pack csomagot.</value></data>

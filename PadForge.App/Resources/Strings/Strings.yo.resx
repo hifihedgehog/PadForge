@@ -601,7 +601,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Nígbà tí ẹ́ńjìnnì bá ń ṣiṣẹ́, ó ń pa ìṣẹ́jú tó kẹ́yìn ohun tí ìgbàsílẹ̀ kan ń gbà mọ́ sínú ìrántí, fún ìṣòro tí ó ń wá lẹ́ẹ̀kan ní alẹ́ kan. Fi ìṣẹ́jú-àáyá 60 tó kẹ́yìn pamọ́ ń ṣí i fún ọ láti kà kí o tó fi í pamọ́.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Fi ìṣẹ́jú-àáyá 60 tó kẹ́yìn pamọ́</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Kọ àwọn lẹ́tà àti nọ́mbà tí a tẹ̀ bí kọ́kọ́rọ́ kan</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ìgbàsílẹ̀ kan máa ń kọ àwọn kọ́kọ́rọ́ lẹ́tà àti nọ́mbà tí ìsopọ̀ tàbí macro kankan kò kà bí kọ́kọ́rọ́ kan, títẹ̀ kọ̀ọ̀kan ní àkókò tirẹ̀. Gbogbo kọ́kọ́rọ́ míràn, àti gbogbo kọ́kọ́rọ́ tí ìsopọ̀ tàbí macro kan ń kà, ni a ń kọ bí a ṣe tẹ̀ ẹ́.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ìgbàsílẹ̀ kan máa ń kọ àwọn kọ́kọ́rọ́ lẹ́tà àti nọ́mbà tí ìsopọ̀, macro tàbí ètò míràn kankan kò kà bí kọ́kọ́rọ́ kan, títẹ̀ kọ̀ọ̀kan ní àkókò tirẹ̀. Gbogbo kọ́kọ́rọ́ míràn, àti gbogbo kọ́kọ́rọ́ tí ìsopọ̀, macro tàbí ètò míràn kan ń kà, ni a ń kọ bí a ṣe tẹ̀ ẹ́.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ohun tí a ó gbà sílẹ̀, ìṣẹ́jú-àáyá 60 tó kẹ́yìn, àwọn lẹ́tà tí a tẹ̀</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Fi àwòrán ìsinsìnyí pamọ́</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, àwọn ẹ̀rọ àti ètò rẹ bí wọ́n ṣe wà báyìí, nípasẹ̀ àyẹ̀wò kan náà.</value></data>
@@ -1360,7 +1360,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Èyí tí a tẹ̀ jù nínú A tàbí B, pẹ̀lú àmì rẹ̀</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Yan orísun láti inú ẹ̀rọ èyíkéyìí tí a yàn sí àyè yìí.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Ọ̀nà òdìkejì</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ọ̀nà rere (+) ti ákísì ọ̀pá yìí nìkan ni a so pọ̀. Tẹ̀ ẹ́ láti fi orísun kejì tí a yí padà kún un fún ọ̀nà òdì (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ọ̀nà kan ṣoṣo nínú ìlà yìí ni a so pọ̀. Tẹ̀ ẹ́ láti tún fi ìgbéwọlé kan náà kún un fún ọ̀nà òdìkejì.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Orísun àkọ́kọ́</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Orísun kejì</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Orísun kẹta</value></data>
@@ -5264,7 +5264,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kò sí ìbòjú</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kò sí ìbòjú tí a so mọ́ {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kò sí àwòrán</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kò lè encode àwòrán náà. Bí ó bá ní ẹ̀yà N ti Windows, fi Media Feature Pack sórí rẹ̀.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kò lè ṣe àwòrán náà. Bí ó bá ní ẹ̀yà N ti Windows, fi Media Feature Pack sórí rẹ̀.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Àwòrán náà ti parí</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC yìí kò lè fi í hàn</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Apá Windows tí ń ka fídíò H.264 kò ṣiṣẹ́ níbí. Lórí ẹ̀yà N ti Windows, fi Media Feature Pack sórí ẹ̀rọ.</value></data>

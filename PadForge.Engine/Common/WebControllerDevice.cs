@@ -257,10 +257,6 @@ namespace PadForge.Engine
         /// without spamming the WebSocket.</summary>
         public event Action<byte, byte, byte> LedChanged;
 
-        /// <summary>Player-number feedback for the browser (#296): the phone
-        /// shows Xbox-ring-style pips for the slot's displayed number.</summary>
-        public event Action<int> PlayerIndexChanged;
-
         /// <summary>The indicator LEDs of a drawn DualSense for the browser:
         /// the player row, its brightness and the microphone light
         /// (<see cref="SetIndicatorLeds"/>).</summary>
@@ -270,8 +266,9 @@ namespace PadForge.Engine
         private int _lastPlayer = -1;
         private int _lastIndicators = -1;
 
-        /// <summary>The player number the browser shows now, 0 or below for
-        /// none (#600).</summary>
+        /// <summary>The player number the device was given, 0 or below for
+        /// none (#600). The browser shows it as the player row of
+        /// <see cref="IndicatorLedsChanged"/>.</summary>
         public int ShownPlayer => _lastPlayer;
 
         /// <summary>Whether the browser shows a lit bar now: a color other
@@ -287,13 +284,8 @@ namespace PadForge.Engine
             LedChanged?.Invoke(r, g, b);
         }
 
-        /// <summary>Sets the 1-based player number shown on the browser client.</summary>
-        public void SetPlayerNumber(int number)
-        {
-            if (number == _lastPlayer) return;
-            _lastPlayer = number;
-            PlayerIndexChanged?.Invoke(number);
-        }
+        /// <summary>Takes the slot's 1-based player number.</summary>
+        public void SetPlayerNumber(int number) => _lastPlayer = number;
 
         /// <summary>Whether the browser shows a lit player row or a lit
         /// microphone light now.</summary>
@@ -310,11 +302,10 @@ namespace PadForge.Engine
             IndicatorLedsChanged?.Invoke(row, brightness, microphone);
         }
 
-        /// <summary>Re-emits the current LED + player state, for a client that
-        /// reconnected after the last change was pushed.</summary>
+        /// <summary>Re-emits the current lights, for a client that reconnected
+        /// after the last change was pushed.</summary>
         public void ResendIdentity()
         {
-            if (_lastPlayer > 0) PlayerIndexChanged?.Invoke(_lastPlayer);
             if (_lastIndicators >= 0) IndicatorLedsChanged?.Invoke((byte)_lastIndicators, (byte)(_lastIndicators >> 8), (byte)(_lastIndicators >> 16));
             if (_lastLed >= 0) LedChanged?.Invoke((byte)(_lastLed >> 16), (byte)(_lastLed >> 8), (byte)_lastLed);
         }

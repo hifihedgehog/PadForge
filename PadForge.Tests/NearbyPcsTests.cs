@@ -109,6 +109,23 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The beacon that names a paired PC also says where the PC is, so
+        /// its row has the name and Connect.</summary>
+        [Fact]
+        public void TheBeaconThatNamesAPairedPc_BringsItsConnect()
+        {
+            Run((vm, settings, discovery, until) =>
+            {
+                var den = PeerIdentity.Generate();
+                var trust = settings.RemoteLink.Trust;
+                trust.Grant(den.PublicKey, "", "t", reconnect: false, gamepadOnly: false);
+                vm.Settings.RefreshTrustedPeers(trust.Peers, Array.Empty<string>());
+                discovery.Hear(LinkDiscovery.BuildBeacon(27500, "DEN", den.FingerprintHex), Den);
+                Assert.True(until(() => vm.Settings.TrustedPeers.Any(p => p.HostName == "DEN")), "the PC got no name");
+                Assert.True(Assert.Single(vm.Settings.TrustedPeers).CanConnect, "the PC has no Connect");
+            });
+        }
+
         /// <summary>A beacon from elsewhere can hold a paired PC's fingerprint and
         /// come before the PC's own. The PC is called at each address it is heard
         /// at, so that leads no call away from it.</summary>

@@ -1387,7 +1387,7 @@ namespace PadForge.Services.Automation
                     await AutomationDevices.UntilRead(ud, PausedReadSource).ConfigureAwait(false);
                     state = AutomationDevices.CopyState(ud);
                 }
-                buttons = Math.Max(ud.CapButtonCount, ud.CapButtonIndices is { Length: > 0 } b ? b[^1] + 1 : 0);
+                buttons = AutomationDevices.ButtonsOf(ud);
             }
             if (ud == null && entry == null) { Fail(session, r, AutomationAskKind.Read, id, "unknown-device"); return; }
             if (state == null) { Fail(session, r, AutomationAskKind.Read, id, "offline"); return; }
@@ -1604,7 +1604,7 @@ namespace PadForge.Services.Automation
         {
             made = null;
             int buttons = 0;
-            if (ud != null) buttons = Math.Max(ud.CapButtonCount, ud.CapButtonIndices is { Length: > 0 } b ? b[^1] + 1 : 0);
+            if (ud != null) buttons = AutomationDevices.ButtonsOf(ud);
             else if (entry != null) buttons = entry.Device.NumButtons;
             int hz = 100;
             string hzText = r.Get("hz");

@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Пакуль працуе рухавік, трымае ў памяці апошнюю хвіліну таго, што ўтрымлівае запіс, на выпадак праблемы, якая здараецца раз за вечар. «Захаваць апошнія 60 секунд» адкрывае яе, каб вы прачыталі перад захаваннем.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Захаваць апошнія 60 секунд</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Запісваць набраныя літары і лічбы як адну клавішу</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запіс падае літарныя і лічбавыя клавішы, якіх не чытае ніводнае супастаўленне або макрас, як адну клавішу, кожнае націсканне ў свой час. Кожная іншая клавіша і кожная клавіша, якую чытае супастаўленне або макрас, запісваецца як націснутая.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Запіс падае літарныя і лічбавыя клавішы, якіх не чытае ніводнае супастаўленне, макрас або іншая налада, як адну клавішу, кожнае націсканне ў свой час. Кожная іншая клавіша і кожная клавіша, якую чытае супастаўленне, макрас або іншая налада, запісваецца як націснутая.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Што запісваць, апошнія 60 секунд, набраныя літары</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Захаваць здымак</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, вашы прылады і налады такімі, якімі яны зараз, з той самай праверкай.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Той з A або B, што адхілены мацней, са знакам</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Выберыце крыніцу з любой прылады, прызначанай гэтаму слоту.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Процілеглы напрамак</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Прызначаны толькі дадатны (+) напрамак гэтай восі стыка. Націсніце, каб дадаць другую, інвертаваную крыніцу для адмоўнага (−) напрамку.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Прызначаны толькі адзін напрамак гэтага радка. Націсніце, каб дадаць той самы ўвод яшчэ раз для процілеглага напрамку.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Першая крыніца</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Другая крыніца</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Трэцяя крыніца</value></data>
@@ -7326,7 +7326,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Няма дысплэя</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Да {0} не падключаны ніводзін дысплэй.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Няма выявы</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не ўдалося закадзіраваць выяву. Калі там выданне Windows N, усталюйце там Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не ўдалося стварыць выяву. Калі там выданне Windows N, усталюйце там Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Паказ выявы скончыўся</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Гэты ПК не можа паказаць выяву</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Уласны дэкодар відэа H.264 у Windows тут не працуе. У выданні Windows N усталюйце Media Feature Pack.</value></data>

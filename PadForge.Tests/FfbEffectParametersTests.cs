@@ -23,7 +23,8 @@ namespace PadForge.Tests
         private const int Endless = 0xFFFF;
 
         /// <summary>Set Effect in the 21-byte layout, to the side.</summary>
-        private static byte[] SetEffect(byte type, byte gain = 255, int delay = 0, int duration = Endless, byte block = 1)
+        private static byte[] SetEffect(byte type, byte gain = 255, int delay = 0, int duration = Endless, byte block = 1,
+            ushort direction = 8192)
         {
             var report = new byte[21];
             report[0] = block;
@@ -31,7 +32,7 @@ namespace PadForge.Tests
             BitConverter.GetBytes((ushort)duration).CopyTo(report, 2);
             BitConverter.GetBytes((ushort)delay).CopyTo(report, 8);
             report[10] = gain;
-            BitConverter.GetBytes((ushort)8192).CopyTo(report, 13);
+            BitConverter.GetBytes(direction).CopyTo(report, 13);
             return report;
         }
 
@@ -81,7 +82,7 @@ namespace PadForge.Tests
         private static Vibration After(HMaestroFfbDecoder decoder, int ms)
         {
             var effect = ((IDictionary)Field(decoder, "_effects").GetValue(decoder))[(byte)1];
-            Field(effect, "StartTicks").SetValue(effect, Environment.TickCount64 - ms);
+            Field(effect, "StartTicks").SetValue(effect, EffectClock.NowMs - ms);
             return Now(decoder);
         }
 
@@ -261,6 +262,22 @@ namespace PadForge.Tests
             Assert.Equal(-8000, frame.SignedMagnitude);
         }
 
+        /// <summary>The effects' clock moves by the ms. Windows' tick count moves
+        /// by about 16 at once, which is a whole swing of a wave of 60
+        /// Hz.</summary>
+        [Fact]
+        public void TheEffectsClock_MovesByTheMs()
+        {
+            long last = EffectClock.NowMs;
+            bool MovedByLittle()
+            {
+                long now = EffectClock.NowMs, step = now - last;
+                last = now;
+                return step is > 0 and < 5;
+            }
+            Assert.True(SpinWait.SpinUntil(MovedByLittle, 10_000));
+        }
+
         /// <summary>A pause holds the delay too: what was left of it is left
         /// after it.</summary>
         [Fact]
@@ -269,10 +286,10 @@ namespace PadForge.Tests
             var decoder = Playing(Constant, SetEffect(Constant, delay: 30000));
             After(decoder, 10000);
             decoder.OnHidOutput(0x1C, new byte[] { 5 });
-            Field(decoder, "_pauseStartTicks").SetValue(decoder, Environment.TickCount64 - 8000);
+            Field(decoder, "_pauseStartTicks").SetValue(decoder, EffectClock.NowMs - 8000);
             decoder.OnHidOutput(0x1C, new byte[] { 6 });
             var effect = ((IDictionary)Field(decoder, "_effects").GetValue(decoder))[(byte)1];
-            Assert.InRange(Environment.TickCount64 - (long)Field(effect, "StartTicks").GetValue(effect), 2000, 3000);
+            Assert.InRange(EffectClock.NowMs - (long)Field(effect, "StartTicks").GetValue(effect), 2000, 3000);
             Assert.False(Now(decoder).HasDirectionalData);
         }
 
@@ -410,15 +427,200 @@ namespace PadForge.Tests
             Assert.InRange(OnAWheel(After(decoder, 5000)), 16383 - 1300, 16383 + 1300);
         }
 
-        /// <summary>The device plays the strongest effect, and a wave pushes
-        /// as hard as its strength and its offset together.</summary>
+        /// <summary>Of a wave and a force on another line the device plays the
+        /// stronger, and a wave pushes as hard as its strength and its offset
+        /// together.</summary>
         [Fact]
         public void AWavesOffsetCountsForWhichEffectIsTheStrongest()
         {
-            var decoder = Playing(Constant, SetEffect(Constant, block: 2), Wave(0, strength: 5000, offset: 4000));
+            var front = SetEffect(Constant, block: 2, direction: 0);
+            var decoder = Playing(Constant, front, Wave(0, strength: 5000, offset: 4000));
             Assert.Equal((uint)Sine, Now(decoder).EffectType);
-            decoder = Playing(Constant, SetEffect(Constant, block: 2), Wave(0, strength: 5000, offset: 2000));
+            decoder = Playing(Constant, front, Wave(0, strength: 5000, offset: 2000));
             Assert.Equal((uint)Constant, Now(decoder).EffectType);
+        }
+
+        // ── Several forces at once ──
+
+        /// <summary>Steady forces that play at once push together. On one line
+        /// they add up or take from each other, whichever the game made first,
+        /// and none pushes harder than the whole. The stronger one played
+        /// alone.</summary>
+        [Theory]
+        [InlineData(5000, 8192, 3000, 8192, 8000, 8192)]
+        [InlineData(5000, 8192, 3000, 24576, 2000, 8192)]
+        [InlineData(5000, 8192, -3000, 8192, 2000, 8192)]
+        [InlineData(5000, 24576, 3000, 8192, 2000, 24576)]
+        [InlineData(-8000, 8192, -8000, 8192, -10000, 8192)]
+        public void SteadyForcesOnOneLine_AddUp(short first, ushort from, short second, ushort secondFrom, int sum, int sumFrom)
+        {
+            foreach (bool turned in new[] { false, true })
+            {
+                var game = new FfbGame();
+                game.Force(first, from, block: (byte)(turned ? 5 : 1));
+                game.Force(second, secondFrom, block: 3);
+                var frame = game.Play(new Vibration());
+                Assert.Equal((FfbEffectTypes.Const, sum, sumFrom), (frame.EffectType, (int)frame.SignedMagnitude, (int)frame.Direction));
+                // Beside a spring the wheel is told the same force.
+                game.Spring(9000);
+                Assert.Equal(new ForceEffect(FfbEffectTypes.Const, (short)sum, (ushort)sumFrom, 0), game.Play(new Vibration()).Beside.Force);
+            }
+        }
+
+        /// <summary>Two that are as strong as each other from opposite sides
+        /// push nowhere, and the game still plays a force: its motor levels are
+        /// no rumble for a wheel.</summary>
+        [Fact]
+        public void ForcesThatCancelEachOther_PushNowhere()
+        {
+            var game = new FfbGame();
+            game.Force(8000);
+            game.Force(8000, 24576, block: 3);
+            var frame = game.Play(new Vibration());
+            Assert.True(frame.HasDirectionalData);
+            Assert.Equal(0, ForceFeedbackState.ComputeWheelSteeringLevel(frame, 100));
+        }
+
+        /// <summary>From two lines the force comes from between them.</summary>
+        [Fact]
+        public void SteadyForcesFromTwoSides_MakeOneFromBetween()
+        {
+            var game = new FfbGame();
+            game.Force(3000);
+            game.Force(4000, 0, block: 3);
+            var frame = game.Play(new Vibration());
+            Assert.Equal(FfbEffectTypes.Const, frame.EffectType);
+            Assert.InRange(frame.SignedMagnitude, 4998, 5002);
+            Assert.InRange(frame.Direction, 3350, 3362);   // 36.87 of 360 degrees, of 32767
+            // A wheel has the part of the one from its side.
+            Assert.InRange(ForceFeedbackState.ComputeWheelSteeringLevel(frame, 100), 9820, 9840);
+        }
+
+        /// <summary>A steady force beside a wave on the same line is a part of
+        /// what the wave swings around.</summary>
+        [Theory]
+        [InlineData(4000, 8192, 0, 4000)]
+        [InlineData(4000, 24576, 0, -4000)]
+        [InlineData(-4000, 8192, 1000, -3000)]
+        [InlineData(9000, 8192, 3000, 10000)]
+        [InlineData(2000, 8192, 0, 2000)]
+        public void ASteadyForceBesideAWave_IsWhatTheWaveSwingsAround(short force, ushort from, short own, int offset)
+        {
+            var game = new FfbGame();
+            game.Sine(3000, phase: 9000, offset: own);
+            game.Force(force, from, block: 3);
+            var frame = game.Play(new Vibration());
+            Assert.Equal((FfbEffectTypes.Sine, 3000, 8192, 9000, offset), (frame.EffectType, (int)frame.SignedMagnitude,
+                (int)frame.Direction, frame.WavePlacement.Phase, (int)frame.WavePlacement.Offset));
+        }
+
+        /// <summary>Of two waves the stronger plays.</summary>
+        [Fact]
+        public void OfTwoWaves_TheStrongerPlays()
+        {
+            var game = new FfbGame();
+            game.Sine(3000);
+            game.Wave((byte)FfbEffectTypes.Square, 5000, block: 3);
+            var frame = game.Play(new Vibration());
+            Assert.Equal((FfbEffectTypes.Square, (short)5000), (frame.EffectType, frame.SignedMagnitude));
+        }
+
+        /// <summary>The sum of two forces and the spring beside them are what
+        /// is compared for the strongest effect, and a device that plays a
+        /// force and a spring at once gets both.</summary>
+        [Theory]
+        [InlineData(6000, 8u, 6000)]
+        [InlineData(4000, 1u, 5000)]
+        public void TwoForcesBesideASpring_AreOneForceBesideIt(short spring, uint strongest, short level)
+        {
+            var game = new FfbGame();
+            game.Force(2000);
+            game.Force(3000, block: 3);
+            game.Spring(spring);
+            var frame = game.Play(new Vibration());
+            Assert.Equal((strongest, level), (frame.EffectType, frame.SignedMagnitude));
+            Assert.Equal((FfbEffectTypes.Spring, FfbEffectTypes.Const, (short)5000),
+                (frame.Beside.ConditionType, frame.Beside.Force.EffectType, frame.Beside.Force.SignedMagnitude));
+        }
+
+        // ── Condition effects on two axes ──
+
+        private static byte[] Axis(byte which, short positive, short negative)
+        {
+            var report = new byte[14];
+            report[0] = 1;
+            report[1] = which;
+            BitConverter.GetBytes(positive).CopyTo(report, 4);
+            BitConverter.GetBytes(negative).CopyTo(report, 6);
+            BitConverter.GetBytes((ushort)10000).CopyTo(report, 8);
+            BitConverter.GetBytes((ushort)10000).CopyTo(report, 10);
+            return report;
+        }
+
+        /// <summary>A condition effect on two axes comes in two reports, and
+        /// the parameter block offset names the axis of each, as Windows
+        /// numbers them (Wine's writer, dlls/dinput/joystick_hid.c, does the
+        /// same). The second was written over the first. The type specific
+        /// offset beside it counts where the first field is 0. The effect is as
+        /// strong as the stronger axis.</summary>
+        [Theory]
+        [InlineData(0x01, 3000, 2000)]
+        [InlineData(0x10, 3000, 2000)]
+        [InlineData(0x01, 0, 0)]
+        public void EachAxisOfAConditionEffectKeepsItsOwn(byte second, short positive, short negative)
+        {
+            var decoder = new HMaestroFfbDecoder(null);
+            decoder.OnHidOutput(0x11, SetEffect(Spring));
+            decoder.OnHidOutput(0x13, Axis(0, 8000, 6000));
+            decoder.OnHidOutput(0x13, Axis(second, positive, negative));
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            var frame = Now(decoder);
+            Assert.True(frame.HasConditionData);
+            Assert.Equal((2, 8000), (frame.ConditionAxisCount, (int)frame.SignedMagnitude));
+            Assert.Equal(((short)8000, (short)6000), (frame.ConditionAxes[0].PositiveCoefficient, frame.ConditionAxes[0].NegativeCoefficient));
+            Assert.Equal((positive, negative), (frame.ConditionAxes[1].PositiveCoefficient, frame.ConditionAxes[1].NegativeCoefficient));
+        }
+
+        /// <summary>Of a spring and a friction the stronger is the one a
+        /// device with room for one plays, whichever the game made
+        /// first.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void OfTwoConditionEffects_TheStrongerIsNamed(bool springFirst)
+        {
+            var game = new FfbGame();
+            if (springFirst) game.Spring(6000);
+            game.Friction(1000);
+            if (!springFirst) game.Spring(6000);
+            var frame = game.Play(new Vibration());
+            Assert.Equal((FfbEffectTypes.Spring, (short)6000), (frame.Beside.ConditionType, frame.ConditionAxes[0].PositiveCoefficient));
+            Assert.Equal((short)1000, frame.Beside.Conditions.Friction.PositiveCoefficient);
+        }
+
+        /// <summary>The SideWinder's condition report has one byte for each
+        /// value: -128 to 127 for the center and the two strengths, 0 to 255
+        /// for the limits and the dead band (sidewinder-force-feedback-2.json).
+        /// Every one was thrown away.</summary>
+        [Fact]
+        public void TheSideWindersConditionReport_IsRead()
+        {
+            var decoder = new HMaestroFfbDecoder(null);
+            decoder.OnHidOutput(0x11, SetEffect(Spring));
+            decoder.OnHidOutput(0x13, new byte[] { 1, 0, 64, 127, 0x80, 255, 128, 51 });
+            decoder.OnHidOutput(0x13, new byte[] { 1, 1, 0xFF, 32, 32, 255, 255, 0 });
+            decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
+            var frame = Now(decoder);
+            Assert.Equal((2, 10000), (frame.ConditionAxisCount, (int)frame.SignedMagnitude));
+            Assert.Equal(new ConditionAxisData
+            {
+                Offset = 5039, PositiveCoefficient = 10000, NegativeCoefficient = -10000,
+                PositiveSaturation = 10000, NegativeSaturation = 5019, DeadBand = 2000,
+            }, frame.ConditionAxes[0]);
+            Assert.Equal(new ConditionAxisData
+            {
+                PositiveCoefficient = 2519, NegativeCoefficient = 2519, PositiveSaturation = 10000, NegativeSaturation = 10000,
+            }, frame.ConditionAxes[1]);
         }
 
         /// <summary>The SideWinder's offset is one byte, -128 to 127 for the

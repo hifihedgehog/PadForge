@@ -92,7 +92,7 @@ A device is found by its script ID, its type (`gamepad`, `keyboard`, `mouse`, `w
     $pad = Get-PadForgeDevice gamepad
     ```
 
-Its properties are its controls by the names scripts use: `A`, `B`, `LeftX`, `RightTrigger`, `DPad` for a pad, `MouseX` and `MouseLeft` for a mouse, `KeyA` for a keyboard, and `Axis0`, `Slider0`, `Hat0` and `Button0` for any device. They also go by number: `pad.Button[0]`, `pad.Axis[0]`, `pad.Slider[0]`, `pad.Hat[0]`. Python and PowerShell read names without regard to case. A name that is also a method's reads by index, as `pad["Set"]`.
+Its properties are its controls by the names scripts use: `A`, `B`, `LeftX`, `RightTrigger`, `DPad` for a pad, `MouseX` and `MouseLeft` for a mouse, `KeyA` for a keyboard, and `Axis0`, `Slider0`, `Hat0` and `Button0` for any device. A pad in [Force Raw Joystick Mode](devices.md#force-raw-joystick-mode) has the numbered names alone. They also go by number: `pad.Button[0]`, `pad.Axis[0]`, `pad.Slider[0]`, `pad.Hat[0]`. Python and PowerShell read names without regard to case. A name that is also a method's reads by index, as `pad["Set"]`.
 
 To find a device's script ID and its control names, select it on the **Devices** page. **Details** shows its **Script ID** with **Copy**, for a device that is not connected too, and **More** under **Test Inputs** lists the device's controls by their script names. A keyboard's keys are `KeyA`, `KeySpace`, `KeyLeftShift` and the like, and every key by its code, `Vk0` to `Vk255`. The ID is the same in every run and names nothing of the device's serial number or path.
 

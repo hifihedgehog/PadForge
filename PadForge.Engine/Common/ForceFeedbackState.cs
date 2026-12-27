@@ -79,6 +79,8 @@ namespace PadForge.Engine
         {
             internal int Id = -1;
             internal bool Created;
+            /// <summary>SDL's type of the effect that was made.</summary>
+            internal ushort Type;
         }
 
         /// <summary>The main effect: game force, Constant Force and rumble.</summary>
@@ -111,17 +113,42 @@ namespace PadForge.Engine
         internal Func<IntPtr, int, uint, bool> RunEffect = SDL_RunHapticEffect;
         internal Func<IntPtr, int, bool> StopEffect = SDL_StopHapticEffect;
         internal Action<IntPtr, int> DestroyEffect = SDL_DestroyHapticEffect;
+        /// <summary>The clock a refusal's wait and a wave's age are read
+        /// on.</summary>
+        internal Func<long> Now = static () => EffectClock.NowMs;
 
         // Copy mutable condition axes before delivery and acknowledge only success.
         private DirectionalSnapshot? _cachedDirectional;
         /// <summary>The force the main effect was last given.</summary>
         private DirectionalSnapshot? _forceSent;
         /// <summary>The condition effect the device was last asked for. Beside
-        /// a force it is asked for when it changed, taken or not.</summary>
+        /// a force it is asked for when it changed, and again a while after the
+        /// device refused it (<see cref="_refusedAt"/>).</summary>
         private DirectionalSnapshot? _conditionAsked;
         /// <summary>The device refused the force with no condition effect in
         /// its way, so none is let go for it again.</summary>
         private bool _forceRefused;
+        /// <summary>The level of rumble that the main effect holds as a
+        /// constant force, or null while it holds anything else.</summary>
+        private short? _buzzLevel;
+        /// <summary>The device plays a wave or the rumble of the last
+        /// <see cref="SetDeviceForces"/> as one constant force after the other,
+        /// so it holds one level of it until the next call. Who has a frame of
+        /// another PC once calls again with it.</summary>
+        public bool PlaysInSteps { get; private set; }
+        /// <summary>When the wave in the main effect began, how much of it was
+        /// over when the effect was made, in ms, and when the game last started
+        /// it (<see cref="WavePlacement.At"/>).</summary>
+        private long _waveSince, _waveOver, _waveStarted;
+        /// <summary>When the device refused the force or the condition effect
+        /// while it plays the other one. Null while it plays both, and for a
+        /// device that holds one effect.</summary>
+        private long? _refusedAt;
+        /// <summary>How long the refused one waits. A device can refuse an
+        /// effect for a moment, and one that never takes it costs a call each
+        /// time.</summary>
+        private const int RefusalRestMs = 1000;
+        private bool RefusedOneIsDue => _refusedAt is long at && Now() - at >= RefusalRestMs;
 
         private readonly record struct ConditionSnapshot(short PositiveCoefficient,
             short NegativeCoefficient, short Offset, uint DeadBand,
@@ -163,6 +190,40 @@ namespace PadForge.Engine
                 return new(force.SignedMagnitude != 0, false, force.EffectType, force.SignedMagnitude, force.Direction,
                     force.Period, force.WavePlacement with { At = 0 }, DeviceGain, OverallGain, 0, 0, 0, default, default, 0, default);
             }
+
+            /// <summary>The snapshot for a device whose one effect that pushes is
+            /// a constant force: a wave that the device does not list is the
+            /// force it is at this moment. The next moment's is another snapshot,
+            /// so the wave goes out step by step, as a native wheel's
+            /// does.</summary>
+            internal DirectionalSnapshot Sampled(Vibration value, uint features)
+            {
+                var now = this;
+                if (IsPeriodicEffect(EffectType) && (features & SdlWaveType(EffectType)) == 0)
+                    now = now with
+                    {
+                        EffectType = FfbEffectTypes.Const, SignedMagnitude = LevelNow(EffectType, SignedMagnitude, Period, value.WavePlacement),
+                        Period = 0, Placement = default,
+                    };
+                if (IsPeriodicEffect(Beside.EffectType) && (features & SdlWaveType(Beside.EffectType)) == 0)
+                    now = now with
+                    {
+                        Beside = new ForceEffect(FfbEffectTypes.Const,
+                            LevelNow(Beside.EffectType, Beside.SignedMagnitude, Beside.Period, Beside.WavePlacement), Beside.Direction, 0),
+                    };
+                return now;
+            }
+
+            /// <summary>Whether <see cref="Sampled"/> gives another force from
+            /// one moment to the next.</summary>
+            internal bool Swings(uint features)
+                => SwingsAs(EffectType, SignedMagnitude, features) || SwingsAs(Beside.EffectType, Beside.SignedMagnitude, features);
+
+            private static bool SwingsAs(uint effectType, short magnitude, uint features)
+                => magnitude != 0 && IsPeriodicEffect(effectType) && (features & SdlWaveType(effectType)) == 0;
+
+            private static short LevelNow(uint effectType, short magnitude, uint period, WavePlacement placement)
+                => (short)Math.Clamp(magnitude * PeriodicWaveform(effectType, period, placement, HeldLevelMs) + placement.Offset, -10000, 10000);
 
             /// <summary>The condition effect by itself, with its own
             /// kind.</summary>
@@ -269,8 +330,13 @@ namespace PadForge.Engine
         /// <summary>Marks the snapshot just recorded as undelivered, so the next
         /// call returns true at the same values instead of reporting unchanged.
         /// The direct-writer counterpart of the success-gated scalar cache in
-        /// <see cref="SetDeviceForces"/>.</summary>
-        public void MarkDirectWriteFailed() => _directWriteNeedsRetry = true;
+        /// <see cref="SetDeviceForces"/>. The device may run at the level it
+        /// had, so it counts as active whatever the snapshot says.</summary>
+        public void MarkDirectWriteFailed()
+        {
+            _directWriteNeedsRetry = true;
+            IsActive = true;
+        }
 
         // ─────────────────────────────────────────────
         //  Stop
@@ -337,14 +403,17 @@ namespace PadForge.Engine
         }
 
         /// <summary>
-        /// Stops all rumble on the device and resets cached state.
+        /// Stops all rumble on the device and resets cached state. Returns false
+        /// when the device refused to stop its motors. They run on then, so it
+        /// stays active and the next level is written, whichever it is.
         /// </summary>
         /// <param name="device">The SDL device wrapper to stop.</param>
-        public void StopDeviceForces(ISdlInputDevice device)
+        public bool StopDeviceForces(ISdlInputDevice device)
         {
             if (device == null)
-                return;
+                return true;
 
+            bool stopped = true, triggersStopped = true;
             if (device.HasHaptic)
             {
                 StopAndDestroySpring(device);
@@ -353,11 +422,11 @@ namespace PadForge.Engine
             }
             else if (device.HasRumble)
             {
-                device.StopRumble();
+                stopped = device.StopRumble();
             }
             else
             {
-                return;
+                return true;
             }
 
             // Impulse triggers stop in parallel, through the gamepad handle
@@ -366,10 +435,16 @@ namespace PadForge.Engine
             if (device.HasRumbleTriggers
                 && (device.GamepadHandle != IntPtr.Zero || device is IRelayedFeedbackDevice))
             {
-                device.SetTriggerRumble(0, 0, 0);
+                triggersStopped = device.SetTriggerRumble(0, 0, 0);
             }
 
+            ushort leftTrigger = _cachedLeftTriggerMotorSpeed, rightTrigger = _cachedRightTriggerMotorSpeed;
             ForgetForces();
+            if (stopped && triggersStopped) return true;
+            IsActive = true;
+            _scalarNeedsWrite = !stopped;
+            if (!triggersStopped) (_cachedLeftTriggerMotorSpeed, _cachedRightTriggerMotorSpeed) = (leftTrigger, rightTrigger);
+            return false;
         }
 
         /// <summary>Every recorded level and cache back to rest, with no
@@ -425,16 +500,17 @@ namespace PadForge.Engine
         /// <param name="device">The SDL device wrapper to rumble.</param>
         /// <param name="ps">PadSetting containing force feedback configuration.</param>
         /// <param name="v">Vibration values from the virtual controller callback (LeftMotorSpeed, RightMotorSpeed).</param>
-        public void SetDeviceForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)
+        /// <returns>False when the device refused a write, so it holds what it
+        /// had. The same values written again reach it once it takes
+        /// them.</returns>
+        public bool SetDeviceForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)
         {
+            PlaysInSteps = false;
             if (device == null || (!device.HasRumble && !device.HasHaptic))
-                return;
+                return true;
 
             if (ps == null || v == null)
-            {
-                StopDeviceForces(device);
-                return;
-            }
+                return StopDeviceForces(device);
 
             // Vehicle mode's centering (#588) has effects of its own, made
             // ahead of the game's and the rumble's. A device with room for
@@ -442,15 +518,16 @@ namespace PadForge.Engine
             // rule the auto-center spring keeps with rumble.
             if (device.HasHaptic)
                 ApplyCentering(device, v.CenteringActive, v.Centering);
-            SetGameForces(ud, device, ps, v);
+            bool taken = SetGameForces(ud, device, ps, v);
             // Held centering counts, so a wheel unassigned from its slot
             // still gets the stop that releases it.
             if (_centerHeld) IsActive = true;
+            return taken;
         }
 
         /// <summary>The game's force, Constant Force, the auto-center spring
-        /// and rumble.</summary>
-        private void SetGameForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)
+        /// and rumble. Returns false when the device refused one.</summary>
+        private bool SetGameForces(UserDevice ud, ISdlInputDevice device, PadSetting ps, Vibration v)
         {
             // A device that holds one effect gives it to Vehicle mode's centering
             // while centering holds it, and the game's force and rumble wait, the
@@ -462,7 +539,7 @@ namespace PadForge.Engine
                 LeftMotorSpeed = 0;
                 RightMotorSpeed = 0;
                 IsActive = true;
-                return;
+                return true;
             }
 
             // Parse gain settings from PadSetting.
@@ -490,9 +567,15 @@ namespace PadForge.Engine
                     StopAndDestroySpring(device);
 
                 var snapshot = DirectionalSnapshot.Capture(v, overallGain);
-                if (_cachedDirectional == snapshot)
-                    return;
+                if (device.HapticStrategy == HapticEffectStrategy.Constant)
+                {
+                    PlaysInSteps = snapshot.Swings(device.HapticFeatures);
+                    snapshot = snapshot.Sampled(v, device.HapticFeatures);
+                }
+                if (_cachedDirectional == snapshot && !RefusedOneIsDue)
+                    return true;
 
+                _waveStarted = (snapshot.ConditionType != 0 ? v.Beside.Force.WavePlacement : v.WavePlacement).At;
                 bool success;
                 if (snapshot.HasConditionData && snapshot.ConditionAxisCount > 0)
                 {
@@ -524,7 +607,7 @@ namespace PadForge.Engine
                     LeftMotorSpeed = 0;
                     RightMotorSpeed = 0;
                     IsActive = true;
-                    return;
+                    return true;
                 }
                 if (success && CenteringHoldsAnEffect)
                     NoteRoom(device, EffectRoom.Enough, "runs the game's effect beside Vehicle mode's centering");
@@ -550,7 +633,7 @@ namespace PadForge.Engine
                 RightMotorSpeed = v.RightMotorSpeed;
                 IsActive = v.LeftMotorSpeed > 0 || v.RightMotorSpeed > 0 ||
                            v.HasDirectionalData || v.HasConditionData;
-                return;
+                return success;
             }
 
             // ── Path 2: Standard scalar rumble ──
@@ -579,7 +662,7 @@ namespace PadForge.Engine
                 LeftMotorSpeed = 0;
                 RightMotorSpeed = 0;
                 IsActive = true;
-                return;
+                return true;
             }
 
             // Scalar values are already audio-mixed and gain/swap-scaled:
@@ -604,8 +687,11 @@ namespace PadForge.Engine
             if (!device.HasRumbleTriggers && TryParseBool(ps.TriggerRumbleFold))
                 FoldTriggersIntoMains(v, ref finalLeft, ref finalRight);
 
-            // Main rumble changes include retiring a directional effect.
-            if (_scalarNeedsWrite || finalLeft != _cachedLeftMotorSpeed || finalRight != _cachedRightMotorSpeed)
+            // Main rumble changes include retiring a directional effect. Rumble
+            // that a device plays as a constant force changes as it goes on.
+            bool taken = true;
+            if (_scalarNeedsWrite || finalLeft != _cachedLeftMotorSpeed || finalRight != _cachedRightMotorSpeed
+                || _buzzLevel.HasValue && (finalLeft != 0 || finalRight != 0))
             {
                 bool scalarSuccess;
                 if (device.HasHaptic)
@@ -616,14 +702,14 @@ namespace PadForge.Engine
                         LeftMotorSpeed = 0;
                         RightMotorSpeed = 0;
                         IsActive = true;
-                        return;
+                        return true;
                     }
                     if (SpringKeepsTheOnlyEffect(device, scalarSuccess, finalLeft, finalRight, springCoeff))
                     {
                         LeftMotorSpeed = 0;
                         RightMotorSpeed = 0;
                         IsActive = true;
-                        return;
+                        return true;
                     }
                 }
                 else if (finalLeft == 0 && finalRight == 0)
@@ -656,8 +742,10 @@ namespace PadForge.Engine
                     _cachedRightMotorSpeed = finalRight;
                     _scalarNeedsWrite = false;
                 }
+                taken = scalarSuccess;
             }
 
+            PlaysInSteps = _buzzLevel.HasValue;
             LeftMotorSpeed = finalLeft;
             RightMotorSpeed = finalRight;
 
@@ -677,13 +765,16 @@ namespace PadForge.Engine
                     _cachedLeftTriggerMotorSpeed = finalLT;
                     _cachedRightTriggerMotorSpeed = finalRT;
                 }
+                else taken = false;
             }
             LeftTriggerMotorSpeed = finalLT;
             RightTriggerMotorSpeed = finalRT;
 
             // A held spring counts, so a wheel unassigned from its slot still
-            // gets the stop that releases it.
-            IsActive = finalLeft > 0 || finalRight > 0 || finalLT > 0 || finalRT > 0 || _autoCenterActive;
+            // gets the stop that releases it. So does a refused stop, which
+            // left the level before it on.
+            IsActive = finalLeft > 0 || finalRight > 0 || finalLT > 0 || finalRT > 0 || _autoCenterActive || !taken;
+            return taken;
         }
 
         // ─────────────────────────────────────────────
@@ -700,7 +791,9 @@ namespace PadForge.Engine
         /// is no directional data. Keep in sync with the projection in
         /// SetDirectionalHapticForces.
         /// </summary>
-        public static short ComputeWheelSteeringLevel(Vibration v, int overallGain)
+        /// <param name="everyMs">How long a wave keeps a level
+        /// (<see cref="WaveLevelMs"/>, <see cref="HeldLevelMs"/>).</param>
+        public static short ComputeWheelSteeringLevel(Vibration v, int overallGain, int everyMs = 1)
         {
             // Sampled steering level: the projected peak modulated by the periodic
             // waveform at this instant, so wheels that render periodics in host
@@ -710,9 +803,34 @@ namespace PadForge.Engine
             short peak = ComputeWheelSteeringPeak(v, overallGain);
             short offset = ComputeWheelSteeringOffset(v, overallGain);
             if (peak == 0 && offset == 0) return 0;
-            double level = peak * PeriodicWaveform(v.EffectType, v.Period, v.WavePlacement) + offset;
-            return (short)Math.Clamp(level, -32767, 32767);
+            return new WheelWave(peak, v.EffectType, v.Period, v.WavePlacement with { Offset = offset }).LevelNow(everyMs);
         }
+
+        /// <summary>The wave behind the level that
+        /// <see cref="ComputeWheelSteeringLevel"/> gives, or
+        /// <see cref="ComputeWheelRumbleLevel"/> where a game plays a rumble and
+        /// no force. Its peak is 0 while nothing swings: a steady force, a wave
+        /// without a share on the steering axis, no rumble.</summary>
+        /// <param name="overallGain">The Overall Gain setting for a force. A
+        /// rumble's motor levels in <paramref name="v"/> carry it
+        /// already.</param>
+        public static WheelWave WheelWaveOf(Vibration v, int overallGain)
+        {
+            if (v == null) return default;
+            if (!v.HasDirectionalData) return RumbleWave(v, 100);
+            return v.Period == 0 || !IsPeriodicEffect(v.EffectType) ? default
+                : new WheelWave(ComputeWheelSteeringPeak(v, overallGain), v.EffectType, v.Period,
+                    v.WavePlacement with { Offset = ComputeWheelSteeringOffset(v, overallGain) });
+        }
+
+        /// <summary>How long a wave keeps a level on a wheel that is sent its
+        /// levels without a wait (RawHidOutput.Start): the time between two of
+        /// new-lg4ff's and hid-fanatecff's (DEFAULT_TIMER_PERIOD).</summary>
+        public const int WaveLevelMs = 2;
+
+        /// <summary>The same where each level is a write that the pass waits
+        /// for, or a frame to another PC.</summary>
+        public const int HeldLevelMs = 16;
 
         /// <summary>The steering-axis peak of a directional effect — the gain-scaled
         /// magnitude projected onto the wheel axis, WITHOUT periodic-waveform sampling.
@@ -755,19 +873,20 @@ namespace PadForge.Engine
         /// frame. Returns 1.0 for constant/ramp or a missing period (steady magnitude).
         /// The wave runs from its own start and begins at its phase
         /// (hid-lg4ff.c lg4ff_update_state).</summary>
-        private static double PeriodicWaveform(uint effectType, uint periodMs, WavePlacement placement)
+        /// <param name="everyMs">How long the wave keeps a value.</param>
+        internal static double PeriodicWaveform(uint effectType, uint periodMs, WavePlacement placement, int everyMs)
         {
             if (periodMs == 0 || effectType < FfbEffectTypes.Square || effectType > FfbEffectTypes.SawDown)
                 return 1.0;
-            // TickCount64, never TickCount. The 32-bit counter wraps NEGATIVE
-            // after 24.9 days of uptime, and C# takes the sign of the dividend
-            // through %, so the phase went to (-1, 0] on any long-running
-            // machine. Every waveform below assumes [0, 1): triangle and both
-            // sawtooths then returned up to 3.0 instead of 1.0, tripling the
-            // force until the caller's clamp saturated it, and square stopped
-            // alternating and held +1. A wheel that had been buzzing started
-            // pulling to one side, and only a reboot fixed it.
-            double phase = ((Environment.TickCount64 - placement.At) % (long)periodMs) / (double)periodMs; // 0..1
+            // Never below 0: C# takes the sign of the dividend through %, and
+            // every waveform below assumes a phase in [0, 1). Under it,
+            // triangle and both sawtooths return up to 3.0 instead of 1.0,
+            // which triples the force until the caller's clamp saturates it,
+            // and square stops alternating and holds +1. A 32-bit tick count
+            // did that after 24.9 days of uptime. Here the time that a value
+            // is kept can begin before the wave does.
+            long age = Math.Max(0, EffectClock.NowMs / everyMs * everyMs - placement.At);
+            double phase = age % (long)periodMs / (double)periodMs; // 0..1
             if (placement.Phase != 0) phase = (phase + placement.Phase / 36000.0) % 1.0;
             return PeriodicWaveformAtPhase(effectType, phase);
         }
@@ -786,6 +905,17 @@ namespace PadForge.Engine
                 _ => 1.0,
             };
 
+        /// <summary>A wave from the other side of a device's one axis, as a
+        /// wave from this side: the same shape upside down. A square, a sine and
+        /// a triangle are that half a turn later. A saw is the other saw at the
+        /// same point of its cycle.</summary>
+        public static (uint EffectType, int Phase) TurnedRound(uint effectType, int phase) => effectType switch
+        {
+            FfbEffectTypes.SawUp => (FfbEffectTypes.SawDown, phase),
+            FfbEffectTypes.SawDown => (FfbEffectTypes.SawUp, phase),
+            _ => (effectType, (phase + 18000) % 36000),
+        };
+
         /// <summary>Translates rumble (the main and impulse-trigger motors, from any
         /// virtual controller, Xbox or Sony) into a steering-axis vibration for
         /// native-FFB wheels, which have no rumble motor. Mirrors the Sine haptic strategy joysticks get in
@@ -793,25 +923,28 @@ namespace PadForge.Engine
         /// frequency for the heavy motor and a higher one for the light motor. The
         /// returned constant-force level oscillates over time so the wheel buzzes
         /// instead of pulling to one side. Returns 0 when there is no rumble.</summary>
-        public static short ComputeWheelRumbleLevel(Vibration v, int overallGain)
+        /// <param name="everyMs">How long the buzz keeps a level
+        /// (<see cref="WaveLevelMs"/>, <see cref="HeldLevelMs"/>).</param>
+        public static short ComputeWheelRumbleLevel(Vibration v, int overallGain, int everyMs = 1)
+            => v == null ? (short)0 : RumbleWave(v, overallGain).LevelNow(everyMs);
+
+        private static WheelWave RumbleWave(Vibration v, int overallGain)
         {
-            if (v == null) return 0;
             // Include the impulse-trigger motors: Xbox racing FFB routes engine and
             // road feel through them. Left motor + left trigger are the heavy /
             // low-frequency channels, right motor + right trigger the light / high.
             int heavy = Math.Max(v.LeftMotorSpeed, v.LeftTriggerMotorSpeed);
             int light = Math.Max(v.RightMotorSpeed, v.RightTriggerMotorSpeed);
-            if (heavy <= 0 && light <= 0) return 0;
-            double gainScale = (v.DeviceGain / 255.0) * (Math.Clamp(overallGain, 0, 100) / 100.0);
+            return Buzz(heavy, light, (v.DeviceGain / 255.0) * (Math.Clamp(overallGain, 0, 100) / 100.0));
+        }
+
+        /// <summary>Rumble as a constant force that swings to both sides. It
+        /// has no start of its own and runs by the clock.</summary>
+        private static WheelWave Buzz(int heavy, int light, double gainScale)
+        {
             int mag = (int)(Math.Min(Math.Max(heavy, light) >> 1, 32767) * gainScale);
-            if (mag <= 0) return 0;
-            int periodMs = heavy >= light ? 120 : 40; // heavy channel -> low freq, light -> high (matches SetHapticForces)
-            // TickCount64 for the same wrap reason as PeriodicWaveform. Sine is
-            // odd-symmetric so a negative phase only inverted the buzz here,
-            // which is inaudible in a rumble, but the two clocks must not
-            // disagree about what "now" means.
-            double phase = (Environment.TickCount64 % periodMs) / (double)periodMs;
-            return (short)Math.Clamp(mag * Math.Sin(phase * 2.0 * Math.PI), -32767, 32767);
+            // heavy channel -> low freq, light -> high (matches SetHapticForces)
+            return mag <= 0 ? default : new WheelWave((short)mag, FfbEffectTypes.Sine, heavy >= light ? 120u : 40u, default);
         }
 
         /// <summary>
@@ -871,33 +1004,27 @@ namespace PadForge.Engine
             else if (effectType >= FfbEffectTypes.Square && effectType <= FfbEffectTypes.SawDown)
             {
                 // Periodic effects: Sine, Square, Triangle, SawtoothUp, SawtoothDown.
-                ushort sdlType = effectType switch
-                {
-                    FfbEffectTypes.Sine     => (ushort)SDL_HAPTIC_SINE,
-                    FfbEffectTypes.Square   => (ushort)SDL_HAPTIC_SQUARE,
-                    FfbEffectTypes.Triangle => (ushort)SDL_HAPTIC_TRIANGLE,
-                    FfbEffectTypes.SawUp    => (ushort)SDL_HAPTIC_SAWTOOTHUP,
-                    FfbEffectTypes.SawDown  => (ushort)SDL_HAPTIC_SAWTOOTHDOWN,
-                    _ => (ushort)SDL_HAPTIC_SINE
-                };
-
+                // A wheel gets the part on the steering axis (X), and a wave from
+                // the other side of it turned round.
+                double xComponent = isSingleAxis ? Math.Sin((v.Direction / 32767.0) * 2.0 * Math.PI) : 1.0;
+                int phase = v.Placement.Phase;
+                if (xComponent < 0) (effectType, phase) = TurnedRound(effectType, phase);
+                ushort sdlType = SdlWaveType(effectType);
                 if ((features & sdlType) == 0)
                     return SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
 
                 effect.periodic.type = sdlType;
                 effect.periodic.length = SDL_HAPTIC_INFINITY;
-                effect.periodic.magnitude = (short)Math.Clamp(Math.Abs(scaledMag) * 32767 / 10000, 0, 32767);
-                effect.periodic.period = (ushort)Math.Clamp(v.Period, 1, 65535);
-                effect.periodic.phase = v.Placement.Phase;
+                int magnitude = Math.Abs((int)scaledMag) * 32767 / 10000;
+                int period = (int)Math.Clamp(v.Period, 1, 65535);
+                effect.periodic.period = (ushort)period;
+                effect.periodic.phase = (ushort)((phase + WaveOver(v.EffectType, sdlType) * 36000 / period) % 36000);
                 double offset = Scaled(v.Placement.Offset, v, overallGain);
 
                 if (isSingleAxis)
                 {
-                    // The offset's part on the steering axis, as a constant force has it.
-                    // A wave from the other side begins half a turn later.
-                    double xComponent = Math.Sin((v.Direction / 32767.0) * 2.0 * Math.PI);
+                    magnitude = (int)Math.Round(magnitude * Math.Abs(xComponent));
                     offset *= xComponent;
-                    if (xComponent < 0) effect.periodic.phase = (ushort)((v.Placement.Phase + 18000) % 36000);
                     effect.periodic.direction.type = SDL_HAPTIC_STEERING_AXIS;
                 }
                 else
@@ -905,6 +1032,7 @@ namespace PadForge.Engine
                     effect.periodic.direction.type = SDL_HAPTIC_POLAR;
                     effect.periodic.direction.dir0 = sdlPolar;
                 }
+                effect.periodic.magnitude = (short)Math.Min(magnitude, 32767);
                 effect.periodic.offset = (short)((short)offset * 32767 / 10000);
             }
             else
@@ -915,6 +1043,28 @@ namespace PadForge.Engine
 
             return ApplyHapticEffect(device, ref effect);
         }
+
+        /// <summary>How much of a wave is over when its effect is made, in ms.
+        /// A new wave begins with its effect. A saw that a game turns to the
+        /// other side while it plays is the other saw
+        /// (<see cref="TurnedRound"/>), and SDL changes no effect's type
+        /// (SDL_UpdateHapticEffect), so that saw gets a new effect. It goes on
+        /// there from where it is, unless the game started it again.</summary>
+        private long WaveOver(uint effectType, ushort sdlType)
+        {
+            if (!_main.Created || _forceSent?.EffectType != effectType) (_waveSince, _waveOver) = (Now(), 0);
+            else if (_main.Type != sdlType) _waveOver = Math.Max(0, Now() - Math.Max(_waveSince, _waveStarted));
+            return _waveOver;
+        }
+
+        private static ushort SdlWaveType(uint effectType) => effectType switch
+        {
+            FfbEffectTypes.Square   => (ushort)SDL_HAPTIC_SQUARE,
+            FfbEffectTypes.Triangle => (ushort)SDL_HAPTIC_TRIANGLE,
+            FfbEffectTypes.SawUp    => (ushort)SDL_HAPTIC_SAWTOOTHUP,
+            FfbEffectTypes.SawDown  => (ushort)SDL_HAPTIC_SAWTOOTHDOWN,
+            _ => (ushort)SDL_HAPTIC_SINE
+        };
 
         /// <summary>The magnitude with the device-level and overall
         /// gains.</summary>
@@ -940,9 +1090,12 @@ namespace PadForge.Engine
         /// device, to learn whether it is about room, as centering does it
         /// (<see cref="ApplyCenteringEffect"/>). A device that holds one effect
         /// has the force, and the condition effect while no force
-        /// plays.</para>
+        /// plays. Any other is asked for the refused one again a second
+        /// later.</para>
         /// <para>A device that does not list the condition effect plays the
-        /// force, or rumbles while there is none.</para>
+        /// force, or rumbles while there is none. One whose rumble would be a
+        /// constant force plays nothing then: a condition effect pushes nothing
+        /// that rests.</para>
         /// </summary>
         private bool SetForceAndCondition(ISdlInputDevice device, DirectionalSnapshot v, int overallGain)
         {
@@ -952,13 +1105,17 @@ namespace PadForge.Engine
             if (!listed)
                 ReleaseCondition(device);
 
-            if (ScaledMagnitude(force, overallGain) == 0)
+            // A wave of next to no strength can still hold a steady force.
+            if (ScaledMagnitude(force, overallGain) == 0 && Scaled(force.Placement.Offset, force, overallGain) == 0)
             {
+                _refusedAt = null;
                 if (!listed)
                 {
                     // The rumble takes the main effect from the force.
                     _forceSent = null;
-                    return SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
+                    return device.HapticStrategy == HapticEffectStrategy.Constant
+                        ? SetHapticForces(device, 0, 0)
+                        : SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
                 }
                 if (_main.Created)
                     StopAndDestroyHapticEffect(device);
@@ -985,12 +1142,16 @@ namespace PadForge.Engine
                     NoteRoom(device, pushes ? EffectRoom.One : EffectRoom.Enough, pushes
                         ? "holds one effect: a game's force has it and the condition effect waits"
                         : "refused a game's force even alone");
+                if (pushes) NoteRefusal(haptic, refused: true);
             }
             if (pushes) _forceRefused = false;
             else if (!_condition.Created) _forceRefused = true;
 
-            if (!listed || _conditionAsked == condition)
+            if (!listed || (_conditionAsked == condition && (_condition.Created || !RefusedOneIsDue)))
+            {
+                if (_condition.Created) NoteRefusal(haptic, refused: !pushes);
                 return pushes || _condition.Created;
+            }
             bool resists = AskForCondition(device, condition, overallGain);
             if (pushes && resists)
                 NoteRoom(device, EffectRoom.Enough, "runs a game's condition effect beside its force");
@@ -1006,10 +1167,17 @@ namespace PadForge.Engine
                 pushes = SetForceBesideCondition(device, force, v, overallGain);
             }
             // Refused beside a force that plays, it is asked for again when it
-            // changed. With neither of the two on the device, both are.
+            // changed or its rest is over. With neither of the two on the
+            // device, both are.
             _conditionAsked = pushes || resists ? condition : null;
+            NoteRefusal(haptic, refused: pushes != resists);
             return pushes || resists;
         }
+
+        /// <summary>Notes that the device refused the force or the condition
+        /// effect while it plays the other, or that it plays both.</summary>
+        private void NoteRefusal(IntPtr haptic, bool refused)
+            => _refusedAt = refused && RoomOf(haptic) != EffectRoom.One ? Now() : null;
 
         private bool SetForceBesideCondition(ISdlInputDevice device, in DirectionalSnapshot force, in DirectionalSnapshot v, int overallGain)
         {
@@ -1065,8 +1233,10 @@ namespace PadForge.Engine
                 // Scale coefficients: HID -10000..+10000 → SDL -32767..+32767 with gain.
                 short rCoeff = (short)Math.Clamp(ca.PositiveCoefficient * gainScale * 32767 / 10000, -32767, 32767);
                 short lCoeff = (short)Math.Clamp(ca.NegativeCoefficient * gainScale * 32767 / 10000, -32767, 32767);
-                ushort rSat = (ushort)Math.Clamp(ca.PositiveSaturation * 65535 / 10000, 0, 65535);
-                ushort lSat = (ushort)Math.Clamp(ca.NegativeSaturation * 65535 / 10000, 0, 65535);
+                // The limit is a force too, so the gain is in it. Rounded up: a
+                // limit of 0 is none to some drivers.
+                ushort rSat = (ushort)Math.Clamp(Math.Ceiling(ca.PositiveSaturation * 65535 / 10000 * gainScale), 0, 65535);
+                ushort lSat = (ushort)Math.Clamp(Math.Ceiling(ca.NegativeSaturation * 65535 / 10000 * gainScale), 0, 65535);
                 short center = (short)Math.Clamp(ca.Offset * 32767 / 10000, -32767, 32767);
                 ushort dead = (ushort)Math.Clamp(ca.DeadBand * 65535 / 10000, 0, 65535);
 
@@ -1550,7 +1720,9 @@ namespace PadForge.Engine
         /// Translates dual-motor rumble values into an SDL haptic effect based on
         /// the device's <see cref="HapticEffectStrategy"/>. Creates the effect on
         /// first call, updates it on subsequent calls (same change-detection pattern
-        /// as the rumble path).
+        /// as the rumble path). A device with nothing but a constant force gets
+        /// one that swings to both sides, so a call while the rumble goes on
+        /// writes the level of that moment, if it is another one.
         /// </summary>
         private bool SetHapticForces(ISdlInputDevice device, ushort left, ushort right)
         {
@@ -1584,13 +1756,16 @@ namespace PadForge.Engine
                     break;
 
                 case HapticEffectStrategy.Constant:
+                    short buzz = Buzz(left, right, 1.0).LevelNow(HeldLevelMs);
+                    if (_main.Created && _buzzLevel == buzz) return true;
                     effect.constant.type = (ushort)SDL_HAPTIC_CONSTANT;
                     effect.constant.direction.type = SDL_HAPTIC_CARTESIAN;
                     effect.constant.direction.dir0 = 1;
                     effect.constant.length = SDL_HAPTIC_INFINITY;
-                    // Level from max motor, scaled to signed range.
-                    effect.constant.level = (short)Math.Min(Math.Max(left, right) >> 1, 32767);
-                    break;
+                    effect.constant.level = buzz;
+                    if (!ApplyHapticEffect(device, ref effect)) return false;
+                    _buzzLevel = buzz;
+                    return true;
 
                 default:
                     return false;
@@ -1604,7 +1779,10 @@ namespace PadForge.Engine
         /// Constant Force and rumble.
         /// </summary>
         private bool ApplyHapticEffect(ISdlInputDevice device, ref SDL_HapticEffect effect)
-            => ApplyEffect(device, ref effect, _main);
+        {
+            _buzzLevel = null;
+            return ApplyEffect(device, ref effect, _main);
+        }
 
         /// <summary>
         /// Creates or updates the effect in one slot. On first call, creates the
@@ -1641,6 +1819,7 @@ namespace PadForge.Engine
                 return false;
             }
             slot.Created = true;
+            slot.Type = effect.type;
 
             if (RunEffect(haptic, slot.Id, SDL_HAPTIC_INFINITY))
             {
@@ -1668,6 +1847,7 @@ namespace PadForge.Engine
         {
             _cachedDirectional = null;
             _forceSent = null;
+            _buzzLevel = null;
             _scalarNeedsWrite = true;
             DestroyEffectIn(device, _main);
         }
@@ -1688,6 +1868,7 @@ namespace PadForge.Engine
         {
             _cachedDirectional = null;
             _conditionAsked = null;
+            _refusedAt = null;
             DestroyEffectIn(device, _condition);
         }
 
@@ -1847,10 +2028,13 @@ namespace PadForge.Engine
     /// <summary>What a game plays on a wheel while a condition effect
     /// plays.</summary>
     /// <param name="ConditionType">The kind (FfbEffectTypes) of the effect in
-    /// <see cref="Vibration.ConditionAxes"/>. <see cref="Vibration.EffectType"/>
+    /// <see cref="Vibration.ConditionAxes"/>, the strongest of those that
+    /// play. <see cref="Vibration.EffectType"/>
     /// is the strongest effect's, which can be a force.</param>
-    /// <param name="Conditions">One condition effect of each kind.</param>
-    /// <param name="Force">The strongest constant, ramp or periodic effect.</param>
+    /// <param name="Conditions">The condition effects, one of each
+    /// kind.</param>
+    /// <param name="Force">The game's constant, ramp and periodic effects as
+    /// one force.</param>
     public readonly record struct WheelEffects(uint ConditionType, ConditionSet Conditions, ForceEffect Force);
 
     /// <summary>A constant, ramp or periodic effect, in the units of
@@ -1863,17 +2047,34 @@ namespace PadForge.Engine
     /// runs the wave itself takes the phase and the offset, and a wave that is
     /// sampled here needs all three.</summary>
     /// <param name="Phase">In hundredths of a degree, 0 to 35999.</param>
-    /// <param name="At">Environment.TickCount64 at the beginning, or 0 where
-    /// nothing tells it, as in a linked PC's frame. The wave then runs by the
-    /// clock.</param>
+    /// <param name="At"><see cref="EffectClock.NowMs"/> at the beginning, or 0
+    /// where nothing tells it, as in a linked PC's frame. The wave then runs by
+    /// the clock.</param>
     /// <param name="Offset">DIPERIODIC.lOffset, signed and in the units of
     /// <see cref="Vibration.SignedMagnitude"/>.</param>
     public readonly record struct WavePlacement(ushort Phase, long At, short Offset = 0);
 
-    /// <summary>The condition effects a game plays at once, the steering axis
-    /// of one of each kind. Inertia resists as a damper does and has the
-    /// damper's place where no damper plays: both wheels take it as one
-    /// (hid-lg4ff.c lg4ff_calculate_resistance, hid-tmt300rs.c
+    /// <summary>A force on a wheel's steering axis that swings by itself: a
+    /// game's wave, or a rumble, which a wheel gets as a sine.</summary>
+    /// <param name="Peak">Its strength, of 32767. 0 is no wave.</param>
+    /// <param name="EffectType">Its shape (FfbEffectTypes).</param>
+    /// <param name="Period">The time of one swing in ms.</param>
+    /// <param name="Placement">Where it lies. The offset is the steering
+    /// axis's, as the peak is.</param>
+    public readonly record struct WheelWave(short Peak, uint EffectType, uint Period, WavePlacement Placement)
+    {
+        /// <summary>The force it is now.</summary>
+        /// <param name="everyMs">How long it keeps a level.</param>
+        public short LevelNow(int everyMs)
+            => (short)Math.Clamp(Peak * ForceFeedbackState.PeriodicWaveform(EffectType, Period, Placement, everyMs) + Placement.Offset,
+                -32767, 32767);
+    }
+
+    /// <summary>The condition effects a game plays at once, on the steering
+    /// axis, those of one kind as one (<see cref="ConditionAxisData.And"/>).
+    /// Inertia resists as a damper does and has the damper's place where no
+    /// damper plays: both wheels take it as one (hid-lg4ff.c
+    /// lg4ff_calculate_resistance, hid-tmt300rs.c
     /// t300rs_condition_effect_type).</summary>
     public readonly record struct ConditionSet(ConditionAxisData Spring, ConditionAxisData Damper, ConditionAxisData Friction)
     {
@@ -1906,5 +2107,45 @@ namespace PadForge.Engine
         public uint PositiveSaturation;
         /// <summary>Negative saturation (0–10000).</summary>
         public uint NegativeSaturation;
+
+        /// <summary>Two effects of one kind as the one that does what they do
+        /// together. new-lg4ff and hid-tmff2 play every effect a game starts,
+        /// so two springs both pull. A wheel here has one place for each kind.
+        /// Each side pushes with both strengths, from the mean of the two
+        /// edges at which they begin, each weighted by its strength. That is
+        /// exact outside both dead bands. The limits add up too, and there is
+        /// none where one of the two has none.</summary>
+        public readonly ConditionAxisData And(in ConditionAxisData other)
+        {
+            if (!Plays) return other;
+            if (!other.Plays) return this;
+            var (right, rightEdge, rightLimit) = Side(PositiveCoefficient, Offset + (double)DeadBand, PositiveSaturation,
+                other.PositiveCoefficient, other.Offset + (double)other.DeadBand, other.PositiveSaturation);
+            var (left, leftEdge, leftLimit) = Side(NegativeCoefficient, Offset - (double)DeadBand, NegativeSaturation,
+                other.NegativeCoefficient, other.Offset - (double)other.DeadBand, other.NegativeSaturation);
+            // A side without a push has no edge of its own.
+            if (right == 0) rightEdge = leftEdge;
+            if (left == 0) leftEdge = rightEdge;
+            return new ConditionAxisData
+            {
+                PositiveCoefficient = right,
+                NegativeCoefficient = left,
+                Offset = (short)Math.Round((rightEdge + leftEdge) / 2),
+                DeadBand = (uint)Math.Round(Math.Max(0, rightEdge - leftEdge) / 2),
+                PositiveSaturation = rightLimit,
+                NegativeSaturation = leftLimit,
+            };
+        }
+
+        private static (short Strength, double Edge, uint Limit) Side(int one, double oneEdge, uint oneLimit,
+            int other, double otherEdge, uint otherLimit)
+        {
+            int both = one + other;
+            if (one == 0) return ((short)other, otherEdge, otherLimit);
+            if (other == 0) return ((short)one, oneEdge, oneLimit);
+            double edge = both == 0 ? 0 : Math.Clamp((one * oneEdge + other * otherEdge) / both, -10000, 10000);
+            uint limit = oneLimit == 0 || otherLimit == 0 ? 0 : Math.Min(10000, oneLimit + otherLimit);
+            return ((short)Math.Clamp(both, -10000, 10000), edge, limit);
+        }
     }
 }

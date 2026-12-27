@@ -3203,7 +3203,7 @@ namespace PadForge.Tests
             int refresh = reconcile.IndexOf("existing.Info.HasRumble = info.HasRumble;", StringComparison.Ordinal);
             Assert.True(changed >= 0 && changed < refresh, "the change is read before the refresh overwrites it");
             Assert.Contains("|| existing.Info.HasHaptic != info.HasHaptic;", reconcile);
-            Assert.Contains("if (slotChanged || typeChanged || touchCapabilitiesChanged || axesChanged || rumbleChanged)", reconcile);
+            Assert.Contains("if (slotChanged || typeChanged || touchCapabilitiesChanged || axesChanged || rumbleChanged || partsChanged)", reconcile);
         }
 
         [Fact]

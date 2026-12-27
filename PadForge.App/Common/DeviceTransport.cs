@@ -5,7 +5,7 @@ using PadForge.Engine;
 namespace PadForge.Common
 {
     /// <summary>How a device reaches the PC, where PadForge knows it
-    /// (<see cref="DeviceTransport.LinkOf(string, ushort, ushort)"/>). None
+    /// (<see cref="DeviceTransport.LinkOf(string, ushort, ushort, string)"/>). None
     /// makes no claim.</summary>
     public enum DeviceLink { None, Bluetooth, Usb, Ps2, I2c }
 
@@ -13,7 +13,8 @@ namespace PadForge.Common
     /// Shared link-transport classifier for display surfaces (#175): the
     /// dossier LINK row and the slot-card transport glyph ask one question,
     /// "is this device linked over Bluetooth?", and both must answer from
-    /// the fields the engine actually holds (DevicePath plus VID/PID).
+    /// the fields the engine actually holds (DevicePath plus VID/PID, and for
+    /// a Joy-Con pair the SDL GUID).
     /// Distinct from <c>PlayStationEffectWriter.IsBluetoothPath</c>, which gates
     /// Sony OUTPUT-report framing (CRC footers) and the #162 disconnect
     /// lanes. That predicate stays untouched by design.
@@ -28,7 +29,7 @@ namespace PadForge.Common
         /// paths that carry no transport marker (USB HID, dongles, virtual
         /// sources) simply make no claim.
         /// </summary>
-        internal static bool IsBluetooth(string devicePath, ushort vendorId, ushort productId)
+        internal static bool IsBluetooth(string devicePath, ushort vendorId, ushort productId, string sdlGuid = null)
         {
             // Microsoft Xbox One/Series pads enumerate with different
             // product IDs in Bluetooth mode than wired, so on VID 0x045E the
@@ -46,13 +47,12 @@ namespace PadForge.Common
             // block would answer false before any tail check ran. Both
             // halves hold the classic-BT links a single Joy-Con passes with
             // (BluetoothLinkHelper.IsJoyConPair documents exactly this
-            // blind spot), and Joy-Cons only combine wirelessly, so the
-            // pair is Bluetooth by construction. Without this the pair
-            // failed the transport gate: its NFC reader never armed while
-            // the picker still offered its tag sources (audit 2026-07-24,
-            // lens 1m).
+            // blind spot). Without this the pair failed the transport gate:
+            // its NFC reader never armed while the picker still offered its
+            // tag sources (audit 2026-07-24, lens 1m). A pair in the charging
+            // grip is on the grip's cable, and only its GUID says so.
             if (Input.BluetoothLinkHelper.IsJoyConPair(vendorId, productId))
-                return true;
+                return !Input.BluetoothLinkHelper.IsDockedJoyConPair(vendorId, productId, sdlGuid);
 
             if (!string.IsNullOrEmpty(devicePath))
             {
@@ -140,15 +140,16 @@ namespace PadForge.Common
         /// <see cref="ForgetLink"/>, so a device first seen while it was away,
         /// or read from a walk that ended before it settled, is read again
         /// then.</summary>
-        internal static DeviceLink LinkOf(string devicePath, ushort vendorId, ushort productId)
-            => LinkOf(devicePath, vendorId, productId, TreeWalk, s_links);
+        internal static DeviceLink LinkOf(string devicePath, ushort vendorId, ushort productId, string sdlGuid = null)
+            => LinkOf(devicePath, vendorId, productId, TreeWalk, s_links, sdlGuid);
 
-        /// <summary><see cref="LinkOf(string, ushort, ushort)"/> with the walk
-        /// and the paths already read handed in, for the tests.</summary>
+        /// <summary><see cref="LinkOf(string, ushort, ushort, string)"/> with
+        /// the walk and the paths already read handed in, for the
+        /// tests.</summary>
         internal static DeviceLink LinkOf(string devicePath, ushort vendorId, ushort productId,
-            Func<string, IEnumerable<AncestryHop>> walk, Dictionary<string, DeviceLink> known)
+            Func<string, IEnumerable<AncestryHop>> walk, Dictionary<string, DeviceLink> known, string sdlGuid = null)
         {
-            if (IsBluetooth(devicePath, vendorId, productId)) return DeviceLink.Bluetooth;
+            if (IsBluetooth(devicePath, vendorId, productId, sdlGuid)) return DeviceLink.Bluetooth;
             // Only a Windows device path names a node: XInput#N, an SDL
             // driver's own name and PadForge's own schemes (midi://, web://)
             // do not.
@@ -161,7 +162,7 @@ namespace PadForge.Common
             return read;
         }
 
-        /// <summary>The walk <see cref="LinkOf(string, ushort, ushort)"/>
+        /// <summary>The walk <see cref="LinkOf(string, ushort, ushort, string)"/>
         /// reads the device tree with. The page pictures stand a walk of
         /// their own in for it.</summary>
         internal static Func<string, IEnumerable<AncestryHop>> TreeWalk = WalkTheTree;

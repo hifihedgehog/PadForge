@@ -105,44 +105,87 @@ namespace PadForge.Tests
             Assert.False(e.Invert);
         }
 
-        /// <summary>Add from List takes the same half. It wrote the whole axis
-        /// with the 50% threshold, which a stick at rest is past.</summary>
+        /// <summary>An axis picked with Add from List is off while it rests and
+        /// on once it is moved. A stick takes a half, and so does a mouse's
+        /// axis, whose wheel counts from one notch on, as Record stores it. A
+        /// pedal lies at one end of its axis and counts from there, whichever
+        /// end it is. Invert, checked by hand on a half, takes the other way,
+        /// and the axis is off at rest all the same. An axis past a gamepad's
+        /// six and a slider are no different (24 and 25 are the first two
+        /// sliders).</summary>
         [Theory]
-        [InlineData("Axis 0", 0, 32768, true)]
-        [InlineData("Gamepad LeftStickX", 0, 32768, true)]
-        [InlineData("Axis 2", 2, 0, false)]
-        [InlineData("Gamepad LeftTrigger", 2, 0, false)]
-        public void AnAxisFromTheList_IsOffWhileItRests(string descriptor, int axis, int rest, bool half)
+        [InlineData(InputDeviceType.Gamepad, "Axis 0", 0, 32768, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Gamepad, "Axis 0", 0, 32768, 5000, true, false, 50, true)]
+        [InlineData(InputDeviceType.Gamepad, "Gamepad LeftStickX", 0, 32768, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Gamepad, "Axis 2", 2, 0, 60000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Gamepad, "Gamepad LeftTrigger", 2, 0, 60000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Axis 1", 1, 65535, 20000, false, true, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Axis 1", 1, 0, 40000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Axis 1", 1, 32768, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Mouse, "Axis 2", 2, 32767, 48127, true, false, 25, false)]
+        [InlineData(InputDeviceType.Mouse, "Axis 2", 2, 32767, 17407, true, false, 25, true)]
+        [InlineData(InputDeviceType.Mouse, "Axis 0", 0, 32767, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Mouse, "Axis 0", 0, 32767, 5000, true, false, 50, true)]
+        [InlineData(InputDeviceType.Mouse, "Axis 1", 1, 32767, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Mouse, "Axis 1", 1, 32767, 5000, true, false, 50, true)]
+        [InlineData(InputDeviceType.Joystick, "Axis 6", 6, 32768, 60000, true, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Axis 6", 6, 32768, 5000, true, false, 50, true)]
+        [InlineData(InputDeviceType.Joystick, "Axis 6", 6, 65535, 20000, false, true, 50, false)]
+        [InlineData(InputDeviceType.VrController, "Axis 8", 8, 0, 60000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Axis 23", 23, 0, 40000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Slider 0", 24, 0, 60000, false, false, 50, false)]
+        [InlineData(InputDeviceType.Joystick, "Slider 1", 25, 65535, 20000, false, true, 50, false)]
+        public void AnAxisFromTheList_IsOffWhileItRests(int cap, string descriptor, int axis, int rest, int pushed,
+            bool half, bool invert, int percent, bool invertByHand)
         {
             var state = new CustomInputState();
-            state.Axis[axis] = rest;
+            void MoveTo(int at)
+            {
+                if (axis < CustomInputState.MaxAxis) state.Axis[axis] = at;
+                else state.Sliders[axis - CustomInputState.MaxAxis] = at;
+            }
+            MoveTo(rest);
             SettingsManager.UserDevices = new DeviceCollection();
             SettingsManager.UserSettings = new SettingsCollection();
             SettingsManager.UserDevices.Items.Add(new UserDevice
             {
-                InstanceGuid = DevGuid, IsOnline = true, CapType = InputDeviceType.Gamepad, InputState = state,
+                InstanceGuid = DevGuid, IsOnline = true, CapType = cap, InputState = state,
             });
             SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = DevGuid, MapTo = 0 });
 
             // The list names a device's axis, or a gamepad input of any device.
-            string device = descriptor.StartsWith("Axis", StringComparison.Ordinal) ? DevGuid.ToString() : "";
+            string device = descriptor.StartsWith("Gamepad", StringComparison.Ordinal) ? "" : DevGuid.ToString();
             Assert.True(MacroItem.TryBuildTriggerEntry(new InputChoice { Descriptor = descriptor, DeviceGuid = device }, out var entry));
-            Assert.Equal((half, false, 50), (entry.HalfAxis, entry.Invert, entry.DeadZone));
+            var picked = (entry.HalfAxis, entry.Invert, entry.DeadZone);
+            if (invertByHand) entry.Invert = true;
 
-            var macro = new MacroItem
+            // A gamepad's controller and one with numbered buttons read it alike.
+            bool HoldsItsMacro(int at)
             {
-                IsEnabled = true, PadIndex = 0, TriggerMode = MacroTriggerMode.WhileHeld,
-                RepeatMode = MacroRepeatMode.UntilRelease, TriggerSource = MacroTriggerSource.InputDevice,
-            };
-            macro.SetTriggerInputEntries(new List<MacroItem.TriggerInputEntry> { entry });
-            macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay, DurationMs = 60000 });
-            var im = new InputManager();
-            var gp = new Gamepad();
-            im.EvaluateSlotMacros(ref gp, new[] { macro });
-            Assert.False(macro.IsExecuting);
-            state.Axis[axis] = 60000;
-            im.EvaluateSlotMacros(ref gp, new[] { macro });
-            Assert.True(macro.IsExecuting);
+                MoveTo(at);
+                var held = new List<bool>();
+                foreach (bool numbered in new[] { false, true })
+                {
+                    var macro = new MacroItem
+                    {
+                        IsEnabled = true, PadIndex = 0, TriggerMode = MacroTriggerMode.WhileHeld,
+                        RepeatMode = MacroRepeatMode.UntilRelease, TriggerSource = MacroTriggerSource.InputDevice,
+                    };
+                    macro.SetTriggerInputEntries(new List<MacroItem.TriggerInputEntry> { entry });
+                    macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay, DurationMs = 60000 });
+                    var gp = new Gamepad();
+                    var raw = RawHidState.Create(8, 32, 1);
+                    if (numbered) new InputManager().EvaluateSlotMacrosExtended(ref raw, new[] { macro });
+                    else new InputManager().EvaluateSlotMacros(ref gp, new[] { macro });
+                    held.Add(macro.IsExecuting);
+                }
+                Assert.Equal(held[0], held[1]);
+                return held[0];
+            }
+            Assert.False(HoldsItsMacro(rest), "held at rest");
+            Assert.True(HoldsItsMacro(pushed), "not held where it was pushed");
+            if (half) Assert.False(HoldsItsMacro(2 * rest - pushed), "held the other way");
+            Assert.Equal((half, invert, percent), picked);
         }
 
         private static UserDevice Device(int cap, bool forceRaw = false)

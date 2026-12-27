@@ -462,6 +462,32 @@ namespace PadForge.Tests
             Assert.Equal(0.0, Item(MappingSetMigrator.MotionRollTarget).LiveLevel, 3);
         }
 
+        /// <summary>A place on the touchpad stays where the finger left it.
+        /// Its row is lit while that finger is down, wherever it is, and
+        /// shows the place all the time.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void ATouchpadPlaceIsLitWhileItsFingerIsDown(bool first, bool second)
+        {
+            var vm = new MainViewModel();
+            var svc = new InputService(vm) { SettingsService = new SettingsService(vm) };
+            var pad = vm.Pads[0];
+            pad.OutputType = VirtualControllerType.PlayStation;
+            vm.SelectedNavTag = "Pad1";
+            using var manager = new InputManager();
+            typeof(InputService).GetField("_inputManager", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(svc, manager);
+            manager.CombinedTouchpadStates[0] = new() { X0 = 0f, Y0 = 0.25f, X1 = 0.5f, Y1 = 0.75f, Down0 = first, Down1 = second };
+            typeof(InputService).GetMethod("UpdateMappingLiveValues", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(svc, null);
+
+            var rows = new[] { "TouchpadX1", "TouchpadY1", "TouchpadX2", "TouchpadY2" }
+                .Select(t => pad.Mappings.Single(m => m.TargetSettingName == t)).ToArray();
+            Assert.Equal(new[] { "0", "250", "500", "750" }, rows.Select(m => m.CurrentValueText));
+            Assert.Equal(new[] { first, first, second, second }, rows.Select(m => m.IsInputActive));
+        }
+
         /// <summary>The value meter (#574): each row's live value as a
         /// share of its own full scale. A button is on or off, a stick
         /// counts either way from rest, an Xbox or PlayStation trigger is

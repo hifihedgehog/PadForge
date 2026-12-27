@@ -143,6 +143,8 @@ namespace PadForge.Tests
             string svc = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "PadForge.App", "Services", "InputService.cs"));
             Assert.Contains("_linkServer.PeerDropped += RemoteLinkOutputRouter.ReleasePeer;", svc);
             Assert.Contains("RemoteLinkOutputRouter.ReleaseDevice(old.ud.DevicePath);", svc);
+            Assert.Contains("PsMoveDirectService.ForgetLinked(old.source.SdlInstanceId);", svc);
+            Assert.Contains("Ds3DirectService.ForgetLinked(old.source.SdlInstanceId);", svc);
             Assert.Contains("if (!RemoteLinkOutputRouter.ClaimOutput(ud?.DevicePath ?? source.DevicePath, peerFingerprint)) return;", svc);
             Assert.Contains("RemoteLinkOutputRouter.IsPeerConnected = fp => ReferenceEquals(_linkServer, link) && link.IsPeerConnected(fp);", svc);
             string link = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "PadForge.Engine", "RemoteLink", "LinkServer.cs"));

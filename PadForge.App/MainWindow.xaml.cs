@@ -79,8 +79,9 @@ namespace PadForge
         /// legs. Written and read together with the descriptor above.</summary>
         private string _savedPosDeviceGuid;
         private string _savedPosDeviceLabel;
-        /// <summary>Set when the neg-first quadrant chain starts its second
-        /// (positive) phase. PromoteNegDescriptorToExtraSource empties
+        /// <summary>Set when the neg-first quadrant chain, or Map All on a Y
+        /// axis, starts its second (positive) phase.
+        /// PromoteNegDescriptorToExtraSource empties
         /// NegSourceDescriptor at the end of phase one, so the normal-path
         /// "neg isn't already mapped" emptiness check would re-prompt for the
         /// direction that was just recorded. The flag marks the row whose
@@ -498,6 +499,8 @@ namespace PadForge
             _viewModel.Settings.ReloadRequested += (s, e) =>
             {
                 _settingsService.Reload();
+                // The file can have fewer controllers.
+                _inputService.EndHoldsOfMissingControllers();
                 // Reload replaces the global macro store wholesale, and the
                 // Profiles page rows are built from it once, in the constructor.
                 // Without the rebuild the page kept the pre-reload rows and the
@@ -974,7 +977,7 @@ namespace PadForge
             _deviceService.DeviceHidingStateChanged += (s, e) =>
             {
                 _inputService.ApplyDeviceHiding();
-                _inputService.RefreshMappingDropdowns();
+                _inputService.RefreshInputNames();
                 _viewModel.Settings.RefreshDriverGuards();
             };
 
@@ -1250,7 +1253,7 @@ namespace PadForge
                         pvm.GyroAimEngageDeviceGuid = deviceGuid ?? "";
                         pvm.GyroAimEngageRecording = false;
                         _settingsService.MarkDirty();
-                    });
+                    }, asPress: true);
                     pvm.GyroAimEngageRecording = _recorderService.IsRecording;
                 };
 
@@ -1350,7 +1353,7 @@ namespace PadForge
                         pvm.MouseGestureCustomEngageDeviceGuid = deviceGuid ?? "";
                         pvm.MouseGestureCustomEngageRecording = false;
                         _settingsService.MarkDirty();
-                    });
+                    }, asPress: true);
                     pvm.MouseGestureCustomEngageRecording = _recorderService.IsRecording;
                 };
 
@@ -1380,7 +1383,7 @@ namespace PadForge
                         }
                         pvm.MirrorEngageRecording = false;
                         _settingsService.MarkDirty();
-                    });
+                    }, asPress: true);
                     pvm.MirrorEngageRecording = _recorderService.IsRecording;
                 };
 
@@ -1401,7 +1404,7 @@ namespace PadForge
                         pvm.LeftTriggerRouteActivatorDeviceGuid = deviceGuid ?? "";
                         pvm.LeftTriggerRouteActivatorRecording = false;
                         _settingsService.MarkDirty();
-                    });
+                    }, asPress: true);
                     pvm.LeftTriggerRouteActivatorRecording = _recorderService.IsRecording;
                 };
 
@@ -1420,7 +1423,7 @@ namespace PadForge
                         pvm.RightTriggerRouteActivatorDeviceGuid = deviceGuid ?? "";
                         pvm.RightTriggerRouteActivatorRecording = false;
                         _settingsService.MarkDirty();
-                    });
+                    }, asPress: true);
                     pvm.RightTriggerRouteActivatorRecording = _recorderService.IsRecording;
                 };
             }
@@ -1715,6 +1718,9 @@ namespace PadForge
                 // so the stick stops/starts steering immediately, not on the 2s autosave.
                 pad.SteeringModeChangedCallback = () => _settingsService.PushUiExtraSourcesIntoSlotMappingSets();
 
+                // A preset change reads the stored rows, so an edit made just before it is written first.
+                pad.CommitEditsCallback = _settingsService.FlushPendingDeviceEdits;
+
                 // ExtendedConfig property changes (preset, counts) trigger autosave.
                 pad.ExtendedConfig.PropertyChanged += (s, e) => _settingsService.MarkDirty();
 
@@ -1770,8 +1776,9 @@ namespace PadForge
             _recorderService.RecordingCompleted += (s, result) =>
             {
                 _settingsService.MarkDirty();
-                var activePad = _viewModel.SelectedPad;
-                if (activePad == null) return;
+                // The controller that was recorded for, whichever page is
+                // shown by now.
+                var activePad = _viewModel.Pads[result.PadIndex];
 
                 // #111 audit fix B (backstop). If a different mapping's recording
                 // completed while a kind recording was pending on another row, clear
@@ -1936,7 +1943,12 @@ namespace PadForge
                         _viewModel.StatusText = string.Format(Strings.Instance.Status_Recorded_Format, negMapping.TargetLabel, negMapping.SourceDisplayText);
 
                         if (activePad.IsMapAllActive)
+                        {
+                            // The row has both of its directions now, whichever
+                            // one was asked for.
+                            activePad.MapAllRecordingNeg = false;
                             activePad.OnMapAllItemCompleted();
+                        }
                         else
                             activePad.CurrentRecordingTarget = null;
                         return;
@@ -1996,9 +2008,7 @@ namespace PadForge
                     {
                         // Came from a neg-quadrant click — now auto-prompt for the positive direction.
                         // (Map All handles the second phase itself via MapAllRecordingNeg.)
-                        bool isXAxis = negMapping.TargetSettingName.Contains("AxisX")
-                            || negMapping.TargetLabel.EndsWith(" X", StringComparison.Ordinal);
-                        string dirHint = isXAxis ? Strings.Instance.Status_DirectionRight : Strings.Instance.Status_DirectionDown;
+                        string dirHint = negMapping.WayOf(opposite: false).Word;
                         _viewModel.SetStatus(string.Format(Strings.Instance.Status_NowMap_Format, negMapping.TargetLabel, dirHint), persist: true);
 
                         // Switch to the Mappings picture so the 3D directional arrow is visible.
@@ -2052,7 +2062,7 @@ namespace PadForge
                     InputService.ResolveDisplayText(result.Mapping, rgNormal);
                 result.Mapping.SyncSelectedInputFromDescriptor();
 
-                // If a directional input (button, POV, slider) was recorded for a bidirectional axis,
+                // If a directional input (button, POV, a slider or a trigger on a Motion row) was recorded for a bidirectional axis,
                 // auto-prompt for neg direction (but only if neg isn't already mapped — avoids
                 // re-prompting after a neg-quadrant click that already auto-prompted for pos).
                 if (result.Type != MapType.Axis && result.Mapping.HasNegDirection
@@ -2065,13 +2075,7 @@ namespace PadForge
                     _savedPosDeviceLabel = result.Mapping.PrimarySourceDeviceLabel;
                     _pendingNegMapping = result.Mapping;
 
-                    // Neg X = left, Neg Y = up (Y inverted by NegateAxis in Step 3).
-                    // Motion Yaw and Motion Roll (#475) turn left and right.
-                    bool isXAxis2 = result.Mapping.TargetSettingName.Contains("AxisX")
-                        || result.Mapping.TargetLabel.EndsWith(" X", StringComparison.Ordinal)
-                        || result.Mapping.TargetSettingName is Engine.Data.MappingSetMigrator.MotionYawTarget
-                            or Engine.Data.MappingSetMigrator.MotionRollTarget;
-                    string dirHint = isXAxis2 ? Strings.Instance.Status_DirectionLeft : Strings.Instance.Status_DirectionUp;
+                    string dirHint = result.Mapping.WayOf(opposite: true).Word;
                     _viewModel.SetStatus(string.Format(Strings.Instance.Status_NowMap_Format, result.Mapping.TargetLabel, dirHint), persist: true);
 
                     if (activePad.IsMapAllActive)
@@ -2131,7 +2135,7 @@ namespace PadForge
             };
 
             // Recording timeout clears flash + advances Map All.
-            _recorderService.RecordingTimedOut += (s, e) =>
+            _recorderService.RecordingTimedOut += (s, padIndex) =>
             {
                 DropOtherDirection();
 
@@ -2150,11 +2154,16 @@ namespace PadForge
                     _kindRecordStage = KindRecStage.None;
                 }
 
-                var activePad = _viewModel.SelectedPad;
-                if (activePad != null)
+                if (padIndex >= 0 && padIndex < _viewModel.Pads.Count)
                 {
+                    var activePad = _viewModel.Pads[padIndex];
                     if (activePad.IsMapAllActive)
+                    {
+                        // The row is done, at its second direction as at its
+                        // first, and Map All goes on with the next one.
+                        activePad.MapAllRecordingNeg = false;
                         activePad.OnMapAllItemCompleted();
+                    }
                     else
                         activePad.CurrentRecordingTarget = null;
                     // The record buttons that are no row's are left by the
@@ -2186,6 +2195,7 @@ namespace PadForge
                 var mapping = padVm.Mappings.FirstOrDefault(m =>
                     string.Equals(m.TargetSettingName, posTargetName, StringComparison.OrdinalIgnoreCase));
                 if (mapping == null) return;
+                _recorderService.EndRunning();
 
                 // RecorderService listens to EVERY device on the slot (the
                 // first to fire wins). The device picked in the header has no bearing
@@ -2291,12 +2301,9 @@ namespace PadForge
                     {
                         // The same convention the row's own Record follows on
                         // a Y axis, so the two agree on which way is up.
-                        bool isYAxis = row.HasNegDirection
-                            && (row.TargetSettingName.Contains("AxisY")
-                                || row.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
-                                || row.TargetSettingName == Engine.Data.MappingSetMigrator.MotionPitchTarget);
                         var extra = new MappingSourceItem { Kind = "Direct", DeadZone = row.MappingDeadZone };
-                        _recorderService.StartRecordingExtraSource(row, extra, padVm.PadIndex, negRecording: isYAxis);
+                        _recorderService.EndRunning();
+                        _recorderService.StartRecordingExtraSource(row, extra, padVm.PadIndex, negRecording: row.RecordsOppositeFirst);
                     }
                 }
                 finally { _recorderService.ListenOnly = Guid.Empty; }
@@ -2312,15 +2319,15 @@ namespace PadForge
                 {
                     // Y axes record neg (up in game) first due to NegateAxis inversion.
                     // Pre-set _pendingNegMapping so the recorder result goes to NegSourceDescriptor.
-                    // For Extended custom sticks: label ends with " Y" (e.g. "Stick 1 Y").
-                    bool isYAxis = mapping.HasNegDirection
-                        && (mapping.TargetSettingName.Contains("AxisY")
-                            || mapping.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
-                            || mapping.TargetSettingName == Engine.Data.MappingSetMigrator.MotionPitchTarget);
+                    bool isYAxis = mapping.RecordsOppositeFirst;
                     bool isYFirstPhase = isYAxis && !capturedPad.MapAllRecordingNeg;
                     DropOtherDirection();
                     if (isYFirstPhase)
                         _pendingNegMapping = mapping;
+                    // Its up is an added input by the time down is asked for,
+                    // so the mark keeps down from asking for up again.
+                    else if (isYAxis)
+                        _negChainCompletedMapping = mapping;
 
                     // For non-Y bidirectional axes (X), clear stale neg descriptor so the
                     // auto-prompt for the opposite direction fires after the first button
@@ -4850,8 +4857,9 @@ namespace PadForge
         /// reason. The mappings of a slot that is off read nothing, so the
         /// keys and mouse they held go back to Windows here, ahead of the
         /// automatic save (InputService.CollectSuppressedInputs), and so does
-        /// what its macros with no actions held. Its other macros go on
-        /// running and keep their triggers.</summary>
+        /// what its macros held. Of its macros only those that can turn a
+        /// controller on again go on running and keep their
+        /// triggers.</summary>
         private void AfterSlotPowerChange()
         {
             _viewModel.RefreshNavControllerItems();
@@ -4893,7 +4901,8 @@ namespace PadForge
         /// and the copies drifted. The Dashboard's never passed the slot's
         /// Extended layout, so a switch to an unlettered Extended profile such
         /// as Custom came up with no automap at all (CreateDefaultPadSetting's
-        /// extended parameter). This path passes it, and keeps the Dashboard copy's
+        /// extended parameter). This path passes the layout of the preset the
+        /// slot is about to have, and keeps the Dashboard copy's
         /// explicit device-list and slot-badge refresh, which the sidebar's
         /// copy left to MoveSlotToGroupTail and the rail rebuild. Picking the
         /// type the slot already has changes nothing, where both copies re-ran
@@ -4924,11 +4933,15 @@ namespace PadForge
             // that skeleton over the merged truth and regenerated the SELECTED
             // device's PadSetting raw-less. Multi-controller Nintendo switches
             // lost their automaps exactly this way.
-            SettingsManager.ReAutoMapSlot(padIndex, type, ProfileIdForTypeChange(padIndex, type),
-                // The slot's layout, so an unlettered profile gets a raw
-                // automap instead of the gamepad fields its surface never
-                // reads. Only an Extended target reads it.
-                pad.ExtendedConfig);
+            string profileId = ProfileIdForTypeChange(padIndex, type);
+            // The layout of the preset the slot is about to have, so an
+            // unlettered profile gets a raw automap over the rows its page
+            // will show, instead of the gamepad fields its surface never
+            // reads. The slot's own layout is still that of the type it
+            // leaves. Only an Extended target reads it.
+            var layout = new ExtendedSlotConfig();
+            PadViewModel.SeedExtendedConfigFromProfile(layout, HMaestroProfileCatalog.GetProfileById(profileId));
+            SettingsManager.ReAutoMapSlot(padIndex, type, profileId, layout);
             SettingsService.RefreshMappingSetsFromLegacy();
             pad.OutputType = type;
             _inputService.MoveSlotToGroupTail(padIndex);
@@ -7675,6 +7688,7 @@ namespace PadForge
             {
                 if (s is MappingItem mi)
                 {
+                    _recorderService.EndRunning();
                     DropOtherDirection();
                     // #111 audit fix B. A fresh recording supersedes any in-flight
                     // kind recording on another row. Clear that row's stuck Stop
@@ -7719,21 +7733,16 @@ namespace PadForge
                     }
 
                     // Y axes: record neg (up in game) first due to NegateAxis inversion.
-                    // For standard gamepad: TargetSettingName contains "AxisY".
-                    // For Extended custom sticks: TargetSettingName is "RawAxisN" — check label for "Y".
                     //
                     // negRecording=true on Y axes is what makes ShouldAutoInvert
                     // return axisPositive (instead of !axisPositive) so an UP
                     // press records as non-inverted on the user-facing Y-axis
                     // convention. Any sibling record button on the same row
-                    // (e.g. the per-source Record on an ExtraSource — see
-                    // WireExtraSource below) must mirror this isYAxis check
+                    // (e.g. the per-source Record on an ExtraSource, see
+                    // WireExtraSource below) must ask RecordsOppositeFirst too
                     // or the two buttons will record the same physical press
                     // with opposite Invert flags.
-                    bool isYAxis = mi.HasNegDirection
-                        && (mi.TargetSettingName.Contains("AxisY")
-                            || mi.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
-                            || mi.TargetSettingName == Engine.Data.MappingSetMigrator.MotionPitchTarget);
+                    bool isYAxis = mi.RecordsOppositeFirst;
                     if (isYAxis)
                         _pendingNegMapping = mi;
 
@@ -7855,13 +7864,10 @@ namespace PadForge
             {
                 msi.StartRecordingRequested += (s, e) =>
                 {
+                    _recorderService.EndRunning();
                     DropOtherDirection();
-                    bool isYAxisExtra = mapping.HasNegDirection
-                        && (mapping.TargetSettingName.Contains("AxisY")
-                            || mapping.TargetLabel.EndsWith(" Y", StringComparison.Ordinal)
-                            || mapping.TargetSettingName == Engine.Data.MappingSetMigrator.MotionPitchTarget);
                     _recorderService.StartRecordingExtraSource(mapping, msi, capturedPad.PadIndex,
-                        negRecording: isYAxisExtra);
+                        negRecording: mapping.RecordsOppositeFirst);
                 };
                 msi.StopRecordingRequested += (s, e) => StopRowRecording(capturedPad);
                 // Record on an added source whose mode reads keys takes them
@@ -7871,6 +7877,7 @@ namespace PadForge
                 // key landed on, so it needs no word of which source began it.
                 msi.StartKeysRecordingRequested += (s, e) =>
                 {
+                    _recorderService.EndRunning();
                     DropOtherDirection();
                     if (_kindRecordMapping != null && !ReferenceEquals(_kindRecordMapping, mapping))
                         _kindRecordMapping.IsRecording = false;
@@ -7886,6 +7893,7 @@ namespace PadForge
                 };
                 msi.StartParamRecordingRequested += (s, e) =>
                 {
+                    _recorderService.EndRunning();
                     DropOtherDirection();
                     // One key alone ends a sequence that was waiting for its
                     // next key, or its completion would run on to that key.
@@ -8003,14 +8011,7 @@ namespace PadForge
         private static bool DescriptorIsAnalogAxis(string descriptor)
         {
             if (string.IsNullOrEmpty(descriptor)) return false;
-            string d = descriptor;
-            if (d.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                d = d.Substring(2);
-            else if (d.StartsWith("I", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(d))
-                d = d.Substring(1);
-            else if (d.StartsWith("H", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1]))
-                d = d.Substring(1);
+            string d = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(descriptor, out _, out _);
             // "Axis N" / "Slider N" plus the abstract Gamepad sticks /
             // triggers that canonicalize to one (#9), so a recording over
             // an alias primary joins it instead of overwriting it.
@@ -9274,12 +9275,14 @@ namespace PadForge
                 }
                 RecordKeyboardRow(pvm, menu, menu.KeyboardControlRows[next], mapAll: true);
             }
+            int index = menu.KeyboardControlRows.IndexOf(row);
+            bool goesOn = mapAll && index > 0;
             if (row.RecordsAnAxis)
                 _recorderService.StartRecordingFreeform(pvm.PadIndex,
-                    (guid, descriptor) => Done(menu.TryApplyKeyboardAxis(row, descriptor, guid)));
+                    (guid, descriptor) => Done(menu.TryApplyKeyboardAxis(row, descriptor, guid)), goesOn: goesOn);
             else
                 _recorderService.StartRecordingPress(pvm.PadIndex,
-                    press => Done(menu.TryApplyKeyboardPress(row, press)), takesGestures: row.IsOpensWith);
+                    press => Done(menu.TryApplyKeyboardPress(row, press)), takesGestures: row.IsOpensWith, goesOn: goesOn);
             // No device to record from: the recorder said so on the status
             // line and started nothing.
             if (!_recorderService.IsRecording)
@@ -9290,7 +9293,6 @@ namespace PadForge
             }
             menu.KeyboardMapAllActive = mapAll;
             menu.RecordingKeyboardRow = row;
-            int index = menu.KeyboardControlRows.IndexOf(row);
             if (mapAll && index >= 0)
                 _viewModel.SetStatus(string.Format(Strings.Instance.Menu_Keyboard_MapAll_Prompt_Format,
                     row.Label, index + 1, menu.KeyboardControlRows.Count), persist: true);

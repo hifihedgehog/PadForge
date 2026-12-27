@@ -989,7 +989,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Pandan motè a ap mache, li kenbe nan memwa dènye minit sa yon anrejistreman kenbe, pou yon pwoblèm ki parèt yon fwa pa aswè. Anrejistre dènye 60 segonn yo louvri l pou ou li l anvan ou anrejistre l.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Anrejistre dènye 60 segonn yo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ekri lèt ak chif ki tape kòm yon sèl touch</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Yon anrejistreman ekri touch lèt ak chif ke okenn asiyasyon oswa makwo pa li kòm yon sèl touch, chak peze nan pwòp moman li. Tout lòt touch, ak chak touch yon asiyasyon oswa makwo li, ekri jan yo peze yo.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Yon anrejistreman ekri touch lèt ak chif ke okenn asiyasyon, makwo oswa lòt paramèt pa li kòm yon sèl touch, chak peze nan pwòp moman li. Tout lòt touch, ak chak touch yon asiyasyon, makwo oswa lòt paramèt li, ekri jan yo peze yo.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Sa pou anrejistre, dènye 60 segonn yo, lèt ki tape</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Anrejistre yon kopi</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, aparèy ou yo ak paramèt ou yo jan yo ye kounye a, atravè menm revizyon an.</value></data>
@@ -2114,7 +2114,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Nenpòt nan A oswa B ki peze pi fò, avèk siy li</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Chwazi sous la nan nenpòt aparèy ki asiyen nan plas sa a.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Direksyon opoze</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Se sèlman direksyon pozitif (+) aks stick sa a ki asiyen. Klike pou ajoute yon dezyèm sous envèse pou direksyon negatif (−) la.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Se yon sèl direksyon nan liy sa a ki asiyen. Klike pou ajoute menm antre a yon dezyèm fwa pou direksyon opoze a.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Premye sous</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Dezyèm sous</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Twazyèm sous</value></data>
@@ -7121,7 +7121,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pa gen ekran</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} pa gen okenn ekran ki konekte.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Pa gen imaj</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} pa t ka ankode imaj la. Si li gen yon edisyon N Windows, enstale Media Feature Pack sou li.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} pa t ka kreye imaj la. Si li gen yon edisyon N Windows, enstale Media Feature Pack sou li.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Imaj la fini</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC sa a pa ka montre l</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodè Windows genyen pou videyo H.264 pa mache isit la. Sou yon edisyon N Windows, enstale Media Feature Pack.</value></data>

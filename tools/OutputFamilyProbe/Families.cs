@@ -3,7 +3,6 @@ using HIDMaestro;
 using HIDMaestro.Internal;
 using PadForge.Common.Input;
 using PadForge.Engine;
-using PadForge.Models2D;
 using PadForge.ViewModels;
 
 namespace PadForge.Tools.OutputFamilyProbe
@@ -137,22 +136,8 @@ namespace PadForge.Tools.OutputFamilyProbe
         internal static CustomControllerLayout SeededLayout(HMProfile profile, int buttonsOverride = -1)
         {
             var cfg = new ExtendedSlotConfig();
-            cfg.TriggerCount = 0;
-            cfg.ThumbstickCount = profile.StickCount;
-            cfg.TriggerCount = profile.TriggerCount;
-            cfg.PovCount = profile.HasHat ? 1 : 0;
-            int buttons = profile.ButtonCount;
-            if (MacroButtonNames.IsNintendoLetteredProfile(profile.Id))
-                buttons = MacroButtonNames.NintendoLetteredCountFor(profile.Id);
-            if (MacroButtonNames.IsValveLetteredProfile(profile.Id))
-            {
-                cfg.TriggerCount = 0;
-                cfg.ThumbstickCount = NintendoPreviewMap.StickCount(profile.Id);
-                cfg.TriggerCount = NintendoPreviewMap.TriggerCount(profile.Id);
-                cfg.PovCount = NintendoPreviewMap.DPadIsHat(profile.Id) ? 1 : 0;
-                buttons = NintendoPreviewMap.ButtonCount(profile.Id);
-            }
-            cfg.ButtonCount = buttonsOverride >= 0 ? buttonsOverride : buttons;
+            PadViewModel.SeedExtendedConfigFromProfile(cfg, profile);
+            if (buttonsOverride >= 0) cfg.ButtonCount = buttonsOverride;
             return new CustomControllerLayout
             {
                 Axes = cfg.TotalAxes,

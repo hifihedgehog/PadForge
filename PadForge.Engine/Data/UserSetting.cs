@@ -105,6 +105,8 @@ namespace PadForge.Engine.Data
                 if (_mapTo != value)
                 {
                     _mapTo = value;
+                    // What was cleared on the slot it leaves stays there.
+                    UnmappedInputs = null;
                     OnPropertyChanged(nameof(MapTo));
                     RaiseAssignmentNotice();
                 }
@@ -165,6 +167,17 @@ namespace PadForge.Engine.Data
         public string[] BlissBoxKeptTargets { get; set; }
 
         /// <summary>
+        /// The controller a Bliss-Box port's rows on this slot were last made
+        /// for (BlissBoxGamepadMap.Key), such as "121 4 8". A change of preset
+        /// with nothing in the port goes by it (BlissBoxRuntime.MapFor), so the
+        /// rows move, and one the user cleared stays cleared, as with the
+        /// controller still in the port. Null for any other device and for a
+        /// port no controller was in yet, which writes nothing.
+        /// </summary>
+        [XmlElement]
+        public string BlissBoxMappedFor { get; set; }
+
+        /// <summary>
         /// True when the first settings load after HIDMaestro 2.4.1 could not
         /// fill this plain DualShock 3 (SIXAXIS) slot's pressure rows from the
         /// pad's saved record (DualShock3PressureFill): a record with no SDL
@@ -176,6 +189,40 @@ namespace PadForge.Engine.Data
         [XmlElement]
         [DefaultValue(false)]
         public bool DualShock3PressureOwed { get; set; }
+
+        /// <summary>
+        /// The inputs the device listed when its automatic rows on this slot
+        /// were made (AutoMappedInputs), such as "Axis 0-5;Button 0-10;POV 0".
+        /// The device's row can list more later: the Touch Controller shows a
+        /// pad with more controls, a phone's pad is rebuilt, a program
+        /// declares a new shape, a Wii Remote takes a Nunchuk and then a
+        /// Classic Controller. What it lists beyond this text is mapped then,
+        /// where the slot's targets are empty (DeviceService.MapAddedInputs),
+        /// so a row the user cleared stays cleared. Null takes no part and
+        /// writes nothing: a setting from before the text existed, one whose
+        /// rows are the user's own word, after Clear All, a paste, Copy From
+        /// or Force Raw Joystick Mode, and one Remove Mine put back.
+        /// </summary>
+        [XmlElement]
+        public string AutoMappedInputs { get; set; }
+
+        /// <summary>
+        /// The inputs of this device without the row the automap gives them,
+        /// such as "Button 10;?Button 14;ButtonQuickAccess=Button 11". The
+        /// first is one whose row the user cleared on an Extended preset with
+        /// numbered rows, and one after a question mark was left out by an
+        /// older version. The last names a control the user cleared on a
+        /// preset whose rows are controls, with the input the automap gives
+        /// it. A preset without a row for it shows nothing of it, so the
+        /// presets after that one go by this text
+        /// (DeviceService.RowsTheUserCleared and
+        /// DeviceService.FillEmptyPresetMappingsForSlot). An input counts until
+        /// a row reads it, a control until its row is filled, and both until
+        /// the device gets its rows on the slot anew. Null when there is none,
+        /// which writes nothing.
+        /// </summary>
+        [XmlElement]
+        public string UnmappedInputs { get; set; }
 
         // ─────────────────────────────────────────────
         //  Metadata
@@ -296,11 +343,15 @@ namespace PadForge.Engine.Data
 
         /// <summary>
         /// Sets the cached PadSetting for this user setting.
-        /// Called by SettingsManager during settings load and sync.
+        /// Called by SettingsManager during settings load and sync. The
+        /// device's rows come with it, so nothing cleared before counts
+        /// (<see cref="UnmappedInputs"/>). A settings load and a loaded profile
+        /// bring a text of their own, and set it after this.
         /// </summary>
         public void SetPadSetting(PadSetting ps)
         {
             _cachedPadSetting = ps;
+            UnmappedInputs = null;
         }
 
         // ─────────────────────────────────────────────

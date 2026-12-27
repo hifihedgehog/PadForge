@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>QuQ QaptaHvIS, ta ngaSbogh Doch Qav tup qawHaqDaq 'uch, wa'logh Hoch ram qaSbogh QaghvaD. Qav 60 lup yIpol leQ, Dapolpa' DalaDmeH 'oH poSmoH.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Qav 60 lup yIpol</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ngutlh mI' je nItlh leQmey wa' nItlh leQ rur tIghItlh</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>neltaHghach mIw je laDbe'bogh ngutlh mI' je nItlh leQmey wa' nItlh leQ rur ghItlh ta, Hoch 'uy poHDaj ghItlh. Hoch latlh nItlh leQ, neltaHghach mIw ghap laDbogh Hoch nItlh leQ je, 'uylu'bogh rur ghItlhlu'.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>neltaHghach, mIw, latlh DuH je laDbe'bogh ngutlh mI' je nItlh leQmey wa' nItlh leQ rur ghItlh ta, Hoch 'uy poHDaj ghItlh. Hoch latlh nItlh leQ, neltaHghach, mIw, latlh DuH ghap laDbogh Hoch nItlh leQ je, 'uylu'bogh rur ghItlhlu'.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>qonmeH Dochmey, Qav 60 lup, ghItlhlu'pu'bogh ngutlhmey</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>DaH Dotlh yIpol</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>DaH PadForge, Windows, janmeylIj, DuHmeylIj je Dotlh. rap nuDmeH mIw lo'lu'.</value></data>
@@ -2607,7 +2607,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A ghap B, HoS law' yuvlu'bogh, Degh je</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>DaqvamvaD noblu'pu'bogh jan Hal yIwIv.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Dop lurgh</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>naQ robervam lurgh Dopbe' (+) neH nellu'. lurgh Dop (−) DanelmeH, cha'DIch Hal yoymoHlu'bogh DachelmeH yIrIS.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>wevvam wa' lurgh neH nellu'. Dop lurghvaD 'elmoHghach rap Dachelqa'meH yIrIS.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>wa'DIch Hal</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>cha'DIch Hal</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>wejDIch Hal</value></data>
@@ -7403,7 +7403,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>HaSta tu'lu'be'</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>HaSta rarlu'pu'bogh ghajbe' {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>mIllogh tu'lu'be'</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>mIllogh ngoqmoHlaHbe'pu' {0}. Windows N Segh ghajchugh, pa' Media Feature Pack yIjom.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>mIllogh chenmoHlaHbe'pu' {0}. Windows N Segh ghajchugh, pa' Media Feature Pack yIjom.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>rInpu' mIllogh</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>mIllogh 'anglaHbe' De'wI'vam</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>naDev Qapbe' Windows H.264 HaSta ngoqHa'moHwI'. Windows N Segh Dalo'chugh, Media Feature Pack yIjom.</value></data>

@@ -4,6 +4,7 @@
                     xmlns:uictrl="clr-namespace:Wpf.Ui.Controls;assembly=Wpf.Ui"
                     xmlns:views="clr-namespace:PadForge.Views"
                     xmlns:controls="clr-namespace:PadForge.Controls"
+                    xmlns:common="clr-namespace:PadForge.Common"
                     xmlns:strings="clr-namespace:PadForge.Resources.Strings"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
@@ -98,6 +99,7 @@
     <!-- The record button: the pages' own, the ember dot and the word, with
          the dialog boards' corners. -->
     <Style x:Key="DialogRecordButton" TargetType="uictrl:Button" BasedOn="{StaticResource RecordButton}">
+        <Setter Property="common:RecordedKeys.AreInputs" Value="True"/>
         <Setter Property="CornerRadius" Value="6"/>
     </Style>
     <!-- An input chip's remove: a round 22 with a small X in the button's

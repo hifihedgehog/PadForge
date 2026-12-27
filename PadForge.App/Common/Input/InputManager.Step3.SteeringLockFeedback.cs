@@ -237,6 +237,7 @@ namespace PadForge.Common.Input
                 psCfg.MacroOverrideG = g;
                 psCfg.MacroOverrideB = b;
                 psCfg.MacroOverrideHoldMode = MacroLightbarHoldMode.Reactive;
+                psCfg.MacroOverrideHolder = null;
                 psCfg.MacroOverrideStartUtc = now;
                 psCfg.MacroOverrideHoldEndUtc = holdEnd;
                 psCfg.MacroOverrideExpiresAtUtc = expires;

@@ -112,6 +112,17 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Takes the estimates at one number along to the one their
+        /// controller has from now on. A new estimate is a new generation, and
+        /// its first sample would be the resting pose. The caller holds the
+        /// pass off, and the next pass reads anew which numbers a device is
+        /// on.</summary>
+        private void MoveGyroTiltGravity(int was, int now)
+        {
+            foreach (var context in _gyroTiltStates.Values) context.Move(was, now);
+            _assignedSlotsRefreshTick = 0;
+        }
+
         private sealed class GyroTiltSlotState
         {
             public readonly GyroTiltGravityEstimator Estimator = new();
@@ -179,6 +190,11 @@ namespace PadForge.Common.Input
                     Vector3 gravity = entry.Estimator.Gravity;
                     return new GyroTiltGravitySample(gravity.X, gravity.Y, gravity.Z, entry.Generation);
                 }
+            }
+
+            public void Move(int was, int now)
+            {
+                lock (_sync) (_slots[now], _slots[was]) = (_slots[was], null);
             }
 
             public void Invalidate()

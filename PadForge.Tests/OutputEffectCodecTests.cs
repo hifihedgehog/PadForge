@@ -225,7 +225,62 @@ namespace PadForge.Tests
             Assert.Equal(centering, Read(with).Wheel.Centering);
             Assert.Equal(default, Read(plain).Wheel.Placement);
             Assert.Equal(default, Read(with[..^1]).Wheel.Placement);
+        }
+
+        /// <summary>The wave behind a wheel frame's level rides last of all. The
+        /// frame up to it is the one an owner from before reads, whole and with
+        /// the same level. A frame cut short in it, and one whose wave has no
+        /// period or no shape, has none.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheWaveBehindALevelIsTheLastTail(bool behindTheOthers)
+        {
+            var centering = behindTheOthers ? new OutputEffectCodec.CenteringTail(100, 200, 300, 400, 500, 600) : default;
+            var placement = behindTheOthers ? new WavePlacement(9000, 0, 100) : default;
+            byte[] Steers(WheelWave wave) => OutputEffectCodec.EncodeWheel(false, true, -1234, 0, 0, FfbEffectTypes.Sine, 100,
+                0, 0, 0, 0, 0, 0, 100, 540, 0, false, centering: centering, placement: placement, wave: wave);
+            static OutputEffectCodec.WheelFrame Read(byte[] bytes)
+            {
+                Assert.True(OutputEffectCodec.TryDecode(bytes, out var effect));
+                return effect.Wheel;
+            }
+            WheelWave sent = new(-32000, FfbEffectTypes.SawDown, 70000, new WavePlacement(35999, 123456, -9830));
+
+            byte[] with = Steers(sent), plain = Steers(default);
+            Assert.Equal(plain, with[..^12]);
+            Assert.Equal(sent with { Placement = sent.Placement with { At = 0 } }, Read(with).Wave);
+            Assert.Equal((-1234, centering, placement), ((int)Read(with).Force, Read(with).Centering, Read(with).Placement));
+            Assert.Equal((-1234, centering, placement), ((int)Read(plain).Force, Read(plain).Centering, Read(plain).Placement));
+            foreach (byte[] none in new[] { plain, with[..^1], Steers(sent with { Period = 0 }), Steers(sent with { EffectType = FfbEffectTypes.Const }) })
+                Assert.Equal(default, Read(none).Wave);
             if (behindTheOthers) Assert.Equal(OutputEffectCodec.WheelFrameMax, with.Length);
+        }
+
+        /// <summary>The longest vibration frame there is: two axes, a Falcon's
+        /// settings, the force beside a condition effect and its wave. It fills
+        /// the buffer the poll writes it into, and each value stands where a PC
+        /// with an older version reads it.</summary>
+        [Fact]
+        public void TheLongestVibrationFrame_FillsItsBuffer()
+        {
+            var vibration = new Vibration
+            {
+                LeftMotorSpeed = 0x1122, RightMotorSpeed = 0x3344, LeftTriggerMotorSpeed = 0x5566, RightTriggerMotorSpeed = 0x7788,
+                HasDirectionalData = true, HasConditionData = true, EffectType = FfbEffectTypes.Spring, SignedMagnitude = -1234,
+                Direction = 9000, Period = 250, DeviceGain = 200, ConditionAxisCount = 2,
+                ConditionAxes =
+                [
+                    new() { PositiveCoefficient = 4000, NegativeCoefficient = -3000, Offset = 500, DeadBand = 100, PositiveSaturation = 9000, NegativeSaturation = 8000 },
+                    new() { PositiveCoefficient = 5000, NegativeCoefficient = -2000, Offset = -700, DeadBand = 200, PositiveSaturation = 7000, NegativeSaturation = 6000 },
+                ],
+                Beside = new WheelEffects(FfbEffectTypes.Spring, default, new ForceEffect(FfbEffectTypes.Sine, -2500, 18000, 120, new WavePlacement(9000, 0, -1500))),
+            };
+            byte[] frame = OutputEffectCodec.EncodeVibration(vibration, new OutputEffectCodec.FalconTail(true, 2, 3, 4, 5, 6, 7, 8, 9, 123, 95));
+            Assert.Equal(OutputEffectCodec.VibrationFrameMax, frame.Length);
+            Assert.Equal("02221144336655887703080000002EFB2823FA000000C802"
+                + "A00F48F4F4016400000028230000401F0000" + "881330F844FDC8000000581B000070170000"
+                + "FA0102030405060708097B005F" + "F008043CF6504678000000" + "F1282324FA", Convert.ToHexString(frame));
         }
 
         [Fact]

@@ -1032,14 +1032,14 @@ namespace PadForge.Views
             // Scroll direction visual feedback
             if (_flashTarget == null || !_flashTarget.StartsWith("KbmScroll"))
             {
-                short scroll = kbm.ScrollDelta;
+                int scroll = kbm.ScrollDelta;
                 _scrollUpArrow.Fill = scroll > 0 ? AccentBrush : DimBrush;
                 SetGlow(_scrollUpArrow, scroll > 0 ? EmberGlowSmall : null);
                 _scrollDownArrow.Fill = scroll < 0 ? AccentBrush : DimBrush;
                 SetGlow(_scrollDownArrow, scroll < 0 ? EmberGlowSmall : null);
                 if (_scrollLeftArrow != null)
                 {
-                    short tilt = kbm.ScrollDeltaH;
+                    int tilt = kbm.ScrollDeltaH;
                     _scrollLeftArrow.Fill = tilt < 0 ? AccentBrush : DimBrush;
                     SetGlow(_scrollLeftArrow, tilt < 0 ? EmberGlowSmall : null);
                     _scrollRightArrow.Fill = tilt > 0 ? AccentBrush : DimBrush;

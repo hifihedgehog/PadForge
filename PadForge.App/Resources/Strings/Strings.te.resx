@@ -1407,7 +1407,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>ఇంజిన్ నడుస్తున్నప్పుడు, రికార్డింగ్ ఉంచేదాని చివరి నిమిషాన్ని మెమరీలో ఉంచుతుంది, సాయంత్రానికి ఒకసారి వచ్చే సమస్య కోసం. చివరి 60 సెకన్లు సేవ్ చేయి దాన్ని సేవ్ చేసే ముందు చదవడానికి తెరుస్తుంది.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>చివరి 60 సెకన్లు సేవ్ చేయి</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>టైప్ చేసిన అక్షరాలు, అంకెలను ఒకే కీగా రాయి</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ఏ మ్యాపింగ్ లేదా మాక్రో చదవని అక్షర, అంకె కీలను రికార్డింగ్ ఒకే కీగా రాస్తుంది, ప్రతి నొక్కడం దాని సమయంలో. మిగతా ప్రతి కీ, మ్యాపింగ్ లేదా మాక్రో చదివే ప్రతి కీ నొక్కినట్లే రాయబడుతుంది.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ఏ మ్యాపింగ్, మాక్రో లేదా ఇతర సెట్టింగ్ చదవని అక్షర, అంకె కీలను రికార్డింగ్ ఒకే కీగా రాస్తుంది, ప్రతి నొక్కడం దాని సమయంలో. మిగతా ప్రతి కీ, మ్యాపింగ్, మాక్రో లేదా ఇతర సెట్టింగ్ చదివే ప్రతి కీ నొక్కినట్లే రాయబడుతుంది.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>ఏమి రికార్డ్ చేయాలి, చివరి 60 సెకన్లు, టైప్ చేసిన అక్షరాలు</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>స్నాప్‌షాట్ సేవ్ చేయి</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, మీ పరికరాలు, సెట్టింగులు ఇప్పుడు ఉన్నట్లుగా, అదే సమీక్ష ద్వారా.</value></data>
@@ -2606,7 +2606,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A లేదా B లో ఏది గట్టిగా నెట్టబడితే అది, గుర్తుతో సహా</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన ఏ పరికరం నుండైనా మూలాన్ని ఎంచుకోండి.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ ఎదురు దిశ</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ఈ స్టిక్ అక్షం యొక్క ధనాత్మక (+) దిశ మాత్రమే మ్యాప్ చేయబడింది. రుణాత్మక (−) దిశ కోసం విలోమ రెండవ మూలాన్ని జోడించడానికి క్లిక్ చేయండి.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>ఈ వరుసలో ఒక దిశ మాత్రమే మ్యాప్ చేయబడింది. ఎదురు దిశ కోసం అదే ఇన్‌పుట్‌ను మళ్ళీ జోడించడానికి క్లిక్ చేయండి.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>మొదటి మూలం</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>రెండవ మూలం</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>మూడవ మూలం</value></data>
@@ -7326,7 +7326,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>డిస్‌ప్లే లేదు</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} కు ఏ డిస్‌ప్లే జోడించి లేదు.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>చిత్రం లేదు</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} చిత్రాన్ని ఎన్కోడ్ చేయలేకపోయింది. దానిలో Windows యొక్క N ఎడిషన్ ఉంటే, అక్కడ Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} చిత్రాన్ని తయారు చేయలేకపోయింది. దానిలో Windows యొక్క N ఎడిషన్ ఉంటే, అక్కడ Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>చిత్రం ముగిసింది</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ఈ PC దాన్ని చూపలేకపోతోంది</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 వీడియో కోసం Windows స్వంత డీకోడర్ ఇక్కడ పనిచేయడం లేదు. Windows యొక్క N ఎడిషన్‌లో, Media Feature Pack ను ఇన్స్టాల్ చేయండి.</value></data>

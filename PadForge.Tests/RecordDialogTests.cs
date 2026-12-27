@@ -890,6 +890,99 @@ namespace PadForge.Tests
             finally { VoicePhraseRegistry.LoadRegistry(held); }
         }
 
+        /// <summary>The speech model loads at the first letter of a phrase,
+        /// and the first time it has to be unpacked, so a phrase can be
+        /// registered before the model is there. One with a word that the
+        /// model does not know can never fire. It leaves the list when the
+        /// model is there, and the line names the word, as Register does with
+        /// the model loaded. One that was in the list before stays with its
+        /// mappings, and its own row names the word.</summary>
+        [Fact]
+        public void APhraseRegisteredBeforeTheModel_GoesWithItsWordNamed()
+        {
+            var held = VoicePhraseRegistry.SaveRegistry();
+            var changed = (MulticastDelegate)typeof(VoskModelStore).GetField("Changed", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            try
+            {
+                VoicePhraseRegistry.LoadRegistry(new[] { ("old 2", "Old", 1) });
+                DialogTestHost.Run(() =>
+                {
+                    bool loaded = false;
+                    var asked = new List<string>();
+                    var dialog = new RegisterVoicePhraseDialog
+                    {
+                        LoadModel = () => { },
+                        UnknownWord = phrase =>
+                        {
+                            asked.Add(phrase);
+                            return loaded && phrase.Contains('2') ? "2" : null;
+                        },
+                    };
+                    // The phrases whose row says that a word is not known.
+                    string sentence = string.Format(Strings.Instance.Import_Tr_UnknownInput, "2");
+                    string[] RowsThatSaySo()
+                    {
+                        new WindowInteropHelper(dialog).EnsureHandle();
+                        dialog.ApplyTemplate();
+                        var root = (FrameworkElement)VisualTreeHelper.GetChild(dialog, 0);
+                        root.Measure(new Size(560, 1400));
+                        root.Arrange(new Rect(0, 0, 560, 1400));
+                        root.UpdateLayout();
+                        var rows = Descendants<ListBoxItem>(Part<ListBox>(dialog, "PhraseListBox")).ToList();
+                        Assert.Equal(VoicePhraseRegistry.Phrases.Count, rows.Count);
+                        return rows.Where(row => Descendants<TextBlock>(row).Any(text => text.Text == sentence && text.Visibility == Visibility.Visible))
+                            .Select(row => ((RegisterVoicePhraseDialog.PhraseRow)row.DataContext).Phrase).ToArray();
+                    }
+                    void ModelChanged()
+                    {
+                        (typeof(VoskModelStore).GetField("Changed", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null) as Action)?.Invoke();
+                        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    }
+                    try
+                    {
+                        var line = Part<TextBlock>(dialog, "HeardText");
+                        void Register(string text)
+                        {
+                            Part<TextBox>(dialog, "PhraseBox").Text = text;
+                            Part<Button>(dialog, "RegisterBtn").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+                        }
+                        Register("layer 2");
+                        Register("layer two");
+                        string registered = string.Format(Strings.Instance.Voice_Registered_Format, "layer two");
+                        Assert.Equal(registered, line.Text);
+                        Assert.True(VoicePhraseRegistry.ButtonForPhrase("layer 2") >= 0);
+
+                        // The store reports a failed try as well.
+                        ModelChanged();
+                        Assert.Equal(registered, line.Text);
+                        Assert.True(VoicePhraseRegistry.ButtonForPhrase("layer 2") >= 0);
+                        Assert.Empty(RowsThatSaySo());
+
+                        loaded = true;
+                        ModelChanged();
+                        Assert.Equal(sentence, line.Text);
+                        Assert.Equal(-1, VoicePhraseRegistry.ButtonForPhrase("layer 2"));
+                        Assert.True(VoicePhraseRegistry.ButtonForPhrase("layer two") >= 0);
+                        Assert.True(VoicePhraseRegistry.ButtonForPhrase("old 2") >= 0);
+                        Assert.Equal(new[] { "old 2", "layer two" },
+                            Part<ListBox>(dialog, "PhraseListBox").Items.Cast<RegisterVoicePhraseDialog.PhraseRow>().Select(row => row.Phrase));
+                        Assert.Equal(new[] { "old 2" }, RowsThatSaySo());
+                        // The list filled anew still says it.
+                        Register("layer three");
+                        Assert.Equal(new[] { "old 2" }, RowsThatSaySo());
+                    }
+                    finally { dialog.Close(); }
+
+                    // A closed window hears nothing more.
+                    asked.Clear();
+                    ModelChanged();
+                    Assert.Empty(asked);
+                });
+                Assert.Equal(changed, typeof(VoskModelStore).GetField("Changed", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null));
+            }
+            finally { VoicePhraseRegistry.LoadRegistry(held); }
+        }
+
         // ── Chat Commands ──
 
         /// <summary>The line under the Word box takes no room until it has

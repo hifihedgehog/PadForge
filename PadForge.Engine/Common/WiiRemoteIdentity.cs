@@ -22,7 +22,7 @@ namespace PadForge.Engine
     {
         public const ushort NintendoVid = 0x057E;
 
-        private static readonly string[] IrCameraConfigurations =
+        internal static readonly string[] IrCameraConfigurations =
         {
             "Nintendo Wii Remote",
             "Nintendo Wii Remote with Nunchuk",

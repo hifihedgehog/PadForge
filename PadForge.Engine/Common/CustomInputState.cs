@@ -225,6 +225,22 @@ namespace PadForge.Engine
         /// carry it, and the Remote Link codec sends it.</summary>
         public bool OwnButtonSixteen { get; set; }
 
+        /// <summary>How far each relative axis of another PC's controller has
+        /// gone since that PC first read it (#600). The movements are in the
+        /// device's own reports (<see cref="PadForge.Engine.Common.RelativeHidAxes"/>),
+        /// which only its PC has, so its Remote Link frames bring the sums. A
+        /// frame that is lost costs no movement, since the next one's sum has
+        /// it. Indexed as SDL's axes are, slider N at <see cref="MaxAxis"/> + N,
+        /// with <see cref="NoTotal"/> for an axis that has none. Null for a
+        /// device of this PC and for one without a relative axis. A property
+        /// and not a field, as <see cref="OwnButtonSixteen"/> is: the recording
+        /// keeps no copy of it.</summary>
+        public long[] RelativeTotals { get; set; }
+
+        /// <summary>What <see cref="RelativeTotals"/> holds for an axis that has
+        /// no sum.</summary>
+        public const long NoTotal = long.MinValue;
+
         /// <summary>The first touchpad's click, wherever this state keeps
         /// it (<see cref="OwnButtonSixteen"/>). Every reader of a
         /// "Touchpad 0 Click" reads it here.</summary>
@@ -321,6 +337,16 @@ namespace PadForge.Engine
                     dst.NfcTag = new bool[NfcTag.Length];
                 Array.Copy(NfcTag, dst.NfcTag, NfcTag.Length);
             }
+            if (RelativeTotals == null)
+            {
+                dst.RelativeTotals = null;
+            }
+            else
+            {
+                if (dst.RelativeTotals == null || dst.RelativeTotals.Length != RelativeTotals.Length)
+                    dst.RelativeTotals = new long[RelativeTotals.Length];
+                Array.Copy(RelativeTotals, dst.RelativeTotals, RelativeTotals.Length);
+            }
             if (Midi == null)
             {
                 dst.Midi = null;
@@ -394,6 +420,7 @@ namespace PadForge.Engine
             BatteryPercent = -1;
             BatteryCharging = false;
             OwnButtonSixteen = false;
+            RelativeTotals = null;
         }
 
         // ─────────────────────────────────────────────

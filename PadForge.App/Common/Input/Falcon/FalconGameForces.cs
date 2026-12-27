@@ -264,7 +264,9 @@ namespace PadForge.Common.Input.Falcon
     /// the east pushes the handle left. Spring, damper, friction and inertia
     /// act on the left/right and up/down axes around their center, condition
     /// axis 0 on left/right and axis 1 on up/down, with DirectInput's Y
-    /// running toward the player. A single condition axis acts on both.
+    /// running toward the player. A single condition axis acts on both. The
+    /// force and the condition effect play together, and the force model
+    /// holds their sum to the cap.
     /// </summary>
     internal static class FalconEffects
     {
@@ -285,6 +287,7 @@ namespace PadForge.Common.Input.Falcon
             double velY, double velZ, double accY, double accZ, double fullN, double nowMs)
         {
             if (game == null || !game.HasEffect || fullN <= 0) return (0, 0);
+            double fy = 0, fz = 0;
             if (game.IsCondition)
             {
                 var a0 = game.Axes[0];
@@ -293,9 +296,8 @@ namespace PadForge.Common.Input.Falcon
                 // DirectInput's Y grows toward the player, which is down on
                 // the handle, so axis 1 reads the handle's up/down reversed
                 // and pushes back the same way.
-                double fy = Condition(game.EffectType, a0, offY, velY, accY, g) * fullN;
-                double fz = -Condition(game.EffectType, a1, -offZ, -velZ, -accZ, g) * fullN;
-                return (fy, fz);
+                fy = Condition(game.ConditionType, a0, offY, velY, accY, g) * fullN;
+                fz = -Condition(game.ConditionType, a1, -offZ, -velZ, -accZ, g) * fullN;
             }
             double wave = game.EffectType switch
             {
@@ -305,7 +307,7 @@ namespace PadForge.Common.Input.Falcon
             double mag = Math.Clamp(game.Magnitude * wave + game.WavePlacement.Offset / 10000.0, -1.0, 1.0) * fullN;
             // Toward is where it comes from turned half around.
             double toward = game.DirectionRad + Math.PI;
-            return (mag * Math.Sin(toward), mag * Math.Cos(toward));
+            return (fy + mag * Math.Sin(toward), fz + mag * Math.Cos(toward));
         }
 
         /// <summary>One condition axis as a fraction of full force, signed
@@ -313,24 +315,27 @@ namespace PadForge.Common.Input.Falcon
         /// friction, inertia), held to the side's saturation.</summary>
         public static double Condition(uint type, ConditionAxisData axis, double d, double v, double acc, double gain)
         {
+            const double FullSpeed = FullDampingNsPerM / FalconSettings.RatedForceN;
             double center = axis.Offset / 10000.0;
             double dead = axis.DeadBand / 10000.0;
+            // Where the handle is, how fast it goes or how fast that changes,
+            // from -1 to 1 over the effect's range. The center and the dead
+            // band are parts of that range for all four.
             double input = type switch
             {
                 FfbEffectTypes.Spring => d - center,
-                FfbEffectTypes.Damper => v * FullDampingNsPerM / FalconSettings.RatedForceN,
-                FfbEffectTypes.Friction => Math.Clamp(v / FrictionRampMps, -1.0, 1.0),
-                FfbEffectTypes.Inertia => acc * FullInertiaKg / FalconSettings.RatedForceN,
+                FfbEffectTypes.Damper or FfbEffectTypes.Friction => v * FullSpeed - center,
+                FfbEffectTypes.Inertia => acc * FullInertiaKg / FalconSettings.RatedForceN - center,
                 _ => 0.0,
             };
-            if (type == FfbEffectTypes.Spring)
-            {
-                if (Math.Abs(input) <= dead) return 0.0;
-                input -= Math.Sign(input) * dead;
-            }
+            if (Math.Abs(input) <= dead) return 0.0;
+            input -= Math.Sign(input) * dead;
+            if (type == FfbEffectTypes.Friction) input = Math.Clamp(input / (FrictionRampMps * FullSpeed), -1.0, 1.0);
             bool positive = input > 0;
             double coef = (positive ? axis.PositiveCoefficient : axis.NegativeCoefficient) / 10000.0 * gain;
-            double sat = (positive ? axis.PositiveSaturation : axis.NegativeSaturation) / 10000.0;
+            // A limit of 0 is none, as on a wheel. The gain is in it as in the coefficient.
+            uint limit = positive ? axis.PositiveSaturation : axis.NegativeSaturation;
+            double sat = (limit == 0 ? 1.0 : limit / 10000.0) * gain;
             double f = -coef * input;
             return Math.Clamp(f, -sat, sat);
         }

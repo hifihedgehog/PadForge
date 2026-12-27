@@ -131,80 +131,121 @@ namespace PadForge.Engine.RemoteLink
 
         /// <summary>
         /// Where the wave the frame plays begins in its cycle and the steady
-        /// force it swings around, the last tail of a Vibration and of a Wheel
-        /// frame. The tag, the phase and the offset, there when one of the two
-        /// is not 0. An owner from before the tail stops reading in front of
-        /// it and plays the wave without the two.
+        /// force it swings around, the last tail of a Vibration frame, and on
+        /// a Wheel frame behind the centering tail. The tag, the phase and the
+        /// offset, there when one of the two is not 0. An owner from before
+        /// the tail stops reading in front of it and would play the wave
+        /// without the two, so it is sent the stronger of the wave and the
+        /// steady force, and no tail.
         /// </summary>
         private const byte PlacementTag = 0xF1;
         private const int PlacementLength = 5;
+
+        /// <summary>
+        /// The wave whose level a Wheel frame's force is, the last tail of the
+        /// frame: the tag, the peak, the shape, the period, the phase and the
+        /// offset. A Logitech and a Fanatec wheel run no wave themselves, so
+        /// the PC that has the wheel plays it, level by level. An owner from
+        /// before the tail stops reading in front of it and holds the frame's
+        /// force until the next frame.
+        /// </summary>
+        private const byte WaveTag = 0xF2;
+        private const int WaveLength = 12;
 
         public static byte[] EncodeVibration(Vibration v) => EncodeVibration(v, null);
 
         public static byte[] EncodeVibration(Vibration v, FalconTail? falcon)
         {
-            var w = new Writer(64);
-            w.U8((byte)Kind.Vibration);
-            w.U16(v.LeftMotorSpeed);
-            w.U16(v.RightMotorSpeed);
-            w.U16(v.LeftTriggerMotorSpeed);
-            w.U16(v.RightTriggerMotorSpeed);
-            byte flags = (byte)((v.HasDirectionalData ? 1 : 0) | (v.HasConditionData ? 2 : 0));
-            w.U8(flags);
-            w.U32(v.EffectType);
-            w.I16(v.SignedMagnitude);
-            w.U16(v.Direction);
-            w.U32(v.Period);
-            w.U8(v.DeviceGain);
+            Span<byte> frame = stackalloc byte[VibrationFrameMax];
+            return frame[..EncodeVibration(frame, v, falcon)].ToArray();
+        }
+
+        /// <summary>The most a vibration frame takes: 24 bytes, 18 for each of
+        /// two condition axes, 13 more for a Falcon's settings, 11 for the
+        /// force beside a condition effect and 5 for a wave's
+        /// placement.</summary>
+        public const int VibrationFrameMax = 89;
+
+        /// <summary>The vibration frame written into <paramref name="into"/>,
+        /// which holds <see cref="VibrationFrameMax"/> bytes. Answers its
+        /// length. The poll writes a peer's frame here on every pass to compare
+        /// it with the last one sent, so it makes no array. An owner that does
+        /// not read a wave's placement (<paramref name="readsPlacement"/>
+        /// false) gets each effect as <see cref="WithoutPlacement"/> gives
+        /// it.</summary>
+        public static int EncodeVibration(Span<byte> into, Vibration v, FalconTail? falcon, bool readsPlacement = true)
+        {
+            var own = new ForceEffect(v.EffectType, v.SignedMagnitude, v.Direction, v.Period, v.WavePlacement);
+            var force = v.Beside.Force;
+            if (!readsPlacement) (own, force) = (WithoutPlacement(own), WithoutPlacement(force));
+            int n = 0;
+            into[n++] = (byte)Kind.Vibration;
+            BinaryPrimitives.WriteUInt16LittleEndian(into[n..], v.LeftMotorSpeed); n += 2;
+            BinaryPrimitives.WriteUInt16LittleEndian(into[n..], v.RightMotorSpeed); n += 2;
+            BinaryPrimitives.WriteUInt16LittleEndian(into[n..], v.LeftTriggerMotorSpeed); n += 2;
+            BinaryPrimitives.WriteUInt16LittleEndian(into[n..], v.RightTriggerMotorSpeed); n += 2;
+            into[n++] = (byte)((v.HasDirectionalData ? 1 : 0) | (v.HasConditionData ? 2 : 0));
+            BinaryPrimitives.WriteUInt32LittleEndian(into[n..], own.EffectType); n += 4;
+            BinaryPrimitives.WriteInt16LittleEndian(into[n..], own.SignedMagnitude); n += 2;
+            BinaryPrimitives.WriteUInt16LittleEndian(into[n..], own.Direction); n += 2;
+            BinaryPrimitives.WriteUInt32LittleEndian(into[n..], own.Period); n += 4;
+            into[n++] = v.DeviceGain;
             int axes = v.HasConditionData && v.ConditionAxes != null
                 ? Math.Min(v.ConditionAxisCount, v.ConditionAxes.Length) : 0;
             axes = Math.Min(axes, 2);
-            w.U8((byte)axes);
+            into[n++] = (byte)axes;
             for (int i = 0; i < axes; i++)
             {
                 var a = v.ConditionAxes[i];
-                w.I16(a.PositiveCoefficient);
-                w.I16(a.NegativeCoefficient);
-                w.I16(a.Offset);
-                w.U32(a.DeadBand);
-                w.U32(a.PositiveSaturation);
-                w.U32(a.NegativeSaturation);
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], a.PositiveCoefficient); n += 2;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], a.NegativeCoefficient); n += 2;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], a.Offset); n += 2;
+                BinaryPrimitives.WriteUInt32LittleEndian(into[n..], a.DeadBand); n += 4;
+                BinaryPrimitives.WriteUInt32LittleEndian(into[n..], a.PositiveSaturation); n += 4;
+                BinaryPrimitives.WriteUInt32LittleEndian(into[n..], a.NegativeSaturation); n += 4;
             }
             if (falcon is { } f)
             {
-                w.U8(FalconTail.Tag);
-                w.U8(f.Assigned ? (byte)1 : (byte)0);
-                w.U8(f.Feel);
-                w.U8(f.Spring);
-                w.U8(f.KickButton);
-                w.U8(f.Kick);
-                w.U8(f.Shake);
-                w.U8(f.BraceButton);
-                w.U8(f.PreloadButton);
-                w.U8(f.Gravity);
-                w.U16(f.ForceCapTenths);
-                w.U8(f.Overall);
+                into[n++] = FalconTail.Tag;
+                into[n++] = f.Assigned ? (byte)1 : (byte)0;
+                into[n++] = f.Feel;
+                into[n++] = f.Spring;
+                into[n++] = f.KickButton;
+                into[n++] = f.Kick;
+                into[n++] = f.Shake;
+                into[n++] = f.BraceButton;
+                into[n++] = f.PreloadButton;
+                into[n++] = f.Gravity;
+                BinaryPrimitives.WriteUInt16LittleEndian(into[n..], f.ForceCapTenths); n += 2;
+                into[n++] = f.Overall;
             }
-            var placement = v.WavePlacement;
+            var placement = own.WavePlacement;
             if (axes > 0 && v.Beside.ConditionType != 0)
             {
-                var force = v.Beside.Force;
                 placement = force.WavePlacement;
-                w.U8(BesideTag);
-                w.U8((byte)v.Beside.ConditionType);
-                w.U8((byte)force.EffectType);
-                w.I16(force.SignedMagnitude);
-                w.U16(force.Direction);
-                w.U32(force.Period);
+                into[n++] = BesideTag;
+                into[n++] = (byte)v.Beside.ConditionType;
+                into[n++] = (byte)force.EffectType;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], force.SignedMagnitude); n += 2;
+                BinaryPrimitives.WriteUInt16LittleEndian(into[n..], force.Direction); n += 2;
+                BinaryPrimitives.WriteUInt32LittleEndian(into[n..], force.Period); n += 4;
             }
             if (placement.Phase != 0 || placement.Offset != 0)
             {
-                w.U8(PlacementTag);
-                w.U16(placement.Phase);
-                w.I16(placement.Offset);
+                into[n++] = PlacementTag;
+                BinaryPrimitives.WriteUInt16LittleEndian(into[n..], placement.Phase); n += 2;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], placement.Offset); n += 2;
             }
-            return w.ToArray();
+            return n;
         }
+
+        /// <summary>An effect for an owner that does not read a wave's
+        /// placement: the steady force the wave swings around where that is
+        /// the stronger one, else the wave around zero.</summary>
+        internal static ForceEffect WithoutPlacement(ForceEffect effect)
+            => Math.Abs((int)effect.WavePlacement.Offset) > Math.Abs((int)effect.SignedMagnitude)
+                ? new ForceEffect(FfbEffectTypes.Const, effect.WavePlacement.Offset, effect.Direction, 0)
+                : effect with { WavePlacement = default };
 
         // ── Wheel FFB ───────────────────────────────────────────────────────
 
@@ -243,8 +284,10 @@ namespace PadForge.Engine.RemoteLink
         /// no range (#512). The range still rides the frame, so an owner from before
         /// the bit, whose decode reads bits 0 to 2 only, sets the range it always did.
         /// <paramref name="centering"/> rides behind the rest, and only when it is not empty.
-        /// So does <paramref name="placement"/>, last of all, with the offset on the
-        /// steering axis as <paramref name="peak"/> is.
+        /// So does <paramref name="placement"/>, with the offset on the
+        /// steering axis as <paramref name="peak"/> is, and last of all <paramref name="wave"/>
+        /// when it has a peak: the wave that <paramref name="force"/> is the level of, for a
+        /// wheel that runs none itself.
         /// <paramref name="forceBeside"/> is flag bit 4, with a condition effect: the
         /// force is what plays beside it. Without the bit it is from a consumer that
         /// sent the strongest effect's, which can be the condition's own strength.</summary>
@@ -252,17 +295,17 @@ namespace PadForge.Engine.RemoteLink
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
+            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default, WheelWave wave = default)
         {
             Span<byte> frame = stackalloc byte[WheelFrameMax];
             int length = EncodeWheel(frame, hasCond, dir, force, peak, ac, effect, period, pc, nc, off, db, ps, ns,
-                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement);
+                condGain, rangeDeg, ledMask, ledValid, rangeLeftToWheel, centering, forceBeside, placement, wave);
             return frame[..length].ToArray();
         }
 
         /// <summary>The most a wheel frame takes: 44 bytes, 13 more for the
-        /// centering tail and 5 for a wave's.</summary>
-        public const int WheelFrameMax = 62;
+        /// centering tail, 5 for a wave's placement and 12 for a wave.</summary>
+        public const int WheelFrameMax = 74;
 
         /// <summary>The wheel frame written into <paramref name="into"/>, which
         /// holds <see cref="WheelFrameMax"/> bytes. Answers its length. The
@@ -272,7 +315,7 @@ namespace PadForge.Engine.RemoteLink
             bool hasCond, bool dir, short force, short peak, int ac, uint effect, int period,
             short pc, short nc, short off, int db, int ps, int ns, int condGain,
             ushort rangeDeg, ushort ledMask, bool ledValid, bool rangeLeftToWheel = false,
-            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
+            CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default, WheelWave wave = default)
         {
             int n = 0;
             into[n++] = (byte)Kind.Wheel;
@@ -307,6 +350,15 @@ namespace PadForge.Engine.RemoteLink
                 into[n++] = PlacementTag;
                 BinaryPrimitives.WriteUInt16LittleEndian(into[n..], placement.Phase); n += 2;
                 BinaryPrimitives.WriteInt16LittleEndian(into[n..], placement.Offset); n += 2;
+            }
+            if (wave.Peak != 0)
+            {
+                into[n++] = WaveTag;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], wave.Peak); n += 2;
+                into[n++] = (byte)wave.EffectType;
+                BinaryPrimitives.WriteUInt32LittleEndian(into[n..], wave.Period); n += 4;
+                BinaryPrimitives.WriteUInt16LittleEndian(into[n..], wave.Placement.Phase); n += 2;
+                BinaryPrimitives.WriteInt16LittleEndian(into[n..], wave.Placement.Offset); n += 2;
             }
             return n;
         }
@@ -368,10 +420,14 @@ namespace PadForge.Engine.RemoteLink
             /// <summary>The wave's phase, and its offset on the steering axis.
             /// Empty from a consumer that sent none.</summary>
             public readonly WavePlacement Placement;
+            /// <summary>The wave that <see cref="Force"/> is the level of, with
+            /// a peak of 0 where the force is a steady one or the consumer is
+            /// from before the wave's tail.</summary>
+            public readonly WheelWave Wave;
             public WheelFrame(bool hasCond, bool dir, bool ledValid, short force, short peak,
                 short pc, short nc, short off, int ac, int period, int db, int ps, int ns,
                 int condGain, uint effect, ushort rangeDeg, ushort ledMask, bool rangeLeftToWheel = false,
-                CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default)
+                CenteringTail centering = default, bool forceBeside = false, WavePlacement placement = default, WheelWave wave = default)
             {
                 HasCond = hasCond; Dir = dir; LedValid = ledValid; Force = force; Peak = peak;
                 Pc = pc; Nc = nc; Off = off; Ac = ac; Period = period; Db = db; Ps = ps; Ns = ns;
@@ -380,6 +436,7 @@ namespace PadForge.Engine.RemoteLink
                 Centering = centering;
                 ForceBeside = forceBeside;
                 Placement = placement;
+                Wave = wave;
             }
         }
 
@@ -512,7 +569,7 @@ namespace PadForge.Engine.RemoteLink
                         var wf = new WheelFrame(
                             (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0,
                             force, peak, pc, nc, off, ac, period, db, ps, ns, cg, eff, range, led,
-                            (flags & 8) != 0, centering, (flags & 16) != 0, ReadPlacement(ref r));
+                            (flags & 8) != 0, centering, (flags & 16) != 0, ReadPlacement(ref r), ReadWave(ref r));
                         effect = new OutputEffect(kind, null, null, wf);
                         return true;
                     }
@@ -568,6 +625,17 @@ namespace PadForge.Engine.RemoteLink
             if (r.Remaining < PlacementLength || r.Peek() != PlacementTag) return default;
             r.U8();
             return new WavePlacement(r.U16(), 0, r.I16());
+        }
+
+        /// <summary>A Wheel frame's wave, or none where the bytes left are no
+        /// such tail or name no wave. Its start is this PC's to know, as
+        /// <see cref="ReadPlacement"/>'s is.</summary>
+        private static WheelWave ReadWave(ref Reader r)
+        {
+            if (r.Remaining < WaveLength || r.Peek() != WaveTag) return default;
+            r.U8();
+            var wave = new WheelWave(r.I16(), r.U8(), r.U32(), new WavePlacement(r.U16(), 0, r.I16()));
+            return wave.Period > 0 && ForceFeedbackState.IsPeriodicEffect(wave.EffectType) ? wave : default;
         }
 
         // ── tiny LE serializers (bounds-checked decode) ─────────────────────

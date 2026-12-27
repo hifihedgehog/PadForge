@@ -4491,7 +4491,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Hapana chiratidziri</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} haina chiratidziri chakabatanidzwa.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Hapana mufananidzo</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haina kugona kuencode mufananidzo. Kana iine shanduro ye-N ye-Windows, isa Media Feature Pack ipapo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haina kugona kugadzira mufananidzo. Kana iine shanduro ye-N ye-Windows, isa Media Feature Pack ipapo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Mufananidzo wapera</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ino haigoni kuuratidza</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ye-Windows yevhidhiyo ye-H.264 haisi kushanda pano. Kana uine shanduro ye-N ye-Windows, isa Media Feature Pack.</value></data>
@@ -4560,4 +4560,6 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Seru riri pa{0} rinovhura menyu</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Opens On inosarudza kuti kudzvanywa kwayo kunovhura nekuvhara menyu sei, uye Steer With inobva yangofambisa kusarudza. Kana Opens With isina chinhu, mutsara uri pasi payo unotaura chinovhura menyu.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Input imwe cheteyo inovhara kibhodhi, kunze kwekunge kontiro yekibhodhi ichiishandisawo. Kana pasina chinhu, kibhodhi haina input yayo pachayo inoivhura.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Kurekodha kunonyora makiyi emabhii nenhamba asingaverengwi nemapping, macro kana imwe setingi sekiyi imwe chete, kudzvanya kwega kwega panguva yakwo. Mamwe makiyi ese, nemakiyi ese anoverengwa nemapping, macro kana imwe setingi, anonyorwa sezvaadzvanywa.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Divi rimwe chete remutsara uyu ndiro rakamepwa. Dzvanya kuti uwedzere input imwe cheteyo zvakare kudivi rakatarisana naro.</value></data>
 </root>

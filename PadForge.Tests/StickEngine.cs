@@ -40,7 +40,7 @@ internal static class StickEngine
     private static readonly MethodInfo Kbm = typeof(InputManager).GetMethods(Statics)
         .Single(m => m.Name == "MapInputToKbmRaw" && m.GetParameters().Length == 5);
 
-    internal static double Unit(short v) => v < 0 ? v / 32768.0 : v / 32767.0;
+    internal static double Unit(int v) => v < 0 ? v / 32768.0 : v / 32767.0;
     internal static short Short(double v) => (short)Math.Clamp(Math.Round(v < 0 ? v * 32768 : v * 32767), short.MinValue, short.MaxValue);
     private static int Axis(double v) => (int)Math.Clamp(Math.Round(32767.5 + v * 32767.5), 0, 65535);
 

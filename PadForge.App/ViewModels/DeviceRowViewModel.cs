@@ -60,7 +60,17 @@ namespace PadForge.ViewModels
         public string SdlGuid
         {
             get => _sdlGuid;
-            set => SetProperty(ref _sdlGuid, value);
+            set
+            {
+                if (SetProperty(ref _sdlGuid, value))
+                {
+                    // The bus in it tells a docked Joy-Con pair from a
+                    // wireless one.
+                    OnPropertyChanged(nameof(IsBluetoothLink));
+                    OnPropertyChanged(nameof(ShowRegisterNfcTag));
+                    RaiseRowFacts();
+                }
+            }
         }
 
         private string _serialNumber = string.Empty;
@@ -545,8 +555,23 @@ namespace PadForge.ViewModels
         public bool HasRumble
         {
             get => _hasRumble;
-            set => SetProperty(ref _hasRumble, value);
+            set { if (SetProperty(ref _hasRumble, value)) OnPropertyChanged(nameof(CanTestRumble)); }
         }
+
+        private bool _rumblesOnlyOnAController;
+
+        /// <summary>The device's forces come from PadForge's own writers,
+        /// which play what a controller sends. On no controller there is
+        /// nothing to play them.</summary>
+        public bool RumblesOnlyOnAController
+        {
+            get => _rumblesOnlyOnAController;
+            set { if (SetProperty(ref _rumblesOnlyOnAController, value)) OnPropertyChanged(nameof(CanTestRumble)); }
+        }
+
+        /// <summary>Whether Test Rumble moves the device as it stands
+        /// now.</summary>
+        public bool CanTestRumble => _hasRumble && (!_rumblesOnlyOnAController || _assignedSlots.Count > 0);
 
         private bool _hasGyro;
 
@@ -613,6 +638,7 @@ namespace PadForge.ViewModels
                 SlotBadges.Add(new SlotBadge { TypeNumber = info.TypeNumber, VcType = info.Type });
             }
             OnPropertyChanged(nameof(AssignedSlots));
+            OnPropertyChanged(nameof(CanTestRumble));
             RaiseRowFacts();
         }
 
@@ -1548,7 +1574,7 @@ namespace PadForge.ViewModels
         /// when this is true and reads the device tree for the rest. Xbox
         /// pads over BT (XInput#N paths) answer by PID, see
         /// <see cref="Common.DeviceTransport"/>.</summary>
-        public bool IsBluetoothLink => Common.DeviceTransport.IsBluetooth(_devicePath, _vendorId, _productId);
+        public bool IsBluetoothLink => Common.DeviceTransport.IsBluetooth(_devicePath, _vendorId, _productId, _sdlGuid);
 
         /// <summary>How the device reaches the PC where PadForge knows it:
         /// Bluetooth as <see cref="IsBluetoothLink"/> says, or USB, PS/2 or
@@ -1556,7 +1582,7 @@ namespace PadForge.ViewModels
         /// None for a virtual device and one the tree does not hold. Read
         /// again when the row comes online, since a device first seen while
         /// it was away is not in the tree then.</summary>
-        public Common.DeviceLink Link => Common.DeviceTransport.LinkOf(_devicePath, _vendorId, _productId);
+        public Common.DeviceLink Link => Common.DeviceTransport.LinkOf(_devicePath, _vendorId, _productId, _sdlGuid);
 
         private string _hidHideInstancePath = string.Empty;
 

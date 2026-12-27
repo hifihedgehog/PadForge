@@ -399,8 +399,14 @@ namespace PadForge.Common.Input
         // start (ResumeAudioRoutes). While set, no frame routes a pad: none
         // counts PadForge as playing to it, asserts an explicit path or a
         // Headphone Volume, or sends a USB route. The dispatchers still run
-        // after an abnormal exit's release.
+        // after an abnormal exit's release. The pass-through lanes run too and
+        // write none of their games' frames (PadsReleased).
         private static volatile bool s_audioRoutesReleased;
+
+        /// <summary>Whether the pads have been let go
+        /// (<see cref="ReleaseAudioRoutes"/>) and the engine has not started
+        /// since.</summary>
+        internal static bool PadsReleased => s_audioRoutesReleased;
 
         // The sequence the last release took. A frame captured before it that
         // puts a pad off the headset or lowers its Headphone Volume is dropped
@@ -955,23 +961,42 @@ namespace PadForge.Common.Input
             {
                 try
                 {
-                    lock (s_writeGate)
-                    {
-                        s_shaking.TryGetValue(device, out var pad);
-                        s_shaking[device] = new ShakingPad
-                        {
-                            Slot = -1,
-                            Path = path,
-                            Profile = ResolveSonyProfile(productId, PlayStationEffectWriter.IsBluetoothPath(path)),
-                            Frame = Ds5EffectSynthesizer.MotorStopFields(motors: false, triggers),
-                            Motors = pad?.Motors ?? false,
-                            Triggers = (byte)(triggers | (pad?.Triggers ?? 0)),
-                        };
-                    }
+                    lock (s_writeGate) ListLanePad(device, path, productId, triggers, motors: false);
                     StopOrphanedMotors();
                 }
                 catch { }
             });
+
+        /// <summary>Lists a DualSense with what a pass-through lane's frame left
+        /// on it, beside what the list says of it already. Called under
+        /// s_writeGate.</summary>
+        private static void ListLanePad(Guid device, string path, ushort productId, byte triggers, bool motors)
+        {
+            s_shaking.TryGetValue(device, out var pad);
+            s_shaking[device] = new ShakingPad
+            {
+                Slot = -1,
+                Path = path,
+                Profile = ResolveSonyProfile(productId, PlayStationEffectWriter.IsBluetoothPath(path)),
+                Frame = Ds5EffectSynthesizer.MotorStopFields(motors: false, triggers),
+                Motors = motors || (pad?.Motors ?? false),
+                Triggers = (byte)(triggers | (pad?.Triggers ?? 0)),
+            };
+        }
+
+        /// <summary>A pass-through lane's frame landed after the pads were let
+        /// go, so they are let go again, this one's motors too when the frame ran
+        /// them. The lane has noted the triggers
+        /// (<see cref="DualSensePassthroughDispatcher.TakeTriggersOn"/>).</summary>
+        internal static void LetGoBehindALane(Guid device, string path, ushort productId, bool motors)
+        {
+            if (motors) lock (s_writeGate) ListLanePad(device, path, productId, triggers: 0, motors: true);
+            LetGoOfEveryPadAtRelease(System.Threading.Interlocked.Read(ref s_audioReleaseSeq));
+        }
+
+        /// <summary>Whether a slot writes a pad (<see cref="WriterOf"/>).</summary>
+        internal static bool Writes(int slot, Guid device)
+            => SettingsManager.UserSettings is { } settings && WriterOf(settings, device) == slot;
 
         /// <summary>Puts one pad back on its headset and at full Headphone
         /// Volume. Called under s_writeGate. True when nothing is left to put
@@ -996,7 +1021,8 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Stops every pad that shakes or has a trigger effect on, for a
-        /// slot or for a peer's game, puts every pad PadForge left off the headset
+        /// slot, for the game behind a pass-through lane or for a peer's game, puts
+        /// every pad PadForge left off the headset
         /// back on it, and every DualSense it left at a lowered Headphone Volume
         /// back at full. duaLib
         /// releases a pad when it closes too (duaLibUtils.cpp letGo, from
@@ -1054,6 +1080,13 @@ namespace PadForge.Common.Input
                     return;
                 }
                 if (!s_audioRoutesReleased) return;
+                // A lane lists its game's trigger effects for itself. A peer's
+                // lease on the pad ends with it, as for the pads above.
+                DualSensePassthroughDispatcher.TakeTriggersOn(static (device, path, productId, triggers) =>
+                {
+                    RemoteLinkOutputRouter.ReleaseDevice(path);
+                    ListLanePad(device, path, productId, triggers, motors: false);
+                });
                 // Read under the gate: a frame inside its write lists its pad
                 // before it lets go of the gate. A write that outlasts the wait
                 // puts its own pad back when it lands.
@@ -1067,6 +1100,26 @@ namespace PadForge.Common.Input
                 foreach (var entry in s_headphoneLowered)
                     s_lastWriteSeq.AddOrUpdate(entry.Value.Path, seq, (_, last) => Math.Max(last, seq));
                 LetGoOfEveryListedPad();
+            }
+            finally
+            {
+                if (gated) System.Threading.Monitor.Exit(s_writeGate);
+            }
+        }
+
+        /// <summary>Stops the pads on other PCs that shake or have a trigger
+        /// effect on, for a Remote Link that ends
+        /// (<see cref="RemoteLinkOutputRouter.StopEverything"/>). Waits at most
+        /// 250 ms for a write in progress.</summary>
+        internal static void StopPadsOnOtherPcs()
+        {
+            bool gated = false;
+            try
+            {
+                System.Threading.Monitor.TryEnter(s_writeGate, 250, ref gated);
+                if (!gated) return;
+                foreach (var (device, pad) in s_shaking)
+                    if (RemoteLinkOutputRouter.IsPeerPath(pad.Path)) StopMotors(device, pad);
             }
             finally
             {
@@ -2675,13 +2728,23 @@ namespace PadForge.Common.Input
         // Volatile: written by the polling thread's edge-triggered poke, read
         // by the anim-timer thread's self-stop re-check under _animTimerLock.
         private volatile bool _slotNeedsRumbleTimer;
+
+        /// <summary>The last pass showed a game's trigger rumble on a pad's
+        /// triggers. The vibration outlasts the rumble by
+        /// <see cref="ImpulseAtLingerMs"/>, and no event announces its end, so
+        /// the writer runs on until a pass gives the triggers what the card is
+        /// set to.</summary>
+        private volatile bool _impulseShown;
+
         private void OnPollingTickInstance(bool gameRumble, bool audioRumbleEnabled)
         {
             bool need = gameRumble || audioRumbleEnabled;
             if (need != _slotNeedsRumbleTimer)
             {
                 _slotNeedsRumbleTimer = need;
-                if (StartOrStopAnimTimer()) QueueDispatch();
+                // The motors stop now, also while the writer runs on for the
+                // triggers.
+                if (StartOrStopAnimTimer() || (!need && _impulseShown)) QueueDispatch();
             }
         }
 
@@ -3166,6 +3229,7 @@ namespace PadForge.Common.Input
                 // A Flydigi pad shows a game's, a mod's or a macro's trigger
                 // effect (#586), which ends at a time no event announces.
                 || _flydigiHoldsExternal
+                || _impulseShown
                 || AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)
                 // An armed DualShock 4 microphone lapses after about four
                 // seconds without a 0xA1 effects report (#528).
@@ -3734,7 +3798,7 @@ namespace PadForge.Common.Input
                 }
                 else if (ConfigNeedsTimer(_config)) line.Append($" slotConfig mode={_config.LightbarMode}");
                 line.Append($" failed={!_failedDeliveries.IsEmpty} usbRetry={!_usbRouteRetryAt.IsEmpty} rumble={_slotNeedsRumbleTimer}")
-                    .Append($" flydigi={_flydigiHoldsExternal} speaker={AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)}")
+                    .Append($" flydigi={_flydigiHoldsExternal} impulse={_impulseShown} speaker={AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)}")
                     .Append($" ds4mic={AudioPassthroughService.SlotHasArmedDs4Mic(_padIndex)}")
                     .Append($" mod={ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)}")
                     .Append($" macroTrigger={MacroTriggerEffectsProvider?.Invoke(_padIndex)?.AnyTimed == true}")
@@ -3826,7 +3890,7 @@ namespace PadForge.Common.Input
                 anyInputReactiveOverlay = cfg.InputReactiveMode != InputReactiveMode.Off;
             }
 
-            bool outputNeedsDispatch = !_failedDeliveries.IsEmpty || _slotNeedsRumbleTimer
+            bool outputNeedsDispatch = !_failedDeliveries.IsEmpty || _slotNeedsRumbleTimer || _impulseShown
                 || AnyUsbRouteRetryDue(Environment.TickCount64)
                 || AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)
                 // An armed DualShock 4 microphone lapses after about four
@@ -3873,6 +3937,8 @@ namespace PadForge.Common.Input
             //     pulseIntensity decays smoothly back to base color.
             //   - Rumble work in flight → effect packet must carry the
             //     per-device rumble bytes (sole-writer model).
+            //   - A game's trigger rumble just ended → the triggers get the
+            //     card's own effect back once its vibration is over.
             //   - Speaker routing needs its path and volume asserted.
             if (!anyAnimated && (anyReactiveRunning || anyInputReactiveOverlay || outputNeedsDispatch))
             {
@@ -4466,6 +4532,7 @@ namespace PadForge.Common.Input
                 _hasOwnPlayerRow = false;
                 _sharedOwners = 0;
                 NoteFlydigiSlot(false, false);
+                _impulseShown = false;
                 return;
             }
 
@@ -4491,7 +4558,7 @@ namespace PadForge.Common.Input
                 (int HeadphoneVolume, int OutputPath, bool Ds4MicArmed, int Ds4UsbRoute) Audio)>();
             int litPeripherals = 0;
             Dictionary<Guid, bool> peripheralKinds = null;
-            bool flydigiAny = false, flydigiHeld = false;
+            bool flydigiAny = false, flydigiHeld = false, impulseShown = false;
             bool mirrorsLights = false, feedsRemoteDualSense = false, hasSonyPad = false, hasOwnPlayerRow = false;
             int sharedOwners = 0;
             var seen = settles ? new List<SeenDevice>(guids.Count) : null;
@@ -4781,7 +4848,7 @@ namespace PadForge.Common.Input
                             {
                                 flydigiAny = true;
                                 t_unsettled = true;
-                                flydigiHeld |= DriveFlydigiTriggers(ud, flydigi, flydigiCfg, testTarget, nowMs);
+                                flydigiHeld |= DriveFlydigiTriggers(ud, flydigi, flydigiCfg, testTarget, nowMs, ref impulseShown);
                             }
                         }
                     }
@@ -5089,7 +5156,7 @@ namespace PadForge.Common.Input
                             && nowTickMs - lrR < ImpulseAtLingerMs;
                         bool leftLingerActive  = _impulseLastNonZeroTickLeft.TryGetValue(ud.InstanceGuid, out var lrL)
                             && nowTickMs - lrL < ImpulseAtLingerMs;
-                        if (rightLingerActive || leftLingerActive) t_unsettled = true;
+                        if (rightLingerActive || leftLingerActive) t_unsettled = impulseShown = true;
                         if (rightLingerActive && devOverrides.RightTriggerEffect == null)
                             devOverrides.RightTriggerEffect = Ds5EffectSynthesizer.BuildAtVibrationOverrideBlock(impR);
                         if (leftLingerActive && devOverrides.LeftTriggerEffect == null)
@@ -5526,6 +5593,10 @@ namespace PadForge.Common.Input
                 _hasSonyPad = hasSonyPad;
                 _hasOwnPlayerRow = hasOwnPlayerRow;
                 NoteFlydigiSlot(flydigiAny, flydigiHeld);
+                _impulseShown = impulseShown;
+                // The rumble can have ended while this pass ran, and the writer
+                // with it.
+                if (impulseShown && !System.Threading.Volatile.Read(ref _animTickActive)) StartOrStopAnimTimer();
                 if (_sharedOwners != sharedOwners)
                 {
                     _sharedOwners = sharedOwners;

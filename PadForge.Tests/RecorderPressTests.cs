@@ -381,7 +381,7 @@ namespace PadForge.Tests
             .GetMethod("PollTick", BindingFlags.Instance | BindingFlags.NonPublic);
         private readonly DeviceCollection _devices = SettingsManager.UserDevices;
         private readonly SettingsCollection _settings = SettingsManager.UserSettings;
-        private readonly UserDevice _pad;
+        private readonly UserDevice _pad, _keys;
         private readonly PadViewModel _slot;
         private readonly RecorderService _recorder;
 
@@ -394,11 +394,21 @@ namespace PadForge.Tests
                 InstanceGuid = Guid.NewGuid(), ProductName = "Pad", IsOnline = true,
                 CapType = InputDeviceType.Gamepad, HasTouchpad = true, InputState = AtRest(),
             };
-            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(_pad);
+            _keys = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductName = "Keys", IsOnline = true,
+                CapType = InputDeviceType.Keyboard, InputState = AtRest(),
+            };
+            lock (SettingsManager.UserDevices.SyncRoot)
+            {
+                SettingsManager.UserDevices.Items.Add(_pad);
+                SettingsManager.UserDevices.Items.Add(_keys);
+            }
             var vm = new MainViewModel();
             _slot = vm.Pads[0];
             _slot.OutputType = VirtualControllerType.PlayStation;
             _slot.MappedDevices.Add(new PadViewModel.MappedDeviceInfo { InstanceGuid = _pad.InstanceGuid, Name = "Pad", IsOnline = true });
+            _slot.MappedDevices.Add(new PadViewModel.MappedDeviceInfo { InstanceGuid = _keys.InstanceGuid, Name = "Keys", IsOnline = true });
             _recorder = new RecorderService(vm);
         }
 
@@ -481,6 +491,271 @@ namespace PadForge.Tests
             Record(y, up, "Button 3");
             Record(x, stick, "Axis 0");
             Assert.Equal((false, true, false), (right.Invert, up.Invert, stick.Invert));
+        }
+
+        // ── A pair recorded over a pair ──
+
+        /// <summary>Records the row's own source, and the other way after
+        /// it, as the window's Record does: a row that points down records
+        /// up first, any other its positive way. The press for the other way
+        /// becomes an added source. An axis ends the recording, and so does
+        /// a second press that never comes (null). An axis moves the way that
+        /// is asked for, left and up for the other one.</summary>
+        private void RecordRow(MappingItem row, string first, string second, UserDevice secondDevice = null)
+        {
+            bool upFirst = row.TargetSettingName.Contains("AxisY");
+            RecordingResult done = null;
+            void Done(object s, RecordingResult r) => done = r;
+            void Take(UserDevice device, string input, bool otherWay)
+            {
+                foreach (var d in new[] { _pad, _keys }) d.InputState = AtRest();
+                Poll();
+                done = null;
+                if (input.StartsWith("Axis ", StringComparison.Ordinal)) device.InputState.Axis[int.Parse(input.Substring(5))] = otherWay ? 0 : 65535;
+                else device.InputState.Buttons[int.Parse(input.Substring("Button ".Length))] = true;
+                for (int i = 0; i < 5 && done == null; i++) Poll();
+                Assert.NotNull(done);
+            }
+            void Poll() => PollTick.Invoke(_recorder, new object[] { null, EventArgs.Empty });
+            void Promote(string saved)
+            {
+                row.NegSourceDescriptor = done.Descriptor;
+                row.SourceDescriptor = saved;
+                row.SyncSelectedInputFromDescriptor();
+                row.PromoteNegDescriptorToExtraSource();
+            }
+
+            _recorder.RecordingCompleted += Done;
+            try
+            {
+                _recorder.StartRecording(row, 0, negRecording: upFirst);
+                Take(_pad, first, upFirst);
+                if (done.Type == MapType.Axis) return;
+                if (upFirst) Promote(string.Empty);
+                string saved = row.SourceDescriptor, guid = row.PrimarySourceDeviceGuid, label = row.PrimarySourceDeviceLabel;
+                _recorder.StartFollowUpRecording(row, 0, negRecording: !upFirst);
+                if (second == null)
+                {
+                    _recorder.CancelRecording();
+                    return;
+                }
+                Take(secondDevice ?? _pad, second, !upFirst);
+                if (upFirst || done.Type == MapType.Axis) return;
+                Promote(saved);
+                row.PrimarySourceDeviceGuid = guid;
+                row.PrimarySourceDeviceLabel = label;
+            }
+            finally { _recorder.RecordingCompleted -= Done; }
+        }
+
+        /// <summary>A row with a pair on it: the first source, and the added
+        /// one that pushes the other way.</summary>
+        private MappingItem Paired(string target, string first, string other, bool firstInverted = false, UserDevice otherDevice = null)
+        {
+            var row = Row(target);
+            row.LoadDescriptor((firstInverted ? "I" : "") + first);
+            row.PrimarySourceDeviceGuid = _pad.InstanceGuidString;
+            Add(row, other, !firstInverted, device: otherDevice);
+            return row;
+        }
+
+        private MappingSourceItem Add(MappingItem row, string input, bool invert, string kind = "Direct", UserDevice device = null)
+        {
+            var line = new MappingSourceItem { Kind = kind, DeviceGuid = (device ?? _pad).InstanceGuidString, Descriptor = input, Invert = invert };
+            row.ExtraSources.Add(line);
+            return line;
+        }
+
+        private static (string First, bool Inverted, string Added) Sources(MappingItem row)
+            => (row.SourceDescriptor, row.IsInverted,
+                string.Join(", ", System.Linq.Enumerable.Select(row.ExtraSources, e => (e.Invert ? "-" : "+") + e.Descriptor)));
+
+        /// <summary>A pair recorded over a pair takes its place. The old key
+        /// for the other way stayed in the row and went on pushing.</summary>
+        [Theory]
+        [InlineData("LeftThumbAxisX", "Button 68", false, "-Button 65")]
+        [InlineData("LeftThumbAxisY", "Button 65", false, "-Button 68")]
+        [InlineData("MotionYaw", "Button 68", false, "-Button 65")]
+        public void APairRecordedOverAPair_TakesItsPlace(string target, string first, bool inverted, string added)
+        {
+            var row = Paired(target, "Button 39", "Button 37");
+            RecordRow(row, "Button 68", "Button 65");
+            Assert.Equal((first, inverted, added), Sources(row));
+            // Once more, and it is still one pair.
+            RecordRow(row, "Button 70", "Button 71");
+            Assert.Single(row.ExtraSources);
+        }
+
+        /// <summary>The same two keys the other way round are one pair
+        /// too.</summary>
+        [Fact]
+        public void APairRecordedTheOtherWayRound_IsTheSameTwoKeys()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            RecordRow(row, "Button 37", "Button 39");
+            Assert.Equal(("Button 37", false, "-Button 39"), Sources(row));
+            RecordRow(row, "Button 37", "Button 39");
+            Assert.Equal(("Button 37", false, "-Button 39"), Sources(row));
+        }
+
+        /// <summary>A whole axis covers both ways, so the old pair's other
+        /// key goes with the first one.</summary>
+        [Fact]
+        public void AnAxisRecordedOverAPair_TakesBothItsPlaces()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            RecordRow(row, "Axis 0", null);
+            Assert.Equal(("Axis 0", false, ""), Sources(row));
+        }
+
+        /// <summary>A MIDI control or a pitch bend covers both ways too and
+        /// takes both places of a pair. A note or a step of an encoder is a
+        /// press and leaves the other key to the second press.</summary>
+        [Theory]
+        [InlineData("Midi CC 7", "")]
+        [InlineData("Midi Pitch Bend", "")]
+        [InlineData("Midi Note 60", "-Button 37")]
+        [InlineData("Midi CC 7 Up", "-Button 37")]
+        public void AMidiInputRecordedOverAPair_TakesBothPlacesOnlyAsAnAxis(string input, string added)
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            _recorder.StartRecording(row, 0);
+            typeof(RecorderService).GetMethod("CompleteRecordingWithDescriptor", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(_recorder, new object[] { input, _keys.InstanceGuid });
+            Assert.Equal((input, false, added), Sources(row));
+        }
+
+        /// <summary>A key and then a whole axis end as the axis alone, on a
+        /// row that records up first as on any other: the axis covers the way
+        /// the key was for.</summary>
+        [Theory]
+        [InlineData("LeftThumbAxisX", "Axis 0")]
+        [InlineData("LeftThumbAxisY", "Axis 1")]
+        public void AnAxisRecordedForTheOtherWay_IsTheWholeRow(string target, string axis)
+        {
+            var empty = Row(target);
+            RecordRow(empty, "Button 68", axis);
+            Assert.Equal((axis, false, ""), Sources(empty));
+
+            var pair = Paired(target, "Button 39", "Button 37");
+            RecordRow(pair, "Button 68", axis);
+            Assert.Equal((axis, false, ""), Sources(pair));
+        }
+
+        /// <summary>A Y row whose down key never came holds its up key alone.
+        /// Recorded again, it holds the new pair and nothing else.</summary>
+        [Fact]
+        public void AnUpKeyThatGotNoDownKey_GivesWayToo()
+        {
+            var row = Row("LeftThumbAxisY");
+            RecordRow(row, "Button 65", null);
+            Assert.Equal(("", false, "-Button 65"), Sources(row));
+            RecordRow(row, "Button 70", "Button 71");
+            Assert.Equal(("Button 71", false, "-Button 70"), Sources(row));
+        }
+
+        /// <summary>A source the user added beside the pair stays, whichever
+        /// way it pushes.</summary>
+        [Fact]
+        public void ASourceBesideThePair_Stays()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            Add(row, "Button 100", invert: true);
+            Add(row, "Axis 0", invert: false);
+            RecordRow(row, "Button 68", "Button 65");
+            Assert.Equal(("Button 68", false, "-Button 65, -Button 100, +Axis 0"), Sources(row));
+        }
+
+        /// <summary>Only the row's pair gives way: a second key for the same
+        /// way, an axis and a key of another device beside other sources are
+        /// what the user put there.</summary>
+        [Fact]
+        public void WhatIsNoPair_Stays()
+        {
+            var same = Paired("LeftThumbAxisX", "Button 39", "Button 40");
+            same.ExtraSources[0].Invert = false;
+            RecordRow(same, "Button 68", "Button 65");
+            Assert.Equal(("Button 68", false, "-Button 65, +Button 40"), Sources(same));
+
+            var axis = Paired("RightThumbAxisX", "Button 39", "Axis 0");
+            RecordRow(axis, "Button 68", "Button 65");
+            Assert.Equal(("Button 68", false, "-Button 65, -Axis 0"), Sources(axis));
+
+            // The first source an axis, the added one a key: no pair.
+            var mixed = Row("MotionYaw");
+            mixed.LoadDescriptor("Axis 0");
+            mixed.PrimarySourceDeviceGuid = _pad.InstanceGuidString;
+            Add(mixed, "Button 37", invert: true);
+            RecordRow(mixed, "Button 68", "Button 65");
+            Assert.Equal(("Button 68", false, "-Button 65, -Button 37"), Sources(mixed));
+
+            var two = Paired("RightThumbAxisY", "Button 39", "Button 37", otherDevice: _keys);
+            Add(two, "Button 100", invert: true);
+            RecordRow(two, "Button 68", "Button 65");
+            Assert.Equal(("Button 65", false, "-Button 68, -Button 37, -Button 100"), Sources(two));
+        }
+
+        /// <summary>A pair with one key on each of two devices is a pair when
+        /// the row holds nothing else.</summary>
+        [Fact]
+        public void APairOverTwoDevices_GivesWayToo()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37", otherDevice: _keys);
+            RecordRow(row, "Button 68", "Button 65", _keys);
+            Assert.Equal(("Button 68", false, "-Button 65"), Sources(row));
+            Assert.Equal((_pad.InstanceGuidString, _keys.InstanceGuidString), (row.PrimarySourceDeviceGuid, row.ExtraSources[0].DeviceGuid));
+        }
+
+        /// <summary>A second press that never comes leaves the row its other
+        /// way.</summary>
+        [Fact]
+        public void ASecondPressThatNeverComes_LeavesTheOldKey()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            RecordRow(row, "Button 68", null);
+            Assert.Equal(("Button 68", false, "-Button 37"), Sources(row));
+        }
+
+        /// <summary>The other way keeps the mode it was in, as the first
+        /// source does when it is recorded again.</summary>
+        [Fact]
+        public void TheOtherWay_KeepsItsMode()
+        {
+            var row = Paired("LeftThumbAxisX", "Button 39", "Button 37");
+            var left = row.ExtraSources[0];
+            left.Kind = "Toggle";
+            RecordRow(row, "Button 68", "Button 65");
+            Assert.Equal(("Button 68", false, "-Button 65"), Sources(row));
+            Assert.Equal("Toggle", row.ExtraSources[0].Kind);
+        }
+
+        // ── A stick on a VR stick and on a MIDI CC ──
+
+        /// <summary>Record on a VR controller's stick Y asks for up first. A
+        /// stick falls on its way up, and that is the way the row wants it,
+        /// so neither way recorded turns it over. The row takes the whole
+        /// stick, as a MIDI CC does, and not the half that was pushed. Only a
+        /// push against the way asked for turns it over.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Vr, "VrLStickY", 1, 0, true, "Axis 1")]
+        [InlineData(VirtualControllerType.Vr, "VrLStickY", 1, 65535, false, "Axis 1")]
+        [InlineData(VirtualControllerType.Vr, "VrRStickY", 4, 0, true, "Axis 4")]
+        [InlineData(VirtualControllerType.Vr, "VrLStickX", 0, 65535, false, "Axis 0")]
+        [InlineData(VirtualControllerType.Vr, "VrRStickX", 3, 0, true, "Axis 3")]
+        [InlineData(VirtualControllerType.Vr, "VrRStickX", 3, 0, false, "IAxis 3")]
+        [InlineData(VirtualControllerType.Midi, "MidiCC0", 0, 65535, false, "Axis 0")]
+        [InlineData(VirtualControllerType.Midi, "MidiCC0", 1, 0, false, "IAxis 1")]
+        [InlineData(VirtualControllerType.Midi, "MidiCC0", 0, 0, true, "Axis 0")]
+        public void AStickRecordedOnARowWithTwoWays_IsTakenWhole(VirtualControllerType type, string target, int axis, int value, bool negative, string stored)
+        {
+            _slot.OutputType = type;
+            var row = Row(target);
+            _pad.InputState = AtRest();
+            _recorder.StartRecording(row, 0, negRecording: negative);
+            _pad.InputState.Axis[axis] = value;
+            for (int i = 0; i < 5 && _recorder.IsRecording; i++) PollTick.Invoke(_recorder, new object[] { null, EventArgs.Empty });
+            Assert.False(_recorder.IsRecording);
+            Assert.Equal((stored, stored[0] == 'I'), (row.SourceDescriptor, row.IsInverted));
         }
     }
 }

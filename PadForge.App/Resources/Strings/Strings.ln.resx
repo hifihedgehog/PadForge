@@ -597,6 +597,7 @@
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Kobatela sekonde 60 ya suka</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Kobomba sekonde 60 ya suka</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Koma ba lettre mpe ba nimero oyo ekomami lokola touche moko</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Enregistrement ekomaka lokola touche moko ba touche ya ba lettre mpe ya ba nimero oyo assignation, macro to paramètre mosusu moko te etangaka, kofina moko na moko na ntango na yango. Touche mosusu nyonso, mpe touche nyonso oyo assignation, macro to paramètre mosusu etangaka, ekomamaka ndenge efinami.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Nini ya kokoma, sekonde 60 ya suka, ba lettre oyo ekomami</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, ba appareil mpe ba paramètre na yo ndenge ezali sikoyo, na botali moko.</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log pembeni ya PadForge.exe, oyo okoki kotanga wana.</value></data>
@@ -6311,7 +6312,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Écran ezali te</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ezali na écran moko te oyo ekangami na yango.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Elili ezali te</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ekokaki kosala encodage ya elili te. Soki ezali na édition N ya Windows, tia Media Feature Pack kuna.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ekokaki kosala elili te. Soki ezali na édition N ya Windows, tia Media Feature Pack kuna.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Elili esili</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC oyo ekoki kolakisa yango te</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Décodeur ya Windows moko mpo na vidéo H.264 ezali kosala te awa. Na édition N ya Windows, tia Media Feature Pack.</value></data>
@@ -6453,4 +6454,5 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. “Opens On” ekataka ndenge kofina na yango efungolaka mpe ekangaka menu, mpe na ntango wana “Kokamba na” etambwisaka kaka boponi ya case. Ntango “Efungwamaka na” ezali mpamba, ligne ya makomi oyo ezali na nse na yango elobaka nini efungolaka menu.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Efungwamaka na</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. Entrée wana moko ekangaka mpe clavier, longola kaka soki commande moko ya clavier esalelaka yango mpe. Soki ezali mpamba, clavier ezali na entrée na yango moko te oyo efungolaka yango.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kaka ngambo moko ya ligne oyo nde eassignami. Pona mpo na kobakisa input yango moko lisusu mpo na ngambo mosusu.</value></data>
 </root>

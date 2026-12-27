@@ -1301,7 +1301,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Hält, soulaang d'Engine leeft, déi lescht Minutt vun deem am Späicher, wat eng Opnam enthält, fir e Problem, deen eemol den Owend kënnt. „Déi lescht 60 Sekonne späicheren“ mécht se op, fir datt Dir se liest, ier Dir se späichert.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Déi lescht 60 Sekonne späicheren</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Getippte Buschtawen an Zuelen als eng Tast schreiwen</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Eng Opnam schreift d'Buschtawen- an Zuelentasten, déi keng Zouuerdnung a kee Makro liest, als eng Tast, all Drock zu senger eegener Zäit. All aner Tast, an all Tast, déi eng Zouuerdnung oder e Makro liest, gëtt geschriwwe wéi gedréckt.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Eng Opnam schreift d'Buschtawen- an Zuelentasten, déi keng Zouuerdnung, kee Makro a keng aner Astellung liest, als eng Tast, all Drock zu senger eegener Zäit. All aner Tast, an all Tast, déi eng Zouuerdnung, e Makro oder eng aner Astellung liest, gëtt geschriwwe wéi gedréckt.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Wat opzeechnen, déi lescht 60 Sekonnen, getippte Buschtawen</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Eng Momentopnam späicheren</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, Är Apparater an Astellungen, wéi se elo sinn, duerch déi selwecht Iwwerpréiwung.</value></data>
@@ -2468,7 +2468,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Dat vun A oder B, dat méi staark gedréckt gëtt, mat Virzeechen</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Wielt d'Quell vun iergendengem Apparat, deen dësem Slot zougewise gouf.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Géigerichtung</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Nëmmen déi positiv (+) Richtung vun dëser Stick-Achs ass zougeuerdent. Klickt, fir eng invertéiert zweet Quell fir déi negativ (−) Richtung derbäizesetzen.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Nëmmen eng Richtung vun dëser Zeil ass zougeuerdnet. Klickt, fir déiselwecht Agab nach eng Kéier fir d'Géigerichtung derbäizesetzen.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Éischt Quell</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Zweet Quell</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Drëtt Quell</value></data>
@@ -7177,7 +7177,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kee Bildschierm</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Un {0} ass kee Bildschierm ugeschloss.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Kee Bild</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnt d'Bild net kodéieren. Wann do eng N-Editioun vu Windows leeft, installéiert do de Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnt d'Bild net erstellen. Wann do eng N-Editioun vu Windows leeft, installéiert do de Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>D'Bild ass gestoppt</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dëse PC kann et net weisen</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Den agebaute Windows-Decoder fir H.264-Video funktionéiert hei net. Bei enger N-Editioun vu Windows installéiert de Media Feature Pack.</value></data>

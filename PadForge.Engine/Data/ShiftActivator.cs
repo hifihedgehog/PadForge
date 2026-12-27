@@ -239,6 +239,13 @@ namespace PadForge.Engine.Data
         /// is every activator authored before this field.</para></summary>
         [XmlAttribute] public string Gate2Descriptor { get; set; } = "";
 
+        /// <summary>A FOURTH input that must also be held, on every kind,
+        /// read as <see cref="Gate2Descriptor"/> is. An imported profile can
+        /// open a layer with four inputs held at once, and one direction of a
+        /// touchpad's diagonal is two of the four. Empty (default) = no fourth
+        /// leg.</summary>
+        [XmlAttribute] public string Gate3Descriptor { get; set; } = "";
+
         // ── v9 field (#370 follow-up) ──
 
         /// <summary>v9 host-layer condition (#370 follow-up): when set, the

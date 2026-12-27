@@ -383,7 +383,7 @@
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Jab engine chale hai, recording me jon rahe hai uske aakhri minute memory me rakhe hai, uu problem ke liye jon ek shaam me ek baar aawe hai. Aakhri 60 second save karo ise khole hai jisse aap save kare se pahile ise padho.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Aakhri 60 second save karo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Type karaa letter aur number ke ek key ke rakam likho</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Recording uu letter aur number key ke, jiske koi mapping ya macro nai padhe hai, ek key ke rakam likhe hai, har press apan time pe. Har dusra key, aur har key jiske mapping ya macro padhe hai, jaise dabaawa gaya waise likha jaawe hai.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Recording uu letter aur number key ke, jiske koi mapping, macro ya dusra setting nai padhe hai, ek key ke rakam likhe hai, har press apan time pe. Har dusra key, aur har key jiske mapping, macro ya dusra setting padhe hai, jaise dabaawa gaya waise likha jaawe hai.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ka record kare, aakhri 60 second, type karaa letter</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Ek snapshot save karo</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, aap ke device aur settings jaise abhi hai, wahi review se.</value></data>
@@ -1418,7 +1418,7 @@
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>A ya B me se jon jaada jor se dabe hai, sign ke saath</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Ii slot ke assign kara koi bhi device se source chuno.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Ulta direction</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ii stick axis ke khaali positive (+) direction map hai. Negative (−) direction khatir ulta dosra source add kare ke click karo.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ii row ke khaali ek direction map hai. Ulta direction khatir wahi input fir se add kare ke click karo.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Pahila source</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Dosra source</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Teesra source</value></data>
@@ -6496,7 +6496,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Koi display nai</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} me koi display nai laga hai.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Koi picture nai</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} picture encode nai kare sakis. Agar uspe Windows ke N edition hai, to wahan Media Feature Pack install karo.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} picture nai banae sakis. Agar uspe Windows ke N edition hai, to wahan Media Feature Pack install karo.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Picture khatam hoe gais</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ii PC picture nai dikhae sake hai</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 video ke liye Windows ke apan decoder yahan kaam nai kare hai. Windows ke N edition pe Media Feature Pack install karo.</value></data>

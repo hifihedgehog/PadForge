@@ -248,6 +248,51 @@ namespace PadForge.Tests
             Assert.Equal(moved, MouseFamilyPreview.Instance.Value, 6);
         }
 
+        /// <summary>The preview steers while the line's Steer input is
+        /// pressed, as the engine does. A stick is pressed on one half and a
+        /// pedal can rest at the high end, which the letter before its name
+        /// says.</summary>
+        [Theory]
+        [InlineData("Button 1", 0, 1)]
+        [InlineData("HAxis 0", 32768, 60000)]
+        [InlineData("IHAxis 0", 32768, 5000)]
+        [InlineData("IAxis 0", 65535, 0)]
+        public void ThePreview_SteersWhileTheSteerInputIsPressed(string input, int rest, int pressed)
+        {
+            var pad = Guid.NewGuid();
+            var state = new CustomInputState();
+            void At(int value)
+            {
+                state.Axis[0] = value;
+                state.Buttons[1] = value == 1;
+            }
+            At(rest);
+            SettingsManager.UserDevices.Items.Add(new UserDevice
+            {
+                InstanceGuid = pad, ProductName = "Test pad", CapType = InputDeviceType.Joystick, IsOnline = true, InputState = state,
+            });
+            var mouse = Seam();
+            var row = Row("Mouse Travel X", _mouse);
+            var choice = new InputChoice { Descriptor = "Mouse Travel X", DeviceGuid = _mouse.ToString() };
+            MappingDisplayResolver.DescribeMouseFamilies(new List<InputChoice> { choice });
+            row.SelectedInput = choice;
+            row.GateDescriptor = input;
+            row.LoadMouseTravel(new MappingSource
+            {
+                Descriptor = "Mouse Travel X", GateDescriptor = input, ParamTravelSteer = MappingSource.TravelSteerHeldStay,
+                ParamTravelSteerDeviceGuid = pad.ToString(),
+            });
+            MouseFamilyPreview.Instance.PinCommand.Execute(new object[] { choice, row, 0 });
+
+            mouse.X += 1000;
+            Frame(mouse);
+            Assert.Equal(0, MouseFamilyPreview.Instance.Value);
+            At(pressed);
+            mouse.X += 1000;
+            Frame(mouse);
+            Assert.NotEqual(0, MouseFamilyPreview.Instance.Value);
+        }
+
         [Fact]
         public void ThePreviewsStep_AllocatesNothing_OnceItIsPinned()
         {

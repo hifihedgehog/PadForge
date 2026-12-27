@@ -3434,6 +3434,7 @@ namespace PadForge.Common.Input
             var toDispose = new List<Sink>();
             var toBuild = new List<Sink>();
             var remoteRoutesEnded = new List<(Guid Device, string Path)>();
+            var outputsGone = new List<MixingSampleProvider>();
             lock (_lock)
             {
                 if (!IsCurrentAudioWorker(worker)) return;
@@ -3509,12 +3510,14 @@ namespace PadForge.Common.Input
                     if (wanted.Contains(kv.Key)) continue;
                     if (kv.Value.RemoteRoute >= 0) remoteRoutesEnded.Add((kv.Key, kv.Value.HidPath));
                     toDispose.Add(DetachTransport_NoLock(kv.Value));
+                    outputsGone.Add(kv.Value.MacroMixer);
                     _sinks.Remove(kv.Key);
                 }
             }
 
             // Phase 3 — device I/O, unlocked.
             foreach (var s in toDispose) DisposeTransport(s);
+            foreach (var mixer in outputsGone) SoundMacroService.DropMixer(mixer);
             foreach (var s in toBuild)
             {
                 // The stream discontinuity IMirrorStage.Reset exists for

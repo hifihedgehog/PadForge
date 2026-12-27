@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using PadForge.Common;
 using PadForge.Common.Recording;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -57,19 +58,26 @@ namespace PadForge.Services.Automation
             if (ud == null) return list;
             if (ud.Device is ProgramDevice program && ud.CapType != InputDeviceType.Gamepad) return Declared(program.Shape);
             var kind = RecordingKinds.Of(ud);
+            // Under Force Raw Joystick Mode the controls are the joystick's
+            // own, and the record's positions are the gamepad's.
+            var raw = MappingDisplayResolver.RawModeObjects(ud);
 
             var buttons = new SortedSet<int>();
-            if (ud.CapButtonIndices != null) foreach (int i in ud.CapButtonIndices) buttons.Add(i);
+            if (raw != null) { foreach (var o in raw) if (o.IsButton) buttons.Add(o.InputIndex); }
+            else if (ud.CapButtonIndices != null) foreach (int i in ud.CapButtonIndices) buttons.Add(i);
             else for (int i = 0; i < Math.Min(ud.CapButtonCount, CustomInputState.MaxButtons); i++) buttons.Add(i);
             foreach (int i in buttons)
                 if ((uint)i < CustomInputState.MaxButtons)
                     list.Add(new ScriptControl(RecordingControlNames.Input(kind, RecordingField.Button, i), 'b', i));
 
             var axes = new SortedSet<int>();
-            if (ud.CapAxisIndices != null) foreach (int i in ud.CapAxisIndices) axes.Add(i);
-            else for (int i = 0; i < Math.Min(ud.CapAxeCount, CustomInputState.MaxAxis); i++) axes.Add(i);
-            if (ud.DeviceObjects != null)
-                foreach (var o in ud.DeviceObjects)
+            if (raw == null)
+            {
+                if (ud.CapAxisIndices != null) foreach (int i in ud.CapAxisIndices) axes.Add(i);
+                else for (int i = 0; i < Math.Min(ud.CapAxeCount, CustomInputState.MaxAxis); i++) axes.Add(i);
+            }
+            if ((raw ?? ud.DeviceObjects) is { } objects)
+                foreach (var o in objects)
                     if (o.IsAxis) axes.Add(o.IsSlider ? ProgramAxis.FirstSlider + o.InputIndex : o.InputIndex);
             foreach (int i in axes)
             {

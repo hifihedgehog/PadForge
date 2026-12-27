@@ -44,6 +44,7 @@ namespace PadForge.Tests
             ["CustomInputState.BatteryPercent"] = Kind.Input,
             ["CustomInputState.BatteryCharging"] = Kind.Input,
             ["CustomInputState.OwnButtonSixteen"] = Kind.Input,
+            ["CustomInputState.RelativeTotals"] = Kind.Input,
             ["TouchpadInputState.MaxFingers"] = Kind.Input,
             ["TouchpadInputState.Clicked"] = Kind.Input,
             ["TouchpadInputState.FingerX"] = Kind.Input,
@@ -134,6 +135,7 @@ namespace PadForge.Tests
             s.CapSense = new[] { true, false, true, false };
             s.NfcTag = new[] { true, false, true };
             s.BatteryPercent = 80; s.BatteryCharging = true; s.OwnButtonSixteen = true;
+            s.RelativeTotals = new[] { 3, CustomInputState.NoTotal, -4L };
             return s;
         }
 
@@ -161,6 +163,7 @@ namespace PadForge.Tests
                 case float[] a: { var c = (float[])a.Clone(); c[first ? 0 : ^1] += 1f; return c; }
                 case bool[] a: { var c = (bool[])a.Clone(); c[first ? 0 : ^1] = !c[first ? 0 : ^1]; return c; }
                 case byte[] a: { var c = (byte[])a.Clone(); c[first ? 0 : ^1]++; return c; }
+                case long[] a: { var c = (long[])a.Clone(); c[first ? 0 : ^1]++; return c; }
                 default: throw new InvalidOperationException("no step for " + value?.GetType().Name);
             }
         }
@@ -244,7 +247,7 @@ namespace PadForge.Tests
             foreach (Action<CustomInputState> drop in new Action<CustomInputState>[]
             {
                 s => s.Touchpads = null, s => s.Touchpads[1] = null, s => s.Midi = null,
-                s => s.AnalogKeys = null, s => s.CapSense = null, s => s.NfcTag = null,
+                s => s.AnalogKeys = null, s => s.CapSense = null, s => s.NfcTag = null, s => s.RelativeTotals = null,
                 s => s.Touchpads = new[] { s.Touchpads[0] }, s => s.CapSense = new bool[5],
             })
             {

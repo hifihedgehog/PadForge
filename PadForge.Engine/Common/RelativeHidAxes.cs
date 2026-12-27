@@ -76,6 +76,9 @@ namespace PadForge.Engine.Common
         // relative value's included, so a removal takes its path entry out.
         // Under s_build.
         private static readonly System.Collections.Generic.Dictionary<IntPtr, string> s_pathOf = new();
+        // The totals of each controller that left, for its next layout, which
+        // counts on from them. Under s_build.
+        private static readonly System.Collections.Generic.Dictionary<string, long[]> s_totalsLeft = new(StringComparer.OrdinalIgnoreCase);
         private static readonly object s_build = new();
 
         /// <summary>Builds the layout of a handle in place of reading the
@@ -173,11 +176,34 @@ namespace PadForge.Engine.Common
         public static bool TryGetTotal(string devicePath, int sdlAxis, int sdlAxisCount, out long total)
         {
             total = 0;
-            if (string.IsNullOrEmpty(devicePath) || !s_byPath.TryGetValue(devicePath, out var layout)) return false;
+            if (string.IsNullOrEmpty(devicePath) || !s_byPath.TryGetValue(devicePath, out var layout) || layout == null) return false;
             int v = ValueOfAxis(layout, sdlAxis, sdlAxisCount);
             if (v < 0 || !layout.Values[v].Relative) return false;
             total = Interlocked.Read(ref layout.Totals[v]);
             return true;
+        }
+
+        /// <summary>The running total of each relative axis of the controller at
+        /// <paramref name="devicePath"/>, placed as
+        /// <see cref="CustomInputState.RelativeTotals"/> is, for the PC the
+        /// controller is shared with. Null for a controller without a relative
+        /// axis and for one the pump has not read.</summary>
+        public static long[] TotalsOf(string devicePath, int sdlAxisCount)
+        {
+            if (string.IsNullOrEmpty(devicePath) || !s_byPath.TryGetValue(devicePath, out var layout) || layout == null) return null;
+            long[] totals = null;
+            for (int axis = 0; axis < CustomInputState.MaxAxis + CustomInputState.MaxSliders; axis++)
+            {
+                int v = ValueOfAxis(layout, axis, sdlAxisCount);
+                if (v < 0 || !layout.Values[v].Relative) continue;
+                if (totals == null)
+                {
+                    totals = new long[CustomInputState.MaxAxis + CustomInputState.MaxSliders];
+                    Array.Fill(totals, CustomInputState.NoTotal);
+                }
+                totals[axis] = Interlocked.Read(ref layout.Totals[v]);
+            }
+            return totals;
         }
 
         /// <summary>The value behind a PadForge axis of a controller. With as
@@ -250,8 +276,11 @@ namespace PadForge.Engine.Common
                 (Layout layout, string path) built;
                 try { built = seam != null ? seam(hDevice) : (LayoutOf(hDevice, out string p), p); }
                 catch { built = (null, null); }
-                s_byHandle[hDevice] = built.layout;
                 string path = built.layout?.Path ?? built.path;
+                if (built.layout != null && !string.IsNullOrEmpty(path) && s_totalsLeft.Remove(path, out long[] totals)
+                    && totals.Length == built.layout.Totals.Length)
+                    built.layout.Totals = totals;
+                s_byHandle[hDevice] = built.layout;
                 if (!string.IsNullOrEmpty(path))
                 {
                     s_byPath[path] = built.layout;
@@ -275,7 +304,9 @@ namespace PadForge.Engine.Common
         /// <summary>A removed handle's layout leaves with it, and its
         /// preparsed data is freed, as SDL deletes a removed device
         /// (RAWINPUT_WindowProc, GIDC_REMOVAL). The path keeps no layout, so
-        /// the controller is read again when it comes back. Pump
+        /// the controller is read again when it comes back. It counts on from
+        /// its totals then: a linked PC knows the last ones it was sent, and
+        /// would take a start from 0 for a movement all the way back. Pump
         /// thread.</summary>
         internal static void Forget(IntPtr hDevice)
         {
@@ -286,7 +317,10 @@ namespace PadForge.Engine.Common
                 // or none, unless another handle has built it since.
                 if (s_pathOf.Remove(hDevice, out string path)
                     && s_byPath.TryGetValue(path, out var atPath) && ReferenceEquals(atPath, layout))
+                {
                     s_byPath.TryRemove(path, out _);
+                    if (layout != null) s_totalsLeft[path] = layout.Totals;
+                }
                 if (layout != null) Free(layout);
             }
         }
@@ -374,8 +408,13 @@ namespace PadForge.Engine.Common
         /// <summary>Registers a layout by its path, for a test.</summary>
         internal static void RegisterForTest(Layout layout) => s_byPath[layout.Path] = layout;
 
-        /// <summary>Drops a path's layout, for a test.</summary>
-        internal static void ForgetForTest(string path) => s_byPath.TryRemove(path, out _);
+        /// <summary>Drops a path's layout and what it counted, for a
+        /// test.</summary>
+        internal static void ForgetForTest(string path)
+        {
+            s_byPath.TryRemove(path, out _);
+            lock (s_build) s_totalsLeft.Remove(path);
+        }
 
         /// <summary>One WM_INPUT record of a HID device: when it is a game
         /// controller with relative values, each report's movements join the
@@ -411,6 +450,7 @@ namespace PadForge.Engine.Common
                 s_byHandle.Clear();
                 s_byPath.Clear();
                 s_pathOf.Clear();
+                s_totalsLeft.Clear();
             }
         }
 

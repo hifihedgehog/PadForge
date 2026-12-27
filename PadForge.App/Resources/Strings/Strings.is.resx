@@ -1407,7 +1407,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Á meðan vélin keyrir er síðasta mínútan af því sem upptaka geymir höfð í minni, fyrir vandamál sem kemur einu sinni á kvöldi. Vista síðustu 60 sekúndur opnar hana svo þú getir lesið hana áður en þú vistar.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Vista síðustu 60 sekúndur</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Skrá innslegna stafi og tölur sem einn takka</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Upptaka skráir bókstafa- og tölutakka sem engin vörpun eða fjölvi les sem einn takka, hverja ýtingu á sínum tíma. Hver annar takki, og hver takki sem vörpun eða fjölvi les, er skráður eins og ýtt var á hann.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Upptaka skráir bókstafa- og tölutakka sem engin vörpun, fjölvi eða önnur stilling les sem einn takka, hverja ýtingu á sínum tíma. Hver annar takki, og hver takki sem vörpun, fjölvi eða önnur stilling les, er skráður eins og ýtt var á hann.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Hvað á að taka upp, síðustu 60 sekúndur, slegnir stafir</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Vista skyndimynd</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, tækin þín og stillingar eins og þau eru núna, í gegnum sömu yfirferð.</value></data>
@@ -2606,7 +2606,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Það af A eða B sem er ýtt fastar, með formerki</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Veldu uppsprettuna úr hvaða tæki sem er sem úthlutað er á þessa rauf.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Gagnstæð stefna</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Aðeins jákvæðu (+) stefnu þessa pinnaáss er varpað. Smelltu til að bæta við viðsnúinni annarri uppsprettu fyrir neikvæðu (−) stefnuna.</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Aðeins einni stefnu þessarar línu er varpað. Smelltu til að bæta sama inntakinu við aftur fyrir gagnstæða stefnu.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Fyrsta uppspretta</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Önnur uppspretta</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Þriðja uppspretta</value></data>
@@ -7326,7 +7326,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enginn skjár</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Enginn skjár er tengdur við {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Engin mynd</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} gat ekki kóðað myndina. Ef þar er N-útgáfa af Windows skaltu setja upp Media Feature Pack þar.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} gat ekki búið til myndina. Ef þar er N-útgáfa af Windows skaltu setja upp Media Feature Pack þar.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Myndinni er lokið</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Þessi tölva getur ekki sýnt myndina</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Afkóðari Windows fyrir H.264-myndefni virkar ekki hér. Á N-útgáfu af Windows skaltu setja upp Media Feature Pack.</value></data>

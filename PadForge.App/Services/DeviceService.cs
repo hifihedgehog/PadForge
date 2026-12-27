@@ -587,9 +587,12 @@ namespace PadForge.Services
         /// disconnect and migration paths.</para></summary>
         /// <param name="cleared">What the user cleared on the outgoing preset.
         /// Without it every empty target fills.</param>
+        /// <param name="layout">The new preset's layout on an Extended slot. A
+        /// numbered preset's raw rows are named by it.</param>
         public static void FillEmptyAutoMappingsForSlot(int padIndex,
             Engine.VirtualControllerType outputType, string profileId,
-            System.Collections.Generic.Dictionary<Guid, ClearedRows> cleared = null)
+            System.Collections.Generic.Dictionary<Guid, ClearedRows> cleared = null,
+            ViewModels.ExtendedSlotConfig layout = null)
         {
             var settings = SettingsManager.UserSettings;
             if (settings == null) return;
@@ -606,15 +609,43 @@ namespace PadForge.Services
                 var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
                 var ps = us.GetPadSetting();
                 if (ud == null || ps == null) continue;
-                FillEmptyAutoMappingsIfApplicable(ps, ud, outputType, profileId,
-                    cleared != null && cleared.TryGetValue(us.InstanceGuid, out var stay) ? stay : null);
+                var map = PadForge.Common.Input.BlissBoxRuntime.MapFor(us, ud);
+                var stay = cleared != null && cleared.TryGetValue(us.InstanceGuid, out var rows) ? rows : null;
+                FillEmptyAutoMappingsIfApplicable(ps, ud, outputType, profileId, stay, map);
                 ps.UpdateChecksum();
                 us.PadSettingChecksum = ps.PadSettingChecksum;
-                // A Bliss-Box port with no placement answered nothing. Its
-                // default is owed until it can be placed.
+                // A Bliss-Box port with nothing in it owes its default until
+                // it can be placed. The rows its last controller has on this
+                // preset are made above, so what is empty of them was cleared
+                // and stays so. The next controller gets what it has beyond
+                // them.
                 if (PadForge.Common.Input.BlissBoxRuntime.DefaultOwed(ud))
+                {
                     us.BlissBoxOwed |= BlissBoxOwedMapping.Default;
+                    var kept = (us.BlissBoxKeptTargets ?? Array.Empty<string>()).Concat(stay?.Targets ?? Enumerable.Empty<string>());
+                    if (map != null)
+                        kept = kept.Concat(RawRowsOf(DefaultOn(ud, map, outputType, profileId, layout))
+                            .Select(e => e.Key).Where(t => string.IsNullOrEmpty(ps.GetRawMapping(t))));
+                    KeepTargets(us, kept);
+                }
+                else if (map != null) us.BlissBoxMappedFor = map.Key;
             }
+        }
+
+        /// <summary>The default mapping a device has on a slot, a Bliss-Box
+        /// port's through <paramref name="map"/>
+        /// (BlissBoxRuntime.MapFor).</summary>
+        private static PadSetting DefaultOn(UserDevice ud, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map,
+            Engine.VirtualControllerType outputType, string profileId, ViewModels.ExtendedSlotConfig layout = null)
+            => map != null ? SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout, map)
+                : SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId, layout);
+
+        /// <summary>Writes <see cref="UserSetting.BlissBoxKeptTargets"/>, null
+        /// for none.</summary>
+        private static void KeepTargets(UserSetting us, System.Collections.Generic.IEnumerable<string> targets)
+        {
+            var kept = targets.Distinct(StringComparer.Ordinal).ToArray();
+            us.BlissBoxKeptTargets = kept.Length > 0 ? kept : null;
         }
 
         /// <summary>The rows of a Nintendo or an Extended preset that are no
@@ -636,59 +667,224 @@ namespace PadForge.Services
         /// device's default on the outgoing preset maps and that is empty.
         ///
         /// <para>Between two presets whose rows name controls a raw row is
-        /// followed by its role, as the move of the rows follows it, so a
+        /// followed by its control, as the move of the rows follows it, so a
         /// D-pad cleared on a hat stays cleared on four buttons. A numbered
-        /// preset's rows have no role. There the input the default gave the
-        /// row counts, and the new preset maps it nowhere.</para></summary>
+        /// preset's rows name none. On the way to one or from one the input
+        /// the default gave the row counts, and the new preset maps it
+        /// nowhere.</para>
+        ///
+        /// <para>The outgoing preset may have no row for what was cleared on
+        /// an earlier one. Each device's setting keeps it from one change to
+        /// the next (<see cref="UserSetting.UnmappedInputs"/>). A control
+        /// counts until its row is filled, and an input until a row reads
+        /// it.</para></summary>
         public static System.Collections.Generic.Dictionary<Guid, ClearedRows> RowsTheUserCleared(int padIndex,
             Engine.VirtualControllerType outputType, string fromProfileId, ViewModels.ExtendedSlotConfig fromLayout,
             string toProfileId)
         {
             var cleared = new System.Collections.Generic.Dictionary<Guid, ClearedRows>();
-            bool byRole = outputType == Engine.VirtualControllerType.Nintendo
-                || (Models2D.NintendoPreviewMap.IsLettered(fromProfileId) && Models2D.NintendoPreviewMap.IsLettered(toProfileId));
-            var rows = SettingsManager.SlotMappingSets is { } sets && padIndex >= 0 && padIndex < sets.Length ? sets[padIndex]?.Rows : null;
+            bool Named(string profileId) => outputType == Engine.VirtualControllerType.Nintendo
+                || Models2D.NintendoPreviewMap.IsLettered(profileId);
+            bool fromNamed = Named(fromProfileId), toNamed = Named(toProfileId), byRole = fromNamed && toNamed;
+            var rows = RowsOf(padIndex);
+            var shared = Models2D.NintendoPreviewMap.SharedPlaceOf(fromProfileId);
 
             foreach (var us in SettingsManager.GetSettingsForSlot(padIndex))
             {
                 var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
                 var ps = us.GetPadSetting();
                 if (ud == null || ps == null) continue;
-                var made = SettingsManager.CreateDefaultPadSetting(ud, outputType, fromProfileId, fromLayout);
+                var map = PadForge.Common.Input.BlissBoxRuntime.MapFor(us, ud);
+                var made = DefaultOn(ud, map, outputType, fromProfileId, fromLayout);
                 var stay = new ClearedRows(new(StringComparer.Ordinal), new(StringComparer.Ordinal));
 
+                bool Empty(string target) => string.IsNullOrEmpty(SettingsManager.IsRawPosition(target) ? ps.GetRawMapping(target) : Field(ps, target))
+                    && !ReadsOnBase(rows, us.InstanceGuid, t => t == target, _ => true);
+                // The fill also gives a device the standard gamepad's rows.
+                // They reach no control of an Extended preset, so an input
+                // counts as read on a raw row alone.
+                bool Reads(string input) => RawRowsOf(ps).Any(e => e.Value == input)
+                    || ReadsOnBase(rows, us.InstanceGuid, SettingsManager.IsRawPosition, i => i == input);
+
+                // The controls whose row the user cleared, those from earlier
+                // presets first. The slot's set keeps an emptied motion row
+                // by itself, on every preset.
+                var controls = ClearedControlsOf(us);
                 foreach (var target in SurfaceTargets)
                 {
-                    var prop = typeof(PadSetting).GetProperty(target);
-                    if (!string.IsNullOrEmpty(prop.GetValue(made) as string) && string.IsNullOrEmpty(prop.GetValue(ps) as string))
-                        stay.Targets.Add(target);
+                    if (!Empty(target)) controls.Remove(target);
+                    else if (Field(made, target) is { Length: > 0 } input)
+                    {
+                        if (MappingSetMigrator.IsMotionTarget(target)) stay.Targets.Add(target);
+                        else controls[target] = input;
+                    }
                 }
 
-                bool Empty(string target) => string.IsNullOrEmpty(ps.GetRawMapping(target))
-                    && !(rows?.Any(r => r?.Sources != null && r.Target == target
-                        && string.Equals(r.LayerMask ?? "Base", "Base", StringComparison.Ordinal)
-                        && r.Sources.Any(s => !string.IsNullOrEmpty(s?.Descriptor)
-                            && Guid.TryParse(s.DeviceGuid, out var reads) && reads == us.InstanceGuid)) ?? false);
+                // The inputs nothing reads, those from earlier presets first.
+                var unmapped = new System.Collections.Generic.Dictionary<string, bool>(StringComparer.Ordinal);
+                void Note(string input, bool byTheUser)
+                {
+                    if (!Reads(input)) unmapped[input] = byTheUser || unmapped.GetValueOrDefault(input);
+                }
+                foreach (var (input, byTheUser) in UnmappedInputsOf(us))
+                {
+                    Note(input, byTheUser);
+                    // A numbered row names no control. One the user gives the
+                    // input there is his word on the control it was taken
+                    // off as well.
+                    if (!fromNamed && !unmapped.ContainsKey(input))
+                        foreach (var control in controls.Where(c => c.Value == input).Select(c => c.Key).ToList()) controls.Remove(control);
+                }
 
-                var mapped = RawRowsOf(made).ToList();
-                if (!byRole && !Models2D.NintendoPreviewMap.IsLettered(fromProfileId))
+                var mapped = RawRowsOf(made).Select(e => (e.Key, e.Value)).ToList();
+                // On a preset without a row for the device its rows are the
+                // Custom preset's (RawDefault). Rows the user changed keep the
+                // numbers they had, and a device put on the slot there has no
+                // row. Neither tells what the user cleared.
+                if (mapped.Count == 0 && !byRole && rows != null)
                 {
-                    // A change of type makes a numbered preset's rows over the
-                    // layout the slot had before, eleven buttons long. With
-                    // every row after those empty, the automap never made them.
-                    var first = RawDefault(ud, fromProfileId, new ViewModels.ExtendedSlotConfig());
-                    if (mapped.All(e => first.ContainsKey(e.Key) || Empty(e.Key)))
-                        mapped.RemoveAll(e => !first.ContainsKey(e.Key));
+                    var kept = RawDefault(ud, map, fromProfileId, fromLayout);
+                    if (SourcesAsMade(rows, us.InstanceGuid, kept) != null) mapped.AddRange(kept.Select(e => (e.Key, e.Value)));
                 }
-                foreach (var row in mapped.Where(e => Empty(e.Key)))
+                if (!fromNamed)
                 {
-                    if (!byRole) stay.Inputs.Add(row.Value);
-                    else if (Models2D.NintendoPreviewMap.TranslateRawTarget(row.Key, fromProfileId, toProfileId) is { } target)
-                        stay.Targets.Add(target);
+                    // The rows in an older settings file can be ones a change
+                    // of type made over a layout of eleven buttons. With every
+                    // row after those empty, the automap never made them.
+                    var first = RawDefault(ud, map, fromProfileId, new ViewModels.ExtendedSlotConfig());
+                    var later = mapped.Where(e => !first.ContainsKey(e.Key)).ToList();
+                    if (later.All(e => Empty(e.Key)))
+                    {
+                        mapped.RemoveAll(later.Contains);
+                        foreach (var row in later) Note(row.Value, byTheUser: false);
+                    }
                 }
+                foreach (var (target, input) in mapped)
+                {
+                    bool empty = Empty(target);
+                    foreach (var (control, byDefault) in StandsFor(target, input))
+                    {
+                        if (control != null)
+                        {
+                            // A row that is empty because its input was cleared
+                            // earlier is not one the user cleared.
+                            if (!empty) controls.Remove(control);
+                            else if (!unmapped.GetValueOrDefault(byDefault)) controls[control] = byDefault;
+                        }
+                        if (!empty || byRole) continue;
+                        stay.Inputs.Add(byDefault);
+                        Note(byDefault, byTheUser: true);
+                    }
+                }
+
+                // Another controller can be in a Bliss-Box port than the one
+                // its rows were made for. What was cleared of a control that
+                // only the earlier one has is known from that one.
+                if (fromNamed && map != null && PadForge.Common.Input.BlissBoxRuntime.MappedFor(us) is { } earlier && earlier != map)
+                    foreach (var row in RawRowsOf(DefaultOn(ud, earlier, outputType, fromProfileId, fromLayout)))
+                    {
+                        if (mapped.Exists(e => e.Key == row.Key)) continue;
+                        bool empty = Empty(row.Key);
+                        foreach (var (control, input) in StandsFor(row.Key, row.Value))
+                            if (control == null) continue;
+                            else if (empty) controls.TryAdd(control, input);
+                            else controls.Remove(control);
+                    }
+
+                // A mapped row's control, null on a numbered preset, and the
+                // input the automap gives it. The place two controls share
+                // stands for the control of each input the device has there
+                // (SettingsManager.ControlOf). Empty it stands for the one it
+                // was before, or the one the automap's input belongs to.
+                System.Collections.Generic.IEnumerable<(string Control, string Input)> StandsFor(string target, string input)
+                {
+                    if (target != shared?.Raw)
+                    {
+                        yield return (fromNamed ? Models2D.NintendoPreviewMap.ToPreview(target, fromProfileId) : null, input);
+                        yield break;
+                    }
+                    string device = us.InstanceGuid.ToString();
+                    var row = rows?.Find(r => r?.Target == target && string.Equals(r.LayerMask ?? "Base", "Base", StringComparison.Ordinal));
+                    var there = (row?.Sources ?? new()).Where(s => Guid.TryParse(s?.DeviceGuid, out var reads) && reads == us.InstanceGuid)
+                        .Select(s => s.Descriptor)
+                        .Append(PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(ps.GetRawMapping(target), out _, out _))
+                        .Where(i => !string.IsNullOrEmpty(i))
+                        .Select(i => SettingsManager.ControlOf(row, device, i, shared)).Distinct().ToList();
+                    if (there.Count == 0) there.Add(row?.ControlBefore() ?? SettingsManager.ControlOf(null, device, input, shared));
+                    foreach (string control in there)
+                        yield return (control, control == shared.Shares && SettingsManager.StickClickOf(ud) is { Length: > 0 } stick ? stick : input);
+                }
+
+                // The new preset leaves a control it has empty. A numbered one
+                // has none, and there the input counts in the control's place.
+                foreach (var (control, input) in controls)
+                {
+                    if (SurfaceTargets.Contains(control)) stay.Targets.Add(control);
+                    else if (toNamed && Models2D.NintendoPreviewMap.ToRaw(control, toProfileId) is { } target) stay.Targets.Add(target);
+                    else if (fromNamed && !toNamed) Note(input, byTheUser: true);
+                }
+                stay.Inputs.UnionWith(unmapped.Where(e => e.Value).Select(e => e.Key));
+                KeepUnmapped(us, unmapped, controls);
+                // The raw rows a port with nothing in it keeps are named on the
+                // outgoing preset. Where the rows do not move by name, the fill
+                // names the ones of the new preset
+                // (FillEmptyAutoMappingsForSlot).
+                if (!byRole && map != null && us.BlissBoxKeptTargets != null)
+                    KeepTargets(us, us.BlissBoxKeptTargets.Where(t => !SettingsManager.IsRawPosition(t)));
                 cleared[us.InstanceGuid] = stay;
             }
             return cleared;
+        }
+
+        /// <summary>The rows of a slot's mapping set, null without one.</summary>
+        private static System.Collections.Generic.List<MappingRow> RowsOf(int padIndex)
+            => SettingsManager.SlotMappingSets is { } sets && padIndex >= 0 && padIndex < sets.Length ? sets[padIndex]?.Rows : null;
+
+        /// <summary>True when a Base row that <paramref name="target"/> picks
+        /// has a source that reads an input of the device that
+        /// <paramref name="input"/> picks. Without a device any source
+        /// counts.</summary>
+        internal static bool ReadsOnBase(System.Collections.Generic.IEnumerable<MappingRow> rows, Guid? device,
+            Predicate<string> target, Predicate<string> input)
+            => rows?.Any(r => r?.Sources != null && r.Target != null && target(r.Target)
+                && string.Equals(r.LayerMask ?? "Base", "Base", StringComparison.Ordinal)
+                && r.Sources.Any(s => !string.IsNullOrEmpty(s?.Descriptor) && input(s.Descriptor)
+                    && (device == null || (Guid.TryParse(s.DeviceGuid, out var reads) && reads == device)))) ?? false;
+
+        /// <summary>A mapping a setting holds in a field of its own.</summary>
+        private static string Field(PadSetting ps, string target)
+            => typeof(PadSetting).GetProperty(target)?.GetValue(ps) as string;
+
+        /// <summary>The inputs of <see cref="UserSetting.UnmappedInputs"/>,
+        /// true for one whose row the user cleared.</summary>
+        private static System.Collections.Generic.Dictionary<string, bool> UnmappedInputsOf(UserSetting us)
+        {
+            var inputs = new System.Collections.Generic.Dictionary<string, bool>(StringComparer.Ordinal);
+            foreach (string part in UnmappedParts(us))
+                if (!part.Contains('=')) inputs[part.TrimStart('?')] = part[0] != '?';
+            return inputs;
+        }
+
+        /// <summary>The controls of <see cref="UserSetting.UnmappedInputs"/>,
+        /// each with the input the automap gives the device there.</summary>
+        private static System.Collections.Generic.Dictionary<string, string> ClearedControlsOf(UserSetting us)
+        {
+            var controls = new System.Collections.Generic.Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (string part in UnmappedParts(us))
+                if (part.Split('=') is [var control, var input]) controls[control] = input;
+            return controls;
+        }
+
+        private static string[] UnmappedParts(UserSetting us)
+            => (us.UnmappedInputs ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries);
+
+        /// <summary>Writes both into <see cref="UserSetting.UnmappedInputs"/>,
+        /// and null when there is neither.</summary>
+        private static void KeepUnmapped(UserSetting us, System.Collections.Generic.Dictionary<string, bool> inputs,
+            System.Collections.Generic.Dictionary<string, string> controls)
+        {
+            string text = string.Join(";", inputs.Select(e => e.Value ? e.Key : "?" + e.Key).Concat(controls.Select(e => e.Key + "=" + e.Value)));
+            us.UnmappedInputs = text.Length > 0 ? text : null;
         }
 
         /// <summary>The raw rows a device's settings map.</summary>
@@ -697,84 +893,141 @@ namespace PadForge.Services
                 .Where(e => !string.IsNullOrEmpty(e?.Key) && !string.IsNullOrEmpty(e.Value) && SettingsManager.IsRawPosition(e.Key));
 
         /// <summary>Maps an Extended slot's devices again for a live change
-        /// between a numbered preset, such as Custom, and one whose rows name
-        /// controls (the Steam presets and SInput). A numbered row has no
-        /// role to move by, so it kept its number and pressed another
+        /// from or to a numbered preset, such as Custom. A numbered row has no
+        /// role to move by, so a row that kept its number would drive another
         /// control: raw button 4 is where the automap puts the left bumper
-        /// on Custom, and SInput's D-pad Up.
+        /// on Custom, and SInput's D-pad Up, and raw axis 2 is Custom's left
+        /// trigger, and on a preset without triggers the right stick's X.
         ///
-        /// <para>A device is mapped again when every raw row it has is as the
-        /// automap made it on the outgoing preset
-        /// (<see cref="SourcesAsMade"/>). One row the user bound or tuned
-        /// keeps all of the device's rows at their numbers. An input whose
-        /// row is empty is left out. The fill that follows makes a row for one
-        /// the automap never mapped and none for one the user cleared
-        /// (<see cref="RowsTheUserCleared"/>). The caller merges the slot's
-        /// set after.</para></summary>
+        /// <para>A device is mapped again when the two presets' automaps
+        /// differ for it, or a control the user cleared has a row, and every
+        /// raw row it has is as the automap made it on the outgoing preset
+        /// (<see cref="SourcesAsMade"/>). One row the user bound, tuned or gave
+        /// a way to combine keeps all of the device's rows at their numbers. An
+        /// input whose row is empty is left out, and so is one without a row
+        /// since an earlier preset (<see cref="UserSetting.UnmappedInputs"/>).
+        /// A control the user cleared gets no row. The fill that follows makes
+        /// a row for an input the automap never mapped and none for one the
+        /// user cleared (<see cref="RowsTheUserCleared"/>, which the caller
+        /// reads first). The caller merges the slot's set after.</para>
+        ///
+        /// <para>A preset that has no row for a device puts it on the rows of
+        /// the Custom preset (<see cref="RawDefault"/>), which show nowhere
+        /// there. The next preset maps it again from them.</para>
+        ///
+        /// <para>The rows of a Bliss-Box port are held against the automap of
+        /// the controller in it, and against that of the one they were made
+        /// for, which can have left the port.</para></summary>
         /// <param name="fromLayout">The outgoing preset's layout, and
         /// <paramref name="toLayout"/> the new one's. A numbered preset's
         /// default is made from them.</param>
+        /// <param name="cleared">What the user cleared on the outgoing preset
+        /// and on the ones before it.</param>
         public static void MapUntouchedDevicesAgain(int padIndex,
             string fromProfileId, ViewModels.ExtendedSlotConfig fromLayout,
-            string toProfileId, ViewModels.ExtendedSlotConfig toLayout)
+            string toProfileId, ViewModels.ExtendedSlotConfig toLayout,
+            System.Collections.Generic.Dictionary<Guid, ClearedRows> cleared)
         {
             var sets = SettingsManager.SlotMappingSets;
             var set = sets != null && padIndex >= 0 && padIndex < sets.Length ? sets[padIndex] : null;
             // The rows of a Workshop import are its own, and the merge adds
             // none to them.
             if (set?.Rows == null || set.Authoritative) return;
+            var shared = Models2D.NintendoPreviewMap.SharedPlaceOf(fromProfileId);
 
             foreach (var us in SettingsManager.GetSettingsForSlot(padIndex))
             {
                 var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
                 var ps = us.GetPadSetting();
                 if (ud == null || ps == null) continue;
-                var made = RawDefault(ud, fromProfileId, fromLayout);
-                var sources = SourcesAsMade(set, us.InstanceGuid, made);
-                if (sources == null) continue;
+                var stay = cleared.TryGetValue(us.InstanceGuid, out var rows) ? rows.Targets : new();
+                foreach (var map in new[]
+                {
+                    PadForge.Common.Input.BlissBoxRuntime.MapFor(us, ud),
+                    PadForge.Common.Input.BlissBoxRuntime.MappedFor(us),
+                }.Distinct())
+                {
+                    var made = RawDefault(ud, map, fromProfileId, fromLayout);
+                    // Where an earlier preset's two clicks became one, the right
+                    // stick's kept the place the automap gives the pad's. That is
+                    // no change of the user's.
+                    if (shared != null && SettingsManager.StickClickOf(ud) is { Length: > 0 } stick
+                        && ReadsOnBase(set.Rows, us.InstanceGuid, t => t == shared.Raw, i => i == stick)) made[shared.Raw] = stick;
+                    var sources = SourcesAsMade(set.Rows, us.InstanceGuid, made);
+                    if (sources == null) continue;
+                    var next = RawDefault(ud, map, toProfileId, toLayout);
+                    if (made.Count == next.Count && !made.Except(next).Any()
+                        && !ReadsOnBase(set.Rows, us.InstanceGuid, stay.Contains, _ => true)) break;
 
-                var read = sources.Select(s => s.Descriptor).ToHashSet(StringComparer.Ordinal);
-                SettingsService.RemoveSourcesFromSet(set, sources.Contains);
-                SettingsManager.MoveRawEntries(ps, _ => null);
-                foreach (var (target, input) in RawDefault(ud, toProfileId, toLayout))
-                    if (read.Contains(input) || !made.ContainsValue(input))
-                        ps.SetRawMapping(target, input);
-                ps.FlushRawMappings();
-                ps.UpdateChecksum();
-                us.PadSettingChecksum = ps.PadSettingChecksum;
+                    var read = sources.Select(s => s.Descriptor).ToHashSet(StringComparer.Ordinal);
+                    SettingsService.RemoveSourcesFromSet(set, sources.Contains);
+                    SettingsManager.MoveRawEntries(ps, _ => null);
+                    var unmapped = UnmappedInputsOf(us);
+                    foreach (var (target, input) in next)
+                        if (!stay.Contains(target)
+                            && (read.Contains(input) || (!made.ContainsValue(input) && !unmapped.ContainsKey(input))))
+                            ps.SetRawMapping(target, input);
+                    ps.FlushRawMappings();
+                    ps.UpdateChecksum();
+                    us.PadSettingChecksum = ps.PadSettingChecksum;
+                    break;
+                }
             }
         }
 
         /// <summary>The raw rows the automap gives a device on an Extended
-        /// preset: each target's input.</summary>
+        /// preset: each target's input. Where a preset has no row for the
+        /// device, as the presets without any control, they are the Custom
+        /// preset's, and the page shows none of them. A Bliss-Box port's are
+        /// those of the controller <paramref name="map"/> places.</summary>
         private static System.Collections.Generic.Dictionary<string, string> RawDefault(UserDevice ud,
-            string profileId, ViewModels.ExtendedSlotConfig layout)
-            => RawRowsOf(SettingsManager.CreateDefaultPadSetting(ud, Engine.VirtualControllerType.Extended, profileId, layout))
-                .ToDictionary(e => e.Key, e => e.Value, StringComparer.Ordinal);
+            PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map, string profileId, ViewModels.ExtendedSlotConfig layout)
+        {
+            var rows = On(profileId, layout);
+            if (rows.Count > 0) return rows;
+            const string custom = Common.Input.HMaestroProfileCatalog.CustomProfileId;
+            var customLayout = new ViewModels.ExtendedSlotConfig();
+            ViewModels.PadViewModel.SeedExtendedConfigFromProfile(customLayout, Common.Input.HMaestroProfileCatalog.GetProfileById(custom));
+            return On(custom, customLayout);
+
+            System.Collections.Generic.Dictionary<string, string> On(string id, ViewModels.ExtendedSlotConfig config)
+                => RawRowsOf(DefaultOn(ud, map, Engine.VirtualControllerType.Extended, id, config))
+                    .ToDictionary(e => e.Key, e => e.Value, StringComparer.Ordinal);
+        }
 
         /// <summary>The device's sources on a slot's raw rows, when each is
         /// the one <paramref name="made"/> gives its row, alone and untuned.
         /// Null when the device has none, or one the user bound, tuned or
-        /// put on a shift layer.</summary>
-        private static System.Collections.Generic.HashSet<MappingSource> SourcesAsMade(MappingSet set, Guid device,
+        /// put on a shift layer, or one on a row that combines its inputs in
+        /// another way than a second input's row starts with
+        /// (<see cref="CombinesAsMade"/>): a row taken off loses its way.</summary>
+        private static System.Collections.Generic.HashSet<MappingSource> SourcesAsMade(
+            System.Collections.Generic.IEnumerable<MappingRow> rows, Guid device,
             System.Collections.Generic.Dictionary<string, string> made)
         {
             var sources = new System.Collections.Generic.HashSet<MappingSource>();
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
-            foreach (var row in set.Rows)
+            foreach (var row in rows)
             {
                 if (row?.Sources == null || row.Target == null || !SettingsManager.IsRawPosition(row.Target)) continue;
                 foreach (var source in row.Sources)
                 {
                     if (source == null || !Guid.TryParse(source.DeviceGuid, out var reads) || reads != device) continue;
                     if (!string.Equals(row.LayerMask ?? "Base", "Base", StringComparison.Ordinal)
-                        || row.CombineMode == "Custom" || !seen.Add(row.Target)
+                        || !CombinesAsMade(row) || !seen.Add(row.Target)
                         || !made.TryGetValue(row.Target, out string input) || !IsPlain(source, input)) return null;
                     sources.Add(source);
                 }
             }
             return sources.Count > 0 ? sources : null;
         }
+
+        /// <summary>True for a row that combines its inputs in no way of the
+        /// user's. A merged row names no way, and the page writes OR on a
+        /// button and MaxAbs on an axis when a second input comes to the
+        /// row.</summary>
+        internal static bool CombinesAsMade(MappingRow row)
+            => string.IsNullOrEmpty(row.CombineMode) || row.CombineMode is "OR" or "MaxAbs";
 
         /// <summary>True when a source reads <paramref name="input"/> and
         /// everything else about it is as a new source has it.</summary>
@@ -808,13 +1061,18 @@ namespace PadForge.Services
         /// empty: the touchpad, Mic Mute and Edge rows a DualShock 3 preset
         /// withheld at assign, and the DualShock 3 presets' pressure rows. A
         /// field the outgoing default mapped and the user cleared on that
-        /// wire stays cleared, and every other binding stays as the user left
-        /// it. The pressure rows of a slot the settings load owes them
-        /// (<see cref="UserSetting.DualShock3PressureOwed"/>) were never
-        /// there to clear, so they fill whatever the outgoing default maps,
-        /// and the debt ends once they do. The slot is snapshot under the UserSettings lock and its devices
-        /// resolved outside it, the order <see cref="FillEmptyAutoMappingsForSlot"/>
-        /// gives for the same reason.
+        /// wire stays cleared, past a preset without it too
+        /// (<see cref="UserSetting.UnmappedInputs"/>), and every other binding
+        /// stays as the user left it. The pressure rows of a slot the settings
+        /// load owes them (<see cref="UserSetting.DualShock3PressureOwed"/>)
+        /// were never there to clear, so they fill whatever the outgoing
+        /// default maps, and the debt ends once they do. A Bliss-Box port with
+        /// nothing in it is filled for the controller its rows were made for,
+        /// and owes the pressure rows to the next one, but for the ones the
+        /// user cleared. The slot is snapshot
+        /// under the UserSettings lock and its devices resolved outside it,
+        /// the order <see cref="FillEmptyAutoMappingsForSlot"/> gives for the
+        /// same reason.
         ///
         /// <returns>True when a field was filled, so the caller merges the
         /// slot's set only when there is something to merge.</returns></summary>
@@ -823,6 +1081,7 @@ namespace PadForge.Services
             var settings = SettingsManager.UserSettings;
             if (settings == null) return false;
             bool any = false;
+            var rows = RowsOf(padIndex);
 
             var slot = new System.Collections.Generic.List<UserSetting>();
             lock (settings.SyncRoot)
@@ -836,34 +1095,44 @@ namespace PadForge.Services
                 var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
                 var ps = us.GetPadSetting();
                 if (ud == null || ps == null) continue;
+                var map = PadForge.Common.Input.BlissBoxRuntime.MapFor(us, ud);
                 // A Bliss-Box port with no placement answers no pressure yet,
                 // so the ten rows are owed until it can be placed, filled
                 // where empty then.
-                if (PadForge.Common.Input.BlissBoxRuntime.DefaultOwed(ud))
+                bool portEmpty = PadForge.Common.Input.BlissBoxRuntime.DefaultOwed(ud);
+                if (portEmpty)
                     us.BlissBoxOwed |= BlissBoxOwedMapping.Pressure;
-                var fresh = SettingsManager.CreateDefaultPadSetting(ud,
-                    Engine.VirtualControllerType.PlayStation, toProfileId);
+                var fresh = DefaultOn(ud, map, Engine.VirtualControllerType.PlayStation, toProfileId);
                 if (fresh == null) continue;
-                var outgoing = SettingsManager.CreateDefaultPadSetting(ud,
-                    Engine.VirtualControllerType.PlayStation, fromProfileId);
+                var outgoing = DefaultOn(ud, map, Engine.VirtualControllerType.PlayStation, fromProfileId);
+                // The controller in a port can lack a pressure row the one
+                // before it had, and the user cleared.
+                var earlier = map != null && PadForge.Common.Input.BlissBoxRuntime.MappedFor(us) is { } before && before != map
+                    ? DefaultOn(ud, before, Engine.VirtualControllerType.PlayStation, fromProfileId) : null;
                 // A plain DualShock 3 slot whose pressure the settings load
                 // could not fill never had its pressure rows, so the outgoing
                 // default does not speak for them, as before HIDMaestro 2.4.1.
                 bool owedPressure = us.DualShock3PressureOwed;
                 bool changed = false, pressureFilled = false;
+                var controls = ClearedControlsOf(us);
                 foreach (var target in PresetGatedPlayStationTargets)
                 {
-                    var prop = typeof(PadSetting).GetProperty(target);
-                    if (prop == null || !string.IsNullOrEmpty(prop.GetValue(ps) as string)) continue;
-                    string value = prop.GetValue(fresh) as string;
-                    if (string.IsNullOrEmpty(value)) continue;
-                    bool pressure = MappingSetMigrator.IsPressureTarget(target);
-                    if (outgoing != null && !(owedPressure && pressure)
-                        && !string.IsNullOrEmpty(prop.GetValue(outgoing) as string)) continue;
-                    prop.SetValue(ps, value);
+                    bool pressure = MappingSetMigrator.IsPressureTarget(target), empty = string.IsNullOrEmpty(Field(ps, target));
+                    string given = outgoing == null || (owedPressure && pressure) ? null : Field(outgoing, target);
+                    if (string.IsNullOrEmpty(given) && earlier != null) given = Field(earlier, target);
+                    // Of two devices on one row the second is in the set alone.
+                    if (!empty || ReadsOnBase(rows, us.InstanceGuid, t => t == target, _ => true)) controls.Remove(target);
+                    else if (!string.IsNullOrEmpty(given)) controls[target] = given;
+                    string value = Field(fresh, target);
+                    if (!empty || string.IsNullOrEmpty(value) || !string.IsNullOrEmpty(given) || controls.ContainsKey(target)) continue;
+                    SettingsService.SetPadSettingProperty(ps, target, value);
                     changed = true;
                     pressureFilled |= pressure;
                 }
+                KeepUnmapped(us, UnmappedInputsOf(us), controls);
+                if (portEmpty)
+                    KeepTargets(us, (us.BlissBoxKeptTargets ?? Array.Empty<string>()).Concat(controls.Keys.Where(MappingSetMigrator.IsPressureTarget)));
+                else if (map != null) us.BlissBoxMappedFor = map.Key;
                 if (owedPressure && pressureFilled) us.DualShock3PressureOwed = false;
                 if (!changed) continue;
                 ps.UpdateChecksum();
@@ -915,6 +1184,7 @@ namespace PadForge.Services
                 var kept = us.BlissBoxKeptTargets;
                 us.BlissBoxOwed = BlissBoxOwedMapping.None;
                 us.BlissBoxKeptTargets = null;
+                us.AutoMappedInputs = AutoMappedInputs.With(us.AutoMappedInputs, ud);
                 any = true;
 
                 var (type, profileId, extended) = slotShape(us.MapTo);
@@ -929,6 +1199,7 @@ namespace PadForge.Services
                     existing.UpdateChecksum();
                     us.SetPadSetting(existing);
                 }
+                if ((owed & BlissBoxOwedMapping.Default) != 0) us.BlissBoxMappedFor = map?.Key;
                 bool changed = (owed & BlissBoxOwedMapping.Default) != 0
                     ? MergeEmptyFrom(existing, fresh, kept)
                     : FillEmptyTargets(existing, fresh, MappingSetMigrator.PressureTargets, kept);
@@ -948,6 +1219,82 @@ namespace PadForge.Services
             foreach (var us in AssignedSettings(ud))
                 if (us.BlissBoxOwed != BlissBoxOwedMapping.None) return true;
             return false;
+        }
+
+        /// <summary>Takes the controller in a Bliss-Box port for the one its
+        /// rows on each slot were made for, where the settings name none
+        /// (<see cref="UserSetting.BlissBoxMappedFor"/>): rows from before
+        /// PadForge noted it. A default still owed is noted as it is made
+        /// (<see cref="AutoMapIdentifiedPort"/>).</summary>
+        /// <returns>True when a slot's was noted, so the caller saves.</returns>
+        public static bool NoteMappedFor(UserDevice ud, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map)
+        {
+            if (ud == null || map == null) return false;
+            bool noted = false;
+            foreach (var us in AssignedSettings(ud))
+            {
+                if (us.BlissBoxMappedFor != null || (us.BlissBoxOwed & BlissBoxOwedMapping.Default) != 0) continue;
+                us.BlissBoxMappedFor = map.Key;
+                noted = true;
+            }
+            return noted;
+        }
+
+        /// <summary>
+        /// Maps what a device on a slot lists beyond the inputs its automatic
+        /// rows there were made over (<see cref="UserSetting.AutoMappedInputs"/>):
+        /// the Touch Controller shows a pad with more controls, a phone's pad
+        /// is given a second stick, a Classic Controller takes the place of a
+        /// Nunchuk. Each such input gets the targets an assignment made now
+        /// would give it, where they are empty. A target whose default reads an
+        /// input from before is left alone, so a row the user cleared stays
+        /// cleared, and an input that goes away and comes back is not mapped
+        /// twice.
+        /// </summary>
+        /// <param name="slotShape">A slot's output type, profile and Extended
+        /// layout, from its view model.</param>
+        /// <returns>True when a slot's mapping changed, so the caller merges
+        /// the sets and reloads the grids.</returns>
+        public static bool MapAddedInputs(
+            Func<int, (Engine.VirtualControllerType Type, string ProfileId, ViewModels.ExtendedSlotConfig Extended)> slotShape)
+        {
+            bool mapped = false;
+            foreach (var (us, ud, added) in SettingsWithAddedInputs())
+            {
+                us.AutoMappedInputs = AutoMappedInputs.With(us.AutoMappedInputs, ud);
+                var existing = us.GetPadSetting();
+                if (existing == null) continue;
+                var (type, profileId, extended) = slotShape(us.MapTo);
+                mapped |= MergeEmptyFrom(existing, SettingsManager.CreateDefaultPadSetting(ud, type, profileId, extended),
+                    only: source => AutoMappedInputs.Reads(source, added));
+                us.PadSettingChecksum = existing.PadSettingChecksum;
+            }
+            return mapped;
+        }
+
+        /// <summary>Whether <see cref="MapAddedInputs"/> has anything to do.
+        /// The caller asks before flushing the grids' edits.</summary>
+        public static bool AnyAddedInputs() => SettingsWithAddedInputs().Count > 0;
+
+        /// <summary>Each assignment whose device lists more than its text
+        /// holds, with what the text lacks. The devices are resolved outside
+        /// the UserSettings lock, the order
+        /// <see cref="FillEmptyAutoMappingsForSlot"/> gives.</summary>
+        private static System.Collections.Generic.List<(UserSetting Setting, UserDevice Device, System.Collections.Generic.SortedSet<(int, int)> Added)>
+            SettingsWithAddedInputs()
+        {
+            var found = new System.Collections.Generic.List<(UserSetting, UserDevice, System.Collections.Generic.SortedSet<(int, int)>)>();
+            var settings = SettingsManager.UserSettings;
+            if (settings == null) return found;
+            UserSetting[] kept;
+            lock (settings.SyncRoot)
+                kept = settings.Items.Where(us => us != null && us.MapTo >= 0 && us.AutoMappedInputs != null).ToArray();
+            foreach (var us in kept)
+            {
+                var ud = SettingsManager.FindDeviceByInstanceGuid(us.InstanceGuid);
+                if (AutoMappedInputs.Beyond(us.AutoMappedInputs, ud) is { } added) found.Add((us, ud, added));
+            }
+            return found;
         }
 
         /// <summary>The device's slot assignments, snapshot under the
@@ -999,8 +1346,11 @@ namespace PadForge.Services
 
         /// <summary>The user replaced or cleared the slot's whole routing
         /// (Clear All, a paste, Copy From), so no Bliss-Box port owes the slot
-        /// anything after, and no pad its plain DualShock 3 pressure fill
-        /// (<see cref="UserSetting.DualShock3PressureOwed"/>).</summary>
+        /// anything after, no pad its plain DualShock 3 pressure fill
+        /// (<see cref="UserSetting.DualShock3PressureOwed"/>), what a
+        /// device lists later is not mapped
+        /// (<see cref="UserSetting.AutoMappedInputs"/>), and nothing cleared
+        /// before counts (<see cref="UserSetting.UnmappedInputs"/>).</summary>
         /// <returns>True when anything owed was dropped, so the caller
         /// saves.</returns>
         public static bool CancelOwedMappingForSlot(int slot)
@@ -1017,12 +1367,29 @@ namespace PadForge.Services
         public static bool CancelOwedMapping(UserSetting us)
         {
             if (us == null || (us.BlissBoxOwed == BlissBoxOwedMapping.None && us.BlissBoxKeptTargets == null
-                    && !us.DualShock3PressureOwed))
+                    && !us.DualShock3PressureOwed && us.AutoMappedInputs == null && us.UnmappedInputs == null))
                 return false;
             us.BlissBoxOwed = BlissBoxOwedMapping.None;
             us.BlissBoxKeptTargets = null;
             us.DualShock3PressureOwed = false;
+            us.AutoMappedInputs = null;
+            us.UnmappedInputs = null;
             return true;
+        }
+
+        /// <summary>Map All has asked the user for every Base row of the slot,
+        /// so nothing cleared before counts
+        /// (<see cref="UserSetting.UnmappedInputs"/>).</summary>
+        /// <returns>True when there was one, so the caller saves.</returns>
+        public static bool ForgetUnmappedInputs(int slot)
+        {
+            bool any = false;
+            foreach (var us in SettingsManager.GetSettingsForSlot(slot))
+            {
+                any |= us.UnmappedInputs != null;
+                us.UnmappedInputs = null;
+            }
+            return any;
         }
 
         private static bool CancelOwedMappings(Predicate<UserSetting> match)
@@ -1085,7 +1452,7 @@ namespace PadForge.Services
         /// path.</para></summary>
         private static void FillEmptyAutoMappingsIfApplicable(PadSetting existingPs,
             UserDevice ud, Engine.VirtualControllerType outputType, string profileId = null,
-            ClearedRows cleared = null)
+            ClearedRows cleared = null, PadForge.Engine.Common.BlissBox.BlissBoxGamepadMap map = null)
         {
             if (existingPs == null || ud == null) return;
             PadForge.Engine.SdlDiagLog.WriteLine(
@@ -1096,7 +1463,7 @@ namespace PadForge.Services
                     + (existingPs.MidiMappingEntries?.Length ?? 0)
                     + (existingPs.KbmMappingEntries?.Length ?? 0)}");
 
-            var freshPs = SettingsManager.CreateDefaultPadSetting(ud, outputType, profileId);
+            var freshPs = DefaultOn(ud, map, outputType, profileId);
             if (freshPs == null) return;
             MergeEmptyFrom(existingPs, freshPs, cleared?.Targets
                 .Concat(RawRowsOf(freshPs).Where(e => cleared.Inputs.Contains(e.Value)).Select(e => e.Key)).ToArray());
@@ -1105,11 +1472,14 @@ namespace PadForge.Services
         /// <summary>Copies onto every field <paramref name="existingPs"/>
         /// leaves empty what <paramref name="freshPs"/> sets there, the
         /// mapping dictionaries included. Every field it already sets stays,
-        /// and so does every target in <paramref name="keep"/>.</summary>
+        /// and so does every target in <paramref name="keep"/> and every one
+        /// whose source <paramref name="only"/> turns down.</summary>
         /// <returns>True when a field was filled.</returns>
-        private static bool MergeEmptyFrom(PadSetting existingPs, PadSetting freshPs, string[] keep = null)
+        private static bool MergeEmptyFrom(PadSetting existingPs, PadSetting freshPs, string[] keep = null,
+            Predicate<string> only = null)
         {
-            bool Kept(string target) => keep != null && Array.IndexOf(keep, target) >= 0;
+            bool Kept(string target, string source) => (keep != null && Array.IndexOf(keep, target) >= 0)
+                || (only != null && !only(source));
             bool changed = false;
 
             // Raw-surface automap (Nintendo): the positional defaults live
@@ -1122,7 +1492,7 @@ namespace PadForge.Services
                 bool extChanged = false;
                 foreach (var entry in freshExt)
                 {
-                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key)) continue;
+                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key, entry.Value)) continue;
                     if (!string.IsNullOrEmpty(existingPs.GetRawMapping(entry.Key))) continue;
                     existingPs.SetRawMapping(entry.Key, entry.Value);
                     extChanged = true;
@@ -1140,7 +1510,7 @@ namespace PadForge.Services
                 bool midiChanged = false;
                 foreach (var entry in freshMidi)
                 {
-                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key)) continue;
+                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key, entry.Value)) continue;
                     if (!string.IsNullOrEmpty(existingPs.GetMidiMapping(entry.Key))) continue;
                     existingPs.SetMidiMapping(entry.Key, entry.Value);
                     midiChanged = true;
@@ -1154,7 +1524,7 @@ namespace PadForge.Services
                 bool kbmChanged = false;
                 foreach (var entry in freshKbm)
                 {
-                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key)) continue;
+                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key, entry.Value)) continue;
                     if (!string.IsNullOrEmpty(existingPs.GetKbmMapping(entry.Key))) continue;
                     existingPs.SetKbmMapping(entry.Key, entry.Value);
                     kbmChanged = true;
@@ -1168,7 +1538,7 @@ namespace PadForge.Services
                 bool vrChanged = false;
                 foreach (var entry in freshVr)
                 {
-                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key)) continue;
+                    if (entry == null || string.IsNullOrEmpty(entry.Key) || Kept(entry.Key, entry.Value)) continue;
                     if (!string.IsNullOrEmpty(existingPs.GetVrMapping(entry.Key))) continue;
                     existingPs.SetVrMapping(entry.Key, entry.Value);
                     vrChanged = true;
@@ -1186,11 +1556,11 @@ namespace PadForge.Services
                 if (prop.PropertyType != typeof(string)) continue;
                 if (!prop.CanRead || !prop.CanWrite) continue;
                 if (prop.Name == nameof(PadSetting.PadSettingChecksum)) continue;
-                if (Kept(prop.Name)) continue;
                 string current = prop.GetValue(existingPs) as string;
                 if (!string.IsNullOrEmpty(current)) continue;        // user-authored or already set
                 string fresh = prop.GetValue(freshPs) as string;
                 if (string.IsNullOrEmpty(fresh)) continue;           // auto-map didn't set this field
+                if (Kept(prop.Name, fresh)) continue;
                 prop.SetValue(existingPs, fresh);
                 changed = true;
             }
@@ -1213,7 +1583,9 @@ namespace PadForge.Services
         /// whitelists what it produces, the rows destroyed were exactly the
         /// hand-authored ones. CapButtonCount has the same sparse shape (a
         /// DualSense records 13 with a highest index of 16) and was already
-        /// safe for this reason.</para>
+        /// safe for this reason. A device can also read a number past its raw
+        /// count, which the spans take from the recorded lists
+        /// (<see cref="UserDevice.ButtonSpan"/>).</para>
         ///
         /// <para>Zero means unknown rather than empty, so the caller declines
         /// to guess. A device PadForge has never seen online has no raw counts
@@ -1221,8 +1593,8 @@ namespace PadForge.Services
         internal static (int Buttons, int Axes, int Povs) InventoryBounds(UserDevice ud)
         {
             if (ud == null) return (0, 0, 0);
-            return (ud.RawButtonCount > 0 ? ud.RawButtonCount : ud.CapButtonCount,
-                    ud.RawAxisCount > 0 ? ud.RawAxisCount : ud.CapAxeCount,
+            return (ud.RawButtonCount > 0 ? ud.ButtonSpan : ud.CapButtonCount,
+                    ud.RawAxisCount > 0 ? ud.AxisSpan : ud.CapAxeCount,
                     ud.CapPovCount);
         }
 
@@ -1294,15 +1666,7 @@ namespace PadForge.Services
             kind = '\0';
             index = -1;
             if (string.IsNullOrEmpty(s)) return false;
-            s = s.Trim();
-
-            if (s.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                s = s.Substring(2);
-            else if ((s.StartsWith("I", StringComparison.OrdinalIgnoreCase)
-                      || s.StartsWith("H", StringComparison.OrdinalIgnoreCase))
-                     && s.Length > 1 && !char.IsDigit(s[1])
-                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(s))
-                s = s.Substring(1);
+            s = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(s.Trim(), out _, out _);
 
             var parts = s.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length < 2) return false;

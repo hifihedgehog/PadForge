@@ -1306,7 +1306,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Semasa enjin berjalan, menyimpan dalam memori seminit terakhir apa yang dipegang rakaman, untuk masalah yang datang sekali setiap petang. Simpan 60 Saat Terakhir membukanya untuk anda baca sebelum anda menyimpannya.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Simpan 60 Saat Terakhir</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Tulis Huruf dan Nombor yang Ditaip sebagai Satu Kekunci</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rakaman menulis kekunci huruf dan nombor yang tidak dibaca oleh sebarang pemetaan atau makro sebagai satu kekunci, setiap tekanan pada masanya sendiri. Setiap kekunci lain, dan setiap kekunci yang dibaca pemetaan atau makro, ditulis seperti yang ditekan.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rakaman menulis kekunci huruf dan nombor yang tidak dibaca oleh sebarang pemetaan, makro atau tetapan lain sebagai satu kekunci, setiap tekanan pada masanya sendiri. Setiap kekunci lain, dan setiap kekunci yang dibaca pemetaan, makro atau tetapan lain, ditulis seperti yang ditekan.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Apa yang dirakam, 60 saat terakhir, huruf yang ditaip</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Simpan Syot Kilat</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, peranti dan tetapan anda seperti sekarang, melalui semakan yang sama.</value></data>
@@ -2477,7 +2477,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Mana-mana antara A atau B yang ditolak lebih kuat, dengan tanda</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Pilih sumber daripada mana-mana peranti yang ditetapkan pada slot ini.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Arah Bertentangan</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Hanya arah positif (+) paksi kayu bedik ini dipetakan. Klik untuk menambah sumber kedua yang disongsangkan bagi arah negatif (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Hanya satu arah baris ini dipetakan. Klik untuk menambah input yang sama sekali lagi bagi arah bertentangan.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Sumber pertama</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Sumber kedua</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Sumber ketiga</value></data>
@@ -7222,7 +7222,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tiada Paparan</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tiada paparan yang disambungkan.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tiada Gambar</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat mengekod gambar. Jika ia mempunyai Windows edisi N, pasang Media Feature Pack di sana.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat menghasilkan gambar. Jika ia mempunyai Windows edisi N, pasang Media Feature Pack di sana.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Gambar Telah Tamat</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Ini Tidak Dapat Menunjukkannya</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Penyahkod Windows sendiri untuk video H.264 tidak berfungsi di sini. Pada Windows edisi N, pasang Media Feature Pack.</value></data>

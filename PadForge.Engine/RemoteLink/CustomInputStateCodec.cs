@@ -117,12 +117,22 @@ namespace PadForge.Engine.RemoteLink
             /// declared both. The bit alone carries it, with no payload, and
             /// a frame without it reads as every other device's.</summary>
             OwnButtonSixteen = 1 << 5,
+            /// <summary>How far each relative axis of a controller has gone
+            /// (#600, CustomInputState.RelativeTotals): a u32 mask of the
+            /// axes that have a total, then an int64 each. Presence inferred
+            /// from the state: no total omits the block, and an omitted block
+            /// decodes to none. Written after MouseWheel under the same tail
+            /// rule.</summary>
+            RelativeTotals = 1 << 6,
         }
 
         /// <summary>Capsense channels carried on the wire (one byte,
         /// one bit per channel). Encode and decode BOTH size from this.</summary>
         private const int CapSenseWireSlots = 4;
 
+        /// <summary>The axes and sliders a running total can be of, one bit
+        /// each in the block's mask.</summary>
+        private const int RelativeTotalSlots = CustomInputState.MaxAxis + CustomInputState.MaxSliders;
 
         /// <summary>
         /// Which optional sensor blocks the device exposes. Gyro and accel arrays
@@ -385,6 +395,11 @@ namespace PadForge.Engine.RemoteLink
             if (state.Ir.Detected && state.Ir.Calibrated) ext |= BlockExt.IrCalibrated;
             if (state.MouseRawWheel != 0 || state.MouseRawWheelH != 0) ext |= BlockExt.MouseWheel;
             if (state.OwnButtonSixteen) ext |= BlockExt.OwnButtonSixteen;
+            uint totals = 0;
+            if (state.RelativeTotals != null)
+                for (int i = 0; i < RelativeTotalSlots; i++)
+                    if (state.RelativeTotals[i] != CustomInputState.NoTotal) totals |= 1u << i;
+            if (totals != 0) ext |= BlockExt.RelativeTotals;
             if (ext != BlockExt.None)
             {
                 destination[o++] = ExtMagic;
@@ -410,6 +425,12 @@ namespace PadForge.Engine.RemoteLink
                 {
                     BinaryPrimitives.WriteInt32LittleEndian(destination.Slice(o, 4), state.MouseRawWheel); o += 4;
                     BinaryPrimitives.WriteInt32LittleEndian(destination.Slice(o, 4), state.MouseRawWheelH); o += 4;
+                }
+                if ((ext & BlockExt.RelativeTotals) != 0)
+                {
+                    BinaryPrimitives.WriteUInt32LittleEndian(destination.Slice(o, 4), totals); o += 4;
+                    for (int i = 0; i < RelativeTotalSlots; i++)
+                        if ((totals & (1u << i)) != 0) { BinaryPrimitives.WriteInt64LittleEndian(destination.Slice(o, 8), state.RelativeTotals[i]); o += 8; }
                 }
                 BinaryPrimitives.WriteUInt16LittleEndian(destination.Slice(extAt, 2), (ushort)ext);
             }
@@ -453,6 +474,7 @@ namespace PadForge.Engine.RemoteLink
             size += 8 + 4 + 8 + 8 + 1; // Ir (2 floats) + JoyConIr (1 float) + JoyCon2Mouse (2 floats) + MouseRaw (2 int32) + CapSense (1 byte)
             size += 1 + (255 / 8 + 1); // NFC: span byte + up to 32 bitmask bytes
             size += 8; // mouse wheels (2 int32) in the ext tail (#600), whose header is counted above
+            if (state?.RelativeTotals != null) size += 4 + RelativeTotalSlots * 8; // under the same header
             return size;
         }
 
@@ -716,6 +738,17 @@ namespace PadForge.Engine.RemoteLink
                         target.MouseRawWheel = BinaryPrimitives.ReadInt32LittleEndian(payload.Slice(o, 4)); o += 4;
                         target.MouseRawWheelH = BinaryPrimitives.ReadInt32LittleEndian(payload.Slice(o, 4)); o += 4;
                     }
+                    if ((ext & BlockExt.RelativeTotals) != 0)
+                    {
+                        uint totals = BinaryPrimitives.ReadUInt32LittleEndian(payload.Slice(o, 4)); o += 4;
+                        if (target.RelativeTotals == null)
+                        {
+                            target.RelativeTotals = new long[RelativeTotalSlots];
+                            Array.Fill(target.RelativeTotals, CustomInputState.NoTotal);
+                        }
+                        for (int i = 0; i < RelativeTotalSlots; i++)
+                            if ((totals & (1u << i)) != 0) { target.RelativeTotals[i] = BinaryPrimitives.ReadInt64LittleEndian(payload.Slice(o, 8)); o += 8; }
+                    }
                 }
 
                 return o <= payload.Length;
@@ -756,6 +789,7 @@ namespace PadForge.Engine.RemoteLink
             s.MouseRawWheelH = 0;
             if (s.CapSense != null) Array.Clear(s.CapSense);
             if (s.NfcTag != null) Array.Clear(s.NfcTag);
+            if (s.RelativeTotals != null) Array.Fill(s.RelativeTotals, CustomInputState.NoTotal);
             s.AnalogKeys?.ResetForReuse();
             if (s.Midi != null)
             {

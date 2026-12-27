@@ -523,7 +523,10 @@ namespace PadForge.ViewModels
         // when a macro fires. Held until ExpiresAtUtc, then cleared
         // implicitly by HasActiveMacroLightbarOverride flipping false on
         // the next dispatch. Not persisted — overrides are tied to a
-        // specific macro execution, not to the slot's saved config.
+        // specific macro execution, not to the slot's saved config. A color
+        // held until the clear also ends with the macro that set it
+        // (MacroOverrideHolder), and every color ends with its controller and
+        // rests while PadForge does (MacroColorsRest).
         //
         // Priority order in the synthesizer:
         //   1. Game-driven Feature A passthrough — packet-level, separate
@@ -602,14 +605,25 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _macroOverrideHoldMode, value);
         }
 
+        /// <summary>The macro that holds a Sticky color, or null. Its color
+        /// ends when the slot runs that macro no more, since no step clears it
+        /// then.</summary>
+        internal MacroItem MacroOverrideHolder { get; set; }
+
+        /// <summary>Whether the colors of macros rest behind another program
+        /// (<see cref="InputManager.MacroHoldsRest"/>). Set while the engine
+        /// runs, and asked only while there is a color.</summary>
+        internal static Func<bool> MacroColorsRest;
+
         /// <summary>True while the macro-driven override is still within
-        /// its hold window. Read by the synthesizer and the animation
-        /// timer's stop-condition. Cleared implicitly by the timestamp
-        /// rolling past for Reactive holds; explicitly via
-        /// <see cref="ClearMacroOverride"/> for Sticky holds.</summary>
+        /// its hold window and does not rest behind another program. Read by
+        /// the synthesizer and the animation timer's stop-condition. Cleared
+        /// implicitly by the timestamp rolling past for Reactive holds;
+        /// explicitly via <see cref="ClearMacroOverride"/> for Sticky
+        /// holds.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool HasActiveMacroLightbarOverride
-            => DateTime.UtcNow < _macroOverrideExpiresAtUtc;
+            => DateTime.UtcNow < _macroOverrideExpiresAtUtc && MacroColorsRest?.Invoke() != true;
 
         /// <summary>0..1 intensity scalar for the override RGB. 1.0 for
         /// Sticky holds; for Reactive holds, 1.0 across [Start, HoldEnd]
@@ -635,10 +649,22 @@ namespace PadForge.ViewModels
         /// <see cref="MacroActionType.LightbarColorClear"/> action.</summary>
         public void ClearMacroOverride()
         {
+            MacroOverrideHolder = null;
             if (_macroOverrideExpiresAtUtc != DateTime.MinValue)
                 MacroOverrideExpiresAtUtc = DateTime.MinValue;
             if (_macroOverrideHoldEndUtc != DateTime.MinValue)
                 MacroOverrideHoldEndUtc = DateTime.MinValue;
+        }
+
+        /// <summary>The whole override, for a controller that takes another
+        /// number and has its settings made anew there. The default value is
+        /// no override. The expiry is set last, as a macro sets it.</summary>
+        internal (byte R, byte G, byte B, MacroLightbarHoldMode Mode, MacroItem Holder, DateTime Start, DateTime HoldEnd, DateTime Expires) MacroOverride
+        {
+            get => (MacroOverrideR, MacroOverrideG, MacroOverrideB, MacroOverrideHoldMode, MacroOverrideHolder,
+                MacroOverrideStartUtc, MacroOverrideHoldEndUtc, MacroOverrideExpiresAtUtc);
+            set => (MacroOverrideR, MacroOverrideG, MacroOverrideB, MacroOverrideHoldMode, MacroOverrideHolder,
+                MacroOverrideStartUtc, MacroOverrideHoldEndUtc, MacroOverrideExpiresAtUtc) = value;
         }
 
         // ────────────────────────────────────────────────

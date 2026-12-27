@@ -235,6 +235,34 @@ namespace PadForge.Tests
             Assert.Equal("*", rows[0].Row.Name);
         }
 
+        /// <summary>The card names the input a place reads as the pad reads
+        /// it: by the joystick's number under Force Raw Joystick Mode, and by
+        /// the gamepad's control of that number otherwise.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ThePlaces_NameTheInputThePadReads(bool forceRaw)
+        {
+            var ud = Arrange(PadSdlGuid, InputDeviceType.Gamepad);
+            (ud.IsOnline, ud.ForceRawJoystickMode) = (true, forceRaw);
+            ud.DeviceObjects = new[]
+            {
+                new PadForge.Engine.DeviceObjectItem
+                {
+                    InputIndex = 2, Name = "X",
+                    ObjectTypeGuid = PadForge.Engine.ObjectGuid.Button, ObjectType = PadForge.Engine.DeviceObjectTypeFlags.PushButton,
+                },
+            };
+            using var h = new Harness();
+            new FakeEngine { Facts = new SdlDeviceFacts(PadSdlGuid, PadSdlGuid + ",DualSense,a:b0,x:b2,", true, true) }.Attach(h.Controller);
+
+            var facts = await h.Controller.ReadAsync(Pad);
+            Assert.Equal(forceRaw ? SdlReading.ReadRaw : SdlReading.Gamepad, facts.Reading);
+            var line = Assert.Single(Assert.Single(facts.Places).Lines);
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            Assert.Equal(forceRaw ? string.Format(s.DevObj_Button, 2) : PadForge.Common.MappingDisplayResolver.LocalizeObjectName("X"), line.Input);
+        }
+
         /// <summary>The first time the device is read through the row, its
         /// rows are mapped again from the new layout, once, and the device is
         /// recorded as mapped, so a restart does not map them again.</summary>

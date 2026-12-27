@@ -615,15 +615,24 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Applies a recorded press to a row. The row's press point
-        /// stays, as a Mappings row's deadzone stays when its source changes.
+        /// stays, as a Mappings row's deadzone stays when its source changes,
+        /// except that the default gives way to the point one notch of a
+        /// mouse's wheel reaches.
         /// An input the row cannot read is refused (<see cref="KeyboardInputRow.Accepts"/>).</summary>
         public bool TryApplyKeyboardPress(KeyboardInputRow row, PadForge.Services.RecorderService.RecordedPress press)
         {
             if (row == null || string.IsNullOrWhiteSpace(press.Descriptor)) return false;
             if (!row.Accepts(press.Descriptor)) return false;
             if (!string.IsNullOrWhiteSpace(press.AndDescriptor) && (row.RecordsAnAxis || !row.Accepts(press.AndDescriptor))) return false;
+            static bool Wheel(string descriptor, string device)
+                => descriptor is not null && descriptor.EndsWith("HAxis " + PadForge.Common.Input.RecordedWheel.Axis, StringComparison.Ordinal)
+                   && Guid.TryParse(device, out var guid)
+                   && PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(guid)?.IsMouse == true;
+            int point = row.Input.ThresholdPercent == KeyboardInput.DefaultThreshold
+                && (Wheel(press.Descriptor, press.DeviceGuid) || Wheel(press.AndDescriptor, press.AndDeviceGuid))
+                ? PadForge.Common.Input.RecordedWheel.Percent : row.Input.Threshold;
             SetKeyboardInput(row, new KeyboardInput(press.Descriptor, press.DeviceGuid ?? "",
-                press.AndDescriptor ?? "", press.AndDeviceGuid ?? "", row.Input.Threshold));
+                press.AndDescriptor ?? "", press.AndDeviceGuid ?? "", point));
             return true;
         }
 

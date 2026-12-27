@@ -1,5 +1,6 @@
 using System;
 using System.Buffers.Binary;
+using System.Collections;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Linq;
@@ -335,14 +336,212 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A number behind the colon that no port can have is a slip of
+        /// the finger. The line under the field does not answer it with an
+        /// exception's words.</summary>
+        [Theory]
+        [InlineData("127.0.0.1:70000")]
+        [InlineData("127.0.0.1:-1")]
+        public void AnAddressWithAnImpossiblePort_ShowsNoExceptionsWords(string address)
+        {
+            Run((vm, service, link, self, until) =>
+            {
+                var said = new ConcurrentQueue<string>();
+                link.StatusChanged += status => said.Enqueue(status.Message ?? "");
+                vm.Dashboard.RemoteLinkStatus = "";
+                Call(service, "OnConnectToPeerRequested", address);
+                Assert.True(until(() => vm.Dashboard.RemoteLinkStatus.Contains(address)), "the line does not show what was typed");
+                Assert.DoesNotContain(said, words => words.Contains("Parameter"));
+            });
+        }
+
+        /// <summary>A host that listens on the relay its code names, and a caller
+        /// that is on that relay too.</summary>
+        private static async Task<CodeRendezvous.RelayRendezvous> OnOneRelay(LocalRelay relay, LinkServer host, LinkServer caller, string code, CancellationToken stop)
+        {
+            var rdv = CodeRendezvous.DeriveRelay(code);
+            await Listens(relay, host, rdv, stop);
+            await Reaches(relay, caller, rdv);
+            return rdv;
+        }
+
+        internal static async Task Listens(LocalRelay relay, LinkServer host, CodeRendezvous.RelayRendezvous code, CancellationToken stop)
+        {
+            var client = new IrohRelayClient(code.PrivateKey);
+            await relay.Connect(client, code.Host, host);
+            ((ConcurrentDictionary<string, IrohRelayClient>)Field(host, "_relayListen"))[Convert.ToHexString(client.PublicKey)] = client;
+            _ = host.ListenOnCodeRelayAsync(code, stop);
+        }
+
+        /// <param name="leads">Whether the caller leads the call. The PC with the
+        /// lower relay key does. Null takes the first key.</param>
+        /// <returns>The key of the caller's client.</returns>
+        internal static async Task<byte[]> Reaches(LocalRelay relay, LinkServer caller, CodeRendezvous.RelayRendezvous code, bool? leads = null)
+        {
+            IrohRelayClient client;
+            do client = new IrohRelayClient();
+            while (leads is { } wanted && client.PublicKey.AsSpan().SequenceCompareTo(code.PublicKey) < 0 != wanted);
+            await relay.Connect(client, code.Host, caller);
+            typeof(LinkServer).GetField("_relayDial", Inside).SetValue(caller, client);
+            return client.PublicKey;
+        }
+
+        /// <summary>Both users press Connect, and no PC finds a direct way. The other
+        /// PC's call comes while this one still waits for that PC on the relay, and
+        /// it gets a no. After that the other PC hears this one's call. Nobody is
+        /// asked again.</summary>
+        [Fact]
+        public void ACallThatWasAnsweredMeanwhile_IsNotMadeAgain()
+        {
+            int askedHere = 0, askedThere = 0, sent = 0;
+            using var relay = new LocalRelay();
+            using var stop = new CancellationTokenSource();
+            using var nobody = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
+            nobody.Bind(new IPEndPoint(IPAddress.Loopback, 0));
+            string CodeOf(PeerIdentity pc) => LinkCode.EncodeSelfContained(null, (IPEndPoint)nobody.LocalEndPoint, pc.Fingerprint, DateTimeOffset.UtcNow.AddHours(1));
+            var other = PeerIdentity.Generate();
+            using var peer = new LinkServer(other, new PeerTrustStore(), _ => { Interlocked.Increment(ref askedThere); return false; });
+            Assert.True(peer.Start(0, IPAddress.Loopback));
+            Run((vm, service, link, self, until) =>
+            {
+                void Ends(Task task) => Assert.True(until(() => task.IsCompleted) && task.IsCompletedSuccessfully, task.Exception?.ToString());
+                Func<PendingPairing, PairingApproval> here = _ => { Interlocked.Increment(ref askedHere); return true; };
+                typeof(LinkServer).GetField("_approve", Inside).SetValue(link, here);
+                var ours = Task.Run(() => OnOneRelay(relay, link, peer, CodeOf(self), stop.Token));
+                Ends(ours);
+                string code = CodeOf(other);
+                var theirs = CodeRendezvous.DeriveRelay(code);
+                var key = Task.Run(() => Reaches(relay, link, theirs));
+                Ends(key);
+                relay.Came = from => { if (from.AsSpan().SequenceEqual(key.Result)) Interlocked.Increment(ref sent); };
+
+                service.DirectWait = TimeSpan.FromMilliseconds(500);
+                Call(service, "OnConnectToPeerRequested", code);
+                Assert.True(until(() => Volatile.Read(ref sent) > 0), "the call did not go on to the relay");
+                Ends(peer.CallByCodeRelayAsync(ours.Result, Array.Empty<RemotePeerDeviceInfo>(), TimeSpan.FromSeconds(8)));
+                Assert.Equal((1, 1), (askedHere, askedThere));
+
+                Ends(Task.Run(() => Listens(relay, peer, theirs, stop.Token)));
+                Assert.True(until(() => ((ICollection)Field(link, "_calls")).Count == 0), "the call did not end");
+                Assert.Equal((1, 1), (askedHere, askedThere));
+            });
+            stop.Cancel();
+        }
+
+        /// <summary>A no on either PC ends a call by code. The line under the field
+        /// keeps the reason, and the relay asks nobody again.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void ANoEndsTheCallByCode_AndTheRelayAsksNobodyAgain(bool saidHere)
+        {
+            int askedHere = 0, askedThere = 0;
+            using var relay = new LocalRelay();
+            using var stop = new CancellationTokenSource();
+            var other = PeerIdentity.Generate();
+            using var host = new LinkServer(other, new PeerTrustStore(), _ => { Interlocked.Increment(ref askedThere); return saidHere; });
+            Assert.True(host.Start(0, IPAddress.Loopback));
+            string code = LinkCode.EncodeSelfContained(null, new IPEndPoint(IPAddress.Loopback, host.Port), other.Fingerprint, DateTimeOffset.UtcNow.AddHours(1));
+            Run((vm, service, link, self, until) =>
+            {
+                Func<PendingPairing, PairingApproval> here = _ => { Interlocked.Increment(ref askedHere); return !saidHere; };
+                typeof(LinkServer).GetField("_approve", Inside).SetValue(link, here);
+                var ui = Dispatcher.CurrentDispatcher;
+                var line = typeof(InputService).GetMethod("FormatLinkStatus", Inside);
+                link.StatusChanged += status => ui.BeginInvoke(() => vm.Dashboard.RemoteLinkStatus = (string)line.Invoke(service, new object[] { status }));
+                var joined = Task.Run(() => OnOneRelay(relay, host, link, code, stop.Token));
+                Assert.True(until(() => joined.IsCompleted) && joined.IsCompletedSuccessfully, joined.Exception?.ToString());
+
+                string failed = string.Format(Strings.Instance.RemoteLink_StatusConnectFailed, "");
+                vm.Dashboard.RemoteLinkStatus = "";
+                Call(service, "OnConnectToPeerRequested", code);
+                Assert.True(until(() => vm.Dashboard.RemoteLinkStatus.StartsWith(failed)), "the call did not end: " + vm.Dashboard.RemoteLinkStatus);
+                long later = Environment.TickCount64 + 1500;
+                until(() => Environment.TickCount64 > later);
+                Assert.Equal((1, 1), (askedHere, askedThere));
+                Assert.StartsWith(failed, vm.Dashboard.RemoteLinkStatus);
+            });
+            stop.Cancel();
+        }
+
+        /// <summary>A no over the relay leaves nothing of the call on either PC. The
+        /// next one asks both again and pairs them.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task ANoOverTheRelay_LeavesTheNextCallFree(bool callerSaysNo)
+        {
+            int askedCaller = 0, askedHost = 0;
+            using var relay = new LocalRelay();
+            using var stop = new CancellationTokenSource();
+            var other = PeerIdentity.Generate();
+            using var host = new LinkServer(other, new PeerTrustStore(), _ => Interlocked.Increment(ref askedHost) > 1 || callerSaysNo);
+            using var caller = new LinkServer(PeerIdentity.Generate(), new PeerTrustStore(), _ => Interlocked.Increment(ref askedCaller) > 1 || !callerSaysNo);
+            Assert.True(host.Start(0, IPAddress.Loopback) && caller.Start(0, IPAddress.Loopback));
+            var rdv = await OnOneRelay(relay, host, caller, LinkCode.EncodeSelfContained(null, new IPEndPoint(IPAddress.Loopback, host.Port),
+                other.Fingerprint, DateTimeOffset.UtcNow.AddHours(1)), stop.Token);
+            Task<bool> Call() => caller.ConnectByCodeRelayAsync(rdv, Array.Empty<RemotePeerDeviceInfo>(), TimeSpan.FromSeconds(8)).WaitAsync(TimeSpan.FromSeconds(20));
+            Assert.False(await Call());
+            Assert.False(caller.HasConnections || host.HasConnections);
+            Assert.True(await Call(), "the next call brought no link");
+            Assert.Equal((2, 2), (askedCaller, askedHost));
+            stop.Cancel();
+        }
+
+        /// <summary>A call that is heard by the code brings its question, and a person
+        /// can take two minutes for it. The next PC that calls is heard
+        /// meanwhile.</summary>
+        [Fact]
+        public void WhileACallByCodeWaitsForItsAnswer_TheNextOneIsHeard()
+        {
+            var dht = new SimDht(nodeCount: 20, seed: 5);
+            using var answered = new ManualResetEventSlim();
+            Run((vm, service, link, self, until) =>
+            {
+                int asked = 0;
+                Func<PendingPairing, PairingApproval> here = _ => { Interlocked.Increment(ref asked); answered.Wait(TimeSpan.FromSeconds(40)); return false; };
+                typeof(LinkServer).GetField("_approve", Inside).SetValue(link, here);
+                service.LanAddress = port => new IPEndPoint(Card, port);
+                Call(service, "StartRemoteLinkInternetLane", self);
+                Assert.True(until(() => vm.Dashboard.HasRemoteLinkMyCode));
+                using var store = dht.NewClient();
+                typeof(InputService).GetField("_dhtStore", Inside).SetValue(service, store);
+                var slot = CodeRendezvous.DeriveSlot(vm.Dashboard.RemoteLinkMyCode);
+                var callers = new LinkServer[2];
+                try
+                {
+                    for (int i = 0; i < callers.Length; i++)
+                    {
+                        var other = PeerIdentity.Generate();
+                        callers[i] = new LinkServer(other, new PeerTrustStore(), _ => true);
+                        Assert.True(callers[i].Start(0, IPAddress.Loopback));
+                        long number = CodeRendezvous.SequenceFor(DateTimeOffset.UtcNow) + i;
+                        byte[] record = CodeRendezvous.EncodeRequest(slot, other.Fingerprint, [new IPEndPoint(IPAddress.Loopback, callers[i].Port)],
+                            DateTimeOffset.UtcNow, number, null, null);
+                        var published = Task.Run(() => store.PublishRawAsync(slot.PublicKey, slot.PrivateKey, slot.Salt, record, number, CancellationToken.None));
+                        Assert.True(until(() => published.IsCompleted) && published.Result.AckCount > 0);
+                        Call(service, "PollCodeRendezvousAsync");
+                        Assert.True(until(() => Volatile.Read(ref asked) == i + 1), $"call {i + 1} was not heard");
+                    }
+                }
+                finally
+                {
+                    answered.Set();
+                    foreach (var caller in callers) caller?.Dispose();
+                }
+            });
+        }
+
         /// <summary>A relay on loopback, which hands each datagram to the client it
         /// names. PadForge reaches a relay by a name, and the test host finds none,
         /// so a client gets its connection here, past the lookup and the
         /// sign-in.</summary>
-        private sealed class LocalRelay : IDisposable
+        internal sealed class LocalRelay : IDisposable
         {
             private readonly TcpListener _door = new(IPAddress.Loopback, 0);
             private readonly ConcurrentDictionary<string, (WebSocket Socket, SemaphoreSlim Gate)> _clients = new();
+            /// <summary>Hears of each datagram, by the key it is from.</summary>
+            internal volatile Action<byte[]> Came = _ => { };
 
             internal LocalRelay() => _door.Start();
 
@@ -379,6 +578,13 @@ namespace PadForge.Tests
                 Set("_recvLoop", typeof(IrohRelayClient).GetMethod("RecvLoopAsync", Inside).Invoke(client, new object[] { life.Token }));
             }
 
+            /// <summary>Loses a client as when its program ends. Nothing that it
+            /// still sends gets through, and nothing gets to it.</summary>
+            internal void Cut(byte[] client)
+            {
+                if (_clients.TryRemove(Convert.ToHexString(client), out var cut)) cut.Socket.Abort();
+            }
+
             /// <summary>A datagram goes in as 4, the key it is for, one byte and the
             /// payload. It comes out as 6 with the key it is from.</summary>
             private async Task Forward(byte[] from, WebSocket socket)
@@ -396,16 +602,17 @@ namespace PadForge.Tests
                             length += part.Count;
                         } while (!part.EndOfMessage);
                         if (part.MessageType == WebSocketMessageType.Close) return;
+                        Came(from);
                         if (frame[0] != 4 || !_clients.TryGetValue(Convert.ToHexString(frame, 1, 32), out var to)) continue;
                         frame[0] = 6;
                         from.CopyTo(frame, 1);
                         await to.Gate.WaitAsync();
                         try { await to.Socket.SendAsync(new ArraySegment<byte>(frame, 0, length), WebSocketMessageType.Binary, true, CancellationToken.None); }
-                        catch (Exception gone) when (gone is WebSocketException or ObjectDisposedException or InvalidOperationException) { }
+                        catch (Exception gone) when (gone is WebSocketException or OperationCanceledException or InvalidOperationException) { }
                         finally { to.Gate.Release(); }
                     }
                 }
-                catch (Exception gone) when (gone is WebSocketException or ObjectDisposedException or IOException) { }
+                catch (Exception gone) when (gone is WebSocketException or OperationCanceledException or ObjectDisposedException or IOException) { }
             }
 
             public void Dispose()

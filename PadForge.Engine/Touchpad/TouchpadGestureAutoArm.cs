@@ -181,8 +181,8 @@ namespace PadForge.Engine.Touchpad
                     if (act == null) continue;
                     // What the activator read takes (ReadActivatorInput in
                     // Step 3): nothing for a Passive layer or one without an
-                    // input of its own, else the input and its second AND
-                    // companion, plus the second input for a Chord and the
+                    // input of its own, else the input and its two AND
+                    // companions, plus the second input for a Chord and the
                     // AND gate for an Axis activator. A kind or mode change
                     // keeps the old fields, which arm nothing.
                     if (!string.IsNullOrEmpty(act.Descriptor)
@@ -190,6 +190,7 @@ namespace PadForge.Engine.Touchpad
                     {
                         any |= Classify(act.Descriptor, ref need);
                         any |= Classify(act.Gate2Descriptor, ref need);
+                        any |= Classify(act.Gate3Descriptor, ref need);
                         switch (act.Kind ?? "Button")
                         {
                             case "Chord":

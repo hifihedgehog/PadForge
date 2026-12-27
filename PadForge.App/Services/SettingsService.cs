@@ -159,7 +159,7 @@ namespace PadForge.Services
             // assignment changes (DeviceService) trigger the motion-rows
             // backfill without each caller needing an instance reference.
             // See AfterMappingSetsRefreshed for context.
-            AfterMappingSetsRefreshed = EnsureMotionRowsForAllSlots;
+            AfterMappingSetsRefreshed = () => EnsureMotionRowsForAllSlots();
 
             // The service toggles author themselves into the active
             // profile on a user change: the head tracking inputs.
@@ -462,7 +462,11 @@ namespace PadForge.Services
                                 {
                                     // CloneDeep copies all properties + mapping arrays
                                     var ps = template.CloneDeep();
+                                    // The file's text on the cleared inputs
+                                    // belongs to these rows, and stays.
+                                    string unmapped = us.UnmappedInputs;
                                     us.SetPadSetting(ps);
+                                    us.UnmappedInputs = unmapped;
                                 }
                             }
 
@@ -718,16 +722,29 @@ namespace PadForge.Services
             => SettingsManager.CreateDefaultPadSetting(ud, _mainVm.Pads[slot].OutputType,
                 _mainVm.Pads[slot].ProfileId, _mainVm.Pads[slot].ExtendedConfig);
 
+        /// <summary>Whether a device on a slot has a motion sensor that the
+        /// slot's motion rows lack: a phone lists its motion once it sends
+        /// some, and a device can be on a slot before it was ever connected.
+        /// The next merge of the sets gives the rows their sources
+        /// (<see cref="AfterMappingSetsRefreshed"/>).</summary>
+        internal bool LacksMotionRows() => EnsureMotionRowsForAllSlots(look: true);
+
         /// <summary>
-        /// Post-load backfill: for every slot, ensure the slot's
+        /// Backfill after the load and after every merge of the sets: for
+        /// every slot, ensure the slot's
         /// <see cref="MappingSet"/> has motion-passthrough rows for every
         /// gyro / accel-capable assigned device. Sony-class slots only.
         /// Idempotent — safe to call multiple times.
         /// </summary>
-        private void EnsureMotionRowsForAllSlots()
+        /// <param name="look">True to change nothing and only learn the
+        /// answer.</param>
+        /// <returns>True when a motion row gets a source it did not
+        /// have.</returns>
+        private bool EnsureMotionRowsForAllSlots(bool look = false)
         {
+            bool added = false;
             var sets = SettingsManager.SlotMappingSets;
-            if (sets == null || _mainVm?.Pads == null) return;
+            if (sets == null || _mainVm?.Pads == null) return false;
 
             UserDevice[] devSnapshot;
             UserSetting[] userSettingsSnapshot;
@@ -741,8 +758,9 @@ namespace PadForge.Services
             }
 
             // Per-guid capability lookup. Devices not currently known
-            // (offline / never enumerated) report no caps and get no row;
-            // they'll be backfilled on the next load after they appear.
+            // (offline / never enumerated) report no caps and get no row.
+            // The device walk after they appear backfills them
+            // (InputService.MapWhatDevicesGained).
             (bool HasGyro, bool HasAccel, bool HasAccelAux, bool HasGyroAux) Caps(Guid guid)
             {
                 foreach (var ud in devSnapshot)
@@ -767,12 +785,13 @@ namespace PadForge.Services
                 }
                 if (devicesForSlot.Count == 0) continue;
 
-                var ms = sets[slot] ?? (sets[slot] = new MappingSet());
+                var ms = sets[slot] ?? (look ? new MappingSet() : (sets[slot] = new MappingSet()));
                 // Valve and SInput profiles on an Extended slot carry an IMU
                 // in their native frame, so their motion rows are backfilled too.
                 bool valveProfile = slotType == VirtualControllerType.Extended
                     && Models2D.NintendoPreviewMap.UsesValveRoles(_mainVm.Pads[slot].ProfileId);
-                MappingSetMigrator.EnsureMotionRows(ms, (int)slotType, valveProfile, devicesForSlot);
+                added |= MappingSetMigrator.EnsureMotionRows(ms, (int)slotType, valveProfile, devicesForSlot, look);
+                if (look) continue;
 
                 // Mirror the row presence into each device's PadSetting
                 // MotionGyro / MotionAccel descriptor fields so the
@@ -813,6 +832,7 @@ namespace PadForge.Services
                     }
                 }
             }
+            return added;
         }
 
         /// <summary>The number of Base motion-row sources in each slot's
@@ -888,9 +908,9 @@ namespace PadForge.Services
                 MappingSet fromXml = (persisted != null && slot < persisted.Length)
                     ? persisted[slot]
                     : null;
-                // Legacy raw-surface targets normalize to the current
-                // "Raw*" grammar before any content decision.
-                MappingSetMigrator.NormalizeRawSurfaceTargets(fromXml);
+                // Old names in the rows become the current ones before any
+                // content decision.
+                MappingSetMigrator.UpgradeStoredRows(fromXml);
 
                 // Content gate lives on the set itself (HasAuthoredContent:
                 // rows, shift activators, menus, authoritative ownership,
@@ -1338,20 +1358,10 @@ namespace PadForge.Services
                         // flag. Nothing read that flag, so every scan below
                         // reported not inverted and the user's own checkbox was
                         // dropped on every save while the engine kept honoring
-                        // the stored value. Seed from the row for those families.
-                        // The scan is a no-op on them.
-                        bool exemptPrimary = PadForge.Engine.Common.Mapping.SourceCoercion
-                            .IsPrefixExemptDescriptor(primaryDesc);
-                        bool inv = exemptPrimary && mapping.IsInverted;
-                        bool half = exemptPrimary && mapping.IsHalfAxis;
-                        string clean = primaryDesc;
-                        if (clean.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                        { inv = true; half = true; clean = clean.Substring(2); }
-                        else if (clean.StartsWith("I", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1])
-                                 && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(clean))
-                        { inv = true; clean = clean.Substring(1); }
-                        else if (clean.StartsWith("H", StringComparison.OrdinalIgnoreCase) && clean.Length > 1 && !char.IsDigit(clean[1]))
-                        { half = true; clean = clean.Substring(1); }
+                        // the stored value. Take it from the row for those families.
+                        string clean = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(primaryDesc, out bool inv, out bool half);
+                        if (PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(primaryDesc))
+                            (inv, half) = (mapping.IsInverted, mapping.IsHalfAxis);
 
                         var primarySource = new MappingSource
                         {
@@ -1384,16 +1394,7 @@ namespace PadForge.Services
                         if (!string.IsNullOrEmpty(mapping.NegSettingName)
                             && !string.IsNullOrEmpty(mapping.NegSourceDescriptor))
                         {
-                            string negRaw = mapping.NegSourceDescriptor;
-                            bool ninv = false, nhalf = false;
-                            string ncl = negRaw;
-                            if (ncl.StartsWith("IH", StringComparison.OrdinalIgnoreCase))
-                            { ninv = true; nhalf = true; ncl = ncl.Substring(2); }
-                            else if (ncl.StartsWith("I", StringComparison.OrdinalIgnoreCase) && ncl.Length > 1 && !char.IsDigit(ncl[1])
-                                     && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(ncl))
-                            { ninv = true; ncl = ncl.Substring(1); }
-                            else if (ncl.StartsWith("H", StringComparison.OrdinalIgnoreCase) && ncl.Length > 1 && !char.IsDigit(ncl[1]))
-                            { nhalf = true; ncl = ncl.Substring(1); }
+                            string ncl = PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(mapping.NegSourceDescriptor, out bool ninv, out bool nhalf);
                             // Negative source: flip Invert relative to
                             // primary's encoded inversion.
                             var negSource = new MappingSource
@@ -1477,6 +1478,8 @@ namespace PadForge.Services
                     row.Sources = rebuiltSources;
                 }
 
+                CarryCardChangesToOtherLayers(ms, padVm, activeMask);
+
                 // Steering Kind reconciliation on the Base layer (#94). The per-mapping
                 // loop above only rebuilds the active layer's rows, but steering Kind must
                 // track the StickConfigItem state on the Base row regardless of which layer
@@ -1531,6 +1534,7 @@ namespace PadForge.Services
             if (!ResolveSteerTarget(padVm, target, out int stickIdx, out bool rowIsY, out string xTarget, out string yTarget))
                 return false;
             bool any = false;
+            List<UserDevice> slotDevices = null;
 
             foreach (var src in row.Sources)
             {
@@ -1557,8 +1561,8 @@ namespace PadForge.Services
                     {
                         string x = GetDeviceAxisDescriptor(padVm, xTarget, src.DeviceGuid, stored);
                         string y = GetDeviceAxisDescriptor(padVm, yTarget, src.DeviceGuid, stored);
-                        src.Descriptor = rowIsY ? OtherStickAxis(x, y, src.DeviceGuid) : x;
-                        src.ParamYDescriptor = rowIsY ? y : OtherStickAxis(y, x, src.DeviceGuid);
+                        src.Descriptor = rowIsY ? OtherStickAxis(x, y, src.DeviceGuid, slot, ref slotDevices) : x;
+                        src.ParamYDescriptor = rowIsY ? y : OtherStickAxis(y, x, src.DeviceGuid, slot, ref slotDevices);
                     }
                     src.ParamWindRangeDeg = cfg.WindRange;
                     src.ParamWindPower = cfg.WindPower;
@@ -1899,6 +1903,74 @@ namespace PadForge.Services
             }
         }
 
+        // The device whose Motion Steering, Gyro Tilt and Flick Stick cards a
+        // page shows, and what they said when they were loaded or when a change
+        // last went to the layers that are not open.
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PadViewModel, Tuple<Guid, List<MappingSource>>>
+            _cardsSaid = new();
+
+        // What the three cards say, as the stamps above write it on an input
+        // that follows each: Motion Steering, Gyro Tilt, Flick Stick.
+        private static List<MappingSource> WhatTheCardsSay(PadViewModel padVm)
+        {
+            var row = new MappingRow
+            {
+                Sources = new List<MappingSource>
+                {
+                    new() { Descriptor = Engine.Common.Mapping.SourceCoercion.MotionLeanDescriptor },
+                    new() { Descriptor = Engine.Common.Mapping.SourceCoercion.GyroTiltXDescriptor },
+                    new() { Descriptor = Engine.Common.Mapping.SourceCoercion.FlickStickRightDescriptor },
+                },
+            };
+            ApplyMotionLeanParamsToRow(row, padVm, padVm.PadIndex);
+            ApplyGyroTiltParamsToRow(row, padVm, padVm.PadIndex);
+            ApplyFlickStickParamsToRow(row, padVm, padVm.PadIndex);
+            return row.Sources;
+        }
+
+        // The card an input follows, by its place in WhatTheCardsSay, or -1.
+        private static int CardOf(MappingSource src)
+            => src == null ? -1
+             : Engine.Common.Mapping.SourceCoercion.IsMotionLeanDescriptor(src.Descriptor)
+               || Engine.Common.Mapping.SourceCoercion.IsMotionLeanAuxDescriptor(src.Descriptor) ? 0
+             : Engine.Common.Mapping.SourceCoercion.IsGyroTiltDescriptor(src.Descriptor) ? 1
+             : Engine.Common.Mapping.SourceCoercion.IsFlickStickDescriptor(src.Descriptor) ? 2 : -1;
+
+        // The three cards belong to the device and not to a layer. The stamps
+        // above write them on the open layer's rows, and a value the user
+        // changes goes from here to the device's inputs on every other layer.
+        // A value he leaves alone is not written there: an import gives each
+        // layer its own. The rows are live on the poll thread, so copies of the
+        // sources take the values and the row takes the finished list in one
+        // reference assignment, as the open layer's rows do.
+        private static void CarryCardChangesToOtherLayers(MappingSet set, PadViewModel padVm, string openLayer)
+        {
+            if (!_cardsSaid.TryGetValue(padVm, out var last)) return;
+            bool Follows(MappingSource src) => CardOf(src) >= 0 && (string.IsNullOrEmpty(src.DeviceGuid)
+                || (Guid.TryParse(src.DeviceGuid, out var device) && device == last.Item1));
+            var rows = set.Rows.Where(r => r?.Sources != null
+                && !string.Equals(r.LayerMask ?? "Base", openLayer, StringComparison.Ordinal)
+                && r.Sources.Any(Follows)).ToList();
+            if (rows.Count == 0) return;
+
+            var now = WhatTheCardsSay(padVm);
+            var changed = now.Select((card, i) => typeof(MappingSource).GetProperties()
+                .Where(p => p.CanWrite && !Equals(p.GetValue(card), p.GetValue(last.Item2[i]))).ToArray()).ToArray();
+            if (changed.All(values => values.Length == 0)) return;
+            _cardsSaid.AddOrUpdate(padVm, Tuple.Create(last.Item1, now));
+            foreach (var row in rows)
+            {
+                if (!row.Sources.Any(src => Follows(src) && changed[CardOf(src)].Length > 0)) continue;
+                row.Sources = row.Sources.Select(src =>
+                {
+                    if (!Follows(src)) return src;
+                    var copy = src.Clone();
+                    foreach (var value in changed[CardOf(src)]) value.SetValue(copy, value.GetValue(now[CardOf(src)]));
+                    return copy;
+                }).ToList();
+            }
+        }
+
         /// <summary>Loads the Flick Stick card fields (#225) from a device's
         /// PadSetting extended mappings into the VM. When the card was never
         /// stored for this device ("FlickStickDots" absent) and the slot's
@@ -1907,7 +1979,10 @@ namespace PadForge.Services
         /// surfaces instead of defaults (and the next save persists it).
         /// One body shared by the startup load (LoadPadSettings) and the
         /// device-switch load (InputService.LoadPadSettingToViewModel) so
-        /// the two legs cannot drift.</summary>
+        /// the two legs cannot drift.
+        /// <para>Both legs load the Motion Steering and Gyro Tilt cards before
+        /// this one, so what all three say is kept here as the start of the
+        /// user's changes (<see cref="CarryCardChangesToOtherLayers"/>).</para></summary>
         internal static void LoadFlickStickCard(PadViewModel padVm, PadSetting ps, Guid deviceGuid = default)
         {
             if (padVm == null || ps == null) return;
@@ -1934,6 +2009,7 @@ namespace PadForge.Services
                     padVm.FlickSmoothing = seed.ParamFlickSmooth;
                     padVm.FlickOnEngage = seed.ParamFlickOnEngage;
                     padVm.FlickRotationOffset = seed.ParamFlickRotationOffsetDeg;
+                    _cardsSaid.AddOrUpdate(padVm, Tuple.Create(deviceGuid, WhatTheCardsSay(padVm)));
                     return;
                 }
             }
@@ -1950,6 +2026,7 @@ namespace PadForge.Services
             padVm.FlickSmoothing = D("FlickStickSmoothing", -1);
             padVm.FlickOnEngage = ps.GetRawMapping("FlickStickOnEngage") == "1";
             padVm.FlickRotationOffset = D("FlickStickRotationOffset", 0);
+            _cardsSaid.AddOrUpdate(padVm, Tuple.Create(deviceGuid, WhatTheCardsSay(padVm)));
         }
 
         /// <summary>Writes the Flick Stick card fields (#225) into a device's
@@ -2051,12 +2128,16 @@ namespace PadForge.Services
 
         // The stick's other direction, which a steering mode turns with as well. The row it is
         // mapped on may be cleared, since winding the stick moves that one too, or hold a
-        // trigger or a button. The stick's own axis is read then.
-        private static string OtherStickAxis(string onItsRow, string steered, string deviceGuid)
+        // trigger or a button. The stick's own axis is read then. Whether an axis is a trigger
+        // is up to the device it is read on, and for "(Any Device)" that is each one on the slot.
+        private static string OtherStickAxis(string onItsRow, string steered, string deviceGuid, int slot,
+            ref List<UserDevice> slotDevices)
         {
-            if (Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(onItsRow) >= 0
-                && !InputManager.AxisRestsAtZero(onItsRow, Guid.TryParse(deviceGuid, out var g) ? SettingsManager.FindDeviceByInstanceGuid(g) : null))
-                return onItsRow;
+            if (Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(onItsRow) >= 0)
+            {
+                InputService.RestsOn(onItsRow, deviceGuid, slot, ref slotDevices, out bool atZero, out _);
+                if (!atZero) return onItsRow;
+            }
             string other = Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(steered) switch
             {
                 0 => "Gamepad LeftStickY", 1 => "Gamepad LeftStickX",
@@ -2087,14 +2168,7 @@ namespace PadForge.Services
         // Strips a leading I / H / IH inversion prefix off a source descriptor, matching
         // the primary-source cleaning above; steering reads the bare axis.
         internal static string StripSourcePrefix(string d)
-        {
-            if (string.IsNullOrEmpty(d)) return "";
-            if (d.StartsWith("IH", StringComparison.OrdinalIgnoreCase)) return d.Substring(2);
-            if (d.StartsWith("I", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1])
-                && !PadForge.Engine.Common.Mapping.SourceCoercion.IsPrefixExemptDescriptor(d)) return d.Substring(1);
-            if (d.StartsWith("H", StringComparison.OrdinalIgnoreCase) && d.Length > 1 && !char.IsDigit(d[1])) return d.Substring(1);
-            return d;
-        }
+            => PadForge.Engine.Common.Mapping.SourceCoercion.StripLegacyPrefix(d, out _, out _);
 
         /// <summary>Post-refresh hook wired by the SettingsService instance
         /// constructor so static callers of <see cref="RefreshMappingSetsFromLegacy"/>
@@ -2351,9 +2425,9 @@ namespace PadForge.Services
                 var rebuilt = BuildOneSlotFromLegacy(slot);
                 var current = sets[slot];
                 // Idempotent legacy-grammar belt: whatever lane a set
-                // arrived through (paste, import, old profile), its
-                // raw-surface targets read as current grammar here.
-                MappingSetMigrator.NormalizeRawSurfaceTargets(current);
+                // arrived through (paste, import, old profile), its rows
+                // read as current grammar here.
+                MappingSetMigrator.UpgradeStoredRows(current);
 
                 // Devices currently assigned to this slot (lowercase
                 // GUID strings) — used to drop sources for devices
@@ -3661,9 +3735,7 @@ namespace PadForge.Services
                     cfg.PovCount = cfgData.PovCount;
                     cfg.ButtonCount = cfgData.ButtonCount;
                     cfg.OemNameOverride = cfgData.OemNameOverride;
-                    cfg.ProductString = cfgData.ProductString ?? string.Empty;
-                    cfg.VendorId = cfgData.VendorId;
-                    cfg.ProductId = cfgData.ProductId;
+                    cfg.TakeStoredIdentity(cfgData, HMaestroProfileCatalog.GetProfileById(_mainVm.Pads[idx].ProfileId));
                     cfg.Customize = cfgData.Customize;
                     cfg.ForceFeedbackEnabled = cfgData.ForceFeedbackEnabled;
                 }
@@ -4435,11 +4507,13 @@ namespace PadForge.Services
         /// <summary>
         /// Populates pad ViewModels with macros from serialized data.
         /// </summary>
-        internal void LoadMacros(MacroData[] macros)
+        internal void LoadMacros(MacroData[] macros, bool keepSounds = false)
         {
             // Macro sounds are keyed to the MacroItem objects being replaced;
-            // a looping sound would have no owner left to stop it.
-            PadForge.Common.Input.SoundMacroService.StopAll();
+            // a looping sound would have no owner left to stop it. When the
+            // controllers only close up, InputManager.HandHoldsOver gives each
+            // one to the macro made anew.
+            if (!keepSounds) PadForge.Common.Input.SoundMacroService.StopAll();
 
             // Clear existing macros on all pads.
             foreach (var pad in _mainVm.Pads)
@@ -4553,6 +4627,7 @@ namespace PadForge.Services
                 SourceDeviceGuid = Guid.TryParse(ad.SourceDeviceGuid, out var devGuid)
                     ? devGuid : Guid.Empty,
                 SourceDeviceAxisIndex = ad.SourceDeviceAxisIndex,
+                SourceDeviceAxisRest = ad.SourceDeviceAxisRest,
                 ProcessName = ad.ProcessName ?? "",
                 VolumeLimit = ad.VolumeLimit > 0 ? ad.VolumeLimit : 100,
                 MouseSensitivity = ad.MouseSensitivity > 0 ? ad.MouseSensitivity : 10f,
@@ -5018,7 +5093,10 @@ namespace PadForge.Services
                         PadSettingChecksum = ps.PadSettingChecksum,
                         BlissBoxOwed = us.BlissBoxOwed,
                         BlissBoxKeptTargets = us.BlissBoxKeptTargets,
+                        BlissBoxMappedFor = us.BlissBoxMappedFor,
                         DualShock3PressureOwed = us.DualShock3PressureOwed,
+                        AutoMappedInputs = us.AutoMappedInputs,
+                        UnmappedInputs = us.UnmappedInputs,
                     });
 
                     if (seen.Add(ps.PadSettingChecksum))
@@ -6172,6 +6250,7 @@ namespace PadForge.Services
                 SourceDeviceGuid = a.SourceDeviceGuid != Guid.Empty
                     ? a.SourceDeviceGuid.ToString("N") : null,
                 SourceDeviceAxisIndex = a.SourceDeviceAxisIndex,
+                SourceDeviceAxisRest = a.SourceDeviceAxisRest,
                 ProcessName = a.ProcessName,
                 VolumeLimit = a.VolumeLimit,
                 MouseSensitivity = a.MouseSensitivity,
@@ -6712,7 +6791,6 @@ namespace PadForge.Services
             {
                 padVm.ResetAllSettings();
                 InputService.LoadPadSettingIntoViewModel(padVm, new Engine.Data.PadSetting());
-                padVm.SoundMasterVolume = 100;
                 // In place, never by instance replacement: MainWindow's
                 // MarkDirty autosave hook subscribes to these objects'
                 // PropertyChanged once at startup, and replacing them
@@ -8145,7 +8223,8 @@ namespace PadForge.Services
         public bool ShouldSerializeProblemRecordingKeepLastMinute() => ProblemRecordingKeepLastMinute;
 
         /// <summary>A problem recording writes a keyboard's letter and
-        /// number keys that no mapping and no macro reads as one key (#600).
+        /// number keys that no mapping, no macro and no other setting reads
+        /// as one key (#600).
         /// Written only while on.</summary>
         [XmlElement]
         public bool ProblemRecordingHideTypedKeys { get; set; }
@@ -9235,6 +9314,12 @@ namespace PadForge.Services
         [XmlElement]
         public int SourceDeviceAxisIndex { get; set; }
 
+        /// <summary>The end the source axis rests at (-1 low, 1 high, 0 neither). Left out at 0, the
+        /// value of a step saved without it.</summary>
+        [XmlElement]
+        [System.ComponentModel.DefaultValue(0)]
+        public int SourceDeviceAxisRest { get; set; }
+
         /// <summary>Process name for AppVolume action (e.g., "firefox", "spotify").</summary>
         [XmlElement]
         public string ProcessName { get; set; }
@@ -10098,11 +10183,26 @@ namespace PadForge.Services
         [XmlArrayItem("Target")]
         public string[] BlissBoxKeptTargets { get; set; }
 
+        /// <summary>The controller this assignment's rows were last made for
+        /// (<see cref="UserSetting.BlissBoxMappedFor"/>).</summary>
+        [XmlElement]
+        public string BlissBoxMappedFor { get; set; }
+
         /// <summary>This assignment's plain DualShock 3 pressure fill is owed
         /// (<see cref="UserSetting.DualShock3PressureOwed"/>).</summary>
         [XmlElement]
         [System.ComponentModel.DefaultValue(false)]
         public bool DualShock3PressureOwed { get; set; }
+
+        /// <summary>The inputs this assignment's automatic rows were made
+        /// over (<see cref="UserSetting.AutoMappedInputs"/>).</summary>
+        [XmlElement]
+        public string AutoMappedInputs { get; set; }
+
+        /// <summary>What the user cleared of this assignment's automatic rows
+        /// (<see cref="UserSetting.UnmappedInputs"/>).</summary>
+        [XmlElement]
+        public string UnmappedInputs { get; set; }
     }
 
     /// <summary>

@@ -506,6 +506,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Tazony ny 60 segondra farany</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Tehirizo ny 60 segondra farany</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Soraty ho bokotra iray ny litera sy isa voasoratra</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Ny fandraketana dia manoratra ho bokotra iray ny bokotra litera sy isa tsy vakin'ny mapping, macro na fikirakirana hafa, ary samy soratana amin'ny fotoany avy ny fanindriana tsirairay. Ny bokotra hafa rehetra, sy ny bokotra rehetra vakin'ny mapping, macro na fikirakirana hafa, dia soratana araka ny nanindriana azy.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Izay horaketina, ny 60 segondra farany, litera voasoratra</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Tehirizo ny toe-javatra ankehitriny</value></data>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log eo akaikin'ny PadForge.exe, izay azonao vakiana any.</value></data>
@@ -1512,7 +1513,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Izay voatsindry mafy kokoa amin'i A na B, miaraka amin'ny famantarany</value></data>
   <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Fidio ny loharano avy amin'ny fitaovana rehetra nomena an'ity slot ity.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Lalana mifanohitra</value></data>
-  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ny lalana miabo (+) amin'ity axe stick ity ihany no misy mapping. Tsindrio raha hanampy loharano faharoa mivadika ho an'ny lalana miiba (−).</value></data>
+  <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Lalana iray ihany amin'ity andalana ity no misy mapping. Tsindrio raha hanampy io fampidirana io ihany indray ho an'ny lalana mifanohitra.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Loharano voalohany</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Loharano faharoa</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Loharano fahatelo</value></data>
@@ -6120,7 +6121,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsy misy efijery</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tsy misy efijery mifandray amin'ny {0}.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsy misy sary</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Tsy afaka nanao encodage an'ny sary ny {0}. Raha édition N an'ny Windows no ao aminy, dia apetraho any ny Media Feature Pack.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Tsy afaka namorona ny sary ny {0}. Raha édition N an'ny Windows no ao aminy, dia apetraho any ny Media Feature Pack.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>Nifarana ny sary</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tsy afaka mampiseho azy ity PC ity</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Tsy mandeha eto ny décodeur an'ny Windows ho an'ny vidéo H.264. Raha édition N an'ny Windows ity, dia apetraho ny Media Feature Pack.</value></data>

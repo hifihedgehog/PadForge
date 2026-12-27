@@ -37,8 +37,9 @@ namespace PadForge.Common.Input
             for (int slot = 0; slot < MaxPads; slot++)
                 hadAngle |= Interlocked.Exchange(ref _steeringAngleFrames[slot], 0) != 0;
             if (!hadAngle) return;
-            // Focus suspension skips Step 2. Revisit its existing writer once
-            // with the cue cleared, while preserving other feedback sources.
+            // No pass follows this one, so Step 2's writer is visited once with
+            // the cue cleared. An idle engine's devices keep their other
+            // feedback. In the focus suspension the writer ends all of it.
             var devices = SettingsManager.UserDevices;
             if (devices == null) return;
             lock (devices.SyncRoot)

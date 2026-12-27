@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Конфигурирајте ги ефектите на повратна реакција на тригерите на доделениот физички DualSense. Ефектите на тригерите од играта или од мод за игра се проследуваат автоматски. Поставките тука додаваат кориснички слој што работи кога ниту едното не запишува.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Конфигурирајте ги ефектите на повратна реакција на тригерите на силовите тригери на овој контролер. Ефектите на тригерите од играта на виртуелен DualSense или од мод за игра се пуштаат автоматски. Поставките тука додаваат кориснички слој што работи кога ниту едното не запишува.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Конфигурирајте ги ефектите на повратна реакција на тригерите на овој контролер. Неговите тригери вибрираат и не се спротивставуваат, па секој ефект се пушта како вибрација што го следи она што го прави ефектот: налет каде тригерот попушта и напнување со отпуштање за лак. Ефектите на тригерите од играта на виртуелен DualSense или од мод за игра се пуштаат автоматски. Поставките тука додаваат кориснички слој што работи кога ниту едното не запишува.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Конфигурирајте ги ефектите на повратна реакција на тригерите на овој контролер. Неговите тригери немаат мотори, па секој ефект го пушта рачката на истата страна: удар таму каде што тригерот попушта, ситни чукања додека повлекувате против отпор, вибрација со сопствената фреквенција на ефектот. Ефектите на тригерите од играта на виртуелен DualSense се пуштаат автоматски. Поставките тука додаваат кориснички слој што работи кога играта не запишува.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Палки</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Мртви зони, анти-мртви зони, криви на осетливост и калибрација на поместувањето на центарот за секоја палка. Секој дел подолу се однесува на една аналогна палка на активниот излез. Проширените профили можат да имаат до четири палки. Стандардните гејмпади имаат две.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Тригери</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Вибрација во повеќе позиции</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Опсег</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Јачина</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Јачина на ефектите на тригерите</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Колку силно рачките ги пуштаат ефектите на тригерите, како оние од играта, така и оние поставени тука. На 0% не пуштаат ниту еден.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Фреквенција (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Без отпор. Тригерот се чувствува нормално.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Постојан отпор од почетната позиција до целосно притиснато. „Јачина“ одредува колку силно тригерот турка назад.</value></data>
@@ -3737,6 +3740,8 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Лев мотор</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Десен мотор</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Замени ги левиот и десниот мотор</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Рамномерни вибрации</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Рачките ги пуштаат вибрациите од играта како рамномерни тонови, заедно со нејзината хаптика. Кога ова е исклучено, се пуштаат сопствените вибрации на контролерот, а тие ја замолчуваат хаптиката на рачката чиј мотор мирува.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Спои ги вибрациите на тригерите со главните мотори</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Овој контролер нема мотори во тригерите, па вибрациите од игрите што користат импулсни тригери на Xbox не би се чувствувале. Наместо тоа, спојте го секој канал на тригер со главниот мотор на истата страна.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Тестирај вибрации</value></data>
@@ -4421,10 +4426,12 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Спушти ги за октава</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Граница на тонот</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Пуштај ја хаптиката на DualSense на овој контролер</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Кога играта го управува овој слот како виртуелен DualSense со изработен хаптички звук, таа патека се пушта на актуаторите на овој контролер. Steam Controller 2026 преку USB или неговиот приемник и Flydigi Apex 6 Pro ја пуштаат самата патека. Секој друг контролер, како и тој Steam Controller преку Bluetooth, добива тонови изведени од звукот, кои го приближуваат чувството што го замислил дизајнерот, но не го репродуцираат точно.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Кога играта го управува овој слот како виртуелен DualSense со изработен хаптички звук, таа патека се пушта на актуаторите на овој контролер. Steam Controller 2026 на овој компјутер и Flydigi Apex 6 Pro ја пуштаат самата патека. Секој друг контролер добива тонови изведени од звукот, кои го приближуваат чувството што го замислил дизајнерот, но не го репродуцираат точно.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Засилување на хаптиката</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Нископропусна гранична фреквенција на актуаторот</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Го држи хаптичкото емитување на Steam Controller под оваа фреквенција, за таблите да вибрираат наместо звучно да пуштаат звук. Околу 250 Hz актуаторите почнуваат да се слушаат. Зголемете ја за поостри детали, намалете ја за потивко играње.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Гранична фреквенција на хаптиката</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ја држи хаптиката од играта на овој контролер под оваа фреквенција. На 3600 Hz се пушта цела. Намалете ја ако рачките повеќе ги слушате отколку што ги чувствувате.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Гранична фреквенција на звукот</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ги држи звуците што PadForge ги пушта на овој контролер, своите и оние од овој компјутер, под оваа фреквенција, за рачките да вибрираат наместо звучно да пуштаат звук. Околу 250 Hz актуаторите почнуваат да се слушаат. Зголемете ја за поостри детали, намалете ја за потивко играње.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Тоновите над оваа фреквенција се отсекуваат или спуштаат. Стандардните 800 Hz ги задржуваат вибрациите од мотори и удари, а ги фаќаат високите писоци.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Ресетирај ги високите тонови</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Ресетирај ја границата на тонот</value></data>
@@ -5940,7 +5947,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Прекинувањето на Bluetooth-врската преку IOCTL од хостот, скриените ординали на XInput за исклучување и можности, и стандардните вредности за вибрацијата на тригерите на DualSense. Прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Референци за протоколот на Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптичките чукања при лизгање, појачувањата на чукањето и кликот на допирната површина и на која површина го пушта секоја хаптичка команда, битовите за копчињата во извештајот 0x42, командата за исклучување и релето на приемникот, прочитани од libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не се испорачува GPL- или AGPL-код.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Хаптичките чукања при лизгање, појачувањата на чукањето и кликот на допирната површина и на која површина го пушта секоја хаптичка команда, како контролерот од 2026 година го складира и пушта својот хаптички поток, битовите за копчињата во извештајот 0x42, командата за исклучување и релето на приемникот, прочитани од libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) и SteamlessController (MIT). Само документација, не се испорачува GPL- или AGPL-код.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Шесте облици на мртви зони, од Minimuino. GFDL-1.3-or-later и GPL-3.0-or-later, прочитано само како документација, не се испорачува GPL-код.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

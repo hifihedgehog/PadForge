@@ -967,6 +967,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Ìmìtìtì ipò púpọ̀</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Ìwọ̀n</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Agbára</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Agbára ipa tírígà</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Bí àwọn ìdìmú ṣe ń ṣe àwọn ipa tírígà lágbára tó, ti eré àti àwọn tí a ṣètò níbí. Ní 0%, wọn kì í ṣe ìkankan.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Kò sí ìdènà. Tírígà rí bí ó ṣe máa ń rí.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Ìdènà tí kò yípadà láti ipò ìbẹ̀rẹ̀ títí dé títẹ̀ pátápátá. Agbára ń ṣètò bí tírígà ṣe ń tì padà tó.</value></data>
   <data name="Pad_AT_Slope_Tooltip" xml:space="preserve"><value>Ìdènà ń pọ̀ sí i láti fífúyẹ́ ní ipò ìbẹ̀rẹ̀ dé kíkún ní ipò ìparí. Lẹ́yìn ipò ìparí, tírígà máa dúró ní agbára tí ó ga jù.</value></data>
@@ -2091,6 +2093,8 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Mọ́tò òsì</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Mọ́tò ọ̀tún</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Pààrọ̀ mọ́tò òsì àti ọ̀tún</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Ìmìtìtì tí kò dáwọ́ dúró</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Àwọn ìdìmú ń ṣe ìmìtìtì eré gẹ́gẹ́ bí ohùn tí kò dáwọ́ dúró, pẹ̀lú haptics rẹ̀ lẹ́ẹ̀kan náà. Nígbà tí èyí bá wà ní pípa, ìmìtìtì ẹ̀rọ ìdarí náà fúnra rẹ̀ ni ó ń ṣiṣẹ́, ó sì ń pa haptics lẹ́nu mọ́ lórí ìdìmú tí mọ́tò rẹ̀ kò bá yí.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Dán ìmìtìtì wò</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Ìṣiṣẹ́ mọ́tò</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Lo agbára tí kò yípadà</value></data>
@@ -2472,7 +2476,12 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Audio_ToneFilter_Cut" xml:space="preserve"><value>Gé wọn kúrò</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Ààlà ohùn</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Mú haptics DualSense dún lórí ẹ̀rọ ìdarí yìí</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Nígbà tí eré kan bá ń darí àyè yìí gẹ́gẹ́ bí DualSense àfarawé pẹ̀lú ohùn haptic tí a ṣe fún eré náà, mú ohùn náà dún lórí àwọn actuator ẹ̀rọ ìdarí yìí. Steam Controller 2026 tí ó so mọ́ PC yìí àti Flydigi Apex 6 Pro ń mú ohùn náà gan-an dún. Gbogbo ẹ̀rọ ìdarí míràn ń gba àwọn ohùn tí a mú jáde láti inú rẹ̀, tí ó sún mọ́ ìmọ̀lára tí olùṣe rẹ̀ fẹ́ ṣùgbọ́n tí kì í ṣe ọ̀kan náà gan-an.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Agbára haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Ààlà haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ó ń jẹ́ kí haptics eré lórí ẹ̀rọ ìdarí yìí wà ní ìsàlẹ̀ frequency yìí. Ní 3600 Hz, wọ́n ń ṣiṣẹ́ ní kíkún. Dín in kù bí o bá ń gbọ́ ohùn àwọn ìdìmú ju bí o ṣe ń mọ ìmìtìtì wọn lára lọ.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ààlà ohùn</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ó ń jẹ́ kí àwọn ohùn tí PadForge ń mú dún lórí ẹ̀rọ ìdarí yìí, tirẹ̀ àti ti PC yìí, wà ní ìsàlẹ̀ frequency yìí, kí àwọn ìdìmú lè máa mì dípò kí wọ́n máa mú ohùn tí a ń gbọ́ jáde. Ní nǹkan bí 250 Hz, a bẹ̀rẹ̀ sí í gbọ́ ohùn àwọn actuator náà. Gbé e sókè fún kúlẹ̀kúlẹ̀ tí ó hàn kedere, dín in kù kí ó lè dákẹ́ sí i.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Tún ohùn gíga tò</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Tún ààlà ohùn tò</value></data>
   <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge kò ní ọ̀nà sí agbóhùnsókè lórí ẹ̀rọ tí a yàn nípasẹ̀ ìsopọ̀ yìí. Àwọn ohùn macro fún pad yìí ń dún lórí ìjáde ohùn àìyípadà ti sístẹ́mù.</value></data>
@@ -3460,7 +3469,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí ìlànà Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Àwọn tick haptic swipe, agbára tick àti click touchpad àti pádì tí àṣẹ haptic kọ̀ọ̀kan ń dún lé lórí, àwọn bit bọ́tìnnì report 0x42, àṣẹ ìpanápá, àti relay dongle, tí a kà láti libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), àti SteamlessController (MIT). Ìwé àlàyé nìkan, kò sí kóòdù GPL tàbí AGPL kankan tí a fi sínú rẹ̀.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Àwọn tick haptic swipe, agbára tick àti click touchpad àti pádì tí àṣẹ haptic kọ̀ọ̀kan ń dún lé lórí, bí ẹ̀rọ ìdarí 2026 ṣe ń tọ́jú ìṣàn haptics rẹ̀ tí ó sì ń mú un ṣiṣẹ́, àwọn bit bọ́tìnnì report 0x42, àṣẹ ìpanápá, àti relay dongle, tí a kà láti libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), àti SteamlessController (MIT). Ìwé àlàyé nìkan, kò sí kóòdù GPL tàbí AGPL kankan tí a fi sínú rẹ̀.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Àwọn ìrísí deadzone mẹ́fà, láti ọwọ́ Minimuino. GFDL-1.3-or-later àti GPL-3.0-or-later, a kà á gẹ́gẹ́ bí ìwé àlàyé nìkan, kò sí kóòdù GPL kankan nínú rẹ̀.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5575,4 +5584,5 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Opens On ló ń pinnu bí títẹ̀ rẹ̀ ṣe ń ṣí àkójọ àṣàyàn tí ó sì ń pa á dé, nígbà náà Darí pẹ̀lú kàn ń gbé àmì ìfihàn kiri ni. Nígbà tí Ṣí pẹ̀lú bá ṣófo, ìlà ọ̀rọ̀ tí ó wà nísàlẹ̀ rẹ̀ ń sọ ohun tí ó ń ṣí àkójọ àṣàyàn.</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ṣí pẹ̀lú</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Ìgbéwọlé kan náà ló ń pa pátákó ìtẹ̀wé dé, àyàfi tí ìdarí pátákó ìtẹ̀wé kan bá ń lò ó pẹ̀lú. Tí ó bá ṣófo, pátákó ìtẹ̀wé kò ní ìgbéwọlé tirẹ̀ tí ó ń ṣí i.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Ṣètò àwọn ipa ìdáhùn tírígà lórí ẹ̀rọ ìdarí yìí. Àwọn tírígà rẹ̀ kò ní mọ́tò, nítorí náà ìdìmú tí ó wà ní ẹ̀gbẹ́ kan náà ni ó ń ṣe ipa kọ̀ọ̀kan: ìmìtìtì líle kúkúrú kan níbi tí ìdènà tírígà ti já, àwọn ìmìtìtì kéékèèké nígbà tí o bá ń fà á lòdì sí ìdènà, àti ìmìtìtì tí ó ní frequency tirẹ̀. Àwọn ipa tírígà láti inú eré lórí DualSense àfarawé ń ṣiṣẹ́ fúnra wọn. Ètò níbí ń ṣàfikún ìpele tí o ṣètò fúnra rẹ, tí ó máa ṣiṣẹ́ nígbà tí eré náà kò bá kọ.</value></data>
 </root>

@@ -1898,6 +1898,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>පවරා ඇති භෞතික DualSense මත ට්‍රිගර ප්‍රතිපෝෂණ ප්‍රයෝග වින්‍යාස කරන්න. ක්‍රීඩාවකින් හෝ ක්‍රීඩා මොඩ් එකකින් එන ට්‍රිගර ප්‍රයෝග ස්වයංක්‍රීයව යොමු කෙරේ. මෙහි සැකසීම්, ඒ දෙකෙන් කිසිවක් ලියන්නේ නැති විට ක්‍රියාත්මක වන පරිශීලක-වින්‍යාසගත ස්ථරයක් එක් කරයි.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>මෙම පාලකයේ බල ට්‍රිගර මත ට්‍රිගර ප්‍රතිපෝෂණ ප්‍රයෝග වින්‍යාස කරන්න. අතථ්‍ය DualSense එකක් මත ක්‍රීඩාවකින් හෝ ක්‍රීඩා මොඩ් එකකින් එන ට්‍රිගර ප්‍රයෝග ස්වයංක්‍රීයව වාදනය වේ. මෙහි සැකසීම්, ඒ දෙකෙන් කිසිවක් ලියන්නේ නැති විට ක්‍රියාත්මක වන පරිශීලක-වින්‍යාසගත ස්ථරයක් එක් කරයි.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>මෙම පාලකය මත ට්‍රිගර ප්‍රතිපෝෂණ ප්‍රයෝග වින්‍යාස කරන්න. එහි ට්‍රිගර කම්පනය වන නමුත් ප්‍රතිරෝධය නොදක්වයි, එබැවින් සෑම ප්‍රයෝගයක්ම එය කරන දේ අනුගමනය කරන කම්පනයක් ලෙස වාදනය වේ: ට්‍රිගරයක් බිඳෙන තැන හදිසි ස්පන්දනයක්, දුන්නක් සඳහා ක්‍රමයෙන් වැඩිවීමක් සහ මුදාහැරීමක්. අතථ්‍ය DualSense එකක් මත ක්‍රීඩාවකින් හෝ ක්‍රීඩා මොඩ් එකකින් එන ට්‍රිගර ප්‍රයෝග ස්වයංක්‍රීයව වාදනය වේ. මෙහි සැකසීම්, ඒ දෙකෙන් කිසිවක් ලියන්නේ නැති විට ක්‍රියාත්මක වන පරිශීලක-වින්‍යාසගත ස්ථරයක් එක් කරයි.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>මෙම පාලකයේ ට්‍රිගර ප්‍රතිපෝෂණ ප්‍රයෝග වින්‍යාස කරන්න. එහි ට්‍රිගරවල මෝටර නැත. එබැවින් එක් එක් ප්‍රයෝගය වාදනය කරන්නේ ට්‍රිගරය ඇති පැත්තේම ග්‍රිප් එකයි: ට්‍රිගරයේ ප්‍රතිරෝධය බිඳී යන තැනදී කෙටි ගැස්සීමක්, ඔබ ප්‍රතිරෝධයට එරෙහිව අදින අතරතුර කුඩා ටික්, සහ ප්‍රයෝගයේම සංඛ්‍යාතයෙන් කම්පනයක්. අතථ්‍ය DualSense එකක් මත ක්‍රීඩාවකින් එන ට්‍රිගර ප්‍රයෝග ස්වයංක්‍රීයව වාදනය වේ. මෙහි සැකසීම්, ක්‍රීඩාව ලියන්නේ නැති විට ක්‍රියාත්මක වන පරිශීලක-වින්‍යාසගත ස්ථරයක් එක් කරයි.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ස්ටික්</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>එක් එක් ස්ටික් සඳහා ඩෙඩ්සෝන්, ප්‍රති-ඩෙඩ්සෝන්, සංවේදීතා වක්‍ර සහ මධ්‍ය ඕෆ්සෙට් ක්‍රමාංකනය. පහත සෑම කොටසක්ම සක්‍රිය ප්‍රතිදානයේ එක් ඇනලොග් ස්ටික් එකක් ඉලක්ක කරයි. විස්තෘත පැතිකඩවලට ස්ටික් හතරක් දක්වා තිබිය හැක. සම්මත ගේම්පෑඩවල ස්ටික් දෙකක් ඇත.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ට්‍රිගර</value></data>
@@ -1929,6 +1930,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>බහු-ස්ථාන කම්පනය</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>පරාසය</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>ශක්තිය</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ට්‍රිගර ප්‍රයෝග ශක්තිය</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>ග්‍රිප් ට්‍රිගර ප්‍රයෝග වාදනය කරන ශක්තිය. එය ක්‍රීඩාවකින් එන ප්‍රයෝගවලට මෙන්ම මෙහි සකසා ඇති ඒවාටද අදාළ වේ. 0% දී ග්‍රිප් කිසිදු ට්‍රිගර ප්‍රයෝගයක් වාදනය නොකරයි.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>සංඛ්‍යාතය (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>ප්‍රතිරෝධයක් නැත. ට්‍රිගරය සාමාන්‍ය ලෙස දැනේ.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ආරම්භක ස්ථානයේ සිට සම්පූර්ණයෙන් එබූ තෙක් නියත ප්‍රතිරෝධය. ට්‍රිගරය කොතරම් තදින් ආපසු තල්ලු කරනවාද යන්න ශක්තිය මඟින් සකසයි.</value></data>
@@ -3618,6 +3621,8 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>වම් මෝටරය</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>දකුණු මෝටරය</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>වම් සහ දකුණු මෝටර මාරු කරන්න</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ඒකාකාර කම්පනය</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ග්‍රිප් ක්‍රීඩාවක කම්පනය ඒකාකාර නාද ලෙස, එහි හැප්ටික්ස් සමඟ එකවර වාදනය කරයි. මෙය අක්‍රිය විට පාලකයේම කම්පනය වාදනය වන අතර, මෝටරය නිශ්චලව පවතින ග්‍රිප් එකක හැප්ටික්ස් එයින් නිහඬ වේ.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ට්‍රිගර කම්පනය ප්‍රධාන මෝටරවලට ඒකාබද්ධ කරන්න</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>මෙම පාලකයේ ට්‍රිගර මෝටර නැත, එබැවින් Xbox ආවේග ට්‍රිගර භාවිත කරන ක්‍රීඩාවල කම්පනය නොදැනේ. ඒ වෙනුවට එක් එක් ට්‍රිගර නාලිකාව එම පැත්තේම ප්‍රධාන මෝටරයට ඒකාබද්ධ කරන්න.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>කම්පනය පරීක්ෂා කරන්න</value></data>
@@ -4288,10 +4293,12 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>ඒවා අෂ්ටකයකින් පහළට නවන්න</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>නාද සීමාව</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>මෙම පාලකයේ DualSense හැප්ටික්ස් වාදනය කරන්න</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් මෙම ස්ලොට් එක, සකස් කළ හැප්ටික් ශ්‍රව්‍ය සහිත අතථ්‍ය DualSense එකක් ලෙස ධාවනය කරන විට, එම පථය මෙම පාලකයේ ක්‍රියාකාරක මත වාදනය කරන්න. USB හෝ එහි ඩොංගලය හරහා සම්බන්ධ Steam Controller 2026 එකක් සහ Flydigi Apex 6 Pro එකක් පථය එයම වාදනය කරයි. අනෙක් සෑම පාලකයක්ම, සහ Bluetooth හරහා සම්බන්ධ එම Steam Controller එක, ශ්‍රව්‍යයෙන් ව්‍යුත්පන්න නාද ලබයි. ඒවා නිර්මාණකරුගේ හැඟීම ප්‍රතිනිෂ්පාදනය නොකරයි, දළ වශයෙන් ආසන්න කරයි.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් මෙම ස්ලොට් එක, සකස් කළ හැප්ටික් ශ්‍රව්‍ය සහිත අතථ්‍ය DualSense එකක් ලෙස ධාවනය කරන විට, එම පථය මෙම පාලකයේ ක්‍රියාකාරක මත වාදනය කරන්න. මෙම පරිගණකයට සම්බන්ධ Steam Controller 2026 එකක් සහ Flydigi Apex 6 Pro එකක් පථය එයම වාදනය කරයි. අනෙක් සෑම පාලකයක්ම ශ්‍රව්‍යයෙන් ව්‍යුත්පන්න නාද ලබයි. ඒවා නිර්මාණකරුගේ හැඟීම ප්‍රතිනිෂ්පාදනය නොකරයි, දළ වශයෙන් ආසන්න කරයි.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>හැප්ටික්ස් වර්ධනය</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ක්‍රියාකාරක අඩු-පාස් කැපුම් සංඛ්‍යාතය</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller හැප්ටික් ප්‍රවාහය මෙම සංඛ්‍යාතයට පහළින් තබයි. එවිට පෑඩ ශබ්දය ඇසෙන සේ වාදනය කරනවා වෙනුවට කම්පනය වේ. 250 Hz පමණ දී ක්‍රියාකාරක ඇසීමට පටන් ගනී. වඩා තියුණු විස්තර සඳහා එය වැඩි කරන්න, නිහඬ වාදනයක් සඳහා අඩු කරන්න.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>හැප්ටික්ස් කපාහැරීම</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>මෙම පාලකයේ ක්‍රීඩාවක හැප්ටික්ස් මෙම සංඛ්‍යාතයට පහළින් තබයි. 3600 Hz දී ඒවා සම්පූර්ණයෙන්ම වාදනය වේ. ග්‍රිප් දැනෙනවාට වඩා ඇසෙනවා නම් එය අඩු කරන්න.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ශබ්ද කපාහැරීම</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge මෙම පාලකයේ වාදනය කරන ශබ්ද, එනම් PadForge හිම ශබ්ද සහ මෙම පරිගණකයේ ශබ්ද, මෙම සංඛ්‍යාතයට පහළින් තබයි. එවිට ග්‍රිප් ශබ්දය ඇසෙන සේ වාදනය කරනවා වෙනුවට කම්පනය වේ. 250 Hz පමණ දී ක්‍රියාකාරක ඇසීමට පටන් ගනී. වඩා තියුණු විස්තර සඳහා එය වැඩි කරන්න, නිහඬ වාදනයක් සඳහා අඩු කරන්න.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>මෙම සංඛ්‍යාතයට ඉහළ නාද කපා හරිනු හෝ නවනු ලැබේ. පෙරනිමි 800 Hz අගය එන්ජින් සහ ගැටුම් කම්පනය රඳවා ගන්නා අතරම ඉහළ තාරතාවයේ බීප් හඬ අල්ලා ගනී.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>ඉහළ නාද යළි සකසන්න</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>නාද සීමාව යළි සකසන්න</value></data>
@@ -5804,7 +5811,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ධාරක IOCTL මඟින් Bluetooth සබැඳිය විසන්ධි කිරීම, සැඟවුණු XInput බලය අක්‍රිය කිරීමේ සහ හැකියා ඕඩිනල්, සහ DualSense ට්‍රිගර කම්පන පෙරනිමි. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller ප්‍රොටෝකෝල මූලාශ්‍ර</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ස්වයිප් හැප්ටික් ටික්, ටච්පෑඩ් ටික් සහ ක්ලික් ප්‍රබලතා සහ එක් එක් හැප්ටික් විධානය වාදනය වන්නේ කුමන පෑඩයේද යන්න, වාර්තා 0x42 බොත්තම් බිටු, බලය අක්‍රිය කිරීමේ විධානය, සහ ඩොංගල් රිලේ, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), සහ SteamlessController (MIT) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු GPL හෝ AGPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ස්වයිප් හැප්ටික් ටික්, ටච්පෑඩ් ටික් සහ ක්ලික් ප්‍රබලතා සහ එක් එක් හැප්ටික් විධානය වාදනය වන්නේ කුමන පෑඩයේද යන්න, 2026 පාලකය එහි හැප්ටික් ප්‍රවාහය ගබඩා කර වාදනය කරන ආකාරය, වාර්තා 0x42 බොත්තම් බිටු, බලය අක්‍රිය කිරීමේ විධානය, සහ ඩොංගල් රිලේ, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), සහ SteamlessController (MIT) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු GPL හෝ AGPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ඩෙඩ්සෝන් හැඩ හය, Minimuino විසින්. GFDL-1.3-or-later සහ GPL-3.0-or-later, ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

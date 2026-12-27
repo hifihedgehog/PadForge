@@ -696,6 +696,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Auupega</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Gatete</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Malosi</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Malosi o aafiaga trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Le malosi e taina ai e grip aafiaga trigger, o aafiaga a se taʻaloga faʻapea ma aafiaga e seti iinei. I le 0% e leai se aafiaga latou te taina.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Leai se teteʻe. E masani le lagona o le trigger.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Moli</value></data>
@@ -1335,6 +1337,8 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Afi agavale</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Afi taumatau</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Fesuiaʻi afi agavale ma taumatau</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Gatete tumau</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>E taina e grip le gatete a se taʻaloga o ni leo tumau, faʻatasi ma ana haptics. A tape lenei mea, e taina le gatete a le controller lava ia, ma e taofia ai haptics i se grip e lē o gaoioi lona afi.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Tofotofo le rumble</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Gaioiga a afi</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Faʻaaoga se malosi faifaipea</value></data>
@@ -1714,6 +1718,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Faʻaitiitia i se octave</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tapulaʻa o le leo</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Taina haptics DualSense i lenei controller</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Pe a faʻagaoioi e se taʻaloga lenei slot o se DualSense faʻafoliga ma ni leo haptic na fatuina mo le taʻaloga, taina lena leo i actuator o lenei controller. O se Steam Controller 2026 i lenei PC ma se Flydigi Apex 6 Pro e taina le leo lava ia. O isi controller uma e maua ni leo na faia mai i lena leo, e latalata i le lagona na fuafuaina e le tagata na faia, ae lē tutusa lelei ma ia.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Toe setiina leo maualuga</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Toe setiina le tapulaʻa o le leo</value></data>
   <data name="Pad_Audio_Mirror_Tooltip" xml:space="preserve"><value>Kopi soʻo se mea e taina e le output masani o le PC i le sipika o loʻo i totonu o lenei controller, i le taimi e tasi. E galue i le USB ma le Bluetooth.</value></data>
@@ -4398,7 +4403,7 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Le auala e amata ai se plugin poʻo se script Python e ala i le py launcher, pe a le taʻua e lona faila se polokalame. Na faitau na o se tusi faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>O le gaioiga a Vader 3 ma Vader 3 Pro i le fork SDL, mai le vader-3-pro-gyro a fishchev (e leai se laisene ua faʻasalalauina) ma faʻamatalaga a openflydigi (MIT). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, le ala e teu ma taina ai e le controller o le 2026 lana stream haptics, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tatala mo pusa tusitusi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I polokalame Windows ma browser, e aunoa ma se faʻamau. E tusia e taʻaloga a latou lava pusa tusitusi, ma e lē tatala ai le keyboard.</value></data>
   <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Faʻafesoʻotaʻi mea uma</value></data>
@@ -4429,6 +4434,11 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Toe setiina le piʻo o le tali</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>I se puʻega, o ki o mataitusi ma numera e lē faitauina e se mapping, se macro po o se isi seti e tusia uma o le ki lava e tasi, ma e tusia ʻoʻomiga taʻitasi i o latou lava taimi. O isi ki uma, ma ki uma e faitauina e se mapping, se macro po o se isi seti, e tusia e pei ona ʻoʻomi ai.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>E naʻo le itu e tasi o lenei laina ua faʻafesoʻotaʻia. Kiliki e toe faʻaopoopo ai le input lava lea e tasi mo le itu faʻafeagai.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Faʻatulaga aafiaga o trigger i lenei controller. E leai ni afi o ona trigger, o lea e taina ai aafiaga taʻitasi e le grip i le itu lava e tasi: o se tuʻi puʻupuʻu i le mea e mou atu ai le teteʻe a le trigger, o ni tick laiti aʻo e toso faʻasaga i le teteʻe, ma se gatete i lona lava frequency. O aafiaga trigger mai se taʻaloga i se DualSense faʻafoliga e taina e i latou lava. O seti iinei e faʻaopoopo ai se layer e te faʻatulagaina, e galue pe a lē o auina mai ni aafiaga e le taʻaloga.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Tapulaʻa frequency o haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>E taofia haptics a se taʻaloga i lenei controller i lalo ifo o lenei frequency. I le 3600 Hz e taina atoa. Faʻamaualalo pe a sili atu lou faʻalogo i le leo o grip nai lo le lagona o le gatete.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Tapulaʻa frequency o leo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E taofia leo e taina e PadForge i lenei controller, o ana lava leo ma leo o lenei PC, i lalo ifo o lenei frequency, ina ia gatete grip ae lē faʻalogoina o ni leo. Pe tusa ma le 250 Hz e amata ona faʻalogoina actuator. Siʻitia mo auiliiliga e sili atu ona manino, faʻamaualalo mo se taina e filemu atu.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>E siitia e PadForge lenei mouse i le driver WinUSB a Windows ina ia mafai ona taina ai le gatete. Ona lē toe faʻaaogā lea e Windows o lenei mouse e faʻagaoioi ai le faʻasino seʻia toe faʻafoʻi lona driver. E faʻagaoioi e PadForge le faʻasino mai ia te ia naʻo le taimi o loʻo galue ai PadForge ma ua tofia le mouse i se masini taʻalo faʻafoliga Keyboard + mouse. E mafai ona toe faʻafoʻi le driver Windows mai lenei itulau i soʻo se taimi.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>E siitia e PadForge ki musika i le driver WinUSB a Windows ina ia mafai ona faitau i ai. Ona lē toe galue lea i Windows o ki media ma le ki moe a le keyboard, ae galue pea ki e tusitusi ai. E mafai ona toe faʻafoʻi le driver Windows mai lenei itulau i soʻo se taimi.</value></data>
 </root>

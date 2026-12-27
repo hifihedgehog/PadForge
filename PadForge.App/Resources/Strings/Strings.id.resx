@@ -2028,6 +2028,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfigurasikan efek umpan balik pelatuk pada DualSense fisik yang ditetapkan. Efek pelatuk dari game atau mod game diteruskan secara otomatis. Pengaturan di sini menambahkan lapisan buatan pengguna yang berjalan saat keduanya tidak menulis.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfigurasikan efek umpan balik pelatuk pada pelatuk gaya kontroler ini. Efek pelatuk dari game pada DualSense virtual atau dari mod game diputar secara otomatis. Pengaturan di sini menambahkan lapisan buatan pengguna yang berjalan saat keduanya tidak menulis.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfigurasikan efek umpan balik pelatuk pada kontroler ini. Pelatuknya bergetar dan tidak memberi perlawanan, sehingga setiap efek diputar sebagai getaran yang mengikuti cara kerja efek itu: hentakan saat pelatuk patah, penguatan lalu pelepasan untuk busur. Efek pelatuk dari game pada DualSense virtual atau dari mod game diputar secara otomatis. Pengaturan di sini menambahkan lapisan buatan pengguna yang berjalan saat keduanya tidak menulis.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfigurasikan efek umpan balik pelatuk pada kontroler ini. Pelatuknya tidak memiliki motor, sehingga gagang di sisi yang sama memutar tiap efek: satu hentakan di titik pelatuk tembus, detak kecil saat Anda menarik melawan hambatan, getaran pada frekuensinya sendiri. Efek pelatuk dari game pada DualSense virtual diputar secara otomatis. Pengaturan di sini menambahkan lapisan buatan pengguna yang berjalan saat game tidak menulis.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Stik</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Zona mati, anti-zona mati, kurva sensitivitas, dan kalibrasi offset tengah per stik. Setiap bagian di bawah menyasar satu stik analog pada output aktif. Profil Diperluas dapat memiliki hingga empat stik. Gamepad standar memiliki dua.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Pelatuk</value></data>
@@ -2059,6 +2060,8 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Getaran multiposisi</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Rentang</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Kekuatan</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Kekuatan efek pelatuk</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Seberapa kuat gagang memutar efek pelatuk, baik dari game maupun yang diatur di sini. Pada 0% gagang tidak memutar efek pelatuk apa pun.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekuensi (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Tanpa hambatan. Pelatuk terasa normal.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Hambatan konstan dari posisi awal hingga ditekan penuh. Kekuatan menentukan seberapa keras pelatuk mendorong balik.</value></data>
@@ -3737,6 +3740,8 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor kiri</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor kanan</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Tukar motor kiri dan kanan</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Getaran stabil</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Gagang memutar getaran dari game sebagai nada yang stabil, bersama dengan haptiknya. Jika ini nonaktif, getaran bawaan kontroler yang diputar, dan getaran itu membungkam haptik pada gagang yang motornya diam.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Gabungkan getaran pelatuk ke motor utama</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Kontroler ini tidak memiliki motor pelatuk, sehingga game yang memakai pelatuk impuls Xbox tidak akan terasa. Sebagai gantinya, gabungkan setiap saluran pelatuk ke motor utama di sisi yang sama.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Uji getaran</value></data>
@@ -4421,10 +4426,12 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Turunkan satu oktaf</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Batas nada</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Putar haptik DualSense pada kontroler ini</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Saat game menggerakkan slot ini sebagai DualSense virtual dengan audio haptik buatan pengembang, putar trek itu pada aktuator kontroler ini. Steam Controller 2026 lewat USB atau dongle-nya, dan Flydigi Apex 6 Pro, memutar trek itu sendiri. Setiap kontroler lain, dan Steam Controller itu lewat Bluetooth, mendapat nada yang diturunkan dari audio, yang mendekati rasa rancangan pembuatnya, bukan mereproduksinya.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Saat game menggerakkan slot ini sebagai DualSense virtual dengan audio haptik buatan pengembang, putar trek itu pada aktuator kontroler ini. Steam Controller 2026 pada PC ini dan Flydigi Apex 6 Pro memutar trek itu sendiri. Setiap kontroler lain mendapat nada yang diturunkan dari audio, yang mendekati rasa rancangan pembuatnya, bukan mereproduksinya.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Gain haptik</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Frekuensi potong low-pass aktuator</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Menjaga streaming haptik Steam Controller di bawah frekuensi ini sehingga panel bergetar alih-alih memutar suara yang terdengar. Di sekitar 250 Hz, aktuator mulai terdengar. Naikkan untuk detail yang lebih tajam, turunkan agar lebih senyap.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Frekuensi potong haptik</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Menjaga haptik dari game pada kontroler ini di bawah frekuensi ini. Pada 3600 Hz haptik diputar utuh. Turunkan jika Anda lebih banyak mendengar gagang daripada merasakannya.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Frekuensi potong suara</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Menjaga suara yang diputar PadForge pada kontroler ini, baik suaranya sendiri maupun suara PC ini, di bawah frekuensi ini, sehingga gagang bergetar alih-alih memutar suara yang terdengar. Di sekitar 250 Hz, aktuator mulai terdengar. Naikkan untuk detail yang lebih tajam, turunkan agar lebih senyap.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Nada di atas frekuensi ini dipotong atau diturunkan oktafnya. Default 800 Hz mempertahankan getaran mesin dan benturan sekaligus menangkap bunyi bip bernada tinggi.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Atur ulang nada tinggi</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Atur ulang batas nada</value></data>
@@ -5940,7 +5947,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Pemutusan sambungan Bluetooth melalui IOCTL host, ordinal pemadaman dan kapabilitas XInput yang tersembunyi, serta nilai default getaran pelatuk DualSense. Dibaca hanya sebagai dokumentasi, tidak ada kode GPL yang disertakan.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referensi protokol Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Detak haptik usapan, gain detak dan klik touchpad serta pad mana yang memainkan tiap perintah haptik, bit tombol laporan 0x42, perintah pemadaman, dan relay dongle, dibaca dari libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), dan SteamlessController (MIT). Hanya dokumentasi, tidak ada kode GPL atau AGPL yang disertakan.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Detak haptik usapan, gain detak dan klik touchpad serta pad mana yang memainkan tiap perintah haptik, cara kontroler 2026 menyimpan dan memutar aliran haptiknya, bit tombol laporan 0x42, perintah pemadaman, dan relay dongle, dibaca dari libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), dan SteamlessController (MIT). Hanya dokumentasi, tidak ada kode GPL atau AGPL yang disertakan.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Enam bentuk zona mati, karya Minimuino. GFDL-1.3-or-later dan GPL-3.0-or-later, dibaca hanya sebagai dokumentasi, tidak ada kode GPL yang disertakan.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

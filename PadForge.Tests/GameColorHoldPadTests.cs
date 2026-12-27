@@ -706,9 +706,9 @@ public sealed class GameColorHoldPadTests : IDisposable
         Assert.NotNull(UserEffectsDispatcher.PeekExternalOverrides(Slot).LastLightbarRgb);
         Assert.Equal(0L, Field("_modChangedMs").GetValue(dispatcher));
 
-        // A Flydigi pad with a session is on the slot, as far as the output
-        // reader sees.
-        var slots = typeof(UserEffectsDispatcher).GetField("s_flydigiSlots", Static)!;
+        // A pad that plays trigger effects and is no DualSense is on the
+        // slot, as far as the output reader sees.
+        var slots = typeof(UserEffectsDispatcher).GetField("s_triggerPadSlots", Static)!;
         var before = slots.GetValue(null);
         slots.SetValue(null, 1 << Slot);
         try { Output(Environment.TickCount64, trigger: effect); }

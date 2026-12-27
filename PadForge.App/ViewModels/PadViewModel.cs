@@ -978,6 +978,7 @@ namespace PadForge.ViewModels
                 {
                     if (old != null) old.PropertyChanged -= OnActiveDeviceConfigPropertyChanged;
                     if (_deviceConfig != null) _deviceConfig.PropertyChanged += OnActiveDeviceConfigPropertyChanged;
+                    OnPropertyChanged(nameof(SelectedDevicePlaysHaptics));
                     // The EQ grid is the other thing anchored to this object
                     // (#347). It holds decoded rows from whichever config was
                     // bound, and a row edit re-encodes ALL of them back into
@@ -1015,6 +1016,9 @@ namespace PadForge.ViewModels
                 && e?.PropertyName == nameof(DeviceSlotConfig.AudioEqBands)
                 && ReferenceEquals(sender, _deviceConfig))
                 RefreshEqBands();
+            if (e?.PropertyName is nameof(DeviceSlotConfig.AudioPersonaHapticsEnabled)
+                or nameof(DeviceSlotConfig.AudioPersonaHapticsOff))
+                OnPropertyChanged(nameof(SelectedDevicePlaysHaptics));
             ActiveDeviceConfigPropertyChanged?.Invoke(sender, e);
         }
 
@@ -1969,7 +1973,8 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(SelectedDeviceHasNoSpeaker));
                     OnPropertyChanged(nameof(SelectedDeviceHasOutputPath));
                     OnPropertyChanged(nameof(SelectedDeviceHasHapticTones));
-                    OnPropertyChanged(nameof(SelectedDeviceIsTritonPcm));
+                    OnPropertyChanged(nameof(SelectedDeviceHasSampledGrips));
+                    OnPropertyChanged(nameof(SelectedDevicePlaysHaptics));
                     OnPropertyChanged(nameof(SelectedDeviceHasToneFilter));
                     OnPropertyChanged(nameof(SelectedDeviceHasTouchpadPulse));
                     // The EQ bands are per device and live on DeviceConfig as
@@ -2051,7 +2056,8 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(SelectedDeviceHasNoSpeaker));
             OnPropertyChanged(nameof(SelectedDeviceHasOutputPath));
             OnPropertyChanged(nameof(SelectedDeviceHasHapticTones));
-            OnPropertyChanged(nameof(SelectedDeviceIsTritonPcm));
+            OnPropertyChanged(nameof(SelectedDeviceHasSampledGrips));
+            OnPropertyChanged(nameof(SelectedDevicePlaysHaptics));
             OnPropertyChanged(nameof(SelectedDeviceHasToneFilter));
             OnPropertyChanged(nameof(SelectedDeviceHasTouchpadPulse));
             RefreshEqBands();
@@ -5145,6 +5151,7 @@ namespace PadForge.ViewModels
             RightMotorStrength = 100;
             SwapMotors = false;
             TriggerRumbleFold = false;
+            DeviceConfig.ResetSteadyGripRumbleCommand.Execute(null);
             AudioRumbleEnabled = false;
             AudioRumbleSensitivity = 4.0;
             AudioRumbleCutoffHz = 80.0;
@@ -7059,9 +7066,9 @@ namespace PadForge.ViewModels
 
         /// <summary>True when the SELECTED assigned device reduces what it
         /// plays to one pitch a tick, which is what the high-tone filter
-        /// acts on. A Flydigi Apex 6 Pro plays the mix as samples (#586),
-        /// so the filter has nothing to act on there and is not
-        /// shown.</summary>
+        /// acts on. A Flydigi Apex 6 Pro (#586) and a 2026 Steam Controller
+        /// of this PC play the mix as samples, so the filter has nothing to
+        /// act on there and is not shown.</summary>
         public bool SelectedDeviceHasToneFilter
         {
             get
@@ -7070,25 +7077,44 @@ namespace PadForge.ViewModels
                 if (sel == null || sel.InstanceGuid == Guid.Empty) return false;
                 var ud = PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(sel.InstanceGuid);
                 return ud != null && PadForge.Common.Input.HapticToneService.DeviceHasHaptics(ud)
+                    && !PadForge.Common.Input.HapticToneService.HasSampledGrips(ud)
                     && !PadForge.Common.Input.Flydigi.FlydigiApexService.HasVoiceCoils(ud);
             }
         }
 
-        /// <summary>True when the SELECTED assigned device is a Steam
-        /// Controller 2026 on a PCM-capable transport (wired 0x1302 or a
-        /// dongle 0x1304/0x1305), the set the #381 native PCM stream
-        /// drives. Gates the actuator low-pass card: on BLE (0x1303) and
-        /// every other haptic family the setting has no effect, so it is
-        /// not shown there.</summary>
-        public bool SelectedDeviceIsTritonPcm
+        /// <summary>True when the SELECTED assigned device is a 2026 Steam
+        /// Controller of this PC. Gates what is set for its grips alone: the
+        /// two cutoffs, Steady Rumble and the strength of trigger effects. A
+        /// linked PC's pad gets tones from here, and none of them reaches
+        /// it.</summary>
+        public bool SelectedDeviceHasSampledGrips
         {
             get
             {
                 var sel = SelectedMappedDevice;
                 if (sel == null || sel.InstanceGuid == Guid.Empty) return false;
                 var ud = PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(sel.InstanceGuid);
-                if (ud == null || ud.VendorId != 0x28DE) return false;
-                return ud.ProdId == 0x1302 || ud.ProdId == 0x1304 || ud.ProdId == 0x1305;
+                return ud != null && PadForge.Common.Input.HapticToneService.HasSampledGrips(ud);
+            }
+        }
+
+        /// <summary>Play DualSense Haptics on This Controller, for the
+        /// SELECTED assigned device. A 2026 Steam Controller starts with it
+        /// on, every other pad with it off.</summary>
+        public bool SelectedDevicePlaysHaptics
+        {
+            get => DeviceConfig.PlaysPersonaHaptics(SelectedDevicePlaysHapticsByDefault);
+            set => DeviceConfig.SetPersonaHaptics(value, SelectedDevicePlaysHapticsByDefault);
+        }
+
+        private bool SelectedDevicePlaysHapticsByDefault
+        {
+            get
+            {
+                var sel = SelectedMappedDevice;
+                if (sel == null || sel.InstanceGuid == Guid.Empty) return false;
+                var ud = PadForge.Common.Input.SettingsManager.FindDeviceByInstanceGuid(sel.InstanceGuid);
+                return ud != null && PadForge.Common.Input.HapticToneService.IsSteamController2026(ud);
             }
         }
 
@@ -7222,7 +7248,9 @@ namespace PadForge.ViewModels
         public RelayCommand ResetPersonaHapticsCommand =>
             _resetPersonaHapticsCommand ??= new RelayCommand(() =>
             {
-                if (DeviceConfig != null) DeviceConfig.AudioPersonaHapticsEnabled = false;
+                if (DeviceConfig == null) return;
+                DeviceConfig.AudioPersonaHapticsEnabled = false;
+                DeviceConfig.AudioPersonaHapticsOff = false;
             });
 
         private RelayCommand _resetPersonaHapticsGainCommand;
@@ -7614,7 +7642,8 @@ namespace PadForge.ViewModels
         /// WHOLE card: mirror off, mirror source back to system default, master
         /// volume to 100%, the #185 engage gate back to Always with its
         /// defaults, the #202 tone filter back to Off / 800 Hz, the #271
-        /// persona haptics off at 100%, the #314 Bluetooth audio buffer back
+        /// persona haptics as the pad starts with them at 100%, both cutoffs
+        /// of a 2026 Steam Controller, the #314 Bluetooth audio buffer back
         /// to its default, headphone volume and output path, and the whole
         /// #347 DSP chain (crossfeed off with the custom knobs at bs2b's
         /// defaults, EQ off with no bands and no preamp, limiter on at 98%).
@@ -7640,8 +7669,9 @@ namespace PadForge.ViewModels
                     DeviceConfig.AudioMirrorEngageReleaseMs = 500;
                     DeviceConfig.AudioToneFilterMode = "Off";
                     DeviceConfig.AudioToneLimitHz = 800;
-                    DeviceConfig.AudioPersonaHapticsEnabled = false;
+                    ResetPersonaHapticsCommand.Execute(null);
                     DeviceConfig.AudioPersonaHapticsGain = 100;
+                    DeviceConfig.ResetHapticsTopCommand.Execute(null);
                     DeviceConfig.AudioTritonLowPassHz = 250;
                     DeviceConfig.Ds5AudioBufferLength = PadForge.Common.Input.AudioPassthroughService.Ds5AudioBufferLengthDefault;
                     DeviceConfig.HeadphoneVolume = 100;
@@ -9009,7 +9039,8 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(SelectedDeviceHasNoSpeaker));
             OnPropertyChanged(nameof(SelectedDeviceHasOutputPath));
             OnPropertyChanged(nameof(SelectedDeviceHasHapticTones));
-            OnPropertyChanged(nameof(SelectedDeviceIsTritonPcm));
+            OnPropertyChanged(nameof(SelectedDeviceHasSampledGrips));
+            OnPropertyChanged(nameof(SelectedDevicePlaysHaptics));
             OnPropertyChanged(nameof(SelectedDeviceHasToneFilter));
             OnPropertyChanged(nameof(MirrorEngageSelectedInput));
             RefreshMirrorSources();

@@ -143,6 +143,7 @@ namespace PadForge.Tests
 
             ["engine.IsRunning"] = (Constant, null),
             ["engine.MaxPads"] = (Constant, null),
+            ["engine.TriggerAxes"] = (Constant, null),
             ["engine.PendingRecordingSave"] = (Constant, null),
             ["engine.PendingRecordingToggle"] = (Constant, null),
 

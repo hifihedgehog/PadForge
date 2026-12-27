@@ -1101,6 +1101,8 @@ Kopi ya verisiyo ibanza iri muri ubu bubiko: {1}</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Kunyeganyega</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Intera</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Imbaraga</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Imbaraga z'ingaruka za trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Imbaraga ibifatiro bikinana ingaruka za trigger, iz'umukino kimwe n'izashyizweho hano. Kuri 0% nta n'imwe bikina.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Inshuro (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Nta kurwanya. Trigger yumvikana nk'uko bisanzwe.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
@@ -1980,6 +1982,8 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Moteri y'ibumoso</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Moteri y'iburyo</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Gusimburanya moteri y'ibumoso n'iy'iburyo</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Kunyeganyega kudacikagurika</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Ibifatiro bikina kunyeganyega kw'umukino nk'amajwi adacikagurika, hamwe na haptics zawo. Iyo ibi bizimye, hakora kunyeganyega kwa kontorola ubwayo, kandi guhagarika haptics ku gifatiro gifite moteri idakora.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Gerageza kunyeganyega</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Ibikorwa bya moteri</value></data>
 
@@ -2854,7 +2858,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Ibyifashishijwe kuri SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ibyifashishijwe kuri porotokole ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks za haptics za swipe, ingufu za tick n'iza click za touchpad n'iyo pad buri tegeko rya haptics rikinirwaho, bits za buto za raporo 0x42, itegeko ryo kuzimya, na relay ya dongle, byasomwe muri libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Inyandiko gusa, nta code ya GPL cyangwa AGPL ishyirwamo.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticks za haptics za swipe, ingufu za tick n'iza click za touchpad n'iyo pad buri tegeko rya haptics rikinirwaho, uko kontorola ya 2026 ibika kandi igakina uruhererekane rw'amakuru ya haptics, bits za buto za raporo 0x42, itegeko ryo kuzimya, na relay ya dongle, byasomwe muri libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Inyandiko gusa, nta code ya GPL cyangwa AGPL ishyirwamo.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -4680,5 +4684,11 @@ Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi 
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Uko buri jwi ryiyongera uhereye ku kunyeganyega koroheje cyane ukageza ku gukomeye cyane. 1 ni umurongo ugororotse. Imibare iri hasi yaho yongerera imbaraga kunyeganyega koroheje n'ukuringaniye, kandi igasiga kunyeganyega kuzuye uko kuri.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Subiza umurongo uhetamye w'igisubizo uko wari uri</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Igikoresho gisohora amajwi, imiyoboro, imbaraga, igisohoka gito cyane, umurongo uhetamye w'igisubizo, ijwi rya buri moteri</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Tunganya ingaruka za trigger kuri iyi kontorola. Trigger zayo nta moteri zifite, bityo igifatiro cyo ku ruhande rumwe na trigger gikina buri ngaruka: gukomanga rimwe aho trigger irekura, utunyeganyega duto mu gihe ukurura trigger ikurwanya, no kunyeganyega ku nshuro yako bwite. Ingaruka za trigger zivuye mu mukino uri kuri DualSense y'ikoranabuhanga zikina mu buryo bwikora. Igenamiterere ryo hano ryongeraho urwego rwashyizweho n'umukoresha, rukora igihe umukino nta cyo wohereza.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Inshuro ntarengwa ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ituma haptics z'umukino kuri iyi kontorola ziguma munsi y'iyi nshuro. Kuri 3600 Hz zikina zose uko zakabaye. Yigabanye niba wumva ijwi ry'ibifatiro kurusha uko wumva kunyeganyega kwabyo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Inshuro ntarengwa y'amajwi</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ituma amajwi PadForge icuranga kuri iyi kontorola, ayayo n'ay'iyi PC, aguma munsi y'iyi nshuro, kugira ngo ibifatiro binyeganyege aho gucuranga amajwi yumvikana. Hafi ya 250 Hz, moteri zitangira kumvikana. Yongere kugira ngo wumve utuntu duto neza kurushaho, uyigabanye kugira ngo urusaku rugabanuke.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Iyo umukino uyobora uyu mwanya nka DualSense y'ikoranabuhanga kandi ufite amajwi ya haptics yateguwe n'abawukoze, ayo majwi akinirwa kuri moteri z'iyi kontorola. Steam Controller 2026 iri kuri iyi PC na Flydigi Apex 6 Pro zikina ayo majwi ubwayo. Izindi kontorola zose zihabwa amajwi akomoka kuri ayo, yegera ibyo uwayateguye yashakaga ko wumva aho kubisubiramo neza neza.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nta cyinjizwa gifungura uru rwego kugeza ubu. Muri Amahuza, kanda iburyo kuri urwo rwego maze uhitemo Tunganya igikora.</value></data>
 </root>

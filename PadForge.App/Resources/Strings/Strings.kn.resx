@@ -1892,6 +1892,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>ನಿಯೋಜಿಸಲಾದ ಭೌತಿಕ DualSense ನಲ್ಲಿ ಟ್ರಿಗರ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಪರಿಣಾಮಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ. ಆಟ ಅಥವಾ ಗೇಮ್ ಮಾಡ್‌ನಿಂದ ಬರುವ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳನ್ನು ತಾನಾಗಿಯೇ ಫಾರ್ವರ್ಡ್ ಮಾಡಲಾಗುತ್ತದೆ. ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇವೆರಡೂ ಬರೆಯದಿರುವಾಗ ಚಾಲನೆಯಾಗುವ ಬಳಕೆದಾರ-ಕಾನ್ಫಿಗರ್ ಪದರವನ್ನು ಸೇರಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನ ಫೋರ್ಸ್ ಟ್ರಿಗರ್‌ಗಳಲ್ಲಿ ಟ್ರಿಗರ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಪರಿಣಾಮಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ. ವರ್ಚುವಲ್ DualSense ನಲ್ಲಿನ ಆಟದಿಂದ ಅಥವಾ ಗೇಮ್ ಮಾಡ್‌ನಿಂದ ಬರುವ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳು ತಾನಾಗಿಯೇ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇವೆರಡೂ ಬರೆಯದಿರುವಾಗ ಚಾಲನೆಯಾಗುವ, ಬಳಕೆದಾರರು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಪದರವನ್ನು ಸೇರಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಟ್ರಿಗರ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಪರಿಣಾಮಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ. ಇದರ ಟ್ರಿಗರ್‌ಗಳು ಕಂಪಿಸುತ್ತವೆ, ಪ್ರತಿರೋಧಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪ್ರತಿ ಪರಿಣಾಮವು ಅದು ಮಾಡುವುದನ್ನು ಅನುಸರಿಸುವ ಕಂಪನವಾಗಿ ಪ್ಲೇ ಆಗುತ್ತದೆ: ಟ್ರಿಗರ್ ಮುರಿಯುವಲ್ಲಿ ಒಂದು ಸ್ಫೋಟ, ಬಿಲ್ಲಿಗೆ ಏರಿಕೆ ಮತ್ತು ಬಿಡುಗಡೆ. ವರ್ಚುವಲ್ DualSense ನಲ್ಲಿನ ಆಟದಿಂದ ಅಥವಾ ಗೇಮ್ ಮಾಡ್‌ನಿಂದ ಬರುವ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳು ತಾನಾಗಿಯೇ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇವೆರಡೂ ಬರೆಯದಿರುವಾಗ ಚಾಲನೆಯಾಗುವ, ಬಳಕೆದಾರರು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಪದರವನ್ನು ಸೇರಿಸುತ್ತವೆ.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಟ್ರಿಗರ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಪರಿಣಾಮಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ. ಇದರ ಟ್ರಿಗರ್‌ಗಳಲ್ಲಿ ಮೋಟಾರ್‌ಗಳಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದೇ ಬದಿಯ ಗ್ರಿಪ್ ಪ್ರತಿ ಪರಿಣಾಮವನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತದೆ: ಟ್ರಿಗರ್ ಮುರಿದು ಮುಂದೆ ಸಾಗುವಲ್ಲಿ ಒಂದು ಬಡಿತ, ನೀವು ಪ್ರತಿರೋಧದ ವಿರುದ್ಧ ಎಳೆಯುವಾಗ ಸಣ್ಣ ಟಿಕ್‌ಗಳು, ಪರಿಣಾಮದ ಸ್ವಂತ ಆವರ್ತನದಲ್ಲಿ ಕಂಪನ. ವರ್ಚುವಲ್ DualSense ನಲ್ಲಿನ ಆಟದಿಂದ ಬರುವ ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳು ತಾನಾಗಿಯೇ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಇಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಆಟ ಬರೆಯದಿರುವಾಗ ಚಾಲನೆಯಾಗುವ, ಬಳಕೆದಾರರು ಕಾನ್ಫಿಗರ್ ಮಾಡಿದ ಪದರವನ್ನು ಸೇರಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳು</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ಪ್ರತಿ ಸ್ಟಿಕ್‌ನ ಡೆಡ್ ಜೋನ್‌ಗಳು, ಆಂಟಿ-ಡೆಡ್ ಜೋನ್‌ಗಳು, ಸಂವೇದನಾಶೀಲತೆಯ ವಕ್ರರೇಖೆಗಳು ಮತ್ತು ಕೇಂದ್ರ ಆಫ್‌ಸೆಟ್ ಕ್ಯಾಲಿಬ್ರೇಶನ್. ಕೆಳಗಿನ ಪ್ರತಿ ವಿಭಾಗವು ಸಕ್ರಿಯ ಔಟ್‌ಪುಟ್‌ನ ಒಂದು ಅನಲಾಗ್ ಸ್ಟಿಕ್ ಅನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ. ವಿಸ್ತೃತ ಪ್ರೊಫೈಲ್‌ಗಳಲ್ಲಿ ನಾಲ್ಕು ಸ್ಟಿಕ್‌ಗಳವರೆಗೆ ಇರಬಹುದು. ಸಾಮಾನ್ಯ ಗೇಮ್‌ಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಎರಡು ಇರುತ್ತವೆ.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ಟ್ರಿಗರ್‌ಗಳು</value></data>
@@ -1923,6 +1924,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>ಬಹು-ಸ್ಥಾನ ಕಂಪನ</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>ವ್ಯಾಪ್ತಿ</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>ಶಕ್ತಿ</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ಟ್ರಿಗರ್ ಪರಿಣಾಮದ ಶಕ್ತಿ</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>ಗ್ರಿಪ್‌ಗಳು ಟ್ರಿಗರ್ ಪರಿಣಾಮಗಳನ್ನು ಎಷ್ಟು ಬಲವಾಗಿ ಪ್ಲೇ ಮಾಡುತ್ತವೆ, ಆಟದ ಪರಿಣಾಮಗಳು ಹಾಗೂ ಇಲ್ಲಿ ಹೊಂದಿಸಿದವು ಎರಡನ್ನೂ. 0% ನಲ್ಲಿ ಅವು ಯಾವುದನ್ನೂ ಪ್ಲೇ ಮಾಡುವುದಿಲ್ಲ.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>ಆವರ್ತನ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>ಪ್ರತಿರೋಧವಿಲ್ಲ. ಟ್ರಿಗರ್ ಸಾಮಾನ್ಯವಾಗಿ ಅನಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ಆರಂಭ ಸ್ಥಾನದಿಂದ ಪೂರ್ಣ ಒತ್ತುವವರೆಗೆ ಸ್ಥಿರ ಪ್ರತಿರೋಧ. ಟ್ರಿಗರ್ ಎಷ್ಟು ಬಲವಾಗಿ ಹಿಂದಕ್ಕೆ ತಳ್ಳುತ್ತದೆ ಎಂಬುದನ್ನು ಶಕ್ತಿ ನಿರ್ಧರಿಸುತ್ತದೆ.</value></data>
@@ -3614,6 +3617,8 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>ಎಡ ಮೋಟಾರ್</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>ಬಲ ಮೋಟಾರ್</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>ಎಡ ಮತ್ತು ಬಲ ಮೋಟಾರ್‌ಗಳನ್ನು ಅದಲುಬದಲು ಮಾಡಿ</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ಸ್ಥಿರ ಕಂಪನ</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ಗ್ರಿಪ್‌ಗಳು ಆಟದ ಕಂಪನವನ್ನು ಅದರ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಜೊತೆಗೆ ಸ್ಥಿರ ಟೋನ್‌ಗಳಾಗಿ ಪ್ಲೇ ಮಾಡುತ್ತವೆ. ಇದು ಆಫ್ ಆಗಿರುವಾಗ, ಕಂಟ್ರೋಲರ್‌ನ ಸ್ವಂತ ಕಂಪನ ಪ್ಲೇ ಆಗುತ್ತದೆ, ಮತ್ತು ಮೋಟಾರ್ ನಿಶ್ಚಲವಾಗಿರುವ ಗ್ರಿಪ್‌ನಲ್ಲಿ ಅದು ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಅನ್ನು ನಿಶ್ಶಬ್ದಗೊಳಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ಟ್ರಿಗರ್ ಕಂಪನವನ್ನು ಮುಖ್ಯ ಮೋಟಾರ್‌ಗಳಿಗೆ ಸೇರಿಸಿ</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ಗೆ ಟ್ರಿಗರ್ ಮೋಟಾರ್‌ಗಳಿಲ್ಲ, ಆದ್ದರಿಂದ Xbox ಇಂಪಲ್ಸ್ ಟ್ರಿಗರ್‌ಗಳನ್ನು ಬಳಸುವ ಗೇಮ್‌ಗಳ ಕಂಪನ ಅನುಭವಕ್ಕೆ ಬರುವುದಿಲ್ಲ. ಬದಲಿಗೆ ಪ್ರತಿ ಟ್ರಿಗರ್ ಚಾನೆಲ್ ಅನ್ನು ಅದೇ ಬದಿಯ ಮುಖ್ಯ ಮೋಟಾರ್‌ಗೆ ಸೇರಿಸಿ.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>ಕಂಪನ ಪರೀಕ್ಷಿಸಿ</value></data>
@@ -4295,10 +4300,12 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>ಒಂದು ಆಕ್ಟೇವ್ ಕೆಳಗೆ ಮಡಚಿ</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ಟೋನ್ ಮಿತಿ</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ DualSense ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಪ್ಲೇ ಮಾಡಿ</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ಆಟವು ಈ ಸ್ಲಾಟ್ ಅನ್ನು ಲೇಖಕರು ರಚಿಸಿದ ಹ್ಯಾಪ್ಟಿಕ್ ಆಡಿಯೊ ಇರುವ ವರ್ಚುವಲ್ DualSense ಆಗಿ ನಡೆಸಿದಾಗ, ಆ ಟ್ರ್ಯಾಕ್ ಅನ್ನು ಈ ಕಂಟ್ರೋಲರ್‌ನ ಆಕ್ಚುಯೇಟರ್‌ಗಳಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ. Steam Controller 2026 (USB ಅಥವಾ ಅದರ ಡಾಂಗಲ್ ಮೂಲಕ) ಮತ್ತು Flydigi Apex 6 Pro ಆ ಟ್ರ್ಯಾಕ್ ಅನ್ನು ತಾವೇ ಪ್ಲೇ ಮಾಡುತ್ತವೆ. ಇತರ ಎಲ್ಲಾ ಕಂಟ್ರೋಲರ್‌ಗಳು, ಮತ್ತು ಬ್ಲೂಟೂತ್ ಮೂಲಕ ಆ Steam Controller, ಆಡಿಯೊದಿಂದ ಪಡೆದ ಟೋನ್‌ಗಳನ್ನು ಪಡೆಯುತ್ತವೆ. ಅವು ವಿನ್ಯಾಸಕರ ಅನುಭವವನ್ನು ಪುನರುತ್ಪಾದಿಸದೆ ಅಂದಾಜಿಸುತ್ತವೆ.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ಆಟವು ಈ ಸ್ಲಾಟ್ ಅನ್ನು ಲೇಖಕರು ರಚಿಸಿದ ಹ್ಯಾಪ್ಟಿಕ್ ಆಡಿಯೊ ಇರುವ ವರ್ಚುವಲ್ DualSense ಆಗಿ ನಡೆಸಿದಾಗ, ಆ ಟ್ರ್ಯಾಕ್ ಅನ್ನು ಈ ಕಂಟ್ರೋಲರ್‌ನ ಆಕ್ಚುಯೇಟರ್‌ಗಳಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ. ಈ PC ಯಲ್ಲಿನ Steam Controller 2026 ಮತ್ತು Flydigi Apex 6 Pro ಆ ಟ್ರ್ಯಾಕ್ ಅನ್ನು ತಾವೇ ಪ್ಲೇ ಮಾಡುತ್ತವೆ. ಇತರ ಎಲ್ಲಾ ಕಂಟ್ರೋಲರ್‌ಗಳು ಆಡಿಯೊದಿಂದ ಪಡೆದ ಟೋನ್‌ಗಳನ್ನು ಪಡೆಯುತ್ತವೆ. ಅವು ವಿನ್ಯಾಸಕರ ಅನುಭವವನ್ನು ಪುನರುತ್ಪಾದಿಸದೆ ಅಂದಾಜಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಗೇನ್</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ಆಕ್ಚುಯೇಟರ್ ಲೋ-ಪಾಸ್ ಕಟ್‌ಆಫ್</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller ಹ್ಯಾಪ್ಟಿಕ್ ಸ್ಟ್ರೀಮಿಂಗ್ ಅನ್ನು ಈ ಆವರ್ತನದ ಕೆಳಗೆ ಇರಿಸುತ್ತದೆ, ಇದರಿಂದ ಪ್ಯಾಡ್‌ಗಳು ಧ್ವನಿಯನ್ನು ಕೇಳಿಸುವಂತೆ ಪ್ಲೇ ಮಾಡದೆ ಕಂಪಿಸುತ್ತವೆ. ಸುಮಾರು 250 Hz ನಲ್ಲಿ ಆಕ್ಚುಯೇಟರ್‌ಗಳು ಕೇಳಿಸಲು ಆರಂಭವಾಗುತ್ತವೆ. ಹೆಚ್ಚು ವಿವರಕ್ಕೆ ಹೆಚ್ಚಿಸಿ, ಶಾಂತ ಆಟಕ್ಕೆ ಕಡಿಮೆ ಮಾಡಿ.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಕಟ್‌ಆಫ್</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಆಟದ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಅನ್ನು ಈ ಆವರ್ತನದ ಕೆಳಗೆ ಇರಿಸುತ್ತದೆ. 3600 Hz ನಲ್ಲಿ ಅವು ಪೂರ್ಣವಾಗಿ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಗ್ರಿಪ್‌ಗಳು ಅನುಭವಕ್ಕೆ ಬರುವುದಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿ ಕೇಳಿಸುತ್ತಿದ್ದರೆ ಇದನ್ನು ಕಡಿಮೆ ಮಾಡಿ.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ಧ್ವನಿ ಕಟ್‌ಆಫ್</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ PadForge ಪ್ಲೇ ಮಾಡುವ ಧ್ವನಿಗಳನ್ನು, ಅದರ ಸ್ವಂತದ್ದು ಮತ್ತು ಈ PC ಯದ್ದು, ಈ ಆವರ್ತನದ ಕೆಳಗೆ ಇರಿಸುತ್ತದೆ, ಇದರಿಂದ ಗ್ರಿಪ್‌ಗಳು ಧ್ವನಿಯನ್ನು ಕೇಳಿಸುವಂತೆ ಪ್ಲೇ ಮಾಡದೆ ಕಂಪಿಸುತ್ತವೆ. ಸುಮಾರು 250 Hz ನಲ್ಲಿ ಆಕ್ಚುಯೇಟರ್‌ಗಳು ಕೇಳಿಸಲು ಆರಂಭವಾಗುತ್ತವೆ. ಹೆಚ್ಚು ವಿವರಕ್ಕೆ ಹೆಚ್ಚಿಸಿ, ಶಾಂತ ಆಟಕ್ಕೆ ಕಡಿಮೆ ಮಾಡಿ.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>ಈ ಆವರ್ತನಕ್ಕಿಂತ ಮೇಲಿನ ಟೋನ್‌ಗಳನ್ನು ಕತ್ತರಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಮಡಚಲಾಗುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ 800 Hz ಎಂಜಿನ್ ಮತ್ತು ಪ್ರಭಾವದ ಕಂಪನವನ್ನು ಉಳಿಸಿಕೊಂಡು ಎತ್ತರದ ಬೀಪ್‌ಗಳನ್ನು ಹಿಡಿಯುತ್ತದೆ.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>ಎತ್ತರದ ಟೋನ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>ಟೋನ್ ಮಿತಿ ಮರುಹೊಂದಿಸು</value></data>
@@ -5815,7 +5822,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ಹೋಸ್ಟ್ IOCTL ಮೂಲಕ ಬ್ಲೂಟೂತ್ ಲಿಂಕ್ ಕಡಿತ, ಗುಪ್ತ XInput ಪವರ್-ಆಫ್ ಮತ್ತು ಸಾಮರ್ಥ್ಯ ಆರ್ಡಿನಲ್‌ಗಳು, ಮತ್ತು DualSense ಟ್ರಿಗರ್-ಕಂಪನ ಡೀಫಾಲ್ಟ್‌ಗಳು. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller ಪ್ರೋಟೋಕಾಲ್ ಉಲ್ಲೇಖಗಳು</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ಸ್ವೈಪ್-ಹ್ಯಾಪ್ಟಿಕ್ ಟಿಕ್‌ಗಳು, ಟಚ್‌ಪ್ಯಾಡ್‌ನ ಟಿಕ್ ಮತ್ತು ಕ್ಲಿಕ್ ಗೇನ್‌ಗಳು ಹಾಗೂ ಪ್ರತಿ ಹ್ಯಾಪ್ಟಿಕ್ ಆದೇಶ ಯಾವ ಪ್ಯಾಡ್‌ನಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ ಎಂಬುದು, ರಿಪೋರ್ಟ್ 0x42 ಬಟನ್ ಬಿಟ್‌ಗಳು, ಪವರ್-ಆಫ್ ಆದೇಶ ಮತ್ತು ಡಾಂಗಲ್ ರಿಲೇ, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ಮತ್ತು SteamlessController (MIT) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ GPL ಅಥವಾ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ಸ್ವೈಪ್-ಹ್ಯಾಪ್ಟಿಕ್ ಟಿಕ್‌ಗಳು, ಟಚ್‌ಪ್ಯಾಡ್‌ನ ಟಿಕ್ ಮತ್ತು ಕ್ಲಿಕ್ ಗೇನ್‌ಗಳು ಹಾಗೂ ಪ್ರತಿ ಹ್ಯಾಪ್ಟಿಕ್ ಆದೇಶ ಯಾವ ಪ್ಯಾಡ್‌ನಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ ಎಂಬುದು, 2026 ಕಂಟ್ರೋಲರ್ ತನ್ನ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಸ್ಟ್ರೀಮ್ ಅನ್ನು ಹೇಗೆ ಸಂಗ್ರಹಿಸುತ್ತದೆ ಮತ್ತು ಪ್ಲೇ ಮಾಡುತ್ತದೆ ಎಂಬುದು, ರಿಪೋರ್ಟ್ 0x42 ಬಟನ್ ಬಿಟ್‌ಗಳು, ಪವರ್-ಆಫ್ ಆದೇಶ ಮತ್ತು ಡಾಂಗಲ್ ರಿಲೇ, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ಮತ್ತು SteamlessController (MIT) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ GPL ಅಥವಾ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>ಥಂಬ್‌ಸ್ಟಿಕ್ ಡೆಡ್ ಜೋನ್‌ಗಳು</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ಆರು ಡೆಡ್ ಜೋನ್ ಆಕಾರಗಳು, Minimuino ಅವರಿಂದ. GFDL-1.3-or-later ಮತ್ತು GPL-3.0-or-later, ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

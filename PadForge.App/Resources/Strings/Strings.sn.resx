@@ -654,6 +654,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Chombo</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Kudedera</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Simba</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Simba remaefekiti etrigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Simba rinoridzwa naro maefekiti etrigger nemibato, emutambo pamwe neakaiswa pano. Pa0% mibato hairidzi kana imwe.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Mwenje</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Mwenje</value></data>
@@ -1406,6 +1408,8 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Mota yekuruboshwe</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Mota yekurudyi</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Chinjanisa mota dzekuruboshwe nekurudyi</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Kudedera kwakatsiga</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Mibato inoridza kudedera kwemutambo semanzwi akatsiga, pamwe chete nehaptics dzawo. Kana izvi zvakadzimwa, kudedera kwekontiroura pachayo ndiko kunoridzwa, uye kunodzima haptics pamubato une mota yakamira.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Edza kudedera</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Kushanda kwemota</value></data>
   <data name="Pad_ConstantForce_Position" xml:space="preserve"><value>Dhonza mukati megridi kuti usarudze nzira nesimba.</value></data>
@@ -1842,6 +1846,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_Audio_ToneFilter_Off" xml:space="preserve"><value>Yakadzimwa</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Muganhu wenzwi</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Ridza haptics dze-DualSense pacontroller iyi</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kana mutambo uchityaira slot iyi se-DualSense yenhema uine audio yehaptics yakagadzirwa, ridza track iyoyo pamaactuator ekontiroura iyi. Steam Controller 2026 iri paPC ino neFlydigi Apex 6 Pro zvinoridza track yacho pachayo. Dzimwe kontiroura dzese dzinowana manzwi anotorwa muaudio yacho, anoswedera pedyo nemanzwiro akarongwa nemugadziri asi asingaaburitsi sezvaari.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Dzorera manzwi akakwirira</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Dzorera muganhu wenzwi</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
@@ -4566,7 +4571,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Kuti plugin kana script ye-Python inotangwa sei kuburikidza ne-py launcher, kana faira rayo risingadomi chirongwa. Yakaverengwa sezvinyorwa chete, hapana kodhi inotumirwa.</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Kufamba kwe-Vader 3 ne-Vader 3 Pro mu-fork ye-SDL, kubva ku-vader-3-pro-gyro ya-fishchev (pasina rezinesi rakaburitswa) nezvinyorwa zve-openflydigi (MIT). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ma-tick e-haptic ekuswipa, simba re-tick ne-click re-touchpad uye pedhi inoridzwa nemurairo wega wega we-haptic, mabhiti emabhatani e-report 0x42, murairo wekudzima, uye relay ye-dongle, zvakaverengwa kubva ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Zvinyorwa chete, hapana kodhi ye-GPL kana AGPL inotumirwa.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ma-tick e-haptic ekuswipa, simba re-tick ne-click re-touchpad uye pedhi inoridzwa nemurairo wega wega we-haptic, machengetero nemaridziro anoita kontiroura ye-2026 stream yayo ye-haptic, mabhiti emabhatani e-report 0x42, murairo wekudzima, uye relay ye-dongle, zvakaverengwa kubva ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Zvinyorwa chete, hapana kodhi ye-GPL kana AGPL inotumirwa.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vhura pamabhokisi ezvinyorwa</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mumaapp eWindows nemumabrowser, pasina bhatani. Mitambo inodhirowa mabhokisi ayo ezvinyorwa, uye iwayo haavhuri kibhodhi.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontiroura yenhema, inzwi, pota</value></data>
@@ -4583,6 +4588,11 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Input imwe cheteyo inovhara kibhodhi, kunze kwekunge kontiro yekibhodhi ichiishandisawo. Kana pasina chinhu, kibhodhi haina input yayo pachayo inoivhura.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Kurekodha kunonyora makiyi emabhii nenhamba asingaverengwi nemapping, macro kana imwe setingi sekiyi imwe chete, kudzvanya kwega kwega panguva yakwo. Mamwe makiyi ese, nemakiyi ese anoverengwa nemapping, macro kana imwe setingi, anonyorwa sezvaadzvanywa.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Divi rimwe chete remutsara uyu ndiro rakamepwa. Dzvanya kuti uwedzere input imwe cheteyo zvakare kudivi rakatarisana naro.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Gadzirisa maefekiti efeedback yetrigger pakontiroura iyi. Matrigger ayo haana mota, saka mubato uri kurutivi rumwe chete ndiwo unoridza efekiti yega yega: kugogodza kamwe panopfuurira trigger, kurova kudiki paunenge uchidhonza trigger ichipikisa, uye kudedera nefrequency yako. Maefekiti etrigger anobva mumutambo uri pa-DualSense yenhema anoridzwa ega. Marongero ari pano anowedzera layer yakagadzirwa newe inoshanda kana mutambo usiri kutumira maefekiti.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Muganhu wehaptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Inochengeta haptics dzemutambo pakontiroura iyi dziri pasi pefrequency iyi. Pa3600 Hz dzinoridzwa dzakazara. Ideredze kana uchinzwa inzwi remibato kupfuura kudedera kwayo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Muganhu wemanzwi</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Inochengeta manzwi anoridzwa ne-PadForge pakontiroura iyi, ayo pachayo neePC ino, ari pasi pefrequency iyi, kuti mibato idedere pane kuridza manzwi anonzwika. Panenge pa250 Hz maactuator anotanga kunzwika. Ikwidze kuti uwane kudedera kwakajeka, ideredze kuti iridze zvinyoro.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hapana input inovhura layer iyi parizvino. Pasi pe“Mamapping”, dzvanya kurudyi palayer yacho wosarudza “Gadzirisa activator”.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge inoendesa mbeva iyi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuridza kudedera pairi. Windows inobva yarega kushandisa mbeva iyi sepointer kusvikira dhiraivha yayo yadzorerwa. PadForge inofambisa pointer nayo chete kana PadForge iri kushanda uye mbeva yakapihwa kontiroura yenhema ye“Kibhodhi + mbeva”. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge inoendesa makiyi emimhanzi kudhiraivha ye-WinUSB ye-Windows kuti ikwanise kuaverenga. Makiyi emedia neekurarisa ekibhodhi anobva arega kushanda mu-Windows, asi makiyi ayo ekunyora anoramba achishanda. Dzorera dhiraivha ye-Windows papeji ino chero nguva.</value></data>

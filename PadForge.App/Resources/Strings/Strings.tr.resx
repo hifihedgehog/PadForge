@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Atanmış fiziksel DualSense üzerindeki tetik geri bildirim efektlerini yapılandırın. Bir oyundan veya oyun modundan gelen tetik efektleri otomatik olarak iletilir. Buradaki ayarlar, ikisi de yazmadığında çalışan, kullanıcı tarafından yapılandırılmış bir katman ekler.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Bu kontrolcünün kuvvet tetikleri üzerindeki tetik geri bildirim efektlerini yapılandırın. Sanal DualSense üzerindeki bir oyundan veya oyun modundan gelen tetik efektleri otomatik olarak çalınır. Buradaki ayarlar, ikisi de yazmadığında çalışan, kullanıcı tarafından yapılandırılmış bir katman ekler.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Bu kontrolcü üzerindeki tetik geri bildirim efektlerini yapılandırın. Tetikleri titreşir, direnç göstermez. Bu yüzden her efekt, efektin yaptığı işi izleyen bir titreşim olarak çalınır: tetiğin kırıldığı yerde bir patlama, yay için bir gerilme ve bir bırakma. Sanal DualSense üzerindeki bir oyundan veya oyun modundan gelen tetik efektleri otomatik olarak çalınır. Buradaki ayarlar, ikisi de yazmadığında çalışan, kullanıcı tarafından yapılandırılmış bir katman ekler.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Bu kontrolcüdeki tetik geri bildirim efektlerini yapılandırın. Tetiklerinde motor yoktur, bu yüzden her efekti aynı taraftaki tutamak çalar: tetiğin kırıldığı noktada bir vuruntu, dirence karşı çekerken küçük tıklar, kendi frekansında bir titreşim. Sanal DualSense üzerindeki bir oyundan gelen tetik efektleri otomatik olarak çalınır. Buradaki ayarlar, oyun yazmadığında çalışan, kullanıcı tarafından yapılandırılmış bir katman ekler.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Çubuklar</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Çubuk başına ölü bölgeler, anti ölü bölgeler, hassasiyet eğrileri ve merkez ofseti kalibrasyonu. Aşağıdaki her bölüm, etkin çıkıştaki bir analog çubuğu hedefler. Genişletilmiş profillerde en fazla dört çubuk olabilir. Standart oyun kumandalarında iki tane vardır.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Tetikler</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Çok konumlu titreşim</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Aralık</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Güç</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Tetik efekti gücü</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Tutamakların, oyundan gelen ve burada ayarlanan tetik efektlerini ne kadar güçlü çalacağını belirler. %0 değerinde hiçbirini çalmazlar.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekans (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Direnç yok. Tetik normal hissettirir.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Başlangıç konumundan tam basılı konuma kadar sabit direnç. Güç, tetiğin ne kadar sert karşı koyacağını belirler.</value></data>
@@ -3737,6 +3740,8 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Sol motor</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Sağ motor</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Sol ve sağ motorların yerini değiştir</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Kesintisiz titreşim</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Tutamaklar bir oyunun titreşimini, haptiğiyle birlikte, kesintisiz tonlar olarak çalar. Bu kapalıyken kontrolcünün kendi titreşimi çalar ve motoru duran tutamaktaki haptiği susturur.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Tetik titreşimini ana motorlara aktar</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Bu kontrolcüde tetik motoru olmadığından Xbox Impulse tetiklerini kullanan oyunlardaki titreşim hissedilmez. Bunun yerine her tetik kanalını aynı taraftaki ana motora aktarır.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Titreşimi test et</value></data>
@@ -4421,10 +4426,12 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Bir oktav aşağı katla</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Ton sınırı</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense haptiğini bu kontrolcüde çal</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Bir oyun bu yuvayı, özel hazırlanmış haptik sesle sanal DualSense olarak kullandığında o parçayı bu kontrolcünün aktüatörlerinde çalar. USB veya kendi alıcısı üzerinden bağlı bir Steam Controller 2026 ve bir Flydigi Apex 6 Pro parçanın kendisini çalar. Diğer tüm kontrolcüler ve Bluetooth üzerinden bağlı o Steam Controller, sesten türetilen tonlar alır. Bu tonlar tasarımcının hissini birebir üretmez, ona yaklaşır.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Bir oyun bu yuvayı, özel hazırlanmış haptik sesle sanal DualSense olarak kullandığında o parçayı bu kontrolcünün aktüatörlerinde çalar. Bu bilgisayardaki bir Steam Controller 2026 ve bir Flydigi Apex 6 Pro parçanın kendisini çalar. Diğer tüm kontrolcüler sesten türetilen tonlar alır. Bu tonlar tasarımcının hissini birebir üretmez, ona yaklaşır.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Haptik kazancı</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Aktüatör alçak geçiren kesim frekansı</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller haptik akışını bu frekansın altında tutar, böylece yüzeyler duyulur şekilde ses çalmak yerine titreşir. Aktüatörler 250 Hz civarında duyulmaya başlar. Daha keskin ayrıntı için artırın, daha sessiz çalışma için azaltın.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptik kesim frekansı</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Bir oyunun bu kontrolcüdeki haptiğini bu frekansın altında tutar. 3600 Hz değerinde haptik eksiksiz çalınır. Tutamakları hissettiğinizden çok duyuyorsanız değeri düşürün.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ses kesim frekansı</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge'un bu kontrolcüde çaldığı sesleri, hem kendi seslerini hem de bu bilgisayarınkileri, bu frekansın altında tutar, böylece tutamaklar duyulur şekilde ses çalmak yerine titreşir. Aktüatörler 250 Hz civarında duyulmaya başlar. Daha keskin ayrıntı için artırın, daha sessiz çalışma için azaltın.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Bu frekansın üzerindeki tonlar kesilir veya katlanır. Varsayılan 800 Hz, motor ve darbe titreşimini korurken tiz bip seslerini yakalar.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Yüksek tonları sıfırla</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Ton sınırını sıfırla</value></data>
@@ -5940,7 +5947,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ana bilgisayar IOCTL'siyle Bluetooth bağlantısını kesme, gizli XInput kapatma ve yetenek sıra numaraları ile DualSense tetik titreşimi varsayılanları. Yalnızca belge olarak okundu, hiçbir GPL kodu dağıtılmıyor.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protokol referansları</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Hızlı kaydırma haptik tıkları, dokunmatik yüzeyin tık ve tıklama kazançları ile her haptik komutun hangi yüzeyde çalındığı, 0x42 raporu düğme bitleri, kapatma komutu ve alıcı aktarımı. libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ve SteamlessController (MIT) projelerinden okundu. Yalnızca belge, hiçbir GPL veya AGPL kodu dağıtılmıyor.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Hızlı kaydırma haptik tıkları, dokunmatik yüzeyin tık ve tıklama kazançları ile her haptik komutun hangi yüzeyde çalındığı, 2026 kontrolcüsünün haptik akışını nasıl sakladığı ve çaldığı, 0x42 raporu düğme bitleri, kapatma komutu ve alıcı aktarımı. libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ve SteamlessController (MIT) projelerinden okundu. Yalnızca belge, hiçbir GPL veya AGPL kodu dağıtılmıyor.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Altı ölü bölge şekli. Geliştiren: Minimuino. GFDL-1.3-or-later ve GPL-3.0-or-later, yalnızca belge olarak okundu, hiçbir GPL kodu dağıtılmıyor.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

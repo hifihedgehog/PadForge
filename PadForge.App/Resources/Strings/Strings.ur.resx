@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>تفویض کردہ فزیکل DualSense پر ٹرگر فیڈبیک ایفیکٹس ترتیب دیں۔ گیم یا گیم موڈ کے ٹرگر ایفیکٹس خودکار طور پر آگے بھیج دیے جاتے ہیں۔ یہاں کی ترتیبات صارف کی ترتیب دی ہوئی ایک ایسی تہہ شامل کرتی ہیں جو اس وقت چلتی ہے جب ان دونوں میں سے کوئی نہ لکھ رہا ہو۔</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>اس کنٹرولر کے فورس ٹرگرز پر ٹرگر فیڈبیک ایفیکٹس ترتیب دیں۔ ورچوئل DualSense پر گیم کے یا گیم موڈ کے ٹرگر ایفیکٹس خودکار طور پر چلتے ہیں۔ یہاں کی ترتیبات صارف کی ترتیب دی ہوئی ایک ایسی تہہ شامل کرتی ہیں جو اس وقت چلتی ہے جب ان دونوں میں سے کوئی نہ لکھ رہا ہو۔</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>اس کنٹرولر پر ٹرگر فیڈبیک ایفیکٹس ترتیب دیں۔ اس کے ٹرگرز وائبریٹ کرتے ہیں اور مزاحمت نہیں کرتے، اس لیے ہر ایفیکٹ ایک وائبریشن کے طور پر چلتا ہے جو ایفیکٹ کے عمل کی پیروی کرتی ہے: جہاں ٹرگر ٹوٹتا ہے وہاں ایک جھٹکا، اور کمان کے لیے بتدریج بڑھنا اور پھر چھوٹنا۔ ورچوئل DualSense پر گیم کے یا گیم موڈ کے ٹرگر ایفیکٹس خودکار طور پر چلتے ہیں۔ یہاں کی ترتیبات صارف کی ترتیب دی ہوئی ایک ایسی تہہ شامل کرتی ہیں جو اس وقت چلتی ہے جب ان دونوں میں سے کوئی نہ لکھ رہا ہو۔</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>اس کنٹرولر پر ٹرگر فیڈبیک ایفیکٹس ترتیب دیں۔ اس کے ٹرگرز میں موٹرز نہیں ہیں، اس لیے اسی طرف کی گرپ ہر ایفیکٹ چلاتی ہے: جہاں ٹرگر بریک ہوتا ہے وہاں ایک دستک، مزاحمت کے خلاف کھینچتے وقت ہلکی ٹک ٹک، اور ایفیکٹ کی اپنی فریکوئنسی پر وائبریشن۔ ورچوئل DualSense پر گیم کے ٹرگر ایفیکٹس خودکار طور پر چلتے ہیں۔ یہاں کی ترتیبات صارف کی ترتیب دی ہوئی ایک ایسی تہہ شامل کرتی ہیں جو اس وقت چلتی ہے جب گیم نہ لکھ رہا ہو۔</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>اسٹکس</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ہر اسٹک کے ڈیڈ زون، اینٹی ڈیڈ زون، حساسیت کے خم اور مرکز کے آفسیٹ کی کیلیبریشن۔ نیچے کا ہر حصہ فعال آؤٹ پٹ کی ایک اینالاگ اسٹک کے لیے ہے۔ توسیعی پروفائلز میں چار تک اسٹکس ہو سکتی ہیں۔ عام گیم پیڈز میں دو ہوتی ہیں۔</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ٹرگرز</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>متعدد پوزیشن وائبریشن</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>رینج</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>طاقت</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ٹرگر ایفیکٹ کی طاقت</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>گرپس ٹرگر ایفیکٹس کتنی طاقت سے چلاتی ہیں، گیم کے بھی اور یہاں ترتیب دیے گئے بھی۔ 0% پر وہ کوئی ایفیکٹ نہیں چلاتیں۔</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>فریکوئنسی (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>کوئی مزاحمت نہیں۔ ٹرگر عام محسوس ہوتا ہے۔</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ابتدائی پوزیشن سے پورا دبنے تک مستقل مزاحمت۔ طاقت طے کرتی ہے کہ ٹرگر کتنے زور سے واپس دھکیلتا ہے۔</value></data>
@@ -3737,6 +3740,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>بائیں موٹر</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>دائیں موٹر</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>بائیں اور دائیں موٹریں آپس میں بدلیں</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ہموار رمبل</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>گرپس گیم کے رمبل کو ہموار ٹونز کے طور پر، اس کے ہیپٹکس کے ساتھ چلاتی ہیں۔ اس کے آف ہونے پر کنٹرولر کا اپنا رمبل چلتا ہے، اور وہ اس گرپ پر ہیپٹکس کو خاموش کر دیتا ہے جس کی موٹر رکی ہوئی ہو۔</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ٹرگر رمبل کو مرکزی موٹروں میں شامل کریں</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>اس کنٹرولر میں ٹرگر موٹریں نہیں ہیں، اس لیے Xbox امپلس ٹرگرز استعمال کرنے والی گیمز کا اثر محسوس نہیں ہوگا۔ اس کے بجائے ہر ٹرگر چینل کو اسی طرف کی مرکزی موٹر میں شامل کر دیں۔</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>رمبل ٹیسٹ کریں</value></data>
@@ -4421,10 +4426,12 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>ایک آکٹیو نیچے لائیں</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ٹون کی حد</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>اس کنٹرولر پر DualSense ہیپٹکس چلائیں</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>جب کوئی گیم اس سلاٹ کو ورچوئل DualSense کے طور پر تیار شدہ ہیپٹک آڈیو کے ساتھ چلائے تو وہ ٹریک اس کنٹرولر کے ایکچویٹرز پر چلائیں۔ Steam Controller 2026، USB یا اپنے ڈونگل پر، اور Flydigi Apex 6 Pro ٹریک کو جوں کا توں چلاتے ہیں۔ باقی ہر کنٹرولر، اور بلوٹوتھ پر وہ Steam Controller بھی، آڈیو سے اخذ کردہ ٹونز پاتا ہے، جو ڈیزائنر کے احساس کو ہو بہو دہرانے کے بجائے اس کے قریب تر ہوتے ہیں۔</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>جب کوئی گیم اس سلاٹ کو ورچوئل DualSense کے طور پر تیار شدہ ہیپٹک آڈیو کے ساتھ چلائے تو وہ ٹریک اس کنٹرولر کے ایکچویٹرز پر چلائیں۔ اس PC پر Steam Controller 2026 اور Flydigi Apex 6 Pro ٹریک کو جوں کا توں چلاتے ہیں۔ باقی ہر کنٹرولر آڈیو سے اخذ کردہ ٹونز پاتا ہے، جو ڈیزائنر کے احساس کو ہو بہو دہرانے کے بجائے اس کے قریب تر ہوتے ہیں۔</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>ہیپٹکس گین</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ایکچویٹر لو پاس کٹ آف</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller کی ہیپٹک اسٹریمنگ کو اس فریکوئنسی سے نیچے رکھتا ہے تاکہ پیڈ آواز سنانے کے بجائے وائبریٹ کریں۔ تقریباً 250 Hz پر ایکچویٹرز کی آواز سنائی دینے لگتی ہے۔ زیادہ واضح تفصیل کے لیے اسے بڑھائیں، خاموش تر استعمال کے لیے گھٹائیں۔</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ہیپٹکس کٹ آف</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>اس کنٹرولر پر گیم کے ہیپٹکس کو اس فریکوئنسی سے نیچے رکھتا ہے۔ 3600 ہرٹز پر وہ پورے چلتے ہیں۔ اگر گرپس محسوس ہونے سے زیادہ سنائی دیں تو اسے گھٹائیں۔</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>آواز کٹ آف</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge اس کنٹرولر پر جو آوازیں چلاتا ہے، اس کی اپنی اور اس PC کی، انہیں اس فریکوئنسی سے نیچے رکھتا ہے تاکہ گرپس آواز سنانے کے بجائے وائبریٹ کریں۔ تقریباً 250 Hz پر ایکچویٹرز کی آواز سنائی دینے لگتی ہے۔ زیادہ واضح تفصیل کے لیے اسے بڑھائیں، خاموش تر استعمال کے لیے گھٹائیں۔</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>اس فریکوئنسی سے اوپر کی ٹونز کاٹ دی جاتی ہیں یا نیچے لائی جاتی ہیں۔ ڈیفالٹ 800 Hz انجن اور ٹکر کا رمبل برقرار رکھتا ہے اور تیز آواز والی بیپس کو پکڑ لیتا ہے۔</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>اونچی ٹونز ری سیٹ کریں</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>ٹون کی حد ری سیٹ کریں</value></data>
@@ -5940,7 +5947,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ہوسٹ IOCTL کے ذریعے بلوٹوتھ لنک ختم کرنا، XInput کے پوشیدہ پاور آف اور صلاحیتوں کے آرڈینلز، اور DualSense ٹرگر وائبریشن کے ڈیفالٹس۔ صرف بطور دستاویز پڑھا گیا، کوئی GPL کوڈ شامل نہیں۔</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller پروٹوکول کے حوالے</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>سوائپ ہیپٹک ٹکس، ٹچ پیڈ کے ٹک اور کلک کے گین اور یہ کہ ہر ہیپٹک کمانڈ کس پیڈ پر چلتی ہے، رپورٹ 0x42 کے بٹن بٹس، پاور آف کمانڈ اور ڈونگل ریلے، جو libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) اور SteamlessController (MIT) سے پڑھے گئے۔ صرف دستاویزات، کوئی GPL یا AGPL کوڈ شامل نہیں۔</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>سوائپ ہیپٹک ٹکس، ٹچ پیڈ کے ٹک اور کلک کے گین اور یہ کہ ہر ہیپٹک کمانڈ کس پیڈ پر چلتی ہے، 2026 کنٹرولر اپنی ہیپٹکس اسٹریم کو کیسے محفوظ کرتا اور چلاتا ہے، رپورٹ 0x42 کے بٹن بٹس، پاور آف کمانڈ اور ڈونگل ریلے، جو libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) اور SteamlessController (MIT) سے پڑھے گئے۔ صرف دستاویزات، کوئی GPL یا AGPL کوڈ شامل نہیں۔</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ڈیڈ زون کی چھ شکلیں، از Minimuino۔ GFDL-1.3-or-later اور GPL-3.0-or-later، صرف بطور دستاویز پڑھا گیا، کوئی GPL کوڈ شامل نہیں۔</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

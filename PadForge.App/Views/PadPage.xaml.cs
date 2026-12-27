@@ -1008,7 +1008,9 @@ namespace PadForge.Views
             // the groups reappear.
             //
             // Adaptive Triggers: selected device is a DualSense or
-            //   DualSense Edge (Sony VID 0x054C, PID 0x0CE6 or 0x0DF2).
+            //   DualSense Edge (Sony VID 0x054C, PID 0x0CE6 or 0x0DF2), or
+            //   one that plays its effects another way (a Flydigi Apex pad,
+            //   a 2026 Steam Controller).
             // Lighting: above plus DS4 (PIDs 0x05C4, 0x09CC, 0x0BA0).
             // Force Feedback: selected device's CapType is a stick-class
             //   input (Gamepad / Joystick / Driving / Flight / FirstPerson),
@@ -1018,6 +1020,10 @@ namespace PadForge.Views
             bool hasAdaptiveTriggers = false;
             // A Flydigi Apex 4, 5 or 6 Pro that answered as one (#586).
             var flydigiModel = PadForge.Engine.Flydigi.FlydigiApexModel.None;
+            // A 2026 Steam Controller of this PC. Its grips play the
+            // effects, and its triggers do not move, so what the steering
+            // lock does to a trigger is not for it.
+            bool gripsPlayTriggers = false;
             bool hasLightbar = false;
             bool lightbarIsDs4 = false;
             // A DualSense or DualShock 4, whose light a game's color
@@ -1210,6 +1216,7 @@ namespace PadForge.Views
                             hasAdaptiveTriggers = true;
                             hasImpulseTriggers = true;
                         }
+                        gripsPlayTriggers = PadForge.Common.Input.HapticToneService.HasSampledGrips(ud);
                         // Grip-motor rumble: modern Xbox (impulse-trigger devices), the
                         // Sony lightbar family (DualSense / Edge / DS4 all rumble), and any
                         // generic SDL gamepad reporting rumble (covers Xbox 360 etc.).
@@ -1269,10 +1276,11 @@ namespace PadForge.Views
                 PeripheralHapticsRoute.Visibility = string.IsNullOrEmpty(route) ? Visibility.Collapsed : Visibility.Visible;
             }
             if (TabAdaptiveTriggers != null)
-                TabAdaptiveTriggers.Visibility = hasAdaptiveTriggers ? Visibility.Visible : Visibility.Collapsed;
+                TabAdaptiveTriggers.Visibility = hasAdaptiveTriggers || gripsPlayTriggers ? Visibility.Visible : Visibility.Collapsed;
             // Each trigger tab's title says in its tooltip what the tab
             // drives, and a Flydigi pad's triggers are neither a DualSense's
-            // nor an Xbox pad's (#586). The switch that plays a DualSense's
+            // nor an Xbox pad's (#586), while a 2026 Steam Controller plays
+            // the effects on its grips. The switch that plays a DualSense's
             // trigger vibrations on impulse motors is for a pad whose
             // triggers only vibrate through SDL: a Flydigi pad takes the
             // whole effect, so the switch would act on nothing there.
@@ -1282,7 +1290,9 @@ namespace PadForge.Views
                 ImpulseTriggersTitle.ToolTip = isFlydigi
                     ? words.Pad_ImpulseTriggers_Subtitle_Flydigi : words.Pad_ImpulseTriggers_Subtitle;
             if (AdaptiveTriggersTitle != null)
-                AdaptiveTriggersTitle.ToolTip = flydigiModel == PadForge.Engine.Flydigi.FlydigiApexModel.Apex6Pro
+                AdaptiveTriggersTitle.ToolTip = gripsPlayTriggers
+                    ? words.Pad_AdaptiveTriggers_Subtitle_Grips
+                    : flydigiModel == PadForge.Engine.Flydigi.FlydigiApexModel.Apex6Pro
                     ? words.Pad_AdaptiveTriggers_Subtitle_FlydigiVibration
                     : isFlydigi ? words.Pad_AdaptiveTriggers_Subtitle_Flydigi : words.Pad_AdaptiveTriggers_Subtitle;
             if (AtTranslateRow != null)

@@ -2028,6 +2028,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Stilla svörunaráhrif gikkja á úthlutaðri DualSense-leikjastýringu. Gikkjaáhrif frá leik eða leikjabreytingu eru framsend sjálfkrafa. Stillingarnar hér bæta við lagi sem notandinn stillir og keyrir þegar hvorugt skrifar.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Stilla svörunaráhrif gikkja á kraftgikkjum þessarar leikjastýringar. Gikkjaáhrif frá leik á sýndar-DualSense eða frá leikjabreytingu spilast sjálfkrafa. Stillingarnar hér bæta við lagi sem notandinn stillir og keyrir þegar hvorugt skrifar.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Stilla svörunaráhrif gikkja á þessari leikjastýringu. Gikkar hennar titra en veita ekki viðnám, þannig að hver áhrif spilast sem titringur sem fylgir því sem áhrifin gera: hvellur þar sem gikkur brestur, uppbygging og losun fyrir boga. Gikkjaáhrif frá leik á sýndar-DualSense eða frá leikjabreytingu spilast sjálfkrafa. Stillingarnar hér bæta við lagi sem notandinn stillir og keyrir þegar hvorugt skrifar.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Stilla svörunaráhrif gikkja á þessari leikjastýringu. Gikkirnir á henni eru ekki með mótora, svo handfangið sömu megin spilar hver áhrif: högg þar sem gikkur lætur undan, litla smelli á meðan þú togar á móti viðnámi, titring á eigin tíðni. Gikkjaáhrif frá leik á sýndar-DualSense spilast sjálfkrafa. Stillingarnar hér bæta við lagi sem notandinn stillir og keyrir þegar leikurinn skrifar ekki.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Pinnar</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Dauð svæði, mótvægi við dauð svæði, næmiferlar og kvörðun miðjuhliðrunar fyrir hvern pinna. Hver hluti hér fyrir neðan á við einn hliðrænan pinna á virka úttakinu. Útvíkkuð snið geta haft allt að fjóra pinna. Venjulegar leikjastýringar hafa tvo.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Gikkir</value></data>
@@ -2059,6 +2060,8 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Titringur á mörgum stöðum</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Svið</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Styrkur</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Styrkur gikkjaáhrifa</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Hversu sterkt handföngin spila gikkjaáhrif, bæði áhrif frá leik og þau sem eru stillt hér. Við 0% spila þau engin.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Tíðni (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ekkert viðnám. Gikkurinn er eins og venjulega.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Stöðugt viðnám frá upphafsstöðu þar til ýtt er alla leið. Styrkur ákvarðar hversu fast gikkurinn ýtir á móti.</value></data>
@@ -3737,6 +3740,8 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Vinstri mótor</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Hægri mótor</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Víxla vinstri og hægri mótor</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Jafn titringur</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Handföngin spila titring leiks sem jafna tóna, ásamt snertisvörun hans. Þegar slökkt er á þessu spilast eigin titringur leikjastýringarinnar og hann þaggar niður snertisvörunina í handfangi þar sem mótorinn stendur kyrr.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Leggja gikkjatitring inn í aðalmótora</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Þessi leikjastýring hefur enga gikkmótora, svo leikir sem nota Xbox Impulse Triggers myndu ekki finnast. Leggðu í staðinn hverja gikkrás inn í aðalmótorinn sömu megin.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Prófa titring</value></data>
@@ -4421,10 +4426,12 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Brjóta þá niður um áttund</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tónmörk</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Spila snertisvörun DualSense á þessari leikjastýringu</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Þegar leikur stýrir þessari rauf sem sýndar-DualSense með sérsmíðuðu snertisvörunarhljóði er það spilað á snertisvörunarbúnaði þessarar leikjastýringar. Steam Controller 2026 um USB eða eigin móttakara, og Flydigi Apex 6 Pro, spila hljóðrásina sjálf. Allar aðrar leikjastýringar, og Steam Controller yfir Bluetooth, fá tóna sem leiddir eru út frá hljóðinu og nálgast tilfinninguna sem hönnuðurinn ætlaði sér frekar en að endurskapa hana.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Þegar leikur stýrir þessari rauf sem sýndar-DualSense með sérsmíðuðu snertisvörunarhljóði er það spilað á snertisvörunarbúnaði þessarar leikjastýringar. Steam Controller 2026 á þessari tölvu og Flydigi Apex 6 Pro spila hljóðrásina sjálf. Allar aðrar leikjastýringar fá tóna sem leiddir eru út frá hljóðinu og nálgast tilfinninguna sem hönnuðurinn ætlaði sér frekar en að endurskapa hana.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Mögnun snertisvörunar</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Afskurður lágpassasíu</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Heldur snertisvörunarstreymi Steam Controller undir þessari tíðni svo flatirnir titri í stað þess að spila heyranlegt hljóð. Um 250 Hz byrjar að heyrast í búnaðinum. Hækkaðu hana fyrir skarpari smáatriði, lækkaðu hana fyrir hljóðlátari spilun.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Afskurðartíðni snertisvörunar</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Heldur snertisvörun leiks á þessari leikjastýringu undir þessari tíðni. Við 3600 Hz spilast hún óskert. Lækkaðu tíðnina ef þú heyrir meira í handföngunum en þú finnur fyrir þeim.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Afskurðartíðni hljóðs</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Heldur hljóðunum sem PadForge spilar á þessari leikjastýringu, bæði eigin hljóðum og hljóðum þessarar tölvu, undir þessari tíðni svo handföngin titri í stað þess að spila heyranlegt hljóð. Um 250 Hz byrjar að heyrast í búnaðinum. Hækkaðu hana fyrir skarpari smáatriði, lækkaðu hana fyrir hljóðlátari spilun.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Tónar yfir þessari tíðni eru skornir af eða brotnir niður. Sjálfgefnu 800 Hz halda vélar- og höggtitringi en grípa hátóna píp.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Endurstilla háa tóna</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Endurstilla tónmörk</value></data>
@@ -5940,7 +5947,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Rof Bluetooth-tengingar með IOCTL á hýsli, faldar raðtölur XInput fyrir slökkvun og getu, og sjálfgefin gildi gikkjatitrings DualSense. Lesið eingöngu sem skjölun, enginn GPL-kóði fylgir.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Viðmiðanir fyrir samskiptareglur Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Snertisvörunarsmellir við strok, styrkur smella og snertinga á snertiflötnum og á hvaða fleti hver snertisvörunarskipun spilar, hnappabitar skýrslu 0x42, slökkviskipunin og endurvarp móttakarans, lesið úr libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Aðeins skjölun, enginn GPL- eða AGPL-kóði fylgir.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Snertisvörunarsmellir við strok, styrkur smella og snertinga á snertiflötnum og á hvaða fleti hver snertisvörunarskipun spilar, hvernig 2026-leikjastýringin geymir og spilar snertisvörunarstreymið sitt, hnappabitar skýrslu 0x42, slökkviskipunin og endurvarp móttakarans, lesið úr libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Aðeins skjölun, enginn GPL- eða AGPL-kóði fylgir.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sex lögunargerðir dauðra svæða, eftir Minimuino. GFDL-1.3-or-later og GPL-3.0-or-later, lesið eingöngu sem skjölun, enginn GPL-kóði fylgir.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

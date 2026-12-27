@@ -804,6 +804,8 @@
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Raafama</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Daangaa</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Cimina</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Cimina efeektii tiriigarii</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Qabannoowwan efeektii tiriigarii, kan taphaas ta'e kan asitti qindaa'e, hammam cimsanii akka taphachiisan. 0% irratti homaa hin taphachiisan.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Irra deddeebii (Hz)</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ibsaa</value></data>
@@ -1696,6 +1698,8 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Mootora bitaa</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Mootora mirgaa</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Mootora bitaa fi mirgaa wal jijjiiri</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Raafama dhaabbataa</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Qabannoowwan raafama taphaa akka sagalee dhaabbataa hin citneetti, haaptiksii isaa wajjin taphachiisu. Yoo kun cufaa ta'e, raafamni kontirolaa mataa isaa taphata, haaptiksii qabannoo mootorri isaa hin sochoone irraas ni callisiisa.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Raafama qori</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Sochii mootoraa</value></data>
 
@@ -2834,6 +2838,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Wabiilee SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Wabiilee pirotokoolii Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiikii haaptiksii harkisuu, cimina tiikii fi cuqaasuu taachpaadii akkasumas ajajni haaptiksii tokkoon tokkoon paadii kam irratti akka taphatu, kontirolaan 2026 striimii haaptiksii isaa akkamitti akka kuusuu fi taphachiisu, biitii qabduu gabaasa 0x42, ajaja kontirolaa cufuu, fi dabarsa dongle, kanneen kana irraa dubbifame: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) fi SteamlessController (MIT). Sanada qofa ta'ee dubbifame, koodiin GPL ykn AGPL tokkollee hin ergamu.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -4729,6 +4734,12 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Kurfii deebii deebisi</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Waraabbiin furtuuwwan qubee fi lakkoofsaa kanneen walqabsiisni, maakroon ykn qindaa'inni biraa tokkollee hin dubbisne akka furtuu tokkootti barreessa, tuquu tokkoon tokkoon immoo yeroo isaatti. Furtuun biraa hundi, akkasumas furtuun walqabsiisni, maakroon ykn qindaa'inni biraa dubbisu hundi, akkuma tuqametti barreeffama.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ulfinni, kabajnii fi galanni Gooftaa Yesuus Kiristoos isa madda gammachuu, dhugaa fi fayyina hundaa ta'eef bara baraa hamma bara baraatti haa ta'u.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Efeektii deebii tiriigarii kontirolaa kana irratti qindeessi. Tiriigariiwwan isaa mootora hin qaban, kanaaf qabannoon gama tiriigarii sanaa jiru efeektii tokkoon tokkoo taphachiisa: bakka tiriigariin itti gadhiisutti rukuttaa gabaabaa, yeroo ati humna dura dhaabbatu irratti harkistu tiikii xixiqqaa, akkasumas raafama irra deddeebii mataa isaa qabu. Efeektiin tiriigarii kan taphni DualSense fakkeessaa irratti ergu ofumaan taphata. Qindaa'inni asii sadarkaa fayyadamaan qindeesse kan yeroo taphni homaa hin ergine hojjetu dabala.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Daangaa irra deddeebii haaptiksii</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Haaptiksii taphaa kontirolaa kana irratti irra deddeebii kanaa gadi tursiisa. 3600 Hz irratti guutummaatti taphata. Yoo qabannoowwan miira isaanii caalaa sagalee isaanii dhageesse gadi buusi.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Daangaa irra deddeebii sagalee</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Sagaleewwan PadForge kontirolaa kana irratti taphachiisu, kan mataa isaa fi kan PC kanaa, irra deddeebii kanaa gadi tursiisa, kanaaf qabannoowwan sagalee dhagahamu taphachiisuu mannaa ni raafamu. Naannoo 250 Hz irratti sagaleen mootorota raafamaa dhagahamuu jalqaba. Raafama ifa ta'eef ol kaasi, taphachiisa callisaadhaaf gadi buusi.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Yeroo taphni iddoo kana akka DualSense fakkeessaatti sagalee haaptiksii qophaa'een oofu, sagalee sana mootorota raafamaa kontirolaa kanaa irratti taphachiisi. Steam Controller 2026 kan PC kanatti walqabatee fi Flydigi Apex 6 Pro sagaluma sana mataa isaa taphachiisu. Kontirolaan biroo hundi sagaleewwan isa irraa uumaman argata, isaanis miira dizaayinarichi yaadetti dhihaatu malee akkuma jirutti irra hin deebi'an.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Hanga ammaatti galteen sadarkaa kana banu hin jiru. Ramaddiiwwan jalatti, sadarkaa kana mirgaan cuqaasiitii Kaasaa qindeessi filadhu.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge raafama maawusii kana irratti taphachiisuuf gara draayivarii WinUSB Windows tti isa jijjiira. Sana booda Windows hanga draayivariin isaa deebi'utti maawusii kana akka akeekaatti hin fayyadamu. PadForge maawusii kanaan akeekaa kan sochoosu yeroo PadForge hojjetaa jiruu fi maawusichi kontirolaa fakkeessaa Kiiboordii + Maawusii irratti ramadame qofa. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge furtuuwwan muuziqaa dubbisuuf gara draayivarii WinUSB Windows tti isaan jijjiira. Sana booda furtuuwwan miidiyaa fi hirribaa kiiboordichaa Windows keessatti hojjechuu ni dhaabu, furtuuwwan barreeffamaa isaa garuu hojjechuu itti fufu. Yeroo barbaadde kamittuu fuula kana irraa draayivarii Windows deebisi.</value></data>

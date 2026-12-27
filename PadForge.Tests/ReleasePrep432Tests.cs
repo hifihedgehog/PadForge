@@ -83,7 +83,10 @@ namespace PadForge.Tests
             var cfg = new DeviceSlotConfig
             {
                 AudioPersonaHapticsEnabled = true,
+                AudioPersonaHapticsOff = true,
                 AudioPersonaHapticsGain = 250,
+                AudioHapticsTopHz = 400,
+                AudioTritonLowPassHz = 120,
                 Ds5AudioBufferLength = 200,
                 AudioCrossfeedLevel = 7,
                 AudioCrossfeedCutHz = 1200,
@@ -101,7 +104,10 @@ namespace PadForge.Tests
             vm.ResetSoundOutputAllCommand.Execute(null);
 
             Assert.False(cfg.AudioPersonaHapticsEnabled);
+            Assert.False(cfg.AudioPersonaHapticsOff);
             Assert.Equal(100, cfg.AudioPersonaHapticsGain);
+            Assert.Equal(TritonGripSettings.WholeHz, cfg.AudioHapticsTopHz);
+            Assert.Equal(250, cfg.AudioTritonLowPassHz);
             Assert.Equal(AudioPassthroughService.Ds5AudioBufferLengthDefault, cfg.Ds5AudioBufferLength);
             Assert.Equal(0, cfg.AudioCrossfeedLevel);
             Assert.Equal(700, cfg.AudioCrossfeedCutHz);

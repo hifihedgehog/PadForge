@@ -15,8 +15,9 @@ namespace PadForge.Tests
     /// so wall-clock producers feeding the mixer (persona haptics at
     /// 100 callbacks a second, the loopback mirror) out-pace the reader
     /// and their BufferedWaveProviders accumulate backlog that becomes
-    /// haptic onset latency, upstream of where the PcmPending cap can
-    /// reach. The drain holds those buffers at one tick of depth. The
+    /// haptic onset latency. The drain holds those buffers at one tick of
+    /// depth. A 2026 Steam Controller that plays samples has buffers of its
+    /// own (HapticPlayoutRing) and does not come here. The
     /// policy is unit-tested directly, the sink's exact provider chain
     /// is exercised against a buried onset, and source contracts pin
     /// the wiring the policy cannot see.
@@ -227,19 +228,17 @@ namespace PadForge.Tests
         }
 
         /// <summary>The requester's diagnostic ask: input-stage depth is
-        /// observable while idle (HAPTICBUF, any family) and while
-        /// streaming (the TRITONPCM line), with the catch-up counter on
-        /// both.</summary>
+        /// observable while idle (HAPTICBUF, every family that plays tones)
+        /// and while a 2026 Steam Controller streams (the TRITONPCM line),
+        /// with what each did to keep it small.</summary>
         [Fact]
         public void Diagnostics_ReportInputDepthArmedAndIdle()
         {
             string hts = RepoText("PadForge.App", "Common", "Input", "HapticToneService.cs");
             Assert.Contains("HAPTICBUF slot={s.Slot} personaMs={pMs:F0} mirrorMs={mMs:F0} idleDrained={s.IdleDrainBlocks}", hts);
-            int stream = hts.IndexOf("TRITONPCM stream mulaw=", StringComparison.Ordinal);
-            Assert.True(stream > 0);
-            string streamLine = hts.Substring(stream, 500);
-            Assert.Contains("personaMs=", streamLine);
-            Assert.Contains("idleDrained={s.IdleDrainBlocks}", streamLine);
+            string grips = RepoText("PadForge.App", "Common", "Input", "HapticToneService.Triton.cs");
+            Assert.Contains("TRITONPCM slot={_sink.Slot} {what}", grips);
+            Assert.Contains("level={_ring.Level} cushion={_ring.CushionFrames} gaps={_ring.Gaps}", grips);
         }
 
         private static string RepoText(params string[] parts)

@@ -1896,6 +1896,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>کاریگەرییەکانی فیدباکی تریگەر لەسەر DualSense ی فیزیکیی دیاریکراو ڕێک بخە. ئەو کاریگەرییانەی تریگەر کە لە یارییەک یان مۆدێکی یارییەوە دێن خۆکارانە دەگوازرێنەوە. ڕێکخستنەکانی ئێرە چینێکی ڕێکخراو لەلایەن بەکارهێنەرەوە زیاد دەکەن کە کاتێک هیچ کامیان نانووسن کار دەکات.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>کاریگەرییەکانی فیدباکی تریگەر لەسەر تریگەرە هێزدارەکانی ئەم کۆنترۆڵەرە ڕێک بخە. ئەو کاریگەرییانەی تریگەر کە لە یارییەک لەسەر DualSense ی مەجازی یان لە مۆدێکی یارییەوە دێن خۆکارانە لێدەدرێن. ڕێکخستنەکانی ئێرە چینێکی ڕێکخراو لەلایەن بەکارهێنەرەوە زیاد دەکەن کە کاتێک هیچ کامیان نانووسن کار دەکات.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>کاریگەرییەکانی فیدباکی تریگەر لەسەر ئەم کۆنترۆڵەرە ڕێک بخە. تریگەرەکانی دەلەرزن و بەرگری ناکەن، بۆیە هەر کاریگەرییەک وەک لەرزینێک لێدەدرێت کە بەدوای کاری کاریگەرییەکەدا دەڕوات: تەقینەوەیەکی کورت لەو شوێنەی تریگەرێک دەشکێت، زیادبوونێکی هێواش و بەردانێک بۆ کەوان. ئەو کاریگەرییانەی تریگەر کە لە یارییەک لەسەر DualSense ی مەجازی یان لە مۆدێکی یارییەوە دێن خۆکارانە لێدەدرێن. ڕێکخستنەکانی ئێرە چینێکی ڕێکخراو لەلایەن بەکارهێنەرەوە زیاد دەکەن کە کاتێک هیچ کامیان نانووسن کار دەکات.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>کاریگەرییەکانی فیدباکی تریگەر لەسەر ئەم کۆنترۆڵەرە ڕێک بخە. تریگەرەکانی مۆتۆریان نییە، بۆیە دەسکی هەمان لا هەر کاریگەرییەک لێدەدات: زەبرێکی کورت لەو شوێنەی بەرگریی تریگەرەکە دەشکێت، لەرزەی بچووک کاتێک دژی بەرگری ڕایدەکێشیت، و لەرزینێک بە لەرەلەری خۆی. ئەو کاریگەرییانەی تریگەر کە لە یارییەک لەسەر DualSense ی مەجازییەوە دێن خۆکارانە لێدەدرێن. ڕێکخستنەکانی ئێرە چینێکی ڕێکخراو لەلایەن بەکارهێنەرەوە زیاد دەکەن کە کاتێک یارییەکە نانووسێت کار دەکات.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ستیکەکان</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ناوچەی مردوو، دژە-ناوچەی مردوو، چەماوەی هەستیاری و کالیبرەکردنی لادانی ناوەند بۆ هەر ستیکێک. هەر بەشێکی خوارەوە یەک ستیکی ئەنالۆگ لەسەر دەرچوونی چالاک دەکاتە ئامانج. پرۆفایلە پەرەپێدراوەکان دەتوانن تا چوار ستیکیان هەبێت. گەیمپادە ستانداردەکان دووانیان هەیە.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>تریگەرەکان</value></data>
@@ -1927,6 +1928,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>لەرزینی چەند شوێنی</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>مەودا</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>هێز</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>هێزی کاریگەریی تریگەر</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>دەسکەکان چەند بەهێز کاریگەرییەکانی تریگەر لێدەدەن، هی یارییەک و هەروەها ئەوانەی لێرە دانراون. لە 0% هیچیان لێنادەن.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>لەرەلەر (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>هیچ بەرگرییەک نییە. تریگەر ئاسایی هەست پێدەکرێت.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>بەرگریی نەگۆڕ لە شوێنی دەستپێکەوە تا داگرتنی تەواو. هێز دیاری دەکات تریگەرەکە چەند بە توندی پاڵ دەنێتەوە.</value></data>
@@ -3612,6 +3615,8 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>مۆتۆری چەپ</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>مۆتۆری ڕاست</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>گۆڕینەوەی مۆتۆری چەپ و ڕاست</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>لەرزینی جێگیر</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>دەسکەکان لەرزینی یارییەک وەک تۆنی جێگیر لێدەدەن، لەگەڵ هاپتیکەکەی. کاتێک ئەمە کوژاوە بێت، لەرزینی خودی کۆنترۆڵەرەکە لێدەدرێت، و هاپتیک لەسەر ئەو دەسکە بێدەنگ دەکات کە مۆتۆرەکەی وەستاوە.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>تێکەڵکردنی لەرزینی تریگەر لەگەڵ مۆتۆرە سەرەکییەکان</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ئەم کۆنترۆڵەرە مۆتۆری تریگەری نییە، بۆیە ئەو یاریانەی تریگەرە لەرزیندارەکانی Xbox بەکاردێنن هەست ناکرێن. لە جیاتی ئەوە هەر کەناڵێکی تریگەر بخە ناو مۆتۆری سەرەکیی هەمان لا.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>تاقیکردنەوەی لەرزین</value></data>
@@ -4290,10 +4295,12 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>دابەزاندنیان یەک ئۆکتاڤ</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>سنووری تۆن</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>لێدانی هاپتیکی DualSense لەسەر ئەم کۆنترۆڵەرە</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>کاتێک یارییەک ئەم شوێنە وەک DualSenseێکی مەجازی بەکاردەهێنێت لەگەڵ دەنگی هاپتیکی دیزاینکراو، ئەو تراکە لەسەر کاراکەرەکانی ئەم کۆنترۆڵەرە لێبدە. Steam Controller 2026 لە ڕێگەی USB یان دۆنگڵەکەیەوە، و Flydigi Apex 6 Pro، خۆیان تراکەکە لێدەدەن. هەموو کۆنترۆڵەرەکانی تر، و ئەو Steam Controller ە لە ڕێگەی بلووتوس، تۆنێک وەردەگرن کە لە دەنگەکە دەرهێنراوە، کە لە هەستی دیزاینەرەکە نزیک دەبێتەوە بەڵام وەک خۆی دووبارەی ناکاتەوە.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>کاتێک یارییەک ئەم شوێنە وەک DualSenseێکی مەجازی بەکاردەهێنێت لەگەڵ دەنگی هاپتیکی دیزاینکراو، ئەو تراکە لەسەر کاراکەرەکانی ئەم کۆنترۆڵەرە لێبدە. Steam Controller 2026 لەسەر ئەم کۆمپیوتەرە و Flydigi Apex 6 Pro خۆیان تراکەکە لێدەدەن. هەموو کۆنترۆڵەرەکانی تر تۆنێک وەردەگرن کە لە دەنگەکە دەرهێنراوە، کە لە هەستی دیزاینەرەکە نزیک دەبێتەوە بەڵام وەک خۆی دووبارەی ناکاتەوە.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>بەهێزکردنی هاپتیک</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>سنووری فلتەری نزم-تێپەڕی کاراکەر</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>پەخشی هاپتیکی Steam Controller لە خوارەوەی ئەم لەرەلەرەدا دەهێڵێتەوە بۆ ئەوەی پادەکان بلەرزن لەبری ئەوەی بە بیستراوی دەنگ لێبدەن. نزیکەی 250 Hz کاراکەرەکان دەست دەکەن بە بیستران. بەرزی بکەرەوە بۆ وردەکاریی تیژتر، نزمی بکەرەوە بۆ کارکردنی بێدەنگتر.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>خاڵی بڕینی هاپتیک</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>هاپتیکی یارییەک لەسەر ئەم کۆنترۆڵەرە لە خوارەوەی ئەم لەرەلەرەدا دەهێڵێتەوە. لە 3600 Hz بە تەواوی لێدەدرێت. نزمی بکەرەوە ئەگەر دەنگی دەسکەکان زیاتر دەبیستیت لەوەی هەستیان پێ دەکەیت.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>خاڵی بڕینی دەنگ</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ئەو دەنگانەی PadForge لەسەر ئەم کۆنترۆڵەرە لێیان دەدات، هی خۆی و هی ئەم کۆمپیوتەرە، لە خوارەوەی ئەم لەرەلەرەدا دەهێڵێتەوە بۆ ئەوەی دەسکەکان بلەرزن لەبری ئەوەی بە بیستراوی دەنگ لێبدەن. نزیکەی 250 Hz کاراکەرەکان دەست دەکەن بە بیستران. بەرزی بکەرەوە بۆ وردەکاریی تیژتر، نزمی بکەرەوە بۆ کارکردنی بێدەنگتر.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>تۆنەکانی سەرووی ئەم لەرەلەرە دەبڕدرێن یان دادەبەزێنرێن. بنەڕەتی 800 Hz لەرزینی بزوێنەر و بەرکەوتن دەهێڵێتەوە و بیپە تیژەکان دەگرێت.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>گەڕاندنەوەی تۆنە بەرزەکان</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>گەڕاندنەوەی سنووری تۆن</value></data>
@@ -5808,7 +5815,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>پچڕاندنی بەستەری Bluetooth بە IOCTL ی خانەخوێ، ژمارە ڕیزبەندییە شاراوەکانی کوژاندنەوە و تواناکانی XInput، و بەها بنەڕەتییەکانی لەرزینی تریگەری DualSense. تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>سەرچاوەکانی پرۆتۆکۆلی Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>تیکەکانی هاپتیکی ڕاکێشان، هێزی تیک و کلیکی تاچپاد و ئەوەی هەر فەرمانێکی هاپتیک لەسەر کام پاد لێدەدرێت، بیتەکانی دوگمەی ڕاپۆرتی 0x42، فەرمانی کوژاندنەوە، و ڕیلەی دۆنگڵ، خوێندراوە لە libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) و SteamlessController (MIT). تەنها بەڵگەنامە، هیچ کۆدێکی GPL یان AGPL لەگەڵ بەرنامەکەدا نییە.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>تیکەکانی هاپتیکی ڕاکێشان، هێزی تیک و کلیکی تاچپاد و ئەوەی هەر فەرمانێکی هاپتیک لەسەر کام پاد لێدەدرێت، چۆنیەتیی هەڵگرتن و لێدانی ستریمی هاپتیک لەلایەن کۆنترۆڵەری 2026 ەوە، بیتەکانی دوگمەی ڕاپۆرتی 0x42، فەرمانی کوژاندنەوە، و ڕیلەی دۆنگڵ، خوێندراوە لە libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) و SteamlessController (MIT). تەنها بەڵگەنامە، هیچ کۆدێکی GPL یان AGPL لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>شەش شێوەی ناوچەی مردوو، لەلایەن Minimuino. GFDL-1.3-or-later و GPL-3.0-or-later، تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

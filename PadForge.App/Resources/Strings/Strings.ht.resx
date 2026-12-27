@@ -1546,6 +1546,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfigire efè gachèt yo sou DualSense fizik ki asiyen an. Efè gachèt yon jwèt oswa yon mod jwèt voye pase otomatikman. Paramèt isit yo ajoute yon kouch itilizatè ki mache lè ni youn ni lòt p ap ekri.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfigire efè gachèt yo sou gachèt fòs kontwolè sa a. Efè gachèt yon jwèt sou yon DualSense vityèl oswa yon mod jwèt jwe otomatikman. Paramèt isit yo ajoute yon kouch itilizatè ki mache lè ni youn ni lòt p ap ekri.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfigire efè gachèt yo sou kontwolè sa a. Gachèt li yo vibre epi yo pa reziste, kidonk chak efè jwe kòm yon vibrasyon ki swiv sa efè a fè: yon kou sèk kote yon gachèt kase, yon tansyon k ap monte ak yon lage pou yon ak ak flèch. Efè gachèt yon jwèt sou yon DualSense vityèl oswa yon mod jwèt jwe otomatikman. Paramèt isit yo ajoute yon kouch itilizatè ki mache lè ni youn ni lòt p ap ekri.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfigire efè gachèt yo sou kontwolè sa a. Gachèt li yo pa gen motè, kidonk manch ki sou menm bò a jwe chak efè: yon kou lè gachèt la rive nan pwen klik la, ti batman pandan w ap rale kont rezistans, yon vibrasyon nan pwòp frekans li. Efè gachèt yon jwèt sou yon DualSense vityèl jwe otomatikman. Paramèt isit yo ajoute yon kouch itilizatè ki mache lè jwèt la p ap ekri.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Stick</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Zòn mò, anti-zòn mò, koub sansiblite ak kalibrasyon dekalaj sant pou chak stick. Chak seksyon anba a vize yon stick analòg sou sòti aktif la. Pwofil Elaji yo ka gen jiska kat stick. Gamepad estanda yo gen de.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Gachèt</value></data>
@@ -1574,6 +1575,8 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vibrasyon plizyè pozisyon</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Plaj</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Fòs</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Fòs efè gachèt</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Ak ki fòs manch yo jwe efè gachèt yo, ni efè yon jwèt ni sa ki regle isit yo. Nan 0% yo pa jwe okenn.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekans (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Pa gen rezistans. Gachèt la santi nòmal.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Rezistans konstan depi pozisyon kòmansman an jiska lè l peze nèt. Fòs deside konbyen gachèt la pouse tounen.</value></data>
@@ -3241,6 +3244,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motè gòch</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motè dwat</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Chanje plas motè gòch ak motè dwat</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Vibrasyon estab</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Manch yo jwe vibrasyon yon jwèt kòm son estab, ansanm ak aptik li. Lè sa a etenn, pwòp vibrasyon kontwolè a jwe, epi li fè aptik la sispann sou yon manch ki gen motè li kanpe.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Voye vibrasyon gachèt nan motè prensipal yo</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Kontwolè sa a pa gen motè gachèt, kidonk ou pa ta santi jwèt ki itilize gachèt enpilsyon Xbox. Voye chak kanal gachèt nan motè prensipal ki sou menm bò a pito.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Teste vibrasyon</value></data>
@@ -3910,10 +3915,12 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Desann yo yon oktav</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Limit son</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Jwe aptik DualSense sou kontwolè sa a</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Lè yon jwèt kontwole plas sa a kòm yon DualSense vityèl ak odyo aptik ki prepare pou li, jwe tras sa a sou aktyatè kontwolè sa a. Yon Steam Controller 2026 sou USB oswa sou dongle li, ak yon Flydigi Apex 6 Pro, jwe tras la yo menm. Tout lòt kontwolè, ak Steam Controller sa a sou Bluetooth, resevwa son ki soti nan odyo a, ki apwoche santiman konseptè a san yo pa repwodui l egzakteman.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Lè yon jwèt kontwole plas sa a kòm yon DualSense vityèl ak odyo aptik ki prepare pou li, jwe tras sa a sou aktyatè kontwolè sa a. Yon Steam Controller 2026 sou PC sa a ak yon Flydigi Apex 6 Pro jwe tras la yo menm. Tout lòt kontwolè resevwa son ki soti nan odyo a, ki apwoche santiman konseptè a san yo pa repwodui l egzakteman.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Fòs aptik</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Koupi pas ba aktyatè</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Kenbe aptik Steam Controller la anba frekans sa a pou pad yo vibre olye yo jwe son ou ka tande. Anviwon 250 Hz aktyatè yo kòmanse fè son ou ka tande. Ogmante l pou plis detay, bese l pou jwe pi trankil.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Frekans koupi aptik</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Kenbe aptik yon jwèt sou kontwolè sa a anba frekans sa a. Nan 3600 Hz li jwe nèt. Bese l si ou tande manch yo plis pase ou santi yo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Frekans koupi son</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Kenbe son PadForge jwe sou kontwolè sa a, ni pwòp son pa l ni son PC sa a, anba frekans sa a, pou manch yo vibre olye yo jwe son ou ka tande. Anviwon 250 Hz aktyatè yo kòmanse fè son ou ka tande. Ogmante l pou plis detay, bese l pou jwe pi trankil.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Son ki pi wo pase frekans sa a koupe oswa desann. Valè pa defo 800 Hz la kenbe vibrasyon motè ak chòk yo, epi li bare bip ki wo yo.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Reyinisyalize son wo</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Reyinisyalize limit son</value></data>
@@ -5366,7 +5373,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Koupe lyen Bluetooth atravè yon IOCTL sou lame a, òdinal XInput kache pou etenn ak pou kapasite, ak valè pa defo vibrasyon gachèt DualSense. Li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referans pwotokòl Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ti batman aptik pou glise, fòs ti batman ak klik touchpad la ak sou ki pad chak kòmand aptik jwe, bit bouton rapò 0x42, kòmand pou etenn, ak relè dongle a, li nan libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ak SteamlessController (MIT). Dokimantasyon sèlman, okenn kòd GPL oswa AGPL pa enkli.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ti batman aptik pou glise, fòs ti batman ak klik touchpad la ak sou ki pad chak kòmand aptik jwe, fason kontwolè 2026 la estoke ak jwe kouran done aptik li, bit bouton rapò 0x42, kòmand pou etenn, ak relè dongle a, li nan libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ak SteamlessController (MIT). Dokimantasyon sèlman, okenn kòd GPL oswa AGPL pa enkli.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sis fòm zòn mò yo, pa Minimuino. GFDL-1.3-or-later ak GPL-3.0-or-later, li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

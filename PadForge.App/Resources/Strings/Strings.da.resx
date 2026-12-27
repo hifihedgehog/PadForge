@@ -2028,6 +2028,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfigurer feedbackeffekter for triggere på den tildelte fysiske DualSense. Triggereffekter fra et spil eller et spilmod videresendes automatisk. Indstillingerne her tilføjer et brugerdefineret lag, der kører, når ingen af dem skriver.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfigurer feedbackeffekter for triggere på denne controllers kraftfeedback-triggere. Triggereffekter fra et spil på en virtuel DualSense eller fra et spilmod afspilles automatisk. Indstillingerne her tilføjer et brugerdefineret lag, der kører, når ingen af dem skriver.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfigurer feedbackeffekter for triggere på denne controller. Dens triggere vibrerer og yder ikke modstand, så hver effekt afspilles som en vibration, der følger effektens forløb: et stød, hvor en trigger brydes, en opbygning og en udløsning for en bue. Triggereffekter fra et spil på en virtuel DualSense eller fra et spilmod afspilles automatisk. Indstillingerne her tilføjer et brugerdefineret lag, der kører, når ingen af dem skriver.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfigurer feedbackeffekter for triggere på denne controller. Dens triggere har ingen motorer, så grebet i samme side afspiller hver effekt: et stød, hvor en trigger brydes, små tik, mens du trækker mod modstand, en vibration ved effektens egen frekvens. Triggereffekter fra et spil på en virtuel DualSense afspilles automatisk. Indstillingerne her tilføjer et brugerdefineret lag, der kører, når spillet ikke skriver.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Sticks</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Dødzoner, anti-dødzoner, følsomhedskurver og kalibrering af centerforskydning for hver stick. Hvert afsnit nedenfor gælder én analog stick på det aktive output. Udvidede profiler kan have op til fire sticks. Almindelige gamepads har to.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Triggere</value></data>
@@ -2059,6 +2060,8 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vibration i flere positioner</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Område</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Styrke</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Styrke for triggereffekter</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Hvor kraftigt grebene afspiller triggereffekter, både et spils og dem, der er angivet her. Ved 0% afspiller de ingen.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekvens (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ingen modstand. Triggeren føles normal.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Konstant modstand fra startpositionen til helt nedtrykket. Styrke angiver, hvor hårdt triggeren presser tilbage.</value></data>
@@ -3737,6 +3740,8 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Venstre motor</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Højre motor</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Byt om på venstre og højre motor</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Jævn vibration</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Grebene afspiller et spils vibration som jævne toner sammen med spillets haptik. Når dette er slået fra, afspilles controllerens egen vibration, og den slår haptikken fra på et greb, hvis motor står stille.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Flet triggervibration ind i hovedmotorerne</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Denne controller har ingen triggermotorer, så spil, der bruger Xbox Impulse Triggers, ville ikke kunne mærkes. Flet i stedet hver triggerkanal ind i hovedmotoren på samme side.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Test vibration</value></data>
@@ -4421,10 +4426,12 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Fold dem en oktav ned</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tonegrænse</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Afspil DualSense-haptik på denne controller</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Når et spil styrer denne plads som en virtuel DualSense med særskilt designet haptisk lyd, afspilles det spor på denne controllers aktuatorer. En Steam Controller 2026 via USB eller dens dongle og en Flydigi Apex 6 Pro afspiller selve sporet. Alle andre controllere, og den Steam Controller via Bluetooth, får toner udledt af lyden, som tilnærmer sig designerens fornemmelse i stedet for at gengive den.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Når et spil styrer denne plads som en virtuel DualSense med særskilt designet haptisk lyd, afspilles det spor på denne controllers aktuatorer. En Steam Controller 2026 på denne pc og en Flydigi Apex 6 Pro afspiller selve sporet. Alle andre controllere får toner udledt af lyden, som tilnærmer sig designerens fornemmelse i stedet for at gengive den.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Haptisk forstærkning</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Lavpasafskæring for aktuator</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Holder den haptiske streaming til Steam Controller under denne frekvens, så padsene vibrerer i stedet for at afspille hørbar lyd. Omkring 250 Hz begynder aktuatorerne at blive hørbare. Hæv den for skarpere detaljer, sænk den for mere stille spil.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptikafskæring</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Holder et spils haptik på denne controller under denne frekvens. Ved 3600 Hz afspilles den helt. Sænk den, hvis du hører grebene mere, end du mærker dem.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Lydafskæring</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Holder de lyde, PadForge afspiller på denne controller, både sine egne og denne pc's, under denne frekvens, så grebene vibrerer i stedet for at afspille hørbar lyd. Omkring 250 Hz begynder aktuatorerne at blive hørbare. Hæv den for skarpere detaljer, sænk den for mere stille spil.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Toner over denne frekvens skæres fra eller foldes. Standarden på 800 Hz bevarer rumlen fra motorer og nedslag og fanger samtidig høje bip.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Nulstil høje toner</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Nulstil tonegrænse</value></data>
@@ -5940,7 +5947,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Afbrydelse af Bluetooth-forbindelsen via værts-IOCTL, de skjulte XInput-ordinaler til slukning og funktioner samt standardværdier for triggervibration på DualSense. Kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referencer til Steam Controller-protokollen</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Haptiske tik ved strygning, touchpadets tik- og klikforstærkning og hvilken pad hver haptisk kommando afspilles på, knapbits i report 0x42, slukningskommandoen og donglens relæ, læst fra libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Kun dokumentation, ingen GPL- eller AGPL-kode følger med.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Haptiske tik ved strygning, touchpadets tik- og klikforstærkning og hvilken pad hver haptisk kommando afspilles på, hvordan 2026-controlleren gemmer og afspiller sin haptikstrøm, knapbits i report 0x42, slukningskommandoen og donglens relæ, læst fra libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) og SteamlessController (MIT). Kun dokumentation, ingen GPL- eller AGPL-kode følger med.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>De seks dødzoneformer, af Minimuino. GFDL-1.3-or-later og GPL-3.0-or-later, kun læst som dokumentation, ingen GPL-kode følger med.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

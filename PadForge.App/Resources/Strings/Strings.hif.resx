@@ -878,6 +878,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Assign karaa DualSense pe trigger feedback effect configure karo. Game ya game mod se trigger effect apne aap aage bheja jaawe hai. Yahan ke settings ek user ke configure karaa layer add kare hai jon tab chale hai jab dono me se koi nai likhe hai.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Ii controller ke force trigger pe trigger feedback effect configure karo. Virtual DualSense pe game se ya game mod se trigger effect apne aap chale hai. Yahan ke settings ek user-configured layer add kare hai jon tab chale hai jab dono me se koi nai likhe hai.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Ii controller pe trigger feedback effect configure karo. Iske trigger vibrate kare hai aur rokte nai, isliye har effect ek vibration ke rakam chale hai jon effect ke kaam ke follow kare hai: jahan trigger toote hai wahan ek burst, dhanush ke liye build-up aur release. Virtual DualSense pe game se ya game mod se trigger effect apne aap chale hai. Yahan ke settings ek user-configured layer add kare hai jon tab chale hai jab dono me se koi nai likhe hai.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Ii controller pe trigger feedback effect configure karo. Iske trigger me motor nai hai, isliye uhi side ke grip har effect chalaawe hai: jahan trigger ke click hoe hai wahan ek jhatka, resistance ke khilaaf khinche samay chhota chhota tick, aur vibration apan frequency pe. Virtual DualSense pe game se trigger effect apne aap chale hai. Yahan ke settings ek user-configured layer add kare hai jon tab chale hai jab game nai likhe hai.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Stick</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Har stick ke deadzone, anti deadzone, sensitivity curve, aur center offset calibration. Niche har section active output pe ek analog stick ke liye hai. Extended profile me chaar tak stick hoe sake hai. Standard gamepad me do hai.</value></data>
@@ -894,6 +895,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Kai position wala vibration</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Range</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Taakat</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Trigger effect ke taakat</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Grip trigger effect ketna taakat se chalaawe hai, game ke effect aur yahan set karaa effect dono. 0% pe grip koi trigger effect nai chalaawe hai.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frequency (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Koi resistance nai. Trigger normal lage hai.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Start position se pura dabaawe tak ek barabar resistance. Taakat set kare hai ki trigger kitna jor se peeche dhakele hai.</value></data>
@@ -2642,10 +2645,12 @@
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Ek octave niche modo</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tone limit</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense haptics ii controller pe bajao</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Jab ek game ii slot ke virtual DualSense ke rup me chalaawe hai aur haptic audio bheje hai, uu track ke ii controller ke actuator pe bajao. USB nahi to uske dongle pe ek Steam Controller 2026, aur ek Flydigi Apex 6 Pro, khud track bajaawe hai. Har dusra controller, aur Bluetooth pe uu Steam Controller, audio se banaa tone paawe hai, jon designer ke feel ke kareeb hai lekin ekdam waise nai.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Jab ek game ii slot ke virtual DualSense ke rup me chalaawe hai aur haptic audio bheje hai, uu track ke ii controller ke actuator pe bajao. Ii PC pe ek Steam Controller 2026, aur ek Flydigi Apex 6 Pro, khud track bajaawe hai. Har dusra controller audio se banaa tone paawe hai, jon designer ke feel ke kareeb hai lekin ekdam waise nai.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Haptics gain</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Actuator low-pass cutoff</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller ke haptic streaming ke ii frequency ke niche rakhe hai taaki pad awaaz bajaae ke jagah hile. Kareeb 250 Hz pe actuator ke awaaz sunaai de lage hai. Jaada detail ke liye ise badhao, kam awaaz ke liye ghatao.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptics cutoff</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ii controller pe game ke haptics ke ii frequency ke niche rakhe hai. 3600 Hz pe haptics pura chale hai. Agar grip mehsoos hoe se jaada sunaai de hai, to ise ghatao.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Awaaz cutoff</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge ii controller pe jon awaaz bajaawe hai, apan aur ii PC ke, uske ii frequency ke niche rakhe hai taaki grip awaaz bajaae ke jagah hile. Kareeb 250 Hz pe actuator ke awaaz sunaai de lage hai. Jaada detail ke liye ise badhao, kam awaaz ke liye ghatao.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Ii frequency ke upar wala tone kaata nahi to moda jaawe hai. Default 800 Hz engine aur takkar wala rumble rakhe hai aur uncha beep pakde hai.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Uncha tone reset karo</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Tone limit reset karo</value></data>
@@ -3748,7 +3753,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Host IOCTL se Bluetooth link drop, chhupa XInput power off aur capabilities ordinal, aur DualSense trigger vibration default. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protocol reference</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic tick, touchpad tick aur click ke gain aur har haptic command kon pad pe bajta hai, report 0x42 button bit, power off command aur dongle relay, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) aur SteamlessController (MIT) se padha. Khaali documentation, koi GPL ya AGPL code saath nai aawe hai.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic tick, touchpad tick aur click ke gain aur har haptic command kon pad pe bajta hai, 2026 controller apan haptics stream kaise rakhe aur chalaawe hai, report 0x42 button bit, power off command aur dongle relay, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) aur SteamlessController (MIT) se padha. Khaali documentation, koi GPL ya AGPL code saath nai aawe hai.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Chhe deadzone shape, Minimuino ke. GFDL-1.3-or-later aur GPL-3.0-or-later, khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -6570,4 +6575,6 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Iske sub menu apan alag menu ban gais. Har ek tab khule hai jab tum uske slot pe chhodo.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Jab tum chhodo ya jab layer khatam hoe, tab commit hoe hai. reWASD ke Apply button use nai hoe hai.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Prabhu Yeeshu Masih ke mahima, aadar aur barrai hamesa hamesa talak hoy, jon sab anand, sachchai aur uddhaar ke srot hai.</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Lagaatar rumble</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Grip game ke rumble ke lagaatar tone ke rakam chalaawe hai, game ke haptics ke saath. Jab ii band hai, controller ke apan rumble chale hai, aur jon grip ke motor ruka hai uspe haptics ke band kar dewe hai.</value></data>
 </root>

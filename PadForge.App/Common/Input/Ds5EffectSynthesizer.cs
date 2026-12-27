@@ -1220,7 +1220,7 @@ namespace PadForge.Common.Input
 
         /// <summary>The Adaptive Triggers group's setting for one trigger as
         /// its 11-byte block, for a pad that takes the block and no
-        /// DualSense report (#586, the Flydigi lane).</summary>
+        /// DualSense report (<see cref="ITriggerEffectPad"/>).</summary>
         internal static void EncodeUserTrigger(DeviceSlotConfig cfg, bool right, Span<byte> block)
         {
             if (cfg == null || block.Length < 11) return;

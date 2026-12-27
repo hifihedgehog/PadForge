@@ -1162,6 +1162,8 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Guria long planti hap</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Renj</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Strong</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Strong bilong efek bilong triga</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Hamas strong ol grip i pilaim ol efek bilong triga, ol efek bilong gem na tu ol efek yu putim hia. Long 0% ol i no pilaim wanpela.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>I no gat strong. Triga i olsem oltaim.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Triga i pusim bek wankain long hap bilong stat inap long yu presim olgeta. Strong i makim hamas triga i pusim bek.</value></data>
   <data name="Pad_AT_Vibration_Tooltip" xml:space="preserve"><value>Guria i stap oltaim taim yu go pinis long hap bilong stat. Frequency i makim hamas pals. Strong i makim strong bilong guria.</value></data>
@@ -2231,6 +2233,8 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Lephan mota</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Raithan mota</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Senisim ples bilong lephan na raithan mota</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Guria i stap wankain</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Ol grip i pilaim guria bilong gem olsem ol ton i stap wankain, wantaim haptics bilong gem. Taim dispela i of, guria bilong kontrola yet i pilai, na em i pasim haptics long grip we mota bilong en i no wok.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Salim guria bilong triga i go long bikpela mota</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Dispela kontrola i no gat mota long triga, olsem na yu no inap pilim ol gem i yusim impulse triga bilong Xbox. Salim wanwan sanel bilong triga i go long bikpela mota long wankain sait.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Traim guria</value></data>
@@ -2862,10 +2866,12 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Daunim ol long wanpela oktev</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Mak bilong ton</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Pilaim DualSense haptics long dispela kontrola</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Taim gem i ranim dispela slot olsem virtual DualSense wantaim haptic nois, pilaim dispela nois long ol aktueta bilong dispela kontrola. Steam Controller 2026 long USB o dongol bilong en, na Flydigi Apex 6 Pro, i pilaim nois yet. Olgeta narapela kontrola, na dispela Steam Controller long Bluetooth, i kisim ol ton i kam long nois, na ol i klostu long filim bilong man i wokim, tasol i no wankain stret.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Taim gem i ranim dispela slot olsem virtual DualSense wantaim haptic nois, pilaim dispela nois long ol aktueta bilong dispela kontrola. Steam Controller 2026 long dispela PC na Flydigi Apex 6 Pro i pilaim nois yet. Olgeta narapela kontrola i kisim ol ton i kam long nois, na ol i klostu long filim bilong man i wokim, tasol i no wankain stret.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Strong bilong haptics</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Mak bilong frikwensi bilong aktueta</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>I holim haptic strim bilong Steam Controller aninit long dispela frikwensi olsem na ol pad i guria na i no pilaim nois yu inap harim. Klostu long 250 Hz ol aktueta i stat long mekim nois. Apim long kisim moa liklik samting, daunim long pilai i isi moa.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Mak bilong haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>I holim haptics bilong gem long dispela kontrola aninit long dispela frikwensi. Long 3600 Hz olgeta haptics i pilai. Daunim sapos yu harim ol grip moa long yu pilim ol.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Mak bilong nois</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>I holim ol nois PadForge i pilaim long dispela kontrola, ol nois bilong em yet na ol nois bilong dispela PC, aninit long dispela frikwensi olsem na ol grip i guria na i no pilaim nois yu inap harim. Klostu long 250 Hz ol aktueta i stat long mekim nois. Apim long kisim moa liklik samting, daunim long pilai i isi moa.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>PadForge i katim o daunim ol ton i antap long dispela frikwensi. Default 800 Hz i holim guria bilong ensin na paitim, na i kisim ol ton i antap tumas.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Reset ol ton i antap</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Reset mak bilong ton</value></data>
@@ -3941,7 +3947,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Rausim Bluetooth link long host IOCTL, ol hait ordinal bilong XInput power off na capabilities, na ol default bilong vibresen bilong triga bilong DualSense. Ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ol referens bilong protokol bilong Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik bilong swipe haptic, strong bilong tik na klik bilong touchpad na wanem pad olgeta haptic komand i pilai long en, ol bit bilong baten long report 0x42, komand bilong pawa of, na rile bilong dongle, ol i ritim long libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Dokumentesen tasol, na i no gat GPL o AGPL kod i kam wantaim.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ol tik bilong swipe haptic, strong bilong tik na klik bilong touchpad na wanem pad olgeta haptic komand i pilai long en, olsem wanem kontrola bilong 2026 i holim na pilaim haptics strim bilong en, ol bit bilong baten long report 0x42, komand bilong pawa of, na rile bilong dongle, ol i ritim long libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), na SteamlessController (MIT). Dokumentesen tasol, na i no gat GPL o AGPL kod i kam wantaim.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sikspela kain sep bilong deadzone, bilong Minimuino. GFDL-1.3-or-later na GPL-3.0-or-later, ritim olsem dokumentesen tasol, na i no gat GPL kod i kam wantaim.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -6073,4 +6079,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ol menu insait long en i kamap ol menu bilong ol yet. Wanwan i op taim yu lusim long slot bilong en.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Em i mekim wok bilong slot i lait taim yu lusim o taim lea i pinis. PadForge i no yusim baten Apply bilong reWASD.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekoding i raitim ol ki bilong leta na namba we i no gat mapin, macro o narapela seting i ritim, olsem wanpela ki tasol, na wanwan pres i stap long taim bilong em yet. Olgeta arapela ki, na olgeta ki we wanpela mapin, macro o narapela seting i ritim, rekoding i raitim olsem yu presim.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Stretim ol efek bilong triga long dispela kontrola. Ol triga bilong en i no gat mota, olsem na grip long wankain sait i pilaim wanwan efek: wanpela sotpela guria i strong long hap we triga i lusim strong bilong en, ol liklik tik taim yu pulim triga na em i pusim bek, na guria long frikwensi bilong em yet. Ol efek bilong triga long gem long virtual DualSense i pilai long ol yet. Ol seting hia i putim narapela lea bilong yu i wok taim gem i no raitim.</value></data>
 </root>

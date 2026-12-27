@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>جلوه‌های بازخورد ماشه را روی DualSense فیزیکی اختصاص‌یافته پیکربندی کنید. جلوه‌های ماشه‌ای که بازی یا مود بازی می‌فرستد به‌طور خودکار منتقل می‌شوند. تنظیمات اینجا لایه‌ای با پیکربندی کاربر اضافه می‌کند که وقتی هیچ‌کدام چیزی نمی‌نویسند اجرا می‌شود.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>جلوه‌های بازخورد ماشه را روی ماشه‌های نیرودار این کنترلر پیکربندی کنید. جلوه‌های ماشه‌ای که بازی روی DualSense مجازی یا مود بازی می‌فرستد به‌طور خودکار پخش می‌شوند. تنظیمات اینجا لایه‌ای با پیکربندی کاربر اضافه می‌کند که وقتی هیچ‌کدام چیزی نمی‌نویسند اجرا می‌شود.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>جلوه‌های بازخورد ماشه را روی این کنترلر پیکربندی کنید. ماشه‌های آن می‌لرزند و مقاومت نمی‌کنند، پس هر جلوه به‌صورت لرزشی پخش می‌شود که از کار جلوه پیروی می‌کند: انفجاری کوتاه جایی که ماشه می‌شکند، و افزایش و رهایی برای کمان. جلوه‌های ماشه‌ای که بازی روی DualSense مجازی یا مود بازی می‌فرستد به‌طور خودکار پخش می‌شوند. تنظیمات اینجا لایه‌ای با پیکربندی کاربر اضافه می‌کند که وقتی هیچ‌کدام چیزی نمی‌نویسند اجرا می‌شود.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>جلوه‌های بازخورد ماشه را روی این کنترلر پیکربندی کنید. ماشه‌های آن موتور ندارند، پس دسته همان سمت هر جلوه را پخش می‌کند: یک ضربه جایی که ماشه می‌شکند، تیک‌های کوچک هنگامی که در برابر مقاومت می‌کشید، و لرزشی با فرکانس خود جلوه. جلوه‌های ماشه‌ای که بازی روی DualSense مجازی می‌فرستد به‌طور خودکار پخش می‌شوند. تنظیمات اینجا لایه‌ای با پیکربندی کاربر اضافه می‌کند که وقتی بازی چیزی نمی‌نویسد اجرا می‌شود.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>استیک‌ها</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ناحیه مرده، ضد ناحیه مرده، منحنی حساسیت و کالیبراسیون آفست مرکز برای هر استیک. هر بخش زیر به یک استیک آنالوگ در خروجی فعال مربوط است. پروفایل‌های گسترش‌یافته می‌توانند تا چهار استیک داشته باشند. گیم‌پدهای استاندارد دو استیک دارند.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ماشه‌ها</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>لرزش چندموقعیتی</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>محدوده</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>شدت</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>شدت جلوه ماشه</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>دسته‌ها جلوه‌های ماشه را با چه شدتی پخش کنند، هم جلوه‌های بازی و هم جلوه‌های تنظیم‌شده در اینجا. در 0% هیچ جلوه‌ای پخش نمی‌کنند.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>فرکانس (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>بدون مقاومت. ماشه حالت عادی دارد.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>مقاومت ثابت از موقعیت شروع تا فشرده شدن کامل. «شدت» تعیین می‌کند ماشه با چه نیرویی مقاومت کند.</value></data>
@@ -3737,6 +3740,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>موتور چپ</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>موتور راست</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>جابه‌جایی موتورهای چپ و راست</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>لرزش یکنواخت</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>دسته‌ها لرزش بازی را به‌صورت تُن‌های یکنواخت، همراه با هپتیک آن، پخش می‌کنند. وقتی این گزینه خاموش باشد، لرزش خود کنترلر پخش می‌شود و هپتیک را روی دسته‌ای که موتورش بی‌حرکت است ساکت می‌کند.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ادغام لرزش ماشه در موتورهای اصلی</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>این کنترلر موتور ماشه ندارد، پس بازی‌هایی که از ماشه‌های ایمپالس Xbox استفاده می‌کنند حس نمی‌شوند. در عوض هر کانال ماشه را در موتور اصلی همان سمت ادغام کنید.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>آزمایش لرزش</value></data>
@@ -4421,10 +4426,12 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>یک اکتاو پایین آوردن آن‌ها</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>حد تُن</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>پخش هپتیک DualSense روی این کنترلر</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>وقتی بازی این اسلات را به‌عنوان DualSense مجازی با صدای هپتیک طراحی‌شده به کار می‌گیرد، آن ترک روی عملگرهای این کنترلر پخش می‌شود. Steam Controller 2026 از طریق USB یا دانگل خودش، و Flydigi Apex 6 Pro، خود ترک را پخش می‌کنند. هر کنترلر دیگر، و آن Steam Controller از طریق بلوتوث، تُن‌هایی برگرفته از صدا دریافت می‌کند که حس مورد نظر طراح را تقریب می‌زنند، نه اینکه بازتولیدش کنند.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>وقتی بازی این اسلات را به‌عنوان DualSense مجازی با صدای هپتیک طراحی‌شده به کار می‌گیرد، آن ترک روی عملگرهای این کنترلر پخش می‌شود. Steam Controller 2026 روی همین رایانه و Flydigi Apex 6 Pro خود ترک را پخش می‌کنند. هر کنترلر دیگر تُن‌هایی برگرفته از صدا دریافت می‌کند که حس مورد نظر طراح را تقریب می‌زنند، نه اینکه بازتولیدش کنند.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>بهره هپتیک</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>فرکانس قطع پایین‌گذر عملگر</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>جریان هپتیک Steam Controller را زیر این فرکانس نگه می‌دارد تا پدها به‌جای پخش صدای شنیدنی بلرزند. حدود 250 Hz عملگرها کم‌کم شنیدنی می‌شوند. برای جزئیات تیزتر آن را بالا ببرید و برای کارکرد بی‌صداتر پایین بیاورید.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>فرکانس قطع هپتیک</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>هپتیک بازی را روی این کنترلر زیر این فرکانس نگه می‌دارد. در 3600 Hz به‌طور کامل پخش می‌شود. اگر صدای دسته‌ها را بیشتر از آنچه حسشان می‌کنید می‌شنوید، آن را پایین بیاورید.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>فرکانس قطع صدا</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>صداهایی را که PadForge روی این کنترلر پخش می‌کند، چه صداهای خودش و چه صداهای این رایانه، زیر این فرکانس نگه می‌دارد تا دسته‌ها به‌جای پخش صدای شنیدنی بلرزند. حدود 250 Hz عملگرها کم‌کم شنیدنی می‌شوند. برای جزئیات تیزتر آن را بالا ببرید و برای کارکرد بی‌صداتر پایین بیاورید.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>تُن‌های بالاتر از این فرکانس بریده یا پایین آورده می‌شوند. پیش‌فرض 800 Hz لرزش موتور و ضربه را نگه می‌دارد و بوق‌های زیر را می‌گیرد.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>بازنشانی تُن‌های زیر</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>بازنشانی حد تُن</value></data>
@@ -5940,7 +5947,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>قطع اتصال بلوتوث با IOCTL میزبان، شماره‌های ترتیبی پنهان خاموش کردن و قابلیت‌ها در XInput، و مقادیر پیش‌فرض لرزش ماشه DualSense. فقط به‌عنوان مستندات خوانده شده و هیچ کد GPL عرضه نمی‌شود.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>مراجع پروتکل Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>تیک‌های هپتیک کشیدن، بهره تیک و کلیک تاچ‌پد و اینکه هر فرمان هپتیک روی کدام پد پخش می‌شود، بیت‌های دکمه در گزارش 0x42، فرمان خاموش کردن و رله دانگل، خوانده‌شده از libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) و SteamlessController (MIT). فقط مستندات، هیچ کد GPL یا AGPL عرضه نمی‌شود.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>تیک‌های هپتیک کشیدن، بهره تیک و کلیک تاچ‌پد و اینکه هر فرمان هپتیک روی کدام پد پخش می‌شود، چگونگی ذخیره و پخش جریان هپتیک در کنترلر 2026، بیت‌های دکمه در گزارش 0x42، فرمان خاموش کردن و رله دانگل، خوانده‌شده از libvirtualgamepad (MIT)، OpenPuck (AGPL-3.0)، sc2-research (MIT)، sc26re (AGPL-3.0-or-later)، steam_controller_tools (GPL-2.0) و SteamlessController (MIT). فقط مستندات، هیچ کد GPL یا AGPL عرضه نمی‌شود.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>شش شکل ناحیه مرده، اثر Minimuino. GFDL-1.3-or-later و GPL-3.0-or-later، فقط به‌عنوان مستندات خوانده شده و هیچ کد GPL عرضه نمی‌شود.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

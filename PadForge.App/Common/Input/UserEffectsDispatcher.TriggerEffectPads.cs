@@ -1,24 +1,27 @@
 using System;
 using System.Collections.Generic;
-using PadForge.Common.Input.Flydigi;
 using PadForge.Engine.Data;
-using PadForge.Engine.Flydigi;
 using PadForge.ViewModels;
 
 namespace PadForge.Common.Input
 {
     /// <summary>
-    /// The dispatcher's lane for Flydigi Apex pads (#586): each pass it
+    /// The dispatcher's lane for the pads that play a DualSense's trigger
+    /// effects and are none (<see cref="ITriggerEffectPad"/>), the Flydigi
+    /// Apex pads (#586) and the 2026 Steam Controller. Each pass it
     /// resolves the DualSense effect block each trigger should show, in
-    /// the DualSense lane's own order, and hands it to the pad's session,
-    /// which plays it as the pad can.
+    /// the DualSense lane's own order, and hands it to the pad, which
+    /// plays it as it can.
     ///
     /// <para>The order, first one present wins: a game's effect on the
     /// slot's virtual DualSense, a game mod's hold (#529), a macro's
     /// effect (#531), the Impulse Triggers levels as a vibration, the
     /// steering lock's pulse and resistance (#94) on a trigger the
     /// Adaptive Triggers group leaves off, and the Adaptive Triggers
-    /// group. The first three come
+    /// group. A pad that does not move its triggers takes neither the
+    /// levels nor the steering lock's cues: Fold Trigger Rumble into Main
+    /// Motors and the lock's own rumble bring both to its motors. The
+    /// first three come
     /// latched from <see cref="TryGetInboundTriggerEffects(int, Span{byte}, Span{byte}, out bool, out bool)"/>:
     /// a trigger effect is set once and holds until it is replaced, on
     /// a DualSense and on these pads alike.</para>
@@ -31,50 +34,54 @@ namespace PadForge.Common.Input
     /// </summary>
     internal sealed partial class UserEffectsDispatcher
     {
-        internal const long FlydigiOffHoldMs = 100;
+        internal const long TriggerOffHoldMs = 100;
 
-        private sealed class FlydigiSides
+        private sealed class TriggerSides
         {
             public readonly bool[] External = new bool[2];
             public readonly long[] OffSince = new long[2];
         }
 
-        private readonly Dictionary<Guid, FlydigiSides> _flydigiSides = new();
+        private readonly Dictionary<Guid, TriggerSides> _triggerSides = new();
 
-        /// <summary>A Flydigi pad on this slot shows a game's, a mod's or
+        /// <summary>Such a pad on this slot shows a game's, a mod's or
         /// a macro's effect, so the writer keeps running: the effect ends
         /// at a time no event announces, the fifteen seconds after which a
         /// silent game is taken for gone.</summary>
-        private volatile bool _flydigiHoldsExternal;
+        private volatile bool _triggerPadHoldsExternal;
 
-        /// <summary>One bit per slot whose last pass saw a Flydigi pad with
-        /// a session, so a game's trigger write wakes that slot's
-        /// dispatcher and no other's.</summary>
-        private static int s_flydigiSlots;
+        /// <summary>One bit per slot whose last pass saw such a pad, so a
+        /// game's trigger write wakes that slot's dispatcher and no
+        /// other's.</summary>
+        private static int s_triggerPadSlots;
 
-        internal static bool SlotHasFlydigi(int padIndex)
-            => (uint)padIndex < 32 && (System.Threading.Volatile.Read(ref s_flydigiSlots) & (1 << padIndex)) != 0;
+        /// <summary>The device's trigger effects, while its session or its
+        /// stream runs, or null.</summary>
+        internal static ITriggerEffectPad TriggerEffectPadOf(Guid device)
+            => (ITriggerEffectPad)Flydigi.FlydigiApexService.SessionOf(device) ?? HapticToneService.TriggerPadOf(device);
 
-        private void NoteFlydigiSlot(bool any, bool held)
+        internal static bool SlotHasTriggerEffectPad(int padIndex)
+            => (uint)padIndex < 32 && (System.Threading.Volatile.Read(ref s_triggerPadSlots) & (1 << padIndex)) != 0;
+
+        private void NoteTriggerEffectPads(bool any, bool held)
         {
-            _flydigiHoldsExternal = held;
+            _triggerPadHoldsExternal = held;
             if ((uint)_padIndex >= 32) return;
             int bit = 1 << _padIndex;
             int seen, next;
             do
             {
-                seen = System.Threading.Volatile.Read(ref s_flydigiSlots);
+                seen = System.Threading.Volatile.Read(ref s_triggerPadSlots);
                 next = any ? seen | bit : seen & ~bit;
             }
-            while (seen != next && System.Threading.Interlocked.CompareExchange(ref s_flydigiSlots, next, seen) != seen);
+            while (seen != next && System.Threading.Interlocked.CompareExchange(ref s_triggerPadSlots, next, seen) != seen);
         }
 
-        /// <summary>Hands the pad's session both triggers' blocks for this
-        /// pass. True when either shows an effect that is not PadForge's
-        /// own.</summary>
+        /// <summary>Hands the pad both triggers' blocks for this pass. True
+        /// when either shows an effect that is not PadForge's own.</summary>
         /// <param name="impulseShown">Set when a trigger is in the time of a
         /// game's trigger rumble.</param>
-        private bool DriveFlydigiTriggers(UserDevice ud, FlydigiApexSession session, DeviceSlotConfig devCfg,
+        private bool DriveTriggerEffectPad(UserDevice ud, ITriggerEffectPad pad, DeviceSlotConfig devCfg,
             Guid testTarget, long nowMs, ref bool impulseShown)
         {
             Span<byte> left = stackalloc byte[11];
@@ -86,7 +93,7 @@ namespace PadForge.Common.Input
             // the vibration holds its mode for 100 ms after the last level
             // above zero.
             byte impulseRight = 0, impulseLeft = 0;
-            bool targeted = testTarget == Guid.Empty || ud.InstanceGuid == testTarget;
+            bool targeted = pad.MovesTriggers && (testTarget == Guid.Empty || ud.InstanceGuid == testTarget);
             if (targeted)
                 (impulseRight, impulseLeft) = SlotImpulseTriggerForDeviceProvider?.Invoke(_padIndex, ud.InstanceGuid)
                     ?? ((byte)0, (byte)0);
@@ -100,29 +107,28 @@ namespace PadForge.Common.Input
             float steerVib = targeted ? SteeringTriggerVibProvider?.Invoke(_padIndex) ?? 0f : 0f;
             float steerRes = targeted ? SteeringAtResistanceProvider?.Invoke(_padIndex) ?? 0f : 0f;
 
-            if (!_flydigiSides.TryGetValue(ud.InstanceGuid, out var sides))
-                _flydigiSides[ud.InstanceGuid] = sides = new FlydigiSides();
+            if (!_triggerSides.TryGetValue(ud.InstanceGuid, out var sides))
+                _triggerSides[ud.InstanceGuid] = sides = new TriggerSides();
 
-            bool held = DriveFlydigiSide(session, sides, 1, FlydigiTriggerSide.Right, right, haveRight,
+            bool held = DriveTriggerSide(pad, sides, right: true, right, haveRight,
                 impulseRight, rightLinger, steerVib, steerRes, devCfg, nowMs);
-            held |= DriveFlydigiSide(session, sides, 0, FlydigiTriggerSide.Left, left, haveLeft,
+            held |= DriveTriggerSide(pad, sides, right: false, left, haveLeft,
                 impulseLeft, leftLinger, steerVib, steerRes, devCfg, nowMs);
             return held;
         }
 
-        private static bool DriveFlydigiSide(FlydigiApexSession session, FlydigiSides sides, int index,
-            FlydigiTriggerSide side, ReadOnlySpan<byte> inbound, bool have, byte impulse, bool linger,
+        private static bool DriveTriggerSide(ITriggerEffectPad pad, TriggerSides sides, bool right,
+            ReadOnlySpan<byte> inbound, bool have, byte impulse, bool linger,
             float steerVib, float steerRes, DeviceSlotConfig devCfg, long nowMs)
         {
-            if (FlydigiTakesInbound(sides.External, sides.OffSince, index, inbound, have, nowMs, out bool held))
+            if (TakesInboundTrigger(sides.External, sides.OffSince, right ? 1 : 0, inbound, have, nowMs, out bool held))
             {
-                session.SetTriggerBlock(side, inbound, ours: false);
+                pad.SetTriggerBlock(right, inbound, ours: false);
                 return true;
             }
             if (held) return true;
 
             Span<byte> own = stackalloc byte[11];
-            bool right = side == FlydigiTriggerSide.Right;
             var mode = right ? devCfg.RightTriggerMode : devCfg.LeftTriggerMode;
             if (linger)
                 Ds5EffectSynthesizer.BuildAtVibrationOverrideBlock(impulse).CopyTo(own);
@@ -132,17 +138,17 @@ namespace PadForge.Common.Input
                 Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock((byte)Math.Clamp((int)(steerRes * 255f), 0, 255)).CopyTo(own);
             else
                 Ds5EffectSynthesizer.EncodeUserTrigger(devCfg, right, own);
-            session.SetTriggerBlock(side, own, ours: true);
+            pad.SetTriggerBlock(right, own, ours: true);
             return false;
         }
 
         /// <summary>Whether a trigger shows the inbound block this pass.
         /// True for a block that names an effect. For an inbound off, or
         /// none, false, with <paramref name="held"/> true while the off
-        /// has stood for less than <see cref="FlydigiOffHoldMs"/> after an
+        /// has stood for less than <see cref="TriggerOffHoldMs"/> after an
         /// effect: the trigger then keeps what it has. Pure over its
         /// arguments.</summary>
-        internal static bool FlydigiTakesInbound(bool[] external, long[] offSince, int index,
+        internal static bool TakesInboundTrigger(bool[] external, long[] offSince, int index,
             ReadOnlySpan<byte> inbound, bool have, long nowMs, out bool held)
         {
             held = false;
@@ -154,7 +160,7 @@ namespace PadForge.Common.Input
             }
             if (!external[index]) return false;
             if (offSince[index] == 0) offSince[index] = nowMs;
-            if (nowMs - offSince[index] < FlydigiOffHoldMs)
+            if (nowMs - offSince[index] < TriggerOffHoldMs)
             {
                 held = true;
                 return false;

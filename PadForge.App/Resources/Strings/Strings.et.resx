@@ -1894,6 +1894,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Seadistage määratud füüsilise DualSense'i päästikute tagasiside efektid. Mängu või mängumodi päästikuefektid edastatakse automaatselt. Siinsed sätted lisavad kasutaja seadistatud kihi, mis töötab siis, kui kumbki efekte ei kirjuta.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Seadistage selle kontrolleri jõupäästikute tagasiside efektid. Virtuaalse DualSense'i mängu või mängumodi päästikuefektid esitatakse automaatselt. Siinsed sätted lisavad kasutaja seadistatud kihi, mis töötab siis, kui kumbki efekte ei kirjuta.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Seadistage selle kontrolleri päästikute tagasiside efektid. Selle päästikud vibreerivad ega paku vastupanu, seega esitatakse iga efekt vibratsioonina, mis järgib efekti tegevust: hoog seal, kus päästik murdub, ülesehitus ja vabastus vibu puhul. Virtuaalse DualSense'i mängu või mängumodi päästikuefektid esitatakse automaatselt. Siinsed sätted lisavad kasutaja seadistatud kihi, mis töötab siis, kui kumbki efekte ei kirjuta.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Seadistage selle kontrolleri päästikute tagasiside efektid. Selle päästikutel pole mootoreid, seega esitab iga efekti sama külje käepide: koputus kohas, kus päästik järele annab, väikesed tiksud, kui tõmbate vastu takistust, ja vibratsioon efekti enda sagedusel. Virtuaalse DualSense'i mängu päästikuefektid esitatakse automaatselt. Siinsed sätted lisavad kasutaja seadistatud kihi, mis töötab siis, kui mäng efekte ei kirjuta.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Kangid</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Kangipõhised surnud tsoonid, surnud tsooni kompensatsioonid, tundlikkuskõverad ja keskpunkti nihke kalibreerimine. Iga allolev jaotis on mõeldud aktiivse väljundi ühele analoogkangile. Laiendatud profiilidel võib olla kuni neli kangi. Tavalistel mängupultidel on neid kaks.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Päästikud</value></data>
@@ -1925,6 +1926,8 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Mitme asendiga vibratsioon</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Vahemik</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Tugevus</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Päästikuefekti tugevus</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Kui tugevalt käepidemed esitavad päästikuefekte, nii mängu omi kui ka siin seadistatuid. Väärtusel 0% ei esita need ühtegi.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Sagedus (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Takistus puudub. Päästik tundub tavaline.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Püsiv takistus algasendist kuni täieliku vajutuseni. Tugevus määrab, kui tugevalt päästik vastu surub.</value></data>
@@ -3616,6 +3619,8 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Vasak mootor</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Parem mootor</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Vaheta vasak ja parem mootor</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Ühtlane vibratsioon</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Käepidemed esitavad mängu vibratsiooni ühtlaste toonidena koos mängu haptikaga. Kui see on väljas, esitatakse kontrolleri enda vibratsioon ja see vaigistab haptika käepidemel, mille mootor seisab.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Suuna päästikuvibratsioon põhimootoritesse</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Sellel kontrolleril pole päästikumootoreid, seega jääksid Xboxi impulsspäästikuid kasutavate mängude efektid tundmata. Suunake iga päästikukanal selle asemel sama poole põhimootorisse.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Testi vibratsiooni</value></data>
@@ -4300,10 +4305,12 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Vii oktavi võrra alla</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tooni piir</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Esita DualSense'i haptikat sellel kontrolleril</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kui mäng juhib seda pesa virtuaalse DualSense'ina, millel on loodud haptiline heli, esitatakse see rada selle kontrolleri täituritel. Steam Controller 2026 USB või oma dongli kaudu ja Flydigi Apex 6 Pro esitavad raja ise. Kõik teised kontrollerid, samuti see Steam Controller Bluetoothi kaudu, saavad helist tuletatud toonid, mis ligikaudu jäljendavad kujundaja kavandatud tunnetust, kuid ei taasta seda täpselt.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kui mäng juhib seda pesa virtuaalse DualSense'ina, millel on loodud haptiline heli, esitatakse see rada selle kontrolleri täituritel. Selle arvutiga ühendatud Steam Controller 2026 ja Flydigi Apex 6 Pro esitavad raja ise. Kõik teised kontrollerid saavad helist tuletatud toonid, mis ligikaudu jäljendavad kujundaja kavandatud tunnetust, kuid ei taasta seda täpselt.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Haptika võimendus</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Täituri madalpääsfiltri lõikesagedus</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Hoiab Steam Controlleri haptilise voo sellest sagedusest madalamal, et plaadid vibreeriksid, mitte ei esitaks kuuldavat heli. Umbes 250 Hz juures muutuvad täiturid kuuldavaks. Teravamate detailide jaoks suurendage, vaiksemaks mänguks vähendage.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptika lõikesagedus</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Hoiab mängu haptika sellel kontrolleril sellest sagedusest madalamal. 3600 Hz juures esitatakse see tervikuna. Vähendage väärtust, kui käepidemeid on rohkem kuulda kui tunda.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Heli lõikesagedus</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Hoiab helid, mida PadForge sellel kontrolleril esitab, nii enda kui ka selle arvuti omad, sellest sagedusest madalamal, et käepidemed vibreeriksid, mitte ei esitaks kuuldavat heli. Umbes 250 Hz juures muutuvad täiturid kuuldavaks. Teravamate detailide jaoks suurendage, vaiksemaks mänguks vähendage.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Sellest sagedusest kõrgemad toonid lõigatakse ära või viiakse alla. Vaikeväärtus 800 Hz säilitab mootori- ja löögivibratsiooni, kuid püüab kinni kõrged piiksud.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Lähtesta kõrged toonid</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Lähtesta tooni piir</value></data>
@@ -5817,7 +5824,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth-ühenduse katkestamine hosti IOCTL-iga, XInput-liidese varjatud väljalülitamise ja võimekuste ordinaalid ning DualSense'i päästikuvibratsiooni vaikeväärtused. Kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controlleri protokolli viited</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pühkimise haptilised tiksud, puuteplaadi tiksu ja klõpsu võimendus ning see, millisel plaadil iga haptiline käsk mängib, aruande 0x42 nupubitid, väljalülitamise käsk ja dongli edastus, loetud projektidest libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ja SteamlessController (MIT). Ainult dokumentatsioon, GPL- ega AGPL-koodi ei levitata.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pühkimise haptilised tiksud, puuteplaadi tiksu ja klõpsu võimendus ning see, millisel plaadil iga haptiline käsk mängib, kuidas 2026. aasta kontroller oma haptikavoogu salvestab ja esitab, aruande 0x42 nupubitid, väljalülitamise käsk ja dongli edastus, loetud projektidest libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ja SteamlessController (MIT). Ainult dokumentatsioon, GPL- ega AGPL-koodi ei levitata.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Kuus surnud tsooni kuju, autor Minimuino. GFDL-1.3-or-later ja GPL-3.0-or-later, kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

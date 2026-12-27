@@ -1898,6 +1898,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>ຕັ້ງຄ່າເອັບເຟັກການຕອບສະໜອງຂອງທຣິກເກີເທິງ DualSense ຕົວຈິງທີ່ກຳນົດໄວ້. ເອັບເຟັກທຣິກເກີຈາກເກມ ຫຼື ມອດເກມຈະຖືກສົ່ງຕໍ່ໂດຍອັດຕະໂນມັດ. ການຕັ້ງຄ່າຢູ່ນີ້ເພີ່ມຊັ້ນທີ່ຜູ້ໃຊ້ກຳນົດ ເຊິ່ງເຮັດວຽກເມື່ອທັງສອງບໍ່ໄດ້ກຳລັງຂຽນ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ຕັ້ງຄ່າເອັບເຟັກການຕອບສະໜອງຂອງທຣິກເກີເທິງທຣິກເກີແຮງຕ້ານຂອງຕົວຄວບຄຸມນີ້. ເອັບເຟັກທຣິກເກີຈາກເກມເທິງ DualSense ສະເໝືອນ ຫຼື ຈາກມອດເກມຈະຫຼິ້ນໂດຍອັດຕະໂນມັດ. ການຕັ້ງຄ່າຢູ່ນີ້ເພີ່ມຊັ້ນທີ່ຜູ້ໃຊ້ກຳນົດ ເຊິ່ງເຮັດວຽກເມື່ອທັງສອງບໍ່ໄດ້ກຳລັງຂຽນ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>ຕັ້ງຄ່າເອັບເຟັກການຕອບສະໜອງຂອງທຣິກເກີເທິງຕົວຄວບຄຸມນີ້. ທຣິກເກີຂອງມັນສັ່ນ ແລະ ບໍ່ຕ້ານ ດັ່ງນັ້ນແຕ່ລະເອັບເຟັກຈະຫຼິ້ນເປັນການສັ່ນທີ່ຕາມສິ່ງທີ່ເອັບເຟັກເຮັດ: ການສັ່ນແຮງໆບ່ອນທີ່ທຣິກເກີແຕກ, ການສັ່ນທີ່ເພີ່ມຂຶ້ນ ແລະ ການປ່ອຍສຳລັບຄັນທະນູ. ເອັບເຟັກທຣິກເກີຈາກເກມເທິງ DualSense ສະເໝືອນ ຫຼື ຈາກມອດເກມຈະຫຼິ້ນໂດຍອັດຕະໂນມັດ. ການຕັ້ງຄ່າຢູ່ນີ້ເພີ່ມຊັ້ນທີ່ຜູ້ໃຊ້ກຳນົດ ເຊິ່ງເຮັດວຽກເມື່ອທັງສອງບໍ່ໄດ້ກຳລັງຂຽນ.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>ຕັ້ງຄ່າເອັບເຟັກການຕອບສະໜອງຂອງທຣິກເກີເທິງຕົວຄວບຄຸມນີ້. ທຣິກເກີຂອງມັນບໍ່ມີມໍເຕີ ດັ່ງນັ້ນດ້າມຈັບຂ້າງດຽວກັນຈະຫຼິ້ນແຕ່ລະເອັບເຟັກ: ການເຄາະໜຶ່ງຄັ້ງຢູ່ຈຸດທີ່ທຣິກເກີລັ່ນ, ຈັງຫວະນ້ອຍໆໃນຂະນະທີ່ດຶງສູ້ກັບແຮງຕ້ານ ແລະ ການສັ່ນຕາມຄວາມຖີ່ຂອງເອັບເຟັກນັ້ນເອງ. ເອັບເຟັກທຣິກເກີຈາກເກມເທິງ DualSense ສະເໝືອນຈະຫຼິ້ນໂດຍອັດຕະໂນມັດ. ການຕັ້ງຄ່າຢູ່ນີ້ເພີ່ມຊັ້ນທີ່ຜູ້ໃຊ້ກຳນົດ ເຊິ່ງເຮັດວຽກເມື່ອເກມບໍ່ໄດ້ກຳລັງຂຽນ.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ສະຕິກ</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ເດດໂຊນ, ແອນຕີເດດໂຊນ, ເສັ້ນໂຄ້ງຄວາມອ່ອນໄຫວ ແລະ ການປັບທຽບການຊົດເຊີຍຈຸດກາງ ແຍກຕາມແຕ່ລະສະຕິກ. ແຕ່ລະພາກສ່ວນດ້ານລຸ່ມໃຊ້ກັບສະຕິກອະນາລັອກໜຶ່ງອັນຂອງເອົາພຸດທີ່ໃຊ້ຢູ່. ໂປຣໄຟລ໌ ແບບຂະຫຍາຍ ມີສະຕິກໄດ້ເຖິງສີ່ອັນ. ເກມແພດມາດຕະຖານມີສອງອັນ.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ທຣິກເກີ</value></data>
@@ -1929,6 +1930,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>ການສັ່ນຫຼາຍຕຳແໜ່ງ</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>ຂອບເຂດ</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>ຄວາມແຮງ</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ຄວາມແຮງເອັບເຟັກທຣິກເກີ</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>ດ້າມຈັບຫຼິ້ນເອັບເຟັກທຣິກເກີແຮງພຽງໃດ ທັງເອັບເຟັກຈາກເກມ ແລະ ເອັບເຟັກທີ່ຕັ້ງຄ່າຢູ່ນີ້. ທີ່ 0% ດ້າມຈັບຈະບໍ່ຫຼິ້ນເອັບເຟັກໃດເລີຍ.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>ຄວາມຖີ່ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>ບໍ່ມີແຮງຕ້ານ. ທຣິກເກີຮູ້ສຶກປົກກະຕິ.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ແຮງຕ້ານຄົງທີ່ຈາກຕຳແໜ່ງເລີ່ມຕົ້ນຈົນກົດສຸດ. ຄວາມແຮງກຳນົດວ່າທຣິກເກີດັນກັບຄືນແຮງປານໃດ.</value></data>
@@ -3610,6 +3613,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>ມໍເຕີຊ້າຍ</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>ມໍເຕີຂວາ</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>ສັບປ່ຽນມໍເຕີຊ້າຍ ແລະ ຂວາ</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ການສັ່ນສະໝ່ຳສະເໝີ</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ດ້າມຈັບຫຼິ້ນການສັ່ນຂອງເກມເປັນໂທນທີ່ສະໝ່ຳສະເໝີ ພ້ອມກັບແຮັບຕິກຂອງເກມ. ເມື່ອປິດອັນນີ້ ການສັ່ນຂອງຕົວຄວບຄຸມເອງຈະຫຼິ້ນ ແລະ ມັນຈະປິດແຮັບຕິກໃນດ້າມຈັບທີ່ມໍເຕີຢຸດນິ້ງຢູ່.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ລວມການສັ່ນຂອງທຣິກເກີເຂົ້າໃນມໍເຕີຫຼັກ</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ຕົວຄວບຄຸມນີ້ບໍ່ມີມໍເຕີທີ່ທຣິກເກີ ດັ່ງນັ້ນເກມທີ່ໃຊ້ impulse trigger ຂອງ Xbox ຈະບໍ່ໃຫ້ຄວາມຮູ້ສຶກໃດໆ. ໃຫ້ລວມແຕ່ລະຊ່ອງສັນຍານຂອງທຣິກເກີເຂົ້າໃນມໍເຕີຫຼັກດ້ານດຽວກັນແທນ.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>ທົດສອບການສັ່ນ</value></data>
@@ -4290,10 +4295,12 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>ພັບລົງໜຶ່ງອັອກເທັບ</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ຂີດຈຳກັດໂທນ</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>ຫຼິ້ນແຮັບຕິກ DualSense ໃນຕົວຄວບຄຸມນີ້</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ເມື່ອເກມຂັບຊ່ອງນີ້ເປັນ DualSense ສະເໝືອນທີ່ມີສຽງແຮັບຕິກທີ່ອອກແບບໄວ້, ໃຫ້ຫຼິ້ນແທຣັກນັ້ນໃນຕົວສັ່ນຂອງຕົວຄວບຄຸມນີ້. Steam Controller 2026 ຜ່ານ USB ຫຼື ດອງເກິນຂອງມັນ ແລະ Flydigi Apex 6 Pro ຈະຫຼິ້ນແທຣັກນັ້ນເອງ. ຕົວຄວບຄຸມອື່ນທັງໝົດ, ແລະ Steam Controller ນັ້ນເມື່ອຜ່ານ Bluetooth, ຈະໄດ້ໂທນທີ່ສ້າງຈາກສຽງ ເຊິ່ງໃກ້ຄຽງກັບຄວາມຮູ້ສຶກທີ່ຜູ້ອອກແບບຕັ້ງໃຈ ແຕ່ບໍ່ໄດ້ສ້າງຄືນມັນແທ້.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ເມື່ອເກມຂັບຊ່ອງນີ້ເປັນ DualSense ສະເໝືອນທີ່ມີສຽງແຮັບຕິກທີ່ອອກແບບໄວ້, ໃຫ້ຫຼິ້ນແທຣັກນັ້ນໃນຕົວສັ່ນຂອງຕົວຄວບຄຸມນີ້. Steam Controller 2026 ໃນ PC ນີ້ ແລະ Flydigi Apex 6 Pro ຈະຫຼິ້ນແທຣັກນັ້ນເອງ. ຕົວຄວບຄຸມອື່ນທັງໝົດຈະໄດ້ໂທນທີ່ສ້າງຈາກສຽງ ເຊິ່ງໃກ້ຄຽງກັບຄວາມຮູ້ສຶກທີ່ຜູ້ອອກແບບຕັ້ງໃຈ ແຕ່ບໍ່ໄດ້ສ້າງຄືນມັນແທ້.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>ອັດຕາຂະຫຍາຍແຮັບຕິກ</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ຄວາມຖີ່ຕັດຂອງຕົວກອງຄວາມຖີ່ຕ່ຳຂອງຕົວສັ່ນ</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ຈຳກັດການສະຕຣີມແຮັບຕິກຂອງ Steam Controller ໃຫ້ຕ່ຳກວ່າຄວາມຖີ່ນີ້ ເພື່ອໃຫ້ແຜ່ນສັ່ນ ແທນທີ່ຈະດັງເປັນສຽງທີ່ໄດ້ຍິນ. ປະມານ 250 Hz ຕົວສັ່ນເລີ່ມໄດ້ຍິນເປັນສຽງ. ເພີ່ມຂຶ້ນເພື່ອລາຍລະອຽດທີ່ຄົມຂຶ້ນ, ຫຼຸດລົງເພື່ອໃຫ້ງຽບຂຶ້ນ.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ຈຸດຕັດແຮັບຕິກ</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>ຈຳກັດແຮັບຕິກຂອງເກມໃນຕົວຄວບຄຸມນີ້ໃຫ້ຕ່ຳກວ່າຄວາມຖີ່ນີ້. ທີ່ 3600 Hz ແຮັບຕິກຈະຫຼິ້ນຄົບຖ້ວນ. ຫຼຸດລົງຖ້າໄດ້ຍິນສຽງຈາກດ້າມຈັບຫຼາຍກວ່າຮູ້ສຶກເຖິງການສັ່ນ.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ຈຸດຕັດສຽງ</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ຈຳກັດສຽງທີ່ PadForge ຫຼິ້ນໃນຕົວຄວບຄຸມນີ້ ທັງສຽງຂອງ PadForge ເອງ ແລະ ສຽງຂອງ PC ນີ້ ໃຫ້ຕ່ຳກວ່າຄວາມຖີ່ນີ້ ເພື່ອໃຫ້ດ້າມຈັບສັ່ນ ແທນທີ່ຈະດັງເປັນສຽງທີ່ໄດ້ຍິນ. ປະມານ 250 Hz ຕົວສັ່ນເລີ່ມໄດ້ຍິນເປັນສຽງ. ເພີ່ມຂຶ້ນເພື່ອລາຍລະອຽດທີ່ຄົມຂຶ້ນ, ຫຼຸດລົງເພື່ອໃຫ້ງຽບຂຶ້ນ.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>ໂທນທີ່ສູງກວ່າຄວາມຖີ່ນີ້ຈະຖືກຕັດ ຫຼື ພັບລົງ. ຄ່າເລີ່ມຕົ້ນ 800 Hz ຮັກສາການສັ່ນຂອງເຄື່ອງຈັກ ແລະ ການກະທົບໄວ້ ໃນຂະນະທີ່ດັກສຽງບີບແຫຼມ.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>ຄືນຄ່າໂທນສູງ</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>ຄືນຄ່າຂີດຈຳກັດໂທນ</value></data>
@@ -5804,7 +5811,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ການຕັດລິງ Bluetooth ດ້ວຍ IOCTL ຂອງໂຮສ, ອໍດິນອລທີ່ເຊື່ອງໄວ້ຂອງ XInput ສຳລັບການປິດເຄື່ອງ ແລະ ຄວາມສາມາດ ແລະ ຄ່າເລີ່ມຕົ້ນການສັ່ນຂອງທຣິກເກີ DualSense ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງໂປຣໂຕຄອນ Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ຈັງຫວະແຮັບຕິກຂອງການປັດ, ຄວາມແຮງຂອງຈັງຫວະ ແລະ ການຄລິກຂອງທັດແພດ ແລະ ແພດທີ່ແຕ່ລະຄຳສັ່ງແຮັບຕິກຫຼິ້ນ, ບິດປຸ່ມຂອງລາຍງານ 0x42, ຄຳສັ່ງປິດເຄື່ອງ ແລະ ການສົ່ງຕໍ່ຜ່ານດອງເກິລ ອ້າງອີງຈາກ libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ແລະ SteamlessController (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຫຼື AGPL ຖືກລວມມາ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ຈັງຫວະແຮັບຕິກຂອງການປັດ, ຄວາມແຮງຂອງຈັງຫວະ ແລະ ການຄລິກຂອງທັດແພດ ແລະ ແພດທີ່ແຕ່ລະຄຳສັ່ງແຮັບຕິກຫຼິ້ນ, ວິທີທີ່ຕົວຄວບຄຸມປີ 2026 ເກັບ ແລະ ຫຼິ້ນສະຕຣີມແຮັບຕິກຂອງມັນ, ບິດປຸ່ມຂອງລາຍງານ 0x42, ຄຳສັ່ງປິດເຄື່ອງ ແລະ ການສົ່ງຕໍ່ຜ່ານດອງເກິລ ອ້າງອີງຈາກ libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ແລະ SteamlessController (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຫຼື AGPL ຖືກລວມມາ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ຮູບຮ່າງເດດໂຊນທັງຫົກແບບ ໂດຍ Minimuino GFDL-1.3-or-later ແລະ GPL-3.0-or-later, ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

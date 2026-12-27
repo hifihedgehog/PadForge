@@ -88,7 +88,7 @@ namespace PadForge.Tests
             return report;
         }
 
-        private static FlydigiApexRuntimeTests.ScriptedPad Apex6Pad()
+        internal static FlydigiApexRuntimeTests.ScriptedPad Apex6Pad()
         {
             var pad = new FlydigiApexRuntimeTests.ScriptedPad { InputLength = 33, OutputLength = 33 };
             pad.Respond = report => report.Length > 3 && report[3] == 0x01
@@ -206,6 +206,31 @@ namespace PadForge.Tests
             {
                 (SettingsManager.UserSettings, SettingsManager.UserDevices) = (settings, devices);
             }
+        }
+
+        /// <summary>Force Raw Joystick Mode keeps SDL's own order, with the
+        /// triggers at axes 4 and 5. There the left trigger's effects followed
+        /// the right stick.</summary>
+        [Theory]
+        [InlineData(false, 2)]
+        [InlineData(true, 4)]
+        public void TheTriggersPositions_AreTheTriggers_InForceRawJoystickModeToo(bool raw, int left)
+        {
+            string path = @"\\?\hid#vid_37d7&pid_2502#audit-j";
+            var session = Open(Apex6Pad(), path, FlydigiApexModel.Apex6Pro);
+            var ud = new PadForge.Engine.Data.UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), DevicePath = path, VendorId = 0x37D7, ProdId = 0x2502, IsOnline = true,
+                CapType = PadForge.Engine.InputDeviceType.Gamepad, ForceRawJoystickMode = raw,
+            };
+            FlydigiApexService.AddForTest(ud.InstanceGuid, path, session);
+            var state = new PadForge.Engine.CustomInputState();
+            Array.Fill(state.Axis, 0x8000);
+            (state.Axis[left], state.Axis[5]) = (0x4000, 0xC000);
+            FlydigiApexService.OnPolled(ud, state);
+            byte Position(string name) => (byte)typeof(FlydigiApexSession)
+                .GetField(name, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(session)!;
+            Assert.Equal((0x40, 0xC0), ((int)Position("_positionLeft"), (int)Position("_positionRight")));
         }
 
         /// <summary>An Apex 6 Pro's grips take a block of samples every
@@ -430,8 +455,8 @@ namespace PadForge.Tests
         public void TheOtherLetGosAreWired()
         {
             string dispatcher = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "UserEffectsDispatcher.cs");
-            Assert.Contains("_flydigiSides.Remove(g);", dispatcher);
-            Assert.Contains("if (registered) NoteFlydigiSlot(false, false);", dispatcher);
+            Assert.Contains("_triggerSides.Remove(g);", dispatcher);
+            Assert.Contains("if (registered) NoteTriggerEffectPads(false, false);", dispatcher);
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             Assert.Contains("FlydigiApexService.Changed += OnFlydigiSessionsChanged;", service);
             Assert.Contains("UserEffectsDispatcher.ApplyOnceAll();", service.Substring(service.IndexOf("private void OnFlydigiSessionsChanged()", StringComparison.Ordinal)));

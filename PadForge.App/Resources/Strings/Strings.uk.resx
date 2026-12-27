@@ -1894,6 +1894,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Налаштуйте ефекти відгуку тригерів на призначеному фізичному DualSense. Ефекти тригерів від гри або ігрового мода пересилаються автоматично. Налаштування тут додають користувацький шар, який працює, коли ні гра, ні мод нічого не записують.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Налаштуйте ефекти відгуку тригерів на силових тригерах цього контролера. Ефекти тригерів від гри на віртуальному DualSense або від ігрового мода відтворюються автоматично. Налаштування тут додають користувацький шар, який працює, коли ні гра, ні мод нічого не записують.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Налаштуйте ефекти відгуку тригерів на цьому контролері. Його тригери вібрують і не чинять опору, тому кожен ефект відтворюється як вібрація, що відповідає суті ефекту: поштовх там, де тригер зривається, наростання й відпускання для лука. Ефекти тригерів від гри на віртуальному DualSense або від ігрового мода відтворюються автоматично. Налаштування тут додають користувацький шар, який працює, коли ні гра, ні мод нічого не записують.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Налаштуйте ефекти відгуку тригерів на цьому контролері. Його тригери не мають моторів, тому кожен ефект відтворює руків'я з того самого боку: поштовх там, де тригер зривається, дрібні клацання, поки ви тиснете проти опору, вібрацію на власній частоті ефекту. Ефекти тригерів від гри на віртуальному DualSense відтворюються автоматично. Налаштування тут додають користувацький шар, який працює, коли гра нічого не записує.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Стіки</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Мертві зони, антимертві зони, криві чутливості та калібрування зміщення центру для кожного стіка. Кожен розділ нижче стосується одного аналогового стіка активного виходу. Розширені профілі можуть мати до чотирьох стіків. Стандартні геймпади мають два.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Тригери</value></data>
@@ -1925,6 +1926,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Багатопозиційна вібрація</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Діапазон</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Сила</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Сила ефектів тригерів</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Наскільки сильно руків'я відтворюють ефекти тригерів, як від гри, так і задані тут. При 0% вони не відтворюють жодного.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Частота (Гц)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Без опору. Тригер відчувається як зазвичай.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Постійний опір від початкової позиції до повного натискання. Сила визначає, наскільки сильно тригер опирається.</value></data>
@@ -3616,6 +3619,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Лівий мотор</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Правий мотор</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Поміняти місцями лівий і правий мотори</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Рівна вібрація</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Руків'я відтворюють вібрацію гри рівними тонами разом з її тактильним відгуком. Коли це вимкнено, відтворюється власна вібрація контролера, і вона заглушує тактильний відгук на руків'ї, мотор якого стоїть.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Додавати вібрацію тригерів до основних моторів</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Цей контролер не має моторів у тригерах, тому в іграх, що використовують імпульсні тригери Xbox, вони були б невідчутні. Натомість кожен канал тригера додається до основного мотора з того самого боку.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Перевірити вібрацію</value></data>
@@ -4299,10 +4304,12 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Опускати на октаву</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Межа тону</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Відтворювати тактильний відгук DualSense на цьому контролері</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Коли гра керує цим слотом як віртуальним DualSense з авторським тактильним аудіо, ця доріжка відтворюється на приводах цього контролера. Steam Controller 2026 через USB або свій донгл і Flydigi Apex 6 Pro відтворюють саму доріжку. Усі інші контролери, а також Steam Controller через Bluetooth, отримують тони, обчислені з аудіо, які наближають задум дизайнера, а не відтворюють його точно.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Коли гра керує цим слотом як віртуальним DualSense з авторським тактильним аудіо, ця доріжка відтворюється на приводах цього контролера. Steam Controller 2026 на цьому ПК і Flydigi Apex 6 Pro відтворюють саму доріжку. Усі інші контролери отримують тони, обчислені з аудіо, які наближають задум дизайнера, а не відтворюють його точно.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Підсилення тактильного відгуку</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Частота зрізу ФНЧ приводів</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Утримує потокове передавання тактильного відгуку Steam Controller нижче цієї частоти, щоб панелі вібрували, а не відтворювали чутний звук. Приблизно з 250 Гц приводи стає чутно. Збільште для чіткіших деталей, зменште для тихішої роботи.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Зріз тактильного відгуку</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Утримує тактильний відгук гри на цьому контролері нижче цієї частоти. При 3600 Гц він відтворюється повністю. Зменште значення, якщо руків'я більше чути, ніж відчутно.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Зріз звуку</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Утримує звуки, які PadForge відтворює на цьому контролері, власні та цього ПК, нижче цієї частоти, щоб руків'я вібрували, а не відтворювали чутний звук. Приблизно з 250 Гц приводи стає чутно. Збільште для чіткіших деталей, зменште для тихішої роботи.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Тони вище цієї частоти обрізаються або опускаються. Типове значення 800 Гц зберігає вібрацію двигуна й ударів, але перехоплює високі писки.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Скинути високі тони</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Скинути межу тону</value></data>
@@ -5818,7 +5825,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Розрив з'єднання Bluetooth через IOCTL хоста, приховані ординали XInput для вимкнення живлення й можливостей, а також типові значення вібрації тригерів DualSense. Використано лише як документацію, код під GPL не постачається.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Джерела щодо протоколу Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Тактильні імпульси проведення, підсилення імпульсу та клацання сенсорної панелі й те, на якій панелі відтворюється кожна тактильна команда, біти кнопок звіту 0x42, команда вимкнення живлення та ретрансляція через донгл, вивчені з libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) і SteamlessController (MIT). Лише документація, код під GPL чи AGPL не постачається.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Тактильні імпульси проведення, підсилення імпульсу та клацання сенсорної панелі й те, на якій панелі відтворюється кожна тактильна команда, як контролер 2026 року зберігає та відтворює свій потік тактильного відгуку, біти кнопок звіту 0x42, команда вимкнення живлення та ретрансляція через донгл, вивчені з libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) і SteamlessController (MIT). Лише документація, код під GPL чи AGPL не постачається.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Шість форм мертвої зони, від Minimuino. GFDL-1.3-or-later і GPL-3.0-or-later, використано лише як документацію, код під GPL не постачається.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

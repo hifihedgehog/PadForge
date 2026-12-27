@@ -1241,6 +1241,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfigurá efekto di feedback di trigger riba e DualSense físiko asigná. Efekto di trigger for di un wega òf un mod di wega ta wòrdu mandá outomátikamente. E konfigurashon aki ta añadí un kapa di usuario ku ta kore ora ningun di nan no ta skirbi.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfigurá efektonan di feedback di trigger riba e force triggernan di e kontrol aki. Efektonan di trigger for di un wega riba un DualSense virtual òf for di un mod di wega ta toka outomátikamente. E konfigurashon aki ta agregá un kapa konfigurá pa e usuario ku ta kore ora ni un ni otro no ta skirbi.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfigurá efektonan di feedback di trigger riba e kontrol aki. Su triggernan ta vibra i no ta resistí, p'esei kada efekto ta toka komo un vibrashon ku ta sigui loke e efekto ta hasi: un golpi kaminda un trigger ta kibra, un aumento i un soltamentu pa un arku. Efektonan di trigger for di un wega riba un DualSense virtual òf for di un mod di wega ta toka outomátikamente. E konfigurashon aki ta agregá un kapa konfigurá pa e usuario ku ta kore ora ni un ni otro no ta skirbi.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfigurá efektonan di feedback di trigger riba e kontrol aki. Su triggernan no tin motor, p'esei e grip na e mesun banda ta toka kada efekto: un golpi kaminda un trigger ta kibra, tiknan chikitu miéntras bo ta hala kontra resistensia, un vibrashon na su mes frekuensia. Efektonan di trigger for di un wega riba un DualSense virtual ta toka outomátikamente. E konfigurashon aki ta agregá un kapa konfigurá pa e usuario ku ta kore ora e wega no ta skirbi.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Stick</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Trigger</value></data>
@@ -1257,6 +1258,8 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vibrashon di vários posishon</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Rango</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Forsa</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Forsa di efekto di trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Kuantu fuerte e gripnan ta toka efekto di trigger, tantu esnan di un wega komo esnan konfigurá aki. Na 0% nan no ta toka ningun.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekuensia (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Sin resistensia. Trigger ta sinti normal.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Resistensia konstante for di e posishon di kuminsamentu te kompletamente primí. Forsa ta determiná kuantu duru e trigger ta primi bèk.</value></data>
@@ -2562,6 +2565,8 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor robes</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor drechi</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Kambia motor robes i drechi</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Vibrashon kontinuo</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>E gripnan ta toka e vibrashon di un wega komo tononan kontinuo, huntu ku su háptika. Ora esaki ta pagá, e vibrashon di e kontrol mes ta toka, i e ta silensiá e háptika riba un grip ku su motor ta para ketu.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Pasa vibrashon di trigger na e motornan prinsipal</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>E kontrol aki no tin motor den su triggernan, p'esei bo lo no sinti wega ku ta usa impulse triggers di Xbox. Pasa kada kanal di trigger na e motor prinsipal na e mesun banda.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Purba vibrashon</value></data>
@@ -3173,10 +3178,12 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Baha nan un oktava</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Límite di tono</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Toka háptika di DualSense riba e kontrol aki</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ora un wega ta manehá e slot aki komo un DualSense virtual ku audio háptiko diseñá, toka e pista ei riba e aktuadónan di e kontrol aki. Un Steam Controller 2026 via USB òf su dongle, i un Flydigi Apex 6 Pro, ta toka e pista mes. Tur otro kontrol, i e Steam Controller ei via Bluetooth, ta haña tononan derivá for di e audio, ku ta aserká e sintimentu di e diseñadó sin reprodus'é eksaktamente.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ora un wega ta manehá e slot aki komo un DualSense virtual ku audio háptiko diseñá, toka e pista ei riba e aktuadónan di e kontrol aki. Un Steam Controller 2026 riba e PC aki i un Flydigi Apex 6 Pro ta toka e pista mes. Tur otro kontrol ta haña tononan derivá for di e audio, ku ta aserká e sintimentu di e diseñadó sin reprodus'é eksaktamente.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Fortalesa di háptika</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Límite low-pass di aktuadó</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ta tene e streaming háptiko di Steam Controller bou di e frekuensia aki pa e padnan vibrá en bes di toka zonido ku bo por tende. Rònt di 250 Hz e aktuadónan ta kuminsá bira audibel. Subi e pa mas detaye, baha e pa hunga mas ketu.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Kòrte di háptika</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ta tene e háptika di un wega riba e kontrol aki bou di e frekuensia aki. Na 3600 Hz e ta toka kompleto. Baha e si bo ta tende e gripnan mas ku bo ta sinti nan.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Kòrte di zonido</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ta tene e zonidonan ku PadForge ta toka riba e kontrol aki, esnan di dje mes i esnan di e PC aki, bou di e frekuensia aki, pa e gripnan vibrá en bes di toka zonido ku bo por tende. Rònt di 250 Hz e aktuadónan ta kuminsá bira audibel. Subi e pa mas detaye, baha e pa hunga mas ketu.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Tononan riba e frekuensia aki ta wòrdu kortá òf bahá. E standard di 800 Hz ta tene vibrashon di motor i di impakto, miéntras e ta kapta beepnan agudo.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Reset tononan altu</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Reset límite di tono</value></data>
@@ -4448,7 +4455,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>E deskonekshon di link Bluetooth via IOCTL di host, e ordinalnan skondí di XInput pa paga i pa kapasidat, i balornan standard di vibrashon di trigger di DualSense. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referensia di protokòl di Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiknan háptiko di swipe, e forsa di tik i klek di touchpad i riba kua pad kada komando háptiko ta toka, bitnan di botòn di raport 0x42, e komando pa paga i e relé di dongle, lesá for di libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Solamente dokumentashon, ningun kódigo GPL ni AGPL no ta inkluí.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tiknan háptiko di swipe, e forsa di tik i klek di touchpad i riba kua pad kada komando háptiko ta toka, kon e kontrol di 2026 ta warda i toka su stream di háptika, bitnan di botòn di raport 0x42, e komando pa paga i e relé di dongle, lesá for di libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) i SteamlessController (MIT). Solamente dokumentashon, ningun kódigo GPL ni AGPL no ta inkluí.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>E seis forma di zona morto, pa Minimuino. GFDL-1.3-or-later i GPL-3.0-or-later, lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

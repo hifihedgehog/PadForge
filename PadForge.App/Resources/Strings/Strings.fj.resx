@@ -529,6 +529,8 @@
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Yavavala</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Iyalayala</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Kaukauwa</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Kaukauwa ni effect ni trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Na kaukauwa ni effect ni trigger ena grip, na kena mai na qito kei na kena e vakarautaki eke. Ena 0%, e sega ni dua na effect e vakayacora na grip.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Rarama</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Rarama</value></data>
@@ -1088,6 +1090,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor imawi</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor imatau</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Veisautaka na motor imawi kei na motor imatau</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Yavavala tudei</value></data>
 
   <!-- ═══ Pad: Constant Force ═══ -->
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
@@ -1679,6 +1682,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Ivurevure ni SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ivurevure ni protocol ni Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Na tuki ni yavavala ni tasoso, na kaukauwa ni tuki kei na kiliki ni touchpad kei na pad e cakacaka kina na command ni yavavala yadua, na sala e maroroya ka vakatagitaka kina na controller ni 2026 na yavavala e vakauti tiko vua, na bit ni bulukau ena report 0x42, na command me vakamatei kina na controller, kei na sala e vakauta tale kina na dongle na data, e wiliki mai na libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) kei na SteamlessController (MIT). Ivakamacala ga, e sega ni dua na code ni GPL se AGPL e vakauta.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -3493,5 +3497,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Vakalesuya na Curve ni sauma</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Iyaya ni output, channel, kaukauwa, output lailai duadua, curve ni sauma, e dua na domo ni motor yadua</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>E dua ga na yasana ni laini oqo e map. Kiliki mo vakuria tale na input vata ga oya me baleta na yasana veibasai.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Vakarautaka na effect ni trigger ena controller qo. E sega na motor ena kena trigger, o koya e vakayacora kina na effect yadua na grip ena yasana vata: e dua na tuki ena vanua e soro kina na trigger, na tuki lalai ni o dreta tiko na trigger ka vorata, kei na yavavala ena kena totolo ga. Na effect ni trigger mai na dua na qito ena dua na DualSense vakaivakarau e cakacaka vakataki koya. Na setting eke e vakuria e dua na layer o vakarautaka o iko, ka cakacaka ni sega ni vakauta tiko mai e dua na effect na qito.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ni lewa e dua na qito na slot qo me vaka e dua na DualSense vakaivakarau ka tu kina na rorogo ni yavavala e buli me baleta na qito, vakatagitaka na rorogo oya ena motor ni controller qo. E vakatagitaka na rorogo dina oya e dua na Steam Controller 2026 e semati ena PC qo kei na dua na Flydigi Apex 6 Pro. Na controller tale kece e vakatagitaka na domo e buli mai na rorogo oya, e voleka ki na vakila e nakita o koya e bulia, ia e sega ni tautauvata sara.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Se bera ni dua na input e dolava na layer qo. Ena Mapping, kiliki imatau ena layer ka digitaka na Vakarautaka na activator.</value></data>
 </root>

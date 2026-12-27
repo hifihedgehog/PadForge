@@ -2610,6 +2610,7 @@ public class Strings : INotifyPropertyChanged
     public string Pad_AdaptiveTriggers_Subtitle => Get("Pad_AdaptiveTriggers_Subtitle");
     public string Pad_AdaptiveTriggers_Subtitle_Flydigi => Get("Pad_AdaptiveTriggers_Subtitle_Flydigi");
     public string Pad_AdaptiveTriggers_Subtitle_FlydigiVibration => Get("Pad_AdaptiveTriggers_Subtitle_FlydigiVibration");
+    public string Pad_AdaptiveTriggers_Subtitle_Grips => Get("Pad_AdaptiveTriggers_Subtitle_Grips");
     public string Pad_LeftTrigger => Get("Pad_LeftTrigger");
     public string Pad_RightTrigger => Get("Pad_RightTrigger");
     public string Pad_TriggerMode => Get("Pad_TriggerMode");
@@ -2622,6 +2623,8 @@ public class Strings : INotifyPropertyChanged
     public string Pad_AT_MultiPosVibration => Get("Pad_AT_MultiPosVibration");
     public string Pad_AT_Range => Get("Pad_AT_Range");
     public string Pad_AT_Strength => Get("Pad_AT_Strength");
+    public string Pad_AT_GripStrength => Get("Pad_AT_GripStrength");
+    public string Pad_AT_GripStrength_Tooltip => Get("Pad_AT_GripStrength_Tooltip");
     public string Pad_AT_Frequency => Get("Pad_AT_Frequency");
     public string Pad_AT_Off_Tooltip => Get("Pad_AT_Off_Tooltip");
     public string Pad_AT_Feedback_Tooltip => Get("Pad_AT_Feedback_Tooltip");
@@ -3495,6 +3498,8 @@ public class Strings : INotifyPropertyChanged
     public string Pad_LeftMotorLabel => Get("Pad_LeftMotorLabel");
     public string Pad_RightMotorLabel => Get("Pad_RightMotorLabel");
     public string Pad_SwapMotors => Get("Pad_SwapMotors");
+    public string Pad_SteadyRumble => Get("Pad_SteadyRumble");
+    public string Pad_SteadyRumble_Tooltip => Get("Pad_SteadyRumble_Tooltip");
     public string Pad_TriggerRumbleFold => Get("Pad_TriggerRumbleFold");
     public string Pad_TriggerRumbleFold_Tooltip => Get("Pad_TriggerRumbleFold_Tooltip");
     public string Pad_TestRumble => Get("Pad_TestRumble");
@@ -4372,6 +4377,8 @@ public class Strings : INotifyPropertyChanged
     public string Pad_Audio_PersonaHaptics_Label => Get("Pad_Audio_PersonaHaptics_Label");
     public string Pad_Audio_PersonaHaptics_Tooltip => Get("Pad_Audio_PersonaHaptics_Tooltip");
     public string Pad_Audio_PersonaHapticsGain_Label => Get("Pad_Audio_PersonaHapticsGain_Label");
+    public string Pad_Audio_HapticsCutoff_Label => Get("Pad_Audio_HapticsCutoff_Label");
+    public string Pad_Audio_HapticsCutoff_Tooltip => Get("Pad_Audio_HapticsCutoff_Tooltip");
     public string Pad_Audio_TritonLowPass_Label => Get("Pad_Audio_TritonLowPass_Label");
     public string Pad_Audio_TritonLowPass_Tooltip => Get("Pad_Audio_TritonLowPass_Tooltip");
     public string Pad_Audio_ToneLimit_Tooltip => Get("Pad_Audio_ToneLimit_Tooltip");

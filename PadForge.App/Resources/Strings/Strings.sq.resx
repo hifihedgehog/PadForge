@@ -1899,6 +1899,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfiguron efektet e reagimit të këmbëzave në DualSense-in fizik të caktuar. Efektet e këmbëzave nga një lojë ose një mod loje përcillen automatikisht. Cilësimet këtu shtojnë një shtresë të konfiguruar nga përdoruesi që punon kur asnjëra nuk po shkruan.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfiguron efektet e reagimit të këmbëzave në këmbëzat me forcë të këtij kontrolluesi. Efektet e këmbëzave nga një lojë në një DualSense virtual ose nga një mod loje luhen automatikisht. Cilësimet këtu shtojnë një shtresë të konfiguruar nga përdoruesi që punon kur asnjëra nuk po shkruan.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfiguron efektet e reagimit të këmbëzave në këtë kontrollues. Këmbëzat e tij dridhen dhe nuk bëjnë rezistencë, ndaj çdo efekt luhet si dridhje që ndjek atë që bën efekti: një shpërthim ku këputet një këmbëz, një rritje dhe një lëshim për një hark. Efektet e këmbëzave nga një lojë në një DualSense virtual ose nga një mod loje luhen automatikisht. Cilësimet këtu shtojnë një shtresë të konfiguruar nga përdoruesi që punon kur asnjëra nuk po shkruan.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfiguron efektet e reagimit të këmbëzave në këtë kontrollues. Këmbëzat e tij nuk kanë motorë, ndaj kapësja në të njëjtën anë luan çdo efekt: një goditje ku këputet një këmbëz, tike të vogla ndërsa tërheq kundër rezistencës, një dridhje në frekuencën e vet. Efektet e këmbëzave nga një lojë në një DualSense virtual luhen automatikisht. Cilësimet këtu shtojnë një shtresë të konfiguruar nga përdoruesi që punon kur loja nuk po shkruan.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Levat</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Zona të vdekura për çdo levë, anti-zona të vdekura, kurba ndjeshmërie dhe kalibrim i zhvendosjes së qendrës. Çdo seksion më poshtë synon një levë analoge në daljen aktive. Profilet e zgjeruara mund të kenë deri në katër leva. Gamepad-et standardë kanë dy.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Këmbëzat</value></data>
@@ -1930,6 +1931,8 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Dridhje me shumë pozicione</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Diapazoni</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Forca</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Forca e efekteve të këmbëzave</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Sa fort i luajnë kapëset efektet e këmbëzave, si ato të një loje ashtu edhe ato të caktuara këtu. Në 0% nuk luajnë asnjë.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekuenca (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Pa rezistencë. Këmbëza ndihet normale.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Rezistencë konstante nga pozicioni i fillimit deri te shtypja e plotë. Forca cakton sa fort e shtyn këmbëza mbrapsht.</value></data>
@@ -3615,6 +3618,8 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motori i majtë</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motori i djathtë</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Këmbe motorët e majtë dhe të djathtë</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Dridhje e pandërprerë</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Kapëset e luajnë dridhjen e një loje si tone të pandërprera, bashkë me haptikën e saj. Kur kjo është e fikur, luhet dridhja e vetë kontrolluesit dhe ajo e hesht haptikën në një kapëse motori i së cilës qëndron pa lëvizur.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Bashko dridhjen e këmbëzave te motorët kryesorë</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Ky kontrollues nuk ka motorë në këmbëza, ndaj lojërat që përdorin këmbëzat me impuls të Xbox nuk do të ndjeheshin. Në vend të kësaj, bashko çdo kanal këmbëze me motorin kryesor në të njëjtën anë.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Provo dridhjen</value></data>
@@ -4264,10 +4269,12 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Palosi një oktavë më poshtë</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Kufiri i tonit</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Luaj haptikën DualSense në këtë kontrollues</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kur një lojë e drejton këtë slot si DualSense virtual me audio haptike të autorizuar, luaj atë pistë në aktuatorët e këtij kontrolluesi. Një Steam Controller 2026 me USB ose me dongle, dhe një Flydigi Apex 6 Pro, luajnë vetë pistën. Çdo kontrollues tjetër, edhe ai Steam Controller me Bluetooth, merr tone të nxjerra nga audioja, që i përafrojnë ndjesinë e dizajnerit në vend që ta riprodhojnë.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kur një lojë e drejton këtë slot si DualSense virtual me audio haptike të autorizuar, luaj atë pistë në aktuatorët e këtij kontrolluesi. Një Steam Controller 2026 në këtë PC dhe një Flydigi Apex 6 Pro luajnë vetë pistën. Çdo kontrollues tjetër merr tone të nxjerra nga audioja, që i përafrojnë ndjesinë e dizajnerit në vend që ta riprodhojnë.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Përforcimi i haptikës</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Prerja e kalimit të ulët të aktuatorit</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E mban transmetimin haptik të Steam Controller nën këtë frekuencë, që jastëkët të dridhen në vend që të luajnë zë të dëgjueshëm. Rreth 250 Hz aktuatorët fillojnë të dëgjohen. Rite për detaje më të mprehta, ule për luajtje më të qetë.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Prerja e haptikës</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>E mban haptikën e një loje në këtë kontrollues nën këtë frekuencë. Në 3600 Hz ajo luhet e plotë. Ule nëse i dëgjon kapëset më shumë sesa i ndien.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Prerja e tingujve</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>I mban nën këtë frekuencë tingujt që PadForge luan në këtë kontrollues, të vetët dhe ata të këtij PC, që kapëset të dridhen në vend që të luajnë zë të dëgjueshëm. Rreth 250 Hz aktuatorët fillojnë të dëgjohen. Rite për detaje më të mprehta, ule për luajtje më të qetë.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Tonet mbi këtë frekuencë priten ose palosen. Parazgjedhja 800 Hz ruan dridhjen e motorit dhe goditjeve duke kapur bipat e theksuar.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Rivendos tonet e larta</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Rivendos kufirin e tonit</value></data>
@@ -5784,7 +5791,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ndërprerja e lidhjes Bluetooth me IOCTL të hostit, ordinalet e fshehura XInput për fikje dhe aftësi, dhe vlerat parazgjedhëse të dridhjes së këmbëzës së DualSense. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Referencat e protokollit të Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pulset haptike të rrëshqitjes, forcat e pulsit dhe të klikimit të touchpad-it dhe se në cilin pad luan çdo komandë haptike, bitet e butonave të raportit 0x42, komanda e fikjes dhe rele-ja e dongle-it, lexuar nga libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) dhe SteamlessController (MIT). Vetëm dokumentim, nuk përfshihet kod GPL ose AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pulset haptike të rrëshqitjes, forcat e pulsit dhe të klikimit të touchpad-it dhe se në cilin pad luan çdo komandë haptike, si e ruan dhe e luan kontrolluesi 2026 transmetimin e vet haptik, bitet e butonave të raportit 0x42, komanda e fikjes dhe rele-ja e dongle-it, lexuar nga libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) dhe SteamlessController (MIT). Vetëm dokumentim, nuk përfshihet kod GPL ose AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Zonat e vdekura të levave</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Gjashtë format e zonës së vdekur, nga Minimuino. GFDL-1.3-or-later dhe GPL-3.0-or-later, lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>設定已指派的實體 DualSense 上的扳機回饋效果。遊戲或遊戲模組送來的扳機效果會自動轉送。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>設定此控制器力回饋扳機上的扳機回饋效果。虛擬 DualSense 上遊戲送來的扳機效果，或遊戲模組送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>設定此控制器上的扳機回饋效果。其扳機只會震動，不會產生阻力，所以每個效果都會以跟隨該效果特性的震動播放：扳機斷開處是一下爆發，弓則是蓄力和釋放。虛擬 DualSense 上遊戲送來的扳機效果，或遊戲模組送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>設定此控制器上的扳機回饋效果。它的扳機沒有馬達，因此由同一側的握把播放各個效果：扳機突破時敲一下，扣着扳機抵住阻力時發出細小的滴答，以及按效果本身的頻率震動。虛擬 DualSense 上遊戲送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在遊戲沒有寫入時運作。</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>搖桿</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>每支搖桿的死區、反死區、靈敏度曲線和中心偏移校準。下方每個區段對應目前輸出上的一支類比搖桿。擴充設定檔最多可有四支搖桿。標準遊戲控制器有兩支。</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>扳機</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>多位置震動</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>範圍</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>強度</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>扳機效果強度</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>握把播放扳機效果的強度，遊戲送來的效果和這裡設定的效果都適用。設為 0% 時不播放任何效果。</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>頻率（Hz）</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>沒有阻力。扳機手感正常。</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>由起始位置到完全按下，阻力保持不變。強度決定扳機回推的力度。</value></data>
@@ -3737,6 +3740,8 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>左馬達</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>右馬達</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>對調左右馬達</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>平穩震動</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>握把以平穩的音調播放遊戲的震動，同時播放遊戲的觸覺回饋。關閉此選項時，則播放控制器本身的震動，而馬達靜止的握把上的觸覺回饋亦會因此消失。</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>把扳機震動併入主馬達</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>此控制器沒有扳機馬達，因此使用 Xbox 脈衝扳機的遊戲會感覺不到震動。可改為把每個扳機通道併入同一側的主馬達。</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>測試震動</value></data>
@@ -4421,10 +4426,12 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>向下摺疊一個八度</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>音調上限</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>在此控制器上播放 DualSense 觸覺回饋</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>當遊戲把此插槽當作虛擬 DualSense 驅動，並附有專門製作的觸覺音訊時，會在此控制器的致動器上播放該音軌。經 USB 或其專用接收器連接的 Steam Controller 2026，以及 Flydigi Apex 6 Pro，會直接播放該音軌。其他所有控制器，以及經藍牙連接的該 Steam Controller 2026，則會收到由音訊衍生的音調，只能近似設計者原本的手感，而非如實重現。</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>當遊戲把此插槽當作虛擬 DualSense 驅動，並附有專門製作的觸覺音訊時，會在此控制器的致動器上播放該音軌。這部電腦上的 Steam Controller 2026，以及 Flydigi Apex 6 Pro，會直接播放該音軌。其他所有控制器則會收到由音訊衍生的音調，只能近似設計者原本的手感，而非如實重現。</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>觸覺回饋增益</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>致動器低通截止頻率</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>把 Steam Controller 的觸覺回饋串流保持在此頻率以下，令觸控板只會震動，而不會發出可聽見的聲音。到 250 Hz 左右，致動器便開始發出聲響。調高可得到更清晰的細節，調低則較安靜。</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>觸覺回饋截止頻率</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>把遊戲在此控制器上的觸覺回饋保持在此頻率以下。設為 3600 Hz 時會完整播放。如果握把發出的聲音比你感受到的震動更明顯，請調低此值。</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>聲音截止頻率</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>把 PadForge 在此控制器上播放的聲音，不論是它自身的還是這部電腦的，都保持在此頻率以下，令握把只會震動，而不會發出可聽見的聲音。到 250 Hz 左右，致動器便開始發出聲響。調高可得到更清晰的細節，調低則較安靜。</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>高於此頻率的音調會被截去或摺疊。預設的 800 Hz 可保留引擎和撞擊的震動，同時攔下高音的嗶聲。</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>重設高音</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>重設音調上限</value></data>
@@ -5940,7 +5947,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>以主機 IOCTL 中斷藍牙連接的方法、隱藏的 XInput 關機和功能查詢序數，以及 DualSense 扳機震動的預設值。只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller 協定參考資料</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑動觸覺滴答、觸控板滴答和按下的增益，以及每個觸覺指令在哪塊觸控板上播放、報告 0x42 的按鈕位元、關機指令和接收器中繼，參考自 libvirtualgamepad(MIT)、OpenPuck(AGPL-3.0)、sc2-research(MIT)、sc26re(AGPL-3.0-or-later)、steam_controller_tools(GPL-2.0)和 SteamlessController(MIT)。只作參考文件，並無隨附任何 GPL 或 AGPL 程式碼。</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>滑動觸覺滴答、觸控板滴答和按下的增益，以及每個觸覺指令在哪塊觸控板上播放、2026 年款控制器如何儲存和播放其觸覺回饋串流、報告 0x42 的按鈕位元、關機指令和接收器中繼，參考自 libvirtualgamepad(MIT)、OpenPuck(AGPL-3.0)、sc2-research(MIT)、sc26re(AGPL-3.0-or-later)、steam_controller_tools(GPL-2.0)和 SteamlessController(MIT)。只作參考文件，並無隨附任何 GPL 或 AGPL 程式碼。</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>六種死區形狀，由 Minimuino 編寫。GFDL-1.3-or-later 和 GPL-3.0-or-later，只作文件閱讀，並無隨附任何 GPL 程式碼。</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

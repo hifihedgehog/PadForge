@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Reflection;
 using PadForge.Common.Input;
+using PadForge.Engine.Haptics;
 
 namespace PadForge.Tests;
 
 /// <summary>
 /// #622: queued touchpad ticks and clicks through the sink's dispatcher,
 /// read as the exact reports it writes. The Steam Controller 2026 plays its
-/// own effects with the side as an index while its PCM stream is idle, and
-/// the stream takes them while armed without being kept armed by them. A
-/// click skips the 40 ms tick cap and holds the next tick back.
+/// own effects under its trackpads, with the side as an index, beside
+/// whatever its grips play (TritonGripLaneTests). A click skips the 40 ms
+/// tick cap and holds the next tick back.
 /// </summary>
 [Collection("AudioProfileLifecycle")]
 public sealed class TouchpadHapticDispatchTests : IDisposable
@@ -34,7 +35,7 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
         HapticToneService.FeatureReportWriter = (_, bytes, count) => { features.Add(bytes.Take(count).ToArray()); return true; };
     }
 
-    object Create(string family, bool pcmArmed = false)
+    object Create(string family)
     {
         var sink = Activator.CreateInstance(SinkType, true)!;
         Set(sink, "DeviceGuid", Guid.NewGuid());
@@ -42,11 +43,6 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
         Set(sink, "Handle", new IntPtr(1));
         Set(sink, "Running", true);
         Set(sink, "OutLen", 64);
-        if (family == "Steam2026")
-        {
-            Set(sink, "PcmCapable", true);
-            Set(sink, "PcmArmed", pcmArmed);
-        }
         lock (gate) sinks.Add(sink);
         owned.Add(sink);
         return sink;
@@ -57,7 +53,7 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
     static void Dispatch(object sink, long at) => Service.GetMethod("DispatchQueuedPulse", Static)!.Invoke(null, [sink, at]);
 
     [Fact]
-    public void Steam2026_IdleStream_PlaysThePadsOwnClick_OnThePadThatClicked()
+    public void Steam2026_PlaysItsOwnClick_OnThePadThatClicked()
     {
         var sink = Create("Steam2026");
         HapticToneService.QueueTouchpadClick(Id(sink), 0, 1f);
@@ -74,7 +70,7 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
     }
 
     [Fact]
-    public void Steam2026_IdleStream_PlaysThePadsOwnTick_OneReportPerPad()
+    public void Steam2026_PlaysItsOwnTick_OneReportPerPad()
     {
         var sink = Create("Steam2026");
         HapticToneService.QueueTouchpadPulse(Id(sink), 0, .5f);
@@ -108,21 +104,34 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
     }
 
     [Fact]
-    public void ArmedStream_TakesClicksAndTicks_WithoutKeepingItselfArmed()
+    public void TicksThatWaitTogether_KeepEachSidesLoudest()
     {
-        var sink = Create("Steam2026", pcmArmed: true);
-        Set(sink, "PcmLastContentMs", now - 1500);
-        HapticToneService.QueueTouchpadClick(Id(sink), 0, .8f);
-        HapticToneService.QueueTouchpadPulse(Id(sink), 1, .5f);
+        var sink = Create("Steam2026");
+        foreach (float amplitude in new[] { .4f, .8f, .1f }) HapticToneService.QueueTouchpadPulse(Id(sink), 0, amplitude);
+        HapticToneService.QueueTouchpadPulse(Id(sink), 1, .2f);
         Dispatch(sink, now);
-
-        Assert.Empty(outputs);
-        Assert.Equal(.8f, Get<float>(sink, "PcmPulseEnvLeft"));
-        Assert.Equal(.3f, Get<float>(sink, "PcmPulseEnvRight"), 5);
-        Assert.Equal(now - 1500, Get<long>(sink, "PcmLastContentMs"));
-        Assert.Equal(0, Get<int>(sink, "ClickPendingSides"));
-        Assert.Equal(0, Get<int>(sink, "PulsePendingSides"));
+        Assert.Equal(new[] { Tick(0, .8f), Tick(1, .2f) }, outputs.Select(b => Convert.ToHexString(b, 0, 4)));
     }
+
+    [Fact]
+    public void ATickInsideTheCap_WaitsWhole_AndTakesALouderOneWithIt()
+    {
+        var sink = Create("Steam2026");
+        Set(sink, "PulseLastSendMs", now);
+        HapticToneService.QueueTouchpadPulse(Id(sink), 0, .8f);
+        HapticToneService.QueueTouchpadPulse(Id(sink), 1, .2f);
+        Dispatch(sink, now + 10);
+        Assert.Empty(outputs);
+        Assert.Equal(3, Get<int>(sink, "PulsePendingSides"));
+
+        HapticToneService.QueueTouchpadPulse(Id(sink), 0, .1f);
+        HapticToneService.QueueTouchpadPulse(Id(sink), 1, .5f);
+        Dispatch(sink, now + 40);
+        Assert.Equal(new[] { Tick(0, .8f), Tick(1, .5f) }, outputs.Select(b => Convert.ToHexString(b, 0, 4)));
+    }
+
+    static string Tick(byte side, float amplitude) => Convert.ToHexString(
+        [0x82, side, 1, (byte)(sbyte)HapticToneEncoder.TritonGainDb(amplitude, HapticToneEncoder.TritonTickCeilingDb)!.Value]);
 
     [Fact]
     public void SteamDeck_Click_IsItsTickPulse_AtTheClickIntensity()
@@ -164,11 +173,7 @@ public sealed class TouchpadHapticDispatchTests : IDisposable
     {
         lock (gate)
             foreach (var sink in owned) sinks.Remove(sink);
-        foreach (var sink in owned)
-        {
-            Set(sink, "Handle", IntPtr.Zero);
-            (Get<object>(sink, "PcmRing") as IDisposable)?.Dispose();
-        }
+        foreach (var sink in owned) Set(sink, "Handle", IntPtr.Zero);
         HapticToneService.OutputReportWriter = null;
         HapticToneService.FeatureReportWriter = featureWriter;
     }

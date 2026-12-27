@@ -776,6 +776,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Achka posicionniyuq vibración</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Rango</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Kallpa</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Gatillo efectokunapa kallpan</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Hap'inakuna gatillo efectokunata hayk'a kallpawan ruwasqanku, pukllaypa efectonkunatapas kaypi churasqakunatapas. 0% nisqapi mana mayqin efectotapas ruwankuchu.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frecuencia (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Mana hark'ayniyuq. Gatilloqa sapa kuti hina rikch'akun.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Qallarina posicionmanta tukuy ñit'isqakama mana t'ikrakuq hark'ay. Kallpaqa gatillo hayk'a kallpawan qhipaman tanqasqanta churan.</value></data>
@@ -2201,10 +2203,12 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Huk octava uraykachiy</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Tono límite</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense hápticata kay controlpi uyarichiy</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Huk pukllay kay ranurata virtual DualSense hina háptico audiowan kamachiptin, chay pistata kay controlpa actuadorninkunapi uyarichiy. Steam Controller 2026 USB-pi utaq dongleninwan, Flydigi Apex 6 Prowanpas, pistata kikinta uyarichinku. Wak controlkunaqa, Steam Controller Bluetooth-pipas, audiomanta lluqsiq tonokunata chaskinku, diseñadorpa munasqanman qayllanku, mana kikintachu ruwanku.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Huk pukllay kay ranurata virtual DualSense hina háptico audiowan kamachiptin, chay pistata kay controlpa actuadorninkunapi uyarichiy. Steam Controller 2026 kay PC-pi, Flydigi Apex 6 Prowanpas, pistata kikinta uyarichinku. Wak controlkunaqa audiomanta lluqsiq tonokunata chaskinku, diseñadorpa munasqanman qayllanku, mana kikintachu ruwanku.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Háptica ganancia</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Actuadorpa low-pass corte</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller háptico streamingta kay frecuenciamanta uraypi waqaychan, chhaynapi padkuna vibranku, mana sonidota uyarichinkuchu. 250 Hz qayllapi actuadorkuna uyarikuyta qallarinku. Wicharichiy aswan ch'uya detallepaq, uraykachiy aswan upalla pukllanapaq.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Háptica corte</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Kay controlpi pukllaypa hápticanta kay frecuenciamanta uraypi waqaychan. 3600 Hz nisqapi háptica hunt'a purin. Hap'inakunapa khatatayninmanta aswan sonidonta uyariqtiyki, uraykachiy.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Sonido corte</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge kay controlpi uyarichisqan sonidokunata, kikinpatapas kay PC-patapas, kay frecuenciamanta uraypi waqaychan, chhaynapi hap'inakuna vibranku, mana sonidota uyarichinkuchu. 250 Hz qayllapi actuadorkuna uyarikuyta qallarinku. Wicharichiy aswan ch'uya detallepaq, uraykachiy aswan upalla pukllanapaq.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Kay frecuenciamanta hanaq tonokunaqa kuchusqa utaq uraykachisqa kanku. Predeterminado 800 Hz motorpa, takaypa vibracionninta waqaychan, altu pitakunatataq hap'in.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Ñawpaqman kutichiy: altu tonokuna</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Ñawpaqman kutichiy: tono límite</value></data>
@@ -3079,7 +3083,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>SpaceMouse referenciakuna</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protocolo referenciakuna</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe háptico tickkuna, touchpadpa tick click ima kallpan, mayqin padpi sapa háptico kamachiy tukakusqan, 0x42 reportepa botón bitkunan, apagana kamachiy, dongle relé ima, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima GPL utaq AGPL códigotapas apachinchu.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe háptico tickkuna, touchpadpa tick click ima kallpan, mayqin padpi sapa háptico kamachiy tukakusqan, 2026 control háptica streamninta imayna waqaychasqan uyarichisqanpas, 0x42 reportepa botón bitkunan, apagana kamachiy, dongle relé ima, libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima GPL utaq AGPL códigotapas apachinchu.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -5305,4 +5309,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Kikin entradallataq tecladota wisq'an, mana teclado controlpas chayta llamk'achiqtinqa. Ch'usaq kaqtin, tecladopa kikinpa kichaq entradan mana kanchu.</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Huk grabacionqa mana mayqin asignacionpa, macropa utaq huk configuracionpa ñawinchasqan letra teclakunata número teclakunatapas huk kikin tecla hinalla qillqan, sapa ñit'iytataq kikin pachanpi. Tukuy wakin teclakunata, asignacionpa, macropa utaq huk configuracionpa ñawinchasqan sapa teclatapas, ñit'isqa kasqanman hina qillqan.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Kay filapi huk direccionlla asignasqa kachkan. Kikin entradata contrario direccionpaq watiqmanta yapanaykipaq ñit'iy.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Kay controlpi gatillo feedback efectokunata allinchay. Gatillonkunaqa mana motorniyuqchu, chayrayku kikin ladopi kaq hap'ina sapa efectota ruwan: gatillo p'akikuq hina kaqtin huk takay, hark'ayta aysachkaqtiyki huch'uy pulsokuna, kikin frecuencianpi vibración ima. Virtual DualSense nisqapi pukllaymanta gatillo efectokunaqa kikillanmanta purinku. Kaypi allinchaykunaqa ruwaqpa allinchasqan capata yapan, chaytaq pukllay mana qillqachkaqtin llamk'an.</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Takyasqa vibración</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Hap'inakuna pukllaypa vibracionninta takyasqa tonokuna hina ruwanku, hápticanwan kuska. Kay wañusqa kaqtin, controlpa kikin vibracionnin purin, motornin sayasqa kachkaq hap'inapi hápticatataq ch'inyachin.</value></data>
 </root>

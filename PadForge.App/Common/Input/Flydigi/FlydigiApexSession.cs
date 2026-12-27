@@ -39,7 +39,7 @@ namespace PadForge.Common.Input.Flydigi
     /// <see cref="_io"/>, so the lighting family's exchanges and this
     /// thread's writes never interleave inside one command.</para>
     /// </summary>
-    internal sealed class FlydigiApexSession : IDisposable
+    internal sealed class FlydigiApexSession : IDisposable, ITriggerEffectPad
     {
         /// <summary>Opens a collection for this session. Tests answer
         /// from a script.</summary>
@@ -442,6 +442,11 @@ namespace PadForge.Common.Input.Flydigi
             }
             SetStreamTrigger(side, block, now);
         }
+
+        bool ITriggerEffectPad.MovesTriggers => true;
+
+        void ITriggerEffectPad.SetTriggerBlock(bool right, ReadOnlySpan<byte> block, bool ours)
+            => SetTriggerBlock(right ? FlydigiTriggerSide.Right : FlydigiTriggerSide.Left, block, ours);
 
         /// <summary>Releases both triggers and stops the rumble.</summary>
         public void Quiet()

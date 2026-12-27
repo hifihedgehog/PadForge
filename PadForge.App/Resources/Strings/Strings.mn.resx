@@ -1899,6 +1899,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Оноосон физик DualSense дээрх гохны эргэх холбооны эффектүүдийг тохируулна. Тоглоом эсвэл тоглоомын модоос ирсэн гохны эффектүүд автоматаар дамжуулагдана. Энд хийсэн тохиргоо нь аль аль нь бичээгүй үед ажиллах, хэрэглэгчийн тохируулсан давхаргыг нэмнэ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Энэ контроллерын хүчний гохнууд дээрх гохны эргэх холбооны эффектүүдийг тохируулна. Виртуал DualSense дээрх тоглоом эсвэл тоглоомын модоос ирсэн гохны эффектүүд автоматаар тоглогдоно. Энд хийсэн тохиргоо нь аль аль нь бичээгүй үед ажиллах, хэрэглэгчийн тохируулсан давхаргыг нэмнэ.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Энэ контроллер дээрх гохны эргэх холбооны эффектүүдийг тохируулна. Түүний гохнууд чичирдэг боловч эсэргүүцэл үзүүлдэггүй тул эффект бүр өөрийн үйлдлийг дагасан чичиргээ болж тоглогдоно: гох тасрах үед огцом цохилт, нумын хувьд хүч хуримтлагдаад суларна. Виртуал DualSense дээрх тоглоом эсвэл тоглоомын модоос ирсэн гохны эффектүүд автоматаар тоглогдоно. Энд хийсэн тохиргоо нь аль аль нь бичээгүй үед ажиллах, хэрэглэгчийн тохируулсан давхаргыг нэмнэ.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Энэ контроллер дээрх гохны эргэх холбооны эффектүүдийг тохируулна. Гохнууд нь моторгүй тул эффект бүрийг тухайн талын бариул тоглуулна: гох огцом сулрах цэгт нэг цохилт, эсэргүүцлийн эсрэг татах үед жижиг цохилтууд, эсвэл эффектийн өөрийн давтамжтай чичиргээ. Виртуал DualSense дээрх тоглоомоос ирсэн гохны эффектүүд автоматаар тоглогдоно. Энд хийсэн тохиргоо нь тоглоом бичээгүй үед ажиллах, хэрэглэгчийн тохируулсан давхаргыг нэмнэ.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Стикүүд</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Стик тус бүрийн үхсэн бүс, үхсэн бүсийн нөхөлт, мэдрэмжийн муруй, төвийн шилжилтийн калибровк. Доорх хэсэг бүр идэвхтэй гаралтын нэг аналог стикт хамаарна. Өргөтгөсөн профайл дөрвөн хүртэл стиктэй байж болно. Стандарт геймпад хоёр стиктэй.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Гохууд</value></data>
@@ -1930,6 +1931,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Олон байрлалт чичиргээ</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Муж</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Хүч</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Гохны эффектийн хүч</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Бариулууд гохны эффектүүдийг хэр хүчтэй тоглуулахыг тохируулна. Тоглоомоос ирсэн эффект болон энд тохируулсан эффектийн аль алинд нь үйлчилнэ. 0% үед бариулууд гохны эффект тоглуулахгүй.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Давтамж (Гц)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Эсэргүүцэлгүй. Гох ердийн мэдрэмжтэй.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Эхлэх байрлалаас бүрэн дарагдах хүртэл тогтмол эсэргүүцэл. Хүч нь гох хэр хүчтэй буцааж түлхэхийг тодорхойлно.</value></data>
@@ -3621,6 +3624,8 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Зүүн мотор</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Баруун мотор</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Зүүн ба баруун моторыг солих</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Жигд чичиргээ</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Бариулууд тоглоомын чичиргээг хаптиктай нь хамт жигд ая болгон тоглуулна. Үүнийг унтраасан үед контроллерын өөрийн чичиргээ ажиллах бөгөөд мотор нь зогссон бариул дээрх хаптикийг таслан зогсооно.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Гохны чичиргээг гол моторуудад нэгтгэх</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Энэ контроллер гохны моторгүй тул Xbox-ын импульсийн гох ашигладаг тоглоомуудын чичиргээ мэдрэгдэхгүй. Оронд нь гохны суваг бүрийг ижил талын гол моторт нэгтгэнэ.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Чичиргээг турших</value></data>
@@ -4305,10 +4310,12 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Нэг октаваар доош нугалах</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Аяны хязгаар</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense хаптикийг энэ контроллер дээр тоглуулах</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Тоглоом энэ слотыг тусгай хаптик аудиотой виртуал DualSense болгон удирдах үед тэр аудиог энэ контроллерын актуатор дээр тоглуулна. USB эсвэл өөрийн донглоор холбогдсон Steam Controller 2026, мөн Flydigi Apex 6 Pro уг аудиог өөрөө тоглуулна. Бусад бүх контроллер, мөн Bluetooth-ээр холбогдсон тэр Steam Controller аудиогоос гаргасан ая хүлээн авна. Энэ нь зохиогчийн мэдрэмжийг яг давтахгүй, ойролцоогоор илэрхийлнэ.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Тоглоом энэ слотыг тусгай хаптик аудиотой виртуал DualSense болгон удирдах үед тэр аудиог энэ контроллерын актуатор дээр тоглуулна. Энэ компьютерт холбогдсон Steam Controller 2026, мөн Flydigi Apex 6 Pro уг аудиог өөрөө тоглуулна. Бусад бүх контроллер аудиогоос гаргасан ая хүлээн авна. Энэ нь зохиогчийн мэдрэмжийг яг давтахгүй, ойролцоогоор илэрхийлнэ.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Хаптикийн өсгөлт</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Актуаторын нам давтамжийн шүүлтүүрийн хязгаар</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller-ын хаптик урсгалыг энэ давтамжаас доош байлгаснаар самбарууд сонсогдохуйц дуу гаргахын оронд чичирнэ. 250 Гц орчимд актуаторууд сонсогдож эхэлнэ. Илүү тод нарийвчлалын тулд өсгө, илүү чимээгүй ажиллагааны тулд бууруул.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Хаптикийн таслах давтамж</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Энэ контроллер дээрх тоглоомын хаптикийг энэ давтамжаас доош байлгана. 3600 Гц үед хаптик бүрэн тоглогдоно. Бариулын чичиргээг мэдрэхээсээ илүү дууг нь сонсож байвал бууруул.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Дууны таслах давтамж</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge-ийн энэ контроллер дээр тоглуулдаг өөрийн болон энэ компьютерийн дууг энэ давтамжаас доош байлгаснаар бариулууд сонсогдохуйц дуу гаргахын оронд чичирнэ. 250 Гц орчимд актуаторууд сонсогдож эхэлнэ. Илүү тод нарийвчлалын тулд өсгө, илүү чимээгүй ажиллагааны тулд бууруул.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Энэ давтамжаас дээш ая тасрах эсвэл нугалагдана. Үндсэн 800 Гц нь хөдөлгүүр, цохилтын чичиргээг хадгалж, өндөр дуут дохиог барина.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Өндөр аяыг дахин тохируулах</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Аяны хязгаарыг дахин тохируулах</value></data>
@@ -5822,7 +5829,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Хостын IOCTL-ээр Bluetooth холболт таслах, XInput-ийн нуугдмал унтраах ба чадавхийн ординалууд, DualSense гохын чичиргээний үндсэн утгууд. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller протоколын эх сурвалжууд</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Шудрах хаптик цохилтууд, мэдрэгч самбарын цохилт ба товшилтын хүч болон хаптик команд бүр аль падад тоглогддог, 0x42 тайлангийн товчны битүүд, унтраах команд ба донглын релейг libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT)-ээс уншсан. Зөвхөн баримт бичиг, GPL эсвэл AGPL код багтаагүй.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Шудрах хаптик цохилтууд, мэдрэгч самбарын цохилт ба товшилтын хүч болон хаптик команд бүр аль падад тоглогддог, 2026 оны контроллер хаптик урсгалаа хэрхэн хадгалж тоглуулдаг, 0x42 тайлангийн товчны битүүд, унтраах команд ба донглын релейг libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT)-ээс уншсан. Зөвхөн баримт бичиг, GPL эсвэл AGPL код багтаагүй.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Үхсэн бүсийн зургаан хэлбэр, Minimuino-гийн бүтээл. GFDL-1.3-or-later ба GPL-3.0-or-later, зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

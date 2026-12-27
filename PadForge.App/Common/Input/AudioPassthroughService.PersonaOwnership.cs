@@ -106,6 +106,7 @@ namespace PadForge.Common.Input
             // SDK events are field-like. Unsubscribe outside the callback gate
             // so retirement does not depend on an event accessor taking no lock.
             try { feed.Audio.Output.FramesReceived -= feed.FramesHandler; } catch { }
+            try { feed.Audio.Output.FramesSubmitted -= feed.TransferHandler; } catch { }
             try { feed.Audio.ControlChanged -= feed.ControlHandler; } catch { }
             try { feed.Audio.Microphone.StreamingChanged -= feed.StreamingHandler; } catch { }
             ClearUnusedPersonaRingsNoLock(priorTargets);

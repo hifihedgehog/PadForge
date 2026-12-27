@@ -1897,6 +1897,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Ffurfweddu effeithiau adborth sbardun ar y DualSense ffisegol a neilltuwyd. Anfonir effeithiau sbardun o gêm neu o fod gêm ymlaen yn awtomatig. Mae'r gosodiadau yma yn ychwanegu haen a ffurfweddwyd gan y defnyddiwr sy'n rhedeg pan nad oes yr un o'r ddau yn ysgrifennu.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Ffurfweddu effeithiau adborth sbardun ar sbardunau grym y rheolydd hwn. Mae effeithiau sbardun o gêm ar DualSense rhithwir neu o fod gêm yn chwarae'n awtomatig. Mae'r gosodiadau yma yn ychwanegu haen a ffurfweddwyd gan y defnyddiwr sy'n rhedeg pan nad oes yr un o'r ddau yn ysgrifennu.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Ffurfweddu effeithiau adborth sbardun ar y rheolydd hwn. Mae ei sbardunau'n dirgrynu ac nid ydynt yn gwrthsefyll, felly mae pob effaith yn chwarae fel dirgryniad sy'n dilyn yr hyn y mae'r effaith yn ei wneud: ffrwydrad lle mae sbardun yn torri, cynnydd a rhyddhad ar gyfer bwa. Mae effeithiau sbardun o gêm ar DualSense rhithwir neu o fod gêm yn chwarae'n awtomatig. Mae'r gosodiadau yma yn ychwanegu haen a ffurfweddwyd gan y defnyddiwr sy'n rhedeg pan nad oes yr un o'r ddau yn ysgrifennu.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Ffurfweddu effeithiau adborth sbardun ar y rheolydd hwn. Nid oes moduron yn ei sbardunau, felly mae'r afael ar yr un ochr yn chwarae pob effaith: cnoc lle mae sbardun yn torri drwodd, ticiau bach wrth i chi dynnu yn erbyn gwrthiant, dirgryniad ar ei amledd ei hun. Mae effeithiau sbardun o gêm ar DualSense rhithwir yn chwarae'n awtomatig. Mae'r gosodiadau yma yn ychwanegu haen a ffurfweddwyd gan y defnyddiwr sy'n rhedeg pan nad yw'r gêm yn ysgrifennu.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Ffyn</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Parthau marw, gwrth-barthau marw, cromliniau sensitifrwydd a graddnodi gwrthbwyso'r canol fesul ffon. Mae pob adran isod yn targedu un ffon analog ar yr allbwn gweithredol. Gall proffiliau Estynedig gael hyd at bedair ffon. Mae gan gamepads safonol ddwy.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Sbardunau</value></data>
@@ -1928,6 +1929,8 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Dirgryniad Aml-Safle</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Amrediad</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Cryfder</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Cryfder effaith sbardun</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Pa mor gryf y mae'r gafaelion yn chwarae effeithiau sbardun, rhai gêm yn ogystal â'r rhai a osodir yma. Ar 0% nid ydynt yn chwarae dim un.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Amledd (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Dim gwrthiant. Mae'r sbardun yn teimlo'n normal.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Gwrthiant cyson o'r safle cychwyn nes ei wasgu'n llawn. Mae Cryfder yn gosod pa mor galed y mae'r sbardun yn gwthio'n ôl.</value></data>
@@ -3619,6 +3622,8 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Modur Chwith</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Modur Dde</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Cyfnewid y Moduron Chwith a Dde</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Dirgryniad Cyson</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Mae'r gafaelion yn chwarae dirgryniad gêm fel tonau cyson, ynghyd â'i haptig. Gyda hwn i ffwrdd, mae dirgryniad y rheolydd ei hun yn chwarae, ac mae'n tawelu'r haptig ar afael y mae ei modur yn llonydd.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Plygu Dirgryniad y Sbardun i'r Prif Foduron</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Nid oes gan y rheolydd hwn foduron sbardun, felly ni theimlir gemau sy'n defnyddio sbardunau ysgogiad Xbox. Plygwch bob sianel sbardun i'r prif fodur ar yr un ochr yn lle hynny.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Profi Dirgryniad</value></data>
@@ -4303,10 +4308,12 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Eu plygu i lawr wythfed</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Terfyn tôn</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Chwarae haptig DualSense ar y rheolydd hwn</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Pan fydd gêm yn gyrru'r slot hwn fel DualSense rhithwir gyda sain haptig a grëwyd, chwaraewch y trac hwnnw ar actiwadyddion y rheolydd hwn. Mae Steam Controller 2026 dros USB neu ei ddongl, a Flydigi Apex 6 Pro, yn chwarae'r trac eu hunain. Mae pob rheolydd arall, a'r Steam Controller hwnnw dros Bluetooth, yn cael tonau a ddeilliwyd o'r sain, sy'n brasamcanu teimlad y dylunydd yn hytrach na'i atgynhyrchu.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Pan fydd gêm yn gyrru'r slot hwn fel DualSense rhithwir gyda sain haptig a grëwyd, chwaraewch y trac hwnnw ar actiwadyddion y rheolydd hwn. Mae Steam Controller 2026 ar y PC hwn a Flydigi Apex 6 Pro yn chwarae'r trac eu hunain. Mae pob rheolydd arall yn cael tonau a ddeilliwyd o'r sain, sy'n brasamcanu teimlad y dylunydd yn hytrach na'i atgynhyrchu.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Ennill haptig</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Toriad pas-isel yr actiwadydd</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Yn cadw ffrydio haptig Steam Controller islaw'r amledd hwn fel bod y padiau'n dirgrynu yn hytrach na chwarae sain yn glywadwy. Tua 250 Hz mae'r actiwadyddion yn dechrau dod yn glywadwy. Codwch ef am fanylion miniocach, gostyngwch ef am chwarae tawelach.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Toriad Haptig</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Yn cadw haptig gêm ar y rheolydd hwn islaw'r amledd hwn. Ar 3600 Hz mae'n chwarae'n gyfan. Gostyngwch ef os ydych yn clywed y gafaelion yn fwy nag yr ydych yn eu teimlo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Toriad Sain</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Yn cadw'r seiniau y mae PadForge yn eu chwarae ar y rheolydd hwn, ei rai ei hun a rhai'r PC hwn, islaw'r amledd hwn, fel bod y gafaelion yn dirgrynu yn hytrach na chwarae sain yn glywadwy. Tua 250 Hz mae'r actiwadyddion yn dechrau dod yn glywadwy. Codwch ef am fanylion miniocach, gostyngwch ef am chwarae tawelach.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Mae tonau uwchlaw'r amledd hwn yn cael eu torri neu eu plygu. Mae'r rhagosodiad 800 Hz yn cadw dirgryniad injan ac effaith wrth ddal bîps traw uchel.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Ailosod tonau uchel</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Ailosod terfyn tôn</value></data>
@@ -5819,7 +5826,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Gollwng cyswllt Bluetooth drwy IOCTL y gwesteiwr, ordinalau diffodd a galluoedd XInput cudd, a rhagosodiadau dirgryniad sbardun DualSense. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Cyfeiriadau protocol Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticiau haptig llusgo, enillion tic a chlic y pad cyffwrdd a pha bad y mae pob gorchymyn haptig yn chwarae arno, did botymau adroddiad 0x42, y gorchymyn diffodd, a throsglwyddo'r dongl, a ddarllenwyd o libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Dogfennaeth yn unig, ni ddosberthir cod GPL nac AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ticiau haptig llusgo, enillion tic a chlic y pad cyffwrdd a pha bad y mae pob gorchymyn haptig yn chwarae arno, sut mae rheolydd 2026 yn storio ac yn chwarae ei ffrwd haptig, did botymau adroddiad 0x42, y gorchymyn diffodd, a throsglwyddo'r dongl, a ddarllenwyd o libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Dogfennaeth yn unig, ni ddosberthir cod GPL nac AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Parthau Marw Ffon Fawd</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Y chwe siâp parth marw, gan Minimuino. GFDL-1.3-or-later a GPL-3.0-or-later, wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

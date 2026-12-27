@@ -1898,6 +1898,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>በተመደበው አካላዊ DualSense ላይ የትሪገር ግብረመልስ ውጤቶችን አዋቅር። ከጨዋታ ወይም ከጨዋታ ሞድ የሚመጡ የትሪገር ውጤቶች በራስ-ሰር ይተላለፋሉ። እዚህ ያሉት ቅንብሮች አንዳቸውም በማይጽፉበት ጊዜ የሚሠራ፣ በተጠቃሚ የተዋቀረ ንብርብር ያክላሉ።</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>በዚህ መቆጣጠሪያ የኃይል ትሪገሮች ላይ የትሪገር ግብረመልስ ውጤቶችን አዋቅር። በምናባዊ DualSense ላይ ካለ ጨዋታ ወይም ከጨዋታ ሞድ የሚመጡ የትሪገር ውጤቶች በራስ-ሰር ይጫወታሉ። እዚህ ያሉት ቅንብሮች አንዳቸውም በማይጽፉበት ጊዜ የሚሠራ፣ በተጠቃሚ የተዋቀረ ንብርብር ያክላሉ።</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>በዚህ መቆጣጠሪያ ላይ የትሪገር ግብረመልስ ውጤቶችን አዋቅር። ትሪገሮቹ ይርገበገባሉ እንጂ አይቋቋሙም፣ ስለዚህ እያንዳንዱ ውጤት ውጤቱ የሚያደርገውን የሚከተል ንዝረት ሆኖ ይጫወታል: ትሪገር በሚሰበርበት ቦታ ድንገተኛ ንዝረት፣ ለቀስት ደግሞ እየጨመረ የሚሄድ ንዝረትና መለቀቅ። በምናባዊ DualSense ላይ ካለ ጨዋታ ወይም ከጨዋታ ሞድ የሚመጡ የትሪገር ውጤቶች በራስ-ሰር ይጫወታሉ። እዚህ ያሉት ቅንብሮች አንዳቸውም በማይጽፉበት ጊዜ የሚሠራ፣ በተጠቃሚ የተዋቀረ ንብርብር ያክላሉ።</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>በዚህ መቆጣጠሪያ ላይ የትሪገር ግብረመልስ ውጤቶችን አዋቅር። ትሪገሮቹ ሞተር ስለሌላቸው፣ እያንዳንዱን ውጤት በዚያው ጎን ያለው መያዣ ያጫውተዋል፦ ትሪገር ተቃውሞውን ጥሶ በሚያልፍበት ቦታ አንድ ጠንካራ ምት፣ ተቃውሞ እያለ ስትስብ ትናንሽ ምቶች፣ እንዲሁም በራሱ ድግግሞሽ የሚጫወት ንዝረት። በምናባዊ DualSense ላይ ካለ ጨዋታ የሚመጡ የትሪገር ውጤቶች በራስ-ሰር ይጫወታሉ። እዚህ ያሉት ቅንብሮች ጨዋታው በማይጽፍበት ጊዜ የሚሠራ፣ በተጠቃሚ የተዋቀረ ንብርብር ያክላሉ።</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ስቲኮች</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ለእያንዳንዱ ስቲክ የሞተ ቀጠናዎች፣ ፀረ-የሞተ ቀጠናዎች፣ የትብነት ኩርባዎች እና የመሃል ማካካሻ ማስተካከያ። ከታች ያለው እያንዳንዱ ክፍል በንቁ ውፅዓቱ ላይ ያለውን አንድ አናሎግ ስቲክ ይመለከታል። የተራዘሙ መገለጫዎች እስከ አራት ስቲኮች ሊኖራቸው ይችላሉ። መደበኛ ጌምፓዶች ሁለት አላቸው።</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ትሪገሮች</value></data>
@@ -1929,6 +1930,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>ባለብዙ ቦታ ንዝረት</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>ክልል</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>ጥንካሬ</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>የትሪገር ውጤት ጥንካሬ</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>መያዣዎቹ ከጨዋታ የሚመጡትንም ሆነ እዚህ የተዘጋጁትን የትሪገር ውጤቶች በምን ያህል ጥንካሬ እንደሚያጫውቱ ያዘጋጃል። በ0% ምንም የትሪገር ውጤት አያጫውቱም።</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>ድግግሞሽ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>ተቃውሞ የለም። ትሪገሩ እንደተለመደው ይሰማል።</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ከመነሻ ቦታ እስከ ሙሉ በሙሉ እስኪጫን ድረስ ቋሚ ተቃውሞ። ጥንካሬ ትሪገሩ ምን ያህል አጥብቆ ወደ ኋላ እንደሚገፋ ያዘጋጃል።</value></data>
@@ -3615,6 +3618,8 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>የግራ ሞተር</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>የቀኝ ሞተር</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>የግራና የቀኝ ሞተሮችን አለዋውጥ</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ቋሚ ንዝረት</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>መያዣዎቹ የጨዋታውን ንዝረት እንደ ቋሚ ቃናዎች ከሃፕቲክሱ ጋር አብረው ያጫውታሉ። ይህ ሲጠፋ የመቆጣጠሪያው የራሱ ንዝረት ይጫወታል፣ ሞተሩ በማይንቀሳቀስበት መያዣ ላይም ሃፕቲክሱን ጸጥ ያደርጋል።</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>የትሪገር ንዝረትን ወደ ዋና ሞተሮች አዋህድ</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ይህ መቆጣጠሪያ የትሪገር ሞተሮች የሉትም፣ ስለዚህ የXbox ኢምፐልስ ትሪገሮችን የሚጠቀሙ ጨዋታዎች አይሰማቸውም። በምትኩ እያንዳንዱን የትሪገር ቻናል በዚያው ጎን ወዳለው ዋና ሞተር አዋህድ።</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>ንዝረትን ሞክር</value></data>
@@ -4280,10 +4285,12 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>በኦክታቭ ወደ ታች እጠፋቸው</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>የቃና ገደብ</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense ሃፕቲክስን በዚህ መቆጣጠሪያ ላይ አጫውት</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>አንድ ጨዋታ ይህን ቦታ እንደ ምናባዊ DualSense በተዘጋጀ የሃፕቲክ ድምጽ ሲነዳ፣ ያንን ትራክ በዚህ መቆጣጠሪያ አንቀሳቃሾች ላይ ያጫውታል። Steam Controller 2026 በUSB ወይም በዶንግሉ ሲገናኝ፣ እንዲሁም Flydigi Apex 6 Pro፣ ትራኩን ራሳቸው ያጫውታሉ። ሌሎች መቆጣጠሪያዎች ሁሉ፣ እንዲሁም ያ Steam Controller በBluetooth ሲገናኝ፣ ከድምጹ የተገኙ ቃናዎችን ያገኛሉ። እነዚህ ቃናዎች የንድፍ አውጪውን ስሜት ይገምታሉ እንጂ በትክክል አይደግሙትም።</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>አንድ ጨዋታ ይህን ቦታ እንደ ምናባዊ DualSense በተዘጋጀ የሃፕቲክ ድምጽ ሲነዳ፣ ያንን ትራክ በዚህ መቆጣጠሪያ አንቀሳቃሾች ላይ ያጫውታል። በዚህ ፒሲ ላይ ያለ Steam Controller 2026 እና Flydigi Apex 6 Pro ትራኩን ራሳቸው ያጫውታሉ። ሌሎች መቆጣጠሪያዎች ሁሉ ከድምጹ የተገኙ ቃናዎችን ያገኛሉ። እነዚህ ቃናዎች የንድፍ አውጪውን ስሜት ይገምታሉ እንጂ በትክክል አይደግሙትም።</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>የሃፕቲክስ ማጉላት</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>የአንቀሳቃሽ ዝቅተኛ ድግግሞሽ ማጣሪያ ወሰን</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>የSteam Controller ሃፕቲክ ዥረትን ከዚህ ድግግሞሽ በታች ያቆያል፣ ስለዚህ ሰሌዳዎቹ ድምጽ ከማሰማት ይልቅ ይንዘረዘራሉ። በ250 Hz አካባቢ የአንቀሳቃሾቹ ድምጽ መሰማት ይጀምራል። ለጠራ ዝርዝር ይጨምሩት፣ ለጸጥ ያለ አሠራር ይቀንሱት።</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>የሃፕቲክስ መቁረጫ</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>በዚህ መቆጣጠሪያ ላይ የጨዋታውን ሃፕቲክስ ከዚህ ድግግሞሽ በታች ያቆያል። በ3600 Hz ሃፕቲክሱ ሙሉ በሙሉ ይጫወታል። የመያዣዎቹ ንዝረት ከሚሰማዎት ይልቅ ድምጻቸው ይበልጥ የሚሰማዎት ከሆነ ይቀንሱት።</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>የድምጽ መቁረጫ</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge በዚህ መቆጣጠሪያ ላይ የሚያጫውታቸውን ድምጾች፣ የራሱንም ሆነ የዚህን ፒሲ ድምጾች፣ ከዚህ ድግግሞሽ በታች ያቆያል፣ ስለዚህ መያዣዎቹ ድምጽ ከማሰማት ይልቅ ይንቀጠቀጣሉ። በ250 Hz አካባቢ የአንቀሳቃሾቹ ድምጽ መሰማት ይጀምራል። ለጠራ ዝርዝር ይጨምሩት፣ ለጸጥ ያለ አሠራር ይቀንሱት።</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>ከዚህ ድግግሞሽ በላይ ያሉ ቃናዎች ይቆረጣሉ ወይም ይታጠፋሉ። ነባሪው 800 Hz የኤንጂንና የግጭት ንዝረትን ያቆያል፣ ከፍ ያለ ቃና ያላቸውን ቢፖች ግን ይይዛል።</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>ከፍተኛ ቃናዎችን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>የቃና ገደብን ዳግም አስጀምር</value></data>
@@ -5799,7 +5806,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>በአስተናጋጅ IOCTL የBluetooth ግንኙነት ማቋረጥ፣ የተደበቁት የXInput ማጥፊያ እና የችሎታዎች ኦርዲናሎች፣ እና የDualSense ትሪገር-ንዝረት ነባሪዎች። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>የSteam Controller ፕሮቶኮል ማጣቀሻዎች</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>የማንሸራተት-ሃፕቲክ ምቶች፣ የመዳሰሻ ሰሌዳው የምት እና የጠቅታ ጥንካሬዎች እና እያንዳንዱ የሃፕቲክ ትዕዛዝ በየትኛው ሰሌዳ ላይ እንደሚጫወት፣ የሪፖርት 0x42 የአዝራር ቢቶች፣ የማጥፊያ ትዕዛዝ እና የዶንግል ሪሌይ፣ ከlibvirtualgamepad (MIT)፣ OpenPuck (AGPL-3.0)፣ sc2-research (MIT)፣ sc26re (AGPL-3.0-or-later)፣ steam_controller_tools (GPL-2.0) እና SteamlessController (MIT) የተነበቡ። ሰነድ ብቻ፣ ምንም የGPL ወይም AGPL ኮድ አይካተትም።</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>የማንሸራተት-ሃፕቲክ ምቶች፣ የመዳሰሻ ሰሌዳው የምት እና የጠቅታ ጥንካሬዎች እና እያንዳንዱ የሃፕቲክ ትዕዛዝ በየትኛው ሰሌዳ ላይ እንደሚጫወት፣ የ2026 መቆጣጠሪያው የሃፕቲክስ ዥረቱን እንዴት እንደሚያከማች እና እንደሚያጫውት፣ የሪፖርት 0x42 የአዝራር ቢቶች፣ የማጥፊያ ትዕዛዝ እና የዶንግል ሪሌይ፣ ከlibvirtualgamepad (MIT)፣ OpenPuck (AGPL-3.0)፣ sc2-research (MIT)፣ sc26re (AGPL-3.0-or-later)፣ steam_controller_tools (GPL-2.0) እና SteamlessController (MIT) የተነበቡ። ሰነድ ብቻ፣ ምንም የGPL ወይም AGPL ኮድ አይካተትም።</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ስድስቱ የሞተ ቀጠና ቅርጾች፣ በMinimuino። GFDL-1.3-or-later እና GPL-3.0-or-later፣ እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

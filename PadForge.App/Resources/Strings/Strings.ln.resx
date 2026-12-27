@@ -1105,6 +1105,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Bongisa ba effet ya gâchette na DualSense ya solo oyo epesami. Ba effet ya gâchette oyo euti na lisano to na mod ya lisano etindamaka yango moko. Ba paramètres ya awa ebakisaka couche moko ya mosaleli oyo esalaka ntango moko te kati na yango ezali kokoma.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Bongisa ba effet ya gâchette na ba gâchette ya makasi ya manette oyo. Ba effet ya gâchette oyo euti na lisano na DualSense ya virtuel to na mod ya lisano esalaka yango moko. Ba paramètres ya awa ebakisaka couche moko ya mosaleli oyo esalaka ntango moko te kati na yango ezali kokoma.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Bongisa ba effet ya gâchette na manette oyo. Ba gâchette na yango eninganaka mpe etelemelaka te, yango wana effet moko na moko esalemaka lokola vibration oyo elandaka oyo effet esalaka: kopanzana ntango gâchette ebukani, komata mpe kotika mpo na arc. Ba effet ya gâchette oyo euti na lisano na DualSense ya virtuel to na mod ya lisano esalaka yango moko. Ba paramètres ya awa ebakisaka couche moko ya mosaleli oyo esalaka ntango moko te kati na yango ezali kokoma.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Bongisa ba effet ya gâchette na manette oyo. Ba gâchette na yango ezali na moteur te, yango wana poignée ya ngambo moko ebetaka effet moko moko: coup moko ya mokuse na esika oyo gâchette ekweaka, ba tick ya mike ntango ozali kobenda gâchette oyo ezali kotelemela, mpe vibration na fréquence na yango moko. Ba effet ya gâchette oyo euti na lisano na DualSense ya virtuel esalaka yango moko. Ba paramètres ya awa ebakisaka couche moko ya mosaleli oyo esalaka ntango lisano ezali kokoma te.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Ba stick</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Ba zone morte, ba anti zone morte, ba courbe ya sensibilité mpe calibrage ya décalage ya katikati mpo na stick moko moko. Section moko moko na nse etalaka stick analogique moko ya sortie oyo ezali kosala. Ba profil Extended ekoki kozala na ba stick tii 4. Ba manette ya momesano ezali na 2.</value></data>
@@ -1132,6 +1133,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vibration na ba esika ebele</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Plage</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Makasi</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Makasi ya effet ya gâchette</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Makasi oyo ba poignée ebetelaka ba effet ya gâchette, oyo ya lisano mpe oyo etiami awa. Na 0% ebetaka effet moko te.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Fréquence (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Botelemeli te. Gâchette eyokanaka ndenge ya momesano.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Botelemeli oyo etelemi uta na esika ya ebandeli tii ntango ofini nyonso. Makasi ekataka ndenge gâchette etindaka mosapi na yo sima.</value></data>
@@ -2473,6 +2476,8 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Moteur ya mwasi</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Moteur ya mobali</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Kobongola moteur ya mwasi na ya mobali</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Vibration oyo ebongwanaka te</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Ba poignée ebetaka vibration ya lisano lokola ba ton oyo ebongwanaka te, elongo na haptique na yango. Soki ezimisami, vibration ya manette yango moko nde ebetamaka, mpe ekangaka haptique na poignée oyo moteur na yango ezali koningana te.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Komeka vibration</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Mosala ya ba moteur</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Kotia force constante</value></data>
@@ -2929,10 +2934,12 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Kitisa yango octave moko</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Limite ya ton</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Beta haptique ya DualSense na manette oyo</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Tango lisano etambwisi slot oyo lokola DualSense ya virtuel na audio haptique oyo esalemi, beta piste yango na ba actionneur ya manette oyo. Steam Controller 2026 na USB to na dongle na yango, mpe Flydigi Apex 6 Pro, ebetaka piste yango moko. Ba manette mosusu nyonso, mpe Steam Controller yango na Bluetooth, ezwaka ba ton oyo euti na audio, oyo epusanaka na feeling ya designer kasi ezongisaka yango mobimba te.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Tango lisano etambwisi slot oyo lokola DualSense ya virtuel na audio haptique oyo esalemi, beta piste yango na ba actionneur ya manette oyo. Steam Controller 2026 na PC oyo mpe Flydigi Apex 6 Pro ebetaka piste yango moko. Ba manette mosusu nyonso ezwaka ba ton oyo euti na audio, oyo epusanaka na feeling ya designer kasi ezongisaka yango mobimba te.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Gain ya haptique</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Limite ya fréquence ya actionneur</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ebatelaka streaming haptique ya Steam Controller na nse ya fréquence oyo mpo ba pad eningana na esika ya kobeta son oyo eyokani. Pene ya 250 Hz ba actionneur ebandaka koyokana. Matisa yango mpo na ba détail ya makasi, kitisa yango mpo makelele ekita.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Ndelo ya haptique</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ebatelaka haptique ya lisano na manette oyo na nse ya fréquence oyo. Na 3600 Hz ebetamaka mobimba. Kitisa yango soki ozali koyoka makelele ya ba poignée koleka koningana na yango.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ndelo ya son</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ebatelaka ba son oyo PadForge ebetaka na manette oyo, oyo na yango moko mpe oyo ya PC oyo, na nse ya fréquence oyo, mpo ba poignée eningana na esika ya kobeta son oyo eyokani. Pene ya 250 Hz ba actionneur ebandaka koyokana. Matisa yango mpo na ba détail ya makasi, kitisa yango mpo makelele ekita.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Ba ton oyo eleki fréquence oyo ekatamaka to ekitisamaka. Par défaut 800 Hz ebatelaka vibration ya moteur mpe ya ba coup, kasi ekangaka ba bip ya likoló.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Kozongisa ba ton ya likoló</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Kozongisa limite ya ton</value></data>
@@ -4039,7 +4046,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Kokata lien Bluetooth na IOCTL ya host, ba ordinal oyo ebombami ya XInput mpo na kozimisa mpe mpo na ba capacité, mpe ba valeur par défaut ya vibration ya ba gâchette ya DualSense. Etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ba référence ya protocole ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ba tick haptique ya swipe, makasi ya tick mpe ya clic ya touchpad mpe pad nini commande haptique moko moko ebetaka, ba bit ya ba bouton ya rapport 0x42, commande ya kozimisa mpe relais ya dongle, etangami uta na libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) mpe SteamlessController (MIT). Documentation kaka, code GPL to AGPL moko te ezali na kati.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ba tick haptique ya swipe, makasi ya tick mpe ya clic ya touchpad mpe pad nini commande haptique moko moko ebetaka, ndenge manette ya 2026 ebombaka mpe ebetaka flux na yango ya haptique, ba bit ya ba bouton ya rapport 0x42, commande ya kozimisa mpe relais ya dongle, etangami uta na libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) mpe SteamlessController (MIT). Documentation kaka, code GPL to AGPL moko te ezali na kati.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Ba forme motoba ya deadzone, na Minimuino. GFDL-1.3-or-later mpe GPL-3.0-or-later, etangami lokola documentation kaka, code GPL moko te ezali na kati.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

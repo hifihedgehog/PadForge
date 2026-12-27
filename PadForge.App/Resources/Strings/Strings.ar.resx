@@ -1899,6 +1899,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>إعداد تأثيرات ردود فعل الأزندة على وحدة DualSense الفعلية المعينة. تأثيرات الأزندة الواردة من لعبة أو من تعديل لعبة يتم تمريرها تلقائيا. الإعدادات هنا تضيف طبقة يحددها المستخدم تعمل عندما لا يكتب أي منهما.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>إعداد تأثيرات ردود فعل الأزندة على أزندة القوة في وحدة التحكم هذه. تأثيرات الأزندة الواردة من لعبة على وحدة DualSense ظاهرية أو من تعديل لعبة تعمل تلقائيا. الإعدادات هنا تضيف طبقة يحددها المستخدم تعمل عندما لا يكتب أي منهما.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>إعداد تأثيرات ردود فعل الأزندة على وحدة التحكم هذه. أزندتها تهتز ولا تقاوم، لذلك يعمل كل تأثير كاهتزاز يتبع ما يفعله التأثير: دفعة عند انكسار الزناد، وتصاعد ثم تحرير للقوس. تأثيرات الأزندة الواردة من لعبة على وحدة DualSense ظاهرية أو من تعديل لعبة تعمل تلقائيا. الإعدادات هنا تضيف طبقة يحددها المستخدم تعمل عندما لا يكتب أي منهما.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>إعداد تأثيرات ردود فعل الأزندة على وحدة التحكم هذه. أزندتها لا تحتوي على محركات، لذا يشغّل المقبض الموجود في الجهة نفسها كل تأثير: طرقة عند النقطة التي ينفلت فيها الزناد، ونقرات صغيرة أثناء سحبك ضد المقاومة، واهتزاز بتردده الخاص. تأثيرات الأزندة الواردة من لعبة على وحدة DualSense ظاهرية تعمل تلقائيا. الإعدادات هنا تضيف طبقة يحددها المستخدم تعمل عندما لا تكتب اللعبة.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>العصي</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>المناطق الميتة ومضادات المناطق الميتة ومنحنيات الحساسية ومعايرة إزاحة المركز لكل عصا. كل قسم أدناه يخص عصا تناظرية واحدة في الإخراج النشط. ملفات التعريف الموسعة يمكن أن تحتوي على ما يصل إلى أربع عصي. أذرع التحكم القياسية لها عصوان.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>الأزندة</value></data>
@@ -1930,6 +1931,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>اهتزاز متعدد المواضع</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>النطاق</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>الشدة</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>شدة تأثير الأزندة</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>مدى قوة تشغيل المقبضين لتأثيرات الأزندة، سواء الواردة من لعبة أو المعدة هنا. عند 0% لا يشغّلان أي تأثير.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>التردد (هرتز)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>بلا مقاومة. يعمل الزناد بإحساسه العادي.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>مقاومة ثابتة من موضع البداية حتى الضغط الكامل. تحدد الشدة قوة مقاومة الزناد.</value></data>
@@ -3620,6 +3623,8 @@
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>المحرك الأيسر</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>المحرك الأيمن</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>تبديل المحركين الأيسر والأيمن</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>اهتزاز متواصل</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>يشغّل المقبضان اهتزاز اللعبة كنغمات متواصلة، مع ردود فعلها اللمسية في الوقت نفسه. عند إيقاف هذا الخيار، يعمل اهتزاز وحدة التحكم الخاص بها، وهو يسكت ردود الفعل اللمسية على المقبض الذي يكون محركه متوقفا.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>دمج اهتزاز الأزندة في المحركات الرئيسية</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>وحدة التحكم هذه بلا محركات أزندة، فلن تشعر بالألعاب التي تستخدم الأزندة النبضية في Xbox. ادمج قناة كل زناد في المحرك الرئيسي على الجانب نفسه بدلا من ذلك.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>اختبار الاهتزاز</value></data>
@@ -4304,10 +4309,12 @@
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>طيها أوكتافا إلى الأسفل</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>حد النغمة</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>تشغيل ردود فعل DualSense اللمسية على وحدة التحكم هذه</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>عندما تشغّل لعبة هذه الخانة كوحدة DualSense ظاهرية بصوت لمسي معد خصيصا، يتم تشغيل ذلك المسار على مشغلات وحدة التحكم هذه. وحدة Steam Controller 2026 عبر USB أو جهاز الاستقبال الخاص بها، ووحدة Flydigi Apex 6 Pro، تشغّل المسار نفسه. كل وحدة تحكم أخرى، ووحدة Steam Controller تلك عبر Bluetooth، تحصل على نغمات مشتقة من الصوت، تقارب الإحساس الذي أراده المصمم ولا تعيد إنتاجه.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>عندما تشغّل لعبة هذه الخانة كوحدة DualSense ظاهرية بصوت لمسي معد خصيصا، يتم تشغيل ذلك المسار على مشغلات وحدة التحكم هذه. وحدة Steam Controller 2026 على هذا الكمبيوتر، ووحدة Flydigi Apex 6 Pro، تشغّل المسار نفسه. كل وحدة تحكم أخرى تحصل على نغمات مشتقة من الصوت، تقارب الإحساس الذي أراده المصمم ولا تعيد إنتاجه.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>كسب ردود الفعل اللمسية</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>تردد قطع مرشح التمرير المنخفض للمشغل</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>يبقي البث اللمسي في Steam Controller دون هذا التردد فتهتز اللوحات بدلا من إصدار صوت مسموع. عند نحو 250 هرتز تبدأ المشغلات تصبح مسموعة. ارفعه لتفاصيل أوضح، واخفضه لتشغيل أهدأ.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>تردد قطع ردود الفعل اللمسية</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>يبقي ردود الفعل اللمسية للعبة على وحدة التحكم هذه دون هذا التردد. عند 3600 هرتز تعمل كاملة. اخفضه إذا كنت تسمع المقبضين أكثر مما تشعر بهما.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>تردد قطع الصوت</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>يبقي الأصوات التي يشغّلها PadForge على وحدة التحكم هذه، سواء أصواته أو أصوات هذا الكمبيوتر، دون هذا التردد، فيهتز المقبضان بدلا من إصدار صوت مسموع. عند نحو 250 هرتز تبدأ المشغلات تصبح مسموعة. ارفعه لتفاصيل أوضح، واخفضه لتشغيل أهدأ.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>النغمات فوق هذا التردد يتم قطعها أو طيها. القيمة الافتراضية 800 هرتز تبقي اهتزاز المحركات والاصطدامات وتلتقط الصفارات الحادة.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>إعادة ضبط النغمات العالية</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>إعادة ضبط حد النغمة</value></data>
@@ -5824,7 +5831,7 @@
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>قطع اتصال Bluetooth عبر أمر IOCTL من الجهاز المضيف، والأرقام الترتيبية المخفية في XInput لإيقاف التشغيل والإمكانات، والقيم الافتراضية لاهتزاز الأزندة في DualSense. تمت قراءته كتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>مراجع بروتوكول Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>نقرات اللمس عند السحب، وكسب نقرة لوحة اللمس ونقرها الكامل واللوحة التي يعمل عليها كل أمر اهتزازي، وبتات الأزرار في التقرير 0x42، وأمر إيقاف التشغيل، وترحيل جهاز الاستقبال، تمت قراءتها من libvirtualgamepad (MIT) وOpenPuck (AGPL-3.0) وsc2-research (MIT) وsc26re (AGPL-3.0-or-later) وsteam_controller_tools (GPL-2.0) وSteamlessController (MIT). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL أو AGPL.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>نقرات اللمس عند السحب، وكسب نقرة لوحة اللمس ونقرها الكامل واللوحة التي يعمل عليها كل أمر اهتزازي، وكيفية تخزين وحدة تحكم 2026 لتدفق ردود الفعل اللمسية وتشغيله، وبتات الأزرار في التقرير 0x42، وأمر إيقاف التشغيل، وترحيل جهاز الاستقبال، تمت قراءتها من libvirtualgamepad (MIT) وOpenPuck (AGPL-3.0) وsc2-research (MIT) وsc26re (AGPL-3.0-or-later) وsteam_controller_tools (GPL-2.0) وSteamlessController (MIT). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL أو AGPL.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>أشكال المنطقة الميتة الستة، من إعداد Minimuino. GFDL-1.3-or-later و GPL-3.0-or-later، تمت قراءته كتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

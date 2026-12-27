@@ -9,11 +9,12 @@ namespace PadForge.Common.Input
     /// Fourth-order Butterworth low-pass on a stereo float stream (#381):
     /// two cascaded RBJ biquads per channel with the standard fourth-order
     /// Q split (0.5411961, 1.3065630), applied at the 48 kHz mix rate
-    /// BEFORE the sinc downsample so actuator content above the cutoff
-    /// never reaches the wire. The default 250 Hz cutoff is the
-    /// requester's hardware-measured audibility threshold on their Steam
-    /// Controller 2026 (discussion #371), deliberately user-tunable
-    /// because it is one unit's measurement, not a device specification.
+    /// BEFORE the sinc downsample so sounds above the cutoff never reach
+    /// the grips. The default 250 Hz cutoff is the requester's
+    /// hardware-measured audibility threshold on their Steam Controller
+    /// 2026 (discussion #371), deliberately user-tunable because it is one
+    /// unit's measurement, not a device specification. A game's own haptic
+    /// samples are made for grips and do not pass here.
     /// Same NAudio BiQuadFilter machinery MirrorDsp already uses, and the
     /// same swap discipline: SetCutoff is only called from the reading
     /// thread between reads.
@@ -37,13 +38,15 @@ namespace PadForge.Common.Input
 
         public int CutoffHz => _cutoffHz;
 
-        /// <summary>Rebuilds the four biquads for a new cutoff. Reader
-        /// thread only. The cutoff is clamped well below Nyquist of the
-        /// 8 kHz stream target so the filtered band survives the
-        /// downsample intact.</summary>
+        /// <summary>Rebuilds the four biquads for a new cutoff, and leaves
+        /// them alone for the one they have. Reader thread only. The cutoff
+        /// is clamped well below half the lowest stream rate, 4 kHz, so the
+        /// filtered band survives the downsample intact.</summary>
         public void SetCutoff(int cutoffHz)
         {
-            _cutoffHz = Math.Clamp(cutoffHz, 60, 1000);
+            cutoffHz = Math.Clamp(cutoffHz, 60, 1000);
+            if (cutoffHz == _cutoffHz) return;
+            _cutoffHz = cutoffHz;
             int rate = _src.WaveFormat.SampleRate;
             _l1 = BiQuadFilter.LowPassFilter(rate, _cutoffHz, (float)Q1);
             _l2 = BiQuadFilter.LowPassFilter(rate, _cutoffHz, (float)Q2);
@@ -74,29 +77,29 @@ namespace PadForge.Common.Input
 
     /// <summary>
     /// Small overlapped WriteFile ring for the Triton PCM stream (#381):
-    /// up to Slots 0x88 reports in flight so submission cadence is set by
-    /// the pacing clock, not per-write completion latency. This is the
-    /// answer to the requester's Puck finding (synchronous writes
-    /// sustained about 250 reports a second against a needed 258, so
-    /// latency grew about 31 ms every second): with queued URBs the USB
-    /// stack fills every interrupt-pipe slot, which none of the
-    /// reference tools could do through synchronous hidapi writes. The
-    /// shape follows AudioPassthroughService's BtWritePool precedent:
-    /// pre-pinned buffers, per-slot events, harvest on the next submit,
-    /// leak rather than free anything the kernel may still touch.
+    /// up to Slots reports in flight, so a packet leaves by the clock and
+    /// not when the one before it has arrived. This is the answer to the
+    /// requester's Puck finding (synchronous writes sustained about 250
+    /// reports a second against a needed 258, so latency grew about 31 ms
+    /// every second): with queued URBs the USB stack fills every
+    /// interrupt-pipe slot, which none of the reference tools could do
+    /// through synchronous hidapi writes. The shape follows
+    /// AudioPassthroughService's BtWritePool precedent: pre-pinned
+    /// buffers, per-slot events, finished writes collected on the next
+    /// call, leak rather than free anything the kernel may still touch.
     /// Single-threaded: only the sink's stream thread calls it.
     /// </summary>
     internal sealed class TritonPcmWriteRing : IDisposable
     {
-        /// <summary>Reports in flight at once. The wired 16-bit mode packs
-        /// TritonPcmEncoder.FramesPerPacket16 = 15 frames per packet and
-        /// the tick produces HapticToneService.PcmFramesPerTick = 80 frames
-        /// every 10 ms, so a tick submits six packets (5.33, the fraction
-        /// carrying into the next tick). Four slots left the fifth and
-        /// sixth submit refused every tick, PcmPending pinned at its cap,
-        /// and a quarter of every second dropped (F18). Eight is six plus
-        /// two of completion-jitter headroom.</summary>
+        /// <summary>Reports in flight at once. By cable two leave together
+        /// every 3.75 ms and each takes a millisecond on the wire, so eight
+        /// hold what a thread owes that comes 11 ms late, with room for the
+        /// pad's own clicks between them.</summary>
         internal const int Slots = 8;
+
+        /// <summary>Writes in a row that may fail before the ring takes no
+        /// more.</summary>
+        private const int MostFailures = 4;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct NativeOverlapped64
@@ -130,9 +133,10 @@ namespace PadForge.Common.Input
         private readonly IntPtr[] _events = new IntPtr[Slots];
         private readonly IntPtr[] _ovls = new IntPtr[Slots];
         private readonly bool[] _busy = new bool[Slots];
+        private int _failedInARow;
         private bool _disposed;
 
-        /// <summary>Writes that failed outright, for the diag line.</summary>
+        /// <summary>Writes that failed, for the diag line.</summary>
         public long HardFailures;
 
         public TritonPcmWriteRing(int reportLen)
@@ -174,26 +178,46 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Tries to submit one report. Returns false when every
-        /// slot still has a write in flight (the caller keeps the
-        /// frames pending and retries next tick). A hard write failure
-        /// consumes the report and counts it, so a dead handle degrades
-        /// to counted drops instead of a stalled stream.</summary>
-        public bool TrySubmit(IntPtr device, ReadOnlySpan<byte> report)
+        /// <summary>Reports handed over that have not left yet. Collects
+        /// the ones that have.</summary>
+        public int InFlight(IntPtr device)
         {
-            if (_disposed || device == IntPtr.Zero) return true;
-            int slot = -1;
+            int waiting = 0;
             for (int i = 0; i < Slots; i++)
             {
-                if (!_busy[i]) { slot = i; break; }
-                if (WaitForSingleObject(_events[i], 0) == WaitObject0)
+                if (!_busy[i]) continue;
+                if (WaitForSingleObject(_events[i], 0) != WaitObject0)
                 {
-                    GetOverlappedResult(device, _ovls[i], out _, wait: false);
-                    _busy[i] = false;
-                    slot = i;
-                    break;
+                    waiting++;
+                    continue;
                 }
+                _busy[i] = false;
+                if (GetOverlappedResult(device, _ovls[i], out _, wait: false)) _failedInARow = 0;
+                else Failed();
             }
+            return waiting;
+        }
+
+        /// <summary>An order got through beside the ring, so the connection
+        /// is alive and the ring takes reports again.</summary>
+        public void Forgive() => _failedInARow = 0;
+
+        private void Failed()
+        {
+            HardFailures++;
+            _failedInARow++;
+        }
+
+        /// <summary>Hands one report over. False when
+        /// <paramref name="most"/> are on their way already, when the write
+        /// fails at once, and after four in a row that failed. The caller
+        /// keeps the report and tries again, and its own clock says when a
+        /// connection that takes nothing has stood still too long.</summary>
+        public bool TrySubmit(IntPtr device, ReadOnlySpan<byte> report, int most = Slots)
+        {
+            if (_disposed || device == IntPtr.Zero) return false;
+            if (InFlight(device) >= most || _failedInARow >= MostFailures) return false;
+            int slot = Array.IndexOf(_busy, false);
             if (slot < 0) return false;
 
             var buf = _bufs[slot];
@@ -211,8 +235,8 @@ namespace PadForge.Common.Input
                     _busy[slot] = true;
                     return true;
                 }
-                HardFailures++;
-                return true;
+                Failed();
+                return false;
             }
             // Synchronous completion still signals the event, so the slot
             // is immediately reclaimable on the next pass.
@@ -238,6 +262,87 @@ namespace PadForge.Common.Input
                     try { _pins[i].Free(); } catch { }
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// Listens to a 2026 Steam Controller for a moment, to hear its answer
+    /// to a stream order (input report 0x44). Windows gives every open
+    /// handle its own copy of the pad's reports, so SDL misses none of
+    /// them. One overlapped read at a time, on the caller's thread.
+    /// </summary>
+    internal sealed class TritonReportReader : IDisposable
+    {
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern IntPtr CreateEventW(IntPtr attrs, bool manualReset, bool initialState, string name);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool ResetEvent(IntPtr hEvent);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern uint WaitForSingleObject(IntPtr handle, uint ms);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool ReadFile(IntPtr hFile, IntPtr buffer, uint count, IntPtr read, IntPtr overlapped);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetOverlappedResult(IntPtr hFile, IntPtr overlapped, out uint transferred, bool wait);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool CancelIoEx(IntPtr hFile, IntPtr overlapped);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool CloseHandle(IntPtr handle);
+
+        private const int ErrorIoPending = 997, OverlappedLength = 32, EventAt = 24;
+
+        private readonly IntPtr _device, _event, _overlapped;
+        private readonly byte[] _buffer;
+        private readonly GCHandle _pin;
+        private bool _reading;
+
+        public TritonReportReader(IntPtr device, int reportLength)
+        {
+            _device = device;
+            _buffer = new byte[Math.Max(reportLength, 64)];
+            _pin = GCHandle.Alloc(_buffer, GCHandleType.Pinned);
+            _event = CreateEventW(IntPtr.Zero, manualReset: true, initialState: false, null);
+            _overlapped = Marshal.AllocHGlobal(OverlappedLength);
+            for (int at = 0; at < OverlappedLength; at += 8) Marshal.WriteInt64(_overlapped, at, 0);
+            Marshal.WriteIntPtr(_overlapped, EventAt, _event);
+        }
+
+        /// <summary>A read failed, so there is nothing to hear.</summary>
+        public bool Failed { get; private set; }
+
+        /// <summary>The next report, its ID first. Empty when none came
+        /// within that time.</summary>
+        public ReadOnlySpan<byte> Next(int milliseconds)
+        {
+            if (Failed) return default;
+            if (!_reading)
+            {
+                ResetEvent(_event);
+                if (!ReadFile(_device, _pin.AddrOfPinnedObject(), (uint)_buffer.Length, IntPtr.Zero, _overlapped)
+                    && Marshal.GetLastWin32Error() != ErrorIoPending)
+                {
+                    Failed = true;
+                    return default;
+                }
+                _reading = true;
+            }
+            if (WaitForSingleObject(_event, (uint)Math.Max(0, milliseconds)) != 0) return default;
+            _reading = false;
+            if (GetOverlappedResult(_device, _overlapped, out uint read, wait: false)) return _buffer.AsSpan(0, (int)read);
+            Failed = true;
+            return default;
+        }
+
+        public void Dispose()
+        {
+            if (_reading)
+            {
+                CancelIoEx(_device, _overlapped);
+                // A read the kernel does not give up keeps its memory.
+                if (WaitForSingleObject(_event, 200) != 0) return;
+            }
+            _pin.Free();
+            Marshal.FreeHGlobal(_overlapped);
+            CloseHandle(_event);
         }
     }
 }

@@ -4412,6 +4412,14 @@ namespace PadForge.Common.Input
             return InSdlGamepadLayout(false, dev.Device, dev.CapType) || PlacementOf(dev) != null;
         }
 
+        /// <summary>Where the triggers of an SDL pad stand in its state. SDL's
+        /// gamepad layout has them at axes 2 and 5. Read raw, a pad keeps the
+        /// order its SDL driver sends, and the drivers of the pads that ask
+        /// for this send SDL's own, 4 and 5 (SDL_hidapi_flydigi.c:1255-1257,
+        /// SDL_hidapi_steam_triton.c:237-239).</summary>
+        internal static (int Left, int Right) TriggerAxes(UserDevice ud)
+            => InSdlGamepadLayout(ud.ForceRawJoystickMode, ud.Device, ud.CapType) ? (2, 5) : (4, 5);
+
         /// <summary>True when the device's state is in SDL's gamepad layout,
         /// the layout the Gamepad names read with no placement: SDL opened it
         /// as its gamepad and it is not read raw, or it is no SDL joystick

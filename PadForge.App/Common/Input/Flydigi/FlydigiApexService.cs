@@ -186,8 +186,11 @@ namespace PadForge.Common.Input.Flydigi
                     return;
                 }
                 if (state?.Axis != null && state.Axis.Length > 5)
-                    session.SetPositions((byte)(Math.Clamp(state.Axis[2], 0, 65535) >> 8),
-                        (byte)(Math.Clamp(state.Axis[5], 0, 65535) >> 8));
+                {
+                    var (left, right) = InputManager.TriggerAxes(ud);
+                    session.SetPositions((byte)(Math.Clamp(state.Axis[left], 0, 65535) >> 8),
+                        (byte)(Math.Clamp(state.Axis[right], 0, 65535) >> 8));
+                }
                 return;
             }
 

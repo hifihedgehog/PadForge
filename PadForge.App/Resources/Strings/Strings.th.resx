@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>กำหนดค่าเอฟเฟกต์ตอบสนองของทริกเกอร์บน DualSense จริงที่กำหนดไว้ เอฟเฟกต์ทริกเกอร์จากเกมหรือม็อดเกมจะถูกส่งต่อโดยอัตโนมัติ การตั้งค่าที่นี่จะเพิ่มชั้นที่ผู้ใช้กำหนดเอง ซึ่งทำงานเมื่อไม่มีทั้งสองอย่างเขียนค่า</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>กำหนดค่าเอฟเฟกต์ตอบสนองของทริกเกอร์บนทริกเกอร์แรงต้านของคอนโทรลเลอร์นี้ เอฟเฟกต์ทริกเกอร์จากเกมบน DualSense เสมือนหรือจากม็อดเกมจะเล่นโดยอัตโนมัติ การตั้งค่าที่นี่จะเพิ่มชั้นที่ผู้ใช้กำหนดเอง ซึ่งทำงานเมื่อไม่มีทั้งสองอย่างเขียนค่า</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>กำหนดค่าเอฟเฟกต์ตอบสนองของทริกเกอร์บนคอนโทรลเลอร์นี้ ทริกเกอร์ของคอนโทรลเลอร์นี้สั่นและไม่มีแรงต้าน เอฟเฟกต์แต่ละอย่างจึงเล่นเป็นการสั่นที่ตามการทำงานของเอฟเฟกต์นั้น เช่น การสั่นกระชากตอนที่ทริกเกอร์หัก การสั่นไล่ระดับขึ้นแล้วปล่อยสำหรับคันธนู เอฟเฟกต์ทริกเกอร์จากเกมบน DualSense เสมือนหรือจากม็อดเกมจะเล่นโดยอัตโนมัติ การตั้งค่าที่นี่จะเพิ่มชั้นที่ผู้ใช้กำหนดเอง ซึ่งทำงานเมื่อไม่มีทั้งสองอย่างเขียนค่า</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>กำหนดค่าเอฟเฟกต์ตอบสนองของทริกเกอร์บนคอนโทรลเลอร์นี้ ทริกเกอร์ของคอนโทรลเลอร์นี้ไม่มีมอเตอร์ ด้ามจับฝั่งเดียวกันจึงเล่นเอฟเฟกต์แต่ละอย่างแทน ได้แก่ การเคาะหนึ่งครั้งตรงจุดที่ทริกเกอร์ลั่น การติ๊กเบา ๆ ขณะที่คุณเหนี่ยวสู้แรงต้าน และการสั่นตามความถี่ของเอฟเฟกต์นั้นเอง เอฟเฟกต์ทริกเกอร์จากเกมบน DualSense เสมือนจะเล่นโดยอัตโนมัติ การตั้งค่าที่นี่จะเพิ่มชั้นที่ผู้ใช้กำหนดเอง ซึ่งทำงานเมื่อเกมไม่ได้เขียนค่า</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>สติ๊ก</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>เดดโซน แอนตี้เดดโซน เส้นโค้งความไว และการปรับเทียบค่าชดเชยกึ่งกลางของแต่ละสติ๊ก แต่ละส่วนด้านล่างใช้กับสติ๊กแอนะล็อกหนึ่งตัวบนเอาต์พุตที่ใช้งานอยู่ โปรไฟล์แบบขยายมีสติ๊กได้สูงสุดสี่ตัว ส่วนเกมแพดมาตรฐานมีสองตัว</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ทริกเกอร์</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>การสั่นสะเทือนหลายตำแหน่ง</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>ช่วง</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>ความแรง</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ความแรงเอฟเฟกต์ทริกเกอร์</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>ความแรงที่ด้ามจับใช้เล่นเอฟเฟกต์ทริกเกอร์ ทั้งเอฟเฟกต์จากเกมและที่ตั้งค่าไว้ที่นี่ ที่ 0% ด้ามจับจะไม่เล่นเอฟเฟกต์เลย</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>ความถี่ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>ไม่มีแรงต้าน ทริกเกอร์ให้ความรู้สึกปกติ</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>แรงต้านคงที่ตั้งแต่ตำแหน่งเริ่มต้นจนกดสุด ความแรงกำหนดว่าทริกเกอร์ดันกลับแรงแค่ไหน</value></data>
@@ -3737,6 +3740,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>มอเตอร์ซ้าย</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>มอเตอร์ขวา</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>สลับมอเตอร์ซ้ายและขวา</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>การสั่นสม่ำเสมอ</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ด้ามจับจะเล่นการสั่นของเกมเป็นโทนสม่ำเสมอ พร้อมกับแฮปติกของเกม เมื่อปิดตัวเลือกนี้ การสั่นของคอนโทรลเลอร์เองจะเล่นแทน และจะทำให้แฮปติกเงียบบนด้ามจับที่มอเตอร์หยุดนิ่ง</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>รวมการสั่นของทริกเกอร์เข้ากับมอเตอร์หลัก</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>คอนโทรลเลอร์นี้ไม่มีมอเตอร์ทริกเกอร์ เกมที่ใช้อิมพัลส์ทริกเกอร์ของ Xbox จึงไม่ให้ความรู้สึกใด ๆ ตัวเลือกนี้จะรวมช่องสัญญาณทริกเกอร์แต่ละข้างเข้ากับมอเตอร์หลักฝั่งเดียวกันแทน</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>ทดสอบการสั่น</value></data>
@@ -4421,10 +4426,12 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>พับลงหนึ่งอ็อกเทฟ</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ขีดจำกัดโทน</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>เล่นแฮปติกของ DualSense บนคอนโทรลเลอร์นี้</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>เมื่อเกมสั่งงานช่องนี้ในฐานะ DualSense เสมือนพร้อมเสียงแฮปติกที่ออกแบบมา ให้เล่นแทร็กนั้นบนแอคชูเอเตอร์ของคอนโทรลเลอร์นี้ Steam Controller 2026 ที่ต่อผ่าน USB หรือดองเกิลของตัวเอง และ Flydigi Apex 6 Pro จะเล่นแทร็กนั้นโดยตรง ส่วนคอนโทรลเลอร์อื่นทั้งหมด รวมถึง Steam Controller เครื่องนั้นเมื่อต่อผ่าน Bluetooth จะได้โทนที่คำนวณจากเสียง ซึ่งให้ความรู้สึกใกล้เคียงกับที่ผู้ออกแบบตั้งใจ แต่ไม่ได้ทำซ้ำตามต้นฉบับ</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>เมื่อเกมสั่งงานช่องนี้ในฐานะ DualSense เสมือนพร้อมเสียงแฮปติกที่ออกแบบมา ให้เล่นแทร็กนั้นบนแอคชูเอเตอร์ของคอนโทรลเลอร์นี้ Steam Controller 2026 บนพีซีเครื่องนี้ และ Flydigi Apex 6 Pro จะเล่นแทร็กนั้นโดยตรง ส่วนคอนโทรลเลอร์อื่นทั้งหมด จะได้โทนที่คำนวณจากเสียง ซึ่งให้ความรู้สึกใกล้เคียงกับที่ผู้ออกแบบตั้งใจ แต่ไม่ได้ทำซ้ำตามต้นฉบับ</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>เกนแฮปติก</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ความถี่ตัดโลว์พาสของแอคชูเอเตอร์</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>คงการสตรีมแฮปติกของ Steam Controller ให้ต่ำกว่าความถี่นี้ เพื่อให้แพดสั่นแทนที่จะเล่นเสียงจนได้ยิน ที่ราว 250 Hz แอคชูเอเตอร์จะเริ่มได้ยินเป็นเสียง เพิ่มค่าเพื่อรายละเอียดที่คมขึ้น ลดค่าเพื่อให้เงียบลง</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ความถี่ตัดแฮปติก</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>คงแฮปติกของเกมบนคอนโทรลเลอร์นี้ให้ต่ำกว่าความถี่นี้ ที่ 3600 Hz แฮปติกจะเล่นครบทั้งหมด ลดค่าลงหากคุณได้ยินเสียงจากด้ามจับมากกว่าที่รู้สึกได้</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ความถี่ตัดเสียง</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>คงเสียงที่ PadForge เล่นบนคอนโทรลเลอร์นี้ ทั้งเสียงของ PadForge เองและเสียงของพีซีเครื่องนี้ ให้ต่ำกว่าความถี่นี้ เพื่อให้ด้ามจับสั่นแทนที่จะเล่นเสียงจนได้ยิน ที่ราว 250 Hz แอคชูเอเตอร์จะเริ่มได้ยินเป็นเสียง เพิ่มค่าเพื่อรายละเอียดที่คมขึ้น ลดค่าเพื่อให้เงียบลง</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>โทนที่สูงกว่าความถี่นี้จะถูกตัดหรือพับ ค่าเริ่มต้น 800 Hz จะคงการสั่นของเครื่องยนต์และแรงกระแทกไว้ ขณะที่ดักเสียงบี๊บแหลมสูง</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>รีเซ็ตโทนเสียงสูง</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>รีเซ็ตขีดจำกัดโทน</value></data>
@@ -5940,7 +5947,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>การตัดการเชื่อมต่อ Bluetooth ด้วย IOCTL ฝั่งโฮสต์ ออร์ดินัลที่ซ่อนอยู่สำหรับการปิดเครื่องและความสามารถของ XInput และค่าเริ่มต้นการสั่นสะเทือนของทริกเกอร์ DualSense ใช้อ่านเป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL รวมอยู่ในโปรแกรม</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>แหล่งอ้างอิงโปรโตคอล Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ติ๊กแฮปติกเมื่อปัด อัตราขยายของติ๊กและการคลิกบนทัชแพด แพดที่คำสั่งแฮปติกแต่ละคำสั่งเล่น บิตปุ่มในรายงาน 0x42 คำสั่งปิดเครื่อง และการส่งต่อผ่านดองเกิล อ่านจาก libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) และ SteamlessController (MIT) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL หรือ AGPL รวมอยู่ในโปรแกรม</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ติ๊กแฮปติกเมื่อปัด อัตราขยายของติ๊กและการคลิกบนทัชแพด แพดที่คำสั่งแฮปติกแต่ละคำสั่งเล่น วิธีที่คอนโทรลเลอร์ปี 2026 เก็บและเล่นสตรีมแฮปติก บิตปุ่มในรายงาน 0x42 คำสั่งปิดเครื่อง และการส่งต่อผ่านดองเกิล อ่านจาก libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) และ SteamlessController (MIT) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL หรือ AGPL รวมอยู่ในโปรแกรม</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>รูปทรงเดดโซนทั้งหก โดย Minimuino สัญญาอนุญาต GFDL-1.3-or-later และ GPL-3.0-or-later ใช้อ่านเป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL รวมอยู่ในโปรแกรม</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

@@ -2,13 +2,18 @@ using System.Reflection;
 using System.Collections;
 using NAudio.Wave;
 using PadForge.Common.Input;
+using PadForge.Common.Input.Flydigi;
 using PadForge.Engine.Data;
-using Xunit.Abstractions;
+using PadForge.Engine.Flydigi;
 
 namespace PadForge.Tests;
 
+/// <summary>
+/// Who may read the mix for a Flydigi Apex 6 Pro's grips while nothing
+/// plays, and how long a linked PC's tone lives.
+/// </summary>
 [Collection("AudioProfileLifecycle")]
-public sealed class HapticPcmOwnershipTests(ITestOutputHelper output)
+public sealed class HapticPcmOwnershipTests
 {
     const BindingFlags Static = BindingFlags.Static | BindingFlags.NonPublic;
     static readonly Type Service = typeof(HapticToneService);
@@ -18,53 +23,6 @@ public sealed class HapticPcmOwnershipTests(ITestOutputHelper output)
         public int Reads;
         public WaveFormat WaveFormat { get; } = WaveFormat.CreateIeeeFloatWaveFormat(8000, 2);
         public int Read(float[] buffer, int offset, int count) { Reads++; Array.Clear(buffer, offset, count); return count; }
-    }
-
-    [Theory]
-    [InlineData(false, true)]
-    [InlineData(true, true)]
-    [InlineData(false, false)]
-    [InlineData(true, false)]
-    public void ControlChangesDropBufferedSamplesWhileRepeatsPreserveThem(bool muLaw, bool stop)
-    {
-        var type = Service.GetNestedType("Sink", BindingFlags.NonPublic)!;
-        var sink = Activator.CreateInstance(type, true)!;
-        type.GetField("PcmSource")!.SetValue(sink, new Silence());
-        type.GetField("PcmArmed")!.SetValue(sink, true);
-        type.GetField("Running")!.SetValue(sink, true);
-        type.GetField("PcmMuLaw")!.SetValue(sink, muLaw);
-        type.GetField("OutLen")!.SetValue(sink, 64);
-        var writer = HapticToneService.PcmPacketWriter;
-        var packets = new List<byte[]>();
-        bool accept = false;
-        HapticToneService.PcmPacketWriter = (_, bytes) => { packets.Add((byte[])bytes.Clone()); return accept; };
-        var tick = Service.GetMethod("StreamTritonPcmTick", Static)!;
-        long now = Environment.TickCount64;
-        try
-        {
-            Assert.True((bool)tick.Invoke(null, [sink, 200f, .5f, false, true, now])!);
-            Assert.NotEmpty(packets);
-            byte silence = muLaw ? (byte)255 : (byte)0;
-            int bytesPerSide = muLaw ? 31 : 30;
-            bool IsSilent(byte[] packet) => packet.Skip(2).Take(bytesPerSide).All(b => b == silence)
-                && packet.Skip(33).Take(bytesPerSide).All(b => b == silence);
-            Assert.Contains(packets, p => !IsSilent(p));
-            packets.Clear();
-            accept = true;
-            Assert.True((bool)tick.Invoke(null, [sink, stop ? 0f : 200f, stop ? 0f : .5f, false, true, now + 10])!);
-            int stale = packets.Count(p => !IsSilent(p));
-            output.WriteLine($"muLaw={muLaw} stop={stop} positiveBefore=True packetsAfter={packets.Count} nonzeroPackets={stale}");
-            output.WriteLine("firstAfterStop=" + Convert.ToHexString(packets[0]));
-            Assert.NotEmpty(packets);
-            if (stop) Assert.Equal(0, stale);
-            else Assert.True(stale > 0);
-            Assert.Equal((stop ? 80 : 160) / (muLaw ? 31 : 15), packets.Count);
-        }
-        finally
-        {
-            HapticToneService.PcmPacketWriter = writer;
-            (type.GetField("PcmRing")!.GetValue(sink) as IDisposable)?.Dispose();
-        }
     }
 
     [Theory]
@@ -79,16 +37,26 @@ public sealed class HapticPcmOwnershipTests(ITestOutputHelper output)
         var type = Service.GetNestedType("Sink", BindingFlags.NonPublic)!;
         var sink = Activator.CreateInstance(type, true)!;
         var source = new Silence();
-        var owner = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = state != "offline", VendorId = 0x28de, ProdId = 0x1302, DevicePath = "controlled-pcm" };
+        var owner = new UserDevice
+        {
+            InstanceGuid = Guid.NewGuid(), IsOnline = state != "offline", VendorId = 0x37D7, ProdId = 0x2502,
+            DevicePath = @"\\?\hid#vid_37d7&pid_2502#controlled-pcm",
+        };
+        var opener = FlydigiApexSession.Opener;
+        var pad = FlydigiAuditFixTests.Apex6Pad();
+        FlydigiApexSession.Opener = p => pad.Open(p);
+        using var session = FlydigiApexSession.Open(owner.DevicePath, FlydigiApexModel.Apex6Pro);
+        FlydigiApexSession.Opener = opener;
+        Assert.NotNull(session);
+        FlydigiApexService.AddForTest(owner.InstanceGuid, owner.DevicePath, session);
         type.GetField("OwnerDevice")!.SetValue(sink, owner);
         type.GetField("DeviceGuid")!.SetValue(sink, owner.InstanceGuid);
         type.GetField("HidPath")!.SetValue(sink, owner.DevicePath);
-        type.GetField("Family")!.SetValue(sink, Enum.Parse(Service.GetNestedType("Family", BindingFlags.NonPublic)!, "Steam2026"));
+        type.GetField("Family")!.SetValue(sink, Enum.Parse(Service.GetNestedType("Family", BindingFlags.NonPublic)!, "FlydigiApex6"));
         type.GetField("PcmSource")!.SetValue(sink, source);
         type.GetField("PcmArmed")!.SetValue(sink, true);
         type.GetField("Running")!.SetValue(sink, true);
         type.GetField("Handle")!.SetValue(sink, new IntPtr(1));
-        type.GetField("OutLen")!.SetValue(sink, 64);
         long now = Environment.TickCount64;
         type.GetField("PcmLastContentMs")!.SetValue(sink, now);
         if (state == "remote") type.GetField("RemoteRequest")!.SetValue(sink, new RemoteToneRequest(owner, 200, .5f, null));
@@ -97,13 +65,10 @@ public sealed class HapticPcmOwnershipTests(ITestOutputHelper output)
         var sinks = (IList)Service.GetField("_sinks", Static)!.GetValue(null)!;
         var suppressed = Service.GetField("_suppressed", Static)!;
         bool prior = (bool)suppressed.GetValue(null)!;
-        var writer = HapticToneService.PcmPacketWriter;
         Assert.Empty(sinks);
         Assert.Null(Service.GetField("_reconcileTimer", Static)!.GetValue(null));
         try
         {
-            // The packet callback consumes this synthetic handle before native I/O.
-            HapticToneService.PcmPacketWriter = (_, _) => true;
             lock (gate)
             {
                 suppressed.SetValue(null, state == "suppressed");
@@ -117,8 +82,7 @@ public sealed class HapticPcmOwnershipTests(ITestOutputHelper output)
         {
             lock (gate) { sinks.Remove(sink); suppressed.SetValue(null, prior); }
             type.GetField("Handle")!.SetValue(sink, IntPtr.Zero);
-            HapticToneService.PcmPacketWriter = writer;
-            (type.GetField("PcmRing")!.GetValue(sink) as IDisposable)?.Dispose();
+            FlydigiApexService.ForgetAllForTest();
         }
     }
 

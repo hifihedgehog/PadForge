@@ -1898,6 +1898,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Pèizhì suǒ fēnpèi de wùlǐ DualSense shàng de bānjī xiàoguǒ. Lái zì yóuxì huò yóuxì mózǔ de bānjī xiàoguǒ huì zìdòng zhuǎnfā. Cǐ chù de shèzhì huì diéjiā yí gè yònghù zìdìngyì céng, zài èrzhě dōu méiyǒu xiěrù shí yùnxíng.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Pèizhì cǐ kòngzhìqì lìfǎnkuì bānjī shàng de bānjī xiàoguǒ. Lái zì xūnǐ DualSense shàng de yóuxì huò yóuxì mózǔ de bānjī xiàoguǒ huì zìdòng bōfàng. Cǐ chù de shèzhì huì diéjiā yí gè yònghù zìdìngyì céng, zài èrzhě dōu méiyǒu xiěrù shí yùnxíng.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Pèizhì cǐ kòngzhìqì shàng de bānjī xiàoguǒ. Qí bānjī zhǐ zhèndòng ér bù tígōng zǔlì, yīncǐ měi zhǒng xiàoguǒ dōu yǐ zhèndòng bōfàng, bìng gēnsuí xiàoguǒ běnshēn: bānjī duàn kāi shí shì yí zhèn chōngjī, gōng zé shì xùlì yǔ shìfàng. Lái zì xūnǐ DualSense shàng de yóuxì huò yóuxì mózǔ de bānjī xiàoguǒ huì zìdòng bōfàng. Cǐ chù de shèzhì huì diéjiā yí gè yònghù zìdìngyì céng, zài èrzhě dōu méiyǒu xiěrù shí yùnxíng.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Pèizhì cǐ kòngzhìqì shàng de bānjī xiàoguǒ. Tā de bānjī méiyǒu mǎdá, yīncǐ yóu tóng yí cè de wòbǎ bōfàng měi gè xiàoguǒ: zài bānjī jīfā diǎn qiāojī yí xià, kèfú zǔlì kòu bānjī shí chǎnshēng xìxiǎo de dùncuò, huò àn xiàoguǒ zìshēn de pínlǜ zhèndòng. Lái zì xūnǐ DualSense shàng de yóuxì de bānjī xiàoguǒ huì zìdòng bōfàng. Cǐ chù de shèzhì huì diéjiā yí gè yònghù zìdìngyì céng, zài yóuxì méiyǒu xiěrù shí yùnxíng.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Yáogǎn</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Měi gēn yáogǎn de sǐqū, fǎn sǐqū, língmǐndù qūxiàn hé zhōngxīn piānyí jiàozhǔn. Xiàfāng měi gè fēnqū zhēnduì dāngqián shūchū de yì gēn mónǐ yáogǎn. Kuòzhǎn pèizhì wénjiàn zuì duō kěyǒu sì gēn yáogǎn. Biāozhǔn shǒubǐng yǒu liǎng gēn.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Bānjī</value></data>
@@ -1929,6 +1930,8 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Duō wèizhì zhèndòng</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Fànwéi</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Qiángdù</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Bānjī xiàoguǒ qiángdù</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Wòbǎ bōfàng bānjī xiàoguǒ de qiángdù, duì yóuxì fāsòng de xiàoguǒ hé zài cǐ chù shèzhì de xiàoguǒ dōu shēngxiào. Shèwéi 0% shí bù bōfàng rènhé bānjī xiàoguǒ.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Pínlǜ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Wú zǔlì. Bānjī gǎnjué zhèngcháng.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Cóng qǐshǐ wèizhì dào wánquán ànxià chíxù yǒu zǔlì. Qiángdù juédìng bānjī huítuī de lìdù.</value></data>
@@ -3620,6 +3623,8 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Zuǒ mǎdá</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Yòu mǎdá</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Jiāohuàn zuǒ yòu mǎdá</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Píngwěn zhèndòng</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Wòbǎ yǐ píngwěn de yīndiào bōfàng yóuxì de zhèndòng, tóngshí bōfàng yóuxì de chùgǎn fǎnkuì. Guānbì hòu, jiāng bōfàng kòngzhìqì zìshēn de zhèndòng, rúguǒ mǒu cè wòbǎ de mǎdá jìngzhǐ bú dòng, gāi wòbǎ de chùgǎn fǎnkuì yě huì tíngzhǐ.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Jiāng bānjī zhèndòng bìngrù zhǔ mǎdá</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Cǐ kòngzhìqì méiyǒu bānjī mǎdá, shǐyòng Xbox màichōng bānjī de yóuxì jiāng gǎnjué bú dào zhèndòng. Gǎi wéi jiāng měi gè bānjī tōngdào bìngrù tóngcè de zhǔ mǎdá.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Cèshì zhèndòng</value></data>
@@ -4298,10 +4303,12 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Àn bādù xiàzhé</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Yīndiào shàngxiàn</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Zài cǐ kòngzhìqì shàng bōfàng DualSense chùgǎn fǎnkuì</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Dāng yóuxì jiāng cǐ cáowèi zuòwéi xūnǐ DualSense qūdòng bìng shūchū chuàngzuò de chùgǎn yīnpín shí, gāi yīnguǐ jiāng zài cǐ kòngzhìqì de zhíxíngqì shàng bōfàng. Tōngguò USB huò pèitào jiēshōuqì liánjiē de Steam Controller 2026 yǐjí Flydigi Apex 6 Pro huì zhíjiē bōfàng gāi yīnguǐ. Qítā kòngzhìqì, yǐjí tōngguò lányá liánjiē de gāi Steam Controller, jiāng bōfàng yóu yīnpín tuīdǎo chū de yīndiào, zhè zhǐshì duì shèjìshī shǒugǎn de jìnsì, ér bú shì huányuán.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Dāng yóuxì jiāng cǐ cáowèi zuòwéi xūnǐ DualSense qūdòng bìng shūchū chuàngzuò de chùgǎn yīnpín shí, gāi yīnguǐ jiāng zài cǐ kòngzhìqì de zhíxíngqì shàng bōfàng. Liánjiē dào cǐ diànnǎo de Steam Controller 2026 yǐjí Flydigi Apex 6 Pro huì zhíjiē bōfàng gāi yīnguǐ. Qítā kòngzhìqì jiāng bōfàng yóu yīnpín tuīdǎo chū de yīndiào, zhè zhǐshì duì shèjìshī shǒugǎn de jìnsì, ér bú shì huányuán.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Chùgǎn zēngyì</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Zhíxíngqì dītōng jiézhǐ</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Jiāng Steam Controller de chùgǎn liú bǎochí zài cǐ pínlǜ yǐxià, shǐ chùkòngbǎn zhèndòng ér bù fāchū kě tīngjiàn de shēngyīn. Yuē 250 Hz yǐshàng zhíxíngqì kāishǐ fāshēng. Tiáogāo kě huòdé gèng ruìlì de xìjié, tiáodī zé gèng ānjìng.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Chùgǎn jiézhǐ pínlǜ</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Jiāng cǐ kòngzhìqì shàng de yóuxì chùgǎn fǎnkuì bǎochí zài cǐ pínlǜ yǐxià. Shèwéi 3600 Hz shí wánzhěng bōfàng. Rúguǒ wòbǎ de shēngyīn bǐ zhèngǎn gèng míngxiǎn, qǐng tiáodī cǐ zhí.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Shēngyīn jiézhǐ pínlǜ</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Jiāng PadForge zài cǐ kòngzhìqì shàng bōfàng de shēngyīn, bāokuò tā zìshēn de hé cǐ diànnǎo de shēngyīn, bǎochí zài cǐ pínlǜ yǐxià, shǐ wòbǎ zhèndòng ér bù fāchū kě tīngjiàn de shēngyīn. Yuē 250 Hz yǐshàng zhíxíngqì kāishǐ fāshēng. Tiáogāo kě huòdé gèng ruìlì de xìjié, tiáodī zé gèng ānjìng.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Chāoguò cǐ pínlǜ de yīndiào jiāng bèi qiēchú huò xiàzhé. Mòrèn 800 Hz kě bǎoliú yǐnqíng yǔ chōngjī zhèndòng, zhǐ bǔzhuō cìěr de bēngmíng yīn.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Chóngzhì gāoyīn</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Chóngzhì yīndiào shàngxiàn</value></data>
@@ -5796,7 +5803,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Tōngguò zhǔjī IOCTL duànkāi Lányá liánjiē, XInput yǐncáng de guānjī yǔ gōngnéng cháxún xùhào, yǐjí DualSense bānjī zhèndòng mòrènzhí. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller xiéyì cānkǎo láiyuán</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Huádòng chùgǎn jiépāi, chùkòngbǎn jiépāi yǔ diǎnjī de zēngyì yǐjí měi tiáo chùgǎn mìnglìng zài nǎ gè chùkòngbǎn shang bōfàng, bàogào 0x42 de ànjiàn wèi, guānjī mìnglìng yǐjí jiēshōuqì zhōngjì, qǔ zì libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) hé SteamlessController (MIT). Jǐn wéndàng cānkǎo, bù suí fù rènhé GPL huò AGPL dàimǎ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Huádòng chùgǎn jiépāi, chùkòngbǎn jiépāi yǔ diǎnjī de zēngyì yǐjí měi tiáo chùgǎn mìnglìng zài nǎ gè chùkòngbǎn shang bōfàng, 2026 kuǎn kòngzhìqì rúhé cúnchǔ hé bōfàng qí chùgǎn liú, bàogào 0x42 de ànjiàn wèi, guānjī mìnglìng yǐjí jiēshōuqì zhōngjì, qǔ zì libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) hé SteamlessController (MIT). Jǐn wéndàng cānkǎo, bù suí fù rènhé GPL huò AGPL dàimǎ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Yáogǎn sǐqū</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Liù zhǒng sǐqū xíngzhuàng, yóu Minimuino tígōng. GFDL-1.3-or-later hé GPL-3.0-or-later, jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

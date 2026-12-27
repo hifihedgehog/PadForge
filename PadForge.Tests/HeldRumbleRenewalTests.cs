@@ -15,7 +15,7 @@ namespace PadForge.Tests;
 /// </summary>
 public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
 {
-    sealed class Rig : IDisposable
+    internal sealed class Rig : IDisposable
     {
         internal readonly SdlDeviceWrapper Device = new();
         internal readonly List<(ushort A, ushort B, uint Ms)> Main = [];
@@ -158,6 +158,74 @@ public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
         r.Now = 3 * Half;
         r.Device.RenewHeldRumble();
         Assert.Equal(3, r.Triggers.Count);
+    }
+
+    /// <summary>The 2026 Steam Controller's grips play the rumble in SDL's
+    /// place (HapticToneService). SDL is stopped, once, and the writer gets
+    /// the level in force and every one after it.</summary>
+    [Fact]
+    public void ARumbleGivenAway_StopsAtSdl_AndEveryLevelGoesToTheWriter()
+    {
+        using var r = new Rig();
+        var written = new List<(ushort Low, ushort High)>();
+        Action<ushort, ushort> writer = (low, high) => written.Add((low, high));
+        r.Device.SetRumble(1000, 2000);
+        Assert.True(r.Device.GiveRumbleTo(writer));
+        Assert.Equal(((ushort)0, (ushort)0, 0u), r.Main[^1]);
+        Assert.Equal(new[] { ((ushort)1000, (ushort)2000) }, written);
+
+        r.Device.SetRumble(3000, 0);
+        r.Now = 3 * Half;
+        r.Device.RenewHeldRumble();
+        r.Device.StopRumble();
+        Assert.Equal(new[] { ((ushort)1000, (ushort)2000), ((ushort)3000, (ushort)0), ((ushort)0, (ushort)0) }, written);
+        Assert.Equal(2, r.Main.Count);
+
+        // The one that has it asks again.
+        Assert.False(r.Device.GiveRumbleTo(writer));
+        Assert.Equal(3, written.Count);
+    }
+
+    [Fact]
+    public void ASilentRumbleGivenAway_SendsThePadNothing()
+    {
+        using var r = new Rig();
+        int written = 0;
+        Assert.False(r.Device.GiveRumbleTo((_, _) => written++));
+        Assert.Empty(r.Main);
+        Assert.Equal(0, written);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ARumbleTakenBack_GoesOnAtSdl_UnlessSomebodyElseHasIt(bool replaced)
+    {
+        using var r = new Rig();
+        var first = new List<ushort>();
+        var second = new List<ushort>();
+        Action<ushort, ushort> one = (low, _) => first.Add(low), two = (low, _) => second.Add(low);
+        r.Device.GiveRumbleTo(one);
+        r.Device.SetRumble(1000, 0);
+        if (replaced) Assert.False(r.Device.GiveRumbleTo(two));
+        r.Now = Half;
+        r.Device.TakeRumbleFrom(one);
+        if (replaced)
+        {
+            Assert.Empty(r.Main);
+            r.Device.SetRumble(3000, 0);
+            Assert.Equal(new ushort[] { 1000 }, first);
+            Assert.Equal(new ushort[] { 1000, 3000 }, second);
+            return;
+        }
+        Assert.Equal(((ushort)1000, (ushort)0, uint.MaxValue), Assert.Single(r.Main));
+        // The hold counts from here.
+        r.Now = 2 * Half - 1;
+        r.Device.RenewHeldRumble();
+        Assert.Single(r.Main);
+        r.Now = 2 * Half;
+        r.Device.RenewHeldRumble();
+        Assert.Equal(2, r.Main.Count);
     }
 
     [Fact]

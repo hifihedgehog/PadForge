@@ -598,6 +598,8 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Thothomelo</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Thothomelo ya maemo a mantši</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Maatla</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Maatla a effect ya trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Maatla ao di-grip di bapalago di-effect tša trigger ka ona, tša papadi le tšeo di beakantšwego mo. Ka 0% ga di bapale le e tee.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ga go kganetšo. Trigger e kwagala bjalo ka mehleng.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Seetša</value></data>
@@ -1368,6 +1370,8 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motoro wa lanngele</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motoro wa lagoja</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Šintšha dimotoro tša lanngele le lagoja</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble ye e sa kgaotšego</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Di-grip di bapala rumble ya papadi bjalo ka medumo ye e sa kgaotšego, mmogo le haptics ya yona. Ge se se timilwe, go bapala rumble ya khontroulara ka boyona, gomme e homotša haptics go grip yeo motoro wa yona o emego.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Leka rumble</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Mošomo wa motoro</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Diriša maatla a sa fetogego</value></data>
@@ -2256,6 +2260,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="About_SpaceMouseRefsDesc" xml:space="preserve"><value>Sebopego sa di-report tša 3Dconnexion, tafola ya didirišwa le sekala sa axis, di badilwe go tšwa go hid.spacemouse (MIT), PySpaceMouse (MIT), spacemouse ka AndunHH (CC BY-NC-SA 4.0) le spacenavd (GPL-3.0-or-later). Ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ditšhupetšo tša protocol ya Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Dithiki tša haptics ya swipe, maatla a thiki le a klika a touchpad le gore taelo ye nngwe le ye nngwe ya haptic e bapala go pad efe, ka fao khontroulara ya 2026 e bolokago le go bapala stream ya yona ya haptics, di-bit tša dikonope tša report 0x42, taelo ya go tima, le go fetišetša ga dongle, go badilwe go tšwa go libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), le SteamlessController (MIT). Ditokumente fela, ga go khoutu ya GPL goba AGPL yeo e romelwago.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Dibopego tše tshela tša deadzone, ka Minimuino. GFDL-1.3-or-later le GPL-3.0-or-later, e badilwe bjalo ka ditokumente fela, ga go khoutu ya GPL yeo e romelwago.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -4211,5 +4216,11 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Dikhii tša ditlhaka le dinomoro tšeo di sa balwego ke mapping, macro goba peakanyo ye nngwe, rekhoto e di ngwala bjalo ka khii e tee, go tobetša go gongwe le go gongwe ka nako ya gona. Dikhii tše dingwe ka moka, le khii ye nngwe le ye nngwe yeo e balwago ke mapping, macro goba peakanyo ye nngwe, di ngwalwa ka moo di tobeditšwego ka gona.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ke tšhupatsela e tee fela ya mothaladi wo yeo e mapilwego. Klika go oketša tsenyo yona yeo gape bakeng sa tšhupatsela ye e lwantšhanago.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Letago, tlhompho le theto a di be go Morena Jesu Kriste, mothopo wa lethabo, therešo le phološo ka moka, go iša mehleng ya neng le neng.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Beakanya di-effect tša trigger go khontroulara ye. Di-trigger tša yona ga di na dimotoro, ka gona grip ya ka lehlakoreng leo e bapala effect ye nngwe le ye nngwe: go kokota gatee moo trigger e lokologago, dithiki tše nnyane ge o goga kgahlanong le kganetšo, le thothomelo ka frequency ya yona. Di-effect tša trigger tšeo di tšwago papading go DualSense ya virtual di bapala ka boyona. Dipeakanyo tše mo di oketša layer ya gago yeo e šomago ge papadi e sa ngwale.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Cutoff ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>E boloka haptics ya papadi go khontroulara ye e le ka fase ga frequency ye. Ka 3600 Hz e bapala ka botlalo. Fokotša peakanyo ye ge o ekwa modumo wa di-grip go feta ka fao o kwago thothomelo ya tšona.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Cutoff ya modumo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E boloka medumo yeo PadForge e e bapalago go khontroulara ye, ya yona le ya PC ye, e le ka fase ga frequency ye, gore di-grip di thothomele go e na le go bapala modumo wo o kwagalago. Go ka ba 250 Hz di-actuator di thoma go kwagala. Oketša peakanyo ye go hwetša dintlha tše di kwagalago gabotse, e fokotše gore e bapale ka setu.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ge papadi e šomiša slot ye bjalo ka DualSense ya virtual yeo e nago le modumo wa haptic wo o hlamilwego ke papadi, bapala modumo woo go di-actuator tša khontroulara ye. Steam Controller 2026 yeo e lego go PC ye le Flydigi Apex 6 Pro di bapala modumo woo ka bowona. Dikhontroulara tše dingwe ka moka di hwetša medumo ye e dirilwego go tšwa go modumo woo, yeo e batamelago maikutlo ao mohlami a a hlamilego eupša ga e a bušeletše ka botlalo.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ga go na tsenyo yeo e bulago layer ye ga bjale. Ka fase ga Dimapo, klika layer ka lagoja gomme o kgethe Beakanya activator.</value></data>
 </root>

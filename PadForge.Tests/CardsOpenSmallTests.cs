@@ -100,7 +100,7 @@ namespace PadForge.Tests
                 new[] { "FalconKickButton", "{Binding FalconKick, Mode=TwoWay}", "FalconShake", "FalconBraceButton", "FalconPreloadButton", "FalconGravity" }),
             ("Pad_More_ForceFeedback", "Pad.Rumble.ForceFeedback.More", "Pad_More_ForceFeedback",
                 new[] { "ForceOverallGain", "Pad_MotorActivity", "TestRumbleCommand" },
-                new[] { "LeftMotorStrength", "RightMotorStrength", "Pad_TestLeftMotor", "Pad_TestRightMotor", "TriggerRumbleFold", "SwapMotors",
+                new[] { "LeftMotorStrength", "RightMotorStrength", "Pad_TestLeftMotor", "Pad_TestRightMotor", "TriggerRumbleFold", "SwapMotors", "SteadyGripRumble",
                         "SteeringAngleRumbleEnabled", "SteeringAngleRumbleAxis", "SteeringAngleRumbleMotor", "SteeringAngleRumbleStrength",
                         "SteeringAngleRumbleDeadzone", "ConstantForceEnabled", "ConstantForcePadBorder", "ConstantForceX", "ConstantForceY" }),
             ("Pad_More_ImpulseTriggers", "Pad.Rumble.ImpulseTriggers.More", "Pad_More_ImpulseTriggers",

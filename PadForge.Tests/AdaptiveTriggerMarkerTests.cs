@@ -14,7 +14,8 @@ namespace PadForge.Tests;
 /// The marker on the graphs of the Adaptive Triggers card is how far the
 /// device's own trigger is pulled. It was read from the Left and Right Trigger
 /// rows, which only an Xbox or PlayStation controller has, so it stood still
-/// on every other type.
+/// on every other type. Under Force Raw Joystick Mode the triggers are axes 4
+/// and 5, and it stood still there too.
 /// </summary>
 [Collection("SettingsManagerStatics")]
 public sealed class AdaptiveTriggerMarkerTests : IDisposable
@@ -41,16 +42,21 @@ public sealed class AdaptiveTriggerMarkerTests : IDisposable
     [InlineData(VirtualControllerType.Xbox)]
     [InlineData(VirtualControllerType.Nintendo)]
     [InlineData(VirtualControllerType.Extended)]
+    [InlineData(VirtualControllerType.Extended, true)]
     [InlineData(VirtualControllerType.KeyboardMouse)]
     [InlineData(VirtualControllerType.Midi)]
     [InlineData(VirtualControllerType.Vr)]
-    public void TheMarkerFollowsTheDevicesTrigger(VirtualControllerType type)
+    public void TheMarkerFollowsTheDevicesTrigger(VirtualControllerType type, bool raw = false)
     {
+        int left = raw ? 4 : 2;
         var state = new CustomInputState();
         Array.Fill(state.Axis, 32768);
         Array.Fill(state.Povs, -1);
-        (state.Axis[2], state.Axis[5]) = (65535, 13107);
-        var device = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state, CapType = InputDeviceType.Gamepad };
+        (state.Axis[left], state.Axis[5]) = (65535, 13107);
+        var device = new UserDevice
+        {
+            InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = state, CapType = InputDeviceType.Gamepad, ForceRawJoystickMode = raw,
+        };
         SettingsManager.UserDevices.Items.Add(device);
         var setting = new UserSetting { InstanceGuid = device.InstanceGuid, MapTo = 0 };
         setting.SetPadSetting(new PadSetting());
@@ -82,12 +88,12 @@ public sealed class AdaptiveTriggerMarkerTests : IDisposable
         Assert.Equal(1.0, pad.DeviceLeftTrigger, 3);
         Assert.Equal(0.2, pad.DeviceRightTrigger, 3);
 
-        (state.Axis[2], state.Axis[5]) = (0, 0);
+        (state.Axis[left], state.Axis[5]) = (0, 0);
         pass.Invoke(service, null);
         Assert.Equal((0.0, 0.0), (pad.DeviceLeftTrigger, pad.DeviceRightTrigger));
 
         // The device drops off in the middle of a pull.
-        (state.Axis[2], state.Axis[5]) = (65535, 65535);
+        (state.Axis[left], state.Axis[5]) = (65535, 65535);
         pass.Invoke(service, null);
         Assert.Equal((1.0, 1.0), (pad.DeviceLeftTrigger, pad.DeviceRightTrigger));
         device.InputState = null;

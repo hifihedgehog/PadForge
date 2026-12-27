@@ -929,6 +929,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Ho thothomela dibakeng tse ngata</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Sebaka</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Matla</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Matla a di-effect tsa trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Kamoo di-grip di bapalang di-effect tsa trigger ka matla kateng, tsa papadi hammoho le tse behilweng mona. Ho 0% ha di bapale le e nngwe.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ha ho kganetso. Trigger e utlwahala e tlwaelehile.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Kganetso e sa fetoheng ho tloha sebakeng sa ho qala ho isa ha e tobeditswe ka botlalo. Matla a beha hore trigger e sutumetsa morao ka matla hakae.</value></data>
   <data name="Pad_AT_Vibration_Tooltip" xml:space="preserve"><value>Ho thothomela ho sa kgaotseng hang ha o feta sebaka sa ho qala. Frequency e beha lebelo la di-pulse. Matla a beha boima ba ho thothomela.</value></data>
@@ -1964,6 +1966,8 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor e ka ho le letshehadi</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor e ka ho le letona</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Fapanya di-motor tsa letshehadi le tsa letona</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble e tsitsitseng</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Di-grip di bapala rumble ya papadi e le medumo e tsitsitseng, hammoho le haptics tsa yona. Ha sena se timile, ho bapala rumble ya controller ka boyona, mme e kgutsisa haptics ho grip eo motor ya yona e emeng.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Kopanya rumble ya trigger le di-motor tse kgolo</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Controller ena ha e na di-motor tsa trigger, kahoo dipapadi tse sebedisang impulse triggers tsa Xbox di ne di ke ke tsa utlwahala. Kenya channel ka nngwe ya trigger ho motor e kgolo e lehlakoreng le tshwanang.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Leka rumble</value></data>
@@ -2380,7 +2384,12 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Audio_ToneFilter_Cut" xml:space="preserve"><value>E kgaole</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Moedi wa modumo</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Bapala haptics tsa DualSense ho controller ena</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ha papadi e tsamaisa slot ena e le DualSense ya virtual e nang le modumo wa haptics o entsweng ke moqapi, bapala modumo oo ho di-actuator tsa controller ena. Steam Controller 2026 e ho PC ena le Flydigi Apex 6 Pro di bapala modumo oo ka bowona. Controller e nngwe le e nngwe e setseng e fumana medumo e nkilweng ho modumo oo, e atamelang maikutlo a moqapi empa e sa a hlahise hantle jwalo ka ha a le.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Matla a haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Cutoff ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>E boloka haptics tsa papadi ho controller ena di le ka tlase ho frequency ena. Ho 3600 Hz di bapala ka botlalo. E theole haeba o utlwa modumo wa di-grip ho feta kamoo o utlwang ho thothomela ha tsona.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Cutoff ya modumo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>E boloka medumo eo PadForge e e bapalang ho controller ena, ya yona le ya PC ena, e le ka tlase ho frequency ena, hore di-grip di thothomele ho ena le ho bapala modumo o utlwahalang. Ho ka ba 250 Hz di-actuator di qala ho utlwahala. E phahamise bakeng sa dintlha tse hlakileng haholwanyane, e theole bakeng sa ho bapala ho kgutsitseng.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Reset medumo e phahameng</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Reset moedi wa modumo</value></data>
   <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge ha e na tsela e yang ho speaker sesebedisweng se kgethilweng ka kgokahano ena. Medumo ya dimakro bakeng sa pad ena e bapala ho output ya kamehla ya sistimi.</value></data>
@@ -3159,7 +3168,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ho kgaola kgokahano ya Bluetooth ka IOCTL ya host, di-ordinal tse patilweng tsa XInput tsa ho tima le tsa bokgoni, le boleng ba kamehla ba ho thothomela ha trigger ya DualSense. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ditshupiso tsa protocol ya Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Di-tick tsa haptic tsa swipe, matla a tick le click a touchpad le hore na taelo e nngwe le e nngwe ya haptic e bapalwa ho pad efe, di-bit tsa dikonopo tsa report 0x42, taelo ya ho tima, le relay ya dongle, tse badilweng ho tswa ho libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) le SteamlessController (MIT). Ditokomane feela, ha ho khoutu ya GPL kapa AGPL e romelwang.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Di-tick tsa haptic tsa swipe, matla a tick le click a touchpad le hore na taelo e nngwe le e nngwe ya haptic e bapalwa ho pad efe, kamoo controller ya 2026 e bolokang le ho bapala molatswana wa yona wa haptics kateng, di-bit tsa dikonopo tsa report 0x42, taelo ya ho tima, le relay ya dongle, tse badilweng ho tswa ho libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) le SteamlessController (MIT). Ditokomane feela, ha ho khoutu ya GPL kapa AGPL e romelwang.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Dibopeho tse tsheletseng tsa deadzone, ka Minimuino. GFDL-1.3-or-later le GPL-3.0-or-later, tse badilweng e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -5459,4 +5468,5 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kamoo modumo ka mong o holang kateng ho tloha ho thothomeleng ho fokolang ka ho fetisisa ho isa ho ho matla ka ho fetisisa. 1 ke mola o otlolohileng. Dipalo tse tlase di matlafatsa ho thothomela ho fokolang le ho mahareng, mme di siya ho thothomela ho feletseng ho le jwalo.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset curve ya karabelo</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Rekotong, dinotlolo tsa ditlhaku le dinomoro tseo ho seng mapping, macro kapa setting e nngwe e di balang di ngolwa e le senotlolo se le seng, mme tobetso ka nngwe e ngolwa ka nako ya yona. Senotlolo se seng le se seng se setseng, le senotlolo se seng le se seng se balwang ke mapping, macro kapa setting e nngwe, se ngolwa kamoo se tobeditsweng kateng.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Beha di-effect tsa feedback ya trigger ho controller ena. Di-trigger tsa yona ha di na di-motor, kahoo grip e lehlakoreng le tshwanang e bapala effect ka nngwe: ho otla ha nngwe moo kganetso ya trigger e robehang, di-tick tse nyane ha o ntse o hula kgahlanong le kganetso, le ho thothomela ka frequency ya hona. Di-effect tsa trigger tse tswang papading ho DualSense ya virtual di bapala ka bo tsona. Disetting tsa mona di eketsa layer eo o e behang ka bowena, e sebetsang ha papadi e sa ngole.</value></data>
 </root>

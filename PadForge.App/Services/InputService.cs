@@ -2214,20 +2214,34 @@ namespace PadForge.Services
 
             // #271 item 1: per-(slot, device) persona-haptics render on the
             // actuator devices. Same low-cadence provider shape as the tone
-            // filter above (each sink re-reads at ~4 Hz).
-            PadForge.Common.Input.HapticToneService.PersonaHapticsProvider = (slotIndex, deviceGuid) =>
+            // filter above (each sink re-reads at ~4 Hz). The sink says
+            // whether its pad plays them unless told not to.
+            PadForge.Common.Input.HapticToneService.PersonaHapticsProvider = (slotIndex, deviceGuid, byDefault) =>
             {
                 if (slotIndex >= 0 && slotIndex < _mainVm.Pads.Count
                     && _mainVm.Pads[slotIndex].PerDeviceSlotConfigs.TryGetValue(deviceGuid, out var c)
                     && c != null)
                 {
-                    return (c.AudioPersonaHapticsEnabled, c.AudioPersonaHapticsGain);
+                    return (c.PlaysPersonaHaptics(byDefault), c.AudioPersonaHapticsGain);
                 }
-                return (false, 100);
+                return (byDefault, 100);
             };
 
-            // #381: per-(slot, device) low-pass cutoff for the Triton PCM
-            // haptic stream, same provider shape.
+            // What the user set for a 2026 Steam Controller's grips, same
+            // provider shape.
+            PadForge.Common.Input.HapticToneService.TritonGripSettingsProvider = (slotIndex, deviceGuid) =>
+            {
+                if (slotIndex >= 0 && slotIndex < _mainVm.Pads.Count
+                    && _mainVm.Pads[slotIndex].PerDeviceSlotConfigs.TryGetValue(deviceGuid, out var c)
+                    && c != null)
+                {
+                    return new(c.AudioHapticsTopHz, c.SteadyGripRumble, c.GripTriggerStrength);
+                }
+                return PadForge.Common.Input.TritonGripSettings.Default;
+            };
+
+            // #381: per-(slot, device) low-pass cutoff for the sounds
+            // PadForge plays on that pad's grips, same provider shape.
             PadForge.Common.Input.HapticToneService.TritonLowPassProvider = (slotIndex, deviceGuid) =>
             {
                 if (slotIndex >= 0 && slotIndex < _mainVm.Pads.Count
@@ -3309,12 +3323,16 @@ namespace PadForge.Services
                         // device's own trigger, at rest while the device is
                         // gone. The Xbox and PlayStation types gave it above,
                         // out of their two trigger rows, which no other type
-                        // has.
+                        // has. Read raw, a pad keeps SDL's own order, and
+                        // nothing says that an axis of it rests at 0, though
+                        // the triggers of every pad that has the card do.
                         if (_inputManager.SlotControllerTypes[i] is not (VirtualControllerType.Xbox or VirtualControllerType.PlayStation))
                         {
                             var own = ud?.InputState;
-                            padVm.DeviceLeftTrigger = own != null && InputManager.AxisRestsAtZero("Axis 2", ud) ? own.Axis[2] / 65535.0 : 0;
-                            padVm.DeviceRightTrigger = own != null && InputManager.AxisRestsAtZero("Axis 5", ud) ? own.Axis[5] / 65535.0 : 0;
+                            bool raw = ud?.ForceRawJoystickMode == true;
+                            var (left, right) = raw ? InputManager.TriggerAxes(ud) : (2, 5);
+                            padVm.DeviceLeftTrigger = own != null && (raw || InputManager.AxisRestsAtZero("Axis 2", ud)) ? own.Axis[left] / 65535.0 : 0;
+                            padVm.DeviceRightTrigger = own != null && (raw || InputManager.AxisRestsAtZero("Axis 5", ud)) ? own.Axis[right] / 65535.0 : 0;
                         }
                         // The device's own touchpad for the Touchpad card's
                         // live view (the sections pass of #574), read as the

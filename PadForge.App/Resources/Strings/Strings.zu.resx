@@ -1295,6 +1295,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Lungiselela imiphumela yempendulo yamathrigha ku-DualSense yangempela enikeziwe. Imiphumela yamathrigha evela emdlalweni noma ku-mod yomdlalo idluliselwa ngokuzenzakalelayo. Izilungiselelo ezilapha zengeza ungqimba olusethwe ngumsebenzisi olusebenza uma kungekho noyedwa kubo obhalayo.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Lungiselela imiphumela yempendulo yamathrigha kumathrigha aphikisayo alesi silawuli. Imiphumela yamathrigha evela emdlalweni ku-DualSense ebonakalayo noma ku-mod yomdlalo idlala ngokuzenzakalelayo. Izilungiselelo ezilapha zengeza ungqimba olusethwe ngumsebenzisi olusebenza uma kungekho noyedwa kubo obhalayo.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Lungiselela imiphumela yempendulo yamathrigha kulesi silawuli. Amathrigha aso ayadlidliza futhi awaphikisi, ngakho umphumela ngamunye udlala njengokudlidliza okulandela lokho okwenziwa umphumela: ukuqhuma lapho ithrigha liphuka khona, ukwakheka nokukhululwa komnsalo. Imiphumela yamathrigha evela emdlalweni ku-DualSense ebonakalayo noma ku-mod yomdlalo idlala ngokuzenzakalelayo. Izilungiselelo ezilapha zengeza ungqimba olusethwe ngumsebenzisi olusebenza uma kungekho noyedwa kubo obhalayo.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Lungiselela imiphumela yempendulo yamathrigha kulesi silawuli. Amathrigha aso awanawo amamoto, ngakho isibambo esisohlangothini olufanayo sidlala umphumela ngamunye: ukushaya okukodwa lapho ithrigha idedela khona, ama-tick amancane ngesikhathi udonsa ngokumelene nokumelana, nokudlidliza ngefrikhwensi ecelwa umphumela. Imiphumela yamathrigha evela emdlalweni ku-DualSense ebonakalayo idlala ngokuzenzakalelayo. Izilungiselelo ezilapha zengeza ungqimba olusethwe ngumsebenzisi olusebenza uma umdlalo ungabhali.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Izinduku</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Amathrigha</value></data>
@@ -1314,6 +1315,8 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Ukudlidliza</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Ibanga</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Amandla</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Amandla emiphumela yamathrigha</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Ukuthi izibambo ziyidlala ngamandla angakanani imiphumela yamathrigha, eyomdlalo kanye nesethwe lapha. Ku-0% azidlali nowodwa.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Imvamisa (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Akukho ukumelana. Ithrigha izwakala njengokujwayelekile.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
@@ -2927,6 +2930,8 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Imoto engakwesokunxele</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Imoto engakwesokudla</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Shintshanisa imoto engakwesokunxele nengakwesokudla</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Ukudlidliza okuzinzile</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Izibambo zidlala ukudlidliza komdlalo njengamathoni azinzile, kanye nama-haptics awo. Uma lokhu kuvaliwe, kudlala ukudlidliza kwesilawuli uqobo, futhi kuthulisa ama-haptics esibambweni esimoto yaso imile.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Faka ukudlidliza kwamathrigha ezimotweni ezinkulu</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Lesi silawuli asinazo izimoto zamathrigha, ngakho imidlalo esebenzisa ama-impulse trigger e-Xbox ibingeke izwakale. Esikhundleni salokho, faka isiteshi ngasinye sethrigha emotweni enkulu esohlangothini olufanayo.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Hlola ukudlidliza</value></data>
@@ -3533,10 +3538,12 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Wehlise nge-octave</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Umkhawulo wethoni</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Dlala ama-haptics e-DualSense kulesi silawuli</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Lapho umdlalo ulawula lesi sikhala njenge-DualSense ebonakalayo enomsindo we-haptic owenzelwe wona, dlala lelo thrakhi kuma-actuator alesi silawuli. I-Steam Controller 2026 nge-USB noma nge-dongle yayo, ne-Flydigi Apex 6 Pro, zidlala ithrakhi ngokwayo. Zonke ezinye izilawuli, ne-Steam Controller leyo nge-Bluetooth, zithola amathoni asuselwa emsindweni, asondela emizweni yomklami kunokuba ayiphinde ncamashi.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Lapho umdlalo ulawula lesi sikhala njenge-DualSense ebonakalayo enomsindo we-haptic owenzelwe wona, dlala lelo thrakhi kuma-actuator alesi silawuli. I-Steam Controller 2026 ekule PC ne-Flydigi Apex 6 Pro, zidlala ithrakhi ngokwayo. Zonke ezinye izilawuli zithola amathoni asuselwa emsindweni, asondela emizweni yomklami kunokuba ayiphinde ncamashi.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>I-gain yama-haptics</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Umkhawulo we-low-pass we-actuator</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Igcina ukusakazwa kwe-haptic kwe-Steam Controller ngaphansi kwale frikhwensi ukuze amaphedi adlidlize esikhundleni sokudlala umsindo ozwakalayo. Cishe ku-250 Hz ama-actuator aqala ukuzwakala. Yikhuphule ukuze uthole imininingwane ecijile, yehlise ukuze ukudlala kuthule kakhulu.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Ukusika kwama-haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Kugcina ama-haptics omdlalo kulesi silawuli engaphansi kwale frikhwensi. Ku-3600 Hz adlala ephelele. Yehlise uma uzwa umsindo wezibambo ngaphezu kokuzwa ukudlidliza kwazo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ukusika komsindo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Igcina imisindo i-PadForge eyidlala kulesi silawuli, eyayo neyale PC, ingaphansi kwale frikhwensi ukuze izibambo zidlidlize esikhundleni sokudlala umsindo ozwakalayo. Cishe ku-250 Hz ama-actuator aqala ukuzwakala. Yikhuphule ukuze uthole imininingwane ecijile, yehlise ukuze ukudlala kuthule kakhulu.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Amathoni angaphezu kwale frikhwensi ayasikwa noma ehliswe. Okuzenzakalelayo okungu-800 Hz kugcina ukudlidliza kwenjini nokushayisana kubamba imisindo ephakeme.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Setha kabusha amathoni aphezulu</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Setha kabusha umkhawulo wethoni</value></data>
@@ -4613,7 +4620,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Izinkomba ze-SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Izinkomba zephrothokholi ye-Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ama-tick e-haptic okuswayipha, amandla e-tick ne-click ye-touchpad nokuthi yiyiphi i-pad lapho umyalo ngamunye we-haptic udlala khona, ama-bit ezinkinobho ze-report 0x42, umyalo wokucisha, ne-relay ye-dongle, kufundwe ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Imibhalo kuphela, ayikho ikhodi ye-GPL noma ye-AGPL efakiwe.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ama-tick e-haptic okuswayipha, amandla e-tick ne-click ye-touchpad nokuthi yiyiphi i-pad lapho umyalo ngamunye we-haptic udlala khona, indlela isilawuli sika-2026 esigcina futhi esidlala ngayo ukusakaza kwaso kwama-haptics, ama-bit ezinkinobho ze-report 0x42, umyalo wokucisha, ne-relay ye-dongle, kufundwe ku-libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne-SteamlessController (MIT). Imibhalo kuphela, ayikho ikhodi ye-GPL noma ye-AGPL efakiwe.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Izimo eziyisithupha zendawo efile, ngu-Minimuino. I-GFDL-1.3-or-later ne-GPL-3.0-or-later, kufundwe njengemibhalo kuphela, ayikho ikhodi ye-GPL efakiwe.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

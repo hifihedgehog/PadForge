@@ -2028,6 +2028,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Konfigurējiet mēlīšu atgriezeniskās saites efektus piešķirtajam fiziskajam DualSense. Spēles vai spēles modifikācijas radītie mēlīšu efekti tiek pārsūtīti automātiski. Šeit esošie iestatījumi pievieno lietotāja konfigurētu slāni, kas darbojas, kad neviens no tiem neraksta efektus.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Konfigurējiet mēlīšu atgriezeniskās saites efektus šī kontrollera spēka mēlītēm. Spēles virtuālajā DualSense vai spēles modifikācijas radītie mēlīšu efekti tiek atskaņoti automātiski. Šeit esošie iestatījumi pievieno lietotāja konfigurētu slāni, kas darbojas, kad neviens no tiem neraksta efektus.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Konfigurējiet mēlīšu atgriezeniskās saites efektus šim kontrollerim. Tā mēlītes vibrē un nepretojas, tāpēc katrs efekts tiek atskaņots kā vibrācija, kas seko efekta būtībai: pēkšņs impulss, kur mēlīte atslēdzas, un pieaugums ar atlaišanu loka šāvienam. Spēles virtuālajā DualSense vai spēles modifikācijas radītie mēlīšu efekti tiek atskaņoti automātiski. Šeit esošie iestatījumi pievieno lietotāja konfigurētu slāni, kas darbojas, kad neviens no tiem neraksta efektus.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konfigurējiet mēlīšu atgriezeniskās saites efektus šajā kontrollerī. Tā mēlītēm nav motoru, tāpēc katru efektu atskaņo tās pašas puses rokturis: belzienu vietā, kur mēlīte padodas, sīkus tikšķus, kamēr velkat pret pretestību, un vibrāciju efekta frekvencē. Spēles virtuālajā DualSense radītie mēlīšu efekti tiek atskaņoti automātiski. Šeit esošie iestatījumi pievieno lietotāja konfigurētu slāni, kas darbojas, kad spēle neraksta efektus.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Sviras</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Katras sviras nejutības zonas, nejutības zonas kompensācija, jutības līknes un centra nobīdes kalibrēšana. Katra tālāk esošā sadaļa attiecas uz vienu aktīvās izvades analogo sviru. Paplašinātajos profilos var būt līdz četrām svirām. Standarta spēļu pultīm ir divas.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Mēlītes</value></data>
@@ -2059,6 +2060,8 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vairāku pozīciju vibrācija</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Diapazons</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Stiprums</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Mēlīšu efektu stiprums</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Cik spēcīgi rokturi atskaņo mēlīšu efektus, gan spēles radītos, gan šeit iestatītos. Pie 0% tie neatskaņo nevienu.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekvence (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Bez pretestības. Mēlīte darbojas kā parasti.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Pastāvīga pretestība no sākuma pozīcijas līdz pilnīgai nospiešanai. Stiprums nosaka, cik spēcīgi mēlīte spiež pretī.</value></data>
@@ -3737,6 +3740,8 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Kreisais motors</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Labais motors</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Samainīt kreiso un labo motoru</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Vienmērīga vibrācija</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Rokturi atskaņo spēles vibrāciju kā vienmērīgus toņus kopā ar spēles haptiku. Ja šis ir izslēgts, darbojas paša kontrollera vibrācija, un tā apklusina haptiku rokturī, kura motors stāv.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Pārnest mēlīšu vibrāciju uz galvenajiem motoriem</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Šim kontrollerim nav mēlīšu motoru, tāpēc spēles, kas izmanto Xbox impulsa mēlītes, nebūtu jūtamas. Tā vietā pārnesiet katru mēlītes kanālu uz tās pašas puses galveno motoru.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Pārbaudīt vibrāciju</value></data>
@@ -4421,10 +4426,12 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Pazemināt par oktāvu</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Toņu robeža</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Atskaņot DualSense haptiku šajā kontrollerī</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kad spēle vada šo slotu kā virtuālu DualSense ar izveidotu haptisko audio, šis celiņš tiek atskaņots šī kontrollera izpildmehānismos. Steam Controller 2026, kas pievienots ar USB vai savu uztvērēju, un Flydigi Apex 6 Pro atskaņo pašu celiņu. Visi citi kontrolleri, kā arī šis Steam Controller, ja pievienots ar Bluetooth, saņem no audio iegūtus toņus, kas tikai aptuveni atveido dizainera iecerēto sajūtu.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Kad spēle vada šo slotu kā virtuālu DualSense ar izveidotu haptisko audio, šis celiņš tiek atskaņots šī kontrollera izpildmehānismos. Steam Controller 2026 šajā datorā un Flydigi Apex 6 Pro atskaņo pašu celiņu. Visi citi kontrolleri saņem no audio iegūtus toņus, kas tikai aptuveni atveido dizainera iecerēto sajūtu.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Haptikas pastiprinājums</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Izpildmehānisma zemfrekvenču filtra robeža</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Uztur Steam Controller haptisko straumi zem šīs frekvences, lai paliktņi vibrētu, nevis dzirdami atskaņotu skaņu. Ap 250 Hz izpildmehānismi sāk kļūt dzirdami. Palieliniet to asākām detaļām, samaziniet klusākai darbībai.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptikas robežfrekvence</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Notur spēles haptiku šajā kontrollerī zem šīs frekvences. Pie 3600 Hz tā tiek atskaņota pilnībā. Samaziniet to, ja rokturus vairāk dzirdat nekā jūtat.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Skaņas robežfrekvence</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Uztur PadForge šajā kontrollerī atskaņotās skaņas, gan paša PadForge, gan šī datora, zem šīs frekvences, lai rokturi vibrētu, nevis dzirdami atskaņotu skaņu. Ap 250 Hz izpildmehānismi sāk kļūt dzirdami. Palieliniet to asākām detaļām, samaziniet klusākai darbībai.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Toņi virs šīs frekvences tiek nogriezti vai pazemināti. Noklusējuma 800 Hz saglabā dzinēja un triecienu vibrāciju, vienlaikus apstrādājot augstus pīkstienus.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Atiestatīt augstos toņus</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Atiestatīt toņu robežu</value></data>
@@ -5940,7 +5947,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth savienojuma pārtraukšana ar resursdatora IOCTL, slēptās XInput izslēgšanas un iespēju funkciju kārtas numuri un DualSense mēlīšu vibrācijas noklusējumi. Izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller protokola atsauces</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pavilkšanas haptikas klikšķi, skārienpaliktņa klikšķa un nospiešanas pastiprinājumi, panelis, kurā atskaņo katru haptikas komandu, ziņojuma 0x42 pogu biti, izslēgšanas komanda un uztvērēja retranslācija, iegūti no libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) un SteamlessController (MIT). Tikai dokumentācija, GPL vai AGPL kods netiek izplatīts.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pavilkšanas haptikas klikšķi, skārienpaliktņa klikšķa un nospiešanas pastiprinājumi, panelis, kurā atskaņo katru haptikas komandu, kā 2026. gada kontrolleris glabā un atskaņo savu haptikas straumi, ziņojuma 0x42 pogu biti, izslēgšanas komanda un uztvērēja retranslācija, iegūti no libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) un SteamlessController (MIT). Tikai dokumentācija, GPL vai AGPL kods netiek izplatīts.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Sešas nejutības zonu formas, autors Minimuino. GFDL-1.3-or-later un GPL-3.0-or-later, izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

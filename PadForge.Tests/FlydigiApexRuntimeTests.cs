@@ -205,12 +205,12 @@ namespace PadForge.Tests
             var offSince = new long[2];
             var effect = new byte[11];
             effect[0] = 0x21;
-            Assert.True(UserEffectsDispatcher.FlydigiTakesInbound(external, offSince, 0, effect, true, 1000, out bool held));
+            Assert.True(UserEffectsDispatcher.TakesInboundTrigger(external, offSince, 0, effect, true, 1000, out bool held));
             Assert.False(held);
             var off = new byte[11];
-            Assert.False(UserEffectsDispatcher.FlydigiTakesInbound(external, offSince, 0, off, true, 1010, out held));
+            Assert.False(UserEffectsDispatcher.TakesInboundTrigger(external, offSince, 0, off, true, 1010, out held));
             Assert.True(held);
-            Assert.False(UserEffectsDispatcher.FlydigiTakesInbound(external, offSince, 0, off, true, 1010 + UserEffectsDispatcher.FlydigiOffHoldMs, out held));
+            Assert.False(UserEffectsDispatcher.TakesInboundTrigger(external, offSince, 0, off, true, 1010 + UserEffectsDispatcher.TriggerOffHoldMs, out held));
             Assert.False(held);
             Assert.False(external[0]);
         }

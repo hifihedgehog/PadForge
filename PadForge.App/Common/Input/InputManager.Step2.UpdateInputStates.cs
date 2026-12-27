@@ -256,6 +256,9 @@ namespace PadForge.Common.Input
                     // takes the triggers' real positions, which a bow, a zone
                     // curve and the Apex 6 Pro's renderer follow.
                     PadForge.Common.Input.Flydigi.FlydigiApexService.OnPolled(ud, rawState);
+                    // A 2026 Steam Controller's grips play trigger effects,
+                    // which follow its triggers too.
+                    HapticToneService.OnPolled(ud, rawState);
                     if (Ds5WriteTrace.Enabled && ud.VendorId == 0x054C && newState.Accel != null)
                         Ds5WriteTrace.Sample(ud.InstanceGuid, ud.InstanceName, newState.Accel);
                     if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Publish);
@@ -504,11 +507,11 @@ namespace PadForge.Common.Input
         /// triggers take the steering resistance, from the 250 ms snapshot.</summary>
         private int _dualSenseSlotMask;
 
-        /// <summary>Whether a pad on the slot takes the steering resistance on
-        /// its triggers: a DualSense, or a Flydigi pad the slot's last effects
-        /// pass drove. Poll thread.</summary>
+        /// <summary>Whether a pad on the slot may take the steering resistance
+        /// on its triggers: a DualSense, or a pad the slot's last effects pass
+        /// handed trigger effects to. Poll thread.</summary>
         private bool SlotShowsSteeringResistance(int padIndex)
-            => (_dualSenseSlotMask & (1 << padIndex)) != 0 || UserEffectsDispatcher.SlotHasFlydigi(padIndex);
+            => (_dualSenseSlotMask & (1 << padIndex)) != 0 || UserEffectsDispatcher.SlotHasTriggerEffectPad(padIndex);
 
         /// <summary>Whether the slot's steering resistance force changed on
         /// this poll pass or within <see cref="SteeringResistanceHoldMs"/>

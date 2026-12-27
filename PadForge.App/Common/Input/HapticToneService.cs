@@ -13,7 +13,8 @@ namespace PadForge.Common.Input
     /// <summary>
     /// Plays macro sounds as HD-haptic TONES through Nintendo Switch HD Rumble
     /// (Joy-Con L/R, Switch Pro) and the Steam Controller 2015 haptic actuator
-    /// (issue #147). The Valve/Nintendo analogue of the Sony speaker path
+    /// (issue #147), and as samples on grips that take them. The Valve/Nintendo
+    /// analogue of the Sony speaker path
     /// (<see cref="AudioPassthroughService"/>) and the Wii speaker path
     /// (<see cref="WiiSpeakerService"/>): a controller assigned to a slot becomes
     /// an output sink whose <see cref="Sink.MacroMixer"/> is returned to
@@ -24,12 +25,17 @@ namespace PadForge.Common.Input
     /// and amplitude frame in output report 0x03 (SINPUT-LIB-HID
     /// sinput_lib_protocol.c:490-526), which SDL's SInput driver never sends.
     ///
-    /// Fidelity ceiling, stated up front: a Switch HD Rumble coil and a Steam
-    /// Controller actuator are single LRAs, so they play a TONE with an amplitude
-    /// envelope, not PCM. Beeps, alerts, and melodic cues land. Speech and music
-    /// do not. The macro mix is reduced per rumble tick to one (dominant
+    /// Fidelity ceiling, stated up front: a Switch HD Rumble coil and a 2015
+    /// Steam Controller actuator are single LRAs, so they play a TONE with an
+    /// amplitude envelope, not PCM. Beeps, alerts, and melodic cues land. Speech
+    /// and music do not. The macro mix is reduced per rumble tick to one (dominant
     /// frequency, amplitude) by <see cref="HapticToneReducer"/> and encoded by
     /// <see cref="HapticToneEncoder"/> to each device's wire bytes.
+    ///
+    /// Two pads have grips that play samples, and there the mix arrives whole:
+    /// the 2026 Steam Controller, whose half of this service is in
+    /// HapticToneService.Triton.cs, and the Flydigi Apex 6 Pro
+    /// (<see cref="StreamFlydigiPcmTick"/>).
     ///
     /// Why raw HID (SDL is amplitude-only): the bundled SDL fork's Switch and
     /// Steam drivers hard-code the rumble carrier and vary only amplitude
@@ -63,7 +69,7 @@ namespace PadForge.Common.Input
     /// hypothesis-under-test until a Joy-Con / Pro / Steam controller validates
     /// them.
     /// </summary>
-    internal static class HapticToneService
+    internal static partial class HapticToneService
     {
         private const ushort NintendoVid = 0x057E;
         private const ushort ValveVid = 0x28DE;
@@ -150,6 +156,16 @@ namespace PadForge.Common.Input
         /// group, mirrors the Sony/Wii speaker checks).</summary>
         public static bool DeviceHasHaptics(Engine.Data.UserDevice ud) => FamilyOf(ud) != Family.None;
 
+        /// <summary>A 2026 Steam Controller, on this PC or a linked one. It
+        /// plays a game's own haptics unless told not to.</summary>
+        internal static bool IsSteamController2026(Engine.Data.UserDevice ud) => FamilyOf(ud) == Family.Steam2026;
+
+        /// <summary>A 2026 Steam Controller of this PC, whose grips take what
+        /// <see cref="TritonGrips"/> makes for them. A linked PC's pad gets
+        /// tones from here.</summary>
+        internal static bool HasSampledGrips(Engine.Data.UserDevice ud)
+            => IsSteamController2026(ud) && !RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath);
+
         // ── High-tone filter (#202) ─────────────────────
         // Resolved per (slot, device) by InputService from the same
         // per-device configs as the mirror toggle. Each sink re-reads its
@@ -163,16 +179,21 @@ namespace PadForge.Common.Input
 
         /// <summary>#271 item 1: per-(slot, device) persona-haptics render.
         /// (Enabled, GainPct). When enabled, the slot's virtual-DualSense
-        /// authored haptic audio (persona UAC channels 3/4) feeds this
-        /// sink's mixer and renders through the sink's chain: the mono tone
-        /// reducer on a tone sink, the PCM stream (PcmSource) on a
-        /// PcmCapable sink. Read at the
-        /// sink's ~4 Hz config cadence, like the tone filter above.</summary>
-        public static Func<int, Guid, (bool Enabled, int GainPct)> PersonaHapticsProvider { get; set; }
+        /// authored haptic audio (persona UAC channels 3/4) plays on this
+        /// sink: as it is on a 2026 Steam Controller's grips
+        /// (<see cref="TritonGrips"/>), and elsewhere through the sink's
+        /// mixer, to the grip samples (PcmSource) of a PcmCapable sink or the
+        /// mono tone reducer of any other. Read at the sink's ~4 Hz config
+        /// cadence, like the tone filter above. The third argument says
+        /// whether the pad plays the track unless told not to, which a 2026
+        /// Steam Controller does.</summary>
+        public static Func<int, Guid, bool, (bool Enabled, int GainPct)> PersonaHapticsProvider { get; set; }
 
         /// <summary>#381: per-(slot, device) low-pass cutoff in Hz for the
-        /// Triton PCM haptic stream, default 250 (the requester's
-        /// hardware-measured audibility threshold, deliberately tunable).
+        /// sounds PadForge plays on a 2026 Steam Controller's grips, its own
+        /// and the PC's, default 250 (the requester's hardware-measured
+        /// audibility threshold, deliberately tunable). A game's own haptics
+        /// have their own (<see cref="TritonGripSettings.HapticsTopHz"/>).
         /// Same low-cadence provider shape as the tone filter: each sink
         /// re-reads at ~4 Hz on its own stream thread.</summary>
         public static Func<int, Guid, int> TritonLowPassProvider { get; set; }
@@ -389,6 +410,7 @@ namespace PadForge.Common.Input
                         s.TestHz = freqHz;
                         s.TestUntilMs = Environment.TickCount64 + durationMs;
                         s.SteamOn = false;   // force the override's first tick to re-arm at 880
+                        s.Grips?.Wake();
                         found = true;
                     }
             }
@@ -418,6 +440,7 @@ namespace PadForge.Common.Input
                     if (bit == 1) s.PulseAmpLeft = Math.Max(s.PulseAmpLeft, amplitude);
                     else s.PulseAmpRight = Math.Max(s.PulseAmpRight, amplitude);
                     Interlocked.Or(ref s.PulsePendingSides, bit);
+                    s.Grips?.Wake();
                 }
             }
         }
@@ -441,6 +464,7 @@ namespace PadForge.Common.Input
                     if (bit == 1) s.ClickAmpLeft = Math.Max(s.ClickAmpLeft, amplitude);
                     else s.ClickAmpRight = Math.Max(s.ClickAmpRight, amplitude);
                     Interlocked.Or(ref s.ClickPendingSides, bit);
+                    s.Grips?.Wake();
                 }
             }
         }
@@ -470,6 +494,7 @@ namespace PadForge.Common.Input
                                 if (!CanReuseTransport(sink, FamilyOf(ud), ud.DevicePath, source, gamepad)) continue;
                                 RefreshSinkConnection(sink, ud, source, FamilyOf(ud), ud.DevicePath, gamepad);
                                 Volatile.Write(ref sink.RemoteRequest, request);
+                                sink.Grips?.Wake();
                                 found = true;
                             }
                     }
@@ -528,6 +553,7 @@ namespace PadForge.Common.Input
                         {
                             RefreshSinkConnection(existing, ud, current.Source, FamilyOf(ud), ud.DevicePath, current.Source?.GamepadHandle ?? IntPtr.Zero);
                             Volatile.Write(ref existing.RemoteRequest, current);
+                            existing.Grips?.Wake();
                         }
                 });
                 return;
@@ -685,16 +711,6 @@ namespace PadForge.Common.Input
             // 40 ms cadence instead of retrying per tick (the flood-wedge
             // hazard the cap exists for). Cleared on a successful arm.
             public bool ArmRetryPending;
-            // #381 PCM twin of ArmRetryPending: TickCount64 stamp of the
-            // last failed 0x86 arm burst, zero once an arm lands. The tick
-            // refuses a new arm for PcmArmRetryGapMs after a failure. An
-            // arm is four writes plus a 10 ms settle, so a per-tick retry
-            // against a refusing device was up to five bursts and five
-            // FAILED lines per idle wake (F14).
-            public long PcmArmRetryMs;
-            // Edge latch for the PCM arm failure log: one FAILED line when
-            // a streak starts, one "arm ok" line when it ends.
-            public bool PcmArmFailing;
 
             public long LastContentMs = long.MinValue / 2;
 
@@ -803,38 +819,29 @@ namespace PadForge.Common.Input
             public int ClickPendingSides;
             public float ClickAmpLeft, ClickAmpRight;
 
-            // ── #381 Triton native PCM stream lane ──
-            // Wired (0x1302) and dongle (0x1304/0x1305) Tritons stream
-            // the actuator mix as real PCM through output reports
-            // 0x86/0x88 instead of reducing it to a dominant tone. All
-            // state below is stream-thread only.
+            // ── The 2026 Steam Controller's grips ──
+            // Set before the sink's thread starts, for a pad whose grips may
+            // play samples (HapticToneService.Triton.cs). Cleared under the
+            // service lock when it turns out that this one plays none, and
+            // the thread goes on with the tone loop.
+            public volatile TritonGrips Grips;
+
+            // ── #586 Flydigi Apex 6 Pro grip lane ──
+            // Its grips are voice coils that take samples through the
+            // session PadForge has with the pad. All state below is
+            // stream-thread only.
             public bool PcmCapable;
-            public bool PcmMuLaw;
             public bool PcmArmed;
             /// <summary>The Flydigi session told the grips are wanted. A
             /// session opened in its place starts with them not wanted.</summary>
             public object PcmArmedFor;
             public ISampleProvider PcmSource;
-            public TritonPcmLowPassProvider PcmFilter;
             public long PcmLastContentMs;
-            public int PcmCfgHz = 250;
             public float PcmSynthPhase;
-            public float PcmPulseEnvLeft, PcmPulseEnvRight;
-            public float PcmPulsePhaseLeft, PcmPulsePhaseRight;
-            public int PcmInputMode;
-            public float PcmInputHz;
-            public float PcmInputAmp;
             public float[] PcmFloatBuf;
-            // #586: the Apex 6 Pro's grip samples waiting to fill a block of
-            // eight. Stream-thread only.
+            // Grip samples waiting to fill a block of eight.
             public sbyte[] GripLeft, GripRight;
             public int GripCount;
-            public short[] PcmPending;
-            public int PcmPendingCount;
-            public byte[] PcmPktScratch;
-            public TritonPcmWriteRing PcmRing;
-            public long PcmDropCount;
-            public long PcmDiagLastMs;
 
             // ── #371 follow-up: idle catch-up drain (stream thread) ──
             // The idle loop reads one 10 ms mixer block per ~16 ms
@@ -1114,13 +1121,13 @@ namespace PadForge.Common.Input
             return found;
         }
 
-        private static (int outLen, int featLen) QueryReportLens(IntPtr h)
+        private static (int outLen, int featLen, int inLen) QueryReportLens(IntPtr h)
         {
-            if (!HidD_GetPreparsedData(h, out IntPtr pp) || pp == IntPtr.Zero) return (0, 0);
+            if (!HidD_GetPreparsedData(h, out IntPtr pp) || pp == IntPtr.Zero) return (0, 0, 0);
             try
             {
-                if (HidP_GetCaps(pp, out HIDP_CAPS caps) < 0) return (0, 0);
-                return (caps.OutputReportByteLength, caps.FeatureReportByteLength);
+                if (HidP_GetCaps(pp, out HIDP_CAPS caps) < 0) return (0, 0, 0);
+                return (caps.OutputReportByteLength, caps.FeatureReportByteLength, caps.InputReportByteLength);
             }
             finally { HidD_FreePreparsedData(pp); }
         }
@@ -1137,7 +1144,9 @@ namespace PadForge.Common.Input
                 {
                     if (s.Slot != slot) continue;
                     if (deviceFilter.HasValue && s.DeviceGuid != deviceFilter.Value) continue;
-                    if (s.MacroMixer != null) list.Add(s.MacroMixer);
+                    if (s.MacroMixer == null) continue;
+                    s.Grips?.ExpectSound();
+                    list.Add(s.MacroMixer);
                 }
             }
             return list;
@@ -1228,8 +1237,9 @@ namespace PadForge.Common.Input
 
         /// <summary>HM pacing-thread entry (#271 item 1): pushes one persona
         /// window's haptic channel pairs into every persona-enabled sink on
-        /// the slot. The mask check makes the all-off case one volatile
-        /// read.</summary>
+        /// the slot that plays them as tones. Grips that play samples get
+        /// theirs from <see cref="SubmitGripHaptics"/>. The mask check makes
+        /// the all-off case one volatile read.</summary>
         public static void SubmitPersonaHaptics(int slot, ReadOnlySpan<byte> pcm, int stride, int lOff, int rOff)
         {
             if (slot < 0 || slot >= 32) return;
@@ -1242,8 +1252,10 @@ namespace PadForge.Common.Input
             lock (_lock)
             {
                 foreach (var s in _sinks)
-                    if (s.Slot == slot && s.PersonaOn && s.PersonaBuf != null)
-                        try { s.PersonaBuf.AddSamples(scratch, 0, pairs * 4); } catch { }
+                {
+                    if (s.Slot != slot || !s.PersonaOn || s.PersonaBuf == null) continue;
+                    try { s.PersonaBuf.AddSamples(scratch, 0, pairs * 4); } catch { }
+                }
             }
         }
 
@@ -1648,10 +1660,12 @@ namespace PadForge.Common.Input
         {
             IntPtr h = IntPtr.Zero;
             IntPtr h2 = IntPtr.Zero;
+            TritonPcmFormat[] gripFormats = null;
+            int inputLen = 0;
             try
             {
                 // The 2026 Triton is driven directly, like every other device:
-                // its tone is an OUTPUT report (0x83 LFO tone), which SDL's Steam
+                // its samples and tones are OUTPUT reports, which SDL's Steam
                 // effect API does not forward (it only sends FEATURE reports). The
                 // old "route through SDL, no raw handle" path was built on the
                 // belief that a second BT handle caused the ~985 Hz poll dip; that
@@ -1700,14 +1714,15 @@ namespace PadForge.Common.Input
                         IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, IntPtr.Zero);
                     if (h == INVALID || h == IntPtr.Zero) return false;
 
-                    var (capOut, capFeat) = QueryReportLens(h);
+                    (int capOut, int capFeat, inputLen) = QueryReportLens(h);
                     s.OutLen = capOut > 0 ? capOut : 64;
                     s.FeatLen = capFeat > 0 ? capFeat : 65;
 
                     if (s.Family == Family.Steam2026)
                     {
-                        // Transport split by PID, each half owner-verified on
-                        // hardware (2026-07-26/27 captures):
+                        // How each connection takes a report, which is also
+                        // how its tones go out. Split by PID, each half
+                        // owner-verified on hardware (2026-07-26/27 captures):
                         //
                         // BLE (0x1303): SET_REPORT (HidD_SetOutputReport) with
                         // the phase-locked back-to-back burst -- the 3.6.1
@@ -1750,13 +1765,12 @@ namespace PadForge.Common.Input
                         s.UseWriteFile = usbTriton || puckTriton;
                         s.TritonPinWriteFile = usbTriton || puckTriton;
                         s.TritonSerialLane = usbTriton || puckTriton;
-                        // #381: the same two transports carry the PCM
-                        // stream. BLE (0x1303) stays on the 0x83 tone lane:
-                        // no reference sustains full-rate PCM over direct
-                        // BLE (only live-haptics tries it at reduced rates
-                        // it marks experimental).
-                        s.PcmCapable = usbTriton || puckTriton;
-                        s.PcmMuLaw = puckTriton;
+                        // The grips play samples on each of them, in the
+                        // formats it has room for, best first (#381). The
+                        // tones are for a pad that takes none.
+                        gripFormats = usbTriton ? [TritonPcmFormat.Cable]
+                            : puckTriton ? [TritonPcmFormat.Puck, TritonPcmFormat.PuckNarrow]
+                            : [TritonPcmFormat.Bluetooth];
                         PadForge.Engine.SdlDiagLog.WriteLine(
                             $"HAPTICDIAG triton-build usb={(usbTriton ? 1 : 0)} puck={(puckTriton ? 1 : 0)} outlenCaps={capOut} featCaps={capFeat} path-tail={(path != null && path.Length > 24 ? path.Substring(path.Length - 24) : path)}");
                     }
@@ -1777,10 +1791,7 @@ namespace PadForge.Common.Input
                     // stands for the pad being there, the rule every family
                     // here follows: a pad that does not open gets no sink.
                     if (s.Family == Family.FlydigiApex6)
-                    {
                         s.PcmCapable = true;
-                        s.PcmCfgHz = FlydigiLowPassHz;
-                    }
 
                     if (IsJoyConGen1(s.Family))
                     {
@@ -1815,18 +1826,15 @@ namespace PadForge.Common.Input
                     // write (HidD_SetFeature, report id 0x00) is self-contained.
                 }
 
-                // #381: PCM-capable Tritons read the STEREO mixer through
-                // a Butterworth low-pass and the same sinc resampler,
-                // bypassing the mono reduction entirely. Only one chain is
+                // The Apex 6 Pro's grips read the STEREO mixer through a
+                // Butterworth low-pass and the same sinc resampler, bypassing
+                // the mono reduction entirely, and a 2026 Steam Controller's
+                // through a chain of its own (GripSounds). Only one chain is
                 // ever read at runtime (the stream loop branches), so the
                 // pull-model single-reader rule holds.
-                TritonPcmLowPassProvider pcmLp = null;
-                ISampleProvider pcmSrc = null;
-                if (s.PcmCapable)
-                {
-                    pcmLp = new TritonPcmLowPassProvider(s.MacroMixer, s.PcmCfgHz);
-                    pcmSrc = new SincResamplingSampleProvider(pcmLp, ReduceRate);
-                }
+                ISampleProvider pcmSrc = s.PcmCapable
+                    ? new SincResamplingSampleProvider(new TritonPcmLowPassProvider(s.MacroMixer, FlydigiLowPassHz), ReduceRate)
+                    : null;
 
                 var mono = new StereoToMonoSampleProvider(s.MacroMixer) { LeftVolume = 0.5f, RightVolume = 0.5f };
                 // Sinc mode, not NAudio's stock wrapper: the stock IIR
@@ -1844,9 +1852,13 @@ namespace PadForge.Common.Input
                         s.PairSecondHandle = h2;
                         h2 = IntPtr.Zero;
                         s.MonoSource = resampled;
-                        s.PcmFilter = pcmLp;
                         s.PcmSource = pcmSrc;
                         s.Reducer = new HapticToneReducer(ReduceRate);
+                        if (gripFormats != null)
+                        {
+                            s.Grips = new TritonGrips(s, gripFormats, inputLen);
+                            ListGrips();
+                        }
                         s.Running = true;
                         s.Thread = new Thread(() => StreamLoop(s)) { IsBackground = true, Name = "PadForge HD Haptic" };
                         s.Thread.Start();
@@ -1873,6 +1885,7 @@ namespace PadForge.Common.Input
             try { StopMirror(s); } catch { }
             try { DetachPersonaInput(s); } catch { }
             s.Running = false;
+            s.Grips?.Wake();
             // The note-off and handle close run UNCONDITIONALLY. The old
             // gate skipped both when the stream thread failed to join
             // within 3 s, which left the last sustained note (0x8F
@@ -1897,21 +1910,15 @@ namespace PadForge.Common.Input
                     {
                         case Family.Steam: SteamStop(s); break;     // 2015: classic 0x8f feature stop (both haptics)
                         case Family.Steam2026:
-                            // Fence FIRST (C18, F15): a stream tick still
-                            // in flight after a timed-out Join must not
-                            // re-arm the 0x83 lane past TritonStop, and
-                            // must not re-enable the PCM stream past the
-                            // 0x86 disable pair below. TritonSend and
-                            // ArmTritonPcm both read TornDown. The
-                            // teardown's own writes bypass the fence:
-                            // TritonStop through TritonSendCore, and the
-                            // #381 DisarmTritonPcm through HidOutputWrite,
-                            // both while the handle is still live.
+                            // Fence FIRST (C18, F15): a thread still at work
+                            // after a timed-out Join must not start a tone
+                            // past TritonStop, nor the stream past its end
+                            // below. TritonSend and the grips both read
+                            // TornDown. The teardown's own writes bypass the
+                            // fence, while the handle is still live.
                             s.TornDown = true;
-                            if (s.PcmArmed)
-                                try { DisarmTritonPcm(s); } catch { }
-                            try { s.PcmRing?.Dispose(); } catch { }
-                            TritonStop(s); // 0x83 stop on the lane's actuator set
+                            if (s.Grips is { } grips) grips.Close();
+                            else TritonStop(s); // 0x83 stop on the lane's actuator set
                             break;
                         case Family.SteamDeck:                       // Deck: 0x8F note-off on both haptics (same as 2015)
                             SteamFeatureWrite(s, HapticToneEncoder.EncodeSteamClassic(0f, 0.0, haptic: 0));
@@ -1965,6 +1972,12 @@ namespace PadForge.Common.Input
             s.PairPrimaryPath = null;
             s.PairSecondPath = null;
             s.MonoSource = null;
+            if (s.Grips != null)
+                lock (_lock)
+                {
+                    s.Grips = null;
+                    ListGrips();
+                }
         }
 
         // One benign overlapped WriteFile (a neutral rumble packet) to learn
@@ -2185,7 +2198,7 @@ namespace PadForge.Common.Input
             if (h2 == INVALID || h2 == IntPtr.Zero) return IntPtr.Zero;
             try
             {
-                var (capOut, _) = QueryReportLens(h2);
+                var (capOut, _, _) = QueryReportLens(h2);
                 s.PairSecondOutLen = capOut > 0 ? capOut : 64;
                 s.PairSecondUseWriteFile = ProbeWriteFile(h2, s.PairSecondOutLen);
                 // Same NFC-armed guard as the primary init above (#248 audit).
@@ -2298,31 +2311,6 @@ namespace PadForge.Common.Input
             s.SteamOn = false;
         }
 
-        // ── #381 Triton native PCM stream lane ─────────────────────────
-        //    Wired and dongle Tritons carry the actuator mix as real PCM
-        //    (reports 0x86/0x88, verified against TritonLib, the
-        //    live-haptics tool, sc2ds, and the steam-controller-stuff
-        //    firmware tables). The mix is the same MacroMixer every
-        //    source already feeds, so persona haptics, sound macros, and
-        //    the system-audio mirror all ride the stream and nothing is
-        //    silenced by it: the requester's exclusive-ownership
-        //    limitation dissolves into mixing. The stream is fed
-        //    CONTINUOUSLY while armed, silence included, because the
-        //    firmware's underrun recovery can itself fail (fwstrings
-        //    3849-3854); the idle teardown bounds the cost.
-
-        internal const int PcmFramesPerTick = 80;     // 10 ms at 8 kHz, sizes the write ring (F18 test)
-        private const int PcmHangoverMs = 2000;       // idle teardown, re-arm is ~12 ms
-        private const int PcmPendingCapFrames = 320;  // 40 ms backlog cap, drop-oldest
-        private const float PcmPulseHz = 160f;        // swipe tick pitch
-        internal const int PcmArmRetryGapMs = 250;    // wait after a failed arm, the arm itself sleeps 10 ms (F14)
-
-        /// <summary>The PCM arm retry gate (F14): true when no arm has
-        /// failed yet (stamp zero) or the last failure is at least
-        /// PcmArmRetryGapMs old. Pure, unit-tested directly.</summary>
-        internal static bool ShouldRetryPcmArm(long nowMs, long lastFailMs)
-            => lastFailMs == 0 || nowMs - lastFailMs >= PcmArmRetryGapMs;
-
         // ── #371 follow-up: idle catch-up drain ──
         // At idle the loop reads one 10 ms block per ~16 ms wake (the
         // coarse timer rounds Thread.Sleep(15) up), so a producer that
@@ -2330,12 +2318,11 @@ namespace PadForge.Common.Input
         // third. PersonaBuf then climbs to its 250 ms cap in under a
         // second (the requester's follow-up measurement in discussion
         // #371), and every new haptic onset queues behind that stale
-        // audio where the downstream PcmPending cap can never reach it.
-        // The MirrorBuf has the identical shape at 500 ms. The drain
+        // audio. The MirrorBuf has the identical shape at 500 ms. The drain
         // keeps every wall-clock-fed buffer at one tick of depth by
         // consuming extra blocks on each idle wake, bounded per wake so
         // a post-suspend backlog recovers in a few wakes without a read
-        // storm. Blocks are never discarded blind: the PCM drain runs
+        // storm. Blocks are never discarded blind: the grip drain runs
         // the full tick (audibility, arm, submit), and the mono drain
         // peak-checks and marks content, so an onset buried in backlog
         // starts the stream at most one block late.
@@ -2379,178 +2366,23 @@ namespace PadForge.Common.Input
                 if (sink.TestUntilMs > now || (request != null && request.UntilMs > now && request.IsCurrent))
                     return (false, false);
                 if (sink.Handle == IntPtr.Zero) return (false, false);
-                return (true, sink.Family == Family.FlydigiApex6
-                    ? StreamFlydigiPcmTick(sink, 0f, 0f, testActive: false, remoteActive: false, now)
-                    : StreamTritonPcmTick(sink, 0f, 0f, testActive: false, remoteActive: false, now));
+                return (true, StreamFlydigiPcmTick(sink, 0f, 0f, testActive: false, remoteActive: false, now));
             }
-        }
-
-        private static bool StreamTritonPcmTick(Sink s, float toneHz, float amp,
-            bool testActive, bool remoteActive, long nowMs)
-        {
-            if (s.PcmSource == null) return false;
-            s.PcmFloatBuf ??= new float[PcmFramesPerTick * 2];
-            s.PcmPending ??= new short[PcmPendingCapFrames * 2];
-            s.PcmPktScratch ??= new byte[Engine.Haptics.TritonPcmEncoder.PacketLength];
-            var f = s.PcmFloatBuf;
-            int inputMode = testActive ? 1 : remoteActive ? 2 : 0;
-            float inputHz = inputMode == 0 ? 0f : Math.Clamp(toneHz, 1f, 3900f);
-            float inputAmp = inputMode == 0 ? 0f : Math.Clamp(amp, 0f, 1f);
-            if (s.PcmInputMode != inputMode || s.PcmInputHz != inputHz || s.PcmInputAmp != inputAmp)
-            {
-                // Pending samples have not reached the writer. A new control
-                // must not submit samples prepared for the preceding one.
-                s.PcmPendingCount = 0;
-                s.PcmSynthPhase = 0f;
-            }
-            s.PcmInputMode = inputMode;
-            s.PcmInputHz = inputHz;
-            s.PcmInputAmp = inputAmp;
-
-            bool audible;
-            if (testActive || remoteActive)
-            {
-                // Direct lanes render as a synthesized sine: with a PCM
-                // wire there is no reason to leave the stream for 0x83,
-                // and a clean sine beats a re-detected tone. amp arrives
-                // slot-volume scaled by the shared tick body.
-                float hz = Math.Clamp(toneHz, 1f, 3900f);
-                float step = (float)(2 * Math.PI * hz / Engine.Haptics.TritonPcmEncoder.SampleRate);
-                float a = Math.Clamp(amp, 0f, 1f);
-                for (int i = 0; i < PcmFramesPerTick; i++)
-                {
-                    float v = a * (float)Math.Sin(s.PcmSynthPhase);
-                    s.PcmSynthPhase += step;
-                    f[i * 2] = v;
-                    f[i * 2 + 1] = v;
-                }
-                if (s.PcmSynthPhase > 64f) s.PcmSynthPhase %= (float)(2 * Math.PI);
-                audible = a > 0.02f;
-            }
-            else
-            {
-                int got = 0;
-                try { got = s.PcmSource.Read(f, 0, f.Length); } catch { }
-                for (int i = got; i < f.Length; i++) f[i] = 0f;
-                // On-controller sinks own their loudness (the tone lane's
-                // slot-volume contract), applied per sample here.
-                float vol = Math.Clamp(SoundMacroService.GetSlotVolume(s.Slot) / 100f, 0f, 1f);
-                float peak = 0f;
-                for (int i = 0; i < f.Length; i++)
-                {
-                    float v = f[i] * vol;
-                    f[i] = v;
-                    if (v < 0f) v = -v;
-                    if (v > peak) peak = v;
-                }
-                audible = peak > 0.002f;
-                s.PcmSynthPhase = 0f;
-            }
-
-            // Each side keeps its own amplitude, phase, and decay. A
-            // touchpad tick or click plays here but is not the stream's
-            // content, which alone keeps the stream armed, so the pad's own
-            // effects return 2 s after that content ends (#622).
-            AddPcmPulse(f, 0, ref s.PcmPulseEnvLeft, ref s.PcmPulsePhaseLeft);
-            AddPcmPulse(f, 1, ref s.PcmPulseEnvRight, ref s.PcmPulsePhaseRight);
-
-            if (audible) s.PcmLastContentMs = nowMs;
-            bool want = testActive || (nowMs - s.PcmLastContentMs) < PcmHangoverMs;
-
-            if (want && !s.PcmArmed)
-            {
-                // A failed arm waits PcmArmRetryGapMs before the next
-                // attempt, the PCM twin of the 0x83 lane's ArmRetryPending
-                // cadence (F14). The stamp is set here on failure and
-                // cleared by ArmTritonPcm when an arm lands.
-                if (!ShouldRetryPcmArm(nowMs, s.PcmArmRetryMs)) return false;
-                if (!ArmTritonPcm(s))
-                {
-                    s.PcmArmRetryMs = nowMs;
-                    return false;
-                }
-            }
-            if (!want)
-            {
-                if (s.PcmArmed) DisarmTritonPcm(s);
-                return false;
-            }
-
-            // s16 into the pending buffer. The cap drops OLDEST frames so
-            // a stall degrades to a bounded skip, never growing latency
-            // (the requester's Puck backlog finding, kept as the safety
-            // valve behind the overlapped ring).
-            int space = s.PcmPending.Length - s.PcmPendingCount;
-            if (space < f.Length)
-            {
-                int dropShorts = f.Length - space;
-                Array.Copy(s.PcmPending, dropShorts, s.PcmPending, 0, s.PcmPendingCount - dropShorts);
-                s.PcmPendingCount -= dropShorts;
-                s.PcmDropCount += dropShorts / 2;
-            }
-            for (int i = 0; i < f.Length; i++)
-                s.PcmPending[s.PcmPendingCount + i] = Engine.Haptics.TritonPcmEncoder.FloatToS16(f[i]);
-            s.PcmPendingCount += f.Length;
-
-            // Submit whole packets through the overlapped ring: up to
-            // TritonPcmWriteRing.Slots in flight, so the USB stack fills
-            // every interrupt slot and cadence is not bound by per-write
-            // completion latency. A ring whose events would not create is
-            // refused at construction (F16): the stream is disabled again
-            // and this sink falls back to the 0x83 tone lane instead of
-            // streaming into a ring that can never reclaim its slots.
-            if (s.PcmRing == null)
-            {
-                try { s.PcmRing = new TritonPcmWriteRing(s.OutLen); }
-                catch (InvalidOperationException ex)
-                {
-                    PadForge.Engine.SdlDiagLog.WriteLine(
-                        $"TRITONPCM ring FAILED slot={s.Slot} {ex.Message}, falling back to 0x83");
-                    if (s.PcmArmed) DisarmTritonPcm(s);
-                    s.PcmCapable = false;
-                    return false;
-                }
-            }
-            int fpp = Engine.Haptics.TritonPcmEncoder.FramesPerPacket(s.PcmMuLaw);
-            int consumed = 0;
-            while (s.PcmPendingCount - consumed >= fpp * 2)
-            {
-                Engine.Haptics.TritonPcmEncoder.EncodeStereoPacketInto(
-                    s.PcmPktScratch,
-                    new ReadOnlySpan<short>(s.PcmPending, consumed, fpp * 2),
-                    fpp, s.PcmMuLaw);
-                bool submitted = PcmPacketWriter != null
-                    ? PcmPacketWriter(s.Handle, s.PcmPktScratch)
-                    : s.PcmRing.TrySubmit(s.Handle, s.PcmPktScratch);
-                if (!submitted) break;
-                consumed += fpp * 2;
-            }
-            if (consumed > 0)
-            {
-                Array.Copy(s.PcmPending, consumed, s.PcmPending, 0, s.PcmPendingCount - consumed);
-                s.PcmPendingCount -= consumed;
-            }
-
-            if (nowMs - s.PcmDiagLastMs >= 5000)
-            {
-                s.PcmDiagLastMs = nowMs;
-                PadForge.Engine.SdlDiagLog.WriteLine(
-                    $"TRITONPCM stream mulaw={(s.PcmMuLaw ? 1 : 0)} pendingFrames={s.PcmPendingCount / 2} dropped={s.PcmDropCount} hardFail={s.PcmRing.HardFailures} lp={s.PcmCfgHz}"
-                    + $" personaMs={(s.PersonaBuf != null ? s.PersonaBuf.BufferedDuration.TotalMilliseconds : 0):F0} idleDrained={s.IdleDrainBlocks}");
-            }
-            return true;
         }
 
         // ── #586 Flydigi Apex 6 Pro grip lane ─────────────────────────
         //    The grips take one sample a millisecond, eight to a report,
         //    which the pad's session streams (FlydigiApexSession.StreamLoop).
-        //    The mix arrives here at 8 kHz behind a low-pass, the chain the
-        //    Triton lane reads, and each millisecond's eight frames are
+        //    The mix arrives here at 8 kHz behind a low-pass, and each
+        //    millisecond's eight frames are
         //    averaged into one sample: ApexSenseBridge's driver averages
         //    each millisecond of the 48 kHz haptic track the same way
         //    (viiper-v0.7.0-asb.patch consumeAudioHaptics). A sample becomes
         //    a signed byte as that program scales it, 127 for full scale
         //    (Apex6PcmGain.h scaleApex6Pcm at gain 100).
+
+        private const int PcmFramesPerTick = ReduceRate / TickHz;   // 10 ms
+        private const int PcmHangoverMs = 2000;                     // idle before the grips go back to the pad's rumble
 
         /// <summary>The cutoff ahead of the Apex 6 Pro's 1 kHz samples,
         /// under their 500 Hz limit with room for the filter's slope.</summary>
@@ -2588,9 +2420,9 @@ namespace PadForge.Common.Input
             bool audible;
             if (testActive || remoteActive)
             {
-                // The Test button and a linked pad's tone play as a sine, as
-                // on the Triton's stream. A tone above the samples' limit
-                // would fold back, so it is held under it.
+                // The Test button and a linked pad's tone play as a sine. A
+                // tone above the samples' limit would fold back, so it is
+                // held under it.
                 float hz = Math.Clamp(toneHz, 1f, FlydigiLowPassHz);
                 float step = (float)(2 * Math.PI * hz / ReduceRate);
                 float a = Math.Clamp(amp, 0f, 1f);
@@ -2656,84 +2488,6 @@ namespace PadForge.Common.Input
             return true;
         }
 
-        private static void AddPcmPulse(float[] samples, int side, ref float envelope, ref float phase)
-        {
-            if (envelope <= 0.003f)
-            {
-                envelope = phase = 0f;
-                return;
-            }
-            float step = (float)(2 * Math.PI * PcmPulseHz / Engine.Haptics.TritonPcmEncoder.SampleRate);
-            for (int i = 0; i < PcmFramesPerTick; i++)
-            {
-                samples[i * 2 + side] += envelope * (float)Math.Sin(phase);
-                phase += step;
-                envelope *= 0.9908f;
-            }
-        }
-
-        /// <summary>Arms the PCM stream: disable both targets, settle
-        /// 10 ms, enable both with the transport's mode. The leading
-        /// disables make the enables idempotent because reconfiguring a
-        /// running stream is rejected (0x44 bit 6). Targets 2 and 5 are
-        /// the 0x86 table's INT_BOTH and TP_BOTH, all four actuators,
-        /// the arrangement every working reference ships. Refused once
-        /// the sink is torn down or stopped (F15): TeardownSink fences,
-        /// disables the stream, then closes the handle, and a stream
-        /// thread that outlived the 3 s Join must not re-enable the
-        /// stream in between. The failure log is edge-gated (F14): one
-        /// FAILED line per streak, one "arm ok" line when it ends.</summary>
-        private static bool ArmTritonPcm(Sink s)
-        {
-            if (s.TornDown || !s.Running) return false;
-            byte mode = s.PcmMuLaw
-                ? Engine.Haptics.TritonPcmEncoder.ModePuck8kMuLaw
-                : Engine.Haptics.TritonPcmEncoder.ModeWired8k16;
-            bool ok = TritonPcmConfigWrite(s, enable: false, Engine.Haptics.TritonPcmEncoder.TargetInternalBoth, mode);
-            ok &= TritonPcmConfigWrite(s, enable: false, Engine.Haptics.TritonPcmEncoder.TargetTrackpadBoth, mode);
-            Thread.Sleep(10);
-            ok &= TritonPcmConfigWrite(s, enable: true, Engine.Haptics.TritonPcmEncoder.TargetInternalBoth, mode);
-            ok &= TritonPcmConfigWrite(s, enable: true, Engine.Haptics.TritonPcmEncoder.TargetTrackpadBoth, mode);
-            if (!ok)
-            {
-                if (!s.PcmArmFailing)
-                {
-                    s.PcmArmFailing = true;
-                    PadForge.Engine.SdlDiagLog.WriteLine(
-                        $"TRITONPCM arm FAILED mulaw={(s.PcmMuLaw ? 1 : 0)} outLen={s.OutLen}");
-                }
-                return false;
-            }
-            s.PcmArmed = true;
-            s.PcmPendingCount = 0;
-            s.PcmArmRetryMs = 0;
-            if (s.PcmArmFailing)
-            {
-                s.PcmArmFailing = false;
-                PadForge.Engine.SdlDiagLog.WriteLine("TRITONPCM arm ok, failure streak ended");
-            }
-            PadForge.Engine.SdlDiagLog.WriteLine(
-                $"TRITONPCM arm mode={mode} targets=2+5 mulaw={(s.PcmMuLaw ? 1 : 0)} outLen={s.OutLen}");
-            return true;
-        }
-
-        /// <summary>Disables the stream (0x86 disable pair), the
-        /// live-haptics teardown shape. Also runs from TeardownSink while
-        /// the handle is still live.</summary>
-        private static void DisarmTritonPcm(Sink s)
-        {
-            s.PcmArmed = false;
-            s.PcmPendingCount = 0;
-            TritonPcmConfigWrite(s, enable: false, Engine.Haptics.TritonPcmEncoder.TargetInternalBoth, 0);
-            TritonPcmConfigWrite(s, enable: false, Engine.Haptics.TritonPcmEncoder.TargetTrackpadBoth, 0);
-            PadForge.Engine.SdlDiagLog.WriteLine("TRITONPCM disarm");
-        }
-
-        private static bool TritonPcmConfigWrite(Sink s, bool enable, byte target, byte mode)
-            => HidOutputWrite(s, ResizeOut(
-                Engine.Haptics.TritonPcmEncoder.EncodeStreamCommand(enable, target, mode),
-                Math.Max(4, s.OutLen)));
-
         // ── Stream thread: reduce the mono mix to (freq, amp) per tick, encode
         //    per family, write one report. One report per tick, never bursting. ──
         private static bool DispatchToneFrame(Sink s, float toneHz, float amp, bool streaming,
@@ -2749,12 +2503,7 @@ namespace PadForge.Common.Input
                 switch (s.Family)
                 {
                     case Family.Steam: StreamSteamTick(s, toneHz, amp, streaming); break;
-                    case Family.Steam2026:
-                        if (s.PcmCapable)
-                            streaming = StreamTritonPcmTick(s, toneHz, amp, testActive, remoteActive, nowMs);
-                        else
-                            StreamTritonTick(s, toneHz, amp, streaming);
-                        break;
+                    case Family.Steam2026: StreamTritonTick(s, toneHz, amp, streaming); break;
                     case Family.SteamDeck: StreamSteamDeckTick(s, toneHz, amp, streaming); break;
                     case Family.SInput: StreamSInputTick(s, toneHz, amp, streaming, nowMs); break;
                     case Family.FlydigiApex6:
@@ -2773,6 +2522,16 @@ namespace PadForge.Common.Input
             // poll loop (that was occasionally dropping it to ~985 Hz). Only raise to
             // AboveNormal + the 1 ms global timer while a tone is actually streaming.
             try { Thread.CurrentThread.Priority = ThreadPriority.BelowNormal; } catch { }
+            if (s.Grips is { } grips)
+            {
+                if (grips.Play()) return;
+                // This pad plays no samples, so it gets tones.
+                lock (_lock)
+                {
+                    s.Grips = null;
+                    ListGrips();
+                }
+            }
             bool fast = false;
             Engine.ISdlInputDevice frameConnection = null;
             (float Hz, float Amp, bool Streaming, bool Test, bool Remote, long Now) frame = default;
@@ -2838,9 +2597,9 @@ namespace PadForge.Common.Input
                 {
                     frameConnection = s.Connection;
                     int got = 0;
-                    // #381: PCM-capable sinks read the mixer through their
-                    // own stereo chain inside StreamTritonPcmTick; reading
-                    // the mono chain here too would double-drain it.
+                    // A PcmCapable sink reads the mixer through its own
+                    // stereo chain inside StreamFlydigiPcmTick. Reading the
+                    // mono chain here too would double-drain it.
                     if (!s.PcmCapable)
                         try { got = s.MonoSource.Read(monoF, 0, SamplesPerTick); } catch { }
                     for (int i = got; i < SamplesPerTick; i++) monoF[i] = 0f;
@@ -2870,7 +2629,7 @@ namespace PadForge.Common.Input
                         {
                             var php = PersonaHapticsProvider;
                             (bool pOn, int pGain) = php != null
-                                ? php(s.Slot, s.DeviceGuid) : (false, 100);
+                                ? php(s.Slot, s.DeviceGuid, s.Family == Family.Steam2026) : (false, 100);
                             if (pOn && !s.PersonaOn && s.MacroMixer != null)
                             {
                                 s.PersonaBuf = new BufferedWaveProvider(new WaveFormat(MixRate, 16, 2))
@@ -2892,24 +2651,6 @@ namespace PadForge.Common.Input
                                 s.PersonaVolume.Volume = Math.Clamp(pGain, 25, 300) / 100f;
                         }
                         catch { }
-
-                        // #381: PCM low-pass cutoff refresh, same cadence.
-                        // SetCutoff runs on this thread between reads, the
-                        // MirrorDsp swap discipline.
-                        if (s.PcmFilter != null && s.Family == Family.Steam2026)
-                        {
-                            try
-                            {
-                                var lpp = TritonLowPassProvider;
-                                int lpHz = lpp != null ? lpp(s.Slot, s.DeviceGuid) : 250;
-                                if (lpHz != s.PcmCfgHz)
-                                {
-                                    s.PcmCfgHz = lpHz;
-                                    s.PcmFilter.SetCutoff(lpHz);
-                                }
-                            }
-                            catch { }
-                        }
 
                         // #371 follow-up diagnostic (the requester's ask):
                         // the wall-clock-fed input depths and the catch-up
@@ -3058,23 +2799,6 @@ namespace PadForge.Common.Input
                 clickLeft = s.ClickAmpLeft;
                 clickRight = s.ClickAmpRight;
                 s.ClickAmpLeft = s.ClickAmpRight = 0f;
-            }
-            if (s.PcmCapable && s.PcmArmed)
-            {
-                // #381: while the stream carries content, a tick or a click
-                // plays inside it. No reference shows the stock firmware
-                // playing a 0x82 effect over a running stream (#622). Only
-                // the stream's own content keeps it armed: a tick or a click
-                // no longer extends it, so 2 s after that content ends the
-                // stream stops and the pad's own effects take over again.
-                // A click plays at its full amplitude and a tick at 0.6 of
-                // its own, about 4 dB apart, as the pad's own levels are
-                // (+6 dB for a click, +2 dB for a tick).
-                if ((clickSides & 1) != 0) s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft, Math.Clamp(clickLeft, 0f, 1f));
-                if ((clickSides & 2) != 0) s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight, Math.Clamp(clickRight, 0f, 1f));
-                if ((pulseSides & 1) != 0) s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft, Math.Clamp(left, 0f, 1f) * 0.6f);
-                if ((pulseSides & 2) != 0) s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight, Math.Clamp(right, 0f, 1f) * 0.6f);
-                return;
             }
             // A click goes first, past the tick cap (#622). A remote sink's
             // closing zero frame waits for a dispatch with no click, so the
@@ -3296,7 +3020,7 @@ namespace PadForge.Common.Input
             // a stream tick still in flight must not re-arm the actuator.
             // The teardown's own stop fan goes through TritonSendCore.
             if (s.TornDown) return false;
-            return TritonSendCore(s, report);
+            return s.Grips is { } grips ? grips.SendBeside(report) : TritonSendCore(s, report);
         }
 
         private static bool TritonSendCore(Sink s, byte[] report)
@@ -3441,9 +3165,9 @@ namespace PadForge.Common.Input
         /// the frame until the next one.</summary>
         internal const int SInputPulseMs = 20;
 
-        /// <summary>The pulse pitch, the 160 Hz the Triton's PCM lane uses for
-        /// the same tick (PcmPulseHz).</summary>
-        private const float SInputPulseHz = PcmPulseHz;
+        /// <summary>The pulse pitch: a tick to feel more than to
+        /// hear.</summary>
+        private const float SInputPulseHz = 160f;
 
         // ── #219 touchpad swipe-haptic tick and #622 click delivery ──
         // One-shot per-side pulses, family-specific:
@@ -3547,7 +3271,8 @@ namespace PadForge.Common.Input
                     // right (#622). Each is a one-shot that coexists with the
                     // 0x83 tone stream: SteamlessController fires them beside
                     // its rumble heartbeat without re-arming, so no SteamOn
-                    // reset.
+                    // reset. It plays under the trackpads, and samples play in
+                    // the grips.
                     byte command = click ? HapticToneEncoder.TritonCommandClick : HapticToneEncoder.TritonCommandTick;
                     int ceiling = click ? HapticToneEncoder.TritonClickCeilingDb : HapticToneEncoder.TritonTickCeilingDb;
                     if ((sides & 0x1) != 0

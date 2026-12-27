@@ -1097,6 +1097,8 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Ịma jijiji</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Oke</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Ike</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Ike mmetụta trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Ike grip ndị ahụ ji akpọ mmetụta trigger, ma nke egwuregwu ma nke a tọrọ ebe a. Na 0%, ha anaghị akpọ nke ọ bụla.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Ugboro (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Enweghị nguzogide. Trigger dị ka ọ na-adị.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Nguzogide na-adịgide site n'ọnọdụ mmalite ruo mgbe a pịara ya kpamkpam. Ike na-ahazi ka trigger ahụ si agbaghachi azụ ike.</value></data>
@@ -1957,6 +1959,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor aka ekpe</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor aka nri</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Gbanwee motor aka ekpe na aka nri</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble na-adịgide</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Grip ndị ahụ na-akpọ rumble egwuregwu dị ka ụda na-adịgide, ya na haptics ya. Mgbe nke a gbanyụrụ, rumble nke controller ahụ n'onwe ya na-akpọ, ọ na-emekwa ka haptics gbachi nkịtị na grip nke motor ya kwụ otu ebe.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Tinye ịma jijiji trigger n'ime motor ndị bụ isi</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Controller a enweghị motor trigger, ya mere a gaghị enwe mmetụta impulse trigger Xbox n'egwuregwu ndị na-eji ha. Kama nke ahụ, tinye channel trigger ọ bụla n'ime motor bụ isi dị n'otu akụkụ ahụ.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Nwalee ịma jijiji</value></data>
@@ -2406,10 +2410,12 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Wedata ha otu octave</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Oke ụda</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Kpọọ haptics DualSense na controller a</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Mgbe egwuregwu na-eji slot a dị ka DualSense virtual nwere audio haptic e mere, kpọọ track ahụ na actuator nke controller a. Steam Controller 2026 site na USB ma ọ bụ dongle ya, na Flydigi Apex 6 Pro, na-akpọ track ahụ n'onwe ya. Controller ọ bụla ọzọ, na Steam Controller ahụ site na Bluetooth, na-enweta ụda e si na audio ahụ nweta, nke na-eso mmetụta onye mere ya ma ọ bụghị imeghachi ya kpọmkwem.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Mgbe egwuregwu na-eji slot a dị ka DualSense virtual nwere audio haptic e mere, kpọọ track ahụ na actuator nke controller a. Steam Controller 2026 dị na PC a na Flydigi Apex 6 Pro na-akpọ track ahụ n'onwe ya. Controller ọ bụla ọzọ na-enweta ụda e si na audio ahụ nweta, nke na-eso mmetụta onye mere ya ma ọ bụghị imeghachi ya kpọmkwem.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Ike haptics</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Oke low-pass actuator</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Na-edobe haptic streaming nke Steam Controller n'okpuru frequency a ka pad ndị ahụ maa jijiji kama ịkpọ ụda a na-anụ. N'ihe dị ka 250 Hz, a na-amalite ịnụ ụda actuator ndị ahụ. Welie ya maka nkọwa ka nkọ, wedata ya maka egwuregwu dị jụụ.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Oke haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Na-edobe haptics egwuregwu na controller a n'okpuru frequency a. Na 3600 Hz, ha na-akpọ n'uju. Wedata ya ma ọ bụrụ na ị na-anụ ụda grip ndị ahụ karịa ka ị na-enwe mmetụta ha.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Oke ụda</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Na-edobe ụda PadForge na-akpọ na controller a, nke ya na nke PC a, n'okpuru frequency a ka grip ndị ahụ maa jijiji kama ịkpọ ụda a na-anụ. N'ihe dị ka 250 Hz, a na-amalite ịnụ ụda actuator ndị ahụ. Welie ya maka nkọwa ka nkọ, wedata ya maka egwuregwu dị jụụ.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>A na-ebipụ ma ọ bụ wedata ụda ndị karịrị frequency a. Ndabara 800 Hz na-edobe rumble engine na nkukota mgbe ọ na-ejide ụda beep dị elu.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Tọgharịa ụda dị elu</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Tọgharịa oke ụda</value></data>
@@ -3295,6 +3301,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>Ntụaka SpaceMouse</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Ntụaka protocol Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ịkụ haptic nke swipe, gain nke ịkụ na ịpị touchpad na pad nke iwu haptic ọ bụla na-akpọ na ya, otú controller 2026 si echekwa ma na-akpọ stream haptics ya, bit bọtịn nke report 0x42, iwu ịgbanyụ, na relay dongle, nke a gụtara na libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) na SteamlessController (MIT). Akwụkwọ naanị, enweghị koodu GPL ma ọ bụ AGPL a na-ebu.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
@@ -5401,4 +5408,5 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Otú ụda ọ bụla si eto site n'ịma jijiji kacha nta ruo nke kacha ike. 1 bụ ahịrị ziri ezi. Uru ndị dị ala karịa na-eme ka ịma jijiji na-adịghị ike na nke dị n'etiti sikwuo ike ma na-ahapụ ịma jijiji zuru oke otú ọ dị.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tọgharịa curve nzaghachi</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Naanị otu ụzọ nke ahịrị a ka e haziri. Pịa ka ị tinye otu ntinye ahụ ugboro ọzọ maka ụzọ nke ọzọ.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Hazie mmetụta trigger na controller a. Trigger ya enweghị motor, ya mere grip dị n'otu akụkụ ahụ na-akpọ mmetụta ọ bụla: otu ịkụ ebe trigger na-ahapụ nguzogide ya, obere ịkụ mgbe ị na-apị megide nguzogide, na ịma jijiji na frequency nke ya. Mmetụta trigger sitere n'egwuregwu na DualSense virtual na-akpọ n'onwe ha. Ntọala ndị a na-agbakwunye layer onye ọrụ hazịrị nke na-arụ ọrụ mgbe egwuregwu anaghị ede.</value></data>
 </root>

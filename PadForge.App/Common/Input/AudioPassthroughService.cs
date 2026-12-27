@@ -1784,7 +1784,7 @@ namespace PadForge.Common.Input
             public float[] MicCarry = Array.Empty<float>();
             public float[] MicFloatSrc = Array.Empty<float>();
             public float[] MicFloatDst = Array.Empty<float>();
-            public Action<HIDMaestro.HMAudioOutput, ReadOnlyMemory<byte>> FramesHandler;
+            public Action<HIDMaestro.HMAudioOutput, ReadOnlyMemory<byte>> FramesHandler, TransferHandler;
             public EventHandler<HIDMaestro.HMAudioControlChangedEventArgs> ControlHandler;
             public IWaveIn Mic;
             public readonly object CallbackGate = new();
@@ -1978,6 +1978,7 @@ namespace PadForge.Common.Input
             feed.HapR = IndexOfRole(roles, "hapticRight", -1);
 
             feed.FramesHandler = (output, pcm) => OnPersonaFrames(feed, output, pcm);
+            feed.TransferHandler = (output, pcm) => OnPersonaTransfer(feed, output, pcm);
             feed.ControlHandler = (_, e) =>
             {
                 if (feed.Retired) return;
@@ -2015,6 +2016,7 @@ namespace PadForge.Common.Input
                 }
             };
             audio.Output.FramesReceived += feed.FramesHandler;
+            audio.Output.FramesSubmitted += feed.TransferHandler;
             audio.ControlChanged += feed.ControlHandler;
             feed.StreamingHandler = (_, on) =>
             {
@@ -2104,6 +2106,20 @@ namespace PadForge.Common.Input
                 if (feed.Retired || !feed.Published) return;
                 RoutePersonaFrames(feed, output, pcm);
             }
+        }
+
+        /// <summary>HM's audio pump, as a transfer of the game's arrives. Its
+        /// frames come again through <see cref="OnPersonaFrames"/> at the
+        /// transfer's end, with Windows' driver about 20 ms later. The grips
+        /// that play samples take them here, since they keep their own time.
+        /// No gate: that thread waits for the sinks' lock at times, and this
+        /// one takes none.</summary>
+        private static void OnPersonaTransfer(PersonaFeed feed, HIDMaestro.HMAudioOutput output, ReadOnlyMemory<byte> pcm)
+        {
+            if (feed.Retired || !feed.Published || feed.HapL < 0 || feed.HapR < 0) return;
+            int ch = output.Channels;
+            if (ch <= Math.Max(feed.HapL, feed.HapR)) return;
+            HapticToneService.SubmitGripHaptics(feed.Slot, pcm.Span, ch * 2, feed.HapL * 2, feed.HapR * 2);
         }
 
         private static void RoutePersonaFrames(PersonaFeed feed, HIDMaestro.HMAudioOutput output, ReadOnlyMemory<byte> pcm)

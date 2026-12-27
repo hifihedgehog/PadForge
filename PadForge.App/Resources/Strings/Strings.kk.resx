@@ -1899,6 +1899,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Тағайындалған физикалық DualSense контроллеріндегі триггердің кері байланыс эффектілерін баптаңыз. Ойыннан немесе ойын модынан келген триггер эффектілері автоматты түрде жіберіледі. Мұндағы параметрлер екеуі де жазбай тұрғанда жұмыс істейтін, пайдаланушы баптаған қабат қосады.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Осы контроллердің күш триггерлеріндегі кері байланыс эффектілерін баптаңыз. Виртуалды DualSense арқылы ойыннан немесе ойын модынан келген триггер эффектілері автоматты түрде ойнатылады. Мұндағы параметрлер екеуі де жазбай тұрғанда жұмыс істейтін, пайдаланушы баптаған қабат қосады.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Осы контроллердегі триггердің кері байланыс эффектілерін баптаңыз. Оның триггерлері діріл береді және қарсы тұрмайды, сондықтан әр эффект өз әрекетіне сай діріл ретінде ойнатылады: триггер сынатын жерде серпін, садақта күшею мен босау. Виртуалды DualSense арқылы ойыннан немесе ойын модынан келген триггер эффектілері автоматты түрде ойнатылады. Мұндағы параметрлер екеуі де жазбай тұрғанда жұмыс істейтін, пайдаланушы баптаған қабат қосады.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Осы контроллердегі триггердің кері байланыс эффектілерін баптаңыз. Оның триггерлерінде мотор жоқ, сондықтан әр эффектіні триггермен бір жақтағы тұтқа ойнатады: триггер кедергіден өтетін жерде бір соққы, кедергіге қарсы тартқанда ұсақ тықылдар, эффектінің өз жиілігіндегі діріл. Виртуалды DualSense арқылы ойыннан келген триггер эффектілері автоматты түрде ойнатылады. Мұндағы параметрлер ойын жазбай тұрғанда жұмыс істейтін, пайдаланушы баптаған қабат қосады.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Стиктер</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Әр стиктің өлі аймақтары, анти-өлі аймақтары, сезімталдық қисықтары және орталық ығысуын калибрлеу. Төмендегі әр бөлім белсенді шығыстағы бір аналогтық стикке арналған. Кеңейтілген профильдерде төрт стикке дейін болуы мүмкін. Стандартты геймпадтарда екеу болады.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Триггерлер</value></data>
@@ -1930,6 +1931,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Көп нүктелі діріл</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Ауқым</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Күші</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Триггер эффектісінің күші</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Тұтқалардың триггер эффектілерін, ойыннан келгендерін де, осында бапталғандарын да, қаншалықты қатты ойнататыны. 0% болғанда олар эффект ойнатпайды.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Жиілік (Гц)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Кедергі жоқ. Триггер қалыпты сезіледі.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Бастапқы нүктеден толық басылғанға дейін тұрақты кедергі. «Күші» триггердің қаншалықты қатты қарсы итеретінін белгілейді.</value></data>
@@ -3621,6 +3624,8 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Сол мотор</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Оң мотор</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Сол және оң моторларды алмастыру</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Бірқалыпты діріл</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Тұтқалар ойынның дірілін бірқалыпты тондар ретінде, оның хаптикасымен бірге ойнатады. Бұл өшірулі болса, контроллердің өз дірілі ойнайды, сонда моторы тоқтап тұрған тұтқада хаптика да ойнамайды.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Триггер дірілін негізгі моторларға қосу</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Бұл контроллерде триггер моторлары жоқ, сондықтан Xbox импульстік триггерлерін пайдаланатын ойындардың дірілі сезілмейді. Оның орнына әр триггер арнасын сол жақтағы негізгі моторға қосыңыз.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Дірілді сынау</value></data>
@@ -4304,10 +4309,12 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Бір октаваға төмен түсіру</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Тон шегі</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense хаптикасын осы контроллерде ойнату</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ойын бұл ұяшықты авторлық хаптикалық дыбысы бар виртуалды DualSense ретінде басқарғанда, сол жолды осы контроллердің жетектерінде ойнату. USB немесе өз донглы арқылы қосылған Steam Controller 2026 және Flydigi Apex 6 Pro жолды өзі ойнатады. Басқа барлық контроллерлер, сондай-ақ Bluetooth арқылы қосылған сол Steam Controller дыбыстан алынған тондарды алады, олар дизайнердің ойлаған сезімін дәл қайталамай, шамамен жеткізеді.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ойын бұл ұяшықты авторлық хаптикалық дыбысы бар виртуалды DualSense ретінде басқарғанда, сол жолды осы контроллердің жетектерінде ойнату. Осы компьютердегі Steam Controller 2026 және Flydigi Apex 6 Pro жолды өзі ойнатады. Басқа барлық контроллерлер дыбыстан алынған тондарды алады, олар дизайнердің ойлаған сезімін дәл қайталамай, шамамен жеткізеді.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Хаптика күшейтуі</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Жетектің төменгі жиілік сүзгісінің шегі</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller хаптикалық ағынын осы жиіліктен төмен ұстайды, сонда тақталар естілетін дыбыс шығармай, дірілдейді. Шамамен 250 Гц маңында жетектер естіле бастайды. Айқынырақ егжей-тегжей үшін көтеріңіз, тынышырақ ойын үшін төмендетіңіз.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Хаптика шегі</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Осы контроллердегі ойын хаптикасын осы жиіліктен төмен ұстайды. 3600 Гц болғанда ол толық ойнайды. Тұтқаларды сезгеннен гөрі көбірек еститін болсаңыз, мәнді төмендетіңіз.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Дыбыс шегі</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge осы контроллерде ойнататын дыбыстарды, өзінікін де, осы компьютердікін де, осы жиіліктен төмен ұстайды, сонда тұтқалар естілетін дыбыс шығармай, дірілдейді. Шамамен 250 Гц маңында жетектер естіле бастайды. Айқынырақ егжей-тегжей үшін көтеріңіз, тынышырақ ойын үшін төмендетіңіз.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Осы жиіліктен жоғары тондар кесіледі немесе төмен түсіріледі. Әдепкі 800 Гц мәні қозғалтқыш пен соққы дірілін сақтап, жоғары биіктіктегі дыбыстық сигналдарды ұстайды.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Жоғары тондарды қалпына келтіру</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Тон шегін қалпына келтіру</value></data>
@@ -5822,7 +5829,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Хост IOCTL арқылы Bluetooth байланысын үзу, жасырын XInput қуатты өшіру және мүмкіндіктер ординалдары және DualSense триггер дірілінің әдепкі мәндері. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller протокол сілтемелері</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Сырғыту хаптикасының тықылдары, сенсорлық тақтаның тықыл және басу күшейтуі және әр хаптика пәрмені қай тақтада ойнайтыны, 0x42 есебінің түйме биттері, қуатты өшіру пәрмені және донгл ретрансляциясы. Оқылған көздер: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) және SteamlessController (MIT). Тек құжаттама, GPL немесе AGPL коды жеткізілмейді.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Сырғыту хаптикасының тықылдары, сенсорлық тақтаның тықыл және басу күшейтуі және әр хаптика пәрмені қай тақтада ойнайтыны, 2026 контроллері хаптика ағынын қалай сақтап, ойнататыны, 0x42 есебінің түйме биттері, қуатты өшіру пәрмені және донгл ретрансляциясы. Оқылған көздер: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) және SteamlessController (MIT). Тек құжаттама, GPL немесе AGPL коды жеткізілмейді.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Стик өлі аймақтары</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Алты өлі аймақ пішіні, автор Minimuino. GFDL-1.3-or-later және GPL-3.0-or-later, тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

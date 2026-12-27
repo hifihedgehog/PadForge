@@ -26,8 +26,8 @@ namespace PadForge.Tests
             // [0x86, op, target, mode]; op 1 = disable, 2 = enable.
             Assert.Equal(new byte[] { 0x86, 2, 2, 8 },
                 TritonPcmEncoder.EncodeStreamCommand(true, TritonPcmEncoder.TargetInternalBoth, TritonPcmEncoder.ModePuck8kMuLaw));
-            Assert.Equal(new byte[] { 0x86, 2, 5, 0 },
-                TritonPcmEncoder.EncodeStreamCommand(true, TritonPcmEncoder.TargetTrackpadBoth, TritonPcmEncoder.ModeWired8k16));
+            Assert.Equal(new byte[] { 0x86, 2, 2, 0 },
+                TritonPcmEncoder.EncodeStreamCommand(true, TritonPcmEncoder.TargetInternalBoth, TritonPcmEncoder.ModeWired8k16));
             // A disable always carries mode 0, the TritonLib teardown shape.
             Assert.Equal(new byte[] { 0x86, 1, 2, 0 },
                 TritonPcmEncoder.EncodeStreamCommand(false, TritonPcmEncoder.TargetInternalBoth, TritonPcmEncoder.ModePuck8kMuLaw));
@@ -36,9 +36,11 @@ namespace PadForge.Tests
         [Fact]
         public void PacketPeriods_MatchTheReferenceMath()
         {
-            // frames * 1e6 / 8000: 15 -> 1875 us wired, 31 -> 3875 us puck.
-            Assert.Equal(1875, TritonPcmEncoder.PacketPeriodMicroseconds(muLaw: false));
-            Assert.Equal(3875, TritonPcmEncoder.PacketPeriodMicroseconds(muLaw: true));
+            // 15 or 31 frames at 8 or 4 kHz, in 100 ns.
+            Assert.Equal(18_750, TritonPcmFormat.Cable.PacketTime);
+            Assert.Equal(38_750, TritonPcmFormat.Puck.PacketTime);
+            Assert.Equal(77_500, TritonPcmFormat.PuckNarrow.PacketTime);
+            Assert.Equal(77_500, TritonPcmFormat.Bluetooth.PacketTime);
         }
 
         // ── 0x88 stereo data layout ──
@@ -205,6 +207,29 @@ namespace PadForge.Tests
             Assert.InRange(g, 0.95, 1.05);
         }
 
+        /// <summary>The user's cutoff is read four times a second. A
+        /// filter that got the value it has started over from nothing,
+        /// which clicks.</summary>
+        [Fact]
+        public void TheCutoffItHas_LeavesTheFilterAlone()
+        {
+            var set = new PadForge.Common.Input.TritonPcmLowPassProvider(new SineSource(100f), 250);
+            var left = new PadForge.Common.Input.TritonPcmLowPassProvider(new SineSource(100f), 250);
+            var a = new float[960];
+            var b = new float[960];
+            for (int i = 0; i < 10; i++)
+            {
+                set.SetCutoff(250);
+                set.Read(a, 0, a.Length);
+                left.Read(b, 0, b.Length);
+                Assert.Equal(b, a);
+            }
+            set.SetCutoff(120);
+            set.Read(a, 0, a.Length);
+            left.Read(b, 0, b.Length);
+            Assert.NotEqual(b, a);
+        }
+
         // ── Source contracts ──
 
         /// <summary>The persona routing fix: the actuator-sink submit runs
@@ -223,69 +248,6 @@ namespace PadForge.Tests
             Assert.True(submit > 0, "the actuator submit is gone from OnPersonaFrames");
             Assert.True(gate > 0, "the Sony-target gate is gone from OnPersonaFrames");
             Assert.True(submit < gate, "the actuator submit must run before the Sony-target early return");
-        }
-
-        /// <summary>The service contracts: PCM capability rides the same
-        /// transport split as the serialized tone lane, the Steam2026
-        /// dispatch branches to the PCM tick, the arm sequence is
-        /// disable-pair, 10 ms, enable-pair, teardown fences BEFORE it
-        /// disarms the stream (F15: a stream thread that outlived the
-        /// Join cannot re-enable past the disable), and an armed stream
-        /// absorbs swipe pulses instead of racing 0x82.</summary>
-        [Fact]
-        public void ServiceContracts_ArmDispatchTeardownAndPulses()
-        {
-            string hts = RepoText("PadForge.App", "Common", "Input", "HapticToneService.cs").Replace("\r\n", "\n");
-
-            Assert.Contains("s.PcmCapable = usbTriton || puckTriton;", hts);
-            Assert.Contains("s.PcmMuLaw = puckTriton;", hts);
-            Assert.Contains("streaming = StreamTritonPcmTick(s, toneHz, amp, testActive, remoteActive, nowMs);", hts);
-
-            int arm = hts.IndexOf("private static bool ArmTritonPcm", StringComparison.Ordinal);
-            Assert.True(arm > 0);
-            string armBody = hts.Substring(arm, 1600);
-            int d1 = armBody.IndexOf("enable: false, Engine.Haptics.TritonPcmEncoder.TargetInternalBoth", StringComparison.Ordinal);
-            int d2 = armBody.IndexOf("enable: false, Engine.Haptics.TritonPcmEncoder.TargetTrackpadBoth", StringComparison.Ordinal);
-            int sl = armBody.IndexOf("Thread.Sleep(10);", StringComparison.Ordinal);
-            int e1 = armBody.IndexOf("enable: true, Engine.Haptics.TritonPcmEncoder.TargetInternalBoth", StringComparison.Ordinal);
-            int e2 = armBody.IndexOf("enable: true, Engine.Haptics.TritonPcmEncoder.TargetTrackpadBoth", StringComparison.Ordinal);
-            Assert.True(d1 > 0 && d2 > d1 && sl > d2 && e1 > sl && e2 > e1,
-                "the arm sequence must be disable both, settle 10 ms, enable both");
-
-            int td = hts.IndexOf("if (s.PcmArmed)\n                                try { DisarmTritonPcm(s); } catch { }", StringComparison.Ordinal);
-            int fence = hts.IndexOf("s.TornDown = true;", StringComparison.Ordinal);
-            Assert.True(td > 0 && fence > 0 && fence < td, "teardown must raise the fence before it disarms the stream");
-
-            // The fence is read by ArmTritonPcm before its first config
-            // write, so the disable pair above is the last 0x86 the pad
-            // sees from a torn-down sink.
-            int armTornDown = armBody.IndexOf("if (s.TornDown || !s.Running) return false;", StringComparison.Ordinal);
-            Assert.True(armTornDown > 0 && armTornDown < d1, "ArmTritonPcm must check TornDown before its first TritonPcmConfigWrite");
-
-            int dispatch = hts.IndexOf("private static void DispatchQueuedPulse", StringComparison.Ordinal);
-            Assert.True(dispatch > 0);
-            string dispatchBody = hts.Substring(dispatch, hts.IndexOf("private static void StreamJoyConTick", dispatch, StringComparison.Ordinal) - dispatch);
-            Assert.Contains("if (s.PcmCapable && s.PcmArmed)", dispatchBody);
-            // #622: a tick or a click plays inside an armed stream but never
-            // keeps it armed, so the pad's own effects return when the
-            // stream's content ends.
-            Assert.DoesNotContain("PcmLastContentMs", dispatchBody);
-            Assert.Contains("s.PcmPulseEnvLeft = Math.Max(s.PcmPulseEnvLeft,", hts);
-            Assert.Contains("s.PcmPulseEnvRight = Math.Max(s.PcmPulseEnvRight,", hts);
-        }
-
-
-        /// <summary>F14: a failed 0x86 arm burst waits PcmArmRetryGapMs
-        /// before the next attempt. Zero means no failure yet.</summary>
-        [Fact]
-        public void ArmRetryGate_WaitsAfterAFailure()
-        {
-            Assert.Equal(250, PadForge.Common.Input.HapticToneService.PcmArmRetryGapMs);
-            Assert.True(PadForge.Common.Input.HapticToneService.ShouldRetryPcmArm(nowMs: 12345, lastFailMs: 0));
-            Assert.False(PadForge.Common.Input.HapticToneService.ShouldRetryPcmArm(nowMs: 1005, lastFailMs: 1000));
-            Assert.False(PadForge.Common.Input.HapticToneService.ShouldRetryPcmArm(nowMs: 1249, lastFailMs: 1000));
-            Assert.True(PadForge.Common.Input.HapticToneService.ShouldRetryPcmArm(nowMs: 1250, lastFailMs: 1000));
-            Assert.True(PadForge.Common.Input.HapticToneService.ShouldRetryPcmArm(nowMs: 1300, lastFailMs: 1000));
         }
 
         /// <summary>F16: a zero event handle would leave its slot
@@ -307,18 +269,19 @@ namespace PadForge.Tests
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern IntPtr CreateEventW(IntPtr attrs, bool manualReset, bool initialState, string name);
 
-        /// <summary>F18: the ring holds every packet one tick can produce
-        /// plus one of headroom. Wired 16-bit mode packs 15 frames per
-        /// packet and the tick yields 80, so six packets leave per tick.
-        /// Four slots refused the fifth and sixth every tick.</summary>
-        [Fact]
-        public void WriteRing_HoldsATickOfPackets()
+        /// <summary>F18: the ring holds every packet the stream may owe a
+        /// late thread. One that comes later than that starts the stream
+        /// over. Over Bluetooth one packet at a time is on its way.</summary>
+        [Theory]
+        [InlineData("cable")]
+        [InlineData("puck")]
+        [InlineData("narrow")]
+        public void WriteRing_HoldsWhatALateThreadOwes(string connection)
         {
-            int perTick = (PadForge.Common.Input.HapticToneService.PcmFramesPerTick + TritonPcmEncoder.FramesPerPacket16 - 1)
-                / TritonPcmEncoder.FramesPerPacket16;
-            Assert.Equal(6, perTick);
-            Assert.True(PadForge.Common.Input.TritonPcmWriteRing.Slots >= perTick + 1,
-                $"Slots={PadForge.Common.Input.TritonPcmWriteRing.Slots} cannot carry {perTick} packets a tick plus headroom");
+            var format = connection == "cable" ? TritonPcmFormat.Cable
+                : connection == "puck" ? TritonPcmFormat.Puck : TritonPcmFormat.PuckNarrow;
+            long owed = (format.StallTime / format.BeatTime + 1) * format.PacketsPerBeat;
+            Assert.InRange(owed, 1, PadForge.Common.Input.TritonPcmWriteRing.Slots);
         }
 
         private static string RepoText(params string[] parts)

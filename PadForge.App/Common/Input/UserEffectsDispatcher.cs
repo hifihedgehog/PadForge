@@ -1826,7 +1826,7 @@ namespace PadForge.Common.Input
                     _prevMacroLeftTrig.Remove(g);
                     _prevInjectedRightTrig.Remove(g);
                     _prevInjectedLeftTrig.Remove(g);
-                    _flydigiSides.Remove(g);
+                    _triggerSides.Remove(g);
                     _audioMuteBurstLeft.Remove(g);
                     _barPainted.TryRemove(g, out _);
                     RearmAudioAsserts(g);
@@ -2167,11 +2167,11 @@ namespace PadForge.Common.Input
                 LogRumbleTransition(padIndex, rumbleTransition, vf0, vf1, rumbleVf2,
                     effectPayload[2], effectPayload[3]);
 
-            // A Flydigi Apex pad on the slot plays the game's trigger effect
-            // through this dispatcher (#586), which no pass-through lane
-            // feeds, so a changed effect queues a pass, off this thread, the
-            // way a game mod's change does.
-            if (triggerChanged && SlotHasFlydigi(padIndex))
+            // A Flydigi Apex pad (#586) or a 2026 Steam Controller on the
+            // slot plays the game's trigger effect through this dispatcher,
+            // which no pass-through lane feeds, so a changed effect queues a
+            // pass, off this thread, the way a game mod's change does.
+            if (triggerChanged && SlotHasTriggerEffectPad(padIndex))
                 NotifyModEffectsChanged(padIndex);
             if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
             // A pad the pass-through lane does not write takes the game's
@@ -2254,7 +2254,7 @@ namespace PadForge.Common.Input
         /// <summary><see cref="TryGetInboundTriggerEffects(int, Span{byte}, Span{byte})"/>
         /// with a flag per side: whether a game, a game mod or a macro
         /// holds that trigger, which a zeroed block alone does not say
-        /// (#586, the Flydigi lane).</summary>
+        /// (<see cref="ITriggerEffectPad"/>).</summary>
         public static bool TryGetInboundTriggerEffects(int padIndex, Span<byte> left, Span<byte> right,
             out bool haveLeft, out bool haveRight)
         {
@@ -2873,14 +2873,14 @@ namespace PadForge.Common.Input
         /// included. Without one that pass would only take the programs from
         /// the pads that go on playing them
         /// (<see cref="TryGetInboundTriggerEffects(int, Span{byte}, Span{byte})"/>),
-        /// so the lit peripherals alone are refreshed. A Flydigi pad lets go of
-        /// its effect in the full pass, so it counts as a Sony pad here. A
-        /// DualSense that another slot writes takes its lights back in a pass
-        /// of that slot.</summary>
+        /// so the lit peripherals alone are refreshed. An
+        /// <see cref="ITriggerEffectPad"/> lets go of its effect in the full
+        /// pass, so it counts as a Sony pad here. A DualSense that another slot
+        /// writes takes its lights back in a pass of that slot.</summary>
         internal static void RequestLightRefresh(int padIndex)
         {
             if (!_instances.TryGetValue(padIndex, out var d) || d == null) return;
-            if (d._hasSonyPad || SlotHasFlydigi(padIndex)) RequestFullRefresh(padIndex);
+            if (d._hasSonyPad || SlotHasTriggerEffectPad(padIndex)) RequestFullRefresh(padIndex);
             else RequestPeripheralRefresh(padIndex);
             int owners = d._sharedOwners;
             for (int slot = 0; owners != 0; slot++, owners >>= 1)
@@ -3039,9 +3039,9 @@ namespace PadForge.Common.Input
             // could evict a replacement that registered between the two.
             bool registered = ((System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<int, UserEffectsDispatcher>>)_instances)
                 .Remove(new System.Collections.Generic.KeyValuePair<int, UserEffectsDispatcher>(_padIndex, this));
-            // The slot's Flydigi bit goes with the dispatcher that set it. A
-            // replacement registered before this dispose keeps its own.
-            if (registered) NoteFlydigiSlot(false, false);
+            // The slot's trigger pad bit goes with the dispatcher that set it.
+            // A replacement registered before this dispose keeps its own.
+            if (registered) NoteTriggerEffectPads(false, false);
             // A pad this slot owned now belongs to the next live slot sharing
             // it, which would never write it: a slot with no timer runs no
             // pass, and a writer asleep on a settled Screen Color runs no tick.
@@ -3226,9 +3226,9 @@ namespace PadForge.Common.Input
             }
             else if (ConfigNeedsTimer(_config)) return true;
             return !_failedDeliveries.IsEmpty || !_usbRouteRetryAt.IsEmpty || _slotNeedsRumbleTimer
-                // A Flydigi pad shows a game's, a mod's or a macro's trigger
-                // effect (#586), which ends at a time no event announces.
-                || _flydigiHoldsExternal
+                // An ITriggerEffectPad shows a game's, a mod's or a macro's
+                // trigger effect, which ends at a time no event announces.
+                || _triggerPadHoldsExternal
                 || _impulseShown
                 || AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)
                 // An armed DualShock 4 microphone lapses after about four
@@ -3798,7 +3798,7 @@ namespace PadForge.Common.Input
                 }
                 else if (ConfigNeedsTimer(_config)) line.Append($" slotConfig mode={_config.LightbarMode}");
                 line.Append($" failed={!_failedDeliveries.IsEmpty} usbRetry={!_usbRouteRetryAt.IsEmpty} rumble={_slotNeedsRumbleTimer}")
-                    .Append($" flydigi={_flydigiHoldsExternal} impulse={_impulseShown} speaker={AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)}")
+                    .Append($" triggerPad={_triggerPadHoldsExternal} impulse={_impulseShown} speaker={AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)}")
                     .Append($" ds4mic={AudioPassthroughService.SlotHasArmedDs4Mic(_padIndex)}")
                     .Append($" mod={ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)}")
                     .Append($" macroTrigger={MacroTriggerEffectsProvider?.Invoke(_padIndex)?.AnyTimed == true}")
@@ -3891,6 +3891,9 @@ namespace PadForge.Common.Input
             }
 
             bool outputNeedsDispatch = !_failedDeliveries.IsEmpty || _slotNeedsRumbleTimer || _impulseShown
+                // A game's effect on an ITriggerEffectPad ends in a pass, a
+                // tenth of a second after its off or once the game is gone.
+                || _triggerPadHoldsExternal
                 || AnyUsbRouteRetryDue(Environment.TickCount64)
                 || AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)
                 // An armed DualShock 4 microphone lapses after about four
@@ -3939,6 +3942,8 @@ namespace PadForge.Common.Input
             //     per-device rumble bytes (sole-writer model).
             //   - A game's trigger rumble just ended → the triggers get the
             //     card's own effect back once its vibration is over.
+            //   - A game's trigger effect stands on an ITriggerEffectPad →
+            //     its off counts after a tenth of a second.
             //   - Speaker routing needs its path and volume asserted.
             if (!anyAnimated && (anyReactiveRunning || anyInputReactiveOverlay || outputNeedsDispatch))
             {
@@ -3982,7 +3987,7 @@ namespace PadForge.Common.Input
             // last pass wrote, so that pass is repeated without its writes
             // when nothing else on the slot moves.
             if (!anyAudioMode && !anyOtherTimeDrivenMode && !anyReactiveRunning && !anyInputReactiveOverlay
-                && !outputNeedsDispatch && !owed && !keyColorsPaint && !_flydigiHoldsExternal
+                && !outputNeedsDispatch && !owed && !keyColorsPaint
                 && !ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)
                 && RepeatsSettledPass(cfg, perDeviceCfgs, out var repeated))
             {
@@ -4531,7 +4536,7 @@ namespace PadForge.Common.Input
                 _hasSonyPad = false;
                 _hasOwnPlayerRow = false;
                 _sharedOwners = 0;
-                NoteFlydigiSlot(false, false);
+                NoteTriggerEffectPads(false, false);
                 _impulseShown = false;
                 return;
             }
@@ -4558,7 +4563,7 @@ namespace PadForge.Common.Input
                 (int HeadphoneVolume, int OutputPath, bool Ds4MicArmed, int Ds4UsbRoute) Audio)>();
             int litPeripherals = 0;
             Dictionary<Guid, bool> peripheralKinds = null;
-            bool flydigiAny = false, flydigiHeld = false, impulseShown = false;
+            bool triggerPadAny = false, triggerPadHeld = false, impulseShown = false;
             bool mirrorsLights = false, feedsRemoteDualSense = false, hasSonyPad = false, hasOwnPlayerRow = false;
             int sharedOwners = 0;
             var seen = settles ? new List<SeenDevice>(guids.Count) : null;
@@ -4828,27 +4833,31 @@ namespace PadForge.Common.Input
                         continue;
                     }
 
-                    // A Flydigi Apex pad with a session (#586): its two
-                    // triggers take this slot's effect blocks. The lowest
-                    // live slot the pad is assigned to drives it, the Move
-                    // lane's rule. No I/O: the session queues what it is
-                    // handed. The pad's lights are a lit peripheral's and go
-                    // on below.
+                    // A Flydigi Apex pad with a session (#586) or a 2026
+                    // Steam Controller whose stream runs: its two triggers
+                    // take this slot's effect blocks. The lowest live slot
+                    // the pad is assigned to drives it, the Move lane's rule.
+                    // No I/O: the pad queues what it is handed. A Flydigi
+                    // pad's lights are a lit peripheral's and go on below.
                     if (!isPs)
                     {
-                        var flydigi = Flydigi.FlydigiApexService.SessionOf(ud.InstanceGuid);
-                        if (flydigi != null
-                            && !(owners.TryGetValue(ud.InstanceGuid, out int flydigiOwner) && flydigiOwner != _padIndex))
+                        var triggerPad = TriggerEffectPadOf(ud.InstanceGuid);
+                        if (triggerPad != null
+                            && !(owners.TryGetValue(ud.InstanceGuid, out int triggerPadOwner) && triggerPadOwner != _padIndex))
                         {
-                            DeviceSlotConfig flydigiCfg = null;
-                            if (perDeviceCfgs != null && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolvedFlydigi))
-                                flydigiCfg = resolvedFlydigi;
-                            flydigiCfg ??= cfg;
-                            if (flydigiCfg != null)
+                            DeviceSlotConfig triggerPadCfg = null;
+                            if (perDeviceCfgs != null && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolvedTriggerPad))
+                                triggerPadCfg = resolvedTriggerPad;
+                            triggerPadCfg ??= cfg;
+                            if (triggerPadCfg != null)
                             {
-                                flydigiAny = true;
-                                t_unsettled = true;
-                                flydigiHeld |= DriveFlydigiTriggers(ud, flydigi, flydigiCfg, testTarget, nowMs, ref impulseShown);
+                                triggerPadAny = true;
+                                // The levels and cues such triggers take move
+                                // with no event. The user's own effect, all
+                                // that is left without them, holds still.
+                                if (triggerPad.MovesTriggers) t_unsettled = true;
+                                if (DriveTriggerEffectPad(ud, triggerPad, triggerPadCfg, testTarget, nowMs, ref impulseShown))
+                                    t_unsettled = triggerPadHeld = true;
                             }
                         }
                     }
@@ -5592,7 +5601,7 @@ namespace PadForge.Common.Input
                 _feedsRemoteDualSense = feedsRemoteDualSense;
                 _hasSonyPad = hasSonyPad;
                 _hasOwnPlayerRow = hasOwnPlayerRow;
-                NoteFlydigiSlot(flydigiAny, flydigiHeld);
+                NoteTriggerEffectPads(triggerPadAny, triggerPadHeld);
                 _impulseShown = impulseShown;
                 // The rumble can have ended while this pass ran, and the writer
                 // with it.

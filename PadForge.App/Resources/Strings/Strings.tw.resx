@@ -413,6 +413,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Akodeɛ</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Wosowosow</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Ahoɔden</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Trigger Effect Ahoɔden</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Sɛnea grips no bɔ trigger effects den fa, nea efi agodie mu ne nea wɔahyehyɛ wɔ ha nyinaa. Wɔ 0% no, ɛmmɔ biara.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ɛnsiw trigger no kwan. Ɛte sɛ daa.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Kanea</value></data>
@@ -2732,5 +2734,14 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channels, gain, output a ɛsua koraa, response curve, tone ma motor biara</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Nkyerɛwde ne nɔma keys a mapping, macro anaa setting foforo biara nkenkan no, recording kyerɛw ne nyinaa sɛ key baako, na ɛkyerɛw bere a wɔmiaa emu biara. Key foforo biara, ne key biara a mapping, macro anaa setting foforo bi kenkan no, ɛkyerɛw no sɛnea wɔmiae.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Row yi kwan baako pɛ na wɔahyehyɛ. Mia so na fa input koro no ara ka ho bio ma kwan a ɛne no bɔ abira.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Hyehyɛ trigger effects a ɛwɔ controller yi so. Ne triggers no nni motors, enti grip a ɛwɔ trigger no fa no na ɛbɔ effect biara: ɛbɔ den prɛko wɔ baabi a tuo trigger gyae mu, ɛbɔ ticks nketenkete bere a woretwe trigger a biribi siw no kwan, na ɛwosow wɔ n'ankasa frequency so. Trigger effects a efi agodie mu wɔ virtual DualSense so no bɔ n'ankasa. Nhyehyɛe a ɛwɔ ha de layer a wo ara woahyehyɛ ka ho, na ɛyɛ adwuma bere a agodie no mmane hwee.</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble a Ɛntwa Mu</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Grips no bɔ agodie no rumble sɛ tones a ɛntwa mu, na ɛbɔ ne haptics nso ka ho. Sɛ eyi adum a, controller no ankasa rumble na ɛbɔ, na ɛma haptics no yɛ komm wɔ grip a ne motor nyɛ adwuma so.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Haptics Hyeɛ</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ɛma agodie no haptics a ɛwɔ controller yi so no tena frequency yi ase. Wɔ 3600 Hz no, ɛbɔ ne nyinaa. Sɛ wote grips no nnyegyeɛ sen sɛnea wote ne wosowosow wɔ wo nsam a, te so.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Nnyegyeɛ Hyeɛ</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ɛma nnyegyeɛ a PadForge bɔ wɔ controller yi so, n'ankasa deɛ ne PC yi deɛ, tena frequency yi ase, sɛnea ɛbɛyɛ a grips no bɛwosow na ɛremmɔ nnyegyeɛ a wote. Sɛ ɛduru bɛyɛ 250 Hz a, wofi ase te actuators no nnyegyeɛ. Ma ɛnkɔ soro na nkate no mu nna hɔ yiye, te so na ɛnyɛ komm.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Sɛ agodie bi de slot yi di dwuma sɛ virtual DualSense a ɛwɔ haptic nnyegyeɛ a wɔayɛ ama no a, bɔ saa track no wɔ controller yi actuators so. Steam Controller 2026 a ɛka PC yi ho ne Flydigi Apex 6 Pro bɔ track no ankasa. Controller foforo biara nya tones a wɔayɛ afi nnyegyeɛ no mu. Ɛno bɛn nkate a nea ɔyɛɛ agodie no pɛe no, nanso ɛnyɛ no pɛpɛɛpɛ.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Swipe haptic ticks, touchpad tick ne click gains ne pad a haptic command biara bɔ wɔ so, sɛnea 2026 controller no kora ne haptics stream na ɛbɔ no, report 0x42 button bits, command a ɛdum controller no, ne dongle relay, a wɔkenkan fii libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ne SteamlessController (MIT) mu. Nkyerɛkyerɛmu nko ara, GPL anaa AGPL code biara nni mu.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Input biara nni hɔ a ɛbue layer yi de besi seesei. Wɔ Nhyehyɛeɛ ase no, fa mouse nifa button mia layer no so na paw Configure Activator.</value></data>
 </root>

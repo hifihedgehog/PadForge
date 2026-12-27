@@ -2028,6 +2028,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Sesto dangweth tasath mi DualSense annen. Dangweth tasath o delias egor o garthas telias menir pen maethron. I chilith sen goiannar talan maethron i dôl ir ú-teitha ui-dad.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Sesto dangweth tasath mi dasath balt i maethas hen. Dangweth tasath o delias mi DualSense nem egor o garthas telias telir pen maethron. I chilith sen goiannar talan maethron i dôl ir ú-teitha ui-dad.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Sesto dangweth tasath mi maethas hen. In dasath pothar a ú-dadhrar, a ilphen dangweth potha sui i aphada i dangweth: pothad ir tas rista, a gant a leithiad an cû. Dangweth tasath o delias mi DualSense nem egor o garthas telias telir pen maethron. I chilith sen goiannar talan maethron i dôl ir ú-teitha ui-dad.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Sesto dangweth tasath mi maethas hen. In dasath în pen carf pothad, sí i vanc ned i ain forvo egor harvo lenia ilphen dangweth: pothad thent ir tas rista, pothad dithen laew ir thagach dan dadhrad, a pothad ah noth pothad în. Dangweth tasath o delias mi DualSense nem telir pen maethron. I chilith sen goiannar talan maethron i dôl ir i delias ú-teitha.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Bangath</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Sad lost, dan-had lost, lûg felf a tíradad enedh bo vân bang. Ilphen sam nu sen maetha bang min mi etholad cui. Panu iaun pol garo canad bangath. Maethas telias senu gar tad.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Tasath</value></data>
@@ -2059,6 +2060,8 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Pothad mi sad laew</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Raeth</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Bellas</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Bellas dangweth tasath</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Balt ir i mainc leniar dangweth tasath, o delias a o i chilith sen. Vi 0% leniar alnad.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Noth pothad (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Pen dadhrad. I tas senu.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Dadhrad brond o sad iestad naden nistad pant. Bellas sesta i vellas i dadhra i tas.</value></data>
@@ -3751,6 +3754,8 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Carf pothad hair</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Carf pothad fuir</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Gwisto carf pothad hair a fuir</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Pothad brond</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>I mainc leniar pothad i delias sui glind brond, gu i bothad aphas în. Ir sen lorn, pothad ivil i vaethas tôl, a echad i bothad aphas dîn mi manc ir i garf pothad în sedh.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Anno pothad tas na carf pothad beleg</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Maethas sen ú-gar carf pothad tas, sí telias i pothar tas Xbox ú-felir. Anno pothad ilphen tas na carf pothad beleg ned i ain forvo egor harvo.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Tasto pothad</value></data>
@@ -4435,10 +4440,12 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Dúdo Ha</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Taeg Glind</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Lenio Pothad Aphas DualSense mi Maethas Sen</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ir telias maetha rein sen sui DualSense nem ah lhôn pothad aphas, lenio ha mi carf pothad i maethas sen. Steam Controller 2026 ah USB egor lathron în, a Flydigi Apex 6 Pro, lenia i lhôn erui. Maethas egel il, a Steam Controller sen ah Bluetooth, ged glind o i lhôn, i biltha felf i tân, ú-naed.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Ir telias maetha rein sen sui DualSense nem ah lhôn pothad aphas, lenio ha mi carf pothad i maethas sen. Steam Controller 2026 vi PC hen, a Flydigi Apex 6 Pro, lenia i lhôn erui. Maethas egel il ged glind o i lhôn, i biltha felf i tân, ú-naed.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Galu Pothad Aphas</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Taeg Haug Carf Pothad</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Heb pothad aphas Steam Controller nu noth sen, an i plad aphas potha ú-lenia lhôn. Nevui 250 Hz i carf pothad pol lastannen. Ortho ha an pothad crisg, dúdo ha an telias tîn.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Taeg Pothad Aphas</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Heb pothad aphas i delias mi maethas hen nu noth sen. Vi 3600 Hz tôl pant. Dúdo ha pi lhassach i mainc gant, a i felf în nîth.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Taeg Lhôn</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Heb i lhôn i lenia PadForge mi maethas hen, lhôn în a lhôn PC hen, nu noth sen, an i mainc pothar ú-leniar lhôn. Nevui 250 Hz i carf pothad pol lastannen. Ortho ha an pothad crisg, dúdo ha an telias tîn.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Glind athar noth sen cristannen egor dúdannen. I senu 800 Hz heb pothad noriod a pothad dant, a ged glind orchal.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Redhio Glind Orchal</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Redhio Taeg Glind</value></data>
@@ -5987,7 +5994,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>I dannod Bluetooth sui IOCTL, i lorthad XInput toblannen a nothrim i garf, a i senu pothad tas DualSense. Cennen sui sarth ero, curu GPL ú annen.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Sarth theinas Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pothad aphas an talthad, polodh aphad a nistad na blad aphas, i blad an ilphen pothad, sarnath dangweth 0x42, i hesta lorthad, a i lang lathron, cennen o libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Sarth ero, curu GPL a AGPL ú annen.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Pothad aphas an talthad, polodh aphad a nistad na blad aphas, i blad an ilphen pothad, i men i vaethas 2026 haudha a lenia i gelu pothad aphas în, sarnath dangweth 0x42, i hesta lorthad, a i lang lathron, cennen o libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), a SteamlessController (MIT). Sarth ero, curu GPL a AGPL ú annen.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>I enchui cant sad lost, o Minimuino. GFDL-1.3-or-later a GPL-3.0-or-later, cennen sui sarth ero, curu GPL ú annen.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

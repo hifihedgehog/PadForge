@@ -820,6 +820,8 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Kev co ntau qhov chaw</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Range</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Lub zog</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Lub zog effect trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Cov qhov tuav ua cov effect trigger muaj zog npaum li cas, tsis hais cov los ntawm game los sis cov uas teeb ntawm no. Thaum 0% lawv tsis ua ib qho li.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Zaus (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Tsis muaj kev tiv. Trigger zoo li ib txwm.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Kev tiv tas li txij qhov chaw pib mus txog thaum nias tag. Lub zog teeb seb lub trigger thawb rov qab hnyav npaum li cas.</value></data>
@@ -2039,6 +2041,8 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor sab laug</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor sab xis</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Pauv motor sab laug thiab sab xis</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble tas li</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Cov qhov tuav ua rumble ntawm game ua cov suab sib luag uas tsis tu ncua, ua ke nrog nws cov haptics. Thaum qhov no kaw, lub controller tus kheej li rumble ua si, thiab nws ua rau haptics ntsiag to ntawm qhov tuav uas nws lub motor nyob twj ywm.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Muab kev co trigger tso rau cov motor loj</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Lub controller no tsis muaj motor trigger, yog li cov game uas siv Xbox impulse triggers yuav tsis hnov. Muab txhua channel trigger tso rau lub motor loj nyob tib sab.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Sim kev co</value></data>
@@ -5682,5 +5686,12 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Lub menu uas lub cell no qhib. Lub menu no kaw, thiab lub menu uas xaiv qhib ib yam li thaum nias nws qhov Qhib nrog. Lub menu uas xaiv kaw raws li nws tus kheej cov kev teeb tsa. Thaum nws lub layer tsis qhib, lub cell tsis ua dab tsi. Nplhaib radial, Grid kov los yog Hotbar tsuas qhib thaum muaj ib lub cuab yeej ntawm slot no uas txav tau nws xwb.</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nws cov sub-menu tau los ua cov menu cais. Txhua lub qhib thaum koj tso ntawm nws lub slot.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ua haujlwm thaum koj tso los yog thaum layer xaus. Tsis siv lub khawm Apply ntawm reWASD.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Teeb cov effect trigger feedback ntawm lub controller no. Nws cov trigger tsis muaj motor, yog li qhov tuav nyob tib sab ua txhua qho effect: ib qho khob thaum lub trigger dhau qhov chaw nias, cov tick me me thaum koj rub tawm tsam kev tiv, thiab kev co raws li nws tus kheej lub frequency. Cov effect trigger los ntawm ib qho game ntawm ib lub DualSense virtual ua si nws tus kheej. Kev teeb tsa ntawm no ntxiv ib txheej uas koj teeb uas khiav thaum lub game tsis sau.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Qhov txiav haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Khaws haptics ntawm game kom qis dua frequency no ntawm lub controller no. Thaum 3600 Hz lawv ua si tag nrho. Txo nws yog koj hnov suab ntawm cov qhov tuav ntau dua li koj hnov lawv co.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Qhov txiav suab</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Khaws cov suab uas PadForge tso rau ntawm lub controller no, nws tus kheej cov thiab lub PC no cov, kom qis dua frequency no, kom cov qhov tuav co es tsis txhob tso suab uas hnov tau. Thaum txog li 250 Hz cov actuator pib hnov suab. Nce nws kom tau kev co meej dua, txo nws kom ua si ntsiag to dua.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Thaum ib qho game tswj lub slot no ua ib lub DualSense virtual nrog suab haptic uas tus tsim game tsim, tso lub suab ntawd rau ntawm lub controller no cov actuator. Ib lub Steam Controller 2026 ntawm lub PC no thiab ib lub Flydigi Apex 6 Pro tso lub suab ntawd ncaj qha. Txhua lub controller lwm yam tau txais cov suab uas muab los ntawm lub suab ntawd, uas tsuas zoo ze li qhov tus tsim xav kom hnov, tsis yog tib yam nkaus.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Cov tick haptic thaum swipe, gain ntawm tick thiab nyem ntawm touchpad thiab txhua lub haptic command ua si ntawm lub pad twg, lub controller 2026 khaws thiab ua nws cov haptics stream li cas, cov bit khawm ntawm report 0x42, lub command kaw hluav taws xob, thiab kev xa ntawm dongle, nyeem los ntawm libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), thiab SteamlessController (MIT). Tsuas yog ntaub ntawv qhia xwb, tsis muaj code GPL los sis AGPL nrog.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tseem tsis tau muaj ib qho input qhib txheej no. Hauv Cov mapping, nyem sab xis rau txheej no thiab xaiv Configure Activator.</value></data>
 </root>

@@ -2028,6 +2028,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Nastavte efekty zpětné vazby spouští na přiřazeném fyzickém ovladači DualSense. Efekty spouští ze hry nebo z herního modu se přeposílají automaticky. Zdejší nastavení přidává uživatelskou vrstvu, která běží, když nezapisuje ani jedno z nich.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Nastavte efekty zpětné vazby spouští na silových spouštích tohoto ovladače. Efekty spouští ze hry na virtuálním DualSense nebo z herního modu se přehrávají automaticky. Zdejší nastavení přidává uživatelskou vrstvu, která běží, když nezapisuje ani jedno z nich.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Nastavte efekty zpětné vazby spouští na tomto ovladači. Jeho spouště vibrují a nekladou odpor, takže se každý efekt přehraje jako vibrace podle toho, co efekt dělá: ráz tam, kde spoušť povolí, postupné nabíjení a uvolnění u luku. Efekty spouští ze hry na virtuálním DualSense nebo z herního modu se přehrávají automaticky. Zdejší nastavení přidává uživatelskou vrstvu, která běží, když nezapisuje ani jedno z nich.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Nastavte efekty zpětné vazby spouští na tomto ovladači. Jeho spouště nemají motory, takže každý efekt přehrává rukojeť na stejné straně: klepnutí v místě, kde spoušť povolí, jemné ťukání, když tisknete proti odporu, vibraci na vlastní frekvenci efektu. Efekty spouští ze hry na virtuálním DualSense se přehrávají automaticky. Zdejší nastavení přidává uživatelskou vrstvu, která běží, když hra nezapisuje.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Páčky</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Mrtvé zóny, anti-mrtvé zóny, křivky citlivosti a kalibrace posunu středu pro každou páčku. Každá sekce níže se týká jedné analogové páčky aktivního výstupu. Rozšířené profily mohou mít až čtyři páčky. Standardní gamepady mají dvě.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Spouště</value></data>
@@ -2059,6 +2060,8 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vícepolohová vibrace</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Rozsah</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Síla</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Síla efektů spouští</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Jak silně rukojeti přehrávají efekty spouští, a to ze hry i ty nastavené zde. Při 0 % nepřehrávají žádné.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Frekvence (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Bez odporu. Spoušť se chová normálně.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Stálý odpor od počáteční polohy až po úplné stisknutí. Síla určuje, jak silně spoušť tlačí zpět.</value></data>
@@ -3737,6 +3740,8 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Levý motor</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Pravý motor</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Prohodit levý a pravý motor</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rovnoměrné vibrace</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Rukojeti přehrávají vibrace ze hry jako rovnoměrné tóny spolu s její haptikou. Když je tato možnost vypnutá, hrají vlastní vibrace ovladače a ty umlčí haptiku na rukojeti, jejíž motor stojí.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Sloučit vibrace spouští do hlavních motorů</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Tento ovladač nemá motory ve spouštích, takže hry využívající impulzní spouště Xbox by nebyly cítit. Sloučí proto každý kanál spouště do hlavního motoru na stejné straně.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Otestovat vibrace</value></data>
@@ -4421,10 +4426,12 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Přeložit o oktávu níž</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Limit tónu</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Přehrávat haptiku DualSense na tomto ovladači</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Když hra ovládá tento slot jako virtuální DualSense s autorským haptickým zvukem, přehraje se tato stopa na aktuátorech tohoto ovladače. Steam Controller 2026 přes USB nebo svůj přijímač a Flydigi Apex 6 Pro přehrají přímo tuto stopu. Všechny ostatní ovladače, a tento Steam Controller přes Bluetooth, dostanou tóny odvozené ze zvuku, které se záměru designéra blíží, ale nereprodukují ho.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Když hra ovládá tento slot jako virtuální DualSense s autorským haptickým zvukem, přehraje se tato stopa na aktuátorech tohoto ovladače. Steam Controller 2026 na tomto PC a Flydigi Apex 6 Pro přehrají přímo tuto stopu. Všechny ostatní ovladače dostanou tóny odvozené ze zvuku, které se záměru designéra blíží, ale nereprodukují ho.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Zesílení haptiky</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Mezní frekvence dolní propusti aktuátoru</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Udržuje haptický stream ovladače Steam Controller pod touto frekvencí, takže touchpady vibrují, místo aby slyšitelně přehrávaly zvuk. Kolem 250 Hz začínají být aktuátory slyšet. Zvyšte pro ostřejší detail, snižte pro tišší chod.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Mezní frekvence haptiky</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Udržuje haptiku ze hry na tomto ovladači pod touto frekvencí. Při 3600 Hz hraje celá. Pokud rukojeti slyšíte víc, než je cítíte, hodnotu snižte.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Mezní frekvence zvuku</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Udržuje zvuky, které PadForge přehrává na tomto ovladači, své vlastní i zvuky tohoto PC, pod touto frekvencí, takže rukojeti vibrují, místo aby slyšitelně přehrávaly zvuk. Kolem 250 Hz začínají být aktuátory slyšet. Zvyšte pro ostřejší detail, snižte pro tišší chod.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Tóny nad touto frekvencí se oříznou nebo přeloží. Výchozích 800 Hz zachová vibrace motoru a nárazů a zachytí vysoká pípnutí.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Resetovat vysoké tóny</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Resetovat limit tónu</value></data>
@@ -5940,7 +5947,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Ukončení spojení Bluetooth pomocí IOCTL hostitele, skryté ordinály XInput pro vypnutí a schopnosti a výchozí hodnoty vibrací spouští DualSense. Čteno jen jako dokumentace, žádný kód pod GPL se nedodává.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Reference k protokolu Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ťukání haptiky přejetí, zesílení ťuknutí a kliknutí touchpadu a na kterém padu hraje každý haptický příkaz, bity tlačítek reportu 0x42, příkaz vypnutí a relé přijímače, čtené z libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) a SteamlessController (MIT). Jen dokumentace, žádný kód pod GPL ani AGPL se nedodává.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ťukání haptiky přejetí, zesílení ťuknutí a kliknutí touchpadu a na kterém padu hraje každý haptický příkaz, jak ovladač z roku 2026 ukládá a přehrává svůj haptický stream, bity tlačítek reportu 0x42, příkaz vypnutí a relé přijímače, čtené z libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) a SteamlessController (MIT). Jen dokumentace, žádný kód pod GPL ani AGPL se nedodává.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Šest tvarů mrtvé zóny, autor Minimuino. GFDL-1.3-or-later a GPL-3.0-or-later, čteno jen jako dokumentace, žádný kód pod GPL se nedodává.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

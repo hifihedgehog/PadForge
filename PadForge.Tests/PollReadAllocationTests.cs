@@ -40,6 +40,15 @@ namespace PadForge.Tests
                 AllocationWindow.Clean(() => FlydigiApexService.OnPolled(ud, state), 1000));
         }
 
+        [Fact]
+        public void TheGripsReadHook_AllocatesNothingForAnotherPad()
+        {
+            var ud = Pad(0x28DE, 0x1303);
+            var state = new CustomInputState();
+            Assert.Equal(new long[] { 0, 0, 0 },
+                AllocationWindow.Clean(() => HapticToneService.OnPolled(ud, state), 1000));
+        }
+
         /// <summary>The dispatcher keepalive asks every created slot each
         /// pass whether a swipe pulse lives on it. The pulse cells stay after
         /// their burst ends, so the answer is read without walking them.</summary>

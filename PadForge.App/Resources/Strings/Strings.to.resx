@@ -544,6 +544,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Meʻatau</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Tetetete</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Mālohi</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Mālohi ʻo e effect trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Ko e mālohi ʻo hono fakaongo ʻe he ongo grip ʻa e ngaahi effect trigger, ʻa e ngaahi effect ʻo ha vaʻinga pea mo ia kuo fokotuʻu ʻi heni. ʻI he 0%, ʻoku ʻikai te na fakaongo ha effect.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Maama</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Maama</value></data>
@@ -1027,6 +1029,8 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor toʻohema</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor toʻomataʻu</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Fetongi ʻa e motor toʻohema mo toʻomataʻu</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Rumble tuʻu maʻu</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ʻOku fakaongo ʻe he ongo grip ʻa e rumble ʻo ha vaʻinga ko ha ngaahi leʻo tuʻu maʻu, fakataha mo ʻene haptics. ʻI hono tāmateʻi ʻeni, ʻoku ngāue ʻa e rumble ʻa e controller ʻaʻana, pea ʻoku ne fakalongoʻi ʻa e haptics ʻi ha grip ʻoku tuʻu hono motor.</value></data>
 
   <!-- ═══ Pad: Constant Force ═══ -->
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
@@ -1311,6 +1315,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_Audio_ToneFilter_Label" xml:space="preserve"><value>Ngaahi leʻo māʻolunga</value></data>
   <data name="Pad_Audio_ToneFilter_Cut" xml:space="preserve"><value>Tuʻusi kinautolu</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Fakaongo ʻa e haptics DualSense ʻi he controller ni</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ʻI he taimi ʻoku puleʻi ai ʻe ha vaʻinga ʻa e slot ni ko ha DualSense virtual mo ha leʻo haptic naʻe faʻu ki ai, fakaongo ʻa e leʻo ko ia ʻi he ngaahi motor ʻo e controller ni. ʻOku fakaongo ʻe ha Steam Controller 2026 ʻi he PC ko ʻeni mo ha Flydigi Apex 6 Pro ʻa e leʻo ko ia tonu. ʻOku maʻu ʻe he controller kehe kotoa pē ha ngaahi leʻo ʻoku ngaohi mei he leʻo ko ia, ʻa ia ʻoku nau ofi ki he ongo naʻe faʻu ka ʻoku ʻikai tatau tofu pē mo ia.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Toe fokotuʻu ʻa e ngaahi leʻo māʻolunga</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
@@ -3352,7 +3357,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kamata ʻa PadForge ʻi he system tray, pe fakasiʻisiʻi ʻi he taskbar ʻo kapau ʻoku tāmateʻi ʻa e Minimize to System Tray. ʻOku ngāue mo fakafehokotaki ia ʻo hangē ko e angamaheni.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Ko e meʻangāue fakaongo ʻoku ne maʻu ʻa e ngaahi leʻo ngalulu. ʻOku muimui ʻa e Angamaheni ʻo e sisitemi ki he meʻangāue fakaongo angamaheni ʻa Windows. Kapau ʻe mole ʻa e meʻangāue kuo fili, ʻe kei tāmateʻi pē ʻa e ongo kae ʻoua kuo foki mai.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ngaahi tick haptic ʻo e swipe, ko e mālohi ʻo e tick mo e click ʻo e touchpad mo e pad ʻoku lele ai ʻa e fekau haptic taki taha, ko e founga ʻoku tauhi mo fakaongo ai ʻe he controller 2026 ʻa ʻene stream haptics, ngaahi bit button ʻo e lipooti 0x42, ko e fekau ke tāmateʻi, mo e relay ʻo e dongle, naʻe lau mei he libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), mo SteamlessController (MIT). Ko e fakamatala pē, ʻoku ʻikai ha kouti GPL pe AGPL ʻe kau mai.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fakaava ki he ngaahi puha tohi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ʻI he ngaahi app Windows mo e ngaahi browser, ʻo ʻikai lomi ha button. ʻOku tā ʻe he ngaahi vaʻinga ʻa e ngaahi puha tohi pē ʻanautolu, pea ʻoku ʻikai ke nau fakaava ʻa e keyboard.</value></data>
   <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Fakafehokotaki kotoa</value></data>
@@ -3383,6 +3388,11 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Fakafoki ʻa e piko ʻo e tali</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ʻOku tohi ʻe ha lekooti ko e kī pē ʻe taha ʻa e ngaahi kī mataʻitohi mo e fika ʻoku ʻikai lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, pea tohi ʻa e lomi taki taha ʻi hono taimi ʻoʻona. ʻOku tohi ʻa e kī kehe kotoa pē, mo e kī kotoa pē ʻoku lau ʻe ha mape, macro pe fokotuʻutuʻu kehe, ʻo hangē ko hono lomiʻi.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Ko e tafaʻaki pē ʻe taha ʻo e laine ni kuo mape. Lomi ke toe tānaki ʻa e input tatau ki he tafaʻaki fehangahangai.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Fokotuʻu ʻa e ngaahi effect ʻo e trigger ʻi he controller ni. ʻOku ʻikai ha motor ʻi hono ongo trigger, ko ia ʻoku fakaongo ʻe he grip ʻi he tafaʻaki tatau ʻa e effect taki taha: ko ha tukituki ʻe taha ʻi he feituʻu ʻoku tukuange ai ʻa e trigger, ngaahi kiʻi tick iiki lolotonga hoʻo toho ʻa e trigger ʻoku fakafepaki atu, mo ha tetetete ʻi hono frequency ʻoʻona. ʻOku ongo ʻotometiki ʻa e ngaahi effect trigger mei ha vaʻinga ʻi ha DualSense virtual. ʻOku tānaki ʻe he ngaahi fokotuʻutuʻu ʻi heni ha laea ʻoku ke fokotuʻu ʻe koe, ʻa ia ʻoku ngāue ʻi he taimi ʻoku ʻikai fekau mai ai ʻe he vaʻinga ha effect.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Ngataʻanga ʻo e haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>ʻOku tauhi ʻa e haptics ʻo ha vaʻinga ʻi he controller ni ke māʻulalo ange ʻi he frequency ni. ʻI he 3600 Hz, ʻoku ongo kakato ia. Fakasiʻisiʻi ia kapau ʻoku lahi ange hoʻo fanongo ki he ongo grip ʻi hoʻo ongoʻi kinaua.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ngataʻanga ʻo e leʻo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ʻOku tauhi ʻa e ngaahi leʻo ʻoku fakaongo ʻe PadForge ʻi he controller ni, ʻa ʻene ngaahi leʻo ʻaʻana mo e leʻo ʻo e PC ko ʻeni, ke māʻulalo ange ʻi he frequency ni, koeʻuhi ke tetetete ʻa e ongo grip kae ʻikai ongo mai ha leʻo. ʻI he ofi ki he 250 Hz, ʻoku kamata ke ongo mai ʻa e leʻo ʻo e ngaahi motor. Fakalahi ia ke māʻalaʻala ange, fakasiʻisiʻi ia ke longo ange.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ʻOku teʻeki ai ha input ke ne fakaava ʻa e laea ni. ʻI he Ngaahi fakafehokotaki, kiliki toʻomataʻu ʻi he laea pea fili ʻa e Configure Activator.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e mouse ni ki he driver WinUSB ʻo Windows ke lava ʻo fakaongo ʻa e rumble ai. ʻE tuku leva hono ngāueʻaki ʻe Windows ʻa e mouse ni ko ha pointer kae ʻoua kuo fakafoki hono driver. ʻOku ueʻi ʻe PadForge ʻa e pointer mei ai lolotonga pē ʻoku lele ʻa PadForge pea kuo vaheʻi ʻa e mouse ki ha virtual controller Kīpooti + Mouse. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>ʻOku hiki ʻe PadForge ʻa e ngaahi kī musika ki he driver WinUSB ʻo Windows ke ne lava ʻo lau kinautolu. ʻE tuku leva ʻa e ngāue ʻi Windows ʻa e ngaahi kī media mo e kī mohe ʻo e keyboard, ka ʻe kei ngāue pē ʻa e ngaahi kī taipe. Fakafoki ʻa e driver ʻo Windows mei he peesi ni ʻi ha taimi pē.</value></data>

@@ -16,8 +16,8 @@ namespace PadForge.Engine.Haptics
     /// in steam-controller-stuff (dissector.lua:63-201, readme.md:59-135).
     ///
     /// Everything here is pure byte assembly, unit-tested without
-    /// hardware. Transport, pacing, and lifecycle live in
-    /// HapticToneService.
+    /// hardware. <see cref="TritonHapticStream"/> says when a packet
+    /// leaves, and HapticToneService's TritonGrips hands it to the pad.
     /// </summary>
     public static class TritonPcmEncoder
     {
@@ -37,9 +37,6 @@ namespace PadForge.Engine.Haptics
         /// 264-275).</summary>
         public const byte TargetInternalBoth = 2;
 
-        /// <summary>0x86 target: both trackpad actuators.</summary>
-        public const byte TargetTrackpadBoth = 5;
-
         /// <summary>Stream mode 0: 8 kHz stereo signed 16-bit. The wired
         /// pad's format. Modes are twelve discrete values, {8,4,2,1} kHz
         /// by {s16, s8, G.711 mu-law} (steam-controller-stuff
@@ -52,8 +49,11 @@ namespace PadForge.Engine.Haptics
         /// (TritonController.cpp:58).</summary>
         public const byte ModePuck8kMuLaw = 8;
 
-        /// <summary>Stream sample rate for both shipped modes.</summary>
-        public const int SampleRate = 8000;
+        /// <summary>Stream mode 9: 4 kHz stereo G.711 mu-law, for a
+        /// connection that does not carry 258 packets a second: Bluetooth,
+        /// and a Puck with a poor radio (steam-controller-live-haptics
+        /// haptics.cpp, its mode for Windows' Bluetooth stack).</summary>
+        public const byte Mode4kMuLaw = 9;
 
         /// <summary>Stereo frames per 0x88 report in 16-bit mode
         /// (TritonController.cpp:67-71): 60 payload bytes, 30 per
@@ -71,12 +71,6 @@ namespace PadForge.Engine.Haptics
         /// only 30 of each area's 31 bytes carry samples).</summary>
         public const int PacketLength = 64;
 
-        /// <summary>Packet period in microseconds for a mode's frame
-        /// count at 8 kHz: 1875 for 16-bit, 3875 for mu-law
-        /// (TritonController.cpp:88).</summary>
-        public static int PacketPeriodMicroseconds(bool muLaw)
-            => (FramesPerPacket(muLaw) * 1_000_000) / SampleRate;
-
         /// <summary>Frames carried per packet for the mode.</summary>
         public static int FramesPerPacket(bool muLaw)
             => muLaw ? FramesPerPacketMuLaw : FramesPerPacket16;
@@ -84,12 +78,13 @@ namespace PadForge.Engine.Haptics
         /// <summary>Builds the 4-byte 0x86 stream command:
         /// [0x86, operation, target, mode]. Operation 1 disables, 2
         /// enables (TritonPCMOperation, TritonController.h:623-626).
-        /// The arm sequence is disable BOTH targets, wait 10 ms, enable
-        /// both with the mode (TritonController.cpp:284-302): the
-        /// disable-first matters because reconfiguring a running stream
-        /// is rejected (0x44 bit 6, dissector.lua:158). The transport
-        /// pads to the interface's OutputReportByteLength, matching
-        /// hidapi's internal padding in every reference.</summary>
+        /// A start is disable, wait 10 ms, enable with the mode
+        /// (TritonController.cpp:284-302): the disable comes first since
+        /// the pad refuses a new mode for a stream that runs (0x44 bit 6,
+        /// dissector.lua:158). The samples of a report 0x88 play on the
+        /// grips alone, so the grips are the one target PadForge names.
+        /// The transport pads to the interface's OutputReportByteLength,
+        /// matching hidapi's internal padding in every reference.</summary>
         public static byte[] EncodeStreamCommand(bool enable, byte target, byte mode)
             => new byte[] { ReportConfig, (byte)(enable ? 2 : 1), target, enable ? mode : (byte)0 };
 

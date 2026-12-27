@@ -558,6 +558,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Eky'okulwanyisa</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Okukankana</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Amaanyi</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Amaanyi ga effects za trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Amaanyi grips ge zikozesa okukuba effects za trigger, ezo eziva mu muzannyo n'eziteekeddwawo wano. Ku 0% tezikuba effect yonna.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ettaala</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ettaala</value></data>
@@ -1004,6 +1006,8 @@
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor ya kkono</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor ya ddyo</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Wanyisa motor ya kkono n'eya ddyo</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Okukankana okutasalako</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Grips zikuba okukankana kw'omuzannyo nga tekusalako, awamu ne haptics zaagwo. Kino bwe kiba kiggyiddwako, okukankana kwa controller yennyini kwe kukola, era kusirisa haptics ku grip nga motor yaayo eyimiridde.</value></data>
 
   <!-- ═══ Pad: Sticks/Triggers Settings ═══ -->
 
@@ -3167,6 +3171,13 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mu kukwata, kiizi z'ennukuta n'ez'ennamba ezitasomebwa kugatta, macro oba nsengeka ndala yonna ziwandiikibwa zonna nga kiizi emu, nga buli kunyiga kuwandiikibwa mu budde bwakwo. Kiizi endala zonna, ne buli kiizi esomebwa okugatta, macro oba ensengeka endala, ziwandiikibwa nga bwe zinyigiddwa.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Oludda lumu lwokka olw'olunyiriri luno lwe luteekeddwako ekiyingizibwa. Nyiga okugattako ekiyingizibwa kye kimu nate ku ludda olulala.</value></data>
   <data name="About_TestimonyDoxology" xml:space="preserve"><value>Ekitiibwa, n'ettendo, n'okutenderezebwa bibe eri Mukama Yesu Kristo, ensibuko y'essanyu lyonna, n'amazima gonna, n'obulokozi bwonna, emirembe n'emirembe.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Teekateeka effects za trigger ku controller eno. Triggers zaayo tezirina motors, n'olwekyo grip ey'oku ludda lwe lumu y'ekuba buli effect: okukonkona kumu mu kifo trigger w'eta, obukonkona obutono ng'onyiga trigger eziyiza, n'okukankana ku frequency yaakwo. Effects za trigger eziva mu muzannyo ku DualSense eya virtual zikola zokka. Ensengeka eziri wano zongerako layer y'omukozesa ekola ng'omuzannyo tegulina kye gusindika.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Ekkomo lya frequency ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Ekuumira haptics z'omuzannyo ku controller eno wansi wa frequency eno. Ku 3600 Hz zikola zonna mu bujjuvu. Gikendeeze bw'oba ng'owulira eddoboozi lya grips okusinga okukankana kwazo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Ekkomo lya frequency y'eddoboozi</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Ekuumira amaloboozi PadForge g'ekuba ku controller eno, agaayo n'aga PC eno, wansi wa frequency eno, grips zikankane mu kifo ky'okuvuga ng'eddoboozi. Actuators zitandika okuwulirwa ku nga 250 Hz. Gyongeze okuwulira ebisingako obulungi, gikendeeze okusirisaamu.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Omuzannyo bwe gukozesa slot eno nga DualSense eya virtual era nga gulina eddoboozi lya haptics eryagukolerwa, kuba eddoboozi eryo ku actuators za controller eno. Steam Controller 2026 eri ku PC eno ne Flydigi Apex 6 Pro zikuba eddoboozi eryo lyennyini. Controller endala zonna zifuna tones eziggyiddwa mu ddoboozi eryo, ezisemberera omukozi w'omuzannyo kye yayagala owulire naye nga tezikifaananira ddala.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Obukankano bw'okusika, gain z'akakankano n'ez'okunyiga ku touchpad ne pad buli command ya haptics kw'ekolera, engeri controller ya 2026 gy'etereka n'ekuba stream yaayo eya haptics, bits za buttons mu report 0x42, command y'okuzikiza, n'engeri dongle gy'eyisaamu data, byasomebwa okuva mu libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ne SteamlessController (MIT). Byasomebwa ng'ebiwandiiko byokka, tewali koodi ya GPL oba AGPL eweerezebwa.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tewali kiyingizibwa kiggulawo layer eno kati. Wansi wa Mappings, nyiga ku layer n'eppeesa lya mouse erya ddyo olonde Configure Activator.</value></data>
   <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge ekyusa mouse eno n'egizza ku driver ya WinUSB eya Windows esobole okugikankanya. Olwo Windows erekera awo okukozesa mouse eno okutambuza akasonga okutuusa driver yaayo lw'ezzibwawo. PadForge etambuza akasonga ng'ekozesa mouse eno nga PadForge ekola era nga mouse eweereddwa virtual controller ya Kiibodi + Mouse lwokka. Osobola okuzzaawo driver ya Windows ku lupapula luno ekiseera kyonna.</value></data>
   <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge ekyusa ebisumuluzo by'omuziki n'ebizza ku driver ya WinUSB eya Windows esobole okubisoma. Olwo ebisumuluzo bya kiibodi eno ebya media n'eby'okwebasa birekera awo okukola mu Windows, naye ebisumuluzo byayo eby'okuwandiika bisigala bikola. Osobola okuzzaawo driver ya Windows ku lupapula luno ekiseera kyonna.</value></data>

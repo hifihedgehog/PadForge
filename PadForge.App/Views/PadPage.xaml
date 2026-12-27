@@ -6957,6 +6957,18 @@
                                             <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="SwapMotors" SettingLabel="{Binding Pad_SwapMotors, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_SwapMotors_7252"/>
                                         </controls:SettingRow>
 
+                                        <!-- Steady Rumble, on a 2026 Steam Controller alone:
+                                             its grips play the rumble in one stream with a
+                                             game's haptics, which its own rumble cuts off. -->
+                                        <controls:SettingRow controls:SettingRow.Ends="True" MinHeight="44" x:Name="FfbSteadyRumbleRow"
+                                                    Visibility="{Binding SelectedDeviceHasSampledGrips, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding Pad_SteadyRumble, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource EndsLabel}"/>
+                                            <CheckBox Style="{StaticResource SwitchCheckBox}" Content="{Binding Pad_SteadyRumble, Source={x:Static strings:Strings.Instance}}"
+                                                      ToolTip="{Binding Pad_SteadyRumble_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                                      IsChecked="{Binding DeviceConfig.SteadyGripRumble, Mode=TwoWay}"/>
+                                            <reset:SettingResetButton Command="{Binding DeviceConfig.ResetSteadyGripRumbleCommand}" SettingLabel="{Binding Pad_SteadyRumble, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+
                                         <!-- Steering Angle Rumble: its switch, and its
                                              settings under it while it is on. What it
                                              does is the tooltip of the switch and its
@@ -7692,8 +7704,9 @@
                     </GroupBox>
 
             <!-- ══════════════════════════════════════
-                 The Adaptive Triggers group (tab 6)
-                 (visible only for DualSense / DualSense Edge slots)
+                 The Adaptive Triggers group (tab 6): a DualSense, a
+                 DualSense Edge, a Flydigi Apex pad and a 2026 Steam
+                 Controller
                  ══════════════════════════════════════ -->
                     <GroupBox x:Name="TabAdaptiveTriggers" Visibility="Collapsed" Style="{StaticResource BareGroupBox}"
                               AutomationProperties.AutomationId="TabAdaptiveTriggers"
@@ -7737,6 +7750,21 @@
                                         </ui:Button.ToolTip>
                                     </ui:Button>
                                 </DockPanel>
+
+                                <!-- On a 2026 Steam Controller the grips play every
+                                     trigger effect, and this is how strongly. -->
+                                <controls:SettingRow MinHeight="44" x:Name="GripTriggerStrengthRow"
+                                            Visibility="{Binding SelectedDeviceHasSampledGrips, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <TextBlock Text="{Binding Pad_AT_GripStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
+                                               ToolTip="{Binding Pad_AT_GripStrength_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                    <Slider Value="{Binding DeviceConfig.GripTriggerStrength, Mode=TwoWay}" Minimum="0" Maximum="100"
+                                            Style="{StaticResource DzSlider}"/>
+                                    <TextBox Text="{Binding DeviceConfig.GripTriggerStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                             Style="{StaticResource DzValueEdit}"/>
+                                    <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                    <reset:SettingResetButton Command="{Binding DeviceConfig.ResetGripTriggerStrengthCommand}"
+                                            SettingLabel="{Binding Pad_AT_GripStrength, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:SettingRow>
 
                                 <!-- Left trigger: its effect, picked from the mode
                                      cards the drop-down opens, with the effect's
@@ -13004,11 +13032,11 @@
                                                 ToolTip="{Binding Pad_ResetToneLimit, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
                                 </StackPanel>
-                                <!-- The persona haptic track and the Steam Controller
-                                     2026's low-pass belong to every pad that plays haptic
-                                     tones. A pad that plays samples shows them too: the
-                                     Apex 6 Pro's grips play the track (#586), and in the
-                                     tone filter's panel it could never be turned on. -->
+                                <!-- The persona haptic track belongs to every pad that
+                                     plays haptic tones, and to one that plays samples:
+                                     the Apex 6 Pro's grips play the track (#586), and in
+                                     the tone filter's panel it could never be turned
+                                     on. -->
                                 <StackPanel Margin="0,0,0,8"
                                             Visibility="{Binding SelectedDeviceHasHapticTones, Converter={StaticResource BoolToVisibilityConverter}}">
                                     <!-- Persona haptics on the actuators (#271 item 1):
@@ -13016,33 +13044,50 @@
                                          with authored haptic audio, the track joins this
                                          pad's haptic mix and plays as tones on a pad that
                                          plays tones and as samples on a pad that plays
-                                         samples. -->
+                                         samples. On from the start on a 2026 Steam
+                                         Controller. -->
                                     <controls:SettingRow controls:SettingRow.Ends="True" MinHeight="44">
                                         <TextBlock Text="{Binding Pad_Audio_PersonaHaptics_Label, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource EndsLabel}"/>
                                         <CheckBox Style="{StaticResource SwitchCheckBox}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                   Content="{Binding Pad_Audio_PersonaHaptics_Label, Source={x:Static strings:Strings.Instance}}"
                                                   ToolTip="{Binding Pad_Audio_PersonaHaptics_Tooltip, Source={x:Static strings:Strings.Instance}}"
-                                                  IsChecked="{Binding DeviceConfig.AudioPersonaHapticsEnabled, Mode=TwoWay}"/>
+                                                  IsChecked="{Binding SelectedDevicePlaysHaptics, Mode=TwoWay}"/>
                                         <reset:SettingResetButton Command="{Binding ResetPersonaHapticsCommand}"
                                                 SettingLabel="{Binding Pad_Audio_PersonaHaptics_Label, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
+                                    <StackPanel Visibility="{Binding SelectedDevicePlaysHaptics, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44">
+                                            <TextBlock Text="{Binding Pad_Audio_PersonaHapticsGain_Label, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                                            <Slider Value="{Binding DeviceConfig.AudioPersonaHapticsGain, Mode=TwoWay}" Minimum="25" Maximum="300"
+                                                    Style="{StaticResource DzSlider}"/>
+                                            <TextBox Text="{Binding DeviceConfig.AudioPersonaHapticsGain, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                     Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding ResetPersonaHapticsGainCommand}"
+                                                    SettingLabel="{Binding Pad_Audio_PersonaHapticsGain_Label, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                        <!-- Where the haptics end on a 2026 Steam
+                                             Controller. At the slider's end, where it
+                                             starts, they play whole. -->
+                                        <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44"
+                                                    Visibility="{Binding SelectedDeviceHasSampledGrips, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <TextBlock Text="{Binding Pad_Audio_HapticsCutoff_Label, Source={x:Static strings:Strings.Instance}}"
+                                                       ToolTip="{Binding Pad_Audio_HapticsCutoff_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                                       Style="{StaticResource DzLabel}"/>
+                                            <Slider Value="{Binding DeviceConfig.AudioHapticsTopHz, Mode=TwoWay}" Minimum="60" Maximum="3600"
+                                                    Style="{StaticResource DzSlider}"/>
+                                            <TextBox Text="{Binding DeviceConfig.AudioHapticsTopHz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                     Style="{StaticResource DzValueEdit}"/>
+                                            <TextBlock Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
+                                            <reset:SettingResetButton Command="{Binding DeviceConfig.ResetHapticsTopCommand}"
+                                                    SettingLabel="{Binding Pad_Audio_HapticsCutoff_Label, Source={x:Static strings:Strings.Instance}}"/>
+                                        </controls:SettingRow>
+                                    </StackPanel>
+                                    <!-- #381: the low-pass over the sounds PadForge plays
+                                         on that pad's grips. Below it they move instead
+                                         of singing. -->
                                     <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44"
-                                                Visibility="{Binding DeviceConfig.AudioPersonaHapticsEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <TextBlock Text="{Binding Pad_Audio_PersonaHapticsGain_Label, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                        <Slider Value="{Binding DeviceConfig.AudioPersonaHapticsGain, Mode=TwoWay}" Minimum="25" Maximum="300"
-                                                Style="{StaticResource DzSlider}"/>
-                                        <TextBox Text="{Binding DeviceConfig.AudioPersonaHapticsGain, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
-                                                 Style="{StaticResource DzValueEdit}"/>
-                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
-                                        <reset:SettingResetButton Command="{Binding ResetPersonaHapticsGainCommand}"
-                                                SettingLabel="{Binding Pad_Audio_PersonaHapticsGain_Label, Source={x:Static strings:Strings.Instance}}"/>
-                                    </controls:SettingRow>
-                                    <!-- #381: Steam Controller 2026 PCM low-pass. Only
-                                         the PCM-capable transports (wired / dongle) show
-                                         it. The stream keeps actuator content below this
-                                         cutoff so the pads move instead of singing. -->
-                                    <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44"
-                                                Visibility="{Binding SelectedDeviceIsTritonPcm, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                Visibility="{Binding SelectedDeviceHasSampledGrips, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <TextBlock Text="{Binding Pad_Audio_TritonLowPass_Label, Source={x:Static strings:Strings.Instance}}"
                                                    ToolTip="{Binding Pad_Audio_TritonLowPass_Tooltip, Source={x:Static strings:Strings.Instance}}"
                                                    Style="{StaticResource DzLabel}"/>

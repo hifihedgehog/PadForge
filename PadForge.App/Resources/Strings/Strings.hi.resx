@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>असाइन किए गए भौतिक DualSense पर ट्रिगर फ़ीडबैक प्रभाव कॉन्फ़िगर करें। गेम या गेम मॉड से आने वाले ट्रिगर प्रभाव अपने-आप आगे भेजे जाते हैं। यहाँ की सेटिंग्स उपयोगकर्ता की कॉन्फ़िगर की हुई एक परत जोड़ती हैं, जो तब चलती है जब इनमें से कोई नहीं लिख रहा होता।</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>इस कंट्रोलर के फ़ोर्स ट्रिगर पर ट्रिगर फ़ीडबैक प्रभाव कॉन्फ़िगर करें। वर्चुअल DualSense पर गेम से या गेम मॉड से आने वाले ट्रिगर प्रभाव अपने आप चलते हैं। यहाँ की सेटिंग्स उपयोगकर्ता की कॉन्फ़िगर की हुई एक परत जोड़ती हैं, जो तब चलती है जब इनमें से कोई नहीं लिख रहा होता।</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>इस कंट्रोलर पर ट्रिगर फ़ीडबैक प्रभाव कॉन्फ़िगर करें। इसके ट्रिगर कंपन करते हैं, प्रतिरोध नहीं करते, इसलिए हर प्रभाव ऐसे कंपन के रूप में चलता है जो प्रभाव के काम का अनुसरण करता है: ट्रिगर टूटने पर एक झटका, धनुष के लिए कसाव और फिर छूट। वर्चुअल DualSense पर गेम से या गेम मॉड से आने वाले ट्रिगर प्रभाव अपने आप चलते हैं। यहाँ की सेटिंग्स उपयोगकर्ता की कॉन्फ़िगर की हुई एक परत जोड़ती हैं, जो तब चलती है जब इनमें से कोई नहीं लिख रहा होता।</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>इस कंट्रोलर पर ट्रिगर फ़ीडबैक प्रभाव कॉन्फ़िगर करें। इसके ट्रिगर में मोटर नहीं हैं, इसलिए उसी तरफ़ का ग्रिप हर प्रभाव चलाता है: जहाँ ट्रिगर का प्रतिरोध टूटता है वहाँ एक ठक, प्रतिरोध के ख़िलाफ़ खींचते समय छोटी टिक, और प्रभाव की अपनी आवृत्ति पर कंपन। वर्चुअल DualSense पर गेम से आने वाले ट्रिगर प्रभाव अपने आप चलते हैं। यहाँ की सेटिंग्स उपयोगकर्ता की कॉन्फ़िगर की हुई एक परत जोड़ती हैं, जो तब चलती है जब गेम नहीं लिख रहा होता।</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>स्टिक</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>हर स्टिक के डेडज़ोन, एंटी-डेडज़ोन, संवेदनशीलता वक्र और केंद्र ऑफ़सेट कैलिब्रेशन। नीचे का हर खंड सक्रिय आउटपुट की एक एनालॉग स्टिक के लिए है। विस्तारित प्रोफ़ाइल में चार तक स्टिक हो सकती हैं। मानक गेमपैड में दो होती हैं।</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ट्रिगर</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>बहु-स्थिति कंपन</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>रेंज</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>शक्ति</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ट्रिगर प्रभाव की शक्ति</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>ग्रिप ट्रिगर प्रभाव कितनी शक्ति से चलाते हैं, गेम से आने वाले भी और यहाँ सेट किए गए भी। 0% पर वे कोई प्रभाव नहीं चलाते।</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>आवृत्ति (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>कोई प्रतिरोध नहीं। ट्रिगर सामान्य महसूस होता है।</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>शुरुआती स्थिति से पूरा दबने तक एक-सा प्रतिरोध। शक्ति तय करती है कि ट्रिगर कितने ज़ोर से वापस धकेलता है।</value></data>
@@ -3737,6 +3740,8 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>बाईं मोटर</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>दाईं मोटर</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>बाईं और दाईं मोटर आपस में बदलें</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>स्थिर रंबल</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ग्रिप गेम का रंबल स्थिर टोन के रूप में, गेम के हैप्टिक्स के साथ चलाते हैं। इसे बंद करने पर कंट्रोलर का अपना रंबल चलता है, और जिस ग्रिप की मोटर रुकी रहती है उस पर वह हैप्टिक्स को भी बंद कर देता है।</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ट्रिगर रंबल को मुख्य मोटर में मिलाएँ</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>इस कंट्रोलर में ट्रिगर मोटर नहीं हैं, इसलिए Xbox इम्पल्स ट्रिगर का उपयोग करने वाले गेम का असर महसूस नहीं होगा। इसकी जगह हर ट्रिगर चैनल को उसी तरफ़ की मुख्य मोटर में मिला दें।</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>रंबल का परीक्षण करें</value></data>
@@ -4421,10 +4426,12 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>उन्हें एक सप्तक नीचे मोड़ें</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>टोन सीमा</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>इस कंट्रोलर पर DualSense हैप्टिक्स चलाएँ</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>जब कोई गेम इस स्लॉट को वर्चुअल DualSense के रूप में, बनाए गए हैप्टिक ऑडियो के साथ चलाता है, तो वह ट्रैक इस कंट्रोलर के एक्चुएटर पर चलाएँ। USB या अपने डोंगल से जुड़ा Steam Controller 2026 और Flydigi Apex 6 Pro वही ट्रैक चलाते हैं। बाकी हर कंट्रोलर को, और Bluetooth पर उस Steam Controller को भी, ऑडियो से निकाले गए टोन मिलते हैं, जो डिज़ाइनर के एहसास को हूबहू दोहराने के बजाय उसके आसपास का एहसास देते हैं।</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>जब कोई गेम इस स्लॉट को वर्चुअल DualSense के रूप में, बनाए गए हैप्टिक ऑडियो के साथ चलाता है, तो वह ट्रैक इस कंट्रोलर के एक्चुएटर पर चलाएँ। इस PC से जुड़ा Steam Controller 2026 और Flydigi Apex 6 Pro वही ट्रैक चलाते हैं। बाकी हर कंट्रोलर को ऑडियो से निकाले गए टोन मिलते हैं, जो डिज़ाइनर के एहसास को हूबहू दोहराने के बजाय उसके आसपास का एहसास देते हैं।</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>हैप्टिक्स गेन</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>एक्चुएटर लो-पास कटऑफ़</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller की हैप्टिक स्ट्रीमिंग को इस आवृत्ति से नीचे रखता है, ताकि पैड सुनाई देने वाली ध्वनि चलाने के बजाय कंपन करें। लगभग 250 Hz पर एक्चुएटर सुनाई देने लगते हैं। ज़्यादा बारीक असर के लिए इसे बढ़ाएँ, शांत खेल के लिए घटाएँ।</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>हैप्टिक्स कटऑफ़</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>इस कंट्रोलर पर गेम के हैप्टिक्स को इस आवृत्ति से नीचे रखता है। 3600 Hz पर वे पूरे चलते हैं। अगर ग्रिप महसूस होने से ज़्यादा सुनाई देते हैं, तो इसे घटाएँ।</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ध्वनि कटऑफ़</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>PadForge इस कंट्रोलर पर जो ध्वनियाँ चलाता है, इसकी अपनी और इस PC की, उन्हें इस आवृत्ति से नीचे रखता है, ताकि ग्रिप सुनाई देने वाली ध्वनि चलाने के बजाय कंपन करें। लगभग 250 Hz पर एक्चुएटर सुनाई देने लगते हैं। ज़्यादा बारीक असर के लिए इसे बढ़ाएँ, शांत खेल के लिए घटाएँ।</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>इस आवृत्ति से ऊपर के टोन काटे या मोड़े जाते हैं। डिफ़ॉल्ट 800 Hz इंजन और टक्कर का रंबल बनाए रखता है और ऊँचे सुर वाली बीप को पकड़ लेता है।</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>ऊँचे टोन रीसेट करें</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>टोन सीमा रीसेट करें</value></data>
@@ -5940,7 +5947,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>होस्ट IOCTL से Bluetooth लिंक तोड़ना, XInput के छिपे हुए पावर-ऑफ़ और कैपेबिलिटी ऑर्डिनल, और DualSense ट्रिगर-कंपन के डिफ़ॉल्ट। केवल दस्तावेज़ के रूप में पढ़ा गया, कोई GPL कोड साथ नहीं आता।</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller प्रोटोकॉल संदर्भ</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>स्वाइप-हैप्टिक टिक, टचपैड के टिक और क्लिक गेन और हर हैप्टिक कमांड किस पैड पर बजती है, रिपोर्ट 0x42 के बटन बिट, पावर-ऑफ़ कमांड और डोंगल रिले, जो libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) और SteamlessController (MIT) से पढ़े गए। केवल दस्तावेज़, कोई GPL या AGPL कोड साथ नहीं आता।</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>स्वाइप-हैप्टिक टिक, टचपैड के टिक और क्लिक गेन और हर हैप्टिक कमांड किस पैड पर बजती है, 2026 कंट्रोलर अपनी हैप्टिक्स स्ट्रीम को कैसे रखता और चलाता है, रिपोर्ट 0x42 के बटन बिट, पावर-ऑफ़ कमांड और डोंगल रिले, जो libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) और SteamlessController (MIT) से पढ़े गए। केवल दस्तावेज़, कोई GPL या AGPL कोड साथ नहीं आता।</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>छह डेडज़ोन आकार, Minimuino द्वारा। GFDL-1.3-or-later और GPL-3.0-or-later, केवल दस्तावेज़ के रूप में पढ़ा गया, कोई GPL कोड साथ नहीं आता।</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

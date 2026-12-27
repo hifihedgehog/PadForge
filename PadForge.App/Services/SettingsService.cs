@@ -3372,8 +3372,10 @@ namespace PadForge.Services
                 || c.AudioEqEnabled || !string.IsNullOrEmpty(c.AudioEqBands)
                 || c.AudioEqPreampDb != 0
                 || !c.AudioLimiterEnabled || c.AudioLimiterCeiling != 98
-                || c.AudioPersonaHapticsEnabled || c.AudioPersonaHapticsGain != 100
+                || c.AudioPersonaHapticsEnabled || c.AudioPersonaHapticsOff || c.AudioPersonaHapticsGain != 100
                 || c.AudioTritonLowPassHz != 250
+                || new PadForge.Common.Input.TritonGripSettings(HapticsTopOf(c), c.SteadyGripRumble, c.GripTriggerStrength)
+                    != PadForge.Common.Input.TritonGripSettings.Default
                 // #239: enabled synthetic pressure is copy-worthy, and a
                 // changed touch level keeps the config alive while the
                 // toggle is momentarily off (the #185/#202 keep-alive rule).
@@ -3394,6 +3396,16 @@ namespace PadForge.Services
         /// (<see cref="ApplyStandInDeviceSlotConfigData"/>).</summary>
         private static bool CarriesKeyColors(string keyLighting)
             => !PadForge.Common.Input.Peripherals.KeyLightingSettings.Parse(keyLighting).WithoutLights().IsEmpty;
+
+        /// <summary>Where a game's haptics end on a 2026 Steam Controller.
+        /// A file from before 7.1.0 has one cutoff for the haptics and the
+        /// sounds. One the user chose for haptics that were on holds for
+        /// them still. At 250 Hz, which nobody chose, and at the slider's old
+        /// end, which let everything through, they play whole.</summary>
+        internal static int HapticsTopOf(ViewModels.DeviceSlotConfigData c)
+            => c.AudioHapticsTopHz != 0 ? c.AudioHapticsTopHz
+                : c.AudioPersonaHapticsEnabled && c.AudioTritonLowPassHz is not (250 or 1000) ? c.AudioTritonLowPassHz
+                : PadForge.Common.Input.TritonGripSettings.WholeHz;
 
         /// <summary>VM-shape twin of <see cref="IsDeviceSlotConfigDataConfigured"/>,
         /// for the in-process Copy From path.</summary>
@@ -3419,8 +3431,10 @@ namespace PadForge.Services
                 || c.AudioEqEnabled || !string.IsNullOrEmpty(c.AudioEqBands)
                 || c.AudioEqPreampDb != 0
                 || !c.AudioLimiterEnabled || c.AudioLimiterCeiling != 98
-                || c.AudioPersonaHapticsEnabled || c.AudioPersonaHapticsGain != 100
+                || c.AudioPersonaHapticsEnabled || c.AudioPersonaHapticsOff || c.AudioPersonaHapticsGain != 100
                 || c.AudioTritonLowPassHz != 250
+                || new PadForge.Common.Input.TritonGripSettings(c.AudioHapticsTopHz, c.SteadyGripRumble, c.GripTriggerStrength)
+                    != PadForge.Common.Input.TritonGripSettings.Default
                 || c.TouchpadSyntheticPressure
                 || c.TouchpadSyntheticTouchPercent != 50
                 // Same overlay rule as the DTO twin above, and the same two
@@ -3824,8 +3838,12 @@ namespace PadForge.Services
                     cfg.AudioLimiterEnabled = cfgData.AudioLimiterEnabled;
                     cfg.AudioLimiterCeiling = cfgData.AudioLimiterCeiling;
                     cfg.AudioPersonaHapticsEnabled = cfgData.AudioPersonaHapticsEnabled;
+                    cfg.AudioPersonaHapticsOff = cfgData.AudioPersonaHapticsOff;
                     cfg.AudioPersonaHapticsGain = cfgData.AudioPersonaHapticsGain;
                     cfg.AudioTritonLowPassHz = cfgData.AudioTritonLowPassHz;
+                    cfg.AudioHapticsTopHz = HapticsTopOf(cfgData);
+                    cfg.SteadyGripRumble = cfgData.SteadyGripRumble;
+                    cfg.GripTriggerStrength = cfgData.GripTriggerStrength;
                     // Migrate legacy MicLightOn to the new MicLedMode if
                     // the new field hasn't been set explicitly.
                     if (cfgData.MicLedMode != ViewModels.MicLedMode.Off)
@@ -5903,8 +5921,12 @@ namespace PadForge.Services
                 AudioLimiterEnabled = cfg.AudioLimiterEnabled,
                 AudioLimiterCeiling = cfg.AudioLimiterCeiling,
                 AudioPersonaHapticsEnabled = cfg.AudioPersonaHapticsEnabled,
+                AudioPersonaHapticsOff = cfg.AudioPersonaHapticsOff,
                 AudioPersonaHapticsGain = cfg.AudioPersonaHapticsGain,
                 AudioTritonLowPassHz = cfg.AudioTritonLowPassHz,
+                AudioHapticsTopHz = cfg.AudioHapticsTopHz,
+                SteadyGripRumble = cfg.SteadyGripRumble,
+                GripTriggerStrength = cfg.GripTriggerStrength,
                 HeadphoneVolume = cfg.HeadphoneVolume,
                 Ds5AudioBufferLength = cfg.Ds5AudioBufferLength,
                 AudioOutputPath = cfg.AudioOutputPath,

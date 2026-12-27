@@ -1899,6 +1899,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>កំណត់បែបផែនតបរបស់ទ្រីហ្គឺ លើ DualSense ពិតដែលបានកំណត់។ បែបផែនទ្រីហ្គឺពីហ្គេម ឬពីម៉ូដហ្គេម ត្រូវបានបញ្ជូនបន្តដោយស្វ័យប្រវត្តិ។ ការកំណត់នៅទីនេះបន្ថែមស្រទាប់មួយដែលអ្នកប្រើកំណត់ ដែលដំណើរការនៅពេលគ្មានមួយណាកំពុងសរសេរ។</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>កំណត់បែបផែនតបរបស់ទ្រីហ្គឺ លើទ្រីហ្គឺទប់កម្លាំងរបស់ឧបករណ៍បញ្ជានេះ។ បែបផែនទ្រីហ្គឺពីហ្គេមលើ DualSense និម្មិត ឬពីម៉ូដហ្គេម ចាក់ដោយស្វ័យប្រវត្តិ។ ការកំណត់នៅទីនេះបន្ថែមស្រទាប់មួយដែលអ្នកប្រើកំណត់ ដែលដំណើរការនៅពេលគ្មានមួយណាកំពុងសរសេរ។</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>កំណត់បែបផែនតបរបស់ទ្រីហ្គឺ លើឧបករណ៍បញ្ជានេះ។ ទ្រីហ្គឺរបស់វាញ័រ ហើយមិនទប់ទេ ដូច្នេះបែបផែននីមួយៗចាក់ជាការញ័រដែលធ្វើតាមអ្វីដែលបែបផែននោះធ្វើ៖ ការញ័រខ្លាំងភ្លាមៗនៅកន្លែងដែលទ្រីហ្គឺបាក់ ការកើនឡើងបន្តិចម្ដងៗ និងការបញ្ចេញសម្រាប់ធ្នូ។ បែបផែនទ្រីហ្គឺពីហ្គេមលើ DualSense និម្មិត ឬពីម៉ូដហ្គេម ចាក់ដោយស្វ័យប្រវត្តិ។ ការកំណត់នៅទីនេះបន្ថែមស្រទាប់មួយដែលអ្នកប្រើកំណត់ ដែលដំណើរការនៅពេលគ្មានមួយណាកំពុងសរសេរ។</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>កំណត់បែបផែនតបរបស់ទ្រីហ្គឺ លើឧបករណ៍បញ្ជានេះ។ ទ្រីហ្គឺរបស់វាគ្មានម៉ូទ័រទេ ដូច្នេះដៃកាន់នៅខាងដូចគ្នាចាក់បែបផែននីមួយៗ៖ ការទង្គិចខ្លីមួយនៅចំណុចដែលទ្រីហ្គឺធ្លាក់ចុះ ការញ័រតិចៗពេលអ្នកទាញទប់នឹងការទប់ទល់ និងការញ័រតាមប្រេកង់ផ្ទាល់របស់វា។ បែបផែនទ្រីហ្គឺពីហ្គេមលើ DualSense និម្មិត ចាក់ដោយស្វ័យប្រវត្តិ។ ការកំណត់នៅទីនេះបន្ថែមស្រទាប់មួយដែលអ្នកប្រើកំណត់ ដែលដំណើរការនៅពេលហ្គេមមិនកំពុងសរសេរ។</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>ដងបញ្ជា</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>តំបន់ងាប់ តំបន់ប្រឆាំងតំបន់ងាប់ ខ្សែកោងភាពរសើប និងការក្រិតគម្លាតកណ្ដាល សម្រាប់ដងបញ្ជានីមួយៗ។ ផ្នែកនីមួយៗខាងក្រោមសំដៅលើដងបញ្ជាអាណាឡូកមួយ នៅលើលទ្ធផលសកម្ម។ ប្រូហ្វាល់ «ពង្រីក» អាចមានដងបញ្ជារហូតដល់បួន។ ហ្គេមផេតស្តង់ដារមានពីរ។</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ទ្រីហ្គឺ</value></data>
@@ -1930,6 +1931,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>ការញ័រច្រើនទីតាំង</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>ជួរ</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>កម្លាំង</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>កម្លាំងបែបផែនទ្រីហ្គឺ</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>កំណត់ថាដៃកាន់ចាក់បែបផែនទ្រីហ្គឺខ្លាំងប៉ុណ្ណា ទាំងបែបផែនពីហ្គេម និងបែបផែនដែលបានកំណត់នៅទីនេះ។ នៅ 0% ដៃកាន់មិនចាក់បែបផែនណាមួយទេ។</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>ប្រេកង់ (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>គ្មានការទប់ទល់។ ទ្រីហ្គឺមានអារម្មណ៍ធម្មតា។</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>ការទប់ទល់ថេរ ពីទីតាំងចាប់ផ្ដើមរហូតដល់ចុចពេញ។ កម្លាំងកំណត់ថាទ្រីហ្គឺរុញត្រឡប់ខ្លាំងប៉ុណ្ណា។</value></data>
@@ -3618,6 +3621,8 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>ម៉ូទ័រឆ្វេង</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>ម៉ូទ័រស្ដាំ</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>ប្ដូរម៉ូទ័រឆ្វេង និងស្ដាំ</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>ការញ័រថេរ</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>ដៃកាន់ចាក់ការញ័ររបស់ហ្គេមជាសំឡេងញ័រថេរ រួមជាមួយការញ័រលម្អិតរបស់ហ្គេម។ ពេលបិទ ការញ័រផ្ទាល់របស់ឧបករណ៍បញ្ជាដំណើរការជំនួសវិញ ហើយវាបញ្ឈប់ការញ័រលម្អិតនៅលើដៃកាន់ដែលម៉ូទ័រនៅស្ងៀម។</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>បញ្ចូលការញ័រទ្រីហ្គឺទៅម៉ូទ័រមេ</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ឧបករណ៍បញ្ជានេះគ្មានម៉ូទ័រទ្រីហ្គឺទេ ដូច្នេះការញ័រពីហ្គេមដែលប្រើ Impulse Triggers របស់ Xbox នឹងមិនត្រូវបានគេដឹងឡើយ។ បញ្ចូលឆានែលទ្រីហ្គឺនីមួយៗទៅម៉ូទ័រមេនៅផ្នែកដូចគ្នាជំនួសវិញ។</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>សាកល្បងការញ័រ</value></data>
@@ -4302,10 +4307,12 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>បត់ចុះមួយអុកតាវ</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ដែនកំណត់សំឡេង</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>ចាក់ការញ័រលម្អិត DualSense លើឧបករណ៍បញ្ជានេះ</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ពេលហ្គេមបញ្ជារន្ធនេះជា DualSense និម្មិតដែលមានសំឡេងញ័រលម្អិតដែលបានរចនា ចាក់បទនោះលើឧបករណ៍ញ័ររបស់ឧបករណ៍បញ្ជានេះ។ Steam Controller 2026 តាម USB ឬឧបករណ៍ទទួលរបស់វា និង Flydigi Apex 6 Pro ចាក់បទនោះដោយផ្ទាល់។ ឧបករណ៍បញ្ជាផ្សេងទៀតទាំងអស់ និង Steam Controller នោះតាម Bluetooth ទទួលបានសំឡេងដែលទាញចេញពីសំឡេងនោះ ដែលប្រហាក់ប្រហែលនឹងអារម្មណ៍ដែលអ្នករចនាចង់បាន ជាជាងបង្កើតឡើងវិញដូចដើម។</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>ពេលហ្គេមបញ្ជារន្ធនេះជា DualSense និម្មិតដែលមានសំឡេងញ័រលម្អិតដែលបានរចនា ចាក់បទនោះលើឧបករណ៍ញ័ររបស់ឧបករណ៍បញ្ជានេះ។ Steam Controller 2026 នៅលើកុំព្យូទ័រនេះ និង Flydigi Apex 6 Pro ចាក់បទនោះដោយផ្ទាល់។ ឧបករណ៍បញ្ជាផ្សេងទៀតទាំងអស់ ទទួលបានសំឡេងដែលទាញចេញពីសំឡេងនោះ ដែលប្រហាក់ប្រហែលនឹងអារម្មណ៍ដែលអ្នករចនាចង់បាន ជាជាងបង្កើតឡើងវិញដូចដើម។</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>កម្រិតពង្រីកការញ័រលម្អិត</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ប្រេកង់កាត់តម្រងទាបនៃឧបករណ៍ញ័រ</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>រក្សាការបញ្ជូនការញ័រលម្អិតរបស់ Steam Controller ឱ្យនៅក្រោមប្រេកង់នេះ ដើម្បីឱ្យផ្ទាំងញ័រ ជំនួសឱ្យការចាក់សំឡេងដែលអាចឮបាន។ ប្រហែល 250 Hz ឧបករណ៍ញ័រចាប់ផ្ដើមឮ។ បង្កើនវាសម្រាប់ព័ត៌មានលម្អិតច្បាស់ជាង បន្ថយវាសម្រាប់ការលេងស្ងាត់ជាង។</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ប្រេកង់កាត់ការញ័រលម្អិត</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>រក្សាការញ័រលម្អិតរបស់ហ្គេមនៅលើឧបករណ៍បញ្ជានេះ ឱ្យនៅក្រោមប្រេកង់នេះ។ នៅ 3600 Hz ការញ័រលម្អិតចាក់ទាំងស្រុង។ បន្ថយវា ប្រសិនបើអ្នកឮសំឡេងដៃកាន់ច្រើនជាងមានអារម្មណ៍ថាវាញ័រ។</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ប្រេកង់កាត់សំឡេង</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>រក្សាសំឡេងដែល PadForge ចាក់លើឧបករណ៍បញ្ជានេះ ទាំងសំឡេងផ្ទាល់របស់ PadForge និងសំឡេងរបស់កុំព្យូទ័រនេះ ឱ្យនៅក្រោមប្រេកង់នេះ ដើម្បីឱ្យដៃកាន់ញ័រ ជំនួសឱ្យការចាក់សំឡេងដែលអាចឮបាន។ ប្រហែល 250 Hz ឧបករណ៍ញ័រចាប់ផ្ដើមឮ។ បង្កើនវាសម្រាប់ព័ត៌មានលម្អិតច្បាស់ជាង បន្ថយវាសម្រាប់ការលេងស្ងាត់ជាង។</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>សំឡេងលើសប្រេកង់នេះត្រូវកាត់ ឬបត់។ លំនាំដើម 800 Hz រក្សាការញ័ររបស់ម៉ាស៊ីន និងការប៉ះទង្គិច ខណៈចាប់បានសំឡេងប៊ីបខ្ពស់។</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>កំណត់សំឡេងខ្ពស់ឡើងវិញ</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>កំណត់ដែនកំណត់សំឡេងឡើងវិញ</value></data>
@@ -5820,7 +5827,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>ការផ្ដាច់តំណ Bluetooth ដោយ IOCTL របស់ម៉ាស៊ីន លេខលំដាប់មុខងារបិទថាមពល និងសមត្ថភាព XInput ដែលលាក់ និងតម្លៃលំនាំដើមការញ័រទ្រីហ្គឺ DualSense។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>ឯកសារយោងពិធីការ Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ការញ័រតិចៗពេលអូស កម្រិតខ្លាំងនៃការញ័រតិចៗ និងការចុចរបស់ផ្ទាំងប៉ះ និងផ្ទាំងដែលពាក្យបញ្ជាញ័រនីមួយៗលេងលើ ប៊ីតប៊ូតុងរបាយការណ៍ 0x42 ពាក្យបញ្ជាបិទថាមពល និងការបញ្ជូនបន្តតាម dongle ដែលអានពី libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) និង SteamlessController (MIT)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ឬ AGPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>ការញ័រតិចៗពេលអូស កម្រិតខ្លាំងនៃការញ័រតិចៗ និងការចុចរបស់ផ្ទាំងប៉ះ និងផ្ទាំងដែលពាក្យបញ្ជាញ័រនីមួយៗលេងលើ របៀបដែលឧបករណ៍បញ្ជាឆ្នាំ 2026 រក្សាទុក និងចាក់ស្ទ្រីមការញ័រលម្អិតរបស់វា ប៊ីតប៊ូតុងរបាយការណ៍ 0x42 ពាក្យបញ្ជាបិទថាមពល និងការបញ្ជូនបន្តតាម dongle ដែលអានពី libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) និង SteamlessController (MIT)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ឬ AGPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>រាងតំបន់ងាប់ទាំងប្រាំមួយ ដោយ Minimuino។ GFDL-1.3-or-later និង GPL-3.0-or-later អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

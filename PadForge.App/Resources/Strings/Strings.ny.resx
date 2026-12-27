@@ -752,6 +752,8 @@
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Chida</value></data>
   <data name="Pad_AT_Vibration" xml:space="preserve"><value>Kunjenjemera</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Mphamvu</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Mphamvu ya zotsatira za trigger</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Mphamvu yomwe zogwirira zimasewerera zotsatira za trigger, za masewera komanso zokhazikitsidwa pano. Pa 0% sizisewera zotsatira zilizonse.</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Palibe kukana. Trigger imamveka bwinobwino.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Kukana kosalekeza kuchokera pamalo oyambira mpaka kukanikiza kwathunthu. Mphamvu imasankha momwe trigger imakankhira mmbuyo.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
@@ -1809,6 +1811,8 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Mota yakumanzere</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Mota yakumanja</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Sinthanitsani mota yakumanzere ndi yakumanja</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Kunjenjemera kosalekeza</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Zogwirira zimasewera kunjenjemera kwa masewera mosalekeza komanso mofanana, pamodzi ndi haptics za masewerawo. Izi zikazimitsidwa, kunjenjemera kwa mkati mwa kontrola ndiko kumasewera, ndipo kumaletsa haptics pa chogwirira chomwe mota yake yaima.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Phatikizani kunjenjemera kwa trigger mu mota zazikulu</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Kontrola iyi ilibe mota za trigger, choncho masewera omwe amagwiritsa ntchito impulse triggers za Xbox sangamveke. Phatikizani njira iliyonse ya trigger mu mota yaikulu ya mbali yomweyo.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Yesani kunjenjemera</value></data>
@@ -2319,8 +2323,12 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Atsitsidwe octave imodzi</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Malire a mawu</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Imbani ma haptics a DualSense pa kontrola iyi</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Pamene masewera akuyendetsa slot iyi ngati DualSense ya virtual yokhala ndi mawu a haptics, imbani nyimboyo pa ma actuator a kontrola iyi. Steam Controller 2026 kudzera mu USB kapena dongle yake, ndi Flydigi Apex 6 Pro, zimaimba nyimboyo yokha. Kontrola ina iliyonse, ndi Steam Controller imeneyo kudzera mu Bluetooth, imalandira kunjenjemera kochokera ku mawu, komwe kumayandikira zomwe wopanga ankafuna koma sikufanana nazo ndendende.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Pamene masewera akuyendetsa slot iyi ngati DualSense ya virtual yokhala ndi mawu a haptics, imbani nyimboyo pa ma actuator a kontrola iyi. Steam Controller 2026 yolumikizidwa ku PC iyi ndi Flydigi Apex 6 Pro zimaimba nyimboyo yokha. Kontrola ina iliyonse imalandira kunjenjemera kochokera ku mawu, komwe kumayandikira zomwe wopanga ankafuna koma sikufanana nazo ndendende.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Mphamvu ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Malire a frequency ya haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Imasunga haptics za masewera pa kontrola iyi pansi pa frequency iyi. Pa 3600 Hz zimasewera zonse. Tsitsani malirewa ngati mukumva phokoso la zogwirira kuposa momwe mukumvera kunjenjemera kwazo.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Malire a frequency ya mawu</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Imasunga mawu omwe PadForge imaimba pa kontrola iyi, a PadForge yomwe ndi a PC iyi, pansi pa frequency iyi, kuti zogwirira zinjenjemere m’malo moimba mawu omveka. Pafupifupi pa 250 Hz ma actuator amayamba kumveka. Kwezani malirewa kuti mumve tsatanetsatane bwino, atsitseni kuti phokoso lichepe.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Mawu opitirira frequency iyi amadulidwa kapena kutsitsidwa. 800 Hz yokhazikika imasunga kunjenjemera kwa injini ndi kugundana pamene ikugwira mawu okwera kwambiri.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Bwezeretsani mawu okwera</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Bwezeretsani malire a mawu</value></data>
@@ -5493,4 +5501,6 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Bwezeretsani curve ya kayankhidwe</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Zojambulidwa zimalemba ngati kiyi imodzi makiyi a zilembo ndi manambala omwe sawerengedwa ndi mapping, macro kapena zokonda zina, kudina kulikonse pa nthawi yake. Makiyi ena onse, ndi kiyi iliyonse yowerengedwa ndi mapping, macro kapena zokonda zina, amalembedwa monga momwe adindidwira.</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Mbali imodzi yokha ya mzere uwu ndi yomwe ili ndi mapping. Dinani kuti muwonjezere cholowetsa chomwecho kachiwiri pa mbali yotsutsana.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Konzani zotsatira za trigger pa kontrola iyi. Ma trigger ake alibe mota, choncho chogwirira cha mbali yomweyo chimasewera zotsatira zilizonse: kugunda kumodzi pamalo pomwe trigger imagonja, kunjenjemera kwakufupi pamene mukukoka molimbana ndi kukana, ndi kunjenjemera pa frequency ya zotsatirazo. Zotsatira za trigger zochokera ku masewera pa DualSense ya pakompyuta zimasewera zokha. Zokonda zapano zimawonjezera layer yanu yomwe imagwira ntchito pamene masewera sakulemba.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Kunjenjemera kwakufupi kwa haptics za swipe, gain ya kunjenjemera kwakufupi ndi ya kudina kwa touchpad ndi pad yomwe lamulo lililonse la haptics limasewerapo, momwe kontrola ya 2026 imasungira ndi kusewera stream yake ya haptics, ma bit a mabatani a report 0x42, lamulo lozimitsa kontrola, ndi kutumiza deta kudzera pa dongle, zowerengedwa kuchokera ku libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ndi SteamlessController (MIT). Zolemba zokha, palibe khodi ya GPL kapena AGPL yomwe imatumizidwa.</value></data>
 </root>

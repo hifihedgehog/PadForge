@@ -36,6 +36,10 @@ public sealed class MediaWait : IDisposable
     /// <summary>Returns when somebody wakes it.</summary>
     public void Rest() => _woken.WaitOne();
 
+    /// <summary>Returns when somebody wakes it, or after about that long.
+    /// It runs on the ordinary clock.</summary>
+    public void Rest(int milliseconds) => _woken.WaitOne(milliseconds);
+
     public void Dispose()
     {
         _woken.Dispose();

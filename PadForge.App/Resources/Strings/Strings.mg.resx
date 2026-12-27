@@ -998,6 +998,8 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Vibration amin'ny toerana maro</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Elanelana</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Hery</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Herin'ny effet gâchette</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Ny hery andefasan'ireo fitanana ny effet gâchette, na ny avy amin'ny lalao na ny voafaritra eto. Amin'ny 0% dia tsy mandefa effet gâchette mihitsy izy ireo.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Fahamatetika (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Tsy misy fanoherana. Toy ny mahazatra ny fahatsapana ny gâchette.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Fanoherana tsy miova manomboka amin'ny toerana fanombohana ka hatramin'ny voatsindry tanteraka. Ny hery no mametra ny herin'ny fanosehan'ny gâchette miverina.</value></data>
@@ -2302,6 +2304,8 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motera havia</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motera havanana</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Ifanakalozy ny motera havia sy havanana</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Vibration tsy tapaka</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Alefan'ireo fitanana ho feo tsy tapaka ny vibration an'ny lalao, miaraka amin'ny haptics-ny. Rehefa tsy mandeha ity, dia ny vibration an'ny contrôleur manokana no mandeha, ary mampangina ny haptics amin'ny fitanana izay mijanona ny moterany izany.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Andramo ny vibration</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Asan'ny motera</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Ampiharo hery tsy miova</value></data>
@@ -2869,10 +2873,12 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Ahidino octave iray</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Fetran'ny feo</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Alefaso amin'ity contrôleur ity ny haptics DualSense</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Rehefa mampiasa ity slot ity ho DualSense virtoaly misy feo haptic voaomana ny lalao iray, alefaso amin'ny actuator an'ity contrôleur ity io feo io. Ny Steam Controller 2026 amin'ny USB na ny dongle azy, ary ny Flydigi Apex 6 Pro, dia mamoaka ny feo mivantana. Ny contrôleur hafa rehetra, sy io Steam Controller io amin'ny Bluetooth, dia mahazo feo nalaina avy amin'ny audio, izay manakaiky ny fahatsapana nirin'ny mpamorona fa tsy mamerina azy tanteraka.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Rehefa mampiasa ity slot ity ho DualSense virtoaly misy feo haptic voaomana ny lalao iray, alefaso amin'ny actuator an'ity contrôleur ity io feo io. Ny Steam Controller 2026 amin'ity PC ity sy ny Flydigi Apex 6 Pro dia mamoaka ny feo mivantana. Ny contrôleur hafa rehetra dia mahazo feo nalaina avy amin'ny audio, izay manakaiky ny fahatsapana nirin'ny mpamorona fa tsy mamerina azy tanteraka.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Fanamafisana haptics</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Fetra low-pass an'ny actuator</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Tazomina ambanin'io fatra io ny haptic streaming an'ny Steam Controller mba hivibration ny pad fa tsy hamoaka feo re. Manodidina ny 250 Hz dia manomboka re ny actuator. Ampitomboy raha mila antsipiriany maranitra kokoa, ahenao raha mila milamina kokoa.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Fetran'ny haptics</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Mitazona ny haptics an'ny lalao amin'ity contrôleur ity ho ambanin'io fahamatetika io. Amin'ny 3600 Hz dia mandeha manontolo izy ireo. Ahenao izany raha ren'ny sofinao mihoatra noho ny tsapan'ny tananao ireo fitanana.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Fetran'ny feo</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Mitazona ny feo alefan'ny PadForge amin'ity contrôleur ity, na ny azy manokana na ny an'ity PC ity, ho ambanin'io fahamatetika io, mba hihovitrovitra ireo fitanana fa tsy hamoaka feo re. Manodidina ny 250 Hz dia manomboka re ny actuator. Ampitomboy raha mila antsipiriany maranitra kokoa, ahenao raha mila milamina kokoa.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Tapahina na ahidina ny feo mihoatra io fatra io. Ny par défaut 800 Hz dia mitazona ny vibration an'ny motera sy ny fifandonana sady misambotra ny feo avo be.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Avereno ny feo avo</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Avereno ny fetran'ny feo</value></data>
@@ -3852,6 +3858,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_SpaceMouseRefsDesc" xml:space="preserve"><value>Laminan'ny report, tabilao fitaovana ary mari-pandrefesana axe an'ny 3Dconnexion, novakiana tao amin'ny hid.spacemouse (MIT), PySpaceMouse (MIT), spacemouse nataon'i AndunHH (CC BY-NC-SA 4.0) ary spacenavd (GPL-3.0-or-later). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Loharano momba ny protocole Steam Controller</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Ny fitepona haptic rehefa manao swipe, ny gain an'ny fitepona sy ny kitika amin'ny touchpad ary ny touchpad andehanan'ny baiko haptic tsirairay, ny fomba itahirizan'ny contrôleur 2026 sy andefasany ny fikorianan'ny haptics-ny, ny bit bokotra ao amin'ny report 0x42, ny baiko famonoana, ary ny relay an'ny dongle, novakiana tao amin'ny libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) ary SteamlessController (MIT). Antontan-taratasy ihany, tsy misy kaody GPL na AGPL tafiditra.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Ireo endrika deadzone enina, nataon'i Minimuino. GFDL-1.3-or-later sy GPL-3.0-or-later, novakiana ho antontan-taratasy ihany, tsy misy kaody GPL tafiditra.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
@@ -6284,4 +6291,5 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Fiolahan'ny valiny</value></data>
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ny fomba itomboan'ny feo tsirairay manomboka amin'ny vibration malemy indrindra ka hatramin'ny mahery indrindra. Ny 1 dia tsipika mahitsy. Ny sanda ambany kokoa dia manamafy ny vibration malemy sy antonony ary mamela ny vibration feno tsy hiova.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Averina ny fiolahan'ny valiny</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Kirakirao ny effet feedback amin'ny gâchette eo amin'ity contrôleur ity. Tsy manana motera ny gâchette ao aminy, ka ny fitanana eo amin'ny lafiny mitovy aminy no mandefa ny effet tsirairay: dona iray eo amin'ny toerana ahatapahan'ny fanoheran'ny gâchette, fitepona kely rehefa misintona manohitra ny fanoherana ianao, ary vibration amin'ny fahamatetiny manokana. Mandeha ho azy ireo effet gâchette avy amin'ny lalao amin'ny DualSense virtoaly. Ny fikirakirana eto dia manampy layer kirakirain'ny mpampiasa izay mandeha rehefa tsy manoratra ny lalao.</value></data>
 </root>

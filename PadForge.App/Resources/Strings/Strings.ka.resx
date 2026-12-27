@@ -1899,6 +1899,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>მინიჭებულ ფიზიკურ DualSense-ზე ტრიგერის უკუკავშირის ეფექტების კონფიგურაცია. თამაშის ან თამაშის მოდის ტრიგერის ეფექტები ავტომატურად გადაიგზავნება. აქ მოცემული პარამეტრები ამატებს მომხმარებლის მიერ კონფიგურირებულ შრეს, რომელიც მაშინ მუშაობს, როცა არცერთი არაფერს წერს.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ამ კონტროლერის ძალური ტრიგერებზე ტრიგერის უკუკავშირის ეფექტების კონფიგურაცია. ვირტუალურ DualSense-ზე თამაშის ან თამაშის მოდის ტრიგერის ეფექტები ავტომატურად უკრავს. აქ მოცემული პარამეტრები ამატებს მომხმარებლის მიერ კონფიგურირებულ შრეს, რომელიც მაშინ მუშაობს, როცა არცერთი არაფერს წერს.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>ამ კონტროლერზე ტრიგერის უკუკავშირის ეფექტების კონფიგურაცია. მისი ტრიგერები ვიბრირებს და წინააღმდეგობას არ უწევს, ამიტომ თითოეული ეფექტი უკრავს ვიბრაციის სახით, რომელიც ეფექტის მოქმედებას მიჰყვება: იმპულსი იქ, სადაც ტრიგერი ტყდება, ზრდა და მოშვება მშვილდისთვის. ვირტუალურ DualSense-ზე თამაშის ან თამაშის მოდის ტრიგერის ეფექტები ავტომატურად უკრავს. აქ მოცემული პარამეტრები ამატებს მომხმარებლის მიერ კონფიგურირებულ შრეს, რომელიც მაშინ მუშაობს, როცა არცერთი არაფერს წერს.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>ამ კონტროლერზე ტრიგერის უკუკავშირის ეფექტების კონფიგურაცია. მის ტრიგერებს ძრავები არ აქვს, ამიტომ თითოეულ ეფექტს იმავე მხარის სახელური უკრავს: ბიძგს იქ, სადაც ტრიგერის წინააღმდეგობა ტყდება, წვრილ ტკაცუნებს, სანამ ტრიგერს წინააღმდეგობის საპირისპიროდ ქაჩავთ, და ვიბრაციას ეფექტის საკუთარი სიხშირით. ვირტუალურ DualSense-ზე თამაშის ტრიგერის ეფექტები ავტომატურად უკრავს. აქ მოცემული პარამეტრები ამატებს მომხმარებლის მიერ კონფიგურირებულ შრეს, რომელიც მაშინ მუშაობს, როცა თამაში არაფერს წერს.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>სტიკები</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>სტიკებისთვის ცალ-ცალკე მკვდარი ზონები, ანტი-მკვდარი ზონები, მგრძნობელობის მრუდები და ცენტრის წანაცვლების კალიბრაცია. ქვემოთ თითოეული განყოფილება აქტიური გამოსავლის ერთ ანალოგურ სტიკს ეხება. გაფართოებულ პროფილებს ოთხამდე სტიკი შეიძლება ჰქონდეს. სტანდარტულ გეიმპადებს ორი აქვს.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ტრიგერები</value></data>
@@ -1930,6 +1931,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>მრავალპოზიციური ვიბრაცია</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>დიაპაზონი</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>სიძლიერე</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>ტრიგერის ეფექტის სიძლიერე</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>რამდენად ძლიერად უკრავენ სახელურები ტრიგერის ეფექტებს, როგორც თამაშისას, ისე აქ დაყენებულს. 0%-ზე ისინი არცერთს არ უკრავენ.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>სიხშირე (ჰც)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>წინააღმდეგობა არ არის. ტრიგერი ჩვეულებრივად იგრძნობა.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>მუდმივი წინააღმდეგობა საწყისი პოზიციიდან სრულ დაჭერამდე. სიძლიერე განსაზღვრავს, რამდენად ძლიერად უბიძგებს ტრიგერი უკან.</value></data>
@@ -3621,6 +3624,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>მარცხენა ძრავა</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>მარჯვენა ძრავა</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>მარცხენა და მარჯვენა ძრავების გაცვლა</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>თანაბარი ვიბრაცია</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>სახელურები თამაშის ვიბრაციას თანაბარ ტონებად უკრავენ, მის ჰაპტიკასთან ერთად. როცა ეს გამორთულია, უკრავს კონტროლერის საკუთარი ვიბრაცია და ის ახშობს ჰაპტიკას იმ სახელურზე, რომლის ძრავა გაჩერებულია.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>ტრიგერის ვიბრაციის გაერთიანება მთავარ ძრავებში</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>ამ კონტროლერს ტრიგერის ძრავები არ აქვს, ამიტომ თამაშები, რომლებიც Xbox-ის იმპულსურ ტრიგერებს იყენებს, შეუგრძნობელი დარჩებოდა. ამის ნაცვლად თითოეული ტრიგერის არხი გაერთიანდება იმავე მხარის მთავარ ძრავასთან.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>ვიბრაციის ტესტი</value></data>
@@ -4301,10 +4306,12 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>ოქტავით ჩამოწევა</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>ტონის ზღვარი</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>DualSense-ის ჰაპტიკის დაკვრა ამ კონტროლერზე</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>როცა თამაში ამ სლოტს ვირტუალურ DualSense-ად მართავს და ავტორისეულ ჰაპტიკურ აუდიოს იყენებს, ეს ჩანაწერი ამ კონტროლერის აქტუატორებზე უკრავს. Steam Controller 2026 USB-ით ან დონგლით და Flydigi Apex 6 Pro ჩანაწერს თავად უკრავენ. ყველა სხვა კონტროლერი, და ის Steam Controller Bluetooth-ით, იღებს აუდიოდან გამოყვანილ ტონებს, რომლებიც დიზაინერის შეგრძნებას უახლოვდება და არ იმეორებს.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>როცა თამაში ამ სლოტს ვირტუალურ DualSense-ად მართავს და ავტორისეულ ჰაპტიკურ აუდიოს იყენებს, ეს ჩანაწერი ამ კონტროლერის აქტუატორებზე უკრავს. ამ კომპიუტერზე მიერთებული Steam Controller 2026 და Flydigi Apex 6 Pro ჩანაწერს თავად უკრავენ. ყველა სხვა კონტროლერი იღებს აუდიოდან გამოყვანილ ტონებს, რომლებიც დიზაინერის შეგრძნებას უახლოვდება და არ იმეორებს.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>ჰაპტიკის გაძლიერება</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>აქტუატორის დაბალი სიხშირის ფილტრის ზღვარი</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Steam Controller-ის ჰაპტიკურ ნაკადს ამ სიხშირეზე დაბლა ტოვებს, რათა პედები ზუზუნებდნენ და ხმას არ უკრავდნენ. დაახლოებით 250 Hz-ზე აქტუატორები ისმის. გაზარდეთ უფრო მკვეთრი დეტალისთვის, შეამცირეთ უფრო მშვიდი თამაშისთვის.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>ჰაპტიკის ჭრის სიხშირე</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>ამ კონტროლერზე თამაშის ჰაპტიკას ამ სიხშირეზე დაბლა ტოვებს. 3600 ჰც-ზე ის სრულად უკრავს. შეამცირეთ, თუ სახელურების ხმა უფრო გესმით, ვიდრე მათ ვიბრაციას გრძნობთ.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>ხმის ჭრის სიხშირე</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>ხმებს, რომლებსაც PadForge ამ კონტროლერზე უკრავს, როგორც საკუთარს, ისე ამ კომპიუტერისას, ამ სიხშირეზე დაბლა ტოვებს, რათა სახელურები ვიბრირებდნენ და ხმას არ უკრავდნენ. დაახლოებით 250 Hz-ზე აქტუატორები ისმის. გაზარდეთ უფრო მკვეთრი დეტალისთვის, შეამცირეთ უფრო მშვიდი თამაშისთვის.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>ამ სიხშირეზე მაღალი ტონები იჭრება ან ჩამოიწევა. ნაგულისხმევი 800 Hz ტოვებს ძრავისა და დარტყმის ვიბრაციას და იჭერს მაღალი სიხშირის სიგნალებს.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>მაღალი ტონების საწყისზე დაბრუნება</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>ტონის ზღვრის საწყისზე დაბრუნება</value></data>
@@ -5820,7 +5827,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth კავშირის გაწყვეტა მასპინძლის IOCTL-ით, დამალული XInput-ის გამორთვისა და შესაძლებლობების ორდინალები და DualSense-ის ტრიგერის ვიბრაციის ნაგულისხმევები. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller-ის პროტოკოლის წყაროები</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>სვაიპის ჰაპტიკური ტკაცუნები, ტაჩპედის ტკაცუნისა და დაწკაპუნების გაძლიერება და ის, რომელ პედზე უკრავს თითოეული ჰაპტიკური ბრძანება, ანგარიში 0x42-ის ღილაკის ბიტები, გამორთვის ბრძანება და დონგლის რელე, წაკითხულია libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) და SteamlessController (MIT) წყაროებიდან. მხოლოდ დოკუმენტაცია, GPL ან AGPL კოდი არ შედის.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>სვაიპის ჰაპტიკური ტკაცუნები, ტაჩპედის ტკაცუნისა და დაწკაპუნების გაძლიერება და ის, რომელ პედზე უკრავს თითოეული ჰაპტიკური ბრძანება, ის, თუ როგორ ინახავს და უკრავს 2026 წლის კონტროლერი თავის ჰაპტიკურ ნაკადს, ანგარიში 0x42-ის ღილაკის ბიტები, გამორთვის ბრძანება და დონგლის რელე, წაკითხულია libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) და SteamlessController (MIT) წყაროებიდან. მხოლოდ დოკუმენტაცია, GPL ან AGPL კოდი არ შედის.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>სტიკის მკვდარი ზონები</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ექვსი მკვდარი ზონის ფორმა, ავტორი Minimuino. GFDL-1.3-or-later და GPL-3.0-or-later, წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

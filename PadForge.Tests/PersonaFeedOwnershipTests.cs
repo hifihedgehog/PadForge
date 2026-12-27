@@ -101,7 +101,7 @@ public sealed class PersonaFeedOwnershipTests : IDisposable
         return vc;
     }
 
-    private static HMUsbAudio Audio()
+    internal static HMUsbAudio Audio()
     {
         // SDK event fields and cached format metadata need no device backend.
         var audio = (HMUsbAudio)RuntimeHelpers.GetUninitializedObject(typeof(HMUsbAudio));
@@ -122,6 +122,7 @@ public sealed class PersonaFeedOwnershipTests : IDisposable
         engineField.FieldType.GetField("_lock", Private)!.SetValue(engine, new object());
         engineField.FieldType.GetField("_altSetting", Private)!.SetValue(engine, new Dictionary<byte, byte>());
         engineField.SetValue(output, engine);
+        typeof(HMAudioOutput).GetField("_submittedLock", Private)!.SetValue(output, new object());
         typeof(HMMicrophoneInput).GetField("_engine", Private)!.SetValue(mic, engine);
         Backing(audio, nameof(HMUsbAudio.Output), output);
         Backing(audio, nameof(HMUsbAudio.Microphone), mic);
@@ -130,10 +131,16 @@ public sealed class PersonaFeedOwnershipTests : IDisposable
 
     private static void Emit(HMUsbAudio audio)
     {
-        var handler = (Action<HMAudioOutput, ReadOnlyMemory<byte>>)typeof(HMAudioOutput)
-            .GetField("FramesReceived", Private)!.GetValue(audio.Output);
-        handler?.Invoke(audio.Output, new byte[] { 0, 32, 0, 16, 0, 64, 0, 192 });
+        byte[] pcm = { 0, 32, 0, 16, 0, 64, 0, 192 };
+        Raise(audio, "_framesSubmitted", pcm);
+        Raise(audio, "FramesReceived", pcm);
     }
+
+    /// <summary>What HIDMaestro says of a transfer: _framesSubmitted when it
+    /// arrives, FramesReceived when it ends.</summary>
+    internal static void Raise(HMUsbAudio audio, string field, byte[] pcm)
+        => ((Action<HMAudioOutput, ReadOnlyMemory<byte>>)typeof(HMAudioOutput)
+            .GetField(field, Private)!.GetValue(audio.Output))?.Invoke(audio.Output, pcm);
 
     private static ConcurrentDictionary<Guid, AudioPassthroughService.RemoteAudioRing> Speakers
         => (ConcurrentDictionary<Guid, AudioPassthroughService.RemoteAudioRing>)typeof(AudioPassthroughService)

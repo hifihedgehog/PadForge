@@ -111,7 +111,7 @@ public sealed class HapticConnectionLifetimeTests : IDisposable
         SettingsManager.UserSettings.Items.Add(setting);
         SettingsManager.UserDevices.Items.Add(device);
         AudioPassthroughService.PassthroughConfigProvider = _ => Array.Empty<(Guid, bool, string)>();
-        HapticToneService.PersonaHapticsProvider = (_, _) => (false, 100);
+        HapticToneService.PersonaHapticsProvider = (_, _, _) => (false, 100);
         HapticToneService.ToneFilterProvider = (_, _) => (0, 800);
         HapticToneService.RawTransportOpening = _ => Interlocked.Increment(ref opens);
         RemoteToneRequest.LifetimeMs = HeldMs;

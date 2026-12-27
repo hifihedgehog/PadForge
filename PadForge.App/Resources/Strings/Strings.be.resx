@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Наладжвайце эфекты зваротнай сувязі куркоў на прызначаным фізічным DualSense. Эфекты куркоў ад гульні або мода гульні перадаюцца аўтаматычна. Налады тут дадаюць карыстальніцкі слой, які працуе, калі ні адзін з іх нічога не запісвае.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Наладжвайце эфекты зваротнай сувязі куркоў на сілавых куроках гэтага кантролера. Эфекты куркоў ад гульні на віртуальным DualSense або ад мода гульні прайграюцца аўтаматычна. Налады тут дадаюць карыстальніцкі слой, які працуе, калі ні адзін з іх нічога не запісвае.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Наладжвайце эфекты зваротнай сувязі куркоў на гэтым кантролеры. Яго куркі вібруюць і не аказваюць супраціву, таму кожны эфект прайграецца як вібрацыя, якая адпавядае дзеянню эфекту: імпульс у момант зрыву курка, нарастанне і спуск для лука. Эфекты куркоў ад гульні на віртуальным DualSense або ад мода гульні прайграюцца аўтаматычна. Налады тут дадаюць карыстальніцкі слой, які працуе, калі ні адзін з іх нічога не запісвае.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>Наладжвайце эфекты зваротнай сувязі куркоў на гэтым кантролеры. У яго куроках няма матораў, таму кожны эфект прайграе ручка з таго ж боку: штуршок там, дзе курок зрываецца, дробныя пстрычкі, пакуль вы ціснеце насуперак супраціву, вібрацыю на яго ўласнай частаце. Эфекты куркоў ад гульні на віртуальным DualSense прайграюцца аўтаматычна. Налады тут дадаюць карыстальніцкі слой, які працуе, калі гульня нічога не запісвае.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Стыкі</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Мёртвыя зоны, антымёртвыя зоны, крывыя адчувальнасці і каліброўка зруху цэнтра для кожнага стыка. Кожны раздзел ніжэй адносіцца да аднаго аналагавага стыка на актыўным выхадзе. Пашыраныя профілі могуць мець да чатырох стыкаў. Стандартныя геймпады маюць два.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Куркі</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>Шматпазіцыйная вібрацыя</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>Дыяпазон</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Сіла</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>Сіла эфектаў куркоў</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>Наколькі моцна ручкі прайграюць эфекты куркоў, як ад гульні, так і зададзеныя тут. Пры 0% яны не прайграюць ніякіх эфектаў.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>Частата (Гц)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Без супраціўлення. Курок адчуваецца як звычайна.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>Пастаяннае супраціўленне ад пачатковай пазіцыі да поўнага націску. Сіла задае, наколькі моцна курок адціскае назад.</value></data>
@@ -3737,6 +3740,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Левы матор</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Правы матор</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>Памяняць месцамі левы і правы маторы</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>Роўная вібрацыя</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>Ручкі прайграюць вібрацыю гульні роўнымі тонамі разам з яе тактыльнай аддачай. Калі гэта выключана, прайграецца ўласная вібрацыя кантролера, і яна заглушае тактыльную аддачу на ручцы, матор якой стаіць.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>Перадаваць вібрацыю куркоў на асноўныя маторы</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>У гэтага кантролера няма матораў у курках, таму імпульсныя куркі Xbox у гульнях не адчуваліся б. Замест гэтага кожны канал курка перадаецца на асноўны матор з таго ж боку.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Праверыць вібрацыю</value></data>
@@ -4421,10 +4426,12 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>Зрушыць уніз на актаву</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>Мяжа тону</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>Прайграваць тактыльную аддачу DualSense на гэтым кантролеры</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Калі гульня кіруе гэтым слотам як віртуальным DualSense з падрыхтаваным тактыльным гукам, гэты трэк прайграецца на актуатарах гэтага кантролера. Steam Controller 2026 па USB або праз свой адаптар, а таксама Flydigi Apex 6 Pro прайграюць сам трэк. Усе іншыя кантролеры, а таксама гэты Steam Controller па Bluetooth, атрымліваюць тоны, вылічаныя з гуку, якія прыблізна перадаюць задуму распрацоўшчыка, а не ўзнаўляюць яе дакладна.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>Калі гульня кіруе гэтым слотам як віртуальным DualSense з падрыхтаваным тактыльным гукам, гэты трэк прайграецца на актуатарах гэтага кантролера. Steam Controller 2026 на гэтым ПК і Flydigi Apex 6 Pro прайграюць сам трэк. Усе іншыя кантролеры атрымліваюць тоны, вылічаныя з гуку, якія прыблізна перадаюць задуму распрацоўшчыка, а не ўзнаўляюць яе дакладна.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>Узмацненне тактыльнай аддачы</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Частата зрэзу актуатараў</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Утрымлівае тактыльны паток Steam Controller ніжэй за гэту частату, каб панэлі вібравалі, а не прайгравалі чутны гук. Каля 250 Гц актуатары пачынаюць быць чутнымі. Павялічце для больш выразнай дэталізацыі, паменшыце для цішэйшай гульні.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>Зрэз тактыльнай аддачы</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>Утрымлівае тактыльную аддачу гульні на гэтым кантролеры ніжэй за гэту частату. Пры 3600 Гц яна прайграецца цалкам. Паменшыце значэнне, калі вы чуеце ручкі больш, чым адчуваеце іх.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>Зрэз гуку</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>Утрымлівае гукі, якія PadForge прайграе на гэтым кантролеры, свае і гэтага ПК, ніжэй за гэту частату, каб ручкі вібравалі, а не прайгравалі чутны гук. Каля 250 Гц актуатары пачынаюць быць чутнымі. Павялічце для больш выразнай дэталізацыі, паменшыце для цішэйшай гульні.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>Тоны вышэй за гэту частату адразаюцца або зрушваюцца. Значэнне па змаўчанні 800 Гц захоўвае вібрацыю рухавікоў і ўдараў і адсякае высокія сігналы.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>Скінуць высокія тоны</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>Скінуць мяжу тону</value></data>
@@ -5940,7 +5947,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Разрыў сувязі Bluetooth праз IOCTL хоста, схаваныя парадкавыя нумары XInput для выключэння сілкавання і магчымасцей, а таксама значэнні вібрацыі курка DualSense па змаўчанні. Чытаецца толькі як дакументацыя, код GPL не пастаўляецца.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Матэрыялы па пратаколе Steam Controller</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Тактыльныя імпульсы свайпа, узмацненне імпульсу і клікаў сэнсарнай панэлі і тое, на якой панэлі іграе кожная тактыльная каманда, біты кнопак справаздачы 0x42, каманда выключэння сілкавання і рэтрансляцыя прыёмніка, прачытаныя з libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) і SteamlessController (MIT). Толькі дакументацыя, код GPL і AGPL не пастаўляецца.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Тактыльныя імпульсы свайпа, узмацненне імпульсу і клікаў сэнсарнай панэлі і тое, на якой панэлі іграе кожная тактыльная каманда, тое, як кантролер 2026 года захоўвае і прайграе свой паток тактыльных даных, біты кнопак справаздачы 0x42, каманда выключэння сілкавання і рэтрансляцыя прыёмніка, прачытаныя з libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0) і SteamlessController (MIT). Толькі дакументацыя, код GPL і AGPL не пастаўляецца.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Мёртвыя зоны стыкаў</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Шэсць формаў мёртвай зоны, аўтар Minimuino. GFDL-1.3-or-later і GPL-3.0-or-later, чытаецца толькі як дакументацыя, код GPL не пастаўляецца.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

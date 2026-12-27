@@ -2028,6 +2028,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>DualSense teH nobta'lu'bogh chu'wI' wanI'mey yIDI'. Quj pagh Quj choHmoHwI' chu'wI' wanI'mey ngeH nIteb. naDev DuHmey lo'wI' patlh chel. ghItlhbe'DI' cha', Qap patlhvam.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>SeHjanvam Surma' chu'wI'meyDaq chu'wI' wanI'mey yIDI'. DualSense velqa'Daq Quj chu'wI' wanI'mey, Quj choHmoHwI' chu'wI' wanI'mey je, Qap nIteb. naDev DuHmey lo'wI' patlh chel. ghItlhbe'DI' cha', Qap patlhvam.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>SeHjanvam chu'wI' wanI'mey yIDI'. wal chu'wI'meyDaj, 'ombe'. vaj waltaHghach moj Hoch wanI', 'ej wanI' ta'bogh tlha' waltaHghach. ghantoH: chu'wI' ghorlu'DI' waltaHghach ngaj, HurwI'vaD waltaHghach ghur 'ej tlhab. DualSense velqa'Daq Quj chu'wI' wanI'mey, Quj choHmoHwI' chu'wI' wanI'mey je, Qap nIteb. naDev DuHmey lo'wI' patlh chel. ghItlhbe'DI' cha', Qap patlhvam.</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>SeHjanvam chu'wI' wanI'mey yIDI'. nguSDI'mey ghajbe' chu'wI'meyDaj, vaj Hoch wanI' chu' Dop rap DeS: chu'wI' ghorlu'DI', wa'logh mup, chu'wI' DaHurtaHvIS 'ej 'omtaHvIS wanI', rISmey mach chenmoH, pagh wanI' chaDvay'Daq wal. nIteb Qap DualSense velqa'Daq Quj chu'wI' wanI'mey. lo'wI' patlh chel naDev DuHmey. ghItlhbe'DI' Quj, Qap patlhvam.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>naQmey</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Hoch naQ neHmaH, neHmaH juSwI', jemlaHghach tlhegh 'ob, botlh choH lughmoHghach je. bIngDaq Hoch 'ay' mejmoHghach QaptaHbogh naQ wa' SeH. naQmey loS ghajlaH tu'qommey tIn. cha' ghaj Quj SeHjanmey motlh.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>chu'wI'mey</value></data>
@@ -2059,6 +2060,8 @@
   <data name="Pad_AT_MultiPosVibration" xml:space="preserve"><value>waltaHghach lolmey law'</value></data>
   <data name="Pad_AT_Range" xml:space="preserve"><value>yutlhegh</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>HoS</value></data>
+  <data name="Pad_AT_GripStrength" xml:space="preserve"><value>chu'wI' wanI' HoS</value></data>
+  <data name="Pad_AT_GripStrength_Tooltip" xml:space="preserve"><value>chu'wI' wanI'mey chu'DI' DeSmey, HoS cher DuHvam. Quj wanI'mey, naDev wanI'mey Dacherbogh je SeH. 0% Daq, pagh luchu' DeSmey.</value></data>
   <data name="Pad_AT_Frequency" xml:space="preserve"><value>chaDvay' (Hz)</value></data>
   <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>'omtaHghach pagh. motlh chu'wI'.</value></data>
   <data name="Pad_AT_Feedback_Tooltip" xml:space="preserve"><value>taghmeH lolvo' naQ 'uylu'DI', 'omtaHghach rap. chay' HoSghaj chu'wI' yuvqa'ghach, wIv HoS.</value></data>
@@ -3751,6 +3754,8 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>poS nguSDI'</value></data>
   <data name="Pad_RightMotorLabel" xml:space="preserve"><value>nIH nguSDI'</value></data>
   <data name="Pad_SwapMotors" xml:space="preserve"><value>poS nguSDI' nIH nguSDI' je tItam</value></data>
+  <data name="Pad_SteadyRumble" xml:space="preserve"><value>taHbogh jelmoHghach</value></data>
+  <data name="Pad_SteadyRumble_Tooltip" xml:space="preserve"><value>taHbogh 'awtIrmey moj Quj jelmoHghach. nItebHa' 'awtIrmeyvam Quj walmoHghach je chu' DeSmey. DuHvam chu'Ha'lu'chugh, Qap SeHjan jelmoHghach tlhIn, 'ej DeSDaq vIHbe'chugh nguSDI', pa' walmoHghach tammoH jelmoHghachvam.</value></data>
   <data name="Pad_TriggerRumbleFold" xml:space="preserve"><value>nguSDI'mey tInDaq chu'wI' jelmoHghach yIngeH</value></data>
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>chu'wI' nguSDI'mey ghajbe' SeHjanvam, vaj Xbox chu'wI' jelmoHghach DajemlaHbe'. Hoch chu'wI' jelmoHghach yIngeH Dop rap nguSDI' tInDaq.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>jelmoHghach yIwaH</value></data>
@@ -4435,10 +4440,12 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Audio_ToneFilter_Fold" xml:space="preserve"><value>wa' romta' tIpunmoH</value></data>
   <data name="Pad_Audio_ToneLimit_Label" xml:space="preserve"><value>'awtIr vuS</value></data>
   <data name="Pad_Audio_PersonaHaptics_Label" xml:space="preserve"><value>SeHjanvamDaq DualSense walmoHghach yIchu'</value></data>
-  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>DaqvamDaq SeHjan velqa' DualSense SeHtaHvIS Quj, walmoHghach wab chenmoHlu'pu'bogh ngeHchugh, SeHjanvam walmoHwI'meyDaq wab chu'lu'. USB pagh HevwI'Daj lo'bogh Steam Controller 2026, Flydigi Apex 6 Pro je, wab chu' chaH. SeHjan latlh Hoch, Bluetooth lo'bogh Steam Controller je, wabvo' 'awtIrmey Hev. chenmoHwI' jemlaHghach rur 'awtIrmeyvam, 'ach rapbe'.</value></data>
+  <data name="Pad_Audio_PersonaHaptics_Tooltip" xml:space="preserve"><value>DaqvamDaq SeHjan velqa' DualSense SeHtaHvIS Quj, walmoHghach wab chenmoHlu'pu'bogh ngeHchugh, SeHjanvam walmoHwI'meyDaq wab chu'lu'. De'wI'vam rarbogh Steam Controller 2026, Flydigi Apex 6 Pro je, wab chu' chaH. SeHjan latlh Hoch, wabvo' 'awtIrmey Hev. chenmoHwI' jemlaHghach rur 'awtIrmeyvam, 'ach rapbe'.</value></data>
   <data name="Pad_Audio_PersonaHapticsGain_Label" xml:space="preserve"><value>walmoHghach HoS</value></data>
-  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>walmoHwI' chaDvay' vuS</value></data>
-  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>chaDvay'vam bIngDaq ratlh Steam Controller walmoHghach ghoqchuy, vaj wab Qoylu'be', 'ach wal 'echlet Habmey. 250 Hz retlhDaq, QoychoHlu' walmoHwI'mey. pup law' DaneHchugh, yIghurmoH. tam law' DaneHchugh, yInupmoH.</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Label" xml:space="preserve"><value>walmoHghach veH</value></data>
+  <data name="Pad_Audio_HapticsCutoff_Tooltip" xml:space="preserve"><value>chaDvay'vam bIngDaq ratlh SeHjanvamDaq Quj walmoHghach. 3600 Hz Daq, naQ walmoHghach. DeSmey DaQoychugh 'ej loQ neH Dajemchugh, yInupmoH.</value></data>
+  <data name="Pad_Audio_TritonLowPass_Label" xml:space="preserve"><value>wab veH</value></data>
+  <data name="Pad_Audio_TritonLowPass_Tooltip" xml:space="preserve"><value>chaDvay'vam bIngDaq ratlh SeHjanvamDaq wabmey chu'bogh PadForge, wabmeyDaj De'wI'vam wabmey je, vaj wab Qoylu'be', 'ach wal DeSmey. 250 Hz retlhDaq, QoychoHlu' walmoHwI'mey. pup law' DaneHchugh, yIghurmoH. tam law' DaneHchugh, yInupmoH.</value></data>
   <data name="Pad_Audio_ToneLimit_Tooltip" xml:space="preserve"><value>chaDvay'vam juSbogh 'awtIrmey pe'lu' pagh punmoHlu'. motlh 800 Hz lo'lu'DI', QuQ jelmoHghach, ngeQmo' jelmoHghach je ratlh, 'ach lu'lapmey Hambogh jon.</value></data>
   <data name="Pad_ResetToneFilterMode" xml:space="preserve"><value>'awtIrmey Ham yImotlhmoH</value></data>
   <data name="Pad_ResetToneLimit" xml:space="preserve"><value>'awtIr vuS yImotlhmoH</value></data>
@@ -5987,7 +5994,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>IOCTL lo'taHvIS De'wI' Bluetooth rar teqmeH mIw, XInput So'lu'bogh HoS chu'Ha'meH laH je mI'mey, DualSense chu'wI' walmoHghach DuHmey motlh je. QIjmeH ghItlh neH laDlu'. GPL ngoq ngeHlu'be'.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller rarmeH chut nompuqmey</value></data>
-  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>tlham walmoHghach Hotmey, 'echlet Hab Hot HoS, 'echlet Hab rIS HoS, Hoch walmoHmeH ra' 'echlet, De' vey 0x42 leQ Hut'on 'ay'mey, HoS chu'Ha'meH ra', HevwI' De' ngeHmeH mIw je. laDlu'pu'bogh nompuqmey: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) je. QIjmeH ghItlh neH. GPL AGPL joq ngoq ngeHlu'be'.</value></data>
+  <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>tlham walmoHghach Hotmey, 'echlet Hab Hot HoS, 'echlet Hab rIS HoS, Hoch walmoHmeH ra' 'echlet, 2026 SeHjan walmoHghach ghoqchuy ngeqmeH 'ej chu'meH mIw, De' vey 0x42 leQ Hut'on 'ay'mey, HoS chu'Ha'meH ra', HevwI' De' ngeHmeH mIw je. laDlu'pu'bogh nompuqmey: libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), SteamlessController (MIT) je. QIjmeH ghItlh neH. GPL AGPL joq ngoq ngeHlu'be'.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>jav neHmaH tu'qom. Minimuino chenmoH. GFDL-1.3-or-later GPL-3.0-or-later je. QIjmeH ghItlh neH laDlu'. GPL ngoq ngeHlu'be'.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>

@@ -485,11 +485,35 @@ namespace PadForge.ViewModels
         /// sink plays as tones derived from the audio and a PcmCapable sink
         /// plays as samples. Off by default: on a tone sink the derived
         /// tones only approximate the designer's track, and the toggle is
-        /// the user's choice per device.</summary>
+        /// the user's choice per device. A 2026 Steam Controller goes by
+        /// <see cref="AudioPersonaHapticsOff"/>.</summary>
         public bool AudioPersonaHapticsEnabled
         {
             get => _audioPersonaHapticsEnabled;
             set => SetProperty(ref _audioPersonaHapticsEnabled, value);
+        }
+
+        private bool _audioPersonaHapticsOff;
+        /// <summary>The track is turned off on a pad that plays it unless
+        /// told not to: a 2026 Steam Controller, whose grips take it as it
+        /// is.</summary>
+        public bool AudioPersonaHapticsOff
+        {
+            get => _audioPersonaHapticsOff;
+            set => SetProperty(ref _audioPersonaHapticsOff, value);
+        }
+
+        /// <summary>Whether a pad with these settings plays the
+        /// track.</summary>
+        /// <param name="byDefault">The pad plays it unless told not
+        /// to.</param>
+        public bool PlaysPersonaHaptics(bool byDefault)
+            => byDefault ? !_audioPersonaHapticsOff : _audioPersonaHapticsEnabled;
+
+        public void SetPersonaHaptics(bool on, bool byDefault)
+        {
+            if (byDefault) AudioPersonaHapticsOff = !on;
+            else AudioPersonaHapticsEnabled = on;
         }
 
         private int _audioPersonaHapticsGain = 100;
@@ -504,16 +528,48 @@ namespace PadForge.ViewModels
         }
 
         private int _audioTritonLowPassHz = 250;
-        /// <summary>#381: low-pass cutoff in Hz for the Steam Controller
-        /// 2026 PCM haptic stream (60-1000, default 250). Above roughly
-        /// 250 Hz the pad's actuators start behaving like small speakers;
-        /// 250 is the requester's hardware-measured threshold on their
-        /// unit, kept tunable because it is one unit's measurement, not a
-        /// device specification.</summary>
+        /// <summary>#381: low-pass cutoff in Hz for the sounds PadForge
+        /// plays on a 2026 Steam Controller's grips, its own and the PC's
+        /// (60-1000, default 250). Above roughly 250 Hz the pad's actuators
+        /// start behaving like small speakers. 250 is the requester's
+        /// hardware-measured threshold on their unit, kept tunable because
+        /// it is one unit's measurement, not a device specification.
+        /// A game's own haptics have
+        /// <see cref="AudioHapticsTopHz"/>.</summary>
         public int AudioTritonLowPassHz
         {
             get => _audioTritonLowPassHz;
             set => SetProperty(ref _audioTritonLowPassHz, Math.Clamp(value, 60, 1000));
+        }
+
+        private int _audioHapticsTopHz = PadForge.Common.Input.TritonGripSettings.WholeHz;
+        /// <summary>Where a game's own haptics end on a 2026 Steam
+        /// Controller's grips, in Hz (60-3600). At 3600, the default, they
+        /// play whole.</summary>
+        public int AudioHapticsTopHz
+        {
+            get => _audioHapticsTopHz;
+            set => SetProperty(ref _audioHapticsTopHz,
+                Math.Clamp(value, 60, PadForge.Common.Input.TritonGripSettings.WholeHz));
+        }
+
+        private bool _steadyGripRumble = PadForge.Common.Input.TritonGripSettings.Default.SteadyRumble;
+        /// <summary>A 2026 Steam Controller's grips play a game's rumble as
+        /// steady tones, in one stream with the game's haptics. Off, the
+        /// pad's own rumble plays.</summary>
+        public bool SteadyGripRumble
+        {
+            get => _steadyGripRumble;
+            set => SetProperty(ref _steadyGripRumble, value);
+        }
+
+        private int _gripTriggerStrength = PadForge.Common.Input.TritonGripSettings.Default.TriggerPercent;
+        /// <summary>How strongly a 2026 Steam Controller's grips play
+        /// trigger effects, in percent. At 0 they play none.</summary>
+        public int GripTriggerStrength
+        {
+            get => _gripTriggerStrength;
+            set => SetProperty(ref _gripTriggerStrength, Math.Clamp(value, 0, 100));
         }
 
         // ────────────────────────────────────────────────
@@ -1758,8 +1814,24 @@ namespace PadForge.ViewModels
             {
                 ResetLeftTriggerCommand.Execute(null);
                 ResetRightTriggerCommand.Execute(null);
+                ResetGripTriggerStrengthCommand.Execute(null);
             });
         private RelayCommand _resetAdaptiveTriggers;
+
+        public RelayCommand ResetGripTriggerStrengthCommand =>
+            _resetGripTriggerStrength ??= new RelayCommand(
+                () => GripTriggerStrength = PadForge.Common.Input.TritonGripSettings.Default.TriggerPercent);
+        private RelayCommand _resetGripTriggerStrength;
+
+        public RelayCommand ResetSteadyGripRumbleCommand =>
+            _resetSteadyGripRumble ??= new RelayCommand(
+                () => SteadyGripRumble = PadForge.Common.Input.TritonGripSettings.Default.SteadyRumble);
+        private RelayCommand _resetSteadyGripRumble;
+
+        public RelayCommand ResetHapticsTopCommand =>
+            _resetHapticsTop ??= new RelayCommand(
+                () => AudioHapticsTopHz = PadForge.Common.Input.TritonGripSettings.WholeHz);
+        private RelayCommand _resetHapticsTop;
 
         public RelayCommand ResetLeftRangeCommand =>
             _resetLeftRange ??= new RelayCommand(() =>
@@ -2596,12 +2668,21 @@ namespace PadForge.ViewModels
         [XmlAttribute] public bool AudioLimiterEnabled { get; set; } = true;
         [XmlAttribute] public int AudioLimiterCeiling { get; set; } = 98;
         // Persona haptics on the actuators (#271 item 1). Defaults match
-        // the VM: off / 100%.
+        // the VM: off / 100%. AudioPersonaHapticsOff is a 2026 Steam
+        // Controller's, which plays them unless told not to. A file from
+        // before 7.1.0 has no such attribute, so the pad plays them.
         [XmlAttribute] public bool AudioPersonaHapticsEnabled { get; set; }
+        [XmlAttribute] public bool AudioPersonaHapticsOff { get; set; }
         [XmlAttribute] public int AudioPersonaHapticsGain { get; set; } = 100;
         // #381: Triton PCM low-pass cutoff. Missing attribute on legacy
         // XML keeps the initializer, the 250 Hz default.
         [XmlAttribute] public int AudioTritonLowPassHz { get; set; } = 250;
+        // Where a game's haptics end on that pad. 0 is a file from before
+        // 7.1.0, which had one cutoff for haptics and sounds
+        // (SettingsService.HapticsTopOf).
+        [XmlAttribute] public int AudioHapticsTopHz { get; set; }
+        [XmlAttribute] public bool SteadyGripRumble { get; set; } = PadForge.Common.Input.TritonGripSettings.Default.SteadyRumble;
+        [XmlAttribute] public int GripTriggerStrength { get; set; } = PadForge.Common.Input.TritonGripSettings.Default.TriggerPercent;
         // Headphone jack hardware volume (0-100, default 100). Missing
         // attribute on legacy XML keeps the initializer, so old configs
         // load as full volume, the pre-feature effective behavior.

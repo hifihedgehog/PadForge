@@ -43,8 +43,10 @@ namespace PadForge.Tools.OutputFamilyProbe
 
         private static string F(double v) => v.ToString("0.000", CultureInfo.InvariantCulture);
 
-        private static void Axis(Builder b, string field, double got, double want)
-            => b.Check(field, Math.Abs(got - want) <= KnownState.Tolerance, $"read {F(got)}, want {F(want)}");
+        // half is half a step of the field, which is more than the tolerance on
+        // one of a few bits: the small stick of a Saitek X52 has 16 positions.
+        private static void Axis(Builder b, string field, double got, double want, double half = 0)
+            => b.Check(field, Math.Abs(got - want) <= Math.Max(KnownState.Tolerance, half), $"read {F(got)}, want {F(want)}");
 
         /// <summary>The value a field carries for the known state, or at rest
         /// (<paramref name="atRest"/>): the sticks centered and the triggers
@@ -528,7 +530,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                     v = raw - (1L << cap.BitSize);
                 long max = cap.LogicalMax, min = cap.LogicalMin;
                 if (max <= min) max = (1L << cap.BitSize) - 1;
-                Axis(b, $"{name} {page:X2}:{usage:X2}", (v - (double)min) / (max - min), want);
+                Axis(b, $"{name} {page:X2}:{usage:X2}", (v - (double)min) / (max - min), want, 0.5001 / (max - min));
             }
             // HIDMaestro sends 1 minus the value on an axis that counts down,
             // so one PadForge turned back comes out as the row had it. One no

@@ -165,42 +165,154 @@ namespace PadForge.Common.Input
                 var es = new EffectState { Type = MapEffectType(effectType) };
                 _effects[bl.EffectBlockIndex] = es;
                 _lastEbi = bl.EffectBlockIndex;
-                // pid.dll writes Set Periodic / Set Constant / Set Ramp /
-                // Set Condition with EBI=0 BEFORE issuing SetFeature(0x11)
-                // to allocate the EBI. The pre-allocation magnitude lands
-                // in _pending; bind it to the freshly created effect here.
-                DrainPendingInto(es);
+                Number(es, isNew: true);
             }
         }
 
-        // Pending parameter buffer for EBI=0 writes. pid.dll's flow is:
-        //   1. Set Periodic / Set Constant / Set Ramp / Set Condition with EBI=0
-        //   2. SetFeature(0x11) Create New Effect → driver allocates EBI=N
-        //   3. Set Effect (0x11) with EBI=N to bind type/duration/direction
-        // Step 1 carries the magnitude/period — we capture it here, then OnHidFeature
-        // (step 2) drains it into the freshly created effect at EBI=N.
-        private EffectState _pending;
+        // ── Parameters without an effect's number ───────────────────────────
+        // HIDMaestro's description of the controller has no Block Load report,
+        // so Windows numbers its effects itself, and it gives the number in Set
+        // Effect and in Effect Operation alone. The reports with an effect's
+        // parameters carry the number 0. One call to DirectInput writes its
+        // reports in a row: the parameters, then Set Effect, then the start,
+        // each of them where the game asked for it. A game that changes the
+        // parameters of an effect that plays, and nothing else, sends no number
+        // at all (SetParameters with DIEP_TYPESPECIFICPARAMS and no start). Wheel
+        // programs steer that way (irFFB.cpp, line 249).
+        //
+        // So a report without a number changes the playing effect of its kind at
+        // once. When a number follows it and is another effect's, the values
+        // are that one's, and the playing effect gets its own back.
 
-        private EffectState GetOrCreateForUpdate(byte ebi)
+        /// <summary>The kinds of parameter reports. Effects of a kind share
+        /// one.</summary>
+        private enum Kind { Constant, Ramp, Periodic, Condition, Envelope, Any }
+
+        /// <summary>The longest that the reports of one call are apart. Measured:
+        /// half a millisecond at the most.</summary>
+        private const int OneCallMs = 5;
+
+        /// <summary>What the last report of a kind said that came without a
+        /// number.</summary>
+        private sealed class Unnumbered(Kind kind)
         {
-            if (ebi == 0)
+            public readonly Kind Kind = kind;
+            public readonly EffectState Values = new();
+            /// <summary>The playing effect that took it, and what that one had.</summary>
+            public EffectState Taker;
+            public readonly EffectState Before = new();
+            /// <summary>An effect of the kind was playing.</summary>
+            public bool OnePlayed;
+            /// <summary>No effect has claimed it with its number.</summary>
+            public bool Open;
+            public long At, Order;
+        }
+
+        // By kind, the envelope last: it comes after the strength it goes with.
+        private readonly Unnumbered[] _unnumbered =
+            { new(Kind.Constant), new(Kind.Ramp), new(Kind.Periodic), new(Kind.Condition), new(Kind.Envelope) };
+        private long _order;
+        // What the report before this one and this one said, where they came
+        // without a number.
+        private Unnumbered _justBefore, _just;
+
+        private static Kind KindOf(uint type) => type switch
+        {
+            FfbEffectTypes.None => Kind.Any,   // a type that never came
+            FfbEffectTypes.Const => Kind.Constant,
+            FfbEffectTypes.Ramp => Kind.Ramp,
+            FfbEffectTypes.Spring or FfbEffectTypes.Damper or FfbEffectTypes.Inertia or FfbEffectTypes.Friction => Kind.Condition,
+            _ => Kind.Periodic,
+        };
+
+        private static bool Fits(Kind report, uint type)
+            => KindOf(type) is var kind && (kind == report || kind == Kind.Any || report == Kind.Envelope && kind != Kind.Condition);
+
+        /// <summary>The playing effect that a report without a number changes:
+        /// the only one of its kind. Of several steady forces or waves it is the
+        /// one that the game has been changing that way, so a steering force
+        /// goes on beside a push. Else there is no telling, and none is
+        /// changed.</summary>
+        private EffectState PlayingOne(Kind kind, out bool onePlayed)
+        {
+            EffectState one = null, steered = null;
+            int playing = 0, changed = 0;
+            foreach (var kv in _effects)
             {
-                if (_pending == null) _pending = new EffectState();
-                return _pending;
+                var es = kv.Value;
+                if (!es.Running || !Fits(kind, es.Type)) continue;
+                playing++;
+                one = es;
+                if (!es.ChangedAsItPlays) continue;
+                changed++;
+                steered = es;
             }
-            if (!_effects.TryGetValue(ebi, out var es))
+            onePlayed = playing > 0;
+            if (playing == 1) return one;
+            return changed == 1 && kind is Kind.Constant or Kind.Ramp or Kind.Periodic ? steered : null;
+        }
+
+        /// <summary>The values of a report without a number, which its decoder
+        /// has put in <see cref="Unnumbered.Values"/>.</summary>
+        private void WithoutANumber(Unnumbered said)
+        {
+            // Those before it were claimed by no number, so they changed the
+            // effect that took them.
+            if (said.Open && said.Taker != null) said.Taker.ChangedAsItPlays = true;
+            // An envelope goes where the strength of the same call went.
+            if (said.Kind == Kind.Envelope && _justBefore is { Kind: not Kind.Envelope and not Kind.Condition } strength
+                && EffectClock.NowMs - strength.At <= OneCallMs)
+                (said.Taker, said.OnePlayed) = (strength.Taker, strength.OnePlayed);
+            else
+                said.Taker = PlayingOne(said.Kind, out said.OnePlayed);
+            said.Open = true;
+            said.At = EffectClock.NowMs;
+            said.Order = ++_order;
+            _just = said;
+            if (said.Taker == null) return;
+            said.Before.CopyFrom(said.Taker);
+            said.Taker.Take(said.Values, said.Kind);
+        }
+
+        /// <summary>An effect's number has come. What the reports before it said
+        /// without one is this effect's.</summary>
+        private void Number(EffectState es, bool isNew = false)
+        {
+            long now = EffectClock.NowMs, since = 0;
+            foreach (var said in _unnumbered)
             {
-                // EBI != 0 but unknown — pre-create. Some pid.dll dispatch
-                // orders the type-specific write before our OnHidFeature
-                // (Create) callback drains, so we may see Set X with the
-                // real EBI before the effect is registered. Build it now;
-                // OnHidFeature still wires _lastEbi when the SetFeature
-                // notification eventually arrives.
-                es = new EffectState();
-                _effects[ebi] = es;
+                if (!said.Open || !Fits(said.Kind, es.Type) || said.Order < since) continue;
+                // Later than one call, it was for an effect that played. A new
+                // effect never comes without the values of its kind.
+                if (said.OnePlayed && now - said.At > OneCallMs && !(isNew && KindOf(es.Type) == said.Kind)) continue;
+                said.Open = false;
+                since = said.Order;
+                if (said.Taker == es) continue;
+                said.Taker?.Take(said.Before, said.Kind);
+                // Two conditions in a row are no two axes where this effect, or
+                // the playing one beside a new effect, has one: the playing
+                // effect was changed first, and then came this one's.
+                if (said.Kind == Kind.Condition && said.Values.ConditionAxisCount == 2
+                    && (es.ConditionAxisCount != 0 ? es : said.Taker)?.ConditionAxisCount == 1)
+                {
+                    if (said.Taker?.ConditionAxisCount == 1) said.Taker.SetAxis(0, said.Values.ConditionAxes[0]);
+                    es.SetAxis(0, said.Values.ConditionAxes[1]);
+                    continue;
+                }
+                es.Take(said.Values, said.Kind);
             }
+        }
+
+        /// <summary>The effect that a parameter report with a number is about.
+        /// Its Set Effect may be still to come.</summary>
+        private EffectState Numbered(byte ebi)
+        {
+            var es = GetOrCreate(ebi);
+            es.HasItsOwn = true;
             return es;
         }
+
+        private EffectState ValuesFor(byte ebi, Kind kind) => ebi == 0 ? _unnumbered[(int)kind].Values : Numbered(ebi);
 
         /// <summary>Decode an HM HID-output packet and update internal effect state.
         /// Caller passes the report ID and the packet payload (no leading ID byte —
@@ -212,6 +324,7 @@ namespace PadForge.Common.Input
             {
                 lock (_lock)
                 {
+                    (_justBefore, _just) = (_just, null);
                     // The RIDs whose format the descriptor gave (Set
                     // Periodic and Set Ramp Force) take priority over the
                     // canonical hardcoded IDs.
@@ -664,90 +777,51 @@ namespace PadForge.Common.Input
         {
             if (d.Length < 4) return;
             byte ebi = d[0];
-            byte effectType = d[1];
+            uint type = MapEffectType(d[1]);
             ushort duration = ReadU16(d, 2);
 
-            // Without the Block Load Feature report (0x12) in the descriptor,
-            // dinput8 picks EBIs internally and never round-trips through
-            // SetFeature(0x11), so OnHidFeature (Create New Effect) never
-            // fires. Set Effect with a non-zero EBI is the first packet that
-            // identifies the new effect, so drain any EBI=0 parameter writes
-            // queued by pid.dll's pre-allocation pass into this effect here.
-            DrainPendingInto(GetOrCreate(ebi));
+            // Windows gives a released effect's number to the next effect and
+            // says nothing of it. Another type tells the new one, which has
+            // no fade of the one before.
+            bool isNew = !_effects.TryGetValue(ebi, out var es)
+                || type != es.Type && type != FfbEffectTypes.None && es.Type != FfbEffectTypes.None && !es.HasItsOwn;
+            if (isNew) _effects[ebi] = es = new EffectState();
+            es.Type = type;
+            es.HasItsOwn = false;
+            Number(es, isNew);
 
-            if (_effects.TryGetValue(ebi, out var es))
+            es.Duration = duration;
+            // Gain at d[10] and Direction[0] at d[13..14] hold ONLY for
+            // the canonical 21-byte layout. In the SideWinder's 15-byte
+            // report d[10] is the AxesEnable+DirEnable bits
+            // (0x04 = DirEnable) and d[13..14] the start delay.
+            // Reading them at canonical offsets on a short report is
+            // wrong AND silently attenuates force: byte 0x04 read as
+            // Gain produces a 4/255 ≈ 1.6% scaling that crushes all
+            // rumble to near-zero (observed postL=3..13 in capture).
+            // Default to full gain, no delay and centered direction for
+            // any other length. The per-effect magnitude rides
+            // through Set Constant / Set Periodic separately, so
+            // defaulting here doesn't suppress force, just routes it
+            // centrally with no attenuation.
+            es.Gain = 255;
+            es.Direction = 0;
+            int delay = 0;
+            if (d.Length >= 21)
             {
-                es.Type = MapEffectType(effectType);
-                es.Duration = duration;
-                // Gain at d[10] and Direction[0] at d[13..14] hold ONLY for
-                // the canonical 21-byte layout. In the SideWinder's 15-byte
-                // report d[10] is the AxesEnable+DirEnable bits
-                // (0x04 = DirEnable) and d[13..14] the start delay.
-                // Reading them at canonical offsets on a short report is
-                // wrong AND silently attenuates force: byte 0x04 read as
-                // Gain produces a 4/255 ≈ 1.6% scaling that crushes all
-                // rumble to near-zero (observed postL=3..13 in capture).
-                // Default to full gain, no delay and centered direction for
-                // any other length. The per-effect magnitude rides
-                // through Set Constant / Set Periodic separately, so
-                // defaulting here doesn't suppress force, just routes it
-                // centrally with no attenuation.
-                es.Gain = 255;
-                es.Direction = 0;
-                int delay = 0;
-                if (d.Length >= 21)
-                {
-                    delay = ReadU16(d, 8);
-                    es.Gain = d[10];
-                    es.Direction = ReadU16(d, 13);
-                }
-                else if (d.Length == 15)
-                {
-                    es.Gain = d[8];
-                    // One byte for the whole turn, as 0..32767 is above.
-                    es.Direction = (ushort)(d[11] * 32767 / 255);
-                    delay = ReadU16(d, 13);
-                }
-                // A value past the field's range (0..32767) is none.
-                es.StartDelay = (ushort)(delay > 32767 ? 0 : delay);
+                delay = ReadU16(d, 8);
+                es.Gain = d[10];
+                es.Direction = ReadU16(d, 13);
             }
-        }
-
-        // Apply any EBI=0 buffered parameters into the supplied effect.
-        // Keeps Magnitude/Period/condition data when the source field was
-        // explicitly written; an unset magnitude never clobbers a real one,
-        // but an EXPLICIT zero (a stop-by-update) must apply.
-        private void DrainPendingInto(EffectState es)
-        {
-            if (_pending == null || es == null) return;
-            if (_pending.MagnitudeSet)
+            else if (d.Length == 15)
             {
-                es.Magnitude = _pending.Magnitude;
-                es.RampStart = _pending.RampStart;
-                es.RampEnd = _pending.RampEnd;
-                es.Offset = _pending.Offset;
-                es.MagnitudeSet = true;
+                es.Gain = d[8];
+                // One byte for the whole turn, as 0..32767 is above.
+                es.Direction = (ushort)(d[11] * 32767 / 255);
+                delay = ReadU16(d, 13);
             }
-            if (_pending.EnvelopeSet)
-            {
-                es.AttackLevel = _pending.AttackLevel;
-                es.AttackTime = _pending.AttackTime;
-                es.FadeLevel = _pending.FadeLevel;
-                es.FadeTime = _pending.FadeTime;
-                es.EnvelopeSet = true;
-            }
-            if (_pending.Period != 0)
-            {
-                es.Period = _pending.Period;
-                es.Phase = _pending.Phase;
-            }
-            if (_pending.ConditionAxisCount > 0)
-            {
-                for (int i = 0; i < _pending.ConditionAxisCount && i < es.ConditionAxes.Length; i++)
-                    es.ConditionAxes[i] = _pending.ConditionAxes[i];
-                es.ConditionAxisCount = Math.Max(es.ConditionAxisCount, _pending.ConditionAxisCount);
-            }
-            _pending = null;
+            // A value past the field's range (0..32767) is none.
+            es.StartDelay = (ushort)(delay > 32767 ? 0 : delay);
         }
 
         // Set Envelope: [EBI][AttackLevel:2][FadeLevel:2][AttackTime:4][FadeTime:4],
@@ -756,7 +830,7 @@ namespace PadForge.Common.Input
         private void DecodeSetEnvelope(ReadOnlySpan<byte> d)
         {
             if (d.Length < 7) return;
-            var es = GetOrCreateForUpdate(d[0]);
+            var es = ValuesFor(d[0], Kind.Envelope);
             if (d.Length >= 13)
             {
                 es.AttackLevel = Math.Min((int)ReadU16(d, 1), 10000);
@@ -771,7 +845,7 @@ namespace PadForge.Common.Input
                 es.AttackTime = ReadU16(d, 3);
                 es.FadeTime = ReadU16(d, 5);
             }
-            es.EnvelopeSet = true;
+            if (d[0] == 0) WithoutANumber(_unnumbered[(int)Kind.Envelope]);
         }
 
         // Set Periodic. Field shape and signedness are
@@ -831,13 +905,13 @@ namespace PadForge.Common.Input
                 if (mag8Bit) offset = OfOneByte((sbyte)d[2]);
             }
 
-            var es = GetOrCreateForUpdate(ebi);
+            var es = ValuesFor(ebi, Kind.Periodic);
             es.Magnitude = canonicalMag;
-            es.MagnitudeSet = true;
             es.Period = period;
             // A whole turn is no phase, and a value past it is none.
             es.Phase = (ushort)(phase < 36000 ? phase : 0);
             es.Offset = Math.Clamp(offset, -10000, 10000);
+            if (ebi == 0) WithoutANumber(_unnumbered[(int)Kind.Periodic]);
         }
 
         /// <summary>A signed value of the SideWinder's one-byte reports,
@@ -856,9 +930,8 @@ namespace PadForge.Common.Input
             int canonicalMag = (int)Math.Round(wireMag * _constantMagScale);
             canonicalMag = Math.Clamp(canonicalMag, -10000, 10000);
 
-            var es = GetOrCreateForUpdate(ebi);
-            es.Magnitude = canonicalMag;
-            es.MagnitudeSet = true;
+            ValuesFor(ebi, Kind.Constant).Magnitude = canonicalMag;
+            if (ebi == 0) WithoutANumber(_unnumbered[(int)Kind.Constant]);
         }
 
         // Set Ramp Force: [EBI][Start:2 signed][End:2 signed], or one byte
@@ -877,13 +950,13 @@ namespace PadForge.Common.Input
             int start = narrow ? (sbyte)d[1] : ReadI16(d, 1);
             int end = narrow ? (sbyte)d[2] : ReadI16(d, 3);
 
-            var es = GetOrCreateForUpdate(d[0]);
+            var es = ValuesFor(d[0], Kind.Ramp);
             es.RampStart = Math.Clamp((int)Math.Round(start * scale), -10000, 10000);
             es.RampEnd = Math.Clamp((int)Math.Round(end * scale), -10000, 10000);
             // Without a duration there is no slope, and the ramp holds its
             // stronger end.
             es.Magnitude = Math.Abs(es.RampEnd) > Math.Abs(es.RampStart) ? es.RampEnd : es.RampStart;
-            es.MagnitudeSet = true;
+            if (d[0] == 0) WithoutANumber(_unnumbered[(int)Kind.Ramp]);
         }
 
         // Set Condition Report (0x13). Bit layout pinned to HIDMaestro
@@ -932,10 +1005,7 @@ namespace PadForge.Common.Input
             ushort deadBand = wide ? (ushort)ReadBitsU(d, ref bit, 16) : (ushort)(ReadBitsU(d, ref bit, 8) * 10000 / 255);
 
             int axisIdx = pbo != 0 ? pbo : ts0;
-            if (axisIdx > 1) axisIdx = 0;
-
-            var es = GetOrCreateForUpdate(ebi);
-            es.ConditionAxes[axisIdx] = new ConditionAxis
+            var axis = new ConditionAxis
             {
                 CenterPointOffset = cpOffset,
                 PosCoeff = posCoeff,
@@ -944,14 +1014,32 @@ namespace PadForge.Common.Input
                 NegSatur = negSatur,
                 DeadBand = deadBand,
             };
-            if (axisIdx + 1 > es.ConditionAxisCount)
-                es.ConditionAxisCount = axisIdx + 1;
-            // As strong as its stronger axis.
-            int strongest = 0;
-            for (int i = 0; i < es.ConditionAxisCount; i++)
-                strongest = Math.Max(strongest, Math.Max(Math.Abs((int)es.ConditionAxes[i].PosCoeff), Math.Abs((int)es.ConditionAxes[i].NegCoeff)));
-            es.Magnitude = strongest;
-            es.MagnitudeSet = true;
+            if (ebi != 0) Numbered(ebi).SetAxis(axisIdx > 1 ? 0 : axisIdx, axis);
+            else ConditionWithoutANumber(axisIdx, axis);
+        }
+
+        /// <summary>Without the effect's number Windows leaves the axis out as
+        /// well: the offset is 0xF. A call for two axes writes two reports in a
+        /// row, the first axis first.</summary>
+        private void ConditionWithoutANumber(int axisIdx, in ConditionAxis axis)
+        {
+            var said = _unnumbered[(int)Kind.Condition];
+            bool goesOn = _justBefore == said && said.Open && said.Values.ConditionAxisCount == 1
+                && EffectClock.NowMs - said.At <= OneCallMs;
+            if (axisIdx > 1) axisIdx = goesOn ? 1 : 0;
+            if (!goesOn || axisIdx == 0)
+            {
+                Array.Clear(said.Values.ConditionAxes);
+                said.Values.ConditionAxisCount = 0;
+                said.Values.SetAxis(axisIdx, axis);
+                WithoutANumber(said);
+                return;
+            }
+            said.Values.SetAxis(1, axis);
+            said.At = EffectClock.NowMs;
+            _just = said;
+            // A playing effect on one axis was changed twice.
+            said.Taker?.SetAxis(said.Taker.ConditionAxisCount == 1 ? 0 : 1, axis);
         }
 
         // Effect Operation: [EBI][Operation 1=Start, 2=StartSolo, 3=Stop][LoopCount]
@@ -966,20 +1054,14 @@ namespace PadForge.Common.Input
                 if (op == 2)
                     foreach (var kv in _effects)
                         if (kv.Key != ebi) kv.Value.Running = false;
-                // GetOrCreate (not TryGetValue) — when Set Effect's report
-                // length was below the canonical minimum and DecodeSetEffect
-                // bailed without registering the EBI, Effect Operation Start
-                // is the last chance to instantiate the effect. Without
-                // this, SideWinder's 15-byte Set Effect produces a chain
-                // where _pending.Magnitude (from Set Constant) accumulates
-                // forever and never binds to a running effect.
+                // An effect whose Set Effect was too short to read is made
+                // here, so what its reports said has a place to go.
                 var es = GetOrCreate(ebi);
-                // pid.dll's SetParameters update path writes Set
-                // Constant / Set Periodic / Set Ramp / Set Condition
-                // with EBI=0 immediately before Effect Operation Start
-                // EBI=N. Bind the pending magnitude/period to the
-                // about-to-start effect.
-                DrainPendingInto(es);
+                // A game that changes an effect and starts it in one call
+                // (DIEP_START) has its parameters just before this report.
+                Number(es);
+                es.HasItsOwn = false;
+                es.ChangedAsItPlays = false;
                 es.Running = true;
                 // Duration expiry clock: a re-Start restarts the effect from
                 // zero per PID semantics. LoopCount rides byte 2 of Effect
@@ -996,6 +1078,7 @@ namespace PadForge.Common.Input
                 if (_effects.TryGetValue(ebi, out var es))
                 {
                     es.Running = false;
+                    es.HasItsOwn = false;
                     if (!AnyEffectRunningLocked()) _stateFlags &= ~PidStateFlags.EffectPlaying;
                     _controller?.PublishPidState(_lastEbi, _stateFlags);
                 }
@@ -1039,7 +1122,7 @@ namespace PadForge.Common.Input
                     break;
                 case 4: // device reset
                     _effects.Clear();
-                    _pending = null;
+                    foreach (var said in _unnumbered) (said.Open, said.Taker) = (false, null);
                     _deviceGain = 255;
                     _lastEbi = 0;
                     _stateFlags = PidStateFlags.ActuatorsEnabled | PidStateFlags.ActuatorPower;
@@ -1322,22 +1405,11 @@ namespace PadForge.Common.Input
             public int RampStart, RampEnd;           // signed, -10000..+10000
             public int AttackLevel, FadeLevel;       // 0..10000, from the baseline
             public uint AttackTime, FadeTime;        // ms, 0 = no attack or no fade
-            /// <summary>The game sent an envelope, so the EBI-0 pending
-            /// drain hands it on.</summary>
-            public bool EnvelopeSet;
             public byte Gain = 255;      // of 255, beside the device's gain
             public ushort StartDelay;    // ms from a start to the first force, as last sent
             public ushort StartsAfter;   // the start delay of the start that runs
             public ushort Duration;      // ms; 0 / 0xFFFF = infinite (PID null)
             public bool HasEnd => Duration != 0 && Duration != 0xFFFF;
-            /// <summary>Magnitude was explicitly written (including zero).
-            /// Lets the EBI-0 pending drain apply a magnitude-0 update —
-            /// old DirectInput games stop a playing infinite effect by
-            /// updating its magnitude to 0 through SetParameters, which
-            /// pid.dll routes via EBI 0 + restart. Without this bit the
-            /// drain can't tell "set to 0" from "never written" and the
-            /// stop is silently discarded (discussion #125).</summary>
-            public bool MagnitudeSet;
             public bool Running;
             public long StartTicks;      // EffectClock.NowMs at Effect Operation Start
             public byte LoopCount = 1;   // from Effect Operation; 0xFF = infinite repeat
@@ -1347,6 +1419,55 @@ namespace PadForge.Common.Input
             public int Offset;           // the steady force a wave swings around, signed, -10000..+10000
             public ConditionAxis[] ConditionAxes = new ConditionAxis[2];
             public int ConditionAxisCount;
+            /// <summary>The game changes it without another start.</summary>
+            public bool ChangedAsItPlays;
+            /// <summary>Parameters came with its number since it was last
+            /// named, started or stopped.</summary>
+            public bool HasItsOwn;
+
+            public void SetAxis(int index, in ConditionAxis axis)
+            {
+                ConditionAxes[index] = axis;
+                ConditionAxisCount = Math.Max(ConditionAxisCount, index + 1);
+                // As strong as its stronger axis.
+                int strongest = 0;
+                for (int i = 0; i < ConditionAxisCount; i++)
+                    strongest = Math.Max(strongest, Math.Max(Math.Abs((int)ConditionAxes[i].PosCoeff), Math.Abs((int)ConditionAxes[i].NegCoeff)));
+                Magnitude = strongest;
+            }
+
+            /// <summary>Takes what the reports of one kind say.</summary>
+            public void Take(EffectState from, Kind kind)
+            {
+                switch (kind)
+                {
+                    case Kind.Envelope:
+                        (AttackLevel, AttackTime, FadeLevel, FadeTime) = (from.AttackLevel, from.AttackTime, from.FadeLevel, from.FadeTime);
+                        return;
+                    case Kind.Condition:
+                        for (int i = 0; i < from.ConditionAxisCount; i++) SetAxis(i, from.ConditionAxes[i]);
+                        return;
+                    case Kind.Ramp:
+                        (RampStart, RampEnd) = (from.RampStart, from.RampEnd);
+                        break;
+                    case Kind.Periodic:
+                        Offset = from.Offset;
+                        // A wave without a period goes on with the one it has.
+                        if (from.Period != 0) (Period, Phase) = (from.Period, from.Phase);
+                        break;
+                }
+                Magnitude = from.Magnitude;
+            }
+
+            /// <summary>Notes every parameter of another effect.</summary>
+            public void CopyFrom(EffectState other)
+            {
+                (Magnitude, RampStart, RampEnd) = (other.Magnitude, other.RampStart, other.RampEnd);
+                (Offset, Period, Phase) = (other.Offset, other.Period, other.Phase);
+                (AttackLevel, AttackTime, FadeLevel, FadeTime) = (other.AttackLevel, other.AttackTime, other.FadeLevel, other.FadeTime);
+                other.ConditionAxes.CopyTo(ConditionAxes, 0);
+                ConditionAxisCount = other.ConditionAxisCount;
+            }
         }
 
         /// <summary>A condition effect's axis with the effect's own gain on

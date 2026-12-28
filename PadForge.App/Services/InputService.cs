@@ -16654,6 +16654,27 @@ namespace PadForge.Services
         private bool EngineIsListing()
             => EngineListingSeam?.Invoke() ?? (_inputManager is { IsRunning: true, DevicesEnumerated: false });
 
+        /// <summary>Test seam for <see cref="EngineRuns"/>. Null in
+        /// production, where the engine answers.</summary>
+        internal Func<bool> EngineRunsSeam;
+
+        /// <summary>Whether the engine runs. A stop keeps its manager until it
+        /// is done, so the flag it sets first counts as well.</summary>
+        private bool EngineRuns()
+            => EngineRunsSeam?.Invoke()
+                ?? (_inputManager is { IsRunning: true } && System.Threading.Volatile.Read(ref _stopped) == 0);
+
+        /// <summary>Whether PadForge hides anything now. Hides hold while the
+        /// engine runs, and at any time with Keep Devices Cloaked Between
+        /// Launches on. A stop takes them off (<see cref="RemoveDeviceHiding"/>),
+        /// and a saved setting, a controller turned on or off and a device that
+        /// arrives ask for an apply with the engine stopped too. One that hid
+        /// the controller again took it from the program it was given back to,
+        /// and closing PadForge stops no engine a second time, so it stayed
+        /// hidden with PadForge closed.</summary>
+        private bool HidesHold()
+            => _mainVm.Settings.KeepHidHideCloaksBetweenLaunches || EngineRuns();
+
         /// <summary>PadForge's controller rows per device node as they stand
         /// at the call, for the release
         /// (<see cref="HiddenControllerRelease.ControllerRows"/>). A batch
@@ -16807,7 +16828,8 @@ namespace PadForge.Services
             if (System.Threading.Volatile.Read(ref _disposed) != 0) return;
             // Stop publishes this flag before its UI barrier and retains the
             // manager until teardown finishes. A later stopped-state edit has
-            // no retiring manager and keeps the existing hiding behavior.
+            // no retiring manager and goes on to the apply, which hides nothing
+            // then unless hides are kept past a stop (HidesHold).
             if (System.Threading.Volatile.Read(ref _stopped) != 0 && _inputManager != null) return;
             // The policy action is injectable so lifecycle tests avoid driver writes.
             (apply ?? ApplyDeviceHiding)();
@@ -16920,6 +16942,11 @@ namespace PadForge.Services
         {
             if (!_mainVm.Settings.EnableInputHiding)
             {
+                // What the switch's own handler takes off while the engine
+                // runs (OnSettingsPropertyChanged). After a stop that handler
+                // is gone, and hides kept past the stop come off here. The
+                // driver is not asked where PadForge hides nothing.
+                HidHideController.RemoveManagedDevices();
                 // Input Hiding off: no HidHide, no consumption, but the
                 // handheld chords still decide the hooks (#343).
                 ApplyInputHooks(new HashSet<int>(), new HashSet<int>());
@@ -17069,8 +17096,9 @@ namespace PadForge.Services
                 }
                 _hidHideInverseOn = inverse;
                 bool standDown = inverse || _hidHideRefusedPadForge;
-                PrepareTabletVisibilityChanges(snapshot, standDown);
-                PrepareTouchpadVisibilityChanges(snapshot, standDown);
+                bool hidesHold = HidesHold();
+                PrepareTabletVisibilityChanges(snapshot, standDown || !hidesHold);
+                PrepareTouchpadVisibilityChanges(snapshot, standDown || !hidesHold);
 
                 // Collect all desired blacklist IDs first, then sync atomically
                 // to avoid a window where devices briefly become visible.
@@ -17356,6 +17384,17 @@ namespace PadForge.Services
                 }
 
                 if (!standDown) AddTouchpadHides(snapshot, desiredIds, touchpadIds, keepOut, hidLog);
+
+                // No hide holds now, so what these rows would hide comes off
+                // the list, whoever put it there: a session before that
+                // crashed, or one that kept its hides until the switch went
+                // off. The sync below takes back the rest PadForge wrote.
+                if (!hidesHold && desiredIds.Count > 0)
+                {
+                    bool shownAgain = HidHideController.RemoveFromBlacklist(desiredIds, out var shown);
+                    hidLog.Add($"HIDHIDE the engine does not run, so PadForge hides nothing (taken off={shown.Count} write={(shownAgain ? "ok" : "REFUSED")})");
+                    desiredIds.Clear();
+                }
 
                 // Sync the diff against the DRIVER's list, never clearing the
                 // blacklist. False means the read or the write failed and the

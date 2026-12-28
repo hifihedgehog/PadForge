@@ -163,7 +163,8 @@ namespace PadForge.Tests
 
             _vm = new MainViewModel();
             _vm.Settings.EnableInputHiding = true;
-            _svc = new InputService(_vm);
+            // No engine starts here, and hides hold while one runs.
+            _svc = new InputService(_vm) { EngineRunsSeam = () => true };
             _svc.ControllerRelease.Resolve = (id, _, _) =>
             {
                 lock (_released) _released.Add(id);
@@ -1036,10 +1037,10 @@ namespace PadForge.Tests
         }
 
         /// <summary>Every write that unhides a tablet releases its capture
-        /// first. Standing down and taking a hide back both unhide, so each
-        /// runs the release before its write, whatever the rows ask. No
-        /// engine runs in these tests, so the order is read from the
-        /// source.</summary>
+        /// first. Standing down, an apply while no hide holds and taking a
+        /// hide back all unhide, so each runs the release before its write,
+        /// whatever the rows ask. No engine runs in these tests, so the order
+        /// is read from the source.</summary>
         [Fact]
         public void StandingDownAndTakingBackReleaseTabletsFirst()
         {
@@ -1052,9 +1053,10 @@ namespace PadForge.Tests
             Assert.True(apply > 0);
 
             int standDown = svc.IndexOf("bool standDown = inverse || _hidHideRefusedPadForge;", apply, StringComparison.Ordinal);
-            int prepare = svc.IndexOf("PrepareTabletVisibilityChanges(snapshot, standDown);", apply, StringComparison.Ordinal);
+            int prepare = svc.IndexOf("PrepareTabletVisibilityChanges(snapshot, standDown || !hidesHold);", apply, StringComparison.Ordinal);
+            int takeOff = svc.IndexOf("HidHideController.RemoveFromBlacklist(desiredIds, out var shown);", apply, StringComparison.Ordinal);
             int write = svc.IndexOf("bool synced = HidHideController.SyncManagedDevices(desiredIds, out var added, out var removed, out var heldBack, allowAdditions: !whitelistTrouble);", apply, StringComparison.Ordinal);
-            Assert.True(standDown > apply && prepare > standDown && write > prepare);
+            Assert.True(standDown > apply && prepare > standDown && takeOff > prepare && write > takeOff);
 
             int refused = svc.IndexOf("_hidHideRefusedPadForge = true;", write, StringComparison.Ordinal);
             int release = svc.IndexOf("PrepareTabletVisibilityChanges(snapshot, hideNone: true);", refused, StringComparison.Ordinal);
@@ -1376,6 +1378,105 @@ namespace PadForge.Tests
 
             _svc.ApplyDeviceHiding();
             Assert.True(Names(_driver.Blacklist, RemoteId));
+        }
+
+        /// <summary>The engine's own stop, and from then on the service says
+        /// for itself whether an engine runs.</summary>
+        private void StopTheEngine()
+        {
+            _svc.EngineRunsSeam = null;
+            _svc.Stop();
+        }
+
+        /// <summary>A stop gives the controllers back to other programs. A
+        /// saved setting, a controller turned on or off and a device that
+        /// arrives ask for an apply with the engine stopped too, and one of
+        /// them hid the remote again. Closing PadForge stops no engine a
+        /// second time, so it stayed hidden from every program with PadForge
+        /// closed.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AfterAStopNothingIsHiddenAgain(bool automatic)
+        {
+            _svc.ApplyDeviceHiding();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+
+            StopTheEngine();
+            Assert.Empty(_driver.Blacklist);
+
+            if (automatic) _svc.ApplyAutomaticDeviceHiding();
+            else _svc.ApplyDeviceHiding();
+            Assert.Empty(_driver.Blacklist);
+
+            _svc.Dispose();
+            Assert.Empty(_driver.Blacklist);
+        }
+
+        /// <summary>The same before the engine's first start. What a session
+        /// before left on the list for PadForge's own rows comes off, the hide
+        /// a crash left or one kept until Keep Devices Cloaked Between
+        /// Launches was turned off, and an entry of another program
+        /// stays.</summary>
+        [Fact]
+        public void BeforeTheFirstStartNothingIsHidden()
+        {
+            const string another = @"HID\VID_F00D&PID_0777\7&1&0&0000";
+            _driver.Blacklist.Add(another);
+            _driver.Blacklist.Add(RemoteId);
+            _svc.EngineRunsSeam = null;
+
+            _svc.ApplyAutomaticDeviceHiding();
+
+            Assert.Equal(new[] { another }, _driver.Blacklist);
+        }
+
+        /// <summary>Keep Devices Cloaked Between Launches holds the hides past
+        /// a stop, and a device set to hide meanwhile joins them. Turned off
+        /// with the engine stopped, it lets go of them all.</summary>
+        [Fact]
+        public void HidesKeptOnPurposeOutlastTheStopUntilTheSwitchGoesOff()
+        {
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _svc.ApplyDeviceHiding();
+            StopTheEngine();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+
+            const string padPath = @"\\?\HID#VID_F00D&PID_0499#9&1&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}";
+            string padId = HidHideController.DevicePathToInstanceId(padPath);
+            SettingsManager.UserDevices.Items.Add(new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(),
+                InstanceName = "Pad set to hide while stopped",
+                VendorId = 0xF00D,
+                ProdId = 0x0499,
+                DevicePath = padPath,
+                HidHideEnabled = true,
+            });
+            _svc.ApplyAutomaticDeviceHiding();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+            Assert.True(Names(_driver.Blacklist, padId));
+
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = false;
+            _svc.ApplyAutomaticDeviceHiding();
+            Assert.Empty(_driver.Blacklist);
+        }
+
+        /// <summary>Hide Devices from Games turned off with the engine stopped
+        /// shows what was kept past the stop. While the engine runs the
+        /// switch's own handler does it, and that one is gone after a
+        /// stop.</summary>
+        [Fact]
+        public void TheMasterSwitchTurnedOffAfterAStopShowsWhatWasKept()
+        {
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _svc.ApplyDeviceHiding();
+            StopTheEngine();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+
+            _vm.Settings.EnableInputHiding = false;
+            _svc.ApplyAutomaticDeviceHiding();
+            Assert.Empty(_driver.Blacklist);
         }
 
         /// <summary>For a moment after its port is cycled, a controller is

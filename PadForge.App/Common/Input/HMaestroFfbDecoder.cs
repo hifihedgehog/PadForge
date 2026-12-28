@@ -188,8 +188,11 @@ namespace PadForge.Common.Input
         /// one.</summary>
         private enum Kind { Constant, Ramp, Periodic, Condition, Envelope, Any }
 
-        /// <summary>The longest that the reports of one call are apart. Measured:
-        /// half a millisecond at the most.</summary>
+        /// <summary>How long after its values an effect's number still counts
+        /// as the same call's. The reports of a call were 0.6 ms apart at the
+        /// most when measured. Those that make a new effect came up to 24 ms
+        /// apart with every processor of the PC busy, and a new effect takes its
+        /// values however late its number comes.</summary>
         private const int OneCallMs = 5;
 
         /// <summary>What the last report of a kind said that came without a

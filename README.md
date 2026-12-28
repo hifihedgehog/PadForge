@@ -596,7 +596,7 @@ PadForge is read at version 7.1.0, x360ce at 4.34.14, reWASD at 9.6.0 with the l
 - Remote Play cannot show Windows' security prompts or the lock screen, and films from many streaming services stay black. It has been played from an iPhone, on one Windows 11 laptop with an NVIDIA card. Nobody has tried AMD, Intel or Qualcomm graphics, Windows 10, Windows on ARM, an Android device or a second PC yet.
 - On a PC that enforces Code Integrity, such as a Surface with Memory integrity on, Windows refuses some of PadForge's driver packages. Clone Xbox 360 receivers, the Guitar Hero Live dongle and **Use Only in PadForge** for a keyboard or mouse do not work there.
 - MIDI runs on Windows MIDI Services where it is available: the API built into Windows, or a Windows MIDI Services runtime, which PadForge installs from Settings on Windows 11 24H2 or later. Where neither runs, as on Windows 10, on Windows 11 before 24H2 or in Legacy API mode, PadForge uses the legacy MIDI API, which cannot create a port. Each MIDI slot then sends to an existing port picked on its page, and MIDI input opens only the devices assigned to a slot.
-- Nobody has tried these on real hardware yet: the haptics new in 7.1 on a 2026 Steam Controller, the controllers new in 7, car-like wheel centering, the Flydigi Apex and SInput pads, and most of the lit devices and analog keyboards. If you own one, your report is the test.
+- Nobody has tried these on real hardware yet: the controllers new in 7, car-like wheel centering, the Flydigi Apex and SInput pads, and most of the lit devices and analog keyboards. If you own one, your report is the test. The haptics new in 7.1 ran on a real 2026 Steam Controller over Bluetooth. The cable and the dongle are still to be tried.
 
 ---
 

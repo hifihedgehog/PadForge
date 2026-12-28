@@ -207,7 +207,7 @@ Opens PadForge minimized to the taskbar. Combine with **Minimize to System Tray*
 
 Registers a logon scheduled task so PadForge runs when you log into Windows. PadForge is elevated, and Windows will not launch an elevated app from a Startup-folder shortcut, so the task runs it at highest privileges with no UAC prompt.
 
-> **Hands-off setup:** turn on **Auto-Start Engine on Launch**, **Start Minimized**, **Minimize to System Tray** and **Start at Login**. PadForge launches at login, starts the engine and sits in the tray. Virtual controllers are live by the time you open a game.
+> **Hands-off setup:** turn on **Auto-Start Engine on Launch**, **Start Minimized**, **Minimize to System Tray** and **Start at Login**. PadForge launches at login, starts the engine and sits in the tray. Virtual controllers are live by the time you open a game. On a PC where usbip-win2's own setup has run, some wait until Windows has been up for 30 seconds (see [Runtime issues](driver-management.md#runtime-issues)).
 
 ---
 

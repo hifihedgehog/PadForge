@@ -73,6 +73,8 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 3. Hold the buttons and the D-pad direction you want, all at the same time.
 4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot. With nothing pressed, the trigger stays as it was.
 
+The trigger runs nothing while you record it. Buttons you still hold when the recording ends are no press, for this macro or for another one on the same buttons. Let them go and press again to run it.
+
 Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
 
 On **Assigned Devices**, recording also hears a MIDI device: its notes, its pedals, faders and knobs, and an endless encoder's steps. All but the notes stay once they are listed.
@@ -92,7 +94,7 @@ A mixed example: LB + Right Stick X (Positive) + D-pad Up. All three must hold f
 
 When the trigger has a **Virtual Controller** axis, a **Threshold** slider appears (1 to 100 percent, default 50) with a **Direction** dropdown (Any, Positive, Negative). Recording sets the direction to the way you moved the axis.
 
-- **Positive** and **Negative** measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way.
+- **Positive** and **Negative** measure from the middle of the axis toward that end, and the threshold is a percent of that half. On a stick, 10 percent fires on a tiny push and 90 percent needs a push almost all the way. On a stick's Y, **Positive** is up on an Xbox or PlayStation controller and down on an Extended, Nintendo or Valve one. When you change the controller's type or copy the macro to another controller, PadForge turns the direction where the two count differently, so the same push still fires it.
 - **Any** measures a stick's push from the middle in either direction, as a percent of that half.
 - A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.
 
@@ -173,6 +175,8 @@ Rising-edge detection. The macro fires once when the formula's value crosses 0.5
 
 Boolean variables (button held, POV match) read as 0 or 1. A trigger axis reads 0 at rest and 1 fully pulled. A stick axis reads 0.5 at rest, falling toward 0 as you push one way and rising toward 1 as you push the other. A chord of two buttons crosses 0.5 when both go high.
 
+In a formula, **Left Stick Y** and **Right Stick Y** of the **Virtual Controller** run from 0 to 1 and rest at 0.5. All the way up is 1 on an Xbox or PlayStation controller and 0 on an Extended, Nintendo or Valve one.
+
 A stick sits at 0.5 at rest, which already meets the fire threshold, so a bare stick variable is active before you touch it. To fire on stick deflection, measure distance from center. `abs(a - 0.5)` reaches 0.25 once the stick passes halfway in either direction, so `abs(a - 0.5) > 0.25` fires past that point. The **Axis past 50%** recipe writes that formula for you.
 
 See [Button and Axis Mappings](../features/mappings.md) for the mapping editor's formula box, whose operator palette and shared recipes the Trigger Formula box reuses.
@@ -205,6 +209,8 @@ Three fields appear beside the modes that use them:
 | **Hold Time** (ms, default 500) | On Long Press, On Short Press | The tap-vs-hold boundary. |
 | **Press Window** (ms, default 442) | On Single Press, On Double Press, On Triple Press | How close together the presses must land. |
 | **Interval** (ms, default 100) | Toggle, Turbo | The repeat pacing. These two modes repeat until release on their own, so the Repeat section is replaced by this one field. |
+
+Picking another mode ends the macro's run: the keys and buttons the run holds go up, its looped sound stops, and a Toggle is off. A button you hold at that moment starts **While Held** and **Turbo**. For the other modes it is no new press.
 
 Tap-vs-hold on one button: two macros, **On Short Press** on the first and **On Long Press** on the second, same trigger. The tap fires one, the hold fires the other, and neither double-fires.
 
@@ -343,6 +349,8 @@ A key and a click go down and up at once. Buttons and axes are held for 50 ms. O
 
 Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on. A macro with this step also runs while its own controller is turned off, except for **Show or Hide PadForge**.
 
+After a profile loads, its own macros that switch profiles wait until their trigger was let go once, so the button you still hold does not switch again. A macro set to **On Release** does not wait: On Press in one profile and On Release in the other keep a profile for as long as you hold the button. Neither does a formula that reads no button or axis.
+
 ### Problem Recording
 
 Starts or stops a [problem recording](../features/problem-recorder.md), marks the one that runs, or saves the last 60 seconds, without leaving the game. The **Problem Recording** list picks **Start or Stop Recording**, **Mark the Recording** or **Save the Last 60 Seconds**. A mark lands at the moment the macro fires. Saving the last 60 seconds needs [Keep the Last 60 Seconds](../features/problem-recorder.md#keep-the-last-60-seconds) on.
@@ -371,7 +379,7 @@ Force a virtual controller axis to a fixed value for one frame. **Hold Axis** ke
 
 | Axis | Value |
 |---|---|
-| Stick (LX, LY, RX, RY) | -100 to 100 percent. 0 is center. |
+| Stick (LX, LY, RX, RY) | -100 to 100 percent. 0 is center. On LY and RY a positive value is up, on every controller. |
 | Trigger (LT, RT) | Percent of pull. 0 is released and 100 is a full pull. |
 | Button pressure (✕, ○, ◻, △, L1, R1, D-pad) | Percent of a full press, on either DualShock 3 preset. 0 releases the button. See [Button pressure](#button-pressure). |
 
@@ -769,9 +777,11 @@ System Volume, App Volume, Mouse Move, and Mouse Scroll all read from one of two
 
 Pick **Assigned Devices** when the axis is unmapped (a throttle lever you want for volume) or you want to skip the deadzone and curve math.
 
+A step set to **Assigned Devices** reads the device's own axis, and a gamepad's own Y axis counts down on every controller type: with the stick pushed up, **Mouse Scroll** scrolls down and the volume steps turn the sound down. **Invert Axis** turns that around.
+
 ### Axis options
 
-- **Invert Axis.** Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor.
+- **Invert Axis.** Reverse the direction. Volume: release-to-louder. Mouse: opposite cursor. Without it, a stick of the **Virtual Controller** pushed up moves the pointer and the wheel up and turns the volume up, on every controller type.
 - **Show Volume Indicator.** The Windows volume flyout. System Volume only. On by default.
 
 ### Build the sequence

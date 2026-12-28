@@ -17,9 +17,9 @@ namespace PadForge.Engine
     /// parses nothing from it. PadForge's SDL fork publishes the eight bytes
     /// of the most recent full report, packed little-endian (payload byte 40
     /// in bits 0..7, byte 47 in bits 56..63), as the joystick number property
-    /// named by <see cref="Property"/>. Until that fork build is bundled the
-    /// property is absent and <see cref="Read"/> returns zero, which leaves
-    /// the virtual report exactly as it was.</para></summary>
+    /// named by <see cref="Property"/>. A pad without the property reads as
+    /// zero (<see cref="Read"/>), and HIDMaestro then writes 41, 42 and 47 of
+    /// the virtual report itself.</para></summary>
     public static class DualSenseStatusBytes
     {
         /// <summary>Joystick number property the SDL fork sets from the PS5

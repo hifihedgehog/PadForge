@@ -88,7 +88,7 @@ namespace PadForge.Tools.OutputFamilyProbe
 
         private static int List(Action<string> log)
         {
-            foreach (var f in Families.All())
+            foreach (var f in Families.All().Concat(Families.WithRumble()))
             {
                 string layout = f.Type is PadForge.Engine.VirtualControllerType.Extended or PadForge.Engine.VirtualControllerType.Nintendo
                     ? $" layout {f.Layout.Sticks} sticks, {f.Layout.Triggers} triggers, {f.Layout.Povs} hats, {f.Layout.Buttons} buttons{(f.Customize ? ", customized" : "")};"
@@ -129,7 +129,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 return 2;
             }
 
-            var families = Families.All();
+            var families = Families.All().Concat(Families.WithRumble()).ToList();
             if (skipUsbip) families = families.Where(f => !f.Usbip).ToList();
             if (!string.IsNullOrEmpty(only))
             {

@@ -262,6 +262,8 @@ Each button of the combo shows as a key. The clear button empties the combo, and
 - Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next). A trigger recorded with a light pull fires from a light pull, and one recorded with a full pull from 60% of its way. A wheel's pedal fires from 60% of its way at the earliest.
 - Cross-device combos. With **Any Connected Device**, buttons from different controllers can combine into one shortcut. One recorded across two gamepads fires from those two.
 - Other devices. With **Any Connected Device**, a keyboard's shortcut fires from every keyboard and a mouse's from every mouse. A shortcut of any other device, such as a button box, fires from every one of the same model.
+- Another recording. Recording a second shortcut ends the first one's recording and keeps what it heard.
+- Held buttons. No shortcut runs while you record one. Buttons you still hold when the recording ends run none either, until you let them go and press again.
 
 ---
 
@@ -454,4 +456,4 @@ The **Overlays** page under Extras carries a **Profile Switch Overlay** switch, 
 
 ---
 
-*Last updated for PadForge 7.0.0.*
+*Last updated for PadForge 7.1.0.*

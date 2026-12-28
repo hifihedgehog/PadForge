@@ -134,6 +134,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                     case ReadKind.Hid: ReadHid(f, vc, submitter, beforeHid, r); break;
                     case ReadKind.RawKeyboard: ReadKeyboard(f, submitter, beforeHid, r); break;
                     case ReadKind.RawMouse: ReadMouse(f, submitter, beforeHid, r); break;
+                    case ReadKind.Rumble: ReadRumble(f, vc, submitter, beforeHid, r); break;
                 }
             }
             catch (Exception ex)
@@ -357,11 +358,111 @@ namespace PadForge.Tools.OutputFamilyProbe
                         Failure = !r.Verdict.Pass ? r.Verdict.Failure : "at rest: " + rest.Verdict.Failure,
                     };
                 }
+                if (r.Verdict.Pass && f.Route == Route.SonyPacked && SonyReportPackers.IsDualSenseProfile(f.ProfileId))
+                {
+                    var triggers = ReadTriggerStatus(from, last[from].Report, out string seen);
+                    r.Delivered += $" | {seen}";
+                    r.Verdict = new Verdict
+                    {
+                        Pass = triggers.Pass,
+                        Compared = $"{r.Verdict.Compared}; {triggers.Compared}",
+                        Failure = triggers.Failure,
+                    };
+                }
                 if (loop.Error != null) r.Submitted += $" (submit threw {loop.Error})";
             }
             finally
             {
                 bulk?.Dispose();
+                foreach (var h in open) h.Dispose();
+            }
+        }
+
+        /// <summary>What a game reads about the triggers of a virtual
+        /// DualSense that no real one feeds (#433). PadForge's frame leaves
+        /// the three bytes zero and HIDMaestro fills them, report bytes 42
+        /// (right), 43 (left) and 48 (the running effects). Before any effect
+        /// both stop nibbles read 9 and the rest zero. Then the probe sets a
+        /// resistance over the whole pull of the left trigger, output report
+        /// 0x02 with bit 3 of byte 1 and the block at byte 22, as a game does.
+        /// The known state holds that trigger fully in, so its status nibble
+        /// and its effect read 1.</summary>
+        private static Verdict ReadTriggerStatus(OpenHid h, byte[] before, out string seen)
+        {
+            const string Compared = "trigger status 09 09 00, then 09 19 10 under a resistance on the held left trigger";
+            static string Status(byte[] report) => report.Length > 48 ? $"{report[42]:X2} {report[43]:X2} {report[48]:X2}" : "too short";
+            seen = $"triggers {Status(before)}";
+            if (Status(before) != "09 09 00") return new Verdict { Failure = $"trigger status {Status(before)} before an effect", Compared = Compared };
+            var effect = new byte[33];
+            effect[0] = 0x02;
+            effect[1] = 0x08;
+            effect[22] = 0x21;
+            effect[23] = 0xFF;
+            effect[24] = 0x03;
+            for (int i = 25; i < 29; i++) effect[i] = 0xFF;
+            if (!h.Write(effect, 2000)) return new Verdict { Failure = "Windows did not take the trigger effect", Compared = Compared };
+            byte[] newest = null;
+            var wait = Stopwatch.StartNew();
+            while (wait.ElapsedMilliseconds < 2000)
+            {
+                var report = h.Read(10);
+                if (report == null || report.Length == 0 || report[0] != before[0]) continue;
+                newest = report;
+                if (Status(report) == "09 19 10") break;
+            }
+            string after = newest == null ? "no report" : Status(newest);
+            seen += $", under a resistance {after}";
+            return new Verdict { Pass = after == "09 19 10", Failure = $"trigger status {after} under a resistance", Compared = Compared };
+        }
+
+        /// <summary>A game's rumble on its way back. The probe writes report
+        /// 0x10 as a Switch host does: a counter and four bytes a side, with
+        /// the strength of the high band in bits 1 to 7 of a side's second
+        /// byte, 100 on the left and 50 on the right, and the low band at rest
+        /// (40 40). A pad with one motor takes its own side. The same report at
+        /// rest then stops it.</summary>
+        private void ReadRumble(Family f, IVirtualController vc, Submitter s, List<HidInterface> before, FamilyResult r)
+        {
+            var hm = (HMaestroVirtualController)vc;
+            var effective = PadForgePath.EffectiveProfile(hm);
+            var (_, left, right) = Families.RumblePresets.First(p => p.Id == f.ProfileId);
+            using var loop = new Loop(s);
+            var open = OpenOwnInterfaces(effective.VendorId, effective.HidProductId, before, out string notes);
+            r.Submitted = "neutral";
+            try
+            {
+                if (open.Count == 0)
+                {
+                    r.Verdict = new Verdict { Failure = $"no HID interface of the virtual device ({effective.VendorId:X4}:{effective.HidProductId:X4}) opened within 20 s{(notes.Length > 0 ? ", " + notes : "")}", Compared = "nothing" };
+                    return;
+                }
+                // The motors within 2 s of a write, once they are what the pad
+                // should show.
+                (int, int) After(byte leftHigh, byte rightHigh, (int, int) want)
+                {
+                    if (!open[0].Write(new byte[] { 0x10, 0x00, 0x00, leftHigh, 0x40, 0x40, 0x00, rightHigh, 0x40, 0x40 }, 2000)) return (-1, -1);
+                    var wait = Stopwatch.StartNew();
+                    while (true)
+                    {
+                        (int, int) now = hm.Motors is { } m ? ((int)m.LeftMotorSpeed, (int)m.RightMotorSpeed) : (-1, -1);
+                        if (now == want || wait.ElapsedMilliseconds > 2000) return now;
+                        Thread.Sleep(1);
+                    }
+                }
+                var on = (left ? 255 * 257 : 0, right ? 127 * 257 : 0);
+                var rumbled = After(100 << 1, 50 << 1, on);
+                var stopped = After(0, 0, (0, 0));
+                r.Delivered = $"motors {rumbled} under a rumble, {stopped} at rest";
+                r.Verdict = new Verdict
+                {
+                    Pass = rumbled == on && stopped == (0, 0),
+                    Compared = $"motors {on} under a rumble, then (0, 0)",
+                    Failure = rumbled != on ? $"motors {rumbled} under a rumble, want {on}" : $"motors {stopped} at rest",
+                };
+                if (loop.Error != null) r.Submitted += $" (submit threw {loop.Error})";
+            }
+            finally
+            {
                 foreach (var h in open) h.Dispose();
             }
         }

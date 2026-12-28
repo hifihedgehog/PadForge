@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -14,9 +15,9 @@ namespace PadForge.Tests
     /// trigger feedback bytes (payload 41, 42 and the effect nibbles at 47)
     /// back from the pad, and the virtual DualSense left the whole 40..47
     /// range zero, so an L2 hold against a trigger effect never registered.
-    /// The physical pad's bytes now ride into the packed report once the SDL
-    /// fork publishes them. Until then the value is zero and the report is
-    /// byte-for-byte what it was.
+    /// A physical pad's bytes ride into the packed report from the SDL fork's
+    /// property. With any other pad on the slot the three bytes stay zero in
+    /// PadForge's frame, and HIDMaestro 2.4.4 fills them.
     /// </summary>
     public class DualSenseStatusBytesTests
     {
@@ -46,14 +47,35 @@ namespace PadForge.Tests
                 if (i < 40 || i > 47) Assert.Equal(untouched[i], dest[i]);
         }
 
-        [Fact]
-        public void ZeroLeavesTheReportUntouched()
+        [Theory]
+        [InlineData("dualsense")]
+        [InlineData("dualsense-edge")]
+        [InlineData("dualsense-composite")]
+        [InlineData("dualsense-edge-composite")]
+        public void ZeroLeavesTheReportUntouched(string profile)
         {
-            var dest = Pack("dualsense-edge-composite");
+            var dest = Pack(profile);
             var untouched = (byte[])dest.Clone();
             SonyReportPackers.ApplyDualSenseStatusBytes(dest, 0);
             Assert.Equal(untouched, dest);
             for (int i = 40; i < 48; i++) Assert.Equal(0, dest[i]);
+        }
+
+        /// <summary>The bundled HIDMaestro writes the three bytes of a frame
+        /// that leaves them zero (2.4.4): the stop nibbles, the status
+        /// nibbles and the running effects, at report bytes 42, 43 and 48,
+        /// one past the payload's. The probe's device run reads them from
+        /// Windows (tools/OutputFamilyProbe).</summary>
+        [Theory]
+        [InlineData("dualsense")]
+        [InlineData("dualsense-edge")]
+        [InlineData("dualsense-composite")]
+        [InlineData("dualsense-edge-composite")]
+        public void TheLibraryFillsTheTriggerBytesPadForgeLeavesZero(string profile)
+        {
+            var spec = HMaestroProfileCatalog.GetProfileById(profile).ExtendedReport;
+            Assert.Equal(new[] { 42, 43, 48, 48 },
+                spec.Fields.Where(f => f.Type == "trigger-effect").Select(f => f.Byte ?? -1).OrderBy(b => b));
         }
 
         [Theory]

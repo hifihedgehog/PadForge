@@ -393,6 +393,12 @@
          new lists, SavedRowsOf keeps those of a controller saved before,
          and AxesToTurnBack keeps its direction. A game's sound can be taken
          when it arrives (HMAudioOutput.FramesSubmitted).
+         Its attach request asks usbip-win2's host controller to copy
+         what arrives from the network stack. Through v2.4.3 a thread of
+         that driver read it into the locked buffer of the transfer, and
+         waited for its turn on a busy PC. HIDMaestro also moves another
+         program's usbip-win2 older than 0.9.8.1 to that version, in a
+         Windows session where it has carried no device yet.
          v2.4.3 before it: a virtual mouse sits under
          SWD\VID_vvvv&PID_pppp in a
          container of its own, so Windows no longer drops its clicks after

@@ -83,7 +83,7 @@ Pick the type when you add the controller. You can also switch an existing contr
 
 ### Xbox
 
-The default. 2 sticks, 2 triggers, 1 D-Pad, 11 buttons, plus Share on the Xbox Series presets. HIDMaestro-backed. Almost every PC game with controller support reads Xbox-style input natively, so this is what to pick when you do not know what to pick. The controller ships as an **Xbox Series X|S Controller (Bluetooth)**, which games show as a wireless controller.
+The default. 2 sticks, 2 triggers, 1 D-Pad, 11 buttons, plus Share on the Xbox Series presets. HIDMaestro-backed. Almost every PC game with controller support reads Xbox-style input natively, so this is what to pick when you do not know what to pick. A new one has the preset **Xbox Series X|S Controller (Bluetooth)**, which games show as a wireless controller.
 
 ### PlayStation
 
@@ -119,7 +119,7 @@ A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Pr
 
 With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own. Change only those, and the controller still sends the preset's own report. Change a count, or turn **Force Feedback** on or off, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread a plain one. The Valve presets and the SInput preset always keep their own report, so the counts and the switch change nothing on them.
 
-A controller you customized before PadForge 7.1.0 still sends the plain report it sent then. To give it the preset's own, click **Reset All** on the card and enter your name and IDs again.
+A controller you customized before PadForge 7.1.0 still sends the plain report it sent then. To give it the preset's own, click **Reset All** on the card and enter your name and IDs again. That turns **Force Feedback** off on every preset but the **SideWinder Force Feedback 2 Joystick**, because the report of the others has no force feedback for games. Turn it on again, and Windows gets the plain report again.
 
 On a wheel's preset, Stick 1 X turns the wheel, Trigger 1 is the accelerator, Trigger 2 is the brake, and Trigger 3 is the clutch if the wheel has one. Each pedal of a pedal set is a trigger as well, and a rudder is a stick with one way.
 
@@ -395,7 +395,7 @@ The header holds the type tile, the type name and number, the **Preset** picker 
 
 A section shows only while one of its parts has something for this controller and its selected device, so a controller with no gyro, touchpad or pointer has no Motion & Touch. Mappings and Macros & Menus are always there.
 
-**Bass Shakers** shows on Xbox, PlayStation and Nintendo controllers, and on Extended controllers with force feedback, from the preset or from the **Force Feedback** switch under **Customize**. It also shows on the Steam Deck Controller (Composite) and SInput Gamepad presets, and on Joypad-OS Steam Input Gamepad while that sends its own report. PadForge decodes their rumble commands without a force feedback descriptor. The section routes the game rumble and force feedback the virtual controller receives to an audio output as low-frequency tones for bass shakers and subwoofers. Extended controllers without force feedback, Keyboard + Mouse, MIDI and VR controllers have no feedback surface and hide it.
+**Bass Shakers** shows on Xbox, PlayStation and Nintendo controllers, and on Extended controllers with force feedback, from the preset or from the **Force Feedback** switch under **Customize**. It also shows on the Steam Deck Controller (Composite) and SInput Gamepad presets, and on Joypad-OS Steam Input Gamepad, the Joy-Con presets, their charging grips and the N64 Controller presets while those send their own report. PadForge decodes their rumble commands without a force feedback descriptor. The section routes the game rumble and force feedback the virtual controller receives to an audio output as low-frequency tones for bass shakers and subwoofers. Extended controllers without force feedback, Keyboard + Mouse, MIDI and VR controllers have no feedback surface and hide it.
 
 The output cards show on every type except MIDI and VR. The SOCD cleaner is among them for every type that shows them. **Keep Controller Awake** sits beside it on Xbox and PlayStation controllers only. That card holds a small stick deflection so games that switch their prompts the moment they see mouse or keyboard input keep treating the pad as the active device.
 

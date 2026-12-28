@@ -182,6 +182,9 @@ namespace PadForge.Tools.OutputFamilyProbe
         internal static extern bool ReadFile(SafeFileHandle file, byte* buffer, int count, IntPtr read, OVERLAPPED* overlapped);
 
         [DllImport("kernel32.dll", SetLastError = true)]
+        internal static extern bool WriteFile(SafeFileHandle file, byte* buffer, int count, IntPtr written, OVERLAPPED* overlapped);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
         internal static extern bool GetOverlappedResult(SafeFileHandle file, OVERLAPPED* overlapped, out int transferred, bool wait);
 
         [DllImport("kernel32.dll", SetLastError = true)]

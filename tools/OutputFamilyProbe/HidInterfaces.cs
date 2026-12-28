@@ -68,6 +68,7 @@ namespace PadForge.Tools.OutputFamilyProbe
         public ushort UsagePage { get; }
         public ushort Usage { get; }
         public int InputReportLength { get; }
+        public int OutputReportLength { get; }
         public int FeatureReportLength { get; }
         public IntPtr Preparsed { get; private set; }
 
@@ -88,6 +89,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             UsagePage = caps.UsagePage;
             Usage = caps.Usage;
             InputReportLength = caps.InputReportByteLength;
+            OutputReportLength = caps.OutputReportByteLength;
             FeatureReportLength = caps.FeatureReportByteLength;
             _event = Native.CreateEventW(IntPtr.Zero, true, false, IntPtr.Zero);
             _buffer = (byte*)NativeMemory.AllocZeroed((nuint)Math.Max(1, InputReportLength));
@@ -161,6 +163,30 @@ namespace PadForge.Tools.OutputFamilyProbe
             var buf = new byte[FeatureReportLength];
             buf[0] = reportId;
             return Native.HidD_GetFeature(_file, buf, buf.Length);
+        }
+
+        /// <summary>Writes one output report as a game does, filled up to the
+        /// length the device declares. True when Windows took it whole within
+        /// <paramref name="waitMs"/>.</summary>
+        internal bool Write(byte[] report, uint waitMs)
+        {
+            if (OutputReportLength < report.Length) return false;
+            var whole = new byte[OutputReportLength];
+            report.CopyTo(whole, 0);
+            IntPtr done = Native.CreateEventW(IntPtr.Zero, true, false, IntPtr.Zero);
+            var overlapped = new Native.OVERLAPPED { hEvent = done };
+            try
+            {
+                fixed (byte* bytes = whole)
+                {
+                    if (!Native.WriteFile(_file, bytes, whole.Length, IntPtr.Zero, &overlapped)
+                        && Marshal.GetLastWin32Error() != Native.ERROR_IO_PENDING) return false;
+                    if (Native.WaitForSingleObject(done, waitMs) != Native.WAIT_OBJECT_0) Native.CancelIoEx(_file, &overlapped);
+                    // The buffer stays until the write has ended.
+                    return Native.GetOverlappedResult(_file, &overlapped, out int n, true) && n == whole.Length;
+                }
+            }
+            finally { Native.CloseHandle(done); }
         }
 
         /// <summary>Starts a read if none is pending.</summary>

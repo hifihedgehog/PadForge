@@ -101,9 +101,10 @@ namespace PadForge.Common.Input
         /// <summary>Stamps a physical DualSense's payload bytes 40..47 into a
         /// packed DualSense report, little-endian from
         /// <paramref name="statusBytes"/> (payload byte 40 from bits 0..7, byte
-        /// 47 from bits 56..63). Zero leaves the eight bytes as the packer
-        /// wrote them, which is the pre-#433 report. See
-        /// <see cref="DualSenseStatusBytes"/> for the field map.</summary>
+        /// 47 from bits 56..63). Zero leaves the eight bytes at zero, as the
+        /// packer wrote them, and HIDMaestro then fills the three about the
+        /// triggers. See <see cref="DualSenseStatusBytes"/> for the field
+        /// map.</summary>
         internal static void ApplyDualSenseStatusBytes(Span<byte> dest, ulong statusBytes)
         {
             if (statusBytes == 0 || dest.Length < 48) return;
@@ -403,9 +404,11 @@ namespace PadForge.Common.Input
             // location nibble and a status nibble each), the host timestamp
             // echo (43-46) and the active trigger-effect mode nibbles (47).
             // Games with adaptive triggers read 41, 42 and 47 back (#433).
-            // The packer leaves them zero. Step 5 stamps the assigned physical
-            // pad's bytes through ApplyDualSenseStatusBytes once the SDL fork
-            // publishes them.
+            // The packer leaves them zero. Step 5 stamps an assigned
+            // DualSense's own bytes, which the SDL fork publishes, through
+            // ApplyDualSenseStatusBytes. Where no DualSense feeds the slot the
+            // three stay zero, and HIDMaestro fills them from 2.4.4 on: from
+            // the effect the game last set and the pulls at 4 and 5.
 
             // Timer 2 (bytes 48-51): another 32-bit counter — feed the same
             // sequence so games checking for monotonic timer don't trip.

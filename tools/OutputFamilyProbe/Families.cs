@@ -42,7 +42,7 @@ namespace PadForge.Tools.OutputFamilyProbe
         Vr,
     }
 
-    internal enum ReadKind { XInput, Hid, RawKeyboard, RawMouse, None }
+    internal enum ReadKind { XInput, Hid, RawKeyboard, RawMouse, Rumble, None }
 
     /// <summary>One virtual controller family the probe creates: the slot
     /// type, the profile, the slot configuration Step 5 builds it from, the
@@ -110,6 +110,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             ReadKind.RawKeyboard => "Raw Input on a message-only window, F24 down and up from the virtual keyboard's handle",
             ReadKind.RawMouse => "Raw Input on a message-only window, one count right and one back from the virtual mouse's handle",
             ReadKind.Hid => HidHow(),
+            ReadKind.Rumble => "the motors PadForge sets when report 0x10 with a rumble is written to its HID interface",
             _ => "not read: " + NotReadWhy,
         };
 
@@ -240,6 +241,34 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// has (HMaestroProfileCatalog.SavedRowsOf). Such a controller names no
         /// axis that counts down.</summary>
         internal const string SavedRowPreset = "logitech-g920";
+
+        /// <summary>The presets of Nintendo pads with a motor, read the other
+        /// way: a rumble written to the controller, and the motors PadForge
+        /// takes from it. The Switch Pro Controller is the positive control.
+        /// Each has the motors of its real pad, so a single Joy-Con and the N64
+        /// pad have one.</summary>
+        internal static readonly (string Id, bool Left, bool Right)[] RumblePresets =
+        {
+            ("switch-pro", true, true),
+            ("joycon-l", true, false), ("joycon-r", false, true), ("joycon-charging-grip", true, true), ("n64-nso", true, false), ("n64-nso-usb", true, false),
+            ("joycon-l-usb", true, false), ("joycon-r-usb", false, true),
+        };
+
+        /// <summary>One family for each of <see cref="RumblePresets"/>. They run
+        /// after <see cref="All"/>, whose reads they leave as they are.</summary>
+        internal static List<Family> WithRumble()
+        {
+            var list = new List<Family>();
+            foreach (var (id, _, _) in RumblePresets)
+            {
+                if (HMaestroProfileCatalog.GetProfileById(id) is not { } p) continue;
+                bool nintendo = HMaestroProfileCatalog.NintendoProfiles.Any(n => n.Id == id);
+                var f = Make("rumble:" + id, nintendo ? VirtualControllerType.Nintendo : VirtualControllerType.Extended, p);
+                f.Read = ReadKind.Rumble;
+                list.Add(f);
+            }
+            return list;
+        }
 
         /// <summary>Every family, read from PadForge's own lists: each slot
         /// type's default profile (InputManager.GetDefaultProfileId), the

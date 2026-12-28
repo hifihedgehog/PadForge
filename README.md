@@ -28,7 +28,7 @@
 
 <p align="center">Plug in a steering wheel and the game sees a PlayStation pad. Pick up a DualSense and it sees an Xbox 360 controller. A keyboard becomes a flight stick. A tab on your phone becomes a gamepad.</p>
 
-<p align="center"><b>16</b> virtual controllers at once · <b>2,736</b> devices known by name · <b>344</b> device profiles · up to <b>10,000 Hz</b> · <b>112</b> languages · <b>$0</b></p>
+<p align="center"><b>16</b> virtual controllers · <b>2,736</b> devices known by name · <b>344</b> device profiles · up to <b>10,000 Hz</b> · <b>112</b> languages · <b>$0</b></p>
 
 <p align="center">
   <a href="https://github.com/hifihedgehog/PadForge/releases/latest"><img src="screenshots/download.png" alt="Download PadForge for Windows" height="56"></a>
@@ -50,14 +50,16 @@
 
 A game with haptics for the DualSense now plays them on a **2026 Steam Controller** too, left and right, the way the game made them. It works over the cable, through the wireless dongle and over Bluetooth. When the game stiffens a trigger, the grip on that side answers with clicks, ticks and vibration. Rumble plays along as steady tones, and none of it silences the rest.
 
-There is nothing to turn on. Give the controller to a PlayStation virtual controller and start a game that supports the DualSense's haptics on a PC. [What the grips play](https://padforge.org/docs/features/controller-audio/#steam-controller-2026-grips)
+There is nothing to turn on. Give the controller to a virtual controller with the preset **DualSense (PS5): Full**, which a new PlayStation controller has, and start a game that supports the DualSense's haptics on a PC. [What the grips play](https://padforge.org/docs/features/controller-audio/#steam-controller-2026-grips)
 
 ### Also new in 7.1
 
 - Virtual wheels, flight sticks and pedals rest and move as the real ones do. In 7.0.0 a virtual Saitek X52 sat with its stick pushed left and up, and one control moved two or three.
-- A gamepad on a virtual wheel gets its triggers the right way round. The right one accelerates and the left one brakes.
+- A gamepad on a virtual wheel gets its triggers the right way around. The right one accelerates and the left one brakes.
 - A game that reads controllers through GameInput finds a virtual PlayStation or Nintendo controller, wheel or flight stick that you add while it runs. Most of them took a restart of the game before.
 - With two controllers of one model, a profile switch leaves each one where the profile puts it.
+- The standard PlayStation controller answers as fast on a busy PC as on an idle one. With every core busy, a press took about 5 milliseconds to reach a game. Now it takes less than a tenth of a millisecond.
+- A virtual DualSense tells a game what its triggers are doing, whichever controller you play with. Only a real DualSense supplied that, and a game that asks for it could miss a trigger you held.
 - A rumble, a light bar color or a fixed pointer that a macro holds ends with the macro, its controller or its profile.
 - 605 names that stood in English are translated now, in 39 languages.
 
@@ -548,7 +550,7 @@ When a game reacts twice, it sees your own controller as well. Turn on **Hide fr
 
 ## How it compares
 
-PadForge beside x360ce, reWASD, DS4Windows and Steam Input. Each was read on December 25, 2026, in its own documentation, and in its source where that is public. A dash means that the project's documentation does not list the feature. Coming from one of them? [Move a setup over, one game at a time](https://padforge.org/docs/guides/switching/).
+PadForge beside x360ce, reWASD, DS4Windows and Steam Input. The other four were read on December 25, 2026, in their own documentation, and in their source where that is public. A dash means that the project's documentation does not list the feature. Coming from one of them? [Move a setup over, one game at a time](https://padforge.org/docs/guides/switching/).
 
 <details>
 <summary><b>Feature by feature</b></summary>

@@ -483,7 +483,8 @@ namespace PadForge.Tests
         /// Switch Online pads, each on its Bluetooth descriptor and in its
         /// USB form, which now answer the Switch protocol, and
         /// xbox-one-s-full, the wired Xbox One S pad Windows' own Xbox
-        /// drivers bind.</summary>
+        /// drivers bind. From 2.4.4 so does the Joy-Con charging
+        /// grip.</summary>
         [Fact]
         public void APersonaThatBuildsItsOwnReportsHasNoPacker()
         {
@@ -493,7 +494,8 @@ namespace PadForge.Tests
             Assert.Equal(new[]
             {
                 "dualshock-3-full",
-                "genesis-nso", "genesis-nso-usb", "joycon-l", "joycon-l-usb", "joycon-r", "joycon-r-usb",
+                "genesis-nso", "genesis-nso-usb", "joycon-charging-grip",
+                "joycon-l", "joycon-l-usb", "joycon-r", "joycon-r-usb",
                 "n64-nso", "n64-nso-usb", "snes-nso", "snes-nso-usb",
                 S1, "switch-pro-usb", Full,
                 "xbox-one-s-full",

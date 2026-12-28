@@ -547,7 +547,7 @@ namespace PadForge.Tests
         /// before it raises OutputDecoded: the compiled device model's
         /// decoders, bound by ProgramBinder, the one that names the report
         /// ID, its output read back by its semantic names.</summary>
-        private static Dictionary<string, byte> DecodeOutput(string profileId, byte reportId, byte[] data)
+        internal static Dictionary<string, byte> DecodeOutput(string profileId, byte reportId, byte[] data)
         {
             object inner = typeof(HMProfile).GetProperty("Inner", Any).GetValue(Profile(profileId));
             object model = inner.GetType().GetMethod("GetOrCompileModel", Any).Invoke(inner, null);

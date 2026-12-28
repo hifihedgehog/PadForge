@@ -98,7 +98,8 @@ namespace PadForge.Common.Input
         private const ushort DualSenseEdgePid = 0x0DF2;
         // Nintendo family: the virtual Switch Pro (HM v1.3.18, HM#33)
         // decodes its rumble outputs onto OutputDecoded like Sony, and
-        // so does the Switch 2 Pro composite (HM v1.11.0, HM#66).
+        // so do the Switch 2 Pro composite (HM v1.11.0, HM#66), the
+        // Joy-Cons, their charging grip and the N64 pad.
         private const ushort NintendoVid = 0x057E;
 
         /// <summary>Whether a profile is a DualSense's or a DualSense
@@ -222,10 +223,12 @@ namespace PadForge.Common.Input
         /// <para>Declared beside the decodes it names so they cannot drift
         /// apart: the Deck persona's vendor feature commands, handled in this
         /// file's output path (<see cref="DecodesDeckFeatureFeedback"/>), and
-        /// the SInput personas' haptics, which arrive as decoded motors
-        /// (<see cref="DecodesSInputMotors"/>).</para></summary>
+        /// the haptics of the SInput personas and the rumble of the Joy-Cons
+        /// and the N64 pad, which arrive as decoded motors
+        /// (<see cref="DecodesSInputMotors"/>,
+        /// <see cref="DecodesNintendoMotors"/>).</para></summary>
         public static bool DecodesFeedbackWithoutPidBlock(string profileId) =>
-            DecodesDeckFeatureFeedback(profileId) || DecodesSInputMotors(profileId);
+            DecodesDeckFeatureFeedback(profileId) || DecodesSInputMotors(profileId) || DecodesNintendoMotors(profileId);
 
         /// <summary>The Deck persona, whose vendor feature commands (0xEB,
         /// 0xEA and 0x8F) this file's output path decodes. The decode asks
@@ -241,6 +244,16 @@ namespace PadForge.Common.Input
         internal static bool DecodesSInputMotors(string profileId) =>
             SInputReportPacker.IsSInputProfile(profileId)
             || string.Equals(profileId, "joypad-steam-input", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>The Extended presets of Nintendo pads with a motor, whose
+        /// rumble HIDMaestro decodes from reports 0x01 and 0x10: leftMotor
+        /// alone for the Joy-Con (L) and the N64 pad, rightMotor alone for the
+        /// Joy-Con (R), and both for the charging grip from 2.4.4 on. The SNES
+        /// and Sega Genesis pads have no motor. NintendoRumblePresetTests
+        /// holds this list to the profiles in HIDMaestro.Core.dll.</summary>
+        internal static bool DecodesNintendoMotors(string profileId) =>
+            profileId?.ToLowerInvariant() is "joycon-l" or "joycon-l-usb" or "joycon-r" or "joycon-r-usb"
+                or "joycon-charging-grip" or "n64-nso" or "n64-nso-usb";
 
         /// <summary>True for a persona whose device side builds every input
         /// report from a state block, HIDMaestro's own
@@ -2048,8 +2061,7 @@ namespace PadForge.Common.Input
                     UserEffectsDispatcher.NotifyExternalSubsystems(idx, effectPayload, gameFrame);
                 }
 
-                if (e.Fields.TryGetValue("leftMotor", out var lmObj2) && lmObj2 is byte left
-                 && e.Fields.TryGetValue("rightMotor", out var rmObj) && rmObj is byte right)
+                if (TryDecodedMotors(e.Fields, out byte left, out byte right))
                 {
                     // The Sony motor bytes are only TRUSTED behind the full
                     // validity gate. The codec inserts leftMotor/rightMotor
@@ -2498,6 +2510,22 @@ namespace PadForge.Common.Input
         /// frame never is.</summary>
         internal static bool SonyRumbleReleased(bool dualSense, bool frameValid, bool motorsValid)
             => dualSense && frameValid && !motorsValid;
+
+        /// <summary>The motors a decoded report sets. A pad with one motor
+        /// has one of the two fields: HIDMaestro decodes leftMotor alone for a
+        /// Joy-Con (L) and an N64 pad and rightMotor alone for a Joy-Con (R).
+        /// The motor the pad does not have stays 0. False when the report sets
+        /// neither.</summary>
+        internal static bool TryDecodedMotors(IReadOnlyDictionary<string, object> fields, out byte left, out byte right)
+        {
+            left = right = 0;
+            if (fields == null) return false;
+            bool hasLeft = fields.TryGetValue("leftMotor", out var leftObj) && leftObj is byte;
+            bool hasRight = fields.TryGetValue("rightMotor", out var rightObj) && rightObj is byte;
+            if (hasLeft) left = (byte)leftObj;
+            if (hasRight) right = (byte)rightObj;
+            return hasLeft || hasRight;
+        }
 
         /// <summary>The motors a DualShock 3 output report sets, decoded by
         /// both DualShock 3 (SIXAXIS) profiles at the bytes hid-sony's

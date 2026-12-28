@@ -68,6 +68,8 @@ namespace PadForge.Tests
         [InlineData("steam-controller")]
         [InlineData("steam-controller-composite")]
         [InlineData("steam-controller-2")]
+        [InlineData("snes-nso")]
+        [InlineData("genesis-nso-usb")]
         [InlineData("switch-pro")]
         [InlineData(null)]
         [InlineData("")]

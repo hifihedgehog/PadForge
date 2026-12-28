@@ -184,5 +184,45 @@ namespace PadForge.Tests
                 try { File.Delete(export); } catch { }
             }
         }
+
+        /// <summary>A Mouse Move step saved through 7.0.0 counts Invert Axis
+        /// from its controller's own Y, which goes down on Extended and
+        /// Nintendo. The type comes from the profile the step belongs to. So
+        /// that profile's types are in place before its macros load, at a
+        /// start with the profile in force and at a switch to it.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Extended, true)]
+        [InlineData(VirtualControllerType.Extended, false)]
+        [InlineData(VirtualControllerType.Nintendo, true)]
+        [InlineData(VirtualControllerType.Nintendo, false)]
+        public void AMouseStepSavedThrough700_IsReadByItsProfilesController(VirtualControllerType type, bool inForce)
+        {
+            const string Mark = "<StickYCountsDown>true</StickYCountsDown>";
+            string path = TempPath("mouse-" + type);
+            try
+            {
+                var (vm, svc, ss, ds) = Arrange();
+                var (profile, slot) = AuthorMacro(vm, svc, ds, type);
+                vm.Pads[slot].Macros[0].Actions.Add(new MacroAction
+                {
+                    Type = MacroActionType.MouseMove, AxisTarget = MacroAxisTarget.RightStickY,
+                });
+                if (!inForce) svc.RevertToDefaultProfile();
+                ss.SaveToFile(path);
+                string text = File.ReadAllText(path);
+                Assert.Contains(Mark, text);
+                File.WriteAllText(path, text.Replace(Mark, ""));
+
+                var (vm2, svc2, ss2, _) = Arrange();
+                ss2.LoadFromFile(path);
+                if (!inForce) svc2.LoadProfile(profile.Id);
+                Assert.Equal(type, vm2.Pads[slot].OutputType);
+                Assert.False(Assert.Single(Assert.Single(vm2.Pads[slot].Macros).Actions).InvertAxis);
+            }
+            finally
+            {
+                try { File.Delete(path); } catch { }
+            }
+        }
     }
 }

@@ -2200,6 +2200,11 @@ namespace PadForge.ViewModels
                     // Whether Axis 0 and 1 are Mouse Speed follows the
                     // device (#600).
                     RaiseMouseTravel();
+                    // So do a Custom formula's letters: two opposite inputs
+                    // share one while they are on the same controller. Two
+                    // controllers of one model have the same label, so the
+                    // label's own refresh does not cover it.
+                    if (IsCustomCombine) RefreshVariableAliases();
                 }
             }
         }
@@ -2283,6 +2288,9 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(CombineExpressionStatus));
                     OnPropertyChanged(nameof(IsCombineExpressionValid));
                     OnPropertyChanged(nameof(IsCombineExpressionInvalid));
+                    // The line's color follows this one. A new formula can
+                    // name a source the row does not have, or stop naming it.
+                    OnPropertyChanged(nameof(IsCombineExpressionWarning));
                 }
             }
         }

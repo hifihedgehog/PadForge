@@ -118,6 +118,18 @@ namespace PadForge.Views
         private void OnCardsChoiceChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName is nameof(DashboardViewModel.HomeCards) or nameof(DashboardViewModel.ShowAddController)) CardsChanged();
+            if (e.PropertyName == nameof(DashboardViewModel.ShowAddController)) NumberCards();
+        }
+
+        /// <summary>Numbers the cards for a screen reader: a card's place
+        /// among the cards and how many there are, the Add Controller tile
+        /// among them while it shows. With every controller made the tile
+        /// is hidden and is still an item of the list, and WPF's own count
+        /// read the first of 16 cards as "1 of 17".</summary>
+        internal void NumberCards()
+        {
+            bool canAdd = _cardsVm?.ShowAddController == true;
+            PadForge.Common.ListItemPeers.Number(SlotsItemsControl, item => canAdd || item is SlotSummary);
         }
 
         private void CardsChanged()

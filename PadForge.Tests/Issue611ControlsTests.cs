@@ -410,6 +410,75 @@ namespace PadForge.Tests
             }
         }, TimeSpan.FromMinutes(2), "The chip test timed out.");
 
+        /// <summary>The Used By chips of several picked devices count for a
+        /// screen reader as those of one device do: "1 of 2" for the first of
+        /// two. The label that leads them is an item of the list and is not
+        /// counted, and a controller more counts them again.</summary>
+        [Fact]
+        public void TheChipsOfSeveralDevices_CountWithoutTheirLabel() => PageRenderDumpPages.WithApp((app, dispatcher) =>
+        {
+            var devices = SettingsManager.UserDevices;
+            var settings = SettingsManager.UserSettings;
+            Window window = null;
+            try
+            {
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                var vm = new DevicesViewModel();
+                DeviceRowViewModel Add(string name)
+                {
+                    var row = new DeviceRowViewModel
+                    {
+                        InstanceGuid = Guid.NewGuid(), DeviceName = name, ProductName = name,
+                        DeviceTypeKey = "Gamepad", DevicePath = "path:" + name, IsOnline = true,
+                    };
+                    vm.Devices.Add(row);
+                    return row;
+                }
+                var picked = new[] { Add("DualSense Wireless Controller"), Add("Xbox Wireless Controller") };
+                vm.RefreshCounts();
+                var page = new DevicesPage { DataContext = vm };
+                window = new Window
+                {
+                    Width = 1280, Height = 900, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, Content = page,
+                };
+                window.Show();
+                vm.SetPicked(picked);
+                void Controller(int slot) => vm.ActiveSlotItems.Add(new SlotButtonItem
+                {
+                    PadIndex = slot, SlotNumber = slot + 1, TypeNumber = slot + 1, VcType = PadForge.Engine.VirtualControllerType.Xbox,
+                });
+                Controller(0);
+                Controller(3);
+                vm.RefreshBatchSlots();
+                PageRenderDump.Settle(dispatcher);
+                window.UpdateLayout();
+
+                var chips = (ItemsControl)page.FindName("BatchUsedByChips");
+                (int Place, int Of) Read(object item)
+                {
+                    var container = chips.ItemContainerGenerator.ContainerFromItem(item);
+                    return (System.Windows.Automation.AutomationProperties.GetPositionInSet(container),
+                        System.Windows.Automation.AutomationProperties.GetSizeOfSet(container));
+                }
+                Assert.Equal(new[] { (1, 2), (2, 2) }, vm.BatchSlotItems.Select(chip => Read(chip)));
+                Assert.Equal((-1, -1), Read(page.FindName("BatchUsedByLabel")));
+
+                Controller(5);
+                vm.RefreshBatchSlots();
+                PageRenderDump.Settle(dispatcher);
+                window.UpdateLayout();
+                Assert.Equal(new[] { (1, 3), (2, 3), (3, 3) }, vm.BatchSlotItems.Select(chip => Read(chip)));
+            }
+            finally
+            {
+                window?.Close();
+                SettingsManager.UserDevices = devices;
+                SettingsManager.UserSettings = settings;
+            }
+        }, TimeSpan.FromMinutes(2), "The chip count test timed out.");
+
         private static System.Windows.Controls.Primitives.ToggleButton Chip(DevicesPage page, string list, int index)
             => Under<System.Windows.Controls.Primitives.ToggleButton>((ItemsControl)page.FindName(list)).ElementAt(index);
 

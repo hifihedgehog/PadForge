@@ -78,6 +78,7 @@
                     <ListBox.ItemContainerStyle>
                         <Style TargetType="ListBoxItem" BasedOn="{StaticResource PartListItem}">
                             <Setter Property="Margin" Value="0,0,0,4"/>
+                            <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
                         </Style>
                     </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>

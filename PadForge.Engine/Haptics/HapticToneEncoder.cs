@@ -54,12 +54,15 @@ namespace PadForge.Engine.Haptics
         }
 
         /// <summary>Encodes one (frequency Hz, amplitude 0..1) tone into the
-        /// 4-byte Joy-Con rumble group. Produces the same bytes as encode_rumble
-        /// (rumble.h:87-113).</summary>
+        /// 4-byte Joy-Con rumble group, after encode_rumble (rumble.h:87-113).
+        /// Amplitude 0 is the neutral group. A tone of 80 Hz or less plays an
+        /// octave up in the high band, where encode_rumble wraps.</summary>
         public static byte[] EncodeJoyConRumble(float freqHz, float amp)
         {
+            // Silence has no pitch. joycon-singer sends the stop group for a
+            // channel at amplitude 0 too (main_pc.cpp:222-226).
+            if (!(amp > 0.0f)) return JoyConNeutral();
             freqHz = FoldJoyConFrequency(freqHz);
-            if (amp < 0.0f) amp = 0.0f;
             if (amp > JoyConAmpMax) amp = JoyConAmpMax;
 
             // Frequency: enc_freq = round(log2(freq/10) * 32). Computed in
@@ -71,7 +74,16 @@ namespace PadForge.Engine.Haptics
             // quantization step. MidpointRounding.AwayFromZero matches C roundf
             // (round half away from zero, not C# default banker's ToEven).
             byte encFreq = (byte)MathF.Round(MathF.Log2(freqHz / 10.0f) * 32.0f, MidpointRounding.AwayFromZero);
-            ushort hf = (ushort)((encFreq - 0x60) * 4);
+
+            // The high band's codes run from 0x0004 to 0x01FC, 82 to 1253 Hz
+            // (rumble_data_table.md:21 and :93). It has none for a tone of 80 Hz
+            // or less, so such a tone plays there one octave up, which is 0x20
+            // codes, and the low band keeps its own pitch. Without the octave the
+            // subtraction goes below zero and sets every amplitude bit: 41 Hz
+            // came out as 654 Hz at a strength the table calls unsafe for the
+            // actuator (:329 and :359).
+            int encHigh = encFreq <= 0x60 ? encFreq + 0x20 : encFreq;
+            ushort hf = (ushort)((encHigh - 0x60) * 4);
             byte lf = (byte)(encFreq - 0x40);
 
             // Amplitude: two log segments, dead below 0.12. The second segment

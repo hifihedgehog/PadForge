@@ -119,11 +119,14 @@ namespace PadForge.Tests
         [Fact]
         public void JoyConEncode_SilenceBelowDeadZone()
         {
-            // amp <= 0.012 -> enc_amp 0 -> hf_amp 0, lf_amp 0x40 (the amplitude
-            // floor; pitch bytes still set). Confirms the dead-zone branch.
-            var bytes = HapticToneEncoder.EncodeJoyConRumble(320f, 0.0f);
-            // lf_amp = (0 >> 1) + 0x40 = 0x40; out[3] = 0x40 >> 1 = 0x20.
-            Assert.Equal(0x20, bytes[3]);
+            // Amplitude 0 is the stop group. It has no pitch, and the pitch bytes
+            // of a tone at 0 Hz wrapped into full strength at 654 Hz.
+            Assert.Equal(HapticToneEncoder.JoyConNeutral(), HapticToneEncoder.EncodeJoyConRumble(320f, 0.0f));
+            Assert.Equal(HapticToneEncoder.JoyConNeutral(), HapticToneEncoder.EncodeJoyConRumble(0f, 0.0f));
+            // A tone at 0.12 or less -> enc_amp 0 -> hf_amp 0, lf_amp 0x40 (the
+            // amplitude floor). Its pitch bytes stay.
+            // lf_amp = (0 >> 1) + 0x40 = 0x40, and out[3] = 0x40 >> 1 = 0x20.
+            Assert.Equal(new byte[] { 0x00, 0x01, 0x60, 0x20 }, HapticToneEncoder.EncodeJoyConRumble(320f, 0.1f));
         }
 
         [Fact]

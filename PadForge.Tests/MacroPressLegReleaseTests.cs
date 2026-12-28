@@ -468,6 +468,118 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A PC that may send the gamepad alone joins a controller
+        /// while a step of its macro holds a key or a mouse button. The step
+        /// lets go when its time is over, on either kind of controller. The up
+        /// was dropped there with every other send, and the key stayed down. A
+        /// Key Release step still sends nothing there, since the person can be
+        /// the one who holds that key.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void AGuestThatJoinsDuringAPress_LeavesNothingDown(bool mouse, bool extended)
+        {
+            var sent = new List<InputManager.InjectedEvent>();
+            InputManager.FlushPendingInput();
+            InputManager.SentForTest = batch => { lock (sent) sent.AddRange(batch); };
+            try
+            {
+                // KEYEVENTF_KEYUP is 2. X2 goes down as 0x80 and up as 0x100.
+                (int Down, int Up) Sent()
+                {
+                    InputManager.FlushPendingInput();
+                    lock (sent)
+                        return mouse
+                            ? (sent.FindAll(e => !e.Keyboard && (e.Flags & 0x80) != 0).Count,
+                               sent.FindAll(e => !e.Keyboard && (e.Flags & 0x100) != 0).Count)
+                            : (sent.FindAll(e => e.Keyboard && e.Vk == InertKey && (e.Flags & 2) == 0).Count,
+                               sent.FindAll(e => e.Keyboard && e.Vk == InertKey && (e.Flags & 2) != 0).Count);
+                }
+                var im = new InputManager();
+                var macro = On(1, extended, mouse
+                    ? new MacroAction { Type = MacroActionType.MouseButtonPress, MouseButton = MacroMouseButton.X2, DurationMs = 60000 }
+                    : InertLeg());
+                OnAPassOf(im, macro, extended, guest: false, held: true);
+                Assert.Equal((1, 0), Sent());
+
+                macro.ActionStartTime = DateTime.UtcNow.AddMinutes(-2);
+                for (int i = 0; i < 3; i++) OnAPassOf(im, macro, extended, guest: true, held: false);
+                Assert.False(macro.IsExecuting);
+                Assert.Equal((1, 1), Sent());
+
+                var release = On(1, extended, mouse
+                    ? new MacroAction { Type = MacroActionType.MouseButtonRelease, MouseButton = MacroMouseButton.X2 }
+                    : new MacroAction { Type = MacroActionType.KeyRelease, KeyCode = InertKey, KeyString = "" });
+                for (int i = 0; i < 3; i++) OnAPassOf(im, release, extended, guest: true, held: true);
+                Assert.Equal((1, 1), Sent());
+            }
+            finally
+            {
+                InputManager.SentForTest = null;
+                InputManager.FlushPendingInput();
+            }
+        }
+
+        /// <summary>The same for the pointer that a macro fixed in place or
+        /// keeps inside a region: the next press lets it go. A press on that
+        /// controller takes no hold of it.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void AGuestThatJoinsWhileThePointerIsHeld_LeavesItFree(bool region, bool extended)
+        {
+            var cursor = PadForge.Engine.Common.Mapping.SourceCoercion.MouseCursorProvider;
+            var point = PadForge.Engine.Common.Mapping.SourceCoercion.MouseCursorPointProvider;
+            using var pointer = new PadForge.Services.CursorControlService();
+            try
+            {
+                // At rest it writes no position, so the test moves no pointer.
+                pointer.RestHolds(true);
+                var im = new InputManager();
+                var macro = On(1, extended, new MacroAction { Type = region ? MacroActionType.MouseLimitRegion : MacroActionType.MouseFixPosition });
+                bool HeldAfterAPress(bool guest)
+                {
+                    OnAPassOf(im, macro, extended, guest, held: true);
+                    for (int i = 0; i < 2; i++) OnAPassOf(im, macro, extended, guest, held: false);
+                    return (region ? pointer.ClampOwner : pointer.PinOwner) != null;
+                }
+                Assert.True(HeldAfterAPress(guest: false));
+                Assert.False(HeldAfterAPress(guest: true));
+                Assert.False(HeldAfterAPress(guest: true));
+                Assert.True(HeldAfterAPress(guest: false));
+            }
+            finally
+            {
+                PadForge.Engine.Common.Mapping.SourceCoercion.MouseCursorProvider = cursor;
+                PadForge.Engine.Common.Mapping.SourceCoercion.MouseCursorPointProvider = point;
+            }
+        }
+
+        /// <summary>One walk over a macro of either kind of controller. With
+        /// <paramref name="guest"/>, a PC that may send the gamepad alone is on
+        /// that controller.</summary>
+        private static void OnAPassOf(InputManager im, MacroItem macro, bool extended, bool guest, bool held)
+        {
+            var restricted = typeof(InputManager).GetField("_currentMacroSlotRestricted", BindingFlags.NonPublic | BindingFlags.Static);
+            restricted.SetValue(null, guest);
+            try
+            {
+                var gp = new Gamepad { Buttons = held && !extended ? Gamepad.A : (ushort)0 };
+                var raw = RawHidState.Create(8, 32, 1);
+                if (held && extended) raw.Buttons[0] = 1;
+                if (extended) im.EvaluateSlotMacrosExtended(ref raw, new[] { macro });
+                else im.EvaluateSlotMacros(ref gp, new[] { macro });
+            }
+            finally
+            {
+                restricted.SetValue(null, false);
+            }
+        }
+
         /// <summary>A press that sent nothing stays with its run. A PC that is
         /// given the keyboard while it lasts presses the key with the next
         /// press, and not in the middle of this one.</summary>

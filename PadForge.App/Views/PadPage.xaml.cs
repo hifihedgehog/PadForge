@@ -3319,12 +3319,12 @@ namespace PadForge.Views
         }
 
         /// <summary>The data half of Add Layer: the new activator joins the
-        /// slot's set. A name no layer on the slot has can still key gyro
-        /// activations and key colors that a layer gone before left on the
-        /// slot's devices, saved by a build whose delete or rename did not
-        /// take them along, and the new layer would take them over. They are
-        /// dropped first. Internal static so it is testable without the
-        /// dialog.</summary>
+        /// slot's set. A name no layer on the slot has can still hold what a
+        /// layer gone before left under it: mapping rows in the set, and gyro
+        /// activations and key colors on the slot's devices, saved by a build
+        /// whose delete or rename did not take them along. The new layer
+        /// would take them over, so they are dropped first. Internal static
+        /// so it is testable without the dialog.</summary>
         internal static void AddLayer(
             PadForge.Engine.Data.MappingSet slotMs,
             int slotIndex,
@@ -3332,7 +3332,10 @@ namespace PadForge.Views
             System.Collections.Generic.IEnumerable<PadViewModel> padVms)
         {
             if (!SlotDeclaresLayer(slotMs, added.LayerMask))
+            {
+                DropLayerRows(slotMs, added.LayerMask);
                 DropLayerSettings(slotMs, slotIndex, added.LayerMask, padVms);
+            }
             // Build a new list and swap the reference, never Add in place.
             // The poll thread enumerates slotMs.ShiftActivators every frame
             // without our lock (ApplyMappingSetToGamepad and
@@ -3549,7 +3552,7 @@ namespace PadForge.Views
                     // half-global alternative silently broke imports. A
                     // slot that already has a layer of the new name keeps
                     // both of its layers as they are.
-                    RenameMaskEverywhere(oldMask, existing.LayerMask, existing, AllPadViewModels());
+                    RenameLayer(_currentPadVm, oldMask, existing, AllPadViewModels());
 
                     // Drop engagement so nothing stays parked on a mask that no
                     // longer exists (R12). Scoped to the slots the rename
@@ -3558,11 +3561,6 @@ namespace PadForge.Views
                     // Toggle re-fired an edge and for Cycle lost the ring
                     // position, on a pad whose owner did nothing.
                     ClearShiftRuntimeForTouchedSlots(oldMask, existing.LayerMask);
-
-                    // Sibling tab strips and pickers mirror their own slot
-                    // activators; rebuild them all so the rename shows
-                    // everywhere it landed.
-                    RebuildAllPadLayerTabs(oldMask, existing.LayerMask);
                 }
 
                 else if (!string.Equals(oldMode, existing.Mode, StringComparison.Ordinal))
@@ -4050,15 +4048,27 @@ namespace PadForge.Views
             var liveSet = GetSlotMappingSet(padVmAtOpen.PadIndex);
             if (!ReferenceEquals(liveSet, slotMs)) return;
             if (!slotMs.ShiftActivators.Contains(activator)) return;
-            mask = activator.LayerMask;
 
-            ExecuteLayerDelete(slotMs, activator, mask, AllPadViewModels());
-
-            // Snap the active tab back to Base; RebuildLayerTabs will
-            // also recover if the active mask no longer matches a tab.
-            padVmAtOpen.ActiveLayerMask = "Base";
-            padVmAtOpen.RebuildLayerTabs(slotMs.ShiftActivators);
+            DeleteLayer(padVmAtOpen, slotMs, activator, AllPadViewModels());
             padVmAtOpen.ConfigItemDirtyCallback?.Invoke();
+        }
+
+        /// <summary>Deletes a layer from the slot of <paramref name="padVm"/>
+        /// and shows Base there. The pad goes to Base first: a change of the
+        /// open layer saves the mapping list's rows under the layer the list
+        /// is on, so a list still on a layer that was gone wrote its rows
+        /// back under that name, and a layer added later under it took them
+        /// over. Edits not saved yet are saved while the layer still exists,
+        /// and go with it. Internal static so it is testable without the
+        /// dialog.</summary>
+        internal static void DeleteLayer(PadViewModel padVm,
+            PadForge.Engine.Data.MappingSet slotMs,
+            PadForge.Engine.Data.ShiftActivator activator,
+            System.Collections.Generic.IEnumerable<PadViewModel> padVms)
+        {
+            padVm.ActiveLayerMask = "Base";
+            ExecuteLayerDelete(slotMs, activator, activator.LayerMask, padVms);
+            padVm.RebuildLayerTabs(slotMs.ShiftActivators);
         }
 
         /// <summary>The data half of a layer delete, after the user
@@ -4109,12 +4119,7 @@ namespace PadForge.Views
                 if (string.Equals(mask, "Base", StringComparison.Ordinal))
                     return;
 
-                if (slotMs.Rows != null)
-                {
-                    // Reference swap, same reason as the two handlers above.
-                    slotMs.Rows = slotMs.Rows.FindAll(
-                        r => !(r != null && string.Equals(r.LayerMask, mask, StringComparison.Ordinal)));
-                }
+                DropLayerRows(slotMs, mask);
 
                 // Scrub the deleted mask from THIS slot's cycle rings FIRST
                 // (round five, X9). Running it after the declare scan let a
@@ -4183,6 +4188,18 @@ namespace PadForge.Views
                     PadForge.Services.InputService.ClearMenuRuntimeForSlot(slotIndex);
                 }
             }
+        }
+
+        /// <summary>Takes the mapping rows of layer <paramref name="mask"/>
+        /// out of <paramref name="slotMs"/>. Base's are never dropped. The
+        /// list is swapped, never edited in place, since the poll thread
+        /// reads it every tick without a lock.</summary>
+        private static void DropLayerRows(PadForge.Engine.Data.MappingSet slotMs, string mask)
+        {
+            if (slotMs?.Rows == null || string.IsNullOrEmpty(mask)
+                || string.Equals(mask, "Base", StringComparison.Ordinal)) return;
+            slotMs.Rows = slotMs.Rows.FindAll(
+                r => !(r != null && string.Equals(r.LayerMask, mask, StringComparison.Ordinal)));
         }
 
         /// <summary>Drops the gyro activation and key colors the devices on
@@ -4358,15 +4375,15 @@ namespace PadForge.Views
             // mask its two layers would be one, each with the other's rows,
             // menus and macros, and no later rename could part them. On the
             // renamed layer's own slot only a ring can hold the new name. The
-            // renamed layer joins it there, and the gyro activation and key
-            // colors already under that name stay.
-            // Settings a slot keeps under a name it has no layer of are a
-            // leftover of a layer gone before (deleted, or renamed by a build
-            // that left its settings behind). A slot without the renamed
-            // layer keeps its settings as they are, or a leftover under the
-            // old name would land on its own layer of the new name. Where the
-            // renamed layer takes a name the slot has no layer of, its
-            // settings replace a leftover there.
+            // renamed layer joins it there, and the rows, gyro activation and
+            // key colors already under that name stay.
+            // Rows and settings a slot keeps under a name it has no layer of
+            // are a leftover of a layer gone before (deleted, or renamed by a
+            // build that left them behind). A slot without the renamed layer
+            // keeps them as they are, or a leftover under the old name would
+            // land on its own layer of the new name. Where the renamed layer
+            // takes a name the slot has no layer of, its rows and settings
+            // replace a leftover there.
             int slotCount = sets?.Length ?? 0;
             var oldIsLive = new bool[slotCount];
             var newIsLive = new bool[slotCount];
@@ -4380,8 +4397,8 @@ namespace PadForge.Views
                 keepsBoth[s] = !own && oldIsLive[s] && newIsLive[s];
                 anyNewLive |= newIsLive[s];
             }
-            // Whether the settings on a slot follow the rename, and whether
-            // they replace what is already under the new name. A device
+            // Whether the rows and settings on a slot follow the rename, and
+            // whether they replace what is already under the new name. A device
             // parked off every slot may come back to any of them: its
             // settings follow, and replace only when no slot has a layer of
             // the new name.
@@ -4438,8 +4455,9 @@ namespace PadForge.Views
                             if (touched) a.CycleLayers = string.Join("|", stops);
                         }
                     }
-                    if (set.Rows != null)
+                    if (set.Rows != null && Follows(slot, out bool replaceRows))
                     {
+                        if (replaceRows) DropLayerRows(set, newMask);
                         foreach (var r in set.Rows)
                             if (r != null && string.Equals(r.LayerMask, oldMask, StringComparison.Ordinal))
                                 r.LayerMask = newMask;
@@ -4532,24 +4550,39 @@ namespace PadForge.Views
             }
         }
 
-        /// <summary>Rebuilds every OTHER pad layer tabs from its own slot
-        /// activators after a cross-slot mask edit (round four).</summary>
-        private void RebuildAllPadLayerTabs(string oldMask = null, string newMask = null)
+        /// <summary>Carries the new mask of <paramref name="renamed"/>, which
+        /// has it by now, to all that names the layer by
+        /// <paramref name="oldMask"/>, macros apart
+        /// (<see cref="RetagMacrosEverywhere"/>), and rebuilds the layer tabs
+        /// of every pad but <paramref name="current"/>, whose page the caller
+        /// finishes.
+        ///
+        /// A pad that shows the layer goes to Base first, as for a delete
+        /// (<see cref="DeleteLayer"/>): its edits are saved while the rows
+        /// still have the old name, and no mapping list is left on that name
+        /// to write its rows there again. The other pads then go back to the
+        /// layer, so a rename never moves what another page edits. One that
+        /// kept its layer of the old name goes back to that one. Internal
+        /// static so it is testable without the dialog.</summary>
+        internal static void RenameLayer(PadViewModel current, string oldMask,
+            PadForge.Engine.Data.ShiftActivator renamed,
+            System.Collections.Generic.IEnumerable<PadViewModel> padVms)
         {
+            var onTheLayer = new System.Collections.Generic.List<PadViewModel>();
+            foreach (var padVm in padVms)
+                if (string.Equals(padVm.ActiveLayerMask, oldMask, StringComparison.Ordinal))
+                    onTheLayer.Add(padVm);
+            foreach (var padVm in onTheLayer)
+                padVm.ActiveLayerMask = "Base";
+
+            RenameMaskEverywhere(oldMask, renamed.LayerMask, renamed, padVms);
+
             var sets = PadForge.Common.Input.SettingsManager.SlotMappingSets;
-            foreach (var padVm in AllPadViewModels())
+            foreach (var padVm in padVms)
             {
-                if (ReferenceEquals(padVm, _currentPadVm)) continue;
-                // A pad AUTHORING the renamed layer must follow the rename
-                // (round five, X8). Its activator was just rewritten, so the
-                // stale ActiveLayerMask would match no tab and RebuildLayerTabs
-                // would snap it to Base and reload its grid from Base rows,
-                // silently moving another pad's authoring target. One that
-                // kept its layer of the old name stays on it.
-                if (oldMask != null
-                    && string.Equals(padVm.ActiveLayerMask, oldMask, StringComparison.Ordinal)
-                    && !OwnSlotHasLayer(padVm, oldMask))
-                    padVm.ActiveLayerMask = newMask;
+                if (ReferenceEquals(padVm, current)) continue;
+                if (onTheLayer.Contains(padVm))
+                    padVm.ActiveLayerMask = OwnSlotHasLayer(padVm, oldMask) ? oldMask : renamed.LayerMask;
                 var ms = sets != null && padVm.PadIndex >= 0 && padVm.PadIndex < sets.Length
                     ? sets[padVm.PadIndex] : null;
                 padVm.RebuildLayerTabs(ms?.ShiftActivators);

@@ -105,6 +105,9 @@ namespace PadForge.Views
             _draggingSv = true;
             SvCanvas.CaptureMouse();
             UpdateSvFromMouse(e.GetPosition(SvCanvas));
+            // The press ends here. A dialog moves by any press that nothing in
+            // it took, so a drag in the square moved the window instead.
+            e.Handled = true;
         }
 
         private void SvCanvas_MouseMove(object sender, MouseEventArgs e)
@@ -146,6 +149,8 @@ namespace PadForge.Views
             _draggingHue = true;
             HueCanvas.CaptureMouse();
             UpdateHueFromMouse(e.GetPosition(HueCanvas));
+            // Ends here, as a press in the square above does.
+            e.Handled = true;
         }
 
         private void HueCanvas_MouseMove(object sender, MouseEventArgs e)

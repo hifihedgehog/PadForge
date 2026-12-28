@@ -324,6 +324,121 @@ namespace PadForge.Tests
             Assert.Equal(-1, st.HoveredIndex);
         }
 
+        /// <summary>Every change of Fire Mode, from each of the four to each
+        /// other one.</summary>
+        public static TheoryData<MenuFireType, MenuFireType> FireModeChanges()
+        {
+            var rows = new TheoryData<MenuFireType, MenuFireType>();
+            foreach (var before in Enum.GetValues<MenuFireType>())
+                foreach (var after in Enum.GetValues<MenuFireType>())
+                    if (before != after) rows.Add(before, after);
+            return rows;
+        }
+
+        /// <summary>Fire Mode changes while the bar is up, after one shot under
+        /// the mode before. While Hovered then holds the open bar's cell, the
+        /// others fire nothing by themselves, and each one works as its own line
+        /// says. While Hovered held no cell after a shot, and a change from On
+        /// Touch Release to On Click Release fired the open bar's cell at
+        /// once.</summary>
+        [Theory]
+        [MemberData(nameof(FireModeChanges))]
+        public void AChangedFireMode_FiresNothingByItself_AndWorks(MenuFireType before, MenuFireType after)
+        {
+            var def = Bar(5, 0, 1, 2, 3, 4);
+            def.FireType = before;
+            var st = new MenuRuntimeState();
+            long t = Tap(st, def, 0, show: true);
+            if (before != MenuFireType.Always)
+            {
+                // The shot hides the bar. Show or Hide brings it back.
+                t = Tap(st, def, t, fire: true);
+                Assert.Equal(2, st.AssertedIndex);
+                Poll(st, def, t + 40);
+                Assert.Equal(-1, st.AssertedIndex);
+                t = Tap(st, def, t + 41, show: true);
+            }
+            Assert.Equal(2, st.HoveredIndex);
+
+            def.FireType = after;
+            int held = after == MenuFireType.Always ? 2 : -1;
+            for (int i = 0; i < 4; i++)
+            {
+                t += 40;
+                Poll(st, def, t);
+                Assert.Equal(held, st.AssertedIndex);
+            }
+
+            if (after == MenuFireType.Always)
+            {
+                t = Tap(st, def, t + 1, next: true);
+                Poll(st, def, t + 40);
+                Assert.Equal(3, st.AssertedIndex);
+                return;
+            }
+            Tap(st, def, t + 1, fire: true);
+            Assert.Equal(2, st.AssertedIndex);
+        }
+
+        /// <summary>A cell that is pressed as Fire Mode changes lets go under
+        /// the new mode, 1/30 s after its press.</summary>
+        [Theory]
+        [MemberData(nameof(FireModeChanges))]
+        public void ACellPressedAsTheFireModeChanges_LetsGo(MenuFireType before, MenuFireType after)
+        {
+            var def = Bar(5, 0, 1, 2, 3, 4);
+            def.FireType = before;
+            var st = new MenuRuntimeState();
+            long t = Tap(st, def, 0, show: true);
+            if (before != MenuFireType.Always) t = Tap(st, def, t, fire: true);
+            Assert.Equal(2, st.AssertedIndex);
+
+            def.FireType = after;
+            Poll(st, def, t);
+            Assert.Equal(2, st.AssertedIndex);
+            Poll(st, def, t + 40);
+            Assert.Equal(-1, st.AssertedIndex);
+            Poll(st, def, t + 200);
+            Assert.Equal(-1, st.AssertedIndex);
+        }
+
+        /// <summary>The open bar arms On Touch Release and a held Fire arms On
+        /// Click Release. Neither outlives its fire mode: with the bar hidden and
+        /// Fire let go under another mode, a change to either one fires nothing.
+        /// It fired the middle cell.</summary>
+        [Theory]
+        [InlineData(MenuFireType.TouchRelease, MenuFireType.Click, MenuFireType.TouchRelease)]
+        [InlineData(MenuFireType.TouchRelease, MenuFireType.Click, MenuFireType.ClickRelease)]
+        [InlineData(MenuFireType.TouchRelease, MenuFireType.Always, MenuFireType.TouchRelease)]
+        [InlineData(MenuFireType.TouchRelease, MenuFireType.Always, MenuFireType.ClickRelease)]
+        [InlineData(MenuFireType.ClickRelease, MenuFireType.Click, MenuFireType.ClickRelease)]
+        [InlineData(MenuFireType.ClickRelease, MenuFireType.Click, MenuFireType.TouchRelease)]
+        [InlineData(MenuFireType.ClickRelease, MenuFireType.Always, MenuFireType.ClickRelease)]
+        [InlineData(MenuFireType.ClickRelease, MenuFireType.Always, MenuFireType.TouchRelease)]
+        public void WhatArmsACell_EndsWithItsFireMode(MenuFireType armedBy, MenuFireType between, MenuFireType last)
+        {
+            var def = Bar(5, 0, 1, 2, 3, 4);
+            def.FireType = armedBy;
+            def.HotbarDismissOnFire = false;
+            var st = new MenuRuntimeState();
+            long t = Tap(st, def, 0, show: true);
+            Poll(st, def, t, fire: armedBy == MenuFireType.ClickRelease);
+            Assert.True(st.HotbarArmed);
+
+            def.FireType = between;
+            Poll(st, def, t + 40);
+            Tap(st, def, t + 41, show: true);
+            Poll(st, def, t + 100);
+            Assert.False(st.HotbarShown);
+            Assert.Equal(-1, st.AssertedIndex);
+
+            def.FireType = last;
+            Poll(st, def, t + 200);
+            Assert.Equal(-1, st.AssertedIndex);
+            Poll(st, def, t + 201);
+            Assert.Equal(-1, st.AssertedIndex);
+        }
+
         [Fact]
         public void TheHostsDirections_AreItsDefaultControls()
         {

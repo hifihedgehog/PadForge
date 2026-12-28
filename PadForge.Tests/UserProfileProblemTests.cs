@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
 using HIDMaestro;
@@ -142,6 +143,76 @@ namespace PadForge.Tests
 
             Assert.Null(settings.AddUserProfile("{ not json", out string unparsed));
             Assert.Null(unparsed);
+        }
+    }
+
+    /// <summary>The catalog asks the settings for the imported presets as it
+    /// is built, and only a file that was read told it so. On the first start
+    /// of a new installation, and after a file that cannot be read, an
+    /// imported preset was stored and stayed out of the Preset list until the
+    /// next start. A PS Move paired on such a start lost the motion calibration
+    /// it was asked for, in the same way.</summary>
+    [Collection("SettingsManagerStatics")]
+    public sealed class UserProfileFirstStartTests : IDisposable
+    {
+        private readonly Func<IReadOnlyList<string>> _provider = HMaestroProfileCatalog.UserProfilesProvider;
+        private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
+        private readonly string _active = SettingsManager.ActiveProfileId;
+        private readonly ProfileData _pending = SettingsManager.PendingDefaultSnapshot;
+        private readonly Action<string, byte[]> _calibration = Ds3PairingService.CalibrationStore;
+        private readonly string _folder = Directory.CreateTempSubdirectory("PadForge_FirstStart_").FullName;
+
+        public void Dispose()
+        {
+            SettingsManager.Profiles = _profiles;
+            SettingsManager.ActiveProfileId = _active;
+            SettingsManager.PendingDefaultSnapshot = _pending;
+            Ds3PairingService.CalibrationStore = _calibration;
+            HMaestroProfileCatalog.UserProfilesProvider = _provider;
+            HMaestroProfileCatalog.Reload();
+            Directory.Delete(_folder, recursive: true);
+        }
+
+        /// <param name="content">What the settings file holds, null for no
+        /// file.</param>
+        private SettingsService Start(string content)
+        {
+            SettingsManager.Profiles = new List<ProfileData>();
+            string file = Path.Combine(_folder, "PadForge.xml");
+            if (content != null) File.WriteAllText(file, content);
+            var settings = new SettingsService(new MainViewModel());
+            settings.LoadOrStartFresh(file);
+            return settings;
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("not a settings file")]
+        public void APairedMovesCalibration_HasItsStore(string content)
+        {
+            Ds3PairingService.CalibrationStore = null;
+            Start(content);
+            Assert.Equal((Action<string, byte[]>)PsMoveCalibrationRegistry.Store, Ds3PairingService.CalibrationStore);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("not a settings file")]
+        public void AnImportedPreset_IsInTheCatalogAtOnce(string content)
+        {
+            HMaestroProfileCatalog.UserProfilesProvider = null;
+            var settings = Start(content);
+
+            // As Manage Profiles imports one: the catalog is built with it,
+            // then stored and published.
+            var prepared = SettingsService.PrepareUserProfile(UserProfileProblemTests.ProfileJson("padforge-test-first-start"));
+            var built = HMaestroProfileCatalog.Build(settings.UserProfileJsonsWith(prepared));
+            string id = settings.StorePreparedUserProfile(prepared, built);
+            Assert.NotNull(HMaestroProfileCatalog.GetProfileById(id));
+
+            // The next build of the catalog has it as well.
+            HMaestroProfileCatalog.Reload();
+            Assert.NotNull(HMaestroProfileCatalog.GetProfileById(id));
         }
     }
 

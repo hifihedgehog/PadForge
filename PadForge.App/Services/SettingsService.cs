@@ -205,6 +205,65 @@ namespace PadForge.Services
             if (_peripheralSwitchesMigratedOnLoad) { _peripheralSwitchesMigratedOnLoad = false; MarkDirty(); }
             if (_ds3PressureFilledOnLoad) { _ds3PressureFilledOnLoad = false; MarkDirty(); }
             if (_controllerDatabaseChangedOnLoad) { _controllerDatabaseChangedOnLoad = false; MarkDirty(); }
+
+            // Not in the constructor, since a static event keeps its
+            // subscriber alive, and after the load above, which is no edit.
+            ListenToLists(true);
+        }
+
+        /// <summary>Hears the user's edits of the lists the settings hold,
+        /// with the engine running and without. Each is a change to save. What
+        /// was mapped to a removed entry's button is cleared, since the next
+        /// entry added takes that button. An edit is heard once, however often
+        /// this is called. False lets go of the lists, for a test.</summary>
+        internal void ListenToLists(bool listen)
+        {
+            SoundPackageManager.ListEdited -= OnListEdited;
+            IconPackageManager.ListEdited -= OnListEdited;
+            NfcTagRegistry.RegistryChanged -= OnListEdited;
+            VoicePhraseRegistry.RegistryChanged -= OnListEdited;
+            Common.Input.Twitch.ChatCommandRegistry.RegistryChanged -= OnListEdited;
+            HandheldButtonRegistry.RegistryChanged -= OnListEdited;
+            NfcTagRegistry.ButtonFreed -= OnNfcTagFreed;
+            VoicePhraseRegistry.ButtonFreed -= OnVoicePhraseFreed;
+            Common.Input.Twitch.ChatCommandRegistry.ButtonFreed -= OnChatWordFreed;
+            HandheldButtonRegistry.ButtonFreed -= OnHandheldButtonFreed;
+            if (!listen) return;
+            SoundPackageManager.ListEdited += OnListEdited;
+            IconPackageManager.ListEdited += OnListEdited;
+            NfcTagRegistry.RegistryChanged += OnListEdited;
+            VoicePhraseRegistry.RegistryChanged += OnListEdited;
+            Common.Input.Twitch.ChatCommandRegistry.RegistryChanged += OnListEdited;
+            HandheldButtonRegistry.RegistryChanged += OnListEdited;
+            NfcTagRegistry.ButtonFreed += OnNfcTagFreed;
+            VoicePhraseRegistry.ButtonFreed += OnVoicePhraseFreed;
+            Common.Input.Twitch.ChatCommandRegistry.ButtonFreed += OnChatWordFreed;
+            HandheldButtonRegistry.ButtonFreed += OnHandheldButtonFreed;
+        }
+
+        private void OnListEdited(object sender, EventArgs e) => MarkDirty();
+
+        private void OnNfcTagFreed(int button)
+            => OnWindowThread(() => FreedButtonCleanup.ForNfcTag(button, _mainVm.Pads));
+
+        private void OnVoicePhraseFreed(int button)
+            => OnWindowThread(() => FreedButtonCleanup.ForVoicePhrase(button, _mainVm.Pads));
+
+        private void OnChatWordFreed(int button)
+            => OnWindowThread(() => FreedButtonCleanup.ForChatWord(button, _mainVm.Pads));
+
+        private void OnHandheldButtonFreed(int button)
+            => OnWindowThread(() => FreedButtonCleanup.ForHandheldButton(button, _mainVm.Pads));
+
+        /// <summary>Runs <paramref name="action"/> on the window's thread,
+        /// which owns the view models and the settings lists: at once there,
+        /// where every dialog removes an entry, and queued from any other
+        /// thread. Without a window it runs at once.</summary>
+        private static void OnWindowThread(Action action)
+        {
+            var dispatcher = System.Windows.Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.CheckAccess()) action();
+            else dispatcher.BeginInvoke(action);
         }
 
         /// <summary>Loads the settings file, or starts the settings of a
@@ -227,7 +286,24 @@ namespace PadForge.Services
                 // It holds no rate, so the engine picks one for this PC.
                 _mainVm.Settings.PollingRatePickOwed = true;
             }
+            // A load gives them once it has read them. A first start reads no
+            // file, and a file that cannot be read never gets that far.
+            GiveUserProfilesToCatalog();
+            // Pairing a PS Move stores the motion calibration it reads.
+            PadForge.Services.Ds3PairingService.CalibrationStore =
+                PadForge.Common.Input.PsMoveCalibrationRegistry.Store;
         }
+
+        /// <summary>Has the HIDMaestro catalog ask these settings for the
+        /// imported presets each time it is built. Without it a preset the
+        /// user imports is stored, and the Preset list goes without
+        /// it.</summary>
+        private void GiveUserProfilesToCatalog()
+            => Common.Input.HMaestroProfileCatalog.UserProfilesProvider =
+                () => _userProfiles
+                    .Where(p => !string.IsNullOrWhiteSpace(p?.Json))
+                    .Select(p => p.Json)
+                    .ToList();
 
         // ─────────────────────────────────────────────
         //  File discovery
@@ -518,6 +594,10 @@ namespace PadForge.Services
                 // goes at the load, so none piles up in the file.
                 DropUnassignedProgramDevices();
 
+                // On a reload these mapping lists hold the rows of the sets
+                // about to be replaced. They are read again further down.
+                var shown = _mainVm.Pads.Where(p => p.MappingsViewLoaded).ToList();
+
                 // Phase 2A — load persisted SlotMappingSets when present;
                 // fall back to one-time legacy migration only for slots
                 // where the XML had no MappingSet (or an empty one). Once
@@ -573,11 +653,7 @@ namespace PadForge.Services
                         _userProfiles.Add(p);
                     }
                 }
-                Common.Input.HMaestroProfileCatalog.UserProfilesProvider =
-                    () => _userProfiles
-                        .Where(p => !string.IsNullOrWhiteSpace(p?.Json))
-                        .Select(p => p.Json)
-                        .ToList();
+                GiveUserProfilesToCatalog();
                 Common.Input.HMaestroProfileCatalog.Reload();
 
                 // Load pad-specific settings.
@@ -620,6 +696,31 @@ namespace PadForge.Services
                 // the same reason. Same shape as the lighting-config skip
                 // for uncreated slots in ApplyDeviceSlotConfigs.
                 MaskMappingSetsForUncreatedSlots();
+
+                // The layer tabs follow the sets. A pad is made with a Base
+                // tab alone, so its saved layers get theirs here. On a reload
+                // a mapping list can also be open on a layer the file does
+                // not have. It goes back to Base, or the next save would write
+                // its rows under the name of a layer that is gone.
+                var loadedSets = SettingsManager.SlotMappingSets;
+                for (int slot = 0; slot < _mainVm.Pads.Count; slot++)
+                {
+                    var padVm = _mainVm.Pads[slot];
+                    padVm.RebuildLayerTabs(
+                        slot < (loadedSets?.Length ?? 0) ? loadedSets[slot]?.ShiftActivators : null);
+                    // LoadPadSettings reads the lists of the controllers with
+                    // a device alone. One left as it was would be written over
+                    // the file's rows by the next save.
+                    if (shown.Contains(padVm)) InputService.RefreshMappingsToViewModel(padVm);
+                    // These cards hold parts of the set too. One that still
+                    // showed the set before would lose the user's next edit,
+                    // or write that set's entries into this one, as after a
+                    // profile switch (InputService.ApplyProfile).
+                    padVm.ReloadMenus();
+                    padVm.ReloadRumbleAudio();
+                    padVm.ReloadSocd();
+                    padVm.ReloadKeepAwake();
+                }
 
                 // Backfill motion-passthrough rows for every Sony-class
                 // slot. Runs after LoadAppSettings has populated slot
@@ -1076,14 +1177,17 @@ namespace PadForge.Services
         /// <summary>True for a device whose PadSetting may give sources to
         /// the gamepad-class rows of a set built from the legacy fields
         /// (<see cref="BuildOneSlotFromLegacy"/>): a gamepad, joystick, wheel,
-        /// flight stick, first-person or supplemental device.</summary>
+        /// flight stick, first-person or supplemental device, and a Novint
+        /// Falcon, whose default puts its handle on the right stick
+        /// (SettingsManager.CreateDefaultPadSetting).</summary>
         internal static bool IsControllerClassDevice(UserDevice ud)
             => ud.CapType == InputDeviceType.Gamepad
             || ud.CapType == InputDeviceType.Joystick
             || ud.CapType == InputDeviceType.Driving
             || ud.CapType == InputDeviceType.Flight
             || ud.CapType == InputDeviceType.FirstPerson
-            || ud.CapType == InputDeviceType.Supplemental;
+            || ud.CapType == InputDeviceType.Supplemental
+            || ud.CapType == InputDeviceType.NovintFalcon;
 
         private static MappingSet BuildOneSlotFromLegacy(int slot)
         {
@@ -1105,8 +1209,8 @@ namespace PadForge.Services
             // legitimate gamepad-target contributors — they expose real
             // axes / buttons / POVs and the user explicitly authored
             // mappings on them. Excluding them was dropping arcade-stick
-            // and joystick mappings during legacy migration. The
-            // controller-class set mirrors DeviceService.AutoEnableHidingDefaults.
+            // and joystick mappings during legacy migration.
+            // IsControllerClassDevice names them all.
             UserDevice[] devSnapshot;
             lock (SettingsManager.UserDevices.SyncRoot)
             {
@@ -2698,8 +2802,6 @@ namespace PadForge.Services
             // PS Move calibration blobs (#277): captured at pair time over USB,
             // consumed by the Bluetooth lane for sensor scaling.
             PadForge.Common.Input.PsMoveCalibrationRegistry.LoadRegistry(appSettings.PsMoveCalibrations);
-            PadForge.Services.Ds3PairingService.CalibrationStore =
-                PadForge.Common.Input.PsMoveCalibrationRegistry.Store;
             try
             {
                 var hidden = appSettings.MappingPickerHiddenDevices;
@@ -4544,9 +4646,30 @@ namespace PadForge.Services
                 TriggerExpressionVariableSpecs = md.TriggerExpressionVariables
             };
 
+            // An axis trigger's direction counts from its own controller's Y.
+            // A copy on a controller that counts it the other way has it
+            // turned, so the same push still fires it.
+            if (md.StickYCountsDown is { } down && down != StickYGoesDown(outputType))
+                macro.TurnStickYDirections();
+
             if (md.Actions != null)
                 foreach (var ad in md.Actions)
-                    macro.Actions.Add(BuildMacroAction(ad));
+                {
+                    var action = BuildMacroAction(ad);
+                    // Invert Axis and a step's value count from a stick whose
+                    // up is up on every controller. Where the data counts them
+                    // from a Y that goes down (ActionData.StickYCountsDown),
+                    // they are flipped here, so the step moves and pushes the
+                    // way it did.
+                    bool pushes = PushesStickY(ad.Type, ad.AxisTarget);
+                    if ((pushes || ReadsStickY(ad.Type, ad.AxisSource, ad.AxisTarget))
+                        && (ad.StickYCountsDown ?? StickYGoesDown(outputType)))
+                    {
+                        if (pushes) action.AxisValue = OtherWay(action.AxisValue);
+                        else action.InvertAxis = !action.InvertAxis;
+                    }
+                    macro.Actions.Add(action);
+                }
 
             // Set after actions are populated so propagation reaches all of them.
             // Callers pass the slot's profile id whatever its type, and on a
@@ -4568,6 +4691,50 @@ namespace PadForge.Services
                 action.CustomButtonCount = btnCount;
 
             return macro;
+        }
+
+        /// <summary>Whether a step moves the pointer, the wheel or a volume by
+        /// a stick's Y of the virtual controller. Its Invert Axis is the one
+        /// whose meaning <see cref="ActionData.StickYCountsDown"/>
+        /// gives.</summary>
+        private static bool ReadsStickY(MacroActionType type, MacroAxisSource source, MacroAxisTarget target)
+            => type is MacroActionType.MouseMove or MacroActionType.MouseScroll
+                    or MacroActionType.SystemVolume or MacroActionType.AppVolume
+                && source != MacroAxisSource.InputDevice
+                && target is MacroAxisTarget.LeftStickY or MacroAxisTarget.RightStickY;
+
+        /// <summary>Whether a step pushes a stick's Y of the virtual controller
+        /// by its value, whose meaning
+        /// <see cref="ActionData.StickYCountsDown"/> gives. Scale Axis is none
+        /// of them: it multiplies a push and leaves its way alone.</summary>
+        private static bool PushesStickY(MacroActionType type, MacroAxisTarget target)
+            => type is MacroActionType.AxisSet or MacroActionType.AxisHold or MacroActionType.AxisAdd
+                    or MacroActionType.AxisSetLatched or MacroActionType.ToggleVcAxis
+                    or MacroActionType.RepeatVcAxisWhileHeld
+                && target is MacroAxisTarget.LeftStickY or MacroAxisTarget.RightStickY;
+
+        /// <summary>A stick's value counted from the other way.</summary>
+        private static short OtherWay(short value) => (short)Math.Min(-value, short.MaxValue);
+
+        /// <summary>Whether this type of controller counts its sticks' Y down,
+        /// as HID does. The Valve presets are of the Extended type. An Xbox or
+        /// PlayStation controller counts it up, and the macros of the other
+        /// types run on sticks like theirs.</summary>
+        internal static bool StickYGoesDown(VirtualControllerType type)
+            => type is VirtualControllerType.Extended or VirtualControllerType.Nintendo;
+
+        /// <summary>A macro this version makes outside the page, for a program
+        /// or an import, whose steps count a stick's up as up. Without
+        /// <see cref="ActionData.StickYCountsDown"/> they would count as steps
+        /// saved through 7.0.0 and go the wrong way on an Extended or Nintendo
+        /// controller.</summary>
+        internal static MacroData OfThisVersion(MacroData md)
+        {
+            foreach (var step in md.Actions ?? Array.Empty<ActionData>())
+                if (step != null && (PushesStickY(step.Type, step.AxisTarget)
+                        || ReadsStickY(step.Type, step.AxisSource, step.AxisTarget)))
+                    step.StickYCountsDown ??= false;
+            return md;
         }
 
         /// <summary>Deserializes one <see cref="ActionData"/> DTO into a fresh
@@ -6120,8 +6287,24 @@ namespace PadForge.Services
             for (int i = 0; i < _mainVm.Pads.Count; i++)
             {
                 var padVm = _mainVm.Pads[i];
+                bool goesDown = StickYGoesDown(padVm.OutputType);
                 foreach (var macro in padVm.Macros)
-                    list.Add(BuildMacroDataForMacro(macro, i));
+                {
+                    var data = BuildMacroDataForMacro(macro, i);
+                    // 7.0.0 and before know no StickYCountsDown and count
+                    // from the controller's own Y. Written so, a step moves
+                    // and pushes the same way there, and it still does here
+                    // after a save there has dropped the mark.
+                    if (goesDown)
+                        foreach (var step in data.Actions)
+                            if (step.StickYCountsDown != null)
+                            {
+                                step.StickYCountsDown = true;
+                                if (PushesStickY(step.Type, step.AxisTarget)) step.AxisValue = OtherWay(step.AxisValue);
+                                else step.InvertAxis = !step.InvertAxis;
+                            }
+                    list.Add(data);
+                }
             }
 
             return list.ToArray();
@@ -6130,12 +6313,16 @@ namespace PadForge.Services
         /// <summary>Serializes one <see cref="MacroItem"/> into its
         /// <see cref="MacroData"/> DTO. Extracted from <see cref="BuildMacroData"/>
         /// so the macro Duplicate / Copy / Paste commands (#112) can round-trip a
-        /// single macro through the same mapping the save path uses.</summary>
-        public static MacroData BuildMacroDataForMacro(MacroItem macro, int padIndex)
+        /// single macro through the same mapping the save path uses. A copy that
+        /// can land on another controller names the type of the one it is from:
+        /// an axis trigger's direction counts from that one's Y
+        /// (<see cref="MacroData.StickYCountsDown"/>).</summary>
+        public static MacroData BuildMacroDataForMacro(MacroItem macro, int padIndex, VirtualControllerType? fromType = null)
         {
             return new MacroData
             {
                 PadIndex = padIndex,
+                StickYCountsDown = fromType is { } type && macro.TriggerAxisDirectionList != null ? StickYGoesDown(type) : null,
                 Name = macro.Name,
                 IsEnabled = macro.IsEnabled,
                 TriggerButtons = macro.TriggerButtons,
@@ -6191,6 +6378,8 @@ namespace PadForge.Services
                 MouseSensitivity = a.MouseSensitivity,
                 MouseButton = a.MouseButton,
                 InvertAxis = a.InvertAxis,
+                StickYCountsDown = PushesStickY(a.Type, a.AxisTarget) || ReadsStickY(a.Type, a.AxisSource, a.AxisTarget)
+                    ? false : null,
                 WheelHorizontal = a.WheelHorizontal,
                 ShowVolumeOsd = a.ShowVolumeOsd,
                 LightbarR = a.LightbarR,
@@ -9170,6 +9359,14 @@ namespace PadForge.Services
         [XmlElement]
         public string TriggerAxisDirections { get; set; }
 
+        /// <summary>What <see cref="TriggerAxisDirections"/> counts a stick's Y from: true for a Y that
+        /// goes down, false for one that goes up. Only a copy carries it. A macro without it counts
+        /// from the Y of the controller it is on.</summary>
+        [XmlElement]
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public bool? StickYCountsDown { get; set; }
+        public bool ShouldSerializeStickYCountsDown() => StickYCountsDown != null;
+
         /// <summary>Axis trigger threshold percentage (1-100).</summary>
         [XmlElement]
         public int TriggerAxisThreshold { get; set; } = 50;
@@ -9274,6 +9471,16 @@ namespace PadForge.Services
         /// <summary>When true, invert the axis value (0→1 becomes 1→0).</summary>
         [XmlElement]
         public bool InvertAxis { get; set; }
+
+        /// <summary>What a step with a stick's Y of the virtual controller counts from: true for a Y
+        /// that goes down, false for one that goes up. It gives the meaning of InvertAxis on a mouse
+        /// or volume step and of AxisValue on one that pushes the stick. Left out on every other step.
+        /// A step saved without it is from 7.0.0 or before and counts from its controller's own Y,
+        /// which goes down on Extended and Nintendo.</summary>
+        [XmlElement]
+        [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        public bool? StickYCountsDown { get; set; }
+        public bool ShouldSerializeStickYCountsDown() => StickYCountsDown != null;
 
         /// <summary>MouseWheelTap (v15): tick the horizontal
         /// (MOUSEEVENTF_HWHEEL) lane instead of the vertical wheel.</summary>

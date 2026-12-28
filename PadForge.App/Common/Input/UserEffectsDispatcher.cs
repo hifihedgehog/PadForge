@@ -1431,12 +1431,14 @@ namespace PadForge.Common.Input
         // devices.SyncRoot during DispatchSnapshot, like _prevHadRumble.
         private readonly HashSet<Guid> _ownedLastDispatch = new();
 
-        // Union bitmask of slots sharing any of this slot's assigned Sony
-        // devices (self bit always set). Refreshed by DispatchSnapshot from
-        // the same settings walk that resolves ownership; read by the
-        // audio-mode early-exit so a steady peak cannot starve rumble
-        // onset/stop originating on a sharing slot. One tick of staleness
-        // delays a merged edge by at most 33 ms.
+        // Union bitmask of slots sharing any of this slot's assigned devices
+        // (self bit always set). Refreshed by DispatchSnapshot from the same
+        // settings walk that resolves ownership. The audio-mode early-exit
+        // reads it so a steady peak cannot starve rumble onset/stop
+        // originating on a sharing slot. TakeSharedTriggers and SharedHold
+        // read it for the effects of such a slot, and the start or the end of
+        // one wakes every slot in it. One tick of staleness delays a merged
+        // edge by at most 33 ms.
         private volatile int _groupSlotsMask;
 
         // Per-device timestamp of the last non-zero impulse-trigger sample
@@ -1698,6 +1700,47 @@ namespace PadForge.Common.Input
                 }
             }
             return new ModFill(overrides, r, l, false, false);
+        }
+
+        /// <summary>What the game mods and the macros of all running slots hold
+        /// on a pad that several of them have: each value the one that was set
+        /// last, and a mod's trigger effect before any macro's. A slot whose own
+        /// game writes a trigger or the mute light holds nothing there, as on a
+        /// pad of that slot alone. Where the game of any of them plays an effect
+        /// or lights the mute light, none holds anything, or two writers would
+        /// put the two there in turn.</summary>
+        /// <param name="shared">What is held, or null for nothing.</param>
+        /// <returns>False for a pad that no other running slot has.</returns>
+        private bool SharedHold(Guid device, out GameModEffects.Hold shared)
+        {
+            shared = new GameModEffects.Hold();
+            byte[] left = null, right = null;
+            bool leftPlays = false, rightPlays = false, muteLit = false;
+            long leftBegan = 0, rightBegan = 0, slots = 0;
+            for (int slot = 0, group = _groupSlotsMask; group != 0; slot++, group >>= 1)
+            {
+                if ((group & 1) == 0 || !_instances.ContainsKey(slot)
+                    || SettingsManager.FindSettingByInstanceGuidAndSlot(device, slot) == null) continue;
+                slots++;
+                var game = GetActiveOverrides(slot);
+                bool leftFree = game.LeftTriggerEffect == null, rightFree = game.RightTriggerEffect == null;
+                leftPlays |= IsEffect(game.LeftTriggerEffect);
+                rightPlays |= IsEffect(game.RightTriggerEffect);
+                muteLit |= game.MuteLed > 0;
+                shared.TakeLater(GameModEffects.ForSlot(slot), leftFree, rightFree, !game.MuteLed.HasValue);
+                byte[] l = null, r = null;
+                long lBegan = 0, rBegan = 0;
+                MacroTriggerEffectsProvider?.Invoke(slot)?.Read(Environment.TickCount64, out l, out r, out lBegan, out rBegan);
+                if (leftFree && lBegan > leftBegan) (left, leftBegan) = (l, lBegan);
+                if (rightFree && rBegan > rightBegan) (right, rightBegan) = (r, rBegan);
+            }
+            if (leftPlays) shared.LeftTrigger = left = null;
+            if (rightPlays) shared.RightTrigger = right = null;
+            if (muteLit) shared.MuteLight = null;
+            shared.LeftTrigger ??= left;
+            shared.RightTrigger ??= right;
+            if (shared.IsEmpty) shared = null;
+            return slots > 1;
         }
 
         /// <summary>DS5-over-Bluetooth pads owed the connect one-shot that
@@ -2172,8 +2215,14 @@ namespace PadForge.Common.Input
             // which no pass-through lane feeds, so a changed effect queues a
             // pass, off this thread, the way a game mod's change does.
             if (triggerChanged && SlotHasTriggerEffectPad(padIndex))
-                NotifyModEffectsChanged(padIndex);
+                QueueModPass(padIndex);
             if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
+            // A lower slot that has such a pad too plays this game's effect on
+            // it. The same effect again counts, since that slot lets go of it
+            // after a silence that no pass here may have noted.
+            if (effectDue)
+                for (int slot = 0, group = inst._groupSlotsMask & ~(1 << padIndex); group != 0; slot++, group >>= 1)
+                    if ((group & 1) != 0 && SlotHasTriggerEffectPad(slot)) QueueModPass(slot);
             // A pad the pass-through lane does not write takes the game's
             // lights from this record, a DualSense its trigger effects and
             // mute light too, and a slot without an animation runs no pass to
@@ -3256,6 +3305,16 @@ namespace PadForge.Common.Input
         /// and the writer kept alive by <see cref="ModChangeTimerMs"/> takes
         /// the rest at its own rate.</summary>
         internal static void NotifyModEffectsChanged(int padIndex)
+        {
+            if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
+            // Another slot may write a pad that this one has too, and that pad
+            // shows what is held here (SharedHold).
+            for (int slot = 0, group = inst._groupSlotsMask | 1 << padIndex; group != 0; slot++, group >>= 1)
+                if ((group & 1) != 0) QueueModPass(slot);
+        }
+
+        /// <summary>The queued pass of one slot.</summary>
+        private static void QueueModPass(int padIndex)
         {
             if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
             System.Threading.Volatile.Write(ref inst._modChangedMs, Environment.TickCount64);
@@ -4600,13 +4659,13 @@ namespace PadForge.Common.Input
                 // What a game mod holds for this slot (#529), captured under
                 // the same lock for the same reason: a release and this pass
                 // are then ordered like everything else it writes.
-                var modHold = GameModEffects.ForSlot(_padIndex);
+                var slotHold = GameModEffects.ForSlot(_padIndex);
                 // What a macro plays on this slot's triggers (#531), the same
                 // way. Copies: Step 4b may change the store meanwhile.
                 byte[] macroLeftTrig = null, macroRightTrig = null;
                 MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Read(
                     Environment.TickCount64, out macroLeftTrig, out macroRightTrig);
-                if (modHold != null || macroLeftTrig != null || macroRightTrig != null) t_unsettled = true;
+                if (slotHold != null || macroLeftTrig != null || macroRightTrig != null) t_unsettled = true;
 
                 foreach (var ud in devices.Items)
                 {
@@ -4627,7 +4686,7 @@ namespace PadForge.Common.Input
                             ud.IsOnline && ud.Device is not Common.Input.Peripherals.IOutputOnlyRow;
                         if (!ud.IsOnline)
                             Common.Input.Peripherals.PeripheralOutputs.ReleaseLighting(ud.InstanceGuid, _padIndex);
-                        else if (LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(modHold)))
+                        else if (LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(slotHold)))
                             litPeripherals++;
                         continue;
                     }
@@ -4835,8 +4894,9 @@ namespace PadForge.Common.Input
 
                     // A Flydigi Apex pad with a session (#586) or a 2026
                     // Steam Controller whose stream runs: its two triggers
-                    // take this slot's effect blocks. The lowest live slot
-                    // the pad is assigned to drives it, the Move lane's rule.
+                    // take the effect blocks of every slot the pad is on
+                    // (TakeSharedTriggers). The lowest live slot of the pad
+                    // drives it, the Move lane's rule.
                     // No I/O: the pad queues what it is handed. A Flydigi
                     // pad's lights are a lit peripheral's and go on below.
                     if (!isPs)
@@ -4871,7 +4931,7 @@ namespace PadForge.Common.Input
                     {
                         (peripheralKinds ??= new Dictionary<Guid, bool>())[ud.InstanceGuid] =
                             ud.Device is not Common.Input.Peripherals.IOutputOnlyRow;
-                        if (LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(modHold)))
+                        if (LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(slotHold)))
                             litPeripherals++;
                         continue;
                     }
@@ -5098,13 +5158,20 @@ namespace PadForge.Common.Input
                     // bar through the pass-through still owns it) and before
                     // the impulse and steering fills below (which see the
                     // mod's block and stand back). The pad page's settings
-                    // apply where neither writes.
+                    // apply where neither writes. A pad of several slots takes
+                    // what any of them holds, a macro's trigger effect included.
+                    GameModEffects.Hold shared = null;
+                    bool several = sharing != 0 && SharedHold(ud.InstanceGuid, out shared);
+                    var modHold = several ? shared : slotHold;
+                    if (modHold != null) t_unsettled = true;
                     var modFill = FillFromModHold(devOverrides, modHold, isDs5);
                     devOverrides = modFill.Overrides;
                     // A macro's trigger effect (#531) fills a trigger neither the
                     // game nor a mod holds, before the impulse and steering fills,
-                    // which then stand back as they do for a mod.
-                    var macroFill = FillFromMacroEffects(devOverrides, macroLeftTrig, macroRightTrig, isDs5);
+                    // which then stand back as they do for a mod. On a pad of
+                    // several slots the hold above has this slot's too.
+                    var macroFill = several ? new ModFill(devOverrides, false, false, false, false)
+                        : FillFromMacroEffects(devOverrides, macroLeftTrig, macroRightTrig, isDs5);
                     devOverrides = macroFill.Overrides;
 
                     // Nothing covers the game's color any more, and the bar
@@ -5604,8 +5671,9 @@ namespace PadForge.Common.Input
                 NoteTriggerEffectPads(triggerPadAny, triggerPadHeld);
                 _impulseShown = impulseShown;
                 // The rumble can have ended while this pass ran, and the writer
-                // with it.
-                if (impulseShown && !System.Threading.Volatile.Read(ref _animTickActive)) StartOrStopAnimTimer();
+                // with it. A trigger effect that this pass took over from another
+                // slot ends at a time no event announces.
+                if ((impulseShown || triggerPadHeld) && !System.Threading.Volatile.Read(ref _animTickActive)) StartOrStopAnimTimer();
                 if (_sharedOwners != sharedOwners)
                 {
                     _sharedOwners = sharedOwners;

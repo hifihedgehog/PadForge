@@ -292,6 +292,28 @@ namespace PadForge.Tests
             Assert.Equal(new[] { 1, 1 }, woken);
         }
 
+        /// <summary>A step with a time that plays what is held until stopped
+        /// ends it then, so the writer wakes to write the end. Played once more
+        /// it wakes nothing.</summary>
+        [Fact]
+        public void AHeldEffectPlayedWithATime_WakesTheWriterForItsEnd()
+        {
+            var woken = new List<int>();
+            MacroTriggerEffectState.Changed = woken.Add;
+            var store = new MacroTriggerEffectState(2);
+            var block = Encoded(TriggerEffectCatalog.ResistanceMode, 3, 6);
+            store.Play(block, MacroTriggerEffectSide.Right, long.MaxValue, null);
+            Assert.False(store.AnyTimed);
+            store.Play(block, MacroTriggerEffectSide.Right, 1000, null);
+            Assert.True(store.AnyTimed);
+            Assert.Equal(new[] { 2, 2 }, woken);
+            store.Play(block, MacroTriggerEffectSide.Right, 1200, null);
+            Assert.Equal(new[] { 2, 2 }, woken);
+            store.Read(1200, out _, out var right);
+            Assert.Null(right);
+            Assert.Equal(new[] { 2, 2, 2 }, woken);
+        }
+
         [Fact]
         public void TheStore_LetsGoOfAMacrosEffects_ByOwner()
         {

@@ -10307,9 +10307,11 @@ function Capture-PadPickerFrame {
 # preset combo (HMaestroProfileCombo) is set to the DualSense profile and the
 # 3D model, the 2D picture and the preset row read DualSense. It also keeps
 # the Adaptive Triggers / Lighting / Gyro / Touchpad shots that follow on a
-# DualSense. True once the DualSense is picked.
+# DualSense. -Full picks "DualSense (PS5): Full", the one that takes a game's
+# haptics. Without it the first DualSense of the list is picked. True once
+# the DualSense is picked.
 function Set-PlayStationDualSense {
-    param($PadPage)
+    param($PadPage, [switch]$Full)
     $psOnDualSense = $false
     $psPreset = if ($PadPage) { Find-UIA -Parent $PadPage -Aid "HMaestroProfileCombo" } else { $null }
     if ($psPreset) {
@@ -10322,7 +10324,8 @@ function Set-PlayStationDualSense {
             $dsItem = $null
             foreach ($it in $psPreset.FindAll($TD, $liCPS)) {
                 $nm = $it.Current.Name
-                if ($nm -like "*DualSense*" -and $nm -notlike "*Edge*") { $dsItem = $it; break }
+                if ($Full) { if ($nm -like "*DualSense (PS5): Full*") { $dsItem = $it; break } }
+                elseif ($nm -like "*DualSense*" -and $nm -notlike "*Edge*") { $dsItem = $it; break }
             }
             if ($dsItem) {
                 try { $dsItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select(); $psOnDualSense = $true }
@@ -10404,8 +10407,8 @@ function Capture-AudioHapticControls {
 # come from a virtual DualSense, so the stand-in goes onto the PlayStation
 # slot alone, and the DualSense, which is on that slot for every other
 # frame, comes off it first and goes back on after. The preset is set to
-# the DualSense: in the focused pass Capture-Ds3Preset leaves the DualShock
-# 3 on the slot.
+# "DualSense (PS5): Full", the one whose haptics the grips play: in the
+# focused pass Capture-Ds3Preset leaves the DualShock 3 on the slot.
 $script:SteamGripShots = @("pad-audio-steam-grips", "pad-triggers-steam-grips", "pad-rumble-steam-grips")
 function Capture-SteamGripShots {
     if (@($script:SteamGripShots | Where-Object { Want $_ }).Count -eq 0) { return }
@@ -10416,7 +10419,7 @@ function Capture-SteamGripShots {
     Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $pad -SlotNumberLabel "2") "assigning $pad to slot 2" | Out-Null
     Start-Sleep -Milliseconds 800
     $page = Open-SlotPage -Type 1 -Label "PlayStation slot (2026 Steam Controller)"
-    if ($page -and (@(Set-PlayStationDualSense -PadPage $page)[-1] -eq $true) -and (Select-MappedDevice $pad)) {
+    if ($page -and (@(Set-PlayStationDualSense -PadPage $page -Full)[-1] -eq $true) -and (Select-MappedDevice $pad)) {
         Dismiss-AssignBanner | Out-Null
         if ((Tab "Audio") -and (Show-PadAnchor "pad-audio-steam-grips")) { Start-Sleep -Milliseconds 500; Cap "pad-audio-steam-grips" }
         else { Refuse-Shots @("pad-audio-steam-grips") "the haptics rows of the Audio group did not come into view" }
@@ -10426,7 +10429,7 @@ function Capture-SteamGripShots {
         else { Refuse-Shots @("pad-triggers-steam-grips") "the Adaptive Triggers group is not on the page" }
         if ((Tab "Force Feedback") -and (Show-PadAnchor "pad-rumble-steam-grips")) { Start-Sleep -Milliseconds 500; Cap "pad-rumble-steam-grips" }
         else { Refuse-Shots @("pad-rumble-steam-grips") "the Steady Rumble row did not come into view" }
-    } else { Refuse-Shots $script:SteamGripShots "the 2026 Steam Controller is not on the PlayStation slot's DualSense" }
+    } else { Refuse-Shots $script:SteamGripShots "the 2026 Steam Controller is not on the PlayStation slot's DualSense (PS5): Full" }
     Nav "Devices"; Start-Sleep -Milliseconds 600
     Assert-Staged (Assign-DeviceToSlot -DeviceNamePart $pad -SlotNumberLabel "2" -Unassign) "unassigning $pad from slot 2" | Out-Null
     Assert-Staged (Assign-DeviceToSlot -DeviceNamePart "DualSense Wireless Controller" -SlotNumberLabel "2") "assigning DualSense Wireless Controller to slot 2" | Out-Null

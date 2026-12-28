@@ -323,11 +323,12 @@ namespace PadForge.Common.Input
         };
 
         /// <summary>The buttons of a controller saved through 7.0.0, for the
-        /// presets of <see cref="SavedLists"/> whose report has more of them
-        /// since HIDMaestro 2.4.3. The others have the number they
-        /// had.</summary>
+        /// presets whose report has more of them since HIDMaestro 2.4.3. The
+        /// others have the number they had, or lists that no page of theirs
+        /// has (<see cref="SavedLists"/>).</summary>
         private static readonly Dictionary<string, int> SavedButtons = new(StringComparer.OrdinalIgnoreCase)
         {
+            ["joycon-charging-grip"] = 16,
             ["logitech-g-pro-xbox"] = 14,
             ["logitech-g920"] = 14,
             ["logitech-g923-xbox"] = 14,

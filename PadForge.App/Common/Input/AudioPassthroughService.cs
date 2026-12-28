@@ -595,7 +595,7 @@ namespace PadForge.Common.Input
                 {
                     return null;
                 }
-                return CreateCaptureEntry(endpointId, GetEndpointContainerId(dev), new WasapiLoopbackCapture(dev));
+                return CreateCaptureEntry(endpointId, GetEndpointContainerId(dev), new EndpointCapture(dev, loopback: true));
             }
             catch { return null; }
         }
@@ -2382,7 +2382,9 @@ namespace PadForge.Common.Input
 
             var (micPad, micPath, btMicPad, btMicPath, btMicIsDs4) =
                 PickPersonaMics(pads, EnableBtMic, EnableDs4BtMic);
-            if (micPad != feed.MicPadGuid)
+            // A capture Windows ended, by another format or an audio service
+            // restart, is opened again.
+            if (micPad != feed.MicPadGuid || feed.Mic is EndpointCapture { Lost: true })
             {
                 StopPersonaMic(feed);
                 if (micPad != Guid.Empty) StartPersonaMic(feed, micPad, micPath, slot, generation);

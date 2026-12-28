@@ -619,10 +619,10 @@ namespace PadForge.Tests
                 var macro = Macro(MacroTriggerMode.CustomExpression);
                 macro.TriggerExpression = "!a";
                 macro.TriggerExpressionVariables.Add(new MacroExpressionVariable { Source = MacroTriggerSource.DeviceConnection, DeviceGuid = Script });
-                var cause = (OutputCause)TriggerCause.Invoke(new InputManager(), new object[] { macro, OutputCause.Own });
+                var cause = (OutputCause)TriggerCause.Invoke(new InputManager(), new object[] { macro, MacroTriggerMode.CustomExpression, OutputCause.Own });
                 Assert.Equal(21, cause.Session);
                 macro.TriggerExpressionVariables[0].DeviceGuid = Pad;
-                cause = (OutputCause)TriggerCause.Invoke(new InputManager(), new object[] { macro, OutputCause.Own });
+                cause = (OutputCause)TriggerCause.Invoke(new InputManager(), new object[] { macro, MacroTriggerMode.CustomExpression, OutputCause.Own });
                 Assert.False(cause.IsOwn);   // slot causes of a fresh engine prove nothing
             }
             finally

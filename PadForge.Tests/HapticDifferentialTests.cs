@@ -149,15 +149,20 @@ namespace PadForge.Tests
         // rumble_data_table.md:30 specifies, the same deliberate value PadForge
         // uses). A byte mismatch here means a transcription error (precedence,
         // cast point, shift, rounding mode) in one of the two writings.
+        // It leaves the formula in two places, where the formula leaves the
+        // table. Amplitude 0 is the stop group, as main_pc.cpp:222-226 sends
+        // it. A code of 0x60 or less has no place in the high band
+        // (rumble_data_table.md:21), and it goes there an octave up.
         private static byte[] RefEncodeJoyCon(float freq, float amp)
         {
+            if (!(amp > 0f)) return new byte[] { 0x00, 0x01, 0x40, 0x40 };
             while (freq < 41.0f) freq *= 2.0f;
             while (freq > 626.0f) freq *= 0.5f;
-            if (amp < 0f) amp = 0f;
             if (amp > 0.8f) amp = 0.8f;
 
             int encFreq = (int)MathF.Round(MathF.Log2(freq / 10.0f) * 32.0f, MidpointRounding.AwayFromZero);
-            int hf = (encFreq - 0x60) * 4;
+            int high = encFreq <= 0x60 ? encFreq + 0x20 : encFreq;
+            int hf = (high - 0x60) * 4;
             int lf = encFreq - 0x40;
 
             int encAmp = 0;
@@ -191,6 +196,58 @@ namespace PadForge.Tests
                 }
             }
             Assert.True(checkd > 7000, $"sweep should cover thousands of points, covered {checkd}");
+        }
+
+        /// <summary>Every frequency from 0 to 1300 Hz at every amplitude from 0
+        /// to 1. These bytes drive a real motor, so each group stays inside the
+        /// table: a high code from 0x0004 to 0x01FC and a low one from 0x01 to
+        /// 0x7F (rumble_data_table.md:21 and :23), and no amplitude above
+        /// C8 / 00 72, the last one it calls safe (:327 and :329). Both bands
+        /// play the same tone or the high one its octave, and silence is the
+        /// stop group at every frequency.</summary>
+        [Fact]
+        public void JoyConEncoder_WholeRange_StaysInsideTheTable()
+        {
+            byte[] stop = HapticToneEncoder.JoyConNeutral();
+            for (int half = 0; half <= 2600; half++)
+            {
+                float f = half * 0.5f;
+                for (int percent = 0; percent <= 100; percent++)
+                {
+                    float a = percent / 100f;
+                    byte[] b = HapticToneEncoder.EncodeJoyConRumble(f, a);
+                    bool right;
+                    if (percent == 0)
+                        right = stop.AsSpan().SequenceEqual(b);
+                    else
+                    {
+                        int high = ((b[1] & 0x01) << 8) | b[0], low = b[2] & 0x7F;
+                        int tone = low + 0x40, highTone = high / 4 + 0x60;
+                        right = high is >= 0x0004 and <= 0x01FC && high % 4 == 0
+                            && low is >= 0x01 and <= 0x7F
+                            && highTone == (tone <= 0x60 ? tone + 0x20 : tone)
+                            && (b[1] & 0xFE) <= 0xC8 && b[3] is >= 0x20 and <= 0x72
+                            // A tone the high band holds has the bytes of the
+                            // formula, unchanged. 0 Hz plays as the lowest tone.
+                            && RefEncodeJoyCon(half == 0 ? 41f : f, a).AsSpan().SequenceEqual(b);
+                    }
+                    if (!right) Assert.Fail($"{f} Hz at {a}: {BitConverter.ToString(b)}");
+                }
+            }
+        }
+
+        /// <summary>The lowest tones, against the table's own rows. 41 Hz is low
+        /// code 01 (:61), and the high band plays its octave, 82 Hz, 04 00
+        /// (:93). 80 Hz is low code 20 and has no high code (:92), so its octave
+        /// goes there, 160 Hz, 80 00 (:124). 82 Hz has both.</summary>
+        [Theory]
+        [InlineData(41f, 0x01, 0x0004)]
+        [InlineData(80f, 0x20, 0x0080)]
+        [InlineData(82f, 0x21, 0x0004)]
+        public void JoyConEncoder_LowTones_HaveTheTablesCodes(float hz, int low, int high)
+        {
+            byte[] b = HapticToneEncoder.EncodeJoyConRumble(hz, 0.5f);
+            Assert.Equal((low, high), (b[2] & 0x7F, ((b[1] & 0x01) << 8) | b[0]));
         }
 
         [Fact]

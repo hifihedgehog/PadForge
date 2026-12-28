@@ -194,18 +194,6 @@ namespace PadForge.Services
             catch { /* refresh is best-effort */ }
         }
 
-        private void OnChatWordFreed(int button)
-            => _dispatcher.BeginInvoke(new Action(() => FreedButtonCleanup.ForChatWord(button, _mainVm.Pads)));
-
-        private void OnVoicePhraseFreed(int button)
-            => _dispatcher.BeginInvoke(new Action(() => FreedButtonCleanup.ForVoicePhrase(button, _mainVm.Pads)));
-
-        private void OnNfcTagFreed(int button)
-            => _dispatcher.BeginInvoke(new Action(() => FreedButtonCleanup.ForNfcTag(button, _mainVm.Pads)));
-
-        private void OnHandheldButtonFreed(int button)
-            => _dispatcher.BeginInvoke(new Action(() => FreedButtonCleanup.ForHandheldButton(button, _mainVm.Pads)));
-
         /// <summary>The chat word list changed (#555): the voice phrase
         /// handler's rules. Re-derive the row's objects under the UserDevices
         /// lock, refresh the pickers and the Devices preview outside it, and

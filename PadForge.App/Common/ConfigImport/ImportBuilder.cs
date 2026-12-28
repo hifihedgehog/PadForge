@@ -1513,7 +1513,7 @@ namespace PadForge.Common.ConfigImport
                 SlotMappingSets = sets,
                 // Empty, never null: null is the legacy sentinel for "leave
                 // the live macros alone", and this profile owns its state.
-                Macros = macros.ToArray(),
+                Macros = macros.Select(SettingsService.OfThisVersion).ToArray(),
                 Entries = entries,
                 PadSettings = padSettings,
                 EnableDsuMotionServer = EnableDsu,

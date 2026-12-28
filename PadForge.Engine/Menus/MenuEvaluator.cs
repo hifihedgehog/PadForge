@@ -66,6 +66,11 @@ namespace PadForge.Engine.Menus
         /// shown bar under Touch Release.</summary>
         public bool HotbarArmed;
 
+        /// <summary>Hotbar: last frame's fire mode. A change of it drops
+        /// <see cref="HotbarArmed"/>, which means something else in each
+        /// mode.</summary>
+        public MenuFireType HotbarFireType;
+
         public void Reset()
         {
             Engaged = false;

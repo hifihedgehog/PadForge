@@ -48,6 +48,11 @@ namespace PadForge.Common
         /// <summary>Raised when the registry changes (UI refresh).</summary>
         public static event EventHandler RegistryChanged;
 
+        /// <summary>Raised when the user adds a package, takes one off the
+        /// list or lists one again under another name: the settings have a
+        /// change to save. Loading the saved list does not raise it.</summary>
+        public static event EventHandler ListEdited;
+
         // ─────────────────────────────────────────────
         //  Registry
         // ─────────────────────────────────────────────
@@ -93,6 +98,7 @@ namespace PadForge.Common
 
             string name = probedName;
             string stored = MakeStoredPath(filePath);
+            bool edited = true;
             lock (_lock)
             {
                 // Re-registering the same file refreshes its entry. The
@@ -110,6 +116,7 @@ namespace PadForge.Common
 
                 if (existing != null)
                 {
+                    edited = existing.Name != name || existing.Path != stored;
                     existing.Name = name;
                     existing.Path = stored;
                 }
@@ -119,14 +126,17 @@ namespace PadForge.Common
                 }
             }
             RegistryChanged?.Invoke(null, EventArgs.Empty);
+            if (edited) ListEdited?.Invoke(null, EventArgs.Empty);
             return name;
         }
 
         public static void Unregister(string name)
         {
+            bool edited;
             lock (_lock)
-                _packages.RemoveAll(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase));
+                edited = _packages.RemoveAll(p => string.Equals(p.Name, name, StringComparison.OrdinalIgnoreCase)) > 0;
             RegistryChanged?.Invoke(null, EventArgs.Empty);
+            if (edited) ListEdited?.Invoke(null, EventArgs.Empty);
         }
 
         public static string ResolvePackageFile(string name)

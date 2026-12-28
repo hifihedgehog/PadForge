@@ -120,6 +120,65 @@ namespace PadForge.Tests
                 "b is in range on this row and must not warn");
         }
 
+        /// <summary>The color of the line under the formula, as the page
+        /// has it: read again only when the row says it changed.</summary>
+        private static System.Func<bool> WarningOnThePage(MappingItem m)
+        {
+            bool shown = m.IsCombineExpressionWarning;
+            m.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MappingItem.IsCombineExpressionWarning)) shown = m.IsCombineExpressionWarning;
+            };
+            return () => shown;
+        }
+
+        /// <summary>A formula that names a source the row does not have takes
+        /// the warning's color as it is typed, and loses it as it is
+        /// corrected. So does one whose source is added or removed.</summary>
+        [Fact]
+        public void TheWarningsColor_FollowsTheFormulaAndTheSources()
+        {
+            var m = Row();
+            m.ExtraSources.Add(Src(Other, "Axis 2"));
+            m.CombineMode = "Custom";
+            m.CombineExpression = "a + b";
+            var warns = WarningOnThePage(m);
+            Assert.False(warns());
+
+            m.CombineExpression = "a + c";
+            Assert.True(warns(), "the page kept the old color for a formula that names a source the row lacks");
+            m.CombineExpression = "a + b";
+            Assert.False(warns(), "the page kept the warning's color for a corrected formula");
+
+            m.CombineExpression = "a + c";
+            m.ExtraSources.Add(Src(Other, "Axis 3"));
+            Assert.False(warns());
+            m.ExtraSources.RemoveAt(1);
+            Assert.True(warns());
+        }
+
+        /// <summary>Two opposite inputs share a letter while they are on one
+        /// controller. The first of them moved to a second controller of the
+        /// same model, which has the same label and the same input, gives the
+        /// other a letter of its own, and the page hears of it.</summary>
+        [Fact]
+        public void TheWarningsColor_FollowsTheFirstInputToATwinController()
+        {
+            var m = Row();
+            m.PrimarySourceDeviceLabel = "Xbox Series X Controller";
+            m.ExtraSources.Add(Src(Dev, "Button 5", invert: true));
+            m.CombineMode = "Custom";
+            m.CombineExpression = "a - b";
+            var warns = WarningOnThePage(m);
+            Assert.True(warns());
+            Assert.Equal("a", m.ExtraSources[0].LineLetter);
+
+            m.PrimarySourceDeviceGuid = Other;
+            m.PrimarySourceDeviceLabel = "Xbox Series X Controller";
+            Assert.False(warns(), "the page kept the warning's color after the input moved to the twin controller");
+            Assert.Equal("b", m.ExtraSources[0].LineLetter);
+        }
+
         [Fact]
         public void EmptyRow_HasNoSlots()
         {

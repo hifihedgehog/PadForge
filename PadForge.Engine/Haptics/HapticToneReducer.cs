@@ -23,6 +23,7 @@ namespace PadForge.Engine.Haptics
         private readonly float[] _ring;
         private readonly double[] _scores; // per-lag autocorrelation, reused (no per-tick alloc)
         private int _filled;
+        private int _sinceSkip; // how many of the newest samples were pushed since the last Skip
         private float _lastFreq = 220f;
 
         // Detect down to ~40 Hz (Joy-Con LF floor 41) and up to ~1300 Hz (HF
@@ -46,6 +47,11 @@ namespace PadForge.Engine.Haptics
             _scores = new double[(int)(rate / MinFreq) + 2]; // covers every lag up to maxLag
         }
 
+        /// <summary>Tells the reducer that a tick is not pushed, because it is
+        /// silent or because another tone plays. What is pushed next is measured
+        /// as a sound of its own.</summary>
+        public void Skip() => _sinceSkip = 0;
+
         /// <summary>Appends one tick of samples (newest at the end of the ring)
         /// and returns the current (dominant frequency Hz, amplitude 0..1). When
         /// the window is near-silent or unvoiced the last detected pitch is held
@@ -57,25 +63,54 @@ namespace PadForge.Engine.Haptics
                 Array.Copy(_ring, n, _ring, 0, _ring.Length - n);
             Array.Copy(samples, count - n, _ring, _ring.Length - n, n);
             _filled = Math.Min(_filled + count, _ring.Length);
+            _sinceSkip = Math.Min(_sinceSkip + count, _ring.Length);
 
-            int len = _filled;
+            // Only the samples since the last Skip are measured. Older ones are
+            // still in the ring, and with them a new sound would start with the
+            // pitch and the loudness of the sound before it.
+            int len = _sinceSkip;
             if (len < 64) return (_lastFreq, 0f);
-            int baseOff = _ring.Length - len;
 
             // Amplitude: RMS over the window, lightly scaled. The macro
             // VolumeSampleProvider already applied the user's level, so this is a
             // straight loudness read. A full-scale sine RMS is ~0.707, so x1.4
             // brings a normal cue near the encoder's amplitude ceiling.
-            double sumSq = 0;
-            for (int i = 0; i < len; i++) { float v = _ring[baseOff + i]; sumSq += v * v; }
+            double sumSq = SumOfSquares(len);
             float rms = (float)Math.Sqrt(sumSq / len);
             float amp = Math.Min(rms * 1.4f, 1.0f);
             if (amp < SilenceRms) return (_lastFreq, 0f);
 
+            // A sound that has only begun can be too short to show its period.
+            // The whole ring is searched then, so a run of short pulses keeps
+            // its pitch.
+            if (!FindPitch(len, sumSq) && len < _filled)
+                FindPitch(_filled, SumOfSquares(_filled));
+            // No voiced local maximum: hold the last pitch (an unvoiced burst must
+            // not jump the coil), with the true amplitude already computed above.
+            return (_lastFreq, amp);
+        }
+
+        /// <summary>The zero-lag energy of the newest <paramref name="len"/>
+        /// samples.</summary>
+        private double SumOfSquares(int len)
+        {
+            int baseOff = _ring.Length - len;
+            double sumSq = 0;
+            for (int i = 0; i < len; i++) { float v = _ring[baseOff + i]; sumSq += v * v; }
+            return sumSq;
+        }
+
+        /// <summary>Looks for a pitch in the newest <paramref name="len"/>
+        /// samples, whose zero-lag energy is <paramref name="energy"/>, and
+        /// keeps it as the last one. False when they show none.</summary>
+        private bool FindPitch(int len, double energy)
+        {
+            int baseOff = _ring.Length - len;
+
             // Pitch: normalized autocorrelation over the playable lag range, then
             // the FIRST local-maximum lag above the voiced threshold (not the
-            // global max). The normalization divides by the fixed zero-lag energy
-            // (sumSq), which suppresses octave-DOWN errors but biases the raw peak
+            // global max). The normalization divides by the fixed zero-lag energy,
+            // which suppresses octave-DOWN errors but biases the raw peak
             // toward the shortest lags: a low tone barely decorrelates over a few
             // samples, so the descent off the zero-lag plateau near minLag scores
             // ~1.0 and the global max would mis-report a near-maxFreq pitch. The
@@ -83,7 +118,6 @@ namespace PadForge.Engine.Haptics
             // walk up and take the first rise-then-fall above the threshold.
             int minLag = Math.Max(2, (int)(_rate / MaxFreq));
             int maxLag = Math.Min(len - 1, (int)(_rate / MinFreq));
-            double energy = sumSq;
             for (int lag = minLag; lag <= maxLag; lag++)
             {
                 double corr = 0;
@@ -99,12 +133,10 @@ namespace PadForge.Engine.Haptics
                 if (_scores[lag] > VoicedThreshold && _scores[lag] >= _scores[lag - 1] && _scores[lag] > right)
                 {
                     _lastFreq = (float)_rate / lag;
-                    break;
+                    return true;
                 }
             }
-            // No voiced local maximum: hold the last pitch (an unvoiced burst must
-            // not jump the coil), with the true amplitude already computed above.
-            return (_lastFreq, amp);
+            return false;
         }
     }
 }

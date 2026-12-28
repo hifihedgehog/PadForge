@@ -53,6 +53,9 @@ namespace PadForge.Tests
             im.CombinedRawHidStates[Slot] = State(Rest);
             pass.Invoke(svc, null);
             svc.StopMacroTriggerRecording();
+            // The engine finds it let go, and the next press counts.
+            var rest = State(Rest);
+            im.EvaluateSlotMacrosExtended(ref rest, new[] { macro });
             return macro;
         }
 

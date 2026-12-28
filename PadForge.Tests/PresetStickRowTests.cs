@@ -130,6 +130,7 @@ public sealed class PresetStickRowTests : IDisposable
     /// number since.</summary>
     private static readonly Dictionary<string, int> Buttons243 = new()
     {
+        ["joycon-charging-grip"] = 16,
         ["logitech-g-pro-ps"] = 25, ["logitech-g-pro-xbox"] = 14, ["logitech-g920"] = 14, ["logitech-g923-xbox"] = 14,
         ["thrustmaster-t-flight-hotas-one"] = 14,
     };

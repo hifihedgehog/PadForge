@@ -2399,9 +2399,9 @@ namespace PadForge.Common
             // gyro, motion-passthrough). They're abstractions that
             // sit on top of the raw input. Surfacing is per actual pad
             // index (multi-pad devices get per-pad listings). Per-pad
-            // enable + category gating runs in
-            // InputService.PopulateAvailableInputs against
-            // _inputManager.TouchpadGestureSettingsProvider so disabled
+            // enable + category gating reads the stored settings that
+            // InputService.PopulateAvailableInputs passes in
+            // (ResolveTouchpadGestureSettingsForSlot), so disabled
             // categories don't show up in the dropdown.
             if (ud.HasTouchpad || ud.IsTouchpad)
                 AddTouchpadGestureChoices(list, ud, si, touchpadSettingsForPad);
@@ -2409,7 +2409,7 @@ namespace PadForge.Common
             // Mouse gestures (issue #200): each SELECTED gesture button
             // carries its own five one-shot pulses, so different buttons can
             // drive different mapping combos. Buttons come from the slot's
-            // Mouse group selection (default X1 when the engine is stopped).
+            // Mouse group selection, X1 where none is stored.
             // The Enabled toggle governs firing, not visibility, so a
             // disabled setup stays discoverable.
             if (ud.IsMouse)

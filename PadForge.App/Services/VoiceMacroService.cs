@@ -152,6 +152,9 @@ namespace PadForge.Services
             public IVoicePcmSink Sink;              // where producers write, either engine
             public long MuteProducersUntilTicks;    // self-test owns the pipe below this
             public IWaveIn Capture;   // null when the pad tee feeds it
+            public volatile bool Lost;   // Windows ended the capture
+            public long BuiltAt;
+            public int Losses;           // failed builds and lost captures of this source in a row before it
             public int Gen;
         }
 
@@ -210,10 +213,10 @@ namespace PadForge.Services
 
         /// <summary>The worker's wait after a turn. Its inputs each wake it:
         /// the phrase registry, Enabled, the Vosk store's state, the open
-        /// microphones, a pad's Bluetooth microphone lane and any row's
-        /// online state. Its due times: a source waiting out its build
-        /// backoff, an endpoint session not yet bridged to its pad (the 10 s
-        /// retry), a failed Vosk unpack's retry, and the capture-endpoint
+        /// microphones, a lost capture, a pad's Bluetooth microphone lane and
+        /// any row's online state. Its due times: a source waiting out its
+        /// build backoff, an endpoint session not yet bridged to its pad (the
+        /// 10 s retry), a failed Vosk unpack's retry, and the capture-endpoint
         /// answers a reconcile used, cached for 5 s
         /// (<see cref="PadMicSurfacesAsEndpoint"/>). With none, no
         /// timeout.</summary>
@@ -255,6 +258,40 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Tears down sessions whose source vanished, whose grammar is
+        /// stale or whose capture is lost. The source of a lost capture is
+        /// built again after a pause. Worker thread only.</summary>
+        private void RetireSessions(int gen)
+        {
+            // Mutation under the lock, the work outside it: Build can take
+            // real time (engine creation, WASAPI open), and the tee, the
+            // listen gate, and recognition dispatch all contend this lock.
+            List<Session> retire = new();
+            lock (_sessionsLock)
+            {
+                foreach (var key in _sessions.Keys.ToList())
+                {
+                    var ses = _sessions[key];
+                    if (!_lastDesired.Contains(key) || ses.Gen != gen || ses.Lost)
+                    {
+                        retire.Add(ses);
+                        _sessions.Remove(key);
+                    }
+                }
+            }
+            foreach (var ses in retire)
+            {
+                TearDown(ses, ses.Lost ? "capture lost" : "retired");
+                if (!ses.Lost) continue;
+                int losses = ses.Losses;
+                _buildBackoff[ses.Key] = (Environment.TickCount64 + EndpointCapture.RetryPauseMs(ref losses, ses.BuiltAt), losses);
+            }
+            // An unplugged microphone loses its capture before its source goes.
+            // Plugged in again, it is built at once.
+            foreach (var key in _buildBackoff.Keys.ToList())
+                if (!_lastDesired.Contains(key)) _buildBackoff.Remove(key);
+        }
+
         /// <summary>Reconciles sessions against the microphones that should
         /// be listening. Grammar or registry changes bump the generation and
         /// every session rebuilds through a full stop-swap-start, the only
@@ -284,27 +321,7 @@ namespace PadForge.Services
                     _lastDesired.Clear();
                     foreach (var d in desired) _lastDesired.Add(d.Key);
 
-                    // Tear down sessions whose source vanished or whose
-                    // grammar is stale. Mutation under the lock, the work
-                    // outside it: Build can take real time (engine creation,
-                    // WASAPI open), and the tee, the listen gate, and
-                    // recognition dispatch all contend this lock.
-                    List<Session> retire = new();
-                    lock (_sessionsLock)
-                    {
-                        foreach (var key in _sessions.Keys.ToList())
-                        {
-                            var ses = _sessions[key];
-                            bool still = desired.Any(d => d.Key == key);
-                            if (!still || ses.Gen != gen)
-                            {
-                                retire.Add(ses);
-                                _sessions.Remove(key);
-                            }
-                        }
-                    }
-                    foreach (var ses in retire)
-                        TearDown(ses, "retired");
+                    RetireSessions(gen);
                     foreach (var d in desired)
                     {
                         bool have;
@@ -320,6 +337,8 @@ namespace PadForge.Services
                             _buildBackoff[d.Key] = (Environment.TickCount64 + delay, fails);
                             continue;
                         }
+                        ses.BuiltAt = Environment.TickCount64;
+                        ses.Losses = bo.Fails;
                         _buildBackoff.Remove(d.Key);
                         lock (_sessionsLock) _sessions[d.Key] = ses;
                     }
@@ -876,7 +895,7 @@ namespace PadForge.Services
         }
 
         // Uncompressed endpoint capture, downmixed and resampled to 16 kHz mono.
-        private static IWaveIn OpenEndpointCapture(string endpointId, Session ses)
+        private IWaveIn OpenEndpointCapture(string endpointId, Session ses)
         {
             try
             {
@@ -889,15 +908,19 @@ namespace PadForge.Services
             catch { return null; }
         }
 
-        private static IWaveIn StartCapture(MMDevice dev, Session ses)
+        private IWaveIn StartCapture(MMDevice dev, Session ses)
         {
             string name = dev.FriendlyName;
-            return StartEndpointCapture(new WasapiCapture(dev), ses.Sink,
-                () => Environment.TickCount64 < Volatile.Read(ref ses.MuteProducersUntilTicks), name);
+            return StartSessionCapture(new EndpointCapture(dev), ses, name);
         }
 
+        private IWaveIn StartSessionCapture(IWaveIn cap, Session ses, string name)
+            => StartEndpointCapture(cap, ses.Sink,
+                () => Environment.TickCount64 < Volatile.Read(ref ses.MuteProducersUntilTicks), name,
+                () => { ses.Lost = true; Wake(); });
+
         internal static IWaveIn StartEndpointCapture(IWaveIn cap, IVoicePcmSink sink,
-            Func<bool> producerMuted, string endpointName)
+            Func<bool> producerMuted, string endpointName, Action lost = null)
         {
             if (cap == null) return null;
             bool started = false;
@@ -962,6 +985,16 @@ namespace PadForge.Services
                     pos -= frames;
                     if (pos < 0) pos = 0;
                     if (n > 0) { capBytesOut += n; sink.Write(outBuf[..n]); }
+                };
+                // Windows ends the stream with an error when the microphone
+                // takes another format or goes away, and when the audio
+                // service stops. A stream that TearDown ends brings none.
+                // This runs on the capture's own thread.
+                cap.RecordingStopped += (_, a) =>
+                {
+                    if (a.Exception == null) return;
+                    Engine.SdlDiagLog.WriteLine("VOICE capture lost: " + endpointName + ": " + a.Exception.Message);
+                    lost?.Invoke();
                 };
                 cap.StartRecording();
                 started = true;

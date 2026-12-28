@@ -412,6 +412,13 @@ namespace PadForge.Common.Input
                 // device rumble pump merges them via max() at write time.
                 if (!hasGameRumble && MacroRumbleOverrides[padIndex].IsActive)
                     hasGameRumble = true;
+                // A macro's trigger rumble is an override of its own and needs the
+                // timer as much. The triggers of a DualSense and of a Flydigi Apex
+                // pad, and the motors of a DualShock 4 that folds trigger rumble
+                // into them, take it only in a dispatcher pass, and the pass after
+                // it ends writes the stop.
+                if (!hasGameRumble && MacroTriggerRumbleOverrides[padIndex].IsActive)
+                    hasGameRumble = true;
                 // A steering at-lock trigger-vibration pulse (#94 ch.2) likewise needs the
                 // dispatcher's timer alive so the momentary block reaches the trigger
                 // actuators when nothing else is driving the slot.
@@ -481,7 +488,7 @@ namespace PadForge.Common.Input
             new (bool, bool, int)[MaxPads];
 
         // Scratch for RefreshSonyPokeCfg's share-group build (250 ms
-        // cadence, refresh thread only): Sony-vendor instance guids and
+        // cadence, refresh thread only): Sony-vendor and Flydigi Apex guids and
         // per-guid slot masks. Reused to keep the refresh allocation-free.
         private readonly System.Collections.Generic.HashSet<Guid> _sonyGuidScratch = new();
         private readonly System.Collections.Generic.Dictionary<Guid, int> _sonyGuidSlotMask = new();
@@ -584,7 +591,10 @@ namespace PadForge.Common.Input
                     foreach (var ud in devicesForMask.Items)
                     {
                         if (ud == null) continue;
-                        if (ud.VendorId != 0x054C) continue; // Sony VID
+                        // A Flydigi Apex pad's triggers have one writer too, and it
+                        // gives them the trigger rumble of every slot the pad is on.
+                        if (ud.VendorId != 0x054C // Sony VID
+                            && UserEffectsDispatcher.TriggerEffectPadOf(ud.InstanceGuid)?.MovesTriggers != true) continue;
                         if (ud.InstanceGuid == Guid.Empty) continue;
                         _sonyGuidScratch.Add(ud.InstanceGuid);
                         if (TouchpadPulseService.IsSonyRumblePad(ud))
@@ -623,7 +633,7 @@ namespace PadForge.Common.Input
                 }
 
                 // Second pass, same lock: per-guid slot masks for the
-                // Sony devices collected above.
+                // devices collected above.
                 for (int i = 0; i < settings.Items.Count; i++)
                 {
                     var us = settings.Items[i];
@@ -642,9 +652,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Pure fold, extracted for the tests: a slot's share
-        /// mask is the union of the slot masks of every Sony device
-        /// assigned to it (self bit included via the device's own row).
-        /// Slots with no Sony assignment keep 0 and the poke loop falls
+        /// mask is the union of the slot masks of every Sony device and
+        /// Flydigi Apex assigned to it (self bit included via the device's
+        /// own row). Slots with neither keep 0 and the poke loop falls
         /// back to their own bit.</summary>
         internal static void FoldShareMasks(
             System.Collections.Generic.Dictionary<Guid, int> guidSlotMasks,
@@ -665,7 +675,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Pure group-need decision, extracted for the tests
         /// (owner facts, 2026-07-20): a slot is poked with the OR of
-        /// need across its share group; a slot with no Sony share group
+        /// need across its share group. A slot with no share group
         /// falls back to its own bit.</summary>
         internal static (bool game, bool audio) GroupNeed(
             int needGameMask, int needAudioMask, int shareMask, int padIndex)

@@ -146,6 +146,11 @@ namespace PadForge.Tests
             ["engine.TriggerAxes"] = (Constant, null),
             ["engine.PendingRecordingSave"] = (Constant, null),
             ["engine.PendingRecordingToggle"] = (Constant, null),
+            // The lock that holds the engine's pass off while a tick writes a
+            // macro: the same object for as long as PadForge runs.
+            ["engine.EnterMenuPublication"] = (Constant, null),
+            ["engine.MenuPublicationScope"] = (Constant, null),
+            ["engine.MenuPublicationSync"] = (Constant, null),
 
             // Read in the methods the sections call.
             ["SettingsManager.FindDeviceByInstanceGuid"] = (Live, new[] { "_recordingMacro != null" }),

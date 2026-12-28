@@ -242,6 +242,7 @@
                          away. -->
                     <Style x:Key="MiniTypeButtonActiveStyle" TargetType="Button">
                         <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
@@ -970,6 +971,7 @@
                 <Setter Property="FontSize" Value="13"/>
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
@@ -1021,6 +1023,7 @@
                 <Setter Property="VerticalContentAlignment" Value="Center"/>
                 <Setter Property="Foreground" Value="{DynamicResource SubRowTextBrush}"/>
                 <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
@@ -1117,6 +1120,7 @@
                 <Setter Property="Background" Value="Transparent"/>
                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                 <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ToggleButton">
@@ -1605,9 +1609,16 @@
                 is a 1px neutral stroke (Resources/DefaultFocusVisualStyle.xaml,
                 KeyboardFocusBorderColorBrush). Replace it with an ember ring
                 on the same mechanism: every Wpf.Ui control binds
-                DefaultControlFocusVisualStyle via DynamicResource, and the
-                system FocusVisualStyleKey alias catches plain controls, so
-                overriding both keys here retargets keyboard focus app-wide.
+                DefaultControlFocusVisualStyle via DynamicResource, so that
+                key retargets them all. The system FocusVisualStyleKey
+                reaches only a control whose Windows look sets no mark, such
+                as a slider or a link. Windows' look for a button, a check
+                box, a radio button, a list item, a tab or a combo box sets a
+                dashed line, which wins over the system key. So a style of
+                the app's own for one of these, with a template of its own
+                and no Wpf.Ui style under it, names the mark itself:
+                DefaultControlFocusVisualStyle, or InsideFocusVisual where a
+                ring outside the control would be cut.
                 EmberHotBrush is a theme pair (EmberTheme.ApplyAccent deepens
                 it on light), so the ring holds contrast on both grounds.
                 Focus visuals draw only on keyboard/tab focus, never on click.
@@ -1629,6 +1640,26 @@
             </Style>
             <Style x:Key="DefaultControlFocusVisualStyle" BasedOn="{StaticResource EmberFocusVisual}"/>
             <Style x:Key="{x:Static SystemParameters.FocusVisualStyleKey}" BasedOn="{StaticResource EmberFocusVisual}"/>
+            <!-- The same ring drawn inside its control: for a row as wide as
+                 the list or the card that clips it, and for a control that
+                 clips itself. What clips a control clips its focus mark
+                 too. The ring runs even with corners of 8 and stays inside
+                 corners of up to 12. -->
+            <Style x:Key="InsideFocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle
+                                Margin="2"
+                                RadiusX="6"
+                                RadiusY="6"
+                                SnapsToDevicePixels="True"
+                                Stroke="{DynamicResource EmberHotBrush}"
+                                StrokeThickness="1.5"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
             <!-- Menus (the typography pass of 2026-11-17): a ContextMenu is a
                  popup root that inherits nothing from the window, and

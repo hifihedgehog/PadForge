@@ -391,6 +391,9 @@ namespace PadForge
             Views.PadPage.InputService = _inputService;
             _deviceService = new DeviceService(_viewModel, _settingsService);
             _inputService.DeviceAssignments = _deviceService;
+            // The engine has a slot's type and settings before it can build
+            // the slot's controller.
+            _deviceService.SlotStarting += _inputService.SyncSlotToEngine;
             // A Bluetooth enumerator Windows cannot load is said here whatever
             // restarted the radio. Read once as well: the startup's driver
             // update can end before this window is made.
@@ -498,7 +501,9 @@ namespace PadForge
             };
             _viewModel.Settings.ReloadRequested += (s, e) =>
             {
-                _settingsService.Reload();
+                // The file can have more controllers. None is made before all of
+                // it is read.
+                using (_inputService.HoldCreates()) _settingsService.Reload();
                 // The file can have fewer controllers.
                 _inputService.EndHoldsOfMissingControllers();
                 // Reload replaces the global macro store wholesale, and the
@@ -8404,7 +8409,7 @@ namespace PadForge
                 // leave mine alone" on the paste side.
                 var macroData = new List<MacroData>(padVm.Macros.Count);
                 foreach (var m in padVm.Macros)
-                    macroData.Add(SettingsService.BuildMacroDataForMacro(m, padVm.PadIndex));
+                    macroData.Add(SettingsService.BuildMacroDataForMacro(m, padVm.PadIndex, padVm.OutputType));
                 ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macroData.ToArray(), padVm.SlotMenus());
 
                 // Bundle EVERY device's PadSetting on the source slot so
@@ -8681,7 +8686,7 @@ namespace PadForge
         /// clipboard.</summary>
         internal static string CopiedMacroText(PadViewModel padVm, MacroItem macro)
         {
-            var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex);
+            var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex, padVm.OutputType);
             string text = SettingsService.SerializeMacrosToClipboard(new[] { data }, padVm.SlotMenus());
             s_copiedMacro = (text, padVm.SlotMenus()?.ToList());
             return text;
@@ -8896,7 +8901,7 @@ namespace PadForge
             var clones = new List<MacroItem>();
             foreach (var macro in source.Macros.ToList())
             {
-                var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex);
+                var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex, source.OutputType);
                 var clone = SettingsService.LoadMacroFromData(data, padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId);
                 clone.PadIndex = padVm.PadIndex;
                 if (clone.PairId != 0)

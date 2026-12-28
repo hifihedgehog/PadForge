@@ -12,6 +12,7 @@ using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
+using PadForge.Engine.Touchpad;
 using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
@@ -311,6 +312,30 @@ namespace PadForge.Tests
             public PadViewModel Pad;
         }
 
+        /// <summary>Turns every gesture of the device's touchpads on for the
+        /// slot, since the lists offer a gesture only where its switch is
+        /// on.</summary>
+        private static void TurnGesturesOn(UserDevice ud, int slot)
+        {
+            var setting = new UserSetting { InstanceGuid = ud.InstanceGuid, MapTo = slot };
+            setting.SetPadSetting(new PadSetting
+            {
+                TouchpadSettings = Enumerable.Range(0, ud.CapTouchpadCount).Select(touchpad => new TouchpadSettingsEntry
+                {
+                    DeviceGuid = ud.InstanceGuid.ToString(), TouchpadIndex = touchpad,
+                    Settings = new TouchpadGestureSettings
+                    {
+                        Enabled = true, EnableTouchSpots = true, EnableTaps = true, EnableLongPress = true,
+                        EnableFourWaySwipes = true, EnableEightWaySwipes = true, EnableRadialZones = true,
+                        EnableShapeGestures = true, EnableTwoFingerSwipes = true, EnablePinchSpread = true,
+                        EnableRotate = true, EnableThreeFingerGestures = true, EnableFourFingerGestures = true,
+                        EnableFiveFingerGestures = true,
+                    },
+                }).ToArray(),
+            });
+            SettingsManager.UserSettings.Items.Add(setting);
+        }
+
         /// <summary>The slot's picker lists as the app builds them, once for
         /// each device.</summary>
         private static List<Populated> PopulateEachDevice()
@@ -325,6 +350,7 @@ namespace PadForge.Tests
                 var svc = new InputService(vm) { SettingsService = new SettingsService(vm) };
                 var pad = vm.Pads[0];
                 pad.OutputType = VirtualControllerType.PlayStation;
+                if (ud.HasTouchpad) TurnGesturesOn(ud, pad.PadIndex);
                 typeof(InputService).GetMethod("PopulateAvailableInputs", BindingFlags.Instance | BindingFlags.NonPublic)
                     .Invoke(svc, new object[] { pad, ud });
                 result.Add(new Populated { Device = ud, Pad = pad });

@@ -145,6 +145,7 @@
                                 <Setter Property="VerticalContentAlignment" Value="Center"/>
                                 <Setter Property="Margin" Value="0"/>
                                 <Setter Property="MinHeight" Value="0"/>
+                                <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListBoxItem">

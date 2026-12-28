@@ -389,7 +389,7 @@ public sealed class SteeringCueReleaseTests : IDisposable
     }
 
     /// <summary>The command a Flydigi pad's right trigger was sent last.</summary>
-    static FlydigiTriggerCommand? Shown(FlydigiApexSession session)
+    internal static FlydigiTriggerCommand? Shown(FlydigiApexSession session)
     {
         object side = typeof(FlydigiTriggerEngine).GetField("_right", Instance)!.GetValue(session.Triggers)!;
         return (FlydigiTriggerCommand?)side.GetType().GetField("Last")!.GetValue(side);

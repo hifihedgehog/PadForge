@@ -140,6 +140,44 @@ namespace PadForge.Tests
             Assert.Contains(string.Format(Strings.Instance.Macro_DeviceAxis_Format, 1), step.DisplayText, StringComparison.Ordinal);
         });
 
+        /// <summary>A repeat paced by the stick that fires its macro speeds up
+        /// with the push on every controller. A gamepad counts up as positive
+        /// and an Extended controller as negative, and the device's own axis is
+        /// at its low end for both.</summary>
+        [Theory]
+        [InlineData(false, MacroAxisDirection.Positive)]
+        [InlineData(true, MacroAxisDirection.Negative)]
+        public void ARepeatPacedByItsOwnStick_SpeedsUpWithThePush(bool extended, MacroAxisDirection up)
+        {
+            var step = Step(axis: 1);
+            step.PressureScaledRate = true;
+            var macro = new MacroItem
+            {
+                IsEnabled = false,
+                TriggerAxisTargets = new[] { MacroAxisTarget.LeftStickY },
+                TriggerAxisDirections = new[] { up },
+            };
+            var engine = new InputManager();
+            if (extended)
+            {
+                var pad = RawHidState.Create(6, 16, 1);
+                engine.EvaluateSlotMacrosExtended(ref pad, new[] { macro });
+            }
+            else
+            {
+                var pad = new Gamepad();
+                engine.EvaluateSlotMacros(ref pad, new[] { macro });
+            }
+            float Pressure(int y)
+            {
+                _device.InputState.Axis[1] = y;
+                return (float)typeof(InputManager).GetMethod("ReadTurboPressure", Any).Invoke(engine, new object[] { macro, step });
+            }
+            Assert.Equal(1f, Pressure(Low));
+            Assert.Equal(0f, Pressure(Middle));
+            Assert.Equal(0f, Pressure(High));
+        }
+
         // ── Where it rests ──
 
         /// <summary>A step pushes nothing while its axis is where it lay when

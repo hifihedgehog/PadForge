@@ -141,6 +141,45 @@ public sealed class SoundLoopEndTests : IDisposable
         Assert.Equal(0.25f, Heard());
     }
 
+    /// <summary>A mode that changes in the middle of a pass comes after that
+    /// pass has looked for loops to end. The old mode's loop ends all the same,
+    /// and the loop that the new mode's run starts plays on. It ended one pass
+    /// later before, as if it were the old one.</summary>
+    [Theory]
+    [InlineData(MacroTriggerMode.Always, false, 0.25f)]
+    [InlineData(MacroTriggerMode.Always, true, 0.25f)]
+    [InlineData(MacroTriggerMode.OnPress, false, 0f)]
+    [InlineData(MacroTriggerMode.OnPress, true, 0f)]
+    public void AnotherFireModeDuringAPass_EndsTheOldLoopAlone(MacroTriggerMode to, bool extended, float heard)
+    {
+        static MacroAction Step(MacroActionType type) => new() { Type = type, DurationMs = 60000 };
+        var im = new InputManager();
+        var macro = Macro(MacroTriggerMode.WhileHeld, MacroRepeatMode.Once, extended, Loop(), Step(MacroActionType.Delay));
+        im.MacroSnapshots[Slot] = [macro];
+        Pass(im, held: false, extended);
+        Pass(im, held: true, extended);
+        Assert.Equal(0.25f, Heard());
+
+        var stopwatch = InputManager.MacroStopwatchSink;
+        try
+        {
+            // The macro before it changes the mode with its first step.
+            InputManager.MacroStopwatchSink = _ => macro.TriggerMode = to;
+            im.MacroSnapshots[Slot] =
+            [
+                Macro(MacroTriggerMode.Always, MacroRepeatMode.Once, extended, Step(MacroActionType.Stopwatch), Step(MacroActionType.Delay)),
+                macro,
+            ];
+            for (int i = 0; i < 4; i++) Pass(im, held: true, extended);
+        }
+        finally
+        {
+            InputManager.MacroStopwatchSink = stopwatch;
+        }
+        Assert.Equal(to, macro.TriggerMode);
+        Assert.Equal(heard, Heard());
+    }
+
     /// <summary>With background polling off the passes stop while another
     /// window has the focus, and no pass sees the release there. The keys the
     /// macros hold go up at that moment, and a loop that a held trigger or an

@@ -137,13 +137,14 @@ namespace PadForge.Common.Input
             public int PadLen = ReportLen;
             // System-audio passthrough (the "mirror", same option DualSense uses):
             // when AudioPassthroughEnabled is set for this Wii device, a
-            // WasapiLoopbackCapture of the chosen endpoint is added to MacroMixer
+            // loopback capture of the chosen endpoint is added to MacroMixer
             // so the speaker plays system audio. Reconciled each pass from
             // AudioPassthroughService.PassthroughConfigProvider (covers all devices
             // in the slot, Wii included).
             public bool MirrorOn;
             public string MirrorSourceId = "";   // "" = system default endpoint
-            public WasapiLoopbackCapture MirrorCapture;
+            public string MirrorEndpointId;      // the output the mirror opened
+            public EndpointCapture MirrorCapture;
             public ISampleProvider MirrorInput;   // the provider added to MacroMixer
         }
 
@@ -467,6 +468,8 @@ namespace PadForge.Common.Input
             var provider = AudioPassthroughService.PassthroughConfigProvider;
             List<Sink> live;
             lock (_lock) live = _suppressed ? new List<Sink>() : _sinks.ToList();
+            // Asked for once a pass, and only while a mirror of it is on.
+            var defaultOutput = new Lazy<string>(EndpointCapture.DefaultOutputId);
             foreach (var s in live)
             {
                 if (_suppressed) break;
@@ -480,7 +483,12 @@ namespace PadForge.Common.Input
                 }
                 catch { }
 
-                if (wantOn && (!s.MirrorOn || s.MirrorSourceId != wantSrc))
+                // The default output can be another one since the mirror opened it.
+                bool moved = wantOn && s.MirrorOn && wantSrc.Length == 0
+                    && defaultOutput.Value is { } id && id != s.MirrorEndpointId;
+                // Windows ends a capture when its output takes another format
+                // and when the audio service stops. The next pass opens it again.
+                if (wantOn && (!s.MirrorOn || moved || s.MirrorSourceId != wantSrc || s.MirrorCapture is { Lost: true }))
                 {
                     StopMirror(s);          // rebuild on a source change
                     // Re-check under the lock that a concurrent Shutdown has not
@@ -499,7 +507,7 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Opens a WasapiLoopbackCapture on the chosen render endpoint and
+        /// <summary>Opens a loopback capture on the chosen render endpoint and
         /// feeds it (resampled to the 48 kHz stereo mixer format) into the sink's
         /// MacroMixer, so the Wii speaker plays system audio. Best-effort: on any
         /// failure the mirror simply stays off.</summary>
@@ -514,8 +522,9 @@ namespace PadForge.Common.Input
                         ? en.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia)
                         : en.GetDevice(endpointId);
                 if (dev == null || dev.State != DeviceState.Active) { dev?.Dispose(); return; }
+                s.MirrorEndpointId = dev.ID;
 
-                var cap = new WasapiLoopbackCapture(dev);
+                var cap = new EndpointCapture(dev, loopback: true);
                 // ReadFully keeps the provider returning `count` (zero-filled) during
                 // silence so the mixer never drops it as a finished one-shot.
                 var buf = new BufferedWaveProvider(cap.WaveFormat)
@@ -529,7 +538,7 @@ namespace PadForge.Common.Input
                     try { if (e.BytesRecorded > 0) buf.AddSamples(e.Buffer, 0, e.BytesRecorded); } catch { }
                 };
                 cap.StartRecording();
-                dev.Dispose();   // WasapiLoopbackCapture holds its own device ref
+                dev.Dispose();   // the capture holds its own device ref
                 // Publish the capture to the sink IMMEDIATELY: from here on the
                 // catch -> StopMirror must be able to StopRecording/Dispose it. If
                 // the provider chain or AddMixerInput below throws (e.g. an

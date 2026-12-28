@@ -136,6 +136,7 @@
             <Setter Property="Foreground" Value="{DynamicResource SubRowTextBrush}"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
@@ -175,6 +176,7 @@
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -209,6 +211,7 @@
             <!-- The template does not use it. WPF's own style would take it
                  from the list, and a row that has left it logs an error. -->
             <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
@@ -3146,7 +3149,7 @@
                                                   AutomationProperties.Name="{Binding Devices_UsedBy, Source={x:Static strings:Strings.Instance}}">
                                         <ItemsControl.ItemsSource>
                                             <CompositeCollection>
-                                                <controls:ListLabel Style="{StaticResource DeviceLabel}" Margin="0,0,10,8" MinHeight="26"
+                                                <controls:ListLabel x:Name="BatchUsedByLabel" Style="{StaticResource DeviceLabel}" Margin="0,0,10,8" MinHeight="26"
                                                                     Padding="0,5,0,0"
                                                                     Text="{Binding Devices_UsedBy, Source={x:Static strings:Strings.Instance}}"/>
                                                 <CollectionContainer x:Name="BatchUsedByContainer"/>

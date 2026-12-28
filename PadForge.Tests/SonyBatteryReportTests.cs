@@ -126,13 +126,18 @@ namespace PadForge.Tests
             Assert.Equal(0, PackDs4(0, charging: true)[30]);
         }
 
-        /// <summary>The DualSense was always correct. It is the control: same
-        /// input, same slot battery, right offset all along.</summary>
+        /// <summary>The DualSense had the right byte all along. A pad of
+        /// Sony's reads 5, 15 and so on up to 95, and 100, and the virtual one
+        /// reads the same. Through 7.0.0 it read ten more below 95.</summary>
         [Theory]
         [InlineData((byte)0, 5)]
+        [InlineData((byte)5, 5)]
+        [InlineData((byte)15, 15)]
+        [InlineData((byte)45, 45)]
         [InlineData((byte)50, 55)]
+        [InlineData((byte)95, 95)]
         [InlineData((byte)100, 100)]
-        public void TheDualSenseLevelWasNeverWrong(byte percent, int expectedSdlPercent)
+        public void AVirtualDualSenseReadsWhatThePadReads(byte percent, int expectedSdlPercent)
         {
             var frame = PackDs5(percent, charging: false);
 
@@ -141,6 +146,33 @@ namespace PadForge.Tests
             Assert.Equal(0, status);            // discharging
             Assert.Equal(expectedSdlPercent, Math.Min(level * 10 + 5, 100));
             Assert.Equal(0x08, frame[Ds5ConnectByte]);   // USB cable
+        }
+
+        /// <summary>The presets without a packer give HIDMaestro a level in
+        /// each state. It takes a first state with a level of 0 for one of a
+        /// program that knows no battery and shows a full one, so an almost
+        /// empty pad starts at 1.</summary>
+        [Fact]
+        public void AnAlmostEmptyPadNeverStartsAsAFullOne()
+        {
+            var vc = Controller();
+            Assert.Equal(1, vc.BatteryLevelOf(5, charging: false));
+            Assert.Equal(0, vc.BatteryLevelOf(5, charging: false));
+            Assert.Equal(4, vc.BatteryLevelOf(45, charging: false));
+            Assert.Equal(0, vc.BatteryLevelOf(0, charging: false));
+
+            Assert.Equal(0, Controller().BatteryLevelOf(5, charging: true));
+            Assert.Equal(10, Controller().BatteryLevelOf(100, charging: false));
+            var charged = Controller();
+            Assert.Equal(6, charged.BatteryLevelOf(65, charging: false));
+            Assert.Equal(0, charged.BatteryLevelOf(5, charging: false));
+        }
+
+        /// <summary>A controller that is never connected.</summary>
+        private static HMaestroVirtualController Controller()
+        {
+            var shell = (HIDMaestro.HMContext)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(HIDMaestro.HMContext));
+            return new HMaestroVirtualController(shell, HMaestroProfileCatalog.GetProfileById("dualsense-bt"), VirtualControllerType.PlayStation);
         }
 
         /// <summary>Both packers write their battery where the reader looks,

@@ -109,6 +109,33 @@ namespace PadForge.Tests
             Assert.Equal(16384f / 65535f, R(any, a, 16384), 4);
         }
 
+        /// <summary>The direction of a trigger counts as the virtual controller
+        /// does, and the device's own axis counts a stick's Y down. An Xbox or
+        /// PlayStation controller counts it up, so a stick pushed up is the
+        /// lower half of the device's axis there. A stick's X counts one way
+        /// everywhere.</summary>
+        [Theory]
+        [InlineData(MacroAxisTarget.LeftStickY, 1, true)]
+        [InlineData(MacroAxisTarget.RightStickY, 4, true)]
+        [InlineData(MacroAxisTarget.LeftStickX, 0, false)]
+        [InlineData(MacroAxisTarget.RightStickX, 3, false)]
+        public void TheWayOfASlotTrigger_IsTheVirtualControllers(MacroAxisTarget stick, int axis, bool isY)
+        {
+            foreach (bool slotCountsYUp in new[] { true, false })
+            {
+                float Read(MacroAxisDirection way, int raw) => InputManager.ResolveTurboPressure01(
+                    new MacroItem { TriggerAxisTargets = new[] { stick }, TriggerAxisDirections = new[] { way } },
+                    Source(axis), raw, slotCountsYUp);
+                int positive = isY && slotCountsYUp ? 0 : 65535, negative = 65535 - positive;
+                Assert.Equal(1f, Read(MacroAxisDirection.Positive, positive), 3);
+                Assert.Equal(0f, Read(MacroAxisDirection.Positive, negative), 3);
+                Assert.Equal(1f, Read(MacroAxisDirection.Negative, negative), 3);
+                Assert.Equal(0f, Read(MacroAxisDirection.Negative, positive), 3);
+                Assert.Equal(0f, Read(MacroAxisDirection.Positive, 32768), 3);
+                Assert.Equal(0f, Read(MacroAxisDirection.Negative, 32768), 3);
+            }
+        }
+
         /// <summary>A pressure source that is not the trigger's axis keeps
         /// the shipped absolute read: a different axis index, a different
         /// device, no macro at all.</summary>

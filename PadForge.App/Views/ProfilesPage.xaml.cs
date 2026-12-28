@@ -330,10 +330,10 @@ namespace PadForge.Views
                 return;
             }
 
-            // Cancel any in-progress recording on another shortcut, and end
-            // one of another recorder.
+            // A recording on another shortcut ends as Stop ends it, since its
+            // row shows what it has recorded. So does one of another recorder.
             if (_recordingShortcut != null)
-                CancelRecording();
+                StopRecording();
             OneRecording.Begin(StopRecording);
 
             _recordingShortcut = shortcut;
@@ -378,6 +378,13 @@ namespace PadForge.Views
 
         private void StopRecording()
         {
+            // Clear ended it before the next tick, and what it cleared stays
+            // cleared.
+            if (_recordingShortcut is { IsRecording: false })
+            {
+                CancelRecording();
+                return;
+            }
             _recordTimer?.Stop();
             if (_recordingShortcut != null && _lastRecordedEntries != null && _lastRecordedEntries.Length > 0)
             {
@@ -404,6 +411,18 @@ namespace PadForge.Views
             _recordAxisBaselines = null;
             _recordWheel?.Dispose();
             _recordWheel = null;
+            ResumeShortcuts();
+        }
+
+        /// <summary>Lets the shortcuts answer again as a recording ends. The
+        /// engine looked at none of them meanwhile, and the buttons are mostly
+        /// still held. So every shortcut counts as held until the engine looks
+        /// again, and none runs before its buttons were let go once: not the
+        /// recorded one, and no other on some of the same buttons.</summary>
+        private void ResumeShortcuts()
+        {
+            foreach (var shortcut in SettingsManager.GlobalMacros ?? Array.Empty<GlobalMacroData>())
+                shortcut.WasTriggerActive = true;
             InputService?.SetSuppressGlobalMacros(false);
         }
 
@@ -581,7 +600,7 @@ namespace PadForge.Views
             _recordAxisBaselines = null;
             _recordWheel?.Dispose();
             _recordWheel = null;
-            InputService?.SetSuppressGlobalMacros(false);
+            ResumeShortcuts();
         }
     }
 }

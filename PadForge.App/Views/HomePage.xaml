@@ -67,6 +67,7 @@
             <Setter Property="Foreground" Value="{DynamicResource EmberInkBrush}"/>
             <Setter Property="ToolTip" Value="{Binding ControllerType_Xbox, Source={x:Static strings:Strings.Instance}}"/>
             <Setter Property="AutomationProperties.Name" Value="{Binding ControllerType_Xbox, Source={x:Static strings:Strings.Instance}}"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -204,9 +205,11 @@
             <Setter Property="Padding" Value="0"/>
         </Style>
 
-        <!-- The edge of the stage a card's picture stands on. -->
+        <!-- The edge of the stage a card's picture stands on. The stage
+             clips itself, so its focus ring is the one drawn inside. -->
         <Style x:Key="SlotStageEdge" TargetType="Border">
             <Setter Property="BorderBrush" Value="{DynamicResource SteelPaneLineBrush}"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Heat}" Value="Forging">
                     <Setter Property="BorderBrush" Value="{DynamicResource EmberRingSoftBrush}"/>
@@ -660,6 +663,7 @@
                                         <Setter Property="Background" Value="Transparent"/>
                                         <Setter Property="BorderBrush" Value="{DynamicResource SteelMarkBrush}"/>
                                         <Setter Property="ToolTip" Value="{Binding Dashboard_EngineFlame_Stopped, Source={x:Static strings:Strings.Instance}}"/>
+                                        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
                                         <Setter Property="Template">
                                             <Setter.Value>
                                                 <ControlTemplate TargetType="Button">

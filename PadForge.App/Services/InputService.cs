@@ -421,6 +421,13 @@ namespace PadForge.Services
         /// back on the other profile's device. Static and UI-thread-only for
         /// the same reason as <see cref="SuppressMappingEditPush"/>.</para></summary>
         internal static bool VmMappingsStale;
+
+        /// <summary>True while a profile or the settings file sets the pages up.
+        /// The macros come with it. Until they are here the engine runs the ones
+        /// of before under the type of before, so a page's new type turns none of
+        /// them (PadViewModel.OutputType).</summary>
+        internal static bool MacrosComeAnew => VmMappingsStale || s_createsHeld;
+        private static bool s_createsHeld;
         // Bounded retry ledger (round seven, R3): a released pass has no
         // natural next event (UpdatePadDeviceInfo is edge-driven), so a
         // release schedules one delayed re-poke, capped per ps epoch so a
@@ -549,6 +556,13 @@ namespace PadForge.Services
         // ── Macro trigger recording state ──
         private MacroItem _recordingMacro;
         private int _recordingPadIndex;
+        /// <summary>The macros whose trigger was held before the recording
+        /// began and has not been let go since. The recording holds none of
+        /// them back.</summary>
+        private HashSet<MacroItem> _heldBeforeRecording;
+        /// <summary>Whether the trigger that is recorded anew was held as its
+        /// recording began.</summary>
+        private bool _oldTriggerWasHeld;
         private ushort _recordedButtons;
         private uint[] _recordedCustomButtons;
         private Guid _recordingDeviceGuid;
@@ -962,19 +976,6 @@ namespace PadForge.Services
             // default snapshot also reflects the compacted layout.
             CompactSlotsForGaps();
 
-            // Sync each PadViewModel's shift-layer tab strip from the
-            // loaded MappingSet. PadViewModel constructors run before
-            // SettingsService loads PadForge.xml, so a slot that has saved
-            // ShiftActivators in the file shows up with just the Base tab
-            // until something triggers a rebuild (a profile apply, an
-            // activator add). Rebuild here so pre-existing layers show up
-            // on first display of the mapping list.
-            for (int i = 0; i < _mainVm.Pads.Count && i < SettingsManager.SlotMappingSets.Length; i++)
-            {
-                var slotMs = SettingsManager.SlotMappingSets[i];
-                _mainVm.Pads[i].RebuildLayerTabs(slotMs?.ShiftActivators);
-            }
-
             // Macro runtime state lives on objects the UI keeps across
             // engine restarts (audit 2026-07-25 rounds three and four,
             // C14/C22/R17). A stop leaves the last live sample AND any
@@ -1044,12 +1045,6 @@ namespace PadForge.Services
             PadForge.Common.Input.VoicePhraseRegistry.RegistryChanged += OnVoicePhraseRegistryChanged;
             // Twitch chat words (#555): the voice fan-out.
             PadForge.Common.Input.Twitch.ChatCommandRegistry.RegistryChanged += OnChatCommandRegistryChanged;
-            // A removed entry's button goes to the next one added, so what
-            // named it is cleared. Each is queued ahead of the fan-out above.
-            PadForge.Common.Input.Twitch.ChatCommandRegistry.ButtonFreed += OnChatWordFreed;
-            PadForge.Common.Input.VoicePhraseRegistry.ButtonFreed += OnVoicePhraseFreed;
-            PadForge.Common.Input.NfcTagRegistry.ButtonFreed += OnNfcTagFreed;
-            PadForge.Common.Input.HandheldButtonRegistry.ButtonFreed += OnHandheldButtonFreed;
             // Handheld hidden buttons (#343): same fan-out as NFC, plus the
             // hook keep-alive re-evaluation when a chord appears or a Learn
             // dialog arms a capture.
@@ -2329,40 +2324,7 @@ namespace PadForge.Services
             // the Step 2 gesture walk, so the SyncRoot walk and the per-call
             // Guid.ToString() must not run per poll.
             var touchpadGestureSnapshot = new ProviderSnapshot<(int, Guid, int), PadForge.Engine.Touchpad.TouchpadGestureSettings>(key =>
-            {
-                // Per (device, PAD). The pad index in the key SELECTS the
-                // entry, it does not merely partition the cache. Resolving
-                // per device here is why swipe haptics stayed device-wide
-                // while its card sat on a per-pad tab: the UI stored the
-                // toggle on the selected pad and the engine read whichever
-                // entry won across the device.
-                var (slotIndex, deviceGuid, padIdx) = key;
-                var settings = SettingsManager.UserSettings;
-                if (settings == null) return PadForge.Engine.Touchpad.TouchpadGestureSettings.Default();
-                PadSetting ps = null;
-                lock (settings.SyncRoot)
-                {
-                    for (int i = 0; i < settings.Items.Count; i++)
-                    {
-                        var us = settings.Items[i];
-                        if (us == null) continue;
-                        if (us.MapTo != slotIndex) continue;
-                        if (us.InstanceGuid != deviceGuid) continue;
-                        ps = us.GetPadSetting();
-                        break;
-                    }
-                }
-                var resolved = ps?.TouchpadSettings == null
-                    ? PadForge.Engine.Touchpad.TouchpadGestureSettings.Default()
-                    : PadForge.Engine.Touchpad.TouchpadGestureSettings.ResolveForPad(
-                        ps.TouchpadSettings, deviceGuid.ToString(), padIdx);
-                // Workshop imports self-arm (translator v14): an
-                // authoritative slot's referenced gesture descriptors turn
-                // their feature families on without a Touchpad group toggle
-                // (gate = user toggle OR referenced-by-mapping). Manual
-                // slots return unchanged, keeping the group authoritative.
-                return ApplyWorkshopGestureAutoArm(slotIndex, resolved);
-            });
+                ResolveTouchpadGestureSettingsForSlot(key.Item1, key.Item2, key.Item3));
             _inputManager.TouchpadGestureSettingsProvider = (slotIndex, deviceGuid, padIdx) =>
                 touchpadGestureSnapshot.Get((slotIndex, deviceGuid, padIdx));
 
@@ -2751,10 +2713,6 @@ namespace PadForge.Services
             try { PadForge.Common.Input.NfcTagRegistry.RegistryChanged -= OnNfcTagRegistryChanged; } catch { }
             try { PadForge.Common.Input.VoicePhraseRegistry.RegistryChanged -= OnVoicePhraseRegistryChanged; } catch { }
             try { PadForge.Common.Input.Twitch.ChatCommandRegistry.RegistryChanged -= OnChatCommandRegistryChanged; } catch { }
-            try { PadForge.Common.Input.Twitch.ChatCommandRegistry.ButtonFreed -= OnChatWordFreed; } catch { }
-            try { PadForge.Common.Input.VoicePhraseRegistry.ButtonFreed -= OnVoicePhraseFreed; } catch { }
-            try { PadForge.Common.Input.NfcTagRegistry.ButtonFreed -= OnNfcTagFreed; } catch { }
-            try { PadForge.Common.Input.HandheldButtonRegistry.ButtonFreed -= OnHandheldButtonFreed; } catch { }
             try { PadForge.Common.Input.HandheldButtonRegistry.RegistryChanged -= OnHandheldRegistryChanged; } catch { }
             try { PadForge.Common.Input.Peripherals.LearnedKeyMaps.Changed -= OnLearnedKeyMapsChanged; } catch { }
             try { PadForge.Common.Input.Peripherals.KeyboardProfileBackups.Changed -= OnKeyboardProfileBackupsChanged; } catch { }
@@ -7670,30 +7628,7 @@ namespace PadForge.Services
                 var padVm = _mainVm.Pads[i];
 
                 // Sync output type and per-slot config to engine (always, even when no device is selected).
-                if (_inputManager != null && i < InputManager.MaxPads)
-                {
-                    // Each slot array is written only when its value
-                    // changed, so the engine sees a write only then.
-                    if (_inputManager.SlotControllerTypes[i] != padVm.OutputType)
-                        _inputManager.SlotControllerTypes[i] = padVm.OutputType;
-                    if (!string.Equals(_inputManager.SlotProfileIds[i], padVm.ProfileId, StringComparison.Ordinal))
-                        _inputManager.SlotProfileIds[i] = padVm.ProfileId;
-                    SyncExtendedConfigToSlot(i, padVm);
-                    if (!ReferenceEquals(_inputManager._midiConfigs[i], padVm.MidiConfig))
-                        _inputManager._midiConfigs[i] = padVm.MidiConfig;
-                    if (!ReferenceEquals(_inputManager._kbmConfigs[i], padVm.KbmConfig))
-                        _inputManager._kbmConfigs[i] = padVm.KbmConfig;
-                    if (!ReferenceEquals(_inputManager._deviceSlotConfigs[i], padVm.DeviceConfig))
-                        _inputManager._deviceSlotConfigs[i] = padVm.DeviceConfig;
-                    // Per-(slot, device) lighting configs — source of
-                    // truth for the dispatcher's per-device synthesis and
-                    // macro lightbar fan-out. Mirroring is a reference
-                    // copy (shared dictionary instance), so config edits
-                    // on the UI thread are visible to the polling thread
-                    // without an extra sync step.
-                    if (!ReferenceEquals(_inputManager._perDeviceSlotConfigs[i], padVm.PerDeviceSlotConfigs))
-                        _inputManager._perDeviceSlotConfigs[i] = padVm.PerDeviceSlotConfigs;
-                }
+                SyncSlotToEngine(i);
 
                 if (SettingsManager.SlotCreated[i] && (padVm.AudioRumbleEnabled || padVm.AudioRumbleTriggersEnabled))
                     anyAudioRumble = true;
@@ -7742,6 +7677,72 @@ namespace PadForge.Services
             {
                 _lastAudioRumbleAnyEnabled = anyAudioRumble;
                 SyncAudioBassDetector();
+            }
+        }
+
+        /// <summary>Gives the engine what it builds and runs a slot's controller
+        /// with, as its page has it: the type, the preset, the Extended layout
+        /// and the settings of its kind. Each UI pass does it for every slot. A
+        /// slot that starts, or gets a device, needs it before the engine can
+        /// find it (<see cref="DeviceService.SlotStarting"/>): the engine runs
+        /// many passes between two UI passes, and would build the controller this
+        /// number had last.</summary>
+        internal void SyncSlotToEngine(int i)
+        {
+            if (_inputManager == null || i < 0 || i >= InputManager.MaxPads || i >= _mainVm.Pads.Count) return;
+            var padVm = _mainVm.Pads[i];
+            // Each slot array is written only when its value
+            // changed, so the engine sees a write only then.
+            if (_inputManager.SlotControllerTypes[i] != padVm.OutputType)
+                _inputManager.SlotControllerTypes[i] = padVm.OutputType;
+            if (!string.Equals(_inputManager.SlotProfileIds[i], padVm.ProfileId, StringComparison.Ordinal))
+                _inputManager.SlotProfileIds[i] = padVm.ProfileId;
+            SyncExtendedConfigToSlot(i, padVm);
+            if (!ReferenceEquals(_inputManager._midiConfigs[i], padVm.MidiConfig))
+                _inputManager._midiConfigs[i] = padVm.MidiConfig;
+            if (!ReferenceEquals(_inputManager._kbmConfigs[i], padVm.KbmConfig))
+                _inputManager._kbmConfigs[i] = padVm.KbmConfig;
+            if (!ReferenceEquals(_inputManager._deviceSlotConfigs[i], padVm.DeviceConfig))
+                _inputManager._deviceSlotConfigs[i] = padVm.DeviceConfig;
+            // Per-(slot, device) lighting configs: the source of
+            // truth for the dispatcher's per-device synthesis and
+            // macro lightbar fan-out. Mirroring is a reference
+            // copy (shared dictionary instance), so config edits
+            // on the UI thread are visible to the polling thread
+            // without an extra sync step.
+            if (!ReferenceEquals(_inputManager._perDeviceSlotConfigs[i], padVm.PerDeviceSlotConfigs))
+                _inputManager._perDeviceSlotConfigs[i] = padVm.PerDeviceSlotConfigs;
+        }
+
+        /// <summary>Holds new virtual controllers off until the result is
+        /// disposed, which gives the engine every slot
+        /// (<see cref="SyncSlotToEngine"/>) with its macros and lets the creates
+        /// go on, in one hold of the pass. A profile and the settings file switch slots on,
+        /// assign their devices and set their types and settings one after
+        /// another. The engine would find a slot halfway and build what the
+        /// number had before. Null without an engine, and inside another
+        /// hold.</summary>
+        internal IDisposable HoldCreates()
+        {
+            if (_inputManager is not { SlotsChanging: false } engine) return null;
+            using (EnterMenuEdit()) engine.SlotsChanging = true;
+            s_createsHeld = true;
+            return new CreateHold(this, engine);
+        }
+
+        private sealed class CreateHold(InputService input, InputManager engine) : IDisposable
+        {
+            public void Dispose()
+            {
+                using (EnterMenuEdit())
+                {
+                    try
+                    {
+                        for (int i = 0; i < InputManager.MaxPads; i++) input.SyncSlotToEngine(i);
+                        input.SyncMacroSnapshots();
+                    }
+                    finally { engine.SlotsChanging = s_createsHeld = false; }
+                }
             }
         }
 
@@ -8981,10 +8982,10 @@ namespace PadForge.Services
         /// exactly while the user aims. Mirrors InputManager's
         /// _triggerRouteCfg / _mirrorEngageCfg 250 ms snapshots; a user edit
         /// propagating within a quarter second is imperceptible by that same
-        /// house standard. ConcurrentDictionary keeps the occasional
-        /// UI-thread caller (picker builds) safe; growth is bounded by
-        /// (device, slot) pairs. Instances are created per engine start in
-        /// the wiring block and dropped with the providers on stop.</summary>
+        /// house standard. ConcurrentDictionary keeps a caller on another
+        /// thread safe. Growth is bounded by (device, slot) pairs. Instances
+        /// are created per engine start in the wiring block and dropped with
+        /// the providers on stop.</summary>
         private sealed class ProviderSnapshot<TKey, TValue>
         {
             private readonly System.Collections.Concurrent.ConcurrentDictionary<TKey, (long Tick, TValue Value)> _map = new();
@@ -9041,6 +9042,48 @@ namespace PadForge.Services
             }
             return PadForge.Engine.Touchpad.TouchpadGestureAutoArm.Apply(
                 resolved, set, macroDescriptors);
+        }
+
+        /// <summary>Resolves the touchpad gesture settings of one (slot,
+        /// device, pad) straight from the active profile's PadSetting. The
+        /// runtime provider asks it through its 250 ms snapshot. The
+        /// mapping-picker build asks it directly: the engine's gesture walk
+        /// keeps the snapshot warm, so a list rebuilt in the same turn as a
+        /// Touchpad switch would still read the settings from before it.
+        /// Returns Default() when nothing is stored.</summary>
+        private PadForge.Engine.Touchpad.TouchpadGestureSettings ResolveTouchpadGestureSettingsForSlot(
+            int slotIndex, System.Guid deviceGuid, int padIdx)
+        {
+            // Per (device, PAD). The pad index SELECTS the entry. Resolving
+            // per device here is why swipe haptics stayed device-wide while
+            // its card sat on a per-pad tab: the UI stored the toggle on the
+            // selected pad and the engine read whichever entry won across
+            // the device.
+            var settings = SettingsManager.UserSettings;
+            if (settings == null) return PadForge.Engine.Touchpad.TouchpadGestureSettings.Default();
+            PadSetting ps = null;
+            lock (settings.SyncRoot)
+            {
+                for (int i = 0; i < settings.Items.Count; i++)
+                {
+                    var us = settings.Items[i];
+                    if (us == null) continue;
+                    if (us.MapTo != slotIndex) continue;
+                    if (us.InstanceGuid != deviceGuid) continue;
+                    ps = us.GetPadSetting();
+                    break;
+                }
+            }
+            var resolved = ps?.TouchpadSettings == null
+                ? PadForge.Engine.Touchpad.TouchpadGestureSettings.Default()
+                : PadForge.Engine.Touchpad.TouchpadGestureSettings.ResolveForPad(
+                    ps.TouchpadSettings, deviceGuid.ToString(), padIdx);
+            // Workshop imports self-arm (translator v14): an authoritative
+            // slot's referenced gesture descriptors turn their feature
+            // families on without a Touchpad group toggle (gate = user
+            // toggle OR referenced-by-mapping). Manual slots return
+            // unchanged, keeping the group authoritative.
+            return ApplyWorkshopGestureAutoArm(slotIndex, resolved);
         }
 
         /// <summary>Resolves the per-(slot, device) mouse-gesture settings
@@ -9203,18 +9246,16 @@ namespace PadForge.Services
                 string key = g.ToString().ToLowerInvariant();
                 string label = ResolveDeviceLabel(g.ToString());
 
-                // Per-pad gesture-settings provider: gates which gesture
+                // Per-pad gesture settings: gate which gesture
                 // categories appear in the dropdown per the user's
                 // Touchpad group toggles. Scoped to the slot whose picker
                 // is being populated so per-slot toggles drive per-slot
-                // dropdown contents. _inputManager is null pre-engine-
-                // start so guard for that case.
-                System.Func<int, PadForge.Engine.Touchpad.TouchpadGestureSettings> tpSettingsForPad = null;
-                if (_inputManager?.TouchpadGestureSettingsProvider != null)
-                {
-                    int slot = padVm.PadIndex;
-                    tpSettingsForPad = padIdx => _inputManager.TouchpadGestureSettingsProvider(slot, g, padIdx);
-                }
+                // dropdown contents. Engine-independent, like the mouse
+                // gestures below: with the engine stopped the dropdown
+                // still follows the toggles.
+                int slot = padVm.PadIndex;
+                System.Func<int, PadForge.Engine.Touchpad.TouchpadGestureSettings> tpSettingsForPad =
+                    padIdx => ResolveTouchpadGestureSettingsForSlot(slot, g, padIdx);
 
                 // Engine-independent: resolve straight from PadSetting so the
                 // picker reflects the checked gesture buttons whether or not
@@ -9301,13 +9342,10 @@ namespace PadForge.Services
                             // Touchpad group toggles same as the in-box list.
                             // "InBoxOnly" mode hides custom; disabled pads
                             // contribute nothing.
-                            var ps = tpSettingsForPad?.Invoke(padIdx);
-                            if (ps != null)
-                            {
-                                if (!ps.Enabled) continue;
-                                if (string.Equals(ps.Mode, "InBoxOnly", System.StringComparison.OrdinalIgnoreCase))
-                                    continue;
-                            }
+                            var ps = tpSettingsForPad(padIdx);
+                            if (!ps.Enabled) continue;
+                            if (string.Equals(ps.Mode, "InBoxOnly", System.StringComparison.OrdinalIgnoreCase))
+                                continue;
                             // Display pad number is 1-based (matches the in-box
                             // gesture prefix in MappingDisplayResolver and the
                             // Devices previews); the Descriptor below stays 0-based.
@@ -11489,15 +11527,40 @@ namespace PadForge.Services
             return _macrosOfOffSlot;
         }
 
+        /// <summary>True from a profile's load until the engine has its
+        /// macros.</summary>
+        private bool _macrosOfNewProfile;
+
         /// <summary>A macro the engine did not read until now starts anew: one
         /// whose controller was off meanwhile still holds the place its run
-        /// was cut off at.</summary>
-        internal static void ForgetRunsOfNewcomers(MacroItem[] before, MacroItem[] now)
+        /// was cut off at. One of a profile just loaded
+        /// (<paramref name="ofNewProfile"/>) that switches the profile itself
+        /// waits for a new press. The button that loaded the profile is mostly
+        /// still held, and that one press went on to a third profile or straight
+        /// back.</summary>
+        internal static void ForgetRunsOfNewcomers(MacroItem[] before, MacroItem[] now, bool ofNewProfile = false)
         {
             if (now == null) return;
             foreach (var macro in now)
-                if (macro != null && (before == null || Array.IndexOf(before, macro) < 0)) macro.ForgetRun();
+            {
+                if (macro == null || (before != null && Array.IndexOf(before, macro) >= 0)) continue;
+                macro.ForgetRun();
+                if (ofNewProfile && SwitchesProfileAtAPress(macro)) macro.WaitForRelease();
+            }
         }
+
+        /// <summary>Whether the macro loads another profile when an input is
+        /// pressed. On Release is left out: On Press in one profile and On
+        /// Release in the other keep a profile for as long as a button is held.
+        /// So is a formula on no input at all. A device that is connected, a
+        /// game's telemetry or a value a program set can choose the next profile
+        /// as soon as this one is there.</summary>
+        private static bool SwitchesProfileAtAPress(MacroItem macro)
+            => macro.TriggerMode != MacroTriggerMode.OnRelease
+                && (macro.TriggerMode != MacroTriggerMode.CustomExpression
+                    || macro.TriggerExpressionVariables.Any(letter => letter?.Source is MacroTriggerSource.InputDevice or MacroTriggerSource.OutputController))
+                && macro.Actions.Any(step => step is { Type: MacroActionType.ProfileShortcut,
+                    ProfileShortcutMode: SwitchProfileMode.Specific or SwitchProfileMode.Next or SwitchProfileMode.Previous });
 
         /// <summary>
         /// Pushes the current macro lists from PadViewModels to the engine's
@@ -11528,7 +11591,7 @@ namespace PadForge.Services
                 MacroItem[] snapshot = SameMacros(before, macros) ? before : TakeMacroSnapshot(macros);
                 if (!ReferenceEquals(before, snapshot))
                 {
-                    ForgetRunsOfNewcomers(before, snapshot);
+                    ForgetRunsOfNewcomers(before, snapshot, _macrosOfNewProfile);
                     _inputManager.MacroSnapshots[i] = snapshot;
                 }
 
@@ -11539,6 +11602,7 @@ namespace PadForge.Services
                     macroAudioDemandChanged = true;
                 }
             }
+            _macrosOfNewProfile = false;
             if (macroAudioDemandChanged)
                 AudioPassthroughService.Reconcile();
         }
@@ -12956,22 +13020,14 @@ namespace PadForge.Services
                 return;
 
             _audioBassDetector = new AudioBassDetector();
-
-            if (_audioBassDetector.Start())
-            {
-                _inputManager.AudioBassDetector = _audioBassDetector;
-                // Wire the dispatcher's peak provider — audio-to-lightbar
-                // pulls from the same capture as audio-rumble, but reads
-                // the pre-filter FullSpectrumPeak so the lightbar follows
-                // the full waveform regardless of bass-cutoff.
-                UserEffectsDispatcher.AudioPeakProvider =
-                    () => _audioBassDetector?.FullSpectrumPeak ?? 0f;
-            }
-            else
-            {
-                _audioBassDetector.Dispose();
-                _audioBassDetector = null;
-            }
+            _audioBassDetector.Start();
+            _inputManager.AudioBassDetector = _audioBassDetector;
+            // Wire the dispatcher's peak provider. Audio-to-lightbar
+            // pulls from the same capture as audio-rumble, but reads
+            // the pre-filter FullSpectrumPeak so the lightbar follows
+            // the full waveform regardless of bass-cutoff.
+            UserEffectsDispatcher.AudioPeakProvider =
+                () => _audioBassDetector?.FullSpectrumPeak ?? 0f;
         }
 
         private void StopAudioBassDetector()
@@ -21160,14 +21216,23 @@ namespace PadForge.Services
         private void FinalizeExpressionVariableInputDevice(Guid deviceGuid, int rawButton, string pov, MacroAxisTarget axis)
         {
             if (_recordingVariable == null) return;
+            // No pass finds the new input before the macro waits for its release.
+            using var hold = EnterMenuEdit();
             _recordingVariable.Source = MacroTriggerSource.InputDevice;
             _recordingVariable.DeviceGuid = deviceGuid;
             _recordingVariable.RawButton = rawButton;
             _recordingVariable.Pov = pov;
             _recordingVariable.AxisTarget = axis;
             _recordingVariable.OutputChannel = MacroOutputChannel.None;
+            MacroOfRecordedVariable()?.WaitForRelease();
             StopExpressionVariableRecording();
         }
+
+        /// <summary>The macro whose formula has the variable that is
+        /// recorded.</summary>
+        private MacroItem MacroOfRecordedVariable()
+            => MacrosOnDevicesOf(_recordingVariablePadIndex)
+                .Find(m => m.TriggerExpressionVariables?.Contains(_recordingVariable) == true);
 
         /// <summary>Scans the slot's current combined virtual controller output
         /// for a first detectable change since the recording-start baseline.
@@ -21237,12 +21302,15 @@ namespace PadForge.Services
         private void FinalizeExpressionVariableOutputChannel(MacroOutputChannel channel)
         {
             if (_recordingVariable == null) return;
+            // As for an input of a device.
+            using var hold = EnterMenuEdit();
             _recordingVariable.Source = MacroTriggerSource.OutputController;
             _recordingVariable.OutputChannel = channel;
             _recordingVariable.DeviceGuid = Guid.Empty;
             _recordingVariable.RawButton = -1;
             _recordingVariable.Pov = null;
             _recordingVariable.AxisTarget = MacroAxisTarget.None;
+            MacroOfRecordedVariable()?.WaitForRelease();
             StopExpressionVariableRecording();
         }
 
@@ -21261,6 +21329,9 @@ namespace PadForge.Services
 
             _recordingMacro = macro;
             _recordingPadIndex = padIndex;
+            _heldBeforeRecording = MacrosOnDevicesOf(padIndex).Where(m => m.TriggerIsHeld).ToHashSet();
+            _oldTriggerWasHeld = macro.TriggerIsHeld;
+            macro.WaitForRecording();
             _recordedButtons = 0;
             _recordedCustomButtons = new uint[4];
             _recordingDeviceGuid = Guid.Empty;
@@ -21309,6 +21380,21 @@ namespace PadForge.Services
             macro.IsRecordingTrigger = true;
         }
 
+        /// <summary>The macros that an input on a controller's devices can run:
+        /// its own, and those of another controller that has one of the
+        /// devices.</summary>
+        private List<MacroItem> MacrosOnDevicesOf(int padIndex)
+        {
+            var macros = new List<MacroItem>();
+            if (_mainVm == null) return macros;
+            var devices = SettingsManager.GetSettingsForSlot(padIndex)?.Select(s => s.InstanceGuid).ToHashSet();
+            foreach (var pad in _mainVm.Pads)
+                if (pad.PadIndex == padIndex || (devices?.Count > 0
+                    && SettingsManager.GetSettingsForSlot(pad.PadIndex)?.Exists(s => devices.Contains(s.InstanceGuid)) == true))
+                    macros.AddRange(pad.Macros.Where(m => m != null));
+            return macros;
+        }
+
         /// <summary>Recorded directions of the virtual controller's hats as
         /// entries of a trigger.</summary>
         private static IEnumerable<MacroItem.TriggerInputEntry> OutputHatEntries(HashSet<string> directions)
@@ -21328,10 +21414,10 @@ namespace PadForge.Services
             if (_recordingMacro == null)
                 return;
 
-            if (_recordedInputEntries?.Count > 0 || _recordedButtons != 0 || _recordedCustomButtons?.Any(w => w != 0) == true
-                || _recordedAxisTargets?.Count > 0 || _recordedPovs?.Count > 0)
-                WriteRecordedTrigger();
-            EndMacroTriggerRecording();
+            bool recorded = _recordedInputEntries?.Count > 0 || _recordedButtons != 0 || _recordedCustomButtons?.Any(w => w != 0) == true
+                || _recordedAxisTargets?.Count > 0 || _recordedPovs?.Count > 0;
+            if (recorded) WriteRecordedTrigger();
+            EndMacroTriggerRecording(goesOn: !recorded && _oldTriggerWasHeld);
         }
 
         /// <summary>Writes the recorded buttons, keys, axes, hats and controls
@@ -21446,8 +21532,19 @@ namespace PadForge.Services
         }
 
         /// <summary>Ends the session and lets go of what it held.</summary>
-        private void EndMacroTriggerRecording()
+        /// <param name="goesOn">Nothing was recorded, and the trigger was held
+        /// before, as one on a resting throttle is.</param>
+        private void EndMacroTriggerRecording(bool goesOn)
         {
+            // The recorded inputs are mostly still held, and they were pressed
+            // for the recording. The macro waits until they were let go, and so
+            // does every other one they hold.
+            foreach (var macro in MacrosOnDevicesOf(_recordingPadIndex))
+                if (macro.TriggerIsHeld && _heldBeforeRecording?.Contains(macro) != true) macro.WaitForRelease();
+            if (goesOn)
+                using (EnterMenuEdit()) _recordingMacro.GoOnAfterRecording();
+            else _recordingMacro.WaitForRelease();
+            _heldBeforeRecording = null;
             _recordingMacro.RecordingLiveText = "";
             _recordingMacro.IsRecordingTrigger = false;
             _recordingMacro = null;
@@ -21617,6 +21714,8 @@ namespace PadForge.Services
         {
             if (_recordingMacro == null || _inputManager == null)
                 return;
+
+            _heldBeforeRecording?.RemoveWhere(macro => !macro.TriggerIsHeld);
 
             if (_recordingPadIndex < 0 || _recordingPadIndex >= InputManager.MaxPads)
                 return;
@@ -22418,9 +22517,10 @@ namespace PadForge.Services
         }
 
         /// <summary>Ends what the macros of each controller that is gone still
-        /// hold or play, what a button toggled on it, and the resting grip its
-        /// motion is read against: it was deleted, or the profile applied or the
-        /// settings file read again has no controller at its number.</summary>
+        /// hold or play, what a button toggled on it, the layer switched on
+        /// there and its menus, and the resting grip its motion is read against:
+        /// it was deleted, or the profile applied or the settings file read again
+        /// has no controller at its number.</summary>
         internal void EndHoldsOfMissingControllers()
         {
             var gone = Enumerable.Range(0, InputManager.MaxPads).Where(i => !SettingsManager.SlotCreated[i]).ToList();
@@ -22429,6 +22529,10 @@ namespace PadForge.Services
                 {
                     InputManager.ForgetRestingGrips(i);
                     _inputManager?.EndHoldsOfMissingController(i);
+                    // The engine keeps both by number, so the next controller
+                    // there would start on a layer it never switched on.
+                    InputManager.ClearShiftRuntime(i);
+                    _inputManager?.ClearMenuRuntimeForSlot(i);
                 }
             foreach (int i in gone) SoundMacroService.EndSlot(i);
             // A light bar color stands in the lighting settings of a device.
@@ -22488,6 +22592,9 @@ namespace PadForge.Services
                     madeAnew[old] = made;
             using (EnterMenuEdit())
             {
+                // A trigger that waits for its release waits on.
+                foreach (var (old, made) in madeAnew)
+                    if (old.TriggerWait == 1) made.WaitForRelease();
                 SyncMacroSnapshots();
                 _inputManager?.HandHoldsOver(madeAnew);
 
@@ -22947,6 +23054,11 @@ namespace PadForge.Services
             // from the Automation pipe or a dialog with the timer parked too.
             RequestUiPass();
 
+            // No controller is made before the profile is whole. While the
+            // slots close up, the engine has each one at its new number
+            // already (MoveControllers).
+            using var creates = _compactingSlots ? null : HoldCreates();
+
             _settingsService?.InvalidateAssignmentSnapshot();
 
             // A profile changes which devices are mapped, so the device
@@ -23006,6 +23118,9 @@ namespace PadForge.Services
             // Atomic swap on the InputManager so the polling thread
             // never sees a half-built catalog mid-tick.
             ApplyProfileTouchpadGestures(profile);
+
+            // Which way each controller's stick Y counts before.
+            var wentDown = _mainVm.Pads.Select(pad => SettingsService.StickYGoesDown(pad.OutputType)).ToArray();
 
             // ── Apply topology (if present in profile) ──
             if (profile.SlotCreated != null)
@@ -23380,7 +23495,19 @@ namespace PadForge.Services
             // after the Extended configs above so each macro rebuilds with
             // the correct per-pad button style and count.
             if (profile.Macros != null)
+            {
                 _settingsService?.LoadMacros(profile.Macros, keepSounds: _compactingSlots);
+                // While the slots close up they are the macros of before.
+                if (!_compactingSlots) _macrosOfNewProfile = true;
+            }
+            else
+            {
+                // The ones that stay turn with their controller's type, as after
+                // a change by hand (PadViewModel.OutputType).
+                for (int i = 0; i < wentDown.Length; i++)
+                    if (SettingsService.StickYGoesDown(_mainVm.Pads[i].OutputType) != wentDown[i])
+                        foreach (var macro in _mainVm.Pads[i].Macros) macro.TurnStickYDirections();
+            }
 
             // The head tracking service toggles ride profiles with a
             // no-opinion default: a non-null leg sets the toggle through the
@@ -23995,11 +24122,21 @@ namespace PadForge.Services
 
                 for (int i = 0; i < _mainVm.Pads.Count; i++)
                 {
+                    // The rebuilt sets have no layers. A mapping list left on
+                    // a layer of the outgoing profile would write its rows
+                    // under that layer's name into the default's set.
+                    var slotMs = sets != null && i < sets.Length ? sets[i] : null;
+                    _mainVm.Pads[i].RebuildLayerTabs(slotMs?.ShiftActivators);
                     RefreshMappingsToViewModel(_mainVm.Pads[i]);
                     PopulateAvailableInputs(_mainVm.Pads[i],
                         _mainVm.Pads[i].SelectedMappedDevice is { } sel && sel.InstanceGuid != Guid.Empty
                             ? FindUserDevice(sel.InstanceGuid)
                             : null);
+                    // As in ApplyProfile: these cards hold parts of the set.
+                    _mainVm.Pads[i].ReloadMenus();
+                    _mainVm.Pads[i].ReloadRumbleAudio();
+                    _mainVm.Pads[i].ReloadSocd();
+                    _mainVm.Pads[i].ReloadKeepAwake();
                 }
             }
             finally { VmMappingsStale = false; }

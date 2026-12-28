@@ -94,7 +94,7 @@ macros: 9
   macro HoldVcButton HoldForMs | Long press ButtonY (Paddle3) | btns=0x0000 in=[Gamepad Paddle3] hold=500ms layer=Base target=0x8000
   macro HoldVcButton HoldForMs | Long press LeftShoulder (Paddle3) | btns=0x0000 in=[Gamepad Paddle3] hold=500ms layer=Base target=0x0100
   macro HoldVcButton HoldForMs | Long press ButtonY (Paddle2) | btns=0x0000 in=[Gamepad Paddle2] hold=500ms layer=Layer_3725174032_1 target=0x8000
-report: v26 rows:x32+k3 macros:9 menus:0 layers:2 clean:51 partial:2 skipped:0 errors:0
+report: v26 rows:x32+k3 macros:9 menus:0 layers:2 clean:53 partial:0 skipped:0 errors:0
   Clean RowEmitted @ Default/gyro/group 24 (gyro_to_mouse) => KbmMouseX <- Gyro Yaw
   Clean RowEmitted @ Default/gyro/group 24 (gyro_to_mouse) => KbmMouseY <- Gyro Pitch
   Clean MacroEmitted @ Default/joystick/group 6 (joystick_move)/click/Double_Press => Double press LeftThumbButton <- Gamepad LeftStick

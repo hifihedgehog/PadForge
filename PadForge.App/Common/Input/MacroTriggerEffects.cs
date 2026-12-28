@@ -30,8 +30,12 @@ namespace PadForge.Common.Input
             /// <summary>The macro that plays it, or null when none is
             /// named.</summary>
             public object Holder;
+            /// <summary>Its place in the order in which the effects of all
+            /// slots began. The last one has the highest.</summary>
+            public long Began;
         }
 
+        private static long s_began;
         private readonly object _lock = new();
         private volatile int _slot;
         private Entry _left, _right;
@@ -77,16 +81,21 @@ namespace PadForge.Common.Input
             if (changed) Changed?.Invoke(_slot);
         }
 
-        // Caller holds the lock. True when the side's program changed.
+        // Caller holds the lock. True when the side's program changed, or when
+        // what was held until stopped got a time.
         private static bool Set(ref Entry entry, byte[] block, long untilMs, object owner, object holder)
         {
             if (entry != null && entry.Owner == owner && block.AsSpan(0, 11).SequenceEqual(entry.Block.AsSpan(0, 11)))
             {
+                // A hold that ends at a time now needs the writer awake for its
+                // end.
+                bool endsNow = entry.UntilMs == long.MaxValue && untilMs != long.MaxValue;
                 entry.UntilMs = untilMs;
                 entry.Holder = holder;
-                return false;
+                return endsNow;
             }
             entry = new Entry { Block = (byte[])block.Clone(), UntilMs = untilMs, Owner = owner, Holder = holder };
+            entry.Began = System.Threading.Interlocked.Increment(ref s_began);
             return true;
         }
 
@@ -183,8 +192,14 @@ namespace PadForge.Common.Input
         /// <summary>Copies of the blocks live at <paramref name="nowMs"/>,
         /// null for a side with none. An effect past its time ends here.</summary>
         public void Read(long nowMs, out byte[] left, out byte[] right)
+            => Read(nowMs, out left, out right, out _, out _);
+
+        /// <summary>The same with the place of each in the order in which the
+        /// effects of all slots began, 0 for a side with none.</summary>
+        internal void Read(long nowMs, out byte[] left, out byte[] right, out long leftBegan, out long rightBegan)
         {
             left = right = null;
+            leftBegan = rightBegan = 0;
             if (!_any) return;
             bool expired = false;
             lock (_lock)
@@ -192,8 +207,8 @@ namespace PadForge.Common.Input
                 if (_right != null && nowMs >= _right.UntilMs) { _right = null; expired = true; }
                 if (_left != null && nowMs >= _left.UntilMs) { _left = null; expired = true; }
                 if (expired) Recount();
-                if (_right != null) right = (byte[])_right.Block.Clone();
-                if (_left != null) left = (byte[])_left.Block.Clone();
+                if (_right != null) (right, rightBegan) = ((byte[])_right.Block.Clone(), _right.Began);
+                if (_left != null) (left, leftBegan) = ((byte[])_left.Block.Clone(), _left.Began);
             }
             if (expired) Changed?.Invoke(_slot);
         }

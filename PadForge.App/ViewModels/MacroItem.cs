@@ -203,8 +203,12 @@ namespace PadForge.ViewModels
                     // latch bits stopped the held outputs but left the sequence
                     // mid-flight, so re-enabling resumed at CurrentActionIndex
                     // and injected the remaining actions with no trigger press.
-                    // Mirrors the ViewModel-reachable half of the engine's
-                    // EndMacroRun (Step4b.EvaluateMacros.cs:1014).
+                    // A pass under way can write its run back after this. The
+                    // engine ends that one (InputManager.TakeFireModes). This
+                    // clears the run where no pass sees the macro off: with
+                    // the engine stopped, or off and on again between two
+                    // passes. No pass starts a run of a macro that is off, so
+                    // there is no new run to lose.
                     IsExecuting = false;
                     CurrentActionIndex = 0;
                     ComboResumeIndex = 0;
@@ -220,24 +224,36 @@ namespace PadForge.ViewModels
         internal void ForgetRun()
         {
             WasTriggerActive = false;
+            ClearRunState();
+            // The Toggle latches live on the steps, survive a stop as the
+            // run does, and ApplyMacroLatches sends them again on the
+            // first pass: a latched button, key, mouse button, axis or wheel
+            // came back with no input. Turning a macro off clears the same
+            // five.
+            if (Actions != null)
+                foreach (var action in Actions) action?.ClearVolatileLatches();
+            // The next pass takes the Fire Mode as a first one, not as a change.
+            EngineTriggerMode = null;
+        }
+
+        /// <summary>Clears the run and everything a Fire Mode arms: a press
+        /// chain, a hold, the Toggle mode's latch, the place at a Combo Break.
+        /// <see cref="WasTriggerActive"/> stays, since the button can still be
+        /// held.</summary>
+        internal void ClearRunState()
+        {
+            TriggerLastPressUtc = DateTime.MinValue;
+            TriggerPressStreak = 0;
             TriggerHoldStartUtc = DateTime.MinValue;
             TriggerHoldFired = false;
-            TriggerPressStreak = 0;
-            TriggerLastPressUtc = DateTime.MinValue;
             ToggleTriggerLatched = false;
             ToggleRawWasActive = false;
+            RunReleasedFireToCompletion = false;
             IsExecuting = false;
             CurrentActionIndex = 0;
             ComboResumeIndex = 0;
             AwaitReleaseAfterBreak = false;
-            RunReleasedFireToCompletion = false;
-            // The Toggle latches live on the steps, survive a stop as the
-            // fields above do, and ApplyMacroLatches sends them again on the
-            // first pass: a latched button, key, mouse button, axis or wheel
-            // came back with no input. Turning a macro off clears the same
-            // five.
-            if (Actions == null) return;
-            foreach (var action in Actions) action?.ClearVolatileLatches();
+            ReleaseLingerStartUtc = DateTime.MinValue;
         }
 
         // ─────────────────────────────────────────────
@@ -1821,7 +1837,7 @@ namespace PadForge.ViewModels
         /// credited to the new one (audit 2026-07-25 round four, R15), and the
         /// previous sample belonged to the old trigger, so swapping to one
         /// already held would otherwise read as a fresh observed edge (round
-        /// five, X15). Mirrors the TriggerMode setter's clears.
+        /// five, X15).
         ///
         /// <para>Extracted because the three legacy removal paths below change
         /// the trigger combo exactly as SetTriggerInputEntries does, and none of
@@ -2066,7 +2082,13 @@ namespace PadForge.ViewModels
         private MacroTriggerMode _triggerMode = MacroTriggerMode.OnPress;
 
         /// <summary>When to fire: on press, on release, while held, always, custom
-        /// expression, or after a continuous hold (<see cref="MacroTriggerMode.HoldForMs"/>).</summary>
+        /// expression, or after a continuous hold (<see cref="MacroTriggerMode.HoldForMs"/>).
+        /// The engine ends the run of the old mode itself, in its next pass
+        /// (InputManager.TakeFireModes). Nothing of a run is cleared here,
+        /// since a pass can fall at any point of this setter. A clear after the
+        /// store would take away the run that pass has just started, and one
+        /// before it would let the pass start the old mode's run again. The
+        /// steps would begin twice either way.</summary>
         public MacroTriggerMode TriggerMode
         {
             get => _triggerMode;
@@ -2074,35 +2096,6 @@ namespace PadForge.ViewModels
             {
                 if (SetProperty(ref _triggerMode, value))
                 {
-                    // Audit 2026-07-18: the evaluator reads this SAME
-                    // object live, so a mode switch must void every
-                    // transient the old mode armed. An armed SinglePress
-                    // timestamp otherwise fires DoublePress on its first
-                    // post-switch press, and a mid-hold switch keeps the
-                    // HoldForMs timer crediting the old mode's hold.
-                    TriggerLastPressUtc = DateTime.MinValue;
-                    TriggerPressStreak = 0;
-                    TriggerHoldStartUtc = DateTime.MinValue;
-                    TriggerHoldFired = false;
-                    RunReleasedFireToCompletion = false;
-                    // #238 Toggle: a mode switch drops the latch, same
-                    // transient-voiding contract as the lines above.
-                    ToggleTriggerLatched = false;
-                    ToggleRawWasActive = false;
-                    // ...and drops the RUN as well (audit 2026-07-24). The
-                    // lines above void what the old mode ARMED; without
-                    // this, what it STARTED outlived the switch. A latched
-                    // Toggle running an all-continuous sequence kept
-                    // IsExecuting through the change, and the new mode's
-                    // stop conditions never matched a run it did not begin
-                    // (a released OnPress never sees its own release edge),
-                    // so the actions asserted forever and no later press
-                    // could restart the macro. Ending the run is the same
-                    // contract the disable lane already applies.
-                    IsExecuting = false;
-                    CurrentActionIndex = 0;
-                    ComboResumeIndex = 0;
-                    AwaitReleaseAfterBreak = false;
                     OnPropertyChanged(nameof(IsNotAlwaysMode));
                     OnPropertyChanged(nameof(IsCustomExpressionMode));
                     OnPropertyChanged(nameof(ShowsHoldTimeRow));
@@ -2352,6 +2345,21 @@ namespace PadForge.ViewModels
         [System.Xml.Serialization.XmlIgnore]
         public DateTime LastEvaluatedUtc { get; set; } = DateTime.MinValue;
 
+        /// <summary>The Fire Mode the engine runs this macro under. Each pass
+        /// takes it from <see cref="TriggerMode"/> once and decides by it alone
+        /// (InputManager.TakeFireModes). Null before the first pass and while
+        /// the macro is off. Poll thread only. Never serialized.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        internal MacroTriggerMode? EngineTriggerMode { get; set; }
+
+        /// <summary>Set when the engine takes another Fire Mode, until it has
+        /// read the trigger under it (InputManager.TakeTriggerAsItIs), and when
+        /// a recording lets the old trigger go on
+        /// (<see cref="GoOnAfterRecording"/>). Written by the poll thread, or
+        /// while no pass runs. Never serialized.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        internal bool FireModeIsNew { get; set; }
+
         /// <summary>Transient timing state for
         /// <see cref="MacroTriggerMode.DoublePress"/>: the UTC time of the
         /// previous rising edge, or <see cref="DateTime.MinValue"/> when no
@@ -2535,6 +2543,24 @@ namespace PadForge.ViewModels
         /// <summary>Gets the direction for a trigger axis at the given index, defaulting to Any.</summary>
         public MacroAxisDirection GetAxisDirection(int index)
             => index >= 0 && index < _triggerAxisDirections.Length ? _triggerAxisDirections[index] : MacroAxisDirection.Any;
+
+        /// <summary>Turns the direction of every stick's Y among the trigger
+        /// axes, for a controller that counts its Y the other way, so the same
+        /// push still fires the macro.</summary>
+        internal void TurnStickYDirections()
+        {
+            if (_triggerAxisDirections.Length == 0) return;
+            var turned = (MacroAxisDirection[])_triggerAxisDirections.Clone();
+            for (int i = 0; i < turned.Length && i < _triggerAxisTargets.Length; i++)
+                if (_triggerAxisTargets[i] is MacroAxisTarget.LeftStickY or MacroAxisTarget.RightStickY)
+                    turned[i] = turned[i] switch
+                    {
+                        MacroAxisDirection.Positive => MacroAxisDirection.Negative,
+                        MacroAxisDirection.Negative => MacroAxisDirection.Positive,
+                        var any => any,
+                    };
+            TriggerAxisDirections = turned;
+        }
 
         /// <summary>
         /// UI-facing index for the first trigger axis direction (0=Any, 1=Positive, 2=Negative).
@@ -2942,6 +2968,49 @@ namespace PadForge.ViewModels
         /// pass clears this.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool AwaitReleaseAfterBreak { get; set; }
+
+        private int _triggerWait;
+
+        /// <summary>Whether the trigger counts as up, whatever is held: 2 while
+        /// it is recorded, then 1 until it was up once, and 0 after that. What
+        /// is pressed for a recording is no press of a trigger. Neither is the
+        /// press that loaded the profile, for a macro that would load another
+        /// one (InputService.ForgetRunsOfNewcomers). The window's
+        /// thread sets the 2 and the 1, and the poll thread takes the 1
+        /// back.</summary>
+        internal int TriggerWait => System.Threading.Volatile.Read(ref _triggerWait);
+
+        /// <summary>The trigger runs nothing while it is recorded.</summary>
+        internal void WaitForRecording() => System.Threading.Volatile.Write(ref _triggerWait, 2);
+
+        /// <summary>The trigger's next press is the first that counts. A
+        /// recording calls it once the trigger is written, so a pass that finds
+        /// the 1 finds the new trigger too.</summary>
+        internal void WaitForRelease() => System.Threading.Volatile.Write(ref _triggerWait, 1);
+
+        /// <summary>The trigger was up. A recording that has begun since keeps
+        /// its 2.</summary>
+        internal void EndWaitForRelease() => System.Threading.Interlocked.CompareExchange(ref _triggerWait, 0, 1);
+
+        /// <summary>A recording ended with nothing new, and the trigger was held
+        /// before it began. It counts again at once, and the next pass takes it
+        /// as it is, since nobody pressed it now. Called while no pass
+        /// runs.</summary>
+        internal void GoOnAfterRecording()
+        {
+            System.Threading.Volatile.Write(ref _triggerWait, 0);
+            FireModeIsNew = true;
+        }
+
+        /// <summary>The macro has forgotten the press that its wait began with
+        /// (InputManager.HeldByAPressThatCounts). Poll thread only. Never
+        /// serialized.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        internal bool PressIsForgotten { get; set; }
+
+        /// <summary>Whether the last pass found the trigger held.</summary>
+        internal bool TriggerIsHeld
+            => (EngineTriggerMode ?? TriggerMode) == MacroTriggerMode.Toggle ? ToggleRawWasActive : WasTriggerActive;
 
         // ─────────────────────────────────────────────
         //  Commands

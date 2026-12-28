@@ -8309,7 +8309,7 @@ namespace PadForge.SteamWorkshop.Translation
                 {
                     if (e.ReasonKey != TranslationReasons.RemoveLayerApproximated) continue;
                     if (!string.Equals(e.SourcePath, a.Path, StringComparison.Ordinal)) continue;
-                    e.Status = TranslationStatus.Clean;
+                    run.Report.ChangeStatus(e, TranslationStatus.Clean);
                     e.ReasonKey = TranslationReasons.ShiftLayerEmitted;
                     e.ReasonArgs = new List<string> { a.LayerName ?? a.LayerMask ?? "" };
                     e.Emitted = MacroEmit(a.LayerName ?? a.LayerMask, a.Descriptor);

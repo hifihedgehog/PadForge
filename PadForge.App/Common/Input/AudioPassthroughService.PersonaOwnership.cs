@@ -228,7 +228,7 @@ namespace PadForge.Common.Input
             if (container == Guid.Empty) return null;
             using var en = new MMDeviceEnumerator();
             foreach (var dev in en.EnumerateAudioEndPoints(DataFlow.Capture, DeviceState.Active))
-                if (GetEndpointContainerId(dev) == container) return new WasapiCapture(dev);
+                if (GetEndpointContainerId(dev) == container) return new EndpointCapture(dev);
             return null;
         }
 

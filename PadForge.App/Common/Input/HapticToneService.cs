@@ -596,6 +596,9 @@ namespace PadForge.Common.Input
         // stream. Same idea as the Wii speaker HangoverMs.
         private const int HangoverMs = 300;
 
+        // Above this amplitude a tick has content.
+        private const float AudibleAmp = 0.02f;
+
         // Joy-Con / Pro HD Rumble output report id (joycon-singer main_pc.cpp:62).
         private const byte JoyConRumbleReportId = 0x10;
         // Joy-Con subcommand (command) output report id (main_pc.cpp:92,105).
@@ -786,7 +789,8 @@ namespace PadForge.Common.Input
             // System-audio passthrough mirror (same option DualSense/Wii expose).
             public bool MirrorOn;
             public string MirrorSourceId = "";
-            public WasapiLoopbackCapture MirrorCapture;
+            public string MirrorEndpointId;      // the output the mirror opened
+            public EndpointCapture MirrorCapture;
             public ISampleProvider MirrorInput;
             public BufferedWaveProvider MirrorBuf;
 
@@ -1552,6 +1556,8 @@ namespace PadForge.Common.Input
             var provider = AudioPassthroughService.PassthroughConfigProvider;
             List<Sink> live;
             lock (_lock) live = _suppressed ? new List<Sink>() : _sinks.ToList();
+            // Asked for once a pass, and only while a mirror of it is on.
+            var defaultOutput = new Lazy<string>(EndpointCapture.DefaultOutputId);
             foreach (var s in live)
             {
                 if (_suppressed) break;
@@ -1565,7 +1571,12 @@ namespace PadForge.Common.Input
                 }
                 catch { }
 
-                if (wantOn && (!s.MirrorOn || s.MirrorSourceId != wantSrc))
+                // The default output can be another one since the mirror opened it.
+                bool moved = wantOn && s.MirrorOn && wantSrc.Length == 0
+                    && defaultOutput.Value is { } id && id != s.MirrorEndpointId;
+                // Windows ends a capture when its output takes another format
+                // and when the audio service stops. The next pass opens it again.
+                if (wantOn && (!s.MirrorOn || moved || s.MirrorSourceId != wantSrc || s.MirrorCapture is { Lost: true }))
                 {
                     StopMirror(s);
                     bool stillLive;
@@ -1587,8 +1598,9 @@ namespace PadForge.Common.Input
                         ? en.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia)
                         : en.GetDevice(endpointId);
                 if (dev == null || dev.State != DeviceState.Active) { dev?.Dispose(); return; }
+                s.MirrorEndpointId = dev.ID;
 
-                var cap = new WasapiLoopbackCapture(dev);
+                var cap = new EndpointCapture(dev, loopback: true);
                 var buf = new BufferedWaveProvider(cap.WaveFormat)
                 {
                     BufferDuration = TimeSpan.FromMilliseconds(500),
@@ -2515,6 +2527,22 @@ namespace PadForge.Common.Input
             return streaming;
         }
 
+        /// <summary>One tick of a sink's mono mix as a tone. Pure silence is not
+        /// analyzed, so an idle sink skips the autocorrelation. The reducer is
+        /// told of it, and the next sound starts with its own pitch and
+        /// loudness. Internal for the unit tests.</summary>
+        internal static (float ToneHz, float Amp) ReduceTick(HapticToneReducer reducer, float[] mono)
+        {
+            float peak = 0f;
+            for (int i = 0; i < SamplesPerTick; i++) { float a = mono[i]; if (a < 0f) a = -a; if (a > peak) peak = a; }
+            if (peak <= 0.002f)
+            {
+                reducer.Skip();
+                return (0f, 0f);
+            }
+            return reducer.Push(mono, SamplesPerTick);
+        }
+
         private static void StreamLoop(Sink s)
         {
             var monoF = new float[SamplesPerTick];
@@ -2681,6 +2709,7 @@ namespace PadForge.Common.Input
                         // caches it (no bleed). The mono mix is drained but unused; no
                         // beep is injected for haptic devices (see the Test button).
                         toneHz = s.TestHz; amp = 1.0f;
+                        s.Reducer.Skip();
                     }
                     else if (remoteActive)
                     {
@@ -2688,16 +2717,9 @@ namespace PadForge.Common.Input
                         // macro mix and shipped the pair; drive it straight to the
                         // encoder, same direct idiom as the test tone.
                         toneHz = remoteRequest.Hz; amp = remoteRequest.Amplitude;
+                        s.Reducer.Skip();
                     }
-                    else
-                    {
-                        // Cheap silence gate: an idle sink must not run the per-tick
-                        // frequency reduction (autocorrelation) on pure silence.
-                        float peak = 0f;
-                        for (int i = 0; i < SamplesPerTick; i++) { float a = monoF[i]; if (a < 0f) a = -a; if (a > peak) peak = a; }
-                        if (peak <= 0.002f) { toneHz = 0f; amp = 0f; }
-                        else { (toneHz, amp) = s.Reducer.Push(monoF, SamplesPerTick); }
-                    }
+                    else (toneHz, amp) = ReduceTick(s.Reducer, monoF);
 
                     // #202 high-tone filter, upstream of the family switch so
                     // every encoder sees the same filtered pair. Runs on the
@@ -2721,7 +2743,7 @@ namespace PadForge.Common.Input
                     if (!remoteActive)
                         amp *= Math.Clamp(SoundMacroService.GetSlotVolume(s.Slot) / 100f, 0f, 1f);
 
-                    bool audible = amp > 0.02f;
+                    bool audible = amp > AudibleAmp;
                     if (audible) s.LastContentMs = nowMs;
                     bool streaming = testActive || (nowMs - s.LastContentMs) < HangoverMs;
                     if (remoteActive) RemoteToneDispatchReady?.Invoke(s.DeviceGuid, remoteRequest);
@@ -2909,6 +2931,10 @@ namespace PadForge.Common.Input
             // pulse the same +6 dB gain (#621).
             if (streaming)
             {
+                // The stream runs on for up to 300 ms after a sound, and a sound
+                // that fades out leaves its pitch there at no loudness. The
+                // square would hold it at full strength, so it stops (0 Hz).
+                if (amp <= AudibleAmp) toneHz = 0f;
                 bool firstArm = !s.SteamOn;
                 bool pitchShift = firstArm || Math.Abs(toneHz - s.SteamLastFreq) > s.SteamLastFreq * 0.03f + 1f;
                 // Same 40 ms re-arm cap as the Triton path: a pitch-edge flood is
@@ -3075,6 +3101,8 @@ namespace PadForge.Common.Input
             // only, so amp just gates.
             if (streaming)
             {
+                // A sound that has faded out stops the square, as on the 2015 pad.
+                if (amp <= AudibleAmp) toneHz = 0f;
                 bool firstArm = !s.SteamOn;
                 bool pitchShift = firstArm || Math.Abs(toneHz - s.SteamLastFreq) > s.SteamLastFreq * 0.03f + 1f;
                 // Same 40 ms re-arm cap as the Triton/2015 paths (see those ticks).

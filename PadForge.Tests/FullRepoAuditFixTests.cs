@@ -123,7 +123,9 @@ namespace PadForge.Tests
 
             // Switch to DoublePress: the armed timestamp must die, or the
             // FIRST post-switch press would read as the second of a pair.
+            // The engine clears it in the pass that takes the new mode.
             m.TriggerMode = MacroTriggerMode.DoublePress;
+            Assert.Equal(0, Tick(im, macros, held: false));
             Assert.Equal(0, m.TriggerPressStreak);
             Assert.Equal(DateTime.MinValue, m.TriggerLastPressUtc);
             Assert.Equal(0, Tick(im, macros, held: true));   // press 1: arm only
@@ -132,10 +134,14 @@ namespace PadForge.Tests
         [Fact]
         public void TriggerModeSwitch_ClearsHoldTransients()
         {
+            var im = new InputManager();
             var m = Macro(MacroTriggerMode.HoldForMs, MacroRepeatMode.Once, 400, TriggerSet(1000));
+            var macros = new[] { m };
+            Tick(im, macros, held: false);   // the engine runs it as Hold For
             m.TriggerHoldStartUtc = DateTime.UtcNow;
             m.TriggerHoldFired = true;
             m.TriggerMode = MacroTriggerMode.OnPress;
+            Tick(im, macros, held: false);   // and takes the new mode
             Assert.Equal(DateTime.MinValue, m.TriggerHoldStartUtc);
             Assert.False(m.TriggerHoldFired);
         }

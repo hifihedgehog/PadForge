@@ -45,6 +45,12 @@ namespace PadForge.Views
                 if (e.NewValue is ViewModels.DashboardViewModel vm)
                     SlotsCollectionContainer.Collection = vm.SlotSummaries;
             };
+            // The cards are numbered each time their containers are made.
+            SlotsItemsControl.ItemContainerGenerator.StatusChanged += (_, _) =>
+            {
+                if (SlotsItemsControl.ItemContainerGenerator.Status == System.Windows.Controls.Primitives.GeneratorStatus.ContainersGenerated)
+                    NumberCards();
+            };
         }
 
         private int _renderTier;

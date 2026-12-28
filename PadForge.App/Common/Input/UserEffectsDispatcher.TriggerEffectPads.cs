@@ -14,13 +14,13 @@ namespace PadForge.Common.Input
     /// plays it as it can.
     ///
     /// <para>The order, first one present wins: a game's effect on the
-    /// slot's virtual DualSense, a game mod's hold (#529), a macro's
-    /// effect (#531), the Impulse Triggers levels as a vibration, the
-    /// steering lock's pulse and resistance (#94) on a trigger the
-    /// Adaptive Triggers group leaves off, and the Adaptive Triggers
-    /// group. A pad that does not move its triggers takes neither the
-    /// levels nor the steering lock's cues: Fold Trigger Rumble into Main
-    /// Motors and the lock's own rumble bring both to its motors. The
+    /// virtual DualSense, a game mod's hold (#529) and a macro's effect
+    /// (#531), each of any slot the pad is on, the Impulse Triggers levels as a
+    /// vibration, the steering lock's pulse and resistance (#94) on a
+    /// trigger the Adaptive Triggers group leaves off, and the Adaptive
+    /// Triggers group. A pad that does not move its triggers takes neither
+    /// the levels nor the steering lock's cues: Fold Trigger Rumble into
+    /// Main Motors and the lock's own rumble bring both to its motors. The
     /// first three come
     /// latched from <see cref="TryGetInboundTriggerEffects(int, Span{byte}, Span{byte}, out bool, out bool)"/>:
     /// a trigger effect is set once and holds until it is replaced, on
@@ -50,9 +50,9 @@ namespace PadForge.Common.Input
         /// silent game is taken for gone.</summary>
         private volatile bool _triggerPadHoldsExternal;
 
-        /// <summary>One bit per slot whose last pass saw such a pad, so a
-        /// game's trigger write wakes that slot's dispatcher and no
-        /// other's.</summary>
+        /// <summary>One bit per slot whose last pass drove such a pad, so a
+        /// game's trigger write wakes the dispatchers that may play it and no
+        /// other.</summary>
         private static int s_triggerPadSlots;
 
         /// <summary>The device's trigger effects, while its session or its
@@ -87,6 +87,8 @@ namespace PadForge.Common.Input
             Span<byte> left = stackalloc byte[11];
             Span<byte> right = stackalloc byte[11];
             TryGetInboundTriggerEffects(_padIndex, left, right, out bool haveLeft, out bool haveRight);
+            if (_groupSlotsMask != 1 << _padIndex)
+                TakeSharedTriggers(ud.InstanceGuid, nowMs, left, right, ref haveLeft, ref haveRight);
 
             // The Impulse Triggers levels, with the DualSense lane's linger:
             // a game drives the motor high and low between two passes, and
@@ -116,6 +118,50 @@ namespace PadForge.Common.Input
                 impulseLeft, leftLinger, steerVib, steerRes, devCfg, nowMs);
             return held;
         }
+
+        /// <summary>The effect that stands on a pad of several slots, for each
+        /// trigger: the one a game wrote last, as on a DualSense, which every
+        /// slot's pass-through lane writes. A game's off takes no other game's
+        /// effect away. A slot counts while its controller runs and until its
+        /// game is taken for gone, which its own pass may not have noted. Where
+        /// no game has an effect, the pad shows what a mod or a macro of any of
+        /// the slots holds (<see cref="SharedHold"/>).</summary>
+        private void TakeSharedTriggers(Guid device, long nowMs, Span<byte> left, Span<byte> right,
+            ref bool haveLeft, ref bool haveRight)
+        {
+            long leftAt = 0, rightAt = 0;
+            var settings = SettingsManager.UserSettings;
+            lock (settings.SyncRoot)
+            lock (s_externalStateLock)
+                foreach (var us in settings.Items)
+                {
+                    if (us == null || us.InstanceGuid != device
+                        || !_instances.TryGetValue(us.MapTo, out var there) || !there._ownsRecord
+                        || !s_externalState.TryGetValue(us.MapTo, out var st)
+                        || ExternalClaimHasLapsed(st.Newest, nowMs)) continue;
+                    haveLeft |= TakeNewer(st.LeftTrig, st.LeftTrigTick, ref leftAt, left);
+                    haveRight |= TakeNewer(st.RightTrig, st.RightTrigTick, ref rightAt, right);
+                }
+
+            // As on a DualSense, this slot's game keeps a trigger that it wrote
+            // a moment ago, also with an off.
+            if ((leftAt != 0 && rightAt != 0) || !SharedHold(device, out var held)) return;
+            var ov = FillFromModHold(GetActiveOverrides(_padIndex), held, isDs5: true).Overrides;
+            if (leftAt == 0 && ov.LeftTriggerEffect != null) haveLeft = ov.LeftTriggerEffect.AsSpan(0, 11).TryCopyTo(left);
+            if (rightAt == 0 && ov.RightTriggerEffect != null) haveRight = ov.RightTriggerEffect.AsSpan(0, 11).TryCopyTo(right);
+        }
+
+        private static bool TakeNewer(byte[] block, long at, ref long newest, Span<byte> into)
+        {
+            if (!IsEffect(block) || at <= newest) return false;
+            newest = at;
+            block.AsSpan(0, 11).CopyTo(into);
+            return true;
+        }
+
+        /// <summary>Whether a block names an effect and no off.</summary>
+        private static bool IsEffect(ReadOnlySpan<byte> block)
+            => block.Length >= 11 && block[0] != 0x00 && block[0] != 0x05;
 
         private static bool DriveTriggerSide(ITriggerEffectPad pad, TriggerSides sides, bool right,
             ReadOnlySpan<byte> inbound, bool have, byte impulse, bool linger,
@@ -152,7 +198,7 @@ namespace PadForge.Common.Input
             ReadOnlySpan<byte> inbound, bool have, long nowMs, out bool held)
         {
             held = false;
-            if (have && inbound.Length >= 11 && inbound[0] != 0x00 && inbound[0] != 0x05)
+            if (have && IsEffect(inbound))
             {
                 external[index] = true;
                 offSince[index] = 0;

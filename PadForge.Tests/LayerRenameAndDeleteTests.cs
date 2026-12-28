@@ -17,9 +17,11 @@ namespace PadForge.Tests
     /// They are keyed by the layer's mask, and a rename or a delete moved
     /// only the activators, rows, menus and macros. A renamed layer then
     /// fell back to Base's gyro activation and Base's colors, and a layer
-    /// added later under a deleted one's name took over its settings. Files
-    /// saved by those builds still hold such leftovers, so a new layer drops
-    /// the ones under its name, and a rename replaces them.</summary>
+    /// added later under a deleted one's name took over its settings. A
+    /// mapping list open on the layer also wrote its rows back under the old
+    /// name (LayerRowsLeaveWithTheLayerTests). Files saved by those builds
+    /// still hold such leftovers, so a new layer drops the settings and the
+    /// rows under its name, and a rename replaces them.</summary>
     [Collection("SettingsManagerStatics")]
     public class LayerRenameAndDeleteTests : IDisposable
     {
@@ -71,6 +73,8 @@ namespace PadForge.Tests
 
         private static ShiftActivator Layer(string mask) => new() { LayerMask = mask, LayerName = mask };
 
+        private static MappingRow Row(string mask, string target = "ButtonA") => new() { LayerMask = mask, Target = target };
+
         /// <summary>A device on <paramref name="slot"/> with the given gyro
         /// activation and key colors. The selected one's text is also the
         /// pad's, which the save pushes down: the pad must have a selected
@@ -110,17 +114,18 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The Shift Layer window's OK on a new name, in its order:
-        /// the activator takes the new mask, the rename runs everywhere,
-        /// every pad's tabs rebuild, the macros retag last, and the save
-        /// pushes the view models down.</summary>
+        /// <summary>The Shift Layer window's OK on a new name for a layer of
+        /// slot 0, in its order: the activator takes the new mask, the rename
+        /// runs everywhere and rebuilds the other pads' tabs, the page's own
+        /// tabs rebuild, the macros retag last, and the save pushes the view
+        /// models down.</summary>
         private static void Rename(MainViewModel vm, SettingsService ss, ShiftActivator renamed, string newMask)
         {
             string oldMask = renamed.LayerMask;
             renamed.LayerMask = newMask;
             renamed.LayerName = newMask;
-            PadForge.Views.PadPage.RenameMaskEverywhere(oldMask, newMask, renamed, vm.Pads);
-            RebuildTabs(vm);
+            PadForge.Views.PadPage.RenameLayer(vm.Pads[0], oldMask, renamed, vm.Pads);
+            vm.Pads[0].RebuildLayerTabs(SettingsManager.SlotMappingSets[0].ShiftActivators);
             PadForge.Views.PadPage.RetagMacrosEverywhere(vm.Pads, oldMask, newMask);
             ss.UpdatePadSettingsFromViewModels();
         }
@@ -201,10 +206,10 @@ namespace PadForge.Tests
             Assert.Equal(("Aim_Fire", "Aim_Fire_2"), (first, PadForge.Views.ShiftActivatorDialog.DeriveUniqueMask("Aim|Fire", taken)));
         }
 
-        /// <summary>Delete Layer on slot 0, in ConfirmAndDeleteLayer's order:
-        /// the delete, the tabs, then the save. Slot 0's devices lose the
-        /// layer's gyro activation and key colors, as the slot loses its
-        /// rows. Slot 1 keeps its own Shift1 and everything keyed to it.</summary>
+        /// <summary>Delete Layer on slot 0 as the page runs it, then the
+        /// save. Slot 0's devices lose the layer's gyro activation and key
+        /// colors, as the slot loses its rows. Slot 1 keeps its own Shift1
+        /// and everything keyed to it.</summary>
         [Fact]
         public void Delete_DropsTheLayersGyroActivationAndKeyColors_OnItsSlotOnly()
         {
@@ -215,8 +220,7 @@ namespace PadForge.Tests
             var other = Device(vm, 1, OtherSlotText, Colors, selected: true);
             RebuildTabs(vm);
 
-            PadForge.Views.PadPage.ExecuteLayerDelete(set0, set0.ShiftActivators[0], "Shift1", vm.Pads);
-            vm.Pads[0].RebuildLayerTabs(set0.ShiftActivators);
+            PadForge.Views.PadPage.DeleteLayer(vm.Pads[0], set0, set0.ShiftActivators[0], vm.Pads);
             ss.UpdatePadSettingsFromViewModels();
 
             // Positive control: the delete removed slot 0's activator.
@@ -254,12 +258,13 @@ namespace PadForge.Tests
             Assert.Equal((true, "Shift1"), (second.IsEnabled, second.LayerMask));
         }
 
-        /// <summary>Slot 0's devices hold settings under Aim, left there by a
-        /// build whose delete or rename did not take them along: slot 0 has
-        /// no Aim layer. Renaming Shift1 to Aim replaces them with Shift1's,
-        /// and drops one where Shift1 had none, so the layer follows Base as
-        /// it did before. Slot 1 has a live Aim layer beside its own Shift1:
-        /// both stay there, each with its settings.</summary>
+        /// <summary>Slot 0 has mapping rows under Aim and its devices hold
+        /// settings under Aim, left there by a build whose delete or rename
+        /// did not take them along: slot 0 has no Aim layer. Renaming Shift1
+        /// to Aim replaces them with Shift1's, and drops one where Shift1 had
+        /// none, so the layer follows Base as it did before. Slot 1 has a
+        /// live Aim layer beside its own Shift1: both stay there, each with
+        /// its rows and settings.</summary>
         [Fact]
         public void Rename_ReplacesALeftoverUnderTheNewName_ButNotALiveLayersSettings()
         {
@@ -271,9 +276,16 @@ namespace PadForge.Tests
             const string LiveText = "Shift1=Hold,All,Button 5;Aim=Toggle,Any,Button 6";
             const string LiveColors = "Aim>k09=0000FF|Shift1>k06=00FF00";
             var live = Device(vm, 1, LiveText, LiveColors, selected: true);
+            var own = Row("Shift1");
+            set0.Rows.AddRange(new[] { Row("Aim"), own, Row("Aim", "ButtonB") });
+            set1.Rows.AddRange(new[] { Row("Shift1"), Row("Aim") });
             RebuildTabs(vm);
 
             Rename(vm, ss, set0.ShiftActivators[0], "Aim");
+
+            Assert.Same(own, Assert.Single(set0.Rows));
+            Assert.Equal("Aim", own.LayerMask);
+            Assert.Equal(new[] { "Shift1", "Aim" }, set1.Rows.ConvertAll(r => r.LayerMask));
 
             Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3", selected.Setting.GyroActivation);
             Assert.Equal("Base=Hold,Any,Button 1;Aim=Toggle,All,Button 3", vm.Pads[0].GyroActivation);
@@ -329,15 +341,17 @@ namespace PadForge.Tests
             Assert.Equal(("Aim", "Aim"), (followed.LayerMask, followed.Actions[0].SwitchLayerMask));
         }
 
-        /// <summary>Slot 1 has a live Aim layer and no Shift1, and its device
-        /// keeps a leftover under Shift1 that a build whose delete left
-        /// settings behind wrote there. Renaming slot 0's Shift1 to Aim
-        /// leaves slot 1's settings as they are: the leftover does not become
-        /// its Aim layer's gyro activation or colors.</summary>
+        /// <summary>Slot 1 has a live Aim layer and no Shift1, and it and its
+        /// device keep a leftover under Shift1 that a build whose delete left
+        /// rows and settings behind wrote there. Renaming slot 0's Shift1 to
+        /// Aim leaves them as they are: the leftover does not become its Aim
+        /// layer's mapping, gyro activation or colors.</summary>
         [Fact]
         public void Rename_LeavesTheSettingsOfASlotWithoutTheLayer()
         {
-            var (vm, ss, set0, _) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Aim") });
+            var (vm, ss, set0, set1) = Slots(new[] { Layer("Shift1") }, new[] { Layer("Aim") });
+            set0.Rows.Add(Row("Shift1"));
+            set1.Rows.AddRange(new[] { Row("Aim"), Row("Shift1", "ButtonB") });
             var selected = Device(vm, 0, "Shift1=Toggle,All,Button 3", "Shift1>k06=00FF00", selected: true);
             const string LeftoverText = "Base=Hold,Any,Button 1;Shift1=Hold,Any,Button 9";
             const string LeftoverColors = "Shift1>k09=0000FF";
@@ -346,10 +360,12 @@ namespace PadForge.Tests
 
             Rename(vm, ss, set0.ShiftActivators[0], "Aim");
 
-            // Positive control: slot 0's settings followed the rename.
+            // Positive control: slot 0's row and settings followed the rename.
+            Assert.Equal("Aim", Assert.Single(set0.Rows).LayerMask);
             Assert.Equal("Aim=Toggle,All,Button 3", selected.Setting.GyroActivation);
             Assert.Equal(0x00FF00, KeyColor(selected.Config, "Aim", 0x06));
 
+            Assert.Equal(new[] { "Aim", "Shift1" }, set1.Rows.ConvertAll(r => r.LayerMask));
             Assert.Equal(LeftoverText, other.Setting.GyroActivation);
             Assert.Equal(LeftoverText, vm.Pads[1].GyroActivation);
             Assert.Equal(LeftoverColors, other.Config.KeyLighting);
@@ -488,13 +504,16 @@ namespace PadForge.Tests
         }
 
         /// <summary>Add Layer under a name no layer on the slot has drops the
-        /// settings a layer gone before left under it on the slot's devices,
-        /// so the new layer starts as empty as its rows. Slot 1's live layer
-        /// of the same name keeps its own.</summary>
+        /// mapping rows a layer gone before left under it on the slot, and
+        /// the settings it left on the slot's devices, so the new layer
+        /// starts empty. Slot 1's live layer of the same name keeps its
+        /// own.</summary>
         [Fact]
         public void AddLayer_DropsLeftoversUnderItsName_OnItsSlotOnly()
         {
-            var (vm, ss, set0, _) = Slots(Array.Empty<ShiftActivator>(), new[] { Layer("Shift 1") });
+            var (vm, ss, set0, set1) = Slots(Array.Empty<ShiftActivator>(), new[] { Layer("Shift 1") });
+            set0.Rows.AddRange(new[] { Row("Base"), Row("Shift 1") });
+            set1.Rows.Add(Row("Shift 1"));
             set0.WorkshopGyroActivation = "Shift 1=Hold,Any,Button 7";
             var selected = Device(vm, 0, "Base=Hold,Any,Button 1;Shift 1=Hold,Any,Button 9",
                 "Base>k04=FF0000|Shift 1>k09=0000FF", selected: true);
@@ -507,6 +526,8 @@ namespace PadForge.Tests
             ss.UpdatePadSettingsFromViewModels();
 
             Assert.Same(added, Assert.Single(set0.ShiftActivators));
+            Assert.Equal("Base", Assert.Single(set0.Rows).LayerMask);
+            Assert.Equal("Shift 1", Assert.Single(set1.Rows).LayerMask);
             Assert.Equal("Base=Hold,Any,Button 1", selected.Setting.GyroActivation);
             Assert.Equal("Base=Hold,Any,Button 1", vm.Pads[0].GyroActivation);
             Assert.Equal("", set0.WorkshopGyroActivation);
@@ -518,21 +539,23 @@ namespace PadForge.Tests
         }
 
         /// <summary>A Cycle activator's ring can hold a layer that has no
-        /// activator of its own, and the engine engages it, so settings
-        /// under that name belong to a live layer. Adding a layer of that
-        /// name keeps them.</summary>
+        /// activator of its own, and the engine engages it, so rows and
+        /// settings under that name belong to a live layer. Adding a layer of
+        /// that name keeps them.</summary>
         [Fact]
         public void AddLayer_KeepsSettingsOfALayerARingAlreadyHolds()
         {
             var ring = new ShiftActivator { LayerMask = "Gears", LayerName = "Gears", Mode = "Cycle", CycleLayers = "Gears|Shift 1" };
             var (vm, ss, set0, _) = Slots(new[] { ring }, Array.Empty<ShiftActivator>());
             var selected = Device(vm, 0, "Shift 1=Hold,Any,Button 9", "Shift 1>k09=0000FF", selected: true);
+            set0.Rows.Add(Row("Shift 1"));
             RebuildTabs(vm);
 
             PadForge.Views.PadPage.AddLayer(set0, 0, Layer("Shift 1"), vm.Pads);
             ss.UpdatePadSettingsFromViewModels();
 
             Assert.Equal(2, set0.ShiftActivators.Count);
+            Assert.Equal("Shift 1", Assert.Single(set0.Rows).LayerMask);
             Assert.Equal("Shift 1=Hold,Any,Button 9", selected.Setting.GyroActivation);
             Assert.Equal(0x0000FF, KeyColor(selected.Config, "Shift 1", 0x09));
         }

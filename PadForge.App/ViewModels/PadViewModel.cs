@@ -263,6 +263,7 @@ namespace PadForge.ViewModels
             get => _outputType;
             set
             {
+                bool stickYWentDown = SettingsService.StickYGoesDown(_outputType);
                 if (SetProperty(ref _outputType, value))
                 {
                     // The new category's default owns the slot's wire from
@@ -344,6 +345,13 @@ namespace PadForge.ViewModels
                     RebuildStickConfigs();
                     RebuildTriggerConfigs();
                     SyncMacroButtonStyle();
+                    // An axis trigger's direction counts from the controller's
+                    // own Y. It is turned with it, so the same push of the
+                    // stick still fires the macro. A profile and the settings
+                    // file bring the macros of the new type along.
+                    if (!InputService.MacrosComeAnew && SettingsService.StickYGoesDown(value) != stickYWentDown)
+                        foreach (var macro in Macros)
+                            macro.TurnStickYDirections();
                     // Preview handover: the raw bridge's change-detect
                     // shadow must not survive a type switch, or a
                     // re-switch to Nintendo whose first raw frames equal

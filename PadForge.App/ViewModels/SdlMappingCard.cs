@@ -81,7 +81,27 @@ namespace PadForge.ViewModels
             if (e.PropertyName is nameof(DeviceRowViewModel.IsOnline) or nameof(DeviceRowViewModel.SdlGuid)
                 or nameof(DeviceRowViewModel.ForceRawJoystickMode) or nameof(DeviceRowViewModel.DeviceType))
                 Refresh();
+            // The row raises this each time its badges are numbered: after an
+            // assignment, after a controller took another type or number, and
+            // often with nothing new. So the card reads only when the device's
+            // controllers are others now or have other names. An assignment
+            // sets the slots before the controller has its rows for the
+            // device, and the table is made of those rows, so this read waits
+            // until what runs now is through.
+            else if (e.PropertyName == nameof(DeviceRowViewModel.AssignedSlots)
+                && _host != null && !ControllersNow().SequenceEqual(_controllersRead))
+                _ = RefreshAsync(later: true);
         }
+
+        /// <summary>The device's controllers at the last read, or at the one
+        /// that is on its way.</summary>
+        private List<SdlControllerChoice> _controllersRead = new();
+
+        /// <summary>The controllers the device is on, by the names they have
+        /// now.</summary>
+        private List<SdlControllerChoice> ControllersNow()
+            => _host?.SlotsOf(Instance).Select(s => new SdlControllerChoice(s.Slot, s.Pad.OutputTypeDisplayName + " #" + s.Pad.TypeInstanceLabel)).ToList()
+                ?? new List<SdlControllerChoice>();
 
         /// <summary>The device the card is for.</summary>
         internal Guid Instance => _tracked?.InstanceGuid ?? Guid.Empty;
@@ -89,15 +109,24 @@ namespace PadForge.ViewModels
         /// <summary>Reads the card's facts again.</summary>
         public void Refresh() => _ = RefreshAsync();
 
-        internal async Task RefreshAsync()
+        /// <summary>Reads the card's facts again, at once or, with
+        /// <paramref name="later"/>, as soon as what runs now is
+        /// through.</summary>
+        internal async Task RefreshAsync(bool later = false)
         {
             int generation = ++_generation;
+            _controllersRead = ControllersNow();
+            if (later)
+            {
+                await Task.Yield();
+                if (generation != _generation) return;
+                _controllersRead = ControllersNow();
+            }
             var host = _host;
             Guid instance = Instance;
             var facts = host == null || instance == Guid.Empty ? SdlCardFacts.Nothing : await host.ReadAsync(instance);
             if (generation != _generation) return;
-            Show(facts, host?.SlotsOf(instance).Select(s => new SdlControllerChoice(s.Slot, s.Pad.OutputTypeDisplayName + " #" + s.Pad.TypeInstanceLabel)).ToList()
-                ?? new List<SdlControllerChoice>());
+            Show(facts, ControllersNow());
         }
 
         /// <summary>Puts facts on the card. Tests call it directly.</summary>

@@ -610,6 +610,7 @@ namespace PadForge.Common.Input
                 _controller = seam != null
                     ? seam(_profile, _identityKey)
                     : _ctx.CreateController(_profile, _identityKey);
+                _batteryGiven = false;
             }
             catch
             {
@@ -1213,6 +1214,23 @@ namespace PadForge.Common.Input
         private bool _touchpadFinger0PrevDown;
         private bool _touchpadFinger1PrevDown;
 
+        // Whether a state has carried the battery since the controller was
+        // made (BatteryLevelOf).
+        private bool _batteryGiven;
+
+        /// <summary>The battery level of the next state, 0 to 10. HIDMaestro
+        /// shows a full battery until a state carries a value, and a level of
+        /// 0 with neither flag is none (HMGamepadState.BatteryLevel). A pad
+        /// that is almost empty has just that, so the first state says 1 for
+        /// it, and every one after it goes out as it is.</summary>
+        internal byte BatteryLevelOf(byte percent, bool charging)
+        {
+            byte level = (byte)Math.Min(percent / 10, 10);
+            if (level == 0 && !charging && !_batteryGiven) level = 1;
+            _batteryGiven = true;
+            return level;
+        }
+
         /// <summary>HM v1.3.5+ overload that submits gamepad state PLUS
         /// touchpad / IMU / battery / mic-mute / headphone data via the
         /// extended <c>HMGamepadState</c> fields. Sony BT virtuals (Report
@@ -1273,7 +1291,7 @@ namespace PadForge.Common.Input
             _touchpadFinger1PrevDown = tp.Down1;
             if (tp.PacketCounter != _touchpadPacketCounter) _touchpadPacketCounter = tp.PacketCounter;
 
-            byte battery10 = (byte)Math.Clamp(batteryPercent / 10, 0, 10);
+            byte battery10 = BatteryLevelOf(batteryPercent, batteryCharging);
             bool batteryFull = batteryPercent >= 100;
 
             // Same axis-dict population as the basic SubmitGamepadState

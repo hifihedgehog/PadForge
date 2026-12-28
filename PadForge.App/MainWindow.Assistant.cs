@@ -459,7 +459,7 @@ namespace PadForge
                         Trigger = macro.TriggerDisplayText,
                         Steps = macro.Actions.Count,
                         StepKinds = macro.Actions.Select(a => a.Type.ToString()).ToList(),
-                        Data = DataOf(SettingsService.BuildMacroDataForMacro(macro, pad.PadIndex)),
+                        Data = DataOf(SettingsService.BuildMacroDataForMacro(macro, pad.PadIndex, pad.OutputType)),
                     });
                 }
                 return list;
@@ -894,7 +894,7 @@ namespace PadForge
                 // slot, and the layer scope kept only where this slot declares
                 // it. An Open Menu step names a menu of this controller already,
                 // so its number stays.
-                var macro = SettingsService.LoadMacroFromData(data, pad.OutputType, pad.ExtendedConfig?.ButtonCount, pad.ProfileId);
+                var macro = SettingsService.LoadMacroFromData(SettingsService.OfThisVersion(data), pad.OutputType, pad.ExtendedConfig?.ButtonCount, pad.ProfileId);
                 macro.PadIndex = pad.PadIndex;
                 if (!DestinationDeclaresLayer(pad, macro.LayerMask)) macro.LayerMask = string.Empty;
                 int at;

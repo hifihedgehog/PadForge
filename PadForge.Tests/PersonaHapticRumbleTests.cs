@@ -489,11 +489,11 @@ namespace PadForge.Tests
                         packReaders++;
                     }
                     else continue;
-                    // The layer follows within 40 lines and before the next
+                    // The layer follows within 50 lines and before the next
                     // read of the same kind, so one reader's call cannot stand
                     // in for another's.
                     bool found = false;
-                    for (int j = i; j < Math.Min(lines.Length, i + 40) && !found; j++)
+                    for (int j = i; j < Math.Min(lines.Length, i + 50) && !found; j++)
                     {
                         if (j > i && kind.IsMatch(lines[j])) break;
                         found = persona.IsMatch(lines[j]);

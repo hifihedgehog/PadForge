@@ -184,6 +184,71 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The layer a button switched on goes with its controller, and
+        /// so do its menus, when it is deleted and when the settings file read
+        /// again does not have it. The next controller at the number starts on
+        /// Base, also with the same layer on it. The other controller keeps the
+        /// layer that is on there.</summary>
+        [Theory]
+        [InlineData("deleted")]
+        [InlineData("not in the file read again")]
+        public void ALayerThatIsOn_GoesWithItsController(string how)
+        {
+            var (_, input, _, devices, _, _) = ArrangePendingTopologyEdit();
+            var manager = typeof(InputService).GetField("_inputManager", BindingFlags.Instance | BindingFlags.NonPublic);
+            var im = new InputManager();
+            static void TakesALayer(int slot)
+            {
+                var set = new MappingSet();
+                set.ShiftActivators.Add(new ShiftActivator
+                {
+                    LayerMask = "Shift1", LayerName = "Shift 1", DeviceGuid = PadGuid.ToString(), Descriptor = "Button 3", Mode = "Toggle",
+                });
+                SettingsManager.SlotMappingSets[slot] = set;
+            }
+            // The layer that is on, after a pass of the device that switches it.
+            static string Layer(int slot, bool pressed = false)
+            {
+                var state = new CustomInputState();
+                state.Buttons[3] = pressed;
+                return InputManager.ResolveActiveLayerMask(slot, SettingsManager.SlotMappingSets[slot], state, PadGuid.ToString());
+            }
+            InputManager.ClearAllShiftRuntime();
+            try
+            {
+                manager.SetValue(input, im);
+                for (int slot = 0; slot < 2; slot++)
+                {
+                    TakesALayer(slot);
+                    Layer(slot, pressed: true);
+                    Assert.Equal("Shift1", Layer(slot));
+                    im.MenuContexts[(slot, PadGuid, 1)] = new InputManager.MenuTickContext();
+                }
+
+                if (how == "deleted")
+                {
+                    var info = devices.DeleteSlot(1);
+                    input.OnSlotDeleted(1, info.Type, info.OldGroupPosition);
+                }
+                else
+                {
+                    SettingsManager.SlotCreated[1] = false;
+                    input.EndHoldsOfMissingControllers();
+                }
+                Assert.Equal(new[] { 0 }, im.MenuContexts.Keys.Select(menu => menu.Slot));
+
+                Assert.Equal(1, devices.CreateSlot());
+                TakesALayer(1);
+                Assert.Equal("Base", Layer(1));
+                Assert.Equal("Shift1", Layer(0));
+            }
+            finally
+            {
+                manager.SetValue(input, null);
+                InputManager.ClearAllShiftRuntime();
+            }
+        }
+
         /// <summary>What a controller's macros hold until something ends it
         /// goes with the controller, whether it is deleted, not in the next
         /// profile, or not in the settings file read again. The controllers
@@ -370,8 +435,8 @@ namespace PadForge.Tests
         /// kept inside a region, the gyro turned on and a light bar color held
         /// until the clear go with their macro, when a profile brings its own
         /// macros and when the macro is deleted. The button of the old macro is
-        /// still down at the switch, and the passes it has left start none of
-        /// it again. A rumble and a color with a time run it out. A profile
+        /// still down at the switch and starts none of it again: the macros of
+        /// the other profile are on another button. A rumble and a color with a time run it out. A profile
         /// with no macros of its own leaves the macros, and what they hold. One
         /// saved with a gap before the controller closes it as it is applied,
         /// and ends all of it too, also when no macro comes to either
@@ -437,6 +502,7 @@ namespace PadForge.Tests
                 else
                 {
                     if (how == "a profile without macros") profile.Macros = null;
+                    if (how == "another profile") foreach (var theirs in profile.Macros) theirs.TriggerButtons = Gamepad.B;
                     if (how == "a profile with a gap")
                     {
                         profile.SlotCreated[0] = false;

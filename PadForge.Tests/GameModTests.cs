@@ -723,7 +723,7 @@ namespace PadForge.Tests
         public void ThePass_FillsAfterTheLightbarDecision_AndBeforeTheInjectedEffects()
         {
             string code = Source("PadForge.App", "Common", "Input", "UserEffectsDispatcher.cs");
-            int capture = code.IndexOf("var modHold = GameModEffects.ForSlot(_padIndex);", StringComparison.Ordinal);
+            int capture = code.IndexOf("var slotHold = GameModEffects.ForSlot(_padIndex);", StringComparison.Ordinal);
             int overrides = code.IndexOf("var overrides = GetActiveOverrides(_padIndex);", StringComparison.Ordinal);
             int decision = code.IndexOf("bool assertLightbar = !sharedBar && ShouldAssertLightbar(", StringComparison.Ordinal);
             int fill = code.IndexOf("var modFill = FillFromModHold(devOverrides, modHold, isDs5);", StringComparison.Ordinal);
@@ -733,7 +733,7 @@ namespace PadForge.Tests
             // and fills after it, so the order is game, mod, macro, then the
             // injected effects.
             int macroCapture = code.IndexOf("MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Read(", StringComparison.Ordinal);
-            int macroFill = code.IndexOf("var macroFill = FillFromMacroEffects(devOverrides, macroLeftTrig, macroRightTrig, isDs5);", StringComparison.Ordinal);
+            int macroFill = code.IndexOf(": FillFromMacroEffects(devOverrides, macroLeftTrig, macroRightTrig, isDs5);", StringComparison.Ordinal);
             Assert.True(macroCapture > capture && decision > macroCapture && macroFill > fill && impulse > macroFill);
             Assert.Contains("| ModHoldEnded(_prevModRightTrig, ud.InstanceGuid, modFill.RightTrigger)", code);
             Assert.Contains("| ModHoldEnded(_prevMacroRightTrig, ud.InstanceGuid, macroFill.RightTrigger);", code);
@@ -741,7 +741,7 @@ namespace PadForge.Tests
             Assert.Contains("| ModHoldEnded(_prevMacroLeftTrig, ud.InstanceGuid, macroFill.LeftTrigger);", code);
             Assert.Contains("| ModHoldEnded(_prevModMicLed, ud.InstanceGuid, modFill.MuteLight);", code);
             Assert.Contains("| ModHoldEnded(_prevModPips, ud.InstanceGuid, modFill.PlayerLights);", code);
-            Assert.Equal(2, CountOf(code, "LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(modHold))"));
+            Assert.Equal(2, CountOf(code, "LightPeripheral(ud, perDeviceCfgs, rawAudioPeak, nowMs, playerNumber, ModColor(slotHold))"));
 
             // Step 5 reads the thresholds twice: on the raw surface of an
             // Extended or Nintendo slot and on every other slot's gamepad

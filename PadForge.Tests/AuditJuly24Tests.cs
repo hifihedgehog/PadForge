@@ -141,11 +141,12 @@ namespace PadForge.Tests
             Assert.False(round[0].HasNfcReader);
         }
 
-        /// <summary>R10: switching fire mode mid-run ends the run. The
-        /// setter already voided what the old mode ARMED; what it STARTED
-        /// outlived the switch, and the new mode's stop conditions never
-        /// match a run it did not begin, so an all-continuous sequence
-        /// asserted forever and no later press could restart the macro.</summary>
+        /// <summary>R10: switching fire mode mid-run ends the run. What the
+        /// old mode STARTED outlived the switch, and the new mode's stop
+        /// conditions never match a run it did not begin, so an
+        /// all-continuous sequence asserted forever and no later press could
+        /// restart the macro. The engine ends the run in its next pass, with
+        /// what the old mode ARMED.</summary>
         [Fact]
         public void ChangingFireMode_EndsAnExecutingRun()
         {
@@ -154,6 +155,7 @@ namespace PadForge.Tests
                 Name = "M",
                 IsEnabled = true,
                 TriggerMode = MacroTriggerMode.Toggle,
+                EngineTriggerMode = MacroTriggerMode.Toggle,
                 IsExecuting = true,
                 CurrentActionIndex = 3,
                 ComboResumeIndex = 2,
@@ -163,6 +165,8 @@ namespace PadForge.Tests
             };
 
             m.TriggerMode = MacroTriggerMode.OnPress;
+            var gp = new Gamepad();
+            new InputManager().EvaluateSlotMacros(ref gp, new[] { m });
 
             Assert.False(m.IsExecuting);
             Assert.Equal(0, m.CurrentActionIndex);

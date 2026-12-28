@@ -29,10 +29,11 @@ namespace PadForge.Tests
     {
         private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic;
         private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+        private readonly GlobalMacroData[] _shortcuts = SettingsManager.GlobalMacros;
 
         public ProfileShortcutTests() => SettingsManager.UserDevices = new DeviceCollection();
 
-        public void Dispose() => SettingsManager.UserDevices = _devices;
+        public void Dispose() => (SettingsManager.UserDevices, SettingsManager.GlobalMacros) = (_devices, _shortcuts);
 
         private static UserDevice Device(int type, string name, Guid product = default)
         {
@@ -58,24 +59,37 @@ namespace PadForge.Tests
         private static ProfileShortcutViewModel Record(Guid picked, params Action[] steps)
         {
             var row = new ProfileShortcutViewModel(new GlobalMacroData { TriggerDeviceGuid = picked }, null, null);
+            OnThePage(row, (page, click, tick) =>
+            {
+                click();
+                Assert.True(row.IsRecording);
+                foreach (var step in steps)
+                {
+                    step();
+                    tick();
+                }
+                click();
+                Assert.False(row.IsRecording);
+            });
+            return row;
+        }
+
+        /// <summary>Runs <paramref name="body"/> with the page, a click on the
+        /// Record button of <paramref name="row"/>, which is Stop while it
+        /// records, and a tick of the recording.</summary>
+        private static void OnThePage(ProfileShortcutViewModel row, Action<ProfilesPage, Action, Action> body)
+        {
             Exception failure = null;
             var thread = new Thread(() =>
             {
                 try
                 {
-                    var page = RuntimeHelpers.GetUninitializedObject(typeof(ProfilesPage));
+                    var page = (ProfilesPage)RuntimeHelpers.GetUninitializedObject(typeof(ProfilesPage));
                     var click = typeof(ProfilesPage).GetMethod("ShortcutLearn_Click", Any);
                     var tick = typeof(ProfilesPage).GetMethod("RecordTimer_Tick", Any);
                     var button = new Border { DataContext = row };
-                    click.Invoke(page, new object[] { button, null });
-                    Assert.True(row.IsRecording);
-                    foreach (var step in steps)
-                    {
-                        step();
-                        tick.Invoke(page, new object[] { null, EventArgs.Empty });
-                    }
-                    click.Invoke(page, new object[] { button, null });
-                    Assert.False(row.IsRecording);
+                    body(page, () => click.Invoke(page, new object[] { button, null }),
+                        () => tick.Invoke(page, new object[] { null, EventArgs.Empty }));
                 }
                 catch (Exception error) { failure = error; }
                 finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
@@ -84,7 +98,6 @@ namespace PadForge.Tests
             thread.Start();
             Assert.True(thread.Join(30000), "the recording did not end");
             if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
-            return row;
         }
 
         /// <summary>Whether the engine takes the shortcut as held.</summary>
@@ -399,6 +412,105 @@ namespace PadForge.Tests
             Push(0);
             var held = Record(Guid.Empty, () => Push(32768));
             Assert.False(Held(held));
+        }
+
+        /// <summary>The buttons are mostly still held as a recording ends, and
+        /// the engine took them for a press: Stop switched the profile. The
+        /// recorded shortcut waits until they were let go, and so does
+        /// another one on some of the same buttons. The next press runs
+        /// each.</summary>
+        [Theory]
+        [InlineData("Stop")]
+        [InlineData("Time limit")]
+        [InlineData("Clear")]
+        public void ARecordingThatEndsWithItsButtonsHeld_RunsNoShortcut(string end)
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            var one = new GlobalMacroData
+            {
+                SwitchMode = SwitchProfileMode.ToggleWindow,
+                TriggerEntries = new[]
+                {
+                    new TriggerButtonEntry { ButtonIndex = 6, DeviceInstanceGuid = pad.InstanceGuid, DeviceProductGuid = pad.ProductGuid },
+                },
+            };
+            var row = new ProfileShortcutViewModel(new GlobalMacroData { SwitchMode = SwitchProfileMode.ToggleWindow }, null, null);
+            SettingsManager.GlobalMacros = new[] { one, row.Data };
+
+            var engine = new InputManager();
+            var service = (InputService)RuntimeHelpers.GetUninitializedObject(typeof(InputService));
+            typeof(InputService).GetField("_inputManager", Any).SetValue(service, engine);
+            // Whether a pass of the engine runs a shortcut.
+            bool Runs()
+            {
+                engine.PendingToggleWindow = false;
+                typeof(InputManager).GetMethod("EvaluateGlobalMacros", Any).Invoke(engine, null);
+                return engine.PendingToggleWindow;
+            }
+
+            OnThePage(row, (page, click, tick) =>
+            {
+                page.InputService = service;
+                Assert.False(Runs());
+                click();
+                Press(pad, true, 6, 7);
+                tick();
+                Assert.False(Runs());
+
+                if (end == "Clear") row.ClearCommand.Execute(null);
+                if (end == "Time limit") typeof(ProfilesPage).GetField("_recordStartTime", Any).SetValue(page, DateTime.UtcNow.AddSeconds(-6));
+                if (end == "Stop") click();
+                else tick();
+                Assert.False(row.IsRecording);
+                Assert.False(engine.SuppressGlobalMacros);
+
+                Assert.False(Runs(), "a shortcut ran as the recording ended");
+                Assert.False(Runs());
+                Press(pad, false, 6, 7);
+                Assert.False(Runs());
+                Press(pad, true, 6);
+                Assert.True(Runs(), "the shortcut on one of the buttons");
+                Press(pad, true, 7);
+                Assert.Equal(end != "Clear", Runs());
+            });
+        }
+
+        /// <summary>Learn on another shortcut ends the recording as Stop does.
+        /// The first row showed what it had recorded, and nothing saved it.
+        /// With nothing recorded the row has its old combination back, and what
+        /// Clear took stays gone.</summary>
+        [Theory]
+        [InlineData("Pressed", new[] { 6, 7 }, 1)]
+        [InlineData("Nothing", new[] { 3 }, 0)]
+        [InlineData("Cleared", new int[0], 1)]
+        public void LearnOnAnotherShortcut_EndsTheFirstAsStopDoes(string what, int[] kept, int saves)
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            int saved = 0;
+            var first = new ProfileShortcutViewModel(new GlobalMacroData
+            {
+                TriggerEntries = new[]
+                {
+                    new TriggerButtonEntry { ButtonIndex = 3, DeviceInstanceGuid = pad.InstanceGuid, DeviceProductGuid = pad.ProductGuid },
+                },
+            }, null, _ => saved++);
+            var second = new ProfileShortcutViewModel(new GlobalMacroData(), null, null);
+            OnThePage(first, (page, click, tick) =>
+            {
+                void LearnOnTheSecond() => typeof(ProfilesPage).GetMethod("ShortcutLearn_Click", Any)
+                    .Invoke(page, new object[] { new Border { DataContext = second }, null });
+                click();
+                if (what != "Nothing") Press(pad, true, 6, 7);
+                tick();
+                if (what == "Cleared") first.ClearCommand.Execute(null);
+                LearnOnTheSecond();
+                Assert.False(first.IsRecording);
+                Assert.True(second.IsRecording);
+                Assert.Equal(kept, (first.Data.TriggerEntries ?? Array.Empty<TriggerButtonEntry>()).Select(e => e.ButtonIndex));
+                Assert.Equal(saves, saved);
+                LearnOnTheSecond();
+                Assert.False(second.IsRecording);
+            });
         }
 
         /// <summary>A shortcut to a profile that has been deleted does

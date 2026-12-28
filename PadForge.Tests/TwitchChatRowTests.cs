@@ -1096,7 +1096,7 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void EachRegistryNamesTheButtonItFreed_AndInputServiceListens()
+        public void EachRegistryNamesTheButtonItFreed_AndTheSettingsListen()
         {
             var chat = new List<int>();
             Action<int> onChat = chat.Add;
@@ -1156,7 +1156,13 @@ namespace PadForge.Tests
                 HandheldButtonRegistry.LoadRegistry(null, machine);
             }
 
-            string wiring = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Services", "InputService.cs"));
+            // The settings hear them with the engine running and without, and
+            // InputService, which hears nothing while the engine is stopped,
+            // would clear a second time.
+            string services = Path.Combine(RepoRoot(), "PadForge.App", "Services");
+            string wiring = File.ReadAllText(Path.Combine(services, "SettingsService.cs"));
+            foreach (string file in Directory.GetFiles(services, "InputService*.cs"))
+                Assert.DoesNotContain("ButtonFreed +=", File.ReadAllText(file));
             foreach (string line in new[]
                      {
                          "ChatCommandRegistry.ButtonFreed += OnChatWordFreed;", "VoicePhraseRegistry.ButtonFreed += OnVoicePhraseFreed;",

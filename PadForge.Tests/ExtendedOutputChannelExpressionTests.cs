@@ -60,7 +60,8 @@ namespace PadForge.Tests
             raw.Axes[5] = short.MinValue;
             setup?.Invoke(raw);
             im.EvaluateSlotMacrosExtended(ref raw, macros);
-            return raw.Axes[4];
+            // The step pushes the stick up, and a raw stick counts its Y down.
+            return (short)-raw.Axes[4];
         }
 
         /// <summary>Button 1 on an Extended slot is raw button index 0, the

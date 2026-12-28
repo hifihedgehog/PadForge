@@ -1265,9 +1265,10 @@ namespace PadForge.Common.Input
                     // (audit 2026-07-25, C30): Always and CustomExpression
                     // evaluate their own condition and ignore TriggerInputs
                     // entirely, so a macro switched into them was consuming
-                    // stale entries forever.
-                    if (macro.TriggerMode == PadForge.ViewModels.MacroTriggerMode.Always
-                        || macro.TriggerMode == PadForge.ViewModels.MacroTriggerMode.CustomExpression) continue;
+                    // stale entries forever. One read, since the mode can
+                    // change between two.
+                    if (macro.TriggerMode is PadForge.ViewModels.MacroTriggerMode.Always
+                        or PadForge.ViewModels.MacroTriggerMode.CustomExpression) continue;
                     // ACCEPTED SKEW (audit 2026-07-25, C22): this gate
                     // reads the PREVIOUS tick's engaged layer mask, because
                     // the rebuild runs before any ResolveActiveLayerMask

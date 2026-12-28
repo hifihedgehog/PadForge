@@ -68,6 +68,22 @@ namespace PadForge.SteamWorkshop.Tests
             Assert.Equal(Translate(fileId), Translate(fileId));
         }
 
+        /// <summary>The counts above the rows of What Comes Across are those
+        /// of the rows. An entry that turned from partial to clean after it
+        /// was counted stayed in the partial count.</summary>
+        [Theory]
+        [MemberData(nameof(FixtureIds))]
+        public void Fixture_CountsAreThoseOfItsEntries(long fileId)
+        {
+            var report = new ConfigTranslator().Translate(
+                SteamInputConfig.FromVdf(VdfParser.Parse(TestFixtures.Read(fileId))),
+                new TranslationOptions { FileId = fileId }).Report;
+            int Of(TranslationStatus status) => report.Entries.Count(e => e.Status == status);
+            Assert.Equal(
+                (Of(TranslationStatus.Clean), Of(TranslationStatus.Partial), Of(TranslationStatus.Skipped), Of(TranslationStatus.Error)),
+                (report.CleanCount, report.PartialCount, report.SkippedCount, report.ErrorCount));
+        }
+
         /// <summary>v14/v15/v16/v17 arm closures: the retired vocabulary has
         /// zero emission sites across the whole corpus.
         /// TrackpadFeatureRequired died to the apply-time auto-arm (v14),

@@ -256,6 +256,44 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A press in the color square or on the hue strip sets the
+        /// color and ends there, in the Shift Layer window and in the theme
+        /// builder. Passed on, it reached the frame, which moved the window in
+        /// place of the color. A press beside the two does reach the
+        /// frame.</summary>
+        [Fact]
+        public void APressInTheColorPicker_SetsTheColor_AndNeverReachesTheFrame()
+        {
+            DialogTestHost.Run(() =>
+            {
+                var picker = new ColorPickerControl();
+                var beside = new TextBlock();
+                var body = new StackPanel();
+                body.Children.Add(picker);
+                body.Children.Add(beside);
+                var dialog = new Probe { Content = body };
+                int reached = 0;
+                dialog.MouseLeftButtonDown += (_, _) => reached++;
+                void Press(UIElement on) => on.RaiseEvent(
+                    new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, System.Windows.Input.MouseButton.Left)
+                    {
+                        RoutedEvent = System.Windows.Input.Mouse.MouseDownEvent,
+                    });
+
+                Press(beside);
+                Assert.Equal(1, reached);
+
+                // The window is never shown, so a press reads as one at the
+                // canvas's corner. In the square that is white.
+                Press(((Canvas)picker.FindName("SvCanvas")).Children[0]);
+                Assert.Equal(1, reached);
+                Assert.Equal((byte.MaxValue, byte.MaxValue, byte.MaxValue), (picker.Red, picker.Green, picker.Blue));
+                Press(((Canvas)picker.FindName("HueCanvas")).Children[0]);
+                Assert.Equal(1, reached);
+                dialog.Close();
+            });
+        }
+
         /// <summary>The shared confirm as its callers make it: the action's
         /// word, or none for a notice, its kind and the word in Cancel's
         /// place.</summary>

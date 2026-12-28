@@ -36,10 +36,12 @@ namespace PadForge.Tests
         private readonly ControllerDatabaseMine _savedMine = ControllerDatabaseMine.Current;
         private readonly List<int> _savedXboxOrder = SettingsManager.XboxSlotOrder;
         private readonly string _savedProfile = SettingsManager.ActiveProfileId;
+        private readonly string _savedWire = SettingsManager.GetWireStamp(0);
 
         public void Dispose()
         {
             SettingsManager.ActiveProfileId = _savedProfile;
+            SettingsManager.StampNintendoWire(0, _savedWire);
             SettingsManager.UserSettings = _savedSettings;
             SettingsManager.UserDevices = _savedDevices;
             SettingsManager.SlotMappingSets = _savedSets;
@@ -1051,6 +1053,134 @@ namespace PadForge.Tests
             Assert.True(card.FromIsYours);
             Assert.Equal(PadForge.Resources.Strings.Strings.Instance.SdlMapping_Applied, card.Result);
             Assert.Contains("Pedal Box", card.RowText);
+        }
+
+        /// <summary>The selected device comes to a controller, to a second one
+        /// and off both. The card follows each time: Map Again for a device
+        /// SDL reads as a gamepad, Copy for a joystick SDL has no mapping for.
+        /// An assignment gives the slots before the controller has its rows
+        /// for the device, and the table has those rows still. The same slots
+        /// given again, as each numbering of the badges does, read
+        /// nothing.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void TheCard_FollowsTheDevicesControllers_AndReadsNothingForTheSameOnes(bool mapped)
+        {
+            AnswerFromAnotherDeviceTests.RunSta(dispatcher =>
+            {
+                System.Threading.SynchronizationContext.SetSynchronizationContext(
+                    new System.Windows.Threading.DispatcherSynchronizationContext(dispatcher));
+                Arrange(PadSdlGuid, mapped ? InputDeviceType.Gamepad : InputDeviceType.Joystick).IsOnline = true;
+                var first = SettingsManager.FindSettingByInstanceGuidAndSlot(Pad, 0);
+                var rows = SettingsManager.SlotMappingSets[0];
+                SettingsManager.SlotMappingSets[0] = new MappingSet();
+                using var h = new Harness();
+                new FakeEngine { Facts = new SdlDeviceFacts(PadSdlGuid, mapped ? PadSdlGuid + ",DualSense,a:b0,x:b2," : null, mapped, mapped) }.Attach(h.Controller);
+                var answer = h.Controller.ReadFacts;
+                int reads = 0;
+                h.Controller.ReadFacts = id => { reads++; return answer(id); };
+
+                var card = h.Vm.Devices.SdlMapping;
+                var row = new DeviceRowViewModel { InstanceGuid = Pad, DeviceName = "DualSense" };
+                bool Offered() => mapped ? card.ShowMapAgain : card.ShowCopy;
+                void Give(params UserSetting[] settings)
+                {
+                    lock (SettingsManager.UserSettings.SyncRoot)
+                    {
+                        SettingsManager.UserSettings.Items.Clear();
+                        foreach (var us in settings) SettingsManager.UserSettings.Items.Add(us);
+                    }
+                    row.SetAssignedSlots(SettingsManager.GetAssignedSlots(Pad));
+                }
+
+                Give();
+                h.Vm.Devices.SelectedDevice = row;
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                Assert.Equal(mapped ? SdlReading.Gamepad : SdlReading.Joystick, card.Reading);
+                Assert.False(Offered());
+
+                reads = 0;
+                Give(first);
+                SettingsManager.SlotMappingSets[0] = rows;
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                Assert.True(Offered());
+                Assert.Single(card.Places);
+                Assert.Equal(1, reads);
+
+                Give(first, new UserSetting { InstanceGuid = Pad, MapTo = 1 });
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                Assert.Equal(new[] { 0, 1 }, card.Controllers.Select(c => c.Slot));
+                Assert.True(card.ShowControllerPicker);
+                Assert.Equal(2, reads);
+
+                row.SetAssignedSlots(new List<int> { 1, 0 });
+                row.SetAssignedSlots(new List<int> { 0, 1 });
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                Assert.Equal(2, reads);
+
+                Give();
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                Assert.False(Offered());
+                Assert.Empty(card.Controllers);
+                Assert.Equal(3, reads);
+            });
+        }
+
+        /// <summary>The selected device's controller takes another number and
+        /// then another type, and the device stays on it. The card names the
+        /// controller by what it is now, and the table, which goes by that
+        /// name, stays filled. Each change ends by numbering the badges of
+        /// every row. Numbered with nothing new, they bring no read.</summary>
+        [Fact]
+        public void TheCard_NamesItsControllerByTheNumberAndTypeOfNow()
+        {
+            AnswerFromAnotherDeviceTests.RunSta(dispatcher =>
+            {
+                System.Threading.SynchronizationContext.SetSynchronizationContext(
+                    new System.Windows.Threading.DispatcherSynchronizationContext(dispatcher));
+                Arrange(PadSdlGuid, InputDeviceType.Gamepad).IsOnline = true;
+                using var h = new Harness();
+                new FakeEngine { Facts = new SdlDeviceFacts(PadSdlGuid, PadSdlGuid + ",DualSense,a:b0,x:b2,", true, true) }.Attach(h.Controller);
+                var answer = h.Controller.ReadFacts;
+                int reads = 0;
+                h.Controller.ReadFacts = id => { reads++; return answer(id); };
+
+                var card = h.Vm.Devices.SdlMapping;
+                var pad = h.Vm.Pads[0];
+                var row = new DeviceRowViewModel { InstanceGuid = Pad, DeviceName = "DualSense" };
+                h.Vm.Devices.Devices.Add(row);
+                h.Vm.Devices.SelectedDevice = row;
+                AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                string before = Assert.Single(card.Controllers).Name;
+                Assert.Single(card.Places);
+
+                void NumberTheBadges()
+                {
+                    h.Vm.Devices.RefreshAllSlotBadges();
+                    AnswerFromAnotherDeviceTests.Pump(dispatcher);
+                }
+
+                reads = 0;
+                NumberTheBadges();
+                Assert.Equal(0, reads);
+
+                pad.TypeInstanceLabel = "2";
+                NumberTheBadges();
+                Assert.NotEqual(before, card.Controllers[0].Name);
+                Assert.Equal(pad.OutputTypeDisplayName + " #2", Assert.Single(card.Controllers).Name);
+                Assert.Single(card.Places);
+                Assert.Equal(1, reads);
+
+                pad.OutputType = VirtualControllerType.PlayStation;
+                NumberTheBadges();
+                Assert.Equal(PadForge.Resources.Strings.Strings.Instance.ControllerType_PlayStation + " #2", Assert.Single(card.Controllers).Name);
+                Assert.Single(card.Places);
+                Assert.Equal(2, reads);
+
+                NumberTheBadges();
+                Assert.Equal(2, reads);
+            });
         }
     }
 }

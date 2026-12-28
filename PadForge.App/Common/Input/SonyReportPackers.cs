@@ -411,13 +411,16 @@ namespace PadForge.Common.Input
             // sequence so games checking for monotonic timer don't trip.
             WriteU32(dest, 48, frameCounter);
 
-            // Battery (byte 52): low nibble = level 0..10 (percent / 10),
-            // high nibble = status (0x0 = discharging, 0x1 = charging,
-            // 0x2 = full). SDL3's PS5 parser decode:
+            // Battery (byte 52): low nibble = level 0..10, high nibble =
+            // status (0x0 = discharging, 0x1 = charging, 0x2 = full). SDL
+            // and Linux's hid-playstation read a level as the middle of its
+            // ten percent:
             //     status = (byte >> 4) & 0x0F
-            //     percent = (byte & 0x0F) * 10
-            int dsLevel = (batteryPercent + 5) / 10;
-            if (dsLevel > 10) dsLevel = 10;
+            //     percent = min((byte & 0x0F) * 10 + 5, 100)
+            // The percent here is one that SDL read that way off the pad, so
+            // the level is its tens. Rounded up, 45 percent went out as level
+            // 5 and read 55.
+            int dsLevel = Math.Min(batteryPercent / 10, 10);
             byte status = charging ? (batteryPercent >= 100 ? (byte)0x2 : (byte)0x1) : (byte)0x0;
             dest[52] = (byte)((status << 4) | (dsLevel & 0x0F));
 

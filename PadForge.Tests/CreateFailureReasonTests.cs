@@ -27,8 +27,10 @@ namespace PadForge.Tests
         /// none, as for a USB/IP port or a device in the way.</summary>
         private static HMResourceInUseException Held(int? holder)
         {
-            var ex = (HMResourceInUseException)Constructor(typeof(HMResourceInUseException))
-                .Invoke(new object[] { "held", "identity key 'padforge:slot0:Xbox'", null });
+            var make = Constructor(typeof(HMResourceInUseException));
+            var arguments = new object[make.GetParameters().Length];
+            (arguments[0], arguments[1]) = ("held", "identity key 'padforge:slot0:Xbox'");
+            var ex = (HMResourceInUseException)make.Invoke(arguments);
             var field = typeof(HMResourceInUseException).GetField($"<{nameof(HMResourceInUseException.OwnerProcessId)}>k__BackingField",
                 BindingFlags.Instance | BindingFlags.NonPublic);
             Assert.NotNull(field);

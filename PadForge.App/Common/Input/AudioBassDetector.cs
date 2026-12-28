@@ -1,5 +1,7 @@
 using System;
+using System.Runtime.InteropServices;
 using System.Threading;
+using System.Threading.Tasks;
 using NAudio.CoreAudioApi;
 using NAudio.CoreAudioApi.Interfaces;
 using NAudio.Wave;
@@ -17,15 +19,33 @@ namespace PadForge.Common.Input
         /// <summary>Makes the capture of the sound Windows plays. A test puts
         /// one of its own here.</summary>
         internal Func<IWaveIn> NewCapture { get; init; } = static () => new FastLoopbackCapture();
+
+        /// <summary>The wait before a lost capture is opened again. A test puts
+        /// one of its own here.</summary>
+        internal Func<int, Task> Pause { get; init; } = Task.Delay;
+
+        /// <summary>Makes the source of Windows' notices about a new default
+        /// output. A test has none.</summary>
+        internal Func<MMDeviceEnumerator> NewEnumerator { get; init; } = static () => new MMDeviceEnumerator();
         private MMDeviceEnumerator _enumerator;
 
         // Serializes every _capture lifecycle transition. Three parties race
-        // on the field otherwise: Stop() (UI), OnRecordingStopped's 500 ms
-        // delayed restart worker, and OnDefaultDeviceChanged's 200 ms worker
-        // (a device switch typically fires both ~300 ms apart). An
+        // on the field otherwise: Stop() (UI), the restart of a lost capture
+        // after its pause, and OnDefaultDeviceChanged's 200 ms worker (a
+        // device switch typically brings both ~300 ms apart). An
         // interleaved Stop/Start pair can orphan a live, subscribed capture
         // that keeps feeding the energy fields until process exit.
+        // StopCapture waits for the capture thread under this gate, so
+        // nothing on that thread takes it.
         private readonly object _restartGate = new();
+
+        // One restart of a lost capture waits at a time.
+        private int _restartWaits;
+        private int _losses;
+        /// <summary>How many new default outputs have come. A pause belongs to
+        /// the one it began under.</summary>
+        private int _outputs;
+        private long _captureSince;
 
         // 8th-order cascaded single-pole IIR low-pass filter (48dB/octave).
         // Each stage adds 6dB/octave rolloff for a near-brick-wall response.
@@ -146,38 +166,19 @@ namespace PadForge.Common.Input
             set => _rightMotorScale = Math.Clamp(value, 0f, 1f);
         }
 
-        public bool Start()
+        /// <summary>Listens until <see cref="Stop"/>. Windows may have no output
+        /// yet, and its audio service may still be starting. The detector is
+        /// silent then, and its capture opens when a default output comes, or
+        /// after one of the pauses a lost capture has.</summary>
+        public void Start()
         {
-            if (_running) return true;
+            if (_running) return;
 
             lock (_restartGate)
             {
-                try
-                {
-                    _enumerator = new MMDeviceEnumerator();
-                    _enumerator.RegisterEndpointNotificationCallback(this);
-
-                    if (!StartCapture())
-                    {
-                        // The endpoint notification callback is already
-                        // registered by this point, so bailing straight out
-                        // left it attached to an enumerator this object then
-                        // dropped. Every failed start leaked one registration,
-                        // and the callbacks kept arriving. Stop() is the path
-                        // that unregisters, and it is safe before _running is
-                        // set.
-                        Stop();
-                        return false;
-                    }
-
-                    _running = true;
-                    return true;
-                }
-                catch
-                {
-                    Stop();
-                    return false;
-                }
+                _running = true;
+                Register();
+                if (!StartCapture()) RestartLater();
             }
         }
 
@@ -232,10 +233,11 @@ namespace PadForge.Common.Input
 
         private bool StartCapture()
         {
+            Interlocked.Exchange(ref _captureSince, Environment.TickCount64);
             try
             {
                 var capture = NewCapture();
-                _capture = new StartedCapture(capture);
+                _capture = new StartedCapture(capture, RestartLater);
                 if (!CapturePcmFormat.TryCreate(capture.WaveFormat, out _))
                 {
                     StopCapture();
@@ -272,17 +274,74 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Opens the capture again after a pause, which grows while the
+        /// tries fail. Runs on any thread, the capture's own among them, so it
+        /// takes no lock and only starts the wait.</summary>
+        private void RestartLater()
+        {
+            if (Interlocked.Exchange(ref _restartWaits, 1) != 0) return;
+            // Read after the mark: a new output that comes in between has then
+            // ended a wait that is over in either case.
+            int output = Volatile.Read(ref _outputs);
+            int pause = EndpointCapture.RetryPauseMs(ref _losses, Interlocked.Read(ref _captureSince));
+            Pause(pause).ContinueWith(_ => Restart(output), TaskScheduler.Default);
+        }
+
+        /// <summary>Does nothing once the detector is stopped, or when a new
+        /// default device has come during the pause, which opens its own
+        /// capture.</summary>
+        private void Restart(int output)
+        {
+            lock (_restartGate)
+            {
+                if (output != _outputs) return;
+                Interlocked.Exchange(ref _restartWaits, 0);
+                if (!_running || _capture is { Lost: false }) return;
+                StopCapture();
+                if (!StartCapture()) RestartLater();
+                else Register();
+            }
+        }
+
+        /// <summary>Asks Windows for its notices about a new default output. A
+        /// registration made before the audio service was restarted, or while it
+        /// was not running, may bring none any more, so a restart asks
+        /// again.</summary>
+        private void Register()
+        {
+            try { _enumerator?.UnregisterEndpointNotificationCallback(this); } catch { }
+            try
+            {
+                _enumerator = NewEnumerator();
+                _enumerator?.RegisterEndpointNotificationCallback(this);
+            }
+            catch { }
+        }
+
         /// <summary>One capture and its start on a pool thread. The start opens
         /// the sound device, which can take seconds, and a capture must not be
         /// disposed under the thread that opens it. So a capture dropped during
         /// its start is disposed by that thread, once the start is over, and
         /// whoever dropped it does not wait.</summary>
-        internal sealed class StartedCapture(IWaveIn recorder)
+        internal sealed class StartedCapture(IWaveIn recorder, Action lost = null)
         {
             private readonly object _gate = new();
             private bool _starting, _dropped;
+            private volatile bool _lost;
 
             internal IWaveIn Recorder => recorder;
+
+            /// <summary>The start failed, or the stream ended by
+            /// itself.</summary>
+            internal bool Lost => _lost;
+
+            /// <summary>Tells the owner that nothing more comes from this
+            /// capture. Any thread.</summary>
+            internal void NoteLost()
+            {
+                _lost = true;
+                lost?.Invoke();
+            }
 
             internal void StartOnThePool()
             {
@@ -294,11 +353,11 @@ namespace PadForge.Common.Input
             /// turn came.</summary>
             internal void Start()
             {
-                bool dropped;
+                bool dropped, failed = false;
                 lock (_gate) dropped = _dropped;
                 if (!dropped)
                 {
-                    try { recorder.StartRecording(); } catch { }
+                    try { recorder.StartRecording(); } catch { failed = true; }
                 }
                 lock (_gate)
                 {
@@ -306,6 +365,7 @@ namespace PadForge.Common.Input
                     dropped = _dropped;
                 }
                 if (dropped) End();
+                else if (failed) NoteLost();
             }
 
             /// <summary>Lets go of the capture, now or at the end of its
@@ -446,22 +506,13 @@ namespace PadForge.Common.Input
 
         private void OnRecordingStopped(object sender, StoppedEventArgs e)
         {
-            // If still running, recording stopped unexpectedly — try to restart.
-            if (_running && e.Exception == null)
-            {
-                ThreadPool.QueueUserWorkItem(_ =>
-                {
-                    Thread.Sleep(500);
-                    lock (_restartGate)
-                    {
-                        if (_running)
-                        {
-                            StopCapture();
-                            StartCapture();
-                        }
-                    }
-                });
-            }
+            // A capture that was let go is unsubscribed first, so this stream
+            // ended by itself, and it brings the error with it: the output
+            // took another format or went away, or the audio service stopped.
+            // A late notice of an earlier capture says nothing about the one
+            // that runs now.
+            var capture = _capture;
+            if (capture != null && ReferenceEquals(capture.Recorder, sender)) capture.NoteLost();
         }
 
         // ─── IMMNotificationClient (device change) ───
@@ -482,12 +533,18 @@ namespace PadForge.Common.Input
                 {
                     if (_running)
                     {
+                        // The tries before belong to the output before. A wait
+                        // that runs ends here, and the next loss waits half a
+                        // second again.
+                        _outputs++;
+                        _losses = 0;
+                        Interlocked.Exchange(ref _restartWaits, 0);
                         StopCapture();
                         Array.Clear(_filterStates);
                         Array.Clear(_triggerFilterStates);
                         _bassEnergy = 0f;
                         _triggerBassEnergy = 0f;
-                        StartCapture();
+                        if (!StartCapture()) RestartLater();
                     }
                 }
             });
@@ -510,15 +567,14 @@ namespace PadForge.Common.Input
     }
 
     /// <summary>
-    /// WasapiLoopbackCapture with a reduced buffer size (10ms instead of the
-    /// default 100ms) for low-latency audio-reactive rumble.
+    /// The loopback of the default output with a reduced buffer size (10ms
+    /// instead of the default 100ms) for low-latency audio-reactive rumble.
     /// </summary>
-    internal class FastLoopbackCapture : WasapiCapture
+    internal class FastLoopbackCapture : EndpointCapture
     {
         public FastLoopbackCapture()
-            : base(GetDefaultRenderDevice(), false, 1)
+            : base(GetDefaultRenderDevice(), loopback: true, bufferMs: 1)
         {
-            ShareMode = AudioClientShareMode.Shared;
         }
 
         private static MMDevice GetDefaultRenderDevice()
@@ -526,10 +582,149 @@ namespace PadForge.Common.Input
             using var enumerator = new MMDeviceEnumerator();
             return enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
         }
+    }
 
-        protected override AudioClientStreamFlags GetAudioClientStreamFlags()
+    /// <summary>
+    /// The capture of one endpoint, or its loopback, in the endpoint's own mix
+    /// format. It reads as NAudio's WasapiCapture does, with one difference.
+    /// When Windows ends the stream, that class stops its client on the capture
+    /// thread with no guard, and a client whose audio service is gone answers
+    /// the stop with an error as well (IAudioClient::Stop,
+    /// AUDCLNT_E_SERVICE_NOT_RUNNING). The error leaves the thread, so
+    /// RecordingStopped never comes and PadForge ends. Here the stop may fail,
+    /// and <see cref="RecordingStopped"/> always comes.
+    /// </summary>
+    internal class EndpointCapture : IWaveIn
+    {
+        private readonly AudioClient _client;
+        private readonly WaveFormat _mix, _format;
+        private readonly bool _loopback;
+        private readonly int _bufferMs;
+        private volatile bool _stop, _lost;
+        private Thread _thread;
+
+        internal EndpointCapture(MMDevice device, bool loopback = false, int bufferMs = 100)
+            : this(device.AudioClient, loopback, bufferMs)
         {
-            return AudioClientStreamFlags.Loopback | base.GetAudioClientStreamFlags();
+        }
+
+        internal EndpointCapture(AudioClient client, bool loopback = false, int bufferMs = 100)
+        {
+            _client = client;
+            _loopback = loopback;
+            _bufferMs = bufferMs;
+            _mix = client.MixFormat;
+            _format = _mix.AsStandardWaveFormat();
+        }
+
+        /// <summary>The mix format of the endpoint. The capture takes no
+        /// other.</summary>
+        public WaveFormat WaveFormat
+        {
+            get => _format;
+            set => throw new NotSupportedException();
+        }
+
+        /// <summary>True once the stream ended without a call of
+        /// <see cref="StopRecording"/>.</summary>
+        internal bool Lost => _lost;
+
+        /// <summary>Comes after every reading, on the capture thread, with no
+        /// bytes when nothing was there.</summary>
+        public event EventHandler<WaveInEventArgs> DataAvailable;
+
+        /// <summary>Comes last, on the capture thread. It carries the error that
+        /// ended the stream, and none after a call of
+        /// <see cref="StopRecording"/>.</summary>
+        public event EventHandler<StoppedEventArgs> RecordingStopped;
+
+        /// <summary>The pause before a lost capture is opened again: half a
+        /// second, doubled with each loss up to half a minute, so a device that
+        /// stays broken is not tried in a fast loop. A capture that ran for ten
+        /// seconds starts the count over.</summary>
+        internal static int RetryPauseMs(ref int losses, long since)
+        {
+            if (Environment.TickCount64 - since > 10_000) losses = 0;
+            return Math.Min(30_000, 500 << Math.Min(losses++, 6));
+        }
+
+        /// <summary>The id of the output Windows plays to by default, or null
+        /// while there is none. A mirror of the default output asks for it on
+        /// each pass and moves when it is another than the one it has open. A
+        /// test puts one of its own here.</summary>
+        internal static Func<string> DefaultOutputId = static () =>
+        {
+            try
+            {
+                using var devices = new MMDeviceEnumerator();
+                using var output = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
+                return output.ID;
+            }
+            catch { return null; }
+        };
+
+        public void StartRecording()
+        {
+            var flags = AudioClientStreamFlags.AutoConvertPcm | AudioClientStreamFlags.SrcDefaultQuality;
+            if (_loopback) flags |= AudioClientStreamFlags.Loopback;
+            _client.Initialize(AudioClientShareMode.Shared, flags, _bufferMs * 10_000L, 0, _mix, Guid.Empty);
+            var thread = new Thread(Run) { IsBackground = true };
+            _thread = thread;
+            thread.Start();
+        }
+
+        public void StopRecording() => _stop = true;
+
+        private void Run()
+        {
+            Exception error = null;
+            try { Read(); }
+            catch (Exception e) { if (!_stop) error = e; }
+            try { _client.Stop(); } catch { }
+            _lost = error != null;
+            // Let go before the notice, so a Dispose inside it does not wait
+            // for its own thread.
+            Volatile.Write(ref _thread, null);
+            RecordingStopped?.Invoke(this, new StoppedEventArgs(error));
+        }
+
+        private void Read()
+        {
+            int frames = _client.BufferSize;
+            int frameBytes = _mix.Channels * _mix.BitsPerSample / 8;
+            var sound = new byte[frames * frameBytes];
+            // Half of the time the buffer holds.
+            int pause = (int)(500L * frames / _mix.SampleRate);
+            var capture = _client.AudioCaptureClient;
+            _client.Start();
+            while (!_stop)
+            {
+                Thread.Sleep(pause);
+                if (_stop) break;
+                int filled = 0;
+                while (capture.GetNextPacketSize() != 0)
+                {
+                    IntPtr packet = capture.GetBuffer(out int count, out AudioClientBufferFlags flags);
+                    int bytes = count * frameBytes;
+                    if (filled > 0 && sound.Length - filled < bytes)
+                    {
+                        DataAvailable?.Invoke(this, new WaveInEventArgs(sound, filled));
+                        filled = 0;
+                    }
+                    if ((flags & AudioClientBufferFlags.Silent) != 0) Array.Clear(sound, filled, bytes);
+                    else Marshal.Copy(packet, sound, filled, bytes);
+                    filled += bytes;
+                    capture.ReleaseBuffer(count);
+                }
+                DataAvailable?.Invoke(this, new WaveInEventArgs(sound, filled));
+            }
+        }
+
+        public void Dispose()
+        {
+            _stop = true;
+            Volatile.Read(ref _thread)?.Join();
+            _client.Dispose();
         }
     }
 }

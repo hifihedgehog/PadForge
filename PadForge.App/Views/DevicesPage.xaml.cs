@@ -55,6 +55,12 @@ namespace PadForge.Views
                 if (UsedByChips.ItemContainerGenerator.Status == System.Windows.Controls.Primitives.GeneratorStatus.ContainersGenerated)
                     NumberUsedBy();
             };
+            // So are those of several picked devices, their label not counted.
+            BatchUsedByChips.ItemContainerGenerator.StatusChanged += (_, _) =>
+            {
+                if (BatchUsedByChips.ItemContainerGenerator.Status == System.Windows.Controls.Primitives.GeneratorStatus.ContainersGenerated)
+                    PadForge.Common.ListItemPeers.Number(BatchUsedByChips, item => !ReferenceEquals(item, BatchUsedByLabel));
+            };
         }
 
         /// <summary>Numbers the Used By chips for a screen reader: a chip's

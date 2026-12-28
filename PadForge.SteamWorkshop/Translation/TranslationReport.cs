@@ -14,6 +14,9 @@ namespace PadForge.SteamWorkshop.Translation
     /// </summary>
     public sealed class TranslationEntry
     {
+        /// <summary>How the binding came across. Once a report counts the
+        /// entry, <see cref="TranslationReport.ChangeStatus"/> gives it
+        /// another.</summary>
         public TranslationStatus Status { get; set; }
 
         /// <summary>Localization key, e.g. <c>Workshop_Tr_UnknownKey</c>.</summary>
@@ -527,14 +530,29 @@ namespace PadForge.SteamWorkshop.Translation
             if (args != null && args.Length > 0)
                 e.ReasonArgs.AddRange(args);
             Entries.Add(e);
+            Count(status, 1);
+            return e;
+        }
+
+        /// <summary>Gives an added entry another status and moves its count
+        /// along. Set on the entry alone, the counts above the rows named a
+        /// partial binding that no row showed.</summary>
+        public void ChangeStatus(TranslationEntry entry, TranslationStatus status)
+        {
+            Count(entry.Status, -1);
+            entry.Status = status;
+            Count(status, 1);
+        }
+
+        private void Count(TranslationStatus status, int by)
+        {
             switch (status)
             {
-                case TranslationStatus.Clean: CleanCount++; break;
-                case TranslationStatus.Partial: PartialCount++; break;
-                case TranslationStatus.Skipped: SkippedCount++; break;
-                case TranslationStatus.Error: ErrorCount++; break;
+                case TranslationStatus.Clean: CleanCount += by; break;
+                case TranslationStatus.Partial: PartialCount += by; break;
+                case TranslationStatus.Skipped: SkippedCount += by; break;
+                case TranslationStatus.Error: ErrorCount += by; break;
             }
-            return e;
         }
 
         /// <summary>One-line, culture-free digest for the provenance record.</summary>

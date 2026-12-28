@@ -68,7 +68,8 @@ namespace PadForge.Common.Input
         //      _createGateTimeout, _createFailedGateTick and
         //      _createGateRetry. _submitFailedVc names the controller its
         //      latch is for, so a controller moved onto the pad raises
-        //      its own submit error.
+        //      its own submit error. A controller moved onto a pad whose
+        //      create had failed ends that failure (_createFailed).
         //
         //  (g) Pass 2's visual-order gate and ApplyAscendingIndexPreemption
         //      handle fresh creates (a slot transitions to active for the
@@ -374,6 +375,13 @@ namespace PadForge.Common.Input
         /// controllers accordingly.
         /// </summary>
         public VirtualControllerType[] SlotControllerTypes { get; } = new VirtualControllerType[MaxPads];
+
+        /// <summary>True while a profile or the settings file changes the slots
+        /// one by one (InputService.HoldCreates). Step 5 makes no controller
+        /// meanwhile, since a slot can be on with its device assigned before its
+        /// type and settings are here. Controllers that exist go on. Written and
+        /// read inside the hold of a pass.</summary>
+        internal bool SlotsChanging;
 
         /// <summary>
         /// Per-slot HIDMaestro profile slug. Identifies which of HIDMaestro's
@@ -1197,7 +1205,11 @@ namespace PadForge.Common.Input
 
         /// <summary>Why a failed slot may try its create again, for the
         /// latch's CLEAR trace, or null while nothing that failed has changed.
-        /// The tests run in the order the clear has always run them, and
+        /// A slot that a reorder gave the controller of another one comes
+        /// first. It has not failed any more, and a latch that stayed would
+        /// keep Pass 2 from making that controller again once a cascade takes
+        /// it down (rule j). The other tests run in the order the clear has
+        /// always run them, and
         /// <see cref="LegacyMidiPortCameBack"/> runs last and only when every
         /// other test is false, since it starts a port listing and marks a
         /// missing port. A create HIDMaestro's attach gate turned away gets
@@ -1206,6 +1218,8 @@ namespace PadForge.Common.Input
         /// is set.</summary>
         private string CreateFailedClearReason(int padIndex)
         {
+            if (_virtualControllers[padIndex] != null)
+                return "a reorder gave the slot a controller";
             var type = SlotControllerTypes[padIndex];
             if (_createFailedType[padIndex] != type)
                 return $"type changed to {type}";
@@ -1434,16 +1448,18 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>
-        /// True while the slot's latest virtual-controller create attempt
-        /// has failed for the currently configured type and profile (the
-        /// createFailed latch; Pass 1 clears it on any reconfigure). The
-        /// UI must present this as its own state: a failed slot with
-        /// online devices is neither forging nor awaiting devices.
+        /// True while the slot has no virtual controller because its latest
+        /// create attempt failed for the currently configured type and
+        /// profile (the createFailed latch, which Pass 1 clears on any
+        /// reconfigure). The UI must present this as its own state: a failed
+        /// slot with online devices is neither forging nor awaiting devices.
+        /// The latch stays with the pad when a reorder moves controllers
+        /// (rule f), so it says nothing about a pad that has one.
         /// </summary>
         public bool IsVirtualControllerCreateFailed(int padIndex)
         {
             if (padIndex < 0 || padIndex >= MaxPads) return false;
-            return _createFailed[padIndex];
+            return _createFailed[padIndex] && _virtualControllers[padIndex] == null;
         }
 
 
@@ -1521,6 +1537,8 @@ namespace PadForge.Common.Input
                 // legacy port let go of it, or its legacy port came back,
                 // or HIDMaestro's attach gate turned its create away and the
                 // hold for its one retry has passed (CreateFailedClearReason).
+                // The latch ends too once a reorder has given the slot the
+                // controller of another one.
                 // A MIDI slot's retry clears or replaces its line.
                 if (_createFailed[padIndex] && CreateFailedClearReason(padIndex) is string clearReason)
                 {
@@ -1885,7 +1903,10 @@ namespace PadForge.Common.Input
             // because HIDMaestro's internal controller index also tracks
             // creation order within each subgroup; MIDI and KeyboardMouse
             // skip this because they have no external ordering concern.
-            anyNeedsCreate |= ApplyAscendingIndexPreemption();
+            // While a profile or the settings file changes the slots one by one, a
+            // slot can have its device before its type and its place, so the order
+            // is looked at after that.
+            if (!SlotsChanging) anyNeedsCreate |= ApplyAscendingIndexPreemption();
 
             // --- Pass 2: Create virtual controllers ---
             // HIDMaestro assigns its own controller indices internally; we
@@ -1980,6 +2001,9 @@ namespace PadForge.Common.Input
                 }
                 PadForge.Engine.SdlDiagLog.WriteLine(hb.ToString());
             }
+
+            // Every create waits until the last slot is in place.
+            if (SlotsChanging) anyNeedsCreate = false;
 
             // The UI writes slot configuration (created, enabled, type,
             // profile) outside the lifecycle lock, so a change can land after
@@ -4498,7 +4522,12 @@ namespace PadForge.Common.Input
         /// :396, :427 and :279), each at TimeoutScale's factor of 1, which
         /// only the HIDMAESTRO_TIMEOUT_SCALE variable changes. Stop waited
         /// 30 s before, and gave up on such a create while it still
-        /// ran.</summary>
+        /// ran. On a PC with the detach task of usbip-win2's own setup,
+        /// HIDMaestro 2.4.4 lets a program's first such create wait up to
+        /// 30 s more while Windows starts, and a create that first updates an
+        /// older usbip-win2 driver waits for Windows to do it. A create this
+        /// bound does not outlast is left to
+        /// DisposeHMaestroContextOnShutdown.</summary>
         internal static readonly TimeSpan LifecycleWaitBound = TimeSpan.FromMilliseconds(LifecycleWaitMs);
 
         /// <summary><see cref="LifecycleWaitBound"/> in milliseconds.</summary>

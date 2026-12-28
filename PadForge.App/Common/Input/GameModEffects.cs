@@ -69,6 +69,10 @@ namespace PadForge.Common.Input
 
             internal readonly GameModSender[] Owners = new GameModSender[PartCount];
 
+            /// <summary>The number of the change that set each value, or 0. The
+            /// later of two has the higher.</summary>
+            internal readonly long[] Began = new long[PartCount];
+
             internal bool HasTriggers => LeftTrigger != null || RightTrigger != null;
             internal bool HasLights => Lightbar != null || PlayerLights.HasValue || MuteLight.HasValue;
             internal bool HasThresholds => LeftThreshold != 0 || RightThreshold != 0;
@@ -99,7 +103,24 @@ namespace PadForge.Common.Input
                     RightThreshold = RightThreshold,
                 };
                 Array.Copy(Owners, copy.Owners, PartCount);
+                Array.Copy(Began, copy.Began, PartCount);
                 return copy;
+            }
+
+            /// <summary>Takes each trigger program and light that another
+            /// controller's hold set later. The trigger programs and the mute
+            /// light are taken only where the caller says so.</summary>
+            internal void TakeLater(Hold other, bool left, bool right, bool mute)
+            {
+                if (other == null) return;
+                if (left && Later((int)Part.LeftTrigger)) LeftTrigger = other.LeftTrigger;
+                if (right && Later((int)Part.RightTrigger)) RightTrigger = other.RightTrigger;
+                if (mute && Later((int)Part.MuteLight)) MuteLight = other.MuteLight;
+                if (Later((int)Part.Lightbar)) Lightbar = other.Lightbar;
+                if (Later((int)Part.PlayerLights)) PlayerLights = other.PlayerLights;
+
+                // Notes the later number as it finds it.
+                bool Later(int part) => other.Began[part] > Began[part] && (Began[part] = other.Began[part]) != 0;
             }
 
             internal void Clear(Part part)
@@ -115,6 +136,7 @@ namespace PadForge.Common.Input
                     case Part.RightThreshold: RightThreshold = 0; break;
                 }
                 Owners[(int)part] = null;
+                Began[(int)part] = 0;
             }
         }
 
@@ -252,6 +274,7 @@ namespace PadForge.Common.Input
                     var next = current?.Clone() ?? new Hold();
                     write(next);
                     next.Owners[(int)part] = IsHeld(next, part) ? sender : null;
+                    next.Began[(int)part] = s_version + 1;
                     // Nothing held before and nothing now (a threshold of 0
                     // on an idle controller): no change.
                     if (current == null && next.IsEmpty) continue;

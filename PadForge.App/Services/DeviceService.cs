@@ -30,6 +30,14 @@ namespace PadForge.Services
         /// </summary>
         public event EventHandler DeviceAssignmentChanged;
 
+        /// <summary>
+        /// Raised with a slot's number right before the slot is made, gets a
+        /// device or is switched on. The engine cannot build its controller yet,
+        /// so MainWindow has InputService give the engine the slot's type,
+        /// preset and settings first.
+        /// </summary>
+        internal event Action<int> SlotStarting;
+
         public DeviceService(MainViewModel mainVm, SettingsService settingsService)
         {
             _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
@@ -106,12 +114,19 @@ namespace PadForge.Services
                 // the pad already carried it, the setter did not run and the
                 // stamp a deleted slot left unknown would stay unknown.
                 SettingsManager.StampNintendoWire(slotIndex, _mainVm.Pads[slotIndex].ProfileId);
+                SlotStarting?.Invoke(slotIndex);
                 SettingsManager.SlotCreated[slotIndex] = true;
                 SettingsManager.SlotEnabled[slotIndex] = true;
                 // A parked UI timer runs the engine's idle rule at once, also
                 // when the assignment below returns early.
                 UiWake.Request();
                 SettingsManager.SlotOrders.Add(slotIndex, _mainVm.Pads[slotIndex].OutputType);
+            }
+            else
+            {
+                // A script can pick the preset of an empty slot and give it a
+                // device before the next UI pass.
+                SlotStarting?.Invoke(slotIndex);
             }
 
             var us = SettingsManager.AssignDeviceToSlot(instanceGuid, slotIndex);
@@ -444,6 +459,7 @@ namespace PadForge.Services
                     // pick of the DualShock 3 Full filled no pressure rows.
                     SettingsManager.StampNintendoWire(i, _mainVm.Pads[i].ProfileId);
 
+                    SlotStarting?.Invoke(i);
                     SettingsManager.SlotCreated[i] = true;
                     SettingsManager.SlotEnabled[i] = true;
                     // A parked UI timer runs the engine's idle rule at once.
@@ -542,6 +558,9 @@ namespace PadForge.Services
         {
             if (slotIndex < 0 || slotIndex >= InputManager.MaxPads) return;
 
+            // A script can change the type of a slot that is off and switch the
+            // slot on before the next UI pass.
+            if (enabled) SlotStarting?.Invoke(slotIndex);
             SettingsManager.SlotEnabled[slotIndex] = enabled;
             UiWake.Request();
             _settingsService.MarkDirty();

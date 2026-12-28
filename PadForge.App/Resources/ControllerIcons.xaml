@@ -172,6 +172,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="{DynamicResource SteelLineBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -404,6 +405,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource BodyFontFamily}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
@@ -436,15 +438,16 @@
     <!-- The line of a fold part. The whole row is the button: clear at
          rest so the card shows through, a faint lift under the pointer,
          square so the lift runs the card's full width. Its content is laid
-         out by the part that owns it. Keyboard focus draws the app's focus
-         visual, which reaches a ToggleButton through the system focus key
-         App.xaml overrides. -->
+         out by the part that owns it. Keyboard focus draws the app's ring
+         inside the row. The list clips its parts to its card, which would
+         cut the sides of a ring outside it. -->
     <Style x:Key="FoldHeaderToggle" TargetType="ToggleButton">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
@@ -807,6 +810,7 @@
         <Setter Property="Padding" Value="20,0"/>
         <Setter Property="Margin" Value="-20,12,-12,-12"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource InsideFocusVisual}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -999,12 +1003,14 @@
          SwitchLook.ShowState writes On or Off before the track. The knob
          follows the layout direction, so in a right-to-left language on is
          at the left, as Windows draws it. Keyboard focus draws the app's
-         focus visual, which reaches a CheckBox through the system focus
-         key App.xaml overrides. -->
+         ring, which the style names itself: Windows' own look for a check
+         box sets a dashed line, and that wins over the system focus key
+         App.xaml overrides. -->
     <Style x:Key="SwitchCheckBox" TargetType="CheckBox">
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource DefaultControlFocusVisualStyle}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
@@ -1052,6 +1058,7 @@
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
         <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource TypeTileFocusVisual}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -1470,7 +1477,8 @@
         </Style.Triggers>
     </Style>
 
-    <!-- The focus ring of a type tile, on the tile's own corners. -->
+    <!-- The focus ring of a tile with corners of 10 to 12: a type tile, an
+         Extras tile and a starter profile. -->
     <Style x:Key="TypeTileFocusVisual">
         <Setter Property="Control.Template">
             <Setter.Value>

@@ -98,9 +98,20 @@ namespace PadForge.Engine.Menus
                 }
             }
 
+            // The fire mode can change while the bar is up, so a poll reads it
+            // once. What armed a cell under the last mode says nothing under the
+            // new one: the open bar that arms On Touch Release would fire its
+            // cell at a change to On Click Release.
+            MenuFireType fireType = def.FireType;
+            if (st.HotbarFireType != fireType)
+            {
+                st.HotbarFireType = fireType;
+                st.HotbarArmed = false;
+            }
+
             bool shown = st.HotbarShown;
             bool fireHeld = fire && shown;
-            switch (def.FireType)
+            switch (fireType)
             {
                 case MenuFireType.Click:
                     if (st.HotbarHeld >= 0 && nowMs > st.HotbarReleaseAtMs && !fireHeld) Release(st);
@@ -141,7 +152,7 @@ namespace PadForge.Engine.Menus
             // selection stays until then. The client drops it at once and
             // fires its middle cell. On Touch Release does the same here, as
             // the line under Fire Mode says.
-            bool stillToFire = def.FireType == MenuFireType.ClickRelease && st.HotbarArmed;
+            bool stillToFire = fireType == MenuFireType.ClickRelease && st.HotbarArmed;
             if (!st.HotbarShown && def.HotbarRecenter && !stillToFire) sel = -1;
 
             st.StepIndex = sel;
@@ -191,7 +202,9 @@ namespace PadForge.Engine.Menus
         private static void Release(MenuRuntimeState st)
         {
             st.HotbarHeld = -1;
-            st.HotbarReleaseAtMs = double.MaxValue;
+            // No wait, as on a new bar. Only Always reads the time with no cell
+            // held, and a change of the fire mode can bring it in next.
+            st.HotbarReleaseAtMs = 0;
         }
 
         /// <summary>The input a hotbar control reads when the menu names none:

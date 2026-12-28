@@ -88,13 +88,13 @@
             <controls:SettingRow MinHeight="44">
                 <TextBlock Style="{StaticResource DialogLabel}"
                            Text="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
-                <ComboBox x:Name="PollingRateBox" Style="{StaticResource DialogSelect}" MinWidth="262" SelectedIndex="0"
+                <ComboBox x:Name="PollingRateBox" Style="{StaticResource DialogSelect}" MinWidth="262" controls:SettingRow.Fills="True" SelectedIndex="0"
                           controls:PollingRateListKeys.StepsOverLines="True"
                           ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
                           ItemContainerStyle="{StaticResource PollingRateChoiceItem}"
                           TextSearch.TextPath="Name" SelectionChanged="PollingRateBox_SelectionChanged"
                           AutomationProperties.Name="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
-                <StackPanel x:Name="PollingCustomPanel" Orientation="Horizontal" Margin="10,0,0,0" Visibility="Collapsed">
+                <StackPanel x:Name="PollingCustomPanel" controls:SettingRow.Folds="True" Orientation="Horizontal" Margin="10,0,0,0" Visibility="Collapsed">
                     <ui:NumberBox x:Name="PollingCustomBox" Minimum="60" Maximum="10000" MinWidth="86"
                                   Value="{Binding CustomPollingHz, RelativeSource={RelativeSource AncestorType=views:ProfileDialog}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                   AutomationProperties.Name="{Binding Settings_PollingRateCustomBox, Source={x:Static strings:Strings.Instance}}"/>

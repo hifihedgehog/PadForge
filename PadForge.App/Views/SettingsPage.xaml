@@ -79,9 +79,11 @@
         <!-- The Diagnostics card's labels (#600): one width, so the lines
              beside Record a Problem, Save a Snapshot and the rest start in
              one column, as the Recorder board draws them. A long label
-             wraps in it. -->
+             wraps in it. In a window that leaves those lines no room beside
+             the row's controls they go under them (SettingRow.Folds), and
+             the label takes the room its row has. -->
         <Style x:Key="DiagnosticsLabel" TargetType="TextBlock" BasedOn="{StaticResource DzLabel}">
-            <Setter Property="Width" Value="290"/>
+            <Setter Property="controls:SettingRow.Column" Value="310"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,0,20,0"/>
         </Style>
@@ -91,6 +93,8 @@
         <Style x:Key="RecordPartWord" TargetType="TextBlock">
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Margin" Value="12,0,0,0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
@@ -834,7 +838,7 @@
                                                   SelectedItem="{Binding SelectedPollingRateChoice, Mode=TwoWay}"
                                                   ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
                                                   ItemContainerStyle="{StaticResource PollingRateChoiceItem}"
-                                                  TextSearch.TextPath="Name" MinWidth="262"
+                                                  TextSearch.TextPath="Name" MinWidth="262" controls:SettingRow.Fills="True"
                                                   AutomationProperties.Name="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}">
                                             <ComboBox.ToolTip>
                                                 <MultiBinding Converter="{StaticResource FormatTextConverter}">
@@ -843,7 +847,7 @@
                                                 </MultiBinding>
                                             </ComboBox.ToolTip>
                                         </ComboBox>
-                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0"
+                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0" controls:SettingRow.Folds="True"
                                                     Visibility="{Binding PollingRateIsCustom, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <ui:NumberBox x:Name="PollingRateCustomBox" Value="{Binding PollingRateCustomHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                           Minimum="60" Maximum="10000" MinWidth="86"
@@ -858,7 +862,7 @@
                                                 </TextBlock.Text>
                                             </TextBlock>
                                         </StackPanel>
-                                        <TextBlock Style="{StaticResource RowStatus}" Text="{Binding PollingOverrideNote}"
+                                        <TextBlock Style="{StaticResource RowStatus}" controls:SettingRow.Folds="True" Text="{Binding PollingOverrideNote}"
                                                    Foreground="{DynamicResource WaitBrush}"
                                                    Visibility="{Binding PollingOverrideNote, Converter={StaticResource StringToVisibility}}"/>
                                         <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="PollingRateHz"
@@ -1925,7 +1929,7 @@
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44" controls:SettingRow.Ends="False" controls:SettingRow.Reach="Infinity">
                                         <TextBlock Style="{StaticResource DiagnosticsLabel}" Text="{Binding Settings_RecordProblem, Source={x:Static strings:Strings.Instance}}"/>
-                                        <StackPanel controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" Margin="0,10,12,10" VerticalAlignment="Center">
+                                        <StackPanel controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" controls:SettingRow.Folds="True" Margin="0,10,12,10" VerticalAlignment="Center">
                                             <TextBlock x:Name="RecordProblemHint" TextWrapping="Wrap" FontSize="13"
                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                        Text="{Binding Settings_RecordProblem_Hint, Source={x:Static strings:Strings.Instance}}"/>
@@ -1962,7 +1966,7 @@
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44" controls:SettingRow.Ends="False" controls:SettingRow.Reach="Infinity">
                                         <TextBlock Style="{StaticResource DiagnosticsLabel}" Text="{Binding Settings_SaveSnapshot, Source={x:Static strings:Strings.Instance}}"/>
-                                        <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" Margin="0,10,12,10" VerticalAlignment="Center"
+                                        <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" controls:SettingRow.Folds="True" Margin="0,10,12,10" VerticalAlignment="Center"
                                                    TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                    Text="{Binding Settings_SaveSnapshot_Hint, Source={x:Static strings:Strings.Instance}}"/>
                                         <Button x:Name="SaveSnapshotButton" Margin="0,0,44,0"
@@ -1975,7 +1979,7 @@
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44" controls:SettingRow.Ends="False" controls:SettingRow.Reach="Infinity">
                                         <TextBlock Style="{StaticResource DiagnosticsLabel}" Text="{Binding Settings_DiagnosticsLogging, Source={x:Static strings:Strings.Instance}}"/>
-                                        <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" Margin="0,10,12,10" VerticalAlignment="Center"
+                                        <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" controls:SettingRow.Folds="True" Margin="0,10,12,10" VerticalAlignment="Center"
                                                    TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                    Text="{Binding Settings_DiagnosticsLogging_Hint, Source={x:Static strings:Strings.Instance}}"/>
                                         <Button common:Reach.Class="Asks" common:Reach.Why="OpensPlace" Content="{Binding Settings_DiagnosticsOpenFolder, Source={x:Static strings:Strings.Instance}}"
@@ -2005,64 +2009,65 @@
                                                 <controls:SettingRow MinHeight="44" controls:SettingRow.Ends="False" controls:SettingRow.Reach="Infinity">
                                                     <TextBlock Style="{StaticResource DiagnosticsLabel}" VerticalAlignment="Top" Margin="0,12,20,0"
                                                                Text="{Binding Settings_RecordProblem_WhatToRecord, Source={x:Static strings:Strings.Instance}}"/>
-                                                    <StackPanel controls:SettingRow.Fills="True" Margin="0,8,12,10" IsEnabled="{Binding CanChooseRecordingParts}">
+                                                    <!-- Two columns of switches need 400. -->
+                                                    <StackPanel controls:SettingRow.Fills="True" controls:SettingRow.Folds="True" MinWidth="400" Margin="0,8,12,10" IsEnabled="{Binding CanChooseRecordingParts}">
                                                         <UniformGrid Columns="2" AutomationProperties.Name="{Binding Settings_RecordProblem_WhatToRecord, Source={x:Static strings:Strings.Instance}}">
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordSettingsAndDevicesSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordSettingsAndDevices}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_SettingsAndDevices"
                                                                           Content="{Binding Recording_Part_SettingsAndDevices, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordSettingsAndDevicesSwitch}"
                                                                            Text="{Binding Recording_Part_SettingsAndDevices, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordInputSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordInput}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_Input"
                                                                           Content="{Binding Recording_Part_Input, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordInputSwitch}"
                                                                            Text="{Binding Recording_Part_Input, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordOutputSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordOutput}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_Output"
                                                                           Content="{Binding Recording_Part_Output, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordOutputSwitch}"
                                                                            Text="{Binding Recording_Part_Output, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordFeedbackSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordFeedback}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_Feedback"
                                                                           Content="{Binding Recording_Part_Feedback, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordFeedbackSwitch}"
                                                                            Text="{Binding Recording_Part_Feedback, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordTimingSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordTiming}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_Timing"
                                                                           Content="{Binding Recording_Part_Timing, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordTimingSwitch}"
                                                                            Text="{Binding Recording_Part_Timing, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordWindowAndErrorsSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordWindowAndErrors}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_WindowAndErrors"
                                                                           Content="{Binding Recording_Part_WindowAndErrors, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordWindowAndErrorsSwitch}"
                                                                            Text="{Binding Recording_Part_WindowAndErrors, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordActivitySwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordActivity}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_Activity"
                                                                           Content="{Binding Recording_Part_Activity, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordActivitySwitch}"
                                                                            Text="{Binding Recording_Part_Activity, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
-                                                            <StackPanel Orientation="Horizontal" Margin="0,3,16,3">
+                                                            </DockPanel>
+                                                            <DockPanel Margin="0,3,16,3">
                                                                 <CheckBox x:Name="RecordDiagnosticsLinesSwitch" Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding RecordDiagnosticsLines}"
                                                                           AutomationProperties.AutomationId="Settings_RecordPart_DiagnosticsLines"
                                                                           Content="{Binding Recording_Part_DiagnosticsLines, Source={x:Static strings:Strings.Instance}}"/>
                                                                 <TextBlock Style="{StaticResource RecordPartWord}" Tag="{Binding ElementName=RecordDiagnosticsLinesSwitch}"
                                                                            Text="{Binding Recording_Part_DiagnosticsLines, Source={x:Static strings:Strings.Instance}}"/>
-                                                            </StackPanel>
+                                                            </DockPanel>
                                                         </UniformGrid>
                                                         <TextBlock TextWrapping="Wrap" FontSize="13" Margin="0,6,0,0"
                                                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
@@ -2077,7 +2082,7 @@
                                             <controls:SettingItem>
                                                 <controls:SettingRow MinHeight="44" controls:SettingRow.Ends="False" controls:SettingRow.Reach="Infinity">
                                                     <TextBlock Style="{StaticResource DiagnosticsLabel}" Text="{Binding Settings_RecordProblem_KeepLastMinute, Source={x:Static strings:Strings.Instance}}"/>
-                                                    <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" Margin="0,10,12,10" VerticalAlignment="Center"
+                                                    <TextBlock controls:SettingRow.Fills="True" controls:SettingRow.Aside="True" controls:SettingRow.Folds="True" Margin="0,10,12,10" VerticalAlignment="Center"
                                                                TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                                                Text="{Binding Settings_RecordProblem_KeepLastMinute_Hint, Source={x:Static strings:Strings.Instance}}"/>
                                                     <Button Content="{Binding Settings_RecordProblem_SaveLastMinute, Source={x:Static strings:Strings.Instance}}"

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 
 namespace PadForge.Controls
 {
@@ -57,6 +59,21 @@ namespace PadForge.Controls
     /// its words on one line need more. The Settings page sets no reach:
     /// it holds its cards to a column and its board puts the controls at
     /// the card's end.</para>
+    ///
+    /// <para>A row with a child marked <see cref="FoldsProperty"/> folds
+    /// when it has no room for all its parts on one line: the marked
+    /// children go to a second line under the others. The Diagnostics
+    /// card's rows were drawn for a wide window, and in the window PadForge
+    /// opens with, the words beside a button stood one letter under the
+    /// other and a switch ran out of the card (7.1.0). When what went down
+    /// is the child that gave way, the label takes its room and the
+    /// controls stand at the row's end, as with Ends set. When another
+    /// child gives way the first line stays as it was. On the second line a
+    /// child that fills runs from the row's start, and with none the line
+    /// starts under the control over it. Where even then the label has less
+    /// than <see cref="FoldRoom"/> beside controls that stand at the row's
+    /// end, it has a line to itself, its words come next, and the controls
+    /// under them.</para>
     /// </summary>
     public sealed class SettingRow : Panel
     {
@@ -108,6 +125,36 @@ namespace PadForge.Controls
         public static bool GetAside(UIElement element) => (bool)element.GetValue(AsideProperty);
 
         public static void SetAside(UIElement element, bool value) => element.SetValue(AsideProperty, value);
+
+        /// <summary>A child that goes to a second line when its row has no
+        /// room for all its parts on one: the words beside a switch, or the
+        /// box that a picker's last choice opens. A row's marked children
+        /// go together.</summary>
+        public static readonly DependencyProperty FoldsProperty = DependencyProperty.RegisterAttached(
+            "Folds", typeof(bool), typeof(SettingRow),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
+
+        public static bool GetFolds(UIElement element) => (bool)element.GetValue(FoldsProperty);
+
+        public static void SetFolds(UIElement element, bool value) => element.SetValue(FoldsProperty, value);
+
+        /// <summary>The width a label takes on a row of one line, its margin
+        /// with it, so what follows the labels of a card starts in one
+        /// column. On a row that folds, and on one whose controls stand at
+        /// its end, the label takes the room there is. A Width of the
+        /// label's own would hold there too, and cut its words.</summary>
+        public static readonly DependencyProperty ColumnProperty = DependencyProperty.RegisterAttached(
+            "Column", typeof(double), typeof(SettingRow),
+            new FrameworkPropertyMetadata(double.NaN, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
+
+        public static double GetColumn(UIElement element) => (double)element.GetValue(ColumnProperty);
+
+        public static void SetColumn(UIElement element, double value) => element.SetValue(ColumnProperty, value);
+
+        /// <summary>The room a label and a line of words keep, their margin
+        /// aside, on a row that can fold: with less, the row folds. The
+        /// narrowest the Diagnostics board draws in English is 198.</summary>
+        internal const double FoldRoom = 160;
 
         /// <summary>The room between a row's last control and its reset
         /// where the controls stand at the row's end: the board's 12.</summary>
@@ -209,19 +256,88 @@ namespace PadForge.Controls
             return flex.DesiredSize.Width;
         }
 
+        /// <summary>Whether the row's last measure put its marked children
+        /// on a second line.</summary>
+        private bool _folded;
+
+        /// <summary>The label, when the row's last measure gave it a line to
+        /// itself over the controls. Null when it stands beside them.</summary>
+        private UIElement _over;
+
+        /// <summary>What the parts of the line being measured need at the
+        /// least to stand on it, from the last measure.</summary>
+        private double _oneLine;
+
+        // Where the last measure put the lines of a row that has more than
+        // one: the controls' line, and the line of what went down.
+        private double _lineTop, _lineHeight, _secondTop, _secondHeight;
+
+        /// <summary>Whether a child shows on the line being laid out: the
+        /// row's one line, or the one with its controls.</summary>
+        private bool Stands(UIElement child)
+            => child != null && child.Visibility != Visibility.Collapsed && child != _over && !(_folded && GoesDown(child));
+
+        /// <summary>Whether a child stands on the second line of a row that
+        /// folds.</summary>
+        private static bool GoesDown(UIElement child)
+            => child != null && child.Visibility != Visibility.Collapsed && GetFolds(child) && !IsTrailing(child);
+
+        /// <summary>Whether any child of the row is marked to fold, one that
+        /// does not show now among them.</summary>
+        private bool CanFold()
+        {
+            foreach (UIElement child in InternalChildren)
+                if (child != null && GetFolds(child)) return true;
+            return false;
+        }
+
+        /// <summary>Whether the line's controls stand at its end: the row
+        /// says so, or the child that gave way has gone to the second line
+        /// and its label has the room.</summary>
+        private bool AtEnd => GetEnds(this) || (_folded && FindFlex() == null);
+
         /// <summary>The child that gives way: one marked to fill, else the
-        /// first slider with no width of its own. A child docked right
+        /// first slider with no width of its own. One that stays when the
+        /// row folds comes before one that goes down. A child docked right
         /// never is.</summary>
         private UIElement FindFlex()
         {
-            UIElement slider = null;
+            UIElement slider = null, folds = null;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child.Visibility == Visibility.Collapsed || IsTrailing(child)) continue;
-                if (GetFills(child)) return child;
-                if (slider == null && IsFreeSlider(child)) slider = child;
+                if (!Stands(child) || IsTrailing(child)) continue;
+                if (GetFills(child))
+                {
+                    if (!GetFolds(child)) return child;
+                    folds ??= child;
+                }
+                else if (slider == null && IsFreeSlider(child)) slider = child;
             }
-            return slider;
+            return folds ?? slider;
+        }
+
+        /// <summary>The least the child that gives way takes on a row that
+        /// can fold. Words that go down keep <see cref="FoldRoom"/>. A
+        /// picker that stays is asked for less than it wants, and answers
+        /// with what it needs: one with a tag leaves the tag out, and its
+        /// other words are never cut.</summary>
+        private static double FoldLeast(FrameworkElement flex, double wanted, double height)
+        {
+            double margin = flex.Margin.Left + flex.Margin.Right, least = FoldRoom + margin;
+            if (!GetFolds(flex))
+            {
+                flex.Measure(new Size(Math.Max(0, wanted - 1), height));
+                least = flex.DesiredSize.Width;
+            }
+            return Math.Max(flex.MinWidth + margin, Math.Min(least, wanted));
+        }
+
+        /// <summary>The width a child that does not give way takes: its
+        /// column when it is a label with one, and what it asks for.</summary>
+        private static double WidthOf(UIElement child)
+        {
+            double column = GetColumn(child);
+            return double.IsNaN(column) ? child.DesiredSize.Width : column;
         }
 
         /// <summary>Whether the child that gives way takes all the room. A
@@ -242,9 +358,10 @@ namespace PadForge.Controls
         /// when it does not.</summary>
         private double _needed;
 
-        private double LeastOf(UIElement flex)
+        private double LeastOf(UIElement flex, double height)
         {
             if (flex is not FrameworkElement element) return 0;
+            if (CanFold()) return FoldLeast(element, _wanted, height);
             return TakesAll(flex) ? element.MinWidth + element.Margin.Left + element.Margin.Right : _wanted;
         }
 
@@ -261,13 +378,13 @@ namespace PadForge.Controls
             bool control = false, trailing = false;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child.Visibility == Visibility.Collapsed) continue;
+                if (!Stands(child)) continue;
                 if (IsTrailing(child)) trailing = true;
-                else if (lead == null) lead = child;
+                else if (lead == null && _over == null) lead = child;
                 else
                 {
                     control = true;
-                    if (fill == null && GetFills(child)) fill = child;
+                    if (GetFills(child) && (fill == null || (GetFolds(fill) && !GetFolds(child)))) fill = child;
                 }
             }
             return (lead, fill, control, trailing);
@@ -280,7 +397,7 @@ namespace PadForge.Controls
             double fixedWidth = control && trailing ? EndGap : 0, height = 0;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child == lead || child == fill) continue;
+                if (child == null || child == lead || child == fill || child == _over || (_folded && GoesDown(child))) continue;
                 child.Measure(all);
                 if (child.Visibility == Visibility.Collapsed) continue;
                 fixedWidth += child.DesiredSize.Width;
@@ -293,7 +410,9 @@ namespace PadForge.Controls
                 lead.Measure(all);
                 leadWanted = lead.DesiredSize.Width;
             }
+            double leadLeast = Math.Min(leadWanted, FoldRoom + MarginAcross(lead));
             double fillWanted = 0, fillLeast = 0;
+            bool tagOut = false;
             if (fill is FrameworkElement part)
             {
                 // What it asks for: its MaxWidth when it has one, a field
@@ -308,8 +427,20 @@ namespace PadForge.Controls
                 }
                 else
                     fillWanted = part.MaxWidth + margin;
-                fillLeast = Math.Max(part.MinWidth + margin, Math.Min(FillLeast, fillWanted));
+                fillLeast = CanFold()
+                    ? FoldLeast(part, fillWanted, availableSize.Height)
+                    : Math.Max(part.MinWidth + margin, Math.Min(FillLeast, fillWanted));
+                if (CanFold() && !GetFolds(part))
+                {
+                    // A picker that stays is whole or without its tag, and
+                    // nothing between: whole while the label keeps its room,
+                    // wrapped or not.
+                    tagOut = availableSize.Width - fixedWidth - fillWanted < leadLeast - WidthSlack;
+                    if (tagOut) fillWanted = fillLeast;
+                    fillLeast = fillWanted;
+                }
             }
+            _oneLine = leadLeast + fixedWidth + fillLeast;
             _leadWanted = leadWanted;
             _endsFixed = fixedWidth;
             _fillWanted = fillWanted;
@@ -325,8 +456,9 @@ namespace PadForge.Controls
             // in the 6.0.0 screenshots).
             if (fill is FrameworkElement shared)
             {
-                bool keepsItsWidth = double.IsInfinity(shared.MaxWidth) && fillWidth >= fillWanted - WidthSlack;
+                bool keepsItsWidth = !tagOut && double.IsInfinity(shared.MaxWidth) && fillWidth >= fillWanted - WidthSlack;
                 if (!keepsItsWidth) fill.Measure(new Size(fillWidth, availableSize.Height));
+                else if (CanFold()) fill.Measure(all);
                 height = Math.Max(height, fill.DesiredSize.Height);
             }
             if (lead != null)
@@ -344,7 +476,7 @@ namespace PadForge.Controls
         private double EndsRoom(double width)
             => RoomFor(width, GetReach(this), _leadWanted + _endsFixed + _fillWanted);
 
-        private Size ArrangeEnds(Size finalSize)
+        private Size ArrangeEnds(Size finalSize, double top)
         {
             var (lead, fill, control, trailing) = EndsParts();
             double room = EndsRoom(finalSize.Width);
@@ -355,29 +487,29 @@ namespace PadForge.Controls
             double right = room;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child.Visibility == Visibility.Collapsed || !IsTrailing(child)) continue;
+                if (!Stands(child) || !IsTrailing(child)) continue;
                 double w = child.DesiredSize.Width;
                 right -= w;
-                child.Arrange(new Rect(Math.Max(0, right), 0, w, finalSize.Height));
+                child.Arrange(new Rect(Math.Max(0, right), top, w, finalSize.Height));
             }
             if (control && trailing) right -= EndGap;
 
             // The controls end there: what stands aside first, then the
             // rest, each in the order written.
             double Width(UIElement child) => child == fill ? fillWidth : child.DesiredSize.Width;
-            bool Stands(UIElement child) => child != null && child != lead && child.Visibility != Visibility.Collapsed && !IsTrailing(child);
+            bool Controls(UIElement child) => child != lead && Stands(child) && !IsTrailing(child);
             double total = 0;
             foreach (UIElement child in InternalChildren)
-                if (Stands(child)) total += Width(child);
+                if (Controls(child)) total += Width(child);
             double x = Math.Max(0, right - total);
-            lead?.Arrange(new Rect(0, 0, x, finalSize.Height));
+            lead?.Arrange(new Rect(0, top, x, finalSize.Height));
             foreach (bool aside in new[] { true, false })
             {
                 foreach (UIElement child in InternalChildren)
                 {
-                    if (!Stands(child) || GetAside(child) != aside) continue;
+                    if (!Controls(child) || GetAside(child) != aside) continue;
                     double w = Width(child);
-                    child.Arrange(new Rect(x, 0, w, finalSize.Height));
+                    child.Arrange(new Rect(x, top, w, finalSize.Height));
                     x += w;
                 }
             }
@@ -386,22 +518,140 @@ namespace PadForge.Controls
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            if (GetEnds(this)) return MeasureEnds(availableSize);
+            _folded = false;
+            _over = null;
+            Size line = MeasureLine(availableSize);
+            if (Fits(availableSize.Width) || !CanFold()) return line;
+
+            foreach (UIElement child in InternalChildren) _folded |= GoesDown(child);
+            if (_folded) line = MeasureLine(availableSize);
+            UIElement label = AtEnd ? EndsParts().Lead : null;
+            if (label != null && !Fits(availableSize.Width))
+            {
+                _over = label;
+                line = MeasureLine(availableSize);
+                label.Measure(availableSize);
+            }
+            if (!_folded && _over == null) return line;
+
+            _lineHeight = Math.Max(MinHeight, line.Height);
+            _lineTop = _over == null ? 0 : Math.Max(MinHeight, _over.DesiredSize.Height);
+            _secondTop = _secondHeight = 0;
+            if (_folded)
+            {
+                var (parts, fill, others, lift) = SecondLine(new Size(double.PositiveInfinity, availableSize.Height));
+                fill?.Measure(new Size(Math.Max(0, SecondEnd(availableSize.Width) - others), availableSize.Height));
+                // A line of words brings its own margins, and one with none is
+                // a control, as tall as a row's line.
+                double tall = lift > 0 ? 0 : MinHeight;
+                foreach (UIElement part in parts) tall = Math.Max(tall, part.DesiredSize.Height);
+                _secondHeight = tall;
+                // Words are the label's and stand under it, also where it has
+                // a line to itself. What belongs to a picker stays under that.
+                // The margin over the words kept them off the row's edge, and
+                // they move up into it by the room the label leaves under
+                // itself, so one of three lines keeps its gap to them as one
+                // of a single line does.
+                bool underLabel = _over != null && fill != null && FindFlex() == null;
+                double over = underLabel ? _lineTop : _lineHeight;
+                if (label != null) lift = Math.Min(lift, Math.Floor(Math.Max(0, over - label.DesiredSize.Height) / 2));
+                _secondTop = (underLabel ? 0 : _lineTop) + over - lift;
+                if (underLabel) _lineTop = _secondTop + tall;
+            }
+            return new Size(availableSize.Width, Math.Max(_lineTop + _lineHeight, _secondTop + _secondHeight));
+        }
+
+        /// <summary>Whether the line just measured has room for what its
+        /// parts need at the least.</summary>
+        private bool Fits(double width) => _oneLine <= width + WidthSlack;
+
+        /// <summary>The parts of a folded row's second line, what stands
+        /// aside first, the one that fills, what the others take together,
+        /// and the least margin over them.</summary>
+        private (List<UIElement> Parts, UIElement Fill, double Others, double Lift) SecondLine(Size? measure = null)
+        {
+            var parts = new List<UIElement>();
+            foreach (bool aside in new[] { true, false })
+                foreach (UIElement child in InternalChildren)
+                    if (GoesDown(child) && GetAside(child) == aside) parts.Add(child);
+            UIElement fill = parts.Find(GetFills);
+            double others = 0, lift = double.PositiveInfinity;
+            foreach (UIElement part in parts)
+            {
+                lift = Math.Min(lift, part is FrameworkElement element ? element.Margin.Top : 0);
+                if (part == fill) continue;
+                if (measure is Size size) part.Measure(size);
+                others += part.DesiredSize.Width;
+            }
+            return (parts, fill, others, lift);
+        }
+
+        /// <summary>Where a folded row's second line ends: where the
+        /// controls do on a row that has them at its end, so a status under
+        /// a picker ends with it, and else at the end of the row's
+        /// room.</summary>
+        private double SecondEnd(double width)
+        {
+            double end = AtEnd ? EndsRoom(width) : RoomFor(width, GetReach(this), _needed);
+            if (!GetEnds(this)) return end;
+            var (_, _, control, trailing) = EndsParts();
+            foreach (UIElement child in InternalChildren)
+                if (Stands(child) && IsTrailing(child)) end -= child.DesiredSize.Width;
+            return control && trailing ? end - EndGap : end;
+        }
+
+        /// <summary>Lays out a folded row's second line: with a part that
+        /// fills, from the row's start to the line's end. With none, from
+        /// where the control over it starts, or further left when it needs
+        /// more room than that leaves.</summary>
+        private void ArrangeSecond(Size finalSize)
+        {
+            var (parts, fill, others, _) = SecondLine();
+            double end = SecondEnd(finalSize.Width), x = 0;
+            if (fill == null)
+            {
+                UIElement over = null;
+                foreach (UIElement child in InternalChildren)
+                {
+                    if (parts.Contains(child)) break;
+                    if (Stands(child) && !IsTrailing(child)) over = child;
+                }
+                // The gap the first part keeps from the control before it
+                // has nothing before it here.
+                double gap = parts[0] is FrameworkElement first ? first.Margin.Left : 0;
+                double under = over == null ? 0 : LayoutInformation.GetLayoutSlot((FrameworkElement)over).X;
+                x = Math.Max(-gap, Math.Min(under - gap, end - others));
+            }
+            foreach (UIElement part in parts)
+            {
+                double w = part == fill ? Math.Max(0, end - others) : part.DesiredSize.Width;
+                part.Arrange(new Rect(x, _secondTop, w, _secondHeight));
+                x += w;
+            }
+        }
+
+        private static double MarginAcross(UIElement child)
+            => child is FrameworkElement element ? element.Margin.Left + element.Margin.Right : 0;
+
+        private Size MeasureLine(Size availableSize)
+        {
+            if (AtEnd) return MeasureEnds(availableSize);
             UIElement flex = FindFlex();
             double fixedWidth = 0, height = 0, value = 0;
             bool afterFlex = false;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null) continue;
+                if (child == null || child == _over || (_folded && GoesDown(child))) continue;
                 if (child == flex)
                 {
                     afterFlex = true;
                     continue;
                 }
-                child.Measure(new Size(double.PositiveInfinity, availableSize.Height));
+                double column = GetColumn(child);
+                child.Measure(new Size(double.IsNaN(column) ? double.PositiveInfinity : column, availableSize.Height));
                 if (child.Visibility == Visibility.Collapsed) continue;
-                fixedWidth += child.DesiredSize.Width;
-                if (afterFlex && !IsTrailing(child)) value += child.DesiredSize.Width;
+                fixedWidth += WidthOf(child);
+                if (afterFlex && !IsTrailing(child)) value += WidthOf(child);
                 height = Math.Max(height, child.DesiredSize.Height);
             }
             double flexWidth = 0;
@@ -410,12 +660,13 @@ namespace PadForge.Controls
             {
                 fixedWidth += ValuePad(ValueWidth, value);
                 _wanted = Wanted((FrameworkElement)flex, availableSize.Height);
-                _needed = fixedWidth + LeastOf(flex);
+                _needed = fixedWidth + LeastOf(flex, availableSize.Height);
                 double room = RoomFor(availableSize.Width, GetReach(this), _needed);
                 flexWidth = FlexWidth(_wanted, room - fixedWidth, TakesAll(flex));
                 flex.Measure(new Size(flexWidth, availableSize.Height));
                 height = Math.Max(height, flex.DesiredSize.Height);
             }
+            _oneLine = _needed;
             double width = fixedWidth + flexWidth;
             if (!double.IsInfinity(availableSize.Width)) width = Math.Min(width, availableSize.Width);
             return new Size(width, height);
@@ -423,7 +674,16 @@ namespace PadForge.Controls
 
         protected override Size ArrangeOverride(Size finalSize)
         {
-            if (GetEnds(this)) return ArrangeEnds(finalSize);
+            if (!_folded && _over == null) return ArrangeLine(finalSize, 0);
+            _over?.Arrange(new Rect(0, 0, finalSize.Width, Math.Max(MinHeight, _over.DesiredSize.Height)));
+            ArrangeLine(new Size(finalSize.Width, _lineHeight), _lineTop);
+            if (_folded) ArrangeSecond(finalSize);
+            return finalSize;
+        }
+
+        private Size ArrangeLine(Size finalSize, double top)
+        {
+            if (AtEnd) return ArrangeEnds(finalSize, top);
             UIElement flex = FindFlex();
             // The parts stand within the row's reach: the reset is at its
             // end, beside the value, not at the far end of a wide card.
@@ -432,7 +692,7 @@ namespace PadForge.Controls
             bool afterFlex = false;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child.Visibility == Visibility.Collapsed) continue;
+                if (!Stands(child)) continue;
                 if (child == flex)
                 {
                     afterFlex = true;
@@ -441,12 +701,12 @@ namespace PadForge.Controls
                 {
                     double w = child.DesiredSize.Width;
                     right -= w;
-                    child.Arrange(new Rect(Math.Max(0, right), 0, w, finalSize.Height));
+                    child.Arrange(new Rect(Math.Max(0, right), top, w, finalSize.Height));
                 }
                 else
                 {
-                    leading += child.DesiredSize.Width;
-                    if (afterFlex) value += child.DesiredSize.Width;
+                    leading += WidthOf(child);
+                    if (afterFlex) value += WidthOf(child);
                 }
             }
             double pad = flex != null ? ValuePad(ValueWidth, value) : 0;
@@ -455,9 +715,9 @@ namespace PadForge.Controls
             double left = 0;
             foreach (UIElement child in InternalChildren)
             {
-                if (child == null || child.Visibility == Visibility.Collapsed || IsTrailing(child)) continue;
-                double w = child == flex ? flexWidth : child.DesiredSize.Width;
-                child.Arrange(new Rect(left, 0, w, finalSize.Height));
+                if (!Stands(child) || IsTrailing(child)) continue;
+                double w = child == flex ? flexWidth : WidthOf(child);
+                child.Arrange(new Rect(left, top, w, finalSize.Height));
                 left += w;
             }
             return finalSize;

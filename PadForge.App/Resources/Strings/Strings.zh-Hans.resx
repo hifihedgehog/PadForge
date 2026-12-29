@@ -2539,7 +2539,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>配置已分配的物理 DualSense 上的扳机效果。来自游戏或游戏模组的扳机效果会自动转发。此处的设置在两者都没有写入时叠加用户自定义层。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>配置此控制器力反馈扳机上的扳机效果。来自虚拟 DualSense 上游戏或游戏模组的扳机效果会自动播放。此处的设置在两者都没有写入时叠加用户自定义层。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>配置此控制器的扳机效果。其扳机只振动而不产生阻力，因此每个效果都会以随效果变化的振动播放：扳机触发点处的一次爆发，弓箭则是蓄力与释放。来自虚拟 DualSense 上游戏或游戏模组的扳机效果会自动播放。此处的设置在两者都没有写入时叠加用户自定义层。</value></data>
-  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>配置此控制器上的扳机效果。它的扳机没有马达，因此由同侧的握把播放各个效果：在扳机突破处敲击一下，顶着阻力扣动时发出细小的点触，并按效果自身的频率振动。来自虚拟 DualSense 上游戏的扳机效果会自动播放。此处的设置在游戏没有写入时叠加用户自定义层。</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>配置此控制器上的扳机效果。它的扳机没有马达，因此由同侧的握把播放各个效果：在扳机突破处敲击一下，顶着阻力扣动时发出细小的点触，并按效果自身的频率振动。来自虚拟 DualSense 上游戏或游戏模组的扳机效果会自动播放。此处的设置在两者都没有写入时叠加用户自定义层。</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>摇杆</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>每根摇杆的死区、反死区、灵敏度曲线和中心偏移校准。下方每个分区针对当前输出的一根模拟摇杆。扩展配置最多可有四根摇杆,标准手柄为两根。</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>扳机</value></data>

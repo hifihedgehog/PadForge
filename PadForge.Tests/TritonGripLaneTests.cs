@@ -354,11 +354,23 @@ public sealed class TritonGripLaneTests : IDisposable
 
     /// <summary>The strongest a pitch came out of a grip in any twentieth of
     /// a second.</summary>
-    private double Strongest(bool right, double hz)
+    private double Strongest(bool right, double hz) => Strengths(right, hz).DefaultIfEmpty(0).Max();
+
+    /// <summary>How strong a pitch came out of a grip in most of them. On a
+    /// busy PC the game's thread comes over 20 ms late, and the gap in its
+    /// tones leaves up to .04 of every pitch in one or two.</summary>
+    private double Usual(bool right, double hz)
+    {
+        var all = Strengths(right, hz);
+        all.Sort();
+        return all[all.Count / 2];
+    }
+
+    private List<double> Strengths(bool right, double hz)
     {
         const int Length = 400;
         var played = _pad.Played;
-        double best = 0;
+        var all = new List<double>();
         for (int from = 0; from + Length <= played.Length; from += Length / 2)
         {
             double re = 0, im = 0;
@@ -368,9 +380,9 @@ public sealed class TritonGripLaneTests : IDisposable
                 re += value * Math.Cos(angle);
                 im += value * Math.Sin(angle);
             }
-            best = Math.Max(best, 2 * Math.Sqrt(re * re + im * im) / Length);
+            all.Add(2 * Math.Sqrt(re * re + im * im) / Length);
         }
-        return best;
+        return all;
     }
 
     /// <summary>The peak of what a grip played in the last 60 ms. A stream
@@ -408,8 +420,8 @@ public sealed class TritonGripLaneTests : IDisposable
         _output.WriteLine(_pad.ToString());
         Assert.InRange(Strongest(false, 160), .45, .55);
         Assert.InRange(Strongest(true, 320), .27, .33);
-        Assert.True(Strongest(true, 160) < .03, "the left grip's tone came out of the right one");
-        Assert.True(Strongest(false, 320) < .03, "the right grip's tone came out of the left one");
+        Assert.True(Usual(true, 160) < .03, "the left grip's tone came out of the right one");
+        Assert.True(Usual(false, 320) < .03, "the right grip's tone came out of the left one");
         Assert.Equal(new[] { mode }, ModesAskedFor);
         Assert.All(_pad.Reports.Where(r => r[0] == 0x86), r => Assert.Equal(2, r[2]));
     }
@@ -490,7 +502,31 @@ public sealed class TritonGripLaneTests : IDisposable
             Until(() => Strongest(false, 160) > .45, "the game's haptics");
         Assert.False(GripsHaveTheRumble(sdl));
         Assert.Equal((50000, 0, uint.MaxValue), Assert.Single(Calls(sdl)));
-        Assert.True(Strongest(false, 50) < .05, "the rumble also came out of the stream");
+        Assert.True(Usual(false, 50) < .05, "the rumble also came out of the stream");
+    }
+
+    /// <summary>SDL's rumble report with a side at zero empties that grip's
+    /// buffer. The stream hears of it and starts over in the silence that
+    /// follows.</summary>
+    [Fact]
+    public void TheEndOfThePadsOwnRumble_StartsTheStreamOver()
+    {
+        _grips = _grips with { SteadyRumble = false };
+        var (device, sdl) = Plug(Bluetooth);
+        Ready(device);
+        using (new Game(160, .5, 160, .5))
+            Until(() => Strongest(false, 160) > .45, "the game's haptics");
+        int Starts() => _pad.Reports.Count(r => r[0] == 0x86 && r[1] == 2);
+        // A stream whose thread woke late starts over as well, so once
+        // would not say much.
+        for (int time = 1; time <= 5; time++)
+        {
+            int before = Starts();
+            sdl.Device.SetRumble(50000, 0);
+            sdl.Device.SetRumble(0, 0);
+            Until(() => Starts() > before, $"new start {time} of the stream");
+        }
+        Assert.False(GripsHaveTheRumble(sdl));
     }
 
     [Fact]

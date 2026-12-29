@@ -262,6 +262,31 @@ namespace PadForge.Tests
             Assert.True(At(note, row).Y >= At(picker, row).Bottom);
         });
 
+        /// <summary>Words that went to a line of their own end where the
+        /// control over them ends. What they kept from it on one line is no
+        /// gap there.</summary>
+        [Fact]
+        public void WordsUnderTheControls_EndWhereTheControlsDo() => RunSta(() =>
+        {
+            var row = new SettingRow { MinHeight = 44 };
+            SettingRow.SetEnds(row, true);
+            var name = new Words { Length = 190, LineHeight = 19, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
+            var press = new Border { Width = 185, Height = 36 };
+            var status = new Words { Length = 372, LineHeight = 17, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
+            SettingRow.SetFills(status, true);
+            SettingRow.SetAside(status, true);
+            SettingRow.SetFolds(status, true);
+            var reset = Reset();
+            foreach (UIElement part in new UIElement[] { name, press, status, reset }) row.Children.Add(part);
+            Lay(row, 700);
+            Assert.Equal(At(press, row).X - 12, At(status, row).Right);
+            Lay(row, 513);
+            Assert.True(At(status, row).Y >= At(press, row).Bottom);
+            Assert.Equal(0, At(status, row).X);
+            Assert.Equal(At(press, row).Right, At(status, row).Right);
+            Assert.Equal(513 - 32 - 12, At(press, row).Right);
+        });
+
         /// <summary>In a dialog the controls follow the label, and the reset
         /// covered the box of a custom rate in every language.</summary>
         [Fact]
@@ -332,10 +357,12 @@ namespace PadForge.Tests
                         if (!both.IsEmpty && both.Width > 0.6 && both.Height > 0.6) yield return $"{name}parts {i} and {k} overlap by {both.Size}";
                     }
                 }
-                if (!row.Children.Cast<UIElement>().Any(SettingRow.GetFolds)) continue;
-                // The label and the words keep their room, or are whole. A
-                // dialog's labels have a column of their own.
-                foreach (var part in parts.Where(p => p == parts[0] && double.IsNaN(p.Width) || SettingRow.GetFolds(p) && SettingRow.GetFills(p)))
+                // The words that give way keep their room, or are whole, and
+                // so does the label of a row that can fold. A dialog's labels
+                // have a column of their own.
+                bool folds = row.Children.Cast<UIElement>().Any(SettingRow.GetFolds);
+                foreach (var part in parts.Where(p => folds && p == parts[0] && double.IsNaN(p.Width)
+                    || SettingRow.GetFills(p) && (p is TextBlock || SettingRow.GetFolds(p))))
                 {
                     double least = Math.Max(SettingRow.FoldRoom, part.MinWidth);
                     if (part.ActualWidth < least - 0.6 && !(part is TextBlock text && text.ActualWidth >= OnOneLine(text) - 1))
@@ -360,6 +387,18 @@ namespace PadForge.Tests
                         foreach (bool everything in new[] { true, false })
                         {
                             var vm = new SettingsViewModel { ProblemRecordingKeepLastMinute = everything };
+                            // Every row that reports something does, the
+                            // controller database with what an update added.
+                            var words = Strings.Instance;
+                            string report = everything
+                                ? string.Format(words.ControllerDatabase_BuiltIn_Format, 1234, "2026-12-14")
+                                : string.Format(words.ControllerDatabase_BuiltInUpdated_Format, 1234, "2026-12-14", "2026-12-28", 123, 45);
+                            vm.SetControllerDatabaseStatus(() => report);
+                            vm.GKeysStatus = words.Settings_GKeysStatus_NoKeysYet;
+                            vm.AnalogKeyboardsStatus = words.Settings_AnalogKeyboardsStatus_None;
+                            vm.BlissBoxStatus = words.Settings_BlissBoxStatus_None;
+                            vm.KeyboardScreensStatus = words.Settings_GKeysStatus_LoadFailed;
+                            vm.FalconStatus = words.Falcon_Status_NoSdk;
                             if (everything)
                             {
                                 // A recording runs, and a profile overrides a custom rate.
@@ -372,7 +411,11 @@ namespace PadForge.Tests
                                 vm.TakePollingRatePick(new PollingRatePick(500, 31, 4, new DateTime(2026, 11, 27), Automatic: true), keepRate: false);
                             var page = new SettingsPage { DataContext = vm, UseLayoutRounding = true };
                             var more = (Expander)page.FindName("DiagnosticsMore");
-                            foreach (var (group, host) in new[] { (SettingsGroup.Data, "DataGroup"), (SettingsGroup.Input, "InputGroup") })
+                            foreach (var (group, host) in new[]
+                            {
+                                (SettingsGroup.Data, "DataGroup"), (SettingsGroup.Input, "InputGroup"),
+                                (SettingsGroup.General, "GeneralGroup"), (SettingsGroup.Hardware, "HardwareGroup"),
+                            })
                             {
                                 vm.SelectedSettingsGroup = group;
                                 more.IsExpanded = group == SettingsGroup.Data;

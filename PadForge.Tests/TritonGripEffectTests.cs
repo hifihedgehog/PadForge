@@ -58,6 +58,32 @@ namespace PadForge.Tests
             return block;
         }
 
+        /// <summary>The game's effects come from one thread and the end of
+        /// the stream from another. Whatever they do at the same time, a
+        /// trigger the game took its effect off has none.</summary>
+        [Fact]
+        public void AnEffectTakenOff_IsOff_WhileTheStreamEnds()
+        {
+            var triggers = new TritonTriggerHaptics();
+            byte[] effect = Bytes(0x01, 0, 100), off = Bytes();
+            using var over = new System.Threading.CancellationTokenSource();
+            var stream = new System.Threading.Thread(() => { while (!over.IsCancellationRequested) triggers.Reset(); }) { IsBackground = true };
+            stream.Start();
+            int stands = 0;
+            for (int turn = 0; turn < 100_000; turn++)
+            {
+                triggers.Set(true, effect);
+                triggers.Set(true, off);
+                triggers.Wanted(0);
+                // A trigger that moves has something to say only with an
+                // effect on it.
+                if (triggers.Move(true, turn % 2 == 0 ? 0.4f : 0.6f)) stands++;
+            }
+            over.Cancel();
+            stream.Join();
+            Assert.Equal(0, stands);
+        }
+
         /// <summary>A block of type 0x21 or 0x26 with a strength of 0 to 8
         /// for each tenth of the pull (TriggerEffectGenerator
         /// MultiplePositionFeedback and MultiplePositionVibration).</summary>

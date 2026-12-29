@@ -299,6 +299,17 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void ACustomPadsNameKeepsOnlyWhatTheSettingsFileCanHold()
+        {
+            WebCustomLayoutStore.LoadFrom("[]");
+            string id = WebCustomLayoutStore.Upsert(
+                "{\"name\":\"My\\uFFFE Pad\\u0001\",\"widgets\":[{\"kind\":\"button\",\"x\":0,\"y\":0,\"w\":0.1,\"h\":0.1,\"code\":0}]}");
+            Assert.NotNull(id);
+            using var doc = System.Text.Json.JsonDocument.Parse(WebCustomLayoutStore.Find(id));
+            Assert.Equal("My Pad", doc.RootElement.GetProperty("name").GetString());
+        }
+
+        [Fact]
         public void Find_And_Delete_RejectUnsafeIds()
         {
             WebCustomLayoutStore.LoadFrom("[]");

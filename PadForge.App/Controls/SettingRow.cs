@@ -540,7 +540,7 @@ namespace PadForge.Controls
             if (_folded)
             {
                 var (parts, fill, others, lift) = SecondLine(new Size(double.PositiveInfinity, availableSize.Height));
-                fill?.Measure(new Size(Math.Max(0, SecondEnd(availableSize.Width) - others), availableSize.Height));
+                fill?.Measure(new Size(Math.Max(0, SecondEnd(availableSize.Width, parts) - others), availableSize.Height));
                 // A line of words brings its own margins, and one with none is
                 // a control, as tall as a row's line.
                 double tall = lift > 0 ? 0 : MinHeight;
@@ -588,16 +588,18 @@ namespace PadForge.Controls
 
         /// <summary>Where a folded row's second line ends: where the
         /// controls do on a row that has them at its end, so a status under
-        /// a picker ends with it, and else at the end of the row's
-        /// room.</summary>
-        private double SecondEnd(double width)
+        /// a picker ends with it, and else at the end of the row's room.
+        /// What the last part keeps from the control after it on one line
+        /// has nothing after it here.</summary>
+        private double SecondEnd(double width, List<UIElement> parts)
         {
             double end = AtEnd ? EndsRoom(width) : RoomFor(width, GetReach(this), _needed);
             if (!GetEnds(this)) return end;
             var (_, _, control, trailing) = EndsParts();
             foreach (UIElement child in InternalChildren)
                 if (Stands(child) && IsTrailing(child)) end -= child.DesiredSize.Width;
-            return control && trailing ? end - EndGap : end;
+            double tail = parts[^1] is FrameworkElement last ? last.Margin.Right : 0;
+            return tail + (control && trailing ? end - EndGap : end);
         }
 
         /// <summary>Lays out a folded row's second line: with a part that
@@ -607,7 +609,7 @@ namespace PadForge.Controls
         private void ArrangeSecond(Size finalSize)
         {
             var (parts, fill, others, _) = SecondLine();
-            double end = SecondEnd(finalSize.Width), x = 0;
+            double end = SecondEnd(finalSize.Width, parts), x = 0;
             if (fill == null)
             {
                 UIElement over = null;

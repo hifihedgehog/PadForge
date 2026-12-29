@@ -13,7 +13,7 @@
          that end at the right, a line between groups, and Custom
          Rate. A line is no entry: it takes no focus and no click.
          A closed box with little room leaves out the tag, which the
-         line under the row says too, and then trims the name. -->
+         open list shows, and then trims the name. -->
     <Style x:Key="PollingRateChoiceItem" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
         <Setter Property="AutomationProperties.Name" Value="{Binding Name, TargetNullValue=''}"/>
         <Style.Triggers>

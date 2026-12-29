@@ -1790,17 +1790,20 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Takes the trigger for its own last state on the first pass
-        /// under another Fire Mode. A change of the mode is no press and no
-        /// release: the last state that the old mode left can be its latch, its
-        /// formula or Always. While Held, Turbo and Always start by the state
-        /// alone and so still start at the change.</summary>
+        /// under another Fire Mode, and on the first one after a recording that
+        /// left a held trigger as it was (MacroItem.GoOnAfterRecording). Neither
+        /// is a press or a release: the last state that the old mode left can be
+        /// its latch, its formula or Always. While Held, Turbo and Always start
+        /// by the state alone and so still start at the change.</summary>
         private static void TakeTriggerAsItIs(MacroItem macro, MacroTriggerMode mode, bool held)
         {
             macro.FireModeIsNew = false;
-            // Toggle keeps the button apart from its latch, which starts off.
+            // Toggle keeps the button apart from its latch, and the rest of the
+            // pass reads the latch as the trigger. It is off after a change of
+            // the mode, and a recording leaves it as it was.
             bool toggle = mode == MacroTriggerMode.Toggle;
             macro.ToggleRawWasActive = toggle && held;
-            macro.WasTriggerActive = !toggle && held;
+            macro.WasTriggerActive = toggle ? macro.ToggleTriggerLatched : held;
         }
 
         /// <summary>Ends all that a macro's old Fire Mode started or armed. The
@@ -7794,7 +7797,8 @@ namespace PadForge.Common.Input
             // rest, so the add doubles onto that span exactly like the
             // Gamepad path's pull scale. Without it "+100%" only reached
             // the midpoint from rest and the UI's percent lied per slot
-            // shape. Sticks add in the plain signed frame.
+            // shape. Sticks add in the signed frame, Y with its sign turned
+            // (RawStickValue).
             bool isTrigger = action.AxisTarget == MacroAxisTarget.LeftTrigger
                 || action.AxisTarget == MacroAxisTarget.RightTrigger;
             int add = isTrigger ? action.AxisValue * 2 : RawStickValue(action);

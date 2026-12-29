@@ -3141,9 +3141,6 @@ namespace PadForge.Common.Input
             return padGuid != Guid.Empty;
         }
 
-        /// <summary>True while a pad's Bluetooth mic decode lane is up
-        /// (issue #317). A pad recognition session exists only while its
-        /// embedded microphone is actually reachable through this lane.</summary>
         /// <summary>Raised when a pad's Bluetooth microphone lane starts or
         /// stops, or a persona feed that carries one is published or
         /// retired, which is what <see cref="IsBtMicLaneActive"/> reads. Any
@@ -3155,6 +3152,9 @@ namespace PadForge.Common.Input
             try { BtMicLaneChanged?.Invoke(); } catch { }
         }
 
+        /// <summary>True while a pad's Bluetooth mic decode lane is up
+        /// (issue #317). A pad recognition session exists only while its
+        /// embedded microphone is actually reachable through this lane.</summary>
         internal static bool IsBtMicLaneActive(Guid padGuid)
         {
             if (padGuid == Guid.Empty) return false;

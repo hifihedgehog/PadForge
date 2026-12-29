@@ -36,8 +36,8 @@ namespace PadForge.Tests
             return bytes.ToArray();
         }
 
-        /// <summary>The parameters go out under block 0, as pid.dll sends
-        /// them, then Set Effect and the start.</summary>
+        /// <summary>The parameters go out first, as pid.dll sends them, then
+        /// Set Effect and the start.</summary>
         private static HMaestroFfbDecoder Started(byte type, int duration, byte loops, params (byte Id, byte[] Data)[] parameters)
         {
             var decoder = new HMaestroFfbDecoder(null);
@@ -55,7 +55,7 @@ namespace PadForge.Tests
         /// <summary>Levels 2000 and 4000, ten seconds in and twenty out. The
         /// times are long, so a busy PC moves the strength by a hair.</summary>
         private static readonly (byte, byte[]) Envelope =
-            (0x12, Report((byte)0, (ushort)2000, (ushort)4000, 10000u, 20000u));
+            (0x12, Report((byte)1, (ushort)2000, (ushort)4000, 10000u, 20000u));
 
         /// <summary>The force at a moment of the effect: its start is moved
         /// back by that much.</summary>
@@ -85,15 +85,15 @@ namespace PadForge.Tests
         {
             // A constant force keeps its sign, and a wave fades by its height.
             Near(-expected, At(Started(Constant, 40000, 1,
-                (0x15, Report((byte)0, (short)-8000)), Envelope), ms));
+                (0x15, Report((byte)1, (short)-8000)), Envelope), ms));
             Near(expected, At(Started(Sine, 40000, 1,
-                (0x14, Report((byte)0, (ushort)8000, (short)0, (ushort)0, 50u)), Envelope), ms));
+                (0x14, Report((byte)1, (ushort)8000, (short)0, (ushort)0, 50u)), Envelope), ms));
         }
 
         [Fact]
         public void AnEffectWithoutAnEndFadesInAndHolds()
         {
-            var decoder = Started(Constant, Endless, 1, (0x15, Report((byte)0, (short)8000)), Envelope);
+            var decoder = Started(Constant, Endless, 1, (0x15, Report((byte)1, (short)8000)), Envelope);
             Near(5000, At(decoder, 5000));
             Near(8000, At(decoder, 3600000));
         }
@@ -101,7 +101,7 @@ namespace PadForge.Tests
         [Fact]
         public void EachRepetitionFadesInAgain()
         {
-            var decoder = Started(Constant, 40000, 3, (0x15, Report((byte)0, (short)8000)), Envelope);
+            var decoder = Started(Constant, 40000, 3, (0x15, Report((byte)1, (short)8000)), Envelope);
             Near(8000, At(decoder, 40000 + 15000));
             Near(5000, At(decoder, 80000 + 5000));
             Near(0, At(decoder, 121000));
@@ -113,7 +113,7 @@ namespace PadForge.Tests
         [InlineData(20000, 4000)]
         [InlineData(29000, 8500)]
         public void ARampGoesFromItsStartToItsEnd(int ms, int expected)
-            => Near(expected, At(Started(Ramp, 30000, 1, (0x16, Report((byte)0, (short)-6000, (short)9000))), ms));
+            => Near(expected, At(Started(Ramp, 30000, 1, (0x16, Report((byte)1, (short)-6000, (short)9000))), ms));
 
         /// <summary>The SideWinder Force Feedback 2 profile brings its own
         /// descriptor: one byte for each level and each end of a ramp.</summary>
@@ -124,13 +124,13 @@ namespace PadForge.Tests
                 + "0975" + "0976" + "1581" + "257F"                // Ramp Start, Ramp End, -127..127
                 + "7508" + "9502" + "9102" + "C0";                 // two 8-bit outputs
             var decoder = new HMaestroFfbDecoder(null, ramp);
-            decoder.OnHidOutput(0x16, new byte[] { 0, unchecked((byte)-127), 127 });
+            decoder.OnHidOutput(0x16, new byte[] { 1, unchecked((byte)-127), 127 });
             Start(decoder, Ramp, 40000, 1);
             Near(-5000, At(decoder, 10000));
             Near(5000, At(decoder, 30000));
 
-            var faded = Started(Constant, 40000, 1, (0x15, Report((byte)0, (short)8000)),
-                (0x12, Report((byte)0, (byte)51, (byte)102, (ushort)10000, (ushort)20000)));
+            var faded = Started(Constant, 40000, 1, (0x15, Report((byte)1, (short)8000)),
+                (0x12, Report((byte)1, (byte)51, (byte)102, (ushort)10000, (ushort)20000)));
             Near(5000, At(faded, 5000));
             Near(6000, At(faded, 30000));
         }
@@ -140,8 +140,8 @@ namespace PadForge.Tests
         [Fact]
         public void AFadeMovesByItselfAndRestsWhileTheForceHolds()
         {
-            var decoder = Started(Constant, 40000, 1, (0x15, Report((byte)0, (short)10000)),
-                (0x12, Report((byte)0, (ushort)0, (ushort)0, 1000u, 1000u)));
+            var decoder = Started(Constant, 40000, 1, (0x15, Report((byte)1, (short)10000)),
+                (0x12, Report((byte)1, (ushort)0, (ushort)0, 1000u, 1000u)));
             var first = new Vibration();
             decoder.ApplyIfDue(first);
             Thread.Sleep(120);

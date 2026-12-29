@@ -2705,6 +2705,9 @@ namespace PadForge
             _inputService.GiveBackTouchpadsNobodyKept(startEngine);
             // What a crash left mute has its sound again, engine or no engine.
             _inputService.Mute.Follow();
+            // What the last session kept hidden is PadForge's to show again,
+            // engine or no engine.
+            _inputService.TakeOverKeptHides();
 
             if (startEngine)
             {

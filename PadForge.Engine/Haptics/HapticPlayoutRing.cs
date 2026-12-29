@@ -53,9 +53,6 @@ namespace PadForge.Engine.Haptics
 
         public int Level { get { lock (_gate) return (int)(_written - _read); } }
 
-        /// <summary>When the last samples arrived, silent or not.</summary>
-        public long LastWrite { get { lock (_gate) return _lastWrite; } }
-
         /// <summary>When samples to feel last arrived.</summary>
         public long LastFelt { get { lock (_gate) return _lastFelt; } }
 
@@ -128,11 +125,8 @@ namespace PadForge.Engine.Haptics
         /// <summary>The next frames as floats from -1 to 1. It always fills
         /// <paramref name="stereo"/>: with nothing waiting the last sample
         /// dies away, which a hard cut to zero would turn into a
-        /// knock.</summary>
-        public void Read(Span<float> stereo, long now) => Read(stereo, now, 1, now);
-
-        /// <summary>The same for a reader that takes several blocks at
-        /// once. <paramref name="atOnce"/> reads of this size, this one
+        /// knock. The reader may take several blocks at once:
+        /// <paramref name="atOnce"/> reads of this size, this one
         /// included, would be done at the time <paramref name="even"/> by
         /// its clock, and from there on it reads as fast as the samples
         /// play. That time lies ahead while it fills a buffer, and behind

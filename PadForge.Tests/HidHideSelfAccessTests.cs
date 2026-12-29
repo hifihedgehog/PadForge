@@ -1479,6 +1479,119 @@ namespace PadForge.Tests
             Assert.Empty(_driver.Blacklist);
         }
 
+        /// <summary>Closing PadForge right after one of the two switches went
+        /// off shows them too. The apply that a changed setting asks for comes
+        /// two seconds later, and PadForge can be gone by then. With both
+        /// switches on they stay for the next launch.</summary>
+        [Theory]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void ClosingPadForgeShowsWhatIsNoLongerKept(bool keep, bool hide)
+        {
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _svc.ApplyDeviceHiding();
+            StopTheEngine();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = keep;
+            _vm.Settings.EnableInputHiding = hide;
+            _svc.Dispose();
+            Assert.Equal(keep && hide, Names(_driver.Blacklist, RemoteId));
+        }
+
+        /// <summary>A launch that starts no engine counts what the last session
+        /// kept hidden as PadForge's own. Hide Devices from Games turned off
+        /// before anything else asked for an apply shows it all.</summary>
+        [Fact]
+        public void TheMasterSwitchTurnedOffAfterALaunchWithoutEngineShowsWhatWasKept()
+        {
+            _driver.Blacklist.Add(RemoteId);
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _svc.EngineRunsSeam = null;
+            _svc.TakeOverKeptHides();
+            Assert.True(Names(_driver.Blacklist, RemoteId));
+
+            _vm.Settings.EnableInputHiding = false;
+            _svc.ApplyAutomaticDeviceHiding();
+            Assert.Empty(_driver.Blacklist);
+        }
+
+        /// <summary>A launch with Hide Devices from Games off kept nothing of
+        /// PadForge's, so whatever is on HidHide's list is another program's
+        /// or the user's. It stays there, at the launch and when an engine
+        /// starts.</summary>
+        [Fact]
+        public void WithTheMasterSwitchOffALaunchTakesNothingOver()
+        {
+            const string another = @"HID\VID_F00D&PID_0777\7&1&0&0000";
+            _driver.Blacklist.Add(another);
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _vm.Settings.EnableInputHiding = false;
+            _svc.EngineRunsSeam = null;
+            _svc.TakeOverKeptHides();
+            _svc.ApplyAutomaticDeviceHiding();
+            Assert.Equal(new[] { another }, _driver.Blacklist);
+
+            _svc.EngineRunsSeam = () => true;
+            _svc.ApplyDeviceHidingAtEngineStart();
+            Assert.Equal(new[] { another }, _driver.Blacklist);
+        }
+
+        /// <summary>HidHide serves one program at a time, so it refuses
+        /// PadForge while its own window is open. Refused at the launch,
+        /// PadForge takes the kept hides over later, ahead of whatever takes
+        /// them off: a switch that kept them, with or without an engine, or
+        /// closing PadForge. One of the two entries here belongs to a
+        /// controller PadForge has no row for any more.</summary>
+        [Theory]
+        [InlineData("hiding off")]
+        [InlineData("hiding off while the engine runs")]
+        [InlineData("keeping off")]
+        [InlineData("closed")]
+        public void WhatHidHideWouldNotListAtTheLaunchComesOffLater(string how)
+        {
+            _driver.Blacklist.Add(RemoteId);
+            _driver.Blacklist.Add(@"HID\VID_F00D&PID_0499\9&1&0&0000");
+            _vm.Settings.KeepHidHideCloaksBetweenLaunches = true;
+            _svc.EngineRunsSeam = null;
+            _driver.RefuseBlacklistReads = true;
+            _svc.TakeOverKeptHides();
+            _driver.RefuseBlacklistReads = false;
+            Assert.Equal(2, _driver.Blacklist.Count);
+
+            switch (how)
+            {
+                case "hiding off":
+                    _vm.Settings.EnableInputHiding = false;
+                    _svc.ApplyAutomaticDeviceHiding();
+                    break;
+                case "hiding off while the engine runs":
+                    _svc.EngineRunsSeam = () => true;
+                    _vm.Settings.EnableInputHiding = false;
+                    _svc.RemoveDeviceHiding();
+                    break;
+                case "keeping off":
+                    _vm.Settings.KeepHidHideCloaksBetweenLaunches = false;
+                    _svc.ApplyAutomaticDeviceHiding();
+                    break;
+                case "closed":
+                    _vm.Settings.KeepHidHideCloaksBetweenLaunches = false;
+                    _svc.Dispose();
+                    break;
+            }
+            Assert.Empty(_driver.Blacklist);
+        }
+
+        /// <summary>The window takes the kept hides over ahead of the engine.
+        /// Neither a launch that starts none nor one whose engine fails to
+        /// start makes the apply that would do it. Read from the source, since
+        /// no window opens here.</summary>
+        [Fact]
+        public void TheWindowTakesTheKeptHidesOverAheadOfTheEngine()
+            => Assert.Matches(@"_inputService\.TakeOverKeptHides\(\);\s*if \(startEngine\)\s*\{",
+                ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs"));
+
         /// <summary>For a moment after its port is cycled, a controller is
         /// still on the device stack it had, and an apply that ran then would
         /// open that stack and settle the check on it. The second check waits

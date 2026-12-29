@@ -2682,11 +2682,28 @@ namespace PadForge.Engine
         /// SDL (<see cref="GiveRumbleTo"/>).</summary>
         private Action<ushort, ushort> _rumbleWriter;
 
+        private int _zeroSideRumbles;
+
+        /// <summary>How many rumble calls SDL took with a side at zero. Each
+        /// one that changes SDL's level empties the sample buffer of that grip
+        /// on a 2026 Steam Controller, whose haptic stream looks here
+        /// (HapticToneService). Any thread.</summary>
+        public int ZeroSideRumbles => System.Threading.Volatile.Read(ref _zeroSideRumbles);
+
         /// <summary>The SDL calls and the clock the rumble path uses. Tests
         /// replace them.</summary>
         internal Func<IntPtr, ushort, ushort, uint, bool> RumbleJoystickCall = SDL_RumbleJoystick;
         internal Func<IntPtr, ushort, ushort, uint, bool> RumbleTriggersCall = SDL_RumbleGamepadTriggers;
         internal Func<long> RumbleClock = () => Environment.TickCount64;
+
+        /// <summary>Every level of the main motors goes to SDL through here,
+        /// under <see cref="_rumbleSync"/>.</summary>
+        private bool SdlRumble(ushort lowFreq, ushort highFreq, uint durationMs)
+        {
+            bool sent = RumbleJoystickCall(Joystick, lowFreq, highFreq, durationMs);
+            if (sent && (lowFreq == 0 || highFreq == 0)) System.Threading.Interlocked.Increment(ref _zeroSideRumbles);
+            return sent;
+        }
 
         /// <summary>Steam Deck (Valve 0x28DE:0x1205) rumble headroom.
         /// Discussion #179 brackets a 16-bit wrap in the firmware's
@@ -2766,7 +2783,7 @@ namespace PadForge.Engine
                     _heldRumble = HeldRumble.After(lowFreq, highFreq, durationMs, RumbleClock());
                     return true;
                 }
-                bool sent = RumbleJoystickCall(Joystick, lowFreq, highFreq, durationMs);
+                bool sent = SdlRumble(lowFreq, highFreq, durationMs);
                 // A refused call leaves SDL's level as it was, and the hold
                 // with it.
                 if (sent) _heldRumble = HeldRumble.After(lowFreq, highFreq, durationMs, RumbleClock());
@@ -2801,7 +2818,7 @@ namespace PadForge.Engine
                 if (_heldRumble.On && _rumbleWriter == null && now - _heldRumble.At >= RumbleRenewAfterMs)
                 {
                     if (Joystick != IntPtr.Zero)
-                        RumbleJoystickCall(Joystick, _heldRumble.A, _heldRumble.B, uint.MaxValue);
+                        SdlRumble(_heldRumble.A, _heldRumble.B, uint.MaxValue);
                     _heldRumble.At = now;
                 }
                 if (_heldTriggerRumble.On && now - _heldTriggerRumble.At >= RumbleRenewAfterMs)
@@ -2820,18 +2837,16 @@ namespace PadForge.Engine
         /// <paramref name="writer"/>, the one in force first. It is called
         /// under the lock that orders the levels, so it only takes note of
         /// them, and it hears no duration, since every level PadForge sets
-        /// holds until the next one. True when SDL was playing one, whose
-        /// stop the pad was sent.</summary>
-        public bool GiveRumbleTo(Action<ushort, ushort> writer)
+        /// holds until the next one. A rumble SDL was playing is
+        /// stopped.</summary>
+        public void GiveRumbleTo(Action<ushort, ushort> writer)
         {
             lock (_rumbleSync)
             {
-                if (_rumbleWriter == writer) return false;
-                bool stopped = _rumbleWriter == null && _heldRumble.On && Joystick != IntPtr.Zero
-                    && RumbleJoystickCall(Joystick, 0, 0, 0);
+                if (_rumbleWriter == writer) return;
+                if (_rumbleWriter == null && _heldRumble.On && Joystick != IntPtr.Zero) SdlRumble(0, 0, 0);
                 _rumbleWriter = writer;
                 if (_heldRumble.On) writer(_heldRumble.A, _heldRumble.B);
-                return stopped;
             }
         }
 
@@ -2845,7 +2860,7 @@ namespace PadForge.Engine
                 if (_rumbleWriter != writer) return;
                 _rumbleWriter = null;
                 if (!_heldRumble.On || Joystick == IntPtr.Zero) return;
-                RumbleJoystickCall(Joystick, _heldRumble.A, _heldRumble.B, uint.MaxValue);
+                SdlRumble(_heldRumble.A, _heldRumble.B, uint.MaxValue);
                 _heldRumble.At = RumbleClock();
             }
         }
@@ -2951,7 +2966,7 @@ namespace PadForge.Engine
                 return true;
             lock (_rumbleSync)
             {
-                bool stopped = RumbleJoystickCall(Joystick, 0, 0, 0);
+                bool stopped = SdlRumble(0, 0, 0);
                 if (stopped) _heldRumble = default;
                 return stopped;
             }

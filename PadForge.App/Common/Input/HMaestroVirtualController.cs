@@ -179,7 +179,7 @@ namespace PadForge.Common.Input
         // companion zeroed the XInput state after 500 reads of an unchanged
         // SeqNo, and whose driver recycled its handles after every 500 ms
         // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and
-        // 2.4.0 through the bundled 2.4.4 keep that: the companion remaps after
+        // HIDMaestro keeps that since 2.4.0: the companion remaps after
         // 500 such reads and keeps the last frame's state (companion.c
         // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
         // waits and keeps the frame it read last (driver.c
@@ -694,13 +694,9 @@ namespace PadForge.Common.Input
             // a keepalive window against the previous controller's state.
             _hasSubmitted = false;
 
-            // Publish PID Pool + initial PID State BEFORE any GetFeature can
-            // race in. DirectInput's CDIEffect::CreateEffect issues
-            // GetFeature(PidPool) up-front to discover capabilities, so the
-            // shared section must be populated by the time the device shows
-            // up to host enumeration. Lazy init on first OutputReceived was
-            // too late. The first GetFeature can land before the first
-            // SetFeature/Output packet ever does.
+            // HIDMaestro answers for the pool, the effects' numbers and the
+            // state from the moment the controller exists. The decoder reads
+            // what the game sends.
             //
             // Gate on the descriptor carrying the PID FFB block, not on VID.
             // The synthetic Custom profile (0xBEEF) ships with FFB built in,
@@ -708,14 +704,11 @@ namespace PadForge.Common.Input
             // also rebuild the descriptor with AddPidFfbBlock when the user
             // ticks the FFB checkbox. Those keep the catalog VID/PID (so
             // games still recognize the original device's signature) but
-            // need the same decoder + PID-state publish path. Inspecting
-            // the descriptor catches both cases without coupling to VID.
+            // need the same decoder. Inspecting the descriptor catches both
+            // cases without coupling to VID.
             string descriptorHex = _profile.DescriptorHex;
             if (DescriptorHasPidFfbBlock(descriptorHex))
-            {
                 _ffbDecoder = new HMaestroFfbDecoder(_controller, descriptorHex);
-                _ffbDecoder.PublishInitialState();
-            }
         }
 
         /// <summary>Set under <c>_dispatcherLock</c> the moment teardown
@@ -2192,8 +2185,8 @@ namespace PadForge.Common.Input
                 // speaker/headphone routing, and calibration actions
                 // through). Forward to the assigned physical DualSense so
                 // the test works through the virtual pad. Report 0x80 only:
-                // PID FFB feature writes (0x11 Create New Effect) ride the
-                // same HidFeature source and belong to the decoder below.
+                // Create New Effect (0x11) of a force feedback controller
+                // rides the same HidFeature source and is the driver's.
                 // GetFeature (0x81 response) round-trips are NOT forwarded —
                 // the driver serves feature reads synchronously and has no
                 // deferred-response path; fire-and-forget commands like the
@@ -2406,19 +2399,13 @@ namespace PadForge.Common.Input
                 // physical wheels and sticks. Gate is descriptor
                 // presence, not VID — catalog profiles keep their
                 // original VID/PID.
-                if (_ffbDecoder != null)
+                // The one feature report, Create New Effect, is the driver's:
+                // it answers with the effect's number, and the effect's own
+                // reports bring that here.
+                if (_ffbDecoder != null && pkt.Source == HMOutputSource.HidOutput)
                 {
-                    if (pkt.Source == HMOutputSource.HidOutput)
-                    {
-                        _ffbDecoder.OnHidOutput(pkt.ReportId, data);
-                        _ffbDecoder.Apply(motors);
-                        return;
-                    }
-                    if (pkt.Source == HMOutputSource.HidFeature)
-                    {
-                        _ffbDecoder.OnHidFeature(pkt.ReportId, data);
-                        return;
-                    }
+                    _ffbDecoder.OnHidOutput(pkt.ReportId, data);
+                    _ffbDecoder.Apply(motors);
                 }
             };
         }

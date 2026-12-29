@@ -382,9 +382,16 @@
          unstable in-progress work from the HIDMaestro repo. Update by
          copying the Release build of HIDMaestro.Core.dll from the
          HIDMaestro repo into Resources\HIDMaestro\ after tagging a
-         release there. Current: v2.4.4, whose driver version is 2.4.4, so
+         release there. Current: v2.4.5, whose driver version is 2.4.5, so
          the first HIDMaestro controller created after the upgrade installs
-         it. The wheel, flight stick, RC adapter and guitar profiles have
+         it. A controller that takes a game's forces declares the PID
+         reports Block Load and Pool, so Windows numbers each effect and
+         writes that number into every report about it
+         (HMaestroFfbDecoder), 40 effects play at once and 15 on the
+         SideWinder Force Feedback 2, a game hears when one of its effects is
+         over, and the stick lists X before Y. A controller saved with an
+         older version is brought up to that as it loads.
+         v2.4.4 before it: the wheel, flight stick, RC adapter and guitar profiles have
          each control on the axis the real device has it on, and a pedal or
          a throttle that counts down there does so in the report
          (HMProfile.AxesThatCountDown). The axis that the triggers of an

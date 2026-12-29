@@ -2030,7 +2030,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>設定已指派的實體 DualSense 上的扳機回饋效果。遊戲或遊戲模組送來的扳機效果會自動轉送。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>設定此控制器力回饋扳機上的扳機回饋效果。虛擬 DualSense 上遊戲送來的扳機效果，或遊戲模組送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>設定此控制器上的扳機回饋效果。其扳機只會震動，不會產生阻力，所以每個效果都會以跟隨該效果特性的震動播放：扳機斷開處是一下爆發，弓則是蓄力和釋放。虛擬 DualSense 上遊戲送來的扳機效果，或遊戲模組送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
-  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>設定此控制器上的扳機回饋效果。它的扳機沒有馬達，因此由同一側的握把播放各個效果：扳機突破時敲一下，扣着扳機抵住阻力時發出細小的滴答，以及按效果本身的頻率震動。虛擬 DualSense 上遊戲送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在遊戲沒有寫入時運作。</value></data>
+  <data name="Pad_AdaptiveTriggers_Subtitle_Grips" xml:space="preserve"><value>設定此控制器上的扳機回饋效果。它的扳機沒有馬達，因此由同一側的握把播放各個效果：扳機突破時敲一下，扣着扳機抵住阻力時發出細小的滴答，以及按效果本身的頻率震動。虛擬 DualSense 上遊戲送來的扳機效果，或遊戲模組送來的扳機效果會自動播放。這裡的設定會加入一層由用戶自訂的效果，在兩者都沒有寫入時運作。</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>搖桿</value></data>
   <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>每支搖桿的死區、反死區、靈敏度曲線和中心偏移校準。下方每個區段對應目前輸出上的一支類比搖桿。擴充設定檔最多可有四支搖桿。標準遊戲控制器有兩支。</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>扳機</value></data>

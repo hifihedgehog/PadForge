@@ -893,17 +893,24 @@ namespace PadForge.Tests
         /// lane sends for the second report.</summary>
         private static float DragRight(UserDevice a, MappingSet set)
         {
-            TouchBalls.Remove((Slot, A, 0, 0));
             var pad = new TouchpadInputState(2);
             pad.FingerDown[0] = true;
-            pad.FingerX[0] = pad.FingerY[0] = 0.5f;
             a.InputState.Touchpads = new[] { pad };
-            SourceCoercion.BeginPollFrame();
-            Invoke<(float, float)>("TickTouchpadMouseSources", a.InputState, set, A, Slot);
-            System.Threading.Thread.Sleep(5);
-            pad.FingerX[0] = 0.6f;
-            SourceCoercion.BeginPollFrame();
-            return Invoke<(float, float)>("TickTouchpadMouseSources", a.InputState, set, A, Slot).Item1;
+            while (true)
+            {
+                TouchBalls.Remove((Slot, A, 0, 0));
+                pad.FingerX[0] = pad.FingerY[0] = 0.5f;
+                SourceCoercion.BeginPollFrame();
+                var pause = System.Diagnostics.Stopwatch.StartNew();
+                Invoke<(float, float)>("TickTouchpadMouseSources", a.InputState, set, A, Slot);
+                System.Threading.Thread.Sleep(5);
+                pad.FingerX[0] = 0.6f;
+                SourceCoercion.BeginPollFrame();
+                float moved = Invoke<(float, float)>("TickTouchpadMouseSources", a.InputState, set, A, Slot).Item1;
+                // The lane lets go of a finger it has not read for a tenth of a second. On a busy PC the
+                // test itself can stand still for so long between its two reads, and then it drags again.
+                if (pause.ElapsedMilliseconds < 100) return moved;
+            }
         }
 
         /// <summary>A flick source's Invert turns the flick the other way, as

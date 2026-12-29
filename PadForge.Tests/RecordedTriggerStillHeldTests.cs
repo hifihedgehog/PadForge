@@ -296,6 +296,50 @@ public sealed class RecordedTriggerStillHeldTests : IDisposable
         Assert.Equal(1, _begun);
     }
 
+    /// <summary>A Toggle macro that repeats until the next press is on, with its
+    /// trigger still held. Learn that ends with nothing recorded is no press of
+    /// it: the run goes on where it was. The next press ends it, and the one
+    /// after that starts it.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ARecordingWithNothingNew_LeavesAToggleMacroRunning(bool numbered)
+    {
+        void Pull(bool full)
+        {
+            _im.CombinedOutputStates[Slot].RightTrigger = full ? ushort.MaxValue : (ushort)0;
+            _im.CombinedRawHidStates[Slot].Axes[InputManager.MacroAxisTargetToRawIndex(MacroAxisTarget.RightTrigger, null)]
+                = full ? short.MaxValue : short.MinValue;
+            Pass(numbered);
+        }
+
+        var macro = Macro(MacroTriggerMode.Toggle, numbered, triggered: false);
+        macro.RepeatMode = MacroRepeatMode.UntilNextPress;
+        macro.TriggerAxisTargets = new[] { MacroAxisTarget.RightTrigger };
+        macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay, DurationMs = 10_000 });
+        Pull(false);
+        Assert.Equal((false, 0), (macro.IsExecuting, _begun));
+        Pull(true);
+        Assert.Equal((true, 1), (macro.IsExecuting, _begun));
+
+        _service.StartMacroTriggerRecording(macro, Slot);
+        Tick();
+        Pass(numbered);
+        _service.StopMacroTriggerRecording();
+        Assert.Equal(new[] { MacroAxisTarget.RightTrigger }, macro.TriggerAxisTargets);
+        Pass(numbered);
+        Pass(numbered);
+        Assert.Equal((true, 1), (macro.IsExecuting, _begun));
+
+        Pull(false);
+        Assert.Equal((true, 1), (macro.IsExecuting, _begun));
+        Pull(true);
+        Assert.Equal((false, 1), (macro.IsExecuting, _begun));
+        Pull(false);
+        Pull(true);
+        Assert.Equal((true, 2), (macro.IsExecuting, _begun));
+    }
+
     /// <summary>A letter of a macro's formula is recorded at the press itself,
     /// and the formula turned true with it.</summary>
     [Fact]

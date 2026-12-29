@@ -134,16 +134,27 @@ namespace PadForge.Tests
         //  Real sockets
         // ─────────────────────────────────────────────
 
+        /// <summary>A port of its own, since a second run of the tests on the
+        /// PC holds a fixed one.</summary>
+        private static HttpListener ListensOnAFreePort(out int port)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                port = 20000 + Random.Shared.Next(20000);
+                var listener = new HttpListener();
+                listener.Prefixes.Add($"http://127.0.0.1:{port}/");
+                try { listener.Start(); return listener; }
+                catch (HttpListenerException) when (attempt < 10) { listener.Close(); }
+            }
+        }
+
         /// <summary>One thread closes the socket, one sends, and one cancels
         /// the token they share. HttpListener's own socket froze two of them
         /// within 54 rounds.</summary>
         [Fact]
         public async Task ASocketThatEndsWhileItIsUsed_FreezesNobody()
         {
-            using var listener = new HttpListener();
-            const int port = 18086;
-            listener.Prefixes.Add($"http://127.0.0.1:{port}/");
-            listener.Start();
+            using var listener = ListensOnAFreePort(out int port);
             for (int round = 0; round < 400; round++)
             {
                 using var client = new ClientWebSocket();

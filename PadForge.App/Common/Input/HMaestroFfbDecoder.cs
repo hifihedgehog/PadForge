@@ -26,9 +26,10 @@ namespace PadForge.Common.Input
     /// </summary>
     internal sealed class HMaestroFfbDecoder
     {
-        private const byte MaxSimultaneousEffects = 16;
-        private const ushort RamPoolSize = 0xFFFF;
-
+        // By number. HIDMaestro's driver gives each effect a game makes one, 1
+        // to 40, and it is the first byte of every report about the effect. A
+        // number comes free at Block Free, and all do at Device Reset. So the
+        // first report with a number that has no effect here begins a new one.
         private readonly Dictionary<byte, EffectState> _effects = new();
         // (left << 16) | right, written atomically because Apply also
         // runs on the SDK receive thread while TickFfb reads on the
@@ -50,8 +51,14 @@ namespace PadForge.Common.Input
 
         private byte _deviceGain = 255;
         private readonly object _lock = new();
-        private readonly HMController _controller;
+        /// <summary>Where PID State goes: to the controller, which sends it as
+        /// an input report. A game learns from it that an effect is over
+        /// (GetEffectStatus in DirectInput). Tests look at it here.</summary>
+        internal Action<byte, PidStateFlags> PublishState;
+        // The effect PID State names, 0 for none.
         private byte _lastEbi;
+        // The effects whose time ran out in the pass at work.
+        private readonly List<byte> _ended = new();
         private PidStateFlags _stateFlags = PidStateFlags.ActuatorsEnabled | PidStateFlags.ActuatorPower;
         // Wall-clock anchor of the current Device Pause; 0 when not paused.
         // Continue shifts every running effect's StartTicks past the paused
@@ -99,223 +106,9 @@ namespace PadForge.Common.Input
 
         public HMaestroFfbDecoder(HMController controller, string descriptorHex)
         {
-            _controller = controller;
+            if (controller != null) PublishState = controller.PublishPidState;
             ParseFfbScales(descriptorHex, out _constantMagScale);
         }
-
-        /// <summary>Publish initial PID state. Call from HMaestroVirtualController.Connect()
-        /// AFTER the controller is constructed. Without these initial publishes the SDK
-        /// returns STATUS_NO_SUCH_DEVICE for the Pool Report and DirectInput cleanly
-        /// concludes "no FFB" — so this is the gate that turns the Custom-VID device
-        /// into a real DirectInput PID FFB device on the wire.
-        ///
-        /// Pool + State only. Block Load is driver-owned: HM v1.1.37+ allocates
-        /// the EBI and writes BL fields synchronously inside the SetFeature(0x11)
-        /// IOCTL handler, and HM's own --keep-alive probe (commit 341d014) shows
-        /// that publishing only Pool + State is sufficient for FfbTest to succeed.
-        /// A pre-publish via the legacy PublishPidBlockLoad override appears to
-        /// leave the device in a state that crashes pid!PID_DownloadEffect on
-        /// FfbTest's first CreateEffect — the same "pre-FfbTest HID activity
-        /// corrupts state" pattern the HM probe hit and worked around by running
-        /// FfbTest before any HidP introspection.</summary>
-        public void PublishInitialState()
-        {
-            if (_controller == null) return;
-            try
-            {
-                _controller.PublishPidPool(
-                    ramPoolSize: RamPoolSize,
-                    simultaneousEffectsMax: MaxSimultaneousEffects,
-                    deviceManagedPool: true,
-                    sharedParameterBlocks: true);
-                _controller.PublishPidState(0, _stateFlags);
-            }
-            catch
-            {
-                // Best-effort: HM SDK throws if the controller is mid-tear-down
-                // or the shared section couldn't be mapped. Either way the
-                // device just won't be picked up by DirectInput as an FFB
-                // device, which is the same fall-through behavior as a
-                // non-FFB device.
-            }
-        }
-
-        /// <summary>Handle a HidD_SetFeature write from the host. Currently only
-        /// the Create New Effect Feature report (ID 0x11) needs handling — game
-        /// writes [effectType:1, byteCountRemaining:2] via SetFeature. As of
-        /// HM v1.1.37 the driver atomically allocates the EBI and writes Block
-        /// Load fields synchronously inside its SetFeature(0x11) IOCTL handler
-        /// before completing the IRP, so by the time this notification arrives
-        /// (8 ms-ish later via the SDK's poll loop) the BL is already canonical.
-        /// We just read it back and wire the EBI into our effect-tracking
-        /// dictionary.</summary>
-        public void OnHidFeature(byte reportId, ReadOnlySpan<byte> data)
-        {
-            _applyDirty = true;
-            if (_controller == null) return;
-            if (reportId != HMaestroFfbDescriptor.OutputReportId.SetEffect) return;
-            if (data.Length < 1) return;
-
-            byte effectType = data[0];
-            HMPidBlockLoad bl = _controller.GetCurrentPidBlockLoad();
-            if (bl.LoadStatus != PidLoadStatus.Success) return;
-
-            lock (_lock)
-            {
-                var es = new EffectState { Type = MapEffectType(effectType) };
-                _effects[bl.EffectBlockIndex] = es;
-                _lastEbi = bl.EffectBlockIndex;
-                Number(es, isNew: true);
-            }
-        }
-
-        // ── Parameters without an effect's number ───────────────────────────
-        // HIDMaestro's description of the controller has no Block Load report,
-        // so Windows numbers its effects itself, and it gives the number in Set
-        // Effect and in Effect Operation alone. The reports with an effect's
-        // parameters carry the number 0. One call to DirectInput writes its
-        // reports in a row: the parameters, then Set Effect, then the start,
-        // each of them where the game asked for it. A game that changes the
-        // parameters of an effect that plays, and nothing else, sends no number
-        // at all (SetParameters with DIEP_TYPESPECIFICPARAMS and no start). Wheel
-        // programs steer that way (irFFB.cpp, line 249).
-        //
-        // So a report without a number changes the playing effect of its kind at
-        // once. When a number follows it and is another effect's, the values
-        // are that one's, and the playing effect gets its own back.
-
-        /// <summary>The kinds of parameter reports. Effects of a kind share
-        /// one.</summary>
-        private enum Kind { Constant, Ramp, Periodic, Condition, Envelope, Any }
-
-        /// <summary>How long after its values an effect's number still counts
-        /// as the same call's. The reports of a call were 0.6 ms apart at the
-        /// most when measured. Those that make a new effect came up to 24 ms
-        /// apart with every processor of the PC busy, and a new effect takes its
-        /// values however late its number comes.</summary>
-        private const int OneCallMs = 5;
-
-        /// <summary>What the last report of a kind said that came without a
-        /// number.</summary>
-        private sealed class Unnumbered(Kind kind)
-        {
-            public readonly Kind Kind = kind;
-            public readonly EffectState Values = new();
-            /// <summary>The playing effect that took it, and what that one had.</summary>
-            public EffectState Taker;
-            public readonly EffectState Before = new();
-            /// <summary>An effect of the kind was playing.</summary>
-            public bool OnePlayed;
-            /// <summary>No effect has claimed it with its number.</summary>
-            public bool Open;
-            public long At, Order;
-        }
-
-        // By kind, the envelope last: it comes after the strength it goes with.
-        private readonly Unnumbered[] _unnumbered =
-            { new(Kind.Constant), new(Kind.Ramp), new(Kind.Periodic), new(Kind.Condition), new(Kind.Envelope) };
-        private long _order;
-        // What the report before this one and this one said, where they came
-        // without a number.
-        private Unnumbered _justBefore, _just;
-
-        private static Kind KindOf(uint type) => type switch
-        {
-            FfbEffectTypes.None => Kind.Any,   // a type that never came
-            FfbEffectTypes.Const => Kind.Constant,
-            FfbEffectTypes.Ramp => Kind.Ramp,
-            FfbEffectTypes.Spring or FfbEffectTypes.Damper or FfbEffectTypes.Inertia or FfbEffectTypes.Friction => Kind.Condition,
-            _ => Kind.Periodic,
-        };
-
-        private static bool Fits(Kind report, uint type)
-            => KindOf(type) is var kind && (kind == report || kind == Kind.Any || report == Kind.Envelope && kind != Kind.Condition);
-
-        /// <summary>The playing effect that a report without a number changes:
-        /// the only one of its kind. Of several steady forces or waves it is the
-        /// one that the game has been changing that way, so a steering force
-        /// goes on beside a push. Else there is no telling, and none is
-        /// changed.</summary>
-        private EffectState PlayingOne(Kind kind, out bool onePlayed)
-        {
-            EffectState one = null, steered = null;
-            int playing = 0, changed = 0;
-            foreach (var kv in _effects)
-            {
-                var es = kv.Value;
-                if (!es.Running || !Fits(kind, es.Type)) continue;
-                playing++;
-                one = es;
-                if (!es.ChangedAsItPlays) continue;
-                changed++;
-                steered = es;
-            }
-            onePlayed = playing > 0;
-            if (playing == 1) return one;
-            return changed == 1 && kind is Kind.Constant or Kind.Ramp or Kind.Periodic ? steered : null;
-        }
-
-        /// <summary>The values of a report without a number, which its decoder
-        /// has put in <see cref="Unnumbered.Values"/>.</summary>
-        private void WithoutANumber(Unnumbered said)
-        {
-            // Those before it were claimed by no number, so they changed the
-            // effect that took them.
-            if (said.Open && said.Taker != null) said.Taker.ChangedAsItPlays = true;
-            // An envelope goes where the strength of the same call went.
-            if (said.Kind == Kind.Envelope && _justBefore is { Kind: not Kind.Envelope and not Kind.Condition } strength
-                && EffectClock.NowMs - strength.At <= OneCallMs)
-                (said.Taker, said.OnePlayed) = (strength.Taker, strength.OnePlayed);
-            else
-                said.Taker = PlayingOne(said.Kind, out said.OnePlayed);
-            said.Open = true;
-            said.At = EffectClock.NowMs;
-            said.Order = ++_order;
-            _just = said;
-            if (said.Taker == null) return;
-            said.Before.CopyFrom(said.Taker);
-            said.Taker.Take(said.Values, said.Kind);
-        }
-
-        /// <summary>An effect's number has come. What the reports before it said
-        /// without one is this effect's.</summary>
-        private void Number(EffectState es, bool isNew = false)
-        {
-            long now = EffectClock.NowMs, since = 0;
-            foreach (var said in _unnumbered)
-            {
-                if (!said.Open || !Fits(said.Kind, es.Type) || said.Order < since) continue;
-                // Later than one call, it was for an effect that played. A new
-                // effect never comes without the values of its kind.
-                if (said.OnePlayed && now - said.At > OneCallMs && !(isNew && KindOf(es.Type) == said.Kind)) continue;
-                said.Open = false;
-                since = said.Order;
-                if (said.Taker == es) continue;
-                said.Taker?.Take(said.Before, said.Kind);
-                // Two conditions in a row are no two axes where this effect, or
-                // the playing one beside a new effect, has one: the playing
-                // effect was changed first, and then came this one's.
-                if (said.Kind == Kind.Condition && said.Values.ConditionAxisCount == 2
-                    && (es.ConditionAxisCount != 0 ? es : said.Taker)?.ConditionAxisCount == 1)
-                {
-                    if (said.Taker?.ConditionAxisCount == 1) said.Taker.SetAxis(0, said.Values.ConditionAxes[0]);
-                    es.SetAxis(0, said.Values.ConditionAxes[1]);
-                    continue;
-                }
-                es.Take(said.Values, said.Kind);
-            }
-        }
-
-        /// <summary>The effect that a parameter report with a number is about.
-        /// Its Set Effect may be still to come.</summary>
-        private EffectState Numbered(byte ebi)
-        {
-            var es = GetOrCreate(ebi);
-            es.HasItsOwn = true;
-            return es;
-        }
-
-        private EffectState ValuesFor(byte ebi, Kind kind) => ebi == 0 ? _unnumbered[(int)kind].Values : Numbered(ebi);
 
         /// <summary>Decode an HM HID-output packet and update internal effect state.
         /// Caller passes the report ID and the packet payload (no leading ID byte —
@@ -327,7 +120,6 @@ namespace PadForge.Common.Input
             {
                 lock (_lock)
                 {
-                    (_justBefore, _just) = (_just, null);
                     // The RIDs whose format the descriptor gave (Set
                     // Periodic and Set Ramp Force) take priority over the
                     // canonical hardcoded IDs.
@@ -365,8 +157,8 @@ namespace PadForge.Common.Input
 
         /// <summary>Aggregate running effects into the supplied Vibration.
         /// Mirrors the v2 ApplyMotorOutput polar-split + dominant-effect-passthrough.</summary>
-        // Recompute gate: game packets mark dirty (OnHidFeature/OnHidOutput
-        // mutate effect state), and finite-duration effects need one apply
+        // Recompute gate: game packets mark dirty (OnHidOutput
+        // mutates effect state), and finite-duration effects need one apply
         // at their earliest expiry. A delayed effect needs one at its first
         // force, and a ramp or a fade one at each step of its way. Between
         // those points, re-running Apply
@@ -499,7 +291,7 @@ namespace PadForge.Common.Input
                 bool actuatorsOff = (_stateFlags & PidStateFlags.ActuatorsEnabled) == 0;
 
                 long now = EffectClock.NowMs;
-                bool anyExpired = false;
+                _ended.Clear();
                 foreach (var kv in _effects)
                 {
                     if (paused) break;
@@ -529,7 +321,7 @@ namespace PadForge.Common.Input
                         if (now >= expiresAt)
                         {
                             es.Running = false;
-                            anyExpired = true;
+                            _ended.Add(kv.Key);
                             continue;
                         }
                         if (nextDue == 0 || expiresAt < nextDue)
@@ -708,11 +500,7 @@ namespace PadForge.Common.Input
                 }
 
                 System.Threading.Volatile.Write(ref _nextDueTick, nextDue);
-                if (anyExpired && !AnyEffectRunningLocked())
-                {
-                    _stateFlags &= ~PidStateFlags.EffectPlaying;
-                    _controller?.PublishPidState(_lastEbi, _stateFlags);
-                }
+                foreach (byte ebi in _ended) PublishStateLocked(ebi);
             }
         }
 
@@ -768,7 +556,7 @@ namespace PadForge.Common.Input
         // ── Per-report decoders ─────────────────────────────────────────────
         // Field offsets follow the byte layout that the descriptor in
         // HMaestroFfbDescriptor produces. The first byte of each report's
-        // data buffer is always Effect Block Index (1-based, 1..100), then
+        // data buffer is always Effect Block Index (1-based, 1..40), then
         // report-specific fields.
 
         // Set Effect: [EBI][EffectType][Duration:2][TriggerRpt:2][SamplePeriod:2][StartDelay:2][Gain][TriggerButton][AxesEnable+DirEnable bits][Direction[0]:2][Direction[1]:2][TypeSpecific[0]:2][TypeSpecific[1]:2]
@@ -779,21 +567,9 @@ namespace PadForge.Common.Input
         private void DecodeSetEffect(ReadOnlySpan<byte> d)
         {
             if (d.Length < 4) return;
-            byte ebi = d[0];
-            uint type = MapEffectType(d[1]);
-            ushort duration = ReadU16(d, 2);
-
-            // Windows gives a released effect's number to the next effect and
-            // says nothing of it. Another type tells the new one, which has
-            // no fade of the one before.
-            bool isNew = !_effects.TryGetValue(ebi, out var es)
-                || type != es.Type && type != FfbEffectTypes.None && es.Type != FfbEffectTypes.None && !es.HasItsOwn;
-            if (isNew) _effects[ebi] = es = new EffectState();
-            es.Type = type;
-            es.HasItsOwn = false;
-            Number(es, isNew);
-
-            es.Duration = duration;
+            var es = GetOrCreate(d[0]);
+            es.Type = MapEffectType(d[1]);
+            es.Duration = ReadU16(d, 2);
             // Gain at d[10] and Direction[0] at d[13..14] hold ONLY for
             // the canonical 21-byte layout. In the SideWinder's 15-byte
             // report d[10] is the AxesEnable+DirEnable bits
@@ -833,7 +609,7 @@ namespace PadForge.Common.Input
         private void DecodeSetEnvelope(ReadOnlySpan<byte> d)
         {
             if (d.Length < 7) return;
-            var es = ValuesFor(d[0], Kind.Envelope);
+            var es = GetOrCreate(d[0]);
             if (d.Length >= 13)
             {
                 es.AttackLevel = Math.Min((int)ReadU16(d, 1), 10000);
@@ -848,7 +624,6 @@ namespace PadForge.Common.Input
                 es.AttackTime = ReadU16(d, 3);
                 es.FadeTime = ReadU16(d, 5);
             }
-            if (d[0] == 0) WithoutANumber(_unnumbered[(int)Kind.Envelope]);
         }
 
         // Set Periodic. Field shape and signedness are
@@ -863,7 +638,6 @@ namespace PadForge.Common.Input
         private void DecodeSetPeriodic(byte rid, ReadOnlySpan<byte> d)
         {
             if (d.Length < 2) return;
-            byte ebi = d[0];
 
             // Default to canonical 16-bit unsigned scale 1.0 if the RID
             // wasn't found in the parsed dictionary (defensive — the
@@ -908,13 +682,12 @@ namespace PadForge.Common.Input
                 if (mag8Bit) offset = OfOneByte((sbyte)d[2]);
             }
 
-            var es = ValuesFor(ebi, Kind.Periodic);
+            var es = GetOrCreate(d[0]);
             es.Magnitude = canonicalMag;
-            es.Period = period;
-            // A whole turn is no phase, and a value past it is none.
-            es.Phase = (ushort)(phase < 36000 ? phase : 0);
+            // A wave without a period goes on with the one it has. A whole turn
+            // is no phase, and a value past it is none.
+            if (period != 0) (es.Period, es.Phase) = (period, (ushort)(phase < 36000 ? phase : 0));
             es.Offset = Math.Clamp(offset, -10000, 10000);
-            if (ebi == 0) WithoutANumber(_unnumbered[(int)Kind.Periodic]);
         }
 
         /// <summary>A signed value of the SideWinder's one-byte reports,
@@ -927,14 +700,12 @@ namespace PadForge.Common.Input
         private void DecodeSetConstant(ReadOnlySpan<byte> d)
         {
             if (d.Length < 3) return;
-            byte ebi = d[0];
             short wireMag = ReadI16(d, 1);
 
             int canonicalMag = (int)Math.Round(wireMag * _constantMagScale);
             canonicalMag = Math.Clamp(canonicalMag, -10000, 10000);
 
-            ValuesFor(ebi, Kind.Constant).Magnitude = canonicalMag;
-            if (ebi == 0) WithoutANumber(_unnumbered[(int)Kind.Constant]);
+            GetOrCreate(d[0]).Magnitude = canonicalMag;
         }
 
         // Set Ramp Force: [EBI][Start:2 signed][End:2 signed], or one byte
@@ -953,13 +724,12 @@ namespace PadForge.Common.Input
             int start = narrow ? (sbyte)d[1] : ReadI16(d, 1);
             int end = narrow ? (sbyte)d[2] : ReadI16(d, 3);
 
-            var es = ValuesFor(d[0], Kind.Ramp);
+            var es = GetOrCreate(d[0]);
             es.RampStart = Math.Clamp((int)Math.Round(start * scale), -10000, 10000);
             es.RampEnd = Math.Clamp((int)Math.Round(end * scale), -10000, 10000);
             // Without a duration there is no slope, and the ramp holds its
             // stronger end.
             es.Magnitude = Math.Abs(es.RampEnd) > Math.Abs(es.RampStart) ? es.RampEnd : es.RampStart;
-            if (d[0] == 0) WithoutANumber(_unnumbered[(int)Kind.Ramp]);
         }
 
         // Set Condition Report (0x13). Bit layout pinned to HIDMaestro
@@ -1008,7 +778,7 @@ namespace PadForge.Common.Input
             ushort deadBand = wide ? (ushort)ReadBitsU(d, ref bit, 16) : (ushort)(ReadBitsU(d, ref bit, 8) * 10000 / 255);
 
             int axisIdx = pbo != 0 ? pbo : ts0;
-            var axis = new ConditionAxis
+            GetOrCreate(ebi).SetAxis(axisIdx > 1 ? 0 : axisIdx, new ConditionAxis
             {
                 CenterPointOffset = cpOffset,
                 PosCoeff = posCoeff,
@@ -1016,33 +786,7 @@ namespace PadForge.Common.Input
                 PosSatur = posSatur,
                 NegSatur = negSatur,
                 DeadBand = deadBand,
-            };
-            if (ebi != 0) Numbered(ebi).SetAxis(axisIdx > 1 ? 0 : axisIdx, axis);
-            else ConditionWithoutANumber(axisIdx, axis);
-        }
-
-        /// <summary>Without the effect's number Windows leaves the axis out as
-        /// well: the offset is 0xF. A call for two axes writes two reports in a
-        /// row, the first axis first.</summary>
-        private void ConditionWithoutANumber(int axisIdx, in ConditionAxis axis)
-        {
-            var said = _unnumbered[(int)Kind.Condition];
-            bool goesOn = _justBefore == said && said.Open && said.Values.ConditionAxisCount == 1
-                && EffectClock.NowMs - said.At <= OneCallMs;
-            if (axisIdx > 1) axisIdx = goesOn ? 1 : 0;
-            if (!goesOn || axisIdx == 0)
-            {
-                Array.Clear(said.Values.ConditionAxes);
-                said.Values.ConditionAxisCount = 0;
-                said.Values.SetAxis(axisIdx, axis);
-                WithoutANumber(said);
-                return;
-            }
-            said.Values.SetAxis(1, axis);
-            said.At = EffectClock.NowMs;
-            _just = said;
-            // A playing effect on one axis was changed twice.
-            said.Taker?.SetAxis(said.Taker.ConditionAxisCount == 1 ? 0 : 1, axis);
+            });
         }
 
         // Effect Operation: [EBI][Operation 1=Start, 2=StartSolo, 3=Stop][LoopCount]
@@ -1054,17 +798,10 @@ namespace PadForge.Common.Input
 
             if (op == 1 || op == 2) // EFF_START or EFF_SOLO
             {
-                if (op == 2)
-                    foreach (var kv in _effects)
-                        if (kv.Key != ebi) kv.Value.Running = false;
+                if (op == 2) StopAllLocked(except: ebi);
                 // An effect whose Set Effect was too short to read is made
                 // here, so what its reports said has a place to go.
                 var es = GetOrCreate(ebi);
-                // A game that changes an effect and starts it in one call
-                // (DIEP_START) has its parameters just before this report.
-                Number(es);
-                es.HasItsOwn = false;
-                es.ChangedAsItPlays = false;
                 es.Running = true;
                 // Duration expiry clock: a re-Start restarts the effect from
                 // zero per PID semantics. LoopCount rides byte 2 of Effect
@@ -1072,31 +809,26 @@ namespace PadForge.Common.Input
                 es.StartTicks = EffectClock.NowMs;
                 es.StartsAfter = es.StartDelay;
                 es.LoopCount = d.Length >= 3 ? d[2] : (byte)1;
-                _lastEbi = ebi;
-                _stateFlags |= PidStateFlags.EffectPlaying;
-                _controller?.PublishPidState(_lastEbi, _stateFlags);
+                PublishStateLocked(ebi);
             }
             else if (op == 3) // EFF_STOP
             {
                 if (_effects.TryGetValue(ebi, out var es))
                 {
                     es.Running = false;
-                    es.HasItsOwn = false;
-                    if (!AnyEffectRunningLocked()) _stateFlags &= ~PidStateFlags.EffectPlaying;
-                    _controller?.PublishPidState(_lastEbi, _stateFlags);
+                    PublishStateLocked(ebi);
                 }
             }
         }
 
-        // Block Free: [EBI]. Driver clears its allocator bitmap synchronously
-        // inside the SetOutput(0x1F) IOCTL — we just drop our effect-state entry.
+        // Block Free: [EBI]. The driver gives the number to the game's next
+        // effect, so nothing of this one may stay under it.
         private void DecodeBlockFree(ReadOnlySpan<byte> d)
         {
             if (d.Length < 1) return;
             byte ebi = d[0];
             _effects.Remove(ebi);
-            if (!AnyEffectRunningLocked()) _stateFlags &= ~PidStateFlags.EffectPlaying;
-            _controller?.PublishPidState(_lastEbi, _stateFlags);
+            PublishStateLocked(ebi == _lastEbi ? (byte)0 : _lastEbi);
         }
 
         // Device Control: [Op 1=Enable Actuators, 2=Disable, 3=StopAll, 4=DeviceReset, 5=DevicePause, 6=DeviceContinue]
@@ -1120,12 +852,10 @@ namespace PadForge.Common.Input
                     _stateFlags &= ~PidStateFlags.ActuatorsEnabled;
                     break;
                 case 3: // stop all
-                    foreach (var kv in _effects) kv.Value.Running = false;
-                    _stateFlags &= ~PidStateFlags.EffectPlaying;
+                    StopAllLocked();
                     break;
                 case 4: // device reset
                     _effects.Clear();
-                    foreach (var said in _unnumbered) (said.Open, said.Taker) = (false, null);
                     _deviceGain = 255;
                     _lastEbi = 0;
                     _stateFlags = PidStateFlags.ActuatorsEnabled | PidStateFlags.ActuatorPower;
@@ -1160,7 +890,7 @@ namespace PadForge.Common.Input
                     }
                     break;
             }
-            _controller?.PublishPidState(_lastEbi, _stateFlags);
+            PublishStateLocked(_lastEbi);
         }
 
         // Device Gain: [Gain:1 byte 0-255]
@@ -1182,10 +912,30 @@ namespace PadForge.Common.Input
             return es;
         }
 
-        private bool AnyEffectRunningLocked()
+        /// <summary>Ends every effect that plays, or every one but
+        /// <paramref name="except"/>.</summary>
+        private void StopAllLocked(int except = -1)
         {
-            foreach (var kv in _effects) if (kv.Value.Running) return true;
-            return false;
+            foreach (var kv in _effects)
+            {
+                if (!kv.Value.Running || kv.Key == except) continue;
+                kv.Value.Running = false;
+                PublishStateLocked(kv.Key);
+            }
+        }
+
+        /// <summary>PID State names one effect, the one something last
+        /// happened to, and its flag EffectPlaying belongs to that one.
+        /// Another effect that goes on does not count. A game takes an effect
+        /// for playing until a state that names it says it is over, so each
+        /// one that ends gets its own (read_device_state in Wine's
+        /// joystick_hid.c).</summary>
+        private void PublishStateLocked(byte ebi)
+        {
+            _lastEbi = ebi;
+            bool plays = _effects.TryGetValue(ebi, out var es) && es.Running;
+            _stateFlags = plays ? _stateFlags | PidStateFlags.EffectPlaying : _stateFlags & ~PidStateFlags.EffectPlaying;
+            PublishState?.Invoke(ebi, _stateFlags);
         }
 
         private static ushort ReadU16(ReadOnlySpan<byte> d, int offset)
@@ -1422,11 +1172,6 @@ namespace PadForge.Common.Input
             public int Offset;           // the steady force a wave swings around, signed, -10000..+10000
             public ConditionAxis[] ConditionAxes = new ConditionAxis[2];
             public int ConditionAxisCount;
-            /// <summary>The game changes it without another start.</summary>
-            public bool ChangedAsItPlays;
-            /// <summary>Parameters came with its number since it was last
-            /// named, started or stopped.</summary>
-            public bool HasItsOwn;
 
             public void SetAxis(int index, in ConditionAxis axis)
             {
@@ -1437,39 +1182,6 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < ConditionAxisCount; i++)
                     strongest = Math.Max(strongest, Math.Max(Math.Abs((int)ConditionAxes[i].PosCoeff), Math.Abs((int)ConditionAxes[i].NegCoeff)));
                 Magnitude = strongest;
-            }
-
-            /// <summary>Takes what the reports of one kind say.</summary>
-            public void Take(EffectState from, Kind kind)
-            {
-                switch (kind)
-                {
-                    case Kind.Envelope:
-                        (AttackLevel, AttackTime, FadeLevel, FadeTime) = (from.AttackLevel, from.AttackTime, from.FadeLevel, from.FadeTime);
-                        return;
-                    case Kind.Condition:
-                        for (int i = 0; i < from.ConditionAxisCount; i++) SetAxis(i, from.ConditionAxes[i]);
-                        return;
-                    case Kind.Ramp:
-                        (RampStart, RampEnd) = (from.RampStart, from.RampEnd);
-                        break;
-                    case Kind.Periodic:
-                        Offset = from.Offset;
-                        // A wave without a period goes on with the one it has.
-                        if (from.Period != 0) (Period, Phase) = (from.Period, from.Phase);
-                        break;
-                }
-                Magnitude = from.Magnitude;
-            }
-
-            /// <summary>Notes every parameter of another effect.</summary>
-            public void CopyFrom(EffectState other)
-            {
-                (Magnitude, RampStart, RampEnd) = (other.Magnitude, other.RampStart, other.RampEnd);
-                (Offset, Period, Phase) = (other.Offset, other.Period, other.Phase);
-                (AttackLevel, AttackTime, FadeLevel, FadeTime) = (other.AttackLevel, other.AttackTime, other.FadeLevel, other.FadeTime);
-                other.ConditionAxes.CopyTo(ConditionAxes, 0);
-                ConditionAxisCount = other.ConditionAxisCount;
             }
         }
 

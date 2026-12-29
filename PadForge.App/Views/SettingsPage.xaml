@@ -119,10 +119,13 @@
         </Style>
         <!-- What a hardware switch or a number reports: quiet, or the
              warning color where a row says so. It stands beside the row's
-             control, before it, so the switches of a card keep one column,
-             and it is the part that gives way and wraps in a narrow row. -->
+             control, before it, so the switches of a card keep one column.
+             It is the part that gives way in a narrow row. It wraps, and
+             goes to a line of its own when the row has less than 160 left
+             for it. Beside a wide button it stood in five lines of 96. -->
         <Style x:Key="RowStatus" TargetType="TextBlock">
             <Setter Property="controls:SettingRow.Fills" Value="True"/>
+            <Setter Property="controls:SettingRow.Folds" Value="True"/>
             <Setter Property="controls:SettingRow.Aside" Value="True"/>
             <Setter Property="FontSize" Value="13"/>
             <Setter Property="Margin" Value="0,0,12,0"/>
@@ -862,7 +865,7 @@
                                                 </TextBlock.Text>
                                             </TextBlock>
                                         </StackPanel>
-                                        <TextBlock Style="{StaticResource RowStatus}" controls:SettingRow.Folds="True" Text="{Binding PollingOverrideNote}"
+                                        <TextBlock Style="{StaticResource RowStatus}" Text="{Binding PollingOverrideNote}"
                                                    Foreground="{DynamicResource WaitBrush}"
                                                    Visibility="{Binding PollingOverrideNote, Converter={StaticResource StringToVisibility}}"/>
                                         <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="PollingRateHz"

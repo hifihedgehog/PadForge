@@ -270,9 +270,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>A game that steers by changing the strength of a force that
-        /// plays, without another start: Windows writes that strength without
-        /// the effect's number and nothing after it. A G27 got none of
-        /// it.</summary>
+        /// plays, without another start: Windows writes that strength and
+        /// nothing after it. A G27 got none of it.</summary>
         [Theory]
         [InlineData(Logitech, G29)]
         [InlineData(Logitech, G27)]
@@ -281,16 +280,16 @@ namespace PadForge.Tests
         {
             bool lg = vendor == Logitech;
             var rig = Wheel(vendor, product);
-            rig.Send(0x15, new byte[] { 0, 0, 0 });
-            rig.Send(0x11, Convert.FromHexString("0101FFFF000000000000FFFF04FF1F0000FFFFFFFF"));
+            rig.Send(0x15, new byte[] { 1, 0, 0 });
+            rig.Send(0x11, Convert.FromHexString("0101FFFF000000000000FFFF04FF1F000000000000"));
             rig.Send(0x1A, new byte[] { 1, 1, 1 });
             Assert.DoesNotContain(lg ? LgForce : TmForce, rig.Pass());
 
-            rig.Send(0x15, new byte[] { 0, 0x88, 0x13 });
+            rig.Send(0x15, new byte[] { 1, 0x88, 0x13 });
             Assert.Equal(lg ? Join(LgForce) : Join(TmForce, TmPlay), rig.Pass());
-            rig.Send(0x15, new byte[] { 0, 0x48, 0xF4 });
+            rig.Send(0x15, new byte[] { 1, 0x48, 0xF4 });
             Assert.Equal(new[] { lg ? LgForceBack : TmForceBack }, rig.Pass());
-            rig.Send(0x15, new byte[] { 0, 0, 0 });
+            rig.Send(0x15, new byte[] { 1, 0, 0 });
             Assert.Equal(new[] { Stop(lg, 0) }, rig.Pass());
         }
 

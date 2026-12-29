@@ -1405,24 +1405,6 @@ namespace PadForge.Tests
             => Assert.Same(text, PadForge.Engine.Common.XmlSafeText.Clean(text));
 
         [Fact]
-        public void ACustomPadsNameKeepsOnlyWhatTheSettingsFileCanHold()
-        {
-            string before = WebCustomLayoutStore.Json;
-            try
-            {
-                string id = WebCustomLayoutStore.Upsert(
-                    "{\"name\":\"My\\uFFFE Pad\\u0001\",\"widgets\":[{\"kind\":\"button\",\"x\":0,\"y\":0,\"w\":0.1,\"h\":0.1,\"code\":0}]}");
-                Assert.NotNull(id);
-                using var doc = System.Text.Json.JsonDocument.Parse(WebCustomLayoutStore.Find(id));
-                Assert.Equal("My Pad", doc.RootElement.GetProperty("name").GetString());
-            }
-            finally
-            {
-                WebCustomLayoutStore.LoadFrom(before);
-            }
-        }
-
-        [Fact]
         public void AWebDeviceBuiltFromAnythingABrowserSendsCanBeSaved()
         {
             var device = new WebControllerDevice("xbox360:id\u0001\uFFFE", "Pad: \uFFFFName");

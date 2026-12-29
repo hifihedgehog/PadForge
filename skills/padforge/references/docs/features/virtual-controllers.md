@@ -399,7 +399,7 @@ Stores the arguments, reads `BuildsItsOwnReports`, builds the Switch 2 Pro row m
 3. `_controller = _ctx.CreateController(_profile, _identityKey)`. The driver-side device appears here. From here on a throw disposes the controller, its decoder and its lane, and retires the persona (`ReleaseFailedConnect`), because `Dispose` calls `Disconnect`, which returns at once for a controller that never connected.
 4. Sets the submit target (`FinishConnect`): the controller, or a `HMaestroSubmitLane` in front of it when `HMaestroSubmitLane.SubmitCanWait(_profile)` is true or HIDMaestro delivers every report of the controller (`HMController.DeliversEveryReport`), and an `HMaestroRefusalLatch` in front of either.
 5. Resets `_hasSubmitted = false`. A fresh `HMController` means a fresh shared section, so the first frame must always submit instead of waiting out a keepalive window against the previous controller's state.
-6. If `DescriptorHasPidFfbBlock(descriptorHex)` returns true (any profile with a PID FFB descriptor block, including the synthetic Custom profile and catalog profiles built with `HMProfileBuilder` FFB pages): allocates `_ffbDecoder = new HMaestroFfbDecoder(_controller, descriptorHex)` and calls `_ffbDecoder.PublishInitialState()`. The PID Pool + initial PID State must be published before any host `GetFeature` can race in. DirectInput's `CDIEffect::CreateEffect` issues `GetFeature(PidPool)` up-front to discover capabilities, so lazy init on first `OutputReceived` is too late.
+6. If `DescriptorHasPidFfbBlock(descriptorHex)` returns true (any profile with a PID FFB descriptor block, including the synthetic Custom profile and catalog profiles built with `HMProfileBuilder` FFB pages): allocates `_ffbDecoder = new HMaestroFfbDecoder(_controller, descriptorHex)`. HIDMaestro publishes the PID Pool and the first PID State itself while it creates the controller (since 2.4.5), so both are there when DirectInput asks for them.
 7. Sets `IsConnected = true`.
 
 `InputManager` calls `Connect()` from the `Task.Run` worker in Step 5 Pass 2 (see [HIDMaestro Deep Dive#Invariant 1 HM lifecycle does NOT block the polling thread](https://padforge.org/docs/reference/hidmaestro-deep-dive/#invariant-1-hm-lifecycle-does-not-block-the-polling-thread)).
@@ -450,9 +450,9 @@ Every per-tick submit path calls it first. No-op for non-PID profiles (`_ffbDeco
 
 **Idle dedup with a 16 ms keepalive** (`SubmitKeepaliveMs = 16`, `SkipsUnchangedFrame`). An unchanged state means an identical frame: the driver reads a seqlocked latch and the consumer drives the cadence, so skipping an identical write changes nothing for state-latching consumers. Changes still submit the same tick they happen, so latency is untouched. Only redundant identical frames inside the window drop, which cuts idle submits about 94% at 1000 Hz. Raw Input consumers see idle reports at about 62 Hz instead of the poll rate.
 
-The 16 ms interval was set in July 2026 against HIDMaestro builds before v1.3.19, whose XUSB companion zeroed the XInput state after 500 reads of an unchanged `SeqNo` and whose driver recycled its handles after 500 ms without a frame. v1.3.19 ended both, and the bundled 2.4.4 keeps that:
+The 16 ms interval was set in July 2026 against HIDMaestro builds before v1.3.19, whose XUSB companion zeroed the XInput state after 500 reads of an unchanged `SeqNo` and whose driver recycled its handles after 500 ms without a frame. v1.3.19 ended both, and the bundled 2.4.5 keeps that:
 
-| Watchdog | Location | At HIDMaestro 2.4.4 |
+| Watchdog | Location | At HIDMaestro 2.4.5 |
 |---|---|---|
 | Companion reopen | `companion.c` `ReadGipDataLocked` | after more than 500 consecutive reads of an unchanged `SeqNo`, the companion reopens its section and keeps the last frame's state |
 | Idle recycle | `driver.c` `SharedInputWorkerProc` | after 8 idle 500 ms waits, the driver recycles its handles and keeps the frame it read last |
@@ -515,7 +515,7 @@ The mask and the hat above are what HIDMaestro reads for most profiles, the firs
 
 Before PadForge commit `f1e3b6c7` the slot sent the raw mask, and no row pressed its own control: B pressed A, R pressed L, the D-pad rows pressed the stick clicks and Home, and the last five rows pressed nothing. Under HIDMaestro 1.10.1 a resting slot also held ZR, because the SDK read the right stick's Y for the trigger axis the slot never wrote. `Switch2ProCompositeTests.EveryRowReachesItsOwnWireBit` runs HIDMaestro's two encoders on the slot's state and requires each of the 21 rows to set its own wire bit.
 
-The composite builds its reports on the device side from a state block, so it takes no finished frame: a raw submit on it is its state block, and `HMController.SubmitRawReport` throws `ArgumentException` for any other length. `HMaestroVirtualController.DeviceBuildsReports` reads HIDMaestro's own `HMProfile.BuildsItsOwnReports` (2.0.0), which is true for 16 offered profiles under the bundled 2.4.4. No packer table lists them, and Step 5 skips the packed-report branch for all of them (`InputManager.Step5.VirtualDevices.cs`).
+The composite builds its reports on the device side from a state block, so it takes no finished frame: a raw submit on it is its state block, and `HMController.SubmitRawReport` throws `ArgumentException` for any other length. `HMaestroVirtualController.DeviceBuildsReports` reads HIDMaestro's own `HMProfile.BuildsItsOwnReports` (2.0.0), which is true for 16 offered profiles under the bundled 2.4.5. No packer table lists them, and Step 5 skips the packed-report branch for all of them (`InputManager.Step5.VirtualDevices.cs`).
 
 **IMU channel (HM v1.3.18):** when `motion.HasMotion`, the state's `AccelGX/GY/GZ` and `GyroDpsX/Y/Z` fields are filled verbatim from the `MotionSnapshot` (already g and deg/s in the SDL sensor frame). The per-profile packer owns the wire frame and scale, so the vector round-trips bit-consistent to SDL on the client. This is the Nintendo category's gyro passthrough.
 
@@ -582,7 +582,6 @@ The `OutputReceived` handler dispatches by `pkt.Source`, `HMaestroProfileCatalog
 | `IsXboxProfile` | `HidOutput` | 4..7 | Xbox Series BT short HID rumble: `data[0]` / `data[1]` = L/R trigger impulse motors, `data[2]` / `data[3]` = L/R main motors, magnitude 0..100 | `* 655` |
 | `IsXboxProfile` | `HidOutput` | >= 8 | Xbox wired / wireless-receiver long rumble: `data[5]` = L, `data[6]` = R | `* 257` |
 | `_ffbDecoder != null` | `HidOutput` | any | HID PID FFB output report. Routes to `_ffbDecoder.OnHidOutput(reportId, data)`, then `_ffbDecoder.Apply` on the controller's motors. Catalog profiles built with `AddPidFfbBlock` keep their original VID/PID here. | written by decoder |
-| `_ffbDecoder != null` | `HidFeature` | any | HID PID FFB feature report (Create New Effect). Routes to `_ffbDecoder.OnHidFeature(reportId, data)`. | none directly |
 
 Each of the first four branches also packs the decoded pair into the [inbound game-feedback pack](#inbound-game-feedback-pack-issue-236). The SInput personas' haptics never reach this handler: HIDMaestro decodes them onto `OutputDecoded` as `leftMotor` and `rightMotor`, one byte each, which the motor gate above writes `* 257` to the slot's motors and into the pack.
 
@@ -620,7 +619,7 @@ Report IDs are defined in `HMaestroFfbDescriptor.OutputReportId` and dispatched 
 
 | Report ID | Constant | Decoder |
 |---|---|---|
-| `0x11` | `SetEffect` | `DecodeSetEffect` (also handled by `OnHidFeature` for Create New Effect) |
+| `0x11` | `SetEffect` | `DecodeSetEffect` |
 | `0x12` | `SetEnvelope` | `DecodeSetEnvelope` |
 | `0x13` | `SetCondition` | `DecodeSetCondition` |
 | `0x14` | `SetPeriodic` | `DecodeSetPeriodic` |
@@ -633,29 +632,32 @@ Report IDs are defined in `HMaestroFfbDescriptor.OutputReportId` and dispatched 
 
 The descriptor bytes that carry these IDs to the host are produced by HIDMaestro v1.1.41+'s `HidDescriptorBuilder.AddPidFfbBlock()`. PadForge only needs the IDs. It does not emit the descriptor itself.
 
-### PublishInitialState()
+### Effect numbers
 
-`HMaestroFfbDecoder.cs`. Called from `HMaestroVirtualController.Connect()` immediately after `CreateController`. Publishes the PID Pool and the initial PID State via `_controller.PublishPidPool(...)` and `_controller.PublishPidState(0, _stateFlags)`. Without these the SDK returns `STATUS_NO_SUCH_DEVICE` for the Pool Report and DirectInput cleanly concludes "no FFB". This is the gate that turns the Custom-VID device into a real DirectInput PID FFB device on the wire.
+Every report about an effect starts with the effect's number, the Effect Block Index of HID PID. HIDMaestro's driver gives the numbers out. When a game makes an effect, Windows sends Create New Effect (feature report `0x11`) and reads the number, 1 to 40, from Block Load (`0x12`). With 40 effects in use, or 15 on the SideWinder Force Feedback 2 preset, the game's `CreateEffect` returns `DIERR_DEVICEFULL`. A number comes free at Block Free (`0x1B`), and all of them do at Device Reset (`0x1C`, operation 4). The decoder gets both reports and drops the effects they end, so the first report with a number that `_effects` does not hold begins a new effect.
 
-Block Load is driver-owned: HM v1.1.37+ allocates the `EffectBlockIndex` and writes BL fields synchronously inside the `SetFeature(0x11)` IOCTL handler, so PadForge does not pre-publish a Block Load.
+HIDMaestro also publishes the PID Pool (`0x13`) and the first PID State (`0x14`) when it creates the controller. From then on the decoder publishes the state (`HMController.PublishPidState`): the effect that last started, stopped or ran out, whether that one plays, a pause, and whether the forces are switched on. When that effect is freed, the state names none (0). The controller sends each state to Windows as an input report, `0x14`, or `2` on the SideWinder Force Feedback 2 preset. A game learns from it that an effect is over (`GetEffectStatus` in DirectInput), and it takes an effect for playing until a state that names it says so. When several end at once, by their time, by Stop All or by Start Solo, the decoder publishes one state for each. Through HIDMaestro 2.4.4 no state reached a game.
+
+Through HIDMaestro 2.4.4 the descriptor declared neither Block Load nor the pool. Windows then wrote the number 0 into every report about an effect's strength, and only Set Effect and Effect Operation said which effect they meant. A game that changed a running effect was not heard (PadForge 7.1.0 and earlier).
 
 ### Effect tracking
 
 ```csharp
-private readonly Dictionary<byte, EffectState> _effects;   // keyed by EffectBlockIndex
-private byte _deviceGain = 255;                            // 0..255 from DeviceGain report
-private byte _lastEbi;                                     // last allocated EBI
+private readonly Dictionary<byte, EffectState> _effects;   // by the effect's number
+private byte _deviceGain = 255;                            // 0..255 from the Device Gain report
+private byte _lastEbi;                                     // the effect PID State names, 0 for none
 private PidStateFlags _stateFlags;                         // ActuatorsEnabled | ActuatorPower
-private EffectState _pending;                              // EBI=0 parameter buffer
 ```
 
 `pid.dll`'s flow on `CreateEffect` is:
 
-1. Set Periodic / Set Constant / Set Ramp / Set Condition / Set Envelope with `EBI=0`.
-2. `SetFeature(0x11)` Create New Effect. Driver allocates `EBI=N`.
-3. Set Effect (0x11) with `EBI=N` to bind type, duration, direction.
+1. `SetFeature(0x11)`, Create New Effect. The driver answers with the number N in Block Load.
+2. Set Constant, Set Periodic, Set Ramp or Set Condition, and Set Envelope, each with N: the strength, a wave's offset, phase and period, the two ends of a ramp, a spring's axes, the attack and the fade.
+3. Set Effect (output report `0x11`) with N: type, duration, gain, direction and start delay.
 
-Step 1 carries the magnitude, a wave's offset, phase and period, the two ends of a ramp and the envelope. `_pending` captures them, then `OnHidFeature` (step 2) drains them into the freshly created effect at `EBI=N`. `DecodeSetEffect` also drains `_pending` when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through `SetFeature`.
+`Start` then sends Effect Operation (`0x1A`) with N.
+
+A game that changes an effect while it plays sends only the reports that changed, without a new start. Each one marks the state as changed, so the next `Apply` plays it.
 
 ### Apply(Vibration vib) and ApplyIfDue(Vibration vib)
 

@@ -100,17 +100,10 @@ namespace PadForge.Engine.Haptics
         /// The length byte stays the mode's full per-channel byte count so
         /// the packet always represents a whole period, silence included:
         /// the stream must never starve (the live-haptics lesson, its
-        /// firmware has an underrun-recovery path that can itself fail).</summary>
-        public static byte[] EncodeStereoPacket(ReadOnlySpan<short> interleaved, int frameCount, bool muLaw)
-        {
-            var b = new byte[PacketLength];
-            EncodeStereoPacketInto(b, interleaved, frameCount, muLaw);
-            return b;
-        }
-
-        /// <summary>Allocation-free variant for the streaming hot path:
-        /// encodes into the caller's buffer (at least
-        /// <see cref="PacketLength"/> bytes).</summary>
+        /// firmware has an underrun-recovery path that can itself fail). It
+        /// goes into <paramref name="b"/>, the caller's buffer of at least
+        /// <see cref="PacketLength"/> bytes, since the stream writes a packet
+        /// every few milliseconds.</summary>
         public static void EncodeStereoPacketInto(Span<byte> b, ReadOnlySpan<short> interleaved, int frameCount, bool muLaw)
         {
             int frames = FramesPerPacket(muLaw);

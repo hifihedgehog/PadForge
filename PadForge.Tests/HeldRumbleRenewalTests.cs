@@ -170,7 +170,7 @@ public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
         var written = new List<(ushort Low, ushort High)>();
         Action<ushort, ushort> writer = (low, high) => written.Add((low, high));
         r.Device.SetRumble(1000, 2000);
-        Assert.True(r.Device.GiveRumbleTo(writer));
+        r.Device.GiveRumbleTo(writer);
         Assert.Equal(((ushort)0, (ushort)0, 0u), r.Main[^1]);
         Assert.Equal(new[] { ((ushort)1000, (ushort)2000) }, written);
 
@@ -182,8 +182,40 @@ public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
         Assert.Equal(2, r.Main.Count);
 
         // The one that has it asks again.
-        Assert.False(r.Device.GiveRumbleTo(writer));
+        r.Device.GiveRumbleTo(writer);
         Assert.Equal(3, written.Count);
+    }
+
+    /// <summary>A side at zero in SDL's rumble report empties that grip of a
+    /// 2026 Steam Controller. Its haptics hear of each one by this
+    /// count.</summary>
+    [Fact]
+    public void ACallThatSdlTookWithASideAtZero_IsCounted()
+    {
+        using var r = new Rig();
+        Action<ushort, ushort> writer = (_, _) => { };
+        r.Device.SetRumble(1000, 2000);
+        Assert.Equal(0, r.Device.ZeroSideRumbles);
+        r.Device.SetRumble(1000, 0);
+        r.Device.SetRumble(0, 2000);
+        r.Device.StopRumble();
+        Assert.Equal(3, r.Device.ZeroSideRumbles);
+        r.Device.StopSdlRumble();
+        Assert.Equal(4, r.Device.ZeroSideRumbles);
+        r.Refuse = true;
+        r.Device.StopRumble();
+        r.Refuse = false;
+        Assert.Equal(4, r.Device.ZeroSideRumbles);
+
+        // Its stop as the grips take the rumble over, and a level it gets
+        // back. Between the two SDL hears nothing.
+        r.Device.SetRumble(1000, 2000);
+        r.Device.GiveRumbleTo(writer);
+        Assert.Equal(5, r.Device.ZeroSideRumbles);
+        r.Device.SetRumble(1000, 0);
+        Assert.Equal(5, r.Device.ZeroSideRumbles);
+        r.Device.TakeRumbleFrom(writer);
+        Assert.Equal(6, r.Device.ZeroSideRumbles);
     }
 
     [Fact]
@@ -191,7 +223,7 @@ public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
     {
         using var r = new Rig();
         int written = 0;
-        Assert.False(r.Device.GiveRumbleTo((_, _) => written++));
+        r.Device.GiveRumbleTo((_, _) => written++);
         Assert.Empty(r.Main);
         Assert.Equal(0, written);
     }
@@ -207,7 +239,7 @@ public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
         Action<ushort, ushort> one = (low, _) => first.Add(low), two = (low, _) => second.Add(low);
         r.Device.GiveRumbleTo(one);
         r.Device.SetRumble(1000, 0);
-        if (replaced) Assert.False(r.Device.GiveRumbleTo(two));
+        if (replaced) r.Device.GiveRumbleTo(two);
         r.Now = Half;
         r.Device.TakeRumbleFrom(one);
         if (replaced)

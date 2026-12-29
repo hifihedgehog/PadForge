@@ -54,7 +54,8 @@ namespace PadForge.Tests
                 frames[i * 2] = (short)(0x1100 + i);      // left
                 frames[i * 2 + 1] = (short)(-0x2200 - i); // right
             }
-            var b = TritonPcmEncoder.EncodeStereoPacket(frames, TritonPcmEncoder.FramesPerPacket16, muLaw: false);
+            var b = new byte[TritonPcmEncoder.PacketLength];
+            TritonPcmEncoder.EncodeStereoPacketInto(b, frames, TritonPcmEncoder.FramesPerPacket16, muLaw: false);
 
             Assert.Equal(64, b.Length);
             Assert.Equal(0x88, b[0]);
@@ -79,7 +80,8 @@ namespace PadForge.Tests
             // 0x00, which decodes to near-full-scale negative and clicks
             // (TritonLib's tail bug, TritonController.cpp:109).
             var frames = new short[10 * 2]; // all zero samples
-            var b = TritonPcmEncoder.EncodeStereoPacket(frames, 10, muLaw: true);
+            var b = new byte[TritonPcmEncoder.PacketLength];
+            TritonPcmEncoder.EncodeStereoPacketInto(b, frames, 10, muLaw: true);
 
             Assert.Equal(0x88, b[0]);
             Assert.Equal(31, b[1]);
@@ -95,7 +97,8 @@ namespace PadForge.Tests
         {
             var frames = new short[4 * 2];
             for (int i = 0; i < frames.Length; i++) frames[i] = 12345;
-            var b = TritonPcmEncoder.EncodeStereoPacket(frames, 4, muLaw: false);
+            var b = new byte[TritonPcmEncoder.PacketLength];
+            TritonPcmEncoder.EncodeStereoPacketInto(b, frames, 4, muLaw: false);
             for (int i = 4 * 2; i < 30; i++)
             {
                 Assert.Equal(0, b[2 + i]);

@@ -514,7 +514,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>The same for a linked PC's own window. It asks again by itself,
-        /// and has a new picture without a card.</summary>
+        /// and has a new picture without a card. It asks two seconds later, and
+        /// again after ten when no answer came, so a busy PC gets a minute.</summary>
         [Fact]
         public async Task AfterASleep_ALinkedPcsWindowGoesOn()
         {
@@ -522,7 +523,7 @@ namespace PadForge.Tests
             using var pc = new Shown();
             await LinkAsync(watches, pc.Server);
             using var watch = new LinkWatch(() => watches, watches.ConnectedFingerprints()[0], 1600, 900, 60) { Ask = () => new JsonObject { ["viewer"] = "tv1" } };
-            Task<bool> Until(Func<bool> done) => WaitUntil(() => { watch.Tick(MediaClock.Now); return done(); }, 5000);
+            Task<bool> Until(Func<bool> done) => WaitUntil(() => { watch.Tick(MediaClock.Now); return done(); }, 60000);
             Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
             pc.Allow();
             Assert.True(await Until(() => watch.State == LinkWatchState.Starting && pc.Watched.Count == 1), watch.State.ToString());

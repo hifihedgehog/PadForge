@@ -919,9 +919,9 @@ public sealed class PresetStickRowTests : IDisposable
     }
 
     /// <summary>A settings file says so of a controller that keeps its
-    /// preset's report, and says nothing of one that does not. A file through
-    /// 7.0.0 says nothing either: there Customize tells the two
-    /// apart.</summary>
+    /// preset's report. Of one that does not it says so with Customize off, and
+    /// nothing with Customize on. A file through 7.0.0 says nothing of either:
+    /// there Customize tells the two apart.</summary>
     [Fact]
     public void TheSettingsFileKeepsWhichReportItIs()
     {
@@ -943,8 +943,46 @@ public sealed class PresetStickRowTests : IDisposable
         Assert.True(Keeps(Written(new ExtendedSlotConfig { Customize = true })));
         Assert.DoesNotContain("KeepsPresetReport", Written(new ExtendedSlotConfig { Customize = true, KeepsPresetReport = false }));
         Assert.False(Keeps(Written(new ExtendedSlotConfig { Customize = true, KeepsPresetReport = false })));
+        Assert.Contains("KeepsPresetReport=\"false\"", Written(new ExtendedSlotConfig { KeepsPresetReport = false }));
+        Assert.False(Keeps(Written(new ExtendedSlotConfig { KeepsPresetReport = false })));
         Assert.False(Keeps("<ExtendedSlotConfigData SlotIndex=\"0\" Customize=\"true\" />"));
         Assert.True(Keeps("<ExtendedSlotConfigData SlotIndex=\"0\" Customize=\"false\" />"));
+    }
+
+    /// <summary>An entry that 7.1.0 wrote, in the settings file or on the
+    /// clipboard, loads as it did there. It says so of a controller that keeps
+    /// its preset's report and of no other, whatever Customize is. One without
+    /// the word and with Customize off keeps its preset's report, with the force
+    /// feedback that one has unless the user switched it off.</summary>
+    [Theory]
+    [InlineData("sidewinder-force-feedback-2", true)]
+    [InlineData("logitech-g29", false)]
+    public void AnEntryOf710LoadsAsItDidThere(string id, bool has)
+    {
+        var preset = HMaestroProfileCatalog.GetProfileById(id);
+        Assert.Equal(has, HasForceFeedback(preset));
+        var file = new XmlSerializer(typeof(ExtendedSlotConfigData));
+        string Word(bool value) => value ? "true" : "false";
+        var wrong = new List<string>();
+        for (int i = 0; i < 8; i++)
+        {
+            bool customize = (i & 4) != 0, keeps = (i & 2) != 0, forceFeedback = (i & 1) != 0;
+            string xml = $"<ExtendedSlotConfigData SlotIndex=\"0\" Customize=\"{Word(customize)}\" ForceFeedbackEnabled=\"{Word(forceFeedback)}\"{(keeps ? " KeepsPresetReport=\"true\"" : "")} />";
+            string json = $"{{\"SlotIndex\":0,\"Customize\":{Word(customize)},\"ForceFeedbackEnabled\":{Word(forceFeedback)},\"KeepsPresetReport\":{Word(keeps)}}}";
+            foreach (var (entry, stored) in new[]
+            {
+                (xml, (ExtendedSlotConfigData)file.Deserialize(new StringReader(xml))!),
+                (json, System.Text.Json.JsonSerializer.Deserialize<ExtendedSlotConfigData>(json)!),
+            })
+            {
+                var config = new ExtendedSlotConfig();
+                config.TakeStored(stored, preset);
+                if ((config.Customize, config.KeepsPresetReport, config.ForceFeedbackEnabled)
+                    != (customize, keeps || !customize, forceFeedback && (keeps || customize || has)))
+                    wrong.Add($"{entry}: {config.Customize}, {config.KeepsPresetReport}, {config.ForceFeedbackEnabled}");
+            }
+        }
+        Assert.True(wrong.Count == 0, string.Join("\n", wrong));
     }
 
     /// <summary>Bass Shakers plays the force feedback the controller gets. A

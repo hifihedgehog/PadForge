@@ -41,11 +41,14 @@ namespace PadForge.ViewModels
         // culture would strand the x:Static-bound view on the old one,
         // the exact bug the Menus tab shipped (owner report 2026-07-16).
         private static readonly List<MacroTypeChoice> _choices = new(56);
-        private static bool _built;
         private static ICollectionView _view;
 
+        // The first use fills the list, in the culture current then. The
+        // runtime runs this once and holds every other thread until it is
+        // through.
         static MacroTypeCatalog()
         {
+            Build(_choices);
             // Static handler: held strongly by the weak event, which is
             // right for a process-lifetime catalog.
             Strings.CultureChanged += OnCultureChanged;
@@ -53,14 +56,7 @@ namespace PadForge.ViewModels
 
         /// <summary>The flat catalog in display order (categories in
         /// presentation order, items in their in-category order).</summary>
-        public static IReadOnlyList<MacroTypeChoice> Choices
-        {
-            get
-            {
-                if (!_built) Fill();
-                return _choices;
-            }
-        }
+        public static IReadOnlyList<MacroTypeChoice> Choices => _choices;
 
         /// <summary>The grouped view the XAML picker binds to. Grouped on
         /// <see cref="MacroTypeChoice.Category"/>, the AvailableInputsView
@@ -79,22 +75,14 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>Rebuilds the catalog in the new culture. A never-
-        /// built catalog stays unbuilt (the first read builds it in the
-        /// culture current then). The view's Refresh re-reads the
-        /// grouping so the headers re-letter too.</summary>
+        /// <summary>Rebuilds the catalog in the new culture. The view's
+        /// Refresh re-reads the grouping so the headers re-letter
+        /// too.</summary>
         private static void OnCultureChanged()
-        {
-            if (!_built) return;
-            Fill();
-            _view?.Refresh();
-        }
-
-        private static void Fill()
         {
             _choices.Clear();
             Build(_choices);
-            _built = true;
+            _view?.Refresh();
         }
 
         private static void Build(List<MacroTypeChoice> list)

@@ -293,16 +293,18 @@ namespace PadForge.ViewModels
             Customize = Customize,
             ForceFeedbackEnabled = ForceFeedbackEnabled,
             KeepsPresetReport = KeepsPresetReport,
+            KeepsPresetReportSpecified = KeepsPresetReport || !Customize,
             AxesThatCountDown = AxesThatCountDown,
         };
 
         /// <summary>Takes stored settings IN PLACE, for the reason
         /// <see cref="ResetToDefaults"/> gives. <paramref name="preset"/> is
         /// the one <see cref="TakeStoredIdentity"/> reads the name and the IDs
-        /// against. A controller stored with Customize off sent its preset's
-        /// own report and keeps it when Customize comes on. Through 7.0.0 the
-        /// force feedback switch stood on for every preset, so there a stored
-        /// "on" says what the preset's report has, and a stored "off" is the
+        /// against. An entry with Customize off that does not say which report
+        /// it is comes from an earlier version. Its controller sent the preset's
+        /// own and keeps it when Customize comes on. Through 7.0.0 the force
+        /// feedback switch stood on for every preset, so there a stored "on"
+        /// says what the preset's report has, and a stored "off" is the
         /// user's.</summary>
         internal void TakeStored(ExtendedSlotConfigData stored, HIDMaestro.HMProfile preset)
         {
@@ -316,9 +318,10 @@ namespace PadForge.ViewModels
             ButtonCount = stored.ButtonCount;
             OemNameOverride = stored.OemNameOverride;
             TakeStoredIdentity(stored, preset);
-            KeepsPresetReport = stored.KeepsPresetReport || !stored.Customize;
+            bool saysWhich = stored.KeepsPresetReport || stored.KeepsPresetReportSpecified || stored.Customize;
+            KeepsPresetReport = stored.KeepsPresetReport || !saysWhich;
             ForceFeedbackEnabled = stored.ForceFeedbackEnabled
-                && (stored.KeepsPresetReport || stored.Customize || preset == null
+                && (saysWhich || preset == null
                     || HMaestroVirtualController.DescriptorHasPidFfbBlock(preset.DescriptorHex));
             Customize = stored.Customize;
             AxesThatCountDown = stored.AxesThatCountDown;
@@ -384,7 +387,14 @@ namespace PadForge.ViewModels
         [XmlAttribute] public bool ForceFeedbackEnabled { get; set; } = true;
         // Not written while empty. Files through 7.0.0 never have it.
         [XmlAttribute, DefaultValue("")] public string AxesThatCountDown { get; set; } = string.Empty;
-        // Not written while false. Files through 7.0.0 never have it.
-        [XmlAttribute, DefaultValue(false)] public bool KeepsPresetReport { get; set; }
+        // Written while true, and while false only with Customize off. An entry
+        // without it and with Customize on says false by that. One without it
+        // and with Customize off is an earlier version's: 7.1.0 wrote it while
+        // true alone, and a version before that never
+        // (ExtendedSlotConfig.TakeStored).
+        [XmlAttribute] public bool KeepsPresetReport { get; set; }
+        // Whether the entry says it. XmlSerializer writes the attribute by this
+        // and sets it for one it reads. JSON has it as a value of its own.
+        [XmlIgnore] public bool KeepsPresetReportSpecified { get; set; }
     }
 }

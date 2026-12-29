@@ -4453,6 +4453,7 @@
                                 <Button x:Name="ExtendedCloneBtn"
                                         Content="{Binding Pad_ExtendedCloneDevice, Source={x:Static strings:Strings.Instance}}"
                                         Click="ExtendedCloneBtn_Click"
+                                        IsEnabled="{Binding CanChangeReport}" ToolTipService.ShowOnDisabled="True"
                                         ToolTip="{Binding Pad_ExtendedCloneDeviceTooltip, Source={x:Static strings:Strings.Instance}}"/>
                             </WrapPanel>
                             <!-- Customize: off, the virtual controller is the preset as it ships. -->
@@ -4496,38 +4497,40 @@
                                              LostFocus="ExtendedOverride_Changed" KeyDown="ExtendedOverride_KeyDown"/>
                                     <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ProductId" Visibility="{Binding Visibility, ElementName=ExtendedPidBox}" SettingLabel="{Binding Pad_ExtendedPid, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_ExtendedPidBox_900"/>
                                 </controls:SettingRow>
+                                <!-- The counts and the force feedback are off on a preset whose
+                                     report PadForge lays out itself, as the clone above is. -->
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Pad_ExtendedSticks, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <TextBox x:Name="RawStickCountBox" Style="{StaticResource CardNumberBox}" AutomationProperties.AutomationId="RawStickCountBox"
-                                             LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
-                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ThumbstickCount" Visibility="{Binding Visibility, ElementName=RawStickCountBox}" SettingLabel="{Binding Pad_ExtendedSticks, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawStickCountBox_912"/>
+                                             IsEnabled="{Binding CanChangeReport}" LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
+                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ThumbstickCount" IsEnabled="{Binding CanChangeReport}" Visibility="{Binding Visibility, ElementName=RawStickCountBox}" SettingLabel="{Binding Pad_ExtendedSticks, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawStickCountBox_912"/>
                                 </controls:SettingRow>
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Pad_ExtendedTriggers, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <TextBox x:Name="ExtendedTriggerCountBox" Style="{StaticResource CardNumberBox}" AutomationProperties.AutomationId="ExtendedTriggerCountBox"
-                                             LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
-                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="TriggerCount" Visibility="{Binding Visibility, ElementName=ExtendedTriggerCountBox}" SettingLabel="{Binding Pad_ExtendedTriggers, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_ExtendedTriggerCountBox_920"/>
+                                             IsEnabled="{Binding CanChangeReport}" LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
+                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="TriggerCount" IsEnabled="{Binding CanChangeReport}" Visibility="{Binding Visibility, ElementName=ExtendedTriggerCountBox}" SettingLabel="{Binding Pad_ExtendedTriggers, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_ExtendedTriggerCountBox_920"/>
                                 </controls:SettingRow>
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Pad_ExtendedPOVs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <TextBox x:Name="RawPovCountBox" Style="{StaticResource CardNumberBox}" AutomationProperties.AutomationId="RawPovCountBox"
-                                             LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
-                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="PovCount" Visibility="{Binding Visibility, ElementName=RawPovCountBox}" SettingLabel="{Binding Pad_ExtendedPOVs, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawPovCountBox_928"/>
+                                             IsEnabled="{Binding CanChangeReport}" LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
+                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="PovCount" IsEnabled="{Binding CanChangeReport}" Visibility="{Binding Visibility, ElementName=RawPovCountBox}" SettingLabel="{Binding Pad_ExtendedPOVs, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawPovCountBox_928"/>
                                 </controls:SettingRow>
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Pad_ExtendedButtons, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                     <TextBox x:Name="RawButtonCountBox" Style="{StaticResource CardNumberBox}" AutomationProperties.AutomationId="RawButtonCountBox"
-                                             LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
-                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ButtonCount" Visibility="{Binding Visibility, ElementName=RawButtonCountBox}" SettingLabel="{Binding Pad_ExtendedButtons, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawButtonCountBox_936"/>
+                                             IsEnabled="{Binding CanChangeReport}" LostFocus="ExtendedCustomValue_Changed" KeyDown="ExtendedCustomValue_KeyDown"/>
+                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ButtonCount" IsEnabled="{Binding CanChangeReport}" Visibility="{Binding Visibility, ElementName=RawButtonCountBox}" SettingLabel="{Binding Pad_ExtendedButtons, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_RawButtonCountBox_936"/>
                                 </controls:SettingRow>
                                 <controls:SettingRow MinHeight="44">
                                     <TextBlock Text="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                ToolTip="{Binding Pad_ExtendedForceFeedbackTooltip, Source={x:Static strings:Strings.Instance}}"/>
-                                    <CheckBox x:Name="ExtendedForceFeedbackChk" Style="{StaticResource SwitchCheckBox}"
+                                    <CheckBox x:Name="ExtendedForceFeedbackChk" Style="{StaticResource SwitchCheckBox}" IsEnabled="{Binding CanChangeReport}"
                                               Content="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}"
                                               ToolTip="{Binding Pad_ExtendedForceFeedbackTooltip, Source={x:Static strings:Strings.Instance}}"
                                               IsChecked="{Binding ExtendedConfig.ForceFeedbackEnabled, Mode=TwoWay}"/>
-                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ForceFeedbackEnabled" Visibility="{Binding Visibility, ElementName=ExtendedForceFeedbackChk}" SettingLabel="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_ExtendedSlotConfig_ForceFeedbackEnabled_941"/>
+                                    <reset:SettingResetButton Click="ResetExtendedSetting_Click" Tag="ForceFeedbackEnabled" IsEnabled="{Binding CanChangeReport}" Visibility="{Binding Visibility, ElementName=ExtendedForceFeedbackChk}" SettingLabel="{Binding Pad_ExtendedForceFeedback, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_ExtendedSlotConfig_ForceFeedbackEnabled_941"/>
                                 </controls:SettingRow>
                             </StackPanel>
                         </StackPanel>

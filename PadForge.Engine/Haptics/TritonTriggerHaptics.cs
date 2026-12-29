@@ -99,7 +99,9 @@ namespace PadForge.Engine.Haptics
 
         private const int Click = 0, Knock = 1, Snap = 2, Tick = 3, Blow = 4, Bells = 5;
 
-        /// <summary>One trigger and what its grip is playing.</summary>
+        /// <summary>One trigger and what its grip is playing. The effect and
+        /// the block it was read from change together, under a lock on the
+        /// side.</summary>
         private sealed class Side
         {
             public Effect Effect = Effect.None;
@@ -139,11 +141,14 @@ namespace PadForge.Engine.Haptics
             var side = right ? _right : _left;
             ulong first = BitConverter.ToUInt64(block);
             ushort end = BitConverter.ToUInt16(block[8..]);
-            if (first == side.Block && end == side.BlockEnd && block[10] == side.BlockLast) return false;
-            (side.Block, side.BlockEnd, side.BlockLast) = (first, end, block[10]);
-            var effect = Read(block);
-            if (effect == null) return false;
-            Volatile.Write(ref side.Effect, effect);
+            lock (side)
+            {
+                if (first == side.Block && end == side.BlockEnd && block[10] == side.BlockLast) return false;
+                (side.Block, side.BlockEnd, side.BlockLast) = (first, end, block[10]);
+                var effect = Read(block);
+                if (effect == null) return false;
+                Volatile.Write(ref side.Effect, effect);
+            }
             return Volatile.Read(ref side.Position) >= Rest && Stir();
         }
 
@@ -177,8 +182,11 @@ namespace PadForge.Engine.Haptics
         {
             foreach (var side in (ReadOnlySpan<Side>)[_left, _right])
             {
-                Volatile.Write(ref side.Effect, Effect.None);
-                (side.Block, side.BlockEnd, side.BlockLast) = (0, 0, 0);
+                lock (side)
+                {
+                    Volatile.Write(ref side.Effect, Effect.None);
+                    (side.Block, side.BlockEnd, side.BlockLast) = (0, 0, 0);
+                }
             }
             _rate = 0;
         }

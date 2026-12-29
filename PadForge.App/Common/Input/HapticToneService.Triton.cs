@@ -137,6 +137,7 @@ namespace PadForge.Common.Input
             private long _keep;
             private volatile bool _haptics;
             private bool _holdsRumble, _hurried;
+            private int _zeroSideRumbles;
             private float _volume = 1f, _toneHz, _toneLevel, _toneNow;
             private double _tonePhase;
             private IntPtr _task;
@@ -346,6 +347,15 @@ namespace PadForge.Common.Input
                         }
                         bool here = Here();
                         if (here) Pulse();
+                        // SDL's own rumble report empties a grip whose side
+                        // is at zero. So does the stop SDL sends when this
+                        // stream takes the rumble over.
+                        int emptied = (_sink.Connection as SdlDeviceWrapper)?.ZeroSideRumbles ?? 0;
+                        if (emptied != _zeroSideRumbles)
+                        {
+                            _zeroSideRumbles = emptied;
+                            stream.Disturb();
+                        }
                         now = MediaClock.Now;
                         long back = stream.Step(now, here && Wanted(now));
                         if (stream.Unfit) return false;
@@ -422,8 +432,7 @@ namespace PadForge.Common.Input
                 _holdsRumble = hold;
                 if (hold)
                 {
-                    // SDL's stop is on its way, and it empties the grips.
-                    if (pad.GiveRumbleTo(_rumbleWriter)) _stream.Disturb();
+                    pad.GiveRumbleTo(_rumbleWriter);
                     return;
                 }
                 pad.TakeRumbleFrom(_rumbleWriter);

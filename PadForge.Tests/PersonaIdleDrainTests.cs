@@ -30,9 +30,9 @@ namespace PadForge.Tests
         public void Policy_DrainsToTheKeepDepthAndStops()
         {
             double depth = 62; // ms of backlog
-            int drained = HapticToneService.IdleCatchUpDrain(
+            int drained = HapticToneService.IdleCatchUpDrainOwned(
                 () => depth,
-                () => { depth -= 10; return false; });
+                () => { depth -= 10; return (true, false); });
             // 62 -> 52 -> 42 -> 32 -> 22 -> 12: five blocks, then the
             // depth is under the keep threshold. The per-wake cap and
             // the target coincide here on purpose: both bounds hold.
@@ -44,9 +44,9 @@ namespace PadForge.Tests
         public void Policy_DoesNothingUnderTheKeepDepth()
         {
             int calls = 0;
-            int drained = HapticToneService.IdleCatchUpDrain(
+            int drained = HapticToneService.IdleCatchUpDrainOwned(
                 () => HapticToneService.IdleDrainKeepMs, // at, not above
-                () => { calls++; return false; });
+                () => { calls++; return (true, false); });
             Assert.Equal(0, drained);
             Assert.Equal(0, calls);
         }
@@ -58,9 +58,9 @@ namespace PadForge.Tests
             // storm inside one wake: the cap bounds it and the next
             // wakes finish the recovery.
             double depth = 250;
-            int drained = HapticToneService.IdleCatchUpDrain(
+            int drained = HapticToneService.IdleCatchUpDrainOwned(
                 () => depth,
-                () => { depth -= 10; return false; });
+                () => { depth -= 10; return (true, false); });
             Assert.Equal(HapticToneService.IdleDrainMaxBlocks, drained);
             Assert.Equal(200, depth, 3);
         }
@@ -73,9 +73,9 @@ namespace PadForge.Tests
             // instead of chewing through it faster than real time.
             double depth = 100;
             int calls = 0;
-            int drained = HapticToneService.IdleCatchUpDrain(
+            int drained = HapticToneService.IdleCatchUpDrainOwned(
                 () => depth,
-                () => { depth -= 10; return ++calls == 3; });
+                () => { depth -= 10; return (true, ++calls == 3); });
             Assert.Equal(3, drained);
             Assert.Equal(3, calls);
         }

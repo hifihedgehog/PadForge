@@ -387,6 +387,77 @@ public sealed class SlotOwnedSettingsTests
             (page.ExtendedConfig.ProductString, page.ExtendedConfig.VendorId, page.ExtendedConfig.ProductId));
     }
 
+    /// <summary>Which report a controller sends and whether it has force
+    /// feedback are its own with Customize off as well, for when Customize
+    /// comes on again. One that was cloned one to one from a device has the
+    /// plain report of its counts, on a preset with force feedback and on one
+    /// without. That is so after another controller is deleted, after a profile
+    /// or the settings file brought it back, and where its settings are
+    /// pasted.</summary>
+    [Theory]
+    [InlineData("delete", "sidewinder-force-feedback-2")]
+    [InlineData("delete", "logitech-g29")]
+    [InlineData("profile", "sidewinder-force-feedback-2")]
+    [InlineData("profile", "logitech-g29")]
+    [InlineData("settings file", "sidewinder-force-feedback-2")]
+    [InlineData("settings file", "logitech-g29")]
+    [InlineData("paste", "sidewinder-force-feedback-2")]
+    [InlineData("paste", "logitech-g29")]
+    public void AControllerKeepsItsReportWithCustomizeOnAndOff(string way, string preset)
+    {
+        static string Report(PadViewModel page)
+            => $"customize {page.ExtendedConfig.Customize}, preset's report {page.ExtendedConfig.KeepsPresetReport}, force feedback {page.ExtendedConfig.ForceFeedbackEnabled}";
+        using var rig = new Rig(Enumerable.Repeat(VirtualControllerType.Extended, 9).ToArray());
+        var pages = rig.Vm.Pads.Take(9).ToArray();
+        for (int i = 0; i < pages.Length; i++)
+        {
+            pages[i].ProfileId = preset;
+            if (i == 0) continue;
+            var config = pages[i].ExtendedConfig;
+            config.Customize = ((i - 1) & 4) != 0;
+            config.KeepsPresetReport = ((i - 1) & 2) != 0;
+            config.ForceFeedbackEnabled = ((i - 1) & 1) != 0;
+        }
+        var had = pages.Skip(1).Select(Report).ToArray();
+        Assert.Equal(8, had.Distinct().Count());
+
+        IEnumerable<PadViewModel> after = pages.Skip(1);
+        if (way == "delete")
+        {
+            rig.Delete(0);
+            after = pages.Take(8);
+        }
+        else if (way == "profile")
+        {
+            var profile = rig.Input.SnapshotCurrentProfile();
+            foreach (var config in pages.Select(page => page.ExtendedConfig))
+                (config.Customize, config.KeepsPresetReport, config.ForceFeedbackEnabled) = (!config.Customize, !config.KeepsPresetReport, !config.ForceFeedbackEnabled);
+            rig.Input.ApplyProfile(profile);
+        }
+        else if (way == "settings file")
+        {
+            string path = Path.Combine(Path.GetTempPath(), "PadForgeKeptReport_" + Guid.NewGuid().ToString("N") + ".xml");
+            try
+            {
+                Assert.True(rig.Settings.SaveToFile(path));
+                var again = new MainViewModel();
+                new SettingsService(again).LoadFromFile(path);
+                after = again.Pads.Skip(1).Take(8);
+            }
+            finally { File.Delete(path); }
+        }
+
+        string[] has = way != "paste" ? after.Select(Report).ToArray() : Enumerable.Range(1, 8).Select(slot =>
+        {
+            // The clipboard holds JSON.
+            string copied = System.Text.Json.JsonSerializer.Serialize(rig.Settings.BuildExtendedConfigSnapshotForSlot(slot));
+            rig.Settings.ApplyExtendedConfigToSlot(0, System.Text.Json.JsonSerializer.Deserialize<ExtendedSlotConfigData>(copied),
+                VirtualControllerType.Extended, preset);
+            return Report(pages[0]);
+        }).ToArray();
+        Assert.Equal(had, has);
+    }
+
     /// <summary>A page whose controller is gone holds the settings already.
     /// A profile that leaves it alone tells nobody of a change.</summary>
     [Theory]

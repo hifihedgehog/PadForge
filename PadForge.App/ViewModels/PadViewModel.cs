@@ -541,10 +541,20 @@ namespace PadForge.ViewModels
                         SyncMacroButtonStyle();
                     }
                     OnPropertyChanged(nameof(PresetDisplayName));
+                    // After the counts, so that a box that goes off with the
+                    // focus in it writes back what the preset gave it.
+                    OnPropertyChanged(nameof(CanChangeReport));
                     ConfigItemDirtyCallback?.Invoke();
                 }
             }
         }
+
+        /// <summary>Whether the counts, the force feedback switch and a 1:1
+        /// clone of the Extended card can change the report the controller
+        /// sends. Not on a preset whose report PadForge lays out itself
+        /// (<see cref="HMaestroProfileCatalog.HasOwnPacker"/>): the card shows
+        /// them off there.</summary>
+        public bool CanChangeReport => !HMaestroProfileCatalog.HasOwnPacker(_profileId);
 
         /// <summary>
         /// Populates ExtendedConfig's layout counts from the active HIDMaestro

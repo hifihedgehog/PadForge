@@ -330,6 +330,30 @@ namespace PadForge.Tests
             Assert.InRange(third, 0, 0.01);
         }
 
+        /// <summary>A pad whose buffer was emptied plays on with less of it
+        /// to spare. A stream that was told fills it again in the next
+        /// silence, and the connection may stand still as long as
+        /// before.</summary>
+        [Fact]
+        public void AnEmptiedPad_IsFilledAgainInTheNextSilence()
+        {
+            Assert.Equal(0, Dropouts(told: true));
+            Assert.NotEqual(0, Dropouts(told: false));
+
+            static int Dropouts(bool told)
+            {
+                var world = new World("bluetooth");
+                double Wave(double t) => t is < 1 or >= 1.5 ? 0.5 * Sine(160, t) : 0;
+                world.Go(Second, 10, Wave);
+                world.Pad.Empty();
+                if (told) world.Stream.Disturb();
+                world.Go(2 * Second, 10, Wave);
+                world.Pad.BlockedUntil = world.Now + 22 * Ms;
+                world.Go(3 * Second, 10, Wave);
+                return world.Pad.Underruns;
+            }
+        }
+
         [Fact]
         public void TheUsersUpperEnd_LeavesWhatLiesBelowIt()
         {

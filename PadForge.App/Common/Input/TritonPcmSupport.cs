@@ -36,8 +36,6 @@ namespace PadForge.Common.Input
 
         public WaveFormat WaveFormat => _src.WaveFormat;
 
-        public int CutoffHz => _cutoffHz;
-
         /// <summary>Rebuilds the four biquads for a new cutoff, and leaves
         /// them alone for the one they have. Reader thread only. The cutoff
         /// is clamped well below half the lowest stream rate, 4 kHz, so the

@@ -305,13 +305,14 @@ namespace PadForge.Tests
             Assert.False(Now(decoder).HasDirectionalData);
         }
 
-        /// <summary>A sine of 8000 with a phase, its parameters sent under
-        /// block 0 as pid.dll sends them.</summary>
+        /// <summary>A sine of 8000 with a phase, its parameters sent first
+        /// as pid.dll sends them.</summary>
         private static HMaestroFfbDecoder Wave(ushort phase, uint period = 20000, int delay = 0, ushort strength = 8000,
             short offset = 0, byte gain = 255)
         {
             var decoder = new HMaestroFfbDecoder(null);
             var report = new byte[11];
+            report[0] = 1;
             BitConverter.GetBytes(strength).CopyTo(report, 1);
             BitConverter.GetBytes(offset).CopyTo(report, 3);
             BitConverter.GetBytes(phase).CopyTo(report, 5);
@@ -368,7 +369,7 @@ namespace PadForge.Tests
         {
             using var device = new HapticEffectFixture();
             var decoder = new HMaestroFfbDecoder(null);
-            decoder.OnHidOutput(0x14, new byte[] { 0, 0x40, 0x1F, 85, 100, 0 });
+            decoder.OnHidOutput(0x14, new byte[] { 1, 0x40, 0x1F, 85, 100, 0 });
             decoder.OnHidOutput(0x11, SetEffect(Sine));
             decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
             device.Apply(Now(decoder));
@@ -639,7 +640,7 @@ namespace PadForge.Tests
             var decoder = new HMaestroFfbDecoder(null, periodic);
             // Block, magnitude, offset, phase and a period of 16 bits
             // (sidewinder-force-feedback-2.json).
-            decoder.OnHidOutput(0x14, new byte[] { 0, 0, offset, 0, 100, 0 });
+            decoder.OnHidOutput(0x14, new byte[] { 1, 0, offset, 0, 100, 0 });
             decoder.OnHidOutput(0x11, SetEffect(Sine));
             decoder.OnHidOutput(0x1A, new byte[] { 1, 1, 1 });
             var frame = Now(decoder);

@@ -95,6 +95,15 @@ namespace PadForge.Tests
             _now = now;
         }
 
+        /// <summary>The pad's own rumble report came with a speed of zero
+        /// for its grips. It ends what they play and empties their
+        /// buffers (haptics.c, handle_haptic_rumble).</summary>
+        public void Empty()
+        {
+            _buffer.Clear();
+            _playing = false;
+        }
+
         private void Arrive(Report report)
         {
             byte[] b = report.Bytes;

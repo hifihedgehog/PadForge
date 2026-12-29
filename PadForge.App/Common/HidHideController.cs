@@ -1140,8 +1140,8 @@ namespace PadForge.Common
         /// <para>Adopting entries another tool may have written is no more
         /// aggressive than the cloaks-off path, which calls
         /// <see cref="ClearAll"/> and drops everyone's entries outright.
-        /// Returns how many were adopted, or zero when the list could not
-        /// be read.</para></summary>
+        /// Returns how many were adopted, or -1 when the list could not be
+        /// read.</para></summary>
         public static int AdoptExistingAsManaged()
         {
             lock (_lock)

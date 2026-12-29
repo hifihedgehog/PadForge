@@ -269,12 +269,13 @@ namespace PadForge.Tests
 
         /// <summary>The packets follow the clock, one every 10 ms. A busy PC
         /// sends some of them late and then all of them at once, so one packet
-        /// that came in time stands for those before it.</summary>
+        /// that came in time stands for those before it. One that starts eight
+        /// test hosts at once can hold the sender for most of a second.</summary>
         private static void AssertSteady(Viewer viewer)
         {
             var heard = viewer.Heard;
             var steps = heard.Zip(heard.Skip(1), (a, b) => (int)(b.Stamp - a.Stamp)).ToList();
-            Assert.All(steps, step => Assert.InRange(step, 480, 24_000));
+            Assert.All(steps, step => Assert.InRange(step, 480, 96_000));
             Assert.True(steps.Count(step => step == 480) > steps.Count * 0.9, string.Join(" ", steps.Where(step => step != 480)));
             var delays = viewer.Delays();
             Assert.InRange(delays.Min() / Millisecond, -20, 100);

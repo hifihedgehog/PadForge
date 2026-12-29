@@ -16610,6 +16610,13 @@ namespace PadForge.Services
         /// after it, the managed set tracks what we wrote.</summary>
         private bool _hidHideCloaksAdopted;
 
+        /// <summary>The last session kept its hides, and this one has yet to
+        /// read them from HidHide. HidHide serves one program at a time, so it
+        /// refuses the read while its own window is open. While they are owed
+        /// they are taken over ahead of whatever takes hides off, also when
+        /// the switch that kept them has gone off since.</summary>
+        private bool _keptHidesOwed;
+
         /// <summary>HidHide refused this process its own open of a device it
         /// had just hidden (#484), so PadForge hides nothing until the
         /// driver's whitelist changes or HidHide's inverse application cloak
@@ -16781,13 +16788,14 @@ namespace PadForge.Services
         /// <summary>Takes ownership of blacklist entries this process did not
         /// write, so the sync can retire them. Runs once, and only while
         /// Keep devices cloaked between launches is on, which is the setting
-        /// that leaves entries behind in the first place. With the setting
-        /// off, engine start clears the list outright and there is nothing to
+        /// that leaves entries behind in the first place, or was on at the
+        /// launch (<see cref="_keptHidesOwed"/>). With the setting off, engine
+        /// start clears the list outright and there is nothing to
         /// adopt.</summary>
         private void EnsureHidHideCloaksAdopted()
         {
             if (_hidHideCloaksAdopted) return;
-            if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches)
+            if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches && !_keptHidesOwed)
             {
                 // Nothing was kept, so there is nothing to take ownership of
                 // and the one-shot latch is the right answer here.
@@ -16807,11 +16815,37 @@ namespace PadForge.Services
                 int adopted = HidHideController.AdoptExistingAsManaged();
                 if (adopted < 0) return;
                 _hidHideCloaksAdopted = true;
+                _keptHidesOwed = false;
                 if (adopted > 0)
                     PadForge.Engine.SdlDiagLog.WriteLine(
                         $"HIDHIDE adopted {adopted} kept entr{(adopted == 1 ? "y" : "ies")} from the previous session");
             }
             catch { /* best effort, the next apply retries */ }
+        }
+
+        /// <summary>Takes over what the last session kept hidden, at the
+        /// launch. An apply does it by itself
+        /// (<see cref="EnsureHidHideCloaksAdopted"/>), an engine's start among
+        /// them, but a launch can start no engine, and an engine can fail to
+        /// start. PadForge would then count none of it as its own, and Hide
+        /// Devices from Games turned off would leave it all hidden. With one
+        /// of the two switches off nothing was kept, and what is on HidHide's
+        /// list is not PadForge's to take. Runs on the UI thread, as the
+        /// applies do.</summary>
+        internal void TakeOverKeptHides()
+        {
+            if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches || !_mainVm.Settings.EnableInputHiding) return;
+            _keptHidesOwed = true;
+            EnsureHidHideCloaksAdopted();
+        }
+
+        /// <summary>Takes off everything PadForge hid, and what the last
+        /// session kept with it, where that is still owed
+        /// (<see cref="_keptHidesOwed"/>).</summary>
+        private void TakeHidesOff()
+        {
+            if (_keptHidesOwed) EnsureHidHideCloaksAdopted();
+            HidHideController.RemoveManagedDevices();
         }
 
         /// <summary>
@@ -16923,7 +16957,9 @@ namespace PadForge.Services
         /// be adopted or the sync's removal set is computed from an empty
         /// set and the driver's list can only grow (#397 follow-up).
         /// EnsureHidHideCloaksAdopted does it, from inside the apply, so
-        /// every entry point gets it, engine start among them.</para></summary>
+        /// every entry point gets it, engine start among them. The launch
+        /// calls it ahead of them all
+        /// (<see cref="TakeOverKeptHides"/>).</para></summary>
         private void ClearCloaksLeftBehind()
         {
             if (!_mainVm.Settings.KeepHidHideCloaksBetweenLaunches)
@@ -16946,7 +16982,7 @@ namespace PadForge.Services
                 // runs (OnSettingsPropertyChanged). After a stop that handler
                 // is gone, and hides kept past the stop come off here. The
                 // driver is not asked where PadForge hides nothing.
-                HidHideController.RemoveManagedDevices();
+                TakeHidesOff();
                 // Input Hiding off: no HidHide, no consumption, but the
                 // handheld chords still decide the hooks (#343).
                 ApplyInputHooks(new HashSet<int>(), new HashSet<int>());
@@ -16991,11 +17027,11 @@ namespace PadForge.Services
                 // cloaks mean this session inherits entries it did not write,
                 // and the sync's removal set is computed from _managedDeviceIds,
                 // so without adopting them the driver's list can only grow.
-                // Start() was the only caller that adopted, while this method
-                // has eleven call sites and ten of them run with the engine
-                // stopped: a save, an autosave, a reset, a whitelist edit, a
-                // hiding-toggle change, and WM_DEVICECHANGE all reach here
-                // first on a launch where the user never presses Start.
+                // This method has eleven call sites and ten of them run with
+                // the engine stopped: a save, an autosave, a reset, a whitelist
+                // edit, a hiding-toggle change, and WM_DEVICECHANGE. The launch
+                // adopts before any of them (TakeOverKeptHides), and where
+                // HidHide refused the read then, the first of them does it.
                 EnsureHidHideCloaksAdopted();
 
                 // Buffered, printed at the end only when the desired set
@@ -17950,7 +17986,7 @@ namespace PadForge.Services
                 try
                 {
                     if (HidHideController.IsAvailable())
-                        HidHideController.RemoveManagedDevices();
+                        TakeHidesOff();
                 }
                 catch { /* Best effort — driver may not be available */ }
                 _managedWhitelistDosPaths.Clear();
@@ -24645,6 +24681,16 @@ namespace PadForge.Services
             // already halted. Doing it here, after Stop() disposed the manager,
             // risked a use-after-dispose (round-4 finding), so it lives there.
             try { Stop(); } catch { /* Best effort on shutdown */ }
+            // An engine stopped earlier left what it hid hidden while both of
+            // these switches were on. With one of them off since then it comes
+            // off here: the apply that a changed setting asks for comes two
+            // seconds later and does nothing once PadForge closes.
+            try
+            {
+                if (!(_mainVm.Settings.KeepHidHideCloaksBetweenLaunches && _mainVm.Settings.EnableInputHiding))
+                    TakeHidesOff();
+            }
+            catch { /* Best effort on shutdown */ }
             _controllerRelease.Dispose();
             // The Touch Controller hears nothing more (#599).
             TouchController?.Dispose();

@@ -2348,8 +2348,6 @@ namespace PadForge.Common.Input
         /// iteration and plays the rest at cadence). Returns the number
         /// of blocks drained. Pure control flow, unit-tested directly;
         /// StreamLoop supplies the closures once per sink thread.</summary>
-        internal static int IdleCatchUpDrain(Func<double> deepestBufferedMs, Func<bool> drainBlockHasContent)
-            => IdleCatchUpDrainOwned(deepestBufferedMs, () => (true, drainBlockHasContent()));
 
         internal static int IdleCatchUpDrainOwned(Func<double> deepestBufferedMs,
             Func<(bool Read, bool Content)> drainBlock)

@@ -726,7 +726,7 @@ Both steps run only on a live profile change you make. Loading a profile, applyi
 2. Click **Clone Device 1:1**.
 3. Confirm the prompt. It lists the resulting layout (axes, buttons, POVs).
 
-The clone replaces that device's existing rows on the slot with its own inputs. If the device has more inputs than an Extended controller can carry, PadForge maps as many as fit and leaves the rest unmapped.
+The clone replaces that device's existing rows on the slot with its own inputs. If the device has more inputs than an Extended controller can carry, PadForge maps as many as fit and leaves the rest unmapped. The button is grayed out on the presets that always keep their own report: the three Steam Controller presets, **Steam Deck Controller (Composite)** and **SInput Gamepad**.
 
 ---
 

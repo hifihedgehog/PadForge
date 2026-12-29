@@ -2146,7 +2146,7 @@ namespace PadForge.Tests
             int decide = window.IndexOf("bool startEngine = App.StartupRequest.Engine ?? _viewModel.Settings.AutoStartEngine;", StringComparison.Ordinal);
             int give = window.IndexOf("_inputService.GiveBackTouchpadsNobodyKept(startEngine);", Math.Max(decide, 0), StringComparison.Ordinal);
             int start = give < 0 ? -1 : window.IndexOf("_inputService.Start();", give, StringComparison.Ordinal);
-            Assert.True(decide > 0 && give > decide && start > give && start - give < 600, $"{decide} {give} {start}");
+            Assert.True(decide > 0 && give > decide && start > give && start - give < 900, $"{decide} {give} {start}");
 
             int set = window.IndexOf("private async System.Threading.Tasks.Task<bool> SetTouchpadOnlyInPadForgeAsync", StringComparison.Ordinal);
             int mark = window.IndexOf("ud.TouchpadKeepPending = on;", set, StringComparison.Ordinal);

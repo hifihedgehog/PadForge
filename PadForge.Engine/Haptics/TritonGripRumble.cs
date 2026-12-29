@@ -41,12 +41,6 @@ namespace PadForge.Engine.Haptics
         /// <summary>A motor is driven or still runs out.</summary>
         public bool Playing => Volatile.Read(ref _order) != 0 || _left.Speed > 0 || _right.Speed > 0;
 
-        public void Reset()
-        {
-            Volatile.Write(ref _order, 0);
-            _left = _right = default;
-        }
-
         /// <summary>Adds the next block to interleaved stereo.</summary>
         public void AddTo(Span<float> stereo, int sampleRate)
         {

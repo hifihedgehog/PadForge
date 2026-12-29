@@ -335,20 +335,27 @@ namespace PadForge.Common.Input
             ["thrustmaster-t-flight-hotas-one"] = 14,
         };
 
+        /// <summary>Whether PadForge lays out the report of the preset with this
+        /// id itself (ValveReportPackers, SInputReportPacker). Step 5 sends that
+        /// report in its one form, whatever the Extended card's counts
+        /// say.</summary>
+        internal static bool HasOwnPacker(string profileId)
+            => ValveReportPackers.ForProfile(profileId) != null || SInputReportPacker.IsSInputProfile(profileId);
+
         /// <summary>Whether a controller with Customize on sends a plain report
         /// made from its counts, and not the one of its preset. A preset with
-        /// its own packer never does: Step 5 submits its fixed native frame by
-        /// the preset's id, and a descriptor made from the counts would not fit
-        /// it. Every other one does once a count or the force feedback switch
-        /// differs from the preset's, and always where
-        /// <paramref name="keepsPresetReport"/> is false
+        /// its own packer never does (<see cref="HasOwnPacker"/>): Step 5
+        /// submits its fixed native frame by the preset's id, and a descriptor
+        /// made from the counts would not fit it. Every other one does once a
+        /// count or the force feedback switch differs from the preset's, and
+        /// always where <paramref name="keepsPresetReport"/> is false
         /// (ExtendedSlotConfig.KeepsPresetReport). Four counts of 0 are no
         /// counts of the user's.</summary>
         internal static bool SendsPlainReport(HMProfile preset, bool keepsPresetReport,
             int sticks, int triggers, int povs, int buttons, bool forceFeedback)
         {
             if (preset == null) return true;
-            if (ValveReportPackers.ForProfile(preset.Id) != null || SInputReportPacker.IsSInputProfile(preset.Id)) return false;
+            if (HasOwnPacker(preset.Id)) return false;
             if (!keepsPresetReport) return true;
             if (sticks > 0 || triggers > 0 || povs > 0 || buttons > 0)
             {

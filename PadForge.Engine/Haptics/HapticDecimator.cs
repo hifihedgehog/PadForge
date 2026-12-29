@@ -52,9 +52,6 @@ namespace PadForge.Engine.Haptics
         /// <summary>Frames in for one frame out.</summary>
         public int Factor { get; }
 
-        /// <summary>How late a sample comes out, in frames in.</summary>
-        public int Delay => _taps.Length / 2;
-
         public void Reset()
         {
             Array.Clear(_left);

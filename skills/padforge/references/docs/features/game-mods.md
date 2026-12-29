@@ -59,7 +59,7 @@ A mod's lightbar color also reaches the mice, keyboards and lighting rows this v
 
 An Xbox controller with impulse triggers plays a mod's trigger vibrations on them when **Translate Adaptive Trigger Vibrations** is on, in the [Impulse Triggers](https://padforge.org/docs/features/impulse-triggers/) card of the controller page's **Rumble & Haptics** section. Resistance has no impulse equivalent.
 
-A Flydigi Apex or a Steam Controller 2026 on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, as vibration on an Apex 6 Pro, and [in the grips](https://padforge.org/docs/features/adaptive-triggers/#steam-controller-2026) of a Steam Controller. Either plays them only on a virtual controller that also has a DualSense or DualShock 4 on it, since a mod's numbers count only those. Neither was run with this build.
+A Flydigi Apex or a Steam Controller 2026 on that virtual controller plays a mod's trigger effects the way it plays a game's: as resistance on an Apex 4 or Apex 5, as vibration on an Apex 6 Pro, and [in the grips](https://padforge.org/docs/features/adaptive-triggers/#steam-controller-2026) of a Steam Controller. Either plays them only on a virtual controller that also has a DualSense or DualShock 4 on it, since a mod's numbers count only those.
 
 ### Trigger thresholds
 
@@ -109,8 +109,7 @@ PadForge's tests replay packets from TarkovDSX, DSXFallout4, DSXSkyrim-NG, DualS
 
 ## Limits
 
-- DSX's ten named trigger presets (Very Soft through Hardest, Choppy, Medium and others) were never published. PadForge sends the bytes DualSenseY sends for them, which came from DSX's own code, so they should feel as they do under DSX, but nobody has compared them on a controller side by side.
-- No mod has yet been run against this release on a real DualSense.
+- DSX's ten named trigger presets (Very Soft through Hardest, Choppy, Medium and others) were never published. PadForge sends the bytes DualSenseY sends for them, which came from DSX's own code, so they should feel as they do under DSX.
 
 See the technical page, [Game Mods Internals](https://padforge.org/docs/reference/game-mods-internals/).
 

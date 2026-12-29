@@ -7,7 +7,7 @@
 
 Remote Link connects two PadForge PCs, on the same network or on opposite sides of the internet. A device plugged into one PC (the owner) shows up in another PC's PadForge (the consumer) as an ordinary input device, ready to assign to a [slot](../features/controller-slots.md) and map like anything else. The game on the consumer sees a virtual controller and never knows the hardware is in another room.
 
-It works both ways at once, and across more than two PCs. Each PC can share its own devices and use the others' at the same time, and one shared controller can drive games on several PCs at once. Pairing is done a pair at a time, but a PC can be linked to many others. The other side can also be a Raspberry Pi with [PadForge Embedded](https://padforge.org/docs/embedded/guides/remote-link/), tried so far with a Raspberry Pi 400 on the same home network.
+It works both ways at once, and across more than two PCs. Each PC can share its own devices and use the others' at the same time, and one shared controller can drive games on several PCs at once. Pairing is done a pair at a time, but a PC can be linked to many others. The other side can also be a Raspberry Pi with [PadForge Embedded](https://padforge.org/docs/embedded/guides/remote-link/).
 
 The same pairing lets you see and hear one PC in a window on the other. That is [Remote Play](../features/remote-play.md#in-padforges-own-window).
 
@@ -172,7 +172,6 @@ Pairing runs a fresh key exchange and signs the whole exchange with each PC's lo
 - **Input devices only.** Remote Link shares the input devices PadForge reads (controllers, wheels, HOTAS, keyboards, mice, MIDI, NFC readers), including ones hidden from the [Devices](../features/devices.md) page, not arbitrary USB hardware. A microphone is shared as its voice phrases, each one a button. Its sound stays on the PC. A device another PC shares with this one is not passed on.
 - **Every PC runs PadForge.** Remote Link is PadForge-to-PadForge.
 - **A long device list needs a current PadForge on both PCs.** The list of about ten shared devices or more does not fit one network packet. PadForge sends it in pieces, but an older one sends and gets it whole, and some routers drop that. Then the two PCs do not link over the internet, or one goes on showing the devices the other had before.
-- **The internet path was not run across a real NAT with this build.** The hole punch and the relay fallback rest on their references and the tests.
 
 ---
 

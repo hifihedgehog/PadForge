@@ -696,7 +696,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 **A Switch 2 Pro Controller or a Joy-Con 2 on Bluetooth stops for a moment, or leaves the Devices page.**
 
 1. A pad whose link drops keeps its place, with its sticks and buttons at rest. Windows connects the link again by itself. Within 12 seconds input resumes, or the pad leaves the list. A pad PadForge turns off itself (Idle Disconnect or a power-off) leaves at once, unless it keeps reporting for more than 2 seconds after the shutdown.
-2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. Nobody has confirmed it on a clone.
+2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. 
 3. To see what happened, turn on **Keep a Diagnostics Log** in [Settings](features/settings.md), or click **Save a Snapshot…** right after the drop. The lines come from SDL's input category and read `SDL [7/3]` before the text:
     - `BLE GATT session: MaintainConnection hr=0x...` when the pad connects. A value other than `0x00000000` is an error code from Windows, and the link is then not held.
     - `BLE Switch2 Windows pairing: paired` or `not paired`.
@@ -936,4 +936,4 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

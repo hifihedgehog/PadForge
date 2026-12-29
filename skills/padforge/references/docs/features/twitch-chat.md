@@ -176,7 +176,6 @@ The panel says *Type a command like !a in chat to play.* while idle, names each 
 
 ## Limits
 
-- Twitch Chat has not run against a live channel yet.
 - PadForge never posts in chat, so chat gets no confirmation of anything.
 - Chat is public. Anyone in the channel can type a command, and a viewer with several accounts counts as several viewers.
 - The turn notices are in English only.

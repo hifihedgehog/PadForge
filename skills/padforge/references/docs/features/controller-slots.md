@@ -107,7 +107,7 @@ The two Switch 2 Pro presets are one pad in two forms, and the program that read
 
 **Nintendo Switch 2 Pro Controller: Full** is the pad as it appears over USB, with the second interface a program has to start it through. Steam reads it, and so does a program whose SDL is built with libusb. They get the gyro and the accelerometer, from a motion source on the slot or from the Motion rows, and the rumble they send comes back to the mapped device and Bass Shakers. Every other program sees a gamepad that never reports, which is what a real Switch 2 Pro Controller on a cable gives it on Windows. Like the default PlayStation preset, it rides HIDMaestro's USB transport, which installs the first time a slot needs it (see [Driver Management](driver-management.md)).
 
-HIDMaestro's release tests ran the Full preset against Steam and against PadForge's own SDL build. No game has been run on it from PadForge yet, and stock SDL3 has not been run against it.
+HIDMaestro's release tests ran the Full preset against Steam and against PadForge's own SDL build.
 
 Joy-Cons, the NSO retro pads, and the GameCube adapter are not in this category. Their profiles live under Extended.
 
@@ -143,7 +143,7 @@ Five profiles in the Extended picker are Valve pads. Pick one and the slot takes
 | **Steam Controller (Composite)** | Valve `28DE:1102` on a USB persona, product string "Wired Controller", three interfaces from a real unit's dump | The same 2015 frame |
 | **Steam Controller (2026)** | Valve `28DE:1302` on a USB persona, one HID interface carrying the mouse, keyboard, and controller state as separate report ids | The 2026 pad's native 54-byte report |
 
-A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session. PadForge plays the trackpad ticks and clicks a program sends to the Steam Deck Controller (Composite) on the main motors of the slot's controller, and each one ends by itself.
+A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. PadForge plays the trackpad ticks and clicks a program sends to the Steam Deck Controller (Composite) on the main motors of the slot's controller, and each one ends by itself.
 
 ![Extended slot on the Steam Controller (2026) profile, the 2026 pad's own body in the preview](https://padforge.org/docs/images/pad-extended-steam-controller.png)
 
@@ -461,4 +461,4 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

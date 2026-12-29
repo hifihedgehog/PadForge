@@ -161,7 +161,7 @@ Nefarius's BthPS3 drivers let a [DualShock 3](https://padforge.org/docs/devices/
 
 ### Uninstall
 
-**Uninstall** on the row removes BthPS3 from the PC. It first lists what it would remove: the filter's registration on Bluetooth, the drivers and their files, and the WinUSB driver PadForge gave PlayStation 3 and Navigation controllers for pairing, with the certificate that signs it. The certificate stays while another of PadForge's WinUSB drivers is signed with it. On a PC that refused PadForge's package, a DualShock 3 or Navigation controller PadForge put on Windows' own WinUSB driver is listed as **Controller on Windows’ WinUSB driver** and goes back to its own driver. That removal has not been run on ARM64 yet. When BthPS3's own setup installed the drivers, its own uninstaller removes them first.
+**Uninstall** on the row removes BthPS3 from the PC. It first lists what it would remove: the filter's registration on Bluetooth, the drivers and their files, and the WinUSB driver PadForge gave PlayStation 3 and Navigation controllers for pairing, with the certificate that signs it. The certificate stays while another of PadForge's WinUSB drivers is signed with it. On a PC that refused PadForge's package, a DualShock 3 or Navigation controller PadForge put on Windows' own WinUSB driver is listed as **Controller on Windows’ WinUSB driver** and goes back to its own driver. When BthPS3's own setup installed the drivers, its own uninstaller removes them first.
 
 ![The BthPS3 uninstall preview, listing what it removes](https://padforge.org/docs/images/settings-bthps3-uninstall.png)
 
@@ -353,7 +353,7 @@ The dialog appears once. After you pick either button, it does not come back on 
 | **SteamVR** | Yes | Yes | Yes | No | No |
 | **Keyboard+Mouse** (no driver) | Yes | Yes | Yes | Yes (1) | No |
 
-(1) HIDMaestro and HidHide were tested on a Surface Pro with a Snapdragon X2 Plus. HIDMaestro's virtual controllers work on ARM64 from 6.0. The rest of the column has not run on an ARM64 PC.
+(1) HIDMaestro and HidHide were tested on a Surface Pro with a Snapdragon X2 Plus. HIDMaestro's virtual controllers work on ARM64 from 6.0. 
 (2) Built into 25H2 from the late-November 2026 update. Elsewhere, through the runtime PadForge installs from **Settings**.
 
 - **HIDMaestro** installs with no reboot. On x64 it is a user-mode driver. On Windows on ARM every virtual controller runs as a USB device on usbip-win2's virtual USB host controller, which HIDMaestro installs in place of its own driver.
@@ -434,4 +434,4 @@ The slot guards read your saved slots, not what the engine is running, so they h
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

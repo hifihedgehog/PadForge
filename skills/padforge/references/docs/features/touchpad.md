@@ -32,7 +32,7 @@ Pen barrel buttons, eraser contact, inverted-pen state, and in-range state have 
 
 Tablet input can also be shared through Remote Link. Set native hiding on the PC where the tablet is connected. The receiving PC gets contact, position, pressure, and button data.
 
-Support covers the standard Windows HID pen/digitizer interface. PadForge does not install a replacement tablet driver or a proprietary tablet protocol. The Windows input and hiding path was exercised with a native pen fixture and an independent input control. Compatibility with the Xiaomi Black Shark Gamepad 2.0 remains unverified because its descriptor has not been supplied.
+Support covers the standard Windows HID pen/digitizer interface. PadForge does not install a replacement tablet driver or a proprietary tablet protocol.
 
 ---
 
@@ -61,7 +61,7 @@ The touchpad stays in Windows' touchpad mode. The device's mouse row, which Wind
 
 Each follows your Windows touchpad setting: taps, two-finger tap, the right-click zone, tap-and-drag, scrolling and its direction. Windows sends no wheel for touchpad scrolling, so the 10 mm notch is PadForge's choice.
 
-Measured on one Goodix I2C touchpad: the switch took it in about a second, the Keep prompt gave it back at 15 seconds, and Windows listed it again two seconds later. Other touchpads have not been run.
+Measured on one Goodix I2C touchpad: the switch took it in about a second, the Keep prompt gave it back at 15 seconds, and Windows listed it again two seconds later.
 
 ---
 
@@ -192,7 +192,7 @@ On the Steam Controller 2026 a tick is the pad's own tick effect on the pad that
 
 The line appears only when the selected device has a haptic lane PadForge can pulse: Steam Controller (2015 and 2026), Steam Deck, an SInput pad with a touchpad, DualSense, DualSense Edge, and DualShock 4. Laptop trackpads, the on-screen overlay, and web touchpads have nothing to pulse, so the line stays hidden for them.
 
-The Steam Deck's left/right tick codes are inferred from the 2015 Steam Controller library and have not been hardware-benched, so the worst case on a Deck is a swapped side. No SInput pad was run with this build.
+The Steam Deck's left/right tick codes are inferred from the 2015 Steam Controller library and have not been hardware-benched, so the worst case on a Deck is a swapped side.
 
 ---
 

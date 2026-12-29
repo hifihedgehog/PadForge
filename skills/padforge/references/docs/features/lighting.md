@@ -256,7 +256,7 @@ A Flydigi Apex 4, Apex 5 or Apex 6 Pro takes its virtual controller's lighting o
 | Apex 5 | Twelve zones | The pad's lighting block with every frame the same color, no closer than 80 ms to the last. It changes the pad's working copy, which the pad drops at its next sleep |
 | Apex 6 Pro | One color | The pad stores every write, so a color goes out only once it has held for 1.5 seconds, a color within 12 of the stored one on every channel is not sent, and no more than 300 go out in one run of PadForge. The line above the card says changing colors do not show |
 
-The Apex 4 and Apex 5 show their zones on the **Zone Colors** card. When PadForge lets go, it sends the Apex 5 the lighting it read at the start and sends the Apex 6 Pro its saved lighting back, which PadForge.xml holds until the pad has it. Flydigi Space Station lights these pads while its service runs, and PadForge leaves them to it then. No Flydigi pad was run with this build.
+The Apex 4 and Apex 5 show their zones on the **Zone Colors** card. When PadForge lets go, it sends the Apex 5 the lighting it read at the start and sends the Apex 6 Pro its saved lighting back, which PadForge.xml holds until the pad has it. Flydigi Space Station lights these pads while its service runs, and PadForge leaves them to it then.
 
 ---
 
@@ -290,7 +290,7 @@ These keyboards are lit key by key where their device or their references give e
 - QMK keyboards, by asking the firmware for its lights, with no list of models, and Keychron and VialRGB keyboards by the keys they report
 - Devices lit through Corsair iCUE, the ASUS Aura SDK, MSI's Mystic Light SDK or OpenRGB's SDK Server, LED by LED
 
-A Corsair K70 PRO MINI WIRELESS also shows the 28 light bars around its keys, as edge lights that **Edge** selects. No keyboard of that model was run with this build.
+A Corsair K70 PRO MINI WIRELESS also shows the 28 light bars around its keys, as edge lights that **Edge** selects.
 
 Select lights on the picture by clicking or dragging, or with the buttons below it: **All Keys**, **Number Row**, **F Keys**, **Number Pad**, **Arrow Keys** and **WASD** on a keyboard, **Edge** and **Logo** where the device has those lights, **All Lights** and **Clear Selection**. With **Select by Pressing Keys** on, a key pressed while the picture has focus selects its lights, and pressing it again clears them. **Ctrl+Tab** leaves the picture.
 

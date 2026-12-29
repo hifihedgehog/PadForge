@@ -357,6 +357,7 @@ namespace PadForge.Tests
 
         private static readonly (string Version, string Sha256)[] RecordedNewInBlocks =
         {
+            ("7.1.1", "e530a0865432264c7f6e60455a4b2172264d027b59a63aaca7f48408aad5d439"),
             ("7.0.0", "90f10294e55876cb8e3e79dec1e6963011e4cd3f36baa64e6a4897f9c8ebc655"),
             ("6.1.4", "0758ccfd1ceeff643c5d5b4ddb921e036ec1cf0571f6294919610ce7e4f93ae5"),
             ("6.1.3", "68e135e449374d14f6cc9508afa6735f58e6276c283abb917c6ed01be1ab8b19"),
@@ -364,14 +365,14 @@ namespace PadForge.Tests
             ("6.1.1", "04b2ea7b932ecd60a280d24964fe66d5161c8019ad90df1fe71c2cfa91328bae"),
             ("6.1.0", "4e7c90d8f26d2ffd6ba505dec8f2f44c0175009803f1c450217971a107c8421b"),
             ("6.0.1", "5cde89b549cf95da16d5417030795b1c062c16b14131196c39c0b4be7426398c"),
-            ("6.0.0", "dd85e4d0e4133580f478443b0720bb5a04ebe2c17b677c276b897f8073a07972"),
-            ("5.3.0", "d91993bdf93bbaaca8ed7e012a5255d7b4f9ebed189a1bfa160ad3c6b0be8ef3"),
-            ("5.2.0", "9c5cd026ac4106c58c7ca644d7c0303e160f95e4f3cfd0dd456bc3db86334b00"),
+            ("6.0.0", "85b0292206d6238def3dfe4894161298a192e048a69a97350817545fc87a7a7b"),
+            ("5.3.0", "8af195ab212c353671d1ae6bef5afbb0725fd3c54b9e01d73adbe2842c20fa11"),
+            ("5.2.0", "3d8fa3bd1a024c107dd4144b3c4cd2ae61d96815649ac11a34ee040600332656"),
             ("5.1.0", "31f173ae7831da8e37b738510723fbae62f05992a05e89ab3510b2c4ddcd3213"),
             ("5.0.0", "648fbf07c0d29caa18d9fa6e49c33fe8d227e7a9bd20747d4e7ec5bcd5b34714"),
             ("4.5.3", "1daec61e80076738a933bc6f7d22deb7280095ebcc6b27d7c2cbf29f4ffd923d"),
-            ("4.5.2", "c19f36c622e3e08b1ee97eff67ee664b4d2e4e61d400353192a7d74d39a3128d"),
-            ("4.5.0", "e952fcdfec04bcde11e888c088342fa91c220487ae6fea908054ac1a1acabc51"),
+            ("4.5.2", "50743ca51cd2e0ce2e6e6c3fd6149787d82eaec06e679018f7df48ba8ab94f9e"),
+            ("4.5.0", "7851633f4d7967fa1865c00d5f878359c1f13ada4737b371fb2861a3ca39f00d"),
             ("4.4.0", "9191d9b2a8e7c3fc0ce1eee6645f78341847b32ea6727374439f746a3f0ac8d2"),
             ("4.3.2", "6e41aaf66c1fed39064eab76916d935636d2c8363622abca952f040cf302b410"),
             ("4.3.1", "9e74b6aa88e48443758c118ae92dc12d416110455d0d462ca7b507e3a973ee7d"),

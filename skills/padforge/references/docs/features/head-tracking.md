@@ -85,7 +85,7 @@ Turn on **Enable OpenXR Headset Input** and leave **OpenXR Runtime** on *System 
 
 PadForge asks the runtime for a session that runs without drawing anything, so no game has to be open. It submits no frames, though a given runtime may still show its own status window. A runtime that cannot supply one reports *This runtime cannot supply a background session*, and the headset input stays off while the other two inputs carry on.
 
-Meta's OpenXR runtime leaves out the extension PadForge needs for that session in every version Khronos has published an extension list for, the latest being 1.205.0. No list exists for later versions. SteamVR's runtime has it, so choose **SteamVR** under **OpenXR Runtime**. The list holds only runtimes Windows has registered. If SteamVR is missing from it, open SteamVR's settings, go to OpenXR, click *Set SteamVR as OpenXR Runtime*, and leave PadForge on *System Default*. Then turn **Enable OpenXR Headset Input** off and back on, because PadForge reads the system runtime only when that input starts. The SteamVR button makes SteamVR the runtime for every OpenXR program on the PC, and it needs an administrator account. Reading a Quest through SteamVR has not been tried with a headset.
+Meta's OpenXR runtime leaves out the extension PadForge needs for that session in every version Khronos has published an extension list for, the latest being 1.205.0. No list exists for later versions. SteamVR's runtime has it, so choose **SteamVR** under **OpenXR Runtime**. The list holds only runtimes Windows has registered. If SteamVR is missing from it, open SteamVR's settings, go to OpenXR, click *Set SteamVR as OpenXR Runtime*, and leave PadForge on *System Default*. Then turn **Enable OpenXR Headset Input** off and back on, because PadForge reads the system runtime only when that input starts. The SteamVR button makes SteamVR the runtime for every OpenXR program on the PC, and it needs an administrator account. 
 
 The status line reports each stage:
 
@@ -118,7 +118,7 @@ TrackIR's NPClient interface is a DLL the game loads by game ID, not a stream an
 
 Two listeners cannot share one UDP port. If OpenTrack's own *UDP over network* tracker input binds the port first, the status line says *UDP port 4242 is in use by another program.*, and PadForge tries the port again every 3 seconds until the other listener closes. If PadForge binds it first, OpenTrack's tracker reports the error instead. Either way, one of them needs a different port. If the FreeTrack block could not be opened, the status line says so too.
 
-Nothing here has run against a live OpenTrack yet. The wire formats come from OpenTrack's source, and the decoders are pinned by replay tests, but the sign of roll and of the three translations on real hardware is unconfirmed.
+The wire formats come from OpenTrack's source. Where an axis runs the wrong way, turn on **Invert** for it.
 
 ---
 

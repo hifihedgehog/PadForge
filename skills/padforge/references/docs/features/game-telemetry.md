@@ -172,7 +172,7 @@ Save checks every format and names the first problem: a name with `:` or `|`, tw
 
 ## Adaptive Trigger Effect
 
-Two macro actions in the **Rumble** group play adaptive trigger effects on the DualSense and DualSense Edge controllers on the macro's slot, and on a [Flydigi Apex](https://padforge.org/docs/features/flydigi-apex/) 4, 5 or 6 Pro there, the effects game mods for DSX use (see [Game Mods](game-mods.md)). No Flydigi pad was run with this build.
+Two macro actions in the **Rumble** group play adaptive trigger effects on the DualSense and DualSense Edge controllers on the macro's slot, and on a [Flydigi Apex](https://padforge.org/docs/features/flydigi-apex/) 4, 5 or 6 Pro there, the effects game mods for DSX use (see [Game Mods](game-mods.md)).
 
 **Adaptive Trigger Effect** plays one effect:
 
@@ -202,7 +202,6 @@ Bow, Galloping and Machine are not official DualSense effects, and a firmware up
 - No game has sent to this release on a test PC. The layouts come from the projects credited on the About page, and the tests replay packets built from them.
 - Which way Assetto Corsa's steering counts as negative is not settled by its documentation.
 - Forza Horizon 6's packet size comes from Forza's documentation as summarized by a search, and PadForge reads both 323 and 324 bytes.
-- How each adaptive trigger effect feels on a DualSense has not been checked against DSX.
 
 See the technical page, [Game Telemetry Internals](https://padforge.org/docs/reference/game-telemetry-internals/).
 

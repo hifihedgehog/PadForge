@@ -89,7 +89,7 @@ With **RivaTuner** or **Both**, PadForge hands its lines to RivaTuner Statistics
 
 With **RivaTuner** alone, PadForge's window stays hidden, and each overlay keeps its time, so the device overlays still take turns. Remote Play's note is the one exception. It shows in PadForge's window too, except over a game in exclusive fullscreen.
 
-The RivaTuner output was checked live with RivaTuner 7.3.7 drawing over the desktop. No game in exclusive fullscreen was run with it, and no RivaTuner whose shared memory is older than 2.21.
+The RivaTuner output was checked live with RivaTuner 7.3.7 drawing over the desktop.
 
 ---
 

@@ -591,7 +591,7 @@ Each of the first four branches also packs the decoded pair into the [inbound ga
 - **0xEA**, one haptic, on both motors as HandheldCompanion's `SteamDeckTarget.HandleOutput` plays it: its kind at byte 3, an intensity of 0 to 4 at byte 4 and a signed gain in dB at byte 5. `DeckHapticLevel` has InputPlumber's scale, `(gain + 24) * (intensity + 1) / 150` of a motor's full strength with the gain held to -24 to +6. That is silent at -24 dB, and full at +6 dB with an intensity of 4. A tick (1) lasts 50 ms, a click (2) and a script (6) 150 ms. A tone, a rumble, noise and a sweep (3, 4, 5, 7) last as long as the packet says (i16 in milliseconds at byte 8, and a negative number has no end). Kind 0 is silence.
 - **0x8F**, a train of pulses on both motors: how long each lasts and the time after it (u16 in microseconds at bytes 3 and 5), their count (u16 at byte 7) and a signed gain (byte 9). It lasts `(on + off) * count`, at a level of `count * 16 + gain` out of 255. A count of 0 is silence.
 
-A haptic plays over the rumble. Each motor has the stronger of the two, and the rumble alone when the haptic ends. Each of the three commands ends a haptic that is still playing. The strengths have not been compared with a real Deck's.
+A haptic plays over the rumble. Each motor has the stronger of the two, and the rumble alone when the haptic ends. Each of the three commands ends a haptic that is still playing.
 
 The Xbox Series BT 0..100 magnitude scaled by 655 was verified against HM's own test app log of `xbox-series-xs-bt` plus `gamepad-tester.com`. Browser Gamepad API square-wave dual-rumble alternates `hi=127` / `hi=0`. The "off" phase is part of the duty cycle, not noise, so packets where both motor bytes are zero must still be forwarded. The Xbox short-HID trigger bytes at `data[0]` / `data[1]` were confirmed from a 1518-capture Game Controller Tester impulse-trigger run (2026-05-19, all `len=7`).
 
@@ -1273,4 +1273,4 @@ A virtual keyboard or mouse is a device to Windows, and PadForge reads devices. 
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

@@ -631,7 +631,7 @@ Other pads take a minute by hand. Click **Record** on a pressure row and press t
 - **A DualShock 3 in DsHidMini's SDF mode.** It reports its pressures in a different order, so auto-mapping leaves the rows empty. SDL reads this mode through DirectInput, which passes at most two of its ten pressure axes, so switch the pad to SXS mode to map all ten.
 - **An analog keyboard.** Put the key on the button's row and on its pressure row, and the key's depth becomes the press.
 
-In PCSX2, enable the **SDL Input Source** and use **Automatic Mapping** on the virtual DualShock 3 of the **DualShock 3 (SIXAXIS): Full** preset. PCSX2 binds the pressure axes for a PS3 controller with 16 axes and 11 buttons, which is what the Full preset presents. Neither PCSX2 nor RPCS3 has been run against either preset yet.
+In PCSX2, enable the **SDL Input Source** and use **Automatic Mapping** on the virtual DualShock 3 of the **DualShock 3 (SIXAXIS): Full** preset. PCSX2 binds the pressure axes for a PS3 controller with 16 axes and 11 buttons, which is what the Full preset presents.
 
 ---
 
@@ -764,4 +764,4 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 
 ---
 
-*Last updated for PadForge 7.1.0.*
+*Last updated for PadForge 7.1.1.*

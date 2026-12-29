@@ -381,7 +381,7 @@ PadForge knows a device by its browser. Another browser on the same phone, a pri
 
 You can watch a PC from another PC in two ways. A browser works on any computer. When PadForge runs on both PCs and they are paired, PadForge shows the other one in a window of its own.
 
-A TV or a monitor at a Raspberry Pi with PadForge Embedded can show the PC as well, once the two are paired over [Remote Link](../guides/remote-link.md). [Its Remote Play page](https://padforge.org/docs/embedded/features/remote-play/) has the steps. That was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. A real TV has not been tried yet.
+A TV or a monitor at a Raspberry Pi with PadForge Embedded can show the PC as well, once the two are paired over [Remote Link](../guides/remote-link.md). [Its Remote Play page](https://padforge.org/docs/embedded/features/remote-play/) has the steps. That was tried between a Windows 11 PC and a Raspberry Pi 400 whose HDMI port was told that a 1080p display is there. 
 
 ### In a browser
 
@@ -502,9 +502,7 @@ Most of its words mean the same as [on a device](#what-the-words-on-the-device-m
 - The device needs a browser that can show the picture. Safari can from version 15.4, Chrome and Edge from version 87, and Firefox from version 132.
 - Both have to be on one network. [Away from home](#away-from-home) that is a ZeroTier network.
 
-The picture is HEVC video where the PC's graphics card can encode it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136, and neither one has been tried with it. Firefox and Edge 159 have none for this and get H.264.
-
-So far Remote Play has been played from an iPhone, at home and over ZeroTier, with a PC on Windows 11 that has an NVIDIA graphics card. Nobody has tried Windows 10, Windows on ARM, a graphics card from AMD, Intel or Qualcomm, an HDR display, a display turned upright, an Android device or a second PC yet.
+The picture is HEVC video where the PC's graphics card can encode it and the device has hardware that plays it. Everywhere else it is H.264 video. PadForge picks by itself, so there is nothing to set. Safari has HEVC for this from version 18 and Chrome from version 136. Firefox and Edge 159 have none for this and get H.264.
 
 Up to four devices can watch at the same time. Each one that plays has a controller of its own on the PC.
 

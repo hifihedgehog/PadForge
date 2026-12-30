@@ -38,7 +38,7 @@
   No account, no ads, no telemetry.
 </p>
 
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="https://padforge.org/docs/">Documentation</a> · <a href="https://padforge.org/press/#film">Watch the film</a> · <a href="https://padforge.org/">padforge.org</a></p>
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="https://padforge.org/docs/">Documentation</a> · <a href="https://padforge.org/press/#film">Watch the film</a> · <a href="https://padforge.org/education/">Lessons</a> · <a href="https://padforge.org/">padforge.org</a></p>
 
 ---
 
@@ -643,6 +643,14 @@ The program lands in `PadForge.App/bin/Release/net10.0-windows10.0.26100.0/win-x
 [BUILD.md](BUILD.md) has the project structure and what each build needs. The [Technical Reference](https://padforge.org/docs/reference/) explains the engine, which reads your devices from 60 Hz to 10000 Hz, the drivers, the settings file and every protocol PadForge speaks.
 
 Reading this repository with an assistant? PadForge's own skill for assistants is in [skills/padforge](skills/padforge), and `PadForge.exe --skill` prints it. The tools an assistant calls are in [PadForge.App/Services/Automation/Assistant](PadForge.App/Services/Automation/Assistant), and `PadForge.exe --mcp` serves them.
+
+---
+
+## For school and home
+
+A game controller is a lab that students already know how to hold. [Lessons on padforge.org](https://padforge.org/education/) teach math, science and coding with one, from kindergarten to the first years of college. Each has a plan, slides, papers for students and a guide for teaching at home, and most have a quiz. The labs run in a browser, on a Chromebook or an iPad too, and every lab has a controller on the screen for a class that owns none. Everything is free and needs no account.
+
+[PadForge in a Classroom](https://padforge.org/docs/guides/classroom/) says what PadForge adds to the lessons and what a school's IT team wants to know first.
 
 ---
 

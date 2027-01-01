@@ -147,6 +147,24 @@ namespace PadForge.Tests
             Assert.Equal(172, least[10], 6);
         }
 
+        /// <summary>A column ends over the row of controls in the middle of
+        /// the foot when its widest chip would come nearer to the row than
+        /// the usual gap. A column that stands beside the row takes the whole
+        /// height, and so does every column of a picture with no row.</summary>
+        [Fact]
+        public void AColumnEndsOverTheRowItWouldTouch()
+        {
+            var row = new System.Windows.Size(446, 32);
+            // The row lies from 158 to 604 in a picture 762 wide, and a chip
+            // starts 8 in: one of 144 ends 6 before the row.
+            Assert.Equal(600, LegendColumn.Foot(762, 600, 144, row));
+            Assert.Equal(568, LegendColumn.Foot(762, 600, 144.5, row));
+            Assert.Equal(568, LegendColumn.Foot(562, 600, 60, row));
+            Assert.Equal(600, LegendColumn.Foot(562, 600, 300, default));
+            // The last chip then ends as far over the row as it does over the foot.
+            Assert.Equal(568 - Edge - Chip, LegendColumn.Tops(new[] { 590.0 }, LegendColumn.Foot(562, 600, 60, row), 44)[0], 6);
+        }
+
         /// <summary>No two leaders of a column cross. The Xbox picture's
         /// right column, measured in the 6.1.0 screenshot pad-mapping-annotations
         /// (pixels at 150 percent, so a unit is 1.5): X, Start, Share and A

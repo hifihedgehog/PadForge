@@ -39,8 +39,9 @@ namespace PadForge.Views
         /// <summary>The top of each chip of a column.
         /// <paramref name="anchors"/> are the heights the column's controls
         /// are drawn at, from the top one down. <paramref name="height"/>
-        /// is the picture's, and <paramref name="cornerBottom"/> is how far
-        /// down the buttons in its corners reach, 0 for none.</summary>
+        /// is the picture's, or how much of it the column may take
+        /// (<see cref="Foot"/>), and <paramref name="cornerBottom"/> is how
+        /// far down the buttons in its corners reach, 0 for none.</summary>
         internal static double[] Tops(IReadOnlyList<double> anchors, double height, double cornerBottom)
         {
             int count = anchors?.Count ?? 0;
@@ -79,6 +80,15 @@ namespace PadForge.Views
             }
             return tops;
         }
+
+        /// <summary>How far down a column may reach: to the picture's foot,
+        /// or to the top of the row of controls in the middle of the foot
+        /// where the column's widest chip would come nearer to it than the
+        /// usual gap. <paramref name="footRow"/> is the row's width and how
+        /// far up from the foot it reaches, nothing for none.</summary>
+        internal static double Foot(double width, double height, double widest, Size footRow)
+            => footRow.Width > 0 && EdgeMargin + widest + Gap > (width - footRow.Width) / 2
+                ? height - footRow.Height : height;
 
         /// <summary>Which chip stands at each of a column's places, so that
         /// no two leaders cross. <paramref name="anchors"/> are the controls'

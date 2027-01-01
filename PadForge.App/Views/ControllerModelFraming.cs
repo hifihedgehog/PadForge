@@ -56,10 +56,14 @@ namespace PadForge.Views
         /// top, which ends 40 down, and 6 under it.</summary>
         public const double TopClear = 46;
 
-        /// <summary>The least room kept clear below the controller: the bar
-        /// that lies over the picture's foot while a recording waits for an
-        /// input, 45 tall, and 5 over it.</summary>
+        /// <summary>The least room kept clear below the controller. One line
+        /// of a Valve controller's touch sensors fits into it
+        /// (<see cref="TouchSensorStrip"/>).</summary>
         public const double BottomClear = 50;
+
+        /// <summary>The room kept between the controller and the touch
+        /// sensors under it, as under the row of buttons over it.</summary>
+        public const double FootRowGap = 6;
 
         /// <summary>The share of the view's width kept clear at each side.</summary>
         public const double SideShare = 0.05;
@@ -163,6 +167,16 @@ namespace PadForge.Views
             }
         }
 
+        /// <summary>The room kept clear above the controller and below it in
+        /// a view of a height. <paramref name="footRow"/> is how far up from
+        /// the view's foot a row of controls reaches, 0 for none.</summary>
+        private static (double Top, double Bottom) Room(double viewHeight, double footRow)
+        {
+            double share = ClearShare * viewHeight;
+            return (Math.Max(TopClear, share),
+                Math.Max(Math.Max(BottomClear, share), footRow > 0 ? footRow + FootRowGap : 0));
+        }
+
         /// <summary>
         /// Where the camera stands by default in a view of this size: how
         /// far from the model, and how far above the model's center the
@@ -176,8 +190,12 @@ namespace PadForge.Views
         ///
         /// <para>A view with no size yet, or no model, gets the classic
         /// camera: the classic distance and no lift.</para>
+        ///
+        /// <para><paramref name="footRow"/> is how far up from the view's
+        /// foot a row of controls reaches, 0 for none. The controller stands
+        /// over it.</para>
         /// </summary>
-        public static (double Distance, double Lift) Fit(Outline outline, double viewWidth, double viewHeight)
+        public static (double Distance, double Lift) Fit(Outline outline, double viewWidth, double viewHeight, double footRow = 0)
         {
             if (outline == null || !(viewWidth > 0) || !(viewHeight > 0)) return (ClassicDistance, 0);
 
@@ -187,11 +205,10 @@ namespace PadForge.Views
             double halfWidth = Math.Tan(FieldOfView * Math.PI / 360.0);
             double halfHeight = halfWidth * viewHeight / viewWidth;
 
-            double top = Math.Max(TopClear, ClearShare * viewHeight) / viewHeight;
-            double bottom = Math.Max(BottomClear, ClearShare * viewHeight) / viewHeight;
+            var (top, bottom) = Room(viewHeight, footRow);
             double sideRoom = halfWidth * (1 - 2 * SideShare);
-            double topRoom = halfHeight * (1 - 2 * top);
-            double bottomRoom = halfHeight * (1 - 2 * bottom);
+            double topRoom = halfHeight * (1 - 2 * top / viewHeight);
+            double bottomRoom = halfHeight * (1 - 2 * bottom / viewHeight);
 
             // A point at height h and depth z, seen from a camera that
             // stands d off and is lifted by c, is under the top of the room
@@ -228,12 +245,13 @@ namespace PadForge.Views
         /// in the picture as the 3D controller does. Above and below, a
         /// share of the height with the least room each side asks for, and
         /// a share of the width at each side. A view too short for the room
-        /// above and below keeps none, and the art fills it.</summary>
-        public static System.Windows.Thickness PictureRoom(double viewWidth, double viewHeight)
+        /// above and below keeps none, and the art fills it.
+        /// <paramref name="footRow"/> is how far up from the view's foot a
+        /// row of controls reaches, 0 for none.</summary>
+        public static System.Windows.Thickness PictureRoom(double viewWidth, double viewHeight, double footRow = 0)
         {
             if (!(viewWidth > 0) || !(viewHeight > 0)) return default;
-            double top = Math.Max(TopClear, ClearShare * viewHeight);
-            double bottom = Math.Max(BottomClear, ClearShare * viewHeight);
+            var (top, bottom) = Room(viewHeight, footRow);
             if (top + bottom >= viewHeight) return default;
             double side = SideShare * viewWidth;
             return new System.Windows.Thickness(side, top, side, bottom);

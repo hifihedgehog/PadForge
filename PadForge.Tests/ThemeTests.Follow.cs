@@ -287,7 +287,7 @@ namespace PadForge.Tests
                     var strip = new TouchSensorStrip { DataContext = touchVm };
                     Load(strip, 600, 40);
                     touchVm.LeftStickTouch = true;
-                    Border Capsule() => (Border)((StackPanel)strip.Content).Children[0];
+                    Border Capsule() => (Border)((Panel)strip.Content).Children[0];
                     Assert.Equal(EmberTheme.Accent, ColorOf(Capsule().Background));
 
                     Color accent = ToNightRun();

@@ -647,7 +647,8 @@ namespace PadForge.Views
             if (_annotationDetailStrip == null)
                 return;
             double w = AnnotationCanvas.ActualWidth;
-            double h = AnnotationCanvas.ActualHeight;
+            // Over the row of touch sensors, where there is one.
+            double h = AnnotationCanvas.ActualHeight - _footRow.Height;
             // Wrap instead of spilling off a narrow canvas; names never
             // truncate, they wrap inside this cap.
             _annotationDetailStrip.MaxWidth = Math.Max(120, w - 2 * AnnotationEdgeMargin);
@@ -780,9 +781,9 @@ namespace PadForge.Views
         }
 
         /// <summary>Places a column's chips, each beside its control where
-        /// it can stand, clear of the chips around it and of what stands in
-        /// the picture's corner (<see cref="LegendColumn.Tops"/>), in an
-        /// order where no two leaders cross (<see cref="LegendColumn.Order"/>),
+        /// it can stand, clear of the chips around it, of what stands in the
+        /// picture's corner (<see cref="LegendColumn.Tops"/>) and of the row
+        /// at its foot (<see cref="LegendColumn.Foot"/>), in an order where no two leaders cross (<see cref="LegendColumn.Order"/>),
         /// and draws each chip's leader to its control.</summary>
         private void LayoutAnnotationColumn(List<AnnotationChip> chips, bool leftSide, double w, double h)
         {
@@ -794,6 +795,7 @@ namespace PadForge.Views
             var heights = new double[chips.Count];
             var anchors = new Point[chips.Count];
             var ends = new double[chips.Count];
+            double widest = 0;
             var measureBounds = new Size(double.PositiveInfinity, double.PositiveInfinity);
             for (int i = 0; i < chips.Count; i++)
             {
@@ -802,9 +804,10 @@ namespace PadForge.Views
                 anchors[i] = chip.Translated;
                 chip.Border.Measure(measureBounds);
                 double chipWidth = chip.Border.DesiredSize.Width;
+                widest = Math.Max(widest, chipWidth);
                 ends[i] = leftSide ? AnnotationEdgeMargin + chipWidth : w - AnnotationEdgeMargin - chipWidth;
             }
-            double[] y = LegendColumn.Tops(heights, h, CornerBottom(leftSide));
+            double[] y = LegendColumn.Tops(heights, LegendColumn.Foot(w, h, widest, _footRow), CornerBottom(leftSide));
             int[] order = LegendColumn.Order(anchors, ends, y);
 
             for (int place = 0; place < chips.Count; place++)

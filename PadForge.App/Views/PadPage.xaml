@@ -3620,10 +3620,12 @@
                              the 2026 pad. The art has no place to click them, so
                              each is a capsule that lights while its output is on
                              and records its row on a click. Collapsed on every
-                             other slot. -->
+                             other slot. They lie at the picture's foot, under
+                             the controller: the corners over it hold the view
+                             switch, the colorway picker and Reset View. -->
                         <views:TouchSensorStrip x:Name="TouchSensors"
-                                                HorizontalAlignment="Center" VerticalAlignment="Top"
-                                                Margin="0,8,0,0" />
+                                                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                                                Margin="8,0,8,8" />
 
                         <!-- The ring on the picked control (#574), as the
                              boards draw it: an ember line around the

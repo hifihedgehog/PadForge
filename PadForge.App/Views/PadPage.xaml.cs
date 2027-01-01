@@ -146,6 +146,9 @@ namespace PadForge.Views
             // ring on the picked control moves with it (#574).
             foreach (var picture in PicturesWithPick())
                 picture.PickBoundsChanged += OnPickBoundsChanged;
+            // The controller stands clear of the touch sensors under it.
+            TouchSensors.PickBoundsChanged += (_, _) => SyncPictureFoot();
+            TouchSensors.SizeChanged += (_, _) => SyncPictureFoot();
             // A click on the picture that lands on no control lets go of the
             // picked one, and so does Escape. The release is heard however a
             // picture handled it: the 3D model marks its own as handled.
@@ -451,6 +454,14 @@ namespace PadForge.Views
         private void OnPickBoundsChanged(object sender, EventArgs e) => QueuePickRingSync();
 
         private void PictureHost_SizeChanged(object sender, SizeChangedEventArgs e) => QueuePickRingSync();
+
+        /// <summary>Tells both pictures what the row of touch sensors takes
+        /// of their foot. The ring moves with the controller.</summary>
+        private void SyncPictureFoot()
+        {
+            ControllerModel3D.FootRow = ControllerModel2D.FootRow = TouchSensors.FootRow;
+            QueuePickRingSync();
+        }
 
         /// <summary>Places the ring once the layout has settled. A pick, a
         /// change of view and a picture drawn again all change the layout

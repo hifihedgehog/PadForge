@@ -245,7 +245,7 @@ namespace PadForge.Tests
         }
 
         private static TextBlock Capsule(TouchSensorStrip strip, int index)
-            => (TextBlock)((Border)((StackPanel)strip.Content).Children[index]).Child;
+            => (TextBlock)((Border)((Panel)strip.Content).Children[index]).Child;
 
         private static string MoveTip(KBMPreviewView view)
         {

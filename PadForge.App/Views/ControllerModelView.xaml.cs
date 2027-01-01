@@ -229,6 +229,23 @@ namespace PadForge.Views
             CornerTools.SizeChanged += (s, e) => ReprojectAnnotations();
         }
 
+        private Size _footRow;
+
+        /// <summary>What a row of controls takes of the picture's foot
+        /// (<see cref="TouchSensorStrip.FootRow"/>). The default camera shows
+        /// the controller over it, and the labels keep clear of it.</summary>
+        internal Size FootRow
+        {
+            get => _footRow;
+            set
+            {
+                if (_footRow == value) return;
+                _footRow = value;
+                if (_cameraIsDefault) ApplyDefaultCamera();
+                ReprojectAnnotations();
+            }
+        }
+
         /// <summary>Puts the camera where it stands by default for the
         /// loaded model and the view's size: looking the way it always
         /// has, as far off as shows the whole controller, and at the height
@@ -237,7 +254,7 @@ namespace PadForge.Views
         {
             if (ModelViewPort.Camera is not PerspectiveCamera cam) return;
             var (distance, lift) = ControllerModelFraming.Fit(
-                _modelOutline, ModelViewPort.ActualWidth, ModelViewPort.ActualHeight);
+                _modelOutline, ModelViewPort.ActualWidth, ModelViewPort.ActualHeight, _footRow.Height);
             cam.Position = ControllerModelFraming.CameraAt(distance, lift);
             cam.LookDirection = ControllerModelFraming.Look;
             cam.UpDirection = ControllerModelFraming.Up;

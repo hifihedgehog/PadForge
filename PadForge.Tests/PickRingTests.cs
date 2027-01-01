@@ -1282,7 +1282,7 @@ namespace PadForge.Tests
                 var attach = typeof(TouchSensorStrip).GetMethod("Attach", BindingFlags.Instance | BindingFlags.NonPublic)!;
                 attach.Invoke(strip, new object[] { vm });
                 Lay(strip, 600, 40);
-                int capsules = ((StackPanel)strip.Content).Children.Count;
+                int capsules = ((Panel)strip.Content).Children.Count;
                 Assert.True(capsules > 0);
                 Assert.Equal(capsules, ClickEachPart(strip));
                 attach.Invoke(strip, new object[] { null });

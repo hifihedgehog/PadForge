@@ -126,8 +126,9 @@ namespace PadForge.Views
             };
             // Annotation overlay (#175): anchors move only when the Viewbox
             // rescales, so a size change is the one geometry trigger the 2D
-            // layer needs (no camera, no timer-driven re-projection). It is
-            // the overlay canvas's own size, not the view's. The canvas fills
+            // layer needs beside the row at the picture's foot (FootRow): no
+            // camera, no timer-driven re-projection. It is the overlay
+            // canvas's own size, not the view's. The canvas fills
             // the same grid cell, so it resizes with the view, and it gets its
             // first size only after the toggle shows it: WPF never arranges a
             // collapsed element, so at the toggle it reads 0 wide and
@@ -138,6 +139,24 @@ namespace PadForge.Views
             // The labels keep clear of the corner, which grows with the
             // line of text under the colorway picker.
             CornerTools.SizeChanged += (s, e) => LayoutAnnotations();
+        }
+
+        private Size _footRow;
+
+        /// <summary>What a row of controls takes of the picture's foot
+        /// (<see cref="TouchSensorStrip.FootRow"/>). The pad stands over it,
+        /// and the labels keep clear of it.</summary>
+        internal Size FootRow
+        {
+            get => _footRow;
+            set
+            {
+                if (_footRow == value) return;
+                _footRow = value;
+                InvalidateMeasure();
+                // The labels point at the pad, which the layout moves first.
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(LayoutAnnotations));
+            }
         }
 
         /// <summary>Keeps the room the 3D controller keeps around it clear
@@ -152,13 +171,13 @@ namespace PadForge.Views
         protected override Size MeasureOverride(Size constraint)
         {
             if (!double.IsInfinity(constraint.Width) && !double.IsInfinity(constraint.Height))
-                ModelBox.Margin = ControllerModelFraming.PictureRoom(constraint.Width, constraint.Height);
+                ModelBox.Margin = ControllerModelFraming.PictureRoom(constraint.Width, constraint.Height, _footRow.Height);
             return base.MeasureOverride(constraint);
         }
 
         protected override Size ArrangeOverride(Size arrangeBounds)
         {
-            ModelBox.Margin = ControllerModelFraming.PictureRoom(arrangeBounds.Width, arrangeBounds.Height);
+            ModelBox.Margin = ControllerModelFraming.PictureRoom(arrangeBounds.Width, arrangeBounds.Height, _footRow.Height);
             return base.ArrangeOverride(arrangeBounds);
         }
 

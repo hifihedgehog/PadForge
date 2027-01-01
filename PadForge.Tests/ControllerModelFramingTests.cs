@@ -140,6 +140,36 @@ namespace PadForge.Tests
                 + $"sides {reach.Side:F3} top {reach.Top:F3} bottom {reach.Bottom:F3}, left over {over:F0} above {under:F0} below");
         }
 
+        /// <summary>A row of controls at the view's foot keeps the controller
+        /// over it. One line of them fits into the room that is always kept
+        /// there, so the camera stands where it does without.</summary>
+        [Theory]
+        [InlineData("SteamController2", 762, 199)]
+        [InlineData("SteamController2", 562, 199)]
+        [InlineData("SteamDeck", 762, 199)]
+        [InlineData("SteamController2", 1393, 581)]
+        [InlineData("SteamDeck", 500, 900)]
+        public void ARowAtTheFootKeepsTheControllerOverIt(string family, double w, double h)
+        {
+            var (outline, points) = Load(family);
+            var plain = ControllerModelFraming.Fit(outline, w, h);
+            Assert.Equal(plain, ControllerModelFraming.Fit(outline, w, h, 32));
+
+            const double twoLines = 60;
+            var (distance, lift) = ControllerModelFraming.Fit(outline, w, h, twoLines);
+            var reach = Reach(points, distance, lift, w, h);
+            double foot = 1 - 2 * Math.Max(twoLines + ControllerModelFraming.FootRowGap, ControllerModelFraming.ClearShare * h) / h;
+            Assert.True(reach.Bottom <= foot + 1e-6, $"{family} {w}x{h}: the bottom reaches {reach.Bottom:F3} of {foot:F3}");
+            Assert.True(reach.Top <= Allowed(h).Top + 1e-6, $"{family} {w}x{h}: the top reaches {reach.Top:F3} of {Allowed(h).Top:F3}");
+            bool roomEnough = ControllerModelFraming.ClearShare * h >= twoLines + ControllerModelFraming.FootRowGap;
+            Assert.Equal(roomEnough, plain == (distance, lift));
+
+            // The flat picture keeps the same room.
+            Assert.Equal(ControllerModelFraming.PictureRoom(w, h), ControllerModelFraming.PictureRoom(w, h, 32));
+            Assert.Equal(Math.Max(twoLines + ControllerModelFraming.FootRowGap, ControllerModelFraming.ClearShare * h),
+                ControllerModelFraming.PictureRoom(w, h, twoLines).Bottom, 6);
+        }
+
         /// <summary>The owner's picture (2026-11-11): an Xbox Series
         /// controller in a 1393 by 581 picture, zoomed out by hand until the
         /// whole of it showed and moved to about the middle. The camera was

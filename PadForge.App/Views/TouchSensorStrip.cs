@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -22,6 +23,10 @@ namespace PadForge.Views
     /// button, and the grips have no art. Each capsule lights while its output
     /// is on, a click records its row, and it flashes while the row records,
     /// as every other preview control does.
+    ///
+    /// <para>The row lies at the picture's foot, in the middle. Both previews
+    /// keep the controller and its labels clear of it
+    /// (<see cref="FootRow"/>).</para>
     /// </summary>
     public sealed class TouchSensorStrip : UserControl, IPictureWithPick
     {
@@ -51,7 +56,7 @@ namespace PadForge.Views
         private static readonly Brush RestBrush = Frozen(0x30, 0x88, 0x88, 0x88);
         private static readonly Brush EdgeBrush = Frozen(0x60, 0x88, 0x88, 0x88);
 
-        private readonly StackPanel _panel = new() { Orientation = Orientation.Horizontal };
+        private readonly CapsuleLines _panel = new();
         private readonly Dictionary<string, Border> _capsules = new(StringComparer.Ordinal);
         private readonly HashSet<string> _hovered = new(StringComparer.Ordinal);
         private PadViewModel _vm;
@@ -87,6 +92,56 @@ namespace PadForge.Views
                 return;
             }
             if (_vm != null) Rebuild();
+        }
+
+        /// <summary>What the row takes of the picture's foot: its width, in
+        /// the middle, and how far up it reaches with the room under it.
+        /// Nothing on a slot with no touch sensors.</summary>
+        internal Size FootRow => Visibility == Visibility.Visible && ActualHeight > 0
+            ? new Size(ActualWidth, ActualHeight + Margin.Bottom) : default;
+
+        /// <summary>Lays the capsules in lines, each in the middle: all of
+        /// them on one where they fit, else the sticks over the grips, else
+        /// one under the other. In half of the languages the four are wider
+        /// than the picture of the smallest window.</summary>
+        private sealed class CapsuleLines : Panel
+        {
+            private const double LineGap = 4;
+
+            private int _perLine = 1;
+
+            private IEnumerable<UIElement[]> Lines(int perLine) => InternalChildren.Cast<UIElement>().Chunk(perLine);
+
+            private static double WidthOf(UIElement[] line) => line.Sum(capsule => capsule.DesiredSize.Width);
+
+            private static double HeightOf(UIElement[] line) => line.Max(capsule => capsule.DesiredSize.Height);
+
+            protected override Size MeasureOverride(Size available)
+            {
+                if (InternalChildren.Count == 0) return default;
+                foreach (UIElement capsule in InternalChildren)
+                    capsule.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                _perLine = new[] { InternalChildren.Count, 2, 1 }
+                    .First(count => count == 1 || Lines(count).All(line => WidthOf(line) <= available.Width));
+                var lines = Lines(_perLine).ToList();
+                return new Size(lines.Max(WidthOf), lines.Sum(HeightOf) + LineGap * (lines.Count - 1));
+            }
+
+            protected override Size ArrangeOverride(Size final)
+            {
+                double top = 0;
+                foreach (var line in Lines(_perLine))
+                {
+                    double left = (final.Width - WidthOf(line)) / 2, height = HeightOf(line);
+                    foreach (var capsule in line)
+                    {
+                        capsule.Arrange(new Rect(left, top, capsule.DesiredSize.Width, height));
+                        left += capsule.DesiredSize.Width;
+                    }
+                    top += height + LineGap;
+                }
+                return final;
+            }
         }
 
         /// <summary>The touch roles a slot's capsules show: the capacitive

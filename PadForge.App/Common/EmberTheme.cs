@@ -534,12 +534,17 @@ namespace PadForge.Common
             "EmberEdgeBrush", "WaitEdgeBrush", "DangerEdgeBrush", "RadarRingBrush", "RadarGridBrush",
         };
 
+        // The line round what is picked, where PadForge's own looks show the
+        // pick by its fill alone. Every fill is the window's color under high
+        // contrast, so the line, clear otherwise, is drawn there.
+        private const string PickLineKey = "PickLineBrush";
+
         // The ember fills under the ember buttons' words, the rings of a
         // selection and the accent's marks, in the highlight color.
         private static readonly string[] ContrastHighlightKeys =
         {
             "EmberBrush", "EmberLiftBrush", "EmberPressBrush", "EmberRingBrush", "EmberRingSoftBrush", "EmberRingFaintBrush",
-            "WaitRingBrush", "SystemAccentColorSecondaryBrush", "SystemAccentColorTertiaryBrush",
+            "WaitRingBrush", "SystemAccentColorSecondaryBrush", "SystemAccentColorTertiaryBrush", "Ember66Brush", PickLineKey,
         };
 
         // Washes and tints laid over a ground, taken off.
@@ -566,7 +571,7 @@ namespace PadForge.Common
         // The keys only the contrast look sets: PadForge's own looks take
         // them from App.xaml or from wpf-ui's Light and Dark dictionaries, so
         // they come off when high contrast does.
-        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey, ContrastSwitchKnobKey }
+        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "Ember66Brush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey, ContrastSwitchKnobKey, PickLineKey }
             .Concat(ContrastControlButtonTextKeys).Concat(ContrastControlWindowTextKeys).Concat(ContrastControlGrayTextKeys).ToArray();
 
         /// <summary>

@@ -18,14 +18,15 @@
          There is no microphone picker: every microphone PadForge can reach
          listens. -->
     <views:DialogWindow.Resources>
-        <!-- A row is read by its phrase, and takes the picked fill for a
-             moment when its phrase is heard and fires. -->
+        <!-- A row is read by its phrase, and takes the picked fill and its
+             line for a moment when its phrase is heard and fires. -->
         <Style x:Key="PhraseItem" TargetType="ListBoxItem" BasedOn="{StaticResource DialogListItem}">
             <Setter Property="AutomationProperties.Name" Value="{Binding Phrase, TargetNullValue=''}"/>
             <Setter Property="AutomationProperties.HelpText" Value="{Binding Unheard, TargetNullValue=''}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsActive}" Value="True">
                     <Setter Property="Background" Value="{DynamicResource EmberCardPickBrush}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource PickLineBrush}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>

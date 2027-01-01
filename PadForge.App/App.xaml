@@ -201,6 +201,10 @@
                     <SolidColorBrush x:Key="SelectedTextBrush" Color="#FFFFFF"/>
                     <!-- The picked item of a list that stands on a card. -->
                     <SolidColorBrush x:Key="EmberCardPickBrush" Color="#24160D"/>
+                    <!-- The line round a picked item that only its fill shows.
+                         Clear here: Windows' contrast themes make every fill the
+                         window's color, and EmberTheme draws the line there. -->
+                    <SolidColorBrush x:Key="PickLineBrush" Color="Transparent"/>
                     <!-- An input pill of a macro's trigger: its edge and its words. -->
                     <SolidColorBrush x:Key="InputChipEdgeBrush" Color="#33506A"/>
                     <SolidColorBrush x:Key="InputChipTextBrush" Color="#CFE6F5"/>
@@ -1027,11 +1031,15 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
-                            <Border x:Name="Bd" CornerRadius="6" Background="Transparent"
-                                    Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
-                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                            </Border>
+                            <Grid>
+                                <Border x:Name="Bd" CornerRadius="6" Background="Transparent"
+                                        Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                </Border>
+                                <Border x:Name="PickLine" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PickLineBrush}"
+                                        IsHitTestVisible="False" Visibility="Collapsed"/>
+                            </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SteelCardHoverBrush}"/>
@@ -1040,6 +1048,7 @@
                                      its fill under the pointer. -->
                                 <Trigger Property="IsSelected" Value="True">
                                     <Setter TargetName="Bd" Property="Background" Value="{DynamicResource EmberCardPickBrush}"/>
+                                    <Setter TargetName="PickLine" Property="Visibility" Value="Visible"/>
                                     <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                                     <Setter Property="FontWeight" Value="SemiBold"/>
                                 </Trigger>

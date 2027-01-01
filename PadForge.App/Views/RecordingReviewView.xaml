@@ -53,11 +53,14 @@
                                        Typography.NumeralAlignment="Tabular" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
                         </Grid>
                     </Button>
+                    <Border x:Name="PickLine" Grid.ColumnSpan="2" Margin="-10,0" CornerRadius="6" BorderThickness="2" BorderBrush="{DynamicResource PickLineBrush}"
+                            IsHitTestVisible="False" Visibility="Collapsed"/>
                 </Grid>
             </Border>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding IsSelected}" Value="True">
                     <Setter TargetName="Row" Property="Background" Value="{DynamicResource SteelRaisedBrush}"/>
+                    <Setter TargetName="PickLine" Property="Visibility" Value="Visible"/>
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>

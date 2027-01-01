@@ -278,15 +278,18 @@
     </Style>
     <!-- A row of a list: a line over it but the first, and the row-hover
          fill under the pointer. The picked rows' fill comes after the
-         pointer's, so a picked row keeps it. A plain row's fill is the
-         row's own, clear unless a dialog lights the row (a phrase just
-         heard). -->
+         pointer's, so a picked row keeps it. A plain row's fill and the
+         line round it are the row's own, clear unless a dialog lights the
+         row (a phrase just heard). -->
     <ControlTemplate x:Key="DialogListItemTemplate" TargetType="ListBoxItem">
-        <Border x:Name="Bd" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SteelPaneLineBrush}"
-                Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
-            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-        </Border>
+        <Grid>
+            <Border x:Name="Bd" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SteelPaneLineBrush}"
+                    Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <Border BorderThickness="2" BorderBrush="{TemplateBinding BorderBrush}" IsHitTestVisible="False"/>
+        </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="ItemsControl.AlternationIndex" Value="0">
                 <Setter TargetName="Bd" Property="BorderThickness" Value="0"/>
@@ -297,11 +300,14 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
     <ControlTemplate x:Key="DialogPickListItemTemplate" TargetType="ListBoxItem">
-        <Border x:Name="Bd" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SteelPaneLineBrush}"
-                Background="Transparent" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
-            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-        </Border>
+        <Grid>
+            <Border x:Name="Bd" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SteelPaneLineBrush}"
+                    Background="Transparent" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+            <Border x:Name="PickLine" BorderThickness="2" BorderBrush="{DynamicResource PickLineBrush}" IsHitTestVisible="False" Visibility="Collapsed"/>
+        </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="ItemsControl.AlternationIndex" Value="0">
                 <Setter TargetName="Bd" Property="BorderThickness" Value="0"/>
@@ -311,6 +317,7 @@
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
                 <Setter TargetName="Bd" Property="Background" Value="{DynamicResource EmberCardPickBrush}"/>
+                <Setter TargetName="PickLine" Property="Visibility" Value="Visible"/>
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -347,6 +354,7 @@
         <Setter Property="MinHeight" Value="40"/>
         <Setter Property="Padding" Value="12,0,6,0"/>
         <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>

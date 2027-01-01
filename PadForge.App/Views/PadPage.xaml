@@ -2673,6 +2673,11 @@
                                                        Stroke="{DynamicResource DashLineBrush}"
                                                        StrokeThickness="1" StrokeDashArray="4 3"
                                                        SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                                            <!-- The selected one's line, inside the
+                                                 edge, which says more: a low battery,
+                                                 or a device that is away. -->
+                                            <Border x:Name="PickLine" Margin="2" CornerRadius="15" BorderThickness="2" BorderBrush="{DynamicResource PickLineBrush}"
+                                                    IsHitTestVisible="False" Visibility="Collapsed"/>
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <!-- The selected device, whose settings
@@ -2680,6 +2685,7 @@
                                                  text's own color. -->
                                             <Trigger Property="IsSelected" Value="True">
                                                 <Setter TargetName="Pill" Property="Background" Value="{DynamicResource SteelBandBrush}"/>
+                                                <Setter TargetName="PickLine" Property="Visibility" Value="Visible"/>
                                                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
                                             </Trigger>
                                             <Trigger Property="IsMouseOver" Value="True">

@@ -709,6 +709,170 @@ namespace PadForge.Tests
             }, Limit, "the switch under high contrast timed out");
         }
 
+        /// <summary>The parts that show a pick by the fill under it.</summary>
+        private static readonly string[] PickedByFill =
+        {
+            "a segment of a switch", "an item of a card's list", "a row a dialog picks", "a phrase just heard",
+            "a device of a controller", "a part of a recording",
+        };
+
+        /// <summary>What the templates of those parts read.</summary>
+        private sealed class PickedData
+        {
+            public string Name { get; set; } = "Words";
+            public string Phrase { get; set; } = "Words";
+            public string Unheard { get; set; }
+            public string ShowName { get; set; } = "Words";
+            public string SizeText { get; set; } = "1 KB";
+            public string AutomationKey { get; set; } = "Words";
+            public bool Keep { get; set; }
+            public bool IsRecorded { get; set; } = true;
+            public bool IsOnline { get; set; } = true;
+            public bool IsBluetooth { get; set; }
+            public bool BatteryLow { get; set; }
+            public bool IsActive { get; set; }
+            public bool IsSelected { get; set; }
+        }
+
+        /// <summary>One of those parts on a card, picked or not, 300 by 60.</summary>
+        private static BitmapSource DrawPick(App app, Dispatcher dispatcher, string part, bool picked)
+        {
+            var data = new PickedData { IsActive = picked, IsSelected = picked };
+            FrameworkElement Row(object style) => new ListBoxItem { Style = (Style)style, Content = data.Name, DataContext = data, IsSelected = picked };
+            FrameworkElement drawn;
+            switch (part)
+            {
+                case "a segment of a switch":
+                    drawn = new RadioButton { Style = (Style)app.FindResource("SegmentRadio"), Content = data.Name, IsChecked = picked };
+                    break;
+                case "an item of a card's list":
+                    drawn = Row(app.FindResource("PartListItem"));
+                    break;
+                case "a row a dialog picks":
+                case "a phrase just heard":
+                    var dialog = new RegisterVoicePhraseDialog();
+                    drawn = Row(dialog.FindResource(part == "a phrase just heard" ? "PhraseItem" : "DialogPickListItem"));
+                    dialog.Close();
+                    break;
+                case "a device of a controller":
+                    drawn = Row(((ListBox)new PadPage().FindName("DrivenByList")).ItemContainerStyle);
+                    break;
+                default:
+                    drawn = new ContentPresenter { Content = data, ContentTemplate = (DataTemplate)new RecordingReviewView().FindResource("PartRowTemplate") };
+                    break;
+            }
+            var card = new Border { Child = drawn };
+            card.SetResourceReference(Border.BackgroundProperty, "CardBackgroundFillColorDefaultBrush");
+            card.Measure(new Size(300, 60));
+            card.Arrange(new Rect(0, 0, 300, 60));
+            PageRenderDump.Settle(dispatcher);
+            card.UpdateLayout();
+            var picture = new RenderTargetBitmap(300, 60, 96, 96, PixelFormats.Pbgra32);
+            picture.Render(card);
+            return picture;
+        }
+
+        /// <summary>How many pixels of a picture have exactly this color.</summary>
+        private static int Pixels(BitmapSource picture, Color color)
+        {
+            var px = new byte[picture.PixelWidth * picture.PixelHeight * 4];
+            picture.CopyPixels(px, picture.PixelWidth * 4, 0);
+            int count = 0;
+            for (int i = 0; i < px.Length; i += 4)
+                if (px[i] == color.B && px[i + 1] == color.G && px[i + 2] == color.R && px[i + 3] == color.A) count++;
+            return count;
+        }
+
+        /// <summary>What is picked shows under Windows' contrast themes. Every
+        /// fill is the window's color there, and these parts show a pick by a
+        /// fill, so a line in the highlight color runs round the picked one.
+        /// In PadForge's own looks the line is clear.</summary>
+        [Fact]
+        public void WhatIsPickedShowsUnderHighContrast()
+        {
+            var wrong = new List<string>();
+            var highContrast = ThemeManager.HighContrastOn;
+            var contrast = EmberTheme.Contrast;
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                try
+                {
+                    ThemeManager.HighContrastOn = () => true;
+                    foreach (var colors in new[]
+                    {
+                        new EmberTheme.ContrastColors(Hex("#000000"), Hex("#FFFFFF"), Hex("#3FF23F"), Hex("#1AEBFF"), Hex("#000000"), Hex("#FFFFFF")),
+                        new EmberTheme.ContrastColors(Hex("#FFFFFF"), Hex("#000000"), Hex("#600000"), Hex("#37006E"), Hex("#FFFFFF"), Hex("#000000")),
+                    })
+                    {
+                        EmberTheme.Contrast = () => colors;
+                        ThemeManager.Apply(0, null);
+                        foreach (string part in PickedByFill)
+                        {
+                            int on = Pixels(DrawPick(app, dispatcher, part, true), colors.Highlight);
+                            int off = Pixels(DrawPick(app, dispatcher, part, false), colors.Highlight);
+                            // Two pixels deep along the top and the bottom of a part 286 wide or wider.
+                            if (on < 1000 || off != 0)
+                                wrong.Add(part + " on " + colors.Window + ": " + on + " pixels of the highlight color picked, " + off + " at rest");
+                        }
+                    }
+                    ThemeManager.HighContrastOn = () => false;
+                    foreach (int look in new[] { 1, 2 })
+                    {
+                        ThemeManager.Apply(look, null);
+                        Assert.Equal(0, Resolved(app, "PickLineBrush").A);
+                    }
+                }
+                finally
+                {
+                    ThemeManager.HighContrastOn = highContrast;
+                    EmberTheme.Contrast = contrast;
+                    BackToStock();
+                }
+            }, Limit, "the picks under high contrast timed out");
+            Assert.True(wrong.Count == 0, string.Join("\n", wrong));
+        }
+
+        /// <summary>The states whose trigger sets a ground's fill and no edge,
+        /// and what else tells each of them.</summary>
+        private static readonly (string File, string State, string Fill, string Told)[] ToldElsewhere =
+        {
+            ("Resources/ControllerIcons.xaml", "IsOn", "EmberWellBrush", "the extra's switch stands on the same page"),
+            ("Views/HomePage.xaml", "Heat", "SteelLiftBrush", "the card's state pill has a word for it"),
+            ("Views/PadPage.xaml", "IsHighlighted", "SteelLiftBrush", "the card the keyboard is on wears the focus ring"),
+            ("Views/PadPage.xaml", "IsSelected", "SteelCardHoverBrush", "the picked row opens and its chevron turns"),
+        };
+
+        /// <summary>No state is shown by a ground's fill alone: under Windows'
+        /// contrast themes all grounds are one color, and the state would be
+        /// gone. What the pointer does is left out, since the pointer itself
+        /// shows it.</summary>
+        [Fact]
+        public void NoStateIsShownByAFillAlone()
+        {
+            static string Last(string text) => text?.Trim().TrimEnd('}').Split(' ', '.', ':', '(', ')', '=')[^1];
+            var alone = new List<string>();
+            int read = 0;
+            foreach (string path in ReachMarkup.Files())
+            {
+                string file = System.IO.Path.GetRelativePath(ReachMarkup.AppRoot, path).Replace('\\', '/');
+                foreach (var trigger in System.Xml.Linq.XDocument.Load(path).Descendants().Where(e => e.Name.LocalName is "Trigger" or "DataTrigger" or "MultiTrigger" or "MultiDataTrigger"))
+                {
+                    var states = trigger.DescendantsAndSelf().Where(e => e == trigger || e.Name.LocalName == "Condition")
+                        .Select(e => (ReachMarkup.Attr(e, "Property") ?? ReachMarkup.Attr(e, "Binding"))?.Split(',')[0]).Where(s => s != null).Select(Last).ToList();
+                    if (states.Any(s => s is "IsMouseOver" or "IsPressed")) continue;
+                    var sets = trigger.Descendants().Where(e => e.Name.LocalName == "Setter")
+                        .Select(e => (Property: Last(ReachMarkup.Attr(e, "Property")), Value: Last(ReachMarkup.Attr(e, "Value")))).ToList();
+                    string fill = sets.Where(s => s.Property is "Background" or "Fill").Select(s => s.Value).FirstOrDefault(ContrastGrounds.Contains);
+                    if (fill == null) continue;
+                    read++;
+                    if (sets.Any(s => s.Property is "BorderBrush" or "BorderThickness" or "Stroke" or "Visibility")) continue;
+                    alone.Add(file + " " + string.Join("+", states) + " " + fill);
+                }
+            }
+            Assert.True(read > 15, "the walk read " + read + " such states");
+            Assert.Equal(ToldElsewhere.Select(t => t.File + " " + t.State + " " + t.Fill).OrderBy(t => t, StringComparer.Ordinal), alone.Distinct().OrderBy(t => t, StringComparer.Ordinal));
+        }
+
         private static readonly string[] ContrastTexts =
         {
             "TextFillColorPrimaryBrush", "TextFillColorSecondaryBrush", "TextFillColorTertiaryBrush", "SubRowTextBrush",
@@ -785,7 +949,7 @@ namespace PadForge.Tests
                             foreach (string key in new[] { "ToggleSwitchContentForeground", "ListBoxItemForeground", "ListViewItemForeground" }) Expect(key, colors.WindowText);
                             foreach (string key in new[] { "RadioButtonForegroundDisabled", "ToggleSwitchContentForegroundDisabled", "LabelForeground" }) Expect(key, colors.GrayText);
                             Expect("ListViewItemBackgroundPointerOver", colors.Window);
-                            foreach (string key in new[] { "EmberBrush", "EmberLiftBrush", "EmberPressBrush" }) Expect(key, colors.Highlight);
+                            foreach (string key in new[] { "EmberBrush", "EmberLiftBrush", "EmberPressBrush", "Ember66Brush", "PickLineBrush" }) Expect(key, colors.Highlight);
                             Expect("EmberInkBrush", colors.HighlightText);
                             foreach (string key in new[] { "EmberWashBrush", "WaitTintBrush", "EmberTintBrush", "ColdTintBrush" })
                                 if (Resolved(app, key).A != 0) wrong.Add(where + key + " tints the ground");
@@ -804,6 +968,7 @@ namespace PadForge.Tests
                     Assert.Equal(Hex("#0B1018"), Resolved(app, "ApplicationBackgroundBrush"));
                     Assert.Equal(Hex("#EEF2F7"), Resolved(app, "TextFillColorPrimaryBrush"));
                     Assert.Equal(Hex("#FF6B2C"), Resolved(app, "EmberBrush"));
+                    Assert.Equal(Color.FromArgb(0x66, 0xFF, 0x6B, 0x2C), Resolved(app, "Ember66Brush"));
                     Assert.Equal(Color.FromArgb(0x1A, 0x7C, 0xC7, 0xEA), Resolved(app, "ColdTintBrush"));
                     ThemeManager.Apply(1, null);
                     Assert.Equal(Hex("#1A2433"), Resolved(app, "TextFillColorPrimaryBrush"));

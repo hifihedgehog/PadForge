@@ -14,6 +14,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using HelixToolkit.Wpf;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -68,6 +69,15 @@ namespace PadForge.Models3D
         public Model3DGroup model3DGroup = new();
         public string ModelName;
         private readonly string _resourceModelName;
+
+        /// <summary>The look of the shell the model wears, or null. Held for
+        /// as long as the model is, so that the next model in this shell
+        /// finds it made.</summary>
+        private readonly ShellLook _shell;
+
+        /// <summary>The same look, for the live model that outlives this one
+        /// (<see cref="LiveModel"/>).</summary>
+        internal ShellLook WornLook => _shell;
 
         /// <summary>Stable family identity for model selection. Equals
         /// ModelName by default; appearance-variant models set ModelName
@@ -488,8 +498,11 @@ namespace PadForge.Models3D
 
         /// <param name="resourceModelName">An explicit shared asset set for
         /// skins that keep an existing model's geometry and controls.</param>
-        protected ControllerModelBase(string modelName, string resourceModelName = null)
+        /// <param name="shell">The look of a shell, whose pictures stand in
+        /// for the ones in the model's folder, or null.</param>
+        protected ControllerModelBase(string modelName, string resourceModelName = null, ShellLook shell = null)
         {
+            _shell = shell;
             ModelName = modelName;
             _resourceModelName = resourceModelName ?? modelName;
             int dot = modelName.IndexOf('.');
@@ -734,9 +747,10 @@ namespace PadForge.Models3D
                     Fill(group);
         }
 
-        /// <summary>The finishes a family's model ships, by id and by name:
-        /// the model classes' own lists. Nulls for a family of one finish.</summary>
-        internal static (string[] Ids, string[] Names) Appearances(string family) => family switch
+        /// <summary>The appearances the family's model class ships as
+        /// folders of its own, by id and by name. Nulls for a family of one
+        /// look.</summary>
+        private static (string[] Ids, string[] Names) OwnAppearances(string family) => family switch
         {
             "XboxSeries" => (ControllerModelXboxSeries.AppearanceIds, ControllerModelXboxSeries.AppearanceNames),
             "DualSense" => (ControllerModelDualSense.AppearanceIds, ControllerModelDualSense.AppearanceNames),
@@ -744,6 +758,54 @@ namespace PadForge.Models3D
             "DualSenseEdge" => (ControllerModelDualSenseEdge.AppearanceIds, ControllerModelDualSenseEdge.AppearanceNames),
             _ => (null, null),
         };
+
+        /// <summary>Whether an appearance is one the family's model class
+        /// ships, which a shell of the same id never replaces.</summary>
+        internal static bool HasOwnAppearance(string family, string appearance)
+            => OwnAppearances(family).Ids is { } ids && Array.IndexOf(ids, appearance) >= 0;
+
+        /// <summary>The look a family has without a choice, by id and name.
+        /// A family of one look has an id for it here, so that a list with
+        /// shells in it can lead back to it.</summary>
+        internal static (string Id, string Name) FirstAppearance(string family)
+            => OwnAppearances(family) is { Ids: { Length: > 0 } ids, Names: { } names } ? (ids[0], names[0])
+             : family switch
+             {
+                 "XBOX360" or "Xbox360" => ("Standard", "White"),
+                 _ => ("Standard", "Black"),
+             };
+
+        /// <summary>Every appearance a family has inside PadForge, by id and
+        /// by name: the model class' own, and after them the shells of the
+        /// catalog. The user's own shells are not in it
+        /// (<see cref="UserShells"/>). Nulls for a family of one look.
+        /// Everything that lists or checks an appearance asks here: the
+        /// page's picker, the stills of the Home and Profiles pages, and the
+        /// assistant.</summary>
+        internal static (string[] Ids, string[] Names) Appearances(string family)
+        {
+            if (family == null) return (null, null);
+            lock (s_appearances)
+                if (s_appearances.TryGetValue(family, out var known)) return known;
+            var made = OwnAppearances(family);
+            var shells = ShellCatalog.List(family);
+            if (shells.Count > 0)
+            {
+                var first = FirstAppearance(family);
+                var ids = new List<string>(made.Ids ?? new[] { first.Id });
+                var names = new List<string>(made.Names ?? new[] { first.Name });
+                foreach (var shell in shells)
+                    if (!ids.Contains(shell.Id))
+                    {
+                        ids.Add(shell.Id);
+                        names.Add(shell.Name);
+                    }
+                made = (ids.ToArray(), names.ToArray());
+            }
+            lock (s_appearances) return s_appearances.TryAdd(family, made) ? made : s_appearances[family];
+        }
+
+        private static readonly Dictionary<string, (string[] Ids, string[] Names)> s_appearances = new(StringComparer.Ordinal);
 
         /// <summary>The ONE construction path for a preview model, used by
         /// the viewport and by the tests that pin the interaction contract,
@@ -753,19 +815,25 @@ namespace PadForge.Models3D
         /// to make unrepeatable.</summary>
         public static ControllerModelBase Create(string family, string appearance, bool extraControls)
         {
+            // The first Switch Pro Controller wears the Switch 2 Pro's mesh
+            // with its own print.
+            if (family == "SwitchPro") (family, extraControls) = ("Switch2Pro", false);
+            // A shell the model cannot wear leaves the family's first look.
+            var shell = ShellLook.For(family, appearance);
             ControllerModelBase model = family switch
             {
-                "DS3" => new ControllerModelDS3(),
-                "DS4" => new ControllerModelDS4(appearance ?? "JetBlack"),
-                "DualSense" => new ControllerModelDualSense(appearance ?? "White"),
-                "DualSenseEdge" => new ControllerModelDualSenseEdge(),
-                "Switch2Pro" => new ControllerModelSwitch2Pro(extraControls),
-                "XboxSeries" => new ControllerModelXboxSeries(appearance ?? "Carbon", extraControls),
-                "SteamDeck" => new ControllerModelSteamDeck(),
-                "SteamController" => new ControllerModelSteamController(),
-                "SteamController2" => new ControllerModelSteamController2(),
-                _ => new ControllerModelXbox360(),
+                "DS3" => new ControllerModelDS3(shell),
+                "DS4" => new ControllerModelDS4(appearance ?? "JetBlack", shell),
+                "DualSense" => new ControllerModelDualSense(appearance ?? "White", shell),
+                "DualSenseEdge" => new ControllerModelDualSenseEdge(shell),
+                "Switch2Pro" => new ControllerModelSwitch2Pro(extraControls, shell),
+                "XboxSeries" => new ControllerModelXboxSeries(appearance ?? "Carbon", extraControls, shell),
+                "SteamDeck" => new ControllerModelSteamDeck(shell),
+                "SteamController" => new ControllerModelSteamController(shell),
+                "SteamController2" => new ControllerModelSteamController2(shell),
+                _ => new ControllerModelXbox360(shell),
             };
+            if (shell != null) model.PaintParts(shell);
             model.EnsureHighlightMaterials();
             return model;
         }
@@ -794,7 +862,7 @@ namespace PadForge.Models3D
         /// printed straight onto the button. A Blinn-Phong highlight is
         /// what says "there is a glossy surface here". It is additive,
         /// so the tint underneath keeps its color.</summary>
-        protected static Material AddGloss(Material baseMaterial, double intensity, double power)
+        protected internal static Material AddGloss(Material baseMaterial, double intensity, double power)
         {
             if (baseMaterial == null) return null;
             var sheen = new SolidColorBrush(Colors.White) { Opacity = intensity };
@@ -888,9 +956,11 @@ namespace PadForge.Models3D
         /// an atlas, e.g. a colorway whose trim merged into the body).</summary>
         protected Material TryLoadTexturedMaterial(string filename, double opacity = 1.0, string resourceModelName = null)
         {
+            if (_shell != null && resourceModelName == null && opacity == 1.0
+                && _shell.For(Path.GetFileNameWithoutExtension(filename)) is { } painted)
+                return painted;
             try
             {
-                var assembly = Assembly.GetExecutingAssembly();
                 var suffixes = TextureSuffixes(resourceModelName ?? _resourceModelName, filename);
                 string name = FindResource(suffixes);
                 if (name != null)
@@ -900,40 +970,8 @@ namespace PadForge.Models3D
                         if (s_textures.TryGetValue((name, opacity), out var held) && held.TryGetTarget(out var cached))
                             return cached;
                     }
-                    using var stream = assembly.GetManifestResourceStream(name);
-                    if (stream == null) return null;
-                    var ms = new MemoryStream();
-                    if (name.EndsWith(".pngbr", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // A PNG whose pixels are stored rather than deflated,
-                        // then packed. Unpacking gives back an ordinary PNG,
-                        // which is all the decoder ever sees.
-                        using var brotli = new System.IO.Compression.BrotliStream(
-                            stream, System.IO.Compression.CompressionMode.Decompress);
-                        brotli.CopyTo(ms);
-                    }
-                    else
-                    {
-                        stream.CopyTo(ms);
-                    }
-                    ms.Position = 0;
-                    var bmp = new System.Windows.Media.Imaging.BitmapImage();
-                    bmp.BeginInit();
-                    bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-                    bmp.StreamSource = ms;
-                    bmp.EndInit();
-                    bmp.Freeze();
-                    // OnLoad decodes everything at EndInit, so the buffer has
-                    // no reader left. The frozen bitmap still holds the stream
-                    // as its StreamSource, and a disposed MemoryStream keeps
-                    // its buffer, so the buffer is swapped for an empty one
-                    // first. Since the atlases are STORED rather than
-                    // deflated, that buffer is the expanded image: about 21 MB
-                    // per Xbox Series model and 33 MB for Starfield, on the
-                    // large object heap, for as long as the model lived.
-                    ms.SetLength(0);
-                    ms.Capacity = 0;
-                    ms.Dispose();
+                    var bmp = DecodeResource(name, System.Windows.Media.Imaging.BitmapCreateOptions.None);
+                    if (bmp == null) return null;
                     var brush = new ImageBrush(bmp)
                     {
                         TileMode = TileMode.None,
@@ -955,6 +993,95 @@ namespace PadForge.Models3D
             }
             return null;
         }
+
+        /// <summary>An embedded picture, decoded and frozen, or null when it
+        /// is not there.</summary>
+        private static System.Windows.Media.Imaging.BitmapImage DecodeResource(string name, System.Windows.Media.Imaging.BitmapCreateOptions options)
+        {
+            using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+            if (stream == null) return null;
+            var ms = new MemoryStream();
+            if (name.EndsWith(".pngbr", StringComparison.OrdinalIgnoreCase))
+            {
+                // A PNG whose pixels are stored rather than deflated,
+                // then packed. Unpacking gives back an ordinary PNG,
+                // which is all the decoder ever sees.
+                using var brotli = new System.IO.Compression.BrotliStream(
+                    stream, System.IO.Compression.CompressionMode.Decompress);
+                var head = new byte[33];
+                brotli.ReadExactly(head);
+                ms.Capacity = UnpackedSize(head);
+                ms.Write(head);
+                brotli.CopyTo(ms);
+            }
+            else
+            {
+                stream.CopyTo(ms);
+            }
+            ms.Position = 0;
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.CreateOptions = options;
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+            bmp.StreamSource = ms;
+            bmp.EndInit();
+            bmp.Freeze();
+            // OnLoad decodes everything at EndInit, so the buffer has
+            // no reader left. The frozen bitmap still holds the stream
+            // as its StreamSource, and a disposed MemoryStream keeps
+            // its buffer, so the buffer is swapped for an empty one
+            // first. Since the atlases are STORED rather than
+            // deflated, that buffer is the expanded image: about 21 MB
+            // per Xbox Series model and 33 MB for Starfield, on the
+            // large object heap, for as long as the model lived.
+            ms.SetLength(0);
+            ms.Capacity = 0;
+            ms.Dispose();
+            return bmp;
+        }
+
+        /// <summary>The room a PNG with stored pixels takes, by its first 33
+        /// bytes: its rows, each with the byte of its filter, and a little
+        /// for the blocks they are cut into. A buffer that doubled as it
+        /// filled took four times that, 64 MB for an atlas of 17
+        /// MB.</summary>
+        internal static int UnpackedSize(ReadOnlySpan<byte> head)
+        {
+            int width = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(head[16..]);
+            int height = System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(head[20..]);
+            int channels = head[25] switch { 2 => 3, 4 => 2, 6 => 4, _ => 1 };
+            long rows = (1 + ((long)width * channels * head[24] + 7) / 8) * height;
+            return (int)Math.Min(rows + rows / 128 + 4096, int.MaxValue / 2);
+        }
+
+        /// <summary>A picture from a model's folder in the pixel format its
+        /// file has, or null when there is none of that name. A map of one
+        /// byte a texel so comes back as one byte a texel.</summary>
+        internal static System.Windows.Media.Imaging.BitmapSource Picture(string modelName, string stem)
+            => FindResource(TextureSuffixes(modelName, stem + ".png")) is { } name
+                ? DecodeResource(name, System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat) : null;
+
+        /// <summary>The names of the meshes in a model's folder, without
+        /// their ending, in no order.</summary>
+        internal static IReadOnlyList<string> MeshNames(string modelName)
+        {
+            string folder = $"3DModels.{modelName}.";
+            const string ending = ".objbr";
+            var names = new List<string>();
+            foreach (string name in ResourceNames)
+            {
+                int at = name.IndexOf(folder, StringComparison.OrdinalIgnoreCase);
+                if (at < 0 || !name.EndsWith(ending, StringComparison.OrdinalIgnoreCase)) continue;
+                string stem = name.Substring(at + folder.Length, name.Length - at - folder.Length - ending.Length);
+                // A dot in what is left is a folder below this one.
+                if (!stem.Contains('.')) names.Add(stem);
+            }
+            return names;
+        }
+
+        /// <summary>The meshes of one file in a model's folder, or null when
+        /// there is none of that name.</summary>
+        internal static Model3DGroup MeshesOf(string modelName, string part) => TryLoadModelFrom(modelName, part + ".obj");
 
         /// <summary>Each texture as a frozen material, decoded once while any
         /// model uses it: a model holds its materials, so the weak reference
@@ -993,6 +1120,12 @@ namespace PadForge.Models3D
                 if (child is GeometryModel3D geo)
                     geos.Add(geo);
             rider.Children.Clear();
+            // A sign with a color of its own takes the shell's. One that
+            // reads the signs' picture has it already: the picture is the
+            // shell's (ShellLook).
+            if (_shell != null && material is DiffuseMaterial { Brush: SolidColorBrush }
+                && ShellRegions.ColorOf(_shell.Shell, RegionOfPart(_shell.Shell.Family, Path.GetFileNameWithoutExtension(filename))) is { } given)
+                material = Recolored(material, given);
             foreach (var geo in geos)
             {
                 geo.Material = material;
@@ -1002,6 +1135,14 @@ namespace PadForge.Models3D
                 if (covering)
                     CoveringRiderDecals.Add(geo);
             }
+            // A clear texel writes its depth like any other, so what is drawn
+            // after it does not show behind it. A sheet with such texels
+            // stands a little past the edge of its host: between a bumper and
+            // the trigger behind it the ground showed as light dots. The host
+            // is drawn after every part before it, and the bumpers, which
+            // stand before the triggers, come after them in every model.
+            if (material is DiffuseMaterial { Brush: ImageBrush } && model3DGroup.Children.Remove(host))
+                model3DGroup.Children.Add(host);
         }
 
         /// <summary>Give a part its resting color AND register it as that
@@ -1019,6 +1160,575 @@ namespace PadForge.Models3D
             if (group == null || material == null) return;
             ApplyMaterial(group, material);
             DefaultMaterials[group] = material;
+        }
+
+        /// <summary>The region of a part that has a color of its own instead
+        /// of an atlas, by the name of its file. The first that fits counts,
+        /// and a star stands for any ending. A letter is the mark on a face
+        /// button, a part above the button's own.</summary>
+        private static readonly (string Part, string Region)[] s_partRegions =
+        {
+            ("B1-Symbol", ShellRegions.LetterA), ("B2-Symbol", ShellRegions.LetterB),
+            ("B3-Symbol", ShellRegions.LetterX), ("B4-Symbol", ShellRegions.LetterY),
+            ("DPadUp-Symbol", ShellRegions.Arrows), ("DPadDown-Symbol", ShellRegions.Arrows),
+            ("DPadLeft-Symbol", ShellRegions.Arrows), ("DPadRight-Symbol", ShellRegions.Arrows),
+            ("L1-Symbol", ShellRegions.Signs), ("R1-Symbol", ShellRegions.Signs), ("L4-Symbol", ShellRegions.Signs),
+            ("L5-Symbol", ShellRegions.Signs), ("R4-Symbol", ShellRegions.Signs), ("R5-Symbol", ShellRegions.Signs),
+            ("Shoulder-Left-Trigger-Symbol", ShellRegions.Signs), ("Shoulder-Right-Trigger-Symbol", ShellRegions.Signs),
+            ("ShellSigns", ShellRegions.Signs), ("ThreeDotsIcon", ShellRegions.Signs),
+            ("SonyLogo", ShellRegions.Signs), ("Words", ShellRegions.Signs), ("Decal-Back", ShellRegions.BackSigns),
+            ("Logo", ShellRegions.Mark), ("Logo-First", ShellRegions.Mark), ("SteamLogo", ShellRegions.Mark),
+            ("B1", ShellRegions.Buttons), ("B2", ShellRegions.Buttons), ("B3", ShellRegions.Buttons), ("B4", ShellRegions.Buttons),
+            ("B1Button", ShellRegions.Buttons), ("B2Button", ShellRegions.Buttons), ("B3Button", ShellRegions.Buttons), ("B4Button", ShellRegions.Buttons),
+            ("DPad*", ShellRegions.DPad), ("Joystick-*", ShellRegions.Sticks), ("LeftStickClick", ShellRegions.Sticks), ("RightStickClick", ShellRegions.Sticks),
+            ("LeftStickTouch", ShellRegions.Sticks), ("RightStickTouch", ShellRegions.Sticks),
+            ("L1", ShellRegions.Bumpers), ("R1", ShellRegions.Bumpers), ("L4", ShellRegions.Bumpers), ("L5", ShellRegions.Bumpers),
+            ("R4", ShellRegions.Bumpers), ("R5", ShellRegions.Bumpers), ("Shoulder-*", ShellRegions.Triggers),
+            ("LeftPad*", ShellRegions.Touchpad), ("RightPad*", ShellRegions.Touchpad),
+            ("BackIcon", ShellRegions.Signs), ("StartIcon", ShellRegions.Signs), ("SteamText", ShellRegions.Signs),
+            ("Back", ShellRegions.Small), ("Start", ShellRegions.Small), ("OEM1", ShellRegions.Small), ("PowerButton", ShellRegions.Small),
+            ("VolumeUp", ShellRegions.Small), ("VolumeDown", ShellRegions.Small),
+            ("SpecialRing", ShellRegions.Rings), ("SpecialIcon", ShellRegions.Guide), ("Special", ShellRegions.Guide),
+            (ShellAtlasMap.GlossyField, ShellRegions.Shell), ("MainBody-Charger", ShellRegions.Middle), ("LeftGrip", ShellRegions.Back), ("RightGrip", ShellRegions.Back),
+            ("LeftShoulderBottom", ShellRegions.Back), ("RightShoulderBottom", ShellRegions.Back),
+        };
+
+        /// <summary>The region of a part with a color of its own, or 0 for a
+        /// part a shell leaves alone: a gap, a seam, a lit light, the
+        /// screen.</summary>
+        internal static int RegionOfPart(string family, string part)
+        {
+            // The three dots are a key of their own on the 2026 Steam
+            // Controller and a sign on the key of the Steam Deck. The guide
+            // button's icon is the maker's sign on the 2026 controller and
+            // the DualShock 3, and on the first Steam Controller the disc
+            // below that sign. The first one's left pad carries the
+            // directions.
+            if (part == "ThreeDots") return ShellRegions.IndexOf(family == "SteamDeck" ? ShellRegions.Signs : ShellRegions.Small);
+            if (part == "SpecialIcon" && (family == "SteamController2" || family == "DS3")) return ShellRegions.IndexOf(ShellRegions.Mark);
+            if (family == "SteamController" && part.StartsWith("DPad", StringComparison.Ordinal)) return ShellRegions.IndexOf(ShellRegions.Touchpad);
+            foreach (var (name, region) in s_partRegions)
+                if (name.EndsWith('*') ? part.StartsWith(name.Substring(0, name.Length - 1), StringComparison.Ordinal) : part == name)
+                    return ShellRegions.IndexOf(region);
+            return 0;
+        }
+
+        /// <summary>Paints the parts that have a color of their own in a
+        /// shell's colors, after the class has painted the model: each part
+        /// in the color of its region, or under the side picture that names
+        /// the region. In a family without an atlas those are all of them,
+        /// and the shell has the picture of its two halves. In a family with
+        /// one they are the signs that are parts of their own. The signs
+        /// inside a part's group keep what <see cref="AttachRiderDecal"/>
+        /// gave them.</summary>
+        private void PaintParts(ShellLook look)
+        {
+            var shell = look.Shell;
+            var art = ShellAtlasMap.Of(shell.Family);
+            // The file each part was read from, which the loader knows.
+            var files = new Dictionary<Model3DGroup, string>();
+            string folder = $"3DModels.{art.Folder}.";
+            lock (s_parsedGate)
+                foreach (var (name, held) in s_parsed)
+                    if (name.IndexOf(folder, StringComparison.OrdinalIgnoreCase) is >= 0 and int at && held.TryGetTarget(out var file))
+                        files[file] = Path.GetFileNameWithoutExtension(name.Substring(at + folder.Length));
+
+            var linings = new Model3DGroup();
+            foreach (var child in model3DGroup.Children)
+            {
+                if (child is not Model3DGroup group || !s_parsedBy.TryGetValue(group, out var file) || !files.TryGetValue(file, out string part)
+                    || !DefaultMaterials.TryGetValue(group, out var own)) continue;
+                // A part with a picture beside an atlas has the atlas, which
+                // is the shell's already, or a print of its own.
+                var plain = PlainColorOf(own);
+                if (plain == null && art.Body != null) continue;
+                Color color = plain ?? art.Own;
+                int region = RegionOfPart(shell.Family, part);
+                var given = ShellRegions.ColorOf(shell, region);
+                if (art.Body == null)
+                {
+                    bool isNamed = given != null || ShellComposer.LiesOn(shell.Front, region) || ShellComposer.LiesOn(shell.Back, region);
+                    // Through the gaps of the back one looks at the rear of
+                    // the touchpads, which stays as dark as it was.
+                    if (isNamed && region == ShellRegions.IndexOfTouchpad) AddLinings(linings, group, own);
+                    // The glossy field of the first Steam Controller stays
+                    // as it is until the shell says what lies there.
+                    bool isCase = art.IsCase(part) && (part != ShellAtlasMap.GlossyField || isNamed);
+                    // What one sees through, as a clear cap, takes no
+                    // picture, and the back's small parts keep its color.
+                    bool canLie = color.A == 255 && (region != ShellRegions.IndexOfBack || art.Rear != null && Array.IndexOf(art.Rear, part) >= 0);
+                    var halves = isCase ? look.Halves : canLie ? look.On(region, color) : default;
+                    if (halves.Material != null)
+                    {
+                        LayHalves(group, ShellAtlasMap.FrameOf(shell.Family), 0.5 / halves.Width);
+                        PaintBelowSigns(group, halves.Material, isCase ? look.Inside : null);
+                        continue;
+                    }
+                }
+                if (given is not { } wanted) continue;
+                var painted = Recolored(own, wanted);
+                // A part that shines by itself, as a clear cap does, is not
+                // given a second highlight, and a sign beside an atlas
+                // shines as little as one in it.
+                PaintBelowSigns(group, own is DiffuseMaterial && art.Body == null ? ShellLook.Shine(painted, shell.Gloss) : painted);
+            }
+            if (linings.Children.Count > 0) model3DGroup.Children.Add(linings);
+
+            void PaintBelowSigns(Model3DGroup group, Material material, Material inside = null)
+            {
+                foreach (var child in group.Children)
+                    if (child is GeometryModel3D geo && !RiderDecals.Contains(geo))
+                    {
+                        geo.Material = material;
+                        geo.BackMaterial = inside ?? material;
+                    }
+                DefaultMaterials[group] = material;
+            }
+        }
+
+        /// <summary>Lays a sheet close behind a part, in the material the
+        /// part had before a shell painted it: the part's own ground that
+        /// looks to the back, or all of it for a part that is no more than a
+        /// sheet. It is no part of the group, so a highlight and the touch
+        /// surface do not know it.</summary>
+        private void AddLinings(Model3DGroup linings, Model3DGroup group, Material own)
+        {
+            // How much of its direction a triangle has to look to the front or
+            // the back, and how far behind its part the sheet lies, in
+            // millimeters.
+            const double clear = 0.35, behind = 0.3;
+            foreach (var child in group.Children)
+            {
+                if (child is not GeometryModel3D { Geometry: MeshGeometry3D mesh } geometry || RiderDecals.Contains(geometry)) continue;
+                var positions = new Point3D[mesh.Positions.Count];
+                mesh.Positions.CopyTo(positions, 0);
+                var indices = new int[mesh.TriangleIndices.Count];
+                mesh.TriangleIndices.CopyTo(indices, 0);
+                Int32Collection Looking(int way)
+                {
+                    var found = new Int32Collection();
+                    for (int i = 0; i + 2 < indices.Length; i += 3)
+                    {
+                        Point3D a = positions[indices[i]];
+                        var look = Vector3D.CrossProduct(positions[indices[i + 1]] - a, positions[indices[i + 2]] - a);
+                        if (way * look.Y <= clear * look.Length) continue;
+                        for (int k = 0; k < 3; k++) found.Add(indices[i + k]);
+                    }
+                    return found;
+                }
+                var rear = Looking(1);
+                if (rear.Count == 0) rear = Looking(-1);
+                for (int v = 0; v < positions.Length; v++) positions[v].Y += behind;
+                var sheet = new MeshGeometry3D { Positions = new Point3DCollection(positions), Normals = mesh.Normals, TriangleIndices = rear };
+                sheet.Freeze();
+                linings.Children.Add(new GeometryModel3D(sheet, own) { BackMaterial = own, Transform = geometry.Transform });
+            }
+        }
+
+        /// <summary>The color of a material without a picture, also below a
+        /// highlight, or null for one with a picture.</summary>
+        private static Color? PlainColorOf(Material material)
+            => (material is MaterialGroup { Children: { Count: > 0 } layers } ? layers[0] : material)
+                is DiffuseMaterial { Brush: SolidColorBrush brush } ? brush.Color : null;
+
+        /// <summary>A material in another color. It stays as clear as it
+        /// was, and a highlight over it stays.</summary>
+        private static Material Recolored(Material own, Color color)
+        {
+            Material Plain(DiffuseMaterial layer)
+            {
+                var given = color;
+                if (layer?.Brush is SolidColorBrush old) given.A = old.Color.A;
+                var brush = new SolidColorBrush(given);
+                brush.Freeze();
+                var plain = new DiffuseMaterial(brush);
+                plain.Freeze();
+                return plain;
+            }
+            if (own is not MaterialGroup layers) return Plain(own as DiffuseMaterial);
+            var made = new MaterialGroup();
+            foreach (var layer in layers.Children) made.Children.Add(layer is DiffuseMaterial diffuse ? Plain(diffuse) : layer);
+            made.Freeze();
+            return made;
+        }
+
+        /// <summary>Gives a part the coordinates of a picture of its two
+        /// halves. The meshes are shared with other models, so the group
+        /// gets others. A sign inside the group keeps its mesh.</summary>
+        private void LayHalves(Model3DGroup group, Rect3D frame, double inside)
+        {
+            foreach (var child in group.Children)
+                if (child is GeometryModel3D { Geometry: MeshGeometry3D mesh } geometry && !RiderDecals.Contains(geometry))
+                    geometry.Geometry = Laid(mesh, frame, inside);
+        }
+
+        /// <summary>Each mesh with the coordinates of a picture of two
+        /// halves, by how far inside its half a corner stays, kept while the
+        /// mesh is.</summary>
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<MeshGeometry3D, Dictionary<double, WeakReference<MeshGeometry3D>>> s_laid = new();
+
+        /// <summary>Makes the meshes of a family's shell for the picture of
+        /// its two halves ahead of the model, on the thread that puts the
+        /// look together. Whoever holds the result finds them made in
+        /// <see cref="LayHalves"/>.</summary>
+        internal static object LayShell(string family, int width)
+        {
+            var art = ShellAtlasMap.Of(family);
+            var frame = ShellAtlasMap.FrameOf(family);
+            var held = new List<object>();
+            foreach (string part in MeshNames(art.Folder))
+                if (art.IsCase(part) && MeshesOf(art.Folder, part) is { } group)
+                {
+                    // The file as it was read, which the model asks for next.
+                    held.Add(s_parsedBy.TryGetValue(group, out var file) ? file : group);
+                    foreach (var child in group.Children)
+                        if (child is GeometryModel3D { Geometry: MeshGeometry3D mesh }) held.Add(Laid(mesh, frame, 0.5 / width));
+                }
+            return held;
+        }
+
+        /// <summary>A mesh with the coordinates of a picture of two halves: a
+        /// triangle of the front lies in the left half, by its place in the
+        /// frame, and one of the back in the right half, from right to left.
+        /// Frozen, and made once for as long as something holds
+        /// it.</summary>
+        private static MeshGeometry3D Laid(MeshGeometry3D mesh, Rect3D frame, double inside)
+        {
+            var kept = s_laid.GetOrCreateValue(mesh);
+            lock (kept)
+            {
+                if (kept.TryGetValue(inside, out var held) && held.TryGetTarget(out var known)) return known;
+                var made = Lay(mesh, frame, inside);
+                kept[inside] = new WeakReference<MeshGeometry3D>(made);
+                return made;
+            }
+        }
+
+        private static MeshGeometry3D Lay(MeshGeometry3D mesh, Rect3D frame, double inside)
+        {
+            // Plain arrays: a collection of WPF's checks its thread and its
+            // state at every element.
+            var positions = ToArray(mesh.Positions);
+            var normals = mesh.Normals is { } given && given.Count == positions.Length ? ToArray(given) : null;
+            var indices = ToArray(mesh.TriangleIndices);
+            bool[] back = SidesOf(ref positions, ref normals, ref indices);
+
+            // A corner that both halves use is there twice.
+            var places = new List<Point3D>(positions.Length);
+            var turned = new List<Vector3D>(positions.Length);
+            var layout = new List<Point>(positions.Length);
+            var corners = new int[indices.Length];
+            var seen = new int[2 * positions.Length];
+            for (int i = 0; i < indices.Length; i++)
+            {
+                int at = indices[i], side = back[i / 3] ? 1 : 0;
+                int index = seen[2 * at + side] - 1;
+                if (index < 0)
+                {
+                    index = places.Count;
+                    seen[2 * at + side] = index + 1;
+                    places.Add(positions[at]);
+                    if (normals != null) turned.Add(normals[at]);
+                    double across = Math.Clamp((positions[at].X - frame.X) / frame.SizeX, 0, 1) / 2;
+                    // Half a texel inside its half, where no color of the
+                    // other one is mixed in.
+                    double u = side == 1 ? Math.Clamp(1 - across, 0.5 + inside, 1 - inside) : Math.Clamp(across, inside, 0.5 - inside);
+                    layout.Add(new Point(u, Math.Clamp((frame.Z + frame.SizeZ - positions[at].Z) / frame.SizeZ, 0, 1)));
+                }
+                corners[i] = index;
+            }
+            var made = new MeshGeometry3D
+            {
+                Positions = new Point3DCollection(places),
+                TextureCoordinates = new PointCollection(layout),
+                TriangleIndices = new Int32Collection(corners),
+            };
+            if (normals != null) made.Normals = new Vector3DCollection(turned);
+            made.Freeze();
+            return made;
+
+            static T[] ToArray<T>(ICollection<T> from)
+            {
+                var to = new T[from.Count];
+                from.CopyTo(to, 0);
+                return to;
+            }
+        }
+
+        /// <summary>Whether each triangle belongs to the back half. The
+        /// creases of a body cut it into panels, and a panel belongs to one
+        /// half as a whole: the half it looks to, or, when it looks to
+        /// neither or to both, the one of the panels it borders on the most.
+        /// Such a panel is the wall of a screw's hole or of the seam, or a
+        /// well for a trigger. So the border between the halves runs in the
+        /// seam of the real controller, and no wall has streaks of the other
+        /// half's color. A panel that looks both ways and is a large part of
+        /// the body is one whose halves run into each other without a crease.
+        /// There the border is the line in which the surface turns to the
+        /// back (<see cref="TurnOf"/>), and a triangle that the line crosses
+        /// is cut in it: the arrays then hold the pieces.</summary>
+        internal static bool[] SidesOf(ref Point3D[] positions, ref Vector3D[] normals, ref int[] indices)
+        {
+            // The cosine of a crease's angle, 45 degrees. How much of its
+            // direction a triangle has to look to the front or the back. How
+            // many times one side of a panel must outweigh the other. The
+            // share of the whole that is a large part. The share of the other
+            // border from which on a pocket between the halves belongs to the
+            // back: one sees it through a gap, in the shade. The share of the
+            // whole from which on ground counts for the line between halves
+            // that run into each other.
+            const double crease = 0.7071, clear = 0.35, outweighs = 10, large = 0.1, even = 0.8, piece = 0.01;
+            const byte none = 0, front = 1, rear = 2, both = 3;
+
+            var back = new bool[indices.Length / 3];
+            var looks = new Vector3D[back.Length];
+            // Corners at one place are one.
+            var places = new Dictionary<Point3D, int>(positions.Length);
+            var corner = new int[positions.Length];
+            for (int v = 0; v < corner.Length; v++)
+                corner[v] = places.TryGetValue(positions[v], out int first) ? first : places[positions[v]] = v;
+
+            // The panels: triangles that meet at an edge without a crease.
+            var lead = new int[back.Length];
+            for (int t = 0; t < lead.Length; t++) lead[t] = t;
+            int Panel(int t)
+            {
+                while (lead[t] != t) t = lead[t] = lead[lead[t]];
+                return t;
+            }
+            var open = new Dictionary<long, int>(indices.Length / 2);
+            var smooth = new List<(int One, int Other)>();
+            var creases = new List<(int One, int Other, double Length)>();
+            var sizes = new double[back.Length];
+            var area = new double[back.Length];
+            var ahead = new double[back.Length];
+            var behind = new double[back.Length];
+            double whole = 0;
+            for (int t = 0; t < back.Length; t++)
+            {
+                Point3D a = positions[indices[3 * t]], b = positions[indices[3 * t + 1]], c = positions[indices[3 * t + 2]];
+                var look = Vector3D.CrossProduct(b - a, c - a);
+                double size = look.Length;
+                back[t] = look.Y > 0;
+                whole += area[t] = sizes[t] = size;
+                if (size > 0) looks[t] = look / size;
+                if (looks[t].Y > clear) behind[t] = size;
+                else if (looks[t].Y < -clear) ahead[t] = size;
+                for (int k = 0; k < 3; k++)
+                {
+                    int from = corner[indices[3 * t + k]], to = corner[indices[3 * t + (k + 1) % 3]];
+                    long edge = from < to ? (long)from << 32 | (uint)to : (long)to << 32 | (uint)from;
+                    if (!open.Remove(edge, out int other)) open[edge] = t;
+                    else if (Vector3D.DotProduct(looks[t], looks[other]) <= crease) creases.Add((t, other, (positions[from] - positions[to]).Length));
+                    else
+                    {
+                        lead[Panel(t)] = Panel(other);
+                        smooth.Add((t, other));
+                    }
+                }
+            }
+
+            for (int t = 0; t < back.Length; t++)
+                if (Panel(t) is var panel && panel != t)
+                {
+                    area[panel] += area[t];
+                    ahead[panel] += ahead[t];
+                    behind[panel] += behind[t];
+                }
+            var side = new byte[back.Length];
+            for (int t = 0; t < back.Length; t++)
+                if (lead[t] == t)
+                    side[t] = ahead[t] > outweighs * behind[t] ? front : behind[t] > outweighs * ahead[t] ? rear
+                        : area[t] >= large * whole ? both : none;
+
+            // Halves that run into each other.
+            double[] turn = null;
+            if (Array.IndexOf(side, both) >= 0)
+            {
+                for (int t = 0; t < back.Length; t++)
+                    if (side[Panel(t)] != both) sizes[t] = 0;
+                turn = TurnOf(positions, normals, indices, corner, looks, sizes, smooth, piece * whole);
+                for (int t = 0; t < back.Length; t++)
+                    if (side[Panel(t)] == both)
+                        back[t] = turn[indices[3 * t]] + turn[indices[3 * t + 1]] + turn[indices[3 * t + 2]] > 0;
+            }
+
+            // The other panels, from the decided ones on.
+            var lengths = new Dictionary<int, (double Front, double Rear)>();
+            do
+            {
+                lengths.Clear();
+                foreach (var (one, other, length) in creases)
+                {
+                    Border(one, other, length);
+                    Border(other, one, length);
+                }
+                foreach (var (panel, (ofFront, ofRear)) in lengths) side[panel] = ofRear >= even * ofFront ? rear : front;
+            }
+            while (lengths.Count > 0);
+
+            void Border(int wall, int beside, double length)
+            {
+                int panel = Panel(wall);
+                byte known = side[Panel(beside)];
+                if (side[panel] != none || known == none) return;
+                lengths.TryGetValue(panel, out var sum);
+                if (known == rear || known == both && back[beside]) sum.Rear += length;
+                else sum.Front += length;
+                lengths[panel] = sum;
+            }
+
+            for (int t = 0; t < back.Length; t++)
+                if (side[Panel(t)] is front or rear) back[t] = side[Panel(t)] == rear;
+            if (turn == null) return back;
+
+            // The triangles that the line crosses, in three pieces.
+            var points = new List<Point3D>(positions);
+            var turned = normals == null ? null : new List<Vector3D>(normals);
+            var corners = new List<int>(indices.Length);
+            var sides = new List<bool>(back.Length);
+            var cuts = new Dictionary<long, int>();
+            for (int t = 0; t < back.Length; t++)
+            {
+                int i = indices[3 * t], j = indices[3 * t + 1], k = indices[3 * t + 2];
+                bool first = InBack(i), second = InBack(j), third = InBack(k);
+                if (side[Panel(t)] != both || first == second && second == third)
+                {
+                    Add(i, j, k, back[t]);
+                    continue;
+                }
+                // The corner that is alone in its half comes first.
+                if (first == third) (i, j, k) = (j, k, i);
+                else if (first == second) (i, j, k) = (k, i, j);
+                int one = Cut(i, j), other = Cut(i, k);
+                Add(i, one, other, InBack(i));
+                Add(one, j, k, !InBack(i));
+                Add(one, k, other, !InBack(i));
+            }
+            positions = points.ToArray();
+            normals = turned?.ToArray();
+            indices = corners.ToArray();
+            return sides.ToArray();
+
+            bool InBack(int v) => turn[v] > 0;
+            void Add(int i, int j, int k, bool ofBack)
+            {
+                corners.Add(i);
+                corners.Add(j);
+                corners.Add(k);
+                sides.Add(ofBack);
+            }
+            int Cut(int from, int to)
+            {
+                // The same way around from both triangles, for the same place.
+                if (corner[from] > corner[to]) (from, to) = (to, from);
+                long edge = (long)from << 32 | (uint)to;
+                if (cuts.TryGetValue(edge, out int made)) return made;
+                double at = turn[from] / (turn[from] - turn[to]);
+                points.Add(points[from] + at * (points[to] - points[from]));
+                if (turned != null)
+                {
+                    var normal = turned[from] + at * (turned[to] - turned[from]);
+                    if (normal.Length > 0) normal.Normalize();
+                    turned.Add(normal);
+                }
+                return cuts[edge] = points.Count - 1;
+            }
+        }
+
+        /// <summary>Where the halves of a body meet that run into each other:
+        /// less than nothing at a corner of the front half, more at one of the
+        /// back half, and nothing in the line between them. The ground falls
+        /// into large pieces that look to one side, and small ground between
+        /// them, which stands upright or is the wall of a slot or a screw's
+        /// hole. A large piece is the front's when it looks to the front and
+        /// lies in the front half of the depth. Every other one is the
+        /// back's, the inner sides of both shells too: they are seen from
+        /// behind alone, through the gaps around the battery's cover and the
+        /// bumpers. Small ground is of the half that it touches. Where it
+        /// touches both or none, its depth says it: the upright side of the
+        /// Steam Deck with the vents is the front's. At the corners that
+        /// both halves touch the normals of the mesh say how far the surface
+        /// has turned, so the line is as smooth as the body.</summary>
+        /// <param name="corner">The first corner at the place of each.</param>
+        /// <param name="sizes">The size of each triangle of the body, and
+        /// zero for a triangle that belongs to another panel.</param>
+        /// <param name="smooth">The triangles that meet at an edge without a
+        /// crease.</param>
+        /// <param name="large">The size of a large piece.</param>
+        private static double[] TurnOf(Point3D[] positions, Vector3D[] normals, int[] indices, int[] corner,
+            Vector3D[] looks, double[] sizes, List<(int One, int Other)> smooth, double large)
+        {
+            // How much of its direction ground that is not upright looks to
+            // one side, which is more than the ripples of these meshes have.
+            // How far from the line a corner is that touches one half alone.
+            const double upright = 0.06, least = 0.01;
+
+            var ground = new int[sizes.Length];
+            for (int t = 0; t < ground.Length; t++) ground[t] = t;
+            int Ground(int t)
+            {
+                while (ground[t] != t) t = ground[t] = ground[ground[t]];
+                return t;
+            }
+            int Way(int t) => looks[t].Y > upright ? 1 : looks[t].Y < -upright ? -1 : 0;
+            foreach (var (one, other) in smooth)
+                if (Way(one) == Way(other)) ground[Ground(one)] = Ground(other);
+            var area = new double[sizes.Length];
+            for (int t = 0; t < sizes.Length; t++) area[Ground(t)] += sizes[t];
+            var isLarge = new bool[sizes.Length];
+            for (int t = 0; t < sizes.Length; t++) isLarge[t] = Way(t) != 0 && area[Ground(t)] >= large;
+            foreach (var (one, other) in smooth)
+                if (!isLarge[one] && !isLarge[other]) ground[Ground(one)] = Ground(other);
+
+            // The depth each ground lies in, as the sum over its corners.
+            var depth = new double[sizes.Length];
+            var weight = new double[sizes.Length];
+            double ahead = double.MaxValue, behind = double.MinValue;
+            for (int i = 0; i < indices.Length; i++)
+            {
+                if (sizes[i / 3] == 0) continue;
+                double y = positions[indices[i]].Y;
+                ahead = Math.Min(ahead, y);
+                behind = Math.Max(behind, y);
+                depth[Ground(i / 3)] += y * sizes[i / 3];
+                weight[Ground(i / 3)] += sizes[i / 3];
+            }
+            bool LiesBehind(int one) => depth[one] / weight[one] > (ahead + behind) / 2;
+
+            // What the small ground touches, at the places of its corners.
+            var ofFront = new bool[positions.Length];
+            var ofBack = new bool[positions.Length];
+            for (int i = 0; i < indices.Length; i++)
+            {
+                if (sizes[i / 3] == 0 || !isLarge[i / 3]) continue;
+                bool isBack = Way(i / 3) > 0 || LiesBehind(Ground(i / 3));
+                (isBack ? ofBack : ofFront)[corner[indices[i]]] = true;
+            }
+            var byFront = new bool[sizes.Length];
+            var byBack = new bool[sizes.Length];
+            for (int i = 0; i < indices.Length; i++)
+            {
+                if (sizes[i / 3] == 0 || isLarge[i / 3]) continue;
+                byFront[Ground(i / 3)] |= ofFront[corner[indices[i]]];
+                byBack[Ground(i / 3)] |= ofBack[corner[indices[i]]];
+            }
+            for (int i = 0; i < indices.Length; i++)
+            {
+                if (sizes[i / 3] == 0 || isLarge[i / 3]) continue;
+                int one = Ground(i / 3);
+                bool isBack = byFront[one] == byBack[one] ? LiesBehind(one) : byBack[one];
+                (isBack ? ofBack : ofFront)[corner[indices[i]]] = true;
+            }
+
+            var turn = new double[positions.Length];
+            for (int v = 0; v < turn.Length; v++)
+            {
+                turn[v] = (normals == null ? 0 : normals[v].Y) - upright;
+                if (!ofBack[corner[v]]) turn[v] = Math.Min(turn[v], -least);
+                else if (!ofFront[corner[v]]) turn[v] = Math.Max(turn[v], least);
+            }
+            return turn;
         }
 
         /// <summary>Paint every part registered under a pad-setting name,

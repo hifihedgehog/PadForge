@@ -20,3 +20,7 @@ PadForge.App/Resources/BthPS3/BthPS3PSM/*.inf -text
 # SBC test vectors and their decoded PCM are raw bytes. Any CR or LF in
 # them is data, so git never converts them.
 PadForge.Tests/TestData/Sbc/* binary
+
+# A shell file is a zip, or JSON alone. tools/gen_shells.py --check compares
+# its bytes with what the folders in tools/shells say, so git never converts one.
+*.pfshell -text

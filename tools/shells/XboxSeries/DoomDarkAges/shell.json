@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "DOOM: The Dark Ages",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with id Software and Bethesda, 2025. DOOM and its marks belong to id Software.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#6E8A47",
+    "back": "#595A5C",
+    "grips": "#8A755B",
+    "middle": "#5E5F61",
+    "small": "#626365",
+    "guide": "#8A8C8E",
+    "mark": "#FFFFFF",
+    "signs": "#2A2B2C",
+    "backsigns": "#4B4C4E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

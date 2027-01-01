@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Lunar Shift",
+  "author": "PadForge",
+  "credits": "Design, name and marks: Microsoft, Xbox Wireless Controller Lunar Shift Special Edition, 2022.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#A9A493",
+    "grips": "#4A4C4B",
+    "back": "#2A2A2E",
+    "middle": "#E1E5EE",
+    "bumpers": "#DDE2EB",
+    "triggers": "#D9DEE7",
+    "sticks": "#898E91",
+    "dpad": "#C3C7D0",
+    "buttons": "#D3D6DE",
+    "letters": "#8E9196",
+    "small": "#D3D6DE",
+    "guide": "#C6C7C9",
+    "signs": "#8D9095",
+    "backsigns": "#1E1E21"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

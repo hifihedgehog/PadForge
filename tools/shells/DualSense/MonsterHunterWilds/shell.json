@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Monster Hunter Wilds",
+  "author": "PadForge",
+  "credits": "Design and marks: Sony Interactive Entertainment and Capcom. Limited edition of 2025, sold in Japan and Asia.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#B31035",
+    "back": "#B31035",
+    "touchpad": "#B31035",
+    "middle": "#23282F",
+    "buttons": "#A90F31",
+    "dpad": "#AB0F32",
+    "sticks": "#2B2F36",
+    "rings": "#1B1E23",
+    "bumpers": "#22272E",
+    "triggers": "#22272E",
+    "small": "#8E0A24",
+    "guide": "#14171B",
+    "letters": "#F4B4B2",
+    "signs": "#F0B0B0",
+    "arrows": "#F4B4B2",
+    "mark": "#33454F",
+    "backsigns": "#F0B0B0",
+    "mute": "#34383B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

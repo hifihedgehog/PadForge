@@ -1,0 +1,5 @@
+https://blog.playstation.com/tachyon/2015/03/BatmanBundle3.jpg Sony's straight front photo, 640 x 422
+https://blog.playstation.com/tachyon/2015/03/BatmanBundle4.jpg side and rear edge, shows that the rear shell is black
+https://blog.playstation.com/2015/03/31/announcing-the-limited-edition-batman-arkham-knight-ps4-bundle/ Sony's announcement
+How the picture was made: Colors only, measured on the photo. No pixel of a photo is in it.
+The small dark holes of the first touchpad are drawn in layout.png, 37 in a row and 17 rows, as on the photo.

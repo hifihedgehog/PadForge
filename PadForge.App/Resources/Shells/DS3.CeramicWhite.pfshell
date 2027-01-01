@@ -1,0 +1,15 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Ceramic White",
+  "author": "PadForge",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#DCDDE1",
+    "back": "#DCDDE1",
+    "guide": "#D0D3D8",
+    "signs": "#8A8E98",
+    "mark": "#9A9DA4",
+    "backsigns": "#1467AE"
+  }
+}

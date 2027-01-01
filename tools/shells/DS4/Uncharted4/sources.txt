@@ -1,0 +1,6 @@
+https://media.gamestop.com/i/gamestop/10128566/Sony-DualShock-4-Wireless-Controller-Uncharted-4 Sony's straight front photo, 2560 pixels, colors are measured on it
+https://www.flickr.com/photos/playstationblog/24503101010 Sony's photo from above and behind, black rear, L1 and L2
+https://www.flickr.com/photos/playstationblogeurope/24717693271 Sony's photo of the console with the controller
+https://blog.playstation.com/2016/02/04/limited-edition-uncharted-4-ps4-bundle-out-april-26th/ the announcement
+How the art was made: this controller has no picture, only colors measured on the photo.
+The small dark holes of the first touchpad are drawn in layout.png, 37 in a row and 17 rows, as on the photo.

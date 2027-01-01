@@ -12,6 +12,7 @@
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -46,28 +47,31 @@ namespace PadForge.Models3D
         private static string Validate(string appearance)
             => System.Array.IndexOf(AppearanceIds, appearance) >= 0 ? appearance : AppearanceIds[0];
 
-        public ControllerModelDualSense(string appearance = "White")
-            : this(Validate(appearance), "DualSense") { }
+        public ControllerModelDualSense(string appearance = "White", ShellLook shell = null)
+            : this(Validate(appearance), "DualSense", shell) { }
 
         /// <summary>Family-scoped constructor. The DualSense Edge is
         /// its OWN family (its profiles must always get the Edge mesh,
         /// never a plain DualSense), and reuses this body wholesale.</summary>
-        protected ControllerModelDualSense(string appearance, string family)
-            : base($"{family}.{appearance}")
+        protected ControllerModelDualSense(string appearance, string family, ShellLook shell)
+            : base($"{family}.{appearance}", null, shell)
         {
             var MaterialBody = LoadTexturedMaterial("Body.png");
             // The Transparent part is the clear plastic: the face-button
             // domes over the glyph plates, the lightbar, and the mic bar.
-            // White ships a dedicated translucent atlas (alpha from the
-            // source opacity map); a colorway whose trim merged into the
-            // body mesh samples the body atlas at 30% opacity instead.
+            // Every colorway ships a translucent atlas of its own. One
+            // without would sample the body atlas at 30% opacity, which
+            // lays gray over the keys.
             // Clear plastic needs a highlight to read as clear plastic:
             // flat diffuse alone left the d-pad and face-button domes
             // barely there. Keep the ungloss'd material for the highlight
             // fallback below, which reads a DiffuseMaterial brush.
             var MaterialTransparentFlat = TryLoadTexturedMaterial("Transparent.png")
                 ?? LoadTexturedMaterial("Body.png", 0.30);
-            var MaterialTransparent = AddGloss(MaterialTransparentFlat, 0.60, 40.0);
+            // The highlight is weak: a key's cover is flat, so the light from
+            // the reader lights all of it at once, and at 0.60 it washed the
+            // symbols and the arrows below it out.
+            var MaterialTransparent = AddGloss(MaterialTransparentFlat, 0.14, 40.0);
             var MaterialDecal = LoadTexturedMaterial("Decal.png");
 
             // ── Rotation points (from the exported part bounds: stick
@@ -154,13 +158,15 @@ namespace PadForge.Models3D
             }
             // The Edge's stick modules include a FIXED housing that must
             // not swing with deflection, so it ships as its own static
-            // part carrying the module atlas.
+            // part carrying the module atlas. The rings around the real
+            // sticks are glossy black.
+            var MaterialHousing = AddGloss(MaterialStick, 0.70, 90.0);
             foreach (var housing in new[] { "StickHousingL.obj", "StickHousingR.obj" })
             {
                 var hg = TryLoadModel(housing);
                 if (hg == null) continue;
-                ApplyMaterial(hg, MaterialStick);
-                DefaultMaterials[hg] = MaterialStick;
+                ApplyMaterial(hg, MaterialHousing);
+                DefaultMaterials[hg] = MaterialHousing;
                 model3DGroup.Children.Add(hg);
             }
             // The Fn buttons came out of the stick housings, so their

@@ -1,0 +1,872 @@
+{
+  "XboxSeries": [
+    {
+      "id": "Aniimo",
+      "name": "Aniimo",
+      "edition": true
+    },
+    {
+      "id": "Anniversary20",
+      "name": "20th Anniversary",
+      "edition": true
+    },
+    {
+      "id": "AquaShift",
+      "name": "Aqua Shift"
+    },
+    {
+      "id": "ArcticCamo",
+      "name": "Arctic Camo"
+    },
+    {
+      "id": "ArmedForces",
+      "name": "Armed Forces"
+    },
+    {
+      "id": "AstralPurple",
+      "name": "Astral Purple"
+    },
+    {
+      "id": "BlazeCamo",
+      "name": "Blaze Camo"
+    },
+    {
+      "id": "BloodOfDawnwalker",
+      "name": "The Blood of Dawnwalker",
+      "edition": true
+    },
+    {
+      "id": "Blue",
+      "name": "Blue"
+    },
+    {
+      "id": "CallOfDutyModernWarfare4",
+      "name": "Call of Duty: Modern Warfare 4",
+      "edition": true
+    },
+    {
+      "id": "CombatTech",
+      "name": "Combat Tech"
+    },
+    {
+      "id": "CopperShadow",
+      "name": "Copper Shadow"
+    },
+    {
+      "id": "CovertForces",
+      "name": "Covert Forces"
+    },
+    {
+      "id": "CyberVapor",
+      "name": "Cyber Vapor"
+    },
+    {
+      "id": "Cyberpunk2077",
+      "name": "Cyberpunk 2077",
+      "edition": true
+    },
+    {
+      "id": "DawnShadow",
+      "name": "Dawn Shadow"
+    },
+    {
+      "id": "DayOne2013",
+      "name": "Day One 2013",
+      "edition": true
+    },
+    {
+      "id": "DeepBlue",
+      "name": "Deep Blue"
+    },
+    {
+      "id": "DoomDarkAges",
+      "name": "DOOM: The Dark Ages",
+      "edition": true
+    },
+    {
+      "id": "DreamVapor",
+      "name": "Dream Vapor"
+    },
+    {
+      "id": "DreamVaporDesignLab",
+      "name": "Dream Vapor (Design Lab)"
+    },
+    {
+      "id": "DuskShadow",
+      "name": "Dusk Shadow"
+    },
+    {
+      "id": "ElectricVapor",
+      "name": "Electric Vapor"
+    },
+    {
+      "id": "FalloutPipBoy",
+      "name": "Fallout Pip-Boy",
+      "edition": true
+    },
+    {
+      "id": "FireVapor",
+      "name": "Fire Vapor"
+    },
+    {
+      "id": "FireVaporDesignLab",
+      "name": "Fire Vapor (Design Lab)"
+    },
+    {
+      "id": "ForestCamo",
+      "name": "Forest Camo"
+    },
+    {
+      "id": "ForzaHorizon5",
+      "name": "Forza Horizon 5",
+      "edition": true
+    },
+    {
+      "id": "ForzaHorizon6",
+      "name": "Forza Horizon 6",
+      "edition": true
+    },
+    {
+      "id": "Gears5KaitDiaz",
+      "name": "Gears 5 Kait Diaz",
+      "edition": true
+    },
+    {
+      "id": "GearsOfWarEDay",
+      "name": "Gears of War: E-Day",
+      "edition": true
+    },
+    {
+      "id": "GearsOfWarEDayDesignLab",
+      "name": "Gears of War: E-Day (Design Lab)",
+      "edition": true
+    },
+    {
+      "id": "GhostCipher",
+      "name": "Ghost Cipher"
+    },
+    {
+      "id": "GoldShadow",
+      "name": "Gold Shadow"
+    },
+    {
+      "id": "GoonSquad",
+      "name": "Space Jam: Goon Squad",
+      "edition": true
+    },
+    {
+      "id": "GrayAndBlue",
+      "name": "Gray and Blue"
+    },
+    {
+      "id": "GrayAndGreen",
+      "name": "Gray and Green"
+    },
+    {
+      "id": "GreenAndOrange",
+      "name": "Green and Orange"
+    },
+    {
+      "id": "Halo5MasterChief",
+      "name": "Halo 5 Master Chief",
+      "edition": true
+    },
+    {
+      "id": "Halo5SpartanLocke",
+      "name": "Halo 5 Spartan Locke",
+      "edition": true
+    },
+    {
+      "id": "HeartBreaker",
+      "name": "Heart Breaker"
+    },
+    {
+      "id": "IceBreaker",
+      "name": "Ice Breaker"
+    },
+    {
+      "id": "LaunchTeam2013",
+      "name": "Launch Team 2013",
+      "edition": true
+    },
+    {
+      "id": "LunarNewYear",
+      "name": "Lunar New Year",
+      "edition": true
+    },
+    {
+      "id": "LunarShift",
+      "name": "Lunar Shift"
+    },
+    {
+      "id": "LunarWhite",
+      "name": "Lunar White"
+    },
+    {
+      "id": "MilitaryGreen",
+      "name": "Military Green"
+    },
+    {
+      "id": "MinecraftCreeper",
+      "name": "Minecraft Creeper",
+      "edition": true
+    },
+    {
+      "id": "MinecraftPig",
+      "name": "Minecraft Pig",
+      "edition": true
+    },
+    {
+      "id": "MineralCamo",
+      "name": "Mineral Camo"
+    },
+    {
+      "id": "NightOpsCamo",
+      "name": "Night Ops Camo"
+    },
+    {
+      "id": "NocturnalVapor",
+      "name": "Nocturnal Vapor"
+    },
+    {
+      "id": "NocturnalVaporDesignLab",
+      "name": "Nocturnal Vapor (Design Lab)"
+    },
+    {
+      "id": "OceanShadow",
+      "name": "Ocean Shadow"
+    },
+    {
+      "id": "OuterWorlds2",
+      "name": "The Outer Worlds 2",
+      "edition": true
+    },
+    {
+      "id": "PatrolTech",
+      "name": "Patrol Tech"
+    },
+    {
+      "id": "PhantomBlack",
+      "name": "Phantom Black"
+    },
+    {
+      "id": "PhantomMagenta",
+      "name": "Phantom Magenta"
+    },
+    {
+      "id": "PhantomWhite",
+      "name": "Phantom White"
+    },
+    {
+      "id": "PorschePinkPig",
+      "name": "Porsche Pink Pig",
+      "edition": true
+    },
+    {
+      "id": "PorscheRacing1978",
+      "name": "Porsche Racing 1978",
+      "edition": true
+    },
+    {
+      "id": "PorscheSalzburg",
+      "name": "Porsche Salzburg",
+      "edition": true
+    },
+    {
+      "id": "PulseCipher",
+      "name": "Pulse Cipher"
+    },
+    {
+      "id": "ReconTech",
+      "name": "Recon Tech"
+    },
+    {
+      "id": "Red",
+      "name": "Red"
+    },
+    {
+      "id": "SandglowCamo",
+      "name": "Sandglow Camo"
+    },
+    {
+      "id": "SeaOfThieves",
+      "name": "Sea of Thieves",
+      "edition": true
+    },
+    {
+      "id": "Serververse",
+      "name": "Space Jam: Serververse",
+      "edition": true
+    },
+    {
+      "id": "SkyCipher",
+      "name": "Sky Cipher"
+    },
+    {
+      "id": "SpongeBobMovie",
+      "name": "The SpongeBob Movie",
+      "edition": true
+    },
+    {
+      "id": "SportBlue",
+      "name": "Sport Blue"
+    },
+    {
+      "id": "SportRed",
+      "name": "Sport Red"
+    },
+    {
+      "id": "SportWhite",
+      "name": "Sport White"
+    },
+    {
+      "id": "StormBreaker",
+      "name": "Storm Breaker"
+    },
+    {
+      "id": "StormGray",
+      "name": "Storm Gray"
+    },
+    {
+      "id": "StormcloudVapor",
+      "name": "Stormcloud Vapor"
+    },
+    {
+      "id": "StormcloudVaporDesignLab",
+      "name": "Stormcloud Vapor (Design Lab)"
+    },
+    {
+      "id": "SunkissedVibes",
+      "name": "OPI Sunkissed Vibes",
+      "edition": true
+    },
+    {
+      "id": "TeamSpirit",
+      "name": "Team Spirit",
+      "edition": true
+    },
+    {
+      "id": "TuneSquad",
+      "name": "Space Jam: Tune Squad",
+      "edition": true
+    },
+    {
+      "id": "VolcanoShadow",
+      "name": "Volcano Shadow"
+    },
+    {
+      "id": "WinterForces",
+      "name": "Winter Forces"
+    },
+    {
+      "id": "X25",
+      "name": "X25",
+      "edition": true
+    }
+  ],
+  "Xbox360": [
+    {
+      "id": "Black",
+      "name": "Black"
+    },
+    {
+      "id": "BlackS",
+      "name": "Black S"
+    },
+    {
+      "id": "C3PO",
+      "name": "Star Wars: C-3PO",
+      "edition": true
+    },
+    {
+      "id": "Camouflage",
+      "name": "Camouflage"
+    },
+    {
+      "id": "ChromeBlack",
+      "name": "Chrome Black"
+    },
+    {
+      "id": "ChromeBlue",
+      "name": "Chrome Blue"
+    },
+    {
+      "id": "ChromeGold",
+      "name": "Chrome Gold"
+    },
+    {
+      "id": "ChromePurple",
+      "name": "Chrome Purple"
+    },
+    {
+      "id": "ChromeRed",
+      "name": "Chrome Red"
+    },
+    {
+      "id": "ChromeSilver",
+      "name": "Chrome Silver"
+    },
+    {
+      "id": "Halo3Covenant",
+      "name": "Halo 3 Covenant Brute",
+      "edition": true
+    },
+    {
+      "id": "Halo3Spartan",
+      "name": "Halo 3 Spartan",
+      "edition": true
+    },
+    {
+      "id": "HaloReach",
+      "name": "Halo: Reach",
+      "edition": true
+    },
+    {
+      "id": "Pink",
+      "name": "Pink"
+    },
+    {
+      "id": "Red",
+      "name": "Red"
+    },
+    {
+      "id": "SilverSpecialEdition",
+      "name": "Silver"
+    }
+  ],
+  "DS3": [
+    {
+      "id": "CandyBlue",
+      "name": "Candy Blue"
+    },
+    {
+      "id": "CandyPink",
+      "name": "Candy Pink"
+    },
+    {
+      "id": "CeramicWhite",
+      "name": "Ceramic White"
+    },
+    {
+      "id": "CosmicBlue",
+      "name": "Cosmic Blue"
+    },
+    {
+      "id": "CrimsonRed",
+      "name": "Crimson Red"
+    },
+    {
+      "id": "Crystal",
+      "name": "Crystal"
+    },
+    {
+      "id": "DeepRed",
+      "name": "Deep Red"
+    },
+    {
+      "id": "GodOfWarAscension",
+      "name": "God of War: Ascension",
+      "edition": true
+    },
+    {
+      "id": "JungleGreen",
+      "name": "Jungle Green"
+    },
+    {
+      "id": "MetallicBlue",
+      "name": "Metallic Blue"
+    },
+    {
+      "id": "MetallicGold",
+      "name": "Metallic Gold"
+    },
+    {
+      "id": "MetallicGray",
+      "name": "Metallic Gray"
+    },
+    {
+      "id": "SatinSilver",
+      "name": "Satin Silver"
+    },
+    {
+      "id": "SlateGray",
+      "name": "Slate Gray"
+    },
+    {
+      "id": "UrbanCamouflage",
+      "name": "Urban Camouflage"
+    }
+  ],
+  "DS4": [
+    {
+      "id": "AlpineGreen",
+      "name": "Alpine Green"
+    },
+    {
+      "id": "BatmanArkhamKnight",
+      "name": "Batman: Arkham Knight",
+      "edition": true
+    },
+    {
+      "id": "Battlefront2",
+      "name": "Star Wars Battlefront II",
+      "edition": true
+    },
+    {
+      "id": "BerryBlue",
+      "name": "Berry Blue"
+    },
+    {
+      "id": "BlackOps3",
+      "name": "Call of Duty: Black Ops III",
+      "edition": true
+    },
+    {
+      "id": "BlueCamouflage",
+      "name": "Blue Camouflage"
+    },
+    {
+      "id": "BlueCrystal",
+      "name": "Blue Crystal"
+    },
+    {
+      "id": "CallOfDutyWWII",
+      "name": "Call of Duty: WWII",
+      "edition": true
+    },
+    {
+      "id": "Copper",
+      "name": "Copper"
+    },
+    {
+      "id": "Crystal",
+      "name": "Crystal"
+    },
+    {
+      "id": "DarthVader",
+      "name": "Star Wars Battlefront",
+      "edition": true
+    },
+    {
+      "id": "DaysOfPlay2018",
+      "name": "Days of Play",
+      "edition": true
+    },
+    {
+      "id": "DeathStranding",
+      "name": "Death Stranding",
+      "edition": true
+    },
+    {
+      "id": "Destiny2",
+      "name": "Destiny 2",
+      "edition": true
+    },
+    {
+      "id": "DragonQuestLoto",
+      "name": "Dragon Quest Loto",
+      "edition": true
+    },
+    {
+      "id": "ElectricPurple",
+      "name": "Electric Purple"
+    },
+    {
+      "id": "FinalFantasyXV",
+      "name": "Final Fantasy XV Luna",
+      "edition": true
+    },
+    {
+      "id": "GlacierWhite",
+      "name": "Glacier White"
+    },
+    {
+      "id": "GodOfWar",
+      "name": "God of War",
+      "edition": true
+    },
+    {
+      "id": "Gold",
+      "name": "Gold"
+    },
+    {
+      "id": "GranTurismoSport",
+      "name": "Gran Turismo Sport",
+      "edition": true
+    },
+    {
+      "id": "GreenCamouflage",
+      "name": "Green Camouflage"
+    },
+    {
+      "id": "IceborneBlack",
+      "name": "Monster Hunter World: Iceborne Black",
+      "edition": true
+    },
+    {
+      "id": "IceborneWhite",
+      "name": "Monster Hunter World: Iceborne White",
+      "edition": true
+    },
+    {
+      "id": "KingdomHearts3",
+      "name": "Kingdom Hearts III",
+      "edition": true
+    },
+    {
+      "id": "MetalGearSolidV",
+      "name": "Metal Gear Solid V: The Phantom Pain",
+      "edition": true
+    },
+    {
+      "id": "MidnightBlue",
+      "name": "Midnight Blue"
+    },
+    {
+      "id": "Million500",
+      "name": "500 Million",
+      "edition": true
+    },
+    {
+      "id": "MonsterHunterWorld",
+      "name": "Monster Hunter: World",
+      "edition": true
+    },
+    {
+      "id": "PlayStationFC",
+      "name": "PlayStation F.C.",
+      "edition": true
+    },
+    {
+      "id": "RedCamouflage",
+      "name": "Red Camouflage"
+    },
+    {
+      "id": "RedCrystal",
+      "name": "Red Crystal"
+    },
+    {
+      "id": "RoseGold",
+      "name": "Rose Gold"
+    },
+    {
+      "id": "Silver",
+      "name": "Silver"
+    },
+    {
+      "id": "SpiderMan",
+      "name": "Spider-Man",
+      "edition": true
+    },
+    {
+      "id": "SteelBlack",
+      "name": "Steel Black"
+    },
+    {
+      "id": "SunsetOrange",
+      "name": "Sunset Orange"
+    },
+    {
+      "id": "TheLastOfUs2",
+      "name": "The Last of Us Part II",
+      "edition": true
+    },
+    {
+      "id": "TitaniumBlue",
+      "name": "Titanium Blue"
+    },
+    {
+      "id": "Uncharted4",
+      "name": "Uncharted 4",
+      "edition": true
+    },
+    {
+      "id": "UrbanCamouflage",
+      "name": "Urban Camouflage"
+    },
+    {
+      "id": "WaveBlue",
+      "name": "Wave Blue"
+    }
+  ],
+  "DualSense": [
+    {
+      "id": "AlpineGreen",
+      "name": "Alpine Green"
+    },
+    {
+      "id": "Anniversary30th",
+      "name": "30th Anniversary",
+      "edition": true
+    },
+    {
+      "id": "AstroBot",
+      "name": "Astro Bot",
+      "edition": true
+    },
+    {
+      "id": "AstroBotJoyful",
+      "name": "Astro Bot Joyful",
+      "edition": true
+    },
+    {
+      "id": "ChromaIndigo",
+      "name": "Chroma Indigo"
+    },
+    {
+      "id": "ChromaPearl",
+      "name": "Chroma Pearl"
+    },
+    {
+      "id": "ChromaTeal",
+      "name": "Chroma Teal"
+    },
+    {
+      "id": "Concord",
+      "name": "Concord",
+      "edition": true
+    },
+    {
+      "id": "DeathStranding2",
+      "name": "Death Stranding 2: On the Beach",
+      "edition": true
+    },
+    {
+      "id": "EmeraldGreen",
+      "name": "Emerald Green"
+    },
+    {
+      "id": "FirstLight007",
+      "name": "007 First Light",
+      "edition": true
+    },
+    {
+      "id": "FlareOrange",
+      "name": "Flare Orange"
+    },
+    {
+      "id": "Fortnite",
+      "name": "Fortnite",
+      "edition": true
+    },
+    {
+      "id": "GTAVIBlack",
+      "name": "Grand Theft Auto VI Black",
+      "edition": true
+    },
+    {
+      "id": "GTAVIWhite",
+      "name": "Grand Theft Auto VI White",
+      "edition": true
+    },
+    {
+      "id": "GalacticPurple",
+      "name": "Galactic Purple"
+    },
+    {
+      "id": "GhostOfYoteiBlack",
+      "name": "Ghost of Yōtei Black",
+      "edition": true
+    },
+    {
+      "id": "GhostOfYoteiGold",
+      "name": "Ghost of Yōtei Gold",
+      "edition": true
+    },
+    {
+      "id": "GodOfWar20th",
+      "name": "God of War 20th Anniversary",
+      "edition": true
+    },
+    {
+      "id": "GodOfWarRagnarok",
+      "name": "God of War Ragnarök",
+      "edition": true
+    },
+    {
+      "id": "GranTurismo",
+      "name": "Gran Turismo",
+      "edition": true
+    },
+    {
+      "id": "GraphiteGray",
+      "name": "Graphite Gray"
+    },
+    {
+      "id": "Helldivers2",
+      "name": "HELLDIVERS 2",
+      "edition": true
+    },
+    {
+      "id": "HogwartsLegacy",
+      "name": "Hogwarts Legacy",
+      "edition": true
+    },
+    {
+      "id": "IconBlue",
+      "name": "Icon Blue"
+    },
+    {
+      "id": "LISA",
+      "name": "LISA",
+      "edition": true
+    },
+    {
+      "id": "LeBronJames",
+      "name": "LeBron James",
+      "edition": true
+    },
+    {
+      "id": "Marathon",
+      "name": "Marathon",
+      "edition": true
+    },
+    {
+      "id": "MonsterHunterWilds",
+      "name": "Monster Hunter Wilds",
+      "edition": true
+    },
+    {
+      "id": "RemixGreen",
+      "name": "Remix Green"
+    },
+    {
+      "id": "RhythmBlue",
+      "name": "Rhythm Blue"
+    },
+    {
+      "id": "StarlightBlue",
+      "name": "Starlight Blue"
+    },
+    {
+      "id": "TechnoRed",
+      "name": "Techno Red"
+    },
+    {
+      "id": "TheLastOfUs",
+      "name": "The Last of Us",
+      "edition": true
+    },
+    {
+      "id": "WolverineAdamantium",
+      "name": "Wolverine Adamantium",
+      "edition": true
+    },
+    {
+      "id": "WolverineYellow",
+      "name": "Wolverine Battle Yellow",
+      "edition": true
+    }
+  ],
+  "DualSenseEdge": [
+    {
+      "id": "Anniversary30th",
+      "name": "30th Anniversary",
+      "edition": true
+    },
+    {
+      "id": "Midnight",
+      "name": "Midnight Black"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Silver",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, Special Edition with the transforming directional pad, November 2010. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#C4C6C8",
+    "back": "#C4C6C8",
+    "middle": "#141416",
+    "buttons": "#8A8C8F",
+    "sticks": "#62676B",
+    "dpad": "#D6D8DA",
+    "bumpers": "#18181A",
+    "triggers": "#222224",
+    "small": "#C4C6C8",
+    "signs": "#77797C",
+    "letters": "#D8DADC"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad",
+      "buttons"
+    ]
+  }
+}

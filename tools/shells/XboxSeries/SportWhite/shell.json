@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Sport White",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Sport White Special Edition, sold for Xbox One from July 2018.",
+  "colors": {
+    "shell": "#EDEDED",
+    "grips": "#EDEDED",
+    "back": "#3DBB9A",
+    "middle": "#E8E8E9",
+    "bumpers": "#EBEBEC",
+    "triggers": "#E6E6E7",
+    "sticks": "#BFBFC1",
+    "dpad": "#A6A7A9",
+    "buttons": "#D0D0D1",
+    "letters": "#87878A",
+    "small": "#DEDEDF",
+    "guide": "#F2F2F2",
+    "mark": "#1B1B1C",
+    "signs": "#8F8F92",
+    "backsigns": "#2F9A7E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

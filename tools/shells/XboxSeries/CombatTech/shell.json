@@ -1,0 +1,35 @@
+{
+ "padforgeShell": 1,
+ "family": "XboxSeries",
+ "name": "Combat Tech",
+ "author": "PadForge",
+ "credits": "Design and marks by Microsoft. Combat Tech Special Edition Xbox Wireless Controller, sold for Xbox One from March 2018.",
+ "colors": {
+  "shell": "#5D5843",
+  "grips": "#5D5843",
+  "back": "#2B241D",
+  "middle": "#4A4532",
+  "bumpers": "#625D49",
+  "triggers": "#5A5541",
+  "sticks": "#565140",
+  "dpad": "#555040",
+  "buttons": "#453E2F",
+  "letters": "#19140C",
+  "small": "#5F5A48",
+  "signs": "#38331F",
+  "backsigns": "#15110D",
+  "guide": "#69634D"
+ },
+ "front": {
+  "picture": "front.png",
+  "on": [
+   "shell"
+  ]
+ },
+ "back": {
+  "picture": "back.png",
+  "on": [
+   "back"
+  ]
+ }
+}

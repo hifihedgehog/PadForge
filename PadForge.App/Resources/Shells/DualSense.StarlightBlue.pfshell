@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Starlight Blue",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#59BFF8",
+    "back": "#59BFF8",
+    "middle": "#232830",
+    "buttons": "#70C1F8",
+    "dpad": "#70C1F8",
+    "sticks": "#2A2E37",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "touchpad": "#59BFF8",
+    "small": "#59BFF8",
+    "guide": "#15181D",
+    "rings": "#1B1E24",
+    "signs": "#4F88BF",
+    "letters": "#5E94BF",
+    "mark": "#41505C",
+    "backsigns": "#447FBD",
+    "mute": "#35393C"
+  }
+}

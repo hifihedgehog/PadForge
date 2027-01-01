@@ -77,6 +77,8 @@ namespace PadForge.Tests
         {
             InputHookManager.ConsumePaused = false;                    // as while the engine evaluates
             OwnHidOutput.ResetForTests();
+            // Another test may have left a button of PadForge's output held.
+            for (int i = 0; i < 5; i++) RawInputListener.NoteOwnButton(i, down: false);
             MouseMotionConsume.ResetForTests();
             OwnHidOutput.Clock = MouseMotionConsume.Clock = () => _now;
             InputHookManager.NotedClock = () => (uint)_now;

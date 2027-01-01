@@ -12,9 +12,18 @@
 // which is the same drawing the 2D art is built from. The bumpers, the
 // triggers and the four rear buttons have no silhouette in a front view
 // and are named by their position instead.
+//
+// The CAD is the bare plastic. The printed signs and the letters engraved
+// in the bumpers and the triggers come from that drawing as well, through
+// tools/steam_controller_2026_signs.py. The solid closes the wells the
+// sticks stand in and the gaps around the trackpads and the dull buttons,
+// and the rubber on its sticks is smooth.
+// tools/steam_controller_2026_surfaces.py opens the wells and the gaps and
+// knurls the rubber.
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -38,7 +47,7 @@ namespace PadForge.Models3D
         private readonly Model3DGroup QuickAccess;
         private readonly Model3DGroup L4, L5, R4, R5;
 
-        public ControllerModelSteamController2() : base("SteamController2")
+        public ControllerModelSteamController2(ShellLook shell = null) : base("SteamController2", null, shell)
         {
             // ── Rotation points ─────────────────────────
             // Each is the mesh's own center in X and Z with its rear edge
@@ -107,6 +116,65 @@ namespace PadForge.Models3D
             model3DGroup.Children.Add(L5);
 
             PaintEverything();
+
+            // The printed signs: the letters, the Steam logo, View, Menu and
+            // the three dots. Each rides its button and shares its
+            // highlight, the arrangement the Steam Deck model uses, and
+            // comes after the paint pass, which would repaint it in the
+            // cap's color. The real pad prints all of them in one light
+            // gray, the letters included.
+            var sign = Mat("#D4D4D4");
+            AddRiderTo("ButtonA", "B1-Symbol.obj", sign);
+            AddRiderTo("ButtonB", "B2-Symbol.obj", sign);
+            AddRiderTo("ButtonX", "B3-Symbol.obj", sign);
+            AddRiderTo("ButtonY", "B4-Symbol.obj", sign);
+            AddRiderTo("ButtonGuide", "SpecialIcon.obj", sign);
+            AddRiderTo("ButtonBack", "BackIcon.obj", sign);
+            AddRiderTo("ButtonStart", "StartIcon.obj", sign);
+            AddRiderTo("ButtonQuickAccess", "ThreeDotsIcon.obj", sign);
+
+            // The letters engraved in the bumpers, the triggers and the rear
+            // buttons. This view casts no shadows, so a groove in its
+            // button's own color hardly shows. The inside of each groove is
+            // a part of its own, painted dark, the way the letters look on
+            // the real pad. It goes inside its button's group: L2 and R2
+            // turn with the trigger, and every one lights with its button.
+            var dark = Mat("#0A0A0B");
+            AttachRiderDecal(ButtonMap["LeftShoulder"][0], "L1-Symbol.obj", dark);
+            AttachRiderDecal(ButtonMap["RightShoulder"][0], "R1-Symbol.obj", dark);
+            AttachRiderDecal(LeftShoulderTrigger, "Shoulder-Left-Trigger-Symbol.obj", dark);
+            AttachRiderDecal(RightShoulderTrigger, "Shoulder-Right-Trigger-Symbol.obj", dark);
+            AttachRiderDecal(R4, "R4-Symbol.obj", dark);
+            AttachRiderDecal(L4, "L4-Symbol.obj", dark);
+            AttachRiderDecal(R5, "R5-Symbol.obj", dark);
+            AttachRiderDecal(L5, "L5-Symbol.obj", dark);
+
+            // The black plate on the back that leaves VALVE open. It is
+            // part of the shell and belongs to no button.
+            AddCosmetic("ValvePlate.obj", dark);
+
+            // The open wells the sticks stand in, the gaps around the
+            // trackpads and the dull buttons, and the small light between
+            // View and Menu, which is dark. They belong to the shell.
+            AddCosmetic("Gaps.obj", Mat("#050506"));
+        }
+
+        private void AddRiderTo(string padSettingName, string filename, Material material)
+        {
+            var rider = TryLoadModel(filename);
+            if (rider == null) return;
+            Paint(rider, material);
+            model3DGroup.Children.Add(rider);
+            if (ButtonMap.TryGetValue(padSettingName, out var list))
+                list.Add(rider);
+        }
+
+        private void AddCosmetic(string filename, Material material)
+        {
+            var group = TryLoadModel(filename);
+            if (group == null) return;
+            Paint(group, material);
+            model3DGroup.Children.Add(group);
         }
 
         /// <summary>Resting colors, calibrated against the black controllers
@@ -120,33 +188,35 @@ namespace PadForge.Models3D
         /// assumed the rig was a third as bright as it is.
         ///
         /// <para>Face buttons stay dark for the same reason as the 2015
-        /// pad. Valve prints the glyph on a black cap, and the CAD carries
-        /// no glyph mesh to color.</para></summary>
+        /// pad. Valve prints the glyph on a black cap, and the glyphs are
+        /// parts of their own, painted in the constructor.</para></summary>
         private void PaintEverything()
         {
             var body    = Mat("#202224");
             var shell   = Mat("#26272A");
-            var surface = Mat("#3A3B3D");
-            var recess  = Mat("#2E2F31");
-            var disc    = Mat("#1A1B1D");
+            var black   = Mat("#0E0F10");
+            // The knurled rubber of the sticks, a picture of the ring laid
+            // flat.
+            var knurl   = LoadTexturedMaterial("Knurl.png");
 
             Paint(MainBody, body);
-            Paint(LeftThumbRing, recess);
-            Paint(RightThumbRing, recess);
+            Paint(LeftThumbRing, knurl);
+            Paint(RightThumbRing, knurl);
             Paint(LeftShoulderTrigger, shell);
             Paint(RightShoulderTrigger, shell);
             PaintTarget("LeftShoulder", shell);
             PaintTarget("RightShoulder", shell);
-            PaintTarget("LeftTouchpadClick", surface);
-            PaintTarget("RightTouchpadClick", surface);
-            PaintTarget("LeftThumbButton", surface);
-            PaintTarget("RightThumbButton", surface);
-            foreach (var t in new[] { "DPadUp", "DPadDown", "DPadLeft", "DPadRight" })
-                PaintTarget(t, surface);
-            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY", "ButtonGuide" })
-                PaintTarget(t, disc);
-            foreach (var t in new[] { "ButtonBack", "ButtonStart", "ButtonQuickAccess" })
-                PaintTarget(t, recess);
+            // The trackpads, View, Menu, the Steam button and the three dots
+            // are as dull and as dark as the shell.
+            foreach (var t in new[] { "LeftTouchpadClick", "RightTouchpadClick",
+                                      "ButtonBack", "ButtonStart", "ButtonGuide", "ButtonQuickAccess" })
+                PaintTarget(t, body);
+            // The D-pad and the sticks, but for their rubber rings, are the
+            // same glossy black as the letter buttons.
+            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY",
+                                      "DPadUp", "DPadDown", "DPadLeft", "DPadRight",
+                                      "LeftThumbButton", "RightThumbButton" })
+                PaintTarget(t, black);
             foreach (var t in new[] { "Paddle1", "Paddle2", "Paddle3", "Paddle4" })
                 PaintTarget(t, shell);
         }

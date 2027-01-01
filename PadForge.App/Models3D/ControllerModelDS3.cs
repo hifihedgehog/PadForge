@@ -5,11 +5,13 @@
 //
 // DualShock 3 mesh: "Sony PlayStation Dualshock 3 wireless controller" by
 // 3doverstock, bought on CGTrader, split into per-part OBJs by
-// tools/dualshock3_mesh.py. Its one baked diffuse carries every printed
-// mark, so every part reads from the same atlas and there is no decal set.
+// tools/dualshock3_mesh.py. tools/dualshock3_signs.py makes the keys, the
+// rounder outlines and the signs that need sharper edges than the baked
+// diffuse gives. The prints on the top edge come from that diffuse.
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -21,7 +23,7 @@ namespace PadForge.Models3D
     /// </summary>
     public class ControllerModelDS3 : ControllerModelBase
     {
-        public ControllerModelDS3() : base("DS3")
+        public ControllerModelDS3(ShellLook shell = null) : base("DS3", null, shell)
         {
             var MaterialBody = LoadTexturedMaterial("Body.png");
 
@@ -52,7 +54,7 @@ namespace PadForge.Models3D
 
             // ── Materials ───────────────────────────────
             // Every part keeps its UVs into the one atlas, the stick caps
-            // and the face-button symbols included.
+            // included. The signs added below have colors of their own.
             foreach (var list in ButtonMap.Values)
                 foreach (var group in list)
                     Paint(group, MaterialBody);
@@ -74,8 +76,44 @@ namespace PadForge.Models3D
                 if (child is GeometryModel3D geo)
                     geo.BackMaterial = MaterialInterior;
 
+            // ── Signs ───────────────────────────────────
+            // Every sign lies a tenth of a millimeter above the face it is
+            // printed on. The four symbols and the PS sign belong to their
+            // buttons and light with them. The maker's name, the two words
+            // over SELECT and START and the label on the back belong to no
+            // button, and the keys below the words keep every click.
+            AddRiderTo("ButtonA", "B1-Symbol.obj", Mat("#8EB8FF"));
+            AddRiderTo("ButtonB", "B2-Symbol.obj", Mat("#FF6464"));
+            AddRiderTo("ButtonX", "B3-Symbol.obj", Mat("#FFA0E6"));
+            AddRiderTo("ButtonY", "B4-Symbol.obj", Mat("#42DEC8"));
+            AddRiderTo("ButtonGuide", "SpecialIcon.obj", Mat("#A8A9AD"));
+            AddCosmetic("SonyLogo.obj", Mat("#A8A9AD"));
+            AddCosmetic("Words.obj", Mat("#D2D4D8"));
+            AddCosmetic("Label.obj", LoadTexturedMaterial("Label.png"));
+
             DrawAccentHighlights();
         }
+
+        private void AddRiderTo(string padSettingName, string filename, Material material)
+        {
+            var rider = TryLoadModel(filename);
+            if (rider == null) return;
+            Paint(rider, material);
+            model3DGroup.Children.Add(rider);
+            if (ButtonMap.TryGetValue(padSettingName, out var list))
+                list.Add(rider);
+        }
+
+        private void AddCosmetic(string filename, Material material)
+        {
+            var group = TryLoadModel(filename);
+            if (group == null) return;
+            Paint(group, material);
+            model3DGroup.Children.Add(group);
+        }
+
+        private static Material Mat(string hex) =>
+            new DiffuseMaterial(new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)));
 
         /// <summary>The mesh is real-world scale (MainBody width 160.0 mm,
         /// Sony's own figure). The shared camera is framed for DS4-class

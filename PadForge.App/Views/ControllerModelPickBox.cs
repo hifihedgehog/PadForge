@@ -200,6 +200,11 @@ namespace PadForge.Views
                 return;
             }
             if (model is not GeometryModel3D { Geometry: MeshGeometry3D mesh } drawn) return;
+            // A mesh of the control's own hides nothing of it either where
+            // the scene draws it a second time, as it does with the bumpers
+            // of the Xbox Series.
+            for (int i = 0; i < parts.Count; i++)
+                if (parts[i]?.Children.Contains(drawn) == true) return;
             // A mesh with no material is not drawn at all.
             Material wears = worn ?? drawn.Material;
             if (wears == null || IsSeeThrough(wears)) return;

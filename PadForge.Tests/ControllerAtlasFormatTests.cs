@@ -200,6 +200,10 @@ namespace PadForge.Tests
                 using (var brotli = new BrotliStream(stream, CompressionMode.Decompress))
                     brotli.CopyTo(unpacked);
                 unpacked.Position = 0;
+                // The loader makes this room before it unpacks.
+                int room = ControllerModelBase.UnpackedSize(unpacked.GetBuffer());
+                Assert.True(room >= unpacked.Length && room < unpacked.Length * 1.02 + 8192,
+                    $"{name} unpacks to {unpacked.Length} bytes in a room of {room}");
 
                 var fromAssembly = new FormatConvertedBitmap(
                     BitmapFrame.Create(unpacked, BitmapCreateOptions.PreservePixelFormat,

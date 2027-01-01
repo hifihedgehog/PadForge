@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Crimson Red",
+  "author": "PadForge",
+  "credits": "A translucent color of the DualShock 3. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#BE2D39",
+    "back": "#BE2D39",
+    "signs": "#F2F4F6",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

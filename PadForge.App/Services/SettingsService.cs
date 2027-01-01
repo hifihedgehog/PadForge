@@ -2777,6 +2777,10 @@ namespace PadForge.Services
             // Before the picked theme is set below, which looks its file up here.
             PadForge.Common.Themes.ThemeManager.LoadRegistry(
                 appSettings.ThemeFiles?.Select(t => (t.Name, t.Path)));
+            // No shell file is read here: each is read when a page or a card
+            // first shows it.
+            PadForge.Common.Shells.UserShells.LoadRegistry(
+                appSettings.ShellFiles?.Select(s => new PadForge.Common.Shells.UserShells.Entry(s.Name, s.Family, s.Path)));
             PadForge.Common.Input.NfcTagRegistry.LoadRegistry(
                 appSettings.NfcTags?.Select(t => (t.Uid, t.Name, t.Button)));
             PadForge.Common.Input.VoicePhraseRegistry.LoadRegistry(
@@ -5665,6 +5669,9 @@ namespace PadForge.Services
             var themeFiles = PadForge.Common.Themes.ThemeManager.SaveRegistry()
                 .Select(t => new ThemeFileData { Name = t.Name, Path = t.Path })
                 .ToArray();
+            var shellFiles = PadForge.Common.Shells.UserShells.SaveRegistry()
+                .Select(s => new ShellFileData { Name = s.Name, Family = s.Family, Path = s.Path })
+                .ToArray();
             var nfcTags = PadForge.Common.Input.NfcTagRegistry.SaveRegistry()
                 .Select(t => new NfcTagData { Uid = t.Uid, Name = t.Name, Button = t.Button })
                 .ToArray();
@@ -5823,6 +5830,7 @@ namespace PadForge.Services
                 ThemeIndex = vm.SelectedThemeIndex,
                 ThemeId = string.IsNullOrEmpty(vm.SelectedThemeId) ? null : vm.SelectedThemeId,
                 ThemeFiles = themeFiles.Length > 0 ? themeFiles : null,
+                ShellFiles = shellFiles.Length > 0 ? shellFiles : null,
                 Language = vm.LanguageCode,
                 EnableAutoProfileSwitching = vm.EnableAutoProfileSwitching,
                 EnableAutomation = _mainVm.Dashboard.EnableAutomation,
@@ -7629,6 +7637,21 @@ namespace PadForge.Services
         public string Path { get; set; }
     }
 
+    /// <summary>One controller shell file the user listed.</summary>
+    public class ShellFileData
+    {
+        [XmlAttribute]
+        public string Name { get; set; }
+
+        /// <summary>The controller it is made for, by the family's key.</summary>
+        [XmlAttribute]
+        public string Family { get; set; }
+
+        /// <summary>Exe-relative when under the application directory.</summary>
+        [XmlAttribute]
+        public string Path { get; set; }
+    }
+
     /// <summary>One plugin the user added (#600).</summary>
     public class PluginData
     {
@@ -8463,6 +8486,13 @@ namespace PadForge.Services
         [XmlArray("ThemeFiles")]
         [XmlArrayItem("Theme")]
         public ThemeFileData[] ThemeFiles { get; set; }
+
+        /// <summary>The listed controller shells: the name and the family
+        /// each last gave and its stored path, as a theme file's is. A slot
+        /// wears one by "file:" and this path.</summary>
+        [XmlArray("ShellFiles")]
+        [XmlArrayItem("Shell")]
+        public ShellFileData[] ShellFiles { get; set; }
 
         [XmlElement]
         public string Language { get; set; } = "";
@@ -9821,6 +9851,11 @@ namespace PadForge.Services
     /// </summary>
     public class ProfileData
     {
+        /// <summary>The same profile in an object of its own. What it holds
+        /// is shared: the caller replaces a field and changes none in
+        /// place.</summary>
+        internal ProfileData ShallowCopy() => (ProfileData)MemberwiseClone();
+
         [XmlAttribute]
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
 

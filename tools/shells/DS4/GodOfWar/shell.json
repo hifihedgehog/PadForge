@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "God of War",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Santa Monica Studio, 2018, in Leviathan Gray with the mark of the Huldra Brothers.",
+  "colors": {
+    "shell": "#BCBDBF",
+    "back": "#48484A",
+    "buttons": "#46474B",
+    "dpad": "#4B4C50",
+    "sticks": "#434449",
+    "bumpers": "#454547",
+    "triggers": "#454547",
+    "small": "#4B4C51",
+    "touchpad": "#1B1C20",
+    "signs": "#3C3C3E",
+    "arrows": "#4C4C4E",
+    "backsigns": "#B9BABD",
+    "letterA": "#97A9CC",
+    "letterB": "#CC7F88",
+    "letterX": "#AE9BC2",
+    "letterY": "#77B8BC"
+  },
+  "gloss": 0.3,
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

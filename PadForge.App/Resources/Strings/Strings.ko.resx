@@ -666,6 +666,23 @@
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge가 해당 파일을 찾을 수 없습니다.</value></data>
   <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>테마 아님</value></data>
   <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>테마를 저장하지 못했습니다. {0}</value></data>
+  <data name="Colorway_New" xml:space="preserve"><value>새 색상 배리에이션…</value></data>
+  <data name="Colorway_NewTip" xml:space="preserve"><value>내 색상과 그림으로 색상 배리에이션을 만듭니다.</value></data>
+  <data name="Colorway_Add" xml:space="preserve"><value>색상 배리에이션 추가…</value></data>
+  <data name="Colorway_AddTip" xml:space="preserve"><value>색상 배리에이션 파일을 목록에 올립니다. 파일을 그림 위에 끌어다 놓아도 됩니다. PadForge는 파일을 있는 그대로 읽고 아무것도 복사하지 않습니다.</value></data>
+  <data name="Colorway_Edit" xml:space="preserve"><value>색상 배리에이션 편집</value></data>
+  <data name="Colorway_SaveCopyTip" xml:space="preserve"><value>선택한 색상 배리에이션을 수정하거나 공유할 수 있는 파일로 저장합니다.</value></data>
+  <data name="Colorway_GroupEditions" xml:space="preserve"><value>스페셜 에디션</value></data>
+  <data name="Colorway_GroupYours" xml:space="preserve"><value>내 색상 배리에이션</value></data>
+  <data name="Colorway_Standard" xml:space="preserve"><value>기본</value></data>
+  <data name="Colorway_In3DOnly" xml:space="preserve"><value>3D 보기 전용</value></data>
+  <data name="Colorway_NotAColorway" xml:space="preserve"><value>색상 배리에이션 아님</value></data>
+  <data name="Colorway_NeedsNewer" xml:space="preserve"><value>최신 버전의 PadForge 필요</value></data>
+  <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>지금은 “{0}” 색상 배리에이션을 표시할 수 없습니다.</value></data>
+  <data name="Colorway_FileFilter" xml:space="preserve"><value>PadForge 색상 배리에이션 (*.pfshell)|*.pfshell</value></data>
+  <data name="Colorway_AddFailed" xml:space="preserve"><value>이 파일은 PadForge 색상 배리에이션이 아닙니다.</value></data>
+  <data name="Colorway_OtherController_Format" xml:space="preserve"><value>“{0}”은(는) {1}용 색상 배리에이션입니다. PadForge는 해당 컨트롤러의 목록에 올립니다.</value></data>
+  <data name="Colorway_SaveFailed_Format" xml:space="preserve"><value>파일을 저장하지 못했습니다. {0}</value></data>
   <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>새 테마</value></data>
   <data name="ThemeBuilder_Subtitle" xml:space="preserve"><value>테마를 만드는 동안 PadForge에 바로 적용됩니다.</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>이름</value></data>
@@ -698,6 +715,277 @@
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>그림 (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|모든 파일 (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge에서 이 파일을 그림으로 읽을 수 없습니다.</value></data>
   <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>그림: {0}의 Steam 라이브러리 아트.</value></data>
+  <data name="ColorwayBuilder_NewTitle" xml:space="preserve"><value>새 색상 배리에이션</value></data>
+  <data name="ColorwayBuilder_Subtitle_Format" xml:space="preserve"><value>{0}용입니다. 색상을 지정하지 않은 부분은 그대로 유지됩니다.</value></data>
+  <data name="ColorwayBuilder_DefaultName" xml:space="preserve"><value>내 색상 배리에이션</value></data>
+  <data name="ColorwayBuilder_Author" xml:space="preserve"><value>제작자</value></data>
+  <data name="ColorwayBuilder_About" xml:space="preserve"><value>설명</value></data>
+  <data name="ColorwayBuilder_AboutTip" xml:space="preserve"><value>이 컬러웨이에 대한 한 줄 설명입니다. 목록에서 가리키면 표시됩니다.</value></data>
+  <data name="ColorwayBuilder_AsIs" xml:space="preserve"><value>그대로</value></data>
+  <data name="ColorwayBuilder_Front" xml:space="preserve"><value>앞면</value></data>
+  <data name="ColorwayBuilder_Back" xml:space="preserve"><value>뒷면</value></data>
+  <data name="ColorwayBuilder_Middle" xml:space="preserve"><value>중앙부</value></data>
+  <data name="ColorwayBuilder_Bumpers" xml:space="preserve"><value>범퍼</value></data>
+  <data name="ColorwayBuilder_SmallButtons" xml:space="preserve"><value>작은 버튼</value></data>
+  <data name="ColorwayBuilder_Grips" xml:space="preserve"><value>그립</value></data>
+  <data name="ColorwayBuilder_Rings" xml:space="preserve"><value>스틱 링</value></data>
+  <data name="ColorwayBuilder_Signs" xml:space="preserve"><value>표기</value></data>
+  <data name="ColorwayBuilder_SignsTip" xml:space="preserve"><value>컨트롤러에 인쇄된 글자와 표시입니다.</value></data>
+  <data name="ColorwayBuilder_Letters" xml:space="preserve"><value>버튼 문자</value></data>
+  <data name="ColorwayBuilder_EachLetter" xml:space="preserve"><value>문자별 색상</value></data>
+  <data name="ColorwayBuilder_Gloss" xml:space="preserve"><value>광택</value></data>
+  <data name="ColorwayBuilder_FrontPicture" xml:space="preserve"><value>앞면 그림</value></data>
+  <data name="ColorwayBuilder_BackPicture" xml:space="preserve"><value>뒷면 그림</value></data>
+  <data name="ColorwayBuilder_PictureTip" xml:space="preserve"><value>컨트롤러를 정면에서 본 모습 그대로 그림이 놓입니다. 그림의 투명한 부분에는 아래의 색상이 보입니다.</value></data>
+  <data name="ColorwayBuilder_Covers" xml:space="preserve"><value>적용 부위</value></data>
+  <data name="ColorwayBuilder_Layout" xml:space="preserve"><value>전체 전개도</value></data>
+  <data name="ColorwayBuilder_LayoutTip" xml:space="preserve"><value>템플릿 위에 그려 모든 부분을 덮는 하나의 그림입니다. 색상과 다른 그림 위에 적용됩니다.</value></data>
+  <data name="ColorwayBuilder_SaveTemplate" xml:space="preserve"><value>템플릿 저장…</value></data>
+  <data name="ColorwayBuilder_SaveTemplateTip" xml:space="preserve"><value>모든 부분의 윤곽선이 담긴 그림을 저장합니다. 어떤 그림 프로그램에서든 그 위에 그릴 수 있습니다.</value></data>
+  <data name="ColorwayBuilder_TemplateFilter" xml:space="preserve"><value>PNG 그림 (*.png)|*.png</value></data>
+  <data name="ColorwayBuilder_SaveAndUse" xml:space="preserve"><value>저장 후 사용</value></data>
+  <data name="ColorwayBuilder_TooLarge" xml:space="preserve"><value>그림이 너무 커서 파일 하나에 담을 수 없습니다. 더 작은 그림을 선택하세요.</value></data>
+  <data name="ColorwayBuilder_PreviewTip" xml:space="preserve"><value>드래그하면 컨트롤러가 회전합니다. 두 번 클릭하면 원래대로 돌아갑니다.</value></data>
+  <data name="ColorwayBuilder_Unsaved" xml:space="preserve"><value>이 색상 배리에이션에 저장하지 않은 변경 사항이 있습니다.</value></data>
+  <data name="ColorwayBuilder_Discard" xml:space="preserve"><value>저장하지 않고 닫기</value></data>
+  <data name="ColorwayStory_XboxSeries_Carbon" xml:space="preserve"><value>2020년 11월 10일 Xbox Series X와 함께 나왔다. 이번 세대에서 디자이너들은 평균적인 8세 어린이처럼 손이 작은 사람에게도 맞도록 컨트롤러의 형태를 다듬었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Robot" xml:space="preserve"><value>2020년 8월 한 구매자가 중고 거래 사이트에서 이 컨트롤러를 발견했는데, 상자에는 Microsoft가 발표하기도 전인 Xbox Series S의 이름이 적혀 있었다. 두 콘솔은 모두 11월 10일에 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ElectricVolt" xml:space="preserve"><value>노란색은 스포츠웨어와 운동화에서 따왔다. 2021년 4월 27일부터 판매됐으며, 전조등 커버와 물통, CD로 만든 재활용 플라스틱을 사용한 최초의 Xbox 기기 두 가지 중 하나였다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DaystrikeCamo" xml:space="preserve"><value>Camo 시리즈의 세 번째 디자인으로 2021년 5월 4일부터 매장에 나왔고, Xbox Series X와 Series S 세대로는 첫 번째다. 외관은 스트리트 패션에서 빌려 왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_HaloInfinite" xml:space="preserve"><value>Halo Infinite에 맞춰 제작돼 2021년 11월 15일 출시된 Xbox Series X의 첫 한정판에 동봉됐다. 뒷면의 금색 표식은 Halo 20주년을 뜻한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Starfield" xml:space="preserve"><value>게임보다 석 달 가까이 앞선 2023년 6월에 판매를 시작했다. 그립은 우주선의 패널처럼 생겼고, 뒷면에 적힌 이름인 콘스텔레이션은 이야기 속 탐험가 집단이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_StellarShift" xml:space="preserve"><value>Shift 시리즈는 심해와 달을 다룬 뒤 2023년 2월 이 컨트롤러로 먼 우주로 눈을 돌렸다. Xbox Series X나 Series S에 연결하면 움직이는 배경 화면이 잠금 해제된다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DeepPink" xml:space="preserve"><value>미국에서는 2022년 5월부터, 영국에서는 2023년 1월부터 판매됐다. Razer는 같은 분홍색의 충전 거치대를 만들었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Porsche75th" xml:space="preserve"><value>2023년 Porsche 스포츠카 75주년을 기념해 제작돼 경품으로 증정됐다. 그해 르망에서는 Porsche 963 세 대가 같은 줄무늬를 달고 달렸고, 색상은 이 회사의 옛 경주차를 떠올리게 한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_VelocityGreen" xml:space="preserve"><value>Microsoft는 이 녹색을 Xbox의 상징색이라고 부른다. 2021년 11월 Xbox Design Lab에서 이전의 녹색을 대체했고, 이 컨트롤러는 2023년 3월 7일에 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PulseRed" xml:space="preserve"><value>중국에서는 Microsoft가 발표한 지 하루 만인 2021년 1월 12일부터 이 색상이 판매됐다. 다른 대부분의 나라에는 2월 9일에 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ShockBlue" xml:space="preserve"><value>2020년 11월 10일 Xbox Series X와 Series S가 출시될 때 판매된 세 가지 색상 중 하나다. 이런 파란색의 Xbox 컨트롤러가 팔린 것은 처음이었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Remix" xml:space="preserve"><value>2023년 4월 지구의 날을 맞아 제작됐으며, 3분의 1은 Xbox One 컨트롤러의 남은 부품 같은 재활용 소재로 만들었다. 밝은 녹색은 태평양 북서부 숲의 지의류에서 따왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Sonic" xml:space="preserve"><value>Razer는 영화 ’수퍼 소닉 2’가 미국에서 개봉한 2022년 4월 8일에 이 제품을 발표했다. 같은 스타일의 충전 거치대가 함께 제공됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Razer" xml:space="preserve"><value>Razer가 회사의 상징인 녹색과 검은색으로 만들어 2022년 10월 21일부터 미국과 캐나다에서만 판매했다. 짝을 이루는 충전 거치대가 함께 들어 있었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CaptainAmerica" xml:space="preserve"><value>드라마 ’팔콘과 윈터 솔져’에서 새 캡틴 아메리카가 된 샘 윌슨의 슈트를 본떴다. Razer는 2022년 5월 방패를 보여 주는 충전 거치대와 함께 출시했다.</value></data>
+  <data name="ColorwayStory_XboxSeries_BobaFett" xml:space="preserve"><value>Razer는 드라마 ’북 오브 보바 펫’이 시작되기 2주 전인 2021년 12월 14일에 이 제품을 출시했다. 충전 거치대에 올려놓으면 컨트롤러가 현상금 사냥꾼의 헬멧을 완성한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Mandalorian" xml:space="preserve"><value>Razer는 2021년 12월에 나온 이 컨트롤러를 만달로리안의 갑옷을 본떠 만들었다. 이 갑옷은 블래스터 사격을 견디는 강철인 베스카로 되어 있다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Stormtrooper" xml:space="preserve"><value>Razer가 2022년 5월 4일 Star Wars 데이에 공개했다. 앞면은 스톰트루퍼의 헬멧이며, 뒷면의 TK-421은 ’새로운 희망’에서 밀레니엄 팰컨을 지키는 병사다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DarthVader" xml:space="preserve"><value>앞면의 금색 표식이 말해 주듯, Razer가 루카스필름 50주년을 기념해 2021년에 만들었다. Star Wars 데이로 알려진 5월 4일에 발표됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Squadrons" xml:space="preserve"><value>컨트롤러 기어라는 회사가 2020년 게임 Star Wars: Squadrons를 위해 2,500개를 만들었다. 앞면은 손상된 신공화국 조종사의 헬멧처럼 그려져 있다.</value></data>
+  <data name="ColorwayStory_DualSense_White" xml:space="preserve"><value>2020년 11월 PlayStation 5와 함께 출시됐다. 고운 질감은 45,674개의 아주 작은 세모, 동그라미, 엑스, 네모로 이루어져 있다.</value></data>
+  <data name="ColorwayStory_DualSense_Midnight" xml:space="preserve"><value>2021년 6월부터 판매된 DualSense의 첫 새 색상 두 가지 중 하나다. 두 가지 톤의 검은색은 사람들이 밤하늘에서 보는 우주를 나타낸다.</value></data>
+  <data name="ColorwayStory_DualSense_CosmicRed" xml:space="preserve"><value>우주의 다양한 붉은빛을 상징하며 2021년 6월에 출시됐다. 디자이너들은 원래의 흰색 DualSense에도 있는 푸른 기운을 살짝 더해 둘이 잘 어울리게 했다.</value></data>
+  <data name="ColorwayStory_DualSense_GrayCamo" xml:space="preserve"><value>Sony의 디자인 팀은 2022년 10월에 나온 이 컨트롤러를 위해 위장 무늬를 새로 그렸다. 자세히 보면 그 안에 숨은 세모, 동그라미, 엑스, 네모가 보인다.</value></data>
+  <data name="ColorwayStory_DualSense_NovaPink" xml:space="preserve"><value>은하를 주제로 한 DualSense 색상 다섯 가지 중 하나로 2022년 1월부터 판매됐다. 2022년 6월에는 같은 분홍색의 PlayStation 5용 커버가 뒤따랐다.</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthCobalt" xml:space="preserve"><value>2023년 11월의 Deep Earth Collection은 지구 깊은 곳에서 색상을 가져왔다. 디자이너들은 이 파란색에 보랏빛을 살짝 더하고 금속 질감으로 마감했다.</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthSterling" xml:space="preserve"><value>Deep Earth Collection의 첫 색상들이 나온 지 12주 뒤인 2024년 1월 26일부터 판매됐다. 금속성 은색에는 옅은 푸른빛이 감돈다.</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthVolcanic" xml:space="preserve"><value>Sony는 이 색상을 녹아내린 듯한 빨강이라고 설명했다. 지구 깊은 곳을 상징하는 세 가지 금속 색상 컬렉션의 하나로 2023년 11월 3일에 판매를 시작했다.</value></data>
+  <data name="ColorwayStory_DualSense_FFXVI" xml:space="preserve"><value>Final Fantasy XVI가 출시된 2023년 6월 22일부터 일본에서만 판매됐다. 터치패드에 있는 것과 같은 크리스털은 Final Fantasy 시리즈 곳곳에 등장한다.</value></data>
+  <data name="ColorwayStory_DualSense_SpiderMan2" xml:space="preserve"><value>Marvel’s Spider-Man 2보다 7주 앞선 2023년 9월 1일에 판매를 시작했다. 빨간색 위로 번져 가는 검은색은 게임의 두 영웅에게 가장 큰 위협 중 하나인 심비오트다.</value></data>
+  <data name="ColorwayStory_DS4_JetBlack" xml:space="preserve"><value>PlayStation 4는 2013년 11월 이 컨트롤러와 함께 첫발을 뗐다. 터치패드와 라이트바, SHARE 버튼이 새로 생겼고, OPTIONS 버튼 하나가 SELECT와 START를 대신했다.</value></data>
+  <data name="ColorwayStory_DS4_MagmaRed" xml:space="preserve"><value>검은색 컨트롤러에 처음 추가된 두 가지 색상 중 하나다. 유럽에서는 PlayStation 4가 출시된 2013년 11월 29일에, 미국에서는 2015년 여름에 판매를 시작했다.</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Edge" xml:space="preserve"><value>PlayStation이 만든 최초의 고도 맞춤형 컨트롤러로 2023년 1월 26일 전 세계에 출시됐다. 스틱 캡과 후면 버튼은 물론 스틱 모듈까지 교체할 수 있다.</value></data>
+  <data name="ColorwayStory_DS3_CandyBlue" xml:space="preserve"><value>DUALSHOCK 3의 여덟 번째 색상으로 2011년 4월 21일부터 일본에서 판매됐다. 컨트롤러 두 개를 충전할 수 있는 거치대도 같은 날 나왔다.</value></data>
+  <data name="ColorwayStory_DS3_CandyPink" xml:space="preserve"><value>2010년 11월 18일부터 일본에서 판매됐다. 그전까지 한정 수량으로 팔리던 분홍색 PSP도 같은 날 정식 모델이 됐다.</value></data>
+  <data name="ColorwayStory_DS3_CeramicWhite" xml:space="preserve"><value>DUALSHOCK 3는 2007년 11월 11일 일본에서 검은색과 이 흰색의 두 가지 색상으로 출발했다. 같은 날 흰색 PlayStation 3도 나왔다.</value></data>
+  <data name="ColorwayStory_DS3_CosmicBlue" xml:space="preserve"><value>2011년 6월 유럽에서 inFAMOUS 2와 함께 나왔다. 이 게임에서 플레이어는 선과 악 중 하나를 선택하는데, 이 파란색은 선을 상징했다.</value></data>
+  <data name="ColorwayStory_DS3_CrimsonRed" xml:space="preserve"><value>유럽에서는 2011년 6월 inFAMOUS 2와 함께 나왔으며, 빨간색은 게임 속 악의 편을 상징했다. 미국에서는 Target이 단독으로 판매했다.</value></data>
+  <data name="ColorwayStory_DS3_Crystal" xml:space="preserve"><value>2013년 12월 19일부터 일본에서 한정 수량으로 판매됐다. 현지 매장에서 단품으로 판매한 첫 번째 투명 DUALSHOCK 3였다.</value></data>
+  <data name="ColorwayStory_DS3_DeepRed" xml:space="preserve"><value>2009년 10월 29일 일본에 상륙한 두 가지 색상 중 하나다. 그전까지 일본에서 DUALSHOCK 3의 기본 색상은 검은색, 흰색, 은색의 세 가지였다.</value></data>
+  <data name="ColorwayStory_DS3_GodOfWarAscension" xml:space="preserve"><value>2013년 3월 God of War: Ascension을 위해 제작됐다. 주인공 크레이토스와 시리즈의 상징인 그리스 문자 오메가가 담겨 있다.</value></data>
+  <data name="ColorwayStory_DS3_JungleGreen" xml:space="preserve"><value>슈팅 게임 Killzone 3에 맞춰 2011년 2월에 출시됐다. 두 가지 녹색을 써서 DUALSHOCK 3 최초의 투톤 모델이 됐다.</value></data>
+  <data name="ColorwayStory_DS3_MetallicBlue" xml:space="preserve"><value>Sony는 미국에서 2009년 10월에 출시할 계획이었지만 Amazon은 이미 9월 1일에 팔기 시작했다. 일본에는 10월 29일에 나왔다.</value></data>
+  <data name="ColorwayStory_DS3_MetallicGold" xml:space="preserve"><value>2012년 6월의 한정판이다. Sony는 그해의 큰 스포츠 행사들에 맞춰 이 금색 컨트롤러를 내놓았다.</value></data>
+  <data name="ColorwayStory_DS3_MetallicGray" xml:space="preserve"><value>The Last of Us가 일본에서 출시된 2013년 6월 20일부터 현지에서 한정 수량으로 판매됐다. Sony는 이 색상이 게임의 세계와 잘 어울린다고 말했다.</value></data>
+  <data name="ColorwayStory_DS3_SatinSilver" xml:space="preserve"><value>2008년 3월 6일 일본에서 같은 은색의 PlayStation 3와 함께 출시됐다. 미국에서는 2009년 6월부터 GameStop이 판매했다.</value></data>
+  <data name="ColorwayStory_DS3_SlateGray" xml:space="preserve"><value>Sony는 2012년 9월 홍콩에서 새 PlayStation 3와 같은 날 이 제품을 발표했다. 11월에는 독일 매장에도 나왔다.</value></data>
+  <data name="ColorwayStory_DS3_UrbanCamouflage" xml:space="preserve"><value>Sony가 슈팅 게임 플레이어를 위해 만들어 2011년 11월부터 판매했다. 일본에서는 Call of Duty: Modern Warfare 3와 같은 날 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_AlpineGreen" xml:space="preserve"><value>Sony는 높은 산에서 이 색상의 아이디어를 얻었다. 컨트롤러는 2019년 4월에 출시됐는데, 유럽에서는 15일, 호주에서는 26일이었다.</value></data>
+  <data name="ColorwayStory_DS4_BatmanArkhamKnight" xml:space="preserve"><value>2015년 6월 23일 Batman: Arkham Knight와 함께 나온 PlayStation 4 세트의 구성품이다. 이 게임은 Rocksteady Studios가 만든 아캄 3부작의 마지막 편이다.</value></data>
+  <data name="ColorwayStory_DS4_Battlefront2" xml:space="preserve"><value>2017년 11월 Star Wars Battlefront II에 맞춘 두 가지 PlayStation 4 세트에 동봉됐다. 그립에는 게임 속 두 진영인 은하 제국과 반란군의 표식이 새겨져 있다.</value></data>
+  <data name="ColorwayStory_DS4_BerryBlue" xml:space="preserve"><value>북미에서는 2018년 9월, 유럽에서는 10월에 판매를 시작했다. 일본에서는 체인점 Geo의 매장에서만 팔았는데, 2018년 11월에 들여온 물량이 두 달 만에 모두 팔렸다.</value></data>
+  <data name="ColorwayStory_DS4_BlackOps3" xml:space="preserve"><value>Call of Duty: Black Ops III가 출시된 2015년 11월 6일부터 단품이나 PlayStation 4 동봉으로 판매됐다. 오른쪽 그립의 표식은 게임 제목에 들어간 로마 숫자 III다.</value></data>
+  <data name="ColorwayStory_DS4_BlueCamouflage" xml:space="preserve"><value>유럽과 일본에서는 Call of Duty: Black Ops 4가 출시된 2018년 10월 12일에 판매를 시작했다. 무늬 속에는 익숙한 모양이 숨어 있는데, Sony는 독자들에게 이를 찾아보라고 했다.</value></data>
+  <data name="ColorwayStory_DS4_BlueCrystal" xml:space="preserve"><value>Sony가 2017년 가을에 내놓은 투명 컨트롤러 세 가지 중 하나다. 파란색 모델은 미국에서는 Walmart에서만 팔았고, 영국에는 아예 나오지 않았다.</value></data>
+  <data name="ColorwayStory_DS4_CallOfDutyWWII" xml:space="preserve"><value>2017년 11월 3일 Call of Duty: WWII와 함께 나온 위장 무늬 PlayStation 4에 맞춰 제작됐다. Sony는 그 콘솔의 무늬에 익숙한 모양을 숨겨 두고 플레이어들에게 자세히 살펴보라고 했다.</value></data>
+  <data name="ColorwayStory_DS4_Copper" xml:space="preserve"><value>2018년 9월에 출시됐으며, 미국에서는 GameStop이 다른 매장보다 먼저 판매했다. 일본 판매는 11월 21일에 시작됐고, 같은 날 Sony는 현지에서 금색과 은색 모델도 다시 내놓았다.</value></data>
+  <data name="ColorwayStory_DS4_Crystal" xml:space="preserve"><value>일본에서는 2015년 12월, 유럽에서는 2016년 7월부터 판매됐다. 미국과 캐나다의 플레이어들은 2017년 9월까지 기다려야 했고, 현지에서는 GameStop과 EB Games만 판매했다.</value></data>
+  <data name="ColorwayStory_DS4_DarthVader" xml:space="preserve"><value>다스 베이더가 가슴에 단 패널을 본떴다. Sony는 2015년 8월 애너하임에서 열린 D23 Expo에서 이를 공개했고, 11월에 Star Wars Battlefront와 함께 출시했다.</value></data>
+  <data name="ColorwayStory_DS4_DaysOfPlay2018" xml:space="preserve"><value>2018년 6월 Sony의 대형 할인 행사인 Days of Play를 위해 만들었다. PlayStation을 상징하는 색인 같은 파란색의 PlayStation 4와 함께 나왔으며, 유럽 세트에는 이 컨트롤러가 두 개 들어 있었다.</value></data>
+  <data name="ColorwayStory_DS4_DeathStranding" xml:space="preserve"><value>2019년 11월 8일 Death Stranding용 PS4 Pro에 동봉됐다. 주인공이 아기를 담아 다니는 포드의 색이며, 플레이어는 컨트롤러를 흔들어 아이를 달랜다.</value></data>
+  <data name="ColorwayStory_DS4_Destiny2" xml:space="preserve"><value>오른쪽 그립의 세 가지 표식은 플레이어가 고르는 직업인 타이탄, 헌터, 워록을 나타낸다. 컨트롤러는 2017년 9월 6일 Destiny 2와 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_DragonQuestLoto" xml:space="preserve"><value>2017년 7월 29일부터 일본에서 Dragon Quest XI 세트로 판매됐다. 문장은 영어로는 에드릭으로 알려진 용사 로토의 것이며, 세트는 보물 상자처럼 만든 상자에 담겨 나왔다.</value></data>
+  <data name="ColorwayStory_DS4_ElectricPurple" xml:space="preserve"><value>2019년 9월에 나온 새 색상 네 가지 중 하나다. Sony는 6년이 채 안 되는 동안 이 컨트롤러를 25가지가 넘는 색상으로 내놓았다.</value></data>
+  <data name="ColorwayStory_DS4_FinalFantasyXV" xml:space="preserve"><value>루나는 Final Fantasy XV의 중요한 주제인 달을 뜻한다. 컨트롤러는 2016년 11월 29일 게임과 함께 출시됐고, 세트의 콘솔에는 네 주인공의 이름이 적힌 달이 그려져 있다.</value></data>
+  <data name="ColorwayStory_DS4_GlacierWhite" xml:space="preserve"><value>2014년 9월, 검은색이 아닌 최초의 PlayStation 4와 함께 등장했다. 흰색 콘솔은 북미와 유럽, 일본에서 게임 Destiny와 묶은 세트로 나왔다.</value></data>
+  <data name="ColorwayStory_DS4_GodOfWar" xml:space="preserve"><value>2018년 4월 20일 God of War와 함께 출시됐다. 오른쪽 그립의 표식은 대장장이 브로크와 신드리, 즉 훌드라 형제의 낙인이며 크레이토스의 도끼에도 새겨져 있다.</value></data>
+  <data name="ColorwayStory_DS4_Gold" xml:space="preserve"><value>Sony는 2015년 9월 도쿄에서 이를 공개하고 11월 6일부터 일본에서 판매했다. 2017년 6월에는 Sony의 전 세계 할인 행사인 Days of Play에 맞춰 금색 PlayStation 4가 뒤따랐다.</value></data>
+  <data name="ColorwayStory_DS4_GranTurismoSport" xml:space="preserve"><value>Gran Turismo를 만든 야마우치 가즈노리가 2017년 8월 독일의 gamescom 전시회에서 발표했다. Gran Turismo Sport와 함께 유럽에서는 10월 18일, 일본에서는 10월 19일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_GreenCamouflage" xml:space="preserve"><value>무늬 속에 컨트롤러 자체의 윤곽이 숨어 있다. 이 버전은 2016년 말 북미에서, 2017년 1월 유럽에서 판매를 시작했다.</value></data>
+  <data name="ColorwayStory_DS4_IceborneBlack" xml:space="preserve"><value>일본의 Sony 스토어에서 2019년 8월 6일부터 10월 31일까지 주문을 받았다. 왼쪽 그립의 표식은 Iceborne의 문장이고, 오른쪽 표식은 게임 속 조사단을 나타낸다.</value></data>
+  <data name="ColorwayStory_DS4_IceborneWhite" xml:space="preserve"><value>2019년 일본의 Sony 스토어에서 Monster Hunter World: Iceborne에 맞춰 판매했다. 스토어에는 게임의 두 몬스터인 네르기간테와 이베르카나가 그려진 PlayStation 4용 커버도 있었다.</value></data>
+  <data name="ColorwayStory_DS4_KingdomHearts3" xml:space="preserve"><value>2019년 1월 Kingdom Hearts III용 PS4 Pro에 동봉됐다. 터치패드에는 시리즈의 하트와 왕관, 키블레이드로 이루어진 콘솔의 무늬가 이어진다.</value></data>
+  <data name="ColorwayStory_DS4_MetalGearSolidV" xml:space="preserve"><value>회색은 게임에서 스네이크가 드는 권총의 색이다. 컨트롤러는 2015년 9월 그의 의수처럼 붉은 PlayStation 4와 함께 나왔으며, 개는 그의 군대인 다이아몬드 독스의 표식이다.</value></data>
+  <data name="ColorwayStory_DS4_MidnightBlue" xml:space="preserve"><value>일본의 많은 플레이어가 파란색 컨트롤러를 요청해 왔고, Sony는 2017년 11월 3일 현지 정규 색상에 이를 추가했다. 다른 나라에는 2018년 3월에 나왔다.</value></data>
+  <data name="ColorwayStory_DS4_Million500" xml:space="preserve"><value>Sony의 PlayStation 콘솔 판매량이 5억 대를 넘어선 2018년 8월 24일부터 판매됐다. 같은 모습의 PS4 Pro는 50,000대 한정이었으며, 앞면에 각각 고유 번호가 적혀 있었다.</value></data>
+  <data name="ColorwayStory_DS4_MonsterHunterWorld" xml:space="preserve"><value>일본에서는 2017년 12월 7일부터 PS4 Pro와 함께, 다른 나라에서는 Monster Hunter: World가 출시된 2018년 1월 26일부터 판매됐다. 날개와 불의 색은 비룡 리오레우스의 것이다.</value></data>
+  <data name="ColorwayStory_DS4_PlayStationFC" xml:space="preserve"><value>PlayStation F.C.는 축구를 좋아하는 플레이어를 위한 Sony의 클럽으로, 회원은 누구나 선수 카드를 만들 수 있었다. 컨트롤러는 2017년 9월에 터치패드에 페널티 에어리어의 선을 새기고 나왔다.</value></data>
+  <data name="ColorwayStory_DS4_RedCamouflage" xml:space="preserve"><value>2019년 9월부터 판매됐다. 일본에서는 한정 물량의 인기가 매우 높아 Sony가 2020년 3월에 이 버전을 다시 내놓았다.</value></data>
+  <data name="ColorwayStory_DS4_RedCrystal" xml:space="preserve"><value>2017년 가을에 출시됐다. 미국에서는 Best Buy만 붉은 투명 모델을 팔았고, 일본에서는 11월 3일에 한정 수량이 판매됐다.</value></data>
+  <data name="ColorwayStory_DS4_RoseGold" xml:space="preserve"><value>2019년 9월에 출시됐으며, 같은 색상의 헤드셋이 그해 가을에 뒤따랐다. 일본에서는 컨트롤러의 인기가 높아 Sony가 2020년 봄에 다시 판매했다.</value></data>
+  <data name="ColorwayStory_DS4_Silver" xml:space="preserve"><value>일본에서 2015년 11월 6일부터 판매됐다. 2017년 6월에는 유럽에서 은색 PlayStation 4가 뒤따랐는데, 상자에 이 컨트롤러가 두 개 들어 있었다.</value></data>
+  <data name="ColorwayStory_DS4_SpiderMan" xml:space="preserve"><value>Amazing Red는 Sony가 이 색상에 붙인 이름이다. 컨트롤러는 2018년 9월 7일 Marvel’s Spider-Man과 함께, 전체가 빨간 최초의 PlayStation 4와 나란히 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_SteelBlack" xml:space="preserve"><value>이 금속 색상은 2015년 11월 일본에서, 2016년 7월 유럽에서 판매를 시작했다. 2018년 3월에는 라이트바의 빛이 비쳐 보이는 새 터치패드를 달고 유럽에 돌아왔다.</value></data>
+  <data name="ColorwayStory_DS4_SunsetOrange" xml:space="preserve"><value>Sony의 표현대로 겨울밤에 온기를 더하기 위해 2017년 11월 14일 유럽 일부 지역에서 판매를 시작했다. 미국과 캐나다에는 2018년 9월에 나왔다.</value></data>
+  <data name="ColorwayStory_DS4_TheLastOfUs2" xml:space="preserve"><value>고사리는 게임 속 엘리가 팔에 새긴 문신으로, 아티스트 내털리 홀이 만들었다. 컨트롤러는 2020년 6월 19일 The Last of Us Part II와 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_TitaniumBlue" xml:space="preserve"><value>Sony의 메탈릭 시리즈 중 하나로 2019년 9월부터 판매됐다. 일본에서는 Monster Hunter World: Iceborne과 같은 날인 9월 6일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DS4_Uncharted4" xml:space="preserve"><value>Uncharted 4: A Thief’s End가 나오기 두 달 전인 2016년 3월부터 북미에서 판매됐다. 짝을 맞춰 만든 콘솔에는 네이선 드레이크의 반지에 새겨진 ’작은 시작에서 위대함이’라는 뜻의 라틴어가 적혀 있다.</value></data>
+  <data name="ColorwayStory_DS4_UrbanCamouflage" xml:space="preserve"><value>Sony는 2014년 6월 E3 전시회에서 이를 공개했다. 일본에서는 Call of Duty: Advanced Warfare와 같은 날인 11월 13일에 한정 수량이 판매됐다.</value></data>
+  <data name="ColorwayStory_DS4_WaveBlue" xml:space="preserve"><value>Sony에 따르면 파란색은 PlayStation 플레이어들 사이에서 가장 인기 있는 색 중 하나였다. 이 컨트롤러는 2013년 11월 29일 PlayStation 4와 함께 유럽에서, 2014년 북미에서 판매를 시작했다.</value></data>
+  <data name="ColorwayStory_DualSense_AlpineGreen" xml:space="preserve"><value>2025년 7월 10일 사우디아라비아 리야드의 e스포츠 월드컵에서 판매를 시작했다. Sony는 현지에서만 파는 컨트롤러라고 발표했지만, 쿠웨이트와 오만의 매장에서도 취급했다.</value></data>
+  <data name="ColorwayStory_DualSense_Anniversary30th" xml:space="preserve"><value>PlayStation의 서른 번째 생일을 기념해 제작돼 2024년 11월 21일부터 판매됐다. 회색과 색색의 표식은 1994년 12월 3일에 나온 첫 PlayStation 콘솔에서 가져왔다.</value></data>
+  <data name="ColorwayStory_DualSense_AstroBot" xml:space="preserve"><value>게임 Astro Bot과 같은 날인 2024년 9월 6일에 출시됐다. 게임에서는 DualSense가 살아나 아스트로의 임무를 돕는다.</value></data>
+  <data name="ColorwayStory_DualSense_AstroBotJoyful" xml:space="preserve"><value>터치패드 위에서 아스트로가 눈웃음을 짓는다. 컨트롤러는 Astro Bot이 The Game Awards에서 올해의 게임으로 선정된 지 1년이 안 된 2025년 10월 30일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_ChromaIndigo" xml:space="preserve"><value>Chroma Collection의 마감은 보는 각도에 따라 색이 변한다. 이 모델은 파란색과 보라색을 오가며 2024년 11월 7일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_ChromaPearl" xml:space="preserve"><value>보는 각도에 따라 색이 달라지는 마감을 지닌 2024년 11월 Chroma Collection의 하나다. 디자이너 중 한 명은 원래의 흰색 DualSense를 좋아하는 플레이어에게 이 제품을 추천했다.</value></data>
+  <data name="ColorwayStory_DualSense_ChromaTeal" xml:space="preserve"><value>Chroma Collection의 세 번째 색상으로 2025년 1월 23일부터 판매됐다. 황록색과 청록색이 어우러지며, 컨트롤러를 돌리면 색조가 달라진다.</value></data>
+  <data name="ColorwayStory_DualSense_Concord" xml:space="preserve"><value>게임 Concord가 출시된 2024년 8월 23일부터 미국에서만 판매됐다. 2주 뒤인 9월 6일 이 게임은 서비스를 중단했다.</value></data>
+  <data name="ColorwayStory_DualSense_DeathStranding2" xml:space="preserve"><value>Death Stranding 2: On the Beach에서 주인공 샘이 몸담은 조직 드로브리지의 표식과 표어가 담겨 있다. 게임과 컨트롤러는 2025년 6월 26일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_EmeraldGreen" xml:space="preserve"><value>2026년 10월 Prism Collection으로 공개됐고 2027년 2월 4일 출시가 예고됐다. 디자이너들은 1990년대 후반의 투명 디자인 유행을 되살리고 싶어 했다.</value></data>
+  <data name="ColorwayStory_DualSense_FirstLight007" xml:space="preserve"><value>13년이 넘는 공백 끝에 제임스 본드를 비디오 게임으로 복귀시킨 게임과 함께 2026년 5월 27일에 출시됐다. 007을 둘러싼 원은 여러 본드 영화의 도입부에 보이는 총열이다.</value></data>
+  <data name="ColorwayStory_DualSense_FlareOrange" xml:space="preserve"><value>투명 셸의 두 겹이 포개지는 곳에서는 주황색이 장밋빛을 띤다. Sony는 2026년 10월 28일에 이 제품을 발표하며 2027년 2월 출시를 알렸다.</value></data>
+  <data name="ColorwayStory_DualSense_Fortnite" xml:space="preserve"><value>Fortnite의 두 캐릭터가 눈에 띈다. 걸어 다니는 물고기 피시스틱과, 한 판이 진행되는 동안 점점 익어 가는 거대한 바나나 필리다. 컨트롤러는 2024년 11월 7일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GTAVIBlack" xml:space="preserve"><value>바이스 시티의 밤을 상징하며 2026년 11월 19일 Grand Theft Auto VI와 함께 출시됐다. Sony가 자체 온라인 스토어를 운영하는 곳에서는 그 스토어에서만 판매됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GTAVIWhite" xml:space="preserve"><value>2026년 11월 19일 Grand Theft Auto VI와 함께 출시됐다. 동틀 녘의 바이스 시티를 상징하며, 야자수는 셸에 입체로 성형돼 손으로 느낄 수 있다.</value></data>
+  <data name="ColorwayStory_DualSense_GalacticPurple" xml:space="preserve"><value>미국과 유럽 6개국에서는 Sony의 자체 온라인 스토어가 다른 매장보다 4주 앞선 2022년 1월 14일부터 이 색상을 판매했다. 은하를 주제로 한 시리즈 중 하나다.</value></data>
+  <data name="ColorwayStory_DualSense_GhostOfYoteiBlack" xml:space="preserve"><value>붓질은 먹으로 그리는 일본의 회화 기법인 스미에를 따랐다. 터치패드의 인물은 Ghost of Yōtei의 주인공 아츠이며, 이 게임은 2025년 10월 2일 컨트롤러와 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GhostOfYoteiGold" xml:space="preserve"><value>금색은 깨진 도자기를 옻과 금으로 수선하는 일본의 기법인 긴쓰기를 따랐다. Ghost of Yōtei의 주인공 아츠의 치유를 상징하며, 2025년 10월 2일 게임과 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GodOfWar20th" xml:space="preserve"><value>God of War가 스무 살이 된 해인 2025년 10월 23일에 출시됐다. 회색은 크레이토스의 피부에 덮인 재를, 빨간색은 그가 모든 게임에서 지니는 문신을 상징한다.</value></data>
+  <data name="ColorwayStory_DualSense_GodOfWarRagnarok" xml:space="preserve"><value>곰은 크레이토스를, 늑대는 아트레우스를 상징한다. 컨트롤러는 2022년 11월 9일 게임과 함께 출시됐으며, 얼음 같은 색상은 이야기 속 세계 중 하나인 미드가르드에서 왔다.</value></data>
+  <data name="ColorwayStory_DualSense_GranTurismo" xml:space="preserve"><value>30은 2027년에 맞는 Gran Turismo의 서른 번째 생일을, 월계관은 2025년 6월까지 1억 장 넘게 팔린 시리즈의 기록을 상징한다. 컨트롤러는 2026년 12월 10일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_GraphiteGray" xml:space="preserve"><value>셸은 뒷면까지 투명해 내부의 기술이 보인다. Sony는 2026년 10월 세 가지 투명 색상 중 하나로 이를 발표하며 2027년 2월 4일 출시를 알렸다.</value></data>
+  <data name="ColorwayStory_DualSense_Helldivers2" xml:space="preserve"><value>HELLDIVERS 2의 첫 번째 생일을 이틀 앞둔 2025년 2월 6일에 출시됐다. 검은색과 노란색은 헬다이버가 입는 갑옷의 색이다.</value></data>
+  <data name="ColorwayStory_DualSense_HogwartsLegacy" xml:space="preserve"><value>2023년 2월 미국과 영국에서만 Sony의 자체 온라인 스토어를 통해 판매됐다. 성은 게임의 배경인 1800년대의 판화처럼 그려져 있다.</value></data>
+  <data name="ColorwayStory_DualSense_IconBlue" xml:space="preserve"><value>2025년 10월부터 미국, 캐나다, 멕시코, 칠레에서 Walmart가 판매했다. 뒷면의 일본 글자는 PlayStation이라고 적은 것이다.</value></data>
+  <data name="ColorwayStory_DualSense_LISA" xml:space="preserve"><value>그룹 BLACKPINK의 가수 LISA와 함께 디자인해 2026년 10월 30일부터 판매됐다. 터치패드의 앞머리와 눈은 그녀의 것이며, 펄 마감은 그녀가 가장 좋아하는 DualSense 색상이다.</value></data>
+  <data name="ColorwayStory_DualSense_LeBronJames" xml:space="preserve"><value>농구 스타 르브론 제임스가 Sony와 함께 디자인해 2023년 7월 27일에 출시됐다. 여기 적힌 I PROMISE라는 말은 그가 고향인 오하이오주 애크런에 세운 학교의 이름이다.</value></data>
+  <data name="ColorwayStory_DualSense_Marathon" xml:space="preserve"><value>스튜디오 Bungie는 게임 Marathon 속 사물들 사이에 놓여 있을 법한 모습을 원했다. 게임과 컨트롤러는 2026년 3월 5일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_MonsterHunterWilds" xml:space="preserve"><value>게임이 출시된 2025년 2월 28일부터 일본과 아시아의 다른 지역에서 판매됐다. 은색 무늬는 게임 초반에 헌터가 착용하는 장비의 무늬다.</value></data>
+  <data name="ColorwayStory_DualSense_RemixGreen" xml:space="preserve"><value>2026년 3월 12일에 나온 세 가지 Hyperpop 색상 중 하나다. 각 색상은 음악 용어에서 이름을 따왔으며, 광택 있는 검은색에서 네온 색상으로 번져 간다.</value></data>
+  <data name="ColorwayStory_DualSense_RhythmBlue" xml:space="preserve"><value>검은색에서 파란색으로 이어지는 그러데이션이 앞면과 뒷면을 끊김 없이 감싼다. 2026년 3월 Hyperpop Collection으로 출시됐으며, 같은 모습의 PlayStation 5용 커버도 함께 나왔다.</value></data>
+  <data name="ColorwayStory_DualSense_StarlightBlue" xml:space="preserve"><value>2022년 1월 DualSense의 은하 시리즈에 합류한 세 가지 색상 중 하나다. 디자이너들은 첫 PlayStation 5의 외관에 이어 은하로 가는 것이 자연스러운 다음 단계라고 보았다.</value></data>
+  <data name="ColorwayStory_DualSense_TechnoRed" xml:space="preserve"><value>게임방의 색색 조명 빛에서 Sony 디자이너들은 2026년 3월에 나온 이 빨간색의 아이디어를 얻었다. 이 색이 속한 Hyperpop Collection은 팝 음악의 한 장르와 이름이 같다.</value></data>
+  <data name="ColorwayStory_DualSense_TheLastOfUs" xml:space="preserve"><value>The Last of Us Part I과 Part II의 트로피 아이콘이 2025년 4월에 나온 이 컨트롤러를 뒤덮고 있다. 반딧불이는 Part I에서 왔고, 나방과 늑대는 Part II의 엘리와 애비를 상징한다.</value></data>
+  <data name="ColorwayStory_DualSense_WolverineAdamantium" xml:space="preserve"><value>금속 질감의 마감은 울버린의 골격과 발톱에 입힌 금속인 아다만티움을 상징한다. 컨트롤러는 PlayStation 5용 Marvel’s Wolverine과 같은 날인 2026년 9월 15일에 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSense_WolverineYellow" xml:space="preserve"><value>베인 자국은 울버린의 발톱을 상징한다. 지금도 모든 것을 손으로 그리는 스코틀랜드의 그래픽 아티스트 조크가 이 디자인에 참여했으며, 2026년 9월 15일 게임과 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Anniversary30th" xml:space="preserve"><value>2024년 11월 21일부터 단품과 기념판 PlayStation 5 Pro 동봉으로 판매됐다. 이 콘솔은 12,300대 한정이었는데, 첫 PlayStation이 출시된 12월 3일을 뜻하는 숫자다.</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Midnight" xml:space="preserve"><value>2025년 2월 20일 나온 Midnight Black Collection의 하나로, 이 컬렉션에서는 같은 색상의 PlayStation Portal과 헤드셋, 이어버드도 나왔다. 검은색은 Sony의 은하 색상 시리즈에서 가져왔다.</value></data>
+  <data name="ColorwayStory_Xbox360_Black" xml:space="preserve"><value>Xbox 360 컨트롤러의 첫 새 색상이다. HDMI와 120GB 하드 드라이브를 갖춘 검은색 콘솔 Xbox 360 Elite와 함께 2007년 4월에 출시됐다.</value></data>
+  <data name="ColorwayStory_Xbox360_BlackS" xml:space="preserve"><value>2010년 6월에 나온 슬림형 콘솔 Xbox 360 S에 동봉됐다. 가이드 버튼은 은색이 됐고, 위쪽 가장자리에는 예전에 Microsoft라고 적혀 있던 자리에 Xbox 360이 들어갔다.</value></data>
+  <data name="ColorwayStory_Xbox360_C3PO" xml:space="preserve"><value>R2-D2처럼 생긴 2012년 4월의 Star Wars 콘솔에만 포함돼 판매됐다. 금색과 아래쪽 가장자리의 전선은 C-3PO의 것이다.</value></data>
+  <data name="ColorwayStory_Xbox360_Camouflage" xml:space="preserve"><value>2013년부터 매장에 나왔으며, 미국에서는 Walmart에서만 판매했다. 색상은 숲과 마른 땅을 흉내 냈고, 왼쪽의 표식은 군대 계급장이다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeBlack" xml:space="preserve"><value>Chrome Series의 마지막 색상으로 2014년 3월부터 매장에 나왔다. 미국에서는 Walmart와 Microsoft Store가 단독으로 판매했다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeBlue" xml:space="preserve"><value>2012년 5월 Chrome Series의 문을 연 세 가지 색상 중 하나다. D-Pad를 비틀면 십자 모양에서 원반 모양으로 바뀐다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeGold" xml:space="preserve"><value>처음 세 가지 색상이 나온 지 1년이 넘은 2013년 8월에 Chrome Series에 합류했다. 미국에서는 GameStop과 Microsoft Store가 단독으로 판매했다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromePurple" xml:space="preserve"><value>Xbox One이 이미 판매 중이던 2014년 3월에 Chrome Series에 추가됐다. 미국에서는 Best Buy와 Microsoft Store가 단독으로 판매했다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeRed" xml:space="preserve"><value>2012년 5월 출발 때부터 Chrome Series에 속했다. Microsoft는 모든 색상을 모든 나라에서 팔지는 않았지만, 빨간색은 그달 일본에도 나왔다.</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeSilver" xml:space="preserve"><value>Chrome Series가 시작된 2012년 5월에 출시됐다. 한 수집가 안내서는 거울 같은 마감에 지문과 흠집이 쉽게 남는다고 주의를 준다.</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Covenant" xml:space="preserve"><value>만화 ’스폰’을 만든 토드 맥팔레인이 2007년 Halo 3를 위해 그렸다. 코버넌트의 병사인 브루트와 외계인의 전함이 담겨 있다.</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Spartan" xml:space="preserve"><value>Halo 3보다 3주 앞선 2007년 9월에 매장에 나왔다. ’스폰’을 만든 토드 맥팔레인이 여기에 마스터 치프를 그렸으며, 상자에는 주인공의 작은 피규어가 들어 있었다.</value></data>
+  <data name="ColorwayStory_Xbox360_HaloReach" xml:space="preserve"><value>2010년 Halo: Reach를 위해 한정 수량으로 제작됐으며, 게임을 만든 스튜디오 Bungie의 그림이 담겼다. 오른쪽의 UNSC는 Halo에서 인류의 군대인 United Nations Space Command를 뜻한다.</value></data>
+  <data name="ColorwayStory_Xbox360_Pink" xml:space="preserve"><value>2007년 10월에 짙은 파란색, 옅은 파란색 모델과 함께 새로 나왔다. 전 세계에서 판매됐지만 2008년 초까지만이었다.</value></data>
+  <data name="ColorwayStory_Xbox360_Red" xml:space="preserve"><value>2008년 9월 말 빨간색 충전 배터리와 함께 출시됐다. 2009년 3월에는 Resident Evil 5에 맞춰 만든 빨간색 콘솔에도 동봉됐다.</value></data>
+  <data name="ColorwayStory_Xbox360_SilverSpecialEdition" xml:space="preserve"><value>2010년 11월 이 제품을 통해 십자 모양에서 원반 모양으로 돌려 바꾸는 D-Pad가 처음 등장했다. 플레이어들은 예전 D-Pad에 불만을 표해 왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Aniimo" xml:space="preserve"><value>구매자가 자기만의 컨트롤러를 꾸미는 Xbox Design Lab용으로 제작됐다. 색상은 2026년 9월에 나온 생물 포획 게임 ’아니모’에 등장하는 수줍음 많은 물속 생물 수수타에게서 가져왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Anniversary20" xml:space="preserve"><value>Xbox는 이 컨트롤러가 출시된 2021년 11월 15일에 스무 살이 됐다. 투명한 셸은 초대 Xbox의 녹색 디버그 키트를, 녹색 버튼은 첫 로고를 떠올리게 한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_AquaShift" xml:space="preserve"><value>이 컨트롤러는 2021년 8월 31일 Shift 시리즈의 문을 열었다. 변하는 파란색은 심해를 상징하며, 고무 그립의 두 가지 색 소용돌이무늬는 제품마다 다르다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ArcticCamo" xml:space="preserve"><value>이 무늬는 Xbox One용 두 번째 Camo 디자인이었던 2020년으로 거슬러 올라간다. 신형 컨트롤러용인 이 버전은 2023년 5월 미국에서, 2024년 3월 전 세계에서 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ArmedForces" xml:space="preserve"><value>Xbox One의 첫 맞춤 액세서리 세트로 2014년 10월 같은 디자인의 헤드셋과 함께 출시됐다. 2018년 8월에는 Armed Forces II라는 두 번째 버전이 뒤따랐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_AstralPurple" xml:space="preserve"><value>처음에 이 보라색은 구매자가 직접 컨트롤러를 꾸미는 Xbox Design Lab에서만 주문할 수 있었다. 완제품 컨트롤러는 2023년 9월 19일 매장에 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_BlazeCamo" xml:space="preserve"><value>2022년 6월 9일 Xbox Design Lab에 추가된 다섯 가지 위장 무늬 중 하나다. 이 서비스는 주문이 들어온 뒤 컨트롤러를 하나씩 수작업으로 만들며 이름이나 메시지를 새겨 주기도 한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_BloodOfDawnwalker" xml:space="preserve"><value>스튜디오 레벨 울브스가 2026년 9월 3일에 출시한 게임에 맞춰 Xbox Design Lab에서 선보였다. 주인공 코엔은 낮에는 인간, 밤에는 뱀파이어다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Blue" xml:space="preserve"><value>이 파란색은 구매자가 직접 색상을 고르는 Xbox Design Lab에서 인기가 많았다. 2016년 9월 27일부터는 완제품 컨트롤러로도 판매됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CallOfDutyModernWarfare4" xml:space="preserve"><value>2026년 10월 23일에 출시된 게임을 위한 Xbox Design Lab 컨트롤러다. 게임에서는 한국에서 전쟁이 터지고, 프라이스 대위의 이야기가 이어진다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CombatTech" xml:space="preserve"><value>Tech 시리즈의 세 번째 디자인은 2018년 3월 27일에 출시됐다. 이 시리즈는 전투 차량에서 무늬를 가져왔으며, 이 녹색은 Xbox Design Lab의 Military Green이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CopperShadow" xml:space="preserve"><value>2016년 3월 멕시코와 칠레를 포함한 남북아메리카 6개국의 매장에, 4월에 그 밖의 지역에 나왔다. 미국에서는 Microsoft와 GameStop만 판매했다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CovertForces" xml:space="preserve"><value>2015년 6월 개선된 Xbox One 컨트롤러와 함께 공개됐다. 새로 생긴 단자 덕분에 처음으로 대부분의 헤드셋을 컨트롤러에 바로 꽂을 수 있게 됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_CyberVapor" xml:space="preserve"><value>2024년 1월 31일부터 Xbox Design Lab이 맞춤 컨트롤러용으로 제공한 여섯 가지 소용돌이무늬 중 하나다. Microsoft는 같은 분홍색과 보라색으로 인쇄한 후드티도 팔았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Cyberpunk2077" xml:space="preserve"><value>게임보다 몇 달 앞선 2020년 4월 20일에 판매를 시작했다. 의수를 단 록 뮤지션 조니 실버핸드처럼 한쪽 절반은 자연이고 다른 쪽은 기술이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DawnShadow" xml:space="preserve"><value>Shadow 시리즈가 시작된 지 반년 뒤인 2016년 10월 4일에 출시됐다. Xbox One S의 컨트롤러처럼 Windows 10 컴퓨터용 블루투스를 갖췄다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DayOne2013" xml:space="preserve"><value>2013년 11월 22일 Xbox One 초도 물량에 동봉됐다. 이 데이 원 에디션의 구매자는 다른 누구도 얻을 수 없는 도전 과제도 받았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DeepBlue" xml:space="preserve"><value>2016년 말 같은 파란색의 Xbox One S와 함께 나왔다. 세트에는 미국과 호주에서는 Gears of War 4가, 영국에서는 FIFA 17이나 Battlefield 1이 포함됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DoomDarkAges" xml:space="preserve"><value>둠 슬레이어의 갑옷을 본떠 게임보다 한 달 앞선 2025년 4월에 출시됐다. 버튼에 적힌 기호는 센티넬 알파벳의 글자다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DreamVapor" xml:space="preserve"><value>2024년 2월 6일에 출시됐다. Xbox Series X나 Series S에 연결하면 콘솔에서 컨트롤러의 소용돌이무늬가 이어지는 움직이는 배경 화면이 잠금 해제된다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DreamVaporDesignLab" xml:space="preserve"><value>이 소용돌이무늬는 Microsoft가 이를 적용한 특별판도 발표한 2024년 1월 31일에 Xbox Design Lab에 추가됐다. Design Lab에서 구매자는 스틱, 버튼, 트리거를 직접 골랐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_DuskShadow" xml:space="preserve"><value>2016년 3월 Shadow 시리즈의 문을 연 두 가지 디자인 중 하나다. 색이 검은색으로 번져 가는 방식은 Xbox One 컨트롤러에서는 처음이었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ElectricVapor" xml:space="preserve"><value>이 소용돌이무늬는 이전 Xbox 컨트롤러의 두 색상인 Electric Volt와 Velocity Green을 섞었다. 2024년 1월 31일 맞춤 컨트롤러 서비스인 Xbox Design Lab에 추가됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_FalloutPipBoy" xml:space="preserve"><value>2025년 12월 10일 Xbox Design Lab에 추가됐다. 녹색은 폴아웃의 볼트 거주자들이 팔에 차는 기기인 핍보이의 화면 색이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_FireVapor" xml:space="preserve"><value>2024년 5월 7일부터 Microsoft Store에서만 판매됐다. 소용돌이무늬는 타오르는 불을 상징하며 컨트롤러마다 다르게 나온다.</value></data>
+  <data name="ColorwayStory_XboxSeries_FireVaporDesignLab" xml:space="preserve"><value>Xbox Design Lab은 2024년 1월 31일부터 맞춤 컨트롤러용으로 이 소용돌이무늬를 제공했다. 같은 무늬의 특별판은 석 달여 뒤에 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ForestCamo" xml:space="preserve"><value>이 무늬는 2022년 6월 9일 Xbox Design Lab에 추가됐다. 같은 날 이 맞춤 컨트롤러 서비스는 호주, 일본, 스위스를 포함한 11개국에서 새로 문을 열었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaHorizon5" xml:space="preserve"><value>Xbox 최초의 투명한 노란색 컨트롤러로 2021년 11월 9일 게임과 함께 출시됐다. 알록달록하게 흩뿌려진 색은 게임 속 축제의 가루 폭죽이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaHorizon6" xml:space="preserve"><value>선들은 위에서 내려다본 도게, 즉 드리프트의 발상지로 알려진 일본의 좁은 산길이다. 컨트롤러는 2026년 5월 19일 게임과 함께 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Gears5KaitDiaz" xml:space="preserve"><value>디자인은 Gears 5의 주인공 케이트 디아즈의 갑옷이 눈에 닳은 모습이다. 게임보다 3주 앞선 2019년 8월 20일에 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GearsOfWarEDay" xml:space="preserve"><value>게임보다 6일 앞선 2026년 9월 30일에 출시됐다. 붉은 균열은 이머전스 데이에 아스팔트가 갈라지고 로커스트가 땅속에서 올라오는 모습을 보여 준다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GearsOfWarEDayDesignLab" xml:space="preserve"><value>헤비메탈 아트로 알려진 일러스트레이터 루크 프리스가 시리즈의 전기톱 소총인 랜서 두 자루를 교차시키고 그 위에 해골을 그렸다. 2026년 9월 30일 Xbox Design Lab에 추가됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GhostCipher" xml:space="preserve"><value>Cipher 시리즈의 두 번째 투명 디자인으로 2024년 10월 8일에 출시됐다. 투명한 케이스는 1990년대와 2000년대 초반의 투명 전자 기기를 떠올리게 한다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GoldShadow" xml:space="preserve"><value>Xbox One의 Shadow 시리즈는 2023년 10월 17일 이 컨트롤러로 돌아왔다. 2016년과 2017년의 디자인처럼 금속 색상이 검은색으로 번져 간다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GoonSquad" xml:space="preserve"><value>영화 ’스페이스 잼: 새로운 시대’를 위해 제작돼 2021년 7월 8일부터 미국에서만 판매됐다. 군 스쿼드는 르브론 제임스와 벅스 버니가 맞서 싸우는 팀이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GreenAndOrange" xml:space="preserve"><value>2017년 1월 24일 이 컨트롤러가 출시됐을 때 미국에서는 Microsoft와 Walmart만 판매했다. 다른 나라의 매장에는 일주일 뒤에 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GrayAndBlue" xml:space="preserve"><value>2018년 9월 25일 미국과 캐나다에서, 10월 9일 다른 나라에서 출시됐다. 디자인을 담백하게 유지하려고 Microsoft는 버튼의 글자를 회색으로 두었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_GrayAndGreen" xml:space="preserve"><value>2017년 8월 1일에 발표돼 이틀 뒤 배송됐다. Microsoft는 같은 시기에 Windows 10 컴퓨터용 새 무선 어댑터를 공개했는데, 이전 것보다 훨씬 작았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Halo5MasterChief" xml:space="preserve"><value>녹색과 주황색은 마스터 치프의 갑옷에서 가져왔고, 선은 레이저로 새겼다. 2015년 10월에 나온 게임 Halo 5: Guardians보다 조금 앞서 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Halo5SpartanLocke" xml:space="preserve"><value>2015년 10월 20일부터 Xbox One의 Halo 5: Guardians 에디션에 포함됐고 단품으로도 판매됐다. 게임에서 마스터 치프의 주요 상대인 스파르탄 로크에게서 영감을 얻었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_HeartBreaker" xml:space="preserve"><value>2025년 9월 9일에 나온 세 가지 Breaker 디자인 중 하나다. Microsoft가 특별판 세 가지를 동시에 판매한 것은 이때가 처음이었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_IceBreaker" xml:space="preserve"><value>반투명한 서리 질감의 케이스는 깨진 크리스털처럼 보이도록 만들었다. 컨트롤러는 2025년 9월 9일 Breaker 시리즈의 하나로 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_LaunchTeam2013" xml:space="preserve"><value>Microsoft가 Xbox One을 만든 팀에게 준 선물로, 매장에서는 판매된 적이 없다. 2013년 11월 ’I Made This’라는 같은 문구가 적힌 흰색 콘솔과 함께 전달됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarNewYear" xml:space="preserve"><value>2027년 1월 26일부터 판매되며, 음력 설을 맞아 빨간색과 금색으로 만들었다. Breaker 시리즈의 네 번째이자 마지막 컨트롤러다.</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarShift" xml:space="preserve"><value>Shift 시리즈의 두 번째 디자인으로 2022년 10월 11일에 출시됐다. 빛이 움직이면 표면이 은색에서 금색으로 바뀌는데, 달에서 얻은 아이디어다.</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarWhite" xml:space="preserve"><value>2015년 9월 말 이 컨트롤러가 출시됐을 때 미국에서는 GameStop만 판매했다. Microsoft는 이 제품을 Xbox One Elite Bundle과 같은 날 발표했다.</value></data>
+  <data name="ColorwayStory_XboxSeries_MilitaryGreen" xml:space="preserve"><value>이 컨트롤러를 얻는 방법은 Battlefield 1과 같은 녹색의 Xbox One S가 포함된 세트를 사는 것뿐이었다. 유럽에는 2016년 10월 13일, 미국에는 10월 18일에 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_MinecraftCreeper" xml:space="preserve"><value>2017년 9월 5일에 출시됐다. 크리퍼는 원래 돼지가 될 예정이었지만, 마인크래프트를 만든 사람이 높이와 너비를 뒤바꿨고 그 결과물을 몬스터로 남겼다.</value></data>
+  <data name="ColorwayStory_XboxSeries_MinecraftPig" xml:space="preserve"><value>2017년 9월 5일부터 판매됐다. 앞면은 게임 속 돼지의 얼굴이고 뒷면에는 돌돌 말린 꼬리가 있으며, 버튼의 글자는 마인크래프트 스타일이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_MineralCamo" xml:space="preserve"><value>Camo 시리즈의 네 번째 디자인은 2022년 9월 27일에 출시됐다. 파란색과 보라색 색조는 정동 속 수정에서 가져왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_NightOpsCamo" xml:space="preserve"><value>Camo 시리즈는 2019년 10월 8일 이 컨트롤러로 시작됐다. Microsoft는 8월 gamescom에서 이를 발표하고 행사장에서 같은 디자인의 티셔츠를 팔았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_NocturnalVapor" xml:space="preserve"><value>2024년 4월 9일에 출시됐다. 소용돌이무늬는 밤의 자연을 상징하며, 이 특별판은 어느 두 컨트롤러도 무늬가 같지 않다.</value></data>
+  <data name="ColorwayStory_XboxSeries_NocturnalVaporDesignLab" xml:space="preserve"><value>이 케이스들은 어느 두 개도 소용돌이무늬가 같지 않다. 이 무늬는 2024년 1월 31일 Microsoft의 맞춤 컨트롤러 서비스인 Xbox Design Lab에 추가됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_OceanShadow" xml:space="preserve"><value>Shadow 시리즈의 하나로 2017년 2월 7일부터 전 세계에서 판매됐다. 웹사이트 SlashGear는 파란색이 아래로 갈수록 밝아진다며 이를 거꾸로 뒤집힌 바다에 비유했다.</value></data>
+  <data name="ColorwayStory_XboxSeries_OuterWorlds2" xml:space="preserve"><value>게임보다 3주 앞선 2025년 10월 8일 Xbox Design Lab에 추가됐다. 문 맨과, 이야기 속에서 인류 전체를 멸망시킬 듯 위협하는 균열이 담겨 있다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PatrolTech" xml:space="preserve"><value>Tech 시리즈의 두 번째 디자인으로 2017년 9월 5일에 출시됐다. 무늬는 하늘에서 초계 임무를 하는 해군 부대를 본떴다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomBlack" xml:space="preserve"><value>이 컨트롤러의 발상은 플레이어가 내부의 기술을 살짝 엿볼 수 있게 하자는 것이었다. 2018년 9월 11일 Phantom 시리즈의 문을 열었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomMagenta" xml:space="preserve"><value>Microsoft는 이 디자인에 영향을 준 작품으로 Ex Machina와 Ghost in the Shell을 꼽았다. Phantom 시리즈의 세 번째 컨트롤러로 2020년 3월 17일에 출시됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomWhite" xml:space="preserve"><value>Phantom 시리즈의 두 번째 컨트롤러로 2019년 4월 2일부터 전 세계에서 판매됐다. Microsoft는 투명 플라스틱 너머로 금색 부품이 보이는 이 제품을 고급스러움과 SF의 조화라고 설명했다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PorschePinkPig" xml:space="preserve"><value>Porsche 917/20은 1971년 분홍색 차체에 정육점의 부위 구분선을 그려 넣고 르망을 달려 ’분홍 돼지’라고 불렸다. 이 컨트롤러는 2023년의 경품이었으며 매장에서는 판매된 적이 없다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PorscheRacing1978" xml:space="preserve"><value>43이라는 숫자와 줄무늬는 1978년 르망을 달렸고 거대한 꼬리 때문에 ’모비 딕’이라 불린 Porsche 935/78에서 가져왔다. 이 컨트롤러는 2023년의 경품이었으며 매장에서는 판매된 적이 없다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PorscheSalzburg" xml:space="preserve"><value>1970년 번호 23을 단 Porsche 917이 르망에서 우승해 이 회사에 그 대회 첫 종합 우승을 안겼다. 이 컨트롤러는 2023년 짝을 이루는 컨트롤러가 포함된 콘솔 75대 시리즈의 경품이었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_PulseCipher" xml:space="preserve"><value>투명한 Cipher 시리즈의 세 번째 컨트롤러로 2025년 2월 4일에 출시됐다. 빨간색 너머로 비치는 은색 부품은 컨트롤러 가운데의 프레임이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_ReconTech" xml:space="preserve"><value>2017년 4월 25일 Tech 시리즈의 문을 열었다. 디자이너들은 전투용 갑옷과 SF 속 기계에서 아이디어를 얻었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Red" xml:space="preserve"><value>Microsoft가 2017년 1월 10일에 발표한 새 색상 두 가지 중 하나다. 이 색상은 발표 당일 판매를 시작했으며, 미국에서는 Microsoft와 GameStop에서만 팔았다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SandglowCamo" xml:space="preserve"><value>Xbox Design Lab은 2022년 6월 9일 파스텔 색상 네 가지와 함께 이 위장 무늬를 추가했다. 케이스의 측면 부품도 같은 무늬로 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SeaOfThieves" xml:space="preserve"><value>게임보다 6주 앞선 2018년 2월 6일에 출시됐다. 따개비는 셸에 레이저로 새겼고, 해골은 어둠 속에서 빛난다.</value></data>
+  <data name="ColorwayStory_XboxSeries_Serververse" xml:space="preserve"><value>2021년 7월 8일부터 미국에서만 판매됐다. 서버버스는 영화 ’스페이스 잼: 새로운 시대’에서 르브론 제임스가 갇히는 워너 브라더스의 디지털 세계다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SkyCipher" xml:space="preserve"><value>투명한 그립을 자세히 보면 게임 중에 진동 모터가 작동하는 모습이 보인다. 이 컨트롤러는 2024년 8월 13일 투명한 Cipher 시리즈의 문을 열었다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SpongeBobMovie" xml:space="preserve"><value>’스폰지밥 무비: 네모바지를 찾아서’에 맞춰 2025년 11월에 출시됐다. 영화에서 스폰지밥은 유령 해적 플라잉 더치맨을 따라 깊은 바닷속으로 들어간다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SportBlue" xml:space="preserve"><value>Sport 시리즈의 세 번째 디자인으로 2019년 8월 gamescom에서 발표돼 9월 17일부터 판매됐다. 이 시리즈는 스포츠웨어에서 외관을 따왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SportRed" xml:space="preserve"><value>Sport 시리즈의 두 번째 디자인으로 2019년 3월 5일부터 전 세계 매장에 공급됐다. 5월에는 북미에서 같은 빨간색의 충전 거치대가 뒤따랐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SportWhite" xml:space="preserve"><value>2018년 7월 31일 미국과 캐나다에서, 8월 7일 전 세계에서 Sport 시리즈의 시작을 알렸다. 흰색은 Xbox Design Lab이 맞춤 컨트롤러에 쓰는 것과 같다.</value></data>
+  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>이 컨트롤러를 빛에 비춰 돌리면 무늬 속에서 은색 잎이 나타난다. 2025년 9월 9일에 출시됐으며, Breaker 디자인 가운데 유일하게 앞면이 투명하지 않다.</value></data>
+  <data name="ColorwayStory_XboxSeries_StormGray" xml:space="preserve"><value>같은 회색의 Xbox One S와 함께 FIFA 17 또는 Battlefield 1 세트로만 제공됐다. 미국에서 Battlefield 1 세트는 2016년 11월 1일부터 판매됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_StormcloudVapor" xml:space="preserve"><value>2023년 8월에 나온 이 컨트롤러는 구름과 폭풍우 치는 하늘에서 아이디어를 얻었다. 소용돌이무늬는 제품마다 다르며, 2024년 1월에는 이런 종류의 무늬 다섯 가지가 더 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_StormcloudVaporDesignLab" xml:space="preserve"><value>2023년 8월 한 특별판이 이 소용돌이무늬를 처음 선보였다. 2024년 1월에는 Xbox Design Lab의 맞춤 컨트롤러용 Vapor 케이스 여섯 가지 중 하나가 됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_SunkissedVibes" xml:space="preserve"><value>2023년 네일 폴리시 브랜드 OPI와 함께 만들었다. 네 가지 색은 이 브랜드의 여름 컬렉션에서 가져왔는데, 샌딩 인 스틸레토는 앞면에, 플렉스 온 더 비치는 D-Pad에 쓰였다.</value></data>
+  <data name="ColorwayStory_XboxSeries_TeamSpirit" xml:space="preserve"><value>축구 월드컵을 얼마 앞둔 2026년 5월 26일 Xbox Design Lab에 추가됐다. 가운데의 26은 연도를 뜻하며, 이를 가로지르는 선은 경기장의 하프라인이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_TuneSquad" xml:space="preserve"><value>영화 ’스페이스 잼: 새로운 시대’보다 8일 앞선 2021년 7월 8일에 출시됐다. 주황색은 영화에서 르브론 제임스와 같은 팀으로 뛰는 벅스 버니가 좋아하는 색이다.</value></data>
+  <data name="ColorwayStory_XboxSeries_VolcanoShadow" xml:space="preserve"><value>Shadow 시리즈의 두 번째 해인 2017년 8월 3일에 출시됐다. 그해 이후 시리즈는 Microsoft가 금색 컨트롤러로 부활시킨 2023년 10월까지 중단됐다.</value></data>
+  <data name="ColorwayStory_XboxSeries_WinterForces" xml:space="preserve"><value>2017년 2월 7일 이 컨트롤러와 함께 북극 위장 무늬가 Forces 시리즈에 합류했다. 이 밀리터리 무늬 시리즈는 2014년에 시작됐고, 그전에 세 가지 디자인이 나왔다.</value></data>
+  <data name="ColorwayStory_XboxSeries_X25" xml:space="preserve"><value>Xbox 25주년을 기념하며 2026년 10월 20일에 출시됐다. 검은색과 흰색 범퍼는 ’듀크’라고 불린 초대 Xbox 컨트롤러의 두 버튼을 떠올리게 한다.</value></data>
+  <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>일본에서는 2007년 11월 11일, 북미에서는 2008년 4월에 판매를 시작했다. SIXAXIS 컨트롤러를 대체한 제품으로, 그 모션 센서에 진동 기능을 더했다.</value></data>
+  <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005년 11월 22일 Xbox 360과 함께 출시됐다. 가운데의 가이드 버튼을 누르면 게임, 친구, 음악으로 바로 이동했다.</value></data>
+  <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025년 6월 5일 Nintendo Switch 2와 함께 출시됐다. GameChat용 C 버튼, 후면 버튼 두 개, 헤드폰 단자가 새로 추가됐다.</value></data>
+  <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valve는 거실에서 PC 게임을 즐길 수 있도록 트랙패드 두 개를 단 이 제품을 2015년 11월 10일에 내놓았다. 첫 6개월 동안 50만 개 넘게 팔렸다.</value></data>
+  <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>2026년 5월 4일에 판매를 시작해 30분 만에 매진됐다. 상자에 든 작은 퍽은 컨트롤러를 무선으로 연결해 주고 충전도 해 준다.</value></data>
+  <data name="ColorwayStory_SteamDeck_Standard" xml:space="preserve"><value>Valve는 2022년 2월 28일부터 배송을 시작했다. 회사의 수장인 게이브 뉴웰은 초기 물량 일부를 시애틀 인근의 고객에게 직접 가져다주었다.</value></data>
+  <data name="ColorwayStory_XboxOne_Robot" xml:space="preserve"><value>2016년 8월 Xbox One S와 함께 나왔다. 질감 처리된 그립과 Windows 10 PC용 블루투스가 새로 추가됐다.</value></data>
+  <data name="ColorwayStory_XboxOne_Carbon" xml:space="preserve"><value>2016년 9월, 검은색 컨트롤러에도 Xbox One S가 한 달 앞서 선보인 것들이 적용됐다. 질감 처리된 그립과 Windows 10용 블루투스다.</value></data>
+  <data name="ColorwayStory_XboxOne_ShockBlue" xml:space="preserve"><value>2016년 9월 27일에 출시됐다. 파란색은 플레이어가 자기 컨트롤러의 색상을 직접 고르는 Xbox Design Lab에서 인기가 많았다.</value></data>
+  <data name="ColorwayStory_XboxOne_PulseRed" xml:space="preserve"><value>2017년 1월 10일부터 판매됐으며, 미국에서는 Microsoft Store와 GameStop에서만 팔았다. 블루투스를 통해 Samsung Gear VR 헤드셋과도 함께 쓸 수 있었다.</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>입력 엔진</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>폴링 동작 및 백그라운드 처리를 구성합니다.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>하드웨어 지원</value></data>
@@ -5622,6 +5910,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
     <value>Colore</value>
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>Razer 조명을 위한 Razer Chroma REST API 프레이밍 검증. Adam Hellberg와 Brandon Scott 제작. 문서로만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_Colorways" xml:space="preserve"><value>색상 배리에이션</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Sony Interactive Entertainment, 343 Industries, Activision, Arrowhead Game Studios, Bandai Namco, Bethesda, Bungie, Capcom, CD PROJEKT RED, Danjaq, Disney, Electronic Arts, Epic Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Rebel Wolves, Rockstar Games, Santa Monica Studio, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK references</value>
   </data>

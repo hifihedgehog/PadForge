@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "The Last of Us Part II",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. The Last of Us and Ellie's fern tattoo are marks and art of Sony Interactive Entertainment and Naughty Dog. Sold in 2020.",
+  "colors": {
+    "shell": "#5A5B5F",
+    "back": "#56575B",
+    "buttons": "#3B3C41",
+    "dpad": "#3F4045",
+    "sticks": "#3C3D42",
+    "bumpers": "#4A4B50",
+    "triggers": "#4A4B50",
+    "small": "#3B3C41",
+    "touchpad": "#24282C",
+    "signs": "#BDBEC0",
+    "arrows": "#B4B4B4",
+    "backsigns": "#3E3F43",
+    "letters": "#D2D7DA"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Dragon Quest Loto",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Square Enix for Dragon Quest XI, Japan, 2017. Dragon Quest and its emblems are marks of Square Enix, Armor Project and Bird Studio.",
+  "colors": {
+    "shell": "#253A76",
+    "back": "#253A76",
+    "middle": "#30447D",
+    "buttons": "#48494E",
+    "dpad": "#4B4C51",
+    "sticks": "#44454A",
+    "bumpers": "#414247",
+    "triggers": "#414247",
+    "small": "#3C3D41",
+    "touchpad": "#18191B",
+    "signs": "#8D9BC0",
+    "arrows": "#8694AB",
+    "backsigns": "#B9BABD",
+    "letterA": "#A3B8E2",
+    "letterB": "#DE8283",
+    "letterX": "#C9A6D2",
+    "letterY": "#6CC6CF"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle",
+      "touchpad"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

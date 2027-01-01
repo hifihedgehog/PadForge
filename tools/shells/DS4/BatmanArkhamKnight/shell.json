@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Batman: Arkham Knight",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Batman is a mark of DC Comics. Sold in 2015 in steel gray with the Batman: Arkham Knight PlayStation 4.",
+  "gloss": 0.35,
+  "colors": {
+    "lightstrip": "#212123",
+    "middle": "#C2C2C4",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2",
+    "shell": "#A0A0A2",
+    "back": "#1E1E20",
+    "buttons": "#2F3033",
+    "dpad": "#333437",
+    "sticks": "#333438",
+    "bumpers": "#333438",
+    "triggers": "#333438",
+    "small": "#333437",
+    "touchpad": "#212123",
+    "signs": "#5E5E61",
+    "arrows": "#626265",
+    "backsigns": "#77777A"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

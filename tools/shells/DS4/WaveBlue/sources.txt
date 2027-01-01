@@ -1,0 +1,11 @@
+https://images.pushsquare.com/a23b80d59cb51/ps4-wave-blue.original.jpg  Sony's straight front view, 1920 x 1080, the reference of the comparison
+https://www.pushsquare.com/news/2020/08/guide_all_ps4_controller_colours  page with Sony's straight front view of every color
+https://blog.playstation.com/archive/2019/03/15/introducing-the-new-special-edition-alpine-green-dualshock-4  Sony's post with the regular range, Wave Blue among it
+https://web.archive.org/web/2019im_/https://farm8.staticflickr.com/7841/32443381277_8a888b8e44_o.jpg  the range in a row
+https://sonyinteractive.com/en/press-releases/2013/sony-computer-entertainment-introduces-color-variations-for-dualshock4-wireless-controller/  Sony, August 2013, the first year of the color
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5673/5673500cv12d.jpg  Sony, from above, the rear shell and SONY on it, the reference for the rear
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5673/5673500cv11d.jpg  Sony, side, front and rear shell
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/5673/5673500ld.jpg  Sony, standing
+https://paypayfleamarket.yahoo.co.jp/item/z758627402  used controller CUH-ZCT2J, rear with the dark label
+https://auctions.yahoo.co.jp/jp/auction/1232584015  used controller, rear with the dark label
+layout.png: the dots of the touchpad, drawn as 37 by 17 small discs, 1.447 mm apart. The grid was measured on the front photo, no pixel of a photo is in it

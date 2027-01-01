@@ -1,0 +1,5 @@
+https://blog.playstation.com/uploads/2018/08/DS4500MLE_Render_CUHZCT2U_RGB_52930.jpg PlayStation Blog photo, straight front
+https://blog.playstation.com/uploads/2018/08/DS4500MLE_Render_CUHZCT2U_RGB_40703.jpg PlayStation Blog photo from the side, shows the rear
+https://blog.playstation.com/uploads/2018/08/DS4500MLE_Render_CUHZCT2U_RGB_32926.jpg PlayStation Blog photo at an angle
+https://blog.playstation.com/2018/08/09/introducing-the-500-million-limited-edition-ps4-pro-commemorating-500-million-systems-sold/ the page with the photos
+How the art was made: front.jpg is drawn. The ground is a gradient of 5 x 4 tones. The motors with their windows, the coils, the frames in the round plates and the boards in the middle are polygons and lines drawn over the photo, each filled with one tone measured where the photo shows no reflection. signs.png is the base's own sign sheet with EXT and the headset sign in gray blue.

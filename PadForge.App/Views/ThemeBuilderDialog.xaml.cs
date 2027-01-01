@@ -123,11 +123,14 @@ namespace PadForge.Views
                 _loading = false;
             }
 
-            foreach (var property in new[] { ColorPickerControl.RedProperty, ColorPickerControl.GreenProperty, ColorPickerControl.BlueProperty })
-                DependencyPropertyDescriptor.FromProperty(property, typeof(ColorPickerControl)).AddValueChanged(Picker, OnPickerChanged);
+            var shades = new[] { ColorPickerControl.RedProperty, ColorPickerControl.GreenProperty, ColorPickerControl.BlueProperty }
+                .Select(p => DependencyPropertyDescriptor.FromProperty(p, typeof(ColorPickerControl))).ToArray();
+            foreach (var shade in shades) shade.AddValueChanged(Picker, OnPickerChanged);
 
             Closed += (_, _) =>
             {
+                // The descriptors would hold the closed dialog for good.
+                foreach (var shade in shades) shade.RemoveValueChanged(Picker, OnPickerChanged);
                 _previewTimer.Stop();
                 _searchTimer.Stop();
                 _searchCancel?.Cancel();

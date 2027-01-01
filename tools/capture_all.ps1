@@ -1727,8 +1727,8 @@ function Set-SlotPreset {
 function Write-SonicLook {
     # The owner's order of 2026-12-02: "When you film or take screenshots,
     # please use the Sonic theme and Sonic Xbox controller." The theme is the
-    # Sonic starter, and every slot's Xbox look is the Sonic the Hedgehog
-    # Limited Edition (a colorway scene still sets its own slot). Written with
+    # Sonic starter, and every slot's Xbox look is Sonic the Hedgehog
+    # (a colorway scene still sets its own slot). Written with
     # PadForge closed and the slots created, the state a slot's look loads from.
     param($Doc)
     $app = $Doc.PadForgeSettings.SelectSingleNode("AppSettings")
@@ -8676,15 +8676,15 @@ $script:ColorwayScenes = @(
     @{ Shot = "colorway-xbox-stellarshift";     Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "StellarShift"; Name = "Stellar Shift" },
     @{ Shot = "colorway-xbox-porsche";          Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Porsche75th"; Name = "Porsche 75th Anniversary" },
     @{ Shot = "colorway-xbox-velocitygreen";    Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "VelocityGreen"; Name = "Velocity Green" },
-    @{ Shot = "colorway-xbox-remix";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Remix"; Name = "Remix Special Edition" },
+    @{ Shot = "colorway-xbox-remix";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Remix"; Name = "Remix" },
     @{ Shot = "colorway-xbox-daystrike";        Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "DaystrikeCamo"; Name = "Daystrike Camo" },
-    @{ Shot = "colorway-xbox-sonic";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Sonic"; Name = "Sonic the Hedgehog Limited Edition" },
-    @{ Shot = "colorway-xbox-razer";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Razer"; Name = "Razer Limited Edition" },
-    @{ Shot = "colorway-xbox-captainamerica";   Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "CaptainAmerica"; Name = "Captain America Limited Edition" },
-    @{ Shot = "colorway-xbox-bobafett";         Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "BobaFett"; Name = "Boba Fett Limited Edition" },
-    @{ Shot = "colorway-xbox-mandalorian";      Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Mandalorian"; Name = "The Mandalorian Beskar Edition" },
-    @{ Shot = "colorway-xbox-stormtrooper";     Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Stormtrooper"; Name = "Stormtrooper Limited Edition" },
-    @{ Shot = "colorway-xbox-darthvader";       Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "DarthVader"; Name = "Darth Vader Limited Edition" },
+    @{ Shot = "colorway-xbox-sonic";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Sonic"; Name = "Sonic the Hedgehog" },
+    @{ Shot = "colorway-xbox-razer";            Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Razer"; Name = "Razer" },
+    @{ Shot = "colorway-xbox-captainamerica";   Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "CaptainAmerica"; Name = "Captain America" },
+    @{ Shot = "colorway-xbox-bobafett";         Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "BobaFett"; Name = "Star Wars: Boba Fett" },
+    @{ Shot = "colorway-xbox-mandalorian";      Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Mandalorian"; Name = "Star Wars: The Mandalorian" },
+    @{ Shot = "colorway-xbox-stormtrooper";     Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Stormtrooper"; Name = "Star Wars: Stormtrooper" },
+    @{ Shot = "colorway-xbox-darthvader";       Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "DarthVader"; Name = "Star Wars: Darth Vader" },
     @{ Shot = "colorway-xbox-squadrons";        Type = 0; Profile = "xbox-series-xs-bt"; Fam = "XboxSeries"; App = "Squadrons"; Name = "Star Wars: Squadrons" }
 )
 

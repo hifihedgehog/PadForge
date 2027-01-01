@@ -18,7 +18,9 @@ using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 using HelixToolkit.Wpf;
 using PadForge.Engine;
+using PadForge.Common.Shells;
 using PadForge.Models3D;
+using PadForge.Resources.Strings;
 using PadForge.ViewModels;
 
 namespace PadForge.Views
@@ -149,6 +151,22 @@ namespace PadForge.Views
             _frames = new PadForge.Common.RenderingSubscription(this, OnRendering);
             Loaded += (s, e) => _frames.Wanted = true;
             Unloaded += (s, e) => _frames.Wanted = false;
+            // The user's own colorways can change on disk while one shows.
+            // The event is static too, so it rides the tree the same way.
+            Colorways.Attach(AppearancePicker, ColorwayNote, this, () => _vm);
+            Loaded += (s, e) =>
+            {
+                ShellCatalog.Changed -= OnShellsChanged;
+                ShellCatalog.Changed += OnShellsChanged;
+                Strings.CultureChanged -= OnCultureChanged;
+                Strings.CultureChanged += OnCultureChanged;
+                ShellsChanged();
+            };
+            Unloaded += (s, e) =>
+            {
+                ShellCatalog.Changed -= OnShellsChanged;
+                Strings.CultureChanged -= OnCultureChanged;
+            };
             // The glow is a material made from the accent, so a look put on
             // while the model shows makes it again in the new accent (#591),
             // the touchpad click's with the rest.
@@ -206,6 +224,9 @@ namespace PadForge.Views
                 if (_cameraIsDefault) ApplyDefaultCamera();
                 ReprojectAnnotations();
             };
+            // The labels keep clear of the corner, which grows with the
+            // line of text under the colorway picker.
+            CornerTools.SizeChanged += (s, e) => ReprojectAnnotations();
         }
 
         /// <summary>Puts the camera where it stands by default for the
@@ -289,52 +310,53 @@ namespace PadForge.Views
         //  Model lifecycle
         // ─────────────────────────────────────────────
 
-        // Model families that ship multiple appearance (colorway) atlas
-        // sets. Ids/names come from the model classes' registries, by the
-        // one list a Home card's still asks too.
-        private static (string[] ids, string[] names) AppearanceRegistry(string family)
-            => ControllerModelBase.Appearances(family);
-
         private string _currentModelAppearance;
-        private bool _appearancePickerSyncing;
+        // The controller and the pad's choice the picker shows.
+        private (string Family, string Choice) _picker;
+        // The shell the current model is painted with. A file the user
+        // changed is read into another object, which paints the model anew.
+        private ShellDefinition _currentShell;
 
-        /// <summary>The pad's chosen appearance for a family, validated
-        /// against the registry (fallback: the family default).</summary>
-        private string ResolveAppearance(string family)
+        // The look being put together and the one that is ready, held until
+        // the model holds it. A shell that gave none is not tried again.
+        private ShellDefinition _preparing, _failedShell;
+        private ShellLook _readyLook;
+
+        private async void Prepare(string family, string appearance, ShellDefinition shell)
         {
-            var (ids, _) = AppearanceRegistry(family);
-            if (ids == null || ids.Length == 0) return null;
-            string chosen = _vm?.GetModelAppearance(family);
-            return chosen != null && System.Array.IndexOf(ids, chosen) >= 0 ? chosen : ids[0];
+            if (ReferenceEquals(_preparing, shell)) return;
+            _preparing = shell;
+            var look = await ShellLook.Prepare(family, appearance);
+            // Another colorway was picked meanwhile, and its look comes next.
+            if (!ReferenceEquals(_preparing, shell)) return;
+            _preparing = null;
+            _readyLook = look;
+            if (look == null) _failedShell = shell;
+            EnsureModel();
+            _readyLook = null;
         }
 
+        /// <summary>Lists the family's colorways with the pad's one picked.
+        /// Picking one writes the pad's Model3DAppearances, whose
+        /// PropertyChanged comes back to EnsureModel.</summary>
         private void UpdateAppearancePicker(string family)
         {
-            var (ids, names) = AppearanceRegistry(family);
-            if (ids == null || ids.Length < 2)
-            {
-                AppearancePicker.Visibility = Visibility.Collapsed;
-                return;
-            }
-            _appearancePickerSyncing = true;
-            try
-            {
-                AppearancePicker.ItemsSource = names;
-                AppearancePicker.SelectedIndex = System.Array.IndexOf(ids, _currentModelAppearance ?? ids[0]);
-                AppearancePicker.Visibility = Visibility.Visible;
-            }
-            finally { _appearancePickerSyncing = false; }
+            _picker = (family, _vm.GetModelAppearance(family));
+            Colorways.Show(family, ColorwayChoices.For(family), _picker.Choice);
         }
 
-        private void AppearancePicker_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void OnCultureChanged() => Dispatcher.BeginInvoke(new Action(ShellsChanged));
+
+        // The list raises it on whatever thread changed it.
+        private void OnShellsChanged(object sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(ShellsChanged));
+
+        /// <summary>The user's colorways changed: the list is made again,
+        /// and the model when it wears one that did.</summary>
+        private void ShellsChanged()
         {
-            if (_appearancePickerSyncing || _vm == null || _currentModel == null) return;
-            var (ids, _) = AppearanceRegistry(_currentModel.ModelFamily);
-            int i = AppearancePicker.SelectedIndex;
-            if (ids == null || i < 0 || i >= ids.Length) return;
-            // Writes the pad's Model3DAppearances, whose PropertyChanged
-            // re-enters EnsureModel and rebuilds with the new atlas set.
-            _vm.SetModelAppearance(_currentModel.ModelFamily, ids[i]);
+            if (_vm == null || _currentModel == null) return;
+            EnsureModel();
+            UpdateAppearancePicker(_picker.Family);
         }
 
         private void EnsureModel()
@@ -356,10 +378,31 @@ namespace PadForge.Views
             // that actually has them. The meshes draw either way.
             bool wantExtraControls = ControllerModelBase.HasExtraControls(needed, _vm.ProfileId);
 
-            string appearance = ResolveAppearance(needed);
+            // The pad's colorway, or the family's first when it has none or
+            // one that cannot be shown.
+            string chosen = _vm.GetModelAppearance(needed);
+            string appearance = ControllerStill.FinishFor(needed, chosen);
+            var shell = ShellCatalog.Usable(needed, appearance);
             if (_currentModel?.ModelFamily == needed && _currentModelExtraControlsEnabled == wantExtraControls
-                && _currentModelAppearance == appearance)
+                && _currentModelAppearance == appearance && ReferenceEquals(_currentShell, shell))
+            {
+                // Another choice that is shown the same way, as a file that
+                // is missing is, or a controller whose colorway was still
+                // being made when the pad changed again.
+                if (_picker != (needed, chosen)) UpdateAppearancePicker(needed);
                 return;
+            }
+
+            // A shell nothing has shown yet is put together on a thread of
+            // its own. The old model stays until it is ready. A shell that
+            // cannot be put together leaves the family's first look, which
+            // Create falls back to.
+            if (shell != null && !ReferenceEquals(shell, _failedShell) && !ShellLook.IsReady(needed, appearance))
+            {
+                UpdateAppearancePicker(needed);
+                Prepare(needed, appearance, shell);
+                return;
+            }
 
             // Model rebuild: drop retained per-thumb transform entries.
             // They key on the OUTGOING model's Model3DGroups, so without
@@ -394,6 +437,7 @@ namespace PadForge.Views
                 _currentModel = ControllerModelBase.Create(needed, appearance, wantExtraControls);
                 _currentModelExtraControlsEnabled = wantExtraControls;
                 _currentModelAppearance = appearance;
+                _currentShell = shell;
                 UpdateAppearancePicker(needed);
 
                 ModelVisual3D.Content = _currentModel.model3DGroup;

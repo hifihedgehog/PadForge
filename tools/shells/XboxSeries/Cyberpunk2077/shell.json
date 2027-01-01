@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Cyberpunk 2077",
+  "author": "PadForge",
+  "credits": "Cyberpunk 2077 Limited Edition controller for Xbox One (2020). Design and marks: CD PROJEKT RED, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#BDBEC0",
+    "grips": "#BDBEC0",
+    "back": "#2D2D2E",
+    "middle": "#343435",
+    "dpad": "#A9AAAC",
+    "buttons": "#141414",
+    "letters": "#C2201E",
+    "small": "#343435",
+    "guide": "#2D2D2E",
+    "backsigns": "#1C1C1D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "sticks",
+      "small"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips",
+      "bumpers",
+      "triggers"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gears of War: E-Day",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and The Coalition. Limited Edition, September 2026.",
+  "gloss": 0.1,
+  "colors": {
+    "back": "#1E1E20",
+    "grips": "#1B1B1D",
+    "middle": "#1C1C1E",
+    "bumpers": "#2A2A2C",
+    "triggers": "#8E0F14",
+    "dpad": "#6E0A10",
+    "small": "#8E1116",
+    "mark": "#EE5A55",
+    "guide": "#8E1A1E",
+    "backsigns": "#303033",
+    "buttons": "#0A0A0B",
+    "letters": "#0A0A0B",
+    "letterX": "#860D12"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

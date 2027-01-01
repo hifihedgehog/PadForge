@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Mineral Camo",
+  "author": "PadForge",
+  "credits": "Mineral Camo Special Edition by Microsoft (2022). Design and Xbox marks by Microsoft.",
+  "colors": {
+    "shell": "#4C869F",
+    "grips": "#4C869F",
+    "back": "#1D384A",
+    "bumpers": "#25465A",
+    "triggers": "#1D384A",
+    "middle": "#2F5265",
+    "buttons": "#3E6B80",
+    "letters": "#071C2C",
+    "dpad": "#467F98",
+    "sticks": "#528A9F",
+    "small": "#3F788D",
+    "signs": "#1C3C4E",
+    "guide": "#6699AF",
+    "mark": "#E8E9EA",
+    "backsigns": "#6D8693"
+  },
+  "layout": "layout.png"
+}

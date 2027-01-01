@@ -7381,28 +7381,59 @@ namespace PadForge.ViewModels
             foreach (var pair in appearances.Split(',', StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = pair.IndexOf('=');
-                if (eq > 0 && pair.AsSpan(0, eq).Trim().SequenceEqual(family))
-                    return pair.Substring(eq + 1).Trim();
+                if (eq > 0 && IsFamily(pair, eq, family))
+                    return AppearanceFromList(pair.Substring(eq + 1).Trim());
             }
             return null;
         }
 
+        /// <summary>A controller's stored finishes without the shell files of
+        /// the user's: what a profile file for others says. Such a finish is
+        /// the file's path on this PC.</summary>
+        internal static string WithoutUserShells(string appearances)
+        {
+            if (string.IsNullOrEmpty(appearances) || !appearances.Contains(Common.Shells.ShellCatalog.FilePrefix, StringComparison.OrdinalIgnoreCase)) return appearances;
+            var kept = new List<string>();
+            foreach (var pair in appearances.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                if (!Common.Shells.ShellCatalog.IsUserId(pair.Substring(pair.IndexOf('=') + 1).Trim())) kept.Add(pair);
+            return string.Join(",", kept);
+        }
+
+        /// <summary>An appearance id as the list holds it. A user's shell is
+        /// named by its path, which may hold the comma that parts the list's
+        /// pairs, so a comma is written as %2C, and a percent sign as %25.
+        /// No other id holds either.</summary>
+        private static string AppearanceForList(string id)
+            => id?.Replace("%", "%25", StringComparison.Ordinal).Replace(",", "%2C", StringComparison.Ordinal);
+
+        private static string AppearanceFromList(string stored)
+            => stored.Contains('%') ? stored.Replace("%2C", ",", StringComparison.OrdinalIgnoreCase).Replace("%25", "%", StringComparison.Ordinal) : stored;
+
+        /// <summary>Whether a stored pair is a family's. The 2D and the 3D
+        /// art spell the Xbox 360 differently, and it is one
+        /// controller.</summary>
+        private static bool IsFamily(string pair, int nameEnd, string family)
+            => pair.AsSpan(0, nameEnd).Trim().Equals(family, StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>Picks a family's appearance for this slot. None, or an
+        /// empty id, gives the family its first look again.</summary>
         public void SetModelAppearance(string family, string appearanceId)
         {
+            appearanceId = AppearanceForList(appearanceId);
+            string own = string.IsNullOrEmpty(appearanceId) ? null : $"{family}={appearanceId}";
             var pairs = new List<string>();
-            bool replaced = false;
             foreach (var pair in _model3DAppearances.Split(',', StringSplitOptions.RemoveEmptyEntries))
             {
                 int eq = pair.IndexOf('=');
-                if (eq > 0 && pair.AsSpan(0, eq).Trim().SequenceEqual(family))
+                if (eq <= 0 || !IsFamily(pair, eq, family))
                 {
-                    pairs.Add($"{family}={appearanceId}");
-                    replaced = true;
+                    pairs.Add(pair);
+                    continue;
                 }
-                else pairs.Add(pair);
+                if (own != null) pairs.Add(own);
+                own = null;
             }
-            if (!replaced)
-                pairs.Add($"{family}={appearanceId}");
+            if (own != null) pairs.Add(own);
             Model3DAppearances = string.Join(",", pairs);
         }
 

@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Cyber Vapor",
+  "author": "PadForge",
+  "credits": "The Cyber Vapor top case of Xbox Design Lab (2024) with the parts of Microsoft's announcement photo. The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#966189",
+    "grips": "#2A2A2B",
+    "back": "#6FB9C0",
+    "middle": "#2A2A2B",
+    "bumpers": "#2A2A2B",
+    "triggers": "#3C2A8C",
+    "sticks": "#74C3C9",
+    "dpad": "#4B34A6",
+    "buttons": "#1F1F20",
+    "letters": "#E6E6E6",
+    "small": "#1F1F20",
+    "guide": "#E84C86",
+    "mark": "#FFFFFF",
+    "signs": "#E6E6E6",
+    "backsigns": "#5FA5AC"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

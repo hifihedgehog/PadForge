@@ -262,6 +262,12 @@
     <!-- The starter themes (#591): each is a theme file, the same file
          Settings' Save a Copy writes (tools/gen_starter_themes.py). -->
     <EmbeddedResource Include="Resources\Themes\*.pftheme" LogicalName="PadForge.Themes.%(Filename)%(Extension)" />
+    <!-- The controller shells: each is a shell file, the same file the
+         gallery's Save a Copy writes, and the list of them in their order
+         (tools/gen_shells.py). WithCulture keeps an id that reads like a
+         language from being taken for one. -->
+    <EmbeddedResource Include="Resources\Shells\*.pfshell" LogicalName="PadForge.Shells.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources\Shells\catalog.json" LogicalName="PadForge.Shells.catalog.json" WithCulture="false" />
     <!-- Search (#574) builds its index from the pages' own markup, read at
          run time, so the index can never fall behind a page. An item may be
          a Page and an EmbeddedResource at once. -->

@@ -1,0 +1,15 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Candy Pink",
+  "author": "PadForge",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#C9718E",
+    "back": "#C9718E",
+    "guide": "#BBB3C0",
+    "signs": "#8D7486",
+    "mark": "#7F7886",
+    "backsigns": "#1467AE"
+  }
+}

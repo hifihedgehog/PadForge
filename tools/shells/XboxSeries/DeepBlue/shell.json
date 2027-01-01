@@ -1,0 +1,29 @@
+{
+ "padforgeShell": 1,
+ "family": "XboxSeries",
+ "name": "Deep Blue",
+ "author": "PadForge",
+ "credits": "Design and marks by Microsoft. Deep Blue Xbox Wireless Controller, sold for Xbox One from November 2016.",
+ "colors": {
+  "shell": "#1F566A",
+  "back": "#15293B",
+  "middle": "#16293B",
+  "bumpers": "#22364B",
+  "triggers": "#1B2E42",
+  "sticks": "#1D2D3F",
+  "dpad": "#162A3E",
+  "buttons": "#1D5371",
+  "letters": "#00081A",
+  "small": "#2A5F70",
+  "signs": "#0D2935",
+  "backsigns": "#0A1722",
+  "guide": "#2B4F62",
+  "grips": "#1F566A"
+ },
+ "front": {
+  "picture": "front.png",
+  "on": [
+   "shell"
+  ]
+ }
+}

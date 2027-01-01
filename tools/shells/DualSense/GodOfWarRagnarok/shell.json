@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "God of War Ragnarök",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Santa Monica Studio (2022). God of War and its marks belong to Sony Interactive Entertainment LLC.",
+  "colors": {
+    "mute": "#404146",
+    "shell": "#33447D",
+    "back": "#33447D",
+    "small": "#33447D",
+    "touchpad": "#C9D3EF",
+    "middle": "#C6CFEA",
+    "guide": "#B4BEDC",
+    "buttons": "#0B0B0D",
+    "letters": "#7C7C82",
+    "dpad": "#0B0B0D",
+    "arrows": "#7A7A80",
+    "bumpers": "#232A35",
+    "triggers": "#2A2D35",
+    "sticks": "#2C303A",
+    "signs": "#B4BDE6",
+    "backsigns": "#737EB2",
+    "mark": "#3B4A8C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

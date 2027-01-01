@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Red Camouflage",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2019",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#CF2222",
+    "middle": "#CF2222",
+    "arrows": "#D9D9DB",
+    "back": "#B7212A",
+    "buttons": "#3D3E43",
+    "dpad": "#3D3E43",
+    "sticks": "#3D3E43",
+    "bumpers": "#3D3E43",
+    "triggers": "#3D3E43",
+    "small": "#3D3E43",
+    "signs": "#D9D9DB",
+    "backsigns": "#7F1B22",
+    "letterY": "#1FC3CB",
+    "letterB": "#F67C81",
+    "letterA": "#8EB3DD",
+    "letterX": "#CFA3CD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  }
+}

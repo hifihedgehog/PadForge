@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Starlight Blue",
+  "author": "PadForge",
+  "credits": "DualSense color by Sony Interactive Entertainment, January 2022. PlayStation and DualSense are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#59BFF8",
+    "back": "#59BFF8",
+    "touchpad": "#59BFF8",
+    "small": "#59BFF8",
+    "dpad": "#70C1F8",
+    "buttons": "#70C1F8",
+    "letters": "#5E94BF",
+    "signs": "#4F88BF",
+    "backsigns": "#447FBD",
+    "mark": "#41505C",
+    "mute": "#35393C",
+    "middle": "#232830",
+    "sticks": "#2A2E37",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "rings": "#1B1E24",
+    "guide": "#15181D"
+  }
+}

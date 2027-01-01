@@ -1,0 +1,42 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "The Last of Us",
+  "author": "PadForge",
+  "credits": "Design and marks: Sony Interactive Entertainment and Naughty Dog. Limited edition of 2025.",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#393D40",
+    "shell": "#232327",
+    "back": "#25262B",
+    "touchpad": "#232327",
+    "middle": "#C6CBD7",
+    "buttons": "#161617",
+    "dpad": "#171718",
+    "sticks": "#A4A9B6",
+    "rings": "#E3EBFF",
+    "bumpers": "#D3D7E2",
+    "triggers": "#D3D7E2",
+    "small": "#1E1F22",
+    "guide": "#C9CEDA",
+    "letters": "#58585C",
+    "signs": "#C9CBD2",
+    "arrows": "#58585C",
+    "mark": "#3A3D44",
+    "backsigns": "#56575E"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

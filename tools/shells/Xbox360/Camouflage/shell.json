@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Camouflage",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, 2013. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#857347",
+    "back": "#262628",
+    "middle": "#141416",
+    "sticks": "#1C1C1E",
+    "dpad": "#D6D8DA",
+    "bumpers": "#1B1B1D",
+    "triggers": "#262628",
+    "small": "#1B1B1D",
+    "signs": "#3A3428"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Space Jam: Serververse",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Warner Bros. for the film of 2021. The WB shield and Space Jam are marks of Warner Bros.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#1C1E20",
+    "back": "#1C1D1F",
+    "grips": "#5ACBC6",
+    "middle": "#232325",
+    "bumpers": "#232325",
+    "triggers": "#5ACBC6",
+    "sticks": "#56C3BE",
+    "dpad": "#5BC9C4",
+    "buttons": "#0C0D0E",
+    "letters": "#6E7073",
+    "small": "#222325",
+    "guide": "#C3C4C6",
+    "mark": "#FFFFFF",
+    "signs": "#7C7D80",
+    "backsigns": "#4FB5AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

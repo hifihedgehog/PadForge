@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Halo: Reach",
+  "author": "PadForge",
+  "credits": "Limited edition for Halo: Reach, 2010. Halo and the Xbox marks belong to Microsoft.",
+  "gloss": 0.45,
+  "colors": {
+    "shell": "#B4B3B6",
+    "back": "#B4B3B6",
+    "middle": "#141416",
+    "bumpers": "#151517",
+    "triggers": "#151517",
+    "dpad": "#1A1A1C",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#7E7E82"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

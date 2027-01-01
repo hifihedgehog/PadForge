@@ -1,0 +1,16 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Ceramic White",
+  "author": "PadForge",
+  "credits": "One of the first colors of the DualShock 3. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#DCDDE1",
+    "back": "#DCDDE1",
+    "signs": "#8A8E98",
+    "backsigns": "#1467AE",
+    "guide": "#D0D3D8",
+    "mark": "#9A9DA4"
+  }
+}

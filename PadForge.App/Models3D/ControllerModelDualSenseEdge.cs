@@ -3,7 +3,9 @@
 // buttons), never a plain DualSense, so it does not ride the
 // DualSense appearance list.
 
+using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -21,9 +23,9 @@ namespace PadForge.Models3D
         // constructor, so the base's private Validate (which binds to the
         // DualSense list at compile time) is never on the Edge's path.
         public static new readonly string[] AppearanceIds = { "Edge" };
-        public static new readonly string[] AppearanceNames = { "DualSense Edge" };
+        public static new readonly string[] AppearanceNames = { "White" };
 
-        public ControllerModelDualSenseEdge() : base("Edge", "DualSenseEdge")
+        public ControllerModelDualSenseEdge(ShellLook shell = null) : base("Edge", "DualSenseEdge", shell)
         {
             // The Edge's trigger mesh sits ~0.8 mm higher than the
             // standard DualSense's, so the shared hinge lands in the
@@ -32,6 +34,25 @@ namespace PadForge.Models3D
             // bumper at full pull; here it clears by 0.56 mm.
             ShoulderTriggerRotationPointCenterLeftMillimeter  = new Vector3D(-49.4f, 5.08f, 41.8f);
             ShoulderTriggerRotationPointCenterRightMillimeter = new Vector3D( 49.4f, 5.08f, 41.8f);
+
+            // The front cover is glossy black. It is a part of its own,
+            // since a part is glossy as a whole or not at all. The signs
+            // and the clear plastic on it are drawn after it.
+            var cover = LoadModel("FrontCover.obj");
+            var body = LoadTexturedMaterial("Body.png");
+            // A shell that shines has its gloss on the body's picture
+            // already, and two would shine as both together. The cover's own
+            // stays alone: it is the stronger one under every shell.
+            if (body is MaterialGroup { Children: [var flat, SpecularMaterial] }) body = flat;
+            Paint(cover, AddGloss(body, 0.70, 90.0));
+            model3DGroup.Children.Insert(0, cover);
+
+            // The words on the back are shapes of their own, in the dim
+            // gray they have on the black. They belong to no button: L B
+            // and R B stand on the shell beside the two levers.
+            var words = LoadModel("Decal-Back.obj");
+            Paint(words, new DiffuseMaterial(new SolidColorBrush(Color.FromRgb(0x50, 0x54, 0x5C))));
+            model3DGroup.Children.Add(words);
         }
     }
 }

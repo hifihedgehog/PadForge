@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Days of Play",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2018, blue with golden symbols on the touchpad",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#1C3691",
+    "middle": "#1C3691",
+    "back": "#142D7E",
+    "buttons": "#3D3E43",
+    "dpad": "#3D3E43",
+    "sticks": "#3D3E43",
+    "bumpers": "#3D3E43",
+    "triggers": "#3D3E43",
+    "small": "#3D3E43",
+    "touchpad": "#15181C",
+    "signs": "#6F8FD0",
+    "arrows": "#446BA5",
+    "backsigns": "#0E2160",
+    "letterY": "#1FC3CB",
+    "letterB": "#F67C81",
+    "letterA": "#8EB3DD",
+    "letterX": "#CFA3CD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Astral Purple",
+  "author": "PadForge",
+  "credits": "Design, name and marks: Microsoft, Xbox Wireless Controller, 2023.",
+  "colors": {
+    "shell": "#4F3566",
+    "grips": "#4A3161",
+    "back": "#F1F1F2",
+    "sticks": "#5A4371",
+    "letters": "#563F74",
+    "small": "#4B3163",
+    "signs": "#8F73AA",
+    "backsigns": "#C6C6CA",
+    "buttons": "#101010"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  }
+}

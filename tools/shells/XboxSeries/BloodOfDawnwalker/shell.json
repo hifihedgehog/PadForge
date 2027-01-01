@@ -1,0 +1,20 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "The Blood of Dawnwalker",
+  "author": "PadForge",
+  "credits": "Design by Microsoft Xbox Design Lab with Rebel Wolves. Name and marks: Rebel Wolves, Bandai Namco and Microsoft.",
+  "colors": {
+    "back": "#BC2D2C",
+    "bumpers": "#C5383A",
+    "triggers": "#C5383A",
+    "middle": "#BC2D2C",
+    "dpad": "#D2521F",
+    "letters": "#E9E9E7",
+    "guide": "#1B1B1B",
+    "mark": "#E9E9E8",
+    "backsigns": "#962423",
+    "buttons": "#101010"
+  },
+  "edition": true
+}

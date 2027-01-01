@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gears 5 Kait Diaz",
+  "author": "PadForge",
+  "credits": "Gears 5 Kait Diaz Limited Edition controller for Xbox One (2019). Design and marks: The Coalition, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#BEC0C3",
+    "grips": "#B9BBBE",
+    "back": "#242425",
+    "middle": "#3A3A3C",
+    "bumpers": "#3A3A3C",
+    "triggers": "#0F2596",
+    "sticks": "#8E8F92",
+    "dpad": "#A5A7AA",
+    "buttons": "#4A4B4D",
+    "letters": "#D6D7D9",
+    "small": "#8B8C88",
+    "guide": "#B4B5B7",
+    "mark": "#1D1D1F",
+    "signs": "#D6BF3C",
+    "backsigns": "#121213"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Sandglow Camo",
+  "author": "PadForge",
+  "credits": "Sandglow Camo from Xbox Design Lab by Microsoft (2022), in the look of Microsoft's own press picture. Design and Xbox marks by Microsoft.",
+  "colors": {
+    "shell": "#F2D3DA",
+    "grips": "#F2D3DA",
+    "back": "#E6E7E8",
+    "bumpers": "#7ECACC",
+    "triggers": "#63B6B8",
+    "middle": "#7ECACC",
+    "buttons": "#E4E5E6",
+    "letters": "#A9ABAC",
+    "dpad": "#55ABAE",
+    "sticks": "#EFCDD5",
+    "small": "#ECECEC",
+    "signs": "#9C9EA0",
+    "guide": "#F8DCE3",
+    "mark": "#3A3A3B",
+    "backsigns": "#B9BBBD"
+  },
+  "layout": "layout.png"
+}

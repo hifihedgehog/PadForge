@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Wolverine Battle Yellow",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment, Insomniac Games and Marvel, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#35393C",
+    "shell": "#26272B",
+    "back": "#26272C",
+    "middle": "#FBBE14",
+    "touchpad": "#26272B",
+    "bumpers": "#232428",
+    "triggers": "#1B1C1F",
+    "small": "#2A2C30",
+    "buttons": "#19191B",
+    "dpad": "#19191B",
+    "sticks": "#F2B804",
+    "guide": "#F7B614",
+    "letters": "#F0C050",
+    "signs": "#F0C050",
+    "backsigns": "#55565E",
+    "mark": "#2A2A2C",
+    "rings": "#FFC801"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

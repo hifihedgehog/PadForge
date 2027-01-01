@@ -14,6 +14,7 @@ using System.Reflection;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -42,7 +43,7 @@ namespace PadForge.Models3D
         /// those three, so they draw and never respond. Same arrangement as
         /// Xbox One / Elite / Adaptive borrowing the Series mesh and getting
         /// an inert Share button.</param>
-        public ControllerModelSwitch2Pro(bool enableSwitch2Controls = true) : base("Switch2Pro")
+        public ControllerModelSwitch2Pro(bool enableSwitch2Controls = true, ShellLook shell = null) : base("Switch2Pro", null, shell)
         {
             // ── Textured material ───────────────────────
             // The split parts keep their UVs into the model's single
@@ -54,7 +55,7 @@ namespace PadForge.Models3D
             var MaterialTextured = LoadTexturedMaterial("Switch2Pro_Diffuse.png");
 
             var ColorStick  = (Color)ColorConverter.ConvertFromString("#3A3B3D");
-            var ColorLEDOff = (Color)ColorConverter.ConvertFromString("#2E2F31");
+            var ColorLEDOff = (Color)ColorConverter.ConvertFromString("#5D6266");
             var ColorSeam   = (Color)ColorConverter.ConvertFromString("#26272A");
             var MaterialStick  = new DiffuseMaterial(new SolidColorBrush(ColorStick));
             var MaterialLEDOff = new DiffuseMaterial(new SolidColorBrush(ColorLEDOff));
@@ -196,7 +197,33 @@ namespace PadForge.Models3D
             }
 
             DrawAccentHighlights();
+
+            // ── Printed signs ───────────────────────────
+            // The black print on the shell (the logo between minus and
+            // plus, the Nintendo sign and the type line on the back), the
+            // letters on A, B, X and Y and the arrows of the directional
+            // pad are meshes of their own, because the atlas has only a few
+            // texels for a letter's stroke.
+            // tools/switch2_pro_signs.py cuts them out of the parts they are
+            // printed on. Each goes inside its part's group after the
+            // material pass: a letter takes its button's clicks and leaves
+            // with its color while the button is lit, and the black print
+            // belongs to the shell, which takes no click. An original Switch
+            // Pro profile has that controller's print: the logo without the
+            // 2, and its own type number.
+            AttachRiderDecal(MainBody, enableSwitch2Controls ? "Logo.obj" : "Logo-First.obj", Print("#070708"));
+            var letter = Print("#C6C8C9");
+            AttachRiderDecal(ButtonMap["ButtonA"][0], "B1-Symbol.obj", letter);
+            AttachRiderDecal(ButtonMap["ButtonB"][0], "B2-Symbol.obj", letter);
+            AttachRiderDecal(ButtonMap["ButtonX"][0], "B3-Symbol.obj", letter);
+            AttachRiderDecal(ButtonMap["ButtonY"][0], "B4-Symbol.obj", letter);
+            var arrow = Print("#B4B7B9");
+            foreach (string direction in new[] { "DPadUp", "DPadDown", "DPadLeft", "DPadRight" })
+                AttachRiderDecal(ButtonMap[direction][0], direction + "-Symbol.obj", arrow);
         }
+
+        private static Material Print(string hex) =>
+            new DiffuseMaterial(new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)));
 
         /// <summary>The split mesh is real-world scale (MainBody width
         /// 148.0 mm). The shared viewport camera is sized for DS4-class

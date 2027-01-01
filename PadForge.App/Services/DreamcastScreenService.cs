@@ -565,7 +565,7 @@ namespace PadForge.Services
             if (string.Equals(extension, ".vms", StringComparison.OrdinalIgnoreCase)) return BlissBoxScreen.FromVms(file);
             using var stream = new MemoryStream(file);
             var frame = BitmapFrame.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-            return Threshold(Fit(frame));
+            return Threshold(Fit(BoundedBitmap.Upright(frame)));
         }
 
         /// <summary>Draws a bitmap centered on a white 48 by 32 field, scaled

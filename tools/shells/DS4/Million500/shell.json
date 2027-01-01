@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "500 Million",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2018, translucent dark blue",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#0F1B2F",
+    "middle": "#0F1B2F",
+    "back": "#121E36",
+    "buttons": "#4B5A6C",
+    "dpad": "#48586A",
+    "sticks": "#465769",
+    "bumpers": "#2C3C4F",
+    "triggers": "#2C3C4F",
+    "small": "#33445A",
+    "guide": "#14233B",
+    "mark": "#C07A4E",
+    "arrows": "#43577C",
+    "backsigns": "#4A5A78",
+    "letters": "#93AABD"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

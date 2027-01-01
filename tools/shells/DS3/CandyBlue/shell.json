@@ -1,0 +1,16 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Candy Blue",
+  "author": "PadForge",
+  "credits": "Sony announced this color in Japan for April 21, 2011. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#6C9ADB",
+    "back": "#6C9ADB",
+    "signs": "#66758D",
+    "backsigns": "#1467AE",
+    "guide": "#C2C8CF",
+    "mark": "#80868F"
+  }
+}

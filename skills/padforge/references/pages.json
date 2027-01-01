@@ -8998,6 +8998,94 @@
     "under_more": false
   },
   {
+    "id": "dialog.dialog/ColorwayBuilderDialog/ColorwayBuilder_NewTitle",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "New Colorway",
+    "kind": "dialog",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/Common_Cancel",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "Cancel",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/SaveAsButton/Profiles_SaveAs",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "Save As…",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/SaveAndUseButton/ColorwayBuilder_SaveAndUse",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "Save and Use",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog/ColorwayBuilderDialog/RowsScroll/ColorwayBuilder_Gloss",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "Gloss",
+    "kind": "setting",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/TemplateButton/ColorwayBuilder_SaveTemplate",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "Save Template…",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/LayoutFromFileButton/ThemeBuilder_FromFile",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "From a File…",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
+    "id": "dialog.action/ColorwayBuilderDialog/NoLayoutButton/ThemeBuilder_NoPicture",
+    "page": "Dialogs",
+    "place": "ColorwayBuilderDialog",
+    "card": null,
+    "words": "No Picture",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
     "id": "dialog.dialog/ConfirmDialog/==ConfirmDialog",
     "page": "Dialogs",
     "place": "ConfirmDialog",

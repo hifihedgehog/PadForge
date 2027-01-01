@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Marathon",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment and Bungie, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#424B4C",
+    "shell": "#E0E3EB",
+    "back": "#DFE2EA",
+    "middle": "#DFE2EA",
+    "touchpad": "#E3E6EE",
+    "bumpers": "#E9ECF3",
+    "triggers": "#E4E7EF",
+    "small": "#E6E9F1",
+    "buttons": "#E3E8F1",
+    "dpad": "#E3E8F1",
+    "sticks": "#2C323A",
+    "guide": "#CED3DF",
+    "letters": "#9298A5",
+    "signs": "#9298A5",
+    "backsigns": "#B4B8C4",
+    "mark": "#5C6470",
+    "rings": "#F2F4FC"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

@@ -138,6 +138,9 @@ namespace PadForge.Services
             var (name2D, _) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
             var (family, set) = PadForge.Models2D.Controller2DColorways.For(name2D);
             string finish = family != null && set != null ? pad.GetModelAppearance(family) ?? string.Empty : string.Empty;
+            // A shell file of the user's is named by its path, which stays on
+            // this PC. The web page has no art for it either way.
+            if (Common.Shells.ShellCatalog.IsUserId(finish)) finish = string.Empty;
             // The pad page's rule (PadViewModel.PreviewRidesRawSurface): a
             // Nintendo slot and a Valve or SInput lettered one show their raw
             // surface.

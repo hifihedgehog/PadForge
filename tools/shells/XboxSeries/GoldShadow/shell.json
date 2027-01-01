@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gold Shadow",
+  "author": "PadForge",
+  "credits": "Design, name and marks: Microsoft, Xbox Wireless Controller Gold Shadow Special Edition, 2023.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#B7A271",
+    "dpad": "#A08B5E",
+    "letters": "#4E4E50",
+    "guide": "#3B3B3D",
+    "signs": "#58585A",
+    "backsigns": "#4A4A4C",
+    "buttons": "#101010"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  }
+}

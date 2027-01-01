@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Electric Vapor",
+  "author": "PadForge",
+  "credits": "The Electric Vapor top case of Xbox Design Lab (2024) with the parts of Microsoft's announcement photo. The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A3ED67",
+    "grips": "#A3ED67",
+    "back": "#4A7A90",
+    "middle": "#CBE04A",
+    "bumpers": "#CBE04A",
+    "triggers": "#A9B43C",
+    "sticks": "#34657C",
+    "dpad": "#B9C24C",
+    "buttons": "#1F1F20",
+    "letters": "#8B8B8C",
+    "small": "#1F1F20",
+    "guide": "#A9C435",
+    "mark": "#FFFFFF",
+    "signs": "#8B8B8C",
+    "backsigns": "#3E697C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

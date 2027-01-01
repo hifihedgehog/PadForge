@@ -1,0 +1,19 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Electric Purple",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#7768AE",
+    "back": "#54498A",
+    "buttons": "#2C2D31",
+    "dpad": "#2C2D31",
+    "sticks": "#26272B",
+    "bumpers": "#303135",
+    "triggers": "#333439",
+    "small": "#27282C",
+    "signs": "#45386C",
+    "letters": "#E8E9ED",
+    "backsigns": "#3B305F"
+  }
+}

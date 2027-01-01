@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Final Fantasy XV Luna",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Final Fantasy XV and its logo are marks of Square Enix. Sold in 2016 with the Final Fantasy XV Luna Edition PlayStation 4.",
+  "colors": {
+    "buttons": "#35363B",
+    "dpad": "#3A3B40",
+    "sticks": "#313236",
+    "bumpers": "#38393E",
+    "triggers": "#38393E",
+    "small": "#38393E",
+    "shell": "#212226",
+    "back": "#232428",
+    "signs": "#6E6F73",
+    "arrows": "#3C3D42",
+    "backsigns": "#5C5D61",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

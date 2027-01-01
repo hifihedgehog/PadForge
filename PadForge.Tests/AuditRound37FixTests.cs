@@ -384,8 +384,12 @@ namespace PadForge.Tests
             string resx = Src("PadForge.App/Resources/Strings/Strings.resx");
             string designer = Src("PadForge.App/Resources/Strings/Strings.Designer.cs");
 
+            // The story of a colorway is looked up by family and id and bound
+            // nowhere. ColorwayTests holds every colorway to its story and
+            // every story to its colorway.
             var keys = Regex.Matches(resx, @"<data name=""([A-Za-z_0-9]+)""")
-                .Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
+                .Select(m => m.Groups[1].Value)
+                .Where(k => !k.StartsWith("ColorwayStory_", StringComparison.Ordinal)).ToHashSet(StringComparer.Ordinal);
             var props = Regex.Matches(designer, @"public string ([A-Za-z_0-9]+) => Get\(")
                 .Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
 

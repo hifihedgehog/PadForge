@@ -1,0 +1,4 @@
+https://gameranx.com/wp-content/uploads/2019/08/48539597892_f29a393972_k.jpg  Sony's straight front photo, 2048 wide
+https://web.archive.org/web/2019im_/https://live.staticflickr.com/65535/48539446176_89ef8077ca_k.jpg  at an angle, 2048 wide
+https://blog.playstation.com/2019/08/15/four-new-dualshock-4-wireless-controller-colors-new-gold-headset-design-coming-this-fall/  Sony's announcement, August 2019
+How the art was made: front.png is a drawn gradient. The light of Sony's front photo was read at 24 x 16 points on the shell and 8 x 8 points on each round plate, softened to 0.65 around the middle tone, and a smooth surface was laid through the points. back.png is a drawn soft fall of light around the measured color of the rear. No pixel of the photo is in them.

@@ -1,0 +1,23 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Call of Duty: WWII",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#717257",
+    "back": "#6B6C50",
+    "buttons": "#45464B",
+    "dpad": "#48494E",
+    "sticks": "#444549",
+    "bumpers": "#4A4B50",
+    "triggers": "#4A4B50",
+    "small": "#46474C",
+    "signs": "#B9BAA8",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2",
+    "backsigns": "#55563F",
+    "arrows": "#5F604C"
+  }
+}

@@ -5526,6 +5526,8 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
     <value>Colore</value>
   </data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>ለRazer መብራት የRazer Chroma REST API ፍሬሚንግ ማረጋገጫ፣ በAdam Hellberg እና Brandon Scott። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_Colorways" xml:space="preserve"><value>የቀለም ቅንጅት</value></data>
+  <data name="About_ColorwaysDesc" xml:space="preserve"><value>Microsoft, Sony Interactive Entertainment, 343 Industries, Activision, Arrowhead Game Studios, Bandai Namco, Bethesda, Bungie, Capcom, CD PROJEKT RED, Danjaq, Disney, Electronic Arts, Epic Games, Firewalk Studios, id Software, Insomniac Games, IO Interactive, Kojima Productions, Konami, LeBron James, LISA, Lucasfilm, Marvel, Mojang Studios, Naughty Dog, Nickelodeon, Obsidian Entertainment, OPI, Paramount, Pawprint Studio, Playground Games, Polyphony Digital, Porsche, Rare, Rebel Wolves, Rockstar Games, Santa Monica Studio, Square Enix, Sucker Punch Productions, Team Asobi, The Coalition, Viacom, Warner Bros.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>የLogitech LED SDK ማጣቀሻዎች</value>
   </data>
@@ -6454,6 +6456,23 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ያንን ፋይል ማግኘት አይችልም።</value></data>
   <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>ገጽታ አይደለም</value></data>
   <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>ገጽታው ሊቀመጥ አልቻለም። {0}</value></data>
+  <data name="Colorway_New" xml:space="preserve"><value>አዲስ የቀለም ቅንጅት…</value></data>
+  <data name="Colorway_NewTip" xml:space="preserve"><value>ከራስዎ ቀለሞች እና ምስሎች የቀለም ቅንጅት ይሥሩ።</value></data>
+  <data name="Colorway_Add" xml:space="preserve"><value>የቀለም ቅንጅት አክል…</value></data>
+  <data name="Colorway_AddTip" xml:space="preserve"><value>የቀለም ቅንጅት ፋይል ይዘርዝሩ። ፋይሉን ምስሉ ላይ ጎትተው መጣልም ይችላሉ። PadForge ፋይሉን ባለበት ቦታ ያነበዋል፣ ምንም አይገለብጥም።</value></data>
+  <data name="Colorway_Edit" xml:space="preserve"><value>የቀለም ቅንጅት አርትዕ</value></data>
+  <data name="Colorway_SaveCopyTip" xml:space="preserve"><value>የተመረጠውን የቀለም ቅንጅት ሊቀይሩት ወይም ሊያጋሩት ወደሚችሉት ፋይል ይጻፉ።</value></data>
+  <data name="Colorway_GroupEditions" xml:space="preserve"><value>ልዩ እትሞች</value></data>
+  <data name="Colorway_GroupYours" xml:space="preserve"><value>የእርስዎ የቀለም ቅንጅቶች</value></data>
+  <data name="Colorway_Standard" xml:space="preserve"><value>መደበኛ</value></data>
+  <data name="Colorway_In3DOnly" xml:space="preserve"><value>በ3D እይታ ብቻ</value></data>
+  <data name="Colorway_NotAColorway" xml:space="preserve"><value>የቀለም ቅንጅት አይደለም</value></data>
+  <data name="Colorway_NeedsNewer" xml:space="preserve"><value>ይበልጥ አዲስ የPadForge ስሪት ይፈልጋል</value></data>
+  <data name="Colorway_FaultNote_Format" xml:space="preserve"><value>«{0}» አሁን ሊታይ አይችልም።</value></data>
+  <data name="Colorway_FileFilter" xml:space="preserve"><value>የPadForge የቀለም ቅንጅቶች (*.pfshell)|*.pfshell</value></data>
+  <data name="Colorway_AddFailed" xml:space="preserve"><value>ያ ፋይል PadForge የሚጠቀምበት የቀለም ቅንጅት አይደለም።</value></data>
+  <data name="Colorway_OtherController_Format" xml:space="preserve"><value>«{0}» ለ {1} የተሠራ የቀለም ቅንጅት ነው። PadForge እዚያ ይዘረዝረዋል።</value></data>
+  <data name="Colorway_SaveFailed_Format" xml:space="preserve"><value>ፋይሉ ሊቀመጥ አልቻለም። {0}</value></data>
   <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>አዲስ ገጽታ</value></data>
   <data name="ThemeBuilder_Subtitle" xml:space="preserve"><value>ገጽታውን እየሠሩ ሳሉ PadForge ገጽታውን ለብሶ ያሳያል።</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>ስም</value></data>
@@ -6486,6 +6505,277 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>ምስሎች (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|ሁሉም ፋይሎች (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge ያንን ፋይል እንደ ምስል ሊያነበው አይችልም።</value></data>
   <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>ምስል፦ Steam ለ{0} የሚያሳየው የቤተ መጻሕፍት ምስል።</value></data>
+  <data name="ColorwayBuilder_NewTitle" xml:space="preserve"><value>አዲስ የቀለም ቅንጅት</value></data>
+  <data name="ColorwayBuilder_Subtitle_Format" xml:space="preserve"><value>ለ {0} የሚሆን። ቀለም ያልተሰጠው ክፍል እንዳለ ይቆያል።</value></data>
+  <data name="ColorwayBuilder_DefaultName" xml:space="preserve"><value>የእኔ የቀለም ቅንጅት</value></data>
+  <data name="ColorwayBuilder_Author" xml:space="preserve"><value>ሠሪ</value></data>
+  <data name="ColorwayBuilder_About" xml:space="preserve"><value>መግለጫ</value></data>
+  <data name="ColorwayBuilder_AboutTip" xml:space="preserve"><value>ስለዚህ የቀለም ንድፍ የሚገልጽ አንድ መስመር። አንድ ሰው በዝርዝሩ ውስጥ ሲጠቁምበት ይታያል።</value></data>
+  <data name="ColorwayBuilder_AsIs" xml:space="preserve"><value>እንዳለ</value></data>
+  <data name="ColorwayBuilder_Front" xml:space="preserve"><value>ፊት</value></data>
+  <data name="ColorwayBuilder_Back" xml:space="preserve"><value>ጀርባ</value></data>
+  <data name="ColorwayBuilder_Middle" xml:space="preserve"><value>መሃል</value></data>
+  <data name="ColorwayBuilder_Bumpers" xml:space="preserve"><value>ባምፐሮች</value></data>
+  <data name="ColorwayBuilder_SmallButtons" xml:space="preserve"><value>ትናንሽ አዝራሮች</value></data>
+  <data name="ColorwayBuilder_Grips" xml:space="preserve"><value>የእጅ መያዣዎች</value></data>
+  <data name="ColorwayBuilder_Rings" xml:space="preserve"><value>የስቲክ ቀለበቶች</value></data>
+  <data name="ColorwayBuilder_Signs" xml:space="preserve"><value>ምልክቶች</value></data>
+  <data name="ColorwayBuilder_SignsTip" xml:space="preserve"><value>በመቆጣጠሪያው ላይ የታተሙት ቃላት እና ምልክቶች።</value></data>
+  <data name="ColorwayBuilder_Letters" xml:space="preserve"><value>የአዝራር ፊደላት</value></data>
+  <data name="ColorwayBuilder_EachLetter" xml:space="preserve"><value>እያንዳንዱ ፊደል</value></data>
+  <data name="ColorwayBuilder_Gloss" xml:space="preserve"><value>አንጸባራቂነት</value></data>
+  <data name="ColorwayBuilder_FrontPicture" xml:space="preserve"><value>የፊት ምስል</value></data>
+  <data name="ColorwayBuilder_BackPicture" xml:space="preserve"><value>የጀርባ ምስል</value></data>
+  <data name="ColorwayBuilder_PictureTip" xml:space="preserve"><value>ምስሉ መቆጣጠሪያውን በቀጥታ ከፊት ለፊት ሲያዩት በሚታየው መልኩ ላይ ያርፋል። ምስሉ ግልጽ በሆነበት ቦታ ከሥሩ ያለው ቀለም ይታያል።</value></data>
+  <data name="ColorwayBuilder_Covers" xml:space="preserve"><value>የሚሸፍነው</value></data>
+  <data name="ColorwayBuilder_Layout" xml:space="preserve"><value>ሙሉ አቀማመጥ</value></data>
+  <data name="ColorwayBuilder_LayoutTip" xml:space="preserve"><value>በአብነቱ ላይ የተሳለ፣ ሁሉንም ክፍሎች የሚሸፍን አንድ ምስል። ከቀለሞቹ እና ከሌሎቹ ምስሎች በላይ ያርፋል።</value></data>
+  <data name="ColorwayBuilder_SaveTemplate" xml:space="preserve"><value>አብነት አስቀምጥ…</value></data>
+  <data name="ColorwayBuilder_SaveTemplateTip" xml:space="preserve"><value>በማንኛውም የስዕል ፕሮግራም ሊስሉበት የሚችሉት፣ የእያንዳንዱን ክፍል ንድፈ መስመር የያዘ ምስል ይጻፉ።</value></data>
+  <data name="ColorwayBuilder_TemplateFilter" xml:space="preserve"><value>የPNG ምስሎች (*.png)|*.png</value></data>
+  <data name="ColorwayBuilder_SaveAndUse" xml:space="preserve"><value>አስቀምጥ እና ተጠቀም</value></data>
+  <data name="ColorwayBuilder_TooLarge" xml:space="preserve"><value>ምስሎቹ ለአንድ ፋይል በጣም ትልቅ ናቸው። አነስ ያሉ ምስሎችን ይምረጡ።</value></data>
+  <data name="ColorwayBuilder_PreviewTip" xml:space="preserve"><value>መቆጣጠሪያውን ለማዞር ይጎትቱ። ወደ ቦታው ለመመለስ ሁለቴ ጠቅ ያድርጉ።</value></data>
+  <data name="ColorwayBuilder_Unsaved" xml:space="preserve"><value>ይህ የቀለም ቅንጅት ያልተቀመጡ ለውጦች አሉት።</value></data>
+  <data name="ColorwayBuilder_Discard" xml:space="preserve"><value>ሳታስቀምጥ ዝጋ</value></data>
+  <data name="ColorwayStory_XboxSeries_Carbon" xml:space="preserve"><value>ከXbox Series X ጋር በኖቬምበር 10፣ 2020 ወጣ። ለዚህ ትውልድ ንድፍ አውጪዎቹ የመቆጣጠሪያውን ቅርጽ የቀየሩት እንደ አማካይ የ8 ዓመት ልጅ እጅ ላሉ ትናንሽ እጆችም እንዲመች ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_Robot" xml:space="preserve"><value>በኦገስት 2020 አንድ ገዢ ይህን መቆጣጠሪያ በዳግም ሽያጭ ድረ ገጽ ላይ አገኘው፣ Microsoft ኮንሶሉን ከማስታወቁ በፊትም ሳጥኑ ላይ Xbox Series S የሚል ስም ተጽፎ ነበር። ሁለቱም በኖቬምበር 10 ወጡ።</value></data>
+  <data name="ColorwayStory_XboxSeries_ElectricVolt" xml:space="preserve"><value>ቢጫው ቀለም ከስፖርት ልብስና ከስኒከር ጫማዎች የተወሰደ ነው። ከኤፕሪል 27፣ 2021 ጀምሮ የተሸጠው ይህ መቆጣጠሪያ ከመኪና የፊት መብራት ሽፋኖች፣ ከውሃ ጀሪካኖችና ከሲዲዎች በተገኘ እንደገና ጥቅም ላይ የዋለ ፕላስቲክ ከተሠሩት የመጀመሪያዎቹ ሁለት የXbox መሣሪያዎች አንዱ ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_DaystrikeCamo" xml:space="preserve"><value>የCamo ተከታታይ ሦስተኛው ንድፍ ሲሆን ከሜይ 4፣ 2021 ጀምሮ በመደብሮች ተሸጧል፣ ለXbox Series X እና Series S ትውልድም የመጀመሪያው ነው። መልኩ ከጎዳና ፋሽን የተወሰደ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_HaloInfinite" xml:space="preserve"><value>ለHalo Infinite ከተሠራውና በኖቬምበር 15፣ 2021 ከወጣው የመጀመሪያው የXbox Series X ልዩ እትም ጋር መጣ። በጀርባው ያለው የወርቅ ምልክት የHaloን 20 ዓመታት ያመለክታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_Starfield" xml:space="preserve"><value>ጨዋታው ከመውጣቱ ሦስት ወር ገደማ ቀደም ብሎ በጁን 2023 ለሽያጭ ቀረበ። መያዣዎቹ የጠፈር መንኮራኩር ክፍሎችን ይመስላሉ፣ በጀርባው ያለው ኮንስተሌሽን የሚለው ስም ደግሞ በታሪኩ ውስጥ ያለ የአሳሾች ቡድን ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_StellarShift" xml:space="preserve"><value>የShift ተከታታይ በፌብሩዋሪ 2023 በዚህ መቆጣጠሪያ ወደ ጥልቁ ጠፈር ከመዞሩ በፊት ጥልቁን ባሕርና ጨረቃን ዳስሶ ነበር። ከXbox Series X ወይም Series S ጋር ሲገናኝ ተንቀሳቃሽ የጀርባ ምስል ይከፍታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_DeepPink" xml:space="preserve"><value>በአሜሪካ ከሜይ 2022፣ በብሪታንያ ደግሞ ከጃንዋሪ 2023 ጀምሮ ተሸጧል። Razer በተመሳሳይ ሮዝ ቀለም የቻርጅ ማቆሚያ ሠርቶለታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_Porsche75th" xml:space="preserve"><value>የPorsche የስፖርት መኪናዎችን 75ኛ ዓመት ለማክበር በ2023 ተሠርቶ በሽልማት ተሰጠ። በዚያ ዓመት ሦስት Porsche 963 መኪናዎች በለ ማን ውድድር ተመሳሳይ መስመሮች ይዘው ተወዳድረዋል፣ ቀለሞቹም የኩባንያውን የቆዩ የውድድር መኪናዎች ያስታውሳሉ።</value></data>
+  <data name="ColorwayStory_XboxSeries_VelocityGreen" xml:space="preserve"><value>Microsoft ይህን አረንጓዴ የXbox መለያ ቀለም ይለዋል። በኖቬምበር 2021 በXbox Design Lab የቆየውን አረንጓዴ ተካ፣ ይህ መቆጣጠሪያም በማርች 7፣ 2023 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_PulseRed" xml:space="preserve"><value>በቻይና ይህ ቀለም Microsoft ካስታወቀው ከአንድ ቀን በኋላ፣ ከጃንዋሪ 12፣ 2021 ጀምሮ ተሸጧል። አብዛኞቹ ሌሎች አገሮች በፌብሩዋሪ 9 አገኙት።</value></data>
+  <data name="ColorwayStory_XboxSeries_ShockBlue" xml:space="preserve"><value>Xbox Series X እና Series S በኖቬምበር 10፣ 2020 ሲወጡ ለሽያጭ ከቀረቡት ሦስት ቀለሞች አንዱ ነው። ከዚያ በፊት በዚህ ሰማያዊ ቀለም የተሸጠ የXbox መቆጣጠሪያ አልነበረም።</value></data>
+  <data name="ColorwayStory_XboxSeries_Remix" xml:space="preserve"><value>በኤፕሪል 2023 ለመሬት ቀን የተሠራ ሲሆን አንድ ሦስተኛው እንደ Xbox One መቆጣጠሪያዎች ትርፍ ክፍሎች ካሉ እንደገና ጥቅም ላይ ከዋሉ ቁሶች የተሠራ ነው። ደማቁ አረንጓዴ በሰሜን ምዕራብ አሜሪካ የፓስፊክ ዳርቻ ደኖች ከሚገኝ ላይከን የተወሰደ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_Sonic" xml:space="preserve"><value>Razer ይህን ያስታወቀው ሶኒክ ዘ ሄጅሆግ 2 የተባለው ፊልም በአሜሪካ መታየት በጀመረበት ቀን፣ በኤፕሪል 8፣ 2022 ነው። በተመሳሳይ ንድፍ ከተሠራ የቻርጅ ማቆሚያ ጋር መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Razer" xml:space="preserve"><value>Razer በኩባንያው አረንጓዴና ጥቁር ቀለሞች የሠራው ሲሆን ከኦክቶበር 21፣ 2022 ጀምሮ በአሜሪካና በካናዳ ብቻ ተሸጧል። ተመሳሳይ የቻርጅ ማቆሚያም አብሮት መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_CaptainAmerica" xml:space="preserve"><value>ዘ ፋልከን ኤንድ ዘ ዊንተር ሶልጀር በተባለው ተከታታይ ፊልም አዲሱ ካፒቴን አሜሪካ የሆነው የሳም ዊልሰን ልብስ አምሳያ ነው። Razer ጋሻውን ከሚያሳይ የቻርጅ ማቆሚያ ጋር በሜይ 2022 አወጣው።</value></data>
+  <data name="ColorwayStory_XboxSeries_BobaFett" xml:space="preserve"><value>Razer ይህን ያወጣው ዘ ቡክ ኦፍ ቦባ ፌት የተባለው ተከታታይ ፊልም ከመጀመሩ ሁለት ሳምንት በፊት፣ በዲሴምበር 14፣ 2021 ነው። መቆጣጠሪያው በቻርጅ ማቆሚያው ላይ ሲቀመጥ የጉርሻ አዳኙን የራስ ቁር ያሟላል።</value></data>
+  <data name="ColorwayStory_XboxSeries_Mandalorian" xml:space="preserve"><value>Razer ይህን የዲሴምበር 2021 መቆጣጠሪያ የሠራው በማንዳሎሪያኑ የጦር ልብስ አምሳያ ነው፣ ልብሱም የብላስተር ተኩስ ከሚቋቋም ቤስካር ከተባለ ብረት የተሠራ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_Stormtrooper" xml:space="preserve"><value>Razer ይህን በStar Wars ቀን፣ በሜይ 4፣ 2022 አሳየ። የፊት ገጹ የስቶርምትሩፐር የራስ ቁር ነው፣ በጀርባው ያለው TK-421 ደግሞ በአ ኒው ሆፕ ፊልም ሚሌኒየም ፋልከንን የሚጠብቀው ወታደር ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_DarthVader" xml:space="preserve"><value>በፊት ገጹ ያለው የወርቅ ምልክት እንደሚለው Razer የሉካስፊልምን 50ኛ ዓመት ለማክበር በ2021 ሠራው። የStar Wars ቀን በመባል በሚታወቀው በሜይ 4 ይፋ ሆነ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Squadrons" xml:space="preserve"><value>ኮንትሮለር ጊር የተባለው ኩባንያ Star Wars: ስኳድሮንስ ለተባለው ጨዋታ በ2020 ከእነዚህ 2,500 ሠራ። የፊት ገጹ የተጎዳ የአዲሲቱ ሪፐብሊክ አብራሪ የራስ ቁር መስሎ ተስሏል።</value></data>
+  <data name="ColorwayStory_DualSense_White" xml:space="preserve"><value>ከPlayStation 5 ጋር በኖቬምበር 2020 ወጣ። ጥቃቅን ሸካራ ገጽታው ከ45,674 ጥቃቅን ሦስት ማዕዘኖች፣ ክቦች፣ መስቀሎችና ካሬዎች የተሠራ ነው።</value></data>
+  <data name="ColorwayStory_DualSense_Midnight" xml:space="preserve"><value>ለDualSense ከቀረቡት የመጀመሪያዎቹ ሁለት አዲስ ቀለሞች አንዱ ሲሆን ከጁን 2021 ጀምሮ ተሸጧል። ሁለቱ የጥቁር ዓይነቶቹ ሰዎች በሌሊት ሰማይ የሚያዩትን ጠፈር ያመለክታሉ።</value></data>
+  <data name="ColorwayStory_DualSense_CosmicRed" xml:space="preserve"><value>በጠፈር ያሉትን ብዙ የቀይ ዓይነቶች የሚያመለክት ሲሆን በጁን 2021 ወጣ። ንድፍ አውጪዎቹ በመጀመሪያው ነጭ DualSense ውስጥም ያለውን ትንሽ ሰማያዊ የጨመሩበት ሁለቱ እንዲጣጣሙ ነው።</value></data>
+  <data name="ColorwayStory_DualSense_GrayCamo" xml:space="preserve"><value>የSony የንድፍ ቡድን ለዚህ የኦክቶበር 2022 መቆጣጠሪያ የካሞፍላጅ ንድፉን እንደገና ሳለው። ቀረብ ብሎ ለተመለከተው ሦስት ማዕዘኖች፣ ክቦች፣ መስቀሎችና ካሬዎች ተደብቀውበት ይታያሉ።</value></data>
+  <data name="ColorwayStory_DualSense_NovaPink" xml:space="preserve"><value>ጋላክሲን ጭብጥ ካደረጉት አምስት የDualSense ቀለሞች አንዱ ሲሆን ከጃንዋሪ 2022 ጀምሮ ተሸጧል። በተመሳሳይ ሮዝ ቀለም የተሠሩ የPlayStation 5 ሽፋኖች በጁን 2022 ተከተሉ።</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthCobalt" xml:space="preserve"><value>የኖቬምበር 2023 Deep Earth Collection ቀለሞቹን የሚወስደው ከፕላኔቷ ጥልቀት ነው። ንድፍ አውጪዎቹ ለዚህ ሰማያዊ ትንሽ ሐምራዊና የብረት አንጸባራቂ ገጽታ ሰጡት።</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthSterling" xml:space="preserve"><value>ከDeep Earth Collection የመጀመሪያ ቀለሞች ከአሥራ ሁለት ሳምንት በኋላ፣ ከጃንዋሪ 26፣ 2024 ጀምሮ ተሸጧል። ብረታማው ብርማ ቀለም ትንሽ ሰማያዊ ቃና አለው።</value></data>
+  <data name="ColorwayStory_DualSense_DeepEarthVolcanic" xml:space="preserve"><value>Sony ይህን ቀለም የቀለጠ ቀይ ሲል ገልጾታል። የመሬትን ጥልቀት ከሚያመለክቱ ሦስት ብረታማ ቀለሞች ስብስብ ጋር በኖቬምበር 3፣ 2023 ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DualSense_FFXVI" xml:space="preserve"><value>Final Fantasy XVI ከወጣበት ቀን፣ ከጁን 22፣ 2023 ጀምሮ በጃፓን ብቻ ተሸጧል። በመዳሰሻ ሰሌዳው ላይ ያሉትን የሚመስሉ ክሪስታሎች በመላው የFinal Fantasy ተከታታይ ይታያሉ።</value></data>
+  <data name="ColorwayStory_DualSense_SpiderMan2" xml:space="preserve"><value>ከMarvel’s Spider-Man 2 ሰባት ሳምንት ቀደም ብሎ በሴፕቴምበር 1፣ 2023 ለሽያጭ ቀረበ። በቀዩ ላይ የሚሳበው ጥቁር ሲምባዮቱ ነው፣ እሱም ለጨዋታው ሁለት ጀግኖች ከታላላቆቹ አደጋዎች አንዱ ነው።</value></data>
+  <data name="ColorwayStory_DS4_JetBlack" xml:space="preserve"><value>PlayStation 4 በኖቬምበር 2013 በዚህ መቆጣጠሪያ ጀመረ። የመዳሰሻ ሰሌዳው፣ የብርሃን አሞሌውና የSHARE አዝራሩ አዲስ ነበሩ፣ አንድ የOPTIONS አዝራርም የSELECT እና የSTART አዝራሮችን ቦታ ወሰደ።</value></data>
+  <data name="ColorwayStory_DS4_MagmaRed" xml:space="preserve"><value>በጥቁሩ መቆጣጠሪያ ላይ ከተጨመሩት የመጀመሪያዎቹ ሁለት ቀለሞች አንዱ ነው። በአውሮፓ PlayStation 4 በወጣበት ቀን፣ በኖቬምበር 29፣ 2013፣ በአሜሪካ ደግሞ በ2015 በጋ ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Edge" xml:space="preserve"><value>PlayStation የሠራው በሰፊው ሊስተካከል የሚችል የመጀመሪያው መቆጣጠሪያ ሆኖ በጃንዋሪ 26፣ 2023 በመላው ዓለም ወጣ። የስቲክ ቆቦች፣ የጀርባ አዝራሮችና የስቲክ ሞጁሎቹ ሳይቀሩ ሊቀየሩ ይችላሉ።</value></data>
+  <data name="ColorwayStory_DS3_CandyBlue" xml:space="preserve"><value>የDUALSHOCK 3 ስምንተኛ ቀለም ሆኖ ከኤፕሪል 21፣ 2011 ጀምሮ በጃፓን ተሸጧል። ለሁለት መቆጣጠሪያዎች የሚሆን የቻርጅ ማቆሚያም በዚያው ቀን ወጣ።</value></data>
+  <data name="ColorwayStory_DS3_CandyPink" xml:space="preserve"><value>በጃፓን ከኖቬምበር 18፣ 2010 ጀምሮ ተሸጧል። እስከዚያ ድረስ በተወሰነ ቁጥር ይሸጥ የነበረው ሮዝ PSP በዚያው ቀን መደበኛ ሞዴል ሆነ።</value></data>
+  <data name="ColorwayStory_DS3_CeramicWhite" xml:space="preserve"><value>DUALSHOCK 3 በኖቬምበር 11፣ 2007 በጃፓን በሁለት ቀለሞች፣ በጥቁርና በዚህ ነጭ ጀመረ። ነጭ PlayStation 3 በዚያው ቀን ወጣ።</value></data>
+  <data name="ColorwayStory_DS3_CosmicBlue" xml:space="preserve"><value>በጁን 2011 በአውሮፓ ከinFAMOUS 2 ጋር መጣ። በዚያ ጨዋታ ተጫዋቾች ከመልካምና ከክፉ ይመርጣሉ፣ ይህ ሰማያዊ ደግሞ መልካሙን ያመለክት ነበር።</value></data>
+  <data name="ColorwayStory_DS3_CrimsonRed" xml:space="preserve"><value>በአውሮፓ በጁን 2011 ከinFAMOUS 2 ጋር መጣ፣ ቀዩም በዚያ ጨዋታ ክፉውን ወገን ያመለክት ነበር። በአሜሪካ የሸጠው Target ብቻ ነበር።</value></data>
+  <data name="ColorwayStory_DS3_Crystal" xml:space="preserve"><value>በጃፓን ከዲሴምበር 19፣ 2013 ጀምሮ በተወሰነ ቁጥር ተሸጧል። በዚያ ያሉ መደብሮች ለብቻው የሸጡት ውስጡን የሚያሳይ የመጀመሪያው DUALSHOCK 3 ነበር።</value></data>
+  <data name="ColorwayStory_DS3_DeepRed" xml:space="preserve"><value>በኦክቶበር 29፣ 2009 ጃፓን ከደረሱት ሁለት ቀለሞች አንዱ ነው። እስከዚያ ድረስ DUALSHOCK 3 በዚያ ሦስት መሠረታዊ ቀለሞች ነበሩት፣ እነሱም ጥቁር፣ ነጭና ብርማ ናቸው።</value></data>
+  <data name="ColorwayStory_DS3_GodOfWarAscension" xml:space="preserve"><value>ለGod of War: Ascension በማርች 2013 የተሠራ ነው። ጀግናውን ክራቶስንና የተከታታዩ ምልክት የሆነውን ኦሜጋ የተባለ የግሪክ ፊደል ያሳያል።</value></data>
+  <data name="ColorwayStory_DS3_JungleGreen" xml:space="preserve"><value>ለተኩስ ጨዋታው Killzone 3 በሚደርስበት ጊዜ በፌብሩዋሪ 2011 ወጣ። በሁለት የአረንጓዴ ዓይነቶቹ ባለ ሁለት ቀለም የመጀመሪያው DUALSHOCK 3 ነበር።</value></data>
+  <data name="ColorwayStory_DS3_MetallicBlue" xml:space="preserve"><value>Sony በአሜሪካ ለኦክቶበር 2009 አቅዶት ነበር፣ ነገር ግን Amazon ከሴፕቴምበር 1 ጀምሮ ሸጠው። ጃፓን በኦክቶበር 29 ተከተለች።</value></data>
+  <data name="ColorwayStory_DS3_MetallicGold" xml:space="preserve"><value>የጁን 2012 ልዩ እትም ነው። Sony የወርቅ ቀለም ያለውን መቆጣጠሪያ ያወጣው በዚያ ዓመት ከተካሄዱት ታላላቅ የስፖርት ውድድሮች ጋር እንዲገጣጠም አድርጎ ነው።</value></data>
+  <data name="ColorwayStory_DS3_MetallicGray" xml:space="preserve"><value>The Last of Us በጃፓን ከወጣበት ቀን፣ ከጁን 20፣ 2013 ጀምሮ በዚያ በተወሰነ ቁጥር ተሸጧል። Sony ቀለሙ ከዚያ ጨዋታ ዓለም ጋር እንደሚስማማ ተናግሯል።</value></data>
+  <data name="ColorwayStory_DS3_SatinSilver" xml:space="preserve"><value>በተመሳሳይ ብርማ ቀለም ከተሠራ PlayStation 3 ጋር በማርች 6፣ 2008 በጃፓን ወጣ። በአሜሪካ GameStop ከጁን 2009 ጀምሮ ሸጠው።</value></data>
+  <data name="ColorwayStory_DS3_SlateGray" xml:space="preserve"><value>Sony ይህን በሴፕቴምበር 2012 በሆንግ ኮንግ ከአዲስ PlayStation 3 ጋር በአንድ ቀን አስታወቀ። በኖቬምበር በጀርመን መደብሮችም ደርሶ ነበር።</value></data>
+  <data name="ColorwayStory_DS3_UrbanCamouflage" xml:space="preserve"><value>Sony ይህን የሠራው ለተኩስ ጨዋታ ተጫዋቾች ሲሆን ከኖቬምበር 2011 ጀምሮ ሸጠው። በጃፓን ከCall of Duty: Modern Warfare 3 ጋር በአንድ ቀን ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_AlpineGreen" xml:space="preserve"><value>ለSony የእነዚህን ቀለሞች ሐሳብ የሰጡት ከፍተኛ ተራሮች ናቸው። መቆጣጠሪያው በኤፕሪል 2019 ወጣ፣ በአውሮፓ በ15ኛው ቀን፣ በአውስትራሊያ ደግሞ በ26ኛው ቀን።</value></data>
+  <data name="ColorwayStory_DS4_BatmanArkhamKnight" xml:space="preserve"><value>ከBatman: Arkham Knight ጋር በጁን 23፣ 2015 የወጣ የPlayStation 4 ጥቅል አካል ነው። ጨዋታው Rocksteady Studios የሠራው የአርካም ሦስትዮሽ የመጨረሻ ክፍል ነው።</value></data>
+  <data name="ColorwayStory_DS4_Battlefront2" xml:space="preserve"><value>ይህ መቆጣጠሪያ በኖቬምበር 2017 ለStar Wars Battlefront II ከተዘጋጁ ሁለት የPlayStation 4 ጥቅሎች ጋር መጣ። መያዣዎቹ የጨዋታውን ሁለት ወገኖች፣ የጋላክሲውን ኢምፓየርና የአማፂዎቹን ምልክቶች ይዘዋል።</value></data>
+  <data name="ColorwayStory_DS4_BerryBlue" xml:space="preserve"><value>በሰሜን አሜሪካ በሴፕቴምበር 2018፣ በአውሮፓ ደግሞ በኦክቶበር ለሽያጭ ቀረበ። በጃፓን የሸጡት የGeo ሰንሰለት መደብሮች ብቻ ነበሩ፣ ከኖቬምበር 2018 ጀምሮ የነበራቸው ክምችትም በሁለት ወር ውስጥ አለቀ።</value></data>
+  <data name="ColorwayStory_DS4_BlackOps3" xml:space="preserve"><value>Call of Duty: Black Ops III ከወጣበት ቀን፣ ከኖቬምበር 6፣ 2015 ጀምሮ ለብቻው ወይም ከPlayStation 4 ጋር ተሸጧል። በቀኝ መያዣው ላይ ያለው ምልክት በጨዋታው ርዕስ ውስጥ ያለው የሮማ ቁጥር III ነው።</value></data>
+  <data name="ColorwayStory_DS4_BlueCamouflage" xml:space="preserve"><value>በአውሮፓና በጃፓን Call of Duty: Black Ops 4 በወጣበት ቀን፣ በኦክቶበር 12፣ 2018 ለሽያጭ ቀረበ። በንድፉ ውስጥ አንድ የታወቀ ቅርጽ ተደብቋል፣ Sony አንባቢዎቹ እንዲያገኙት ጠይቆ ነበር።</value></data>
+  <data name="ColorwayStory_DS4_BlueCrystal" xml:space="preserve"><value>Sony በ2017 መኸር ካወጣቸው ውስጣቸውን ከሚያሳዩ ሦስት መቆጣጠሪያዎች አንዱ ነው። በአሜሪካ ሰማያዊውን የሸጠው Walmart ብቻ ነበር፣ ዩናይትድ ኪንግደም ደግሞ ጭራሽ አላገኘችውም።</value></data>
+  <data name="ColorwayStory_DS4_CallOfDutyWWII" xml:space="preserve"><value>ከCall of Duty: WWII ጋር በኖቬምበር 3፣ 2017 ለወጣ ባለ ካሞፍላጅ PlayStation 4 የተሠራ ነው። Sony በዚያ ኮንሶል ንድፍ ውስጥ አንድ የታወቀ ቅርጽ ደብቆ ተጫዋቾች ቀረብ ብለው እንዲመለከቱ ነገራቸው።</value></data>
+  <data name="ColorwayStory_DS4_Copper" xml:space="preserve"><value>በሴፕቴምበር 2018 ወጣ፣ በአሜሪካ ከሌሎች መደብሮች በፊት በGameStop ተሸጧል። በጃፓን ሽያጩ በኖቬምበር 21 ጀመረ፣ በዚያው ቀን Sony የወርቅና የብር ቀለም ያላቸውን በዚያ መልሶ አቀረበ።</value></data>
+  <data name="ColorwayStory_DS4_Crystal" xml:space="preserve"><value>በጃፓን ከዲሴምበር 2015፣ በአውሮፓ ደግሞ ከጁላይ 2016 ጀምሮ ተሸጧል። በአሜሪካና በካናዳ ያሉ ተጫዋቾች እስከ ሴፕቴምበር 2017 ጠበቁ፣ በዚያም የሸጡት GameStop እና EB Games ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_DS4_DarthVader" xml:space="preserve"><value>ዳርት ቬደር በደረቱ ላይ በሚያደርገው ፓነል አምሳያ የተሠራ ነው። Sony በኦገስት 2015 በአናሃይም በተካሄደው D23 Expo አሳየው፣ በኖቬምበርም ከStar Wars Battlefront ጋር ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_DaysOfPlay2018" xml:space="preserve"><value>በጁን 2018 ለተካሄደው የSony ትልቅ ቅናሽ ሽያጭ፣ ለDays of Play የተሠራ ነው። PlayStationን በሚያመለክተው በዚሁ ሰማያዊ ቀለም ከተሠራ PlayStation 4 ጋር መጣ፣ በአውሮፓም ጥቅሉ ከእነዚህ መቆጣጠሪያዎች ሁለት ይዞ ነበር።</value></data>
+  <data name="ColorwayStory_DS4_DeathStranding" xml:space="preserve"><value>ለDeath Stranding ከተዘጋጀ PS4 Pro ጋር በኖቬምበር 8፣ 2019 መጣ። ጀግናው ሕፃን የሚሸከምበት መያዣ ቀለም አለው፣ ተጫዋቾችም ሕፃኑን ለማረጋጋት መቆጣጠሪያውን ያወዛውዛሉ።</value></data>
+  <data name="ColorwayStory_DS4_Destiny2" xml:space="preserve"><value>በቀኝ መያዣው ላይ ያሉት ሦስት ምልክቶች ተጫዋቾች የሚመርጧቸውን ታይታን፣ ሀንተርና ዋርሎክ የተባሉ ምድቦች ያመለክታሉ። መቆጣጠሪያው ከDestiny 2 ጋር በሴፕቴምበር 6፣ 2017 ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_DragonQuestLoto" xml:space="preserve"><value>ለDragon Quest XI በተዘጋጀ ጥቅል ውስጥ ከጁላይ 29፣ 2017 ጀምሮ በጃፓን ተሸጧል። ዓርማው በእንግሊዝኛ ኤርድሪክ በመባል የሚታወቀው የጀግናው ሎቶ ነው፣ ጥቅሉም እንደ ሀብት ሣጥን በተሠራ ሳጥን ውስጥ መጣ።</value></data>
+  <data name="ColorwayStory_DS4_ElectricPurple" xml:space="preserve"><value>በሴፕቴምበር 2019 ከወጡት አራት አዲስ ቀለሞች አንዱ ነው። Sony ከስድስት ዓመት ባነሰ ጊዜ ውስጥ ይህን መቆጣጠሪያ ከ25 በሚበልጡ ቀለሞች አውጥቶ ነበር።</value></data>
+  <data name="ColorwayStory_DS4_FinalFantasyXV" xml:space="preserve"><value>ሉና ጨረቃን ያመለክታል፣ እሱም የFinal Fantasy XV አስፈላጊ ጭብጥ ነው። መቆጣጠሪያው ከጨዋታው ጋር በኖቬምበር 29፣ 2016 ወጣ፣ በጥቅሉ ውስጥ ያለው ኮንሶል ደግሞ ጨረቃን ከአራቱ ጀግኖች ስሞች ጋር ያሳያል።</value></data>
+  <data name="ColorwayStory_DS4_GlacierWhite" xml:space="preserve"><value>ጥቁር ካልሆነው የመጀመሪያው PlayStation 4 ጋር በሴፕቴምበር 2014 መጣ። ነጩ ኮንሶል በሰሜን አሜሪካ፣ በአውሮፓና በጃፓን Destiny ከተባለው ጨዋታ ጋር በአንድ ጥቅል ቀረበ።</value></data>
+  <data name="ColorwayStory_DS4_GodOfWar" xml:space="preserve"><value>ከGod of War ጋር በኤፕሪል 20፣ 2018 ወጣ። በቀኝ መያዣው ላይ ያለው ምልክት የሁልድራ ወንድማማቾች የሆኑት የአንጥረኞቹ የብሮክና የሲንድሪ ማኅተም ነው፣ የክራቶስ መጥረቢያም ይዞታል።</value></data>
+  <data name="ColorwayStory_DS4_Gold" xml:space="preserve"><value>Sony በሴፕቴምበር 2015 በቶኪዮ አሳየው፣ ከኖቬምበር 6 ጀምሮም በጃፓን ሸጠው። በጁን 2017 ለSony ዓለም አቀፍ የቅናሽ ሽያጭ፣ ለDays of Play፣ የወርቅ ቀለም ያለው PlayStation 4 ተከተለ።</value></data>
+  <data name="ColorwayStory_DS4_GranTurismoSport" xml:space="preserve"><value>የGran Turismo ፈጣሪ ካዙኖሪ ያማውቺ በኦገስት 2017 በጀርመን በተካሄደው የgamescom ትርኢት ላይ አስታወቀው። ከGran Turismo Sport ጋር በአውሮፓ በኦክቶበር 18፣ በጃፓን ደግሞ በኦክቶበር 19 ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_GreenCamouflage" xml:space="preserve"><value>የመቆጣጠሪያው የራሱ ቅርጾች በንድፉ ውስጥ ተደብቀዋል። ይህ ዓይነት በሰሜን አሜሪካ በ2016 መጨረሻ፣ በአውሮፓ ደግሞ በጃንዋሪ 2017 ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DS4_IceborneBlack" xml:space="preserve"><value>በጃፓን ያለው የSony መደብር ከኦገስት 6 እስከ ኦክቶበር 31፣ 2019 ትዕዛዝ ተቀበለበት። በግራ መያዣው ላይ ያለው ምልክት የIceborne ዓርማ ነው፣ በቀኙ ያለው ደግሞ በጨዋታው ውስጥ ያለውን የምርምር ኮሚሽን ያመለክታል።</value></data>
+  <data name="ColorwayStory_DS4_IceborneWhite" xml:space="preserve"><value>በጃፓን ያለው የSony መደብር በ2019 ለMonster Hunter World: Iceborne ሸጠው። መደብሩ የጨዋታውን ሁለት ጭራቆች፣ ኔርጊጋንቴንና ቬልካናን የሚያሳይ የPlayStation 4 ሽፋንም ነበረው።</value></data>
+  <data name="ColorwayStory_DS4_KingdomHearts3" xml:space="preserve"><value>ለKingdom Hearts III ከተዘጋጀ PS4 Pro ጋር በጃንዋሪ 2019 መጣ። የመዳሰሻ ሰሌዳው በዚያ ኮንሶል ላይ ያለውን፣ ከተከታታዩ ልቦች፣ ዘውዶችና የቁልፍ ሰይፎች የተሠራ ንድፍ ይደግማል።</value></data>
+  <data name="ColorwayStory_DS4_MetalGearSolidV" xml:space="preserve"><value>ግራጫው ቀለም ስኔክ በጨዋታው ውስጥ የሚይዘው የሽጉጥ ቀለም ነው። መቆጣጠሪያው እንደ ሰው ሠራሽ ክንዱ ቀይ ከሆነ PlayStation 4 ጋር በሴፕቴምበር 2015 ወጣ፣ ውሻው ደግሞ ዳይመንድ ዶግስ የተባለው ሠራዊቱ ምልክት ነው።</value></data>
+  <data name="ColorwayStory_DS4_MidnightBlue" xml:space="preserve"><value>በጃፓን ብዙ ተጫዋቾች ሰማያዊ መቆጣጠሪያ ጠይቀው ስለነበር Sony በኖቬምበር 3፣ 2017 ይህን በዚያ ባሉት መደበኛ ቀለሞች ላይ ጨመረው። ወደ ሌሎች አገሮች በማርች 2018 ደረሰ።</value></data>
+  <data name="ColorwayStory_DS4_Million500" xml:space="preserve"><value>Sony ከ500 ሚሊዮን በላይ የPlayStation ኮንሶሎች በሸጠበት ጊዜ፣ ከኦገስት 24፣ 2018 ጀምሮ ተሸጧል። ተመሳሳይ መልክ ያለው PS4 Pro በ50,000 ብቻ የተወሰነ ነበር፣ እያንዳንዱም በፊት ገጹ ላይ የራሱ ቁጥር ነበረው።</value></data>
+  <data name="ColorwayStory_DS4_MonsterHunterWorld" xml:space="preserve"><value>በጃፓን ከዲሴምበር 7፣ 2017 ጀምሮ ከPS4 Pro ጋር፣ በሌሎች አገሮች ደግሞ Monster Hunter: World ከወጣበት ቀን፣ ከጃንዋሪ 26፣ 2018 ጀምሮ ተሸጧል። ክንፎቹና የእሳት ቀለሙ የዘንዶው የራታሎስ ናቸው።</value></data>
+  <data name="ColorwayStory_DS4_PlayStationFC" xml:space="preserve"><value>PlayStation F.C. እግር ኳስ ለሚወዱ ተጫዋቾች የተቋቋመ የSony ክለብ ነበር፣ እያንዳንዱ አባልም የተጫዋች ካርድ መሥራት ይችል ነበር። መቆጣጠሪያው በመዳሰሻ ሰሌዳው ላይ የፍጹም ቅጣት ምት ክልል መስመሮችን ይዞ በሴፕቴምበር 2017 ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_RedCamouflage" xml:space="preserve"><value>ከሴፕቴምበር 2019 ጀምሮ ተሸጧል። በጃፓን የተወሰነው ክምችት በጣም ተወዳጅ ስለነበር Sony ይህን ዓይነት በማርች 2020 መልሶ አመጣው።</value></data>
+  <data name="ColorwayStory_DS4_RedCrystal" xml:space="preserve"><value>በ2017 መኸር ወጣ። በአሜሪካ ውስጡን የሚያሳየውን ቀይ የሸጠው Best Buy ብቻ ነበር፣ በጃፓን ደግሞ የተወሰነ ቁጥር በኖቬምበር 3 ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DS4_RoseGold" xml:space="preserve"><value>በሴፕቴምበር 2019 ወጣ፣ በዚያው መኸር ተመሳሳይ ቀለም ያለው ሄድሴት ተከተለ። በጃፓን መቆጣጠሪያው በጣም ተወዳጅ ስለነበር Sony በ2020 ጸደይ እንደገና ሸጠው።</value></data>
+  <data name="ColorwayStory_DS4_Silver" xml:space="preserve"><value>በጃፓን ከኖቬምበር 6፣ 2015 ጀምሮ ተሸጧል። በጁን 2017 በአውሮፓ ብርማ PlayStation 4 ተከተለ፣ በሳጥኑ ውስጥም ከእነዚህ መቆጣጠሪያዎች ሁለት ነበሩ።</value></data>
+  <data name="ColorwayStory_DS4_SpiderMan" xml:space="preserve"><value>Amazing Red ማለት Sony ለዚህ ቀለም የሰጠው ስም ነው። መቆጣጠሪያው ከMarvel’s Spider-Man ጋር በሴፕቴምበር 7፣ 2018 ወጣ፣ ሙሉ በሙሉ ቀይ የሆነው የመጀመሪያው PlayStation 4ም አብሮ ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_SteelBlack" xml:space="preserve"><value>ይህ ብረታማ ቀለም በጃፓን በኖቬምበር 2015፣ በአውሮፓ ደግሞ በጁላይ 2016 ለሽያጭ ቀረበ። የብርሃን አሞሌው ብርሃን እንዲያልፍ በሚያደርግ አዲስ የመዳሰሻ ሰሌዳ በማርች 2018 ወደ አውሮፓ ተመለሰ።</value></data>
+  <data name="ColorwayStory_DS4_SunsetOrange" xml:space="preserve"><value>Sony እንዳለው ለክረምት ሌሊቶች ትንሽ ሙቀት ለማምጣት በኖቬምበር 14፣ 2017 በአንዳንድ የአውሮፓ አገሮች ለሽያጭ ቀረበ። አሜሪካና ካናዳ በሴፕቴምበር 2018 ተከተሉ።</value></data>
+  <data name="ColorwayStory_DS4_TheLastOfUs2" xml:space="preserve"><value>የፈርን ተክሉ ኤሊ በጨዋታው ውስጥ በክንዷ ላይ ያላት ንቅሳት ሲሆን የፈጠረችውም አርቲስት ናታሊ ሆል ናት። መቆጣጠሪያው ከThe Last of Us Part II ጋር በጁን 19፣ 2020 ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_TitaniumBlue" xml:space="preserve"><value>የSony ብረታማ ተከታታይ አካል ሲሆን ከሴፕቴምበር 2019 ጀምሮ ተሸጧል። በጃፓን ከMonster Hunter World: Iceborne ጋር በአንድ ቀን፣ በሴፕቴምበር 6 ወጣ።</value></data>
+  <data name="ColorwayStory_DS4_Uncharted4" xml:space="preserve"><value>Uncharted 4: A Thief’s End ከመውጣቱ ሁለት ወር በፊት፣ ከማርች 2016 ጀምሮ በሰሜን አሜሪካ ተሸጧል። አብሮት እንዲሄድ የተሠራው ኮንሶል በኔታን ድሬክ ቀለበት ላይ ያሉትን የላቲን ቃላት ይዟል፣ ትርጉማቸውም ከትንሽ ጅምር ታላቅነት ማለት ነው።</value></data>
+  <data name="ColorwayStory_DS4_UrbanCamouflage" xml:space="preserve"><value>Sony በጁን 2014 በE3 ትርኢት ላይ አሳየው። በጃፓን የተወሰነ ቁጥር ከCall of Duty: Advanced Warfare ጋር በአንድ ቀን፣ በኖቬምበር 13 ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DS4_WaveBlue" xml:space="preserve"><value>Sony እንደተናገረው ሰማያዊ በPlayStation ተጫዋቾች ዘንድ በጣም ተወዳጅ ከሆኑት ቀለሞች አንዱ ነበር። ይህ መቆጣጠሪያ በአውሮፓ ከPlayStation 4 ጋር በኖቬምበር 29፣ 2013፣ በሰሜን አሜሪካ ደግሞ በ2014 ለሽያጭ ቀረበ።</value></data>
+  <data name="ColorwayStory_DualSense_AlpineGreen" xml:space="preserve"><value>በጁላይ 10፣ 2025 በሳዑዲ ዓረቢያ ሪያድ በተካሄደው የኢስፖርት የዓለም ዋንጫ ላይ ለሽያጭ ቀረበ። Sony በዚያ ብቻ የሚሸጥ መቆጣጠሪያ ብሎ አስታውቆት ነበር፣ ነገር ግን በኩዌትና በኦማን ያሉ መደብሮችም ሸጠውታል።</value></data>
+  <data name="ColorwayStory_DualSense_Anniversary30th" xml:space="preserve"><value>ለPlayStation ሠላሳኛ የልደት ቀን የተሠራ ሲሆን ከኖቬምበር 21፣ 2024 ጀምሮ ተሸጧል። ግራጫው ቀለምና ባለ ቀለሙ ምልክት በዲሴምበር 3፣ 1994 ከወጣው የመጀመሪያው PlayStation ኮንሶል የመጡ ናቸው።</value></data>
+  <data name="ColorwayStory_DualSense_AstroBot" xml:space="preserve"><value>Astro Bot ከተባለው ጨዋታ ጋር በአንድ ቀን፣ በሴፕቴምበር 6፣ 2024 ወጣ። በጨዋታው ውስጥ አንድ DualSense ሕይወት ይዘራና አስትሮን በተልዕኮው ይረዳዋል።</value></data>
+  <data name="ColorwayStory_DualSense_AstroBotJoyful" xml:space="preserve"><value>በመዳሰሻ ሰሌዳው ላይ አስትሮ በዓይኖቹ ፈገግ ይላል። መቆጣጠሪያው በኦክቶበር 30፣ 2025 ወጣ፣ ይህም Astro Bot በThe Game Awards የዓመቱ ምርጥ ጨዋታ ከተባለ አንድ ዓመት ሳይሞላ ነው።</value></data>
+  <data name="ColorwayStory_DualSense_ChromaIndigo" xml:space="preserve"><value>የChroma Collection ገጽታ እንደ እይታው አቅጣጫ ቀለሙን ይለውጣል። ይህኛው በሰማያዊና በሐምራዊ መካከል ይለዋወጣል፣ በኖቬምበር 7፣ 2024ም ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_ChromaPearl" xml:space="preserve"><value>ገጽታው እንደ እይታው አቅጣጫ የሚለዋወጠው የኖቬምበር 2024 Chroma Collection አካል ነው። ከንድፍ አውጪዎቹ አንዱ የመጀመሪያውን ነጭ DualSense ለሚወዱ ተጫዋቾች እንደሚመክረው ተናግሯል።</value></data>
+  <data name="ColorwayStory_DualSense_ChromaTeal" xml:space="preserve"><value>የChroma Collection ሦስተኛ ቀለም ሆኖ ከጃንዋሪ 23፣ 2025 ጀምሮ ተሸጧል። ቢጫማ አረንጓዴንና ሰማያዊማ አረንጓዴን ያጣምራል፣ መቆጣጠሪያው ሲዞርም ቀለሙ ይለዋወጣል።</value></data>
+  <data name="ColorwayStory_DualSense_Concord" xml:space="preserve"><value>Concord የተባለው ጨዋታ ከወጣበት ቀን፣ ከኦገስት 23፣ 2024 ጀምሮ በአሜሪካ ብቻ ተሸጧል። ከሁለት ሳምንት በኋላ፣ በሴፕቴምበር 6፣ ጨዋታው ከኢንተርኔት ተቋረጠ።</value></data>
+  <data name="ColorwayStory_DualSense_DeathStranding2" xml:space="preserve"><value>በDeath Stranding 2: On the Beach ውስጥ ጀግናው ሳም የሚሠራለትን የድሮውብሪጅ ድርጅት ምልክትና መፈክር ይዟል። ጨዋታውና መቆጣጠሪያው በጁን 26፣ 2025 ወጡ።</value></data>
+  <data name="ColorwayStory_DualSense_EmeraldGreen" xml:space="preserve"><value>በPrism Collection ውስጥ በኦክቶበር 2026 ታይቶ ለፌብሩዋሪ 4፣ 2027 እንደሚወጣ ተነገረ። ንድፍ አውጪዎቹ በ1990ዎቹ መጨረሻ የነበረውን ውስጣቸውን የሚያሳዩ ዕቃዎች ፋሽን መመለስ ፈለጉ።</value></data>
+  <data name="ColorwayStory_DualSense_FirstLight007" xml:space="preserve"><value>ጄምስ ቦንድን ከ13 ዓመት በላይ ቆይታ በኋላ ወደ ቪዲዮ ጨዋታዎች ከመለሰው ጨዋታ ጋር በሜይ 27፣ 2026 ወጣ። በ007 ዙሪያ ያለው ክብ በብዙ የቦንድ ፊልሞች መጀመሪያ ላይ የሚታየው የሽጉጥ አፈሙዝ ነው።</value></data>
+  <data name="ColorwayStory_DualSense_FlareOrange" xml:space="preserve"><value>ውስጡን የሚያሳየው ሽፋን ሁለት ንብርብሮች በሚደራረቡበት ቦታ ብርቱካናማው ቀለም ወደ ሮዝ ያደላል። Sony በፌብሩዋሪ 2027 እንደሚወጣ በኦክቶበር 28፣ 2026 አስታወቀ።</value></data>
+  <data name="ColorwayStory_DualSense_Fortnite" xml:space="preserve"><value>ከFortnite ሁለት ገጸ ባሕርያት ጎልተው ይታዩበታል፣ እነሱም ፊሽስቲክ የተባለ የሚራመድ ዓሣና ፒሊ የተባለ በውድድሩ ሂደት የሚበስል ግዙፍ ሙዝ ናቸው። መቆጣጠሪያው በኖቬምበር 7፣ 2024 ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_GTAVIBlack" xml:space="preserve"><value>የቫይስ ሲቲን ሌሊቶች የሚያመለክት ሲሆን ከGrand Theft Auto VI ጋር በኖቬምበር 19፣ 2026 ወጣ። Sony የራሱ የኢንተርኔት መደብር ባለበት አገር በዚያ ብቻ ተሸጧል።</value></data>
+  <data name="ColorwayStory_DualSense_GTAVIWhite" xml:space="preserve"><value>ከGrand Theft Auto VI ጋር በኖቬምበር 19፣ 2026 ወጣ። ቫይስ ሲቲን በንጋት ያመለክታል፣ የዘንባባ ዛፎቹም እጆች እንዲዳስሷቸው በሽፋኑ ላይ ጎልተው ተቀርጸዋል።</value></data>
+  <data name="ColorwayStory_DualSense_GalacticPurple" xml:space="preserve"><value>በአሜሪካና በስድስት የአውሮፓ አገሮች የSony የራሱ የኢንተርኔት መደብር ይህን ቀለም ከሌሎች መደብሮች አራት ሳምንት ቀድሞ፣ ከጃንዋሪ 14፣ 2022 ጀምሮ ሸጧል። ጋላክሲን ጭብጥ ያደረገ ተከታታይ አካል ነው።</value></data>
+  <data name="ColorwayStory_DualSense_GhostOfYoteiBlack" xml:space="preserve"><value>የብሩሽ ጭረቶቹ ሱሚ ኤ የተባለውን በጥቁር ቀለም የመሳል የጃፓን ጥበብ ይከተላሉ። በመዳሰሻ ሰሌዳው ላይ ያለችው ከመቆጣጠሪያው ጋር በኦክቶበር 2፣ 2025 የወጣው የGhost of Yōtei ጀግና አትሱ ናት።</value></data>
+  <data name="ColorwayStory_DualSense_GhostOfYoteiGold" xml:space="preserve"><value>ወርቁ ኪንትሱጊ የተባለውን የተሰበረ ሸክላ በላከርና በወርቅ የመጠገን የጃፓን ዘዴ ይከተላል። የGhost of Yōtei ጀግና የሆነችውን የአትሱን መዳን ያመለክታል፣ ከጨዋታው ጋርም በኦክቶበር 2፣ 2025 ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_GodOfWar20th" xml:space="preserve"><value>God of War ሃያ ዓመት በሞላው ዓመት፣ በኦክቶበር 23፣ 2025 ወጣ። ግራጫው በክራቶስ ቆዳ ላይ ያለውን አመድ፣ ቀዩ ደግሞ በእያንዳንዱ ጨዋታ ላይ ያለውን ንቅሳቱን ያመለክታል።</value></data>
+  <data name="ColorwayStory_DualSense_GodOfWarRagnarok" xml:space="preserve"><value>ድቡ ክራቶስን፣ ተኩላው ደግሞ አትሬየስን ያመለክታል። መቆጣጠሪያው ከጨዋታው ጋር በኖቬምበር 9፣ 2022 ወጣ፣ በረዶ መሰል ቀለሞቹም በታሪኩ ውስጥ ካሉት ዓለሞች አንዱ ከሆነው ከሚድጋርድ የመጡ ናቸው።</value></data>
+  <data name="ColorwayStory_DualSense_GranTurismo" xml:space="preserve"><value>30 የሚለው ቁጥር በ2027 የሚከበረውን የGran Turismo ሠላሳኛ የልደት ቀን፣ የአበባ ጉንጉኑ ደግሞ እስከ ጁን 2025 የተሸጡትን ከ100 ሚሊዮን በላይ የተከታታዩ ጨዋታዎች ያመለክታል። መቆጣጠሪያው በዲሴምበር 10፣ 2026 ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_GraphiteGray" xml:space="preserve"><value>ሽፋኑ ከጀርባውም ብርሃን አሳላፊ ሲሆን በውስጡ ያለውን ቴክኖሎጂ ያሳያል። Sony ውስጣቸውን ከሚያሳዩ ሦስት ቀለሞች አንዱ ሆኖ በፌብሩዋሪ 4፣ 2027 እንደሚወጣ በኦክቶበር 2026 አስታወቀ።</value></data>
+  <data name="ColorwayStory_DualSense_Helldivers2" xml:space="preserve"><value>ከHELLDIVERS 2 የመጀመሪያ የልደት ቀን ሁለት ቀን ቀደም ብሎ በፌብሩዋሪ 6፣ 2025 ወጣ። ጥቁርና ቢጫ ሄልዳይቨሮቹ የሚለብሱት የጦር ልብስ ቀለሞች ናቸው።</value></data>
+  <data name="ColorwayStory_DualSense_HogwartsLegacy" xml:space="preserve"><value>በፌብሩዋሪ 2023 በአሜሪካና በዩናይትድ ኪንግደም ብቻ በSony የራሱ የኢንተርኔት መደብር ተሸጧል። ግንቡ ጨዋታው በሚካሄድበት ዘመን፣ በ1800ዎቹ፣ እንደነበረ የቅርጽ ኅትመት ሥዕል ተስሏል።</value></data>
+  <data name="ColorwayStory_DualSense_IconBlue" xml:space="preserve"><value>Walmart ከኦክቶበር 2025 ጀምሮ በአሜሪካ፣ በካናዳ፣ በሜክሲኮና በቺሊ ሸጠው። በጀርባው ያሉት የጃፓንኛ ፊደላት PlayStation ተብለው ይነበባሉ።</value></data>
+  <data name="ColorwayStory_DualSense_LISA" xml:space="preserve"><value>BLACKPINK ከተባለው ቡድን ዘፋኝ ከሆነችው LISA ጋር በጋራ የተነደፈ ሲሆን ከኦክቶበር 30፣ 2026 ጀምሮ ተሸጧል። በመዳሰሻ ሰሌዳው ላይ ያሉት የግንባር ፀጉርና ዓይኖች የእሷ ናቸው፣ የዕንቁ ገጽታው ደግሞ የምትወደው የDualSense ቀለም ነው።</value></data>
+  <data name="ColorwayStory_DualSense_LeBronJames" xml:space="preserve"><value>የቅርጫት ኳስ ኮከቡ ሌብሮን ጄምስ ከSony ጋር ነደፈው፣ በጁላይ 27፣ 2023ም ወጣ። በላዩ ያሉት I PROMISE የሚሉት ቃላት በትውልድ ከተማው በአክሮን፣ ኦሃዮ የከፈተው ትምህርት ቤት ስም ናቸው።</value></data>
+  <data name="ColorwayStory_DualSense_Marathon" xml:space="preserve"><value>Bungie የተባለው ስቱዲዮ በጨዋታው Marathon ውስጥ ካሉት ዕቃዎች መካከል ሊገኝ የሚችል ነገር እንዲመስል ፈለገ። ጨዋታውና መቆጣጠሪያው በማርች 5፣ 2026 ወጡ።</value></data>
+  <data name="ColorwayStory_DualSense_MonsterHunterWilds" xml:space="preserve"><value>ጨዋታው ከወጣበት ቀን፣ ከፌብሩዋሪ 28፣ 2025 ጀምሮ በጃፓንና በሌሎች የእስያ ክፍሎች ተሸጧል። ብርማው ንድፍ አዳኞች በጨዋታው መጀመሪያ ላይ በሚለብሱት ትጥቅ ላይ ያለው ነው።</value></data>
+  <data name="ColorwayStory_DualSense_RemixGreen" xml:space="preserve"><value>በማርች 12፣ 2026 ከወጡት ሦስት የHyperpop ቀለሞች አንዱ ነው። እያንዳንዳቸው በሙዚቃ ቃል የተሰየሙ ሲሆን እያንዳንዳቸውም ከሚያንጸባርቅ ጥቁር ወደ ኒዮን ቀለም ቀስ በቀስ ይለወጣሉ።</value></data>
+  <data name="ColorwayStory_DualSense_RhythmBlue" xml:space="preserve"><value>ከጥቁር ወደ ሰማያዊ የሚደረገው ለውጥ በፊትና በጀርባ ሳይቋረጥ ይዞራል። በHyperpop Collection ውስጥ ተመሳሳይ መልክ ካላቸው የPlayStation 5 ሽፋኖች ጋር በማርች 2026 ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_StarlightBlue" xml:space="preserve"><value>በጃንዋሪ 2022 የDualSense ጋላክሲ ተከታታይን ከተቀላቀሉት ሦስት ቀለሞች አንዱ ነው። ንድፍ አውጪዎቹ ጋላክሲን ከመጀመሪያው PlayStation 5 መልክ በኋላ እንደሚመጣ ተፈጥሯዊ ቀጣይ እርምጃ አዩት።</value></data>
+  <data name="ColorwayStory_DualSense_TechnoRed" xml:space="preserve"><value>ለዚህ የማርች 2026 ቀይ ለSony ንድፍ አውጪዎች ሐሳቡን የሰጣቸው በጨዋታ ክፍሎች ውስጥ ያሉት ባለ ቀለም መብራቶች ብርሃን ነው። ተከታታዩ Hyperpop Collection ስሙን ከአንድ የፖፕ ሙዚቃ ስልት ጋር ይጋራል።</value></data>
+  <data name="ColorwayStory_DualSense_TheLastOfUs" xml:space="preserve"><value>ይህን የኤፕሪል 2025 መቆጣጠሪያ ከThe Last of Us Part I እና ከክፍል ሁለት የተወሰዱ የዋንጫ ምልክቶች ሸፍነውታል። አብሪ ትሏ ከመጀመሪያው ክፍል የመጣች ናት፣ የእሳት ራቷና ተኩላው ደግሞ በክፍል ሁለት ያሉትን ኤሊንና አቢን ያመለክታሉ።</value></data>
+  <data name="ColorwayStory_DualSense_WolverineAdamantium" xml:space="preserve"><value>ብረታማው ገጽታ በዎልቨሪን አጽምና ጥፍሮች ላይ ያለውን አዳማንቲየም የተባለ ብረት ያመለክታል። መቆጣጠሪያው ለPlayStation 5 ከተሠራው Marvel’s Wolverine ጋር በአንድ ቀን፣ በሴፕቴምበር 15፣ 2026 ወጣ።</value></data>
+  <data name="ColorwayStory_DualSense_WolverineYellow" xml:space="preserve"><value>ጭረቶቹ የዎልቨሪንን ጥፍሮች ያመለክታሉ። እስካሁን ሁሉንም ነገር በእጁ የሚስለው ስኮትላንዳዊው የግራፊክ አርቲስት ጆክ ከጨዋታው ጋር በሴፕቴምበር 15፣ 2026 በወጣው በዚህ ንድፍ ላይ ሠርቷል።</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Anniversary30th" xml:space="preserve"><value>ከኖቬምበር 21፣ 2024 ጀምሮ ለብቻውና ከልዩው የልደት በዓል PlayStation 5 Pro ጋር ተሸጧል። ያ ኮንሶል በ12,300 ብቻ የተወሰነ ነበር፣ ቁጥሩም የመጀመሪያው PlayStation የወጣበትን ቀን፣ ዲሴምበር 3ን ያመለክታል።</value></data>
+  <data name="ColorwayStory_DualSenseEdge_Midnight" xml:space="preserve"><value>የፌብሩዋሪ 20፣ 2025 Midnight Black Collection አካል ነው፣ ይህ ስብስብ PlayStation Portal፣ ሄድሴትና የጆሮ ማዳመጫዎችንም በዚህ ቀለም አምጥቷል። ጥቁሩ ከSony የጋላክሲ ቀለሞች ተከታታይ የመጣ ነው።</value></data>
+  <data name="ColorwayStory_Xbox360_Black" xml:space="preserve"><value>የXbox 360 መቆጣጠሪያ የመጀመሪያው አዲስ ቀለም ነው። HDMI እና 120 ጊጋባይት ሃርድ ድራይቭ ካለው ጥቁር ኮንሶል፣ ከXbox 360 Elite ጋር በኤፕሪል 2007 ወጣ።</value></data>
+  <data name="ColorwayStory_Xbox360_BlackS" xml:space="preserve"><value>በጁን 2010 ከወጣው ቀጭን ኮንሶል፣ ከXbox 360 S ጋር መጣ። የጋይድ አዝራሩ ብርማ ሆነ፣ በላይኛው ጠርዝ ላይም ቀድሞ Microsoft ይል የነበረው አሁን Xbox 360 ይላል።</value></data>
+  <data name="ColorwayStory_Xbox360_C3PO" xml:space="preserve"><value>የተሸጠው R2-D2ን ከሚመስለው የኤፕሪል 2012 Star Wars ኮንሶል ጋር ብቻ ነበር። ወርቃማው ቀለምና በታችኛው ጠርዝ ላይ ያሉት ሽቦዎች የC-3PO ናቸው።</value></data>
+  <data name="ColorwayStory_Xbox360_Camouflage" xml:space="preserve"><value>ከ2013 ጀምሮ በመደብሮች የነበረ ሲሆን በአሜሪካ በWalmart ብቻ ተሸጧል። ቀለሞቹ ደንንና ደረቅ መሬትን ያስመስላሉ፣ በግራ ያለው ምልክት ደግሞ የወታደራዊ ማዕረግ ምልክት ነው።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeBlack" xml:space="preserve"><value>የChrome Series የመጨረሻ ቀለም ሲሆን ከማርች 2014 ጀምሮ በመደብሮች ነበር። በአሜሪካ የሸጡት Walmart እና Microsoft Store ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeBlue" xml:space="preserve"><value>Chrome Seriesን በሜይ 2012 ከከፈቱት ሦስት ቀለሞች አንዱ ነው። የአቅጣጫ ቁልፉ ሲጠመዘዝ ከመደመር ምልክት ወደ ክብ ዲስክ ይለወጣል።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeGold" xml:space="preserve"><value>ከመጀመሪያዎቹ ሦስት ቀለሞች ከአንድ ዓመት በላይ ቆይቶ በኦገስት 2013 Chrome Seriesን ተቀላቀለ። በአሜሪካ የሸጡት GameStop እና Microsoft Store ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromePurple" xml:space="preserve"><value>Xbox One ቀድሞ ለሽያጭ በቀረበበት ጊዜ፣ በማርች 2014 በChrome Series ላይ ተጨመረ። በአሜሪካ የሸጡት Best Buy እና Microsoft Store ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeRed" xml:space="preserve"><value>ከጅምሩ ከሜይ 2012 ጀምሮ የChrome Series አካል ነው። Microsoft ሁሉንም ቀለም በሁሉም አገር አልሸጠም፣ ነገር ግን ቀዩ በዚያ ወር ወደ ጃፓንም ሄደ።</value></data>
+  <data name="ColorwayStory_Xbox360_ChromeSilver" xml:space="preserve"><value>Chrome Series በጀመረበት ጊዜ፣ በሜይ 2012 ወጣ። አንድ የሰብሳቢዎች መመሪያ መስታወት መሰሉ ገጽታ በቀላሉ የጣት አሻራና ጭረት እንደሚይዝ ያስጠነቅቃል።</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Covenant" xml:space="preserve"><value>የስፖን ኮሚክ ፈጣሪ ቶድ ማክፋርለን በ2007 ለHalo 3 ሳለው። የኮቨናንት ወታደር የሆነውን ብሩትንና የባዕድ ፍጡራኑን የጦር መርከቦች ያሳያል።</value></data>
+  <data name="ColorwayStory_Xbox360_Halo3Spartan" xml:space="preserve"><value>ከHalo 3 ሦስት ሳምንት ቀደም ብሎ በሴፕቴምበር 2007 በመደብሮች ነበር። የስፖን ፈጣሪ ቶድ ማክፋርለን ማስተር ቺፍን ሳለበት፣ በሳጥኑ ውስጥም የጀግናው ትንሽ ምስል ነበረ።</value></data>
+  <data name="ColorwayStory_Xbox360_HaloReach" xml:space="preserve"><value>ለHalo: Reach በ2010 በተወሰነ ቁጥር የተሠራ ሲሆን ሥዕሉ ጨዋታውን የሠራው የBungie ስቱዲዮ ሥራ ነው። በቀኝ በኩል ያለው UNSC ማለት United Nations Space Command ነው፣ እሱም በHalo ውስጥ ያለው የሰው ልጆች ጦር ነው።</value></data>
+  <data name="ColorwayStory_Xbox360_Pink" xml:space="preserve"><value>በኦክቶበር 2007 ከጥቁር ሰማያዊና ከፈዛዛ ሰማያዊ ጋር አዲስ ሆኖ ወጣ። በመላው ዓለም ተሸጧል፣ ነገር ግን እስከ 2008 መጀመሪያ ድረስ ብቻ።</value></data>
+  <data name="ColorwayStory_Xbox360_Red" xml:space="preserve"><value>በሴፕቴምበር 2008 መጨረሻ ላይ ዳግም ቻርጅ ከሚደረግ ቀይ ባትሪ ጋር ወጣ። በማርች 2009 ለResident Evil 5 ከተሠራው ቀይ ኮንሶል ጋርም መጣ።</value></data>
+  <data name="ColorwayStory_Xbox360_SilverSpecialEdition" xml:space="preserve"><value>ከመደመር ምልክት ወደ ዲስክ የሚለወጠውን የአቅጣጫ ቁልፍ በኖቬምበር 2010 አስተዋወቀ። ተጫዋቾች ስለ ቀድሞው ቁልፍ ቅሬታ አቅርበው ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_Aniimo" xml:space="preserve"><value>ገዢዎች የራሳቸውን መቆጣጠሪያ ለሚያዘጋጁበት ለXbox Design Lab የተሠራ ነው። ቀለሞቹ ፍጡራንን ስለመያዝ በሚያወሳው የሴፕቴምበር 2026 ጨዋታ አኒሞ ውስጥ ካለችው ሱሱታ ከተባለች ዓይን አፋር የውኃ ፍጡር የመጡ ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_Anniversary20" xml:space="preserve"><value>ይህ መቆጣጠሪያ በወጣበት ቀን፣ በኖቬምበር 15፣ 2021፣ Xbox 20 ዓመት ሞላው። ውስጡን የሚያሳየው ሽፋን የመጀመሪያውን Xbox አረንጓዴ የሶፍትዌር መፈተሻ ኮንሶል፣ አረንጓዴው አዝራር ደግሞ የመጀመሪያ ዓርማውን ያስታውሳል።</value></data>
+  <data name="ColorwayStory_XboxSeries_AquaShift" xml:space="preserve"><value>ይህ መቆጣጠሪያ በኦገስት 31፣ 2021 የShift ተከታታይን ከፈተ። ተለዋዋጩ ሰማያዊ ጥልቁን ባሕር ያመለክታል፣ በጎማ መያዣዎቹ ላይ ያለው ባለ ሁለት ቀለም ሽክርክሪት ደግሞ በእያንዳንዱ ላይ የተለየ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_ArcticCamo" xml:space="preserve"><value>ንድፉ ለXbox One ሁለተኛው የCamo ንድፍ ከሆነበት ከ2020 የመጣ ነው። ለአዲሱ መቆጣጠሪያ የተሠራው ይህ ዓይነት በአሜሪካ በሜይ 2023፣ በመላው ዓለም ደግሞ በማርች 2024 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_ArmedForces" xml:space="preserve"><value>ለXbox One የመጀመሪያው የልዩ መለዋወጫዎች ስብስብ ሆኖ ከተመሳሳይ ሄድሴት ጋር በኦክቶበር 2014 ወጣ። Armed Forces II የተባለ ሁለተኛ ዓይነት በኦገስት 2018 ተከተለ።</value></data>
+  <data name="ColorwayStory_XboxSeries_AstralPurple" xml:space="preserve"><value>መጀመሪያ ላይ ይህን ሐምራዊ ማዘዝ የሚቻለው ገዢዎች የራሳቸውን መቆጣጠሪያ በሚያዘጋጁበት በXbox Design Lab ብቻ ነበር። ተሠርቶ ያለቀው መቆጣጠሪያ በሴፕቴምበር 19፣ 2023 ወደ መደብሮች መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_BlazeCamo" xml:space="preserve"><value>በጁን 9፣ 2022 ወደ Xbox Design Lab ከመጡት አምስት የካሞፍላጅ ንድፎች አንዱ ነው። አገልግሎቱ እያንዳንዱን መቆጣጠሪያ ከታዘዘ በኋላ በእጅ ይሠራል፣ ስም ወይም መልእክትም ሊቀርጽበት ይችላል።</value></data>
+  <data name="ColorwayStory_XboxSeries_BloodOfDawnwalker" xml:space="preserve"><value>ሬበል ዎልቭስ የተባለው ስቱዲዮ በሴፕቴምበር 3፣ 2026 ላወጣው ጨዋታ በXbox Design Lab ቀረበ። ጀግናው ኮኤን ቀን ሰው፣ ሌሊት ደግሞ ቫምፓየር ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_Blue" xml:space="preserve"><value>ይህ ሰማያዊ ገዢዎች ቀለሞቹን ራሳቸው በሚመርጡበት በXbox Design Lab ተወዳጅ ነበር። ከሴፕቴምበር 27፣ 2016 ጀምሮ ተሠርቶ ያለቀ መቆጣጠሪያ ሆኖም ተሸጧል።</value></data>
+  <data name="ColorwayStory_XboxSeries_CallOfDutyModernWarfare4" xml:space="preserve"><value>በኦክቶበር 23፣ 2026 ለወጣው ጨዋታ የተዘጋጀ የXbox Design Lab መቆጣጠሪያ ነው። በጨዋታው ውስጥ በኮሪያ ጦርነት ይነሳል፣ የካፒቴን ፕራይስ ታሪክም ይቀጥላል።</value></data>
+  <data name="ColorwayStory_XboxSeries_CombatTech" xml:space="preserve"><value>የTech ተከታታይ ሦስተኛው ንድፍ በማርች 27፣ 2018 ወጣ። ተከታታዩ ንድፎቹን ከጦር ተሽከርካሪዎች ይወስዳል፣ ይህ አረንጓዴ ደግሞ የXbox Design Lab Military Green ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_CopperShadow" xml:space="preserve"><value>ሜክሲኮና ቺሊን ጨምሮ በስድስት የሰሜንና የደቡብ አሜሪካ አገሮች በማርች 2016፣ በሌሎች ቦታዎች ደግሞ በኤፕሪል ወደ መደብሮች ደረሰ። በአሜሪካ የሸጡት Microsoft እና GameStop ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_XboxSeries_CovertForces" xml:space="preserve"><value>ከተሻሻለ የXbox One መቆጣጠሪያ ጋር በጁን 2015 ቀረበ። አዲስ የጆሮ ማዳመጫ መሰኪያ ተጫዋቾች አብዛኞቹን ሄድሴቶች ለመጀመሪያ ጊዜ በቀጥታ መቆጣጠሪያው ላይ እንዲሰኩ አስቻለ።</value></data>
+  <data name="ColorwayStory_XboxSeries_CyberVapor" xml:space="preserve"><value>Xbox Design Lab ከጃንዋሪ 31፣ 2024 ጀምሮ ለግል መቆጣጠሪያዎች ካቀረባቸው ስድስት የሽክርክሪት ንድፎች አንዱ ነው። Microsoft በተመሳሳይ ሮዝና ሐምራዊ የታተመ ሁዲም ሸጧል።</value></data>
+  <data name="ColorwayStory_XboxSeries_Cyberpunk2077" xml:space="preserve"><value>ከጨዋታው ወራት ቀደም ብሎ በኤፕሪል 20፣ 2020 ለሽያጭ ቀረበ። ሰው ሠራሽ ክንድ እንዳለው የሮክ ሙዚቀኛ እንደ ጆኒ ሲልቨርሃንድ አንዱ ግማሽ ተፈጥሯዊ፣ ሌላው ቴክኖሎጂ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_DawnShadow" xml:space="preserve"><value>የShadow ተከታታይ ከጀመረ ከግማሽ ዓመት በኋላ ይህ መቆጣጠሪያ በኦክቶበር 4፣ 2016 ወጣ። እንደ Xbox One S መቆጣጠሪያ ለWindows 10 ኮምፒውተሮች የሚሆን ብሉቱዝ አለው።</value></data>
+  <data name="ColorwayStory_XboxSeries_DayOne2013" xml:space="preserve"><value>ከXbox One የመጀመሪያ ምርት ጋር በኖቬምበር 22፣ 2013 መጣ። ይህን የመጀመሪያ ቀን እትም የገዙ ሰዎች ሌላ ማንም ሊያገኘው የማይችል የስኬት ሽልማትም በጨዋታ መለያቸው አግኝተዋል።</value></data>
+  <data name="ColorwayStory_XboxSeries_DeepBlue" xml:space="preserve"><value>በተመሳሳይ ሰማያዊ ከተሠራ Xbox One S ጋር በ2016 መጨረሻ ላይ መጣ። በአሜሪካና በአውስትራሊያ ጥቅሉ Gears of War 4ን፣ በብሪታንያ ደግሞ FIFA 17ን ወይም Battlefield 1ን ይዞ ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_DoomDarkAges" xml:space="preserve"><value>በዱም ስሌየር የጦር ልብስ አምሳያ የተሠራ ሲሆን ከጨዋታው አንድ ወር ቀደም ብሎ በኤፕሪል 2025 ወጣ። በአዝራሮቹ ላይ ያሉት ምልክቶች የሴንቲነል ፊደላት ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_DreamVapor" xml:space="preserve"><value>በፌብሩዋሪ 6፣ 2024 ወጣ። ከXbox Series X ወይም Series S ጋር ሲገናኝ ኮንሶሉ የመቆጣጠሪያውን ሽክርክሪት የሚደግም ተንቀሳቃሽ የጀርባ ምስል ይከፍታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_DreamVaporDesignLab" xml:space="preserve"><value>ይህ ሽክርክሪት ወደ Xbox Design Lab የመጣው በጃንዋሪ 31፣ 2024 ነው፣ በዚያው ቀን Microsoft ይህ ንድፍ ያለውን ልዩ እትምም አስታወቀ። በዚህ አገልግሎት ገዢዎች ስቲኮቹን፣ አዝራሮቹንና ትሪገሮቹን ራሳቸው መረጡ።</value></data>
+  <data name="ColorwayStory_XboxSeries_DuskShadow" xml:space="preserve"><value>በማርች 2016 የShadow ተከታታይን ከከፈቱት ሁለት ንድፎች አንዱ ነው። ከአንድ ቀለም ወደ ጥቁር ቀስ በቀስ መለወጣቸው በXbox One መቆጣጠሪያዎች ላይ የመጀመሪያው ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_ElectricVapor" xml:space="preserve"><value>ይህ ሽክርክሪት የቀድሞ Xbox መቆጣጠሪያዎችን ሁለት ቀለሞች፣ Electric Volt እና Velocity Greenን ይቀላቅላል። የግል መቆጣጠሪያዎችን ወደሚሠራው አገልግሎት፣ ወደ Xbox Design Lab፣ በጃንዋሪ 31፣ 2024 መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_FalloutPipBoy" xml:space="preserve"><value>በዲሴምበር 10፣ 2025 ወደ Xbox Design Lab መጣ። አረንጓዴው በፎልአውት የምድር ውስጥ መጠለያ ነዋሪዎች በክንዳቸው ላይ የሚያደርጉት የፒፕ ቦይ መሣሪያ ስክሪን ቀለም ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_FireVapor" xml:space="preserve"><value>ከሜይ 7፣ 2024 ጀምሮ በMicrosoft Store በኩል ብቻ ተሸጧል። ሽክርክሪቱ የሚንቀለቀል እሳትን ያመለክታል፣ በእያንዳንዱ መቆጣጠሪያ ላይም የተለየ ሆኖ ይወጣል።</value></data>
+  <data name="ColorwayStory_XboxSeries_FireVaporDesignLab" xml:space="preserve"><value>Xbox Design Lab ይህን ሽክርክሪት ለግል መቆጣጠሪያዎች ከጃንዋሪ 31፣ 2024 ጀምሮ አቀረበ። ተመሳሳይ ንድፍ ያለው ልዩ እትም ከሦስት ወር በላይ ቆይቶ ተከተለ።</value></data>
+  <data name="ColorwayStory_XboxSeries_ForestCamo" xml:space="preserve"><value>ይህ ንድፍ በጁን 9፣ 2022 ወደ Xbox Design Lab መጣ። በዚያው ቀን የግል መቆጣጠሪያዎችን የሚሠራው አገልግሎት አውስትራሊያን፣ ጃፓንንና ስዊዘርላንድን ጨምሮ በ11 ተጨማሪ አገሮች ተከፈተ።</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaHorizon5" xml:space="preserve"><value>በብርሃን አሳላፊ ቢጫ የተሠራው የመጀመሪያው የXbox መቆጣጠሪያ ከጨዋታው ጋር በኖቬምበር 9፣ 2021 ወጣ። የቀለም ርጭቶቹ በጨዋታው ውስጥ ባለው ፌስቲቫል ላይ የሚተኮሱት የዱቄት ርችቶች ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_ForzaHorizon6" xml:space="preserve"><value>መስመሮቹ ከላይ የታዩ የቶጌ መንገዶች ናቸው፣ እነሱም የድሪፍቲንግ መነሻ በመባል የሚታወቁ የጃፓን ጠባብ የተራራ መንገዶች ናቸው። መቆጣጠሪያው ከጨዋታው ጋር በሜይ 19፣ 2026 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Gears5KaitDiaz" xml:space="preserve"><value>ንድፉ በበረዶ ያረጀው የGears 5 ጀግና የኬት ዲያዝ የጦር ልብስ ነው። ከጨዋታው ሦስት ሳምንት ቀደም ብሎ በኦገስት 20፣ 2019 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_GearsOfWarEDay" xml:space="preserve"><value>ከጨዋታው ስድስት ቀን ቀደም ብሎ በሴፕቴምበር 30፣ 2026 ወጣ። ቀዮቹ ስንጥቆች በኢመርጀንስ ቀን አስፋልቱ ሲሰነጠቅና ሎከስቶቹ ከምድር በታች ሲወጡ ያሳያሉ።</value></data>
+  <data name="ColorwayStory_XboxSeries_GearsOfWarEDayDesignLab" xml:space="preserve"><value>በሄቪ ሜታል ሥዕሎቹ የሚታወቀው ሠዓሊ ሉክ ፕሪስ የራስ ቅሉን ከሁለት የተጠላለፉ ላንሰሮች በላይ ሳለው፣ እነሱም የተከታታዩ ባለ ሰንሰለት መጋዝ ጠመንጃዎች ናቸው። በሴፕቴምበር 30፣ 2026 ወደ Xbox Design Lab መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_GhostCipher" xml:space="preserve"><value>ውስጡን የሚያሳየው የCipher ተከታታይ ሁለተኛው ንድፍ ሲሆን በኦክቶበር 8፣ 2024 ወጣ። ብርሃን አሳላፊ ሽፋኑ የ1990ዎቹንና የ2000ዎቹን መጀመሪያ ውስጣቸውን የሚያሳዩ የኤሌክትሮኒክስ ዕቃዎች ያስታውሳል።</value></data>
+  <data name="ColorwayStory_XboxSeries_GoldShadow" xml:space="preserve"><value>በዚህ መቆጣጠሪያ የXbox One የShadow ተከታታይ በኦክቶበር 17፣ 2023 ተመለሰ። በ2016 እና በ2017 ንድፎች ላይ እንደነበረው ብረታማ ቀለም ወደ ጥቁር ቀስ በቀስ ይለወጣል።</value></data>
+  <data name="ColorwayStory_XboxSeries_GoonSquad" xml:space="preserve"><value>ስፔስ ጃም: አዲስ ትውፊት ለተባለው ፊልም የተሠራ ሲሆን ከጁላይ 8፣ 2021 ጀምሮ በአሜሪካ ብቻ ተሸጧል። ጉን ስኳድ ሌብሮን ጄምስና በግስ በኒ የሚጋጠሙት ቡድን ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_GreenAndOrange" xml:space="preserve"><value>ይህ መቆጣጠሪያ በጃንዋሪ 24፣ 2017 ሲወጣ በአሜሪካ የሸጡት Microsoft እና Walmart ብቻ ነበሩ። በሌሎች አገሮች ያሉ መደብሮች ከአንድ ሳምንት በኋላ ተከተሉ።</value></data>
+  <data name="ColorwayStory_XboxSeries_GrayAndBlue" xml:space="preserve"><value>በአሜሪካና በካናዳ በሴፕቴምበር 25፣ 2018፣ በሌሎች አገሮች ደግሞ በኦክቶበር 9 ወጣ። ንድፉ ቀላል እንዲሆን Microsoft በአዝራሮቹ ላይ ያሉትን ፊደላት ግራጫ አድርጎ ተዋቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_GrayAndGreen" xml:space="preserve"><value>በኦገስት 1፣ 2017 ይፋ ሆኖ ከሁለት ቀን በኋላ ተላከ። በዚያው ጊዜ Microsoft ከቀድሞው በጣም የሚያንስ አዲስ ገመድ አልባ አስማሚ ለWindows 10 ኮምፒውተሮች አቀረበ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Halo5MasterChief" xml:space="preserve"><value>አረንጓዴውና ብርቱካናማው ከማስተር ቺፍ የጦር ልብስ የመጡ ናቸው፣ መስመሮቹም በሌዘር የተቀረጹ ናቸው። የኦክቶበር 2015 ጨዋታ የሆነው Halo 5: Guardians ከመውጣቱ ጥቂት ቀደም ብሎ ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Halo5SpartanLocke" xml:space="preserve"><value>በኦክቶበር 20፣ 2015 የወጣው የXbox One የHalo 5: Guardians እትም አካል ሲሆን ለብቻውም ተሸጧል። መነሻው በጨዋታው ውስጥ የማስተር ቺፍ ዋና ተቃናቃኝ የሆነው ስፓርታን ሎክ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_HeartBreaker" xml:space="preserve"><value>በሴፕቴምበር 9፣ 2025 ከወጡት ሦስት የBreaker ንድፎች አንዱ ነው። Microsoft ከዚያ በፊት ሦስት ልዩ እትሞችን በአንድ ጊዜ ለሽያጭ አቅርቦ አያውቅም ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_IceBreaker" xml:space="preserve"><value>ጭጋጋማና በከፊል ብርሃን አሳላፊ የሆነው ሽፋኑ የተሰበሩ ክሪስታሎችን እንዲመስል ታስቦ የተሠራ ነው። መቆጣጠሪያው የBreaker ተከታታይ አካል ሆኖ በሴፕቴምበር 9፣ 2025 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_LaunchTeam2013" xml:space="preserve"><value>Microsoft Xbox Oneን ለሠራው ቡድን የሰጠው ስጦታ ሲሆን በመደብሮች ፈጽሞ አልተሸጠም። ይህን የሠራሁት እኔ ነኝ የሚል ትርጉም ያላቸውን ተመሳሳይ የእንግሊዝኛ ቃላት ከያዘ ነጭ ኮንሶል ጋር በኖቬምበር 2013 መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarNewYear" xml:space="preserve"><value>ከጃንዋሪ 26፣ 2027 ጀምሮ የሚሸጥ ሲሆን ለጨረቃ አዲስ ዓመት በቀይና በወርቅ ቀለም የተሠራ ነው። የBreaker ተከታታይ አራተኛውና የመጨረሻው መቆጣጠሪያ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarShift" xml:space="preserve"><value>የShift ተከታታይ ሁለተኛው ንድፍ ሲሆን በኦክቶበር 11፣ 2022 ወጣ። ብርሃኑ ሲንቀሳቀስ ገጽታው ከብር ወደ ወርቅ ቀለም ይለወጣል፣ ሐሳቡም ከጨረቃ የተወሰደ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_LunarWhite" xml:space="preserve"><value>ይህ መቆጣጠሪያ በሴፕቴምበር 2015 መጨረሻ ሲወጣ በአሜሪካ የሸጠው GameStop ብቻ ነበር። Microsoft ይህን ያስታወቀው ከXbox One Elite Bundle ጋር በአንድ ቀን ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_MilitaryGreen" xml:space="preserve"><value>ይህን መቆጣጠሪያ ማግኘት የሚቻለው Battlefield 1ንና በተመሳሳይ አረንጓዴ የተሠራ Xbox One Sን በያዘ ጥቅል ብቻ ነበር። አውሮፓ በኦክቶበር 13፣ 2016፣ አሜሪካ ደግሞ በኦክቶበር 18 አገኙት።</value></data>
+  <data name="ColorwayStory_XboxSeries_MinecraftCreeper" xml:space="preserve"><value>በሴፕቴምበር 5፣ 2017 ወጣ። ክሪፐሩ አሳማ እንዲሆን ታስቦ ነበር፣ ነገር ግን የማይንክራፍት ፈጣሪ ቁመቱንና ስፋቱን አምታታ፣ ውጤቱንም እንደ ጭራቅ አድርጎ አቆየው።</value></data>
+  <data name="ColorwayStory_XboxSeries_MinecraftPig" xml:space="preserve"><value>ከሴፕቴምበር 5፣ 2017 ጀምሮ ተሸጧል። የፊት ገጹ በጨዋታው ውስጥ ያለው የአሳማ ፊት ነው፣ የተጠቀለለ ጅራቱ በጀርባው ላይ ነው፣ በአዝራሮቹ ላይ ያሉት ፊደላትም በማይንክራፍት ስልት የተጻፉ ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_MineralCamo" xml:space="preserve"><value>የCamo ተከታታይ አራተኛው ንድፍ በሴፕቴምበር 27፣ 2022 ወጣ። ሰማያዊና ሐምራዊ ቀለሞቹ ጂኦድ በተባሉ ድንጋዮች ውስጥ ካሉ ክሪስታሎች የተወሰዱ ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_NightOpsCamo" xml:space="preserve"><value>የCamo ተከታታይ በዚህ መቆጣጠሪያ በኦክቶበር 8፣ 2019 ጀመረ። Microsoft በኦገስት በgamescom ወቅት አስታውቆት ነበር፣ በትርኢቱም ላይ ተመሳሳይ ቲሸርት ሸጧል።</value></data>
+  <data name="ColorwayStory_XboxSeries_NocturnalVapor" xml:space="preserve"><value>በኤፕሪል 9፣ 2024 ወጣ። ሽክርክሪቱ ተፈጥሮን በሌሊት ያመለክታል፣ ከዚህ ልዩ እትም ውስጥም ተመሳሳይ ሽክርክሪት ያላቸው ሁለት መቆጣጠሪያዎች የሉም።</value></data>
+  <data name="ColorwayStory_XboxSeries_NocturnalVaporDesignLab" xml:space="preserve"><value>ከእነዚህ ሽፋኖች ተመሳሳይ ሽክርክሪት ያላቸው ሁለት የሉም። ንድፉ ወደ Microsoft የግል መቆጣጠሪያዎች አገልግሎት፣ ወደ Xbox Design Lab፣ በጃንዋሪ 31፣ 2024 መጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_OceanShadow" xml:space="preserve"><value>የShadow ተከታታይ አካል ሆኖ ከፌብሩዋሪ 7፣ 2017 ጀምሮ በመላው ዓለም ተሸጧል። ሰማያዊው ወደ ታች እየፈዘዘ ስለሚሄድ SlashGear የተባለው ድረ ገጽ ከተገለበጠ ውቅያኖስ ጋር አነጻጽሮታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_OuterWorlds2" xml:space="preserve"><value>ከጨዋታው ሦስት ሳምንት ቀደም ብሎ በኦክቶበር 8፣ 2025 ወደ Xbox Design Lab መጣ። ሙን ማንንና በታሪኩ ውስጥ መላውን የሰው ዘር ለማጥፋት የሚያሰጉትን ስንጥቆች ያሳያል።</value></data>
+  <data name="ColorwayStory_XboxSeries_PatrolTech" xml:space="preserve"><value>የTech ተከታታይ ሁለተኛው ንድፍ ሲሆን በሴፕቴምበር 5፣ 2017 ወጣ። ንድፎቹ ከአየር ላይ ቅኝት በሚያደርጉ የባሕር ኃይል ክፍሎች አምሳያ የተሠሩ ናቸው።</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomBlack" xml:space="preserve"><value>ከዚህ መቆጣጠሪያ በስተጀርባ ያለው ሐሳብ ተጫዋቾች በውስጡ ያለውን ቴክኖሎጂ በጨረፍታ እንዲያዩ ማድረግ ነበር። በሴፕቴምበር 11፣ 2018 የPhantom ተከታታይን ከፈተ።</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomMagenta" xml:space="preserve"><value>Microsoft በዚህ ንድፍ ላይ ተጽዕኖ ካሳደሩት መካከል Ex Machina እና Ghost in the Shellን ጠቅሷል። የPhantom ተከታታይ ሦስተኛው መቆጣጠሪያ ሆኖ በማርች 17፣ 2020 ወጣ።</value></data>
+  <data name="ColorwayStory_XboxSeries_PhantomWhite" xml:space="preserve"><value>የPhantom ተከታታይ ሁለተኛው መቆጣጠሪያ ሆኖ ከኤፕሪል 2፣ 2019 ጀምሮ በመላው ዓለም ተሸጧል። Microsoft ከብርሃን አሳላፊው ፕላስቲክ ጀርባ የወርቅ ቀለም ያላቸው ክፍሎች ያሉት የቅንጦትና የሳይንስ ልብ ወለድ ቅልቅል ሲል ገልጾታል።</value></data>
+  <data name="ColorwayStory_XboxSeries_PorschePinkPig" xml:space="preserve"><value>Porsche 917/20 በ1971 በለ ማን የተወዳደረው ሮዝ ተቀብቶና የሥጋ ሻጭ የሥጋ ብልቶች መለያ ተደርጎበት ስለነበር ሮዙ አሳማ ተባለ። መቆጣጠሪያው የ2023 ሽልማት ነበር፣ በመደብሮች ፈጽሞ አልተሸጠም።</value></data>
+  <data name="ColorwayStory_XboxSeries_PorscheRacing1978" xml:space="preserve"><value>43 ቁጥሩና መስመሮቹ በ1978 በለ ማን ከተወዳደረውና በግዙፍ ጅራቱ ምክንያት ሞቢ ዲክ ከተባለው Porsche 935/78 የመጡ ናቸው። መቆጣጠሪያው የ2023 ሽልማት ነበር፣ በመደብሮች ፈጽሞ አልተሸጠም።</value></data>
+  <data name="ColorwayStory_XboxSeries_PorscheSalzburg" xml:space="preserve"><value>23 ቁጥር ያለው Porsche 917 በ1970 የለ ማን ውድድርን አሸነፈ፣ ይህም ኩባንያው በዚያ ያገኘው የመጀመሪያው አጠቃላይ ድል ነበር። መቆጣጠሪያው በ2023 ተመሳሳይ መቆጣጠሪያዎች ካሏቸው 75 ኮንሶሎች ተከታታይ ውስጥ የቀረበ ሽልማት ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_PulseCipher" xml:space="preserve"><value>ውስጡን የሚያሳየው የCipher ተከታታይ ሦስተኛው መቆጣጠሪያ ሲሆን በፌብሩዋሪ 4፣ 2025 ወጣ። በቀዩ ውስጥ የሚታየው ብርማ ክፍል በመቆጣጠሪያው መሃል ያለው ፍሬም ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_ReconTech" xml:space="preserve"><value>በኤፕሪል 25፣ 2017 የTech ተከታታይን ከፈተ። ንድፍ አውጪዎቹ ሐሳቦችን ከጦር ልብስና ከሳይንስ ልብ ወለድ ማሽኖች ወሰዱ።</value></data>
+  <data name="ColorwayStory_XboxSeries_Red" xml:space="preserve"><value>Microsoft በጃንዋሪ 10፣ 2017 ካስታወቃቸው ሁለት አዲስ ቀለሞች አንዱ ነው። ይህኛው በዚያው ቀን ለሽያጭ ቀረበ፣ በአሜሪካ የሸጡትም Microsoft እና GameStop ብቻ ነበሩ።</value></data>
+  <data name="ColorwayStory_XboxSeries_SandglowCamo" xml:space="preserve"><value>Xbox Design Lab ይህን ካሞፍላጅ ከአራት ፈዛዛ ቀለሞች ጋር በጁን 9፣ 2022 ጨመረ። የሽፋኑ የጎን ክፍሎችም በተመሳሳይ ንድፍ መጡ።</value></data>
+  <data name="ColorwayStory_XboxSeries_SeaOfThieves" xml:space="preserve"><value>ከጨዋታው ስድስት ሳምንት ቀደም ብሎ በፌብሩዋሪ 6፣ 2018 ወጣ። በመርከብ ላይ የሚጣበቁት የባሕር ፍጥረታት በሽፋኑ ላይ በሌዘር ተቀርጸዋል፣ የራስ ቅሉም በጨለማ ያበራል።</value></data>
+  <data name="ColorwayStory_XboxSeries_Serververse" xml:space="preserve"><value>ከጁላይ 8፣ 2021 ጀምሮ በአሜሪካ ብቻ ተሸጧል። ሰርቨርቨርስ ስፔስ ጃም: አዲስ ትውፊት በተባለው ፊልም ሌብሮን ጄምስ የታሰረበት የዋርነር ብራዘርስ ዲጂታል ዓለም ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_SkyCipher" xml:space="preserve"><value>ብርሃን አሳላፊ መያዣዎቹን ቀረብ ብሎ ለተመለከተ በጨዋታ ወቅት የንዝረት ሞተሮቹ ሲሠሩ ይታያሉ። ይህ መቆጣጠሪያ ውስጡን የሚያሳየውን የCipher ተከታታይ በኦገስት 13፣ 2024 ከፈተ።</value></data>
+  <data name="ColorwayStory_XboxSeries_SpongeBobMovie" xml:space="preserve"><value>ስኩዌርፓንትስን ፍለጋ ለተባለው የስፖንጅቦብ ፊልም በኖቬምበር 2025 ወጣ። በፊልሙ ስፖንጅቦብ በራሪው ሆላንዳዊ የተባለውን መንፈስ የሆነ የባሕር ወንበዴ ወደ ባሕሩ ጥልቀት ይከተለዋል።</value></data>
+  <data name="ColorwayStory_XboxSeries_SportBlue" xml:space="preserve"><value>የSport ተከታታይ ሦስተኛው ንድፍ ሲሆን በኦገስት 2019 በgamescom ወቅት ይፋ ሆኖ ከሴፕቴምበር 17 ጀምሮ ተሸጧል። ተከታታዩ መልኩን ከስፖርት ልብስ ይወስዳል።</value></data>
+  <data name="ColorwayStory_XboxSeries_SportRed" xml:space="preserve"><value>የSport ተከታታይ ሁለተኛው ንድፍ ሲሆን ከማርች 5፣ 2019 ጀምሮ በመላው ዓለም ወደ መደብሮች ተላከ። በተመሳሳይ ቀይ የተሠራ የቻርጅ ማቆሚያ በሜይ በሰሜን አሜሪካ ተከተለ።</value></data>
+  <data name="ColorwayStory_XboxSeries_SportWhite" xml:space="preserve"><value>የSport ተከታታይን በአሜሪካና በካናዳ በጁላይ 31፣ 2018፣ በመላው ዓለም ደግሞ በኦገስት 7 አስጀመረ። ነጩ ቀለም Xbox Design Lab ለግል መቆጣጠሪያዎች የሚጠቀምበት ያው ነጭ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_StormBreaker" xml:space="preserve"><value>ይህ መቆጣጠሪያ በብርሃን ውስጥ ሲዞር በንድፉ ላይ ብርማ ቅጠሎች ይታያሉ። በሴፕቴምበር 9፣ 2025 ወጣ፣ የፊት ገጹ ውስጡን የማያሳይ ብቸኛው የBreaker ንድፍም ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_StormGray" xml:space="preserve"><value>በተመሳሳይ ግራጫ ከተሠራ Xbox One S ጋር ብቻ፣ FIFA 17ን ወይም Battlefield 1ን በያዘ ጥቅል ውስጥ መጣ። በአሜሪካ Battlefield 1ን የያዘው ጥቅል ከኖቬምበር 1፣ 2016 ጀምሮ ተሸጧል።</value></data>
+  <data name="ColorwayStory_XboxSeries_StormcloudVapor" xml:space="preserve"><value>ለዚህ የኦገስት 2023 መቆጣጠሪያ ሐሳቡን የሰጡት ደመናዎችና ማዕበል ያዘሉ ሰማዮች ናቸው። ሽክርክሪቱ በእያንዳንዱ ላይ የተለየ ነው፣ የዚህ ዓይነት አምስት ተጨማሪ ንድፎችም በጃንዋሪ 2024 ተከተሉ።</value></data>
+  <data name="ColorwayStory_XboxSeries_StormcloudVaporDesignLab" xml:space="preserve"><value>ይህን ሽክርክሪት በኦገስት 2023 ያስተዋወቀው አንድ ልዩ እትም ነበር። በጃንዋሪ 2024 ከXbox Design Lab ለግል መቆጣጠሪያዎች ከቀረቡት ስድስት የVapor ሽፋኖች አንዱ ሆነ።</value></data>
+  <data name="ColorwayStory_XboxSeries_SunkissedVibes" xml:space="preserve"><value>OPI ከተባለው የጥፍር ቀለም ብራንድ ጋር በ2023 ተሠራ። አራቱ ቀለሞች ከብራንዱ የበጋ ስብስብ የመጡ ናቸው፣ ሳንዲንግ ኢን ስቲሌቶስ ከፊት ገጹ ጋር፣ ፍሌክስ ኦን ዘ ቢች ደግሞ ከአቅጣጫ ቁልፉ ጋር ይሄዳል።</value></data>
+  <data name="ColorwayStory_XboxSeries_TeamSpirit" xml:space="preserve"><value>ከእግር ኳስ የዓለም ዋንጫ ጥቂት ቀደም ብሎ በሜይ 26፣ 2026 ወደ Xbox Design Lab መጣ። በመሃል ያለው 26 ዓመቱን ያመለክታል፣ በእሱ ውስጥ የሚያልፈው መስመር ደግሞ የሜዳው አጋማሽ መስመር ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_TuneSquad" xml:space="preserve"><value>ስፔስ ጃም: አዲስ ትውፊት ከተባለው ፊልም ስምንት ቀን ቀደም ብሎ በጁላይ 8፣ 2021 ወጣ። ብርቱካናማው በፊልሙ ከሌብሮን ጄምስ ጋር በአንድ ቡድን የሚጫወተው በግስ በኒ ከሚወዳቸው ቀለሞች አንዱ ነው።</value></data>
+  <data name="ColorwayStory_XboxSeries_VolcanoShadow" xml:space="preserve"><value>የShadow ተከታታይ በሁለተኛ ዓመቱ፣ በኦገስት 3፣ 2017 ወጣ። ከዚያ ዓመት በኋላ ተከታታዩ Microsoft በወርቃማ መቆጣጠሪያ እስከመለሰበት እስከ ኦክቶበር 2023 ድረስ ተቋርጦ ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_WinterForces" xml:space="preserve"><value>በዚህ መቆጣጠሪያ የአርክቲክ ካሞፍላጅ በፌብሩዋሪ 7፣ 2017 የForces ተከታታይን ተቀላቀለ። የወታደራዊ ንድፎቹ ተከታታይ በ2014 ጀምሮ ነበር፣ ከዚህ በፊትም ሦስት ንድፎች ወጥተው ነበር።</value></data>
+  <data name="ColorwayStory_XboxSeries_X25" xml:space="preserve"><value>የXboxን 25 ዓመታት የሚያከብር ሲሆን በኦክቶበር 20፣ 2026 ወጣ። ከትሪገሮቹ በላይ ያሉት ጥቁሩና ነጩ አዝራሮች ዱክ በመባል ይታወቅ የነበረውን የመጀመሪያውን Xbox መቆጣጠሪያ ሁለት አዝራሮች ያስታውሳሉ።</value></data>
+  <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>በጃፓን በኖቬምበር 11፣ 2007፣ በሰሜን አሜሪካ ደግሞ በኤፕሪል 2008 ለሽያጭ ቀረበ። በተካው የSIXAXIS መቆጣጠሪያ የእንቅስቃሴ ዳሳሾች ላይ ንዝረትን ጨመረ።</value></data>
+  <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>ከXbox 360 ጋር በኖቬምበር 22፣ 2005 ወጣ። በመሃል ያለው የጋይድ አዝራር በቀጥታ ወደ ጨዋታዎች፣ ወደ ጓደኞችና ወደ ሙዚቃ ይወስድ ነበር።</value></data>
+  <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>ከNintendo Switch 2 ጋር በጁን 5፣ 2025 ወጣ። አዲስ የነበሩት ለGameChat የሚሆነው የሲ አዝራር፣ በጀርባ ያሉት ሁለት አዝራሮችና የጆሮ ማዳመጫ መሰኪያ ናቸው።</value></data>
+  <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valve ሳሎን ውስጥ ለሚጫወቷቸው የፒሲ ጨዋታዎች ሁለት የመዳሰሻ ሰሌዳዎች ያሉትን ይህን መቆጣጠሪያ በኖቬምበር 10፣ 2015 አወጣ። በመጀመሪያዎቹ ስድስት ወራት ከ500,000 በላይ ተሸጡ።</value></data>
+  <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>በሜይ 4፣ 2026 ለሽያጭ ቀርቦ ከግማሽ ሰዓት በኋላ ተሸጦ አለቀ። በሳጥኑ ውስጥ ያለው ትንሽ ክብ መሣሪያ ያለ ገመድ ያገናኘዋል፣ ቻርጅም ያደርገዋል።</value></data>
+  <data name="ColorwayStory_SteamDeck_Standard" xml:space="preserve"><value>Valve ይህን መላክ የጀመረው በፌብሩዋሪ 28፣ 2022 ነው። የኩባንያው ኃላፊ ጌብ ኒውዌል ከመጀመሪያዎቹ አንዳንዶቹን በሲያትል አቅራቢያ ላሉ ደንበኞች ራሱ አደረሰ።</value></data>
+  <data name="ColorwayStory_XboxOne_Robot" xml:space="preserve"><value>ከXbox One S ጋር በኦገስት 2016 መጣ። አዲስ የነበሩት ሸካራ ገጽታ ያለው መያዣና Windows 10 ላላቸው ፒሲዎች የሚሆን ብሉቱዝ ናቸው።</value></data>
+  <data name="ColorwayStory_XboxOne_Carbon" xml:space="preserve"><value>ጥቁሩ መቆጣጠሪያ Xbox One S ከአንድ ወር በፊት ያመጣውን በሴፕቴምበር 2016 አገኘ፣ እሱም ሸካራ ገጽታ ያለው መያዣና ለWindows 10 የሚሆን ብሉቱዝ ነው።</value></data>
+  <data name="ColorwayStory_XboxOne_ShockBlue" xml:space="preserve"><value>በሴፕቴምበር 27፣ 2016 ወጣ። ሰማያዊ ተጫዋቾች የራሳቸውን መቆጣጠሪያ ቀለሞች በሚመርጡበት በXbox Design Lab ተወዳጅ ነበር።</value></data>
+  <data name="ColorwayStory_XboxOne_PulseRed" xml:space="preserve"><value>ከጃንዋሪ 10፣ 2017 ጀምሮ ተሸጧል፣ በአሜሪካ የሸጡት Microsoft Store እና GameStop ብቻ ነበሩ። በብሉቱዝ ከSamsung Gear VR ሄድሴት ጋርም ይሠራ ነበር።</value></data>
   <data name="About_ThemeArtVaderHelmet" xml:space="preserve"><value>የገጽታ ምስል፦ የዳርት ቬይደር የራስ ቁር</value></data>
   <data name="About_ThemeArtVaderHelmetDesc" xml:space="preserve"><value>የLucasfilm የማስተዋወቂያ ፎቶ ለRevenge of the Sith፦ የስታር ዋርስ ገጽታ Dark Side ምስል። በWookieepedia ላይ የተገኘ።</value></data>
   <data name="About_ThemeArtLogos" xml:space="preserve"><value>የገጽታ ምስል፦ የፍራንቻይዝ አርማዎች</value></data>

@@ -1,0 +1,19 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Sunset Orange",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#FC5524",
+    "back": "#191D4E",
+    "buttons": "#1B1F50",
+    "dpad": "#1B1F50",
+    "sticks": "#14184B",
+    "bumpers": "#1B1F50",
+    "triggers": "#1B1F50",
+    "small": "#161A4C",
+    "signs": "#111548",
+    "letters": "#F4F6FB",
+    "backsigns": "#8A8AB4"
+  }
+}

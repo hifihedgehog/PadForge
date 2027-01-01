@@ -1,0 +1,13 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Jungle Green",
+  "author": "PadForge",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#5E6958",
+    "back": "#1F1F21",
+    "signs": "#CDD0CC",
+    "backsigns": "#1467AE"
+  }
+}

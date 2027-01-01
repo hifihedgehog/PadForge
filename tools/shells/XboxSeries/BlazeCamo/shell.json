@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Blaze Camo",
+  "author": "PadForge",
+  "credits": "Blaze Camo from Xbox Design Lab by Microsoft (2022), in the look of Microsoft's own press picture. Design and Xbox marks by Microsoft.",
+  "colors": {
+    "shell": "#F97F40",
+    "grips": "#F97F40",
+    "back": "#26282A",
+    "bumpers": "#C6BAD2",
+    "triggers": "#C6BAD2",
+    "middle": "#C6BAD2",
+    "buttons": "#1E2020",
+    "letters": "#FFFFFF",
+    "dpad": "#C6BAD2",
+    "sticks": "#C6BAD2",
+    "small": "#333534",
+    "signs": "#EDEDED",
+    "guide": "#F0956A",
+    "mark": "#222222",
+    "backsigns": "#4A4C4E"
+  },
+  "layout": "layout.png"
+}

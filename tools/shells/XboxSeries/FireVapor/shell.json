@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Fire Vapor",
+  "author": "PadForge",
+  "credits": "The design of the Xbox Wireless Controller Fire Vapor Special Edition (2024). The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#B05036",
+    "grips": "#B05036",
+    "back": "#E6561B",
+    "middle": "#55292B",
+    "bumpers": "#55292B",
+    "triggers": "#55292B",
+    "sticks": "#50272A",
+    "dpad": "#50262A",
+    "buttons": "#4C2326",
+    "letters": "#F47A2E",
+    "small": "#522527",
+    "guide": "#F78C3E",
+    "mark": "#FFFFFF",
+    "signs": "#F47A2E",
+    "backsigns": "#CB4A15"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

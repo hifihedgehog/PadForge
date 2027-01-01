@@ -1,0 +1,44 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Gran Turismo",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment and Polyphony Digital, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#35393C",
+    "shell": "#EBEDEF",
+    "back": "#26272C",
+    "middle": "#2B2C2F",
+    "touchpad": "#EEF0F1",
+    "bumpers": "#26272A",
+    "triggers": "#1B1C1F",
+    "small": "#17181C",
+    "buttons": "#19191B",
+    "dpad": "#19191B",
+    "sticks": "#2D2E30",
+    "rings": "#1B1C1E",
+    "guide": "#262629",
+    "letters": "#6A6A6C",
+    "signs": "#8E8D90",
+    "backsigns": "#55565E",
+    "mark": "#B5B6BA",
+    "arrows": "#6A6A6C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "middle"
+    ]
+  },
+  "edition": true
+}

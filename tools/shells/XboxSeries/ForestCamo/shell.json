@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Forest Camo",
+  "author": "PadForge",
+  "credits": "Forest Camo from Xbox Design Lab by Microsoft (2022), in the look of Microsoft's own press picture. Design and Xbox marks by Microsoft.",
+  "colors": {
+    "shell": "#656B57",
+    "grips": "#656B57",
+    "back": "#5D544E",
+    "bumpers": "#3A3A39",
+    "triggers": "#A89A8A",
+    "middle": "#3A3A39",
+    "buttons": "#1E1E1E",
+    "letters": "#F0F0EE",
+    "dpad": "#B5A594",
+    "sticks": "#2C2C2B",
+    "small": "#2A2A29",
+    "signs": "#D8D8D6",
+    "guide": "#7C826F",
+    "mark": "#1C1C1B",
+    "backsigns": "#4A4340"
+  },
+  "layout": "layout.png"
+}

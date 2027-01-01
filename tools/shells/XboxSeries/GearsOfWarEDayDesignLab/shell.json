@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gears of War: E-Day (Design Lab)",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and The Coalition. Art by Luke Preece. Xbox Design Lab, September 2026.",
+  "gloss": 0.05,
+  "colors": {
+    "back": "#C6262C",
+    "grips": "#29292B",
+    "middle": "#252527",
+    "bumpers": "#2B2B2D",
+    "triggers": "#C4161D",
+    "dpad": "#BE171E",
+    "small": "#1A1A1C",
+    "mark": "#2A2A2C",
+    "guide": "#E5363B",
+    "signs": "#E6E6E6",
+    "backsigns": "#A41C22",
+    "buttons": "#131315",
+    "letters": "#F2F2F2"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

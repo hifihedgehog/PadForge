@@ -1,0 +1,20 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Sunset Orange",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2017. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#FC5524",
+    "back": "#191D4E",
+    "buttons": "#1B1F50",
+    "dpad": "#1B1F50",
+    "sticks": "#14184B",
+    "small": "#161A4C",
+    "bumpers": "#1B1F50",
+    "triggers": "#1B1F50",
+    "signs": "#111548",
+    "backsigns": "#8A8AB4",
+    "letters": "#F4F6FB"
+  }
+}

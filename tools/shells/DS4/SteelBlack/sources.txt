@@ -1,0 +1,12 @@
+https://images.pushsquare.com/1bd0dfdd280b4/ps4-steel-black.original.jpg  Sony's straight front view, 1920 x 1080, the reference of the comparison
+https://www.pushsquare.com/news/2020/08/guide_all_ps4_controller_colours  page with Sony's straight front view of every color
+https://blog.playstation.com/?p=198095  Two New Colors Join the DualShock 4 Lineup in March, Sony's announcement
+https://web.archive.org/web/2019im_/https://farm5.staticflickr.com/4657/39265465264_2cc6990dac_b.jpg  front
+https://web.archive.org/web/2019im_/https://farm5.staticflickr.com/4614/26103385158_23cede620b_z.jpg  side, front and rear shell
+https://web.archive.org/web/2019im_/https://farm5.staticflickr.com/4757/25105485747_1c9727dff5_z.jpg  at an angle
+https://web.archive.org/web/2019im_/https://farm5.staticflickr.com/4761/39968545872_9a1a96dc25_z.jpg  top with triggers, light bar and SONY
+https://blog.playstation.com/archive/2016/06/07/crystal-and-steel-black-dualshock-4-wireless-controllers-launch-in-july  Sony, June 2016, the first year of the color
+https://blog.playstation.com/archive/2018/01/31/introducing-the-new-steel-black-and-midnight-blue-dualshock-4-controllers-out-7th-march  Sony, January 2018, the design from 2016 returns
+front.png: a drawn gradient. The light of the front photo was read at 24 x 16 points as medians, softened to 0.55, and a smooth surface goes through the points. No pixel of a photo is in it
+back.png: a drawn soft fall of light around the measured color of the rear
+layout.png: the dots of the touchpad, drawn as 37 by 17 small discs, 1.447 mm apart. The grid was measured on the front photo, no pixel of a photo is in it

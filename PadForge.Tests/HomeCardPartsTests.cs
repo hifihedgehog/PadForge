@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using PadForge.Common;
 using PadForge.Common.Input;
+using PadForge.Common.Shells;
 using PadForge.Controls;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -669,8 +670,9 @@ namespace PadForge.Tests
 
         /// <summary>A still is drawn in the finish chosen on the
         /// controller's page when the model has it, in the model's first
-        /// when it does not, and a model of one finish has none to choose.
-        /// The lists are the model classes' own, by the one function the
+        /// when it does not, and a model of one finish has none to choose
+        /// unless PadForge brings shells for it. The lists are the model
+        /// classes' own with those shells after them, by the one function the
         /// page's 3D view asks too.</summary>
         [Fact]
         public void AStillsFinish_IsTheChosenOneOrTheModelsFirst()
@@ -680,17 +682,24 @@ namespace PadForge.Tests
             Assert.Equal(ControllerModelXboxSeries.AppearanceIds[0], ControllerStill.FinishFor("XboxSeries", "no-such-finish"));
             Assert.Equal("DeepEarthVolcanic", ControllerStill.FinishFor("DualSense", "DeepEarthVolcanic"));
             Assert.Equal(ControllerModelDS4.AppearanceIds[0], ControllerStill.FinishFor("DS4", string.Empty));
+            static string Only(string family) => ShellCatalog.List(family).Count == 0 ? null : ControllerModelBase.FirstAppearance(family).Id;
             foreach (string family in new[] { "XBOX360", "DS3", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2", "anything" })
-                Assert.Null(ControllerStill.FinishFor(family, "Carbon"));
+                Assert.Equal(Only(family), ControllerStill.FinishFor(family, "no-such-finish"));
 
-            Assert.Same(ControllerModelXboxSeries.AppearanceIds, ControllerModelBase.Appearances("XboxSeries").Ids);
-            Assert.Same(ControllerModelXboxSeries.AppearanceNames, ControllerModelBase.Appearances("XboxSeries").Names);
-            Assert.Same(ControllerModelDualSense.AppearanceIds, ControllerModelBase.Appearances("DualSense").Ids);
-            Assert.Same(ControllerModelDS4.AppearanceIds, ControllerModelBase.Appearances("DS4").Ids);
-            Assert.Same(ControllerModelDualSenseEdge.AppearanceIds, ControllerModelBase.Appearances("DualSenseEdge").Ids);
-            Assert.Null(ControllerModelBase.Appearances("XBOX360").Ids);
+            static void Own(string family, string[] ids, string[] names)
+            {
+                var all = ControllerModelBase.Appearances(family);
+                Assert.Equal(ids, all.Ids.Take(ids.Length));
+                Assert.Equal(names, all.Names.Take(names.Length));
+                Assert.Equal(ids.Length + ShellCatalog.List(family).Count, all.Ids.Length);
+            }
+            Own("XboxSeries", ControllerModelXboxSeries.AppearanceIds, ControllerModelXboxSeries.AppearanceNames);
+            Own("DualSense", ControllerModelDualSense.AppearanceIds, ControllerModelDualSense.AppearanceNames);
+            Own("DS4", ControllerModelDS4.AppearanceIds, ControllerModelDS4.AppearanceNames);
+            Own("DualSenseEdge", ControllerModelDualSenseEdge.AppearanceIds, ControllerModelDualSenseEdge.AppearanceNames);
+            Assert.Equal(Only("XBOX360"), ControllerModelBase.Appearances("XBOX360").Ids?[0]);
             string view = ExtrasPageTests.RepoText("PadForge.App", "Views", "ControllerModelView.xaml.cs").Replace("\r\n", "\n");
-            At(view, "private static (string[] ids, string[] names) AppearanceRegistry(string family)\n            => ControllerModelBase.Appearances(family);");
+            At(view, "string appearance = ControllerStill.FinishFor(needed, chosen);");
 
             // Which model, by the picture's own rule.
             string None(string family) => null;
@@ -698,11 +707,12 @@ namespace PadForge.Tests
             string asked = null;
             Assert.Equal(("XboxSeries", "PulseRed"), StagePictures.StillFor("xbox-one-s", VirtualControllerType.Xbox, f => { asked = f; return "PulseRed"; }));
             Assert.Equal("XboxSeries", asked);
-            Assert.Equal(("XBOX360", (string)null), StagePictures.StillFor("a-new-xbox", VirtualControllerType.Xbox, None));
+            Assert.Equal(("XBOX360", Only("XBOX360")), StagePictures.StillFor("a-new-xbox", VirtualControllerType.Xbox, None));
             Assert.Equal(("DualSense", "White"), StagePictures.StillFor("dualsense-composite", VirtualControllerType.PlayStation, null));
-            Assert.Equal(("Switch2Pro", (string)null), StagePictures.StillFor("switch-pro", VirtualControllerType.Nintendo, None));
+            Assert.Equal(("Switch2Pro", Only("Switch2Pro")), StagePictures.StillFor("switch2-pro", VirtualControllerType.Nintendo, None));
+            Assert.Equal(("SwitchPro", Only("Switch2Pro")), StagePictures.StillFor("switch-pro", VirtualControllerType.Nintendo, None));
             Assert.Equal(((string)null, (string)null), StagePictures.StillFor("joycon-pair", VirtualControllerType.Nintendo, None));
-            Assert.Equal(("SteamDeck", (string)null), StagePictures.StillFor("steam-deck", VirtualControllerType.Extended, None));
+            Assert.Equal(("SteamDeck", Only("SteamDeck")), StagePictures.StillFor("steam-deck", VirtualControllerType.Extended, None));
             Assert.Equal(((string)null, (string)null), StagePictures.StillFor("a-flight-stick", VirtualControllerType.Extended, None));
             foreach (var type in new[] { VirtualControllerType.KeyboardMouse, VirtualControllerType.Midi, VirtualControllerType.Vr })
                 Assert.Null(StagePictures.StillFor("xbox-series-xs", type, None).Family);
@@ -739,9 +749,11 @@ namespace PadForge.Tests
             Assert.True(drawn.Width > still.PixelWidth / 2, "the model is small in the picture: " + drawn);
 
             string code = ExtrasPageTests.RepoText("PadForge.App", "Models3D", "ControllerStill.cs");
-            At(code, "var (distance, lift) = ControllerModelFraming.Fit(outline, DrawWidth, DrawHeight);");
+            At(code, "var viewport = Stage(model, placement, DrawWidth, DrawHeight, out var shown);");
+            At(code, "var (distance, lift) = ControllerModelFraming.Fit(outline, width, height);");
             At(code, "viewport.Children.Add(new HelixToolkit.Wpf.SunLight());");
-            At(code, "var model = ControllerModelBase.Create(family, finish, extraControls: true);");
+            // The card's picture and the colorway list's small one.
+            Assert.Equal(2, code.Split("var model = ControllerModelBase.Create(family, finish, extraControls: true);").Length - 1);
             // The model is let go unless the live model took it, frozen.
             At(code, "if (!kept) model.Dispose();");
             // The page's own two other lights.

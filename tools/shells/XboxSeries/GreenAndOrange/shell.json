@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Green and Orange",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Green and Orange Xbox Wireless Controller, sold for Xbox One from January 2017.",
+  "colors": {
+    "shell": "#5E5746",
+    "back": "#3A3322",
+    "middle": "#3E3726",
+    "bumpers": "#4C4633",
+    "triggers": "#403927",
+    "sticks": "#55503F",
+    "dpad": "#423D2B",
+    "buttons": "#57583C",
+    "letters": "#2B2919",
+    "small": "#575241",
+    "signs": "#2A2718",
+    "backsigns": "#1C180F",
+    "guide": "#5A5443",
+    "grips": "#5E5746"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png"
+}

@@ -1,0 +1,4 @@
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6554/6554297_sd.jpg Microsoft's product photo from the front, at Best Buy
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6554/6554297cv13d.jpg Microsoft's product photo of front and back together, at Best Buy
+https://news.xbox.com/en-us/2023/09/12/xbox-wireless-controller-astral-purple/ Microsoft's announcement with two more photos
+How the art was made: front.png holds the four colored dots between A, B, X and Y, drawn as circles in the measured colors. Everything else is a plain color.

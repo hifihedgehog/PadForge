@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Phantom White",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Phantom White Special Edition, sold for Xbox One from April 2019.",
+  "colors": {
+    "shell": "#E6E6E6",
+    "grips": "#E6E6E6",
+    "back": "#E2E2E3",
+    "middle": "#E2E2E3",
+    "bumpers": "#E4E4E5",
+    "triggers": "#E0E0E1",
+    "sticks": "#A6A6A8",
+    "dpad": "#DEDEDE",
+    "buttons": "#D9D8D8",
+    "letters": "#8D8B8B",
+    "small": "#CFCACA",
+    "guide": "#E6E4E4",
+    "signs": "#8A8585",
+    "backsigns": "#CBC9C9",
+    "mark": "#B5AFAF"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

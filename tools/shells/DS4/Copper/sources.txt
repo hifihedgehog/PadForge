@@ -1,0 +1,6 @@
+https://web.archive.org/web/2019im_/https://farm2.staticflickr.com/1880/29214562687_63b97b4bfc_h.jpg  Sony's straight front photo, 1600 wide
+https://web.archive.org/web/2019im_/https://farm2.staticflickr.com/1891/30285440698_b697a9193f_h.jpg  at an angle
+https://web.archive.org/web/2019im_/https://farm2.staticflickr.com/1820/44103868052_9e3569922d_h.jpg  from above, SONY on the rear
+https://blog.playstation.com/2018/08/20/4-new-colors-join-the-dualshock-4-lineup-next-month/  Sony's announcement, August 2018
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6312/6312511_sd.jpg  front, 2891 wide
+How the art was made: front.png is a drawn gradient. The light of Sony's front photo was read at 24 x 16 points on the shell and 8 x 8 points on each round plate, softened to 0.65 around the middle tone, and a smooth surface was laid through the points. back.png is a drawn soft fall of light around the measured color of the rear. No pixel of the photo is in them.

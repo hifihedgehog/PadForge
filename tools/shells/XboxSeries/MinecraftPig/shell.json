@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Minecraft Pig",
+  "author": "PadForge",
+  "credits": "Minecraft Pig controller for Xbox One (2017). Design and marks: Microsoft, Mojang Studios and Xbox.",
+  "colors": {
+    "shell": "#FABDC5",
+    "grips": "#FABDC5",
+    "back": "#8A5150",
+    "middle": "#8A5150",
+    "bumpers": "#8A5150",
+    "triggers": "#8A5150",
+    "sticks": "#F0B5BD",
+    "dpad": "#F2B5BC",
+    "guide": "#FABDC5",
+    "signs": "#8C7476",
+    "backsigns": "#5E3433"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "small",
+      "buttons",
+      "letterA",
+      "letterB",
+      "letterX",
+      "letterY"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

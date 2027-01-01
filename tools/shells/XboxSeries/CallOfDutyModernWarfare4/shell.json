@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Call of Duty: Modern Warfare 4",
+  "author": "PadForge",
+  "credits": "Design by Microsoft Xbox Design Lab with Activision. Name and marks: Activision and Microsoft.",
+  "colors": {
+    "back": "#CDBE48",
+    "bumpers": "#D9CE52",
+    "triggers": "#D9CE52",
+    "middle": "#CDBE48",
+    "dpad": "#D6C440",
+    "letters": "#E9E9E7",
+    "guide": "#1B1B1B",
+    "mark": "#E9E9E8",
+    "backsigns": "#A3983A",
+    "buttons": "#101010",
+    "signs": "#B4B4B4"
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

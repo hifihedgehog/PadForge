@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Rhythm Blue",
+  "author": "PadForge",
+  "credits": "Sony Interactive Entertainment, DualSense Rhythm Blue, Hyperpop Collection, 2026",
+  "gloss": 0.6,
+  "colors": {
+    "mute": "#33393E",
+    "shell": "#00A6DB",
+    "back": "#00A6DB",
+    "middle": "#00C3FD",
+    "touchpad": "#060607",
+    "buttons": "#101012",
+    "dpad": "#101012",
+    "sticks": "#01AADE",
+    "rings": "#02C1FF",
+    "bumpers": "#18181A",
+    "triggers": "#1C1C1E",
+    "small": "#0A0A0B",
+    "guide": "#01B0E2",
+    "letters": "#46BDFB",
+    "signs": "#48BCFA",
+    "mark": "#1060C0",
+    "backsigns": "#6F8892"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

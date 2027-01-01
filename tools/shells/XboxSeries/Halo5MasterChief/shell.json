@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Halo 5 Master Chief",
+  "author": "PadForge",
+  "credits": "Halo 5: Guardians Limited Edition The Master Chief controller for Xbox One (2015). Design and marks: 343 Industries, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#616B4E",
+    "grips": "#555E44",
+    "back": "#1F2123",
+    "middle": "#0D0D0F",
+    "bumpers": "#0D0D0F",
+    "triggers": "#A8642A",
+    "sticks": "#5C6A48",
+    "dpad": "#A3561B",
+    "buttons": "#141515",
+    "letters": "#66755A",
+    "small": "#141515",
+    "guide": "#3A3C38",
+    "signs": "#66755A",
+    "backsigns": "#121315"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "edition": true
+}

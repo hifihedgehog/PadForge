@@ -1,0 +1,13 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Deep Red",
+  "author": "PadForge",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#8A0912",
+    "back": "#8A0912",
+    "signs": "#E4E8EE",
+    "backsigns": "#1467AE"
+  }
+}

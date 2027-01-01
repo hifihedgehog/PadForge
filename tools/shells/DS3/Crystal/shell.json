@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Crystal",
+  "author": "PadForge",
+  "credits": "Sony sold this limited translucent color in Japan from December 19, 2013. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#CFD2D4",
+    "back": "#CFD2D4",
+    "signs": "#F2F4F6",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

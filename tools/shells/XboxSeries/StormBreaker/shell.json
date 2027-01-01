@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Storm Breaker",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Storm Breaker Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#DEDEDE",
+    "back": "#2E3130",
+    "middle": "#E8E8E8",
+    "bumpers": "#EAEAEA",
+    "triggers": "#E6E6E6",
+    "buttons": "#CACACA",
+    "letters": "#8E8E8E",
+    "dpad": "#5B5B5B",
+    "sticks": "#303231",
+    "small": "#DCDCDC",
+    "guide": "#F8F8F8",
+    "mark": "#2B2E2F",
+    "backsigns": "#232625",
+    "signs": "#A4A4A4",
+    "grips": "#2E3130"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

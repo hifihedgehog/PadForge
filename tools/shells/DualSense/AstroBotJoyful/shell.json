@@ -1,0 +1,43 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Astro Bot Joyful",
+  "author": "PadForge",
+  "credits": "Design by Team Asobi and Sony Interactive Entertainment. ASTRO BOT, DualSense and PlayStation are their marks.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#DADDE5",
+    "back": "#DADDE5",
+    "middle": "#D0D3DC",
+    "buttons": "#DADDE5",
+    "dpad": "#DADDE5",
+    "sticks": "#AEB2BE",
+    "bumpers": "#DADDE5",
+    "triggers": "#D6D9E1",
+    "touchpad": "#18191D",
+    "small": "#DADDE5",
+    "guide": "#C9CCD7",
+    "rings": "#E7EEFF",
+    "arrows": "#2FA6CB",
+    "signs": "#A8BBCC",
+    "backsigns": "#9AA8B8",
+    "mark": "#69787F",
+    "letters": "#22A2CB",
+    "mute": "#45484D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "layout": "layout.png",
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

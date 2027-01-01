@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Minecraft Creeper",
+  "author": "PadForge",
+  "credits": "Minecraft Creeper controller for Xbox One (2017). Design and marks: Microsoft, Mojang Studios and Xbox.",
+  "colors": {
+    "shell": "#46A935",
+    "grips": "#46A935",
+    "back": "#232323",
+    "middle": "#1C1C1C",
+    "bumpers": "#1C1C1C",
+    "triggers": "#1C1C1C",
+    "sticks": "#38A028",
+    "dpad": "#38A028",
+    "small": "#232323",
+    "guide": "#46A935",
+    "signs": "#8A8A8A",
+    "backsigns": "#141414"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "buttons",
+      "letterA",
+      "letterB",
+      "letterX",
+      "letterY"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "grips",
+      "back"
+    ]
+  },
+  "edition": true
+}

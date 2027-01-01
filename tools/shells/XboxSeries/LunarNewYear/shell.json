@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Lunar New Year",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Lunar New Year Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#CE1C25",
+    "back": "#C11E27",
+    "middle": "#D22A2E",
+    "bumpers": "#D4282D",
+    "triggers": "#CB252B",
+    "buttons": "#A80F18",
+    "letters": "#7E0D15",
+    "dpad": "#A08B5D",
+    "sticks": "#D22E31",
+    "small": "#C41B25",
+    "guide": "#D3202A",
+    "mark": "#FBF9FA",
+    "backsigns": "#9E1620",
+    "signs": "#7A0D16",
+    "grips": "#73141F"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "edition": true
+}

@@ -152,11 +152,11 @@ namespace PadForge.Views
 
     public partial class ControllerModelView
     {
-        private void ResetAppearance_Click(object sender, RoutedEventArgs e) => AppearancePicker.SelectedIndex = 0;
+        private void ResetAppearance_Click(object sender, RoutedEventArgs e) => Colorways.PickOwn();
     }
 
     public partial class ControllerModel2DView
     {
-        private void ResetAppearance_Click(object sender, RoutedEventArgs e) => AppearancePicker.SelectedIndex = 0;
+        private void ResetAppearance_Click(object sender, RoutedEventArgs e) => Colorways.PickOwn();
     }
 }

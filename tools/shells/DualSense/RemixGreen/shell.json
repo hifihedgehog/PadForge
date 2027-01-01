@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Remix Green",
+  "author": "PadForge",
+  "credits": "Sony Interactive Entertainment, DualSense Remix Green, Hyperpop Collection, 2026",
+  "gloss": 0.6,
+  "colors": {
+    "mute": "#32383D",
+    "shell": "#89B72B",
+    "back": "#89B72B",
+    "middle": "#A1DB3E",
+    "touchpad": "#060607",
+    "buttons": "#101012",
+    "dpad": "#101012",
+    "sticks": "#97C642",
+    "rings": "#B6FF36",
+    "bumpers": "#18181A",
+    "triggers": "#1C1C1E",
+    "small": "#0A0A0B",
+    "guide": "#82C00A",
+    "letters": "#A4DF47",
+    "signs": "#A0D94A",
+    "mark": "#107A58",
+    "backsigns": "#7E8458"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Metallic Gray",
+  "author": "PadForge",
+  "credits": "Sony sold this limited color in Japan from June 20, 2013. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.25,
+  "colors": {
+    "shell": "#8F8F8C",
+    "back": "#8F8F8C",
+    "signs": "#4B4B49",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

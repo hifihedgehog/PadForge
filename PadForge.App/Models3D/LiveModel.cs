@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 using PadForge.Controls;
 using PadForge.Views;
 
@@ -105,6 +106,7 @@ namespace PadForge.Models3D
             _riders = model.RiderDecals;
             _covering = model.CoveringRiderDecals;
             _files = new List<Model3DGroup>(model.Files).ToArray();
+            _look = model.WornLook;
         }
 
         private static int IndexOf(IReadOnlyList<string> roles, string role)
@@ -154,6 +156,14 @@ namespace PadForge.Models3D
 #pragma warning disable IDE0052
         private readonly Model3DGroup[] _files;
 #pragma warning restore IDE0052
+
+        /// <summary>The look of the shell the model wears, held for the next
+        /// model in the same one, or null.</summary>
+        private readonly ShellLook _look;
+
+        /// <summary>Whether the model wears a shell, whose pictures take some
+        /// 40 MB.</summary>
+        internal bool WearsShell => _look != null;
 
         /// <summary>How one group takes the light.</summary>
         private readonly record struct Lit(Material Accent, bool Grades, bool Whole);

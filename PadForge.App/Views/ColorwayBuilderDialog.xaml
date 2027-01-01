@@ -1,0 +1,133 @@
+<views:DialogWindow xmlns:common="clr-namespace:PadForge.Common" common:Reach.Class="Free" AutomationProperties.IsDialog="True" x:Class="PadForge.Views.ColorwayBuilderDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        xmlns:strings="clr-namespace:PadForge.Resources.Strings"
+        xmlns:controls="clr-namespace:PadForge.Controls"
+        xmlns:reset="clr-namespace:PadForge.Controls"
+        xmlns:views="clr-namespace:PadForge.Views"
+        xmlns:local="clr-namespace:PadForge.Views.Controls"
+        Width="940" MaxHeight="760" ScrollsBody="False" BodyPadding="0,14,0,0"
+        Title="{Binding ColorwayBuilder_NewTitle, Source={x:Static strings:Strings.Instance}}">
+
+    <!-- New Colorway and Edit Colorway: a colorway's name, a color for each
+         part of the controller, and pictures for its front, its back and
+         its whole layout. The controller stands at the left from both sides
+         and wears every change at once. Save As writes a file and stays
+         open on it. Save and Use writes it and puts it on. Cancel asks when
+         something is not saved. -->
+    <views:DialogWindow.Foot>
+        <controls:FlexLinePanel Style="{StaticResource DialogFootPanel}">
+            <Button Style="{StaticResource DialogButton}" IsCancel="True"
+                    Content="{Binding Common_Cancel, Source={x:Static strings:Strings.Instance}}"/>
+            <Button x:Name="SaveAsButton" Style="{StaticResource DialogButton}"
+                    Content="{Binding Profiles_SaveAs, Source={x:Static strings:Strings.Instance}}"
+                    Click="SaveAs_Click"/>
+            <Button x:Name="SaveAndUseButton" Style="{StaticResource DialogPrimaryButton}" IsDefault="True"
+                    Content="{Binding ColorwayBuilder_SaveAndUse, Source={x:Static strings:Strings.Instance}}"
+                    Click="SaveAndUse_Click"/>
+        </controls:FlexLinePanel>
+    </views:DialogWindow.Foot>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="392"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- The controller from the front and from the back. The two stay
+             where they are while the rows beside them scroll, and grow
+             smaller on a low screen. -->
+        <Grid Margin="22,0,0,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="100" MaxHeight="250"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="100" MaxHeight="250"/>
+            </Grid.RowDefinitions>
+            <TextBlock Style="{StaticResource DialogNote}" Margin="0,0,0,6"
+                       Text="{Binding ColorwayBuilder_Front, Source={x:Static strings:Strings.Instance}}"/>
+            <local:ColorwayPreview Grid.Row="1" x:Name="FrontView" AutomationProperties.AutomationId="ColorwayFrontView"
+                       AutomationProperties.Name="{Binding ColorwayBuilder_Front, Source={x:Static strings:Strings.Instance}}"
+                       ToolTip="{Binding ColorwayBuilder_PreviewTip, Source={x:Static strings:Strings.Instance}}"/>
+            <TextBlock Grid.Row="2" Style="{StaticResource DialogNote}" Margin="0,10,0,6"
+                       Text="{Binding ColorwayBuilder_Back, Source={x:Static strings:Strings.Instance}}"/>
+            <local:ColorwayPreview Grid.Row="3" x:Name="BackView" IsBack="True" AutomationProperties.AutomationId="ColorwayBackView"
+                       AutomationProperties.Name="{Binding ColorwayBuilder_Back, Source={x:Static strings:Strings.Instance}}"
+                       ToolTip="{Binding ColorwayBuilder_PreviewTip, Source={x:Static strings:Strings.Instance}}"/>
+        </Grid>
+
+        <ScrollViewer x:Name="RowsScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel Margin="22,0,22,16" controls:SettingRow.Reach="Infinity">
+                <controls:SettingRow MinHeight="44" Margin="0,0,0,8">
+                    <TextBlock Style="{StaticResource DialogLabel}" Text="{Binding ThemeBuilder_Name, Source={x:Static strings:Strings.Instance}}"/>
+                    <ui:TextBox x:Name="NameBox" Style="{StaticResource DialogTextBox}" controls:SettingRow.Fills="True" MaxLength="80"
+                                TextChanged="Words_TextChanged"
+                                AutomationProperties.Name="{Binding ThemeBuilder_Name, Source={x:Static strings:Strings.Instance}}"/>
+                </controls:SettingRow>
+                <controls:SettingRow MinHeight="44" Margin="0,0,0,8">
+                    <TextBlock Style="{StaticResource DialogLabel}" Text="{Binding ColorwayBuilder_Author, Source={x:Static strings:Strings.Instance}}"/>
+                    <ui:TextBox x:Name="AuthorBox" Style="{StaticResource DialogTextBox}" controls:SettingRow.Fills="True" MaxLength="80"
+                                TextChanged="Words_TextChanged"
+                                AutomationProperties.Name="{Binding ColorwayBuilder_Author, Source={x:Static strings:Strings.Instance}}"/>
+                </controls:SettingRow>
+                <controls:SettingRow MinHeight="44">
+                    <TextBlock Style="{StaticResource DialogLabel}" Text="{Binding ColorwayBuilder_About, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding ColorwayBuilder_AboutTip, Source={x:Static strings:Strings.Instance}}"/>
+                    <ui:TextBox x:Name="AboutBox" Style="{StaticResource DialogTextBox}" controls:SettingRow.Fills="True" MaxLength="400"
+                                TextChanged="Words_TextChanged"
+                                ToolTip="{Binding ColorwayBuilder_AboutTip, Source={x:Static strings:Strings.Instance}}"
+                                AutomationProperties.Name="{Binding ColorwayBuilder_About, Source={x:Static strings:Strings.Instance}}"/>
+                </controls:SettingRow>
+
+                <!-- A color for each part the controller has. An empty box
+                     leaves the part as it is. The color picker opens under
+                     the part whose swatch is pressed. -->
+                <TextBlock Style="{StaticResource DialogHead3}" Text="{Binding ThemeBuilder_Colors, Source={x:Static strings:Strings.Instance}}"/>
+                <StackPanel x:Name="ColorRows">
+                    <views:ColorPickerControl x:Name="Picker" Margin="0,6,0,8" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                </StackPanel>
+                <controls:SettingRow MinHeight="44">
+                    <TextBlock Style="{StaticResource DialogLabel}" Text="{Binding ColorwayBuilder_Gloss, Source={x:Static strings:Strings.Instance}}"/>
+                    <Slider x:Name="GlossSlider" Minimum="0" Maximum="100" Value="0" SmallChange="1" LargeChange="10"
+                            controls:SettingRow.Fills="True" ValueChanged="Gloss_ValueChanged"
+                            AutomationProperties.Name="{Binding ColorwayBuilder_Gloss, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBox Style="{StaticResource DialogValueEdit}" MinWidth="42" Text="{Binding Value, ElementName=GlossSlider, StringFormat=F0, UpdateSourceTrigger=LostFocus}"
+                             AutomationProperties.Name="{Binding ColorwayBuilder_Gloss, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Style="{StaticResource DialogUnit}" MinWidth="12" Text="%"/>
+                    <reset:SettingResetButton Click="ResetGloss_Click" SettingLabel="{Binding ColorwayBuilder_Gloss, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_GlossSlider_59206"/>
+                </controls:SettingRow>
+
+                <local:ColorwaySideEditor x:Name="FrontPicture"/>
+                <local:ColorwaySideEditor x:Name="BackPicture"/>
+
+                <!-- One picture over everything, for people who paint. The
+                     template shows where each part lies in it. Controllers
+                     whose parts take a color each have no layout. -->
+                <StackPanel x:Name="LayoutPanel">
+                    <TextBlock Style="{StaticResource DialogHead3}" Text="{Binding ColorwayBuilder_Layout, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding ColorwayBuilder_LayoutTip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:FlexLinePanel Gap="8" LineGap="8" MinLineHeight="30">
+                        <Button x:Name="TemplateButton" Style="{StaticResource DialogSmallQuietButton}"
+                                Content="{Binding ColorwayBuilder_SaveTemplate, Source={x:Static strings:Strings.Instance}}"
+                                ToolTip="{Binding ColorwayBuilder_SaveTemplateTip, Source={x:Static strings:Strings.Instance}}"
+                                Click="Template_Click"/>
+                        <Button x:Name="LayoutFromFileButton" Style="{StaticResource DialogSmallQuietButton}"
+                                Content="{Binding ThemeBuilder_FromFile, Source={x:Static strings:Strings.Instance}}"
+                                Click="LayoutFromFile_Click"/>
+                        <Button x:Name="NoLayoutButton" Style="{StaticResource DialogSmallQuietButton}"
+                                Content="{Binding ThemeBuilder_NoPicture, Source={x:Static strings:Strings.Instance}}"
+                                Click="NoLayout_Click"/>
+                    </controls:FlexLinePanel>
+                    <TextBlock x:Name="NoLayoutNote" Style="{StaticResource DialogNote}" Margin="0,8,0,0"
+                               Text="{Binding Extras_Crosshair_NoPictureChosen, Source={x:Static strings:Strings.Instance}}"/>
+                    <Border x:Name="LayoutFrame" Margin="0,10,0,0" Width="176" Height="176" HorizontalAlignment="Left" CornerRadius="6"
+                            BorderThickness="1" BorderBrush="{DynamicResource SteelLineBrush}" Visibility="Collapsed" FlowDirection="LeftToRight">
+                        <Image x:Name="LayoutView" Stretch="Uniform" Margin="4"
+                               AutomationProperties.Name="{Binding ColorwayBuilder_Layout, Source={x:Static strings:Strings.Instance}}"/>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</views:DialogWindow>

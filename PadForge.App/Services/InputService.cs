@@ -4347,6 +4347,11 @@ namespace PadForge.Services
             var picture = PictureOf(padVm.ProfileId, padVm.OutputType, padVm.GetModelAppearance, still);
             slot.SetPicture(padVm.ProfileId, padVm.OutputType, padVm.Model3DAppearances, still,
                 picture.Color, picture.Gray, picture.Coming, picture.Marks, picture.Live, picture.Art);
+            if (!still || picture.Live != null || picture.Art != null || picture.Coming) return;
+            // The still stands on the card while the model it was drawn from,
+            // which no card showed for a while, is made again.
+            var (family, finish) = StagePictures.StillFor(padVm.ProfileId, padVm.OutputType, padVm.GetModelAppearance);
+            if (StagePictures.IsModelLetGo(family, finish)) WantStill(family, finish);
         }
 
         /// <summary>Whether Profiles is the page shown. The page shown asks
@@ -4407,7 +4412,10 @@ namespace PadForge.Services
         {
             if (_stillsWanted.Count == 0)
             {
+                // What was wanted was left again before its turn.
                 _stillPosted = false;
+                _scenes?.Dispose();
+                _scenes = null;
                 return;
             }
             if (_scenes == null)
@@ -4432,11 +4440,15 @@ namespace PadForge.Services
 
         /// <summary>Gives every Home card, the Devices page's panel and
         /// the Profiles page's cards their pictures again, now: a still
-        /// that was waited for has been made, or the controller page went
-        /// from the 3D view to the 2D one or back. None waits for a
-        /// refresh, since no timer runs one while the engine is stopped.</summary>
+        /// that was waited for has been made, the controller page went from
+        /// the 3D view to the 2D one or back, or a colorway file of the
+        /// user's changed. None waits for a refresh, since no timer runs one
+        /// while the engine is stopped. Each asks anew for a still it lacks,
+        /// so a shell that was picked and left again before its turn is not
+        /// drawn.</summary>
         internal void RefreshPictures()
         {
+            _stillsWanted.RemoveAll(static wanted => PadForge.Common.Shells.ShellCatalog.IsShell(wanted.Family, wanted.Finish));
             foreach (var slot in _mainVm.Dashboard.SlotSummaries) slot.ForgetPicture();
             RefreshSlotSummaryProperties();
             _mainVm.Devices.ForgetPicture();

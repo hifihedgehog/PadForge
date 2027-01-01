@@ -9,10 +9,13 @@
 // every solid, so the button mapping comes from the source names rather
 // than from guesswork, and the two-shot button molds come out as
 // separate cap and glyph solids.
+// tools/steam_controller_2015_surfaces.py makes the polished face a mesh
+// of its own and levels the counters of the letter B.
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using HelixToolkit.Wpf;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -38,6 +41,8 @@ namespace PadForge.Models3D
     public class ControllerModelSteamController : ControllerModelBase
     {
         private readonly Model3DGroup LeftPad, RightPad;
+        private readonly Model3DGroup PolishedFace;
+        private readonly Model3DGroup CaseInside;
         private readonly System.Collections.Generic.List<Model3DGroup> RightPadQuarters = new();
 
         /// <summary>This pad's touch face is the WHOLE pad, which the
@@ -261,7 +266,7 @@ namespace PadForge.Models3D
         }
         private readonly Model3DGroup LeftGripButton, RightGripButton;
 
-        public ControllerModelSteamController() : base("SteamController")
+        public ControllerModelSteamController(ShellLook shell = null) : base("SteamController", null, shell)
         {
             // ── Rotation points ─────────────────────────
             // Each is the mesh's own center in X and Z with its rear edge
@@ -334,6 +339,18 @@ namespace PadForge.Models3D
             RegisterButton("RightGrip", RightGripButton);
             model3DGroup.Children.Add(RightGripButton);
 
+            // The polished part of the shell's face, a mesh of its own beside
+            // the dull MainBody. It belongs to no button.
+            PolishedFace = LoadModel("MainBody-Gloss.obj");
+            model3DGroup.Children.Add(PolishedFace);
+
+            // The inner sides of the case, which one sees through the gaps
+            // around the buttons, the touchpads and the bumpers. A part of
+            // its own, so that a shell leaves the gaps dark.
+            // tools/steam_case_inside.py parts it from MainBody and the grips.
+            CaseInside = LoadModel("MainBody-Inside.obj");
+            model3DGroup.Children.Add(CaseInside);
+
             PaintEverything();
 
             // ── The right pad IS the right stick, so show one ──
@@ -361,14 +378,17 @@ namespace PadForge.Models3D
             AddRiderTo("ButtonB", "B2-Symbol.obj", Mat("#ff5f4b"));
             AddRiderTo("ButtonX", "B3-Symbol.obj", Mat("#6ac4f6"));
             AddRiderTo("ButtonY", "B4-Symbol.obj", Mat("#faa51f"));
-            AddRiderTo("ButtonStart", "StartIcon.obj", glyph);
-            AddRiderTo("ButtonBack", "BackIcon.obj", glyph);
+            // The two arrows are a darker gray than the logo between them.
+            var arrow = Mat("#808284");
+            AddRiderTo("ButtonStart", "StartIcon.obj", arrow);
+            AddRiderTo("ButtonBack", "BackIcon.obj", arrow);
             // SteamButton_Label is the in-mold label FILM, 12.2 mm square
             // on a 12.3 mm cap: the whole button face, not a logo glyph.
-            // Painted white it was a white disc. There is no logo geometry
-            // to color, so the face is a dark button face, a step lighter
-            // than the cap so it reads as a button rather than a hole.
-            AddRiderTo("ButtonGuide", "SpecialIcon.obj", Mat("#2E2F31"));
+            // Painted white it was a white disc, so it has its cap's black.
+            // The CAD has no mesh for the logo printed on it.
+            // tools/steam_controller_2015_logo.py makes one.
+            AddRiderTo("ButtonGuide", "SpecialIcon.obj", Mat("#0E0F10"));
+            AddRiderTo("ButtonGuide", "SteamLogo.obj", glyph);
         }
 
         private void AddRiderTo(string padSettingName, string filename, Material material)
@@ -403,8 +423,11 @@ namespace PadForge.Models3D
             var surface = Mat("#3A3B3D");
             var recess  = Mat("#2E2F31");
             var disc    = Mat("#1A1B1D");
+            var black   = Mat("#0E0F10");
 
             Paint(MainBody, body);
+            Paint(PolishedFace, black);
+            Paint(CaseInside, body);
             Paint(LeftShoulderTrigger, shell);
             Paint(RightShoulderTrigger, shell);
             PaintTarget("LeftShoulder", shell);
@@ -426,11 +449,11 @@ namespace PadForge.Models3D
             // the click mesh's PaintTarget. A shade below the collar under
             // it, which is what makes the collar read as a ring.
             Paint(LeftThumbRing, disc);
-            PaintTarget("ButtonBack", recess);
-            PaintTarget("ButtonStart", recess);
-            PaintTarget("ButtonGuide", disc);
-            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY" })
-                PaintTarget(t, disc);
+            // The two small buttons are the same glossy black as the letter
+            // buttons, the Steam button and the polished face.
+            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY",
+                                      "ButtonBack", "ButtonStart", "ButtonGuide" })
+                PaintTarget(t, black);
         }
 
         private static Material Mat(string hex) =>

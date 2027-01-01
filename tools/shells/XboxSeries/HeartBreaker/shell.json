@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Heart Breaker",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Heart Breaker Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#93306F",
+    "back": "#46307A",
+    "middle": "#DC54B6",
+    "bumpers": "#DC54B6",
+    "triggers": "#DC54B6",
+    "buttons": "#381760",
+    "letters": "#CC3AA6",
+    "dpad": "#CF33A0",
+    "sticks": "#432C7A",
+    "small": "#4B2C78",
+    "guide": "#D531A5",
+    "mark": "#FCF9FC",
+    "backsigns": "#38255F",
+    "signs": "#C23FAE",
+    "grips": "#46307A"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

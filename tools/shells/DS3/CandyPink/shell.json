@@ -1,0 +1,16 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Candy Pink",
+  "author": "PadForge",
+  "credits": "Sony sold this color in Japan from November 18, 2010. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#C9718E",
+    "back": "#C9718E",
+    "signs": "#8D7486",
+    "backsigns": "#1467AE",
+    "guide": "#BBB3C0",
+    "mark": "#7F7886"
+  }
+}

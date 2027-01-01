@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Blue",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Blue Xbox Wireless Controller, sold for Xbox One from 2016.",
+  "colors": {
+    "shell": "#079FF8",
+    "back": "#243355",
+    "middle": "#25355A",
+    "bumpers": "#2A3B5E",
+    "triggers": "#26365A",
+    "sticks": "#14A0F2",
+    "dpad": "#0D93E4",
+    "buttons": "#1A284E",
+    "letters": "#3FA3E4",
+    "small": "#2B9DE8",
+    "signs": "#1B3A6B",
+    "backsigns": "#0F1A30",
+    "guide": "#2B6FA6",
+    "grips": "#079FF8"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png"
+}

@@ -10,6 +10,7 @@
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -35,8 +36,8 @@ namespace PadForge.Models3D
         private readonly Model3DGroup Triangle;
         private readonly Model3DGroup DecalOverlay;
 
-        public ControllerModelDS4(string appearance = "JetBlack")
-            : base($"DS4.{Validate(appearance)}")
+        public ControllerModelDS4(string appearance = "JetBlack", ShellLook shell = null)
+            : base($"DS4.{Validate(appearance)}", null, shell)
         {
             var MaterialBody = LoadTexturedMaterial("Body.png");
             var MaterialDecal = LoadTexturedMaterial("Decal.png");

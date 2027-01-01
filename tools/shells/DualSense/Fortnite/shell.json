@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Fortnite",
+  "author": "PadForge",
+  "credits": "Design by Epic Games and Sony Interactive Entertainment. Fortnite, DualSense and PlayStation are their marks.",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#33383C",
+    "shell": "#5CC0F8",
+    "back": "#5CC0F8",
+    "touchpad": "#5CC0F8",
+    "buttons": "#6DC1F9",
+    "dpad": "#6DC1F9",
+    "small": "#6DC1F9",
+    "signs": "#5C8FC4",
+    "letters": "#5C8FC4",
+    "backsigns": "#5A8DB4",
+    "mark": "#3C5670",
+    "middle": "#232830",
+    "sticks": "#2A2E37",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "rings": "#1B1E24",
+    "guide": "#15181D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

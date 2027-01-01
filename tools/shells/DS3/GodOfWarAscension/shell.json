@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "God of War: Ascension",
+  "author": "PadForge",
+  "credits": "The special edition for God of War: Ascension. God of War belongs to Sony Interactive Entertainment. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#DFC696",
+    "back": "#DFC696",
+    "signs": "#85818F",
+    "backsigns": "#1467AE",
+    "guide": "#9A9BA0",
+    "mark": "#F4F5F6"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "guide"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

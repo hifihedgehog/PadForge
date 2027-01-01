@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Halo 3 Covenant Brute",
+  "author": "PadForge",
+  "credits": "Limited edition for Halo 3, 2007. Art by Todd McFarlane. Halo and the Xbox marks belong to Microsoft.",
+  "gloss": 0.8,
+  "colors": {
+    "shell": "#26375A",
+    "back": "#1B1B1D",
+    "middle": "#161618",
+    "bumpers": "#1B1B1D",
+    "triggers": "#1B1B1D",
+    "dpad": "#1A1A1C",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#2D3C4C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "signs"
+    ]
+  },
+  "edition": true
+}

@@ -55,7 +55,7 @@ namespace PadForge.Common.Input.Flydigi
                 if (decoder.Frames.Count == 0) return null;
                 if (decoder is GifBitmapDecoder && decoder.Frames.Count > 1)
                     return FromGif(decoder, fit, maximumFrames, out cut);
-                var frame = Encode(decoder.Frames[0], fit);
+                var frame = Encode(BoundedBitmap.Upright(decoder.Frames[0]), fit);
                 return new FlydigiScreenPicture(new[] { frame }, StillIntervalMs);
             }
             catch (Exception ex) when (ex is NotSupportedException or FileFormatException or ArgumentException

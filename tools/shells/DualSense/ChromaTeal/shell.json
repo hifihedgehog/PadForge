@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Chroma Teal",
+  "author": "PadForge",
+  "credits": "Sony Interactive Entertainment, DualSense Chroma Teal, Chroma Collection, 2024",
+  "gloss": 0.35,
+  "colors": {
+    "mute": "#34373D",
+    "shell": "#498666",
+    "back": "#0E6F60",
+    "middle": "#214A59",
+    "touchpad": "#89C887",
+    "buttons": "#255974",
+    "dpad": "#19506D",
+    "sticks": "#1F4E60",
+    "rings": "#1F4452",
+    "bumpers": "#3F687B",
+    "triggers": "#0E4A5C",
+    "small": "#3E5F6F",
+    "guide": "#013443",
+    "letters": "#86FEFF",
+    "signs": "#84FAFB",
+    "mark": "#6FC8BE",
+    "backsigns": "#869A9B"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Flare Orange",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, Prism Collection (shown October 28, 2026). DualSense and its marks belong to Sony Interactive Entertainment Inc.",
+  "gloss": 0.2,
+  "colors": {
+    "mute": "#34393B",
+    "middle": "#D72131",
+    "buttons": "#FB1719",
+    "dpad": "#FB1C20",
+    "letters": "#F6C6C4",
+    "signs": "#F7E4E1",
+    "sticks": "#F02A34",
+    "bumpers": "#FC1428",
+    "triggers": "#FA2336",
+    "small": "#FA0A0C",
+    "guide": "#E81A32",
+    "rings": "#FF3444",
+    "arrows": "#F2C4C4"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
+}

@@ -5,14 +5,21 @@
 //
 // Modifications for PadForge: PadSetting-based button mapping,
 // embedded resource loading, click-to-record hit testing.
+//
+// The mesh came without the words on the shell, with letters in the color
+// of their own ground and with BACK and START in the wrong place.
+// tools/xbox_360_signs.py makes those parts, measured in photos of the
+// real controller.
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
     /// <summary>
-    /// Xbox 360 controller model. Adapted from Handheld Companion's ModelXBOX360.
+    /// Xbox 360 controller model, the white one. Adapted from Handheld
+    /// Companion's ModelXBOX360.
     /// </summary>
     public class ControllerModelXbox360 : ControllerModelBase
     {
@@ -28,43 +35,8 @@ namespace PadForge.Models3D
         private readonly Model3DGroup B3Button;
         private readonly Model3DGroup B4Button;
 
-        public ControllerModelXbox360() : base("XBOX360")
+        public ControllerModelXbox360(ShellLook shell = null) : base("XBOX360", null, shell)
         {
-            // ── Colors ──────────────────────────────────
-            var ColorPlasticBlack = (Color)ColorConverter.ConvertFromString("#707477");
-            var ColorPlasticWhite = (Color)ColorConverter.ConvertFromString("#D4D4D4");
-            var ColorPlasticSilver = (Color)ColorConverter.ConvertFromString("#CEDAE1");
-
-            var ColorPlasticYellow = (Color)ColorConverter.ConvertFromString("#faa51f");
-            var ColorPlasticGreen = (Color)ColorConverter.ConvertFromString("#7cb63b");
-            var ColorPlasticRed = (Color)ColorConverter.ConvertFromString("#ff5f4b");
-            var ColorPlasticBlue = (Color)ColorConverter.ConvertFromString("#6ac4f6");
-
-            var ColorPlasticYellowTransparent = ColorPlasticYellow;
-            var ColorPlasticGreenTransparent = ColorPlasticGreen;
-            var ColorPlasticRedTransparent = ColorPlasticRed;
-            var ColorPlasticBlueTransparent = ColorPlasticBlue;
-
-            byte TransparencyAmount = 150;
-            ColorPlasticYellowTransparent.A = TransparencyAmount;
-            ColorPlasticGreenTransparent.A = TransparencyAmount;
-            ColorPlasticRedTransparent.A = TransparencyAmount;
-            ColorPlasticBlueTransparent.A = TransparencyAmount;
-
-            var MaterialPlasticBlack = new DiffuseMaterial(new SolidColorBrush(ColorPlasticBlack));
-            var MaterialPlasticWhite = new DiffuseMaterial(new SolidColorBrush(ColorPlasticWhite));
-            var MaterialPlasticSilver = new DiffuseMaterial(new SolidColorBrush(ColorPlasticSilver));
-
-            var MaterialPlasticYellow = new DiffuseMaterial(new SolidColorBrush(ColorPlasticYellow));
-            var MaterialPlasticGreen = new DiffuseMaterial(new SolidColorBrush(ColorPlasticGreen));
-            var MaterialPlasticRed = new DiffuseMaterial(new SolidColorBrush(ColorPlasticRed));
-            var MaterialPlasticBlue = new DiffuseMaterial(new SolidColorBrush(ColorPlasticBlue));
-
-            var MaterialPlasticYellowTransparent = new DiffuseMaterial(new SolidColorBrush(ColorPlasticYellowTransparent));
-            var MaterialPlasticGreenTransparent = new DiffuseMaterial(new SolidColorBrush(ColorPlasticGreenTransparent));
-            var MaterialPlasticRedTransparent = new DiffuseMaterial(new SolidColorBrush(ColorPlasticRedTransparent));
-            var MaterialPlasticBlueTransparent = new DiffuseMaterial(new SolidColorBrush(ColorPlasticBlueTransparent));
-
             // ── Rotation points ─────────────────────────
             JoystickRotationPointCenterLeftMillimeter = new Vector3D(-42.231f, -6.10f, 21.436f);
             JoystickRotationPointCenterRightMillimeter = new Vector3D(21.013f, -6.1f, -3.559f);
@@ -96,74 +68,91 @@ namespace PadForge.Models3D
             model3DGroup.Children.Add(SpecialLED);
             model3DGroup.Children.Add(LeftShoulderBottom);
             model3DGroup.Children.Add(RightShoulderBottom);
-            model3DGroup.Children.Add(B1Button);
-            model3DGroup.Children.Add(B2Button);
-            model3DGroup.Children.Add(B3Button);
-            model3DGroup.Children.Add(B4Button);
 
-            // ── Per-button colors ───────────────────────
-            // Register button overlays into ButtonMap so they highlight together
-            // with the base button meshes (B1.obj, B2.obj, etc.).
-            RegisterButton("ButtonA", B1Button);
-            RegisterButton("ButtonB", B2Button);
-            RegisterButton("ButtonX", B3Button);
-            RegisterButton("ButtonY", B4Button);
+            // ── Materials ───────────────────────────────
+            // The shell, the bumpers and the two small buttons are one
+            // white, and the triggers, the sticks, the directional pad and
+            // the lower part of the shell are one gray.
+            var white = Mat("#E4E5E2");
+            var gray = Mat("#707477");
+            var black = Mat("#1C1D1F");
 
-            // Face button transparent overlays
-            SetMaterial(B1Button, MaterialPlasticGreenTransparent);
-            DefaultMaterials[B1Button] = MaterialPlasticGreenTransparent;
-            SetMaterial(B2Button, MaterialPlasticRedTransparent);
-            DefaultMaterials[B2Button] = MaterialPlasticRedTransparent;
-            SetMaterial(B3Button, MaterialPlasticBlueTransparent);
-            DefaultMaterials[B3Button] = MaterialPlasticBlueTransparent;
-            SetMaterial(B4Button, MaterialPlasticYellowTransparent);
-            DefaultMaterials[B4Button] = MaterialPlasticYellowTransparent;
+            // What is sunk into the white: this view casts no shadows, so
+            // a sunken letter takes the tone its shadow has on the real one.
+            var sunk = Mat("#A1A29F");
 
-            SetMaterial(SpecialLED, MaterialPlasticGreenTransparent);
-            DefaultMaterials[SpecialLED] = MaterialPlasticGreenTransparent;
-
-            // Base button colors
-            if (ButtonMap.TryGetValue("ButtonA", out var mapA))
-                foreach (var m in mapA) { if (!DefaultMaterials.ContainsKey(m)) { DefaultMaterials[m] = MaterialPlasticGreen; SetMaterial(m, MaterialPlasticGreen); } }
-            if (ButtonMap.TryGetValue("ButtonB", out var mapB))
-                foreach (var m in mapB) { if (!DefaultMaterials.ContainsKey(m)) { DefaultMaterials[m] = MaterialPlasticRed; SetMaterial(m, MaterialPlasticRed); } }
-            if (ButtonMap.TryGetValue("ButtonX", out var mapX))
-                foreach (var m in mapX) { if (!DefaultMaterials.ContainsKey(m)) { DefaultMaterials[m] = MaterialPlasticBlue; SetMaterial(m, MaterialPlasticBlue); } }
-            if (ButtonMap.TryGetValue("ButtonY", out var mapY))
-                foreach (var m in mapY) { if (!DefaultMaterials.ContainsKey(m)) { DefaultMaterials[m] = MaterialPlasticYellow; SetMaterial(m, MaterialPlasticYellow); } }
-            if (ButtonMap.TryGetValue("ButtonGuide", out var mapGuide))
-                foreach (var m in mapGuide) { DefaultMaterials[m] = MaterialPlasticSilver; SetMaterial(m, MaterialPlasticSilver); }
-
-            // ── Generic materials ───────────────────────
             foreach (Model3DGroup child in model3DGroup.Children)
+                Paint(child, gray);
+            foreach (var part in new[] { MainBody, LeftMotor, RightMotor, LeftShoulderBottom, RightShoulderBottom })
+                Paint(part, white);
+            foreach (var target in new[] { "LeftShoulder", "RightShoulder", "ButtonBack", "ButtonStart" })
+                PaintTarget(target, white);
+
+            PaintTarget("ButtonGuide", Mat("#D2D3D3"));
+            Paint(SpecialLED, Mat("#6FA02C"));
+            Paint(SpecialRing, black);
+
+            // One quarter of the ring is lit, as it is for the first player.
+            AddCosmetic("SpecialRingLit.obj", Mat("#35D050"));
+
+            // BACK, START and the numbers around the ring, and the step that
+            // joins the ring with the two small buttons. Then the dark gaps
+            // around the buttons and the directional pad.
+            AddCosmetic("ShellSigns.obj", sunk);
+            AddCosmetic("ButtonGaps.obj", black);
+            AddRiderTo("ButtonBack", "BackIcon.obj", sunk);
+            AddRiderTo("ButtonStart", "StartIcon.obj", sunk);
+
+            // Each letter is a bold block that stands on the floor of a clear
+            // cap. The caps come last, since what light passes through has
+            // to be drawn after what lies below it.
+            var letters = new[]
             {
-                if (DefaultMaterials.ContainsKey(child))
-                    continue;
-
-                // White body parts
-                if (child == MainBody || child == LeftMotor || child == RightMotor
-                    || child == LeftShoulderBottom || child == RightShoulderBottom)
-                {
-                    SetMaterial(child, MaterialPlasticWhite);
-                    DefaultMaterials[child] = MaterialPlasticWhite;
-                    continue;
-                }
-
-                // Default black
-                SetMaterial(child, MaterialPlasticBlack);
-                DefaultMaterials[child] = MaterialPlasticBlack;
+                (Button: "ButtonA", Sign: "B1-Symbol.obj", Cap: B1Button, Floor: "#5E9C08", Letter: "#A8CF50"),
+                (Button: "ButtonB", Sign: "B2-Symbol.obj", Cap: B2Button, Floor: "#DC1A0A", Letter: "#FF7E5C"),
+                (Button: "ButtonX", Sign: "B3-Symbol.obj", Cap: B3Button, Floor: "#1160CC", Letter: "#70AEF2"),
+                (Button: "ButtonY", Sign: "B4-Symbol.obj", Cap: B4Button, Floor: "#F79E08", Letter: "#FFDC5A"),
+            };
+            foreach (var letter in letters)
+            {
+                PaintTarget(letter.Button, Mat(letter.Floor));
+                AddRiderTo(letter.Button, letter.Sign, Mat(letter.Letter));
             }
+            foreach (var letter in letters)
+                AddClearCap(letter.Button, letter.Cap, letter.Floor);
 
             DrawAccentHighlights();
         }
 
-        private static void SetMaterial(Model3DGroup group, Material material)
+        /// <summary>The clear plastic over a letter, lightly tinted. It
+        /// lights with its button and takes the click for it.</summary>
+        private void AddClearCap(string padSettingName, Model3DGroup cap, string tint)
         {
-            if (group.Children.Count > 0 && group.Children[0] is GeometryModel3D geo)
-            {
-                geo.Material = material;
-                geo.BackMaterial = material;
-            }
+            var clear = (Color)ColorConverter.ConvertFromString(tint);
+            clear.A = 60;
+            RegisterButton(padSettingName, cap);
+            Paint(cap, AddGloss(new DiffuseMaterial(new SolidColorBrush(clear)), 0.60, 40.0));
+            model3DGroup.Children.Add(cap);
         }
+
+        /// <summary>A sign that lights with its button. A click on it goes
+        /// to the button behind it.</summary>
+        private void AddRiderTo(string padSettingName, string filename, Material material)
+        {
+            var rider = LoadModel(filename);
+            Paint(rider, material);
+            model3DGroup.Children.Add(rider);
+            ButtonMap[padSettingName].Add(rider);
+        }
+
+        private void AddCosmetic(string filename, Material material)
+        {
+            var part = LoadModel(filename);
+            Paint(part, material);
+            model3DGroup.Children.Add(part);
+        }
+
+        private static Material Mat(string hex) =>
+            new DiffuseMaterial(new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)));
     }
 }

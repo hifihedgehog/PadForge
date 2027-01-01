@@ -95,7 +95,7 @@ namespace PadForge.Tests
             ("About_License_PublicDomain", new[] { "ThemeArtLogos" }),
             ("About_License_Copyrighted", new[]
             {
-                "ThemeArtSonicRunning", "ThemeArtMiddleEarthMap", "ThemeArtHouseCrests", "ThemeArtVaderHelmet", "ThemeArtEnterpriseD",
+                "ThemeArtSonicRunning", "ThemeArtMiddleEarthMap", "ThemeArtHouseCrests", "ThemeArtVaderHelmet", "ThemeArtEnterpriseD", "Colorways",
             }),
             ("About_License_SmithsonianTerms", new[] { "ThemeArtEnterpriseModel" }),
             ("About_License_Psf2", new[] { "CPython" }),
@@ -1417,7 +1417,7 @@ namespace PadForge.Tests
             Assert.True(bullet >= 0, "README's license list has no chiaki-ng entry");
             Assert.Contains("3 kHz", readme[bullet]);
             Assert.StartsWith("- **cemuhook-protocol**", readme[bullet - 1]);
-            Assert.StartsWith("- **CommunityToolkit.Mvvm**", readme[bullet + 1]);
+            Assert.StartsWith("- **Colorways**", readme[bullet + 1]);
 
             foreach (string locale in Locales)
             {

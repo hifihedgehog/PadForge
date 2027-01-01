@@ -8,9 +8,14 @@
 // HC authored it against this same per-part contract. Cross-checked for
 // proportion against Valve's official Steam Deck CAD
 // (gitlab.steamos.cloud/SteamDeck/hardware, CC BY-NC-SA 4.0).
+//
+// tools/steam_deck_signs.py works over that set: round caps and sticks, the
+// signs laid on them, the seams of the shell, and the insides of the
+// openings and of the engraved letters as parts of their own.
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -25,10 +30,11 @@ namespace PadForge.Models3D
     /// are the RIGHT pair: Paddle1 = R4, Paddle2 = L4, Paddle3 = R5,
     /// Paddle4 = L5.</para>
     ///
-    /// <para>The screen, volume rocker, power button, Steam wordmark and
-    /// the leftover shell pieces are cosmetic. They are added to the scene
-    /// so the Deck looks like a Deck, and are deliberately not registered,
-    /// so they never become click-to-record targets.</para>
+    /// <para>The screen, volume rocker, power button, the insides of the
+    /// openings, the seams and the leftover shell pieces are cosmetic. They
+    /// are added to the scene so the Deck looks like a Deck, and are
+    /// deliberately not registered, so they never become click-to-record
+    /// targets.</para>
     /// </summary>
     public class ControllerModelSteamDeck : ControllerModelBase
     {
@@ -36,7 +42,7 @@ namespace PadForge.Models3D
         private readonly Model3DGroup LeftPad, RightPad;
         private readonly Model3DGroup L4, L5, R4, R5;
 
-        public ControllerModelSteamDeck() : base("SteamDeck")
+        public ControllerModelSteamDeck(ShellLook shell = null) : base("SteamDeck", null, shell)
         {
             var ColorBody   = (Color)ColorConverter.ConvertFromString("#202224");
             var ColorAccent = (Color)ColorConverter.ConvertFromString("#26272A");
@@ -111,11 +117,28 @@ namespace PadForge.Models3D
             model3DGroup.Children.Add(L5);
 
             // ── Cosmetic geometry: drawn, never registered ──
-            AddCosmetic("MainBodyLeftOver.obj", MaterialBody);
+            // What one sees through the gaps around the bumpers and the
+            // triggers. A part of its own, so that a shell leaves it dark.
+            // tools/steam_case_inside.py parts it from MainBody.
+            AddCosmetic("MainBody-Inside.obj", MaterialBody);
             AddCosmetic("Screen.obj", MaterialScreen);
             AddCosmetic("PowerButton.obj", MaterialAccent);
             AddCosmetic("VolumeUp.obj", MaterialAccent);
             AddCosmetic("VolumeDown.obj", MaterialAccent);
+
+            // The speakers' slots, the vents, the ports, the screws, the
+            // VALVE plate, the gaps around the buttons and the sticks, and
+            // the signs of the power and the volume buttons. This view casts
+            // no shadows, so a hole in the shell's own color does not show.
+            // A dark face lies in each one, as dark as the real holes are.
+            var MaterialOpening = Mat("#08090A");
+            AddCosmetic("Openings.obj", MaterialOpening);
+
+            // The light beside the power button, a light gray dot.
+            AddCosmetic("Light.obj", Mat("#4A4C4F"));
+
+            // The thin seams that run around the grips.
+            AddCosmetic("Seams.obj", MaterialOpening);
 
             // The inside of each stick well. The shell shipped with both
             // wells capped by a flat disc of plastic at the plane the base
@@ -133,11 +156,16 @@ namespace PadForge.Models3D
             // ── The stick: the cap steers, everything under it lights ──
             // Three solids, and what each one is:
             //
-            //   Joystick-Left-Ring  15.99 mm wide, outermost   the cap RING
+            //   Joystick-Left-Ring  16.10 mm wide, outermost   the cap RING
             //   LeftStickTouch      12.24 mm wide              the stem
-            //   LeftStickClick      15.22 x 2.62 mm            the base
+            //   LeftStickClick      21.00 mm wide              the base
             //
-            // The stem fills the ring's middle and reaches to within 0.22 mm
+            // The base is the light gray dome with the neck on it, and most
+            // of the dome lies under the collar. It is a ball around the
+            // point the stick turns on, so it fills the well however the
+            // stick leans, as the real one does.
+            //
+            // The stem fills the ring's middle and reaches to within 0.24 mm
             // of the cap's face, so it IS the top of the cap. That is the
             // Xbox 360's shape, where the same job is done by the click mesh
             // itself: its click pokes 2.37 mm into a 3.35 mm cap and the
@@ -173,6 +201,20 @@ namespace PadForge.Models3D
             // thing as a letter on a face key, one per side.
             AddRiderTo("ButtonGuide", "SteamText.obj", MaterialGlyph);
             AddRiderTo("ButtonQuickAccess", "ThreeDots.obj", MaterialGlyph);
+
+            // The letters engraved in the bumpers, the triggers and the rear
+            // buttons. A dark letter closes each groove, since a groove in
+            // the button's own color does not show here. It goes inside its
+            // button's group, so it moves and lights with it.
+            var MaterialEngraved = Mat("#0A0A0B");
+            AttachRiderDecal(ButtonMap["LeftShoulder"][0], "L1-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(ButtonMap["RightShoulder"][0], "R1-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(LeftShoulderTrigger, "Shoulder-Left-Trigger-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(RightShoulderTrigger, "Shoulder-Right-Trigger-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(L4, "L4-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(R4, "R4-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(L5, "L5-Symbol.obj", MaterialEngraved);
+            AttachRiderDecal(R5, "R5-Symbol.obj", MaterialEngraved);
         }
 
         /// <summary>Resting colors, calibrated against the black controllers
@@ -193,8 +235,9 @@ namespace PadForge.Models3D
         {
             var shell   = Mat("#202224");
             var panel   = Mat("#2E2F31");
-            var surface = Mat("#3A3B3D");
             var recess  = Mat("#26272A");
+            var black   = Mat("#0E0F10");
+            var neck    = Mat("#66686B");
 
             Paint(MainBody, shell);
             Paint(LeftThumbRing, recess);
@@ -206,15 +249,18 @@ namespace PadForge.Models3D
 
             PaintTarget("LeftShoulder", panel);
             PaintTarget("RightShoulder", panel);
-            PaintTarget("LeftTouchpadClick", recess);
-            PaintTarget("RightTouchpadClick", recess);
-            PaintTarget("LeftThumbButton", surface);
-            PaintTarget("RightThumbButton", surface);
+            PaintTarget("LeftTouchpadClick", shell);
+            PaintTarget("RightTouchpadClick", shell);
+            PaintTarget("LeftThumbButton", recess);
+            PaintTarget("RightThumbButton", recess);
+            Paint(LeftThumb, neck);
+            Paint(RightThumb, neck);
             PaintTarget("ButtonQuickAccess", panel);
             foreach (var t in new[] { "DPadUp", "DPadDown", "DPadLeft", "DPadRight" })
-                PaintTarget(t, panel);
-            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY",
-                                      "ButtonBack", "ButtonStart", "ButtonGuide" })
+                PaintTarget(t, black);
+            foreach (var t in new[] { "ButtonA", "ButtonB", "ButtonX", "ButtonY" })
+                PaintTarget(t, black);
+            foreach (var t in new[] { "ButtonBack", "ButtonStart", "ButtonGuide" })
                 PaintTarget(t, panel);
             foreach (var t in new[] { "Paddle1", "Paddle2", "Paddle3", "Paddle4" })
                 PaintTarget(t, recess);
@@ -254,7 +300,7 @@ namespace PadForge.Models3D
         {
             var stem = TryLoadModel(filename);
             if (stem == null) return null;
-            Paint(stem, Mat("#3A3B3D"));
+            Paint(stem, Mat("#26272A"));
             model3DGroup.Children.Add(stem);
             return stem;
         }

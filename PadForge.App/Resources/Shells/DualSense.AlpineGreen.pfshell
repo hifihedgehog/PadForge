@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Alpine Green",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#025552",
+    "back": "#025552",
+    "middle": "#C8CBD6",
+    "buttons": "#025653",
+    "dpad": "#025653",
+    "sticks": "#A6AAB5",
+    "bumpers": "#EEF0F6",
+    "triggers": "#E6E9F0",
+    "touchpad": "#01534F",
+    "small": "#025552",
+    "guide": "#C0C5D2",
+    "rings": "#E3ECFF",
+    "signs": "#E6F1F1",
+    "letters": "#E6F1F1",
+    "mark": "#1B6B68",
+    "backsigns": "#3F6467",
+    "arrows": "#E6F1F1",
+    "mute": "#3A3D42"
+  }
+}

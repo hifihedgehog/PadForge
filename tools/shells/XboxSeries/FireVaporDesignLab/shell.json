@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Fire Vapor (Design Lab)",
+  "author": "PadForge",
+  "credits": "The Fire Vapor top case of Xbox Design Lab (2024) with the parts of Microsoft's announcement photo. The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#B05036",
+    "grips": "#2A2A2B",
+    "back": "#E2E2E3",
+    "middle": "#525354",
+    "bumpers": "#525354",
+    "triggers": "#8C8C8E",
+    "sticks": "#58595A",
+    "dpad": "#A9A9AA",
+    "buttons": "#E6E6E6",
+    "letters": "#2A2A2B",
+    "small": "#E8E8E8",
+    "guide": "#EE7238",
+    "mark": "#FFFFFF",
+    "signs": "#4A4A4B",
+    "backsigns": "#C9C9CA"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

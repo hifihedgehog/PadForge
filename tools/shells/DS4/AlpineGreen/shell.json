@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Alpine Green",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2019. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#016056",
+    "back": "#D7D8D9",
+    "buttons": "#D3D3D3",
+    "dpad": "#D3D3D3",
+    "sticks": "#CCCCCC",
+    "small": "#D3D3D3",
+    "bumpers": "#D5D5D4",
+    "triggers": "#D5D5D4",
+    "signs": "#E9EEEC",
+    "arrows": "#8A7C2B",
+    "backsigns": "#9A9B9C",
+    "letterA": "#77A1CF",
+    "letterB": "#EE727A",
+    "letterX": "#C194C6",
+    "letterY": "#14BCC1"
+  }
+}

@@ -1,0 +1,5 @@
+https://media.gamestop.com/i/gamestop/11025701.jpg  straight front
+https://media.gamestop.com/i/gamestop/11025701_ALT03.jpg  back
+https://media.gamestop.com/i/gamestop/11025701_ALT01.jpg and _ALT02.jpg  angles
+The art is drawn: each field is a polygon in one flat ink, its corners were read from the front photo.
+The fields of the rear grips were read from the back photo.

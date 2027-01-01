@@ -7239,7 +7239,7 @@ namespace PadForge.Views
                     // Reset BEFORE DoDragDrop so a quick re-click after
                     // the drag finishes doesn't carry stale state.
                     _chipDragArmed = false;
-                    DragDrop.DoDragDrop(btn, token, DragDropEffects.Copy);
+                    ShellDrop.PauseFor(() => DragDrop.DoDragDrop(btn, token, DragDropEffects.Copy));
                 }
             }
         }

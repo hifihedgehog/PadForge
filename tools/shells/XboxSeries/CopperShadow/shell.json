@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Copper Shadow",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Copper Shadow Special Edition, sold for Xbox One from March 2016.",
+  "colors": {
+    "shell": "#16110E",
+    "grips": "#16110E",
+    "back": "#1B1B1C",
+    "middle": "#1D1D1E",
+    "bumpers": "#1D1D1E",
+    "triggers": "#1F1F20",
+    "sticks": "#1E1E1F",
+    "dpad": "#19191A",
+    "buttons": "#19191A",
+    "letters": "#C98D58",
+    "small": "#19191A",
+    "guide": "#242425",
+    "signs": "#8C8C8E",
+    "backsigns": "#0E0E0F"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

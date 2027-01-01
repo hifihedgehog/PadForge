@@ -1,0 +1,24 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Berry Blue",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2018. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#4CC6CC",
+    "back": "#6E1C39",
+    "middle": "#4DC4C9",
+    "buttons": "#7F2947",
+    "dpad": "#802A48",
+    "sticks": "#7D2643",
+    "bumpers": "#701838",
+    "triggers": "#701838",
+    "touchpad": "#17181C",
+    "small": "#741E3B",
+    "signs": "#7A2341",
+    "arrows": "#94405C",
+    "backsigns": "#96506A",
+    "letters": "#EFE9EB"
+  },
+  "layout": "layout.png"
+}

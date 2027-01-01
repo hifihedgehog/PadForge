@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Star Wars Battlefront",
+  "author": "PadForge",
+  "credits": "Design by Sony Computer Entertainment and Lucasfilm for Star Wars Battlefront, 2015. Star Wars and Darth Vader are marks of Lucasfilm.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#141416",
+    "back": "#141416",
+    "buttons": "#D3D7DA",
+    "dpad": "#782D31",
+    "sticks": "#D0D1D3",
+    "bumpers": "#2A2A30",
+    "triggers": "#1C1C1E",
+    "small": "#2C2C2E",
+    "touchpad": "#28282A",
+    "lightstrip": "#28282A",
+    "letters": "#1A1A1C",
+    "letterB": "#F2F2F2",
+    "signs": "#B4B4B8",
+    "arrows": "#636268",
+    "backsigns": "#B9BABD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

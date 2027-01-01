@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Silver",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony, 2015. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#C1C1C0",
+    "back": "#D1D3D3",
+    "middle": "#D3D3D2",
+    "buttons": "#4A4B50",
+    "dpad": "#4C4D52",
+    "sticks": "#48494E",
+    "bumpers": "#45464B",
+    "triggers": "#45464B",
+    "touchpad": "#17181C",
+    "small": "#3E3F44",
+    "signs": "#4A4C50",
+    "arrows": "#BBBBB9",
+    "backsigns": "#A3A4A6",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
+}

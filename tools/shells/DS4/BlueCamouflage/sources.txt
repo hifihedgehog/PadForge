@@ -1,0 +1,4 @@
+https://farm2.staticflickr.com/1850/30285357238_ea4da1bab3_h.jpg PlayStation Blog photo, straight front
+https://farm2.staticflickr.com/1895/29214509667_8ca4414afe_h.jpg PlayStation Blog photo from the side, shows the plain blue rear
+https://farm2.staticflickr.com/1814/29214513317_f39e4b64db_h.jpg PlayStation Blog photo from above
+How the art was made: each field of the pattern is a closed curve set by hand over the photo, its edge then moved by a few pixels to the photo's edge and smoothed at twice the size. Four flat inks. No pixel of a photo is in it.

@@ -1,0 +1,23 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Aniimo",
+  "author": "PadForge",
+  "credits": "Design by Microsoft Xbox Design Lab with Pawprint Studio. Name and marks: Pawprint Studio and Microsoft.",
+  "colors": {
+    "shell": "#EFEFEE",
+    "grips": "#EFEFEE",
+    "back": "#34509F",
+    "bumpers": "#34509F",
+    "triggers": "#34509F",
+    "middle": "#34509F",
+    "dpad": "#40506F",
+    "guide": "#F6F6F5",
+    "mark": "#E2E2E1",
+    "backsigns": "#2A4182",
+    "buttons": "#101010"
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

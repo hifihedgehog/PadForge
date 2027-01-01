@@ -526,6 +526,7 @@ usbip-win2
 USIO
 v1993
 v3
+Vapor
 vAzhureRacingHub
 vcruntime140
 vcruntime140.dll

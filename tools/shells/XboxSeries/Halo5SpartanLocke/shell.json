@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Halo 5 Spartan Locke",
+  "author": "PadForge",
+  "credits": "Halo 5: Guardians Limited Edition Spartan Locke controller for Xbox One (2015). Design and marks: 343 Industries, Microsoft and Xbox.",
+  "colors": {
+    "shell": "#8F969D",
+    "grips": "#888F96",
+    "back": "#26282A",
+    "middle": "#36393D",
+    "bumpers": "#36393D",
+    "triggers": "#8A8C8F",
+    "sticks": "#4B4C4E",
+    "dpad": "#1795BF",
+    "buttons": "#77797C",
+    "letters": "#3C3E41",
+    "small": "#77797C",
+    "guide": "#3A3D40",
+    "signs": "#2C2E31",
+    "backsigns": "#17181A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

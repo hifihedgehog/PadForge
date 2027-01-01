@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Phantom Magenta",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Phantom Magenta Special Edition, sold for Xbox One from March 2020.",
+  "colors": {
+    "shell": "#432341",
+    "grips": "#3F253B",
+    "back": "#3A2638",
+    "middle": "#472C49",
+    "bumpers": "#4B2F4C",
+    "triggers": "#3D283C",
+    "sticks": "#2E1A2F",
+    "dpad": "#56274C",
+    "buttons": "#8E2A63",
+    "letters": "#4D0F42",
+    "small": "#A8437D",
+    "guide": "#8E3A6C",
+    "signs": "#5B1F4C",
+    "backsigns": "#281927"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

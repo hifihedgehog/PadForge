@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Green Camouflage",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2016",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#738049",
+    "middle": "#738049",
+    "arrows": "#A9B487",
+    "back": "#6B7650",
+    "buttons": "#3D3E43",
+    "dpad": "#3D3E43",
+    "sticks": "#3D3E43",
+    "bumpers": "#3D3E43",
+    "triggers": "#3D3E43",
+    "small": "#3D3E43",
+    "signs": "#A9B487",
+    "backsigns": "#525C3B",
+    "letterY": "#1FC3CB",
+    "letterB": "#F67C81",
+    "letterA": "#8EB3DD",
+    "letterX": "#CFA3CD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  }
+}

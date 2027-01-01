@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Patrol Tech",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Patrol Tech Special Edition Xbox Wireless Controller, sold for Xbox One from September 2017.",
+  "colors": {
+    "shell": "#2F3D4E",
+    "grips": "#2F3D4E",
+    "back": "#1B1D20",
+    "middle": "#2A3B52",
+    "bumpers": "#334862",
+    "triggers": "#2E4058",
+    "sticks": "#30405A",
+    "dpad": "#2A3A50",
+    "buttons": "#26344C",
+    "letters": "#10161F",
+    "small": "#46566A",
+    "signs": "#93A0AF",
+    "backsigns": "#0D0E10",
+    "guide": "#45526A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  }
+}

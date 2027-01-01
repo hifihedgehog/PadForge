@@ -1,0 +1,21 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Spider-Man",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Insomniac Games, 2018. Marvel and Spider-Man are marks of Marvel.",
+  "colors": {
+    "shell": "#C4102B",
+    "back": "#C4102B",
+    "buttons": "#DEDFDA",
+    "dpad": "#DEDFDA",
+    "sticks": "#DEDFDA",
+    "bumpers": "#DEDFDA",
+    "triggers": "#DEDFDA",
+    "small": "#DEDFDA",
+    "letters": "#A81C30",
+    "signs": "#EFEFEC",
+    "arrows": "#9E1D2B"
+  },
+  "edition": true
+}

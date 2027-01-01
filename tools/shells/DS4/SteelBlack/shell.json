@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Steel Black",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2015. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#666564",
+    "back": "#131417",
+    "middle": "#9E9D9C",
+    "buttons": "#4A4B50",
+    "dpad": "#4C4D52",
+    "sticks": "#48494E",
+    "bumpers": "#45464B",
+    "triggers": "#45464B",
+    "touchpad": "#17181C",
+    "small": "#3E3F44",
+    "signs": "#B3B2B0",
+    "arrows": "#5F5E5D",
+    "backsigns": "#5A5B5E",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
+}

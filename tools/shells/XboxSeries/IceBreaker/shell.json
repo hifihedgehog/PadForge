@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Ice Breaker",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Ice Breaker Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#86C6CC",
+    "back": "#14788C",
+    "middle": "#C6E8EF",
+    "bumpers": "#C9E9F4",
+    "triggers": "#C4E6EC",
+    "buttons": "#9BC0CC",
+    "letters": "#417D92",
+    "dpad": "#3D8EA1",
+    "sticks": "#1F5C6B",
+    "small": "#B9DBE2",
+    "guide": "#C3DEE2",
+    "mark": "#FDFEFE",
+    "backsigns": "#0E6072",
+    "signs": "#4F7F8B",
+    "grips": "#14788C"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

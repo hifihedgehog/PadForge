@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Lunar White",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Lunar White Special Edition Xbox Wireless Controller, sold for Xbox One from September 2015.",
+  "colors": {
+    "shell": "#E0E2DF",
+    "grips": "#E0E2DF",
+    "back": "#1D1D1E",
+    "middle": "#151515",
+    "bumpers": "#161616",
+    "triggers": "#CDA045",
+    "sticks": "#262627",
+    "dpad": "#CDA045",
+    "buttons": "#1C1C1C",
+    "letters": "#A8A8A8",
+    "small": "#E6E8E5",
+    "signs": "#C6A768",
+    "backsigns": "#0D0D0E",
+    "guide": "#262627"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  }
+}

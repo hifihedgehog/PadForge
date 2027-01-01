@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Urban Camouflage",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2014, first sold on the first version of the controller",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A8A8A8",
+    "middle": "#A8A8A8",
+    "arrows": "#5E5E60",
+    "back": "#1F2023",
+    "buttons": "#1B1B1E",
+    "dpad": "#1B1B1E",
+    "sticks": "#222225",
+    "bumpers": "#222225",
+    "triggers": "#222225",
+    "small": "#2A2B2E",
+    "signs": "#5A5A5C",
+    "letterY": "#1FC3CB",
+    "letterB": "#F67C81",
+    "letterA": "#8EB3DD",
+    "letterX": "#CFA3CD",
+    "touchpad": "#2B2C31",
+    "lightstrip": "#2B2C31"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "layout": "layout.png"
+}

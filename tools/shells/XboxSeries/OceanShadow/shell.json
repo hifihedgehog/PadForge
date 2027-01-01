@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Ocean Shadow",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Ocean Shadow Special Edition Xbox Wireless Controller, sold for Xbox One from February 2017.",
+  "colors": {
+    "shell": "#018CA2",
+    "grips": "#018CA2",
+    "back": "#232526",
+    "middle": "#1E1F20",
+    "bumpers": "#1E1F20",
+    "triggers": "#232425",
+    "sticks": "#2B2B2C",
+    "dpad": "#161617",
+    "buttons": "#151516",
+    "letters": "#239DB2",
+    "small": "#242627",
+    "signs": "#2A93A6",
+    "backsigns": "#131415",
+    "guide": "#1D1D1E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

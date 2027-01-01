@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Icon Blue",
+  "author": "PadForge",
+  "credits": "DualSense design by Sony Interactive Entertainment, October 2025. PlayStation, the PlayStation shapes and DualSense are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#043B9C",
+    "back": "#043B9C",
+    "middle": "#024EC4",
+    "rings": "#0054FF",
+    "touchpad": "#0659EE",
+    "sticks": "#0560DE",
+    "bumpers": "#0C2F9C",
+    "triggers": "#0A2590",
+    "small": "#043B9C",
+    "dpad": "#0236B0",
+    "buttons": "#0236B0",
+    "guide": "#0543B6",
+    "letters": "#BCEBFF",
+    "signs": "#A4E2FF",
+    "backsigns": "#52729C",
+    "mark": "#5FBFF5",
+    "mute": "#34393C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

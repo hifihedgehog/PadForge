@@ -1,0 +1,17 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Pink",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#EEBECA",
+    "back": "#EEBECA",
+    "middle": "#6E7371",
+    "dpad": "#707572",
+    "sticks": "#5C6260",
+    "bumpers": "#EEBECA",
+    "triggers": "#EEBECA",
+    "small": "#ECB9C6",
+    "signs": "#DAA4B2"
+  }
+}

@@ -1,0 +1,4 @@
+https://blog.playstation.com/tachyon/2026/10/f932adc0e91150d3ce833403b4fc872c1a21802e-scaled.jpg  Sony's press photo, straight front, shell, touchpad and buttons
+https://blog.playstation.com/tachyon/2026/10/c09ab66c785e8d82a3e76f13ea9ccc8e4043653c-scaled.jpg  Sony's press photo, straight back
+https://blog.playstation.com/?p=424961  Sony's announcement of the Prism Collection, October 28, 2026
+How the art was made: the photos were only measured. The ground is a smooth surface through 170 by 110 measured tones. Every part of the inside is an outline that was smoothed and filled with one tone. The maze of the touchpad is one line pattern, drawn at its 25 places, and its dots are circles at their measured places. Each tone takes its color from one curve. layout.png holds the dark frame under the touchpad. No pixel of a photo is in the pictures.

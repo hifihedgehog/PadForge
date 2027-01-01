@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Monster Hunter: World",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Monster Hunter and the emblem are marks of Capcom. Sold in Japan from December 2017 as the Liolaeus Edition, in other countries from January 2018.",
+  "colors": {
+    "shell": "#7A2F33",
+    "back": "#772B2E",
+    "buttons": "#45464B",
+    "dpad": "#48494E",
+    "sticks": "#444549",
+    "bumpers": "#4A4B50",
+    "triggers": "#4A4B50",
+    "small": "#46474C",
+    "signs": "#C3A04C",
+    "arrows": "#C9A95A",
+    "backsigns": "#8E6F35",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

@@ -563,6 +563,14 @@ namespace PadForge
             // The web controller's pages take the look in force (#591).
             PadForge.Common.Themes.ThemeManager.Applied += (_, _) => PadForge.Common.Themes.WebThemeSheet.Refresh();
             PadForge.Common.Themes.ThemeManager.ListEdited += (_, _) => _settingsService.MarkDirty();
+            PadForge.Common.Shells.UserShells.ListEdited += (_, _) => _settingsService.MarkDirty();
+            // A shell file changed: the cards that show one get new pictures.
+            // The change comes on a thread of the pool.
+            PadForge.Common.Shells.ShellCatalog.Changed += (_, _) => Dispatcher.BeginInvoke(() =>
+            {
+                PadForge.Common.StagePictures.ForgetUserShells();
+                _inputService?.RefreshPictures();
+            });
             // A Steam profile's game look follows the active profile (#591).
             PadForge.Common.Themes.GameLooks.Start(Dispatcher);
             _viewModel.Settings.NewProfileRequested += OnNewProfile;

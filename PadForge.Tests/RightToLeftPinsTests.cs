@@ -151,9 +151,10 @@ namespace PadForge.Tests
         /// end of a name sits on the left, and the scroll must reveal it.
         /// ControllerStill's viewport is drawn to a bitmap in no window,
         /// and pins itself. So does LiveStage's, the moving model on a Home
-        /// card, since a card mirrors with the language. SceneDevice's is in a
-        /// window that nobody sees. A new one moves a count and sends its author
-        /// here.</summary>
+        /// card, since a card mirrors with the language, and so does the whole
+        /// preview of the colorway builder, a dialog that mirrors too.
+        /// SceneDevice's is in a window that nobody sees. A new one moves a
+        /// count and sends its author here.</summary>
         [Fact]
         public void EveryDrawingBuiltInCodeIsOnTheList()
         {
@@ -167,6 +168,7 @@ namespace PadForge.Tests
             }
             var expected = new SortedDictionary<string, int>(StringComparer.Ordinal)
             {
+                ["ColorwayPreview.cs"] = 1,
                 ["ControllerModel2DView.xaml.cs"] = 2,
                 ["ControllerSchematicView.xaml.cs"] = 4,
                 ["ControllerStill.cs"] = 1,
@@ -199,6 +201,9 @@ namespace PadForge.Tests
             Assert.Matches(new Regex(@"var viewport = new Viewport3D\s*\{\s*FlowDirection = FlowDirection\.LeftToRight,"), still);
             string stage = File.ReadAllText(Path.Combine(AppDirectory(), "Controls", "LiveStage.cs"));
             Assert.Matches(new Regex(@"_viewport = new Viewport3D\s*\{\s*// [^\r\n]*\s*FlowDirection = FlowDirection\.LeftToRight,"), stage);
+
+            string preview = File.ReadAllText(Path.Combine(AppDirectory(), "Views", "Controls", "ColorwayPreview.cs"));
+            Assert.Matches(new Regex(@"(?m)^            FlowDirection = FlowDirection\.LeftToRight;"), preview);
 
             string main = File.ReadAllText(Path.Combine(AppDirectory(), "MainWindow.xaml.cs"));
             int pinned = Regex.Matches(main,

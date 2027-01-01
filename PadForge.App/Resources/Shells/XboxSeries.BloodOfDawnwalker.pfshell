@@ -1,0 +1,18 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "The Blood of Dawnwalker",
+  "author": "PadForge",
+  "colors": {
+    "back": "#BC2D2C",
+    "middle": "#BC2D2C",
+    "buttons": "#101010",
+    "dpad": "#D2521F",
+    "bumpers": "#C5383A",
+    "triggers": "#C5383A",
+    "guide": "#1B1B1B",
+    "letters": "#E9E9E7",
+    "mark": "#E9E9E8",
+    "backsigns": "#962423"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "OPI Sunkissed Vibes",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#F2A57E",
+    "back": "#8FD6DF",
+    "middle": "#7CC6D1",
+    "buttons": "#F4F4F4",
+    "dpad": "#FF7658",
+    "sticks": "#78C4D0",
+    "bumpers": "#7CC6D1",
+    "triggers": "#BFD847",
+    "small": "#F0F0F0",
+    "guide": "#C9DE4E",
+    "grips": "#F2A57E",
+    "signs": "#1E1F20",
+    "letters": "#161718",
+    "mark": "#4A4B4C",
+    "backsigns": "#5FA9B4"
+  }
+}

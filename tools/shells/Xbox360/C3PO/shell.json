@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Star Wars: C-3PO",
+  "author": "PadForge",
+  "credits": "Limited edition of the Kinect Star Wars console, 2012. Star Wars and C-3PO belong to Lucasfilm, the Xbox marks to Microsoft.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#E4D08A",
+    "back": "#1B1B1D",
+    "middle": "#18181A",
+    "bumpers": "#151517",
+    "triggers": "#1B1B1D",
+    "dpad": "#D6D8DA",
+    "sticks": "#232325",
+    "small": "#141416",
+    "signs": "#8A6A2A"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "middle"
+    ]
+  },
+  "edition": true
+}

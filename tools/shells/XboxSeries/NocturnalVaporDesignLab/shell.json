@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Nocturnal Vapor (Design Lab)",
+  "author": "PadForge",
+  "credits": "The Nocturnal Vapor top case of Xbox Design Lab (2024) with the parts of Microsoft's announcement photo. The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#585A55",
+    "grips": "#2A2A2B",
+    "back": "#BDBDBE",
+    "middle": "#D8393B",
+    "bumpers": "#D8393B",
+    "triggers": "#4E4E50",
+    "sticks": "#D9403E",
+    "dpad": "#88888A",
+    "small": "#4B4C4C",
+    "guide": "#757A6D",
+    "mark": "#FFFFFF",
+    "signs": "#2A2A2B",
+    "backsigns": "#A6A6A7",
+    "buttons": "#101010"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Pulse Cipher",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Pulse Cipher Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A60B08",
+    "back": "#47251F",
+    "middle": "#6A443F",
+    "bumpers": "#6A3F39",
+    "triggers": "#C41C12",
+    "buttons": "#360D0A",
+    "letters": "#C23636",
+    "dpad": "#D01810",
+    "sticks": "#613430",
+    "small": "#5C2924",
+    "guide": "#C72B32",
+    "mark": "#FCFAF9",
+    "signs": "#B06660",
+    "backsigns": "#331612",
+    "grips": "#640301"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png"
+}

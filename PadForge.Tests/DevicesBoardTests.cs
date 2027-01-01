@@ -548,6 +548,9 @@ namespace PadForge.Tests
         {
             Assert.Equal(("DualSense", "DualSense"), StagePictures.ForDevice(0x054C, 0x0CE6));
             Assert.Equal(("XBOX360", "XBOX360"), StagePictures.ForDevice(0x045E, 0x028E));
+            // The two Switch Pro Controllers share a model and not its print.
+            Assert.Equal(("SWITCHPRO", "SwitchPro"), StagePictures.ForDevice(0x057E, 0x2009));
+            Assert.Equal(("SWITCH2PRO", "Switch2Pro"), StagePictures.ForDevice(0x057E, 0x2069));
             Assert.Equal(((string)null, (string)null), StagePictures.ForDevice(0, 0));
             Assert.Equal(((string)null, (string)null), StagePictures.ForDevice(0x046D, 0xC08B));
 

@@ -1,0 +1,5 @@
+https://images.pushsquare.com/94ea3dd63ac32/1280x720.jpg Sony's press photo, straight front
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2014/06/DS4-peripheral_UC_1402366621.png Sony's photo of the box
+https://www.pushsquare.com/news/2014/06/e3_2014_sneak_up_on_your_enemies_with_this_urban_camouflage_ps4_controller the page with the photo
+Art: front.png is drawn. Every field of the camouflage is a closed curve set by hand over the photo and filled with one flat ink.
+The small dark holes of the first touchpad are drawn in layout.png, 37 in a row and 17 rows, as on the photo.

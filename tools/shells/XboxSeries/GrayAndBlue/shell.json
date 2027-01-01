@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gray and Blue",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Gray and Blue Xbox Wireless Controller, sold for Xbox One from September 2018.",
+  "colors": {
+    "shell": "#5A5B5F",
+    "grips": "#5A5B5F",
+    "back": "#6FD8E0",
+    "middle": "#B4B6B9",
+    "bumpers": "#B9BBBE",
+    "triggers": "#B0B2B5",
+    "sticks": "#5E5F63",
+    "dpad": "#6C6D71",
+    "buttons": "#6A6C6F",
+    "letters": "#B4B6B8",
+    "small": "#66676B",
+    "guide": "#5A5B5F",
+    "signs": "#C9CACC",
+    "backsigns": "#48AAB4"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png"
+}

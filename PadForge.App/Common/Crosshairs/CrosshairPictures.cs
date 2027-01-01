@@ -61,7 +61,7 @@ namespace PadForge.Common.Crosshairs
                 using var stream = new MemoryStream(file, writable: false);
                 var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat | BitmapCreateOptions.DelayCreation,
                     BitmapCacheOption.None);
-                BitmapSource largest = null;
+                BitmapFrame largest = null;
                 foreach (var frame in decoder.Frames)
                     if (largest == null || (long)frame.PixelWidth * frame.PixelHeight > (long)largest.PixelWidth * largest.PixelHeight)
                         largest = frame;
@@ -69,18 +69,18 @@ namespace PadForge.Common.Crosshairs
                 long pixels = (long)largest.PixelWidth * largest.PixelHeight;
                 if (pixels > 4 * MostPixels) return null;
                 const int side = (int)PadForge.Services.CrosshairData.MaxImageSize;
-                largest = pixels * Math.Max(32, largest.Format.BitsPerPixel) > 32 * MostPixels
+                BitmapSource picture = pixels * Math.Max(32, largest.Format.BitsPerPixel) > 32 * MostPixels
                     ? BoundedBitmap.FromBytes(file, side, side, scaleUp: false)
-                    : new CachedBitmap(largest, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-                if (largest == null) return null;
-                if (largest.CanFreeze) largest.Freeze();
+                    : new CachedBitmap(BoundedBitmap.Upright(largest), BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                if (picture == null) return null;
+                if (picture.CanFreeze) picture.Freeze();
                 lock (s_cache)
                 {
                     if (!s_cache.ContainsKey(path) && s_cache.Count >= PadForge.Services.CrosshairData.MaxCrosshairs)
                         s_cache.Remove(ReadLongestAgo());
-                    s_cache[path] = (info.LastWriteTimeUtc, largest, ++s_reads);
+                    s_cache[path] = (info.LastWriteTimeUtc, picture, ++s_reads);
                 }
-                return largest;
+                return picture;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException
                 or FormatException or ArgumentException or InvalidOperationException or OverflowException or OutOfMemoryException

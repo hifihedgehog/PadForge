@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Star Wars Battlefront II",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, Electronic Arts and Lucasfilm, 2017. Star Wars and its emblems are marks of Lucasfilm.",
+  "colors": {
+    "shell": "#1F2024",
+    "back": "#1F2024",
+    "buttons": "#4E4F55",
+    "dpad": "#54555B",
+    "sticks": "#45464B",
+    "bumpers": "#3A3B3F",
+    "triggers": "#2E2F33",
+    "small": "#515259",
+    "touchpad": "#1A1B1E",
+    "signs": "#C4C5C8",
+    "arrows": "#505157",
+    "backsigns": "#B9BABD",
+    "letterA": "#9DB1CF",
+    "letterB": "#D98A97",
+    "letterX": "#CDA9C6",
+    "letterY": "#4DB9B8"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,18 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Black S",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360 S, 2010. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#2A2829",
+    "back": "#2A2829",
+    "middle": "#161617",
+    "sticks": "#272627",
+    "dpad": "#121213",
+    "bumpers": "#19191A",
+    "triggers": "#2A2829",
+    "small": "#19191A",
+    "signs": "#0E0B0B"
+  }
+}

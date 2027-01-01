@@ -1,0 +1,43 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Ghost of Yōtei Black",
+  "author": "PadForge",
+  "credits": "Design and marks: Sony Interactive Entertainment and Sucker Punch Productions. Limited edition of 2025.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#E6DDD6",
+    "back": "#E6DDD6",
+    "touchpad": "#E6DDD6",
+    "middle": "#A6AAA7",
+    "buttons": "#E9E1DB",
+    "dpad": "#EDE5DF",
+    "sticks": "#8B8F8D",
+    "rings": "#BABFBD",
+    "bumpers": "#A9ADAA",
+    "triggers": "#A9ADAA",
+    "small": "#E6DDD6",
+    "guide": "#A6AAA7",
+    "backsigns": "#8C8985",
+    "letters": "#000000",
+    "signs": "#101010",
+    "arrows": "#000000",
+    "mark": "#3A3D3C",
+    "mute": "#35393C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

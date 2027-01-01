@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Metal Gear Solid V: The Phantom Pain",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Metal Gear Solid and the Diamond Dogs emblem are marks of Konami. Sold in 2015 with the Metal Gear Solid V PlayStation 4.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#61605D",
+    "back": "#2A2B2D",
+    "buttons": "#2F3033",
+    "dpad": "#333437",
+    "sticks": "#333438",
+    "bumpers": "#333438",
+    "triggers": "#333438",
+    "small": "#333437",
+    "touchpad": "#151518",
+    "lightstrip": "#151518",
+    "signs": "#B7B5AE",
+    "arrows": "#A3243B",
+    "backsigns": "#77777A",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

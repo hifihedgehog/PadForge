@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Wolverine Adamantium",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment, Insomniac Games and Marvel, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#35393C",
+    "shell": "#26272B",
+    "back": "#26272C",
+    "middle": "#B7B4AF",
+    "touchpad": "#26272B",
+    "bumpers": "#232428",
+    "triggers": "#1B1C1F",
+    "small": "#2A2C30",
+    "buttons": "#19191B",
+    "dpad": "#19191B",
+    "sticks": "#3A3E41",
+    "guide": "#A9A6A4",
+    "letters": "#A3A5A7",
+    "signs": "#B4B8BA",
+    "backsigns": "#55565E",
+    "mark": "#2A2A2C",
+    "rings": "#4C505B",
+    "arrows": "#93979A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

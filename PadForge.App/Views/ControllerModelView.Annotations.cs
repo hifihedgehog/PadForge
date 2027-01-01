@@ -795,15 +795,21 @@ namespace PadForge.Views
             LayoutAnnotationColumn(rightColumn, leftSide: false, w, h);
         }
 
-        /// <summary>How far down the buttons in the picture's corners
-        /// reach: this view's own at the right, and the page's view switch
-        /// at the left, which stands in the same band. Nothing before the
-        /// view is laid out.</summary>
-        private double CornerBottom()
-            => CornerTools.ActualHeight > 0 ? CornerTools.Margin.Top + CornerTools.ActualHeight : 0;
+        /// <summary>How far down what stands in the picture's corner
+        /// reaches: on one side this view's own buttons and the line of text
+        /// under them, on the other the page's view switch, which stands in
+        /// the same band as the buttons. The sides are the screen's, and a
+        /// right-to-left language has this view's buttons at the left.
+        /// Nothing before the view is laid out.</summary>
+        private double CornerBottom(bool leftSide)
+        {
+            bool own = leftSide == (FlowDirection == FlowDirection.RightToLeft);
+            double height = (own ? CornerTools : CornerButtons).ActualHeight;
+            return height > 0 ? CornerTools.Margin.Top + height : 0;
+        }
 
         /// <summary>Places a column's chips, each beside its control where
-        /// it can stand, clear of the chips around it and of the buttons in
+        /// it can stand, clear of the chips around it and of what stands in
         /// the picture's corner (<see cref="LegendColumn.Tops"/>), in an
         /// order where no two leaders cross (<see cref="LegendColumn.Order"/>),
         /// and draws each chip's leader to its control.</summary>
@@ -827,7 +833,7 @@ namespace PadForge.Views
                 double chipWidth = chip.Border.DesiredSize.Width;
                 ends[i] = leftSide ? AnnotationEdgeMargin + chipWidth : w - AnnotationEdgeMargin - chipWidth;
             }
-            double[] y = LegendColumn.Tops(heights, h, CornerBottom());
+            double[] y = LegendColumn.Tops(heights, h, CornerBottom(leftSide));
             int[] order = LegendColumn.Order(anchors, ends, y);
 
             for (int place = 0; place < chips.Count; place++)

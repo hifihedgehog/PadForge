@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Monster Hunter World: Iceborne Black",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Capcom for Monster Hunter World: Iceborne, Japan, 2019. Monster Hunter is a mark of Capcom.",
+  "colors": {
+    "shell": "#2F3034",
+    "back": "#2A2B2F",
+    "middle": "#333438",
+    "buttons": "#4A4B50",
+    "dpad": "#47484D",
+    "sticks": "#45464B",
+    "bumpers": "#3C3D42",
+    "triggers": "#3C3D42",
+    "small": "#3C3D41",
+    "signs": "#66676C",
+    "arrows": "#45464B",
+    "backsigns": "#B9BABD",
+    "letterA": "#9DB1D6",
+    "letterB": "#D9787C",
+    "letterX": "#C3A2CC",
+    "letterY": "#63C0C4"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Fallout Pip-Boy",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Bethesda. Xbox Design Lab, December 2025.",
+  "gloss": 0.0,
+  "colors": {
+    "back": "#AF8F80",
+    "grips": "#1D1D1F",
+    "middle": "#AF8F80",
+    "bumpers": "#AF8F80",
+    "triggers": "#A98778",
+    "dpad": "#A87D6C",
+    "sticks": "#6B6B4C",
+    "small": "#222223",
+    "mark": "#F2F2F2",
+    "guide": "#1E1E20",
+    "signs": "#A9ABAD",
+    "backsigns": "#9A7B6D",
+    "buttons": "#141416",
+    "letters": "#9A9C9E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

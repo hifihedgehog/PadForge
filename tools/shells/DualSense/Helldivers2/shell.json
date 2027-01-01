@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "HELLDIVERS 2",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Arrowhead Game Studios (2025). HELLDIVERS and its marks belong to Sony Interactive Entertainment LLC.",
+  "colors": {
+    "shell": "#1D1E22",
+    "back": "#1C1D22",
+    "touchpad": "#1F2025",
+    "small": "#1D1E22",
+    "buttons": "#0B0B0D",
+    "letters": "#77777C",
+    "dpad": "#0B0B0D",
+    "arrows": "#77777C",
+    "sticks": "#282C36",
+    "bumpers": "#262C37",
+    "triggers": "#2A2D35",
+    "signs": "#6E7076",
+    "backsigns": "#55575D",
+    "mark": "#4A5C70",
+    "mute": "#33383B",
+    "middle": "#212833",
+    "guide": "#101114"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

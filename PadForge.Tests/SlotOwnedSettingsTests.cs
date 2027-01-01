@@ -42,6 +42,7 @@ public sealed class SlotOwnedSettingsTests
         private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
         private readonly string _active = SettingsManager.ActiveProfileId;
         private readonly string[] _wires = Enumerable.Range(0, InputManager.MaxPads).Select(SettingsManager.GetWireStamp).ToArray();
+        private readonly int[] _volumes = Enumerable.Range(0, InputManager.MaxPads).Select(SoundMacroService.GetSlotVolume).ToArray();
 
         public MainViewModel Vm { get; }
         public InputService Input { get; }
@@ -105,6 +106,8 @@ public sealed class SlotOwnedSettingsTests
             SettingsManager.Profiles = _profiles;
             SettingsManager.ActiveProfileId = _active;
             for (int i = 0; i < _wires.Length; i++) SettingsManager.StampNintendoWire(i, _wires[i]);
+            // A page hands its volume to the sound service, which outlives the page.
+            for (int i = 0; i < _volumes.Length; i++) SoundMacroService.SetSlotVolume(i, _volumes[i]);
         }
     }
 

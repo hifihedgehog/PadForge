@@ -1,0 +1,28 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Galactic Purple",
+  "author": "PadForge",
+  "credits": "DualSense color by Sony Interactive Entertainment, January 2022. PlayStation and DualSense are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#4E339F",
+    "back": "#4E339F",
+    "touchpad": "#4E339F",
+    "small": "#4E339F",
+    "dpad": "#4C2F9F",
+    "buttons": "#4C2F9F",
+    "letters": "#9A84DC",
+    "signs": "#B5A2EA",
+    "backsigns": "#7A70B0",
+    "mark": "#40505E",
+    "mute": "#35393C",
+    "middle": "#232830",
+    "sticks": "#2A2E37",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "rings": "#1B1E24",
+    "guide": "#15181D",
+    "arrows": "#937ED2"
+  }
+}

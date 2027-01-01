@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "007 First Light",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment, IO Interactive and Danjaq, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#2F3336",
+    "shell": "#D2B179",
+    "back": "#C09F66",
+    "middle": "#262A32",
+    "touchpad": "#D8B782",
+    "bumpers": "#24272D",
+    "triggers": "#1A1D22",
+    "small": "#DDBF93",
+    "buttons": "#19191B",
+    "dpad": "#19191B",
+    "sticks": "#2B3038",
+    "guide": "#23272F",
+    "letters": "#6A6A6C",
+    "signs": "#8A7650",
+    "backsigns": "#6E5836",
+    "mark": "#5B6370",
+    "arrows": "#6A6A6C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

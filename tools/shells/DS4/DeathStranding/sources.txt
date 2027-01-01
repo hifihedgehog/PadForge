@@ -1,0 +1,4 @@
+https://live.staticflickr.com/65535/48789827546_5c723a51d9_b.jpg Sony's straight front photo, 1024 x 683
+https://live.staticflickr.com/65535/48789824176_7b484c88c1_c.jpg side and rear edge, shows that the rear shell is opaque orange
+https://blog.playstation.com/archive/2019/09/24/introducing-the-limited-edition-death-stranding-ps4-pro-bundle Sony's announcement
+How the picture was made: The inside of the clear shell is drawn: soft color meshes of at most 24 x 16 points, the outline of every part as lines, circles and polygons over the photo as the template. The title is drawn as lines and stands in layout.png. signs.png is the kit's Decal.png with EXT and the headset sign in orange. No pixel of a photo is in it.

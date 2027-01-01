@@ -1,0 +1,23 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Alpine Green",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#016056",
+    "back": "#D7D8D9",
+    "buttons": "#D3D3D3",
+    "dpad": "#D3D3D3",
+    "sticks": "#CCCCCC",
+    "bumpers": "#D5D5D4",
+    "triggers": "#D5D5D4",
+    "small": "#D3D3D3",
+    "signs": "#E9EEEC",
+    "letterA": "#77A1CF",
+    "letterB": "#EE727A",
+    "letterX": "#C194C6",
+    "letterY": "#14BCC1",
+    "backsigns": "#9A9B9C",
+    "arrows": "#8A7C2B"
+  }
+}

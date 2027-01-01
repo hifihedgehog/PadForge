@@ -1,0 +1,42 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Grand Theft Auto VI Black",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment and Rockstar Games, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#34383A",
+    "shell": "#242C2A",
+    "back": "#232A28",
+    "middle": "#673C78",
+    "touchpad": "#262F2D",
+    "bumpers": "#25292A",
+    "triggers": "#1D2021",
+    "small": "#2A2F31",
+    "buttons": "#1A161C",
+    "dpad": "#1A161C",
+    "sticks": "#2C3038",
+    "guide": "#23272C",
+    "letters": "#E57DBB",
+    "signs": "#646F74",
+    "backsigns": "#565C5C",
+    "mark": "#D9DAE0",
+    "arrows": "#E57DBB"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

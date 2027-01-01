@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Stormcloud Vapor",
+  "author": "PadForge",
+  "credits": "The design of the Xbox Wireless Controller Stormcloud Vapor Special Edition (2023). The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#4E658B",
+    "grips": "#4E658B",
+    "back": "#272E3F",
+    "middle": "#343C4E",
+    "bumpers": "#343C4E",
+    "triggers": "#343C4E",
+    "sticks": "#567099",
+    "dpad": "#567099",
+    "buttons": "#33425A",
+    "letters": "#6A86AF",
+    "small": "#5F7AA3",
+    "guide": "#6679A3",
+    "mark": "#FFFFFF",
+    "signs": "#3E4044",
+    "backsigns": "#1D2332"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

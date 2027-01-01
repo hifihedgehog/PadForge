@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Uncharted 4",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment and Naughty Dog for Uncharted 4: A Thief's End, 2016.",
+  "colors": {
+    "shell": "#6B7F9B",
+    "back": "#2D2D30",
+    "middle": "#5C6D85",
+    "buttons": "#242427",
+    "dpad": "#242428",
+    "sticks": "#323337",
+    "bumpers": "#1D1E20",
+    "triggers": "#1D1E20",
+    "small": "#2A2A2D",
+    "touchpad": "#232326",
+    "lightstrip": "#232326",
+    "signs": "#1B293F",
+    "arrows": "#1B293F",
+    "backsigns": "#B9BABD",
+    "letterA": "#9BAED8",
+    "letterB": "#D8787D",
+    "letterX": "#BF9FCB",
+    "letterY": "#74C2C6"
+  },
+  "layout": "layout.png",
+  "edition": true
+}

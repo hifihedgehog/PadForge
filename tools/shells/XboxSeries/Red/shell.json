@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Red",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Red Xbox Wireless Controller, sold for Xbox One from January 2017.",
+  "colors": {
+    "shell": "#A52C35",
+    "back": "#4C1B23",
+    "middle": "#4E1B23",
+    "bumpers": "#5F212B",
+    "triggers": "#5A1F28",
+    "sticks": "#9A2A31",
+    "dpad": "#9C1F25",
+    "buttons": "#3C0E15",
+    "letters": "#CF303A",
+    "small": "#9C2B31",
+    "signs": "#4A1014",
+    "backsigns": "#220A0D",
+    "guide": "#8E2229",
+    "grips": "#A52C35"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png"
+}

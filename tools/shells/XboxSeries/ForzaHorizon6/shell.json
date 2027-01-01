@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Forza Horizon 6",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Playground Games. Limited Edition, May 2026.",
+  "gloss": 0.15,
+  "colors": {
+    "back": "#E4E6E8",
+    "grips": "#1B1B1D",
+    "middle": "#0B7F8E",
+    "bumpers": "#0B7F8E",
+    "triggers": "#0A7886",
+    "dpad": "#A9ACAE",
+    "small": "#E31578",
+    "mark": "#E31578",
+    "guide": "#D3EE2C",
+    "backsigns": "#C4C7CA",
+    "letterA": "#C8E628",
+    "letterB": "#D4106C",
+    "letterX": "#1E9DBD",
+    "letterY": "#C8E628",
+    "sticks": "#E8187E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

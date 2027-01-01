@@ -98,7 +98,7 @@ namespace PadForge.Common
                 {
                     var entry = zip.CreateEntry(ProfileEntry);
                     using (var s = entry.Open())
-                        s.Write(PadForge.Engine.Common.XmlSafeText.Serialize(Serializer, profile));
+                        s.Write(PadForge.Engine.Common.XmlSafeText.Serialize(Serializer, ForOthers(profile)));
 
                     var aliasMap = new List<string>();
                     foreach (string pkg in ReferencedPackages(profile))
@@ -145,6 +145,20 @@ namespace PadForge.Common
                 }
             }
             return bundled;
+        }
+
+        /// <summary>The profile without the finishes that are shell files of
+        /// the user's: each is a path on this PC, which names the user and
+        /// leads nowhere on another. The controller has its own look
+        /// there.</summary>
+        private static ProfileData ForOthers(ProfileData profile)
+        {
+            if (profile.SlotModel3DAppearances == null) return profile;
+            var kept = Array.ConvertAll(profile.SlotModel3DAppearances, ViewModels.PadViewModel.WithoutUserShells);
+            if (kept.AsSpan().SequenceEqual(profile.SlotModel3DAppearances)) return profile;
+            var copy = profile.ShallowCopy();
+            copy.SlotModel3DAppearances = kept;
+            return copy;
         }
 
         /// <summary>Reads the profile a .pfprofile file holds and lands

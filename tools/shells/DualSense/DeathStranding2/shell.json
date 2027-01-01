@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Death Stranding 2: On the Beach",
+  "author": "PadForge",
+  "credits": "Design and marks: Sony Interactive Entertainment and Kojima Productions. Limited edition of 2025.",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#35393C",
+    "shell": "#212226",
+    "back": "#232429",
+    "touchpad": "#212226",
+    "middle": "#232830",
+    "buttons": "#161617",
+    "dpad": "#171718",
+    "sticks": "#2A2E37",
+    "rings": "#1B1E24",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "small": "#1E1F22",
+    "guide": "#15181D",
+    "letters": "#77787D",
+    "signs": "#717277",
+    "mark": "#33454F",
+    "backsigns": "#4B4C53"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

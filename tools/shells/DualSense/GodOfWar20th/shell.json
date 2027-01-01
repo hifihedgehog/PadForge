@@ -1,0 +1,45 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "God of War 20th Anniversary",
+  "author": "PadForge",
+  "credits": "Design, names and logos: Sony Interactive Entertainment and Santa Monica Studio, 2025",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#34393B",
+    "shell": "#D5DBDD",
+    "back": "#D5DBDD",
+    "middle": "#D5DBDD",
+    "touchpad": "#D5DBDD",
+    "bumpers": "#D5DBDD",
+    "triggers": "#D5DBDD",
+    "small": "#D5DBDD",
+    "buttons": "#DDE4E8",
+    "dpad": "#DDE4E8",
+    "sticks": "#33373B",
+    "guide": "#C3CACD",
+    "letters": "#A3000D",
+    "backsigns": "#A9B1B5",
+    "mark": "#3A4043",
+    "arrows": "#B5141F",
+    "rings": "#565A5F"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "bumpers",
+      "triggers",
+      "small"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

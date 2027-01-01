@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Forza Horizon 5",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Playground Games, 2021. Forza and its marks belong to Microsoft.",
+  "gloss": 0.25,
+  "colors": {
+    "shell": "#C9AF1E",
+    "back": "#E6E6EA",
+    "grips": "#2E2E30",
+    "middle": "#EDEDF0",
+    "bumpers": "#EDEDF0",
+    "dpad": "#EBCFE0",
+    "buttons": "#D51C66",
+    "letters": "#4DBBE4",
+    "small": "#35A9D8",
+    "guide": "#E0C83A",
+    "mark": "#2A2A2C",
+    "signs": "#B2529C",
+    "backsigns": "#CFCFD4"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

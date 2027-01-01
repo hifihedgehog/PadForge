@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -8,8 +9,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using PadForge.Common.Shells;
 using PadForge.Engine;
 using PadForge.Models2D;
+using PadForge.Resources.Strings;
 using PadForge.ViewModels;
 
 namespace PadForge.Views
@@ -39,14 +42,10 @@ namespace PadForge.Views
         private string _loadedModel; // "XBOX360" or "DS4"
         private bool _dirty;
 
-        // 2D colorway state: the resolved id for the loaded model (null when
-        // the folder ships a single colorway), the appearance-store family
-        // key, and the folder's set, kept for the picker's handler. The
-        // store is PadViewModel.Model3DAppearances, shared with the 3D picker.
+        // 2D colorway state: the resolved id for the loaded model, null when
+        // the folder ships a single colorway. The store is
+        // PadViewModel.Model3DAppearances, shared with the 3D picker.
         private string _loadedColorway;
-        private string _colorwayFamilyKey;
-        private Colorway2D[] _colorwaySet;
-        private bool _pickerUpdating;
 
         // Visual overlay elements
         private Image _baseImage;
@@ -109,6 +108,22 @@ namespace PadForge.Views
                 _frames.Wanted = true;
             };
             Unloaded += (s, e) => _frames.Wanted = false;
+            // The user's own colorways can change on disk while one shows.
+            // The event is static too, so it rides the tree the same way.
+            Colorways.Attach(AppearancePicker, ColorwayNote, this, () => _vm);
+            Loaded += (s, e) =>
+            {
+                ShellCatalog.Changed -= OnShellsChanged;
+                ShellCatalog.Changed += OnShellsChanged;
+                Strings.CultureChanged -= OnCultureChanged;
+                Strings.CultureChanged += OnCultureChanged;
+                ShellsChanged();
+            };
+            Unloaded += (s, e) =>
+            {
+                ShellCatalog.Changed -= OnShellsChanged;
+                Strings.CultureChanged -= OnCultureChanged;
+            };
             // Annotation overlay (#175): anchors move only when the Viewbox
             // rescales, so a size change is the one geometry trigger the 2D
             // layer needs (no camera, no timer-driven re-projection). It is
@@ -120,6 +135,9 @@ namespace PadForge.Views
             // view never heard the canvas grow, and turning the overlay on
             // drew nothing until the window was resized.
             AnnotationCanvas.SizeChanged += (s, e) => LayoutAnnotations();
+            // The labels keep clear of the corner, which grows with the
+            // line of text under the colorway picker.
+            CornerTools.SizeChanged += (s, e) => LayoutAnnotations();
         }
 
         /// <summary>Keeps the room the 3D controller keeps around it clear
@@ -217,54 +235,35 @@ namespace PadForge.Views
                     if (c.Id == chosen) { colorway = c.Id; break; }
             }
 
-            if (_loadedModel == needed && _loadedColorway == colorway) return;
-            _loadedModel = needed;
-            _loadedColorway = colorway;
-
-            BuildCanvas(needed);
-            _dirty = true;
+            if (_loadedModel != needed || _loadedColorway != colorway)
+            {
+                _loadedModel = needed;
+                _loadedColorway = colorway;
+                BuildCanvas(needed);
+                _dirty = true;
+            }
+            UpdateAppearancePicker();
         }
 
-        /// <summary>The 2D colorway picker, twin of the 3D view's: hidden
-        /// unless the folder ships more than one colorway, listing only what
-        /// this view can render.</summary>
-        private void UpdateAppearancePicker(Colorway2D[] set, Colorway2D chosen)
+        /// <summary>The 2D colorway picker, twin of the 3D view's: what this
+        /// view can draw, and the pad's own choice when only the 3D view
+        /// can. A pick writes the pad's shared appearance store, whose
+        /// PropertyChanged comes back to EnsureModel.</summary>
+        private void UpdateAppearancePicker()
         {
-            _pickerUpdating = true;
-            try
-            {
-                if (set == null || set.Length < 2)
-                {
-                    AppearancePicker.ItemsSource = null;
-                    AppearancePicker.Visibility = Visibility.Collapsed;
-                    return;
-                }
-                var names = new string[set.Length];
-                int sel = 0;
-                for (int i = 0; i < set.Length; i++)
-                {
-                    names[i] = set[i].Name;
-                    if (chosen != null && set[i].Id == chosen.Id) sel = i;
-                }
-                AppearancePicker.ItemsSource = names;
-                AppearancePicker.SelectedIndex = sel;
-                AppearancePicker.Visibility = Visibility.Visible;
-            }
-            finally
-            {
-                _pickerUpdating = false;
-            }
+            var (_, family) = PadForge.Common.Input.HMaestroProfileCatalog.ResolveAssetFolders(_vm.ProfileId, _vm.OutputType);
+            string chosen = _vm.GetModelAppearance(family);
+            Colorways.Show(family, ColorwayChoices.For2D(family, _loadedModel, chosen), chosen);
         }
 
-        private void AppearancePicker_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (_pickerUpdating || _vm == null || _colorwaySet == null) return;
-            int i = AppearancePicker.SelectedIndex;
-            if (i < 0 || i >= _colorwaySet.Length) return;
+        // The list raises it on whatever thread changed it.
+        private void OnShellsChanged(object sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(ShellsChanged));
 
-            // Writes the pad's shared appearance store; its PropertyChanged
-            // re-enters EnsureModel, which rebuilds on the new colorway.
-            _vm.SetModelAppearance(_colorwayFamilyKey, _colorwaySet[i].Id);
+        private void OnCultureChanged() => Dispatcher.BeginInvoke(new Action(ShellsChanged));
+
+        private void ShellsChanged()
+        {
+            if (_vm != null && _loadedModel != null) UpdateAppearancePicker();
         }
 
         private void BuildCanvas(string modelName)
@@ -352,9 +351,7 @@ namespace PadForge.Views
             // Colorway resolution: swap the base render and any rest-art
             // sprite the chosen colorway recolors (trigger silhouettes,
             // stick rings); press-highlight art is shared across colorways.
-            var (famKey, set) = Controller2DColorways.For(modelName);
-            _colorwayFamilyKey = famKey;
-            _colorwaySet = set;
+            var (_, set) = Controller2DColorways.For(modelName);
             Colorway2D chosen = null;
             if (set != null)
             {
@@ -363,7 +360,6 @@ namespace PadForge.Views
                     if (c.Id == _loadedColorway) { chosen = c; break; }
                 basePath = $"2DModels/{folder}/{chosen.BaseFile}";
             }
-            UpdateAppearancePicker(set, chosen);
             string Resolve(string file)
                 => chosen != null && chosen.Overrides.TryGetValue(file, out var v) ? v : file;
 

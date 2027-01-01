@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Graphite Gray",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, Prism Collection (shown October 28, 2026). DualSense and its marks belong to Sony Interactive Entertainment Inc.",
+  "gloss": 0.2,
+  "colors": {
+    "mute": "#34383B",
+    "middle": "#394156",
+    "buttons": "#1C223B",
+    "dpad": "#1C243E",
+    "letters": "#CDD1DE",
+    "signs": "#D7DCE6",
+    "sticks": "#343A4F",
+    "bumpers": "#273344",
+    "triggers": "#142031",
+    "small": "#0D1528",
+    "guide": "#2F374D",
+    "rings": "#222A3A",
+    "arrows": "#CDD1DE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
+}

@@ -1,0 +1,12 @@
+https://blog.playstation.com/tachyon/2024/09/d9cc04d27d738c659aacd76813cd6ba1a1de296e.jpg  Sony's press photo, straight front, colors, touchpad pattern with the 3, PS sign
+https://media.direct.playstation.com/is/image/sierialto/DualSense-edge-30-hero-1-v2y?scl=1&fmt=png-alpha  Sony's store photo, front
+https://media.direct.playstation.com/is/image/sierialto/DualSense-edge-30-hero-3-v2?scl=1&fmt=png-alpha  Sony's store photo, front and back, the words on the rear
+https://media.direct.playstation.com/is/image/sierialto/DualSense-edge-30-hero-2-v2?scl=1&fmt=png-alpha  Sony's store photo, at an angle
+https://media.direct.playstation.com/is/image/sierialto/DualSense-edge-30-hero-4-v2?scl=1&fmt=png-alpha  Sony's store photo
+https://media.direct.playstation.com/is/image/sierialto/DualSense-edge-30-hero-5-v3?scl=1&fmt=png-alpha  Sony's store photo
+https://gmedia.playstation.com/is/image/SIEPDC/30th-dualsense-edge-controller-image-block-02-en-11sep24?wid=3840&fmt=png-alpha  Sony's product photo, taken apart, the rear with PlayStation 30th Anniversary
+https://blog.playstation.com/2024/09/19/celebrating-30-years-of-playstation-with-a-nostalgic-look/  Sony's announcement, the press photo stands there
+https://www.playstation.com/en-gb/30th-anniversary-collection/  product page
+https://web.archive.org/web/2025id_/https://direct.playstation.com/en-us/buy-accessories/dualsense-edge-wireless-controller-30th-anniversary-limited-edition  archived store page, names of the store photos
+https://upload.wikimedia.org/wikipedia/commons/4/4e/Playstation_logo_colour.svg  the four color PS sign, order of the colors
+How the art was made: signs.png is the Decal.png of the model with new inks. The fine symbols on its touchpad are drawn by script as circles, crosses, squares, triangles and the 3. layout.png colors the raised pieces of the PS sign by their places on the mesh. back.png is one line of text. No pixel of a photo is in the pictures.

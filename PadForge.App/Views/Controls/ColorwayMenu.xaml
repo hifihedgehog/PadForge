@@ -1,0 +1,82 @@
+<UserControl x:Class="PadForge.Views.Controls.ColorwayMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:PadForge.Controls"
+             xmlns:strings="clr-namespace:PadForge.Resources.Strings"
+             xmlns:shells="clr-namespace:PadForge.Common.Shells">
+    <!-- The three dots beside the colorway picker of the 3D and the 2D
+         view: make a colorway, add one from a file, and what can be done
+         with the picked one. The lines of the picker's list are here too,
+         so that both views list the same way. -->
+    <UserControl.Resources>
+        <!-- A line of the open list: the controller in the colorway, its
+             name, and why it cannot be shown when it cannot. -->
+        <DataTemplate x:Key="ColorwayLine" DataType="{x:Type shells:ColorwayChoice}">
+            <Grid MinHeight="40" MaxWidth="320">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="60"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <controls:DecorativeImage Source="{Binding Picture}" Width="60" Height="40" Stretch="Uniform" FlowDirection="LeftToRight"
+                                          RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,4,0">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="NoteLine" Text="{Binding Note}" FontSize="12" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding HasNote}" Value="False">
+                    <Setter TargetName="NoteLine" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+        <!-- The picture is as high as the line needs, so the lines stand
+             close. Some controllers have more than thirty. The tip tells
+             the colorway's story. It is the line's own, so the keyboard's
+             focus shows it and a screen reader reads it. -->
+        <Style x:Key="ColorwayLineItem" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
+            <Setter Property="Padding" Value="10,2,8,2"/>
+            <Setter Property="ToolTip" Value="{Binding Tip}"/>
+        </Style>
+        <!-- The closed picker shows the name alone, as it always has. -->
+        <DataTemplate x:Key="ColorwayPickedLine" DataType="{x:Type shells:ColorwayChoice}">
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+        </DataTemplate>
+        <!-- The heading over a kind of colorways. -->
+        <DataTemplate x:Key="ColorwayGroupHead">
+            <Border Background="{DynamicResource SubtleFillColorSecondaryBrush}" Padding="10,3,10,3">
+                <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.HeadingLevel="Level3"/>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <ui:Button x:Name="MoreButton"
+               AutomationProperties.AutomationId="ColorwayMore"
+               Style="{StaticResource EmberIconButton}"
+               Margin="0"
+               AutomationProperties.Name="{Binding Common_More, Source={x:Static strings:Strings.Instance}}"
+               ToolTip="{Binding Common_More, Source={x:Static strings:Strings.Instance}}"
+               Click="MoreButton_Click">
+        <Path FlowDirection="LeftToRight" Width="16" Height="4" Stretch="Uniform"
+              Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ui:Button}}}"
+              Data="M0,2 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M7,2 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M14,2 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0"/>
+        <ui:Button.ContextMenu>
+            <ContextMenu x:Name="Menu" Opened="Menu_Opened">
+                <MenuItem x:Name="NewItem" Header="{Binding Colorway_New, Source={x:Static strings:Strings.Instance}}"
+                          ToolTip="{Binding Colorway_NewTip, Source={x:Static strings:Strings.Instance}}" Click="New_Click"/>
+                <MenuItem x:Name="AddItem" Header="{Binding Colorway_Add, Source={x:Static strings:Strings.Instance}}"
+                          ToolTip="{Binding Colorway_AddTip, Source={x:Static strings:Strings.Instance}}" Click="Add_Click"/>
+                <Separator/>
+                <MenuItem x:Name="EditItem" Header="{Binding Colorway_Edit, Source={x:Static strings:Strings.Instance}}" Click="Edit_Click"/>
+                <MenuItem x:Name="RenameItem" Header="{Binding Common_Rename, Source={x:Static strings:Strings.Instance}}" Click="Rename_Click"/>
+                <MenuItem x:Name="SaveCopyItem" Header="{Binding Settings_ThemeSaveCopy, Source={x:Static strings:Strings.Instance}}"
+                          ToolTip="{Binding Colorway_SaveCopyTip, Source={x:Static strings:Strings.Instance}}" Click="SaveCopy_Click"/>
+                <MenuItem x:Name="RemoveItem" Header="{Binding Common_Remove, Source={x:Static strings:Strings.Instance}}"
+                          ToolTip="{Binding Settings_ThemeRemoveTip, Source={x:Static strings:Strings.Instance}}" Click="Remove_Click"/>
+            </ContextMenu>
+        </ui:Button.ContextMenu>
+    </ui:Button>
+</UserControl>

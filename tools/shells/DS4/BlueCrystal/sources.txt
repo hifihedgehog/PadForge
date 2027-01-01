@@ -1,0 +1,6 @@
+https://images.pushsquare.com/ae53acac19b51/ps4-crystal-blue.original.jpg  Sony's straight front photo, 1920 wide
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2017/09/DualShock-4-Crystal-5.jpg  Sony's photo from above, light strip, triggers and the solid rear half
+https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2017/09/DualShock-4-Crystal-6.jpg  Sony's photo at an angle
+https://www.dualshockers.com/red-blue-crystal-dualshock-4-controllers/  page of the photos
+https://blog.playstation.com/archive/2017/09/01/introducing-the-crystal-dualshock-4-wireless-controller-range  Sony's announcement, September 2017
+How the art was made: front.jpg is drawn. Each part of the inside (motors with their tabs, long ribs, star ribs with their hubs, screw post, speaker box, frame of the PS button, board, sockets, flex cables, the lines of the two rubber mats, the rings of the stick domes and round plates) is a shape of its own: a polygon, a curve with a width, a disk or a ring at the place it has in Sony's front photo. Its color is one tone, a surface of at most 8 x 10 points, or 24 tones around a ring, each the median of the measured color inside the shape. The ground is a surface of 24 x 16 points. Soft parts have a soft edge. No pixel of the photo is in it.

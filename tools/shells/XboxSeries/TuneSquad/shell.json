@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Space Jam: Tune Squad",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Warner Bros. for the film of 2021. Tune Squad, Space Jam and Looney Tunes are marks of Warner Bros.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#4FB4E8",
+    "back": "#66C3C0",
+    "grips": "#FF6A0C",
+    "middle": "#6FD3CE",
+    "bumpers": "#6FD8D2",
+    "dpad": "#EA5A08",
+    "buttons": "#0C0D0E",
+    "letters": "#2F66CC",
+    "small": "#26272A",
+    "guide": "#C3C4C6",
+    "mark": "#FFFFFF",
+    "signs": "#7C7D80",
+    "backsigns": "#5DB3B0"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

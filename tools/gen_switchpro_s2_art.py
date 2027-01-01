@@ -14,6 +14,13 @@ as floating tiles in a side margin (the Steam Deck's L4/L5/R4/R5
 treatment, which is the repo's established answer for a control with no
 front-facing position).
 
+Puts the Switch 2 sign between minus and plus, where the pack draws the
+sign of the first Switch. The outline is the 3D model's, from
+tools/switch2_pro_signs.py, in the pack's flat gray and as wide as the
+pack's words. The pictures are packed with zopfli, as every shipped one is.
+
+Needs: pip install numpy pillow shapely zopfli
+
 Positions are derived, not eyeballed:
   * C Button comes from the purchased hado Switch 2 Pro mesh
     (3DModels/Switch2Pro/CButton.obj, centroid x=0.00 z=-12.08) mapped
@@ -28,8 +35,13 @@ Positions are derived, not eyeballed:
 Palette is sampled from the base render, not guessed:
   body #3A3B40, button outline #211E1E, cap gray #686B6E, glyph white.
 """
+import io
 import os
+
+import zopfli.png
 from PIL import Image, ImageDraw, ImageFont
+
+from switch2_pro_signs import logo, triangles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "PadForge.App", "2DModels", "SWITCH2PRO")
@@ -51,6 +63,25 @@ RING_FILL = (16, 120, 147, 128)   # press-sprite interior
 # C Button, in the ORIGINAL 1485-wide frame. See module docstring.
 C_W, C_H = 62, 63
 C_CX, C_CY = 742.5, 656.0
+
+# The sign, in the original frame too: the place of the pack's sign, the
+# middle and the lower edge of the new one, and its pixels per millimeter.
+SIGN_OLD = (648, 108, 827, 296)
+SIGN_X, SIGN_LOW, SIGN_SCALE = 742.5, 293, 9.44
+SIGN = (199, 199, 199)
+
+
+def save(img, path):
+    """Write a picture packed with zopfli. One that is there already with the
+    same points stays as it is."""
+    if os.path.exists(path):
+        with Image.open(path) as was:
+            if (was.mode, was.size) == (img.mode, img.size) and was.tobytes() == img.tobytes():
+                return
+    plain = io.BytesIO()
+    img.save(plain, "PNG")
+    with open(path, "wb") as fh:
+        fh.write(zopfli.png.optimize(plain.getvalue()))
 
 
 def font(size):
@@ -75,6 +106,19 @@ def centered_text(draw, box, text, fnt, fill):
 
 def rounded(draw, box, radius, fill=None, outline=None, width=0):
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=width)
+
+
+def draw_sign(img):
+    """The Switch 2 sign in the place of the first Switch's."""
+    x0, y0, x1, y1 = (n + m for n, m in zip(SIGN_OLD, (MARGIN, 0, MARGIN, 0)))
+    img.paste(img.getpixel((x0, y0)), (x0, y0, x1, y1))
+    shape = logo()
+    low = shape.bounds[1]
+    mask = Image.new("L", (img.width * SS, SIGN_LOW * SS + 2 * SS))
+    d = ImageDraw.Draw(mask)
+    for t in triangles(shape):
+        d.polygon([((SIGN_X + MARGIN + x * SIGN_SCALE) * SS, (SIGN_LOW - (z - low) * SIGN_SCALE) * SS) for x, z in t], fill=255)
+    img.paste(SIGN, (0, 0), mask.resize((img.width, SIGN_LOW + 2), Image.LANCZOS))
 
 
 def draw_c_button(img, cx, cy):
@@ -119,7 +163,7 @@ def make_tile_sprite(path):
     r = 20 * SS
     rounded(d, (0, 0, TILE * SS - 1, TILE * SS - 1), r, fill=RING_FILL)
     rounded(d, (0, 0, TILE * SS - 1, TILE * SS - 1), r, outline=RING, width=6 * SS)
-    lay.resize((TILE, TILE), Image.LANCZOS).save(path)
+    save(lay.resize((TILE, TILE), Image.LANCZOS), path)
     print(f"  wrote {os.path.basename(path)} {TILE}x{TILE}")
 
 
@@ -132,12 +176,13 @@ def main():
     out = Image.new("RGBA", (src.width + 2 * MARGIN, src.height), (0, 0, 0, 0))
     out.alpha_composite(src, (MARGIN, 0))
 
+    draw_sign(out)
     draw_c_button(out, C_CX + MARGIN, C_CY)
     draw_tile(out, (MARGIN - TILE) // 2, TILE_Y, "GL")
     draw_tile(out, out.width - (MARGIN - TILE) // 2 - TILE, TILE_Y, "GR")
 
     dst = os.path.join(SRC, "NSwitchPro_base.png")
-    out.save(dst)
+    save(out, dst)
     print(f"  wrote base {out.size} -> {dst}")
 
     make_tile_sprite(os.path.join(SRC, "NSwitchPro_GripTile.png"))

@@ -106,6 +106,126 @@ namespace PadForge.Tests
             Assert.True(img.IsFrozen);
         }
 
+        // ── A photo stands the way its file says ─────────────────────────
+
+        private static readonly Color[] s_corners = { Colors.Red, Colors.Lime, Colors.Blue, Colors.Yellow };
+
+        /// <summary>A photo of 64 by 32 with a red, a green, a blue and a
+        /// yellow quarter, as a camera saves it that was held another way.
+        /// The EXIF standard numbers in tag 274 on which sides of the photo
+        /// the first row and the first column of the file lie.</summary>
+        internal static byte[] Photo(int turn)
+        {
+            bool onItsSide = turn >= 5;
+            int width = onItsSide ? 32 : 64, height = onItsSide ? 64 : 32;
+            var pixels = new byte[width * height * 4];
+            for (int row = 0; row < height; row++)
+                for (int column = 0; column < width; column++)
+                {
+                    int x = onItsSide ? row : column, y = onItsSide ? column : row;
+                    if (turn is 2 or 3 or 6 or 7) x = 63 - x;
+                    if (turn is 3 or 4 or 7 or 8) y = 31 - y;
+                    var color = s_corners[(y < 16 ? 0 : 2) + (x < 32 ? 0 : 1)];
+                    int i = (row * width + column) * 4;
+                    (pixels[i], pixels[i + 1], pixels[i + 2], pixels[i + 3]) = (color.B, color.G, color.R, 255);
+                }
+            var tags = new BitmapMetadata("jpg");
+            tags.SetQuery("/app1/ifd/{ushort=274}", (ushort)turn);
+            var encoder = new JpegBitmapEncoder { QualityLevel = 100 };
+            encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgr32, null, pixels, width * 4), null, tags, null));
+            using var buffer = new MemoryStream();
+            encoder.Save(buffer);
+            return buffer.ToArray();
+        }
+
+        /// <summary>The four corners of a picture, each by the quarter of
+        /// that photo whose color it has: 0123 is the photo upright.</summary>
+        internal static string CornersOf(BitmapSource picture)
+        {
+            var plain = new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0);
+            string said = string.Empty;
+            foreach (int y in new[] { 2, plain.PixelHeight - 3 })
+                foreach (int x in new[] { 2, plain.PixelWidth - 3 })
+                {
+                    var p = new byte[4];
+                    plain.CopyPixels(new System.Windows.Int32Rect(x, y, 1, 1), p, 4, 0);
+                    said += Array.FindIndex(s_corners, c => Math.Abs(c.R - p[2]) + Math.Abs(c.G - p[1]) + Math.Abs(c.B - p[0]) < 60);
+                }
+            return said;
+        }
+
+        /// <summary>WPF shows a photo the way its sensor saw it, so one taken
+        /// upright on a phone lay on its side (2026-12-31).</summary>
+        [Theory]
+        [InlineData(1, "0123")]
+        [InlineData(2, "1032")]
+        [InlineData(3, "3210")]
+        [InlineData(4, "2301")]
+        [InlineData(5, "0213")]
+        [InlineData(6, "1302")]
+        [InlineData(7, "3120")]
+        [InlineData(8, "2031")]
+        public void APhoto_StandsTheWayItsFileSays(int turn, string stored)
+        {
+            byte[] photo = Photo(turn);
+            using (var stream = new MemoryStream(photo))
+                Assert.Equal(stored, CornersOf(BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0]));
+
+            var own = BoundedBitmap.FromBytes(photo, 200, 200, scaleUp: false);
+            Assert.Equal((64, 32, "0123"), (own.PixelWidth, own.PixelHeight, CornersOf(own)));
+            var small = BoundedBitmap.FromBytes(photo, 32, 32);
+            Assert.Equal((32, 16, "0123"), (small.PixelWidth, small.PixelHeight, CornersOf(small)));
+            // A box that is higher than wide, which is for the photo upright.
+            var narrow = BoundedBitmap.FromBytes(photo, 24, 200, scaleUp: false);
+            Assert.Equal((24, 12, "0123"), (narrow.PixelWidth, narrow.PixelHeight, CornersOf(narrow)));
+        }
+
+        /// <summary>A file without the tag stays as it is, and so does one
+        /// with a number the standard does not have.</summary>
+        [Fact]
+        public void APictureThatSaysNothingOfATurn_StaysAsItIs()
+        {
+            var upright = BoundedBitmap.FromBytes(Photo(1), 200, 200, scaleUp: false);
+            var png = new PngBitmapEncoder();
+            png.Frames.Add(BitmapFrame.Create(upright));
+            using var buffer = new MemoryStream();
+            png.Save(buffer);
+            var plain = BoundedBitmap.FromBytes(buffer.ToArray(), 200, 200, scaleUp: false);
+            Assert.Equal((64, 32, "0123"), (plain.PixelWidth, plain.PixelHeight, CornersOf(plain)));
+            Assert.Equal("0123", CornersOf(BoundedBitmap.FromBytes(Photo(0), 200, 200, scaleUp: false)));
+        }
+
+        /// <summary>The pictures on a controller's own screen are decoded
+        /// without BoundedBitmap.</summary>
+        [Fact]
+        public void APhotoForAControllersScreen_StandsTheWayItsFileSays()
+            => AutomationViewsAuditTests.RunSta(() =>
+            {
+                // JPEG mixes the colors a little where two quarters meet.
+                static double Differs(byte[] a, byte[] b) => a.Zip(b).Count(p => p.First != p.Second) / (double)a.Length;
+
+                const PadForge.Engine.Flydigi.FlydigiScreenFit fill = PadForge.Engine.Flydigi.FlydigiScreenFit.Fill;
+                static byte[] Frame(int turn) => PadForge.Common.Input.Flydigi.FlydigiScreenPictures.FromBytes(Photo(turn), fill, 1, out _).Frames[0];
+                Assert.InRange(Differs(Frame(1), Frame(6)), 0, 0.1);
+                using (var stream = new MemoryStream(Photo(6)))
+                {
+                    var asStored = BitmapDecoder.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad).Frames[0];
+                    Assert.InRange(Differs(Frame(1), PadForge.Common.Input.Flydigi.FlydigiScreenPictures.FromBitmap(asStored, fill).Frames[0]), 0.4, 1);
+                }
+
+                string path = Path.Combine(Path.GetTempPath(), $"pf-audit-{Guid.NewGuid():N}.jpg");
+                try
+                {
+                    byte[] Screen(int turn)
+                    {
+                        File.WriteAllBytes(path, Photo(turn));
+                        return PadForge.Services.DreamcastScreenService.ImportPicture(path);
+                    }
+                    Assert.InRange(Differs(Screen(1), Screen(6)), 0, 0.1);
+                }
+                finally { File.Delete(path); }
+            });
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static (BitmapSource Image, WeakReference Bytes) DecodeAndForget()
         {

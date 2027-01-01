@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Crystal",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2015. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#B4BAC0",
+    "back": "#DDDEE0",
+    "buttons": "#46474C",
+    "dpad": "#46474C",
+    "sticks": "#3D3E43",
+    "small": "#404146",
+    "bumpers": "#434449",
+    "triggers": "#46474C",
+    "signs": "#E3E8EB",
+    "arrows": "#D6DCE0",
+    "backsigns": "#9B9FA3",
+    "letterA": "#94AFDC",
+    "letterB": "#E57C83",
+    "letterX": "#C5A4CE",
+    "letterY": "#5EC5CC"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  }
+}

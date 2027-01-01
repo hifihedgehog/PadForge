@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Kingdom Hearts III",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, Square Enix and Disney, 2019. Kingdom Hearts is a mark of Disney, developed by Square Enix.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#111216",
+    "back": "#17191C",
+    "middle": "#191B1F",
+    "buttons": "#27292D",
+    "dpad": "#282A2F",
+    "sticks": "#24262A",
+    "bumpers": "#202125",
+    "triggers": "#202125",
+    "small": "#1F2125",
+    "guide": "#17181B",
+    "touchpad": "#212428",
+    "signs": "#7C7E83",
+    "arrows": "#55585F",
+    "backsigns": "#B9BABD",
+    "letters": "#DCDDDF"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "middle",
+      "touchpad"
+    ]
+  },
+  "signs": "signs.png",
+  "edition": true
+}

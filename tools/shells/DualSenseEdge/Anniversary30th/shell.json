@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSenseEdge",
+  "name": "30th Anniversary",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, PlayStation 30th Anniversary Collection (November 21, 2024). DualSense Edge, PlayStation, the PS sign and their marks belong to Sony Interactive Entertainment Inc.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#A1A5B0",
+    "back": "#A1A5B0",
+    "grips": "#9A9EA9",
+    "middle": "#58616B",
+    "touchpad": "#4A515A",
+    "buttons": "#2A3239",
+    "dpad": "#363D43",
+    "sticks": "#3F4347",
+    "bumpers": "#33383C",
+    "triggers": "#33383C",
+    "small": "#A3A7B2",
+    "guide": "#0C0C0E",
+    "backsigns": "#363C43",
+    "letterA": "#66ACF7",
+    "letterB": "#F2647E",
+    "letterX": "#F3B0EC",
+    "letterY": "#1BCDB7",
+    "mute": "#5E5E60"
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png",
+  "signs": "signs.png",
+  "edition": true
+}

@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Storm Gray",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Storm Gray Xbox Wireless Controller, sold for Xbox One from November 2016.",
+  "colors": {
+    "shell": "#54575C",
+    "back": "#2E2F34",
+    "middle": "#323337",
+    "bumpers": "#404247",
+    "triggers": "#36383C",
+    "sticks": "#37383C",
+    "dpad": "#2C2D31",
+    "buttons": "#363E42",
+    "letters": "#16191C",
+    "small": "#54575C",
+    "signs": "#1F2226",
+    "backsigns": "#1A1B1E",
+    "guide": "#3A3C41",
+    "grips": "#54575C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  }
+}

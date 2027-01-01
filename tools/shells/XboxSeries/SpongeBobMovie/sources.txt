@@ -1,0 +1,6 @@
+https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/66778309-C_Image-Buy-Box-0_2000x2000 : Microsoft Store, straight front, 2000 pixels
+https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/66778309-C_Body-Content-Tile_Controller-Detail-01_3000x1687 : Microsoft Store, upper half of the rear
+https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/66778309-C_Hero-0_Side_3000x1682:VP4-1399x726 : Microsoft Store, at an angle
+https://www.microsoft.com/en-us/d/xbox-wireless-controller-the-spongebob-movie-limited-edition/8mzbmmcjzph9 : product page
+https://news.xbox.com/en-us/2025/11/18/spongebob-movie-limited-edition-xbox-controllers/ : announcement
+How the art was made: the straight front was laid on the frame as a template, every place sorted to one of eight inks, the outlines smoothed at three times the size and filled with flat inks. Eyes, nose, teeth, mouth and spots under the buttons and sticks are drawn as curves. No pixel of the photo is in the picture.

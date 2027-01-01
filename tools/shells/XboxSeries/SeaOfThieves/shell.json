@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Sea of Thieves",
+  "author": "PadForge",
+  "credits": "Sea of Thieves Limited Edition controller for Xbox One (2018). Design and marks: Microsoft, Rare and Xbox.",
+  "colors": {
+    "shell": "#4A3854",
+    "grips": "#43334D",
+    "back": "#211E2B",
+    "middle": "#2A2433",
+    "bumpers": "#2C2636",
+    "triggers": "#332B3D",
+    "sticks": "#443850",
+    "dpad": "#4E425A",
+    "buttons": "#4A3D55",
+    "letters": "#45C592",
+    "small": "#3A3046",
+    "guide": "#2A2333",
+    "signs": "#1F1A26",
+    "backsigns": "#3A3644"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back",
+      "triggers",
+      "grips"
+    ]
+  },
+  "edition": true
+}

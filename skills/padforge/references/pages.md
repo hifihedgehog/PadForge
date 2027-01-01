@@ -918,6 +918,17 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Close: action, free. `dialog.action/ChatCommandsDialog/Common_Close`
 - Add: action, free. `dialog.action/ChatCommandsDialog/AddBtn/TwitchChat_AddButton`
 
+### ColorwayBuilderDialog
+
+- New Colorway: dialog, free. `dialog.dialog/ColorwayBuilderDialog/ColorwayBuilder_NewTitle`
+- Cancel: action, free. `dialog.action/ColorwayBuilderDialog/Common_Cancel`
+- Save As…: action, free. `dialog.action/ColorwayBuilderDialog/SaveAsButton/Profiles_SaveAs`
+- Save and Use: action, free. `dialog.action/ColorwayBuilderDialog/SaveAndUseButton/ColorwayBuilder_SaveAndUse`
+- Gloss: setting, free. `dialog/ColorwayBuilderDialog/RowsScroll/ColorwayBuilder_Gloss`
+- Save Template…: action, free. `dialog.action/ColorwayBuilderDialog/TemplateButton/ColorwayBuilder_SaveTemplate`
+- From a File…: action, free. `dialog.action/ColorwayBuilderDialog/LayoutFromFileButton/ThemeBuilder_FromFile`
+- No Picture: action, free. `dialog.action/ColorwayBuilderDialog/NoLayoutButton/ThemeBuilder_NoPicture`
+
 ### ConfirmDialog
 
 - ConfirmDialog: dialog, asks. `dialog.dialog/ConfirmDialog/==ConfirmDialog`

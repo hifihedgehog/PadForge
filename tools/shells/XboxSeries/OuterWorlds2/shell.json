@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "The Outer Worlds 2",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft and Obsidian Entertainment. Xbox Design Lab, October 2025.",
+  "gloss": 0.0,
+  "colors": {
+    "back": "#A0A0A2",
+    "grips": "#A0A0A2",
+    "middle": "#4A4A4C",
+    "bumpers": "#4A4A4C",
+    "triggers": "#5C5C5F",
+    "dpad": "#E9E9EA",
+    "sticks": "#B6DA14",
+    "small": "#E6E6E6",
+    "mark": "#39393B",
+    "guide": "#F4F4F4",
+    "signs": "#3C3C3E",
+    "backsigns": "#858587",
+    "buttons": "#F2F2F2",
+    "letters": "#8E9092"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  },
+  "edition": true
+}

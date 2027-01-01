@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Ghost Cipher",
+  "author": "PadForge",
+  "credits": "Design and marks of Microsoft. Xbox Wireless Controller, Ghost Cipher Special Edition.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#C9CACB",
+    "back": "#D3D4D5",
+    "middle": "#C3C6CA",
+    "bumpers": "#C6C9CD",
+    "triggers": "#A8946D",
+    "buttons": "#B7B9BA",
+    "letters": "#F3F4F4",
+    "dpad": "#9A8A6A",
+    "sticks": "#ABB0B4",
+    "small": "#B3B7BA",
+    "guide": "#C6CACD",
+    "mark": "#FDFEFE",
+    "signs": "#EEF1F2",
+    "backsigns": "#BDBEC0",
+    "grips": "#C4C5C7"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "layout": "layout.png"
+}

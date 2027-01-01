@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Rose Gold",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2019. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#B29190",
+    "back": "#EDDFE6",
+    "buttons": "#46474C",
+    "dpad": "#46474C",
+    "sticks": "#3D3E43",
+    "small": "#404146",
+    "bumpers": "#434449",
+    "triggers": "#46474C",
+    "signs": "#FFE2EA",
+    "backsigns": "#D9B0A8",
+    "letterA": "#94AFDC",
+    "letterB": "#E57C83",
+    "letterX": "#C5A4CE",
+    "letterY": "#5EC5CC",
+    "middle": "#CFB1AF"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

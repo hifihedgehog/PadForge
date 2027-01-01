@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Call of Duty: Black Ops III",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Call of Duty, Black Ops and the numeral III are marks of Activision. Sold in 2015.",
+  "colors": {
+    "lightstrip": "#242427",
+    "shell": "#676767",
+    "back": "#1D1D1F",
+    "buttons": "#2F3033",
+    "dpad": "#FA7A1E",
+    "sticks": "#F08024",
+    "bumpers": "#333438",
+    "triggers": "#333438",
+    "small": "#333437",
+    "touchpad": "#242427",
+    "signs": "#B4B4B4",
+    "arrows": "#FF861B",
+    "backsigns": "#77777A",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "edition": true
+}

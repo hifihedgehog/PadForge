@@ -524,6 +524,10 @@ namespace PadForge.Tests
             Assert.Equal(9, shape.Cover.Length);
             Assert.Equal(new Point3D(-3, -3, -1), shape.Cover[0]);
             Assert.Equal(new Point3D(0, 0, -2), shape.Cover[3]);
+            // A mesh of the button's own is no cover for it either where the
+            // scene draws it a second time.
+            var again = Group(button.Children.ToArray());
+            Assert.Equal(shape.Cover, ControllerModelPickBox.Read(Group(again, near, far, numbered, Group(button, rider)), new[] { button, rider }).Cover);
 
             // A triangle in the button's own plane, sharing its edge, does
             // not hide the edge: it is no nearer than the edge is.
@@ -713,6 +717,7 @@ namespace PadForge.Tests
                     return;
                 }
                 if (part is not GeometryModel3D { Geometry: MeshGeometry3D mesh } drawn) return;
+                if (parts.Any(ours => ours.Children.Contains(drawn))) return;
                 Material wears = worn ?? drawn.Material;
                 if (wears == null || ControllerModelPickBox.IsSeeThrough(wears)) return;
                 Point3DCollection positions = mesh.Positions;

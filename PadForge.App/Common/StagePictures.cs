@@ -94,7 +94,7 @@ namespace PadForge.Common
             if (SameController.TryGetValue((vendorId, productId), out string same))
             {
                 var (folder, family) = HMaestroProfileCatalog.ResolveAssetFolders(same, VirtualControllerType.Xbox, out bool own);
-                if (own) return (folder, family);
+                if (own) return (folder, StillFamily(family, same));
             }
             foreach (var preset in HMaestroProfileCatalog.AllProfiles)
             {
@@ -107,7 +107,7 @@ namespace PadForge.Common
                     continue;
                 }
                 var (folder, family) = HMaestroProfileCatalog.ResolveAssetFolders(preset.Id, VirtualControllerType.Xbox, out bool own);
-                if (own) return (folder, family);
+                if (own) return (folder, StillFamily(family, preset.Id));
             }
             return (null, null);
         }
@@ -142,10 +142,29 @@ namespace PadForge.Common
         {
             if (!HasBody(profileId, type)) return (null, null);
             var (_, family) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
-            return (family, ControllerStill.FinishFor(family, finishOf?.Invoke(family)));
+            string finish = ControllerStill.FinishFor(family, finishOf?.Invoke(family));
+            return (StillFamily(family, profileId), finish);
         }
 
-        private static readonly ConcurrentDictionary<(string, string), (ImageSource Color, ImageSource Gray, StillMark[] Marks, StillMark[] MarksWithoutExtras, LiveModel Live)> s_stills = new();
+        /// <summary>The family a preset's still is kept under. The first
+        /// Switch Pro Controller wears the Switch 2 Pro's model with a print
+        /// of its own, so it has a still of its own.</summary>
+        private static string StillFamily(string family, string profileId)
+            => family == "Switch2Pro" && !ControllerModelBase.HasExtraControls(family, profileId) ? "SwitchPro" : family;
+
+        /// <summary>A still, and the model it was drawn from. A model in a
+        /// finish of its own is kept (<paramref name="Live"/>). One in a
+        /// shell is lent (<paramref name="Lent"/>): its pictures take some
+        /// 40 MB, there are shells without number, and so it lasts only as
+        /// long as a card shows it.</summary>
+        private readonly record struct Still(ImageSource Color, ImageSource Gray, StillMark[] Marks, StillMark[] MarksWithoutExtras,
+            LiveModel Live, WeakReference<LiveModel> Lent)
+        {
+            internal LiveModel Model => Live ?? (Lent != null && Lent.TryGetTarget(out var lent) ? lent : null);
+            internal bool IsModelLetGo => Lent != null && !Lent.TryGetTarget(out _);
+        }
+
+        private static readonly ConcurrentDictionary<(string, string), Still> s_stills = new();
 
         /// <summary>What draws a model's still. A test puts its own here.</summary>
         internal static Func<string, string, BitmapSource> DrawStill = ControllerStill.Render;
@@ -176,22 +195,35 @@ namespace PadForge.Common
 
         /// <summary>The model a still was drawn from, frozen, for a card to
         /// show moving (<see cref="LiveModel"/>), or null: for a still not
-        /// made yet, and for a model whose parts could not be frozen.</summary>
+        /// made yet, for a model whose parts could not be frozen, and for one
+        /// that was let go (<see cref="IsModelLetGo"/>).</summary>
         internal static LiveModel LiveModelFor(string family, string finish)
-            => s_stills.TryGetValue((family, finish ?? string.Empty), out var still) ? still.Live : null;
+            => s_stills.TryGetValue((family, finish ?? string.Empty), out var still) ? still.Model : null;
+
+        /// <summary>Whether a still stands whose model was let go, since no
+        /// card showed it any longer. <see cref="MakeStill"/> makes both
+        /// again.</summary>
+        internal static bool IsModelLetGo(string family, string finish)
+            => s_stills.TryGetValue((family, finish ?? string.Empty), out var still) && still.IsModelLetGo;
 
         /// <summary>Makes a model's still: draws the model, cuts the
         /// picture to the controller, fits it to the stage and makes its
-        /// gray copy, once for each model and finish. A model takes up to
+        /// gray copy, once for each model and finish, and again for a card
+        /// that asks for a model that was let go. A model takes up to
         /// a second and a half to draw, so the interface asks through
-        /// <see cref="MakeStillOnAWorker"/>.</summary>
-        internal static void MakeStill(string family, string finish)
+        /// <see cref="MakeStillOnAWorker"/>. Returns the live model it made,
+        /// which whoever asked holds until the cards have it, or
+        /// null.</summary>
+        internal static LiveModel MakeStill(string family, string finish)
         {
             var key = (family, finish ?? string.Empty);
-            if (s_stills.ContainsKey(key)) return;
+            if (s_stills.TryGetValue(key, out var stands) && !stands.IsModelLetGo) return null;
             BitmapSource fit = null;
             StillMark[] marks = StillMarks.None, withoutExtras = StillMarks.None;
             LiveModel live = null;
+            // The first Switch Pro Controller wears the Switch 2 Pro's shells.
+            string wears = family == "SwitchPro" ? "Switch2Pro" : family;
+            var file = Shells.ShellCatalog.IsUserId(finish) ? Shells.ShellCatalog.Find(wears, finish) : null;
             try
             {
                 BitmapSource drawn = DrawStill(family, finish);
@@ -211,7 +243,15 @@ namespace PadForge.Common
             {
                 System.Diagnostics.Debug.WriteLine("[StagePictures] no still of " + family + ": " + error.Message);
             }
-            s_stills[key] = (fit, MakeGray(fit), marks, withoutExtras, live);
+            // The user saved the shell's file again while it was drawn. The
+            // card asks again and gets the new one.
+            if (file != null && !ReferenceEquals(file, Shells.ShellCatalog.Find(wears, finish))) return null;
+            // A model that could be drawn once and now cannot leaves the card
+            // its still.
+            if (fit == null && stands.Color != null) s_stills[key] = stands with { Lent = null };
+            else if (live is { WearsShell: true }) s_stills[key] = new Still(fit, MakeGray(fit), marks, withoutExtras, null, new WeakReference<LiveModel>(live));
+            else s_stills[key] = new Still(fit, MakeGray(fit), marks, withoutExtras, live, null);
+            return live;
         }
 
         /// <summary>Makes a model's still on a thread of its own and then
@@ -220,26 +260,40 @@ namespace PadForge.Common
         /// to that thread or is frozen: a model reads its meshes and its
         /// textures from the program itself, and what it reads of the
         /// theme is a color and a frozen brush. The still is frozen, so any
-        /// thread may show it.</summary>
+        /// thread may show it. <paramref name="made"/> gives the cards their
+        /// pictures, and the live model is held until it has.</summary>
         internal static void MakeStillOnAWorker(string family, string finish, Dispatcher tell, Action made)
         {
             var worker = new Thread(() =>
             {
+                LiveModel live = null;
                 try
                 {
-                    MakeStill(family, finish);
+                    live = MakeStill(family, finish);
                 }
                 finally
                 {
                     // The drawing gave this thread a dispatcher, which
                     // ends with it.
                     Dispatcher.CurrentDispatcher.InvokeShutdown();
-                    tell.BeginInvoke(DispatcherPriority.Background, made);
+                    tell.BeginInvoke(DispatcherPriority.Background, () =>
+                    {
+                        made();
+                        GC.KeepAlive(live);
+                    });
                 }
             })
             { IsBackground = true, Name = "PadForge stills", Priority = ThreadPriority.BelowNormal };
             worker.SetApartmentState(ApartmentState.STA);
             worker.Start();
+        }
+
+        /// <summary>Forgets the stills of the user's shell files, one of
+        /// which changed.</summary>
+        internal static void ForgetUserShells()
+        {
+            foreach (var key in s_stills.Keys)
+                if (Shells.ShellCatalog.IsUserId(key.Item2)) s_stills.TryRemove(key, out _);
         }
 
         /// <summary>Forgets every still, for a test.</summary>

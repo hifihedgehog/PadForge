@@ -448,12 +448,15 @@ namespace PadForge.Views.Controls
                 is Wpf.Ui.Appearance.SystemTheme.Dark or Wpf.Ui.Appearance.SystemTheme.CapturedMotion or Wpf.Ui.Appearance.SystemTheme.Glow,
         };
 
-        internal static string SafeFileName(string name)
+        /// <summary>A name as the name of a file, without the characters
+        /// Windows refuses. <paramref name="standIn"/> takes its place when
+        /// nothing is left of it.</summary>
+        internal static string SafeFileName(string name, string standIn = "Theme")
         {
-            if (string.IsNullOrWhiteSpace(name)) return "Theme";
+            if (string.IsNullOrWhiteSpace(name)) return standIn;
             var invalid = Path.GetInvalidFileNameChars();
             string safe = new string(name.Select(c => Array.IndexOf(invalid, c) >= 0 ? ' ' : c).ToArray()).Trim().TrimEnd('.');
-            return safe.Length == 0 ? "Theme" : safe;
+            return safe.Length == 0 ? standIn : safe;
         }
     }
 }

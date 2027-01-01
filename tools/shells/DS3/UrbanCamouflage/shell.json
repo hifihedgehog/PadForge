@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Urban Camouflage",
+  "author": "PadForge",
+  "credits": "A camouflage design of the DualShock 3. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#8E8B80",
+    "back": "#8E8B80",
+    "signs": "#C9CBD0",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

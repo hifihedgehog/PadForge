@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace PadForge.Common
@@ -28,6 +29,12 @@ namespace PadForge.Common
     /// BitmapImage built on a stream keeps that stream, and the stream keeps
     /// the picture's encoded bytes, for as long as the image lives. A cached
     /// icon held its whole file that way.</para>
+    ///
+    /// <para>A phone or a camera saves a photo the way its sensor saw it and
+    /// writes beside it how the photo is turned. WPF leaves that to the
+    /// program, so a photo taken upright lay on its side. It is turned here,
+    /// and <see cref="Upright"/> does the same for whoever decodes a picture
+    /// without this class.</para>
     /// </summary>
     internal static class BoundedBitmap
     {
@@ -46,6 +53,7 @@ namespace PadForge.Common
             try
             {
                 long width, height;
+                int turn;
                 using (var header = new MemoryStream(bytes, writable: false))
                 {
                     var frames = BitmapDecoder.Create(header, BitmapCreateOptions.DelayCreation,
@@ -53,8 +61,12 @@ namespace PadForge.Common
                     if (frames.Count == 0) return null;
                     width = frames[0].PixelWidth;
                     height = frames[0].PixelHeight;
+                    turn = TurnOf(frames[0]);
                 }
                 if (width <= 0 || height <= 0 || width > maxSide || height > maxSide) return null;
+                // The box is for the picture as it stands upright.
+                bool onItsSide = turn >= 5;
+                if (onItsSide) (width, height) = (height, width);
                 if (!scaleUp && width <= maxWidth && height <= maxHeight)
                 {
                     maxWidth = (int)width;
@@ -81,31 +93,66 @@ namespace PadForge.Common
                     img.BeginInit();
                     img.StreamSource = stream;
                     img.CacheOption = BitmapCacheOption.OnLoad;
-                    img.DecodePixelWidth = (int)decodeWidth;
-                    img.DecodePixelHeight = (int)decodeHeight;
+                    img.DecodePixelWidth = (int)(onItsSide ? decodeHeight : decodeWidth);
+                    img.DecodePixelHeight = (int)(onItsSide ? decodeWidth : decodeHeight);
                     img.EndInit();
                 }
 
-                int stride = (img.PixelWidth * img.Format.BitsPerPixel + 7) / 8;
-                var pixels = new byte[(long)stride * img.PixelHeight];
-                img.CopyPixels(pixels, stride, 0);
-                var copy = BitmapSource.Create(img.PixelWidth, img.PixelHeight, img.DpiX, img.DpiY,
-                    img.Format, img.Palette, pixels, stride);
+                var upright = Turned(img, turn);
+                int stride = (upright.PixelWidth * upright.Format.BitsPerPixel + 7) / 8;
+                var pixels = new byte[(long)stride * upright.PixelHeight];
+                upright.CopyPixels(pixels, stride, 0);
+                var copy = BitmapSource.Create(upright.PixelWidth, upright.PixelHeight, upright.DpiX, upright.DpiY,
+                    upright.Format, upright.Palette, pixels, stride);
                 copy.Freeze();
                 return copy;
             }
-            // FileFormatException is what WPF raises for a truncated or corrupt
-            // picture, OverflowException what it raised for a decode size past
-            // its limit, OutOfMemoryException what it makes of WIC's own
-            // out-of-memory result, and COMException (an ExternalException) what
-            // it makes of a WIC result it has no mapping for.
-            catch (Exception ex) when (ex is IOException or NotSupportedException
+            catch (Exception ex) when (IsOfThePicture(ex)) { return null; }
+        }
+
+        /// <summary>A picture a caller decoded itself, turned the way the
+        /// file says it stands. One that stands upright comes back as it is.
+        /// Ask while the stream behind it is open.</summary>
+        internal static BitmapSource Upright(BitmapFrame frame) => Turned(frame, TurnOf(frame));
+
+        /// <summary>How a photo is turned and mirrored in its file, as the
+        /// EXIF tag 274 numbers it from 1 to 8. 1 is upright, and so is a
+        /// picture without the tag or with one that cannot be read.</summary>
+        private static int TurnOf(BitmapFrame frame)
+        {
+            try
+            {
+                return (frame.Metadata as BitmapMetadata)?.GetQuery("System.Photo.Orientation") is ushort turn and >= 1 and <= 8 ? turn : 1;
+            }
+            catch (Exception ex) when (IsOfThePicture(ex)) { return 1; }
+        }
+
+        private static BitmapSource Turned(BitmapSource picture, int turn)
+        {
+            if (turn == 1) return picture;
+            var upright = turn switch
+            {
+                2 => new Matrix(-1, 0, 0, 1, 0, 0),
+                3 => new Matrix(-1, 0, 0, -1, 0, 0),
+                4 => new Matrix(1, 0, 0, -1, 0, 0),
+                5 => new Matrix(0, 1, 1, 0, 0, 0),
+                6 => new Matrix(0, 1, -1, 0, 0, 0),
+                7 => new Matrix(0, -1, -1, 0, 0, 0),
+                _ => new Matrix(0, -1, 1, 0, 0, 0),
+            };
+            return new TransformedBitmap(picture, new MatrixTransform(upright));
+        }
+
+        /// <summary>Whether a picture that is none, or a broken one, can be
+        /// the reason. FileFormatException is what WPF raises for a truncated
+        /// or corrupt picture, OverflowException what it raised for a decode
+        /// size past its limit, OutOfMemoryException what it makes of WIC's own
+        /// out-of-memory result, and COMException (an ExternalException) what it
+        /// makes of a WIC result it has no mapping for.</summary>
+        private static bool IsOfThePicture(Exception ex)
+            => ex is IOException or NotSupportedException
                 or ArgumentException or InvalidOperationException or FileFormatException
                 or OverflowException or OutOfMemoryException
-                or System.Runtime.InteropServices.ExternalException)
-            {
-                return null;
-            }
-        }
+                or System.Runtime.InteropServices.ExternalException;
     }
 }

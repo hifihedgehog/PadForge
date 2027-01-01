@@ -1,0 +1,76 @@
+<UserControl x:Class="PadForge.Views.Controls.ColorwaySideEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:strings="clr-namespace:PadForge.Resources.Strings"
+             xmlns:common="clr-namespace:PadForge.Common"
+             xmlns:reset="clr-namespace:PadForge.Controls"
+             xmlns:controls="clr-namespace:PadForge.Controls"
+             common:Reach.Class="Free">
+    <!-- The picture of one side in the colorway builder: which file, how
+         large, where, how far turned, and the parts it covers. The styles
+         are the dialog's own, which it finds once it stands in one. -->
+    <StackPanel>
+        <TextBlock x:Name="Head" Style="{DynamicResource DialogHead3}"
+                   ToolTip="{Binding ColorwayBuilder_PictureTip, Source={x:Static strings:Strings.Instance}}"/>
+        <controls:FlexLinePanel Gap="8" LineGap="8" MinLineHeight="30">
+            <Button x:Name="FromFileButton" Style="{DynamicResource DialogSmallQuietButton}"
+                    Content="{Binding ThemeBuilder_FromFile, Source={x:Static strings:Strings.Instance}}"
+                    Click="FromFile_Click"/>
+            <Button x:Name="NoPictureButton" Style="{DynamicResource DialogSmallQuietButton}"
+                    Content="{Binding ThemeBuilder_NoPicture, Source={x:Static strings:Strings.Instance}}"
+                    Click="NoPicture_Click"/>
+        </controls:FlexLinePanel>
+        <TextBlock x:Name="NoneNote" Style="{DynamicResource DialogNote}" Margin="0,8,0,0"
+                   Text="{Binding Extras_Crosshair_NoPictureChosen, Source={x:Static strings:Strings.Instance}}"/>
+        <StackPanel x:Name="PlacePanel" Visibility="Collapsed" Margin="0,4,0,0">
+            <controls:SettingRow MinHeight="38">
+                <TextBlock Style="{DynamicResource DialogLabel}" Text="{Binding Extras_Crosshair_PictureSize, Source={x:Static strings:Strings.Instance}}"/>
+                <Slider x:Name="SizeSlider" Minimum="10" Maximum="400" Value="100" SmallChange="1" LargeChange="10"
+                        controls:SettingRow.Fills="True" ValueChanged="Place_ValueChanged"
+                        AutomationProperties.Name="{Binding Extras_Crosshair_PictureSize, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBox Style="{DynamicResource DialogValueEdit}" MinWidth="42" Text="{Binding Value, ElementName=SizeSlider, StringFormat=F0, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding Extras_Crosshair_PictureSize, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Style="{DynamicResource DialogUnit}" MinWidth="12" Text="%"/>
+                <reset:SettingResetButton Click="ResetSetting_Click" Tag="Size" SettingLabel="{Binding Extras_Crosshair_PictureSize, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_ColorwaySize_59201"/>
+            </controls:SettingRow>
+            <controls:SettingRow MinHeight="38">
+                <TextBlock Style="{DynamicResource DialogLabel}" Text="{Binding Extras_Crosshair_OffsetX, Source={x:Static strings:Strings.Instance}}"/>
+                <Slider x:Name="AcrossSlider" Minimum="-100" Maximum="100" Value="0" SmallChange="1" LargeChange="10"
+                        controls:SettingRow.Fills="True" ValueChanged="Place_ValueChanged"
+                        AutomationProperties.Name="{Binding Extras_Crosshair_OffsetX, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBox Style="{DynamicResource DialogValueEdit}" MinWidth="42" Text="{Binding Value, ElementName=AcrossSlider, StringFormat=F0, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding Extras_Crosshair_OffsetX, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Style="{DynamicResource DialogUnit}" MinWidth="12" Text="%"/>
+                <reset:SettingResetButton Click="ResetSetting_Click" Tag="Across" SettingLabel="{Binding Extras_Crosshair_OffsetX, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_ColorwayAcross_59202"/>
+            </controls:SettingRow>
+            <controls:SettingRow MinHeight="38">
+                <TextBlock Style="{DynamicResource DialogLabel}" Text="{Binding Extras_Crosshair_OffsetY, Source={x:Static strings:Strings.Instance}}"/>
+                <Slider x:Name="DownSlider" Minimum="-100" Maximum="100" Value="0" SmallChange="1" LargeChange="10"
+                        controls:SettingRow.Fills="True" ValueChanged="Place_ValueChanged"
+                        AutomationProperties.Name="{Binding Extras_Crosshair_OffsetY, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBox Style="{DynamicResource DialogValueEdit}" MinWidth="42" Text="{Binding Value, ElementName=DownSlider, StringFormat=F0, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding Extras_Crosshair_OffsetY, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Style="{DynamicResource DialogUnit}" MinWidth="12" Text="%"/>
+                <reset:SettingResetButton Click="ResetSetting_Click" Tag="Down" SettingLabel="{Binding Extras_Crosshair_OffsetY, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_ColorwayDown_59203"/>
+            </controls:SettingRow>
+            <controls:SettingRow MinHeight="38">
+                <TextBlock Style="{DynamicResource DialogLabel}" Text="{Binding Extras_Crosshair_Rotation, Source={x:Static strings:Strings.Instance}}"/>
+                <Slider x:Name="TurnSlider" Minimum="-180" Maximum="180" Value="0" SmallChange="1" LargeChange="15"
+                        controls:SettingRow.Fills="True" ValueChanged="Place_ValueChanged"
+                        AutomationProperties.Name="{Binding Extras_Crosshair_Rotation, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBox Style="{DynamicResource DialogValueEdit}" MinWidth="42" Text="{Binding Value, ElementName=TurnSlider, StringFormat=F0, UpdateSourceTrigger=LostFocus}"
+                         AutomationProperties.Name="{Binding Extras_Crosshair_Rotation, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Style="{DynamicResource DialogUnit}" MinWidth="12" Text="°"/>
+                <reset:SettingResetButton Click="ResetSetting_Click" Tag="Turn" SettingLabel="{Binding Extras_Crosshair_Rotation, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_ColorwayTurn_59204"/>
+            </controls:SettingRow>
+            <DockPanel Margin="0,6,0,0" KeyboardNavigation.TabNavigation="Local">
+                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" VerticalAlignment="Top" Click="ResetSetting_Click" Tag="Covers" SettingLabel="{Binding ColorwayBuilder_Covers, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_ColorwayCovers_59205"/>
+                <StackPanel KeyboardNavigation.TabIndex="0" KeyboardNavigation.TabNavigation="Local">
+                    <TextBlock Style="{DynamicResource DialogLabel}" Width="Auto" HorizontalAlignment="Left"
+                               Text="{Binding ColorwayBuilder_Covers, Source={x:Static strings:Strings.Instance}}"/>
+                    <WrapPanel x:Name="CoverBoxes" Margin="0,6,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

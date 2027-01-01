@@ -1,0 +1,33 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Blue Camouflage",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment, 2018",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#7690A4",
+    "middle": "#7690A4",
+    "arrows": "#59646F",
+    "back": "#4D6F8A",
+    "buttons": "#3D3E43",
+    "dpad": "#3D3E43",
+    "sticks": "#3D3E43",
+    "bumpers": "#3D3E43",
+    "triggers": "#3D3E43",
+    "small": "#3D3E43",
+    "signs": "#323D47",
+    "backsigns": "#3B566D",
+    "letterY": "#1FC3CB",
+    "letterB": "#F67C81",
+    "letterA": "#8EB3DD",
+    "letterX": "#CFA3CD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  }
+}

@@ -8,6 +8,7 @@
              xmlns:helix="clr-namespace:HelixToolkit.Wpf;assembly=HelixToolkit.Core.Wpf"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:strings="clr-namespace:PadForge.Resources.Strings"
+             xmlns:local="clr-namespace:PadForge.Views.Controls"
              xmlns:reset="clr-namespace:PadForge.Controls">
 
     <Grid>
@@ -56,33 +57,41 @@
         <!-- Annotation toggle + Reset View. Tag glyph (E8EC), not the
              info glyph: info is the About/help vocabulary, this button
              puts labels on the model (#175 item 6). -->
-        <StackPanel x:Name="CornerTools" Orientation="Horizontal" HorizontalAlignment="Right"
-                    VerticalAlignment="Top" Margin="0,8,8,0">
-            <!-- Colorway picker: shown only when the current model family
-                 ships more than one appearance. Per virtual controller
-                 (persisted with the slot), so two VCs of the
-                 same family can wear different colorways. -->
-            <ComboBox x:Name="AppearancePicker"
-                      AutomationProperties.AutomationId="AppearancePicker"
-                      MinWidth="130"
-                      Margin="0,0,8,0"
-                      Visibility="Collapsed"
-                      ToolTip="{Binding Pad_Colorway, Source={x:Static strings:Strings.Instance}}"
-                      SelectionChanged="AppearancePicker_SelectionChanged" />
-            <reset:SettingResetButton Click="ResetAppearance_Click" Tag="" Visibility="{Binding Visibility, ElementName=AppearancePicker}" IsEnabled="{Binding IsEnabled, ElementName=AppearancePicker}" SettingLabel="{Binding Pad_Colorway, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_AppearancePicker_65" Margin="4,0,8,0"/>
-            <ui:Button x:Name="AnnotationToggleButton"
-                       AutomationProperties.AutomationId="AnnotationToggle"
-                       Style="{StaticResource EmberIconButton}"
-                       Margin="0,0,8,0"
-                       ToolTip="{Binding Pad_ToggleAnnotations, Source={x:Static strings:Strings.Instance}}"
-                       Click="AnnotationToggle_Click">
-                <reset:GlyphText x:Name="AnnotationToggleGlyph" FontFamily="Segoe MDL2 Assets"
-                           FontSize="14" Text="&#xE8EC;"/>
-            </ui:Button>
-            <Button x:Name="ResetViewButton"
-                    Content="{Binding Pad_ResetView, Source={x:Static strings:Strings.Instance}}"
-                    Padding="8,4"
-                    Click="ResetView_Click" />
+        <StackPanel x:Name="CornerTools" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,8,0">
+            <StackPanel x:Name="CornerButtons" Orientation="Horizontal" HorizontalAlignment="Right">
+                <!-- Colorway picker: PadForge's own colorways of the controller
+                     and the files the user added for it, with what can be done
+                     with them in the menu beside it. Per virtual controller
+                     (saved with the slot), so two of the same family can wear
+                     different colorways. -->
+                <ComboBox x:Name="AppearancePicker"
+                          AutomationProperties.AutomationId="AppearancePicker"
+                          MinWidth="130"
+                          Margin="0,0,8,0"
+                          MaxWidth="240"
+                          Visibility="Collapsed"
+                          AutomationProperties.Name="{Binding Pad_Colorway, Source={x:Static strings:Strings.Instance}}"
+                          ToolTip="{Binding Pad_Colorway, Source={x:Static strings:Strings.Instance}}" />
+                <reset:SettingResetButton Click="ResetAppearance_Click" Tag="" Visibility="{Binding Visibility, ElementName=AppearancePicker}" IsEnabled="{Binding IsEnabled, ElementName=AppearancePicker}" SettingLabel="{Binding Pad_Colorway, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_AppearancePicker_65" Margin="4,0,8,0"/>
+                <local:ColorwayMenu x:Name="Colorways" Margin="0,0,8,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                <ui:Button x:Name="AnnotationToggleButton"
+                           AutomationProperties.AutomationId="AnnotationToggle"
+                           Style="{StaticResource EmberIconButton}"
+                           Margin="0,0,8,0"
+                           ToolTip="{Binding Pad_ToggleAnnotations, Source={x:Static strings:Strings.Instance}}"
+                           Click="AnnotationToggle_Click">
+                    <reset:GlyphText x:Name="AnnotationToggleGlyph" FontFamily="Segoe MDL2 Assets"
+                               FontSize="14" Text="&#xE8EC;"/>
+                </ui:Button>
+                <Button x:Name="ResetViewButton"
+                        Content="{Binding Pad_ResetView, Source={x:Static strings:Strings.Instance}}"
+                        Padding="8,4"
+                        Click="ResetView_Click" />
+            </StackPanel>
+            <!-- Why the picked colorway is not the one that shows. -->
+            <TextBlock x:Name="ColorwayNote" FontSize="12" Margin="0,6,0,0" MaxWidth="340" HorizontalAlignment="Right"
+                       TextAlignment="Right" TextWrapping="Wrap" Visibility="Collapsed"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
         </StackPanel>
     </Grid>
 </UserControl>

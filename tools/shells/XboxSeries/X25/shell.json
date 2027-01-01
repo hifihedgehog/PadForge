@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "X25",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. X25 Special Edition for 25 years of Xbox, October 2026.",
+  "gloss": 0.1,
+  "colors": {
+    "back": "#4A6826",
+    "grips": "#4A6826",
+    "middle": "#1B1B1D",
+    "mark": "#26272A",
+    "guide": "#B4F01E",
+    "letterA": "#1D3D08",
+    "letterB": "#5E1408",
+    "letterX": "#142A72",
+    "letterY": "#7C4708",
+    "signs": "#A9ABAD",
+    "backsigns": "#3B5A1A"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "layout": "layout.png",
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "edition": true
+}

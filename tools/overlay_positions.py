@@ -2251,8 +2251,9 @@ SC2_BODY = (0x35, 0x2E, 0x23)      # BGR
 SC2_RECESS = (0x59, 0x51, 0x46)
 SC2_SURFACE = (0x6D, 0x65, 0x5D)
 SC2_DISC = (0x1E, 0x1E, 0x21)
-SC2_GLYPH = {"Y": (0x33, 0xDB, 0xEC), "X": (0xD0, 0x94, 0x40),
-             "B": (0x42, 0x42, 0xD0), "A": (0x4E, 0xDB, 0x3C)}
+# The real 2026 pad prints every sign in one light gray, its letters
+# included, so nothing here takes the 2015 pad's letter colors.
+SC2_GLYPH = (0xFF, 0xFF, 0xFF)
 
 SC2_SUPERSAMPLE = 4
 SC2_DPI = 468
@@ -2423,10 +2424,10 @@ def _sc2_fill(gray, lab, stats, cent, body, named):
     shell and the drawing stops at the silhouette, so they label as
     background; they are recovered as background inside the convex hull
     of the ink, restricted to the top of the sheet so the notch between
-    the grips is not filled. The ABXY glyphs and the Steam logo are
-    stroked outlines rather than filled shapes, so their interiors are
-    painted after the discs, with the enclosed counters of A and B put
-    back to the disc color.
+    the grips is not filled. The ABXY glyphs, the Steam logo, the View and
+    Menu icons and the three dots are stroked outlines rather than filled
+    shapes, so their interiors are painted after the buttons, with the
+    enclosed counters of A and B put back to the disc color.
     """
     h, w = gray.shape
     ink = gray <= 128
@@ -2475,8 +2476,8 @@ def _sc2_fill(gray, lab, stats, cent, body, named):
         elif name in disc:
             paint(lab == i, SC2_DISC)
 
-    # Glyph interiors, painted after their discs.
-    for name in disc:
+    # Glyph interiors, painted after their buttons.
+    for name in sorted(disc | {"ButtonBack", "ButtonStart", "ButtonQuickAccess"}):
         if name not in named:
             continue
         d = named[name]
@@ -2489,16 +2490,15 @@ def _sc2_fill(gray, lab, stats, cent, body, named):
             continue
         if name == "ButtonGuide":
             for k in kids:
-                paint(lab == k, (0xFF, 0xFF, 0xFF))
+                paint(lab == k, SC2_GLYPH)
             continue
-        color = SC2_GLYPH[name[-1]]
         kids.sort(key=lambda i: -stats[i][4])
         outer = []
         for k in kids:
             x, y, ww, hh, _ = stats[k]
             nested = any(x >= ox and y >= oy and x + ww <= ox + ow and y + hh <= oy + oh
                          for ox, oy, ow, oh in outer)
-            paint(lab == k, SC2_DISC if nested else color)
+            paint(lab == k, (SC2_DISC if name in disc else SC2_RECESS) if nested else SC2_GLYPH)
             if not nested:
                 outer.append((x, y, ww, hh))
 

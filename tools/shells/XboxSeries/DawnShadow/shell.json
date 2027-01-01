@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Dawn Shadow",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Dawn Shadow Special Edition Xbox Wireless Controller, sold for Xbox One from October 2016.",
+  "colors": {
+    "shell": "#C01E78",
+    "grips": "#C01E78",
+    "back": "#232526",
+    "middle": "#1E1F20",
+    "bumpers": "#1E1F20",
+    "triggers": "#232425",
+    "sticks": "#2B2B2C",
+    "dpad": "#161617",
+    "buttons": "#151516",
+    "letters": "#E0609B",
+    "small": "#1D1D1F",
+    "signs": "#C85A8E",
+    "backsigns": "#131415",
+    "guide": "#1D1D1E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

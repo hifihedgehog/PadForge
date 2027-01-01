@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "The SpongeBob Movie",
+  "author": "PadForge",
+  "credits": "Design by Microsoft with Paramount Pictures and Nickelodeon for the film of 2025. SpongeBob SquarePants is a mark of Viacom.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#F4DB64",
+    "back": "#F1F1F1",
+    "grips": "#F4DB64",
+    "middle": "#BDEDEC",
+    "bumpers": "#BDEDEC",
+    "triggers": "#8FD6D4",
+    "sticks": "#FFCF2B",
+    "dpad": "#EE7B2B",
+    "buttons": "#161617",
+    "letters": "#5C5C5F",
+    "small": "#F6F6F6",
+    "guide": "#B9F0EE",
+    "mark": "#141414",
+    "signs": "#A3A3A5",
+    "backsigns": "#D6D6D6"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

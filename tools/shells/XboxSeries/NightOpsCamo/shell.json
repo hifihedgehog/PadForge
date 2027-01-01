@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Night Ops Camo",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Night Ops Camo Special Edition, sold for Xbox One from October 2019.",
+  "colors": {
+    "shell": "#3E3F41",
+    "grips": "#3E3F41",
+    "back": "#161617",
+    "middle": "#171718",
+    "bumpers": "#171718",
+    "triggers": "#1A1A1B",
+    "sticks": "#1B1B1C",
+    "dpad": "#8A7D70",
+    "buttons": "#1C1C1D",
+    "letters": "#626264",
+    "small": "#1A1A1B",
+    "guide": "#8E8F91",
+    "signs": "#6A6A6C",
+    "backsigns": "#0D0D0E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

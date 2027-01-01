@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Dream Vapor (Design Lab)",
+  "author": "PadForge",
+  "credits": "The Dream Vapor top case of Xbox Design Lab (2024) with the parts of Microsoft's announcement photo. The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#BBA0B6",
+    "grips": "#2A2A2B",
+    "back": "#DFA05A",
+    "middle": "#E4659A",
+    "bumpers": "#E4659A",
+    "triggers": "#D8487F",
+    "sticks": "#DFA05A",
+    "dpad": "#D2AFC0",
+    "buttons": "#E6E4E5",
+    "letters": "#858386",
+    "small": "#E6E3E5",
+    "guide": "#EBD5DF",
+    "mark": "#FFFFFF",
+    "signs": "#9A999C",
+    "backsigns": "#C98C49"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

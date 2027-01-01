@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Sport Red",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Sport Red Special Edition, sold for Xbox One from March 2019.",
+  "colors": {
+    "shell": "#CB221B",
+    "grips": "#CB221B",
+    "back": "#4B111C",
+    "middle": "#C5211B",
+    "bumpers": "#C5211B",
+    "triggers": "#C5211B",
+    "sticks": "#6A1E1B",
+    "dpad": "#C22A20",
+    "buttons": "#40110F",
+    "letters": "#C23126",
+    "small": "#C0241D",
+    "guide": "#B4211B",
+    "signs": "#6B1613",
+    "backsigns": "#2F0A11"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

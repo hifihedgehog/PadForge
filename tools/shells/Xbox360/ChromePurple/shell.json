@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Chrome Purple",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360 Special Edition Chrome Series, 2014. Name and marks belong to Microsoft.",
+  "gloss": 0.6,
+  "colors": {
+    "shell": "#3D2349",
+    "back": "#262628",
+    "middle": "#141416",
+    "sticks": "#1C1C1E",
+    "dpad": "#D6D8DA",
+    "bumpers": "#18181A",
+    "triggers": "#262628",
+    "small": "#1A1A1C",
+    "signs": "#180326"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "dpad"
+    ]
+  }
+}

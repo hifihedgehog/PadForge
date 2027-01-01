@@ -1,0 +1,4 @@
+https://media.gamestop.com/i/gamestop/10069638-5807d49a  product photo from the front, 2000 wide
+https://cdn.consolevariations.com/1192/ps3-crimson-red-controller.webp  the same from another shop
+How the art was made: The colors follow measurements at fixed places of the photos and were adjusted by eye. The parts inside were drawn from shapes in millimeters after the photos (posts, ribs, motors, rubber mats, cable), the ground is a gradient from the curvature of the model. No photo pixel is in it. No photo of the rear was found, so it has the ground without parts.
+Second drawing of the parts inside: motors, screw posts, ribs and the mat under the pad were set again in millimeters on a grid laid over the photos.

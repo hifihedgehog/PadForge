@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Launch Team 2013",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Controller given to the Xbox One launch team, November 2013.",
+  "colors": {
+    "shell": "#D9DAD8",
+    "grips": "#D9DAD8",
+    "back": "#1D1D1E",
+    "middle": "#121213",
+    "bumpers": "#121213",
+    "triggers": "#151516",
+    "sticks": "#1F1F20",
+    "dpad": "#141415",
+    "buttons": "#101011",
+    "small": "#131314",
+    "signs": "#D0D0D0",
+    "backsigns": "#0D0D0E",
+    "guide": "#1A1A1B"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

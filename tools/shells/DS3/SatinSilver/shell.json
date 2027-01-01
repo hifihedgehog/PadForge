@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Satin Silver",
+  "author": "PadForge",
+  "credits": "Sony sold this color in Japan from March 6, 2008. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#B4B5B8",
+    "back": "#B4B5B8",
+    "signs": "#4A4C52",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

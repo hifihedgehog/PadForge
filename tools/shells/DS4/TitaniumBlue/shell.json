@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Titanium Blue",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2019. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "gloss": 0.4,
+  "colors": {
+    "shell": "#949FB7",
+    "back": "#8D9EC0",
+    "buttons": "#46474C",
+    "dpad": "#46474C",
+    "sticks": "#3D3E43",
+    "small": "#404146",
+    "bumpers": "#434449",
+    "triggers": "#46474C",
+    "signs": "#D8E8FF",
+    "backsigns": "#7080B8",
+    "letterA": "#94AFDC",
+    "letterB": "#E57C83",
+    "letterX": "#C5A4CE",
+    "letterY": "#5EC5CC",
+    "middle": "#AEBACD"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Nocturnal Vapor",
+  "author": "PadForge",
+  "credits": "The design of the Xbox Wireless Controller Nocturnal Vapor Special Edition (2024). The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#585A55",
+    "grips": "#585A55",
+    "back": "#2C2C2C",
+    "middle": "#363636",
+    "bumpers": "#363636",
+    "triggers": "#363636",
+    "sticks": "#626B5A",
+    "dpad": "#626B5A",
+    "buttons": "#2C2A2B",
+    "letters": "#747C6C",
+    "small": "#262626",
+    "guide": "#838D7A",
+    "mark": "#FFFFFF",
+    "signs": "#6D7564",
+    "backsigns": "#202020"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  }
+}

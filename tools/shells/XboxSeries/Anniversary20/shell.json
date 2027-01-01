@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "20th Anniversary",
+  "author": "PadForge",
+  "credits": "Design, name and marks: Microsoft, Xbox Wireless Controller 20th Anniversary Special Edition, 2021.",
+  "gloss": 0.15,
+  "colors": {
+    "shell": "#3A3638",
+    "grips": "#2E2E2C",
+    "back": "#2C2C2D",
+    "letters": "#6E6C6A",
+    "guide": "#0BDB59",
+    "mark": "#373737",
+    "signs": "#75736F",
+    "backsigns": "#4B4B4C",
+    "buttons": "#101010",
+    "dpad": "#0E0E0E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "edition": true
+}

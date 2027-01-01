@@ -83,6 +83,42 @@ namespace PadForge.Tests
             }
         });
 
+        /// <summary>A shell that was picked and left again before its turn
+        /// is not drawn, and the device made for it goes.</summary>
+        [Fact]
+        public void TheServiceDrawsNoShellThatWasLeftAgain() => RunSta(dispatcher =>
+        {
+            var draw = StagePictures.DrawStill;
+            try
+            {
+                StagePictures.ForgetStills();
+                using var service = new InputService(new MainViewModel());
+                var drawn = new List<string>();
+                StagePictures.DrawStill = (_, finish) => { drawn.Add(finish); return null; };
+                Call(service, "WantStill", "DS4", "file:left");
+                Call(service, "WantStill", "One", "A");
+                service.RefreshPictures();
+                PumpUntil(dispatcher, () => drawn.Count > 0 && Get<SceneDevice>(service, "_scenes") == null);
+                Assert.Equal(new[] { "A" }, drawn);
+
+                Call(service, "WantStill", "DS4", "file:left");
+                PumpUntil(dispatcher, () => Get<SceneDevice>(service, "_scenes") != null);
+                service.RefreshPictures();
+                PumpUntil(dispatcher, () => Get<SceneDevice>(service, "_scenes") == null);
+                Assert.Equal(new[] { "A" }, drawn);
+
+                // The next one is drawn as ever.
+                Call(service, "WantStill", "Two", "B");
+                PumpUntil(dispatcher, () => drawn.Count == 2 && Get<SceneDevice>(service, "_scenes") == null);
+                Assert.Equal(new[] { "A", "B" }, drawn);
+            }
+            finally
+            {
+                StagePictures.DrawStill = draw;
+                StagePictures.ForgetStills();
+            }
+        });
+
         /// <summary>The device goes with the last still, and so do its copies of
         /// the textures, although no window is made or gets another size
         /// afterwards. The texture is 4 MB of one color, so that the copy can be

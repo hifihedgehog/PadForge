@@ -1,0 +1,6 @@
+https://images.purexbox.com/2f38cc9aac5e8/xbox-controller-blue.large.jpg  Microsoft's product picture, straight front
+https://media.gamestop.com/i/gamestop/10141898_ALT02.jpg  Microsoft's product picture, back, 2000 pixels
+https://media.gamestop.com/i/gamestop/10141898_ALT01.jpg  angle, 2000 pixels
+https://media.gamestop.com/i/gamestop/10141898.jpg  photo of a real one, straight front, 1500 pixels
+https://www.purexbox.com/guides/every-official-xbox-one-controller-colour-option-to-date  list of all official Xbox One controllers
+How the art was made: drawn by script. Flat colors measured on the picture, fades drawn as smooth gradients, words set in their real letters. No pixel of a photo is in it.

@@ -1434,6 +1434,125 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>The colorways: a controller's 3D view with the picker in
+        /// a colorway of the user's, at the page's width in the window's own
+        /// size, the 2D view, the open list with its pictures from its first
+        /// line and from the user's files on, and the builder as it opens,
+        /// with a picture and a color's picker open, on a file, for a
+        /// controller without a layout and on a low screen.</summary>
+        [Fact]
+        public void DrawColorways()
+        {
+            Run("colorways", drawing =>
+            {
+                string folder = Path.Combine(drawing.Folder, "shells-" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(folder);
+                var before = PadForge.Common.Shells.UserShells.SaveRegistry();
+                try
+                {
+                    var night = ColorwayTests.Mine("Midnight Copper");
+                    night.Colors = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        ["shell"] = Color.FromRgb(0x1C, 0x24, 0x48), ["grips"] = Color.FromRgb(0x12, 0x18, 0x34), ["back"] = Color.FromRgb(0x12, 0x18, 0x34),
+                        ["triggers"] = Color.FromRgb(0xB8, 0x73, 0x33), ["bumpers"] = Color.FromRgb(0xB8, 0x73, 0x33), ["dpad"] = Color.FromRgb(0xB8, 0x73, 0x33),
+                    };
+                    string file = ColorwayTests.Write(folder, "midnight-copper.pfshell", night);
+                    PadForge.Common.Shells.UserShells.LoadRegistry(new[]
+                    {
+                        new PadForge.Common.Shells.UserShells.Entry("Lost Colorway", "XboxSeries", Path.Combine(folder, "lost.pfshell")),
+                    });
+                    string id = PadForge.Common.Shells.UserShells.Register(file, out _).Id;
+
+                    var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-series-xs" };
+                    pad.SetModelAppearance("XboxSeries", id);
+                    drawing.Wait(PadForge.Common.Shells.ShellLook.Prepare("XboxSeries", id));
+                    var view = new ControllerModelView();
+                    view.Bind(pad);
+                    // The window's own size: 1100 less the sidebar.
+                    drawing.Picture(drawing.Ground(view), "colorway-view.png", 1100 - 264, 430);
+
+                    var picker = (ComboBox)view.FindName("AppearancePicker");
+                    var menu = (PadForge.Views.Controls.ColorwayMenu)view.FindName("Colorways");
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    PadForge.Common.ColorwayPictures.Fill("XboxSeries", menu.Choices, () => 0, view.Dispatcher, CancellationToken.None);
+                    drawing.Wait(System.Threading.Tasks.Task.Run(async () =>
+                    {
+                        while (menu.Choices.Any(c => c.Picture == null && c.Fault == PadForge.Common.Shells.ShellFault.None)) await System.Threading.Tasks.Task.Delay(50);
+                    }));
+                    drawing.Step(menu.Choices.Count + " list pictures in " + clock.ElapsedMilliseconds + " ms");
+                    picker.ApplyTemplate();
+                    var popup = (System.Windows.Controls.Primitives.Popup)picker.Template.FindName("Popup", picker);
+                    var list = (FrameworkElement)popup.Child;
+                    popup.Child = null;
+                    drawing.PictureControl(list, "colorway-list.png");
+                    drawing.Step("the list's scroller: " + string.Join(", ", Within<ScrollViewer>(list).Select(s => s.ViewportHeight + " of " + s.ExtentHeight)));
+                    foreach (var scroller in Within<ScrollViewer>(list)) scroller.ScrollToEnd();
+                    drawing.PictureControl((FrameworkElement)Detached(list), "colorway-list-yours.png");
+
+                    var flat = new ControllerModel2DView();
+                    flat.Bind(pad);
+                    drawing.Picture(drawing.Ground(flat), "colorway-view-2d.png", 1100 - 264, 430);
+
+                    var fresh = new ColorwayBuilderDialog("XboxSeries", null, null) { AskLeave = () => true };
+                    drawing.PictureWindow(fresh, "colorway-builder-new.png", () => drawing.Wait(fresh.ShowPreviewAsync()));
+
+                    var painted = new ColorwayBuilderDialog("XboxSeries", null, null) { AskLeave = () => true };
+                    drawing.PictureWindow(painted, "colorway-builder-picture.png", () =>
+                    {
+                        painted.NameBox.Text = "Two Halves";
+                        painted.FrontPicture.Take(ColorwayTests.Picture(960, 600));
+                        painted.FrontPicture.TurnSlider.Value = 20;
+                        drawing.Wait(painted.ShowPreviewAsync());
+                        painted.RowsScroll.ScrollToVerticalOffset(painted.RowsScroll.VerticalOffset + painted.FrontPicture.TranslatePoint(new Point(), painted.RowsScroll).Y);
+                        painted.UpdateLayout();
+                    });
+                    var picking = new ColorwayBuilderDialog("DualSense", null, null) { AskLeave = () => true };
+                    drawing.PictureWindow(picking, "colorway-builder-picking.png", () =>
+                    {
+                        picking.Draft.SetColor("shell", Color.FromRgb(0x24, 0x5C, 0x3C));
+                        picking.ColorRows.Children.OfType<PadForge.Controls.SettingRow>().First()
+                            .Children.OfType<StackPanel>().Single().Children.OfType<System.Windows.Controls.Primitives.ToggleButton>().Single().IsChecked = true;
+                        picking.Picker.Green = 0x70;
+                        drawing.Wait(picking.ShowPreviewAsync());
+                    });
+                    var edited = new ColorwayBuilderDialog("XboxSeries", PadForge.Common.Shells.ShellCatalog.Usable("XboxSeries", id), null, atName: false) { AskLeave = () => true };
+                    drawing.PictureWindow(edited, "colorway-builder-edit.png", () => drawing.Wait(edited.ShowPreviewAsync()));
+                    var plain = new ColorwayBuilderDialog("Xbox360", null, null) { AskLeave = () => true };
+                    drawing.PictureWindow(plain, "colorway-builder-360.png", () =>
+                    {
+                        plain.RowsScroll.ScrollToEnd();
+                        drawing.Wait(plain.ShowPreviewAsync());
+                    });
+                    var low = new ColorwayBuilderDialog("DS4", null, null) { AskLeave = () => true, MaxHeight = 540 };
+                    drawing.PictureWindow(low, "colorway-builder-low.png", () => drawing.Wait(low.ShowPreviewAsync()));
+                }
+                finally
+                {
+                    PadForge.Common.Shells.UserShells.LoadRegistry(before);
+                    try { Directory.Delete(folder, recursive: true); }
+                    catch (IOException) { }
+                    catch (UnauthorizedAccessException) { }
+                }
+
+                static IEnumerable<T> Within<T>(DependencyObject root) where T : DependencyObject
+                {
+                    for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+                    {
+                        var child = VisualTreeHelper.GetChild(root, i);
+                        if (child is T hit) yield return hit;
+                        foreach (var deeper in Within<T>(child)) yield return deeper;
+                    }
+                }
+
+                // A drawn control stands in the ground it was drawn on.
+                static FrameworkElement Detached(FrameworkElement control)
+                {
+                    ((Border)control.Parent).Child = null;
+                    return control;
+                }
+            });
+        }
+
         /// <summary>The About board's page: PadForge 6.0.0 up to date over the
         /// first five credits. Then what the board does not draw: the
         /// credits opened, found by a query and matching none, an update

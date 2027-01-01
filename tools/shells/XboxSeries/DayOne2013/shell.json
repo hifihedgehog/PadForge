@@ -1,0 +1,29 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Day One 2013",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Day One 2013 controller, came with the Xbox One of the first day, November 22, 2013.",
+  "colors": {
+    "shell": "#1A1A1C",
+    "grips": "#1A1A1C",
+    "back": "#19191A",
+    "middle": "#121213",
+    "bumpers": "#121213",
+    "triggers": "#19191A",
+    "sticks": "#1B1B1C",
+    "dpad": "#202122",
+    "buttons": "#101011",
+    "small": "#101011",
+    "signs": "#8E8E90",
+    "backsigns": "#0C0C0D",
+    "guide": "#19191A"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

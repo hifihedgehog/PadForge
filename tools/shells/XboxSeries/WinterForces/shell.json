@@ -1,0 +1,36 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Winter Forces",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Winter Forces Special Edition, sold for Xbox One from February 2017.",
+  "colors": {
+    "shell": "#EDEDED",
+    "grips": "#EBEBEB",
+    "back": "#3E3E3F",
+    "middle": "#3C3C3D",
+    "bumpers": "#3C3C3D",
+    "triggers": "#3E3E3F",
+    "sticks": "#3A3A3B",
+    "dpad": "#333334",
+    "buttons": "#CFCFCF",
+    "letters": "#8F8F8F",
+    "small": "#D8D8D8",
+    "guide": "#EFEFEF",
+    "mark": "#8C8C8C",
+    "signs": "#8F8F90",
+    "backsigns": "#2A2A2B"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

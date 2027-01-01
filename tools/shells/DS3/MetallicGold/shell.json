@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Metallic Gold",
+  "author": "PadForge",
+  "credits": "Sony sold this limited color from June 2012. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.25,
+  "colors": {
+    "shell": "#C0A164",
+    "back": "#C0A164",
+    "signs": "#6B7080",
+    "backsigns": "#1467AE"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

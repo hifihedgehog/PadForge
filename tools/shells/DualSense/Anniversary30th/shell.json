@@ -1,0 +1,43 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "30th Anniversary",
+  "author": "PadForge",
+  "credits": "DualSense design by Sony Interactive Entertainment, November 2024, after the first PlayStation of 1994. PlayStation, the PlayStation family mark and DualSense are trademarks of Sony Interactive Entertainment Inc.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#A8ACB7",
+    "back": "#A8ACB7",
+    "middle": "#5B626A",
+    "rings": "#33383C",
+    "touchpad": "#A8ACB7",
+    "sticks": "#404447",
+    "bumpers": "#363C40",
+    "triggers": "#363C40",
+    "small": "#A8ACB7",
+    "dpad": "#353C41",
+    "buttons": "#363C42",
+    "letterA": "#66A8F4",
+    "letterB": "#FB7592",
+    "letterX": "#F7A9F1",
+    "letterY": "#0CCFB5",
+    "arrows": "#E9ECFA",
+    "signs": "#454953",
+    "backsigns": "#80848F",
+    "mark": "#8F969E",
+    "mute": "#4C4B4C"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "guide"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

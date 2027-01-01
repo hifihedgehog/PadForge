@@ -1,0 +1,5 @@
+https://www.xbox.com/en-US/accessories/controllers/mineral-camo-special-edition Microsoft's product page
+https://assets.xboxservices.com/assets/ff/3c/ff3c6e94-a603-428f-8cd3-ab697aa0f064.jpg straight front view
+https://assets.xboxservices.com/assets/dc/0e/dc0e134c-0c5e-44ff-90a5-7fd535acd9ef.jpg front and back
+https://news.xbox.com/en-us/2022/09/27/mineral-camo-special-edition-controller-announce/ Xbox Wire announcement
+How the art was made: the shapes are those of the Daystrike Camo design that PadForge already has, cut into a clean map of five inks with smoothed outlines. The spot at the right stick is drawn as curves. Each shape is filled with one flat ink, measured on Microsoft's picture. No pixel of a photo is in layout.png.

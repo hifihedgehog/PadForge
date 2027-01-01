@@ -1,0 +1,6 @@
+https://media.direct.playstation.com/is/image/sierialto/dualsense-controller-concord-hero-1 Sony's store photo, straight front (needs the referrer https://direct.playstation.com/)
+https://media.direct.playstation.com/is/image/sierialto/dualsense-controller-concord-hero-5 Sony's store photo, straight back with the Concord logo
+https://media.direct.playstation.com/is/image/sierialto/dualsense-controller-concord-hero-4 Sony's store photo, at an angle
+https://media.direct.playstation.com/is/image/sierialto/dualsense-controller-concord-hero-2 Sony's store photo, side
+https://media.direct.playstation.com/is/image/sierialto/dualsense-controller-concord-hero-3 Sony's store photo, top edge
+How the art was made: every arc, bar, line, hatch and dot was measured in the photo and drawn as geometry. The two red panels, the ship and the small words were cut into flat shapes with smoothed outlines. The logo on the back was drawn from its geometry. Three flat inks, no picture holds a pixel of a photo.

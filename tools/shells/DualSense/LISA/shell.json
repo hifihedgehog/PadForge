@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "LISA",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment with LISA, LISA Limited Edition DualSense, 2026. The art, the signature and the marks belong to their owners.",
+  "gloss": 0.35,
+  "colors": {
+    "mute": "#434A4C",
+    "shell": "#D1D0DC",
+    "back": "#C1C8D3",
+    "middle": "#C6CAD8",
+    "touchpad": "#D8D5E4",
+    "buttons": "#D7DBE7",
+    "dpad": "#D5DAE3",
+    "sticks": "#AAAEBD",
+    "rings": "#EFF2FF",
+    "bumpers": "#FBFFFF",
+    "triggers": "#C6CDD9",
+    "small": "#DADFEA",
+    "guide": "#C8CBD8",
+    "letters": "#9A9AC0",
+    "signs": "#9A9AC0",
+    "mark": "#8E8FA9",
+    "backsigns": "#8A8D95"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,32 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Death Stranding",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Death Stranding is a mark of Sony Interactive Entertainment and Kojima Productions. Sold in 2019 with the Death Stranding PlayStation 4 Pro.",
+  "gloss": 0.3,
+  "colors": {
+    "shell": "#E0AC24",
+    "back": "#FBA53C",
+    "buttons": "#2F3033",
+    "dpad": "#333437",
+    "sticks": "#333438",
+    "bumpers": "#333438",
+    "triggers": "#333438",
+    "small": "#333437",
+    "touchpad": "#26282C",
+    "arrows": "#FFBC1A",
+    "backsigns": "#B9701B",
+    "letters": "#F6C84E"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "middle"
+    ]
+  },
+  "signs": "signs.png",
+  "layout": "layout.png",
+  "edition": true
+}

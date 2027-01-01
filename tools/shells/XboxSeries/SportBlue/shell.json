@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Sport Blue",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Sport Blue Special Edition, sold for Xbox One from September 2019.",
+  "colors": {
+    "shell": "#46629B",
+    "grips": "#46629B",
+    "back": "#1F2E4E",
+    "middle": "#4A659C",
+    "bumpers": "#5470A4",
+    "triggers": "#4A659C",
+    "sticks": "#3F588C",
+    "dpad": "#61779F",
+    "buttons": "#283258",
+    "letters": "#7F94C0",
+    "small": "#3A4E80",
+    "guide": "#45619A",
+    "signs": "#1C2547",
+    "backsigns": "#141F38"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

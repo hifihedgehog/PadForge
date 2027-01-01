@@ -551,6 +551,18 @@ namespace PadForge.Tests
                 Assert.Null(CrosshairPictures.Load(path));
             }));
 
+        /// <summary>A photo that was taken upright on a phone is drawn
+        /// upright (AuditDelta20260930Tests has the other ways to hold
+        /// one).</summary>
+        [Fact]
+        public void APhoto_StandsTheWayItsFileSays()
+            => OnSta(() => WithPicture(2, 2, (_, _) => (0, 0, 255, 255), path =>
+            {
+                File.WriteAllBytes(path, AuditDelta20260930Tests.Photo(6));
+                var photo = CrosshairPictures.Load(path);
+                Assert.Equal((64, 32, "0123"), (photo.PixelWidth, photo.PixelHeight, AuditDelta20260930Tests.CornersOf(photo)));
+            }));
+
         /// <summary>A profile names the picture, and a small file can hold one
         /// that fills the memory once it is decoded. So one past the largest
         /// size a crosshair is drawn at is decoded to fit it, and one far past

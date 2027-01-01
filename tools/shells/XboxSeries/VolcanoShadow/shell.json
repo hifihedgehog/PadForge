@@ -1,0 +1,35 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Volcano Shadow",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Volcano Shadow Special Edition, sold for Xbox One from August 2017.",
+  "colors": {
+    "shell": "#C9462B",
+    "grips": "#C9462B",
+    "back": "#232526",
+    "middle": "#1E1F20",
+    "bumpers": "#1E1F20",
+    "triggers": "#232425",
+    "sticks": "#2B2B2C",
+    "dpad": "#161617",
+    "buttons": "#151516",
+    "letters": "#EB472B",
+    "small": "#262627",
+    "guide": "#1D1D1E",
+    "signs": "#D9482D",
+    "backsigns": "#131415"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "grips"
+    ]
+  }
+}

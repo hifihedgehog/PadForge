@@ -1,0 +1,18 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Red",
+  "author": "PadForge",
+  "credits": "Microsoft design for the Xbox 360, Red Special Edition, September 2008, also sold with the red Resident Evil console of March 2009. Name and marks belong to Microsoft.",
+  "colors": {
+    "shell": "#CE1420",
+    "back": "#CE1420",
+    "middle": "#1D1D1F",
+    "sticks": "#262628",
+    "dpad": "#1A1A1C",
+    "bumpers": "#1D1D1F",
+    "triggers": "#262628",
+    "small": "#CE1420",
+    "signs": "#A81019"
+  }
+}

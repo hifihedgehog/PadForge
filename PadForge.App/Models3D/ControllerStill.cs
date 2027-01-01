@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 using PadForge.Views;
 
 namespace PadForge.Models3D
@@ -26,10 +27,12 @@ namespace PadForge.Models3D
         internal const int DrawWidth = 1056, DrawHeight = 696;
 
         /// <summary>The finish a family's model takes for a choice: the
-        /// choice when the family has it, the family's first when it does
-        /// not, and null for a family that lists no finish.</summary>
+        /// choice when the family has it or it is a shell of the user's that
+        /// can be shown, the family's first when it is neither, and null for
+        /// a family that lists no finish.</summary>
         internal static string FinishFor(string family, string chosen)
         {
+            if (ShellCatalog.IsUserId(chosen) && ShellCatalog.Usable(family, chosen) != null) return chosen;
             var (ids, _) = ControllerModelBase.Appearances(family);
             if (ids == null || ids.Length == 0) return null;
             return chosen != null && System.Array.IndexOf(ids, chosen) >= 0 ? chosen : ids[0];
@@ -73,12 +76,56 @@ namespace PadForge.Models3D
 
         private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<BitmapSource, LiveModel> s_live = new();
 
+        /// <summary>Draws a family's model in a finish at a size of the
+        /// asker's, for a line of the colorway list: the same view and
+        /// lights, with no marks and no live model. The bitmap is frozen.
+        /// Call it on a thread with a dispatcher.</summary>
+        internal static BitmapSource Small(string family, string finish, int width, int height)
+        {
+            var model = ControllerModelBase.Create(family, finish, extraControls: true);
+            try
+            {
+                Matrix3D placement = ControllerModelFraming.Placement(model.model3DGroup.Bounds, model.ModelScale);
+                var viewport = Stage(model, placement, width, height, out var shown);
+                var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+                bitmap.Render(viewport);
+                bitmap.Freeze();
+                shown.Content = null;
+                return bitmap;
+            }
+            finally
+            {
+                model.Dispose();
+            }
+        }
+
         private static BitmapSource Render(ControllerModelBase model, string family, out LiveModel live)
         {
-            Rect3D bounds = model.model3DGroup.Bounds;
-            Matrix3D placement = ControllerModelFraming.Placement(bounds, model.ModelScale);
+            Matrix3D placement = ControllerModelFraming.Placement(model.model3DGroup.Bounds, model.ModelScale);
+            var viewport = Stage(model, placement, DrawWidth, DrawHeight, out var shown);
+            var bitmap = new RenderTargetBitmap(DrawWidth, DrawHeight, 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(viewport);
+            bitmap.Freeze();
+
+            // Where each control is drawn, as the page's view finds it:
+            // the model's place, then the camera, then the viewport.
+            Matrix3D toScreen = placement;
+            toScreen.Append(HelixToolkit.Wpf.Viewport3DHelper.GetTotalTransform(viewport));
+            s_marks.Add(bitmap, ReadMarks(model, toScreen));
+            s_extraRoles.Add(bitmap, System.Linq.Enumerable.ToArray(model.ExtraControlRoles));
+
+            // The model leaves the drawing's viewport before it is frozen.
+            shown.Content = null;
+            live = LiveModel.From(model, family, placement, ((PerspectiveCamera)viewport.Camera).Position);
+            return bitmap;
+        }
+
+        /// <summary>The viewport a model is drawn in, laid out at a size,
+        /// with the page's camera and lights.</summary>
+        private static Viewport3D Stage(ControllerModelBase model, Matrix3D placement, int width, int height, out ModelVisual3D shown)
+        {
             var outline = ControllerModelFraming.Measure(model.model3DGroup, placement);
-            var (distance, lift) = ControllerModelFraming.Fit(outline, DrawWidth, DrawHeight);
+            var (distance, lift) = ControllerModelFraming.Fit(outline, width, height);
 
             // A controller looks the same in every language. The viewport
             // stands in no window, so nothing above it could mirror it, and
@@ -86,8 +133,8 @@ namespace PadForge.Models3D
             var viewport = new Viewport3D
             {
                 FlowDirection = FlowDirection.LeftToRight,
-                Width = DrawWidth,
-                Height = DrawHeight,
+                Width = width,
+                Height = height,
                 Camera = new PerspectiveCamera
                 {
                     Position = ControllerModelFraming.CameraAt(distance, lift),
@@ -104,27 +151,13 @@ namespace PadForge.Models3D
             lights.Children.Add(new DirectionalLight(HeadLight, ControllerModelFraming.Look));
             lights.Children.Add(new DirectionalLight(RimLight, new Vector3D(0, -0.7, 0.7)));
             viewport.Children.Add(new ModelVisual3D { Content = lights });
-            var shown = new ModelVisual3D { Content = model.model3DGroup, Transform = new MatrixTransform3D(placement) };
+            shown = new ModelVisual3D { Content = model.model3DGroup, Transform = new MatrixTransform3D(placement) };
             viewport.Children.Add(shown);
 
-            viewport.Measure(new Size(DrawWidth, DrawHeight));
-            viewport.Arrange(new Rect(0, 0, DrawWidth, DrawHeight));
+            viewport.Measure(new Size(width, height));
+            viewport.Arrange(new Rect(0, 0, width, height));
             viewport.UpdateLayout();
-            var bitmap = new RenderTargetBitmap(DrawWidth, DrawHeight, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(viewport);
-            bitmap.Freeze();
-
-            // Where each control is drawn, as the page's view finds it:
-            // the model's place, then the camera, then the viewport.
-            Matrix3D toScreen = placement;
-            toScreen.Append(HelixToolkit.Wpf.Viewport3DHelper.GetTotalTransform(viewport));
-            s_marks.Add(bitmap, ReadMarks(model, toScreen));
-            s_extraRoles.Add(bitmap, System.Linq.Enumerable.ToArray(model.ExtraControlRoles));
-
-            // The model leaves the drawing's viewport before it is frozen.
-            shown.Content = null;
-            live = LiveModel.From(model, family, placement, ((PerspectiveCamera)viewport.Camera).Position);
-            return bitmap;
+            return viewport;
         }
 
         /// <summary>The roles of the model's extra controls

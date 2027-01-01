@@ -1,0 +1,20 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Electric Purple",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony Interactive Entertainment, 2019. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#7768AE",
+    "back": "#54498A",
+    "buttons": "#2C2D31",
+    "dpad": "#2C2D31",
+    "sticks": "#26272B",
+    "small": "#27282C",
+    "bumpers": "#303135",
+    "triggers": "#333439",
+    "signs": "#45386C",
+    "backsigns": "#3B305F",
+    "letters": "#E8E9ED"
+  }
+}

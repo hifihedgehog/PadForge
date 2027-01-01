@@ -1,0 +1,9 @@
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6522/6522413_sd.jpg;maxHeight=4000;maxWidth=4000  front, Sony product photo at Best Buy, the art was taken from it
+https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6522/6522413cv11d.jpg;maxHeight=4000;maxWidth=4000  back, Sony product photo at Best Buy, the art was taken from it
+https://media.direct.playstation.com/is/image/sierialto/GOWR-DualSense-Controller-Main?scl=1&fmt=png-alpha  front, PlayStation Direct
+https://media.direct.playstation.com/is/image/sierialto/GOWR-DualSense-Controller-Back?scl=1&fmt=png-alpha  back, PlayStation Direct
+https://media.direct.playstation.com/is/image/sierialto/GOWR-DualSense-Controller-Front-Angled?scl=1&fmt=png-alpha  angle, PlayStation Direct
+https://media.direct.playstation.com/is/image/sierialto/GOWR-DualSense-Controller-Forward-Angle?scl=1&fmt=png-alpha  angle, PlayStation Direct
+https://media.direct.playstation.com/is/image/sierialto/GOWR-DualSense-Controller-Front-Side-Angle?scl=1&fmt=png-alpha  angle, PlayStation Direct
+https://blog.playstation.com/2022/09/13/the-god-of-war-ragnarok-story-trailer-is-now-live/  announcement
+How the art was made: the photo was laid on the frame, the bear, the wolf and the name were traced as closed outlines at four times the size, smoothed and filled with one flat color each. No pixel of the photo is in the pictures.

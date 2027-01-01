@@ -1,0 +1,27 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Wave Blue",
+  "author": "PadForge",
+  "credits": "DUALSHOCK 4 color by Sony, 2013. PlayStation, DUALSHOCK and the shapes are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#2852A5",
+    "back": "#2A456E",
+    "middle": "#315BA6",
+    "buttons": "#4A4B50",
+    "dpad": "#4C4D52",
+    "sticks": "#48494E",
+    "bumpers": "#45464B",
+    "triggers": "#45464B",
+    "touchpad": "#17181C",
+    "small": "#3E3F44",
+    "signs": "#BDCDEC",
+    "arrows": "#4369B0",
+    "backsigns": "#8FA6D6",
+    "letterA": "#8FB4E3",
+    "letterB": "#F0787F",
+    "letterX": "#D3A9D3",
+    "letterY": "#45C6D2"
+  },
+  "layout": "layout.png"
+}

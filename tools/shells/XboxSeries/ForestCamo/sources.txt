@@ -1,0 +1,4 @@
+https://xboxdesignlab.xbox.com/en-us/controllers/xbox-wireless-controller Microsoft's Design Lab page, names the five camouflages
+https://elitedaily.com/news/xbox-design-lab-new-color-controller article with Microsoft's press picture
+https://imgix.bustle.com/uploads/image/2022/6/10/c23b4d88-f084-4092-a6da-16360ac46cc6-xbox2022_xdlcntlr_frstcmo_anr_rgb.png Microsoft's press picture, at an angle
+How the art was made: the shapes are those of the Daystrike Camo design that PadForge already has, cut into a clean map of five inks with smoothed outlines. The spot at the right stick is drawn as curves. Each shape is filled with one flat ink, measured on Microsoft's picture. No pixel of a photo is in layout.png.

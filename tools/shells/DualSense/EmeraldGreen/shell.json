@@ -1,0 +1,37 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Emerald Green",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment, Prism Collection (shown October 28, 2026). DualSense and its marks belong to Sony Interactive Entertainment Inc.",
+  "gloss": 0.2,
+  "colors": {
+    "mute": "#34383B",
+    "middle": "#02494D",
+    "buttons": "#013B45",
+    "dpad": "#014049",
+    "letters": "#8AC0D1",
+    "signs": "#CFE3E0",
+    "sticks": "#06424B",
+    "bumpers": "#013C47",
+    "triggers": "#00303A",
+    "small": "#01262C",
+    "guide": "#023D47",
+    "rings": "#022E33",
+    "arrows": "#8AC0D1"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  },
+  "layout": "layout.png"
+}

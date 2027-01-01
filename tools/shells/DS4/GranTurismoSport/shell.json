@@ -1,0 +1,31 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "Gran Turismo Sport",
+  "author": "PadForge",
+  "credits": "Design and marks of Sony Interactive Entertainment. Gran Turismo and the GT mark are marks of Sony Interactive Entertainment and Polyphony Digital. Sold in 2017.",
+  "gloss": 0.35,
+  "colors": {
+    "shell": "#C3C3C2",
+    "back": "#2B2C33",
+    "buttons": "#2F3033",
+    "dpad": "#333437",
+    "sticks": "#333438",
+    "bumpers": "#333438",
+    "triggers": "#333438",
+    "small": "#333437",
+    "touchpad": "#1B1C20",
+    "signs": "#8E9196",
+    "arrows": "#B4B4B2",
+    "backsigns": "#6C6D74",
+    "middle": "#D3D3D1",
+    "letters": "#DDE0E3"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

@@ -11,6 +11,7 @@
 
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
+using PadForge.Common.Shells;
 
 namespace PadForge.Models3D
 {
@@ -35,11 +36,10 @@ namespace PadForge.Models3D
         {
             "Carbon Black", "Robot White", "Electric Volt", "Daystrike Camo", "Halo Infinite",
             "Starfield", "Stellar Shift", "Deep Pink", "Porsche 75th Anniversary",
-            "Velocity Green", "Pulse Red", "Shock Blue", "Remix Special Edition",
-            "Sonic the Hedgehog Limited Edition",
-            "Razer Limited Edition", "Captain America Limited Edition",
-            "Boba Fett Limited Edition", "The Mandalorian Beskar Edition",
-            "Stormtrooper Limited Edition", "Darth Vader Limited Edition", "Star Wars: Squadrons",
+            "Velocity Green", "Pulse Red", "Shock Blue", "Remix",
+            "Sonic the Hedgehog",
+            "Razer", "Captain America", "Star Wars: Boba Fett", "Star Wars: The Mandalorian",
+            "Star Wars: Stormtrooper", "Star Wars: Darth Vader", "Star Wars: Squadrons",
         };
 
         private readonly Model3DGroup ShareButton;
@@ -57,8 +57,10 @@ namespace PadForge.Models3D
         /// and highlight maps. Only Series profiles have that button;
         /// Xbox One, Elite and Adaptive profiles render this same mesh,
         /// so for them Share stays present but inert.</param>
-        public ControllerModelXboxSeries(string appearance = "Carbon", bool enableShare = true)
-            : base($"XboxSeries.{Validate(appearance)}", HasCustomShell(appearance) ? "XboxSeries.Carbon" : null)
+        /// <param name="look">The look of a shell over Carbon's meshes, or
+        /// null.</param>
+        public ControllerModelXboxSeries(string appearance = "Carbon", bool enableShare = true, ShellLook look = null)
+            : base($"XboxSeries.{Validate(appearance)}", HasCustomShell(appearance) ? "XboxSeries.Carbon" : null, look)
         {
             var MaterialBody = LoadTexturedMaterial("Body.png");
             // The clear ABXY shells and the Starfield trigger covers are
@@ -127,6 +129,18 @@ namespace PadForge.Models3D
                 DefaultMaterials[MainBody] = shell;
             }
 
+            // The rear shell is a single skin, as the DualShock 3's is. Its
+            // inside shows through the gaps around the caps and the D-pad,
+            // and a light back stood there as bright slivers beside dark
+            // caps. Nothing restores the body's materials, since it is never
+            // a hover, press or flash target.
+            var interior = new DiffuseMaterial(
+                new SolidColorBrush(Color.FromRgb(0x10, 0x11, 0x12)));
+            interior.Freeze();
+            foreach (var child in MainBody.Children)
+                if (child is GeometryModel3D geo)
+                    geo.BackMaterial = interior;
+
             DrawAccentHighlights();
 
             // Rider decals move with their hosts: the stick caps' knurl
@@ -143,9 +157,15 @@ namespace PadForge.Models3D
             AttachRiderDecal(LeftShoulderTrigger, "Transparent-Shoulder-Left-Trigger.obj", MaterialTransparent);
             AttachRiderDecal(RightShoulderTrigger, "Transparent-Shoulder-Right-Trigger.obj", MaterialTransparent);
             if (ButtonMap.TryGetValue("LeftShoulder", out var lbList) && lbList.Count > 0)
+            {
                 AttachRiderDecal(lbList[0], "Decal-L1.obj", MaterialDecal);
+                DrawBelowTheTriggers(lbList[0]);
+            }
             if (ButtonMap.TryGetValue("RightShoulder", out var rbList) && rbList.Count > 0)
+            {
                 AttachRiderDecal(rbList[0], "Decal-R1.obj", MaterialDecal);
+                DrawBelowTheTriggers(rbList[0]);
+            }
             // The Xbox emblem covers nearly the whole guide button, so it
             // rides the guide group as a COVERING rider: highlight tints
             // the emblem's own art accent while the button stays default.
@@ -170,6 +190,22 @@ namespace PadForge.Models3D
                 DefaultMaterials[TransparentTrim] = MaterialTransparent;
                 model3DGroup.Children.Add(TransparentTrim);
             }
+        }
+
+        /// <summary>Puts a bumper into the scene once more, without its
+        /// sheet and before everything else. Seen from the front its sheet
+        /// stands before the trigger, which is drawn first for that reason
+        /// (<see cref="ControllerModelBase.AttachRiderDecal"/>). From behind
+        /// the trigger's sheet stands before the bumper, which has to be
+        /// there by then. Both groups hold the same mesh, so the one drawn
+        /// later covers the other, and a bumper lit on the page is lit in
+        /// both.</summary>
+        private void DrawBelowTheTriggers(Model3DGroup bumper)
+        {
+            var below = new Model3DGroup();
+            foreach (var part in bumper.Children)
+                if (part is GeometryModel3D mesh && !RiderDecals.Contains(mesh)) below.Children.Add(mesh);
+            model3DGroup.Children.Insert(0, below);
         }
 
         /// <summary>Real-world scale mesh (155.3 mm body width); 1.0

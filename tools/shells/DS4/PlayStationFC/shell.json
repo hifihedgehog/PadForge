@@ -1,0 +1,34 @@
+{
+  "padforgeShell": 1,
+  "family": "DS4",
+  "name": "PlayStation F.C.",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment Europe for PlayStation F.C., 2017. The crest and the name are marks of Sony Interactive Entertainment.",
+  "colors": {
+    "shell": "#324FA2",
+    "back": "#1F2E60",
+    "middle": "#415AAD",
+    "buttons": "#48494E",
+    "dpad": "#4B4C51",
+    "sticks": "#44454A",
+    "bumpers": "#414247",
+    "triggers": "#414247",
+    "small": "#3C3D41",
+    "touchpad": "#18191B",
+    "signs": "#B4C1E8",
+    "arrows": "#4E66B5",
+    "backsigns": "#B9BABD",
+    "letterA": "#A3B8E2",
+    "letterB": "#DE8283",
+    "letterX": "#C9A6D2",
+    "letterY": "#6CC6CF"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "edition": true
+}

@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Techno Red",
+  "author": "PadForge",
+  "credits": "Sony Interactive Entertainment, DualSense Techno Red, Hyperpop Collection, 2026",
+  "gloss": 0.6,
+  "colors": {
+    "mute": "#32383D",
+    "shell": "#C6071C",
+    "back": "#C6071C",
+    "middle": "#F41C31",
+    "touchpad": "#060607",
+    "buttons": "#101012",
+    "dpad": "#101012",
+    "sticks": "#DD1C30",
+    "rings": "#FF1930",
+    "bumpers": "#18181A",
+    "triggers": "#1C1C1E",
+    "small": "#0A0A0B",
+    "guide": "#BD0410",
+    "letters": "#FE1E12",
+    "signs": "#FE1E12",
+    "mark": "#8E1722",
+    "backsigns": "#AA8481"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

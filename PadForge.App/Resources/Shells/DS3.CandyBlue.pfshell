@@ -1,0 +1,15 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Candy Blue",
+  "author": "PadForge",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#6C9ADB",
+    "back": "#6C9ADB",
+    "guide": "#C2C8CF",
+    "signs": "#66758D",
+    "mark": "#80868F",
+    "backsigns": "#1467AE"
+  }
+}

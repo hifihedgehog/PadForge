@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Gray and Green",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Gray and Green Xbox Wireless Controller, sold for Xbox One from August 2017.",
+  "colors": {
+    "shell": "#BBBCC0",
+    "grips": "#BBBCC0",
+    "back": "#56575A",
+    "middle": "#5E6265",
+    "bumpers": "#73777A",
+    "triggers": "#64676A",
+    "sticks": "#676A6D",
+    "dpad": "#C0C1C4",
+    "buttons": "#63686B",
+    "letters": "#C8CBCD",
+    "small": "#C2C5C7",
+    "guide": "#B4B6BA",
+    "signs": "#64676A",
+    "backsigns": "#3F4042"
+  },
+  "layout": "layout.png",
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell"
+    ]
+  }
+}

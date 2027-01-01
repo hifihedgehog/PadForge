@@ -1,0 +1,41 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Concord",
+  "author": "PadForge",
+  "credits": "Design by Firewalk Studios and Sony Interactive Entertainment. Concord, DualSense and PlayStation are their marks.",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#34383A",
+    "shell": "#26272C",
+    "back": "#26272C",
+    "touchpad": "#26272C",
+    "buttons": "#19191A",
+    "dpad": "#19191A",
+    "small": "#26272C",
+    "signs": "#7D7E88",
+    "letters": "#7D7E88",
+    "backsigns": "#6C6E78",
+    "mark": "#4A5466",
+    "middle": "#232830",
+    "sticks": "#2A2E37",
+    "bumpers": "#262A31",
+    "triggers": "#262A31",
+    "rings": "#1B1E24",
+    "guide": "#15181D"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

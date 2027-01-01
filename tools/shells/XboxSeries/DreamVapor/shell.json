@@ -1,0 +1,39 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Dream Vapor",
+  "author": "PadForge",
+  "credits": "The design of the Xbox Wireless Controller Dream Vapor Special Edition (2024). The design, the name and the Xbox marks belong to Microsoft.",
+  "gloss": 0.0,
+  "colors": {
+    "shell": "#BBA0B6",
+    "grips": "#BBA0B6",
+    "back": "#E8CAD2",
+    "middle": "#EBCFD7",
+    "bumpers": "#EBCFD7",
+    "triggers": "#EBCFD7",
+    "sticks": "#EBCFD7",
+    "dpad": "#EACED6",
+    "buttons": "#EACDD5",
+    "letters": "#745A7D",
+    "small": "#EACED6",
+    "guide": "#F2D3DC",
+    "mark": "#FFFFFF",
+    "signs": "#745A7D",
+    "backsigns": "#D9B6C0"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back",
+      "grips"
+    ]
+  },
+  "signs": "signs.png"
+}

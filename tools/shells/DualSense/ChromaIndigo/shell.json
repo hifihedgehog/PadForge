@@ -1,0 +1,40 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Chroma Indigo",
+  "author": "PadForge",
+  "credits": "Sony Interactive Entertainment, DualSense Chroma Indigo, Chroma Collection, 2024",
+  "gloss": 0.35,
+  "colors": {
+    "mute": "#33393C",
+    "shell": "#3A4EAD",
+    "back": "#36599F",
+    "middle": "#473B61",
+    "touchpad": "#5C96ED",
+    "buttons": "#554691",
+    "dpad": "#4F3C89",
+    "sticks": "#463D5E",
+    "rings": "#413659",
+    "bumpers": "#534D79",
+    "triggers": "#39315E",
+    "small": "#4C4680",
+    "guide": "#32264C",
+    "letters": "#B4FDFF",
+    "signs": "#A8F2FF",
+    "mark": "#8CC5E5",
+    "backsigns": "#9BAEBD"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell",
+      "touchpad"
+    ]
+  },
+  "back": {
+    "picture": "back.jpg",
+    "on": [
+      "back"
+    ]
+  }
+}

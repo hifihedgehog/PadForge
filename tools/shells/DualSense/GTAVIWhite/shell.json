@@ -1,0 +1,43 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSense",
+  "name": "Grand Theft Auto VI White",
+  "author": "PadForge",
+  "credits": "Design, names and marks: Sony Interactive Entertainment and Rockstar Games, 2026",
+  "gloss": 0.0,
+  "colors": {
+    "mute": "#35383A",
+    "shell": "#ECEDF0",
+    "back": "#ECEDF0",
+    "middle": "#673C78",
+    "touchpad": "#F0F1F4",
+    "bumpers": "#F0F3F8",
+    "triggers": "#EEF1F6",
+    "small": "#EEF1F8",
+    "buttons": "#F1F3FA",
+    "dpad": "#F1F3FA",
+    "sticks": "#AEB4C2",
+    "rings": "#F4F6FF",
+    "guide": "#D3D5DE",
+    "letters": "#EA6DB6",
+    "signs": "#ACB4BC",
+    "backsigns": "#B9BCC4",
+    "mark": "#D9DAE0",
+    "arrows": "#EA6DB6"
+  },
+  "front": {
+    "picture": "front.png",
+    "on": [
+      "shell",
+      "touchpad",
+      "middle"
+    ]
+  },
+  "back": {
+    "picture": "back.png",
+    "on": [
+      "back"
+    ]
+  },
+  "edition": true
+}

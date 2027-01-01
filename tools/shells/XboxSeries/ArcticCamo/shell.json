@@ -1,0 +1,25 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Arctic Camo",
+  "author": "PadForge",
+  "credits": "Arctic Camo Special Edition by Microsoft (2023). Design and Xbox marks by Microsoft.",
+  "colors": {
+    "shell": "#EFEFEF",
+    "grips": "#EFEFEF",
+    "back": "#5C5C5C",
+    "bumpers": "#C4C4C4",
+    "triggers": "#C0C0C0",
+    "middle": "#C6C6C6",
+    "buttons": "#EAEAEA",
+    "letters": "#636363",
+    "dpad": "#ACACAC",
+    "sticks": "#555555",
+    "small": "#5E5E5E",
+    "signs": "#E8E8E8",
+    "guide": "#F2F2F2",
+    "mark": "#575757",
+    "backsigns": "#808080"
+  },
+  "layout": "layout.png"
+}

@@ -1,0 +1,13 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Metallic Blue",
+  "author": "PadForge",
+  "gloss": 0.2,
+  "colors": {
+    "shell": "#0A3CAC",
+    "back": "#0A3CAC",
+    "signs": "#E4E8EE",
+    "backsigns": "#3F86E0"
+  }
+}

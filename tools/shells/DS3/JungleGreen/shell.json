@@ -1,0 +1,14 @@
+{
+  "padforgeShell": 1,
+  "family": "DS3",
+  "name": "Jungle Green",
+  "author": "PadForge",
+  "credits": "Sony sold this color in Japan from February 24, 2011. The DualShock 3 and its marks belong to Sony Interactive Entertainment.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#5E6958",
+    "back": "#1F1F21",
+    "signs": "#CDD0CC",
+    "backsigns": "#1467AE"
+  }
+}

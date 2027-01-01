@@ -1,0 +1,26 @@
+{
+  "padforgeShell": 1,
+  "family": "DualSenseEdge",
+  "name": "Midnight Black",
+  "author": "PadForge",
+  "credits": "Design by Sony Interactive Entertainment (February 20, 2025). DualSense Edge, PlayStation, the PS sign and their marks belong to Sony Interactive Entertainment Inc.",
+  "gloss": 0.1,
+  "colors": {
+    "shell": "#202125",
+    "back": "#22242A",
+    "grips": "#1D1F24",
+    "middle": "#101114",
+    "touchpad": "#1A1B1F",
+    "buttons": "#1B1C1F",
+    "dpad": "#1C1E20",
+    "sticks": "#2B2F35",
+    "bumpers": "#1C1C1E",
+    "triggers": "#1A1B1F",
+    "small": "#212328",
+    "guide": "#1D1E22",
+    "backsigns": "#4B4E56",
+    "letters": "#8B8E96",
+    "mute": "#2D3036"
+  },
+  "signs": "signs.png"
+}

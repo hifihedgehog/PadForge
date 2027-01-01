@@ -1,0 +1,30 @@
+{
+  "padforgeShell": 1,
+  "family": "XboxSeries",
+  "name": "Team Spirit",
+  "author": "PadForge",
+  "credits": "Design and marks by Microsoft. Xbox Design Lab, May 2026.",
+  "gloss": 0.0,
+  "colors": {
+    "back": "#29292B",
+    "grips": "#E6E6E6",
+    "middle": "#29292B",
+    "bumpers": "#2C2C2E",
+    "triggers": "#EDEDED",
+    "dpad": "#262628",
+    "small": "#1E1E20",
+    "mark": "#232325",
+    "guide": "#F2F2F2",
+    "signs": "#E6E6E6",
+    "backsigns": "#1A1A1B",
+    "buttons": "#F0F0F0",
+    "letters": "#141416"
+  },
+  "front": {
+    "picture": "front.jpg",
+    "on": [
+      "shell"
+    ]
+  },
+  "edition": true
+}

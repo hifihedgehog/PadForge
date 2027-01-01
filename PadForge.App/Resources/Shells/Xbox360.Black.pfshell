@@ -1,0 +1,17 @@
+{
+  "padforgeShell": 1,
+  "family": "Xbox360",
+  "name": "Black",
+  "author": "PadForge",
+  "colors": {
+    "shell": "#232425",
+    "back": "#232425",
+    "middle": "#6B7473",
+    "dpad": "#66706F",
+    "sticks": "#444E4D",
+    "bumpers": "#1E1F20",
+    "triggers": "#232425",
+    "small": "#1E1F20",
+    "signs": "#0C0D0E"
+  }
+}

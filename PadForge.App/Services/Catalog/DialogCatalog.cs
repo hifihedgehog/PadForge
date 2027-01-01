@@ -58,7 +58,7 @@ namespace PadForge.Services.Catalog
         /// LiveCatalog.AddProvider.</summary>
         internal static readonly IReadOnlySet<string> NoPageOpener = new HashSet<string>(StringComparer.Ordinal)
         {
-            "AddControllerView", "AnswerPairDialog", "BlissBoxPlayerDialog", "ConfirmDialog",
+            "AddControllerView", "AnswerPairDialog", "BlissBoxPlayerDialog", "ColorwayBuilderDialog", "ConfirmDialog",
             "DreamcastScreenDialog", "FlydigiScreenDialog", "ImportConfigDialog", "KeepDriverDialog",
             "KeyboardScreenDialog", "NetworkAssistantDialog", "NetworkPortDialog", "PairDeviceDialog", "PickDevicesDialog", "PickSoundDialog", "RecordingReviewView", "ReleaseTestDialog", "ProfileDialog", "RemoteAssignmentsDialog", "RemoteLinkPairDialog",
             "RemoteLinkPasswordDialog", "RequestCard", "SearchPanel", "ThemeBuilderDialog", "TouchpadGestureRecorderDialog",

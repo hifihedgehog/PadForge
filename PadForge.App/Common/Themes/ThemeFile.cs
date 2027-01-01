@@ -131,11 +131,10 @@ namespace PadForge.Common.Themes
 
         /// <summary>The theme in a file. Never throws: a file that is not
         /// there or is no theme comes back with its fault set and the name
-        /// it was listed under.</summary>
-        internal static ThemeDefinition Read(string path, string listedName = null)
+        /// of the file.</summary>
+        internal static ThemeDefinition Read(string path)
         {
-            string fallback = string.IsNullOrWhiteSpace(listedName) ? System.IO.Path.GetFileNameWithoutExtension(path) : listedName;
-            var broken = new ThemeDefinition { Kind = ThemeKind.File, Name = fallback, Path = path, Fault = ThemeFault.Unreadable };
+            var broken = new ThemeDefinition { Kind = ThemeKind.File, Name = System.IO.Path.GetFileNameWithoutExtension(path), Path = path, Fault = ThemeFault.Unreadable };
             try
             {
                 var info = new FileInfo(path);

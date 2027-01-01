@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Threading;
@@ -13,6 +14,7 @@ using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Services;
 using PadForge.ViewModels;
+using PadForge.Views.Controls;
 using Wpf.Ui.Appearance;
 using Xunit;
 using InputManager = PadForge.Common.Input.InputManager;
@@ -232,9 +234,9 @@ namespace PadForge.Tests
 
                     // The watcher fails as FileSystemWatcher does on a failed
                     // directory read: raising stops, then Error is raised.
-                    var watcher = (FileSystemWatcher)typeof(ThemeManager)
-                        .GetField("_watcher", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
-                    Assert.NotNull(watcher);
+                    var watchers = (Dictionary<string, FileSystemWatcher>)typeof(ListedFiles<ThemeDefinition>)
+                        .GetField("_watchers", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(ThemeManager.Listed);
+                    var watcher = Assert.Single(watchers).Value;
                     watcher.EnableRaisingEvents = false;
                     Invoke(watcher, "OnError", new ErrorEventArgs(new System.ComponentModel.Win32Exception(21)));
 
@@ -250,6 +252,144 @@ namespace PadForge.Tests
                     Drop(folder);
                 }
             }, Limit, "the failed watcher test timed out");
+        }
+
+        /// <summary>Runs a test with a stand-in for a share: the files in the
+        /// folder it is given are on it, and <paramref name="answer"/> says
+        /// whether one is there, in the place of the question that a computer
+        /// which is off leaves standing for half a minute.</summary>
+        private static void WithAShare(Func<string, bool> answer, Action<Dispatcher, string, string> body, string timedOut)
+        {
+            string folder = TempFolder(), share = Path.Combine(folder, "share");
+            Directory.CreateDirectory(share);
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var (isHere, exists) = (ThemeManager.Listed.IsHere, ThemeManager.Listed.Exists);
+                try
+                {
+                    ThemeManager.Listed.IsHere = path => !path.StartsWith(share, StringComparison.OrdinalIgnoreCase) && isHere(path);
+                    ThemeManager.Listed.Exists = answer;
+                    body(dispatcher, folder, share);
+                }
+                finally
+                {
+                    (ThemeManager.Listed.IsHere, ThemeManager.Listed.Exists) = (isHere, exists);
+                    BackToStock();
+                    Drop(folder);
+                }
+            }, Limit, timedOut);
+        }
+
+        private static (string, string)[] FileTiles()
+            => ThemeGallery.BuildTiles().Where(t => t.IsFile).Select(t => (t.Name, t.FaultText)).ToArray();
+
+        /// <summary>Two theme files on a share that did not answer held the
+        /// start for 42.5 seconds: each was read while the settings loaded.
+        /// Nobody waits for the share now, a file on another share neither. A
+        /// theme on this PC is on with the first look, the share's themes
+        /// stand in the list as not found, and the picked one goes on when the
+        /// share has answered.</summary>
+        [Fact]
+        public void AShareThatDoesNotAnswerHoldsNothing()
+        {
+            using var answered = new ManualResetEventSlim();
+            int asked = 0, edits = 0;
+            void Edited(object sender, EventArgs e) => edits++;
+            WithAShare(path =>
+            {
+                if (!path.Contains("localhost", StringComparison.Ordinal))
+                {
+                    Interlocked.Increment(ref asked);
+                    answered.Wait(TimeSpan.FromMinutes(1));
+                }
+                return File.Exists(path);
+            }, (dispatcher, folder, share) =>
+            {
+                string here = Path.Combine(folder, "here.pftheme"), one = Path.Combine(share, "one.pftheme"), two = Path.Combine(share, "two.pftheme");
+                ThemeFile.Write(here, Back("#22CC88", "Here"));
+                ThemeFile.Write(one, Back("#CC2288", "One"));
+                ThemeFile.Write(two, Back("#2288CC", "Two"));
+                string missing = PadForge.Resources.Strings.Strings.Instance.Settings_ThemeMissing;
+                ThemeManager.ListEdited += Edited;
+                try
+                {
+                    var clock = System.Diagnostics.Stopwatch.StartNew();
+                    // Twice, as a start and as Reload in Settings while the
+                    // share is asked.
+                    for (int round = 0; round < 2; round++)
+                    {
+                        ThemeManager.LoadRegistry(new[] { ("Here", here), ("One", one), ("Two", two) });
+                        ThemeManager.Apply(1, ThemeManager.FilePrefix + here);
+                        Assert.Equal("Here", ThemeManager.Current?.Name);
+                        ThemeManager.Apply(1, ThemeManager.FilePrefix + one);
+                        Assert.Null(ThemeManager.Current);
+                        Assert.Equal(ApplicationTheme.Dark, ApplicationThemeManager.GetAppTheme());
+                        Assert.Equal(new[] { ("Here", null), ("One", missing), ("Two", missing) }, FileTiles());
+                        Until(dispatcher, () => Volatile.Read(ref asked) > 0, "the question to the share");
+                    }
+                    Assert.True(clock.Elapsed < TimeSpan.FromSeconds(30), $"the list took {clock.Elapsed.TotalSeconds:f1} s");
+                    Assert.Equal(1, Volatile.Read(ref asked));
+
+                    // This PC's drive as a second share, which an
+                    // administrator can open.
+                    string other = @"\\localhost\" + here.Replace(':', '$');
+                    if (File.Exists(other))
+                    {
+                        ThemeManager.LoadRegistry(new[] { ("One", one), ("Other", other) });
+                        ThemeManager.Apply(1, ThemeManager.FilePrefix + one);
+                        Assert.Equal(new[] { ("One", missing), ("Other", missing) }, FileTiles());
+                        Until(dispatcher, () => FileTiles()[1] == ("Here", null), "the theme of the share that answers");
+                        Assert.Equal(1, Volatile.Read(ref asked));
+                        Until(dispatcher, () => edits == 1, "the other name of the listed file");
+                        edits = 0;
+                    }
+                    ThemeManager.LoadRegistry(new[] { ("Here", here), ("One", one), ("Two", two) });
+                    ThemeManager.Apply(1, ThemeManager.FilePrefix + one);
+
+                    answered.Set();
+                    Until(dispatcher, () => ThemeManager.Current?.Name == "One", "the theme of the share that answered");
+                    Until(dispatcher, () => FileTiles().All(t => t.Item2 == null), "the other theme of the share");
+                    Assert.Equal(0, edits);
+
+                    // From then on an edit there shows, and the settings keep
+                    // the new name.
+                    ThemeFile.Write(one, Back("#CC8822", "Edited"));
+                    Until(dispatcher, () => ThemeManager.Current?.Name == "Edited", "the edit on the share");
+                    Assert.Equal(1, edits);
+                    Assert.Equal(new[] { ("Here", here), ("Edited", one), ("Two", two) }, ThemeManager.SaveRegistry());
+                }
+                finally
+                {
+                    ThemeManager.ListEdited -= Edited;
+                    answered.Set();
+                }
+            }, "the silent share test timed out");
+        }
+
+        /// <summary>The computer that holds the picked theme is turned on
+        /// after PadForge started. Nothing tells of it, and the theme goes on
+        /// by itself.</summary>
+        [Fact]
+        public void APickedThemeOnAShareThatComesLaterGoesOn()
+        {
+            bool isOn = false;
+            int asked = 0;
+            WithAShare(path =>
+            {
+                Interlocked.Increment(ref asked);
+                return Volatile.Read(ref isOn) && File.Exists(path);
+            }, (dispatcher, folder, share) =>
+            {
+                string path = Path.Combine(share, "late.pftheme");
+                ThemeFile.Write(path, Back("#CC2288", "Late"));
+                ThemeManager.LoadRegistry(new[] { ("Late", path) });
+                ThemeManager.Apply(2, ThemeManager.FilePrefix + path);
+                Until(dispatcher, () => Volatile.Read(ref asked) > 0, "the question to the share");
+                Assert.Null(ThemeManager.Current);
+                Assert.Equal(ThemeFault.Missing, ThemeManager.Find(ThemeManager.FilePrefix + path).Fault);
+                Volatile.Write(ref isOn, true);
+                Until(dispatcher, () => ThemeManager.Current?.Name == "Late", "the theme of the share that came later");
+            }, "the late share test timed out");
         }
     }
 }

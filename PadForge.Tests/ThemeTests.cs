@@ -407,26 +407,27 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void AFileThatIsGoneOrBrokenKeepsItsListedNameAndSaysWhich()
+        public void AFileThatIsGoneOrBrokenSaysWhich_AndKeepsItsListedName()
         {
             string folder = TempFolder();
             try
             {
                 string path = System.IO.Path.Combine(folder, "gone.pftheme");
-                var missing = ThemeFile.Read(path, "Listed Name");
-                Assert.Equal(ThemeFault.Missing, missing.Fault);
-                Assert.Equal("Listed Name", missing.Name);
-                Assert.Equal(ThemeKind.File, missing.Kind);
-
+                var missing = ThemeFile.Read(path);
+                Assert.Equal((ThemeFault.Missing, "gone", ThemeKind.File), (missing.Fault, missing.Name, missing.Kind));
                 File.WriteAllText(path, "not a theme");
-                var broken = ThemeFile.Read(path, null);
-                Assert.Equal(ThemeFault.NotATheme, broken.Fault);
-                Assert.Equal("gone", broken.Name);
+                Assert.Equal((ThemeFault.NotATheme, "gone"), (ThemeFile.Read(path).Fault, ThemeFile.Read(path).Name));
 
-                // A path from a settings file edited by hand that is no path, such as one holding a null character.
-                var noPath = ThemeFile.Read(System.IO.Path.Combine(folder, "a" + (char)0 + "b.pftheme"), "Hand Edited");
-                Assert.Equal(ThemeFault.Missing, noPath.Fault);
-                Assert.Equal("Hand Edited", noPath.Name);
+                // On the list, with a path from a settings file edited by hand that is no path, such as one holding
+                // a null character.
+                string none = System.IO.Path.Combine(folder, "none.pftheme"), noPath = System.IO.Path.Combine(folder, "a" + (char)0 + "b.pftheme");
+                Assert.Equal(ThemeFault.Missing, ThemeFile.Read(noPath).Fault);
+                ThemeManager.LoadRegistry(new[] { ("Broken", path), ("Gone", none), ("Hand Edited", noPath), ("Gone again", none), (null, folder + "\\unnamed.pftheme") });
+                Assert.Equal(new[]
+                {
+                    (ThemeFault.NotATheme, "Broken"), (ThemeFault.Missing, "Gone"), (ThemeFault.Missing, "Hand Edited"), (ThemeFault.Missing, "unnamed"),
+                }, ThemeManager.Files.Select(f => (f.Fault, f.Name)));
+                Assert.All(ThemeManager.Files, f => Assert.Same(f, ThemeManager.Find(f.Id)));
 
                 var good = Custom(true, "#101010", "#FF00FF", null, null);
                 good.Name = "Good";
@@ -440,6 +441,7 @@ namespace PadForge.Tests
             }
             finally
             {
+                ThemeManager.LoadRegistry(null);
                 Drop(folder);
             }
         }
@@ -770,8 +772,11 @@ namespace PadForge.Tests
                 var listed = ThemeManager.Register(path);
                 string stored = Assert.Single(ThemeManager.SaveRegistry()).Path;
                 Assert.False(System.IO.Path.IsPathRooted(stored), stored + " is a full path");
-                Assert.Equal(System.IO.Path.GetFullPath(path), System.IO.Path.GetFullPath(ThemeManager.ResolvePath(stored)));
+                Assert.Equal(System.IO.Path.GetFullPath(path), System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, stored)));
                 Assert.Equal(ThemeManager.FilePrefix + stored, listed.Id);
+                // The saved list finds it there again.
+                ThemeManager.LoadRegistry(ThemeManager.SaveRegistry());
+                Assert.Equal((ThemeFault.None, "Near"), (ThemeManager.Find(listed.Id).Fault, ThemeManager.Find(listed.Id).Name));
             }
             finally
             {
@@ -812,6 +817,12 @@ namespace PadForge.Tests
                     Assert.Same(look, ThemeManager.Current);
                     ThemeManager.SetGameLook(null);
                     Assert.Equal(Hex("#2288CC"), ThemeManager.Current.Accent);
+
+                    // The builder saves over the picked file and lists it again: the look goes on at once.
+                    live.Accent = Hex("#AA5500");
+                    ThemeFile.Write(path, live);
+                    ThemeManager.Register(path);
+                    Assert.Equal(Hex("#AA5500"), ThemeManager.Current.Accent);
                 }
                 finally
                 {

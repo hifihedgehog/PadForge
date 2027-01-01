@@ -2775,10 +2775,10 @@ namespace PadForge.Services
             PadForge.Common.IconPackageManager.LoadRegistry(
                 appSettings.IconPackages?.Select(p => (p.Name, p.Path)));
             // Before the picked theme is set below, which looks its file up here.
+            // No theme or shell file is read here: each is read when it is
+            // first shown.
             PadForge.Common.Themes.ThemeManager.LoadRegistry(
                 appSettings.ThemeFiles?.Select(t => (t.Name, t.Path)));
-            // No shell file is read here: each is read when a page or a card
-            // first shows it.
             PadForge.Common.Shells.UserShells.LoadRegistry(
                 appSettings.ShellFiles?.Select(s => new PadForge.Common.Shells.UserShells.Entry(s.Name, s.Family, s.Path)));
             PadForge.Common.Input.NfcTagRegistry.LoadRegistry(
@@ -2905,9 +2905,10 @@ namespace PadForge.Services
             vm.PollingRatePick = elsewhere ? null : pick;
             vm.PollingRatePickOwed = rateUnset;
             vm.HmInactivityDestroyTimeoutSeconds = appSettings.HmInactivityDestroyTimeoutSeconds;
-            // The theme files were read again above. The same pick puts no
-            // look on through SetTheme, so it goes on here: a picked file
-            // that was missing and is back, or that changed, shows.
+            // The theme files are on a new list, so each is read again. The
+            // same pick puts no look on through SetTheme, so it goes on here:
+            // a picked file that was missing and is back, or that changed,
+            // shows.
             bool samePick = vm.SelectedThemeIndex == appSettings.ThemeIndex
                 && string.Equals(vm.SelectedThemeId, appSettings.ThemeId ?? string.Empty, StringComparison.Ordinal);
             vm.SetTheme(appSettings.ThemeIndex, appSettings.ThemeId);

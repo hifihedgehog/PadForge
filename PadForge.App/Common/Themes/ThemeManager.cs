@@ -6,7 +6,6 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using Wpf.Ui.Appearance;
 
 namespace PadForge.Common.Themes
@@ -17,13 +16,13 @@ namespace PadForge.Common.Themes
     /// There are three kinds beside PadForge's own System, Light and Dark:
     /// the starters inside PadForge, the theme files the user listed, and a
     /// Steam profile's game look. A theme file is listed where it is and
-    /// nothing is copied, as <see cref="SoundPackageManager"/> lists a sound
-    /// package: a path under PadForge's folder is stored relative, so
-    /// PadForge, its settings and its themes move together.
+    /// read when it is first asked for (<see cref="ListedFiles{T}"/>), so the
+    /// start reads the picked one alone. One on a share is read on a pool
+    /// thread and counts as missing until then.
     ///
     /// The look in force is, in this order: the theme the builder is working
     /// on, the active profile's game look, the theme the user picked. Every
-    /// member runs on the UI thread.
+    /// member runs on the UI thread, and the events come there.
     /// </summary>
     internal static class ThemeManager
     {
@@ -44,23 +43,45 @@ namespace PadForge.Common.Themes
             "startrek-lcars", "startrek-starfleet",
         };
 
-        private sealed class Listed
+        private sealed class ThemeFiles : ListedFiles<ThemeDefinition>
         {
-            internal string Name;
-            /// <summary>Relative when under PadForge's folder, absolute otherwise.</summary>
-            internal string StoredPath;
-            internal ThemeDefinition Theme;
+            protected override ThemeDefinition Read(string path) => ThemeFile.Read(path);
+
+            protected override ThemeDefinition Away(string path)
+                => new() { Kind = ThemeKind.File, Name = Path.GetFileNameWithoutExtension(path), Path = path, Fault = ThemeFault.Missing };
+
+            protected override ListedState StateOf(ThemeDefinition theme) => theme.Fault switch
+            {
+                ThemeFault.None => ListedState.Whole,
+                ThemeFault.Missing => ListedState.Missing,
+                ThemeFault.Unreadable => ListedState.Unreadable,
+                _ => ListedState.Other,
+            };
+
+            protected override bool Take(Line line, ThemeDefinition theme)
+            {
+                theme.Id = FilePrefix + line.StoredPath;
+                if (theme.Fault != ThemeFault.None)
+                {
+                    if (!string.IsNullOrEmpty(line.Name)) theme.Name = line.Name;
+                    return false;
+                }
+                bool edited = line.Name != theme.Name;
+                line.Name = theme.Name;
+                return edited;
+            }
+
+            protected override void Tell(bool edited) => FilesChanged(edited);
         }
 
+        private static readonly ThemeFiles _files = new();
         private static List<ThemeDefinition> _starters;
-        private static readonly List<Listed> _files = new();
         private static int _stockIndex;
         private static string _selectedId = string.Empty;
-        private static ThemeDefinition _gameLook, _preview, _current;
+        // The picked theme as it was when the look went on, beside the looks
+        // that can stand over it.
+        private static ThemeDefinition _picked, _gameLook, _preview, _current;
         private static Action _undo;
-        private static FileSystemWatcher _watcher;
-        private static string _watchedPath, _watchedFolder;
-        private static DispatcherTimer _reloadTimer;
 
         /// <summary>Raised after a look is put on.</summary>
         internal static event EventHandler Applied;
@@ -69,8 +90,9 @@ namespace PadForge.Common.Themes
         internal static event EventHandler ListChanged;
 
         /// <summary>Raised when the user lists a file or takes one off the
-        /// list: the settings have a change to save. Loading the saved list
-        /// does not raise it.</summary>
+        /// list, and when a file turns out to have another name: the settings
+        /// have a change to save. Loading the saved list does not raise
+        /// it.</summary>
         internal static event EventHandler ListEdited;
 
         /// <summary>The theme in force, or null under PadForge's own look.</summary>
@@ -108,7 +130,11 @@ namespace PadForge.Common.Themes
         }
 
         /// <summary>The listed theme files, in the order they were listed.</summary>
-        internal static IReadOnlyList<ThemeDefinition> Files => _files.Select(f => f.Theme).ToList();
+        internal static IReadOnlyList<ThemeDefinition> Files => _files.All;
+
+        /// <summary>The list itself, whose way to the files a test
+        /// replaces.</summary>
+        internal static ListedFiles<ThemeDefinition> Listed => _files;
 
         private static ThemeDefinition ReadStarter(string slug)
         {
@@ -134,32 +160,15 @@ namespace PadForge.Common.Themes
         //  The list of theme files
         // ─────────────────────────────────────────────
 
-        /// <summary>Replaces the list from the saved settings and reads each file.</summary>
+        /// <summary>Replaces the list from the saved settings. No file is
+        /// read here.</summary>
         internal static void LoadRegistry(IEnumerable<(string Name, string Path)> entries)
         {
-            _files.Clear();
-            if (entries != null)
-                foreach (var (name, path) in entries)
-                {
-                    if (string.IsNullOrWhiteSpace(path)) continue;
-                    if (_files.Any(f => string.Equals(f.StoredPath, path, StringComparison.OrdinalIgnoreCase))) continue;
-                    _files.Add(Read(new Listed { Name = name, StoredPath = path }));
-                }
+            _files.Load(entries?.Select(e => (e.Name, (string)null, e.Path)));
             ListChanged?.Invoke(null, EventArgs.Empty);
         }
 
-        internal static List<(string Name, string Path)> SaveRegistry()
-            => _files.Select(f => (f.Name, f.StoredPath)).ToList();
-
-        private static Listed Read(Listed listed)
-        {
-            var theme = ThemeFile.Read(ResolvePath(listed.StoredPath), listed.Name);
-            theme.Id = FilePrefix + listed.StoredPath;
-            listed.Theme = theme;
-            // The list keeps the name the file last gave, so a file that is gone still has one.
-            if (theme.Fault == ThemeFault.None) listed.Name = theme.Name;
-            return listed;
-        }
+        internal static List<(string Name, string Path)> SaveRegistry() => _files.Save().ConvertAll(l => (l.Name, l.Path));
 
         /// <summary>Lists a theme file where it is. Returns its theme, or
         /// null when the file cannot be listed. Listing a file that is
@@ -170,58 +179,40 @@ namespace PadForge.Common.Themes
         /// cannot: the file is not there, cannot be read, or holds no theme.</summary>
         internal static ThemeDefinition Register(string filePath, out ThemeFault fault)
         {
-            var probe = ThemeFile.Read(filePath);
-            fault = probe.Fault;
-            if (probe.Fault != ThemeFault.None) return null;
-            string stored = MakeStoredPath(filePath);
-            string full = Path.GetFullPath(filePath);
-            var existing = _files.FirstOrDefault(f => string.Equals(ResolvePath(f.StoredPath), full, StringComparison.OrdinalIgnoreCase));
-            if (existing == null)
-            {
-                existing = new Listed { StoredPath = stored };
-                _files.Add(existing);
-            }
-            existing.Name = probe.Name;
-            existing.StoredPath = stored;
-            probe.Id = FilePrefix + stored;
-            existing.Theme = probe;
-            ListChanged?.Invoke(null, EventArgs.Empty);
-            ListEdited?.Invoke(null, EventArgs.Empty);
-            return probe;
+            var theme = _files.Register(filePath);
+            fault = theme.Fault;
+            return fault == ThemeFault.None ? theme : null;
         }
 
         /// <summary>Takes a theme file off the list. The file stays where it is.</summary>
-        internal static void Unregister(string id)
-        {
-            if (_files.RemoveAll(f => string.Equals(f.Theme.Id, id, StringComparison.OrdinalIgnoreCase)) > 0)
-            {
-                ListChanged?.Invoke(null, EventArgs.Empty);
-                ListEdited?.Invoke(null, EventArgs.Empty);
-            }
-        }
+        internal static void Unregister(string id) => _files.Unregister(StoredPathOf(id));
 
         /// <summary>The theme of that id among the starters and the listed files, or null.</summary>
         internal static ThemeDefinition Find(string id)
-        {
-            if (string.IsNullOrEmpty(id)) return null;
-            if (id.StartsWith(StarterPrefix, StringComparison.Ordinal))
-                return Starters.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.Ordinal));
-            return _files.FirstOrDefault(f => string.Equals(f.Theme.Id, id, StringComparison.OrdinalIgnoreCase))?.Theme;
-        }
+            => id != null && id.StartsWith(StarterPrefix, StringComparison.Ordinal)
+                ? Starters.FirstOrDefault(t => string.Equals(t.Id, id, StringComparison.Ordinal))
+                : _files.Find(StoredPathOf(id));
 
-        private static string AppDir => AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\', '/');
+        /// <summary>The stored path a file's id holds, or null for an id of
+        /// another kind.</summary>
+        private static string StoredPathOf(string id)
+            => id != null && id.StartsWith(FilePrefix, StringComparison.OrdinalIgnoreCase) ? id.Substring(FilePrefix.Length) : null;
 
-        private static string MakeStoredPath(string filePath)
+        /// <summary>The list changed, or a file on it was read again, which
+        /// happens on a pool thread when it changed on disk or is on a share.
+        /// When it is the picked one the look goes on again, also while a
+        /// profile's look or the builder's theme stands over it.</summary>
+        private static void FilesChanged(bool edited)
         {
-            string full = Path.GetFullPath(filePath);
-            string app = AppDir + Path.DirectorySeparatorChar;
-            return full.StartsWith(app, StringComparison.OrdinalIgnoreCase) ? full.Substring(app.Length) : full;
-        }
-
-        internal static string ResolvePath(string storedPath)
-        {
-            if (string.IsNullOrEmpty(storedPath)) return storedPath;
-            return Path.IsPathRooted(storedPath) ? storedPath : Path.Combine(AppDir, storedPath);
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher != null && !dispatcher.CheckAccess())
+            {
+                if (!dispatcher.HasShutdownStarted) dispatcher.BeginInvoke(new Action(() => FilesChanged(edited)));
+                return;
+            }
+            ListChanged?.Invoke(null, EventArgs.Empty);
+            if (edited) ListEdited?.Invoke(null, EventArgs.Empty);
+            if (Find(_selectedId) is { } picked && !ReferenceEquals(picked, _picked)) Reapply();
         }
 
         // ─────────────────────────────────────────────
@@ -279,20 +270,13 @@ namespace PadForge.Common.Themes
             dispatcher.BeginInvoke(new Action(Reapply));
         }
 
-        /// <summary>The theme in force, of the three that can be.</summary>
-        private static ThemeDefinition Effective()
-        {
-            if (_preview != null) return _preview;
-            if (_gameLook != null) return _gameLook;
-            return Find(_selectedId);
-        }
-
         private static void Reapply()
         {
             var app = Application.Current;
             if (app == null) return;
             FollowHighContrast();
-            ThemeDefinition theme = Effective();
+            _picked = Find(_selectedId);
+            ThemeDefinition theme = _preview ?? _gameLook ?? _picked;
             // A picked file that is gone or is no theme: Dark, until it is
             // back. Under high contrast the contrast theme stands over that
             // Dark too.
@@ -339,9 +323,6 @@ namespace PadForge.Common.Themes
             }
 
             _current = themed ? theme : null;
-            // The picked file, also while a profile's look or the builder's
-            // theme stands over it: its edit is there when they come off.
-            Watch(Find(_selectedId));
             ThemeTokens.Instance.Refresh();
             Applied?.Invoke(null, EventArgs.Empty);
         }
@@ -465,144 +446,6 @@ namespace PadForge.Common.Themes
                 if (Holds((byte)mid)) high = mid; else low = mid;
             }
             return (byte)high;
-        }
-
-        // ─────────────────────────────────────────────
-        //  The picked file, watched
-        // ─────────────────────────────────────────────
-
-        /// <summary>Watches the picked theme file, so an edit shows the
-        /// moment it is saved and a file that was gone shows when it is
-        /// back. A file is read again even while another look stands over
-        /// it. A path is recorded only once a watcher stands behind it, so
-        /// a file whose folder was absent is tried again on the next look.</summary>
-        private static void Watch(ThemeDefinition theme)
-        {
-            string path = theme != null && theme.Kind == ThemeKind.File ? theme.Path : null;
-            string full = path == null ? null : FullPath(path);
-            string folder = full == null ? null : WatchedFolder(full);
-            // The same file watched from the same folder: nothing to change.
-            if (_watcher != null && string.Equals(path, _watchedPath, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(folder, _watchedFolder, StringComparison.OrdinalIgnoreCase))
-                return;
-            _watcher?.Dispose();
-            _watcher = null;
-            _watchedPath = null;
-            _watchedFolder = null;
-            if (path == null || folder == null) return;
-            try
-            {
-                var dispatcher = Dispatcher.CurrentDispatcher;
-                // The file's own folder, or, while that is gone, the nearest
-                // folder above it that is there, with every folder under it:
-                // the folder coming back is seen there.
-                bool own = string.Equals(folder, Path.GetDirectoryName(full), StringComparison.OrdinalIgnoreCase);
-                var watcher = own
-                    ? new FileSystemWatcher(folder, Path.GetFileName(full))
-                    {
-                        NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.FileName | NotifyFilters.Size | NotifyFilters.CreationTime,
-                    }
-                    : new FileSystemWatcher(folder)
-                    {
-                        IncludeSubdirectories = true,
-                        NotifyFilter = NotifyFilters.DirectoryName | NotifyFilters.FileName,
-                    };
-                // Above the file's folder, only a change on the way to the file counts.
-                bool OnTheWay(string changed) => own || (changed != null
-                    && (string.Equals(full, changed, StringComparison.OrdinalIgnoreCase)
-                        || full.StartsWith(changed.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)));
-                void Changed(object sender, FileSystemEventArgs e)
-                {
-                    if (OnTheWay(e.FullPath)) dispatcher.BeginInvoke(new Action(ScheduleReload));
-                }
-                watcher.Changed += Changed;
-                watcher.Created += Changed;
-                watcher.Deleted += Changed;
-                watcher.Renamed += (s, e) =>
-                {
-                    if (OnTheWay(e.FullPath) || OnTheWay(e.OldFullPath)) dispatcher.BeginInvoke(new Action(ScheduleReload));
-                };
-                watcher.Error += (s, e) => dispatcher.BeginInvoke(new Action(() => WatcherFailed(watcher)));
-                watcher.EnableRaisingEvents = true;
-                _watcher = watcher;
-                _watchedPath = path;
-                _watchedFolder = folder;
-            }
-            catch (Exception ex) when (ex is IOException or ArgumentException or UnauthorizedAccessException or PlatformNotSupportedException)
-            {
-                // A folder that cannot be watched: the theme shows as it was
-                // read, and the next look put on tries again.
-                _watcher = null;
-                return;
-            }
-            // A file that was gone may be back already: one that came back
-            // before this watcher was made sends it nothing.
-            if (theme.Fault == ThemeFault.Missing && File.Exists(full)) ScheduleReload();
-        }
-
-        /// <summary>A watcher raises Error when its folder can no longer be
-        /// read, as when the drive that holds it is taken out, and it stops
-        /// watching. It is let go and the file read again, and the look put
-        /// on after the read watches the file anew. A watcher that was
-        /// replaced before its error came is left alone.</summary>
-        private static void WatcherFailed(FileSystemWatcher watcher)
-        {
-            if (!ReferenceEquals(_watcher, watcher)) return;
-            watcher.Dispose();
-            _watcher = null;
-            ScheduleReload();
-        }
-
-        /// <summary>The path in full, or null when it is no path.</summary>
-        private static string FullPath(string path)
-        {
-            try { return Path.GetFullPath(path); }
-            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException or System.Security.SecurityException)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>The folder a file is watched from: its own, or the
-        /// nearest folder above it that is there. Null when none is.</summary>
-        private static string WatchedFolder(string full)
-        {
-            string folder = Path.GetDirectoryName(full);
-            while (!string.IsNullOrEmpty(folder) && !Directory.Exists(folder)) folder = Path.GetDirectoryName(folder);
-            return string.IsNullOrEmpty(folder) ? null : folder;
-        }
-
-        // An editor saves in several writes. The file is read once they stop.
-        // The timer ticks only on the dispatcher that made it, and this runs
-        // on the dispatcher that watched the file, so a timer made on another
-        // one is made again here.
-        private static void ScheduleReload()
-        {
-            if (_reloadTimer == null || _reloadTimer.Dispatcher != Dispatcher.CurrentDispatcher)
-            {
-                _reloadTimer?.Stop();
-                _reloadTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
-                _reloadTimer.Tick += (s, e) =>
-                {
-                    _reloadTimer.Stop();
-                    ReloadWatched();
-                };
-            }
-            _reloadTimer.Stop();
-            _reloadTimer.Start();
-        }
-
-        /// <summary>Reads the watched file again once its writes stop, and
-        /// puts the look on again.</summary>
-        private static void ReloadWatched()
-        {
-            string path = _watchedPath;
-            if (path == null) return;
-            var listed = _files.FirstOrDefault(f => string.Equals(ResolvePath(f.StoredPath), path, StringComparison.OrdinalIgnoreCase));
-            if (listed == null) return;
-            Read(listed);
-            ListChanged?.Invoke(null, EventArgs.Empty);
-            Reapply();
         }
 
         /// <summary>The colors a theme's tile is drawn in.</summary>

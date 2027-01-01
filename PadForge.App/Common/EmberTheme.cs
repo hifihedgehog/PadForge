@@ -559,10 +559,14 @@ namespace PadForge.Common
         private static readonly string[] ContrastControlGrayTextKeys = { "RadioButtonForegroundDisabled", "ToggleSwitchContentForegroundDisabled", "LabelForeground" };
         private const string ContrastControlHoverKey = "ListViewItemBackgroundPointerOver";
 
+        // The knob of a switch that is off. Its track is an edge's color, the
+        // window text, as its usual fill is, so the knob takes the window's.
+        private const string ContrastSwitchKnobKey = "SwitchOffKnobBrush";
+
         // The keys only the contrast look sets: PadForge's own looks take
         // them from App.xaml or from wpf-ui's Light and Dark dictionaries, so
         // they come off when high contrast does.
-        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey }
+        private static readonly string[] ContrastOnlyKeys = new[] { "EmberBrush", "EmberTintBrush", "ColdTintBrush", ContrastControlHoverKey, ContrastSwitchKnobKey }
             .Concat(ContrastControlButtonTextKeys).Concat(ContrastControlWindowTextKeys).Concat(ContrastControlGrayTextKeys).ToArray();
 
         /// <summary>
@@ -591,6 +595,7 @@ namespace PadForge.Common
             foreach (var key in ContrastControlWindowTextKeys) SetBrush(key, c.WindowText);
             foreach (var key in ContrastControlGrayTextKeys) SetBrush(key, c.GrayText);
             SetBrush(ContrastControlHoverKey, c.Window);
+            SetBrush(ContrastSwitchKnobKey, c.Window);
             SetBrush("ControlStrokeColorDefaultBrush", c.ButtonText);
             SetBrush("TextFillColorDisabledBrush", c.GrayText);
             SetBrush("SteelMarkBrush", c.GrayText);

@@ -648,6 +648,67 @@ namespace PadForge.Tests
             "EmberCardPickBrush", "EmberWellBrush", "EmberPickBrush", "WaitWellBrush",
         };
 
+        /// <summary>A switch shows its knob whether it is on or off, under
+        /// Windows' contrast themes too: the track of one that is off and its
+        /// knob both took the window text color there, and the switch was an
+        /// empty pill. In PadForge's own looks the knob stays as it was.</summary>
+        [Fact]
+        public void ASwitchShowsItsKnobUnderHighContrast()
+        {
+            var highContrast = ThemeManager.HighContrastOn;
+            var contrast = EmberTheme.Contrast;
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                // The color in the middle of the knob, and of the track beside it.
+                (Color Knob, Color Track) Draw(bool on)
+                {
+                    var box = new CheckBox { Style = (Style)app.FindResource("SwitchCheckBox"), IsChecked = on };
+                    box.Measure(new Size(40, 28));
+                    box.Arrange(new Rect(0, 0, 40, 28));
+                    box.UpdateLayout();
+                    var picture = new System.Windows.Media.Imaging.RenderTargetBitmap(40, 28, 96, 96, PixelFormats.Pbgra32);
+                    picture.Render(box);
+                    Color At(int x)
+                    {
+                        var px = new byte[4];
+                        picture.CopyPixels(new Int32Rect(x, 14, 1, 1), px, 4, 0);
+                        return Color.FromArgb(px[3], px[2], px[1], px[0]);
+                    }
+                    return on ? (At(29), At(10)) : (At(11), At(30));
+                }
+                try
+                {
+                    ThemeManager.HighContrastOn = () => false;
+                    ThemeManager.Apply(2, null);
+                    var usual = Draw(false);
+                    Assert.Equal((Resolved(app, "TextFillColorSecondaryBrush"), Resolved(app, "SteelLineBrush")), usual);
+
+                    ThemeManager.HighContrastOn = () => true;
+                    foreach (var colors in new[]
+                    {
+                        new EmberTheme.ContrastColors(Hex("#000000"), Hex("#FFFFFF"), Hex("#3FF23F"), Hex("#1AEBFF"), Hex("#000000"), Hex("#FFFFFF")),
+                        new EmberTheme.ContrastColors(Hex("#FFFFFF"), Hex("#000000"), Hex("#600000"), Hex("#37006E"), Hex("#FFFFFF"), Hex("#000000")),
+                    })
+                    {
+                        EmberTheme.Contrast = () => colors;
+                        ThemeManager.Apply(0, null);
+                        Assert.Equal((colors.Window, colors.WindowText), Draw(false));
+                        Assert.Equal((colors.HighlightText, colors.Highlight), Draw(true));
+                    }
+
+                    ThemeManager.HighContrastOn = () => false;
+                    ThemeManager.Apply(2, null);
+                    Assert.Equal(usual, Draw(false));
+                }
+                finally
+                {
+                    ThemeManager.HighContrastOn = highContrast;
+                    EmberTheme.Contrast = contrast;
+                    BackToStock();
+                }
+            }, Limit, "the switch under high contrast timed out");
+        }
+
         private static readonly string[] ContrastTexts =
         {
             "TextFillColorPrimaryBrush", "TextFillColorSecondaryBrush", "TextFillColorTertiaryBrush", "SubRowTextBrush",

@@ -1024,8 +1024,12 @@
                         <Border x:Name="Track" Width="40" Height="22" CornerRadius="11"
                                 Background="{DynamicResource SteelLineBrush}"
                                 VerticalAlignment="Center">
+                            <!-- The stroke covers the whole knob. Its key
+                                 exists under high contrast alone, where the
+                                 track takes the color of the knob's fill. -->
                             <Ellipse x:Name="Knob" Width="16" Height="16"
                                      Fill="{DynamicResource TextFillColorSecondaryBrush}"
+                                     Stroke="{DynamicResource SwitchOffKnobBrush}" StrokeThickness="8"
                                      HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,3,0"/>
                         </Border>
                     </StackPanel>
@@ -1039,6 +1043,7 @@
                             <Setter TargetName="Track" Property="Background" Value="{DynamicResource EmberBrush}"/>
                             <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
                             <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource EmberInkBrush}"/>
+                            <Setter TargetName="Knob" Property="Stroke" Value="{x:Null}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45"/>

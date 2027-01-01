@@ -138,8 +138,11 @@ body {
     z-index: 10;
 }
 
+/* A control's zone, cut to its own part of the picture (makeZone). It lies
+   over the sticks' boxes, which take the room the zones leave. */
 .touch-zone {
     position: absolute;
+    z-index: 12;
 }
 
 /* The touchpad's surface, marked out over the art in the cold blue the

@@ -18,8 +18,8 @@ namespace PadForge.Engine
         private const int NumGamepadPovs = 1;
 
         // Distinctive VID/PID to avoid virtual-controller filter false positives.
-        private const ushort WebVendorId = 0xBEEF;
-        private const ushort WebProductId = 0xCA7E;
+        internal const ushort WebVendorId = 0xBEEF;
+        internal const ushort WebProductId = 0xCA7E;
 
         /// <summary>Base ProductGuid for web controllers. The instance
         /// <see cref="ProductGuid"/> property mixes the layout key into
@@ -224,6 +224,17 @@ namespace PadForge.Engine
             }
         }
         private bool _hasTouchpad;
+
+        /// <summary>How many touchpads the page shows: two on a layout with a
+        /// left and a right trackpad, touchpad 0 and touchpad 1 as on the real
+        /// controller, and one on every other. Set before the device is
+        /// registered.</summary>
+        public int NumTouchpads
+        {
+            get => HasTouchpad ? _numTouchpads : 0;
+            set => _numTouchpads = value;
+        }
+        private int _numTouchpads = 1;
         public HapticEffectStrategy HapticStrategy => HapticEffectStrategy.None;
         public IntPtr HapticHandle => IntPtr.Zero;
         public uint HapticFeatures => 0;
@@ -444,6 +455,9 @@ namespace PadForge.Engine
             {
                 var s = _currentState.Clone();
                 s.Buttons[code] = pressed;
+                // Each of two trackpads carries its own click as well, as a
+                // real controller's do (SdlDeviceWrapper).
+                if (code is 16 or 17 && NumTouchpads > 1) TouchpadsOf(s)[code - 16].Clicked = pressed;
                 Volatile.Write(ref _currentState, s);
             }
         }
@@ -481,13 +495,16 @@ namespace PadForge.Engine
                 for (int i = 0; i < NumGamepadAxes && i < s.Axis.Length; i++)
                     s.Axis[i] = AxesCenterAtRest ? _rawAxisRest[i] : (i == 2 || i == 5) ? 0 : 32767;
                 if (s.Povs.Length > 0) s.Povs[0] = -1;
-                if (s.Touchpads is { Length: > 0 } && s.Touchpads[0] is { } pad)
+                foreach (var pad in s.Touchpads ?? Array.Empty<TouchpadInputState>())
+                {
+                    pad.Clicked = false;
                     for (int i = 0; i < pad.MaxFingers; i++)
                     {
                         pad.FingerPressure[i] = 0f;
                         pad.FingerDown[i] = false;
                         pad.FingerContactId[i] = -1;
                     }
+                }
                 Volatile.Write(ref _currentState, s);
             }
             ReleaseAllMenuCells();
@@ -510,21 +527,18 @@ namespace PadForge.Engine
         }
 
         /// <summary>Updates a touchpad finger's position and contact state.
-        /// Phone clients drive a single-pad two-finger virtual touchpad
+        /// Phone clients drive a two-finger virtual touchpad, or two of them,
         /// over WebSocket. Contact IDs are synthesized on rising / falling
         /// edges so the gesture engine sees a stable input shape across
-        /// devices.</summary>
-        public void UpdateTouchpadFinger(int finger, float x, float y, bool down)
+        /// devices. A touchpad or finger the page does not have is
+        /// ignored.</summary>
+        public void UpdateTouchpadFinger(int finger, float x, float y, bool down, int touchpad = 0)
         {
+            if (touchpad < 0 || touchpad >= _numTouchpads) return;
             lock (_stateLock)
             {
                 var s = _currentState.Clone();
-                if (s.Touchpads == null || s.Touchpads.Length < 1
-                    || s.Touchpads[0] == null || s.Touchpads[0].MaxFingers < 2)
-                {
-                    s.Touchpads = new[] { new TouchpadInputState(2) };
-                }
-                var pad = s.Touchpads[0];
+                var pad = TouchpadsOf(s)[touchpad];
                 if (finger >= 0 && finger < pad.MaxFingers)
                 {
                     pad.FingerX[finger] = x;
@@ -537,6 +551,18 @@ namespace PadForge.Engine
                 }
                 Volatile.Write(ref _currentState, s);
             }
+        }
+
+        // The touchpads of a state, all of them from the first touch or click
+        // on, since a reader takes their number from the list it finds.
+        private TouchpadInputState[] TouchpadsOf(CustomInputState s)
+        {
+            if (s.Touchpads == null)
+            {
+                s.Touchpads = new TouchpadInputState[_numTouchpads];
+                for (int i = 0; i < _numTouchpads; i++) s.Touchpads[i] = new TouchpadInputState(2);
+            }
+            return s.Touchpads;
         }
 
         // Monotonic contact-ID counter for the web phone-controller's

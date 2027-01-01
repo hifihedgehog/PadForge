@@ -1228,7 +1228,7 @@ namespace PadForge.Tests
         }
 
         [Theory]
-        [InlineData("DS3", "ds4")]
+        [InlineData("DS3", "ds3")]
         [InlineData(null, "xbox360")]
         [InlineData("STEAMCONTROLLER2", "steamcontroller2")]
         [InlineData("STEAMCONTROLLER", "steamcontroller")]
@@ -1584,7 +1584,7 @@ namespace PadForge.Tests
         {
             string index = Web("index.html");
             Assert.DoesNotContain("img class=\"preview\"", index);
-            Assert.Equal(10, System.Text.RegularExpressions.Regex.Matches(index, "class=\"preview\" data-layout=").Count);
+            Assert.Equal(12, System.Text.RegularExpressions.Regex.Matches(index, "class=\"preview\" data-layout=").Count);
             Assert.Contains("/js/layout_view.js", index);
             string view = Web(Path.Combine("js", "layout_view.js"));
             // The rest silhouette for a trigger with no base of its own, the

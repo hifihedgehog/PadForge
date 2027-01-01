@@ -11790,6 +11790,10 @@ namespace PadForge.Services
             try
             {
                 if (_settingsService == null) return;
+                // The call of a profile switch can come before the walk for a
+                // page opened since, whose rows still name the tab before it.
+                DrainPendingDeviceGuidMigrations();
+                DeviceService.KeepInputsOfOneTouchpad();
                 bool controls = DeviceService.AnyAddedInputs(), motion = _settingsService.LacksMotionRows();
                 if (!controls && !motion) return;
                 _settingsService.FlushPendingDeviceEdits();

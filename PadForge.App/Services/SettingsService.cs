@@ -1242,7 +1242,11 @@ namespace PadForge.Services
                     IsControllerClass(us.InstanceGuid)));
             }
 
-            return MappingSetMigrator.BuildFromLegacy(slot, devicesForSlot);
+            var built = MappingSetMigrator.BuildFromLegacy(slot, devicesForSlot);
+            foreach (var us in snapshot)
+                if (us?.MapTo == slot && Array.Exists(devSnapshot, d => d?.InstanceGuid == us.InstanceGuid && d.HasRightTrackpad))
+                    DeviceService.GiveRightTrackpad(built, us.InstanceGuid);
+            return built;
         }
 
         /// <summary>

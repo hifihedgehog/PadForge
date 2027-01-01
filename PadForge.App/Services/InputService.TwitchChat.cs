@@ -108,13 +108,10 @@ namespace PadForge.Services
         }
 
         /// <summary>The web controller's layout key for a 2D asset folder:
-        /// the folder lower-cased, which is the web controller's own key for
-        /// each drawing it has, and the nearest drawing for the one it
-        /// lacks.</summary>
+        /// the folder lower-cased.</summary>
         internal static string WebLayoutFor(string folder2D) => folder2D switch
         {
             null or "" => "xbox360",
-            "DS3" => "ds4",
             _ => folder2D.ToLowerInvariant(),
         };
 

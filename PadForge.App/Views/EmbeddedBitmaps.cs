@@ -35,7 +35,9 @@ namespace PadForge.Views
             return loaded;
         }
 
-        private static BitmapImage LoadUncached(string resourcePath)
+        /// <summary>The same for art that is read once and not shown
+        /// (TouchZones): the decoded picture is not kept.</summary>
+        internal static BitmapImage LoadUncached(string resourcePath)
         {
             var asm = System.Reflection.Assembly.GetExecutingAssembly();
             // WPF resources live in "<assemblyname>.g.resources" and are keyed

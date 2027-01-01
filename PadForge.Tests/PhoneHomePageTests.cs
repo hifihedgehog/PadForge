@@ -44,7 +44,7 @@ namespace PadForge.Tests
 
         // The server's layouts and their finishes, read the way
         // BrowserGamepadForwardingTests reads _targetInputMap.
-        private static Dictionary<string, string[]> LayoutDefs()
+        internal static Dictionary<string, string[]> LayoutDefs()
         {
             var field = typeof(WebControllerServer).GetField("LayoutDefs", BindingFlags.NonPublic | BindingFlags.Static);
             Assert.NotNull(field);
@@ -84,7 +84,7 @@ namespace PadForge.Tests
         {
             string html = Web("index.html");
             Assert.Equal(new[] { "xboxseries", "dualsense", "switchpro", "touchpad" }, Keys(html, "layoutGrid"));
-            Assert.Equal(new[] { "xbox360", "xboxone", "ds4", "dualsenseedge", "switch2pro", "steamdeck", "steamcontroller", "gamepad", "menus", "build" },
+            Assert.Equal(new[] { "xbox360", "xboxone", "ds4", "dualsenseedge", "ds3", "switch2pro", "steamdeck", "steamcontroller", "steamcontroller2", "gamepad", "menus", "build" },
                 Keys(html, "moreGrid"));
             Assert.Matches("<div id=\"moreGrid\" class=\"grid\" hidden>", html);
         }
@@ -95,13 +95,13 @@ namespace PadForge.Tests
             string html = Web("index.html");
             var pairs = Regex.Matches(html, "data-key=\"([^\"]+)\" data-href=\"([^\"]+)\"")
                 .ToDictionary(m => m.Groups[1].Value, m => m.Groups[2].Value);
-            foreach (string layout in new[] { "xboxseries", "dualsense", "switchpro", "xbox360", "xboxone", "ds4", "dualsenseedge", "switch2pro", "steamdeck", "steamcontroller" })
+            foreach (string layout in new[] { "xboxseries", "dualsense", "switchpro", "xbox360", "xboxone", "ds4", "dualsenseedge", "ds3", "switch2pro", "steamdeck", "steamcontroller", "steamcontroller2" })
                 Assert.Equal("/controller.html?layout=" + layout, pairs[layout]);
             Assert.Equal("/touchpad.html", pairs["touchpad"]);
             Assert.Equal("/gamepad.html", pairs["gamepad"]);
             Assert.Equal("/menus.html", pairs["menus"]);
             Assert.Equal("/custom.html?id=new", pairs["build"]);
-            Assert.Equal(14, pairs.Count);
+            Assert.Equal(16, pairs.Count);
         }
 
         [Fact]
@@ -110,7 +110,8 @@ namespace PadForge.Tests
             string html = Web("index.html");
             var served = LayoutDefs();
             var tiles = Regex.Matches(html, "data-key=\"([^\"]+)\" data-href=\"/controller.html\\?layout=([^\"]+)\">\\s*<span class=\"preview\" data-layout=\"([^\"]+)\"");
-            Assert.Equal(10, tiles.Count);
+            // Every layout has its tile, so a phone can pick each one.
+            Assert.Equal(served.Keys.OrderBy(k => k), tiles.Select(t => t.Groups[1].Value).OrderBy(k => k));
             foreach (Match tile in tiles)
             {
                 Assert.Equal(tile.Groups[1].Value, tile.Groups[2].Value);
@@ -184,10 +185,10 @@ namespace PadForge.Tests
             string html = Web("index.html");
             var more = Regex.Match(html, "<div id=\"moreGrid\"[^>]*>(.*?)</div>", RegexOptions.Singleline).Groups[1].Value;
             var names = Regex.Matches(more, "<span class=\"name\">([^<]+)</span>").Select(m => m.Groups[1].Value).ToArray();
-            Assert.Equal(10, names.Length);
+            Assert.Equal(12, names.Length);
             var page = PageScript();
             string line = Js(page, "window.homeTest.summaryText(" + JsonSerializer.Serialize(names) + ")");
-            Assert.Equal("Xbox 360, Xbox One, DualShock 4, DualSense Edge and 6 more", line);
+            Assert.Equal("Xbox 360, Xbox One, DualShock 4, DualSense Edge and 8 more", line);
             Assert.Equal("A, B", Js(page, "window.homeTest.summaryText([\"A\", \"B\"])"));
             Assert.Contains("id=\"moreSummary\" class=\"more-summary\">" + line + "</span>", html);
         }

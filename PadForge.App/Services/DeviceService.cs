@@ -5,6 +5,7 @@ using PadForge.Resources.Strings;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.Models2D;
 using PadForge.ViewModels;
 
 namespace PadForge.Services
@@ -1286,7 +1287,8 @@ namespace PadForge.Services
         /// would give it, where they are empty. A target whose default reads an
         /// input from before is left alone, so a row the user cleared stays
         /// cleared, and an input that goes away and comes back is not mapped
-        /// twice.
+        /// twice. A phone's right trackpad also gets its part of the rows its
+        /// left one had to itself (<see cref="GiveRightTrackpad"/>).
         /// </summary>
         /// <param name="slotShape">A slot's output type, profile and Extended
         /// layout, from its view model.</param>
@@ -1305,8 +1307,86 @@ namespace PadForge.Services
                 mapped |= MergeEmptyFrom(existing, SettingsManager.CreateDefaultPadSetting(ud, type, profileId, extended),
                     only: source => AutoMappedInputs.Reads(source, added));
                 us.PadSettingChecksum = existing.PadSettingChecksum;
+                if (ud.IsTwoPadPhone && added.Contains(AutoMappedInputs.SecondTouchpad)
+                    && SettingsManager.SlotMappingSets?.ElementAtOrDefault(us.MapTo) is { Authoritative: false } set)
+                    mapped |= GiveRightTrackpad(set, us.InstanceGuid, profileId);
             }
             return mapped;
+        }
+
+        /// <summary>Gives the right one of a device's two trackpads its part
+        /// of the rows made over one touchpad, as PadForge through 7.1.1 made a
+        /// phone's: the second finger of a PlayStation controller, which was
+        /// the left trackpad's, and the click where a controller has one place
+        /// for two. That is the PlayStation touchpad's own, and the 2015 Steam
+        /// Controller's for its right stick and right trackpad. A row the user
+        /// set is left alone.</summary>
+        /// <returns>True when a row changed.</returns>
+        internal static bool GiveRightTrackpad(MappingSet set, Guid device, string profileId = null)
+        {
+            string guid = device.ToString(), sharedClick = NintendoPreviewMap.ResolveAlias(profileId, "RightThumbButton") == "RightTouchpadClick"
+                ? NintendoPreviewMap.ToRaw("RightTouchpadClick", profileId) : null;
+            bool changed = false;
+            foreach (var (target, was, right, beside) in new[]
+            {
+                (nameof(PadSetting.TouchpadX2), "Touchpad 0 Finger 1 X", "Touchpad 1 Finger 0 X", false),
+                (nameof(PadSetting.TouchpadY2), "Touchpad 0 Finger 1 Y", "Touchpad 1 Finger 0 Y", false),
+                (nameof(PadSetting.TouchpadContact2), "Touchpad 0 Finger 1 Down", "Touchpad 1 Finger 0 Down", false),
+                (nameof(PadSetting.TouchpadClick), "Touchpad 0 Click", "Button 17", true),
+                (sharedClick, "Button 9", "Button 17", true),
+            })
+            {
+                MappingSource Read(MappingRow of, string input) => of.Sources.Find(s => s?.Descriptor == input
+                    && string.Equals(s.DeviceGuid, guid, StringComparison.OrdinalIgnoreCase));
+                var row = target == null ? null : set.Rows.Find(r => r?.Target == target && r.Sources != null
+                    && string.Equals(r.LayerMask ?? "Base", "Base", StringComparison.Ordinal));
+                if (row == null || Read(row, was) is not { } source || Read(row, right) != null) continue;
+                if (!beside) source.Descriptor = right;
+                else if (CombinesAsMade(row) && IsPlain(source, was))
+                    row.Sources = new(row.Sources) { new() { DeviceGuid = guid, Descriptor = right } };
+                else continue;
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>Gives every assignment of a phone made while PadForge read
+        /// its two trackpads as one touchpad, here and in the profiles, the
+        /// inputs it was made over, where it keeps none
+        /// (<see cref="UserSetting.AutoMappedInputs"/>).
+        /// <see cref="MapAddedInputs"/> then maps the right trackpad on each, a
+        /// profile's once the profile is applied. An assignment that reads
+        /// nothing of the touchpad, such as one the user cleared, gets none.
+        /// Done once, when the phone first connects with two
+        /// (<see cref="UserDevice.GainedRightTrackpad"/>).</summary>
+        public static void KeepInputsOfOneTouchpad()
+        {
+            var (devices, settings) = (SettingsManager.UserDevices, SettingsManager.UserSettings);
+            if (devices == null || settings == null) return;
+            UserDevice[] phones;
+            lock (devices.SyncRoot) phones = devices.Items.Where(d => d?.GainedRightTrackpad == true).ToArray();
+            foreach (var phone in phones)
+            {
+                if (AutoMappedInputs.WithoutRightTrackpad(phone) is { } inputs)
+                {
+                    // By the product, the layout the phone shows: a page opened
+                    // in another tab is another device, and takes the place of
+                    // the one before.
+                    bool Lacks(string kept, Guid product, Guid device, MappingSet[] sets, int slot) => kept == null && product == phone.ProductGuid
+                        && sets?.ElementAtOrDefault(slot)?.Rows?.Exists(r => r?.Sources?.Exists(s =>
+                            s?.Descriptor?.StartsWith("Touchpad 0 ", StringComparison.Ordinal) == true
+                            && string.Equals(s.DeviceGuid, device.ToString(), StringComparison.OrdinalIgnoreCase)) == true) == true;
+                    lock (settings.SyncRoot)
+                        foreach (var us in settings.Items)
+                            if (us != null && Lacks(us.AutoMappedInputs, us.ProductGuid, us.InstanceGuid, SettingsManager.SlotMappingSets, us.MapTo))
+                                us.AutoMappedInputs = inputs;
+                    foreach (var profile in SettingsManager.Profiles.Append(SettingsManager.PendingDefaultSnapshot))
+                        foreach (var entry in profile?.Entries ?? Array.Empty<ProfileEntry>())
+                            if (entry != null && Lacks(entry.AutoMappedInputs, entry.ProductGuid, entry.InstanceGuid, profile.SlotMappingSets, entry.MapTo))
+                                entry.AutoMappedInputs = inputs;
+                }
+                phone.GainedRightTrackpad = false;
+            }
         }
 
         /// <summary>Whether <see cref="MapAddedInputs"/> has anything to do.

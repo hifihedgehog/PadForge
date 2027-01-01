@@ -176,7 +176,7 @@ namespace PadForge.Tests
 
         // The web controller page's own code for a pad's touch surface and
         // its click pill, run on stand-in elements at half the picture's size.
-        private static PageScript Page(string layout)
+        internal static PageScript Page(string layout)
         {
             string script = ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "js", "controller_client.js").Replace("\r", "");
             string Part(string from, string to)
@@ -189,11 +189,11 @@ namespace PadForge.Tests
             return new PageScript()
                 .Run("var layout = " + layout + ", releaseFns = [];")
                 .Run("var touchLayer = new Node({ left: 40, top: 20, width: layout.baseWidth / 2, height: layout.baseHeight / 2 });")
-                .Run("function send(what) { said.push(what); } function bindTouchpadClickZone() {}")
+                .Run("function send(what) { said.push(what); } function haptic() {}")
                 .Run("function entry(target) { return layout.overlays.filter(function (o) { return o.target === target; })[0]; }")
                 .Run("function made() { return touchLayer.children[touchLayer.children.length - 1]; }")
                 .Run("function share(side) { return parseFloat(made().style[side]) / 100; }")
-                .Run(Part("    function setupTouchpadClickPill(ov) {", "    function bindTouchpadClickZone(zone, ov) {"))
+                .Run(Part("    function setupTouchpadClickPill(ov) {", "    function surfacePoint(zone, e) {"))
                 .Run(Part("    // Where a pad lies before it is turned.", "    function setupDpadZone(dpadOverlays) {"));
         }
 

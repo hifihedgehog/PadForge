@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.Models2D;
 using PadForge.Resources.Strings;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -247,6 +249,206 @@ namespace PadForge.Tests
             Assert.Equal("Axis 0-1,3-4;Button 0-1,6;POV 0", room.SettingOf(phone.InstanceGuid).AutoMappedInputs);
         });
 
+        // ── Trackpads ──
+
+        private const string OneTouchpad = "X1 Touchpad 0 Finger 0 X; ", RightFinger = "X2 Touchpad 1 Finger 0 X; "
+            + "Y2 Touchpad 1 Finger 0 Y; Contact2 Touchpad 1 Finger 0 Down; ", Clicks = "Btn16 Touchpad 0 Click; Btn17 Button 17";
+
+        /// <summary>What each kind of controller reads of a phone that draws a
+        /// Steam Deck. The right trackpad has the right one of a controller
+        /// with two, and on a PlayStation controller the second finger and the
+        /// one click the controller has, beside the left.</summary>
+        public static TheoryData<VirtualControllerType, string, string> TrackpadRows => new()
+        {
+            { VirtualControllerType.PlayStation, null, OneTouchpad + RightFinger + "Click Touchpad 0 Click + Button 17" },
+            { VirtualControllerType.Extended, "steam-controller-2", OneTouchpad + RightFinger + Clicks },
+            { VirtualControllerType.Extended, "steam-deck-composite", OneTouchpad + RightFinger + Clicks },
+            { VirtualControllerType.Extended, "steam-deck", Clicks },
+            { VirtualControllerType.Xbox, null, "" },
+        };
+
+        [Theory]
+        [MemberData(nameof(TrackpadRows))]
+        public void APhonesTwoTrackpads_AreMapped(VirtualControllerType type, string preset, string rows) => Run(room =>
+            Assert.Equal(rows, room.Trackpads(room.Assign(room.Deck().InstanceGuid, type, preset))));
+
+        /// <summary>The right trackpad of a Steam Deck and of a 2026 Steam
+        /// Controller is a PlayStation controller's second finger too, and its
+        /// click presses the touchpad. The 2015 Steam Controller's is its right
+        /// stick.</summary>
+        [Theory]
+        [InlineData(0x1205, true)]
+        [InlineData(0x1302, true)]
+        [InlineData(0x1305, true)]
+        [InlineData(0x1102, false)]
+        [InlineData(0x1142, false)]
+        public void AControllersTwoTrackpads_AreMapped(int product, bool right) => Run(room =>
+            Assert.Equal(right ? OneTouchpad + RightFinger + "Click Touchpad 0 Click + Button 17"
+                    : OneTouchpad + "X2 Touchpad 0 Finger 1 X; Y2 Touchpad 0 Finger 1 Y; Contact2 Touchpad 0 Finger 1 Down; Click Touchpad 0 Click",
+                room.Trackpads(room.Assign(room.Valve((ushort)product), VirtualControllerType.PlayStation))));
+
+        /// <summary>PadForge through 7.1.1 read the two trackpads as one
+        /// touchpad, and an assignment from then gets the right one's rows when
+        /// the page opens again. So does one from before an assignment kept its
+        /// inputs.</summary>
+        [Theory]
+        [MemberData(nameof(TrackpadRows))]
+        public void AnAssignmentFromTheTimeOfOneTouchpad_GetsTheRightTrackpad(VirtualControllerType type, string preset, string rows)
+        {
+            foreach (bool inputsKept in new[] { true, false })
+                Run(room =>
+                {
+                    var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, type, preset);
+                    if (!inputsKept) us.AutoMappedInputs = null;
+                    Assert.DoesNotContain("Touchpad 1", room.Trackpads(us));
+                    Assert.DoesNotContain("Button 17", room.Trackpads(us));
+                    room.SaveGrids();
+                    room.Deck();
+                    Assert.Equal(rows, room.Trackpads(us));
+                    // The next save writes the rows from the grid.
+                    room.SaveGrids();
+                    Assert.Equal(rows, room.Trackpads(us));
+                });
+        }
+
+        /// <summary>The 2015 Steam Controller has one place for the clicks of
+        /// its right stick and its right trackpad. An assignment from then has
+        /// the phone's right stick there, and gets the right trackpad beside
+        /// it.</summary>
+        [Theory]
+        [InlineData("steam-controller")]
+        [InlineData("steam-controller-composite")]
+        public void TheClickOfTheRightStickAndTrackpad_GetsBoth(string preset) => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.Extended, preset);
+            string click = NintendoPreviewMap.ToRaw("RightTouchpadClick", preset);
+            Assert.Equal("Button 9", room.Inputs(us, click));
+            us.AutoMappedInputs = null;
+            room.SaveGrids();
+            room.Deck();
+            Assert.Equal("Button 9 + Button 17", room.Inputs(us, click));
+            Assert.Equal(OneTouchpad + RightFinger.TrimEnd(' ', ';'), room.Trackpads(us));
+        });
+
+        /// <summary>A row the user bound or cleared stays as it is, and one
+        /// cleared later stays clear when the page opens again.</summary>
+        [Fact]
+        public void TheUsersTrackpadRows_Stay() => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            us.AutoMappedInputs = null;
+            room.Bind(us, "TouchpadX2", "Axis 3");
+            room.ClearRow(us, "TouchpadClick");
+            room.Deck();
+            Assert.Equal("X1 Touchpad 0 Finger 0 X; X2 Axis 3; Y2 Touchpad 1 Finger 0 Y; Contact2 Touchpad 1 Finger 0 Down", room.Trackpads(us));
+            room.ClearRow(us, "TouchpadY2");
+            room.Deck();
+            Assert.Equal("X1 Touchpad 0 Finger 0 X; X2 Axis 3; Contact2 Touchpad 1 Finger 0 Down", room.Trackpads(us));
+        });
+
+        /// <summary>The second finger keeps the tuning of its row, and a click
+        /// the user tuned stays the left trackpad's alone.</summary>
+        [Fact]
+        public void TunedTrackpadRows_KeepTheirTuning() => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            var tuned = new[] { "TouchpadX2", "TouchpadClick" };
+            foreach (string target in tuned) room.Invert(us, target);
+            room.Deck();
+            Assert.Equal(OneTouchpad + RightFinger + "Click Touchpad 0 Click", room.Trackpads(us));
+            room.SaveGrids();
+            Assert.Equal(tuned, SettingsManager.SlotMappingSets[us.MapTo].Rows.Where(r => r.Sources.Any(s => s.Invert)).Select(r => r.Target).Intersect(tuned));
+        });
+
+        /// <summary>An assignment that reads nothing of the trackpads, since
+        /// the user cleared it, gets nothing of the right one.</summary>
+        [Fact]
+        public void AnAssignmentWithoutTheTrackpads_StaysWithoutThem() => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            foreach (string target in new[] { "TouchpadX1", "TouchpadY1", "TouchpadContact1", "TouchpadX2", "TouchpadY2", "TouchpadContact2", "TouchpadClick" })
+                room.ClearRow(us, target);
+            DeviceService.CancelOwedMappingForSlot(us.MapTo);
+            room.Deck();
+            Assert.Equal("", room.Trackpads(us));
+        });
+
+        /// <summary>A profile from the time of one touchpad gets the right
+        /// trackpad's rows when it is switched to.</summary>
+        [Fact]
+        public void AProfileFromTheTimeOfOneTouchpad_GetsTheRightTrackpadAtTheSwitch() => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            us.AutoMappedInputs = null;
+            var saved = room.Service.SnapshotCurrentProfile();
+            SettingsManager.Profiles.Add(saved);
+            var phone = room.Deck();
+            room.Service.ApplyProfile(saved);
+            room.Pump();
+            Assert.Equal(OneTouchpad + RightFinger + "Click Touchpad 0 Click + Button 17", room.Trackpads(room.SettingOf(phone.InstanceGuid)));
+        });
+
+        /// <summary>A page that opens right after a profile switch gets the
+        /// right trackpad's rows too.</summary>
+        [Fact]
+        public void APageThatOpensAtAProfileSwitch_GetsTheRightTrackpad() => Run(room =>
+        {
+            var us = room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            us.AutoMappedInputs = null;
+            room.Service.ApplyProfile(room.Service.SnapshotCurrentProfile());
+            Assert.Equal(OneTouchpad + RightFinger + "Click Touchpad 0 Click + Button 17", room.Trackpads(room.SettingOf(room.Deck().InstanceGuid)));
+        });
+
+        /// <summary>A phone that the profile in use leaves out keeps its
+        /// setting from another one. Put on a controller again, it has the
+        /// right trackpad's rows as well.</summary>
+        [Fact]
+        public void ASettingFromTheTimeOfOneTouchpad_GetsTheRightTrackpadWhenItIsUsedAgain() => Run(room =>
+        {
+            var without = room.Service.SnapshotCurrentProfile();
+            room.Assign(room.Deck(trackpads: 1).InstanceGuid, VirtualControllerType.PlayStation);
+            room.SaveGrids();
+            room.Service.ApplyProfile(without);
+            room.Pump();
+            var us = room.Assign(room.Deck().InstanceGuid, VirtualControllerType.PlayStation);
+            Assert.Equal(OneTouchpad + RightFinger + "Click Touchpad 0 Click + Button 17", room.Trackpads(us));
+        });
+
+        /// <summary>Two thumbs on the two trackpads are the two fingers of a
+        /// PlayStation controller, either pill presses its touchpad, and a lost
+        /// connection lets go of all of it.</summary>
+        [Fact]
+        public void TwoThumbs_AreTwoFingersUntilTheConnectionIsLost() => Run(room =>
+        {
+            var phone = room.Deck();
+            var us = room.Assign(phone.InstanceGuid, VirtualControllerType.PlayStation);
+            TouchpadState Play()
+            {
+                room.Engine.SlotControllerTypes[us.MapTo] = VirtualControllerType.PlayStation;
+                foreach (string step in new[] { "UpdateInputStates", "UpdateOutputStates" })
+                    typeof(InputManager).GetMethod(step, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(room.Engine, null);
+                return us.TouchpadOutputState;
+            }
+
+            phone.UpdateTouchpadFinger(0, 0.25f, 0.5f, true);
+            phone.UpdateTouchpadFinger(0, 0.75f, 0.25f, true, 1);
+            var held = Play();
+            Assert.Equal((true, 0.25, 0.5, true, 0.75, 0.25, false), (held.Down0, Math.Round(held.X0, 3), Math.Round(held.Y0, 3),
+                held.Down1, Math.Round(held.X1, 3), Math.Round(held.Y1, 3), held.Click));
+            foreach (int pill in new[] { 16, 17 })
+            {
+                phone.UpdateButton(pill, true);
+                Assert.True(Play().Click);
+                phone.UpdateButton(pill, false);
+                Assert.False(Play().Click);
+            }
+
+            phone.UpdateButton(17, true);
+            Assert.True(Play().Click);
+            room.Engine.UnregisterExternalDevice(phone.InstanceGuid);
+            Assert.Equal(default, us.TouchpadOutputState);
+        });
+
         // ── Names ──
 
         /// <summary>A macro can hold an input of a device PadForge has not seen,
@@ -338,6 +540,7 @@ namespace PadForge.Tests
             private readonly Dispatcher _dispatcher;
             private readonly MainViewModel _vm;
             private readonly DeviceService _assign;
+            private int _tabs;
 
             public Room(Dispatcher dispatcher, MainViewModel vm, InputService service)
             {
@@ -365,9 +568,42 @@ namespace PadForge.Tests
                 return phone;
             }
 
-            public UserSetting Assign(Guid device, VirtualControllerType type)
+            /// <summary>The page of a phone that draws a Steam Deck is opened
+            /// in a new tab, which is another device and takes the place of the
+            /// one before. With one trackpad it is the device PadForge through
+            /// 7.1.1 made of it.</summary>
+            public WebControllerDevice Deck(int trackpads = 2)
             {
-                _assign.AssignDeviceToSlot(device, _assign.CreateSlot(type));
+                foreach (var tab in SettingsManager.UserDevices.Items.ToArray()) Engine.UnregisterExternalDevice(tab.InstanceGuid);
+                var phone = new WebControllerDevice("tab " + ++_tabs, "Pixel 9", layoutKey: "steamdeck") { HasTouchpad = true };
+                phone.SetExtendedButtons(trackpads == 2 ? new[] { 11, 12, 13, 14, 15, 17 } : new[] { 11, 12, 13, 14, 15 });
+                phone.NumTouchpads = trackpads;
+                phone.SetConnected(true);
+                Engine.RegisterExternalDevice(phone);
+                Pump();
+                return phone;
+            }
+
+            /// <summary>A controller of Valve's with its two trackpads, one
+            /// finger each.</summary>
+            public Guid Valve(ushort product)
+            {
+                var pad = new UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), ProductGuid = Guid.NewGuid(), InstanceName = "Steam", VendorId = 0x28DE, ProdId = product,
+                    CapType = InputDeviceType.Gamepad, HasTouchpad = true, CapTouchpadCount = 2, CapTouchpadFingerCounts = new[] { 1, 1 },
+                };
+                lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(pad);
+                Call(Service, "OnDevicesUpdated", Engine, EventArgs.Empty);
+                Pump();
+                return pad.InstanceGuid;
+            }
+
+            public UserSetting Assign(Guid device, VirtualControllerType type, string preset = null)
+            {
+                int slot = _assign.CreateSlot(type);
+                if (preset != null) _vm.Pads[slot].ProfileId = preset;
+                _assign.AssignDeviceToSlot(device, slot);
                 Pump();
                 return SettingOf(device);
             }
@@ -380,6 +616,10 @@ namespace PadForge.Tests
             public void Bind(UserSetting us, string target, string source)
                 => _vm.Pads[us.MapTo].Mappings.Single(m => m.TargetSettingName == target).LoadDescriptor(source);
 
+            /// <summary>The user inverts a row in the grid.</summary>
+            public void Invert(UserSetting us, string target)
+                => _vm.Pads[us.MapTo].Mappings.Single(m => m.TargetSettingName == target).IsInverted = true;
+
             /// <summary>The user clears a row in the grid.</summary>
             public void ClearRow(UserSetting us, string target)
             {
@@ -387,9 +627,16 @@ namespace PadForge.Tests
                 Assert.False(string.IsNullOrEmpty(mapping.SourceDescriptor));
                 mapping.ClearCommand.Execute(null);
                 mapping.ExtraSources.Clear();
+                SaveGrids();
+                Assert.False(Reads(us, target));
+            }
+
+            /// <summary>The grids' rows go into the sets and the settings, as a
+            /// save takes them.</summary>
+            public void SaveGrids()
+            {
                 Settings.PushUiExtraSourcesIntoSlotMappingSets();
                 Settings.FlushPendingDeviceEdits();
-                Assert.False(Reads(us, target));
             }
 
             /// <summary>Whether the slot's row for the target reads the
@@ -397,6 +644,22 @@ namespace PadForge.Tests
             public bool Reads(UserSetting us, string target)
                 => SettingsManager.SlotMappingSets[us.MapTo].Rows.Any(r => r.Target == target
                     && r.Sources.Any(s => string.Equals(s.DeviceGuid, us.InstanceGuid.ToString(), StringComparison.OrdinalIgnoreCase)));
+
+            /// <summary>What the slot's touchpad rows read of the
+            /// device.</summary>
+            public string Trackpads(UserSetting us)
+            {
+                var rows = new List<string>();
+                foreach (string target in new[] { "TouchpadX1", "TouchpadX2", "TouchpadY2", "TouchpadContact2", "TouchpadClick", "RawBtn16", "RawBtn17" })
+                    if (Inputs(us, target) is { Length: > 0 } read) rows.Add(target.Replace("Touchpad", "").Replace("Raw", "") + " " + read);
+                return string.Join("; ", rows);
+            }
+
+            /// <summary>What the slot's row for the target reads of the
+            /// device.</summary>
+            public string Inputs(UserSetting us, string target)
+                => string.Join(" + ", SettingsManager.SlotMappingSets[us.MapTo].Rows.Where(r => r.Target == target).SelectMany(r => r.Sources)
+                    .Where(s => string.Equals(s.DeviceGuid, us.InstanceGuid.ToString(), StringComparison.OrdinalIgnoreCase)).Select(s => s.Descriptor));
 
             /// <summary>The motion rows that read the device.</summary>
             public string[] MotionRows(UserSetting us)

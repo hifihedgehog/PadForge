@@ -201,7 +201,9 @@ namespace PadForge.Engine.Data
         /// so a row the user cleared stays cleared. Null takes no part and
         /// writes nothing: a setting from before the text existed, one whose
         /// rows are the user's own word, after Clear All, a paste, Copy From
-        /// or Force Raw Joystick Mode, and one Remove Mine put back.
+        /// or Force Raw Joystick Mode, and one Remove Mine put back. A phone's
+        /// setting that reads its touchpad is given the text once, when the
+        /// phone gains a right trackpad (DeviceService.KeepInputsOfOneTouchpad).
         /// </summary>
         [XmlElement]
         public string AutoMappedInputs { get; set; }

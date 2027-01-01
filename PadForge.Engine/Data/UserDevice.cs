@@ -524,6 +524,27 @@ namespace PadForge.Engine.Data
         /// — callers fall back to the legacy two-finger assumption.</summary>
         public int[] CapTouchpadFingerCounts { get; set; }
 
+        /// <summary>Whether this is a phone page with a left and a right
+        /// trackpad, here or shared by another PC.</summary>
+        [XmlIgnore]
+        public bool IsTwoPadPhone => CapTouchpadCount > 1
+            && VendorId == WebControllerDevice.WebVendorId && ProdId == WebControllerDevice.WebProductId;
+
+        /// <summary>Whether the second touchpad is a right trackpad with no
+        /// other part: such a phone page's, a Steam Deck's or a 2026 Steam
+        /// Controller's. The 2015 Steam Controller's is its right
+        /// stick.</summary>
+        [XmlIgnore]
+        public bool HasRightTrackpad => IsTwoPadPhone || CapTouchpadCount > 1
+            && VendorId == 0x28DE && ProdId is 0x1205 or (>= 0x1302 and <= 0x1305);
+
+        /// <summary>The phone page connected with two trackpads where its
+        /// record had one: PadForge through 7.1.1 read both as one touchpad.
+        /// The next device walk sees to the assignments made then
+        /// (DeviceService.KeepInputsOfOneTouchpad) and clears this.</summary>
+        [XmlIgnore]
+        public bool GainedRightTrackpad { get; set; }
+
         /// <summary>The capacitive sensors the pad has, as a bitmask over the
         /// SDL_GAMEPAD_CAPSENSE_* indices (bit 0 left stick top, 1 right stick
         /// top, 2 left grip, 3 right grip). Persisted for the reason
@@ -1113,6 +1134,7 @@ namespace PadForge.Engine.Data
             HasAccel = wrapper.HasAccel;
             HasAccelAux = wrapper.HasAccelAux;
             HasGyroAux = wrapper.HasGyroAux;
+            bool hadOneTouchpad = HasTouchpad && CapTouchpadCount < 2;
             HasTouchpad = wrapper.HasTouchpad;
             CapTouchpadCount = wrapper.NumTouchpads;
             CapTouchpadFingerCounts = wrapper.TouchpadFingerCounts;
@@ -1126,6 +1148,7 @@ namespace PadForge.Engine.Data
 
             VendorId = wrapper.VendorId;
             ProdId = wrapper.ProductId;
+            GainedRightTrackpad |= hadOneTouchpad && IsTwoPadPhone;
             DevicePath = wrapper.DevicePath;
             // An arrival that reports NO serial must not erase one already
             // known. SDL hands most Bluetooth pads their MAC here, and that

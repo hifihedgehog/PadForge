@@ -417,7 +417,7 @@
 
     function fetchLayoutAndBuild() {
         var xhr = new XMLHttpRequest();
-        var layoutUrl = "/api/layout?type=" + encodeURIComponent(layoutType);
+        var layoutUrl = "/api/layout?type=" + encodeURIComponent(layoutType) + "&zones=1";
         if (finish) layoutUrl += "&finish=" + encodeURIComponent(finish);
         xhr.open("GET", layoutUrl, true);
         xhr.onload = function () {
@@ -546,8 +546,39 @@
     }
 
     // ── Touch zones ──
-    // Small meta-buttons that should always be on top of d-pad/trigger zones.
-    var smallButtons = ["ButtonBack", "ButtonStart", "ButtonGuide", "TouchpadClick"];
+    // The element a control is touched through: its box, cut along the
+    // outline the layout gives it, across and down for each corner in the
+    // picture's pixels (Models2D/TouchZones.cs). That holds all that shows of
+    // the control and the free room around it, and no other control's. A
+    // browser sends no touch to what is cut away, so a touch goes to the
+    // control it is on, whichever element lies on top.
+    function makeZone(line, box) {
+        var i, corners = [];
+        if (!box) {
+            var left = line[0], top = line[1], right = left, bottom = top;
+            for (i = 0; i < line.length; i += 2) {
+                left = Math.min(left, line[i]);
+                right = Math.max(right, line[i]);
+                top = Math.min(top, line[i + 1]);
+                bottom = Math.max(bottom, line[i + 1]);
+            }
+            box = { x: left, y: top, w: right - left, h: bottom - top };
+        }
+        for (i = 0; i < line.length; i += 2) {
+            corners.push(((line[i] - box.x) / box.w * 100).toFixed(2) + "% "
+                + ((line[i + 1] - box.y) / box.h * 100).toFixed(2) + "%");
+        }
+
+        var zone = document.createElement("div");
+        zone.className = "touch-zone";
+        zone.style.left = (box.x / layout.baseWidth * 100) + "%";
+        zone.style.top = (box.y / layout.baseHeight * 100) + "%";
+        zone.style.width = (box.w / layout.baseWidth * 100) + "%";
+        zone.style.height = (box.h / layout.baseHeight * 100) + "%";
+        zone.style.clipPath = "polygon(" + corners.join() + ")";
+        touchLayer.appendChild(zone);
+        return zone;
+    }
 
     function setupTouchZones() {
         var dpadOverlays = [];
@@ -580,9 +611,6 @@
                 continue;
             }
 
-            var zone = document.createElement("div");
-            zone.className = "touch-zone";
-
             // Touchpad CLICK: a visible labeled pill sitting just above the
             // touch surface, so the user has an obvious place to tap for the
             // click that is distinct from the touch-drag surface. The DS4
@@ -597,26 +625,11 @@
                 continue;
             }
 
-            // Enlarge touch target by ~40% for mobile fat-finger tolerance.
-            var padX = ov.w * 0.2;
-            var padY = ov.h * 0.2;
-            zone.style.left = ((ov.x - padX) / layout.baseWidth * 100) + "%";
-            zone.style.top = ((ov.y - padY) / layout.baseHeight * 100) + "%";
-            zone.style.width = ((ov.w + padX * 2) / layout.baseWidth * 100) + "%";
-            zone.style.height = ((ov.h + padY * 2) / layout.baseHeight * 100) + "%";
-
-            // Z-index priority: triggers < buttons < small meta-buttons.
-            // This ensures bumpers are preferred over triggers when zones overlap,
-            // and small buttons (Back/Start/Guide/Share) are preferred over d-pad.
             if (ov.type === "trigger" && ov.inputKind === "axis") {
-                zone.style.zIndex = "12";
-                bindTriggerZone(zone, ov);
+                bindTriggerZone(makeZone(layout.zones[ov.target]), ov);
             } else if (ov.type === "button" && ov.inputKind === "button") {
-                zone.style.zIndex = smallButtons.indexOf(ov.target) >= 0 ? "15" : "14";
-                bindButtonZone(zone, ov);
+                bindButtonZone(makeZone(layout.zones[ov.target]), ov);
             }
-
-            touchLayer.appendChild(zone);
         }
 
         if (dpadOverlays.length > 0) {
@@ -841,7 +854,8 @@
     function bindTouchpadClickZone(zone, ov) {
         // Touchpad click rides Buttons[16] on the server side
         // (SDL_GAMEPAD_BUTTON_TOUCHPAD's canonical slot — between paddles
-        // and Misc2-Misc6 per SDL's enum order). Sent as a standard
+        // and Misc2-Misc6 per SDL's enum order), and the right one of two
+        // trackpads' rides Buttons[17], Misc2. Sent as a standard
         // button-press, same shape as every other web-controller button —
         // no bespoke {type:"touchpad", click:bool} wire format anymore.
         var code = (ov && typeof ov.inputCode === "number") ? ov.inputCode : 16;
@@ -870,18 +884,6 @@
     }
 
     // ── Repurposed touch surfaces (Steam Controller 2015) ──
-
-    function makeSurfaceZone(ov) {
-        var zone = document.createElement("div");
-        zone.className = "touch-zone";
-        zone.style.left = (ov.x / layout.baseWidth * 100) + "%";
-        zone.style.top = (ov.y / layout.baseHeight * 100) + "%";
-        zone.style.width = (ov.w / layout.baseWidth * 100) + "%";
-        zone.style.height = (ov.h / layout.baseHeight * 100) + "%";
-        zone.style.zIndex = "10";
-        touchLayer.appendChild(zone);
-        return zone;
-    }
 
     function surfacePoint(zone, e) {
         // changedTouches, NOT touches: the screen-global list hands the pad a
@@ -916,7 +918,7 @@
     }
 
     function bindDpadSurface(ov) {
-        var zone = makeSurfaceZone(ov);
+        var zone = makeZone(layout.zones[ov.target], ov);
         var active = false;
         function update(e) {
             var p = surfacePoint(zone, e);
@@ -959,7 +961,7 @@
     // The right pad as a stick: absolute touch position is the deflection,
     // release recenters. ov.inputCode is the base axis (3 = RX/RY).
     function bindStickSurface(ov) {
-        var zone = makeSurfaceZone(ov);
+        var zone = makeZone(layout.zones[ov.target], ov);
         var baseAxis = ov.inputCode || 3;
         // The stand-in stick standing on this pad, named by the axes the
         // surface drives: 0 is the left stick's pair, 3 the right's. It
@@ -1008,7 +1010,7 @@
         return f ? { x: f.cx - f.w / 2, y: f.cy - f.h / 2, w: f.w, h: f.h } : ov;
     }
 
-    // ── Touchpad: multi-touch zone for DS4 touchpad ──
+    // ── Touchpad: multi-touch zone for a touchpad or a trackpad ──
     function setupTouchpadZone(ov, lay) {
         var zone = document.createElement("div");
         // The surface's outline and tint are css/controller.css's.
@@ -1031,6 +1033,8 @@
         dot1.className = "touchpad-dot f1";
         zone.appendChild(dot1);
 
+        // The left one of two trackpads is touchpad 0, as the only one is.
+        var pad = ov.target === "RightTouchpad" ? 1 : 0;
         var finger0Id = null, finger1Id = null;
 
         function normXY(touch) {
@@ -1070,11 +1074,11 @@
                 var p = normXY(t);
                 if (finger0Id === null) {
                     finger0Id = t.identifier;
-                    send({ type: "touchpad", finger: 0, x: p.x, y: p.y, down: true });
+                    send({ type: "touchpad", pad: pad, finger: 0, x: p.x, y: p.y, down: true });
                     updateDot(dot0, p, true);
                 } else if (finger1Id === null) {
                     finger1Id = t.identifier;
-                    send({ type: "touchpad", finger: 1, x: p.x, y: p.y, down: true });
+                    send({ type: "touchpad", pad: pad, finger: 1, x: p.x, y: p.y, down: true });
                     updateDot(dot1, p, true);
                 }
             }
@@ -1086,10 +1090,10 @@
                 var t = e.changedTouches[i];
                 var p = normXY(t);
                 if (t.identifier === finger0Id) {
-                    send({ type: "touchpad", finger: 0, x: p.x, y: p.y, down: true });
+                    send({ type: "touchpad", pad: pad, finger: 0, x: p.x, y: p.y, down: true });
                     updateDot(dot0, p, true);
                 } else if (t.identifier === finger1Id) {
-                    send({ type: "touchpad", finger: 1, x: p.x, y: p.y, down: true });
+                    send({ type: "touchpad", pad: pad, finger: 1, x: p.x, y: p.y, down: true });
                     updateDot(dot1, p, true);
                 }
             }
@@ -1100,11 +1104,11 @@
             for (var i = 0; i < e.changedTouches.length; i++) {
                 var t = e.changedTouches[i];
                 if (t.identifier === finger0Id) {
-                    send({ type: "touchpad", finger: 0, x: 0, y: 0, down: false });
+                    send({ type: "touchpad", pad: pad, finger: 0, x: 0, y: 0, down: false });
                     finger0Id = null;
                     updateDot(dot0, null, false);
                 } else if (t.identifier === finger1Id) {
-                    send({ type: "touchpad", finger: 1, x: 0, y: 0, down: false });
+                    send({ type: "touchpad", pad: pad, finger: 1, x: 0, y: 0, down: false });
                     finger1Id = null;
                     updateDot(dot1, null, false);
                 }
@@ -1114,11 +1118,11 @@
         zone.addEventListener("touchcancel", onTouchEnd, { passive: false });
         releaseFns.push(function () {
             if (finger0Id !== null) {
-                send({ type: "touchpad", finger: 0, x: 0, y: 0, down: false });
+                send({ type: "touchpad", pad: pad, finger: 0, x: 0, y: 0, down: false });
                 finger0Id = null; updateDot(dot0, null, false);
             }
             if (finger1Id !== null) {
-                send({ type: "touchpad", finger: 1, x: 0, y: 0, down: false });
+                send({ type: "touchpad", pad: pad, finger: 1, x: 0, y: 0, down: false });
                 finger1Id = null; updateDot(dot1, null, false);
             }
         });
@@ -1138,13 +1142,11 @@
         var padX = (maxX - minX) * 0.15;
         var padY = (maxY - minY) * 0.15;
 
-        var zone = document.createElement("div");
-        zone.className = "touch-zone";
-        zone.style.left = ((minX - padX) / layout.baseWidth * 100) + "%";
-        zone.style.top = ((minY - padY) / layout.baseHeight * 100) + "%";
-        zone.style.width = ((maxX - minX + padX * 2) / layout.baseWidth * 100) + "%";
-        zone.style.height = ((maxY - minY + padY * 2) / layout.baseHeight * 100) + "%";
-        zone.style.zIndex = "13"; // Above stick zones (11), below buttons (14).
+        // The direction is read from where a touch lies in this box.
+        var zone = makeZone(layout.zones.DPad, {
+            x: minX - padX, y: minY - padY,
+            w: maxX - minX + padX * 2, h: maxY - minY + padY * 2
+        });
 
         var currentPov = -1;
         // -2 forces the next computed value (even neutral) onto the fresh
@@ -1219,8 +1221,6 @@
         });
         zone.addEventListener("mouseup", releaseDpad);
         zone.addEventListener("mouseleave", releaseDpad);
-
-        touchLayer.appendChild(zone);
     }
 
     function computePov(dirs) {
@@ -1263,9 +1263,7 @@
         if (!stickOv) return;
         // A ring the layout marks "none" is a DRAWING, not a control: the
         // 2015 Steam Controller's right-pad ghost stick is bound by the pad
-        // surface underneath, and building a nipplejs zone here would lay a
-        // relative joystick twice the pad's size over that surface (the
-        // stick zone's z-index outranks the touch zones') and swallow it.
+        // surface it stands on, so it gets no nipplejs zone of its own.
         if (stickOv.inputKind === "none") return;
 
         // Position zone centered on stick area, enlarged 2x for comfortable thumb use.
@@ -1293,6 +1291,19 @@
                 lastX = 32767; lastY = 32767;
             }
             moveStickOverlay(ringTarget, 0, 0);
+        });
+
+        // The library measures where a stick lies when it makes it, and again
+        // only after the window changed its size. The picture is fitted into
+        // the window later than that, and a browser's bar can move it without
+        // a resize. So the place is measured when a finger comes down, before
+        // the library reads the touch.
+        function measure() {
+            var at = joystick[0].el.getBoundingClientRect();
+            joystick[0].position = { x: at.left + window.pageXOffset, y: at.top + window.pageYOffset };
+        }
+        ["pointerdown", "touchstart", "mousedown"].forEach(function (down) {
+            zone.addEventListener(down, measure, { capture: true, passive: true });
         });
 
         var joystick = nipplejs.create({

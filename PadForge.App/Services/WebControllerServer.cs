@@ -1659,6 +1659,11 @@ namespace PadForge.Services
                             && !ext.Contains(im.code))
                             ext.Add(im.code);
                     if (ext.Count > 0) device.SetExtendedButtons(ext.ToArray());
+                    // A surface with an input of its own is no touchpad: the
+                    // 2015 Steam Controller's are its D-pad and right stick.
+                    int touchpads = extDef.Overlays.Count(ov => ov.ElementType == OverlayElementType.Touchpad
+                        && !ResolveInput(typeKey, ov.TargetName, out _));
+                    if (touchpads > 1) device.NumTouchpads = touchpads;
                 }
                 device.SetConnected(true);
 
@@ -2112,7 +2117,10 @@ namespace PadForge.Services
                     float x = root.TryGetProperty("x", out var xp) ? (float)xp.GetDouble() : 0f;
                     float y = root.TryGetProperty("y", out var yp) ? (float)yp.GetDouble() : 0f;
                     bool down = root.TryGetProperty("down", out var dp) && dp.GetBoolean();
-                    device.UpdateTouchpadFinger(finger, x, y, down);
+                    // 0 is the left trackpad and 1 the right one. A page the
+                    // browser kept from before names none, which is the left.
+                    int touchpad = root.TryGetProperty("pad", out var tp) ? tp.GetInt32() : 0;
+                    device.UpdateTouchpadFinger(finger, x, y, down, touchpad);
                 }
             }
             catch
@@ -2475,6 +2483,12 @@ namespace PadForge.Services
             /// from TriggerBase entries: the three Valve pads, whose trigger
             /// art is the pack's press blue.</summary>
             public bool BaseDrawsTriggers;
+            private Dictionary<string, List<int>> _zones;
+            /// <summary>Where each control answers a finger, measured off the
+            /// art when a page first asks.</summary>
+            public Dictionary<string, List<int>> Zones => LazyInitializer.EnsureInitialized(ref _zones,
+                () => TouchZones.Measure(BasePath, BaseWidth, BaseHeight, Overlays,
+                    target => ResolveInput(TypeKey, target, out var input) ? input.kind : null));
         }
 
         private static readonly LayoutDef[] LayoutDefs =
@@ -2490,6 +2504,10 @@ namespace PadForge.Services
                     BasePath = DS4Layout.BasePath, StickMaxTravel = DS4Layout.StickMaxTravel,
                     Overlays = DS4Layout.Overlays,
                     Finishes = new[] { "GlacierWhite", "Gold", "MagmaRed", "MidnightBlue" } },
+            new() { TypeKey = "ds3", Folder = "DS3", NameStem = "DualShock 3",
+                    BaseWidth = DualShock3Layout.BaseWidth, BaseHeight = DualShock3Layout.BaseHeight,
+                    BasePath = DualShock3Layout.BasePath, StickMaxTravel = DualShock3Layout.StickMaxTravel,
+                    Overlays = DualShock3Layout.Overlays, Finishes = Array.Empty<string>() },
             new() { TypeKey = "dualsense", Folder = "DualSense", NameStem = "DualSense",
                     BaseWidth = DualSenseLayout.BaseWidth, BaseHeight = DualSenseLayout.BaseHeight,
                     BasePath = DualSenseLayout.BasePath, StickMaxTravel = DualSenseLayout.StickMaxTravel,
@@ -2761,7 +2779,7 @@ namespace PadForge.Services
             ["LeftGrip"] = ("button", 13),
             ["RightGrip"] = ("button", 12),
             ["LeftTouchpadClick"] = ("button", 16),
-            ["RightTouchpadClick"] = ("button", 16),
+            ["RightTouchpadClick"] = ("button", 17), // Misc2, as SDL reads it on the Deck and the 2026 pad
         };
 
         /// <summary>Per-layout input overrides, for targets that mean different
@@ -2773,7 +2791,7 @@ namespace PadForge.Services
         /// 16, so the two pads were the same input and read as "the touchpad
         /// twice" (owner report 2026-08-12). The Steam Deck keeps the default:
         /// it has a real right stick at slot 9 already, so its right-pad click
-        /// stays on the touchpad-click slot.</summary>
+        /// has a slot of its own.</summary>
         private static readonly Dictionary<string, Dictionary<string, (string kind, int code)>> _layoutInputOverrides = new()
         {
             ["steamcontroller"] = new()
@@ -2923,7 +2941,24 @@ namespace PadForge.Services
                     sb.Append('}');
                 }
 
-                sb.Append("],\"finishes\":[");
+                sb.Append(']');
+
+                // For the page that plays. The cards that only show a layout
+                // do not ask.
+                if (ctx.Request.QueryString["zones"] == "1")
+                {
+                    sb.Append(",\"zones\":{");
+                    string comma = "";
+                    foreach (var (name, line) in def.Zones)
+                    {
+                        sb.Append(comma).Append('"').Append(name).Append("\":[")
+                          .AppendJoin(',', line.ConvertAll(v => Num(v))).Append(']');
+                        comma = ",";
+                    }
+                    sb.Append('}');
+                }
+
+                sb.Append(",\"finishes\":[");
                 for (int i = 0; i < def.Finishes.Length; i++)
                 {
                     if (i > 0) sb.Append(',');

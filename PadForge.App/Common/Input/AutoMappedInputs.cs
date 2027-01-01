@@ -39,6 +39,21 @@ namespace PadForge.Common.Input
             return listed is { Count: > 0 } ? listed : null;
         }
 
+        /// <summary>The second of a device's touchpads, the right one of two
+        /// trackpads.</summary>
+        internal static readonly (int Kind, int Index) SecondTouchpad = (Array.IndexOf(Kinds, "Touchpad"), 1);
+
+        /// <summary>The text of an assignment made while PadForge read a
+        /// phone's two trackpads as one touchpad: what the phone lists now but
+        /// the right trackpad and its click. Null where the phone has no list
+        /// to go by.</summary>
+        internal static string WithoutRightTrackpad(UserDevice phone)
+        {
+            var listed = Listed(phone);
+            listed?.ExceptWith(new[] { SecondTouchpad, (Array.IndexOf(Kinds, "Button"), 17) });
+            return listed == null ? null : Write(listed);
+        }
+
         /// <summary>Whether a row's source reads one of
         /// <paramref name="inputs"/>.</summary>
         internal static bool Reads(string source, SortedSet<(int Kind, int Index)> inputs)

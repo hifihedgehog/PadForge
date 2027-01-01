@@ -1470,9 +1470,14 @@ namespace PadForge.Common.Input
                     ps.TouchpadX1 = "Touchpad 0 Finger 0 X";
                     ps.TouchpadY1 = "Touchpad 0 Finger 0 Y";
                     ps.TouchpadContact1 = "Touchpad 0 Finger 0 Down";
-                    ps.TouchpadX2 = "Touchpad 0 Finger 1 X";
-                    ps.TouchpadY2 = "Touchpad 0 Finger 1 Y";
-                    ps.TouchpadContact2 = "Touchpad 0 Finger 1 Down";
+                    // The second finger is the right one of two trackpads.
+                    // Its click joins the row of the left one's
+                    // (DeviceService.GiveRightTrackpad), a field holding one
+                    // input.
+                    string second = ud.HasRightTrackpad ? "Touchpad 1 Finger 0" : "Touchpad 0 Finger 1";
+                    ps.TouchpadX2 = second + " X";
+                    ps.TouchpadY2 = second + " Y";
+                    ps.TouchpadContact2 = second + " Down";
                     ps.TouchpadClick = "Touchpad 0 Click";
                 }
 

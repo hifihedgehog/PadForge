@@ -248,7 +248,7 @@ namespace PadForge.Tests
             var place = new WatchPlace(40, 50, 900, 600);
             store.Keep(new WatchData { Peer = "aa", Place = place });
             var windows = new WatchWindows(() => null, store);
-            (RemotePlayQuality, int, bool) Open(string fingerprint, string name)
+            (RemotePlayQuality?, int, bool) Open(string fingerprint, string name)
             {
                 windows.Show(fingerprint, name);
                 var session = windows.Open.Single(w => w.Session.Name == name).Session;
@@ -264,6 +264,12 @@ namespace PadForge.Tests
             windows.CloseAll();
             Assert.Equal((RemotePlayQuality.Balanced, 100, true), Open("bb", "Office"));
             Assert.Equal((RemotePlayQuality.Best, 40, false), Open("AA", "Living Room"));
+            var again = windows.Open.Single(w => w.Session.Name == "Living Room").Session;
+            (again.Custom, again.Resolution, again.Codec) = (true, 1, 2);
+            windows.CloseAll();
+            Assert.Equal((null, 40, false), Open("aa", "Living Room"));
+            again = windows.Open.Single(w => w.Session.Name == "Living Room").Session;
+            Assert.Equal(("240p", "Automatic", "H.264"), (again.Resolutions[again.Resolution], again.FrameRates[again.FrameRate], again.Codecs[again.Codec]));
             windows.CloseAll();
             Assert.Equal(place, store.Find("aa").Place);
         }, TimeSpan.FromMinutes(2), "the test of what a window remembers timed out");

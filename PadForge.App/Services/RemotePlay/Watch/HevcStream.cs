@@ -20,12 +20,16 @@ namespace PadForge.Services.RemotePlay.Watch
         /// begin it anew at 0.</summary>
         private const int FirstKey = 16, FirstReset = 19, LastReset = 20, LastKey = 23;
 
+        /// <summary>Messages ahead of a picture's slices (7.3.5).</summary>
+        private const int Messages = 39;
+
         private const int Earlier = 0, Later = 1, Distant = 2, All = 3, NotUsed = -1;
 
         private readonly HevcSequence[] _sequences = new HevcSequence[16];
         private readonly byte[][] _pictures = new byte[64][];
         private HevcPicture _sets;
         private int _setsId;
+        private PictureLight _light;
 
         /// <summary>What each surface holds: a picture's place in the order, and
         /// whether the stream may still need it.</summary>
@@ -44,6 +48,14 @@ namespace PadForge.Services.RemotePlay.Watch
 
         public HevcSequence Sequence => _sets.Sequence;
 
+        /// <summary>The numbers of the picture read last have 10 bits and not
+        /// 8.</summary>
+        public bool Ten => _sets != null && (_sets.Parameters.Format & Format) == Main10;
+
+        /// <summary>What the last key picture came with. It goes for the pictures
+        /// that follow it too.</summary>
+        public PictureLight Light { get; private set; }
+
         /// <summary>DXVA_Qmatrix_HEVC, or null when every frequency counts the
         /// same.</summary>
         public byte[] Lists => _sets.Lists;
@@ -61,11 +73,12 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <exception cref="InvalidDataException">Something is missing, and the
         /// stream has to begin anew.</exception>
         /// <exception cref="NotSupportedException">It is not of the main
-        /// profile.</exception>
+        /// profile, nor of the one with 10 bits.</exception>
         public bool Read(ReadOnlySpan<byte> bytes)
         {
             const byte IsFirst = 0x80;
             Slices.Clear();
+            _light = default;
             foreach (var (start, length) in AnnexB.Units(bytes))
             {
                 var unit = bytes.Slice(start, length);
@@ -86,6 +99,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     _pictures[bits.Number()] = unit.ToArray(); // read when a slice names it, since it may come ahead of the sequence's
                     _sets = null;
                 }
+                else if (type == Messages) _light.Read(unit);
                 else if (type <= HevcHeaders.LastSlice)
                 {
                     bool first = (unit[2] & IsFirst) != 0;
@@ -97,13 +111,17 @@ namespace PadForge.Services.RemotePlay.Watch
             return Slices.Count > 0;
         }
 
+        /// <summary>The part of <see cref="HevcParameters.Format"/> that a profile
+        /// settles. Both have half the colors each way. One has 8 bits for the
+        /// brightness and for the colors, and the other one 10 (A.3).</summary>
+        private const int Format = 0x1FF, Main = 1, Main10 = 1 | 2 << 3 | 2 << 6;
+
         private void Use(int id)
         {
-            const int Format = 0x1FF, Main = 1; // half the colors each way, and eight bits
             if (_sets != null && _setsId == id) return;
             byte[] set = _pictures[id] ?? throw new InvalidDataException("a picture parameter set is missing");
             (_sets, _setsId) = (new HevcPicture(new SetBits(set), _sequences), id);
-            if ((_sets.Parameters.Format & Format) != Main) throw new NotSupportedException("the stream is not of the main profile");
+            if ((_sets.Parameters.Format & Format) is not (Main or Main10)) throw new NotSupportedException("the stream is not of the main profile");
         }
 
         /// <summary>Reads the head of a picture's first slice (7.3.6.1), up to
@@ -123,6 +141,7 @@ namespace PadForge.Services.RemotePlay.Watch
             Use((int)bits.Number());
             _parameters = _sets.Parameters;
             ref var p = ref _parameters;
+            if (key) Light = _light;
             if (key) p.Properties |= HevcParameters.KeyPicture | HevcParameters.UsesNone;
             if (reset) p.Properties |= HevcParameters.Resets;
             for (int i = 0; i < HevcParameters.MostKept; i++) p.Kept[i] = None;

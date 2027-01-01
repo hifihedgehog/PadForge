@@ -24,8 +24,9 @@ namespace PadForge.Engine.RemoteLink
         /// <summary>Which capability byte says that a PadForge knows Remote Play, and since which version of it.</summary>
         private const int StreamCapability = 2, StreamVersion = 1;
 
-        /// <summary>A key frame of 400 KB arrives at once and has to fit. The size Windows gives is 64 KB.</summary>
-        private const int WatchingBuffer = 2 << 20;
+        /// <summary>A key frame arrives at once and has to fit: 400 KB, or 1.7 MB in 8K at 400 Mbit/s. The size Windows gives is 64 KB. Linux
+        /// gives no more than its own limit (net.core.rmem_max).</summary>
+        private const int WatchingBuffer = 8 << 20;
         private const int StreamingBuffer = 1 << 20;
         /// <summary>Datagrams that wait beside the picture. When a device blocks for longer, the newest are dropped, as the socket would.</summary>
         private const int MostAside = 256;

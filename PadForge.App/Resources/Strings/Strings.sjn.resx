@@ -4947,7 +4947,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, i MCP C# SDK adabannen bo hain, o Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Sarth Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sui Remote Play menna i em a i lhôn, nab minnad a ianna, cennen o Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a nICEr în (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Sarth ero, curu ú annen.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sui Remote Play menna i em a i lhôn, nab minnad a ianna, cennen o AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a nICEr în (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Sarth ero, curu ú annen.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Minnad pan ledil a nigol o pân carf. Teithad ero, ú curu mi PadForge.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5843,10 +5843,10 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Ged o parlas…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Ged EQ nothrim</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Cilo i parlas .txt i AutoEq anna. Hen maetho: autoeq.app anna parlas, ú teithad lammannen.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>An tírad i thôl lín: edro autoeq.app, cilo i nos lín, cilo Custom Parametric Eq a gedo, a Ged o parlas. I Graphic Eq ú sava lhidath a ú gedir.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>An tírad i thôl lín: edro autoeq.app, cilo i nos lín, cilo Custom Parametric Eq a gedo, a Ged o parlas.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Gedannen {0} sath gu raeth nui {1:0.#} dB o {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Gedannen {0} sath gu raeth nui {1:0.#} dB o {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ú lhidath mi hen panu. I Graphic Eq o AutoEq ú hennannen sí. Gedo i Custom Parametric Eq. I EQ hen ú gwistannen.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ú lhidath mi hen panu. I EQ hen ú gwistannen.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Alnad an ged. I EQ hen ú gwistannen.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Ú polin henna hen parlas: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>i mírad lammad</value></data>
@@ -7717,13 +7717,29 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Cenedril {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Lhôn</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Raeth lhôn</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Cilith lhôn</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Cilf lhôn</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Tâd cilf</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Cilith an {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Cilith am nevir sí lo i lhôn lenia.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>An lhôn tâd cilf mi thôl. Anna sath bîn o bân celf na i gelf egel, sui lhôn rom tôl na lhaw dâd.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Heb i lhôn nu i rond, an sath orthannen ú ola raeg.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Cilith em</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Haeno o genedril pân</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Maeras</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Hebiad rothent</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Colthannen</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Em rovaer</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Sestannen</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC hen ú lim farn, sui {0} menna em dithen. Cilo maeras an tastad i em pant ad.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Raeth em</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Emath mi luigeg</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Lagor sarth (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Cant mínem</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Erui</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Sí: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Cenedril PC hen ú tana HDR hí.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ú menna HDR hí. Boe i genedril dîn tana HDR, a boe i gant mínem HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Cenedril</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Em</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Pân</value></data>

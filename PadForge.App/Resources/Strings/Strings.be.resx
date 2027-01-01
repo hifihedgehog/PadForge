@@ -4933,7 +4933,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions і DependencyInjection.Abstractions, на якіх пабудаваны MCP C# SDK, ад Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Матэрыялы па «Аддаленай гульні»</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Тое, як Аддаленая гульня перадае відарыс і гук, прымае ўвод і ўсталёўвае злучэнне, прачытана з Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) і яго nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) і ZeroTier (MPL-2.0). Толькі дакументацыя, код не пастаўляецца.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Тое, як Аддаленая гульня перадае відарыс і гук, прымае ўвод і ўсталёўвае злучэнне, прачытана з AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) і яго nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) і ZeroTier (MPL-2.0). Толькі дакументацыя, код не пастаўляецца.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Увод клавіятуры і мышы з кожнай прылады асобна. Толькі дакументацыя, код не пастаўляецца.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Імпарт з файла…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Імпарт параметрычнага EQ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Выберыце файл .txt, які спампаваў AutoEq. Гэта правільны варыянт: autoeq.app аддае файл, а не тэкст, які можна скапіяваць.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Каб атрымаць карэкцыю пад вашы навушнікі: адкрыйце autoeq.app, выберыце сваю мадэль, абярыце Custom Parametric Eq і спампуйце, потым націсніце «Імпарт з файла». Файл Graphic Eq не мае радкоў фільтраў і не імпартуецца.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Каб атрымаць карэкцыю пад вашы навушнікі: адкрыйце autoeq.app, выберыце сваю мадэль, абярыце Custom Parametric Eq і спампуйце, потым націсніце «Імпарт з файла».</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Імпартавана палос: {0}, папярэдняе ўзмацненне {1:0.#} dB, крыніца: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Імпартавана палос: {0}, папярэдняе ўзмацненне {1:0.#} dB, крыніца: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>У гэтым профілі няма радкоў фільтраў. Экспарт Graphic Eq з AutoEq тут прачытаць нельга. Спампуйце замест яго Custom Parametric Eq. Бягучы EQ не змяніўся.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>У гэтым профілі няма радкоў фільтраў. Бягучы EQ не змяніўся.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Няма чаго імпартаваць. Бягучы EQ не змяніўся.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Не атрымалася прачытаць файл: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>буфер абмену</value></data>
@@ -7640,13 +7640,29 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Watch_Display_Format" xml:space="preserve"><value>Дысплэй {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Гук</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Гучнасць</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Налады гуку</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Каналы</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Стэрэа</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Налады: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Больш налад з’явіцца тут, калі будзе прайгравацца гук.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Для стэрэагуку ў навушніках. Падмешвае трохі кожнага канала ў другі, як гук ад калонак даходзіць да абодвух вушэй.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Утрымлівае гук ніжэй за столь, каб узмоцненая паласа не давала скажэнняў.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Налады выявы</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Выйсці з поўнага экрана</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Якасць</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Найменшая затрымка</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Збалансаваная</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Найлепшая выява</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Уласная</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Гэты ПК не паспяваў, таму {0} перадае яму менш. Абярыце якасць, каб зноў паспрабаваць поўную выяву.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Раздзяляльнасць</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Кадраў за секунду</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Бітрэйт (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Кодэк</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Аўтаматычна</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Зараз: {0} x {1}, {2} к/с, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Дысплэй гэтага ПК цяпер не паказвае HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} цяпер не перадае HDR. Яго дысплэй павінен паказваць HDR, а кодэкам павінен быць HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Дысплэй</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Выява</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Цалкам</value></data>

@@ -26,5 +26,16 @@
 .w-dpad .tip { fill: var(--text-3); }
 .w-dpad.lit-n .arm.n, .w-dpad.lit-e .arm.e, .w-dpad.lit-s .arm.s, .w-dpad.lit-w .arm.w { opacity: 1; }
 .w-dpad.lit-n .tip.n, .w-dpad.lit-e .tip.e, .w-dpad.lit-s .tip.s, .w-dpad.lit-w .tip.w { fill: var(--ember-ink); }
+/* One of Windows' contrast themes makes every fill the window's color. What
+   is pressed, and how far a trigger is pulled, has the theme's own color for
+   that. */
+@media (forced-colors: active) {
+    .w-button.pressed, .w-slider .fill {
+        forced-color-adjust: none;
+        background: Highlight;
+        border-color: Highlight;
+        color: HighlightText;
+    }
+}
 .w-touch { background: var(--cold-tint); border: 2px dashed var(--cold-line); border-radius: 10px; }
 .w-touch .tag { position: absolute; top: 4px; width: 100%; text-align: center; color: var(--cold); }

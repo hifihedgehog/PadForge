@@ -5,7 +5,9 @@ using System.Globalization;
 using System.Linq;
 using System.Text.Json;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Picture;
 using PadForge.Services.RemotePlay.Watch;
 using Strings = PadForge.Resources.Strings.Strings;
 
@@ -616,6 +618,265 @@ namespace PadForge.Tests
             Assert.Equal(1, kept);
         }
 
+        /// <summary>A picture made by hand is another one too, and so is each
+        /// change of its values. Whoever hears of the pick finds the whole window
+        /// again already, so the other PC makes one change and not two.</summary>
+        [Fact]
+        public void EveryPickOfThePicture_IsForTheWholeWindowAgain()
+        {
+            var session = new Rig().Playing().Session;
+            var less = new WatchRoom(1280, 720, 60);
+            foreach (var (name, pick) in new (string, Action)[]
+            {
+                (nameof(session.Quality), () => session.Custom = true),
+                (nameof(session.Resolution), () => session.Resolution = 1),
+                (nameof(session.FrameRate), () => session.FrameRate = 1),
+                (nameof(session.Bitrate), () => session.Bitrate = 1),
+                (nameof(session.Codec), () => session.Codec = 1),
+                (nameof(session.Quality), () => session.Quality = RemotePlayQuality.Best),
+            })
+            {
+                session.PictureLags(less);
+                var heard = new List<(string, WatchRoom)>();
+                void Hears(object sender, PropertyChangedEventArgs e) => heard.Add((e.PropertyName, session.Most));
+                session.PropertyChanged += Hears;
+                pick();
+                session.PropertyChanged -= Hears;
+                Assert.Equal((name, WatchRoom.All), heard[0]);
+                Assert.Contains((nameof(session.Most), WatchRoom.All), heard);
+                Assert.Contains((nameof(session.LessNote), WatchRoom.All), heard);
+                // The same again changes nothing, as when a flyout opens and checks what is picked.
+                session.PictureLags(less);
+                pick();
+                Assert.Equal(less, session.Most);
+            }
+        }
+
+        // ─────────────────────────────────────────────
+        //  A picture made by hand
+        // ─────────────────────────────────────────────
+
+        /// <summary>The picture's part of the view that the next request
+        /// carries.</summary>
+        private static string Asks(Rig rig)
+        {
+            var view = rig.Watches[0].Ask()["view"];
+            return string.Join(" ", new[] { "quality", "custom", "lines", "frames", "kbit", "codec" }.Select(name => view[name].ToString()));
+        }
+
+        /// <summary>The place of a label in a row's list.</summary>
+        private static int At(IReadOnlyList<string> row, string label) => row.ToList().IndexOf(label) is >= 0 and var place ? place : throw new ArgumentException(label);
+
+        /// <summary>The user makes the picture by hand, and all of it goes over. A
+        /// PadForge that does not know that reads the best picture. The values stay
+        /// when PadForge makes the picture again, and are there the next
+        /// time.</summary>
+        [Fact]
+        public void APictureMadeByHand_GoesOver()
+        {
+            var rig = new Rig();
+            var session = rig.Session;
+            int kept = 0;
+            session.Picked += () => kept++;
+            Assert.Equal((RemotePlayQuality.Balanced, false), (session.Quality, session.Custom));
+            session.Custom = true;
+            Assert.Equal((null, true, 1), (session.Quality, session.Custom, kept));
+            Assert.Equal("best true 0 0 0 ", Asks(rig));
+            Assert.Equal((0, 0, 0, 0), (session.Resolution, session.FrameRate, session.Bitrate, session.Codec));
+
+            session.Resolution = At(session.Resolutions, "2160p (4K)");
+            session.FrameRate = At(session.FrameRates, "120");
+            session.Bitrate = At(session.Bitrates, "0.75");
+            session.Codec = At(session.Codecs, "HEVC");
+            Assert.Equal(("best true 2160 120 750 hevc", 5), (Asks(rig), kept));
+            // A list that is filled anew first says that nothing is picked.
+            (session.Resolution, session.FrameRate, session.Bitrate, session.Codec) = (-1, -1, -1, -1);
+            (session.Resolution, session.FrameRate, session.Bitrate, session.Codec) = (99, 99, 99, 99);
+            session.Custom = true;
+            session.Quality = null;
+            Assert.Equal(("best true 2160 120 750 hevc", 5), (Asks(rig), kept));
+
+            session.Quality = RemotePlayQuality.Best;
+            Assert.Equal((RemotePlayQuality.Best, false, "best false 2160 120 750 hevc"), (session.Quality, session.Custom, Asks(rig)));
+            session.Custom = true;
+            session.Codec = At(session.Codecs, "H.264");
+            session.Bitrate = 0;
+            Assert.Equal("best true 2160 120 0 h264", Asks(rig));
+            Assert.Equal(("2160p (4K)", "120", S.Watch_Automatic, "H.264"),
+                (session.Resolutions[session.Resolution], session.FrameRates[session.FrameRate], session.Bitrates[session.Bitrate], session.Codecs[session.Codec]));
+        }
+
+        /// <summary>What can be picked ends with the display that shows here, and
+        /// for the pictures a second also with the one that the window is on. What
+        /// was picked before stays in its list.</summary>
+        [Fact]
+        public void WhatCanBePicked_EndsWithTheDisplays()
+        {
+            const string Two = """{"type":"allowed","displays":[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true,"rate":240},{"id":"\\\\.\\DISPLAY2","width":1080,"height":1920,"rate":60}]}""";
+            var rig = new Rig(new RemotePlayView { Custom = true, Lines = 777, Frames = 33, Kbit = 123 });
+            var session = rig.Session;
+            void Are(string lines, string frames) => Assert.Equal((lines, frames), (string.Join(" ", session.Resolutions.Skip(1)), string.Join(" ", session.FrameRates.Skip(1))));
+            // Nobody knows either display yet.
+            Are("240p 360p 480p 540p 720p 777p 800p 900p 1080p 1200p 1440p 1600p 2160p (4K) 2880p (5K) 4320p (8K)", "10 15 24 30 33 45 60 75 90 120");
+            Assert.Equal(("Automatic", "0.123", "0.2", "800"), (session.Bitrates[0], session.Bitrates[1], session.Bitrates[2], session.Bitrates[^1]));
+            Assert.Equal(["Automatic", "HEVC", "H.264"], session.Codecs);
+
+            session.Hertz = 144;
+            rig.Says(Two);
+            Are("240p 360p 480p 540p 720p 777p 800p 900p 1080p 1200p 1440p 1600p", "10 15 24 30 33 45 60 75 90 120 144");
+            Assert.Equal(("777p", "33"), (session.Resolutions[session.Resolution], session.FrameRates[session.FrameRate]));
+            session.Display = 2;
+            Are("240p 360p 480p 540p 720p 777p 800p 900p 1080p", "10 15 24 30 33 45 60");
+
+            // A row reads its list and then the place in it. The same list again is left alone, or an open one would close.
+            var raised = new List<string>();
+            session.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            session.Display = 1;
+            Assert.Equal([nameof(session.Display), nameof(session.Resolutions), nameof(session.Resolution), nameof(session.FrameRates), nameof(session.FrameRate)], raised);
+            raised.Clear();
+            rig.Says(Two);
+            session.Hertz = 144;
+            Assert.Equal([nameof(session.Displays), nameof(session.Display), nameof(session.HasDisplays)], raised);
+            // The list stays as it is while the user is at it.
+            session.Resolution = 1;
+            Assert.Equal((240, true), (session.View.Lines, session.Resolutions.Contains("777p")));
+        }
+
+        /// <summary>The room for the picture is the window's until the user picks a
+        /// size or a rate. Then it is that one, with no end to the longer side, as
+        /// a PadForge up to 7.1.1 reads it nowhere else. In both cases it is never
+        /// more than this PC keeps up with, whichever way the picture
+        /// lies.</summary>
+        [Theory]
+        [InlineData(false, 2160, 120, 0, 0, 0, 1280, 720, 60)]
+        [InlineData(true, 0, 0, 0, 0, 0, 1280, 720, 60)]
+        [InlineData(true, 2160, 0, 0, 0, 0, int.MaxValue, 2160, 60)]
+        [InlineData(true, 0, 120, 0, 0, 0, 1280, 720, 120)]
+        [InlineData(true, 0, 30, 0, 0, 0, 1280, 720, 30)]
+        [InlineData(true, 4320, 120, 5120, 2880, 90, 5120, 2880, 90)]
+        [InlineData(true, 4320, 120, 2880, 5120, 90, 5120, 2880, 90)]
+        [InlineData(true, 480, 24, 5120, 2880, 90, 5120, 480, 24)]
+        [InlineData(false, 0, 0, 960, 540, 30, 960, 540, 30)]
+        public void TheRoom_IsTheWindowsOrWhatIsPicked(bool custom, int lines, int frames, int mostWidth, int mostHeight, double mostRate, int width, int height, double rate)
+        {
+            var session = new Rig(new RemotePlayView { Custom = custom, Lines = lines, Frames = frames }).Session;
+            session.Hertz = 60;
+            if (mostWidth > 0) session.PictureLags(new WatchRoom(mostWidth, mostHeight, mostRate));
+            Assert.Equal(new WatchRoom(width, height, rate), session.Room(1280, 720));
+        }
+
+        /// <summary>A PC that reads the picks in the view hears the window's own
+        /// room beside them, from its answer on. So the view alone ends a picture
+        /// made by hand, and that PC makes one other picture of it. It made a second
+        /// one when the room followed half a second later. One that does not read
+        /// them, as up to 7.1.1, still finds them in the room and the
+        /// codecs.</summary>
+        [Fact]
+        public void APcThatReadsThePicks_HearsTheWindowsOwnRoom()
+        {
+            var rig = new Rig(new RemotePlayView { Custom = true, Lines = 720, Frames = 30, Codec = RemotePlayCodec.H264 });
+            var session = rig.Session;
+            session.Hertz = 144;
+            var own = (new WatchRoom(1920, 1080, 144), new WatchTakes(WatchRoom.All, false));
+            var picks = (new WatchRoom(int.MaxValue, 720, 30), new WatchTakes(WatchRoom.All, true));
+            (WatchRoom, WatchTakes) Says() => (session.Room(1920, 1080), session.Takes);
+            StreamWish Makes(WatchRoom room) => StreamWish.Of(session.View, new LinkStreamWish(1, Math.Min(room.Width, 16384), room.Height, room.Rate), true);
+            // The window tells its room again after that.
+            var told = new List<(WatchRoom, WatchTakes)>();
+            session.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(session.Most)) told.Add(Says()); };
+            Assert.Equal(picks, Says());
+            var made = Makes(picks.Item1);
+
+            rig.Says("""{"type":"waiting","view":{"quality":"best","custom":true,"lines":720}}""");
+            rig.Says("""{"type":"allowed","view":{"quality":"best","custom":true,"lines":720}}""");
+            Assert.Equal([own], told);
+            Assert.Equal(made, Makes(own.Item1));
+            var heard = session.Room(1920, 1080);
+            foreach (var quality in Enum.GetValues<RemotePlayQuality>())
+            {
+                session.Custom = true;
+                Assert.Equal((own, made), (Says(), Makes(own.Item1)));
+                session.Quality = quality;
+                Assert.Equal(Makes(heard), Makes(session.Room(1920, 1080)));
+            }
+
+            session.Custom = true;
+            rig.Says("""{"type":"allowed","view":{"quality":"best"}}""");
+            Assert.Equal([own, picks], told);
+        }
+
+        /// <summary>The player offers H.264 alone when the user picked that for a
+        /// picture made by hand, and no more than this PC keeps up with.</summary>
+        [Fact]
+        public void ThePlayer_HearsOfThePickedCodec()
+        {
+            var session = new Rig(new RemotePlayView { Codec = RemotePlayCodec.H264 }).Session;
+            Assert.Equal(new WatchTakes(WatchRoom.All, false), session.Takes);
+            session.Custom = true;
+            Assert.Equal(new WatchTakes(WatchRoom.All, true), session.Takes);
+            session.PictureLags(WatchRoom.All with { Rate = 60 });
+            Assert.Equal(new WatchTakes(WatchRoom.All with { Rate = 60 }, true), session.Takes);
+            session.Codec = (int)RemotePlayCodec.Hevc;
+            Assert.Equal(new WatchTakes(WatchRoom.All, false), session.Takes);
+        }
+
+        /// <summary>The session looks at what comes once a second while the flyout is
+        /// open, and at no other time.</summary>
+        [Fact]
+        public void NothingIsCounted_WhileNobodyReadsIt()
+        {
+            var rig = new Rig().Playing();
+            var session = rig.Session;
+            void Are(int timers) => Assert.Equal((timers, null), (rig.Clock.Timers, session.NowLine));
+            session.Custom = true;
+            Are(0);
+            session.SettingsShow = true;
+            Are(1);
+            rig.Clock.Turn(5); // no picture came
+            Are(1);
+            session.Quality = RemotePlayQuality.Best; // whether HDR comes counts for each quality
+            Are(1);
+            session.Custom = true;
+            Are(1);
+            session.SettingsShow = false;
+            Are(0);
+            session.SettingsShow = true;
+            session.End();
+            Are(0);
+            // The flyout goes a moment after its window.
+            session.SettingsShow = false;
+            Are(0);
+        }
+
+        /// <summary>A stream's own counts from look to look: after how many seconds,
+        /// and how many pictures and bytes had come by then. A still screen sends
+        /// none, and another stream counts from 0 again.</summary>
+        [Fact]
+        public void WhatComes_IsCountedFromLookToLook()
+        {
+            var flow = new WatchFlow();
+            var at = TimeSpan.FromHours(1);
+            (double, double)? Look(double after, long pictures, long bytes) => flow.Look(at += TimeSpan.FromSeconds(after), new LinkWatchNumbers(0, 0, bytes, pictures, 0, 0, 0));
+            Assert.Null(Look(0, 1000, 5_000_000));
+            Assert.Equal((240.0, 42.0), Look(1, 1240, 10_250_000));
+            Assert.Equal((60.0, 8.0), Look(2, 1360, 12_250_000));
+            Assert.Null(Look(1, 1360, 12_250_100));
+            Assert.Null(Look(1, 30, 400_000));
+            Assert.Equal((30.0, 2.0), Look(1, 60, 650_000));
+            Assert.Null(Look(0, 90, 900_000));
+        }
+
+        /// <summary>What comes now in one line, with a decimal for a small stream,
+        /// and with the word HDR behind the codec of such a picture.</summary>
+        [Theory]
+        [InlineData(2560, 1600, 239.7, PictureCodec.Hevc, 42.3, "Now: 2560 x 1600, 240 fps, HEVC, 42 Mbit/s")]
+        [InlineData(3840, 2160, 120, PictureCodec.Hevc, 120, "Now: 3840 x 2160, 120 fps, HEVC HDR, 120 Mbit/s", true)]
+        [InlineData(1280, 720, 30, PictureCodec.H264, 9.94, "Now: 1280 x 720, 30 fps, H.264, 9.9 Mbit/s")]
+        [InlineData(1280, 720, 30, PictureCodec.H264, 9.96, "Now: 1280 x 720, 30 fps, H.264, 10 Mbit/s")]
+        [InlineData(7680, 4320, 60, PictureCodec.Hevc, 500, "Now: 7680 x 4320, 60 fps, HEVC, 500 Mbit/s")]
+        public void WhatComes_IsSaidInOneLine(int width, int height, double pictures, PictureCodec codec, double mbit, string words, bool hdr = false)
+            => Assert.Equal(words, WatchSession.NowWords(new WatchShown(width, height, codec), pictures, mbit, hdr));
+
         /// <summary>The other PC's displays by their numbers, after the primary
         /// one. The choice shows from two displays on. One that is not attached
         /// now stays picked for the time it is back.</summary>
@@ -675,11 +936,20 @@ namespace PadForge.Tests
             string cancel = rig.Panel.Button;
             rig.Session.PictureLags(WatchRoom.All with { Rate = 60 });
             string less = null;
-            rig.Session.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(WatchSession.LessNote)) less = rig.Session.LessNote; };
+            var raised = new List<string>();
+            rig.Session.PropertyChanged += (_, e) =>
+            {
+                raised.Add(e.PropertyName);
+                if (e.PropertyName == nameof(WatchSession.LessNote)) less = rig.Session.LessNote;
+            };
+            Assert.Equal("0.2", rig.Session.Bitrates[1]);
             try
             {
                 Strings.ChangeCulture(CultureInfo.GetCultureInfo("es"));
                 rig.Session.RefreshText();
+                Assert.Equal(("0,2", "8,4"), (rig.Session.Bitrates[1], WatchSession.NowWords(new WatchShown(1, 1, PictureCodec.H264), 1, 8.4).Split(' ')[^2]));
+                foreach (var (list, place) in new[] { ("Displays", "Display"), ("Resolutions", "Resolution"), ("FrameRates", "FrameRate"), ("Bitrates", "Bitrate"), ("Codecs", "Codec") })
+                    Assert.Equal(raised.IndexOf(list) + 1, raised.IndexOf(place));
                 Assert.NotEqual(cancel, rig.Panel.Button);
                 Assert.Equal(S.Common_Cancel, rig.Panel.Button);
                 Assert.Contains("1:00", rig.Panel.Line);

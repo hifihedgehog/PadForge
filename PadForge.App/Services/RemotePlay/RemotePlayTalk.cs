@@ -22,13 +22,25 @@ namespace PadForge.Services.RemotePlay
     /// or somebody does again. <c>{type:"held", on}</c> tells the device that
     /// Windows keeps the desktop to itself, or no longer.</para>
     ///
-    /// <para><c>stream:{width, height, rate, codecs}</c> is the device's room for
-    /// the picture, the most pictures a second it takes, and in
+    /// <para><c>view</c> is what the device picked (<see cref="RemotePlayView"/>),
+    /// and this PC says all of it in <c>waiting</c> and <c>allowed</c>. With
+    /// <c>custom: true</c> the picture is made by <c>lines</c>, <c>frames</c>,
+    /// <c>kbit</c> and <c>codec</c>, where 0 and "" leave the choice to this PC. A
+    /// device says <c>quality: "best"</c> beside it, for a PC that does not know
+    /// it. A <c>quality</c> without the word ends it.</para>
+    ///
+    /// <para><c>stream:{width, height, rate, codecs, channels}</c> is the device's
+    /// room for the picture, the most pictures a second it takes, and in
     /// <c>codecs:[{codec, width, height}]</c> what it decodes, its favorite
     /// first, each with its largest picture. <c>asIs: true</c> beside a size says
-    /// that the decoder takes it as it is and not turned by 90 degrees. Without
-    /// that list it is H.264 alone. <c>{type:"view", stream}</c> says that one of
-    /// them is another now, also because the device could not keep up.</para>
+    /// that the decoder takes it as it is and not turned by 90 degrees,
+    /// <c>rate</c> and <c>bits</c> how many pictures and bits a second it takes at
+    /// most, and <c>hdr: true</c> that it takes HDR and its display shows that now.
+    /// Without that list it is H.264 alone. <c>channels</c> is 8 for a device that
+    /// plays 7.1, 6 for 5.1, and not there for stereo. <c>{type:"view", stream}</c>
+    /// says that one of them is another now, also because the device could not keep
+    /// up. What was picked in <c>view</c> may go beyond the room, and never beyond
+    /// what the device decodes.</para>
     ///
     /// <para><c>input</c> in <c>allowed</c> says whether the device may also
     /// control this PC, and <c>{type:"input", on}</c> that the user changed
@@ -124,7 +136,7 @@ namespace PadForge.Services.RemotePlay
                 ["type"] = allowed ? "allowed" : "waiting", ["input"] = allowed && news.Input == true, ["kept"] = news.Kept,
                 ["pc"] = Environment.MachineName, ["seconds"] = seconds, ["resume"] = news.Resume, ["pad"] = news.Pad,
                 ["view"] = JsonSerializer.SerializeToNode(news.View.ForPage()),
-                ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main })) : null,
+                ["displays"] = allowed ? JsonSerializer.SerializeToNode(host.Displays().Select(d => new { id = d.Id, width = d.Width, height = d.Height, main = d.Main, rate = d.Rate })) : null,
             };
         }
     }

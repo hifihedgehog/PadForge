@@ -25,7 +25,16 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <see cref="H264Headers.Complete"/>. Most of them go by the sequence's
         /// set, and Safari by the video's (RTCVideoDecoderH265.mm in
         /// WebKit).</summary>
-        public static ReadOnlySpan<byte> Complete(ReadOnlySpan<byte> picture) => With(With(picture, VideoSet, CompleteVideo), SequenceSet, CompleteSequence);
+        /// <param name="light">For a picture in HDR the messages that go in front
+        /// of its first slice (<see cref="DisplayLight.Said"/>), and null for an
+        /// ordinary one.</param>
+        public static ReadOnlySpan<byte> Complete(ReadOnlySpan<byte> picture, byte[] light = null)
+        {
+            picture = With(With(picture, VideoSet, CompleteVideo), SequenceSet, light == null ? CompleteSequence : CompleteHdrSequence);
+            if (light == null) return picture;
+            int at = FirstSlice(picture);
+            return (byte[])[.. picture[..at], .. light, .. picture[at..]];
+        }
 
         private static ReadOnlySpan<byte> With(ReadOnlySpan<byte> picture, int kind, Action<SetBits> complete)
         {
@@ -51,12 +60,16 @@ namespace PadForge.Services.RemotePlay.Picture
             Clear(bits, overtaking);
         }
 
-        private static void CompleteSequence(SetBits bits)
+        private static void CompleteSequence(SetBits bits) => CompleteSequence(bits, false);
+
+        private static void CompleteHdrSequence(SetBits bits) => CompleteSequence(bits, true);
+
+        private static void CompleteSequence(SetBits bits, bool hdr)
         {
             var set = new HevcSequence(bits);
             bits.Cut();
             Clear(bits, set.Overtaking);
-            bits.PutColors();
+            bits.PutColors(hdr);
             bits.Put(0, 7); // no place of the colors, not gray, two times nothing about fields, no smaller part to show, no clock, no limits
             bits.Put(0, 1); // no extension of the set
         }
@@ -77,6 +90,18 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (type <= LastSlice) break;
             }
             return -1;
+        }
+
+        /// <summary>Where the start code of the first slice begins, or the
+        /// picture's end when it has none.</summary>
+        private static int FirstSlice(ReadOnlySpan<byte> picture)
+        {
+            for (int at = 0; picture[at..].IndexOf(StartCode) is >= 0 and var next && at + next + 3 < picture.Length;)
+            {
+                at += next + 3;
+                if (TypeOf(picture[at]) <= LastSlice) return at - (at > 3 && picture[at - 4] == 0 ? 4 : 3);
+            }
+            return picture.Length;
         }
     }
 }

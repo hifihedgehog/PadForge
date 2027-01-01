@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Concentus;
+using Concentus.Structs;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
@@ -24,6 +25,7 @@ namespace PadForge.Tests
         {
             internal readonly List<byte[]> Rtp = new(), Rtcp = new();
             public int MaxPacket => 1200;
+            public bool ReportsAreShort { get; init; }
             public void SendRtp(byte[] packet, int length) { lock (Rtp) Rtp.Add(packet[..length]); }
             public void SendRtcp(byte[] packet, int length) { lock (Rtp) Rtcp.Add(packet[..length]); }
         }
@@ -122,7 +124,7 @@ namespace PadForge.Tests
         /// <summary>The same in HEVC, as a receiver without decoding order
         /// numbers does it (RFC 7798 4.4). A packet of several units has the
         /// lowest layer of them in front. The three parameter sets and the slices
-        /// travel.</summary>
+        /// travel, and what an HDR picture says of its light.</summary>
         [Fact]
         public void APictureInHevc_IsCutAndPutTogetherAgain()
         {
@@ -138,7 +140,8 @@ namespace PadForge.Tests
                     for (int k = 2; k < unit.Length; k++) unit[k] = (byte)random.Next(1, 256);
                     int type = i == 0 ? 1 : new[] { 32, 33, 34, 35, 36, 38, 39, 40, 19, 21, 31, 1 }[random.Next(12)], layer = random.Next(4) == 0 ? random.Next(64) : 0;
                     (unit[0], unit[1]) = ((byte)(type << 1 | layer >> 5), (byte)(layer << 3 | random.Next(1, 8)));
-                    if (type <= 34) units.Add(unit);
+                    if (type == 39 && random.Next(2) == 0) unit[2] = (byte)(random.Next(2) == 0 ? 137 : 144);
+                    if (type <= 34 || type == 39 && unit[2] is 137 or 144) units.Add(unit);
                     stream.AddRange(random.Next(2) == 0 ? [0, 0, 0, 1] : new byte[] { 0, 0, 1 });
                     stream.AddRange(unit);
                 }
@@ -366,6 +369,56 @@ namespace PadForge.Tests
             Assert.All(times, one => Assert.Equal(one.Select((_, i) => i == one.Count() - 1), one.Select(p => (p[1] & 0x80) != 0)));
         }
 
+        /// <summary>A browser puts its report into one datagram, and sends none that
+        /// does not fit. So the longer none has come, the fewer packets carry the
+        /// number that asks for a place in it. The first and the last one of a
+        /// picture always do. In the others padding takes its place, and after the
+        /// next report every packet has a number again.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void WhereReportsAreShort_APacketStandsForOthers(bool areShort)
+        {
+            var carrier = new Carrier { ReportsAreShort = areShort };
+            long now = MediaClock.Second;
+            using var sender = new MediaSender(carrier, Plan(), new RateControl(1_000_000_000, 500_000_000)) { Clock = () => now };
+            List<byte[]> Send(int pictures)
+            {
+                carrier.Rtp.Clear();
+                for (; pictures > 0; pictures--)
+                {
+                    sender.SendVideo(Picture(1_200_000), now += 5 * MediaClock.Millisecond);
+                    while (sender.Waiting > 0) sender.Pump(now += MediaClock.Millisecond / 2);
+                }
+                return carrier.Rtp.ToList();
+            }
+            static bool HasNumber(byte[] packet) => packet[16] == 0x11;                 // its element: number 1, two bytes
+
+            var sent = Send(8);
+            var told = sent.Where(HasNumber).ToList();
+            Assert.InRange(sent.Count, 8_000, 9_000);
+            Assert.InRange(told.Count, areShort ? 1_000 : sent.Count, areShort ? 1_350 : sent.Count);
+            Assert.Equal(Enumerable.Range(0, told.Count).Select(i => (ushort)i), told.Select(Running));
+            Assert.All(sent.Take(256), p => Assert.True(HasNumber(p)));
+            Assert.All(sent.GroupBy(p => BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(4))), one => Assert.True(HasNumber(one.First()) && HasNumber(one.Last())));
+            Assert.All(sent, p => Assert.Equal(0x22, p[19]));                           // the next element stands where it always does
+            Assert.All(sent.Where(p => !HasNumber(p)), p => Assert.Equal(new byte[3], p[16..19]));
+
+            // One that had none goes again and may have one then, or none once more.
+            var lost = sent[^3];
+            Assert.Equal(!areShort, HasNumber(lost));
+            carrier.Rtp.Clear();
+            sender.OnRtcp(Nack(0x01020304, Sequence(lost)));
+            sender.Pump(now += MediaClock.Millisecond);
+            Assert.Equal(2, carrier.Rtp.Count);
+            Assert.All(carrier.Rtp, again => Assert.Equal(lost[19..24], again[19..24]));
+            Assert.All(carrier.Rtp, again => Assert.True(HasNumber(again) || areShort && again.AsSpan(16, 3).SequenceEqual(new byte[3])));
+
+            var report = new byte[64];
+            sender.OnRtcp(report.AsSpan(0, TransportFeedback.Write(report, 1, 0x01020304, 0, [new PacketArrival(0, true, 1000)])));
+            Assert.All(Send(1).Take(256), p => Assert.True(HasNumber(p)));
+        }
+
         /// <summary>Sound does not wait behind the picture.</summary>
         [Fact]
         public void Sound_GoesPastTheLine()
@@ -447,15 +500,181 @@ namespace PadForge.Tests
         {
             var history = new SendHistory();
             var packet = new byte[] { 0x80, 96, 0, 7, 1, 2, 3 };
-            history.Keep(packet);
             long now = MediaClock.Second;
+            history.Keep(packet, now);
             Assert.True(history.TryTake(7, now, 20 * MediaClock.Millisecond, out var first));
             Assert.Equal(packet, first.ToArray());
             Assert.False(history.TryTake(7, now + 19 * MediaClock.Millisecond, 20 * MediaClock.Millisecond, out _));
             Assert.True(history.TryTake(7, now + 21 * MediaClock.Millisecond, 20 * MediaClock.Millisecond, out _));
             Assert.False(history.TryTake(8, now, 0, out _));
-            for (int i = 0; i < 2048; i++) history.Keep(new byte[] { 0x80, 96, (byte)((i + 8) >> 8), (byte)(i + 8) });
-            Assert.False(history.TryTake(7, now + MediaClock.Second, 0, out _));    // too old
+            void Keep(int from, int count, long at) { for (int i = from; i < from + count; i++) history.Keep(new byte[] { 0x80, 96, (byte)(i >> 8), (byte)i }, at); }
+            Keep(8, 4095, now + MediaClock.Second / 2);                             // half a second at 80 Mbit/s
+            Assert.True(history.TryTake(7, now + MediaClock.Second, 0, out _));
+            Keep(4103, 1, now + MediaClock.Second);
+            Assert.False(history.TryTake(7, now + 2 * MediaClock.Second, 0, out _));    // too old
+        }
+
+        /// <summary>At 400 Mbit/s a second of picture is 40,000 packets. The
+        /// history grows while a receiver may still ask for the oldest one, up to
+        /// half of what a sequence number tells apart. Over a way of a second it
+        /// keeps them for two.</summary>
+        [Fact]
+        public void TheHistory_GrowsWhileSomebodyMayAsk()
+        {
+            static void Keep(SendHistory history, int from, int until, long at, long way = 0)
+            {
+                for (int i = from; i < until; i++) history.Keep([0x80, 96, (byte)(i >> 8), (byte)i], at, way);
+            }
+            long now = MediaClock.Second;
+            var quick = new SendHistory();
+            Keep(quick, 0, 20_000, now);
+            Assert.All(new ushort[] { 0, 4_096, 19_999 }, n => Assert.True(quick.TryFind(n, out var packet) && Sequence(packet.ToArray()) == n));
+            Keep(quick, 20_000, 40_000, now);
+            Assert.False(quick.TryFind(40_000 - 32_769, out _));
+            Assert.True(quick.TryFind(40_000 - 32_768, out _));
+
+            var far = new SendHistory();
+            Keep(far, 0, 4_096, now);
+            Keep(far, 4_096, 8_192, now + 3 * MediaClock.Second / 2, MediaClock.Second);
+            Assert.True(far.TryFind(0, out _));
+            far.Clear();
+            Assert.False(far.TryFind(0, out _));
+        }
+
+        /// <summary>Nobody can have missed a packet that cannot be there yet. A
+        /// receiver on a thin line asks for the end of a picture when nothing comes
+        /// for a moment.</summary>
+        [Fact]
+        public void APacketThatIsStillOnItsWay_DoesNotGoAgain()
+        {
+            var history = new SendHistory();
+            long now = MediaClock.Second, way = 100 * MediaClock.Millisecond;
+            history.Keep([0x80, 96, 0, 7, 1], now);
+            Assert.False(history.TryTake(7, now + way / 2, way, out _, way * 3 / 4));
+            Assert.True(history.TryTake(7, now + way, way, out _, way * 3 / 4));
+        }
+
+        /// <summary>A packet that waits to go again is not put in the line a second
+        /// time, however long it waits. A round trip after it went it can be asked
+        /// for again.</summary>
+        [Fact]
+        public void APacketThatWaitsToGoAgain_WaitsOnce()
+        {
+            var history = new SendHistory();
+            long now = MediaClock.Second, way = 20 * MediaClock.Millisecond;
+            history.Keep([0x80, 96, 0, 7, 1], now);
+            Assert.False(history.IsAnswered(7));
+            Assert.True(history.TryTake(7, now, way, out _));
+            history.Waits(7);
+            Assert.False(history.TryTake(7, now + 10 * way, way, out _));
+            history.Went(7, now + 10 * way);
+            Assert.True(history.IsAnswered(7));
+            Assert.False(history.TryTake(7, now + 11 * way - 1, way, out _));
+            Assert.True(history.TryTake(7, now + 11 * way, way, out _));
+
+            // One that went again by itself, as a copy, is no answer.
+            history.Keep([0x80, 96, 0, 8, 1], now);
+            history.Went(8, now);
+            Assert.False(history.IsAnswered(8));
+        }
+
+        /// <summary>A first picture of few bytes does not show how fast a far way
+        /// is. So it goes again right behind itself until there are enough. Over a
+        /// near way it goes once.</summary>
+        [Theory]
+        [InlineData(200, 13_500, 15_000)]
+        [InlineData(5, 4_000, 4_800)]
+        public void ASmallFirstPicture_TellsHowFastAFarWayIs(int way, int least, int most)
+        {
+            var carrier = new Carrier();
+            using var sender = Sender(carrier, Plan());
+            sender.Rate.Expect(way * MediaClock.Millisecond);
+            sender.SendVideo(Picture(4_000), MediaClock.Now);
+            sender.Pump(MediaClock.Now);
+            Assert.InRange(carrier.Rtp.Sum(p => p.Length + RateControl.Wrapping), least, most);
+            Assert.Equal(way > 60, carrier.Rtp.Exists(p => Source(p) == 0x05060708));
+            carrier.Rtp.Clear();
+            sender.SendVideo(Picture(4_000), MediaClock.Now);                       // the next one goes once
+            sender.Pump(MediaClock.Now);
+            Assert.All(carrier.Rtp, p => Assert.Equal(0x01020304u, Source(p)));
+        }
+
+        /// <summary>When the viewer misses more than the line carries in half a
+        /// second, a new key picture is there sooner than all of it. Nothing of what
+        /// was asked for goes then, and nothing of it can be asked for
+        /// again.</summary>
+        [Fact]
+        public void TooManyRepairs_MakeRoomForAKeyPicture()
+        {
+            var carrier = new Carrier();
+            using var sender = Sender(carrier, Plan());
+            long now = MediaClock.Second;
+            int wanted = 0;
+            (sender.Clock, sender.KeyFrameWanted) = (() => now, () => wanted++);
+            sender.SendVideo(Picture(30_000), now);
+            sender.Pump(now);
+            var sent = carrier.Rtp.ToList();
+
+            // They came at 400 kbit/s.
+            var list = sent.Select((p, i) => new PacketArrival(Running(p), true, (uint)((now + i * 1258L * 8 * MediaClock.Second / 400_000) / 2500))).ToArray();
+            var report = new byte[1000];
+            int length = TransportFeedback.Write(report, 1, 0x01020304, 0, list);
+            now += MediaClock.Second;
+            sender.OnRtcp(report.AsSpan(0, length));
+            Assert.InRange(sender.Rate.Speed, 380_000, 440_000);
+
+            carrier.Rtp.Clear();
+            foreach (var packet in sent) sender.OnRtcp(Nack(0x01020304, Sequence(packet)));
+            Assert.Equal(1, wanted);
+            sender.Pump(now);
+            Assert.InRange(carrier.Rtp.Count, 0, 4);
+            now += MediaClock.Second;
+            carrier.Rtp.Clear();
+            sender.OnRtcp(Nack(0x01020304, Sequence(sent[0])));
+            sender.Pump(now);
+            Assert.Empty(carrier.Rtp);
+        }
+
+        /// <summary>Half a picture has left when everything that waits is thrown
+        /// away. The next one's first packet has its number all the same, however
+        /// long no report has come.</summary>
+        /// <param name="half">For how many ms the first one leaves.</param>
+        [Theory]
+        [InlineData(42)]
+        [InlineData(46)]
+        public void BehindAPictureThatWasThrownAway_TheFirstPacketHasItsNumber(int half)
+        {
+            var carrier = new Carrier { ReportsAreShort = true };
+            long now = MediaClock.Second;
+            using var sender = new MediaSender(carrier, Plan(), new RateControl(20_000_000, 8_000_000)) { Clock = () => now };
+            var report = new byte[4000];
+            void Told(int from, double mbit)
+            {
+                var list = carrier.Rtp.Skip(from).Where(p => p[16] == 0x11).Select((p, i) => new PacketArrival(Running(p), true, (uint)((now + (long)(i * 1258 * 8 / mbit * 10)) / 2500))).ToArray();
+                now += MediaClock.Second;
+                sender.OnRtcp(report.AsSpan(0, TransportFeedback.Write(report, 1, 0x01020304, 0, list)));
+            }
+            sender.SendVideo(Picture(30_000), now);
+            sender.Pump(now);
+            Told(0, 4);
+
+            // 700 numbers without a report, and then half a picture.
+            for (int i = 0; i < 20; i++)
+            {
+                sender.SendVideo(Picture(40_000), now += 100 * MediaClock.Millisecond);
+                while (sender.Waiting > 0) sender.Pump(now += MediaClock.Millisecond);
+            }
+            var asked = carrier.Rtp.Where(p => Source(p) == 0x01020304).Select(Sequence).ToList();
+            sender.SendVideo(Picture(100_000), now += 100 * MediaClock.Millisecond);
+            for (int i = 0; i < half; i++) sender.Pump(now += MediaClock.Millisecond);
+            Assert.True(sender.Waiting > 0);
+            foreach (ushort sequence in asked) sender.OnRtcp(Nack(0x01020304, sequence));
+            Assert.Equal(0, sender.Waiting);
+
+            carrier.Rtp.Clear();
+            sender.SendVideo(Picture(20_000), now += 100 * MediaClock.Millisecond);
+            while (sender.Waiting > 0) sender.Pump(now += MediaClock.Millisecond);
+            Assert.Equal(0x11, carrier.Rtp.First(p => Source(p) == 0x01020304)[16]);
         }
 
         // ─────────────────────────────────────────────
@@ -667,6 +886,133 @@ namespace PadForge.Tests
             var stamps = carrier.Rtp.Select(p => BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(4))).ToList();
             Assert.Equal(new uint[] { 0, 480, 960 }, stamps.Take(3).Select(s => s - stamps[0]));
             Assert.InRange(stamps[3] - stamps[0], 95_980u, 96_000u);
+        }
+
+        /// <summary>A thin line gets 40 ms in one packet and a fifth of the bits, or
+        /// a quarter of them for a linked PC. One with an older PadForge gets 10 ms in
+        /// each. Every kind sounds as loud as the PC.</summary>
+        [Theory]
+        [InlineData(SoundKind.Full, 480, 128)]
+        [InlineData(SoundKind.Thin, 1920, 24)]
+        [InlineData(SoundKind.ThinJoined, 1920, 32)]
+        [InlineData(SoundKind.ThinSingle, 480, 32)]
+        public void EveryKindOfSound_HasItsLengthAndItsBits(SoundKind kind, int samples, int kbit)
+        {
+            var packets = new List<(byte[] Opus, long Time)>();
+            var opus = new RtpOpus((packet, time) => packets.Add((packet.ToArray(), time)), kind);
+            var sound = new float[2 * 96_000];
+            for (int i = 0; i < 96_000; i++) sound[2 * i] = sound[2 * i + 1] = 0.5f * MathF.Sin(2 * MathF.PI * 440 * i / 48_000);
+            for (int i = 0; i < 200; i++) opus.Push(sound.AsSpan(i * 960, 960), i * 10 * MediaClock.Millisecond);
+
+            Assert.All(packets, p => Assert.Equal(samples, RtpOpus.SamplesIn(p.Opus)));
+            Assert.Equal(96_000 / samples, packets.Count);
+            Assert.InRange(packets.Sum(p => p.Opus.Length) * 8 / 2.0 / 1000, 0.3 * kbit, 1.15 * kbit);
+            Assert.Equal(samples * MediaClock.Second / 48_000, packets[1].Time - packets[0].Time);
+            var decoder = OpusCodecFactory.CreateDecoder(48_000, 2);
+            var pcm = new float[2 * samples];
+            double energy = 0;
+            foreach (var (packet, _) in packets)
+            {
+                Assert.Equal(samples, decoder.Decode(packet, pcm, samples));
+                energy = energy * 0.5 + pcm.Sum(s => s * s) / pcm.Length * 0.5;
+            }
+            Assert.InRange(Math.Sqrt(energy), 0.32, 0.38);                          // a sine of 0.5 has an effective value of 0.354
+        }
+
+        /// <summary>Four frames in one packet are the same four frames as in
+        /// packets of their own, which a linked PC takes apart again.</summary>
+        [Fact]
+        public void JoinedSound_IsTheSameSound()
+        {
+            List<(byte[] Opus, long Time)> Made(SoundKind kind)
+            {
+                var packets = new List<(byte[], long)>();
+                var opus = new RtpOpus((packet, time) => packets.Add((packet.ToArray(), time)), kind);
+                var random = new Random(4);
+                var sound = Enumerable.Range(0, 2 * 48_000).Select(i => (float)(0.3 * Math.Sin(i / 2 * 0.05) * (i / 2 / 9_600 % 2) + 0.05 * random.NextDouble())).ToArray();
+                opus.Push(sound, MediaClock.Second);
+                return packets;
+            }
+            var joined = Made(SoundKind.ThinJoined);
+            var single = Made(SoundKind.ThinSingle);
+            Assert.Equal((25, 100), (joined.Count, single.Count));
+            for (int i = 0; i < 25; i++)
+            {
+                var taken = OpusPacketInfo.ParseOpusPacket(joined[i].Opus);
+                Assert.Equal(single.Skip(4 * i).Take(4).Select(p => p.Opus[1..]), taken.Frames);
+                Assert.All(single.Skip(4 * i).Take(4), p => Assert.Equal(joined[i].Opus[0] & ~3, p.Opus[0]));
+                Assert.Equal(single[4 * i].Time, joined[i].Time);
+            }
+        }
+
+        /// <summary>When the encoder goes over to another way of coding, the frames
+        /// before that are a packet of their own. An empty frame and the longest one
+        /// fit.</summary>
+        [Fact]
+        public void AnotherCoding_BeginsAnotherPacket()
+        {
+            var packets = new List<(byte[] Opus, long Time)>();
+            var joiner = new OpusJoiner((packet, time) => packets.Add((packet.ToArray(), time)));
+            byte[] Frame(byte coding, int bytes) => [coding, .. Enumerable.Range(1, bytes).Select(b => (byte)b)];
+            int[] lengths = [40, 0, OpusJoiner.MostFrame, 7, 12, 13, OpusJoiner.MostFrame, OpusJoiner.MostFrame, OpusJoiner.MostFrame, OpusJoiner.MostFrame];
+            byte[] codings = [0xF4, 0xF4, 0xF4, 0xF4, 0xF4, 0xF4, 0xD4, 0xD4, 0xD4, 0xD4];           // 10 ms each, the second with a narrower sound
+            for (int i = 0; i < lengths.Length; i++) joiner.Add(Frame(codings[i], lengths[i]), 10 * i);
+
+            Assert.Equal([0L, 40, 60], packets.Select(p => p.Time));
+            Assert.Equal([0xF7, 0xF7, 0xD7], packets.Select(p => (int)p.Opus[0]));
+            Assert.Equal([1920, 960, 1920], packets.Select(p => RtpOpus.SamplesIn(p.Opus)));
+            var frames = packets.SelectMany(p => OpusPacketInfo.ParseOpusPacket(p.Opus).Frames).ToList();
+            Assert.Equal(lengths.Select(bytes => Frame(0, bytes)[1..]), frames);
+        }
+
+        /// <summary>When the sound changes its kind, the first packet of the new
+        /// one begins where the last one ended. The clock that gives the times is
+        /// some milliseconds late now and then, and right again with the next
+        /// packet. No packet stays behind for that.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(9)]
+        [InlineData(19)]
+        public void AnotherKindOfSound_BeginsWhereTheLastOneEnded(int late)
+        {
+            var carrier = new Carrier();
+            using var sender = Sender(carrier, Plan());
+            long time = MediaClock.Now;
+            sender.SendAudio(new byte[] { 1 }, time + late * MediaClock.Millisecond, 1920);
+            for (int i = 4; i < 8; i++) sender.SendAudio(new byte[] { 1 }, time + i * 10 * MediaClock.Millisecond);
+            sender.SendAudio(new byte[] { 1 }, time + 80 * MediaClock.Millisecond, 1920);
+            var stamps = carrier.Rtp.Select(p => BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(4))).ToList();
+            Assert.Equal(new uint[] { 0, 1920, 2400, 2880, 3360, 3840 }, stamps.Select(s => s - stamps[0]));
+        }
+
+        /// <summary>A line of fewer than 700 kbit/s has the thin sound. One that
+        /// carries more than twice as much for five seconds has the full one
+        /// back.</summary>
+        [Theory]
+        [InlineData(SoundKind.Thin, 30_000)]
+        [InlineData(SoundKind.ThinJoined, 40_000)]
+        [InlineData(SoundKind.ThinSingle, 50_000)]
+        public void TheSound_FollowsTheRate(SoundKind thin, int share)
+        {
+            var carrier = new Carrier();
+            using var sender = new MediaSender(carrier, Plan(), new RateControl(20_000_000, 500_000));
+            long now = MediaClock.Second;
+            sender.Clock = () => now;
+            void Hear(double seconds)
+            {
+                for (long end = now + (long)(seconds * MediaClock.Second); now < end; now += 10 * MediaClock.Millisecond) sender.SendAudio(new byte[] { 1 }, now);
+            }
+            Assert.Equal((SoundKind.Full, 0), (sender.Sound, sender.Rate.Sound));       // nobody hears it
+            sender.Hears(true, thin);
+            Assert.Equal((thin, share), (sender.Sound, sender.Rate.Sound));
+            Hear(8);
+            Assert.Equal(thin, sender.Sound);
+            sender.Hears(false, thin);
+            Assert.Equal(0, sender.Rate.Sound);
+
+            using var fast = new MediaSender(carrier, Plan(), new RateControl(20_000_000, 8_000_000)) { Clock = () => now };
+            fast.Hears(true, thin);
+            Assert.Equal((SoundKind.Full, 150_000), (fast.Sound, fast.Rate.Sound));
         }
 
         // ─────────────────────────────────────────────

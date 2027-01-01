@@ -482,7 +482,6 @@
   <data name="Starter_Media_Description" xml:space="preserve"><value>Playback, seeking and a cursor for the ten-foot experience.</value></data>
   <data name="Starter_Racing_Description" xml:space="preserve"><value>Calmer steering and finer control near centre, on any pad.</value></data>
   <data name="Pad_Audio_CrossfeedCut_Tooltip" xml:space="preserve"><value>Crossover frequency. Below it the channels blend towards mono, above it they stay separated, so a lower cutoff crossfeeds less.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>For a correction matched to your headphones: open autoeq.app, choose your model, pick Custom Parametric Eq and download it, then Import from File. The Graphic Eq download has no filter lines and will not be imported.</value></data>
   <data name="Pad_Audio_LimiterCeiling_Tooltip" xml:space="preserve"><value>Highest level the limiter allows through, as a percentage of full scale.</value></data>
   <data name="About_MouseArtDesc" xml:space="preserve"><value>Mouse artwork in the Keyboard + Mouse visualisation, by Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>The repeat rate follows how hard the selected analogue source is pressed. A light press repeats at the Slow Interval, a full press at the Interval above, and everything between blends smoothly.</value></data>

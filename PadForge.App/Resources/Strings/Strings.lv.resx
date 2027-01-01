@@ -4933,7 +4933,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions un DependencyInjection.Abstractions, uz kuriem balstīts MCP C# SDK, autors Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Attālās spēlēšanas atsauces</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Tas, kā Attālā spēlēšana sūta attēlu un skaņu, saņem ievadi un izveido savienojumu, nolasīts no Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) un tā nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) un ZeroTier (MPL-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Tas, kā Attālā spēlēšana sūta attēlu un skaņu, saņem ievadi un izveido savienojumu, nolasīts no AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) un tā nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) un ZeroTier (MPL-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Tastatūras un peles ievade katrai ierīcei atsevišķi. Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importēt no faila…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importēt parametrisko ekvalaizeru</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Izvēlieties lejupielādēto AutoEq .txt failu. Šis ir ieteicamais veids: autoeq.app piedāvā failu, nevis tekstu, ko var nokopēt.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Lai iegūtu jūsu austiņām pielāgotu korekciju: atveriet autoeq.app, izvēlieties savu modeli, izvēlieties Custom Parametric Eq un lejupielādējiet to, pēc tam izmantojiet „Importēt no faila”. Graphic Eq lejupielādē nav filtru rindu, un to nevar importēt.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Lai iegūtu jūsu austiņām pielāgotu korekciju: atveriet autoeq.app, izvēlieties savu modeli, izvēlieties Custom Parametric Eq un lejupielādējiet to, pēc tam izmantojiet „Importēt no faila”.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>No {2} importētas joslas: {0}, priekšpastiprinājums {1:0.#} dB.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>No {2} importētas joslas: {0}, priekšpastiprinājums {1:0.#} dB.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Šajā profilā nav filtru rindu. AutoEq Graphic Eq eksportu šeit nevar nolasīt. Tā vietā lejupielādējiet Custom Parametric Eq. Pašreizējais ekvalaizers netika mainīts.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Šajā profilā nav filtru rindu. Pašreizējais ekvalaizers netika mainīts.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nav ko importēt. Pašreizējais ekvalaizers netika mainīts.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Nevarēja nolasīt šo failu: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>starpliktuves</value></data>
@@ -7640,13 +7640,29 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Watch_Display_Format" xml:space="preserve"><value>Displejs {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Skaņa</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Skaļums</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Skaņas iestatījumi</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanāli</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Iestatījumi ierīcei {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Kad tiek atskaņota skaņa, šeit parādās vēl citi iestatījumi.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Paredzēts stereo skaņai austiņās. Nedaudz sajauc katru kanālu ar otru, līdzīgi kā skaļruņu skaņa sasniedz abas ausis.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Notur skaņu zem griestiem, lai pastiprināta josla neradītu kropļojumus.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Attēla iestatījumi</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Iziet no pilnekrāna</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kvalitāte</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mazākā aizkave</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Līdzsvarots</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Labākais attēls</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Pielāgots</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Šis dators netika līdzi, tāpēc dators {0} tam sūta mazāk. Izvēlieties kvalitāti, lai atkal mēģinātu saņemt pilnu attēlu.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Izšķirtspēja</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Kadri sekundē</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitu pārraides ātrums (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodeks</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automātiski</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Pašlaik: {0} x {1}, {2} kadri/s, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Šī datora displejs pašlaik nerāda HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Dators {0} pašlaik nesūta HDR. Tā displejam jārāda HDR, un kodekam jābūt HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Displejs</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Attēls</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Viss</value></data>

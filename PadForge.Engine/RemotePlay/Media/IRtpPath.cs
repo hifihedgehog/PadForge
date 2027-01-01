@@ -12,6 +12,10 @@ public interface IRtpPath
     /// <summary>The largest plain RTP packet this carrier takes, its header included.</summary>
     int MaxPacket { get; }
 
+    /// <summary>Whether the receiver puts each report of what arrived into one datagram, as a browser does. A report about more than some 1,400
+    /// packets does not fit, and the browser sends none at all then (libwebrtc modules/rtp_rtcp/source/rtcp_sender.cc, max_packet_size_).</summary>
+    bool ReportsAreShort => false;
+
     /// <summary>Free bytes every packet array has behind the packet, so a carrier can protect it in place.</summary>
     public const int Tail = 32;
 

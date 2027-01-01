@@ -4933,7 +4933,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, na ktorých je postavený MCP C# SDK, od Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referencie pre Hranie na diaľku</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Spôsob, akým Hranie na diaľku posiela obraz a zvuk, prijíma vstup a pripája sa, prevzatý z Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a jeho nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Spôsob, akým Hranie na diaľku posiela obraz a zvuk, prijíma vstup a pripája sa, prevzatý z AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a jeho nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Vstup klávesnice a myši pre jednotlivé zariadenia. Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importovať zo súboru…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importovať parametrický ekvalizér</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Vyberte súbor .txt stiahnutý z AutoEq. Toto je správna voľba: autoeq.app vám poskytne súbor, nie text na skopírovanie.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Korekcia prispôsobená vašim slúchadlám: otvorte autoeq.app, vyberte svoj model, zvoľte Custom Parametric Eq a stiahnite ho, potom použite Importovať zo súboru. Súbor Graphic Eq neobsahuje riadky filtrov a nedá sa importovať.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Korekcia prispôsobená vašim slúchadlám: otvorte autoeq.app, vyberte svoj model, zvoľte Custom Parametric Eq a stiahnite ho, potom použite Importovať zo súboru.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Importované pásma: {0}, predzosilnenie {1:0.#} dB, zdroj: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Importované pásma: {0}, predzosilnenie {1:0.#} dB, zdroj: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tento profil neobsahuje riadky filtrov. Export Graphic Eq z AutoEq sa tu nedá prečítať. Namiesto neho stiahnite Custom Parametric Eq. Aktuálny ekvalizér zostal bez zmeny.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tento profil neobsahuje riadky filtrov. Aktuálny ekvalizér zostal bez zmeny.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nie je čo importovať. Aktuálny ekvalizér zostal bez zmeny.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Súbor sa nepodarilo prečítať: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>schránka</value></data>
@@ -7640,13 +7640,29 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Watch_Display_Format" xml:space="preserve"><value>Displej {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Zvuk</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Hlasitosť</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Nastavenia zvuku</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanály</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Nastavenia pre zariadenie {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Ďalšie nastavenia sa tu zobrazia počas prehrávania zvuku.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Pre stereo v slúchadlách. Primieša trochu každého kanála do druhého, podobne ako reproduktory dosiahnu obe uši.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Drží zvuk pod stropom, aby sa zosilnené pásmo neskresľovalo.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Nastavenia obrazu</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ukončiť celú obrazovku</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kvalita</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Najmenšie oneskorenie</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Vyvážená</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Najlepší obraz</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Vlastná</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tento počítač nestíhal, preto mu počítač {0} posiela menej. Ak chcete znova skúsiť plný obraz, vyberte kvalitu.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Rozlíšenie</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Snímky za sekundu</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automaticky</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Teraz: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Displej tohto počítača teraz nezobrazuje HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Počítač {0} teraz neposiela HDR. Jeho displej musí zobrazovať HDR a kodek musí byť HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Displej</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Obraz</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Celý</value></data>

@@ -37,12 +37,12 @@ namespace PadForge.ViewModels
             _suppressEqPush = true;
             try
             {
-                foreach (var r in _eqBands) r.Owner = null;
+                foreach (var r in _eqBands) r.Push = null;
                 _eqBands.Clear();
                 var cfg = DeviceConfig;
                 if (cfg == null) return;
                 foreach (var b in EqBandCodec.Decode(cfg.AudioEqBands))
-                    _eqBands.Add(new EqBandVm(b) { Owner = this });
+                    _eqBands.Add(new EqBandVm(b) { Push = PushEqBands });
             }
             finally { _suppressEqPush = false; }
         }
@@ -71,7 +71,7 @@ namespace PadForge.ViewModels
             _addEqBandCommand ??= new RelayCommand(() =>
             {
                 if (DeviceConfig == null) return;
-                _eqBands.Add(new EqBandVm(new EqBand()) { Owner = this });
+                _eqBands.Add(new EqBandVm(new EqBand()) { Push = PushEqBands });
                 PushEqBands();
             });
 
@@ -80,7 +80,7 @@ namespace PadForge.ViewModels
             _removeEqBandCommand ??= new RelayCommand<EqBandVm>(row =>
             {
                 if (row == null) return;
-                row.Owner = null;
+                row.Push = null;
                 _eqBands.Remove(row);
                 PushEqBands();
             });
@@ -89,7 +89,7 @@ namespace PadForge.ViewModels
         public RelayCommand ClearEqBandsCommand =>
             _clearEqBandsCommand ??= new RelayCommand(() =>
             {
-                foreach (var r in _eqBands) r.Owner = null;
+                foreach (var r in _eqBands) r.Push = null;
                 _eqBands.Clear();
                 PushEqBands();
             });
@@ -99,10 +99,7 @@ namespace PadForge.ViewModels
         ///
         /// <para>An import that finds nothing must SAY so. Declining to touch a
         /// tuned EQ is the right behavior and staying silent about it is not:
-        /// AutoEq publishes three formats and only two of them carry Filter
-        /// lines, so the likeliest reason an import does nothing is that the
-        /// user grabbed the Graphic EQ one, and a silent no-op reads as a
-        /// broken button.</para></summary>
+        /// a silent no-op reads as a broken button.</para></summary>
         public string EqImportStatus
         {
             get => _eqImportStatus;
@@ -148,9 +145,9 @@ namespace PadForge.ViewModels
             _suppressEqPush = true;
             try
             {
-                foreach (var r in _eqBands) r.Owner = null;
+                foreach (var r in _eqBands) r.Push = null;
                 _eqBands.Clear();
-                foreach (var b in bands) _eqBands.Add(new EqBandVm(b) { Owner = this });
+                foreach (var b in bands) _eqBands.Add(new EqBandVm(b) { Push = PushEqBands });
             }
             finally { _suppressEqPush = false; }
 
@@ -186,11 +183,7 @@ namespace PadForge.ViewModels
                 var dlg = new Microsoft.Win32.OpenFileDialog
                 {
                     Title = Strings.Instance.Pad_Audio_EqImportFileTitle,
-                    // ParametricEQ.txt is what autoeq.app hands you, and
-                    // FixedBandEQ.txt parses through the same Filter lines.
-                    // GraphicEQ.txt does not, and is deliberately still
-                    // selectable: picking it and being told why beats not
-                    // seeing the file and assuming the dialog is broken.
+                    // ParametricEQ.txt, FixedBandEQ.txt or GraphicEQ.txt.
                     Filter = Strings.Instance.FileDialog_AutoEqFilter,
                     CheckFileExists = true,
                 };
@@ -278,15 +271,17 @@ namespace PadForge.ViewModels
             { if (DeviceConfig != null) DeviceConfig.AudioLimiterCeiling = 98; });
     }
 
-    /// <summary>One editable EQ band row. Every setter re-encodes the whole
-    /// list back into the device config, which is what makes the grid an
+    /// <summary>One editable EQ band row. Every setter has the whole list
+    /// encoded again where it is kept, which is what makes the grid an
     /// editor of the saved setting rather than a view over a throwaway copy.
     ///
     /// <para>Clamps match the engine's. A band the UI accepts but the DSP
     /// silently rejects is a worse experience than one the UI refuses.</para></summary>
     public partial class EqBandVm : FiniteObservableObject
     {
-        internal PadViewModel Owner;
+        /// <summary>Called after each change, while the row belongs to a
+        /// list.</summary>
+        internal Action Push;
 
         public EqBandVm(EqBand b)
         {
@@ -311,20 +306,18 @@ namespace PadForge.ViewModels
             Q = _q,
         };
 
-        private void Push() => Owner?.PushEqBands();
-
         private bool _enabled;
         public bool Enabled
         {
             get => _enabled;
-            set { if (SetProperty(ref _enabled, value)) Push(); }
+            set { if (SetProperty(ref _enabled, value)) Push?.Invoke(); }
         }
 
         private EqBandType _type;
         public EqBandType Type
         {
             get => _type;
-            set { if (SetProperty(ref _type, value)) Push(); }
+            set { if (SetProperty(ref _type, value)) Push?.Invoke(); }
         }
 
         private float _frequencyHz;
@@ -337,8 +330,8 @@ namespace PadForge.ViewModels
             // says it does not do.
             set
             {
-                if (SetProperty(ref _frequencyHz, Math.Clamp(value, 10f, EqBand.MaxFrequencyHz())))
-                    Push();
+                if (SetProperty(ref _frequencyHz, Math.Clamp(value, EqBand.MinFrequencyHz, EqBand.MaxFrequencyHz())))
+                    Push?.Invoke();
             }
         }
 
@@ -346,14 +339,14 @@ namespace PadForge.ViewModels
         public float GainDb
         {
             get => _gainDb;
-            set { if (SetProperty(ref _gainDb, Math.Clamp(value, -30f, 30f))) Push(); }
+            set { if (SetProperty(ref _gainDb, Math.Clamp(value, -EqBand.MaxGainDb, EqBand.MaxGainDb))) Push?.Invoke(); }
         }
 
         private float _q;
         public float Q
         {
             get => _q;
-            set { if (SetProperty(ref _q, Math.Clamp(value, 0.05f, 20f))) Push(); }
+            set { if (SetProperty(ref _q, Math.Clamp(value, EqBand.MinQ, EqBand.MaxQ))) Push?.Invoke(); }
         }
     }
 }

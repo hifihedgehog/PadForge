@@ -103,6 +103,7 @@ namespace PadForge.Services
             WebAnswer.Shared.PrivateValues(into);
             RemotePlay.RemotePlaySessions.Shared.Store.PrivateValues(into);
             RemotePlay.Watch.WatchStore.Shared.PrivateValues(into);
+            RemotePlay.Watch.WatchOutputs.Shared.PrivateValues(into);
             // Every microphone and speaker Windows lists. A Bluetooth
             // headset carries the name its owner gave it. Kept until Windows
             // reports a change (AudioMuteService.EndpointNames).

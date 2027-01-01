@@ -125,6 +125,55 @@ namespace PadForge.Tests
             Assert.True(new LinkIncomingFrame(lifetime, LinkMessageType.Output, 0, 2, new byte[4]).TryCommit(2, () => { }));
         }
 
+        /// <summary>A state that stays the same goes out four times, 8 ms
+        /// apart, and then every 48 ms. A new one goes out at once, and so does
+        /// the first one of a device that was gone. Each device has its own
+        /// count, and what did not leave is in none.</summary>
+        [Fact]
+        public void AStateThatStaysTheSame_GoesOutLessOften()
+        {
+            var a = LinkLifetimeFixtures.Info("a", 0);
+            var b = LinkLifetimeFixtures.Info("b", 1);
+            var sent = new List<(byte Slot, byte State, int Step)>();
+            bool leaves = true;
+            int step = 0, said = 0;
+            var lifetime = LinkLifetimeFixtures.Lifetime(new[] { a, b }, (type, slot, at, payload) =>
+            {
+                if (type != LinkMessageType.Input) return true;
+                Assert.Equal(1_000_000UL + 8000UL * (ulong)step, at);
+                if (leaves) sent.Add((slot, payload[0], step));
+                return leaves;
+            });
+            int[] Steps(int count, byte state, string id = "a")
+            {
+                sent.Clear();
+                int first = step;
+                for (; step < first + count; step++)
+                    if (lifetime.SendInput(lifetime.CaptureInputBindings(), id, new[] { state, (byte)7 }, 1_000_000UL + 8000UL * (ulong)step)) said++;
+                Assert.All(sent, s => Assert.Equal(((byte)(id == "a" ? 0 : 1), state), (s.Slot, s.State)));
+                Assert.Equal(sent.Count, said);
+                said = 0;
+                return sent.Select(s => s.Step - first).ToArray();
+            }
+
+            Assert.Equal(new[] { 0, 1, 2, 3, 9, 15, 21, 27 }, Steps(30, 1));
+            Assert.Equal(new[] { 0, 1, 2, 3, 9 }, Steps(10, 2));
+            Assert.Equal(new[] { 0 }, Steps(1, 1));                    // for one step, and back
+            Assert.Equal(new[] { 0, 1, 2, 3, 9 }, Steps(10, 2));
+            Assert.Equal(new[] { 0, 1, 2, 3, 9 }, Steps(10, 2, "b"));
+            Assert.Equal(new[] { 0, 6 }, Steps(10, 2));                // the other one's states are none of its own
+
+            leaves = false;
+            Assert.Empty(Steps(10, 3));
+            leaves = true;
+            Assert.Equal(new[] { 0, 1, 2, 3, 9 }, Steps(10, 3));
+
+            lifetime.PublishLocalInventory(new LinkDeviceInventory(2, new[] { b }));
+            Assert.Empty(Steps(5, 3));
+            lifetime.PublishLocalInventory(new LinkDeviceInventory(3, new[] { a, b }));
+            Assert.Equal(new[] { 0, 1, 2, 3, 9 }, Steps(10, 3));
+        }
+
         [Fact]
         public void InputCapturesAndToneTicketsFollowTheirSourceActivation()
         {

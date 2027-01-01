@@ -41,8 +41,8 @@
     // The PC keeps what each phone picked, and its copy wins. This one is for
     // the pad and the page before the PC has said anything.
     var kept = load();
-    var view = { quality: "balanced", sound: true, display: "", pointer: 1, fit: "whole", touch: "screen",
-                 pad: "standard", padOpacity: 0.6, playOnOpen: true };
+    var view = { quality: "balanced", custom: false, lines: 0, frames: 0, kbit: 0, codec: "", sound: true, display: "",
+                 pointer: 1, fit: "whole", touch: "screen", pad: "standard", padOpacity: 0.6, playOnOpen: true };
 
     function load() {
         var found = null;
@@ -105,7 +105,7 @@
 
     function show(next, seconds, reason) {
         state = next;
-        if (next !== "playing") letGo();
+        if (next !== "playing") { letGo(); showNow(); roundTrip = 0; }
         why = reason || "";
         until = seconds > 0 ? Date.now() + seconds * 1000 : 0;
         document.body.setAttribute("data-state", state);
@@ -220,6 +220,7 @@
                 ws.asked = true;
                 if (document.hidden) tell({ type: "rest", on: true });      // it was left while its line opened
                 learn();
+                sound.look();
             });
         };
         ws.onmessage = function (event) {
@@ -281,6 +282,11 @@
                 take(news.view);
                 for (var name in pending) told[name] = pending[name];
                 pending = {};
+                older = !!news.view && typeof news.view.custom !== "boolean";
+                if (older) {
+                    CUSTOM.forEach(function (word) { delete told[word]; });
+                    view.custom = false;
+                }
                 for (name in told) if (news.view && news.view[name] === told[name]) delete told[name];
                 if (Object.keys(told).length) {
                     take(told);
@@ -334,31 +340,89 @@
         }
     }
 
+    // ── Moves on a far way ──
+    // Where a finger, the mouse or a stick is matters until the next word of
+    // it. Each word takes 100 bytes on its way, and a phone far out may send
+    // only some dozens of them a second, where the others would wait behind
+    // each other. So on a far way a move waits for a sixth of the round trip
+    // after the last one, 33 ms at most, and goes with the newest place. What
+    // is no place goes at once, behind what waits.
+    var FAR_MS = 60, SLOWEST_MS = 33;
+    var ADDS = { by: ["dx", "dy"], wheel: ["x", "y"] };      // those that say how far, and not where
+    var roundTrip = 0;       // in milliseconds, 0 until the browser has measured it
+
+    function paced(send) {
+        var waiting = {}, last = 0, timer = null;
+        function go() {
+            clearTimeout(timer);
+            timer = null;
+            last = performance.now();
+            for (var place in waiting) send(waiting[place]);
+            waiting = {};
+        }
+        return function (message, place) {
+            if (!place || roundTrip < FAR_MS) { go(); send(message); return; }
+            var before = waiting[place];
+            if (before && ADDS[place]) ADDS[place].forEach(function (way) { message[way] += before[way]; });
+            waiting[place] = message;
+            // Not at once even when it is time: a stick says its two axes one after the other.
+            if (!timer) timer = setTimeout(go, Math.max(0, last + Math.min(roundTrip / 6, SLOWEST_MS) - performance.now()));
+        };
+    }
+
     // Nothing goes before the ask.
-    function tell(message) {
+    var overTalk = paced(function (message) {
         if (talk && talk.asked && talk.readyState === WebSocket.OPEN) talk.send(JSON.stringify(message));
+    });
+
+    function tell(message) { overTalk(message, place(message)); }
+
+    // What of the user's a message moves, or nothing.
+    function place(message) {
+        switch (message.type) {
+            case "mouse": return "dx" in message ? "by" : "at";
+            case "wheel": return "wheel";
+            case "touch": return message.at[0][1] === 1 ? "finger" : "";       // not one that comes down or goes up
+        }
+        return "";
     }
 
     // ── The picture ──
     // js/play_picture.js makes it. A connection that ends while the PC still
     // talks is made again, three times without a picture at most.
     var starts = 0, again = null;
-    var most = null;         // what the PC may send here at most
+    var most = null;         // what this screen and this browser take at most
     var less = null;         // what this device gets instead, once it could not keep up
-    var hevc = false;        // this browser decodes it. Once it has failed at it, the page stays with H.264
+    var failed = false;      // it could not keep up with HEVC, so the page stays with H.264
+    var noHevc = false;      // this browser does not decode it at all
+    var older = false;       // the PC has a PadForge up to 7.1.1, which does not know Custom
+    var sent = null;         // what the PC may send here, as it heard it last
+    // js/play_sound.js has what this device does to the sound.
+    var sound = PlaySound($("picture"), {
+        changed: function () { picture.hear(); },
+        room: function () { tellRoom({ type: "view" }); }
+    });
+    // js/play_equalizer.js is the page behind Sound, where that is picked.
+    var equalizer = PlayEqualizer(sound);
     var picture = PlayPicture($("picture"), {
         offer: function (sdp, turn) {
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
             if (heard) owe(true);
-            room().then(function (stream) { tell({ type: "offer", turn: turn, sdp: sdp, stream: stream }); });
+            tellRoom({ type: "offer", turn: turn, sdp: sdp });
         },
         slow: function (need) { refit(Object.assign({}, less, need)); },
-        recode: function () {
-            if (!hevc) return false;
-            hevc = false;
+        // HEVC that the user picked stays for as long as it shows anything.
+        recode: function (none) {
+            if (!sent || sent.codecs.length < 2 || (!none && byHand("codec") === "hevc")) return false;
+            failed = true;
             refit(less);
             return true;
         },
+        asks: function () { return view.custom && state === "playing" && !$("menu").hidden; },
+        now: showNow,
+        way: function (ms) { roundTrip = ms; },
+        shapes: sound.shapes,
+        surround: sound.surround,
         playing: function () { starts = 0; show(covered ? "held" : "playing"); },
         tap: function () { show("tap"); },
         over: function () {
@@ -368,24 +432,81 @@
             again = setTimeout(function () { show("lost"); startPicture(); }, 500);
         }
     });
+    // A display that goes into HDR or out of it: the PC hears it at once.
+    if (PlayPicture.possible && window.matchMedia) window.matchMedia(PlayPicture.BRIGHT).addEventListener("change", function () { tellRoom({ type: "view" }); });
 
     // Asks the browser what it can show, which may hold the page for a while.
     function learn() {
         if (most || !PlayPicture.possible) return;
         most = PlayPicture.most();
-        most.then(function (m) { hevc = m.codecs.length > 1; });
+        most.then(function (m) { noHevc = !m.anyHevc; showCustom(); });
+    }
+
+    function learnRate() { PlayPicture.refresh.then(function (hz) { draws = hz; showCustom(); }); }
+
+    // A window that went to another display has another screen, and so has a
+    // phone that was unfolded. One that is turned says its new sizes one after
+    // the other, so they are read once that is over, and the browser's zoom
+    // rounds them by a pixel or two.
+    var settled = null;
+    function seeScreen() {
+        clearTimeout(settled);
+        settled = setTimeout(function () {
+            if (most) most.then(function (m) {
+                var here = PlayPicture.screen();
+                if (Math.abs(here.width - m.width) + Math.abs(here.height - m.height) < 10) return;
+                most = null;
+                PlayPicture.measure();
+                learnRate();
+                learn();
+                tellRoom({ type: "view" });
+            });
+        }, 500);
     }
 
     // What the PC may send here, in the words of its "stream".
     function room() {
-        return most.then(function (m) { return Object.assign({}, m, less, { codecs: m.codecs.slice(hevc ? 0 : -1) }); });
+        return most.then(function (m) {
+            var here = Object.assign({ width: m.width, height: m.height, rate: m.rate }, less);
+            var codec = byHand("codec"), hevc = failed || codec === "h264" ? null : codec === "hevc" ? m.anyHevc : m.hevc;
+            var h264 = view.custom ? m.h264 : { codec: "h264", width: m.width, height: m.height };
+            here.codecs = (hevc ? [hevc, h264] : [h264]).map(within);
+            if (sound.channels() > 2) here.channels = sound.channels();
+            return here;
+        });
+    }
+
+    // A codec with its largest picture. What is picked by hand may go beyond
+    // the room and never beyond this, so the less that a slow device gets
+    // stands here too. The PC turns the size for a display that is turned. It
+    // does not turn one that is to be taken as it is, so that one gets the
+    // longer side both ways.
+    function within(codec) {
+        var to = Object.assign({}, codec);
+        if (less && less.width) {
+            var longer = Math.max(less.width, less.height), shorter = Math.min(less.width, less.height);
+            to.width = Math.min(codec.width, longer);
+            to.height = Math.min(codec.height, codec.asIs ? longer : shorter);
+        }
+        if (less && less.rate) to.rate = less.rate;
+        return to;
+    }
+
+    // Tells the PC what it may send here, with each offer, and between two of
+    // them when it is no longer the same.
+    function tellRoom(message) {
+        if (most) room().then(function (stream) {
+            if (message.type === "view" && (!sent || JSON.stringify(stream) === JSON.stringify(sent))) return;
+            message.stream = sent = stream;
+            tell(message);
+        });
     }
 
     // The PC sends its picture for that room from now on.
     function refit(to) {
         less = to;
-        $("qualityNote").hidden = !less;
-        room().then(function (stream) { tell({ type: "view", stream: stream }); });
+        showNote();
+        tellRoom({ type: "view" });
     }
 
     function giveUp(reason) {
@@ -479,6 +600,9 @@
             if (open && !rowTop) hands.letGo();
             rowTop = open ? top : 0;
             document.body.classList.toggle("typing", open);
+            // The field holds lines of filler, and a screen reader would read
+            // all of them on its way through the page.
+            $("typing").setAttribute("aria-hidden", String(!open));
             fit();
             hint();
         }
@@ -548,17 +672,32 @@
     function forSound() { return !soundPress && $("note").textContent === FOR_SOUND; }
 
     // ── What is picked ──
+    // Custom is the best quality with four values of the user's own. They stay
+    // for the next time when another quality is picked.
+    var CUSTOM = ["custom", "lines", "frames", "kbit", "codec"];
+
+    // One of the four, and nothing while it is automatic or Custom is not
+    // picked.
+    function byHand(name) { return view.custom && view[name]; }
+
     function pick(name, value) {
-        // A quality that is picked, or picked again, is for the whole screen.
-        if (name === "quality" && less) refit(null);
-        if (view[name] === value) return;
-        view[name] = value;
-        if (heard) {
-            var change = {};
-            change[name] = told[name] = value;
-            tell({ type: "view", view: change });
-        } else pending[name] = value;
-        keep();
+        var change = {};
+        change[name] = value;
+        if (name === "quality") change = { quality: value === "custom" ? "best" : value, custom: value === "custom" };
+        var same = Object.keys(change).every(function (word) { return view[word] === change[word]; });
+        if (!same) {
+            Object.assign(view, change);
+            Object.assign(heard ? told : pending, change);
+            if (heard) tell({ type: "view", view: change });
+            keep();
+        }
+        // A quality that is picked, or picked again, is for the whole screen,
+        // and so is a value of Custom's. HEVC that is picked gets another try.
+        if (name === "quality" || CUSTOM.indexOf(name) >= 0) {
+            if ((name === "quality" || name === "codec") && byHand("codec") === "hevc") failed = false;
+            refit(null);
+        }
+        if (same) return;
         if (name === "sound") picture.sound(value);
         if (name === "touch") input.letGo();
         if (name === "fit" || name === "display") input.whole();
@@ -567,10 +706,13 @@
 
     function showView() {
         [].forEach.call(document.querySelectorAll(".seg"), function (seg) {
+            var picked = seg.id === "quality" && view.custom ? "custom" : view[seg.id];
             [].forEach.call(seg.querySelectorAll("button"), function (b) {
-                b.setAttribute("aria-checked", String(view[seg.id] === b.getAttribute("data-value")));
+                b.setAttribute("aria-checked", String(picked === b.getAttribute("data-value")));
             });
         });
+        $("quality").classList.toggle("three", older);
+        showCustom();
         ["sound", "playOnOpen"].forEach(function (id) { $(id).setAttribute("aria-checked", String(view[id])); });
         $("pointer").value = view.pointer;
         $("pointerValue").textContent = view.pointer.toFixed(1) + "×";
@@ -606,6 +748,75 @@
             list.appendChild(option);
         });
         list.value = pairs.some(function (p) { return p[0] === picked; }) ? picked : pairs[0][0];
+    }
+
+    // ── Custom ──
+    // Its lists go from the least up, behind "Automatic". The window that
+    // shows another PC has the same ones, from PictureChoices.cs. Thousands of
+    // bits a second are kept, and the menu says millions.
+    var LINES = [240, 360, 480, 540, 720, 800, 900, 1080, 1200, 1440, 1600, 2160, 2880, 4320];
+    var FRAMES = [10, 15, 24, 30, 45, 60, 75, 90, 120, 144, 165, 180, 240, 300, 360, 480];
+    var KBIT = [200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 8000, 10000, 15000, 20000, 30000, 40000, 50000, 60000, 80000,
+                100000, 120000, 150000, 200000, 250000, 300000, 400000, 500000, 600000, 800000];
+    var NAMED = { 2160: " (4K)", 2880: " (5K)", 4320: " (8K)" };
+    var CODEC_NAMES = { "video/H265": "HEVC", "video/H264": "H.264" };      // as the browser names them
+    // The list of pictures a second goes this far on a slower screen too. Each
+    // new one is on it sooner, and Safari draws 60 on a screen of 120.
+    var EVERY_SCREEN = 120;
+    var draws = 0;           // how many this screen draws, 0 until that is known
+
+    // The PC's display that plays here: the picked one while it is there, and
+    // else the main one.
+    function shownDisplay() {
+        return displays.filter(function (d) { return d.id === view.display; })[0] || displays.filter(function (d) { return d.main; })[0] || {};
+    }
+
+    // Fills one of the lists up to the most, with the most itself and with
+    // what is picked. Without a most it is all of them.
+    function fill(id, all, most, name) {
+        var some = most ? all.filter(function (n) { return n < most; }).concat(most) : all.slice();
+        if (view[id] && some.indexOf(view[id]) < 0) some.push(view[id]);
+        some.sort(function (x, y) { return x - y; });
+        choices(id, [["0", "Automatic"]].concat(some.map(function (n) { return [String(n), name(n)]; })), String(view[id]));
+    }
+
+    function showCustom() {
+        $("custom").hidden = !view.custom;
+        showNote();
+        if (!view.custom) { showNow(); return; }
+        var shown = shownDisplay(), most = Math.max(draws, EVERY_SCREEN);
+        fill("lines", LINES, Math.min(shown.width, shown.height), function (n) { return n + "p" + (NAMED[n] || ""); });
+        fill("frames", FRAMES, Math.min(shown.rate || most, most), String);
+        fill("kbit", KBIT, 0, function (n) { return String(n / 1000); });
+        // One that this browser cannot show is in the list only when it was picked before.
+        choices("codec", [["", "Automatic"]].concat(noHevc && view.codec !== "hevc" ? [] : [["hevc", "HEVC"]], [["h264", "H.264"]]), view.codec);
+    }
+
+    // Under the qualities: that the PC sends less than was picked, or what
+    // Custom's lists do.
+    function showNote() {
+        $("qualityNote").hidden = !less && !view.custom;
+        $("qualityNote").textContent = less ? "This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again."
+            : "Automatic leaves the choice to PadForge. More than the network or this device can handle makes the picture stutter.";
+    }
+
+    // Under the lists: what arrives, as js/play_picture.js measures it, or
+    // nothing.
+    function showNow(what) {
+        var codec = what && CODEC_NAMES[what.codec];
+        $("now").textContent = !what ? "" : "Now: " + [what.width + " x " + what.height, what.fps + " fps", codec === "HEVC" && inHdr() ? "HEVC HDR" : codec,
+            (what.mbit < 9.95 ? what.mbit.toFixed(1) : Math.round(what.mbit)) + " Mbit/s"].filter(Boolean).join(", ");
+    }
+
+    // Whether the picture on the screen is in HDR. The browser's report does
+    // not tell: 8 bits come over the kind of HEVC for 10 bits as well, which it
+    // names profile-id=2 (PlayPicture.deep), and the PC may go from one to the
+    // other at any key frame. The picture itself knows its colors.
+    function inHdr() {
+        var shown = null;
+        try { shown = new VideoFrame($("picture")); return shown.colorSpace.transfer === "pq"; }
+        catch (e) { return false; }      // an older browser, or there is no picture yet
+        finally { if (shown) shown.close(); }
     }
 
     // ── The pad on the screen ──
@@ -810,9 +1021,17 @@
 
     function padLive() { return !!pad.ws && pad.ws.readyState === WebSocket.OPEN; }
 
+    var overPad = paced(function (message) { if (padLive()) pad.ws.send(JSON.stringify(message)); });
+
+    // Out of its rest: a stick, a trigger, or a finger on the pad's touchpad.
+    function out(message) { return message.type === "touchpad" ? message.down : message.kind === "axis" && message.value !== 0 && message.value !== 32767; }
+
+    // One that leaves its rest or gets back to it goes at once, or a short tap
+    // on a trigger could get lost.
     function put(message) {
-        held[message.type === "touchpad" ? "finger" + message.finger : message.kind + message.code] = message;
-        if (padLive()) pad.ws.send(JSON.stringify(message));
+        var control = message.type === "touchpad" ? "finger" + message.finger : message.kind + message.code, before = held[control];
+        held[control] = message;
+        overPad(message, before && out(before) && out(message) ? control : "");
     }
 
     function putAll() {
@@ -1092,7 +1311,7 @@
 
     function openMenu(open) {
         $("menu").hidden = $("scrim").hidden = !open;
-        if (open) letGo();
+        if (open) letGo(); else { showNow(); equalizer.close(); }
         showBar();
         $("menuButton").setAttribute("aria-expanded", String(open));
         if (open) $("playButton").focus(); else $("menuButton").focus();
@@ -1122,6 +1341,17 @@
                 var value = e.target.getAttribute("data-value");
                 if (value) pick(seg.id, value);
             });
+            // A screen reader calls them radio buttons, and the arrow keys go
+            // through those.
+            seg.addEventListener("keydown", function (e) {
+                var way = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+                if (!way || e.altKey || e.ctrlKey || e.metaKey) return;
+                var all = [].filter.call(seg.querySelectorAll("button"), function (b) { return !older || b.getAttribute("data-value") !== "custom"; });
+                var to = all[(all.indexOf(e.target) + way + all.length) % all.length];
+                e.preventDefault();
+                to.focus();
+                pick(seg.id, to.getAttribute("data-value"));
+            });
         });
         ["sound", "playOnOpen"].forEach(function (id) { $(id).addEventListener("click", function () { pick(id, !view[id]); }); });
         // A slider shows what it does as it moves, and the PC hears where it
@@ -1136,15 +1366,20 @@
         // With None picked there is no pad left that would open its line.
         $("padPick").addEventListener("change", function () { pick("pad", this.value); movePad(false, false); });
         $("display").addEventListener("change", function () { pick("display", this.value); });
+        ["lines", "frames", "kbit"].forEach(function (id) { $(id).addEventListener("change", function () { pick(id, Number(this.value)); }); });
+        $("codec").addEventListener("change", function () { pick("codec", this.value); });
+        learnRate();
 
         ["touchend", "click", "keydown"].forEach(function (kind) {
             document.addEventListener(kind, function (e) {
                 if (kind !== "keydown" && forSound()) soundPress = e;
                 if (state !== "tap") picture.tapped();
+                sound.tapped();
                 hint();
             }, true);
         });
         window.addEventListener("resize", fit);
+        window.addEventListener("resize", seeScreen);
         window.addEventListener("orientationchange", fit);
         document.addEventListener("fullscreenchange", function () {
             keys.lock();

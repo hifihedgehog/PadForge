@@ -58,16 +58,27 @@ namespace PadForge.Engine.Sound
             }
         }
 
-        /// <summary>How many times louder a tone of that frequency
-        /// gets.</summary>
-        public double Magnitude(double hz, int rate)
+        /// <summary>Where a frequency lies for a filter: 0 at 0 Hz, and 1 at
+        /// half the rate.</summary>
+        public static double Place(double hz, int rate)
         {
-            double w = 2 * Math.PI * hz / rate;
-            double cos1 = Math.Cos(w), sin1 = Math.Sin(w), cos2 = Math.Cos(2 * w), sin2 = Math.Sin(2 * w);
-            double topR = B0 + B1 * cos1 + B2 * cos2, topI = B1 * sin1 + B2 * sin2;
-            double bottomR = 1 + A1 * cos1 + A2 * cos2, bottomI = A1 * sin1 + A2 * sin2;
-            double bottom = Math.Sqrt(bottomR * bottomR + bottomI * bottomI);
-            return bottom < 1e-12 ? 1.0 : Math.Sqrt(topR * topR + topI * topI) / bottom;
+            double sin = Math.Sin(Math.PI * hz / rate);
+            return sin * sin;
+        }
+
+        /// <summary>How much louder a tone at that place gets, in dB. The form
+        /// is the cookbook author's own that stays exact at low frequencies, as
+        /// Equalizer APO has it too (filters/BiQuad.cpp, gainAt).</summary>
+        public double Decibels(double place)
+        {
+            double top = Square(B0, B1, B2, place), bottom = Square(1, A1, A2, place);
+            return bottom < 1e-24 ? 0 : 10 * Math.Log10(Math.Max(top, 0) / bottom);
+        }
+
+        private static double Square(double c0, double c1, double c2, double place)
+        {
+            double sum = c0 + c1 + c2;
+            return sum * sum - 4 * place * (c0 * c1 + 4 * c0 * c2 + c1 * c2 - 4 * place * c0 * c2);
         }
     }
 }

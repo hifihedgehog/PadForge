@@ -122,6 +122,11 @@
             .go:active { background: var(--ember-press); }
             .no:hover { background: var(--card-lift); }
         }
+        /* A contrast theme makes the fill the window's color. */
+        @media (forced-colors: active) {
+            .go { border: 1px solid ButtonText; }
+            .go:active, .no:active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+        }
     </style>
 </head>
 <body>

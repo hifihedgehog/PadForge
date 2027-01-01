@@ -35,7 +35,8 @@ namespace PadForge.Tests
         [InlineData(1170, 2532, 60, 2532, 1170, 60)]
         [InlineData(0, 0, 0, 256, 128, 60)]
         [InlineData(1, 1, 1, 256, 128, 30)]
-        [InlineData(-5, int.MaxValue, 1000, 7680, 128, 120)]
+        [InlineData(2560, 1440, 165, 2560, 1440, 165)]
+        [InlineData(-5, int.MaxValue, 1000, 7680, 128, 240)]
         public void AWish_IsAScreenThatCouldExist(int width, int height, int fps, int longer, int shorter, int most)
             => Assert.Equal(new StreamWish(RemotePlayQuality.Best, longer, shorter, most, 2.5f),
                 StreamWish.Of(new RemotePlayView { Quality = RemotePlayQuality.Best, Pointer = 2.5 }, new LinkStreamWish(0, width, height, fps), true));
@@ -57,6 +58,60 @@ namespace PadForge.Tests
             Assert.Equal((null, h264), Of(true, h264, hevc));
             Assert.Equal((hevc, null), Of(true, hevc));
             Assert.Equal((null, any), Of(true));
+        }
+
+        /// <summary>What was picked by hand counts in place of the viewer's screen,
+        /// and what was left open is as in the best quality. While Custom is off its
+        /// values mean nothing.</summary>
+        [Fact]
+        public void WhatWasPickedByHand_CountsInPlaceOfTheScreen()
+        {
+            var phone = new LinkStreamWish(0, 2532, 1170, 60);
+            var view = new RemotePlayView { Quality = RemotePlayQuality.Balanced, Custom = true };
+            var best = StreamWish.Of(new RemotePlayView { Quality = RemotePlayQuality.Best }, phone, true);
+            Assert.Equal(best, StreamWish.Of(view, phone, true));
+            (view.Lines, view.Frames, view.Kbit) = (2160, 480, 400_000);
+            Assert.Equal(new StreamWish(RemotePlayQuality.Best, int.MaxValue, 2160, 480, 1) { Picked = (2160, 480, 400_000_000) }, StreamWish.Of(view, phone, true));
+            (view.Lines, view.Frames, view.Kbit) = (0, 10, 0);
+            Assert.Equal(best with { Fps = 10, Picked = (0, 10, 0) }, StreamWish.Of(view, phone, true));
+            view.Custom = false;
+            Assert.Equal(best with { Quality = RemotePlayQuality.Balanced }, StreamWish.Of(view, phone, true));
+        }
+
+        /// <summary>A codec that was picked by hand takes the place of the viewer's
+        /// favorite where it decodes that one at all.</summary>
+        [Fact]
+        public void ACodecPickedByHand_CountsWhereTheViewerDecodesIt()
+        {
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088);
+            static (LinkCodec? Hevc, LinkCodec? H264) Of(RemotePlayCodec pick, bool custom, params LinkCodec[] codecs)
+            {
+                var wish = StreamWish.Of(new RemotePlayView { Custom = custom, Codec = pick }, new LinkStreamWish(0, 1920, 1080, 60) { Codecs = codecs }, true);
+                return (wish.Hevc, wish.H264);
+            }
+            Assert.Equal((null, h264), Of(RemotePlayCodec.H264, true, hevc, h264));
+            Assert.Equal((hevc, null), Of(RemotePlayCodec.H264, true, hevc));
+            Assert.Equal((hevc, h264), Of(RemotePlayCodec.Hevc, true, h264, hevc));
+            Assert.Equal((null, h264), Of(RemotePlayCodec.Hevc, true, h264));
+            Assert.Equal((null, h264), Of(RemotePlayCodec.Automatic, true, h264, hevc));
+            Assert.Equal((hevc, h264), Of(RemotePlayCodec.H264, false, hevc, h264));
+        }
+
+        /// <summary>The lines that were picked are the picture's shorter side. They go
+        /// beyond the viewer's screen and never beyond the display or the viewer's
+        /// decoder.</summary>
+        [Theory]
+        [InlineData(2560, 1600, 1200, 8192, 4320, 1920, 1200)]
+        [InlineData(1600, 2560, 1200, 8192, 4320, 1200, 1920)]
+        [InlineData(7680, 4320, 4320, 8192, 4320, 7680, 4320)]
+        [InlineData(7680, 4320, 4320, 4096, 2304, 4096, 2304)]
+        [InlineData(1920, 1080, 4320, 8192, 4320, 1920, 1080)]
+        [InlineData(5120, 1440, 720, 8192, 4320, 2560, 720)]
+        [InlineData(1920, 1080, 240, 8192, 4320, 426, 240)]
+        public void PickedLines_AreTheShorterSide(int width, int height, int lines, int across, int down, int right, int bottom)
+        {
+            var wish = StreamWish.Of(new RemotePlayView { Custom = true, Lines = lines }, new LinkStreamWish(0, 640, 360, 60), true);
+            Assert.Equal((right, bottom), PictureSize.Fit(width, height, wish, int.MaxValue, new LinkCodec(PictureCodec.Hevc, across, down)));
         }
 
         /// <summary>The picture has the display's shape and as many lines as
@@ -162,27 +217,115 @@ namespace PadForge.Tests
         public void SmallPictures_GetFewerBits(RemotePlayQuality quality, int width, int height, int fps, int rate)
             => Assert.Equal(rate, QualityLimits.Of(quality).RateOf((width, height), fps));
 
+        /// <summary>Pictures in 4K at 60 a second have as many pixels as those of
+        /// 1080 lines at 240, and both get 80 Mbit/s in the best quality. Up to
+        /// 1440 lines at 60 it stays at 50. Eight times the pixels a second get four
+        /// times the bits.</summary>
+        [Theory]
+        [InlineData(RemotePlayQuality.Best, 1280, 720, 165, 50_000_000)]
+        [InlineData(RemotePlayQuality.Best, 2560, 1440, 60, 50_000_000)]
+        [InlineData(RemotePlayQuality.Best, 1920, 1080, 144, 56_910_293)]
+        [InlineData(RemotePlayQuality.Best, 3840, 2160, 30, 50_396_842)]
+        [InlineData(RemotePlayQuality.Best, 2560, 1440, 120, 73_958_536)]
+        [InlineData(RemotePlayQuality.Best, 3840, 2160, 60, 80_000_000)]
+        [InlineData(RemotePlayQuality.Best, 1920, 1080, 240, 80_000_000)]
+        [InlineData(RemotePlayQuality.Best, 2560, 1440, 240, 117_401_858)]
+        [InlineData(RemotePlayQuality.Best, 7680, 4320, 60, 201_587_368)]
+        [InlineData(RemotePlayQuality.Best, 7680, 4320, 120, 320_000_000)]
+        [InlineData(RemotePlayQuality.Fastest, 1280, 720, 120, 10_079_368)]
+        [InlineData(RemotePlayQuality.Fastest, 1280, 720, 165, 12_463_359)]
+        [InlineData(RemotePlayQuality.Fastest, 1280, 720, 240, 16_000_000)]
+        [InlineData(RemotePlayQuality.Balanced, 2560, 1080, 60, 20_000_000)]
+        public void ManyPixelsASecond_GetMoreBits(RemotePlayQuality quality, int width, int height, int fps, int rate)
+            => Assert.Equal(rate, QualityLimits.Of(quality).RateOf((width, height), fps));
+
         // ─────────────────────────────────────────────
         //  Pace and rate
         // ─────────────────────────────────────────────
 
         /// <summary>A viewer that asked for 60 pictures a second gets no more of
         /// a display that changes 240 times, and every one of a display at 60.02
-        /// or of a film.</summary>
+        /// or of a film. One that asked for 240 gets every one of such a
+        /// display.</summary>
         [Theory]
-        [InlineData(240, 122, 125)]
-        [InlineData(60.02, 120, 121)]
-        [InlineData(24, 48, 48)]
-        public void ThePace_IsWhatTheViewerAskedFor(double changes, int least, int most)
+        [InlineData(60, 240, 122, 125)]
+        [InlineData(60, 60.02, 120, 121)]
+        [InlineData(60, 24, 48, 48)]
+        [InlineData(240, 239.96, 478, 480)]
+        [InlineData(240, 480, 480, 497)]
+        public void ThePace_IsWhatTheViewerAskedFor(int fps, double changes, int least, int most)
         {
             var pace = new PicturePace();
             int pictures = 0;
             for (long at = 0; at < 2 * Second; at += Millisecond / 10)
             {
                 long change = (long)(at * changes / Second), now = Second + at;
-                if (now >= pace.Need(change, false)) pace.Went(++pictures, change, pictures == 1, 60, now);
+                if (now >= pace.Need(change, false)) pace.Went(++pictures, change, pictures == 1, fps, 1920 * 1080, now);
             }
             Assert.InRange(pictures, least, most);
+        }
+
+        /// <summary>Windows says 29 of a display at 29.97 Hz and 23 of one at
+        /// 23.976. A viewer still gets every picture of it as soon as it is
+        /// drawn.</summary>
+        [Theory]
+        [InlineData(23.976)]
+        [InlineData(29.97)]
+        [InlineData(59.94)]
+        [InlineData(143.86)]
+        public void ADisplayWhoseRateWindowsCuts_HoldsNoPictureBack(double draws)
+        {
+            const int Minute = 60;
+            var pace = new PicturePace();
+            int fps = RemotePlayDisplay.Whole((int)draws);
+            long At(int change) => Second + (long)(change * Second / draws);
+            long latest = 0;
+            for (int change = 1; change < Minute * draws; change++)
+            {
+                long now = Math.Max(At(change), pace.Need(change, false));
+                latest = Math.Max(latest, now - At(change));
+                pace.Went(change, change, false, fps, FullHd, now);
+            }
+            Assert.Equal(0, latest);
+        }
+
+        /// <summary>Windows.Graphics.Capture waits a quarter of a picture's time
+        /// between two of them, four milliseconds at most, and one at least, since
+        /// Windows heeds nothing shorter.</summary>
+        [Theory]
+        [InlineData(0, 4)]
+        [InlineData(30, 4)]
+        [InlineData(60, 4)]
+        [InlineData(120, 2.0833)]
+        [InlineData(240, 1.0417)]
+        [InlineData(360, 1)]
+        public void TheSecondCapture_WaitsAQuarterOfAPicture(int fps, double millis)
+            => Assert.Equal(millis, DisplayGraphicsCapture.Interval(fps).TotalMilliseconds, 3);
+
+        private const int FullHd = 1920 * 1080;
+
+        /// <summary>A screen that shows one picture and then stands still, on a
+        /// line that carries so many bits a second.</summary>
+        /// <param name="bits">What the encoder sends, by the picture's share and by
+        /// what it has sent before.</param>
+        /// <returns>The repeats, the bits of them all, and when the last one
+        /// went, in seconds after the picture.</returns>
+        private static (int Repeats, double Bits, double Last) Settle(PicturePace pace, double rate, Func<double, double, double> bits)
+        {
+            pace.Went(1, 1, true, 60, FullHd, Second);
+            int repeats = 0;
+            double sent = 0;
+            long last = Second;
+            for (long now = Second; now < 60 * Second; now += Millisecond)
+            {
+                if (now < pace.Need(1, false)) continue;
+                double share = rate * (now - last) / Second, came = bits(share, sent);
+                pace.Went(++repeats + 1, 1, false, 60, FullHd, now);
+                pace.CameOut(repeats + 1, came, share);
+                (sent, last) = (sent + came, now);
+            }
+            Assert.Equal(long.MaxValue, pace.Need(1, false));
+            return (repeats, sent, (last - Second) / (double)Second);
         }
 
         /// <summary>When a screen comes to rest, the same picture goes out again
@@ -192,28 +335,41 @@ namespace PadForge.Tests
         [Fact]
         public void AStillScreen_SettlesAndRests()
         {
-            PicturePace pace = null;
-            int Repeats(Func<int, double> size)
+            const double Rate = 20e6, Empty = 1000;
+            var pace = new PicturePace();
+            Assert.Equal(3, Settle(pace, Rate, (_, _) => Empty).Repeats);
+            Assert.InRange(pace.Need(1, true), 0, 60 * Second);
+            Assert.InRange(pace.Need(2, false), 0, 60 * Second);
+            Assert.InRange(Settle(new PicturePace(), Rate, (share, sent) => sent < 2e6 ? share : Empty).Last, 0.2, 0.5);
+            Assert.InRange(Settle(new PicturePace(), Rate, (share, _) => share).Last, 2, 2.2);
+        }
+
+        /// <summary>On a thin line the bits that make a page of text sharp take many
+        /// seconds, and the repeats go on for as long. An encoder may also send them
+        /// in lumps and next to nothing in between, until a lump is made up for, or
+        /// have a few small pictures in a row by chance. That is no end.</summary>
+        [Theory]
+        [InlineData(150_000, "even")]
+        [InlineData(150_000, "lumps")]
+        [InlineData(600_000, "even")]
+        [InlineData(600_000, "lumps")]
+        [InlineData(600_000, "chance")]
+        public void AStillScreen_GetsSharpOnAThinLineToo(double rate, string encoder)
+        {
+            const double Enough = 3.5e6, Empty = 1500;
+            double saves = 0, uses = encoder == "chance" ? 0.55 : 1;
+            var random = new Random(1);
+            var (_, bits, last) = Settle(new PicturePace(), rate, (share, sent) =>
             {
-                pace = new PicturePace();
-                pace.Went(1, 1, true, 60, Second);
-                int repeats = 0;
-                for (long now = Second; now < 10 * Second; now += Millisecond)
-                {
-                    if (now < pace.Need(1, false)) continue;
-                    Assert.InRange(now, Second + PicturePace.Quiet, Second + PicturePace.Quiet + PicturePace.LongestSettling);
-                    pace.Went(++repeats + 1, 1, false, 60, now);
-                    pace.CameOut(repeats + 1, size(repeats), 1000);
-                }
-                return repeats;
-            }
-            Assert.Equal(3, Repeats(_ => 20));
-            Assert.Equal(8, Repeats(n => n <= 5 ? 500 : 20));
-            Assert.Equal(long.MaxValue, pace.Need(1, false));
-            Assert.InRange(pace.Need(1, true), 0, 10 * Second);
-            Assert.InRange(pace.Need(2, false), 0, 10 * Second);
-            Assert.InRange(Repeats(_ => 500), 120, 126);
-            Assert.Equal(long.MaxValue, pace.Need(1, false));
+                double came = sent >= Enough || saves < 0 ? Empty
+                    : encoder == "lumps" ? 160_000 : encoder == "chance" ? (0.1 + 0.9 * random.NextDouble()) * share : share;
+                if (encoder == "lumps") saves += share - came;
+                return came;
+            });
+            Assert.InRange(bits, Enough, Enough * 1.06);
+            Assert.InRange(last, Enough / rate / uses * 0.9, Enough / rate / uses + 3);
+            // One that always finds something more ends all the same.
+            Assert.InRange(Settle(new PicturePace(), rate, (share, _) => share).Last, Math.Min(10, PicturePace.LongestSettling / Second - 1), PicturePace.LongestSettling / Second + 1);
         }
 
         /// <summary>An encoder that sends half as much again as it was asked for
@@ -254,6 +410,7 @@ namespace PadForge.Tests
         [InlineData(60)]
         [InlineData(90)]
         [InlineData(120)]
+        [InlineData(240)]
         public void TheEncodersBuffer_HoldsTheLargestPicture(int fps)
         {
             var plan = new EncoderPlan(1920, 1080, fps, 50_000_000, "640c");
@@ -261,11 +418,29 @@ namespace PadForge.Tests
             Assert.InRange(HardwareEncoder.Buffer(plan), largest - 1, largest + 1);
         }
 
-        /// <summary>Motion on a slow network gets fewer lines a second later,
-        /// and a screen that comes to rest has all of them again after five. A
-        /// faster network brings them back one step at a time. An encoder that
-        /// cannot send as little as it is asked for gets fewer lines
-        /// too.</summary>
+        /// <summary>Who picks many lines and few bits gets fewer pictures a second
+        /// than thirty, and each has more bits. The encoder has room for one of
+        /// those. With less room NVIDIA's sends far more than it was asked
+        /// for.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, 200_000)]
+        [InlineData(PictureCodec.Hevc, 1_000_000)]
+        [InlineData(PictureCodec.H264, 1_000_000)]
+        [InlineData(PictureCodec.H264, 10_000_000)]
+        public void TheEncodersBuffer_HoldsOnePictureOfAThinLine(PictureCodec codec, int rate)
+        {
+            var lines = new PictureLines { PickedLines = true };
+            lines.Guess(1080, _ => PictureLines.Least((1920, 1080), 1, codec), rate, 60, 0);
+            double one = rate / 8.0 / Math.Min(lines.Often(60), 30);
+            Assert.InRange(HardwareEncoder.Buffer(new EncoderPlan(1920, 1080, 60, rate, "640c", codec)), one - 1, one + 1);
+        }
+
+        /// <summary>Motion on a slow network gets fewer lines, the sooner the more
+        /// is missing, and a screen that comes to rest has all of them again after
+        /// five seconds. A faster network brings back as many at once as it has
+        /// enough for, after five seconds or, with plenty, after half of them. One
+        /// that carries next to nothing takes two steps down at once. An encoder that
+        /// cannot send as little as it is asked for gets fewer lines too.</summary>
         [Fact]
         public void TheLines_FollowTheNetwork()
         {
@@ -275,21 +450,284 @@ namespace PadForge.Tests
             int After(double seconds, double rate, bool moves = true, double over = 1)
             {
                 for (long end = now + (long)(seconds * Second); now < end; now += 100 * Millisecond)
-                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 60, PictureCodec.H264), rate, moves ? rate : rate / 10, over, now);
+                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 1, PictureCodec.H264), rate, moves ? rate : rate / 10, over, 60, now);
                 return Math.Min(lines.Most, Full);
             }
             Assert.Equal(1080, After(10, 8e6));
-            Assert.Equal(1080, After(0.9, 2e6));
+            Assert.Equal(1080, After(1.3, 2e6));                                      // a third of what 1080 lines need
             Assert.Equal(720, After(0.5, 2e6));
+            Assert.Equal(720, After(10, 2e6));                                        // four fifths of what 720 need
             Assert.Equal(540, After(10, 2e6));
             Assert.Equal(540, After(4, 2e6, moves: false));
             Assert.Equal(1080, After(2, 2e6, moves: false));
 
-            Assert.Equal(540, After(10, 2e6));
-            Assert.Equal(720, After(6, 8e6));
-            Assert.Equal(1080, After(6, 8e6));
+            Assert.Equal(540, After(20, 2e6));
+            Assert.Equal(540, After(3.2, 4e6));                                       // 1.6 times what 720 lines need
+            Assert.Equal(720, After(0.5, 4e6));
+            Assert.Equal(720, After(3.5, 8e6));
+            Assert.Equal(1080, After(1, 8e6));
+
+            Assert.Equal(1080, After(0.5, 0.3e6));
+            Assert.Equal(540, After(0.5, 0.3e6));
+            Assert.Equal(360, After(1, 0.3e6));
+            Assert.Equal(360, After(2, 8e6));
+            Assert.Equal(1080, After(1, 8e6));
 
             Assert.Equal(720, After(1.5, 8e6, over: 1.3));
+        }
+
+        private static double EachH264(int lines) => PictureLines.Least((lines * 16 / 9, lines), 1, PictureCodec.H264);
+
+        /// <summary>A phone's network carries now more and now less, and the rate
+        /// goes up and down with the packets that go again. What counts is whether a
+        /// size has enough on the whole. It neither changes with every swing nor
+        /// stays because the rate was on its way up at times.</summary>
+        [Theory]
+        [InlineData(0.8e6, 2.6e6, 540)]                                               // 540 lines need 1.4 Mbit/s
+        [InlineData(0.11e6, 0.17e6, 240)]                                             // 360 need 0.31
+        [InlineData(4e6, 9e6, 1080)]                                                  // and 1080 need 5.6
+        public void ARateThatSwings_CountsOnTheWhole(double low, double high, int most)
+        {
+            var lines = new PictureLines();
+            int changes = 0, before = 1080;
+            for (int i = 0; i < 1200; i++)
+            {
+                double rate = i / 7 % 2 == 0 ? low : high;
+                lines.Look(1080, EachH264, rate, rate, 1, 60, (10 + i) * 100 * Millisecond);
+                int now = Math.Min(lines.Most, 1080);
+                if (i > 100) { Assert.Equal(most, now); changes += now == before ? 0 : 1; }
+                before = now;
+            }
+            Assert.Equal(0, changes);
+        }
+
+        /// <summary>A display counts as one with a game on it until it has been
+        /// watched. Then a line of text that grows is next to no motion, however
+        /// often it does, and a game is all of it. Nothing counts for long after the
+        /// last change.</summary>
+        [Fact]
+        public void WhatADisplayDrawsAnew_IsItsMotion()
+        {
+            var screen = new ScreenMotion();
+            long now = Second;
+            void Draw(double part, int often)
+            {
+                for (long end = now + 6 * Second; now < end; now += Second / often) screen.Drew(part, 1, now);
+            }
+            Assert.Equal(1, screen.Part);
+            Assert.InRange(screen.Often(now), 200, 250);
+            Draw(0.01, 17);
+            Assert.InRange(screen.Part, 0.0099, 0.0102);
+            Assert.InRange(screen.Often(now), 15, 19);
+            Draw(1, 60);
+            Assert.InRange(screen.Part, 0.99, 1);
+            Assert.InRange(screen.Often(now), 57, 63);
+            Assert.InRange(screen.Often(now + 4 * Second), 0, 0.1);
+        }
+
+        /// <summary>A page of text in which a line grows has all its lines on a thin
+        /// line, and keeps them while the encoder sends as much as it may to make it
+        /// sharp. In a game the same rate is enough for 240.</summary>
+        [Theory]
+        [InlineData(0.01, 17, 1080, 1)]
+        [InlineData(1, 60, 240, 0)]
+        public void ADesktopThatHardlyChanges_HasAllItsLines(double part, double often, int most, int turns)
+        {
+            var lines = new PictureLines();
+            lines.Guess(1080, EachH264, 300_000, 60, Second);
+            int changes = 0, before = Math.Min(lines.Most, 1080);
+            for (long now = Second; now < 60 * Second; now += 100 * Millisecond)
+            {
+                lines.Look(1080, EachH264, 300_000, 300_000, 1.5, often, now, part);
+                int size = Math.Min(lines.Most, 1080);
+                (changes, before) = (changes + (size == before ? 0 : 1), size);
+            }
+            Assert.Equal((most, turns), (before, changes));
+        }
+
+        /// <summary>Something moves in a part of the display, and the line carries
+        /// far less than that takes. What the pictures cost says so as well, and
+        /// swings around what the display tells, or around twice as much, from which
+        /// on it counts more. The picture gets smaller no later than after the time
+        /// that both take one after the other.</summary>
+        [Theory]
+        [InlineData(0.25, 30, 1)]
+        [InlineData(0.4, 60, 1)]
+        [InlineData(0.9, 60, 1)]
+        [InlineData(0.25, 30, 2)]
+        [InlineData(0.4, 60, 2)]
+        public void WhatThePicturesCost_MaySwingAroundWhatIsTold(double part, double often, double times)
+        {
+            double told = part * EachH264(1080), rate = 0.4 * told * often;
+            double After(Func<int, double> costs)
+            {
+                var lines = new PictureLines();
+                int i = 0;
+                for (; lines.Most > 1080 && i < 300; i++) lines.Look(1080, EachH264, rate, rate, 2, often, (10 + i) * 100 * Millisecond, part, null, costs(i));
+                return i / 10.0;
+            }
+            double less = After(_ => 0.8 * times * told), more = After(_ => 1.2 * times * told);
+            Assert.InRange(less, 0.5, 9);
+            Assert.InRange(more, 0.5, 9);
+            Assert.InRange(After(i => (i % 2 == 0 ? 1.2 : 0.8) * times * told), 0.5, less + more);
+        }
+
+        /// <summary>A game draws its menu again and again although it stands still.
+        /// Then more lines are only a try, and one that was too much makes the wait
+        /// for the next one twice as long. So a menu in which something moves now and
+        /// then does not go up and down all the time.</summary>
+        [Fact]
+        public void ATryThatWasTooMuch_ComesAgainLater()
+        {
+            var lines = new PictureLines();
+            var up = new List<double>();
+            long now = Second;
+            lines.Guess(1080, EachH264, 300_000, 60, now);
+            for (long since = now; now < 200 * Second; now += 100 * Millisecond)
+            {
+                bool large = lines.Most >= 1080;                                          // what moves costs too much at that size
+                lines.Look(1080, EachH264, 300_000, large ? 300_000 : 50_000, 1, 60, now);
+                if (!large && lines.Most >= 1080) up.Add((now - since) / (double)Second);
+                if (large) since = now;
+            }
+            Assert.InRange(up[0], 4.8, 5.3);
+            Assert.InRange(up[1], 9.8, 10.3);
+            Assert.InRange(up[2], 19.8, 20.3);
+            Assert.InRange(up[3], 39.8, 40.3);
+            Assert.InRange(up[4], 59.8, 60.3);
+        }
+
+        /// <summary>A larger size begins with a key picture, and nothing else comes
+        /// until the line has carried that one. So a size waits for a line that has
+        /// room for it, and a smaller one that fits comes meanwhile.</summary>
+        [Fact]
+        public void ALargerSize_WaitsUntilItsKeyPictureFits()
+        {
+            var lines = new PictureLines();
+            long now = Second;
+            lines.Guess(1080, EachH264, 100_000, 60, now);
+            Assert.Equal(240, lines.Most);
+            int After(double seconds, int fits)
+            {
+                for (long end = now + (long)(seconds * Second); now < end; now += 100 * Millisecond)
+                    lines.Look(1080, EachH264, 100_000, 10_000, 1, 10, now, 0.01, n => n <= fits);
+                return Math.Min(lines.Most, 1080);
+            }
+            Assert.Equal(240, After(20, 240));
+            Assert.Equal(720, After(1, 720));
+            Assert.Equal(720, After(20, 720));
+            Assert.Equal(1080, After(1, 1080));
+        }
+
+        /// <summary>No picture goes out while the line is taken. But what stands in
+        /// it may be given up, so it is looked at again soon.</summary>
+        [Fact]
+        public void ALineThatIsTaken_IsLookedAtAgainSoon()
+        {
+            var pace = new PicturePace();
+            pace.Wait(20 * Millisecond, Second);
+            Assert.Equal(Second + 20 * Millisecond, pace.Due);
+            pace.Wait(3 * Second, Second);
+            Assert.Equal(Second + 50 * Millisecond, pace.Due);
+            pace.Wait(0, Second);
+            Assert.Equal(Second + Millisecond, pace.Due);
+        }
+
+        /// <summary>A far way begins with as many lines as the guessed rate is
+        /// enough for. On a thin one they come less often too, ten times a second at
+        /// least.</summary>
+        [Theory]
+        [InlineData(20e6, 1080, 60)]
+        [InlineData(1.7e6, 540, 60)]
+        [InlineData(0.4e6, 360, 30)]
+        [InlineData(0.1e6, 240, 21.7)]
+        [InlineData(0.02e6, 240, 10)]
+        public void AGuess_TakesTheLinesItIsEnoughFor(double rate, int most, double often)
+        {
+            var lines = new PictureLines();
+            lines.Guess(1080, EachH264, rate, 60, Second);
+            Assert.Equal(most, Math.Min(lines.Most, 1080));
+            Assert.InRange(lines.Often(60), often - 0.1, often + 0.1);
+        }
+
+        /// <summary>On a thin line pictures of 240 lines come as often as the rate
+        /// is enough for. What was picked by hand stays, and the other one of the two
+        /// gives way: all lines ten times a second, or few lines as often as was
+        /// picked.</summary>
+        [Theory]
+        [InlineData(false, false, 240, 13)]
+        [InlineData(true, false, 1080, 10)]
+        [InlineData(false, true, 240, 60)]
+        [InlineData(true, true, 1080, 60)]
+        public void WhatWasPicked_Stays(bool pickedLines, bool pickedOften, int most, double often)
+        {
+            var lines = new PictureLines { PickedLines = pickedLines, PickedOften = pickedOften };
+            for (long now = Second; now < 30 * Second; now += 100 * Millisecond) lines.Look(1080, EachH264, 60_000, 60_000, 1, 60, now);
+            Assert.Equal(most, Math.Min(lines.Most, 1080));
+            Assert.InRange(lines.Often(60), often - 0.1, often + 0.1);
+        }
+
+        /// <summary>A picture that waits for a full line sends nothing either. That
+        /// is no still screen, which would have all its lines back after five
+        /// seconds.</summary>
+        [Theory]
+        [InlineData(true, 240)]
+        [InlineData(false, 1080)]
+        public void APictureThatWaits_IsNoStillScreen(bool waits, int most)
+        {
+            var lines = new PictureLines();
+            long now = Second;
+            for (; now < 20 * Second; now += 100 * Millisecond) lines.Look(1080, EachH264, 100_000, 100_000, 1, 60, now);
+            Assert.Equal(240, lines.Most);
+            for (; now < 30 * Second; now += 100 * Millisecond)
+            {
+                if (waits) lines.Held(now - 50 * Millisecond);
+                lines.Look(1080, EachH264, 100_000, 0, 1, 60, now);
+            }
+            Assert.Equal(most, Math.Min(lines.Most, 1080));
+        }
+
+        /// <summary>Over a far way the picture after the first one waits until the
+        /// first one has told how much the way carries, for two seconds at most.
+        /// Then it has the lines for that at once.</summary>
+        [Fact]
+        public void TheSecondPicture_WaitsForWhatTheFirstOneTells()
+        {
+            var way = new RateControl(50_000_000, RateControl.FirstRate);
+            way.Expect(300 * Millisecond);
+            var lines = new PictureLines();
+            void Follow(long at) => lines.Follow(way, 1080, EachH264, 60, null, new ScreenMotion(), at);
+            Follow(Second);
+            Assert.Equal(540, lines.Most);
+            Assert.False(lines.WaitsForTheWay(way, Second));                         // the first one goes
+            lines.Went(Second);
+            Assert.True(lines.WaitsForTheWay(way, Second + 1900 * Millisecond));
+            Assert.False(lines.WaitsForTheWay(way, Second + 2000 * Millisecond));
+
+            // Twelve packets that left together came at 40 Mbit/s.
+            var list = new List<PacketArrival>();
+            for (ushort i = 0; i < 12; i++)
+            {
+                way.OnSent(i, 1200, false, Second);
+                list.Add(new(i, true, (uint)((Second + 150 * Millisecond + i * 1258L * 8 * Second / 40_000_000) / 2500)));
+            }
+            way.OnArrivals(list, Second + 300 * Millisecond);
+            Assert.False(lines.WaitsForTheWay(way, Second + 301 * Millisecond));
+            Follow(Second + 301 * Millisecond);
+            Assert.Equal(int.MaxValue, lines.Most);
+        }
+
+        /// <summary>A picture that comes late because few of them are made has all
+        /// the bits of the time since the last one. A usual encoder would give it
+        /// two shares of the rate at most.</summary>
+        [Fact]
+        public void APictureOfFew_HasTheBitsOfItsTime()
+        {
+            var rate = new PictureRate();
+            Assert.Equal(200_000, rate.Ask(100_000, 60, 100 * Millisecond));
+            Assert.Equal(600_000, rate.Ask(100_000, 60, 100 * Millisecond, 10));
+            Assert.Equal(720_000, rate.Ask(100_000, 60, Second, 10));                // after a rest it is no burst
+            Assert.Equal(100_000, rate.Ask(100_000, 60, 10 * Millisecond, 60));
         }
 
         /// <summary>libwebrtc gives a picture of 720 lines 1.5 Mbit/s at least in
@@ -409,6 +847,8 @@ namespace PadForge.Tests
                 Assert.True(processor.Lines <= card.Lines && processor.Fps <= card.Fps && processor.Rate <= card.Rate);
                 Assert.InRange((long)processor.Lines * processor.Lines * 16 / 9 * processor.Fps, 1, 1920L * 1080 * 30);
             }
+            // Who picks 60 pictures a second by hand gets them at 1080 lines too, and no more.
+            Assert.Equal(QualityLimits.OnProcessor(RemotePlayQuality.Best) with { Fps = 60 }, QualityLimits.OnProcessor(RemotePlayQuality.Best, picked: true));
         }
 
         // ─────────────────────────────────────────────

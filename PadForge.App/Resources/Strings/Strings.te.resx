@@ -4933,7 +4933,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions, వీటిపై MCP C# SDK నిర్మించబడింది, రచన Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>రిమోట్ ప్లే సూచనలు</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>రిమోట్ ప్లే చిత్రాన్ని, శబ్దాన్ని ఎలా పంపుతుంది, ఇన్‌పుట్‌ను ఎలా స్వీకరిస్తుంది, ఎలా కనెక్ట్ అవుతుంది అనేది Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) మరియు దాని nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) మరియు ZeroTier (MPL-2.0) నుండి చదవబడింది. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>రిమోట్ ప్లే చిత్రాన్ని, శబ్దాన్ని ఎలా పంపుతుంది, ఇన్‌పుట్‌ను ఎలా స్వీకరిస్తుంది, ఎలా కనెక్ట్ అవుతుంది అనేది AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) మరియు దాని nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) మరియు ZeroTier (MPL-2.0) నుండి చదవబడింది. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>ఒక్కో పరికరానికి కీబోర్డ్, మౌస్ ఇన్పుట్. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>ఫైల్ నుండి దిగుమతి…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>పారామెట్రిక్ EQ దిగుమతి</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq డౌన్లోడ్ చేసిన .txt ను ఎంచుకోండి. ఇదే వాడాలి: autoeq.app కాపీ చేయగల వచనం కాకుండా ఫైల్ ఇస్తుంది.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>మీ హెడ్ఫోన్లకు సరిపోయే సవరణ కోసం: autoeq.app తెరిచి, మీ మోడల్ ఎంచుకుని, Custom Parametric Eq ఎంచుకుని డౌన్లోడ్ చేసి, ఆపై ఫైల్ నుండి దిగుమతి చేయండి. Graphic Eq డౌన్లోడ్లో ఫిల్టర్ లైన్లు ఉండవు, అది దిగుమతి కాదు.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>మీ హెడ్ఫోన్లకు సరిపోయే సవరణ కోసం: autoeq.app తెరిచి, మీ మోడల్ ఎంచుకుని, Custom Parametric Eq ఎంచుకుని డౌన్లోడ్ చేసి, ఆపై ఫైల్ నుండి దిగుమతి చేయండి.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} నుండి {1:0.#} dB ప్రీయాంప్తో {0} బ్యాండ్లు దిగుమతి అయ్యాయి.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2} నుండి {1:0.#} dB ప్రీయాంప్తో {0} బ్యాండ్ దిగుమతి అయింది.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ఆ ప్రొఫైల్లో ఫిల్టర్ లైన్లు లేవు. AutoEq యొక్క Graphic Eq ఎగుమతిని ఇక్కడ చదవలేరు. బదులుగా Custom Parametric Eq దానిని డౌన్లోడ్ చేయండి. ప్రస్తుత EQ మారలేదు.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ఆ ప్రొఫైల్లో ఫిల్టర్ లైన్లు లేవు. ప్రస్తుత EQ మారలేదు.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>దిగుమతి చేయడానికి ఏమీ లేదు. ప్రస్తుత EQ మారలేదు.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>ఆ ఫైల్ను చదవడం సాధ్యం కాలేదు: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>క్లిప్బోర్డ్</value></data>
@@ -7640,13 +7640,29 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Watch_Display_Format" xml:space="preserve"><value>డిస్‌ప్లే {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>ధ్వని</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>వాల్యూమ్</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>ధ్వని సెట్టింగ్‌లు</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>ఛానెల్‌లు</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>స్టీరియో</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} కోసం సెట్టింగ్‌లు</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ధ్వని ప్లే అవుతున్నప్పుడు ఇక్కడ మరిన్ని సెట్టింగ్‌లు కనిపిస్తాయి.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>హెడ్ఫోన్లలో స్టీరియో కోసం. స్పీకర్లు రెండు చెవులకూ చేరే విధంగా, ప్రతి ఛానెల్లో కొంత భాగాన్ని రెండో దానిలో కలుపుతుంది.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>బ్యాండ్‌ను పెంచినప్పుడు ధ్వని వక్రీకరించకుండా, దాన్ని సీలింగ్ కింద ఉంచుతుంది.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>చిత్రం సెట్టింగ్‌లు</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>పూర్తి స్క్రీన్ నుంచి నిష్క్రమించు</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>నాణ్యత</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>అతి తక్కువ ఆలస్యం</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>బ్యాలెన్స్‌డ్</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>ఉత్తమ చిత్రం</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>కస్టమ్</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ఈ PC వేగాన్ని అందుకోలేకపోయింది, కాబట్టి {0} దీనికి తక్కువ పంపుతోంది. పూర్తి చిత్రాన్ని మళ్లీ ప్రయత్నించడానికి ఒక నాణ్యతను ఎంచుకోండి.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>రిజల్యూషన్</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>సెకనుకు ఫ్రేమ్‌లు</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>బిట్‌రేట్ (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>కోడెక్</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ఆటోమేటిక్</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>ఇప్పుడు: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>ఈ PC డిస్‌ప్లే ప్రస్తుతం HDR చూపడం లేదు.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ప్రస్తుతం HDR పంపడం లేదు. దాని డిస్‌ప్లే HDR చూపాలి మరియు కోడెక్ HEVC అయి ఉండాలి.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>డిస్‌ప్లే</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>చిత్రం</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>పూర్తిగా</value></data>

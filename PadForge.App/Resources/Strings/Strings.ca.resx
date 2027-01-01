@@ -4522,7 +4522,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, sobre els quals es basa el MCP C# SDK, de Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referències del Joc remot</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>La manera com el Joc remot envia la imatge i el so, rep l'entrada i es connecta, extreta d'Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i el seu nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Només documentació, no s'hi inclou cap codi.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>La manera com el Joc remot envia la imatge i el so, rep l'entrada i es connecta, extreta d'AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i el seu nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Només documentació, no s'hi inclou cap codi.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Entrada de teclat i ratolí per dispositiu. Només documentació, no s'hi inclou cap codi.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5418,10 +5418,10 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importa d'un fitxer…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importa l'equalitzador paramètric</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Tria el fitxer .txt que has baixat d'AutoEq. Aquesta és l'opció que cal fer servir: autoeq.app et dona un fitxer en lloc de text que es pugui copiar.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Per a una correcció adaptada als teus auriculars: obre autoeq.app, tria el teu model, selecciona Custom Parametric Eq i baixa-la, i després fes servir Importa d'un fitxer. La baixada Graphic Eq no té línies de filtre i no s'importarà.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Per a una correcció adaptada als teus auriculars: obre autoeq.app, tria el teu model, selecciona Custom Parametric Eq i baixa-la, i després fes servir Importa d'un fitxer.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>S'han importat {0} bandes amb una preamplificació de {1:0.#} dB de {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>S'ha importat {0} banda amb una preamplificació de {1:0.#} dB de {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Aquest perfil no té línies de filtre. L'exportació Graphic Eq d'AutoEq no es pot llegir aquí. Baixa la de Custom Parametric Eq. L'equalitzador actual no ha canviat.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Aquest perfil no té línies de filtre. L'equalitzador actual no ha canviat.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>No hi ha res per importar. L'equalitzador actual no ha canviat.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>No s'ha pogut llegir aquest fitxer: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>el porta-retalls</value></data>
@@ -7538,13 +7538,29 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Watch_Display_Format" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>So</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Configuració del so</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Canals</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Estèreo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Configuració per a {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Aquí apareixen més opcions mentre es reprodueix so.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Per a so estèreo amb auriculars. Barreja una mica de cada canal amb l’altre, de la mateixa manera que el so dels altaveus arriba a totes dues orelles.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Manté el so per sota del sostre perquè una banda realçada no distorsioni.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Configuració de la imatge</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Surt de la pantalla completa</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qualitat</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mínim retard</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Equilibrat</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Millor imatge</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personalitzada</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Aquest PC no podia seguir el ritme, així que {0} li envia menys. Tria una qualitat per tornar a provar la imatge completa.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolució</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Fotogrames per segon</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Taxa de bits (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Còdec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automàtic</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Ara: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ara la pantalla d’aquest PC no mostra HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ara no envia HDR. La seva pantalla ha de mostrar HDR i el còdec ha de ser HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Pantalla</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Imatge</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sencera</value></data>

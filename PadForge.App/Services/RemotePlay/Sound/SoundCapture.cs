@@ -18,6 +18,13 @@ namespace PadForge.Services.RemotePlay.Sound
     /// their full level, and on every output of the PC. Windows has it since
     /// version 2004 (OBS Studio, plugins/win-wasapi/plugin-main.cpp). It can also
     /// leave out PadForge and the programs PadForge started.
+    ///
+    /// <para>An output with more than two channels is heard with all of them, and
+    /// stereo is made from those here (<see cref="SoundMix"/>). Windows would
+    /// make it 10 dB quieter. The loopback of all programs hears them after
+    /// Windows has fitted them to the default output, so it is asked for that
+    /// one's channels too, as OBS Studio asks it for its own
+    /// (plugins/win-wasapi/win-wasapi.cpp).</para>
     /// </summary>
     internal sealed unsafe class SoundCapture : ISoundCapture, IMMNotificationClient
     {
@@ -31,12 +38,16 @@ namespace PadForge.Services.RemotePlay.Sound
         private MMDevice _output;
         private AudioClient _client, _awake;
         private AudioCaptureClient _capture;
+        /// <summary>Where the output's channels go, or null for the two that
+        /// Windows makes.</summary>
+        private SpeakerPlaces _places;
         private float[] _sound = [];
         private volatile bool _changed;
         private bool _turnedDown;
 
         public bool Changed => _changed;
         public bool WithoutPadForge { get; private init; }
+        public int Channels => _places?.Channels ?? RtpOpus.Channels;
         public long TakenAt { get; private set; }
 
         /// <summary>Throws when there is no output, and when one program keeps
@@ -50,8 +61,8 @@ namespace PadForge.Services.RemotePlay.Sound
         internal static ISoundCapture OpenPastMute() => Open(true, false);
 
         /// <summary>One that leaves out PadForge's own sound. It hears past a
-        /// mute, and it stays the right one whatever the user does with the
-        /// outputs. Throws where Windows has no loopback of all
+        /// mute, and it stays the right one until the default output has other
+        /// channels. Throws where Windows has no loopback of all
         /// programs.</summary>
         internal static ISoundCapture OpenWithoutPadForge() => Open(false, true);
 
@@ -62,6 +73,7 @@ namespace PadForge.Services.RemotePlay.Sound
             var capture = new SoundCapture { _turnedDown = pastMute, WithoutPadForge = withoutPadForge };
             try
             {
+                capture._devices.RegisterEndpointNotificationCallback(capture);
                 if (!withoutPadForge) capture.Find();
                 capture.Start(pastMute);
             }
@@ -79,7 +91,6 @@ namespace PadForge.Services.RemotePlay.Sound
         private void Find()
         {
             static bool Down(float volume, bool muted) => muted || volume < 0.995f;
-            _devices.RegisterEndpointNotificationCallback(this);
             _output = _devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Console);
             try
             {
@@ -101,45 +112,87 @@ namespace PadForge.Services.RemotePlay.Sound
 
         private void Start(bool pastMute)
         {
-            if (WithoutPadForge) _client = OfPrograms(Environment.ProcessId);
+            _places = PlacesNow(_output);
+            Func<AudioClient> open = null;
+            if (WithoutPadForge) open = () => OfPrograms(Environment.ProcessId);
             else if (_turnedDown)
             {
                 // Process 4 is Windows' own and plays nothing. Chromium leaves out the same one. In PadForge's place, the games
                 // it started would be silent.
-                try { _client = OfPrograms(4); }
-                catch (Exception e) when (!pastMute) { SdlDiagLog.WriteLine("REMOTE PLAY sound: not from all programs: " + e.Message); }
+                open = () => OfPrograms(4);
+                try { _client = open(); }
+                catch (Exception e) when (!pastMute)
+                {
+                    SdlDiagLog.WriteLine("REMOTE PLAY sound: not from all programs: " + e.Message);
+                    open = null;
+                }
             }
-            bool programs = _client != null;
+            bool programs = open != null;
+            open ??= () => _output.AudioClient;
+            _client ??= open();
             if (!programs)
             {
-                _client = _output.AudioClient;
                 // An output nothing plays on hands over nothing. One stream that is started and never fed keeps it going.
                 _awake = _output.AudioClient;
                 _awake.Initialize(AudioClientShareMode.Shared, AudioClientStreamFlags.None, 0, 0, _awake.MixFormat, Guid.Empty);
                 _awake.Start();
             }
-            // Windows makes 48 kHz and two channels of whatever the output has, as Sunshine asks it to (src/platform/windows/audio.cpp).
-            _client.Initialize(AudioClientShareMode.Shared,
-                AudioClientStreamFlags.Loopback | AudioClientStreamFlags.EventCallback | AudioClientStreamFlags.AutoConvertPcm | AudioClientStreamFlags.SrcDefaultQuality,
-                Room, 0, WaveFormat.CreateIeeeFloatWaveFormat(RtpOpus.SampleRate, RtpOpus.Channels), Guid.Empty);
+            try { Ask(); }
+            catch (Exception e) when (_places != null)
+            {
+                SdlDiagLog.WriteLine($"REMOTE PLAY sound: not in {_places.Output.Channels} channels: " + e.Message);
+                _places = null;
+                _client.Dispose();                                     // one that failed may not be asked again
+                _client = open();
+                Ask();
+            }
             _client.SetEventHandle(_ready.SafeWaitHandle.DangerousGetHandle());
             _capture = _client.AudioCaptureClient;
             _client.Start();
-            SdlDiagLog.WriteLine("REMOTE PLAY sound: from " + (WithoutPadForge ? "all programs but PadForge" : programs ? "all programs" : "the default output"));
+            SdlDiagLog.WriteLine("REMOTE PLAY sound: from " + (WithoutPadForge ? "all programs but PadForge" : programs ? "all programs" : "the default output")
+                + (_places is { } places ? $", {places.Output.Channels} channels (0x{places.Output.Mask:X})" : ""));
+        }
+
+        /// <summary>Windows makes 48 kHz of whatever the output has, as Sunshine
+        /// asks it to (src/platform/windows/audio.cpp), and two channels of one
+        /// that has no more. Any other output is heard in its own
+        /// ones.</summary>
+        private void Ask() => _client.Initialize(AudioClientShareMode.Shared,
+            AudioClientStreamFlags.Loopback | AudioClientStreamFlags.EventCallback | AudioClientStreamFlags.AutoConvertPcm | AudioClientStreamFlags.SrcDefaultQuality,
+            Room, 0, _places?.Format ?? WaveFormat.CreateIeeeFloatWaveFormat(RtpOpus.SampleRate, RtpOpus.Channels), Guid.Empty);
+
+        /// <summary>The places of an output's channels, or of the default one's.
+        /// Null for stereo, and when there is no output.</summary>
+        private static SpeakerPlaces PlacesNow(MMDevice output = null)
+        {
+            MMDevice found = null;
+            try
+            {
+                using var devices = new MMDeviceEnumerator();
+                using var client = (output ?? (found = devices.GetDefaultAudioEndpoint(DataFlow.Render, Role.Console))).AudioClient;
+                return SpeakerPlaces.Of(client.MixFormat);
+            }
+            catch (Exception e)
+            {
+                SdlDiagLog.WriteLine("REMOTE PLAY sound: no channels: " + e.Message);
+                return null;
+            }
+            finally { found?.Dispose(); }
         }
 
         public ReadOnlySpan<float> Read(int millis)
         {
-            int count = 0;
+            int count = 0, channels = Channels;
             _ready.WaitOne(millis);
             TakenAt = MediaClock.Now;
             while (_capture.GetNextPacketSize() > 0)
             {
                 nint packet = _capture.GetBuffer(out int frames, out var flags);
-                int samples = frames * RtpOpus.Channels;
+                int samples = frames * channels;
                 if (count + samples > _sound.Length) Array.Resize(ref _sound, count + samples);
                 var room = _sound.AsSpan(count, samples);
                 if ((flags & AudioClientBufferFlags.Silent) != 0) room.Clear();
+                else if (_places is { } places) places.Hear(new ReadOnlySpan<float>((void*)packet, frames * places.Output.Channels), room);
                 else new ReadOnlySpan<float>((void*)packet, samples).CopyTo(room);
                 _capture.ReleaseBuffer(frames);
                 count += samples;
@@ -149,7 +202,7 @@ namespace PadForge.Services.RemotePlay.Sound
 
         public void Dispose()
         {
-            try { if (!WithoutPadForge) _devices.UnregisterEndpointNotificationCallback(this); }
+            try { _devices.UnregisterEndpointNotificationCallback(this); }
             catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY sound: outputs: " + e.Message); }
             _client?.Dispose();
             _awake?.Dispose();
@@ -214,12 +267,29 @@ namespace PadForge.Services.RemotePlay.Sound
 
         public void OnDefaultDeviceChanged(DataFlow flow, Role role, string id)
         {
-            if (flow == DataFlow.Render && role == Role.Console) _changed = true;
+            if (flow != DataFlow.Render || role != Role.Console) return;
+            if (WithoutPadForge) LookAgain();
+            else _changed = true;
         }
+
+        /// <summary>The user set the output up for other speakers. The loopback of
+        /// the output breaks then, and that of all programs goes on with the
+        /// former channels.</summary>
+        public void OnPropertyValueChanged(string id, PropertyKey key)
+        {
+            var format = PropertyKeys.PKEY_AudioEngine_DeviceFormat;
+            if (key.formatId == format.formatId && key.propertyId == format.propertyId) LookAgain();
+        }
+
+        /// <summary>Another number of channels is a change. Windows' own thread is
+        /// not to wait for an answer of Windows.</summary>
+        private void LookAgain() => Task.Run(() =>
+        {
+            if (PlacesNow()?.Output != _places?.Output) _changed = true;
+        });
 
         public void OnDeviceStateChanged(string id, DeviceState state) { }
         public void OnDeviceAdded(string id) { }
         public void OnDeviceRemoved(string id) { }
-        public void OnPropertyValueChanged(string id, PropertyKey key) { }
     }
 }

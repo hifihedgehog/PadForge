@@ -534,6 +534,23 @@ namespace PadForge.Tests
             Assert.Equal(RemotePlayState.Allowed, pc.Sessions.Entries.Single().State);
         }
 
+        /// <summary>With the stream this PC says how many pictures a second it gives
+        /// at most. A viewer with a quicker screen asks for a part of its rate
+        /// then. An older PadForge says nothing of it and gives 120.</summary>
+        [Fact]
+        public async Task ALinkedPc_HearsTheMostPicturesASecond()
+        {
+            using var watches = PlayServer();
+            using var pc = new Shown();
+            await LinkAsync(watches, pc.Server);
+            var viewer = new Behind(watches);
+            Assert.True(viewer.Talk.Say("""{"type":"ask","name":"Den","stream":{"slot":3,"width":2560,"height":1440,"rate":239.96}}"""));
+            viewer.Hears("waiting");
+            pc.Allow();
+            Assert.Equal(240, viewer.Hears("allowed").GetProperty("stream").GetProperty("rate").GetInt32());
+            Assert.True(await WaitUntil(() => pc.Watched.TryDequeue(out var watched) && watched.Viewer.Wish.Fps == 240, 5000));
+        }
+
         /// <summary>A PC that only a relay reaches is told so before anybody is
         /// asked, since no picture goes over a relay. The talk of a page behind it
         /// does, and only its picture finds no way when nothing names

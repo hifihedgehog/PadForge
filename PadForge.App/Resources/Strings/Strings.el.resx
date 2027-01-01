@@ -4933,7 +4933,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Τα Microsoft.Extensions.AI.Abstractions, Logging.Abstractions και DependencyInjection.Abstractions, πάνω στα οποία βασίζεται το MCP C# SDK, από τη Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Αναφορές για το Απομακρυσμένο παιχνίδι</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ο τρόπος με τον οποίο το Απομακρυσμένο παιχνίδι στέλνει την εικόνα και τον ήχο, δέχεται είσοδο και συνδέεται, όπως διαβάστηκε από τα Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) και το nICEr του (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) και ZeroTier (MPL-2.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ο τρόπος με τον οποίο το Απομακρυσμένο παιχνίδι στέλνει την εικόνα και τον ήχο, δέχεται είσοδο και συνδέεται, όπως διαβάστηκε από τα AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) και το nICEr του (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) και ZeroTier (MPL-2.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Είσοδος πληκτρολογίου και ποντικιού ανά συσκευή. Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Εισαγωγή από αρχείο…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Εισαγωγή παραμετρικού ισοσταθμιστή</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Επιλέξτε το αρχείο .txt που κατέβασε το AutoEq. Αυτή είναι η επιλογή που πρέπει να χρησιμοποιήσετε: το autoeq.app σάς δίνει αρχείο και όχι κείμενο που μπορείτε να αντιγράψετε.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Για διόρθωση προσαρμοσμένη στα ακουστικά σας: ανοίξτε το autoeq.app, επιλέξτε το μοντέλο σας, διαλέξτε «Custom Parametric Eq» και κατεβάστε το, και έπειτα επιλέξτε «Εισαγωγή από αρχείο». Η λήψη «Graphic Eq» δεν έχει γραμμές φίλτρων και δεν εισάγεται.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Για διόρθωση προσαρμοσμένη στα ακουστικά σας: ανοίξτε το autoeq.app, επιλέξτε το μοντέλο σας, διαλέξτε «Custom Parametric Eq» και κατεβάστε το, και έπειτα επιλέξτε «Εισαγωγή από αρχείο».</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Εισήχθησαν {0} ζώνες με προενίσχυση {1:0.#} dB από {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Εισήχθη {0} ζώνη με προενίσχυση {1:0.#} dB από {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Δεν υπάρχουν γραμμές φίλτρων σε αυτό το προφίλ. Η εξαγωγή «Graphic Eq» του AutoEq δεν μπορεί να διαβαστεί εδώ. Κατεβάστε αντί γι' αυτήν την «Custom Parametric Eq». Ο τρέχων ισοσταθμιστής δεν άλλαξε.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Δεν υπάρχουν γραμμές φίλτρων σε αυτό το προφίλ. Ο τρέχων ισοσταθμιστής δεν άλλαξε.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Δεν υπάρχει τίποτα για εισαγωγή. Ο τρέχων ισοσταθμιστής δεν άλλαξε.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>το πρόχειρο</value></data>
@@ -7640,13 +7640,29 @@
   <data name="Watch_Display_Format" xml:space="preserve"><value>Οθόνη {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ήχος</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ένταση</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ρυθμίσεις ήχου</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Κανάλια</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Στερεοφωνικό</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ρυθμίσεις για: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Περισσότερες ρυθμίσεις εμφανίζονται εδώ όσο αναπαράγεται ήχος.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Για στερεοφωνικό ήχο σε ακουστικά. Αναμειγνύει λίγο από κάθε κανάλι στο άλλο, όπως ο ήχος των ηχείων φτάνει και στα δύο αυτιά.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Κρατά τον ήχο κάτω από το ανώτατο όριο, ώστε μια ενισχυμένη ζώνη να μην παραμορφώνεται.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ρυθμίσεις εικόνας</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Έξοδος από πλήρη οθόνη</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Ποιότητα</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ελάχιστη καθυστέρηση</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ισορροπημένη</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Καλύτερη εικόνα</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Προσαρμοσμένη</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν προλάβαινε, γι’ αυτό ο υπολογιστής {0} του στέλνει λιγότερα. Επιλέξτε μια ποιότητα για να δοκιμάσετε ξανά την πλήρη εικόνα.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Ανάλυση</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Καρέ ανά δευτερόλεπτο</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Κωδικοποιητής</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Αυτόματα</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Τώρα: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Η οθόνη αυτού του υπολογιστή δεν εμφανίζει HDR αυτήν τη στιγμή.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν στέλνει HDR αυτήν τη στιγμή. Η οθόνη του πρέπει να εμφανίζει HDR και ο κωδικοποιητής πρέπει να είναι HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Οθόνη</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Εικόνα</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ολόκληρη</value></data>

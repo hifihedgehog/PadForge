@@ -306,15 +306,43 @@ namespace PadForge.Engine.RemoteLink
         private bool IsCurrentBinding(LinkSourceBinding binding)
             => binding != null && ReferenceEquals(binding, CaptureLocalBinding(binding.Slot));
 
+        /// <summary>What went out last for one slot, and how often it went out
+        /// again.</summary>
+        private struct LastInput
+        {
+            internal LinkSourceBinding Binding;
+            internal byte[] Payload;
+            internal int Again;
+            internal ulong At;
+        }
+
+        /// <summary>A state that stays the same goes out three more times, in case
+        /// it got lost, and then about 20 times a second in place of 125. At that
+        /// pace the headers alone take 60 kbit/s for each device. The other PC goes
+        /// on with the last state it has, a moving mouse's too, so it misses
+        /// nothing.</summary>
+        private const int MostAgain = 3;
+        private const ulong StillUs = 45_000;
+        private readonly LastInput[] _lastInputs = new LastInput[256];
+
+        /// <summary>False when nothing went out, also when the other PC has this
+        /// state already.</summary>
+        /// <param name="payload">Kept, so nobody writes to it any more.</param>
         internal bool SendInput(IReadOnlyDictionary<byte, LinkSourceBinding> bindings, string sourceId, byte[] payload, ulong timestamp)
         {
             lock (_sendGate)
             {
                 byte slot;
+                LinkSourceBinding captured;
                 lock (_commitGate)
                     if (!IsCurrent || !_local.TrySlot(sourceId, out slot)
-                        || !bindings.TryGetValue(slot, out var captured) || !IsCurrentBinding(captured)) return false;
-                return _send(LinkMessageType.Input, slot, timestamp, payload);
+                        || !bindings.TryGetValue(slot, out captured) || !IsCurrentBinding(captured)) return false;
+                ref var last = ref _lastInputs[slot];
+                bool same = ReferenceEquals(last.Binding, captured) && payload.AsSpan().SequenceEqual(last.Payload);
+                if (same && last.Again >= MostAgain && timestamp - last.At < StillUs) return false;
+                if (!_send(LinkMessageType.Input, slot, timestamp, payload)) return false;
+                last = new LastInput { Binding = captured, Payload = payload, Again = same ? last.Again + 1 : 0, At = timestamp };
+                return true;
             }
         }
 

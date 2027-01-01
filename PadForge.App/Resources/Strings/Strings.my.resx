@@ -4521,7 +4521,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK တည်ဆောက်ထားသော Microsoft.Extensions.AI.Abstractions၊ Logging.Abstractions နှင့် DependencyInjection.Abstractions၊ Microsoft မှ။</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>အဝေးမှ ကစားခြင်း ကိုးကားချက်များ</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>“အဝေးမှ ကစားခြင်း” က ရုပ်ပုံနှင့် အသံကို ပို့ပုံ၊ ထိန်းချုပ်မှုများကို လက်ခံပုံနှင့် ချိတ်ဆက်ပုံကို Android (Apache-2.0)၊ AutoHotkey (GPL-2.0-or-later)၊ BoringSSL (Apache-2.0)၊ Chromium (BSD-3-Clause)၊ displayrecorder (MIT)၊ FFmpeg (LGPL-2.1-or-later)၊ FingerprintJS (MIT)၊ Firefox (MPL-2.0) နှင့် ၎င်း၏ nICEr (BSD-3-Clause)၊ Input Leap (GPL-2.0)၊ Intel Media Driver (MIT)၊ libdatachannel (MPL-2.0)၊ libinput (MIT)၊ libjuice (MPL-2.0)၊ libpeer (MIT)၊ libsrtp (BSD-3-Clause)၊ libwebrtc (BSD-3-Clause)၊ Mesa (MIT)၊ Moonlight (GPL-3.0)၊ noVNC (MPL-2.0)၊ OBS Studio (GPL-2.0-or-later)၊ Pion Interceptor (MIT)၊ QEMU (GPL-2.0)၊ ReactOS (GPL-2.0)၊ Selkies (MPL-2.0)၊ SharpSRTP (MIT)၊ spice-gtk (LGPL-2.1-or-later)၊ Sunshine (GPL-3.0)၊ WebKit (BSD-2-Clause) နှင့် ZeroTier (MPL-2.0) မှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>“အဝေးမှ ကစားခြင်း” က ရုပ်ပုံနှင့် အသံကို ပို့ပုံ၊ ထိန်းချုပ်မှုများကို လက်ခံပုံနှင့် ချိတ်ဆက်ပုံကို AMF (MIT)၊ Android (Apache-2.0)၊ Audio EQ Cookbook (W3C-20150513)၊ AutoHotkey (GPL-2.0-or-later)၊ BoringSSL (Apache-2.0)၊ Chromium (BSD-3-Clause)၊ displayrecorder (MIT)၊ Equalizer APO (GPL-2.0-or-later)၊ FFmpeg (LGPL-2.1-or-later)၊ FingerprintJS (MIT)၊ Firefox (MPL-2.0) နှင့် ၎င်း၏ nICEr (BSD-3-Clause)၊ Input Leap (GPL-2.0)၊ Intel Media Driver (MIT)၊ libdatachannel (MPL-2.0)၊ libinput (MIT)၊ libjuice (MPL-2.0)၊ libpeer (MIT)၊ libplacebo (LGPL-2.1-or-later)၊ libsrtp (BSD-3-Clause)၊ libwebrtc (BSD-3-Clause)၊ Mesa (MIT)၊ Moonlight (GPL-3.0)၊ mpv (LGPL-2.1-or-later)၊ noVNC (MPL-2.0)၊ OBS Studio (GPL-2.0-or-later)၊ Pion Interceptor (MIT)၊ QEMU (GPL-2.0)၊ ReactOS (GPL-2.0)၊ Selkies (MPL-2.0)၊ SharpSRTP (MIT)၊ spice-gtk (LGPL-2.1-or-later)၊ Sunshine (GPL-3.0)၊ vpl-gpu-rt (MIT)၊ WebKit (BSD-2-Clause) နှင့် ZeroTier (MPL-2.0) မှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>စက်ပစ္စည်းတစ်ခုချင်းစီအလိုက် ကီးဘုတ်နှင့် မောက်စ် အဝင်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5412,10 +5412,10 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>ဖိုင်မှ တင်သွင်းရန်…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>ပါရာမက်ထရစ် EQ တင်သွင်းရန်</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq မှ ဒေါင်းလုဒ်လုပ်ထားသော .txt ဖိုင်ကို ရွေးပါ။ ဤနည်းကို အသုံးပြုပါ: autoeq.app သည် ကူးယူနိုင်သော စာသားမဟုတ်ဘဲ ဖိုင်တစ်ခုကို ပေးသည်။</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>သင့်နားကြပ်နှင့် ကိုက်ညီသော ပြင်ဆင်ချက်အတွက်: autoeq.app ကိုဖွင့်ပြီး သင့်မော်ဒယ်ကို ရွေးကာ Custom Parametric Eq ကို ရွေး၍ ဒေါင်းလုဒ်လုပ်ပါ၊ ထို့နောက် “ဖိုင်မှ တင်သွင်းရန်” ကို နှိပ်ပါ။ Graphic Eq ဒေါင်းလုဒ်တွင် စစ်ထုတ်ကိရိယာစာကြောင်းများ မပါသောကြောင့် တင်သွင်း၍ မရပါ။</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>သင့်နားကြပ်နှင့် ကိုက်ညီသော ပြင်ဆင်ချက်အတွက်: autoeq.app ကိုဖွင့်ပြီး သင့်မော်ဒယ်ကို ရွေးကာ Custom Parametric Eq ကို ရွေး၍ ဒေါင်းလုဒ်လုပ်ပါ၊ ထို့နောက် “ဖိုင်မှ တင်သွင်းရန်” ကို နှိပ်ပါ။</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} မှ ဘန်း {0} ခုနှင့် {1:0.#} dB ကြိုတင်ချဲ့အားကို တင်သွင်းပြီးပါပြီ။</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2} မှ ဘန်း {0} ခုနှင့် {1:0.#} dB ကြိုတင်ချဲ့အားကို တင်သွင်းပြီးပါပြီ။</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ထိုပရိုဖိုင်တွင် စစ်ထုတ်ကိရိယာစာကြောင်းများ မရှိပါ။ AutoEq ၏ Graphic Eq ထုတ်ယူချက်ကို ဤနေရာတွင် ဖတ်၍မရပါ။ Custom Parametric Eq ကို ဒေါင်းလုဒ်လုပ်ပါ။ လက်ရှိ EQ မပြောင်းလဲပါ။</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ထိုပရိုဖိုင်တွင် စစ်ထုတ်ကိရိယာစာကြောင်းများ မရှိပါ။ လက်ရှိ EQ မပြောင်းလဲပါ။</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>တင်သွင်းစရာ မရှိပါ။ လက်ရှိ EQ မပြောင်းလဲပါ။</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>ထိုဖိုင်ကို ဖတ်၍မရပါ: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ကလစ်ဘုတ်</value></data>
@@ -7493,13 +7493,29 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Watch_Display_Format" xml:space="preserve"><value>ဖန်သားပြင် {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>အသံ</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>အသံအတိုးအကျယ်</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>အသံ ဆက်တင်များ</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>ချန်နယ်များ</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>စတီရီယို</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} အတွက် ဆက်တင်များ</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>အသံဖွင့်ထားစဉ် နောက်ထပ် ဆက်တင်များ ဤနေရာတွင် ပေါ်လာပါမည်။</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>နားကြပ်ဖြင့် စတီရီယိုအသံ နားထောင်ရန်အတွက် ဖြစ်သည်။ စပီကာများ၏ အသံသည် နားနှစ်ဖက်လုံးသို့ ရောက်သကဲ့သို့ ချန်နယ်တစ်ခုစီ၏ အနည်းငယ်ကို အခြားချန်နယ်ထဲ ရောစပ်ပေးသည်။</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>မြှင့်ထားသော ဘန်းကြောင့် အသံမကွဲစေရန် အသံကို အမြင့်ဆုံးအဆင့်အောက်တွင် ထိန်းထားသည်။</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>ရုပ်ထွက် ဆက်တင်များ</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>မျက်နှာပြင်အပြည့်မှ ထွက်ရန်</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>အရည်အသွေး</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>နှောင့်နှေးမှု အနည်းဆုံး</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>မျှတ</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>ရုပ်ထွက် အကောင်းဆုံး</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>စိတ်ကြိုက်</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ဤ PC က အမီမလိုက်နိုင်သဖြင့် {0} က ရုပ်ထွက်ကို လျှော့ပို့နေသည်။ ရုပ်ထွက်အပြည့်ကို ထပ်စမ်းရန် အရည်အသွေးတစ်ခု ရွေးပါ။</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>ရုပ်ထွက် အရည်အသွေး</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>FPS</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>ဘစ်ရိတ် (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>ကိုးဒက်</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>အလိုအလျောက်</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>ယခု: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>ဤကွန်ပျူတာ၏ ဖန်သားပြင်သည် ယခု HDR ဖြင့် ပြသမနေပါ။</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} သည် ယခု HDR ပို့မနေပါ။ ၎င်း၏ ဖန်သားပြင်သည် HDR ဖြင့် ပြသနေရမည်ဖြစ်ပြီး ကိုးဒက်သည် HEVC ဖြစ်ရပါမည်။</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>ဖန်သားပြင်</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>ရုပ်ထွက်</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>အပြည့်အစုံ</value></data>

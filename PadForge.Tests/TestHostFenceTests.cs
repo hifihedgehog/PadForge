@@ -609,6 +609,7 @@ namespace PadForge.Tests
             new object[] { PlayOutputs, "public void SetMute(string id, bool on)", "if (AudioEndpointAccess.Refuses) return;" },
             // Another PC's sound on this one's default output.
             new object[] { Services + "RemotePlay/Watch/Speaker.cs", "internal static ISpeaker Open(SpeakerTake take, Action changed)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
+            new object[] { Services + "RemotePlay/Watch/Speaker.cs", "internal static (string Id, string Name, int Channels) Find()", "if (AudioEndpointAccess.Refuses) return (string.Empty, string.Empty, 0);" },
             new object[] { AudioAccess, "internal static bool Refuses", "OffLimitsForTest;" },
 
             // The programs other vendors run on the PC.
@@ -713,7 +714,7 @@ namespace PadForge.Tests
             // Remote Play's picture of a display, and the graphics card that encodes or decodes one.
             new object[] { PlayPictures, "private bool Open()", "if (ScreenColorSource.OffLimitsForTest) return false;" },
             new object[] { PlayVideo, "public static nint UseCard(nint transform, StreamGpu gpu)", "if (OffLimitsForTest) throw new InvalidOperationException(" },
-            new object[] { PlayHevc, "private void Open(int width, int height, int surfaces)", "if (MediaFoundation.OffLimitsForTest) throw new InvalidOperationException(" },
+            new object[] { PlayHevc, "private void Open(int width, int height, int surfaces, bool ten)", "if (MediaFoundation.OffLimitsForTest) throw new InvalidOperationException(" },
         };
 
         [Theory]

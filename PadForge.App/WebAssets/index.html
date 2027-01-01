@@ -180,6 +180,20 @@
             .more:hover { background: var(--card-lift); }
         }
 
+        /* A contrast theme makes every fill the window's color. So the
+           picked tile has a thick frame of the theme's own color for that,
+           a glyph's cuts are the window's color too, and the finishes keep
+           theirs. */
+        @media (forced-colors: active) {
+            .go { border: 1px solid ButtonText; }
+            .go:active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+            .lay { --tile: Canvas !important; }
+            .lay[aria-pressed="true"] { --tile: Canvas; border: 3px solid Highlight; padding: 12px; }
+            .glyph, .chev { color: inherit; }
+            .dotb span { forced-color-adjust: none; border-color: Canvas; box-shadow: 0 0 0 1px CanvasText; }
+            .dotb[aria-pressed="true"] span { box-shadow: 0 0 0 3px Highlight; }
+        }
+
         /* A phone on its side: the name and Continue stay at the left while
            the layouts scroll at the right, and the finish dots stay on screen
            over the tiles that pass under them. */

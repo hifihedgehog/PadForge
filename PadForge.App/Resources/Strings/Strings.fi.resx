@@ -4933,7 +4933,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, joihin MCP C# SDK perustuu, tekijä Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Etäpelin viitteet</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Se, miten Etäpeli lähettää kuvan ja äänen, ottaa vastaan syötteen ja muodostaa yhteyden, luettu lähteistä Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ja sen nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Vain dokumentaatio, koodia ei toimiteta.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Se, miten Etäpeli lähettää kuvan ja äänen, ottaa vastaan syötteen ja muodostaa yhteyden, luettu lähteistä AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ja sen nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Laitekohtainen näppäimistö- ja hiirisyöte. Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Tuo tiedostosta…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Tuo parametrinen taajuuskorjain</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Valitse AutoEq-sivustolta ladattu .txt-tiedosto. Tätä kannattaa käyttää: autoeq.app antaa tiedoston eikä kopioitavaa tekstiä.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kuulokkeisiisi sovitettu korjaus: avaa autoeq.app, valitse mallisi, valitse Custom Parametric Eq ja lataa se ja valitse sitten Tuo tiedostosta. Graphic Eq -latauksessa ei ole suodatinrivejä, eikä sitä voi tuoda.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kuulokkeisiisi sovitettu korjaus: avaa autoeq.app, valitse mallisi, valitse Custom Parametric Eq ja lataa se ja valitse sitten Tuo tiedostosta.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Tuotiin {0} kaistaa ja {1:0.#} dB:n esivahvistus ({2}).</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Tuotiin {0} kaista ja {1:0.#} dB:n esivahvistus ({2}).</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Profiilissa ei ole suodatinrivejä. AutoEq-sivuston Graphic Eq -vientiä ei voi lukea tässä. Lataa sen sijaan Custom Parametric Eq -versio. Nykyinen taajuuskorjain ei muuttunut.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Profiilissa ei ole suodatinrivejä. Nykyinen taajuuskorjain ei muuttunut.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Ei tuotavaa. Nykyinen taajuuskorjain ei muuttunut.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Tiedostoa ei voitu lukea: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>leikepöytä</value></data>
@@ -7640,13 +7640,29 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Watch_Display_Format" xml:space="preserve"><value>Näyttö {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ääni</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Äänenvoimakkuus</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ääniasetukset</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanavat</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Asetukset: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Lisää asetuksia näkyy tässä, kun ääntä toistetaan.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Stereoäänelle kuulokkeilla. Sekoittaa hieman kumpaakin kanavaa toiseen, samaan tapaan kuin kaiuttimien ääni kuuluu molempiin korviin.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Pitää äänen katon alapuolella, jotta korostettu kaista ei säröydy.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Kuva-asetukset</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Poistu koko näytöstä</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Laatu</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Pienin viive</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Tasapainotettu</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Paras kuva</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Mukautettu</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tämä tietokone ei pysynyt mukana, joten {0} lähettää sille vähemmän. Valitse laatu, niin täyttä kuvaa yritetään uudelleen.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Tarkkuus</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Kuvataajuus</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bittinopeus (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Koodekki</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automaattinen</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Nyt: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Tämän tietokoneen näyttö ei näytä HDR-kuvaa nyt.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ei lähetä HDR-kuvaa nyt. Sen näytön täytyy näyttää HDR-kuvaa, ja koodekin täytyy olla HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Näyttö</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Kuva</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kokonainen</value></data>

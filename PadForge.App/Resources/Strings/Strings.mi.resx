@@ -4888,7 +4888,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ko ngā mea i hangaia ai te MCP C# SDK, nā Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ngā tohutoro Pūrei mamao</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Te āhua o tā te Pūrei mamao tuku i te pikitia me te oro, tango i ngā tāuru, me te tūhono, i pānuitia i roto i a Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) me tōna nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Te āhua o tā te Pūrei mamao tuku i te pikitia me te oro, tango i ngā tāuru, me te tūhono, i pānuitia i roto i a AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) me tōna nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Tāuru papapātuhi me te kiore mō ia pūrere. Ko te tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5537,13 +5537,29 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Watch_Display_Format" xml:space="preserve"><value>Mata {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Oro</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Rōrahi</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ngā tautuhinga oro</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Ngā hongere</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ngā tautuhinga mō {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Ka puta mai ētahi atu tautuhinga ki konei i te wā e tangi ana te oro.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Mō te stereo i ngā taringa whakarongo. Ka whakaranua tētahi wāhanga iti o ia hongere ki tērā atu, pērā i te taenga o te oro o ngā tukuoro ki ngā taringa e rua.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Ka pupuri i te oro ki raro i te tuanui, kia kore ai te oro e kino ina whakakahangia tētahi awhe auau.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ngā tautuhinga pikitia</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Puta i te mata katoa</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kounga</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Whakaroa iti rawa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Taurite</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Pikitia pai rawa</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Ritenga</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Kāore i taea e tēnei PC te whai atu, nō reira he iti iho te mea ka tukuna mai e {0}. Kōwhiria tētahi kounga hei whakamātau anō i te pikitia katoa.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Taumira</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Anga ia hēkona</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Pāpātanga moka (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Aunoa</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Ināianei: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Kāore te mata o tēnei PC e whakaatu ana i te HDR ināianei.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Kāore a {0} e tuku ana i te HDR ināianei. Me whakaatu tōna mata i te HDR, ā, me HEVC te codec.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Mata</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Pikitia</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Katoa</value></data>

@@ -4526,7 +4526,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK-ийн суурь болсон Microsoft.Extensions.AI.Abstractions, Logging.Abstractions болон DependencyInjection.Abstractions. Microsoft-ийн бүтээл.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>«Алсаас тоглох»-ын лавлагаа</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>«Алсаас тоглох» дүрс болон дууг хэрхэн илгээж, оролтыг хэрхэн хүлээн авч, хэрхэн холбогддогийг Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ба түүний nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0)-ээс уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>«Алсаас тоглох» дүрс болон дууг хэрхэн илгээж, оролтыг хэрхэн хүлээн авч, хэрхэн холбогддогийг AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ба түүний nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0)-ээс уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Төхөөрөмж тус бүрийн гар ба хулганы оролт. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5419,10 +5419,10 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Файлаас импортлох…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Параметрт эквалайзер импортлох</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq-ээс татсан .txt файлыг сонгоно уу. Үүнийг ашиглана: autoeq.app хуулж болох текст биш, файл өгдөг.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Чихэвчиндээ тохирсон засвар авахын тулд autoeq.app-ыг нээж, загвараа сонгоод, Custom Parametric Eq-г сонгон татаж аваад, Файлаас импортлох-ыг дарна уу. Graphic Eq татацад шүүлтүүрийн мөр байхгүй тул импортлогдохгүй.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Чихэвчиндээ тохирсон засвар авахын тулд autoeq.app-ыг нээж, загвараа сонгоод, Custom Parametric Eq-г сонгон татаж аваад, Файлаас импортлох-ыг дарна уу.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} зурвасыг {1:0.#} dB урьдчилсан өсгөлттэй импортлолоо. Эх сурвалж: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{0} зурвасыг {1:0.#} dB урьдчилсан өсгөлттэй импортлолоо. Эх сурвалж: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Энэ профайлд шүүлтүүрийн мөр алга. AutoEq-ийн Graphic Eq экспортыг энд унших боломжгүй. Оронд нь Custom Parametric Eq-г татаж авна уу. Одоогийн эквалайзер өөрчлөгдөөгүй.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Энэ профайлд шүүлтүүрийн мөр алга. Одоогийн эквалайзер өөрчлөгдөөгүй.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Импортлох зүйл алга. Одоогийн эквалайзер өөрчлөгдөөгүй.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Файлыг уншиж чадсангүй: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>түр санах ой</value></data>
@@ -7509,13 +7509,29 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Watch_Display_Format" xml:space="preserve"><value>Дэлгэц {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Дуу</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Дууны түвшин</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Дууны тохиргоо</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Дууны суваг</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Стерео</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} төхөөрөмжийн тохиргоо</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Дуу тоглож байх үед энд нэмэлт тохиргоо харагдана.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Чихэвчээр стерео дуу сонсоход зориулсан. Чанга яригчийн дуу хоёр чихэнд хүрдэг шиг суваг бүрийн дууг бага зэрэг нөгөө суваг руу холино.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Дууг дээд хязгаараас доош барьдаг тул өсгөсөн зурвасын дуу гажихгүй.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Дүрсийн тохиргоо</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Бүтэн дэлгэцээс гарах</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Чанар</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Хамгийн бага саатал</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Тэнцвэртэй</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Хамгийн сайн дүрс</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Өөрийн</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Энэ компьютер гүйцэж чадаагүй тул {0} бага өгөгдөл илгээж байна. Бүрэн дүрсийг дахин туршихын тулд чанараа сонгоно уу.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Нягтрал</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Кадр/секунд</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Битрэйт (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Кодек</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Автомат</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Одоо: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Энэ компьютерын дэлгэц одоо HDR харуулахгүй байна.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} одоо HDR илгээхгүй байна. Дэлгэц нь HDR харуулж, кодек нь HEVC байх ёстой.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Дэлгэц</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Дүрс</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Бүтнээр</value></data>

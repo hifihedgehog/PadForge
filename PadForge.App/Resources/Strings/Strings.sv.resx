@@ -4933,7 +4933,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions och DependencyInjection.Abstractions, som MCP C# SDK bygger på, av Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenser för Fjärrspel</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hur Fjärrspel skickar bild och ljud, tar emot styrning och ansluter, läst från Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) och dess nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) och ZeroTier (MPL-2.0). Endast dokumentation, ingen kod följer med.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hur Fjärrspel skickar bild och ljud, tar emot styrning och ansluter, läst från AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) och dess nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) och ZeroTier (MPL-2.0). Endast dokumentation, ingen kod följer med.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Tangentbords- och musinmatning per enhet. Endast dokumentation, ingen kod följer med.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importera från fil…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importera parametrisk EQ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Välj den .txt-fil som AutoEq laddade ned. Det är det här alternativet du ska använda: autoeq.app ger dig en fil i stället för text som du kan kopiera.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>För en korrigering som är anpassad efter dina hörlurar: öppna autoeq.app, välj din modell, välj Custom Parametric Eq och ladda ned den, och använd sedan Importera från fil. Nedladdningen Graphic Eq har inga filterrader och går inte att importera.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>För en korrigering som är anpassad efter dina hörlurar: öppna autoeq.app, välj din modell, välj Custom Parametric Eq och ladda ned den, och använd sedan Importera från fil.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Importerade {0} band med en förförstärkning på {1:0.#} dB från {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Importerade {0} band med en förförstärkning på {1:0.#} dB från {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Inga filterrader i den profilen. Exporten Graphic Eq från AutoEq kan inte läsas här. Ladda ned Custom Parametric Eq i stället. Den aktuella EQ:n är oförändrad.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Inga filterrader i den profilen. Den aktuella EQ:n är oförändrad.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Inget att importera. Den aktuella EQ:n är oförändrad.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Kunde inte läsa filen: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>Urklipp</value></data>
@@ -7640,13 +7640,29 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skärm {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ljud</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volym</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ljudinställningar</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanaler</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Inställningar för {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Fler inställningar visas här när ljud spelas.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>För stereo i hörlurar. Blandar in lite av varje kanal i den andra, så som högtalare når båda öronen.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Håller ljudet under taket, så att ett förstärkt band inte ger distorsion.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Bildinställningar</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Lämna helskärm</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kvalitet</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minst fördröjning</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanserad</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Bäst bild</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Anpassad</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Den här datorn hann inte med, så {0} skickar mindre till den. Välj en kvalitet för att prova full bild igen.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Upplösning</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Bilder per sekund</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bithastighet (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatiskt</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Nu: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Den här datorns skärm visar inte HDR just nu.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} skickar ingen HDR just nu. Datorns skärm måste visa HDR och codecen måste vara HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skärm</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Bild</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Hela</value></data>

@@ -882,7 +882,7 @@ namespace PadForge.Tests
             string english = ResxValue(Text("PadForge.App", "Resources", "Strings", "Strings.resx"), "About_RemotePlayRefsDesc");
             string[] names = Regex.Matches(english, @"(?<=from |, |and |its )([A-Za-z][A-Za-z\-]*(?: [A-Z][A-Za-z]*)*) \(").Select(m => m.Groups[1].Value).ToArray();
             string[] licenses = Regex.Matches(english, License).Select(m => m.Groups[1].Value).ToArray();
-            Assert.Equal(30, names.Length);
+            Assert.Equal(36, names.Length);
             Assert.Equal(names.Length, licenses.Length);
             Assert.Equal(names.Where(n => n != "nICEr").OrderBy(n => n.ToLowerInvariant(), StringComparer.Ordinal), names.Where(n => n != "nICEr"));
 

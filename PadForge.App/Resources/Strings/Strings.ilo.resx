@@ -5318,7 +5318,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ken DependencyInjection.Abstractions, a nangibangonan ti MCP C# SDK, babaen ti Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Dagiti reperensia ti Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>No kasano nga ipatulod ti Remote Play ti ladawan ken ti uni, umawat iti input ken agkonekta, a nabasa manipud iti Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ken ti nICEr-na (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ken ZeroTier (MPL-2.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>No kasano nga ipatulod ti Remote Play ti ladawan ken ti uni, umawat iti input ken agkonekta, a nabasa manipud iti AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ken ti nICEr-na (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ken ZeroTier (MPL-2.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input ti keyboard ken mouse iti tunggal device. Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6067,13 +6067,29 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Uni</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Dagiti setting ti uni</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Dagiti channel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Dagiti setting para iti {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Agparang ditoy ti dadduma pay a setting no adda agtoktokar nga uni.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Para iti stereo kadagiti headphone. Ilaokna ti bassit a paset ti tunggal channel iti sabali, kas iti panagdanon ti uni dagiti speaker kadagiti dua a lapayag.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Pagtalinaedenna ti uni iti baba ti ceiling, tapno saan a madistort ti band a napapigsa.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Dagiti setting ti ladawan</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Rummuar iti sibubukel a screen</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kalidad</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kabassitan a panaguray</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanse</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Kasayaatan a ladawan</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Bukod</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Saan a nakakamakam daytoy a PC, isu a basbassit ti ipatulod ti {0}. Mangpili iti kalidad tapno padasen manen ti naan-anay a ladawan.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolusion</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frame kada Segundo</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatiko</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Ita: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Saan nga ipakpakita ti display daytoy a PC ti HDR ita.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Saan nga agipatpatulod ti {0} iti HDR ita. Masapul nga ipakita ti displayna ti HDR, ken masapul a HEVC ti codec.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Ladawan</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sibubukel</value></data>

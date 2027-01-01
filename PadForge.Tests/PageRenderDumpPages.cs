@@ -12,12 +12,16 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.Sound;
 using PadForge.Services;
 using PadForge.Services.RemotePlay.Watch;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Wpf.Ui.Appearance;
 using Xunit;
+using EmberTheme = PadForge.Common.EmberTheme;
+using TextDirection = PadForge.Common.TextDirection;
+using ThemeManager = PadForge.Common.Themes.ThemeManager;
 
 namespace PadForge.Tests
 {
@@ -999,12 +1003,124 @@ namespace PadForge.Tests
                 bar.Width = 980;
                 drawing.PictureControl(bar, "watch-bar.png");
                 drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings.png");
-                full.Session.PictureLags(new PadForge.Services.RemotePlay.Watch.WatchRoom(1280, 720, 60));
+                full.Session.PictureLags(new WatchRoom(1280, 720, 60));
                 drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings-less.png");
+
+                // A picture made by hand, with what comes, then with the note that
+                // this PC takes less, and on a display with little room.
+                WatchPictureSettings ByHand(bool comes = true)
+                {
+                    var flyout = new WatchPictureSettings { DataContext = full.Session };
+                    if (comes) flyout.NowLine.Text = WatchSession.NowWords(new WatchShown(2560, 1440, PadForge.Engine.RemotePlay.Media.PictureCodec.Hevc), 240, 42);
+                    return flyout;
+                }
+                full.Session.Custom = true;
+                full.Session.Codec = 1;
+                drawing.PictureControl(ByHand(), "watch-settings-custom.png");
+                drawing.PictureControl(ByHand(comes: false), "watch-settings-custom-still.png");
+                drawing.PictureControl(new Border { Width = 400, Height = 300, Child = ByHand() }, "watch-settings-custom-small.png");
+                full.Session.PictureLags(new WatchRoom(1280, 720, 60));
+                drawing.PictureControl(ByHand(), "watch-settings-custom-less.png");
                 full.Close();
                 var one = Open();
                 drawing.PictureControl(new WatchPictureSettings { DataContext = one.Session }, "watch-settings-one-display.png");
                 one.Close();
+            });
+        }
+
+        /// <summary>Everything that can be set in the window that shows another
+        /// PC, in each of its states: the bar, the flyout of the sound, and HDR in
+        /// the picture's. In the dark, the light and a contrast theme, at 100 and
+        /// 200 percent, in English and from right to left.</summary>
+        [Fact]
+        public void DrawWatchSettings()
+        {
+            Run("watch-settings", drawing =>
+            {
+                const string Plain = "{0.0.0.00000000}.{aa}", Shaped = "{0.0.0.00000000}.{bb}", Seven = "{0.0.0.00000000}.{cc}";
+                var outputs = new WatchOutputs();
+                var bands = new (EqBandType, float, float, float)[] { (EqBandType.LowShelf, 105f, 6.5f, 0.7f), (EqBandType.Peaking, 2200, -3.2f, 1.4f), (EqBandType.Peaking, 5400, 4, 3.5f), (EqBandType.HighShelf, 10000, -2.5f, 0.7f) }
+                    .Select((b, at) => new EqBand { Type = b.Item1, FrequencyHz = b.Item2, GainDb = b.Item3, Q = b.Item4, Enabled = at != 2 }).ToList();
+                var shape = new SoundShape { EqEnabled = true, EqBands = EqBandCodec.Encode(bands), EqPreampDb = -6.5, CrossfeedLevel = 9, CrossfeedCutHz = 650, CrossfeedFeedDb = 9.5 };
+                outputs.Keep(Shaped, "", shape);
+                outputs.Keep(Seven, "", new() { EqEnabled = true, CrossfeedLevel = 2, LimiterEnabled = false });
+                var window = new WatchWindow("Living Room PC", new PadForge.Services.RemotePlay.RemotePlayView(), 80, (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate), outputs: outputs);
+                window.Open(null, null);
+                window.Session.Hear("{\"type\":\"allowed\",\"input\":true}");
+                window.Session.Follow(LinkWatchState.Watching);
+                window.Session.PictureShows();
+                var bar = (FrameworkElement)window.FullScreenBar.Child;
+                window.FullScreenBar.Child = null;
+                bar.Width = 980;
+                TextDirection.Start();
+                var (highContrast, contrast, culture) = (ThemeManager.HighContrastOn, EmberTheme.Contrast, System.Globalization.CultureInfo.CurrentUICulture);
+
+                void Draw(string theme, string language, int scale)
+                {
+                    var at = new Drawing(drawing.Folder, scale, Dispatcher.CurrentDispatcher) { App = drawing.App };
+                    PadForge.Resources.Strings.Strings.ChangeCulture(System.Globalization.CultureInfo.GetCultureInfo(language));
+                    window.Session.RefreshText();
+                    var flow = language == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+                    void One(string state, FrameworkElement control, double width = double.NaN, double height = double.NaN)
+                    {
+                        (control.DataContext, control.VerticalAlignment) = (window.Session, VerticalAlignment.Top);
+                        // What the program gives the texts of a real window.
+                        var ground = at.Ground(new Border { Padding = new Thickness(16), Child = new Border { Width = width, Height = height, Child = control } });
+                        (ground.FlowDirection, ground.Language) = (flow, System.Windows.Markup.XmlLanguage.GetLanguage(language));
+                        var frame = new Window { Content = new Border { Child = ground }, SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None, FlowDirection = FlowDirection.LeftToRight };
+                        TextDirection.SetWatch(frame, flow == FlowDirection.RightToLeft);
+                        at.PictureWindow(frame, $"set-{theme}-{language}-{scale * 100}-{state}.png");
+                    }
+                    var output = window.Session.Output;
+                    One("bar", bar);
+                    ((Border)bar.Parent).Child = null;
+                    One("sound-plain", Of(Plain, "Headphones (WH-1000XM5)", 2));
+                    One("sound-shaped", Of(Shaped, "Headphones (WH-1000XM5)", 2, "Preamp: -6.5 dB\nFilter 1: ON LSC Fc 105 Hz Gain 6.5 dB Q 0.7\nFilter 2: ON PK Fc 2200 Hz Gain -3.2 dB Q 1.4\nFilter 3: OFF PK Fc 5400 Hz Gain 4 dB Q 3.5"));
+                    One("sound-small", Of(Shaped, "Headphones (WH-1000XM5)", 2), 460, 280);
+                    One("sound-narrow", Of(Shaped, "Headphones (WH-1000XM5)", 2), 460);
+                    One("sound-seven", Of(Seven, "Speakers (High Definition Audio Device)", 8));
+                    window.Session.HdrNow = () => (false, false);
+                    window.Session.RefreshText();
+                    One("picture-hdr-not-here", new WatchPictureSettings());
+                    window.Session.HdrNow = () => (true, false);
+                    window.Session.RefreshText();
+                    One("picture-hdr-not-there", new WatchPictureSettings());
+                    window.Session.HdrNow = null;
+
+                    WatchSoundSettings Of(string id, string name, int channels, string import = null)
+                    {
+                        output.Take(id, name, channels);
+                        if (import != null) output.Shape.ImportText(import, "WH-1000XM5.txt");
+                        return new WatchSoundSettings();
+                    }
+                }
+                try
+                {
+                    var none = new WatchWindow("Living Room PC", new PadForge.Services.RemotePlay.RemotePlayView { Sound = false, Channels = 6 }, 80, (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate), outputs: outputs);
+                    drawing.PictureControl(new WatchSoundSettings { DataContext = none.Session }, "set-no-output.png");
+                    none.Close();
+                    Draw("dark", "en", 1);
+                    Draw("dark", "ar", 2);
+                    ThemeManager.Apply(1, null);
+                    Draw("light", "en", 2);
+                    Draw("light", "ar", 1);
+                    static Color Hex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
+                    ThemeManager.HighContrastOn = () => true;
+                    // Windows' Desert, whose colors WPF UI takes where no contrast theme is on.
+                    EmberTheme.Contrast = () => new EmberTheme.ContrastColors(Hex("#FFFAEF"), Hex("#3D3D3D"), Hex("#676767"), Hex("#903909"), Hex("#FFF5E3"), Hex("#202020"));
+                    ThemeManager.Apply(0, null);
+                    Draw("contrast", "en", 1);
+                    Draw("contrast", "ar", 2);
+                }
+                finally
+                {
+                    (ThemeManager.HighContrastOn, EmberTheme.Contrast) = (highContrast, contrast);
+                    PadForge.Resources.Strings.Strings.ChangeCulture(culture);
+                    ThemeManager.Apply(2, null);
+                    PageRenderDump.ApplyTheme(ApplicationTheme.Dark);
+                    EmberTheme.ApplyAccent();
+                    window.Close();
+                }
             });
         }
 
@@ -2922,39 +3038,45 @@ namespace PadForge.Tests
         internal static void WithApp(Action<App, Dispatcher> body, TimeSpan limit, string timedOut)
         {
             Exception failure = null;
-            var thread = new Thread(() =>
-            {
-                var dispatcher = Dispatcher.CurrentDispatcher;
-                SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(dispatcher));
-                try
-                {
-                    PageRenderDump.SetResourceAssembly(typeof(App).Assembly);
-                    var app = PageRenderDump.MakeAppThatNeverStarts(dispatcher);
-                    app.InitializeComponent();
-                    // The app's startup, which never runs here, shuts it down
-                    // only when asked. Without that, a window the dump closes
-                    // is the app's last, and the app shuts down under the next.
-                    app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
-                    PageRenderDump.ApplyTheme(ApplicationTheme.Dark);
-                    PadForge.Common.EmberTheme.ApplyAccent();
-                    body(app, dispatcher);
-                }
-                catch (Exception error) { failure = error; }
-                finally
-                {
-                    try
-                    {
-                        PairDeviceDialogSerialTests.ReleaseApplication();
-                        PageRenderDump.SetResourceAssembly(null);
-                    }
-                    catch (Exception error) { failure ??= error; }
-                    dispatcher.InvokeShutdown();
-                }
-            }) { IsBackground = true };
+            var thread = new Thread(() => failure = BesideTheApp(body)) { IsBackground = true };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             Assert.True(thread.Join(limit), timedOut);
             if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+        }
+
+        /// <summary>The same on the thread that calls, which is an STA thread and
+        /// ends after this. Gives what went wrong, or null.</summary>
+        internal static Exception BesideTheApp(Action<App, Dispatcher> body)
+        {
+            Exception failure = null;
+            var dispatcher = Dispatcher.CurrentDispatcher;
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(dispatcher));
+            try
+            {
+                PageRenderDump.SetResourceAssembly(typeof(App).Assembly);
+                var app = PageRenderDump.MakeAppThatNeverStarts(dispatcher);
+                app.InitializeComponent();
+                // The app's startup, which never runs here, shuts it down
+                // only when asked. Without that, a window the dump closes
+                // is the app's last, and the app shuts down under the next.
+                app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                PageRenderDump.ApplyTheme(ApplicationTheme.Dark);
+                PadForge.Common.EmberTheme.ApplyAccent();
+                body(app, dispatcher);
+            }
+            catch (Exception error) { failure = error; }
+            finally
+            {
+                try
+                {
+                    PairDeviceDialogSerialTests.ReleaseApplication();
+                    PageRenderDump.SetResourceAssembly(null);
+                }
+                catch (Exception error) { failure ??= error; }
+                dispatcher.InvokeShutdown();
+            }
+            return failure;
         }
 
         /// <summary>A folder to draw into, and the means to draw a page or a

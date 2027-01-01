@@ -4933,7 +4933,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, sem MCP C# SDK er byggt á, frá Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Viðmiðanir fyrir Fjarspilun</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvernig Fjarspilun sendir mynd og hljóð, tekur við inntaki og tengist, lesið úr Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) og nICEr-hluta hans (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Aðeins skjölun, enginn kóði fylgir.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvernig Fjarspilun sendir mynd og hljóð, tekur við inntaki og tengist, lesið úr AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) og nICEr-hluta hans (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Inntak lyklaborðs og músar fyrir hvert tæki. Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Flytja inn úr skrá…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Flytja inn stikaðan tónjafnara</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Veldu .txt-skrána sem AutoEq sótti. Þetta er leiðin sem á að nota: autoeq.app afhendir skrá frekar en texta sem hægt er að afrita.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Fyrir leiðréttingu sem passar við heyrnartólin þín: opnaðu autoeq.app, veldu gerðina þína, veldu „Custom Parametric Eq“ og sæktu hana, og notaðu svo „Flytja inn úr skrá“. „Graphic Eq“-niðurhalið hefur engar síulínur og verður ekki flutt inn.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Fyrir leiðréttingu sem passar við heyrnartólin þín: opnaðu autoeq.app, veldu gerðina þína, veldu „Custom Parametric Eq“ og sæktu hana, og notaðu svo „Flytja inn úr skrá“.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Flutti inn {0} tíðnisvið með {1:0.#} dB formögnun úr {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Flutti inn {0} tíðnisvið með {1:0.#} dB formögnun úr {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Engar síulínur í þessu sniði. Ekki er hægt að lesa „Graphic Eq“-útflutning AutoEq hér. Sæktu „Custom Parametric Eq“ í staðinn. Núverandi tónjafnari er óbreyttur.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Engar síulínur í þessu sniði. Núverandi tónjafnari er óbreyttur.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Ekkert til að flytja inn. Núverandi tónjafnari er óbreyttur.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Ekki tókst að lesa skrána: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>klippiborðinu</value></data>
@@ -7640,13 +7640,29 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skjár {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Hljóð</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Hljóðstyrkur</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Hljóðstillingar</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Rásir</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Steríó</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Stillingar fyrir {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Fleiri stillingar birtast hér þegar hljóð er í spilun.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Fyrir steríóhljóð í heyrnartólum. Blandar örlitlu af hvorri rás inn í hina, eins og hátalarar ná til beggja eyrna.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Heldur hljóðinu undir þakinu, svo að magnað tíðnisvið bjagist ekki.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Myndstillingar</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Loka heilskjá</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Gæði</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minnsta töf</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Jafnvægi</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Besta myndin</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Sérsniðið</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Þessi tölva hafði ekki undan, svo {0} sendir henni minna. Veldu gæði til að reyna fulla mynd aftur.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Upplausn</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Rammar á sekúndu</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitahraði (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Merkjamál</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Sjálfvirkt</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Núna: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Skjár þessarar tölvu sýnir ekki HDR núna.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} sendir ekkert HDR núna. Skjárinn þar þarf að sýna HDR og merkjamálið þarf að vera HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skjár</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Mynd</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Öll</value></data>

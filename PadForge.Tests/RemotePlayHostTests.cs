@@ -69,6 +69,25 @@ namespace PadForge.Tests
         /// <summary>A device that waits for the user's answer gets none to its
         /// offer, and neither does one that was refused. Its session stays as it
         /// is, and no port is opened for it.</summary>
+        /// <summary>A viewer gets three pictures in a hundred more than the
+        /// display's rate at most (PicturePace). That has to be room for all that
+        /// the display draws, also where Windows cut its rate to a whole
+        /// number.</summary>
+        [Theory]
+        [InlineData(23.976, 24)]
+        [InlineData(29.97, 30)]
+        [InlineData(50, 50)]
+        [InlineData(59.94, 60)]
+        [InlineData(60.02, 60)]
+        [InlineData(143.86, 144)]
+        [InlineData(164.83, 164)]
+        [InlineData(0, 0)] // Windows did not say
+        public void ADisplaysRate_HasRoomForAllItDraws(double draws, int rate)
+        {
+            Assert.Equal(rate, RemotePlayDisplay.Whole((int)draws));
+            Assert.True(rate * 1.03 >= draws);
+        }
+
         [Fact]
         public void ADeviceThatMayNotWatch_GetsNoAnswer()
         {

@@ -4523,7 +4523,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions និង DependencyInjection.Abstractions ដែល MCP C# SDK ត្រូវបានបង្កើតលើ ដោយ Microsoft។</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>ឯកសារយោងការលេងពីចម្ងាយ</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>របៀបដែល «ការលេងពីចម្ងាយ» បញ្ជូនរូបភាព និងសំឡេង ទទួលការបញ្ចូល និងភ្ជាប់ ដែលអានពី Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) និង nICEr របស់វា (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) និង ZeroTier (MPL-2.0)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>របៀបដែល «ការលេងពីចម្ងាយ» បញ្ជូនរូបភាព និងសំឡេង ទទួលការបញ្ចូល និងភ្ជាប់ ដែលអានពី AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) និង nICEr របស់វា (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) និង ZeroTier (MPL-2.0)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>ការបញ្ចូលក្ដារចុច និងកណ្ដុរតាមឧបករណ៍នីមួយៗ។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5417,10 +5417,10 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>នាំចូលពីឯកសារ…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>នាំចូល EQ ប៉ារ៉ាម៉ែត្រ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>ជ្រើសរើសឯកសារ .txt ដែលបានទាញយកពី AutoEq។ នេះជាជម្រើសដែលត្រូវប្រើ៖ autoeq.app ផ្ដល់ឯកសារមួយឱ្យអ្នក មិនមែនអត្ថបទដែលអ្នកអាចចម្លងបានទេ។</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>សម្រាប់ការកែតម្រូវដែលត្រូវនឹងកាសរបស់អ្នក៖ បើក autoeq.app ជ្រើសរើសម៉ូដែលរបស់អ្នក ជ្រើស Custom Parametric Eq ហើយទាញយកវា រួចចុច «នាំចូលពីឯកសារ»។ ការទាញយក Graphic Eq គ្មានបន្ទាត់តម្រងទេ ហើយមិនអាចនាំចូលបានទេ។</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>សម្រាប់ការកែតម្រូវដែលត្រូវនឹងកាសរបស់អ្នក៖ បើក autoeq.app ជ្រើសរើសម៉ូដែលរបស់អ្នក ជ្រើស Custom Parametric Eq ហើយទាញយកវា រួចចុច «នាំចូលពីឯកសារ»។</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>បាននាំចូលក្រុមប្រេកង់ {0} ជាមួយអំភ្លីមុន {1:0.#} dB ពី {2}។</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>បាននាំចូលក្រុមប្រេកង់ {0} ជាមួយអំភ្លីមុន {1:0.#} dB ពី {2}។</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>គ្មានបន្ទាត់តម្រងនៅក្នុងប្រូហ្វាល់នោះទេ។ ការនាំចេញ Graphic Eq របស់ AutoEq មិនអាចអាននៅទីនេះបានទេ។ សូមទាញយក Custom Parametric Eq ជំនួសវិញ។ EQ បច្ចុប្បន្ននៅដដែល។</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>គ្មានបន្ទាត់តម្រងនៅក្នុងប្រូហ្វាល់នោះទេ។ EQ បច្ចុប្បន្ននៅដដែល។</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>គ្មានអ្វីត្រូវនាំចូលទេ។ EQ បច្ចុប្បន្ននៅដដែល។</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>មិនអាចអានឯកសារនោះបានទេ៖ {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ក្ដារតម្បៀតខ្ទាស់</value></data>
@@ -7511,13 +7511,29 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Watch_Display_Format" xml:space="preserve"><value>អេក្រង់ {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>សំឡេង</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>កម្រិតសំឡេង</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>ការកំណត់សំឡេង</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>ឆានែល</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>ស្តេរ៉េអូ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>ការកំណត់សម្រាប់ {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ការកំណត់ច្រើនទៀតនឹងបង្ហាញនៅទីនេះ ពេលកំពុងចាក់សំឡេង។</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>សម្រាប់សំឡេងស្តេរ៉េអូតាមកាស។ លាយសំឡេងបន្តិចពីឆានែលនីមួយៗចូលទៅក្នុងឆានែលម្ខាងទៀត ដូចសំឡេងពីឧបករណ៍បំពងសំឡេងដែលទៅដល់ត្រចៀកទាំងពីរ។</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>រក្សាសំឡេងឱ្យនៅក្រោមកម្រិតពិដាន ដើម្បីកុំឱ្យបែកសំឡេង ពេលក្រុមប្រេកង់ណាមួយត្រូវបានបង្កើន។</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>ការកំណត់រូបភាព</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>ចាកចេញពីពេញអេក្រង់</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>គុណភាព</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>ពន្យារតិចបំផុត</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>មានតុល្យភាព</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>រូបភាពល្អបំផុត</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>ផ្ទាល់ខ្លួន</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>កុំព្យូទ័រនេះតាមមិនទាន់ទេ ដូច្នេះ {0} ផ្ញើទិន្នន័យរូបភាពតិចជាងមុនមកវា។ ជ្រើសរើសគុណភាពមួយ ដើម្បីសាកល្បងរូបភាពពេញលេញម្ដងទៀត។</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>កម្រិតភាពច្បាស់</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>ស៊ុមក្នុងមួយវិនាទី</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>អត្រាប៊ីត (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>កូឌិក</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ស្វ័យប្រវត្តិ</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>ឥឡូវនេះ៖ {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>អេក្រង់របស់កុំព្យូទ័រនេះមិនបង្ហាញ HDR ទេឥឡូវនេះ។</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} មិនបញ្ជូន HDR ទេឥឡូវនេះ។ អេក្រង់របស់វាត្រូវតែបង្ហាញ HDR ហើយកូឌិកត្រូវតែជា HEVC។</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>អេក្រង់</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>រូបភាព</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>ទាំងមូល</value></data>

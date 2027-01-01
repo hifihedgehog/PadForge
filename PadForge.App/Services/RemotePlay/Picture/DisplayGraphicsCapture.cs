@@ -39,6 +39,11 @@ namespace PadForge.Services.RemotePlay.Picture
         private readonly AutoResetEvent _came = new(false);
         private readonly object _gate = new();
         private Direct3D11CaptureFrame _newest;
+        /// <summary>So many pixels the pictures since the last look drew anew, or
+        /// less than 0 where Windows does not say, and how many they
+        /// were.</summary>
+        private long _drawn;
+        private int _times;
         private volatile bool _closed;
         private bool _over;
         private nint _output, _factory;
@@ -47,6 +52,15 @@ namespace PadForge.Services.RemotePlay.Picture
         private bool _seen;
         private nint _cursor;
         private int _x, _y, _hotX, _hotY;
+
+        /// <summary>The pictures a second that Windows was told, and whether it
+        /// has to be.</summary>
+        private int _fps;
+        private readonly bool _paced;
+        /// <summary>Whether this Windows says what each picture drew. Windows 11
+        /// 24H2 began with it.</summary>
+        private readonly bool _saysWhat = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100)
+            && ApiInformation.IsPropertyPresent("Windows.Graphics.Capture.Direct3D11CaptureFrame", "DirtyRegions");
 
         /// <param name="reader">The device that does nothing else.</param>
         /// <param name="output">The display. This class keeps its own
@@ -77,9 +91,9 @@ namespace PadForge.Services.RemotePlay.Picture
                 _session = _pool.CreateCaptureSession(_item);
                 _pointer = WindowsCaptureGrabber.TurnOffBorderAndPointer(_session);
                 // Windows 11 24H2 brought the setting, and with it a limit of about 53 pictures a second for whoever leaves it alone.
-                if (OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100)
-                    && ApiInformation.IsPropertyPresent(WindowsCaptureGrabber.SessionClass, "MinUpdateInterval"))
-                    _session.MinUpdateInterval = TimeSpan.FromMilliseconds(4);
+                _paced = OperatingSystem.IsWindowsVersionAtLeast(10, 0, 26100)
+                    && ApiInformation.IsPropertyPresent(WindowsCaptureGrabber.SessionClass, "MinUpdateInterval");
+                Pace(0);
                 _pool.FrameArrived += Arrived;
                 _session.StartCapture();
             }
@@ -91,6 +105,18 @@ namespace PadForge.Services.RemotePlay.Picture
             }
         }
 
+        private void Pace(int fps)
+        {
+            _fps = fps;
+            if (_paced) _session.MinUpdateInterval = Interval(fps);
+        }
+
+        /// <summary>The least time between two pictures. Windows compares it only
+        /// when it draws. With one near a picture's own time every other picture
+        /// would be lost, so it is a quarter of that. Windows heeds none below a
+        /// millisecond.</summary>
+        internal static TimeSpan Interval(int fps) => TimeSpan.FromMilliseconds(Math.Clamp(250.0 / fps, 1, 4));
+
         /// <summary>On a thread of Windows'. A picture that nobody takes would
         /// keep its place in the pool, so the newest replaces the one that
         /// waits.</summary>
@@ -101,7 +127,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (_over) return;
                 try
                 {
-                    var frame = WindowsCaptureGrabber.Newest(pool.TryGetNextFrame);
+                    var frame = WindowsCaptureGrabber.Newest(() => Counted(pool.TryGetNextFrame()));
                     if (frame == null) return;
                     _newest?.Dispose();
                     _newest = frame;
@@ -111,8 +137,19 @@ namespace PadForge.Services.RemotePlay.Picture
             }
         }
 
+        /// <summary>A picture that nobody takes has drawn something too.</summary>
+        private Direct3D11CaptureFrame Counted(Direct3D11CaptureFrame frame)
+        {
+            if (frame == null) return null;
+            _times++;
+            if (!_saysWhat) _drawn = -1;
+            else foreach (var part in frame.DirtyRegions) _drawn += (long)part.Width * part.Height;
+            return frame;
+        }
+
         public ScreenGrabResult Look(int millis, DisplayPictures pictures)
         {
+            if (pictures.Fps != _fps) Pace(pictures.Fps);
             bool came, moved;
             int waited = 0;
             do
@@ -128,7 +165,9 @@ namespace PadForge.Services.RemotePlay.Picture
             if (!came) return moved ? ScreenGrabResult.Frame : ScreenGrabResult.NoChange;
 
             Direct3D11CaptureFrame frame;
-            lock (_gate) (frame, _newest) = (_newest, null);
+            long drawn;
+            int times;
+            lock (_gate) (frame, _newest, drawn, times, _drawn, _times) = (_newest, null, _drawn, _times, 0, 0);
             // The last look took this one, just before its signal.
             if (frame == null) return _closed ? ScreenGrabResult.Lost : moved ? ScreenGrabResult.Frame : ScreenGrabResult.NoChange;
             using (frame)
@@ -139,6 +178,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 if (texture == 0) return ScreenGrabResult.Lost;
                 try { pictures.Keep(texture, WindowsCaptureGrabber.IdentityRotation, _watch.SdrWhite); }
                 finally { Release(ref texture); }
+                pictures.Drew(drawn, times);
                 if (!moved) pictures.Time = frame.SystemRelativeTime.Ticks;
                 return ScreenGrabResult.Frame;
             }

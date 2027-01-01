@@ -3691,7 +3691,7 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ug DependencyInjection.Abstractions, nga gitukoran sa MCP C# SDK, gikan sa Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Mga reperensya sa Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon giunsa pagpadala sa Remote Play ang hulagway ug ang tingog, pagdawat sa input ug pagkonektar, gibasa gikan sa Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ug ang nICEr niini (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ug ZeroTier (MPL-2.0). Dokumentasyon lang, walay code nga gilakip.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon giunsa pagpadala sa Remote Play ang hulagway ug ang tingog, pagdawat sa input ug pagkonektar, gibasa gikan sa AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ug ang nICEr niini (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ug ZeroTier (MPL-2.0). Dokumentasyon lang, walay code nga gilakip.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input sa keyboard ug mouse matag device. Dokumentasyon lang, walay code nga gilakip.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -4534,10 +4534,10 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>I-import gikan sa file…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>I-import ang parametric EQ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Pilia ang .txt nga gi-download sa AutoEq. Kini ang gamiton: ang autoeq.app mohatag kanimo og file imbes nga text nga imong makopya.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Para sa koreksyon nga gipahiangay sa imong headphone: ablihi ang autoeq.app, pilia ang imong modelo, pilia ang Custom Parametric Eq ug i-download kini, dayon I-import gikan sa file. Ang Graphic Eq nga download walay filter line ug dili ma-import.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Para sa koreksyon nga gipahiangay sa imong headphone: ablihi ang autoeq.app, pilia ang imong modelo, pilia ang Custom Parametric Eq ug i-download kini, dayon I-import gikan sa file.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Na-import ang {0} ka band nga adunay {1:0.#} dB nga preamp gikan sa {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Na-import ang {0} ka band nga adunay {1:0.#} dB nga preamp gikan sa {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Walay filter line niana nga profile. Ang Graphic Eq export sa AutoEq dili mabasa dinhi. I-download hinuon ang Custom Parametric Eq. Wala mausab ang kasamtangang EQ.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Walay filter line niana nga profile. Wala mausab ang kasamtangang EQ.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Walay ma-import. Wala mausab ang kasamtangang EQ.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Dili mabasa kana nga file: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ang clipboard</value></data>
@@ -7173,13 +7173,29 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Tingog</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Mga setting sa tingog</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Mga channel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Mga setting para sa {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Dugang nga mga setting ang mogawas dinhi samtang adunay tingog nga nagpatokar.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Para sa stereo sa headphone. Isagol ang gamay sa matag channel ngadto sa pikas, sama sa pag-abot sa tingog sa speaker sa duha ka dalunggan.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Kuptan ang tingog ubos sa ceiling, aron walay distortion ang band nga gipakusgan.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Mga setting sa hulagway</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Gawas sa tibuok screen</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kalidad</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Labing gamay nga paglangan</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanse</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Labing maayo nga hulagway</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Pasadya</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Wala makaapas kini nga PC, busa mas gamay ang gipadala sa {0} niini. Pagpili og kalidad aron sulayan pag-usab ang bug-os nga hulagway.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolusyon</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frame kada segundo</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Awtomatiko</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Karon: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ang display niini nga PC wala magpakita og HDR karon.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Walay HDR nga gipadala ang {0} karon. Kinahanglan nga mopakita og HDR ang display niini, ug kinahanglan nga HEVC ang codec.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Hulagway</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tibuok</value></data>

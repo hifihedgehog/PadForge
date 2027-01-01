@@ -4,7 +4,9 @@ using System.Text.Json;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
+using PadForge.Services.RemotePlay.Picture;
 
 namespace PadForge.Services.RemotePlay
 {
@@ -117,9 +119,11 @@ namespace PadForge.Services.RemotePlay
                         else if (slot is not { } number || news.State != RemotePlayState.Allowed) talk.Say(words.ToJsonString());
                         else if (talk.OpenStream(number) is { } way)
                         {
+                            way.MostRate = QualityLimits.MostFps;
                             words["stream"] = way.Terms;
-                            // Until the other PC has heard this, it cannot open a packet.
-                            talk.Say(words.ToJsonString(), () => Start(way));
+                            // Until the other PC has heard this, it cannot open a packet. How long that takes tells how far it is.
+                            long said = MediaClock.Now;
+                            talk.Say(words.ToJsonString(), () => Start(way, MediaClock.Now - said));
                         }
                         // The talk is over, or 256 streams run. A PC that is allowed and gets no stream gives up by itself.
                         else talk.Say(words.ToJsonString());
@@ -136,14 +140,14 @@ namespace PadForge.Services.RemotePlay
 
             private void End(RemotePlayEnd why) => talk.End(link._words.Words(new RemotePlayNews(null, why, default)).ToJsonString());
 
-            private void Start(LinkStream way)
+            private void Start(LinkStream way, long length)
             {
                 _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, _wish.Value, linked: true);
                 way.RtcpArrived = _stream.Hear;
                 way.Input = _stream.Input;
                 if (!link._sessions.Show(_line, _stream)) { _stream.End(); return; }
                 // Its reports show the other PC that this one is there, before the first picture is.
-                _stream.Start();
+                _stream.Start(length);
             }
 
             /// <summary>Where a browser behind the other PC reaches this one:

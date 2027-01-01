@@ -63,12 +63,15 @@ namespace PadForge.Services.RemotePlay.Picture
             /// <summary>Why it did not open, or null.</summary>
             public Exception Refused;
             /// <summary>The picture at the viewer's size, before it becomes
-            /// NV12.</summary>
+            /// NV12 or P010.</summary>
             public nint Picture;
+            /// <summary>What an HDR stream says of the display's light
+            /// (<see cref="DisplayPictures.Light"/>).</summary>
+            public volatile byte[] Light;
             public readonly PictureRate Rate = new();
             /// <summary>For the last pictures the moment each one shows, and
             /// its share of the rate in bits.</summary>
-            public readonly (long Time, double Share)[] Given = new (long, double)[64];
+            public readonly (long Time, double Share, bool Fresh)[] Given = new (long, double, bool)[64];
             public long Number, LastGiven;
             /// <summary>The picture that has to be a key frame and has not come
             /// out yet, or 0.</summary>
@@ -78,9 +81,10 @@ namespace PadForge.Services.RemotePlay.Picture
         }
 
         /// <summary>What this viewer does without on one graphics card: its
-        /// encoders, HEVC, or HEVC's large pictures. An encoder that hangs the card
-        /// costs the device, and the next device is of the same card. So it goes by
-        /// the card.</summary>
+        /// encoders, HEVC, HEVC's large pictures, its 10 bits for HDR, or more than
+        /// 120 pictures a second. An encoder that hangs the card costs the device,
+        /// and the next device is of the same card. So it goes by the
+        /// card.</summary>
         private sealed class Left
         {
             /// <summary>The card's <see cref="StreamGpu.Luid"/>.</summary>
@@ -120,7 +124,10 @@ namespace PadForge.Services.RemotePlay.Picture
         private readonly PicturePace _pace = new();
         private readonly PictureLines _lines = new();
         private readonly Queue<long> _troubles = new();
-        private readonly Left _cardLeft = new(), _hevcLeft = new(), _largeLeft = new();
+        private readonly Left _cardLeft = new(), _hevcLeft = new(), _largeLeft = new(), _quickLeft = new(), _hdrLeft = new();
+        /// <summary>The card refused even the least. It is asked for everything
+        /// once more, because it may only have been full.</summary>
+        private bool _again;
         /// <summary>The card's encoders that this viewer let go of and that have
         /// not closed yet. After a refusal it waits for them until that
         /// moment.</summary>
@@ -135,7 +142,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private volatile bool _connected, _resting, _ended;
         private int _wantsWhole, _wishes;
         private Task<Encoding> _opening;
-        private long _openAt, _lastTime, _nextLines;
+        private long _openAt, _lastTime;
         private int _mostRate;
 
         /// <param name="profile">The first four digits of the H.264 profile the
@@ -217,6 +224,9 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>It waits for its encoder or its connection.</summary>
         public bool Starting => _opening != null || !_connected;
 
+        /// <summary>The most pictures a second it gets now.</summary>
+        public int Fps => _encoding?.Encoder.Plan.Fps ?? 0;
+
         /// <summary>No picture may leave before that moment.</summary>
         public long Due => _pace.Due;
 
@@ -235,21 +245,29 @@ namespace PadForge.Services.RemotePlay.Picture
             var e = _encoding;
             if (e == null || now < Need(change)) return;
             int fps = e.Encoder.Plan.Fps;
+            double often = _lines.Often(fps);
             // A picture that would only stand behind the last one is not made. The next one has more to show.
             long waits = (long)(_sender.Waiting * MediaClock.Second) - MediaClock.Second / fps;
+            if (_lines.WaitsForTheWay(_sender.Rate, now)) waits = Math.Max(waits, MediaClock.Millisecond);
             nint surface = waits > 0 ? 0 : e.Encoder.Next(now);
+            if (waits > 0) _lines.Held(now);
             if (surface == 0)
             {
-                _pace.Wait(now + Math.Max(waits, MediaClock.Millisecond));
+                _pace.Wait(waits, now);
                 return;
             }
 
-            int rate = e.Rate.Ask(_sender.Rate.Target, fps, e.Number == 0 ? 0 : now - e.LastGiven);
+            _lines.Went(now);
+            _sender.Rate.PictureTime = 1000 / often;
+            bool fresh = _pace.IsNew(looks);
+            int rate = e.Rate.Ask(fresh ? _sender.Rate.Target : _sender.Rate.TargetOnce, fps, e.Number == 0 ? 0 : now - e.LastGiven, fresh ? often : Math.Min(often, PicturePace.Saving));
             e.Encoder.SetRate(rate);
-            var (width, height) = (e.Encoder.Plan.Width, e.Encoder.Plan.Height);
-            pictures.Paint(e.Picture, width, height, _wish.Pointer);
-            pictures.Work.ToNv12(e.Picture, surface, width, height);
+            var (width, height, hdr) = (e.Encoder.Plan.Width, e.Encoder.Plan.Height, e.Encoder.Plan.Hdr);
+            pictures.Paint(e.Picture, width, height, _wish.Pointer, hdr);
+            if (hdr) pictures.Work.ToP010(e.Picture, surface, width, height);
+            else pictures.Work.ToNv12(e.Picture, surface, width, height);
             pictures.Gpu.Flush();
+            if (hdr) e.Light = pictures.Light;
 
             long number = e.Number + 1;
             bool whole = Interlocked.Exchange(ref _wantsWhole, 0) != 0;
@@ -257,11 +275,11 @@ namespace PadForge.Services.RemotePlay.Picture
             // So does this viewer's first one. The device may have watched another display until now, and seen a newer change there.
             long time = _lastTime != 0 && pictures.Time > now - PicturePace.Quiet ? pictures.Time : now;
             _lastTime = Math.Max(time, _lastTime + MediaClock.Millisecond);
-            e.Given[number % e.Given.Length] = (_lastTime, rate / (double)fps);
+            e.Given[number % e.Given.Length] = (_lastTime, rate / (double)fps, fresh);
             if (whole && number > 1 && e.WholeAsked == 0) Volatile.Write(ref e.WholeAsked, number);
-            e.Encoder.Submit(number, whole && number > 1, _pace.IsNew(looks), now);
+            e.Encoder.Submit(number, whole && number > 1, fresh, now);
             (e.Number, e.LastGiven) = (number, now);
-            _pace.Went(number, looks, whole, fps, now);
+            _pace.Went(number, looks, whole, often, width * height, now);
         }
 
         /// <summary>Sees to it that there is an encoder of the right codec and
@@ -285,7 +303,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 _opening = null;
                 Take(done.Result, pictures, now);
             }
-            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault) Broke(fault, _encoding.Codec, pictures, now);
+            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault) Broke(fault, _encoding.Wanted, false, pictures, now);
             if (_opening != null || now < _openAt) return;
             var wish = _wish;
             // The processor's encoder makes H.264 alone.
@@ -298,6 +316,7 @@ namespace PadForge.Services.RemotePlay.Picture
             if (_encoding is { } e && e.OnProcessor == processor && e.Encoder.Plan == wanted) return;
 
             var made = new Encoding { On = pictures.Gpu, OnProcessor = processor, Wanted = wanted, Beside = !processor && _closing.Count > 0 };
+            if (wanted.Hdr) PictureWork.PrepareToSendHdr();
             var share = pictures.Gpu.Share();
             int rate = _sender.Rate.Target;
             _opening = Task.Run(() =>
@@ -323,8 +342,9 @@ namespace PadForge.Services.RemotePlay.Picture
             {
                 Let(pictures);
                 _encoding = made; // before its picture, so that it is let go of when the card has no room for that
+                _again = false;
                 var plan = made.Encoder.Plan;
-                made.Picture = pictures.Gpu.Texture(plan.Width, plan.Height, FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws | StreamGpu.ShaderReads);
+                made.Picture = pictures.Gpu.Texture(plan.Width, plan.Height, plan.Hdr ? FORMAT_R16G16B16A16_FLOAT : FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws | StreamGpu.ShaderReads);
                 // It starts with a whole picture, also of a screen that stands still.
                 Volatile.Write(ref _wantsWhole, 1);
                 return;
@@ -337,20 +357,30 @@ namespace PadForge.Services.RemotePlay.Picture
                 _openAt = _closing.Count == 0 ? now : _closeBy;
                 return;
             }
-            if (hevc && !none)
+            // What not every card's encoder takes may be why it refused, and the same without it gets its try at once. When that is refused too, it was something else.
+            bool Without(Left left, bool had)
             {
-                // An older card's encoder for HEVC ends at a smaller picture, which gets its try at once. When that is refused too, it was not the size.
-                if (!PictureSize.MayBeRefused(made.Wanted)) _largeLeft.Forget();
-                else if (!made.Beside)
+                if (!had)
                 {
-                    _largeLeft.Leave(pictures.Gpu, false, now);
-                    return;
+                    if (!_again) left.Forget();
+                    return false;
                 }
+                if (made.Beside) return false;
+                left.Leave(pictures.Gpu, false, now);
+                return !_again; // the second time it goes without all of them, since the viewer waits for each try
             }
+            // An older card's encoder for HEVC has no 10 bits, or ends at a smaller picture. Some of either codec refuse more than 120 pictures a second.
+            if (hevc && !none && Without(_hdrLeft, made.Wanted.Hdr)) return;
+            if (!made.OnProcessor && !none && Without(_quickLeft, made.Wanted.Fps > QualityLimits.SureFps)) return;
+            if (hevc && !none && Without(_largeLeft, PictureSize.MayBeRefused(made.Wanted))) return;
             // An encoder that shows the picture without what was tried is not given up for another try.
             bool goesOn = hevc ? _wish.H264 != null && _encoding is { Codec: PictureCodec.H264 } : _encoding is { OnProcessor: true };
             if (!made.OnProcessor && (none || goesOn)) Leave(made.Codec, pictures.Gpu, none, now);
-            else Trouble(pictures, now, made.Codec, refused: true);
+            else
+            {
+                _again = true;
+                Trouble(pictures, now, made.Codec, refused: true);
+            }
         }
 
         /// <summary>What the viewer's encoder has to be now, or null when it
@@ -359,21 +389,26 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             if ((!processor && wish.Hevc is { } hevc && !_hevcLeft.On(pictures.Gpu, now) ? hevc : wish.H264) is not { } codec) return null;
             if (codec.Codec == PictureCodec.Hevc && _largeLeft.On(pictures.Gpu, now)) codec = PictureSize.Sure(codec);
-            var limits = processor ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
-            int fps = Math.Min(limits.Fps, wish.Fps);
+            var limits = processor ? QualityLimits.OnProcessor(wish.Quality, wish.Picked.Fps > 0) : QualityLimits.Of(wish.Quality);
+            int shown = Math.Min(limits.Fps, wish.Fps);
+            if (codec.Rate > 0) shown = Math.Min(shown, Math.Max(codec.Rate, 30));
+            int fps = pictures.Rate > 0 ? Math.Min(shown, pictures.Rate) : shown;
+            if (_quickLeft.On(pictures.Gpu, now)) fps = Math.Min(fps, QualityLimits.SureFps);
             (int Width, int Height) Size(int lines) => PictureSize.Fit(pictures.Width, pictures.Height, wish, Math.Min(limits.Lines, lines), codec);
             var full = Size(int.MaxValue);
-            int most = limits.RateOf(full, fps);
+            // Where the display draws fewer pictures than the viewer shows, each of them has more bits, up to the quality's own rate.
+            int most = wish.Picked.Bits > 0 ? wish.Picked.Bits
+                : Math.Max(limits.RateOf(full, fps), Math.Min(limits.Rate, limits.RateOf(full, Math.Min(shown, QualityLimits.SureFps))));
+            if (codec.Bits > 0) most = Math.Min(most, Math.Max(codec.Bits, 1_000_000));
             if (most != _mostRate) _sender.Rate.SetMost(_mostRate = most);
-            if (now >= _nextLines && _encoding is { } e)
+            double Each(int lines) => PictureLines.Least(Size(lines), 1, codec.Codec);
+            (_lines.PickedLines, _lines.PickedOften) = (wish.Picked.Lines > 0, wish.Picked.Fps > 0);
+            _lines.Follow(_sender.Rate, Math.Min(full.Width, full.Height), Each, fps, _encoding?.Rate, pictures.Motion, now);
+            var (width, height) = _lines.PickedLines ? full : Size(_lines.Most);
+            return new EncoderPlan(width, height, fps, most, _profile, codec.Codec)
             {
-                _nextLines = now + 100 * MediaClock.Millisecond;
-                // A game slower than the plan has more bits for each picture. Under 60 the network may be what holds them up.
-                int often = Math.Min(fps, Math.Max(60, (int)e.Rate.Often(now)));
-                _lines.Look(Math.Min(full.Width, full.Height), lines => PictureLines.Least(Size(lines), often, codec.Codec), _sender.Rate.Target, e.Rate.Lately(now), e.Rate.Over, now);
-            }
-            var (width, height) = Size(_lines.Most);
-            return new EncoderPlan(width, height, fps, most, _profile, codec.Codec);
+                Hdr = codec is { Codec: PictureCodec.Hevc, Hdr: true } && pictures.Hdr && HardwareEncoder.Takes10Bits(pictures.Gpu.Card) && !_hdrLeft.On(pictures.Gpu, now),
+            };
         }
 
         /// <summary>An encoder was on a device that has ended, or was being opened
@@ -381,22 +416,33 @@ namespace PadForge.Services.RemotePlay.Picture
         /// on that card, the encoder has failed.</summary>
         private void CountHang(Encoding e, DisplayPictures pictures, long now)
         {
-            if (!e.OnProcessor && e.On.Hung && e.On.Luid == pictures.Gpu.Luid) Broke(e.Wanted.Format + " hung the graphics card", e.Codec, pictures, now);
+            if (!e.OnProcessor && e.On.Hung && e.On.Luid == pictures.Gpu.Luid) Broke(e.Wanted.Format + " hung the graphics card", e.Wanted, true, pictures, now);
         }
 
-        /// <summary>An encoder failed at its work. A viewer that also takes H.264
-        /// goes on without HEVC at once.</summary>
-        private void Broke(string why, PictureCodec codec, DisplayPictures pictures, long now)
+        /// <summary>An encoder failed at its work. Under a plan of more than 120
+        /// pictures a second that is the likeliest reason, and the same codec goes
+        /// on at 120. Else HDR goes on in 8 bits. Else a viewer that also takes
+        /// H.264 goes on without HEVC at once. After a hang it does without all of
+        /// them, since a game may not live through a second one.</summary>
+        private void Broke(string why, EncoderPlan plan, bool hung, DisplayPictures pictures, long now)
         {
             SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + why);
-            if (codec == PictureCodec.Hevc && _wish.H264 != null)
+            bool quick = plan.Fps > QualityLimits.SureFps, hdr = plan.Hdr && (!quick || hung);
+            if (quick) _quickLeft.Fail(pictures.Gpu, now);
+            if (hdr) _hdrLeft.Fail(pictures.Gpu, now);
+            if ((quick || hdr) && !hung)
+            {
+                Let(pictures);
+                _openAt = now;
+            }
+            else if (plan.Codec == PictureCodec.Hevc && _wish.H264 != null)
             {
                 Let(pictures);
                 _hevcLeft.Fail(pictures.Gpu, now);
                 _openAt = now; // also when the next one for HEVC was to wait
                 _troubles.Clear(); // they were HEVC's
             }
-            else Trouble(pictures, now, codec, refused: false);
+            else Trouble(pictures, now, plan.Codec, refused: false);
         }
 
         /// <summary>An encoder failed or did not open. The card lets a program
@@ -412,7 +458,11 @@ namespace PadForge.Services.RemotePlay.Picture
             _openAt = now + _troubles.Count * 100 * MediaClock.Millisecond;
             if (refused && _closing.Count > 0) _openAt = Math.Max(_openAt, _closeBy);
             if (_troubles.Count < MostTroubles) return;
-            if (_wish.H264 != null && !LeftFor(codec).On(pictures.Gpu, now)) Leave(codec, pictures.Gpu, false, now);
+            if (_wish.H264 != null && !LeftFor(codec).On(pictures.Gpu, now))
+            {
+                Leave(codec, pictures.Gpu, false, now);
+                if (refused) _quickLeft.Forget(); // the next one may take it
+            }
             else Fail();
         }
 
@@ -436,6 +486,7 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             LeftFor(codec).Leave(gpu, none, now);
             _openAt = now;
+            _again = false;
             _troubles.Clear();
         }
 
@@ -478,16 +529,16 @@ namespace PadForge.Services.RemotePlay.Picture
             lock (_sending)
             {
                 if (from != _encoding || _ended) return;
-                var (time, share) = from.Given[number % from.Given.Length];
+                var (time, share, fresh) = from.Given[number % from.Given.Length];
                 bool hevc = from.Codec == PictureCodec.Hevc, whole = hevc ? HevcHeaders.StartWith(bytes) : H264Headers.StartWith(bytes);
-                if (whole) bytes = hevc ? HevcHeaders.Complete(bytes) : H264Headers.Complete(bytes);
+                if (whole) bytes = hevc ? HevcHeaders.Complete(bytes, from.Wanted.Hdr ? from.Light : null) : H264Headers.Complete(bytes);
                 if (Volatile.Read(ref from.WholeAsked) is > 0 and var asked && number >= asked)
                 {
                     if (whole) Volatile.Write(ref from.WholeAsked, 0);
                     else if (number - asked >= LatestWhole) from.Fault = "it makes no key frame";
                 }
-                _sender.SendVideo(bytes, time, from.Codec);
-                from.Rate.CameOut(bytes.Length * 8, share, MediaClock.Now);
+                _sender.SendVideo(bytes, time, from.Codec, !fresh && !whole);
+                from.Rate.CameOut(bytes.Length * 8, share, MediaClock.Now, whole, fresh);
                 _pace.CameOut(number, bytes.Length * 8, share);
             }
         }

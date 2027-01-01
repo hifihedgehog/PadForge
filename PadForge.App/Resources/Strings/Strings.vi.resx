@@ -4933,7 +4933,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions và DependencyInjection.Abstractions, nền tảng mà MCP C# SDK được xây dựng trên đó, bởi Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Tài liệu tham chiếu Chơi từ xa</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cách Chơi từ xa gửi hình ảnh và âm thanh, nhận thao tác điều khiển và kết nối, được đọc từ Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) cùng nICEr (BSD-3-Clause) của nó, Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) và ZeroTier (MPL-2.0). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cách Chơi từ xa gửi hình ảnh và âm thanh, nhận thao tác điều khiển và kết nối, được đọc từ AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) cùng nICEr (BSD-3-Clause) của nó, Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) và ZeroTier (MPL-2.0). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Đầu vào bàn phím và chuột theo từng thiết bị. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Nhập từ tệp…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Nhập EQ tham số</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Chọn tệp .txt mà AutoEq đã tải xuống. Đây là cách nên dùng: autoeq.app đưa cho bạn một tệp chứ không phải văn bản để sao chép.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Để có bản hiệu chỉnh khớp với tai nghe của bạn: mở autoeq.app, chọn mẫu tai nghe, chọn Custom Parametric Eq rồi tải xuống, sau đó dùng Nhập từ tệp. Bản tải Graphic Eq không có các dòng bộ lọc nên sẽ không nhập được.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Để có bản hiệu chỉnh khớp với tai nghe của bạn: mở autoeq.app, chọn mẫu tai nghe, chọn Custom Parametric Eq rồi tải xuống, sau đó dùng Nhập từ tệp.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Đã nhập {0} dải với mức tiền khuếch đại {1:0.#} dB từ {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Đã nhập {0} dải với mức tiền khuếch đại {1:0.#} dB từ {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Hồ sơ đó không có dòng bộ lọc nào. Bản xuất Graphic Eq của AutoEq không đọc được ở đây. Hãy tải bản Custom Parametric Eq thay thế. EQ hiện tại không thay đổi.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Hồ sơ đó không có dòng bộ lọc nào. EQ hiện tại không thay đổi.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Không có gì để nhập. EQ hiện tại không thay đổi.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Không đọc được tệp đó: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>bảng nhớ tạm</value></data>
@@ -7640,13 +7640,29 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Watch_Display_Format" xml:space="preserve"><value>Màn hình hiển thị {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Âm thanh</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Âm lượng</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Cài đặt âm thanh</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Số kênh</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Cài đặt cho {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Thêm cài đặt sẽ hiện ở đây khi có âm thanh đang phát.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Dành cho âm thanh stereo nghe qua tai nghe. Trộn một chút của mỗi kênh vào kênh kia, giống cách loa đến được cả hai tai.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Giữ âm thanh dưới mức trần để dải được tăng không bị méo tiếng.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Cài đặt hình ảnh</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Thoát toàn màn hình</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Chất lượng</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Trễ ít nhất</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Cân bằng</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Hình ảnh đẹp nhất</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Tùy chỉnh</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC này không theo kịp nên {0} đang gửi ít hơn. Chọn một mức chất lượng để thử lại hình ảnh đầy đủ.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Độ phân giải</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Số khung hình/giây</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Tốc độ bit (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Tự động</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Hiện tại: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Màn hình hiển thị của PC này hiện không hiển thị HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} hiện không gửi HDR. Màn hình hiển thị của máy đó phải đang hiển thị HDR và codec phải là HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Màn hình hiển thị</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Hình ảnh</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Toàn bộ</value></data>

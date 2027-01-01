@@ -145,9 +145,10 @@ namespace PadForge.Tests
             private readonly uint _startStamp;
             internal readonly MediaSender Sender;
 
-            internal Viewer()
+            /// <param name="rate">What its line carries.</param>
+            internal Viewer(int rate = 8_000_000)
             {
-                Sender = new MediaSender(this, Plan(111), new RateControl(8_000_000, 8_000_000));
+                Sender = new MediaSender(this, Plan(111), new RateControl(rate, rate));
                 // A packet of a known moment tells which moment each later timestamp stands for.
                 Sender.SendAudio(new byte[1], _start);
                 _startStamp = _heard[0].Stamp;
@@ -171,13 +172,13 @@ namespace PadForge.Tests
 
             /// <summary>Each packet's effective value after the decoder. The
             /// noise has 0.29 before it.</summary>
-            internal List<double> Loudness()
+            internal List<double> Loudness(int samples = RtpOpus.FrameSamples)
             {
                 var decoder = OpusCodecFactory.CreateDecoder(RtpOpus.SampleRate, RtpOpus.Channels);
-                var pcm = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
+                var pcm = new float[samples * RtpOpus.Channels];
                 return [.. Heard.Select(h =>
                 {
-                    Assert.Equal(RtpOpus.FrameSamples, decoder.Decode(h.Opus, pcm, RtpOpus.FrameSamples));
+                    Assert.Equal(samples, decoder.Decode(h.Opus, pcm, samples));
                     return Math.Sqrt(pcm.Sum(s => s * s) / pcm.Length);
                 })];
             }
@@ -194,6 +195,32 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
         //  One capture
         // ─────────────────────────────────────────────
+
+        /// <summary>A viewer on a thin line gets 40 ms in each packet, and the one
+        /// beside it on a good line 10 ms, from the same capture.</summary>
+        [Theory]
+        [InlineData(SoundKind.Thin)]
+        [InlineData(SoundKind.ThinJoined)]
+        public void AThinLine_HasItsOwnKindOfSound(SoundKind kind)
+        {
+            var ears = new List<Ear>();
+            var sound = new PcSound(() => { var ear = new Ear(); lock (ears) ears.Add(ear); return ear; });
+            using Viewer good = new(), thin = new(500_000);
+            good.Sender.Hears(true, kind);
+            thin.Sender.Hears(true, kind);
+            Assert.Equal((SoundKind.Full, kind), (good.Sender.Sound, thin.Sender.Sound));
+            sound.Listen(good.Sender, true);
+            sound.Listen(thin.Sender, true);
+            thin.Hears(10);
+            sound.Listen(good.Sender, false);
+            sound.Listen(thin.Sender, false);
+            Assert.Single(ears);
+            Until(() => ears[0].Closed);
+            Assert.Equal(new uint[] { 1920 }, thin.Heard.Zip(thin.Heard.Skip(1), (a, b) => b.Stamp - a.Stamp).Distinct());
+            Assert.Equal(new uint[] { 480 }, good.Heard.Zip(good.Heard.Skip(1), (a, b) => b.Stamp - a.Stamp).Distinct());
+            Assert.All(good.Loudness().Skip(2), loud => Assert.InRange(loud, 0.2, 0.4));
+            Assert.All(thin.Loudness(1920).Skip(2), loud => Assert.InRange(loud, 0.1, 0.4));     // few bits for noise
+        }
 
         /// <summary>The PC is heard once, however many people listen. Each gets
         /// the same packets from the moment they ask. The capture is closed with
@@ -344,7 +371,7 @@ namespace PadForge.Tests
             sound.Listen(viewer.Sender, true);
             viewer.Hears(10);
             ears[0].Broken = true;
-            Until(() => ears[0].Closed && ears.Count == 2);
+            Until(() => { lock (ears) return ears[0].Closed && ears.Count == 2; });
             viewer.Hears(viewer.Heard.Count + 20);
             sound.Listen(viewer.Sender, false);
             Until(() => ears[1].Closed);
@@ -854,9 +881,10 @@ namespace PadForge.Tests
             RemotePlayStream Stream(int audio) => new(host, viewer, () => { }, Plan(audio), "640c", new LinkStreamWish(0, 1920, 1080, 60));
             void Runs(int opened, bool on)
             {
-                Until(() => ears.Count == opened && ears[^1].Closed != on);
+                (int, bool) Now() { lock (ears) return (ears.Count, ears is [.., { Closed: false }]); }
+                Until(() => Now() == (opened, on));
                 Thread.Sleep(40);
-                Assert.Equal((opened, on), (ears.Count, !ears[^1].Closed));
+                Assert.Equal((opened, on), Now());
             }
 
             // An offer that asks for no sound.
@@ -889,6 +917,27 @@ namespace PadForge.Tests
             stream.Rest(false);
             Runs(3, false);
             mute.End();
+        }
+
+        /// <summary>On a far way that nobody knows yet the sound begins thin, and
+        /// each viewer gets the kind it can take. A linked PC says how many frames it
+        /// takes in one packet, and one with an older PadForge says nothing, which
+        /// stands for one.</summary>
+        [Theory]
+        [InlineData(false, 1, SoundKind.Thin)]
+        [InlineData(true, 1, SoundKind.ThinSingle)]
+        [InlineData(true, 3, SoundKind.ThinSingle)]
+        [InlineData(true, 4, SoundKind.ThinJoined)]
+        public void TheThinSound_IsTheKindThatTheViewerTakes(bool linked, int frames, SoundKind kind)
+        {
+            var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => [], (_, _) => { }, new PcSound(() => new Ear()));
+            using var viewer = new Viewer();
+            var stream = new RemotePlayStream(host, viewer, () => { }, Plan(111), "640c", new LinkStreamWish(0, 1920, 1080, 60) { SoundFrames = frames }, linked);
+            stream.See(new RemotePlayView());
+            stream.Start(200 * MediaClock.Millisecond);
+            var sender = (MediaSender)typeof(RemotePlayStream).GetField("_sender", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(stream);
+            Assert.Equal(kind, sender.Sound);
+            stream.End();
         }
     }
 }

@@ -4522,7 +4522,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions და DependencyInjection.Abstractions, რომლებზეც MCP C# SDK არის აგებული, ავტორი Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>დისტანციური თამაშის წყაროები</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>როგორ აგზავნის „დისტანციური თამაში“ სურათსა და ხმას, იღებს შეყვანას და ამყარებს კავშირს, წაკითხულია შემდეგი წყაროებიდან: Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) და მისი nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) და ZeroTier (MPL-2.0). მხოლოდ დოკუმენტაცია, კოდი არ შედის.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>როგორ აგზავნის „დისტანციური თამაში“ სურათსა და ხმას, იღებს შეყვანას და ამყარებს კავშირს, წაკითხულია შემდეგი წყაროებიდან: AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) და მისი nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) და ZeroTier (MPL-2.0). მხოლოდ დოკუმენტაცია, კოდი არ შედის.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>კლავიატურისა და მაუსის შეყვანა თითოეული მოწყობილობისთვის ცალ-ცალკე. მხოლოდ დოკუმენტაცია, კოდი არ შედის პროგრამაში.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5418,10 +5418,10 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>იმპორტი ფაილიდან…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>პარამეტრული EQ-ის იმპორტი</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>აირჩიეთ AutoEq-დან ჩამოტვირთული .txt ფაილი. სწორედ ეს გამოიყენეთ: autoeq.app გაძლევთ ფაილს და არა დასაკოპირებელ ტექსტს.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>თქვენს ყურსასმენზე მორგებული კორექციისთვის: გახსენით autoeq.app, აირჩიეთ თქვენი მოდელი, აირჩიეთ Custom Parametric Eq და ჩამოტვირთეთ, შემდეგ იმპორტი ფაილიდან. Graphic Eq-ის ჩამოტვირთვას ფილტრის ხაზები არ აქვს და ვერ დაიმპორტდება.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>თქვენს ყურსასმენზე მორგებული კორექციისთვის: გახსენით autoeq.app, აირჩიეთ თქვენი მოდელი, აირჩიეთ Custom Parametric Eq და ჩამოტვირთეთ, შემდეგ იმპორტი ფაილიდან.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>დაიმპორტდა {0} ზოლი {1:0.#} dB პრეამპით, წყარო: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>დაიმპორტდა {0} ზოლი {1:0.#} dB პრეამპით, წყარო: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ამ პროფილში ფილტრის ხაზები არ არის. AutoEq-ის Graphic Eq ექსპორტი აქ ვერ იკითხება. ჩამოტვირთეთ ამის ნაცვლად Custom Parametric Eq. მიმდინარე EQ უცვლელია.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>ამ პროფილში ფილტრის ხაზები არ არის. მიმდინარე EQ უცვლელია.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>დასაიმპორტებელი არაფერია. მიმდინარე EQ უცვლელია.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>ფაილის წაკითხვა ვერ მოხერხდა: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ბუფერი</value></data>
@@ -7507,13 +7507,29 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Watch_Display_Format" xml:space="preserve"><value>ეკრანი {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>ხმა</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>ხმის სიმძლავრე</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>ხმის პარამეტრები</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>არხები</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>სტერეო</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>პარამეტრები: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ხმის დაკვრისას აქ მეტი პარამეტრი გამოჩნდება.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>ყურსასმენით სტერეო ხმის მოსასმენად. ყოველი არხის მცირე ნაწილს ურევს მეორე არხში, როგორც დინამიკების ხმა აღწევს ორივე ყურს.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>აჩერებს ხმას ჭერის ქვემოთ, რომ ამაღლებული ზოლი არ დამახინჯდეს.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>გამოსახულების პარამეტრები</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>სრული ეკრანიდან გასვლა</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>ხარისხი</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>მინიმალური დაყოვნება</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>დაბალანსებული</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>საუკეთესო გამოსახულება</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>საკუთარი</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ეს კომპიუტერი ვერ ასწრებდა, ამიტომ კომპიუტერი {0} მას ნაკლებს უგზავნის. სრული გამოსახულების ხელახლა საცდელად აირჩიეთ ხარისხი.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>გარჩევადობა</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>კადრები წამში</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>ბიტრეიტი (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>კოდეკი</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ავტომატური</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>ახლა: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>ამ კომპიუტერის ეკრანზე ახლა HDR არ ჩანს.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>კომპიუტერი {0} ახლა HDR სიგნალს არ აგზავნის. მის ეკრანზე HDR უნდა იყოს ჩართული, კოდეკი კი უნდა იყოს HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>ეკრანი</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>გამოსახულება</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>მთლიანი</value></data>

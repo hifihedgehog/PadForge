@@ -21,7 +21,7 @@ namespace PadForge.Tests
     /// The encoders and the display are stand-ins here, and the drawing runs on
     /// Windows' own software renderer.
     /// </summary>
-    public class RemotePlayViewerTests
+    public partial class RemotePlayViewerTests
     {
         private const long Second = MediaClock.Second, Millisecond = MediaClock.Millisecond;
         private const int Long = 10_000; // ms, for what takes a few of them
@@ -153,7 +153,7 @@ namespace PadForge.Tests
         {
             private static readonly byte[] s_whole = Convert.FromHexString("000000010910" + "000000016764002AAC2B403C0113F2E02D4040405000003E80001D4C00F1C2AA" + "0000000168EE3CB0" + "00000165B8047F8D"),
                 s_part = Convert.FromHexString("00000001419A2470");
-            private nint _texture = gpu.Texture(640, 360, StreamGpu.FormatNv12, StreamGpu.ShaderDraws);
+            private nint _texture = gpu.Texture(640, 360, plan.Hdr ? StreamGpu.FormatP010 : StreamGpu.FormatNv12, StreamGpu.ShaderDraws);
 
             public int Took, Closed;
             public bool Gone => Closed > 0 && !maker.Lingers(this);
@@ -202,6 +202,9 @@ namespace PadForge.Tests
             public Func<bool, Exception> Refuses = _ => null;
             /// <summary>The same for HEVC, which only the card has.</summary>
             public Func<EncoderPlan, Exception> NoHevc = _ => null;
+            /// <summary>The same for either codec, by what the encoder would be
+            /// for.</summary>
+            public Func<EncoderPlan, Exception> Minds = _ => null;
             public Func<Coder, bool> Breaks = _ => false;
             /// <summary>Whether one that was let go of has not closed yet, so the
             /// card still counts it.</summary>
@@ -215,6 +218,9 @@ namespace PadForge.Tests
             /// <summary>The width that each try was for.</summary>
             public IEnumerable<int> Widths => Plans.Select(plan => plan.Width);
 
+            /// <summary>And the pictures a second.</summary>
+            public IEnumerable<int> Rates => Plans.Select(plan => plan.Fps);
+
             /// <summary>The card has room for so many of them.</summary>
             public void HasRoomFor(int encoders)
                 => NoHevc = _ => Made.Count(coder => !coder.Gone) >= encoders ? new InvalidOperationException("SetOutputType 0xC00D6D76") : null;
@@ -224,7 +230,7 @@ namespace PadForge.Tests
                 Plans.Enqueue(plan);
                 Tries.Enqueue(processor);
                 Go.Wait();
-                if ((plan.Codec == PictureCodec.Hevc ? NoHevc(plan) : Refuses(processor)) is { } why)
+                if ((Minds(plan) ?? (plan.Codec == PictureCodec.Hevc ? NoHevc(plan) : Refuses(processor))) is { } why)
                 {
                     gpu.Dispose();
                     throw why;
@@ -448,17 +454,18 @@ namespace PadForge.Tests
 
         /// <summary>On a line of 8 Mbit/s a game at 30 pictures a second keeps
         /// its 1080 lines, also for a viewer that takes 120. A game at 120 gets
-        /// 720 there. One whose pictures come slower than 30 times counts as one
-        /// at 60, since the network may be what holds them up. HEVC needs fewer
-        /// bits, so it keeps its lines on a line where H.264 loses
-        /// them.</summary>
+        /// 720 there. What counts is how often the display draws something new, so
+        /// one at 30 keeps them on 3 Mbit/s too. HEVC needs fewer bits, so it keeps
+        /// its lines on a line where H.264 loses them.</summary>
         [Theory]
         [InlineData(PictureCodec.H264, 30, 8_000_000, 1080)]
         [InlineData(PictureCodec.H264, 24, 6_000_000, 1080)]
         [InlineData(PictureCodec.H264, 60, 8_000_000, 1080)]
         [InlineData(PictureCodec.H264, 120, 8_000_000, 720)]
-        [InlineData(PictureCodec.H264, 30, 5_000_000, 720)]
-        [InlineData(PictureCodec.Hevc, 30, 5_000_000, 1080)]
+        [InlineData(PictureCodec.H264, 60, 5_000_000, 1080)]                          // a tenth too little is borne
+        [InlineData(PictureCodec.H264, 60, 4_000_000, 720)]
+        [InlineData(PictureCodec.Hevc, 60, 4_000_000, 1080)]
+        [InlineData(PictureCodec.H264, 30, 3_000_000, 1080)]
         public void TheLines_GoByThePicturesThatCome(PictureCodec codec, int often, int line, int lines)
         {
             using var rig = new Rig();
@@ -477,9 +484,41 @@ namespace PadForge.Tests
             for (int i = 0; i < 10 * often; i++, time += Second / often)
             {
                 rate.CameOut(line / often, line / often, time);
+                rig.Pictures.Motion.Drew(1, 1, time);
                 now = plan(rig.Pictures, viewer.Wish, false, time);
             }
             Assert.Equal((codec, 120, lines), (now.Codec, now.Fps, now.Height));
+        }
+
+        /// <summary>Over a far way the next picture waits until the first one has
+        /// told what the way carries. A thin line then gets the lines it has enough
+        /// for, and any other one keeps them all.</summary>
+        /// <param name="mbit">What the way carries.</param>
+        [Theory]
+        [InlineData(100, 360)]
+        [InlineData(0.3, 240)]
+        public void OverAFarWay_TheFirstPictureTellsOfTheRest(double mbit, int lines)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            var way = ((MediaSender)Get(viewer, "_sender")).Rate;
+            way.Expect(200 * Millisecond);
+            rig.Until(() => maker.Shows != null);
+            var first = maker.Shows;
+            viewer.WantWhole();
+            for (long end = MediaClock.Now + 300 * Millisecond; MediaClock.Now < end;) rig.Turn();
+            Assert.Equal((360, 1), (first.Plan.Height, first.Took));
+
+            var came = new List<PacketArrival>();
+            long now = MediaClock.Now;
+            for (ushort i = 0; i < 12; i++)
+            {
+                way.OnSent((ushort)(5000 + i), 1200, false, now);
+                came.Add(new((ushort)(5000 + i), true, (uint)((now + (long)((100 + i * 1258 * 8 / (mbit * 1000)) * Millisecond)) / 2500)));
+            }
+            way.OnArrivals(came, now + 200 * Millisecond);
+            rig.Until(() => maker.Shows is { } shows && shows.Plan.Height == lines && (shows != first || shows.Took > 1));
         }
 
         // ─────────────────────────────────────────────
@@ -918,6 +957,246 @@ namespace PadForge.Tests
             Assert.Equal(width, maker.Shows.Plan.Width);
         }
 
+        /// <summary>A viewer whose screen shows more than 120 pictures a second
+        /// gets them in the best quality and in the quickest one. The balanced one
+        /// ends at 60.</summary>
+        [Theory]
+        [InlineData(RemotePlayQuality.Best, 240, 240)]
+        [InlineData(RemotePlayQuality.Fastest, 165, 165)]
+        [InlineData(RemotePlayQuality.Balanced, 240, 60)]
+        public void AQuickScreen_GetsItsPictures(RemotePlayQuality quality, int asked, int given)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            viewer.Wish = viewer.Wish with { Quality = quality, Fps = asked };
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(given, maker.Shows.Plan.Fps);
+        }
+
+        /// <summary>A PC whose display shows 60 pictures a second has no more to
+        /// give. A viewer that shows more of them has the bits that 120 would have,
+        /// so each picture has more. A display that does not say its rate sets no
+        /// limit.</summary>
+        /// <param name="asked">Pictures a second that the viewer shows.</param>
+        /// <param name="bitsFor">So many of them its bits are for.</param>
+        [Theory]
+        [InlineData(RemotePlayQuality.Best, 240, 60, 60, 120)]
+        [InlineData(RemotePlayQuality.Best, 240, 144, 144, 144)]
+        [InlineData(RemotePlayQuality.Best, 240, 360, 240, 240)]
+        [InlineData(RemotePlayQuality.Best, 240, 0, 240, 240)]
+        [InlineData(RemotePlayQuality.Best, 60, 60, 60, 60)]
+        [InlineData(RemotePlayQuality.Fastest, 120, 60, 60, 120)]
+        [InlineData(RemotePlayQuality.Balanced, 120, 30, 30, 60)]
+        public void NobodyGetsMorePictures_ThanThePcsDisplayShows(RemotePlayQuality quality, int asked, int shows, int given, int bitsFor)
+        {
+            using var rig = new Rig();
+            Put(rig.Pictures, "Rate", shows);
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            viewer.Wish = viewer.Wish with { Quality = quality, Fps = asked };
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal((given, QualityLimits.Of(quality).RateOf((640, 360), bitsFor)), (maker.Shows.Plan.Fps, maker.Shows.Plan.MostRate));
+        }
+
+        /// <summary>The numbers that were picked by hand are the encoder's, as far as
+        /// the PC's display and the viewer's decoder go.</summary>
+        [Theory]
+        [InlineData(240, 15, 300, 0, 426, 240, 15, 300_000)]
+        [InlineData(180, 480, 400_000, 0, 320, 180, 480, 400_000_000)]
+        [InlineData(8640, 1000, 1_000_000, 0, 640, 360, 500, 1_000_000_000)]
+        [InlineData(0, 0, 100, 0, 640, 360, 240, 100_000)]
+        [InlineData(0, 480, 300_000, 200_000_000, 640, 360, 480, 200_000_000)]
+        public void APictureMadeByHand_IsMadeSo(int lines, int frames, int kbit, int decodes, int width, int height, int fps, int bits)
+        {
+            using var rig = new Rig();
+            Put(rig.Pictures, "Rate", 500);
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            viewer.Wish = StreamWish.Of(new RemotePlayView { Custom = true, Lines = lines, Frames = frames, Kbit = kbit },
+                new LinkStreamWish(0, 1920, 1080, 240) { Codecs = [new LinkCodec(PictureCodec.H264, 4096, 2304) { Bits = decodes }] }, true);
+            rig.Until(() => maker.Shows != null);
+            var plan = maker.Shows.Plan;
+            Assert.Equal((width, height, fps, bits), (plan.Width, plan.Height, plan.Fps, plan.MostRate));
+        }
+
+        /// <summary>Without an encoder in the card the processor makes up to 60
+        /// pictures a second of 1080 lines for whoever picks them, and 30 for
+        /// whoever leaves that open.</summary>
+        [Theory]
+        [InlineData(0, 30)]
+        [InlineData(24, 24)]
+        [InlineData(144, 60)]
+        public void APictureMadeByHandOnTheProcessor_HasItsLimits(int frames, int given)
+        {
+            using var rig = new Rig();
+            var maker = new Maker { Refuses = processor => processor ? null : new NotSupportedException("none") };
+            var viewer = rig.Watch(maker);
+            viewer.Wish = StreamWish.Of(new RemotePlayView { Custom = true, Frames = frames }, new LinkStreamWish(0, 1920, 1080, 240), true);
+            rig.Until(() => maker.Shows is { OnProcessor: true });
+            Assert.Equal(given, maker.Shows.Plan.Fps);
+        }
+
+        /// <summary>A viewer can say how many pictures and how many bits a second
+        /// its decoder keeps up with, where that is less than its screen
+        /// shows.</summary>
+        [Theory]
+        [InlineData(0, 0, 240, 22_118_400)]
+        [InlineData(72, 0, 72, 6_635_520)]
+        [InlineData(0, 5_000_000, 240, 5_000_000)]
+        [InlineData(300, 80_000_000, 240, 22_118_400)]
+        [InlineData(1, 1, 30, 1_000_000)]
+        public void ADecodersLimits_AreKept(int rate, int bits, int fps, int most)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240, H264 = viewer.Wish.H264.Value with { Rate = rate, Bits = bits } };
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal((fps, most), (maker.Shows.Plan.Fps, maker.Shows.Plan.MostRate));
+        }
+
+        /// <summary>Each codec has its own limits.</summary>
+        [Fact]
+        public void TheLimitsOfOneCodec_SayNothingOfTheOther()
+        {
+            using var rig = new Rig();
+            var maker = new Maker { NoHevc = _ => new NotSupportedException("none") };
+            var viewer = rig.Watch(maker, hevc: true);
+            viewer.Wish = viewer.Wish with
+            {
+                Quality = RemotePlayQuality.Best, Fps = 240,
+                Hevc = viewer.Wish.Hevc.Value with { Rate = 144, Bits = 5_000_000 }, H264 = viewer.Wish.H264.Value with { Rate = 72, Bits = 2_000_000 },
+            };
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(new[] { (PictureCodec.Hevc, 144, 5_000_000), (PictureCodec.H264, 72, 2_000_000) }, maker.Plans.Select(plan => (plan.Codec, plan.Fps, plan.MostRate)));
+        }
+
+        /// <summary>The display is read as often as the quickest of its viewers
+        /// needs.</summary>
+        [Fact]
+        public void TheQuickestViewer_SetsTheCapturesPace()
+        {
+            using var rig = new Rig();
+            Maker slow = new(), quick = new();
+            rig.Watch(slow);
+            rig.Until(() => slow.Shows != null);
+            rig.Turn();
+            Assert.Equal(60, rig.Pictures.Fps);
+            var viewer = rig.Watch(quick);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240 };
+            rig.Until(() => quick.Shows != null);
+            rig.Turn();
+            Assert.Equal(240, rig.Pictures.Fps);
+            viewer.End();
+            rig.Turn();
+            Assert.Equal(60, rig.Pictures.Fps);
+        }
+
+        /// <summary>Intel's encoder for H.264 refuses more than 172 pictures a
+        /// second, and AMD names 120 as the most for its own. So a card that refuses
+        /// a quicker plan is asked for 120 at once, in the same codec. When it
+        /// refuses that as well, it was only full. It gets a moment, and is asked
+        /// for the whole rate again.</summary>
+        [Theory]
+        [InlineData(false, true, new[] { 240, 120 })]
+        [InlineData(true, true, new[] { 240, 120 })]
+        [InlineData(false, false, new[] { 240, 120, 240 })]
+        [InlineData(true, false, new[] { 240, 120, 240 })]
+        public void ARateTheCardRefuses_IsTriedAt120(bool hevc, bool ends, int[] rates)
+        {
+            using var rig = new Rig();
+            int refusals = 2;
+            var maker = new Maker { Minds = plan => (ends ? plan.Fps > 172 : refusals-- > 0) ? new InvalidOperationException("SetOutputType 0xC00D36B4") : null };
+            var viewer = rig.Watch(maker, hevc);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240 };
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(rates, maker.Rates);
+            Assert.All(maker.Codecs, codec => Assert.Equal(hevc ? PictureCodec.Hevc : PictureCodec.H264, codec));
+            Assert.DoesNotContain(true, maker.Tries);
+            Assert.Equal(ends ? 0 : 1, ((Queue<long>)Get(viewer, "_troubles")).Count);
+        }
+
+        /// <summary>A card that took 120 in place of 240 is asked for 240 again
+        /// after a minute, and the viewer keeps its pictures meanwhile.</summary>
+        [Fact]
+        public void ARateThatWasRefused_IsAskedForAgain()
+        {
+            using var rig = new Rig();
+            var maker = new Maker { Minds = plan => plan.Fps > 172 ? new InvalidOperationException("SetOutputType 0xC00D36B4") : null };
+            var viewer = rig.Watch(maker);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240 };
+            rig.Until(() => maker.Shows != null);
+            var slower = maker.Shows;
+            object left = Get(viewer, "_quickLeft");
+            long Away() => (long)Get(left, "Until") - MediaClock.Now;
+            Assert.InRange(Away(), StreamViewer.FirstAway - 20 * Second, StreamViewer.FirstAway);
+            Set(left, "Until", 0L);
+            rig.Until(() => Away() > 0);
+            Assert.InRange(Away(), 2 * StreamViewer.FirstAway - 20 * Second, 2 * StreamViewer.FirstAway);
+            rig.Turn();
+            Assert.Equal((0, 3), (slower.Closed, maker.Tries.Count));
+            maker.Minds = _ => null;
+            Set(left, "Until", 0L);
+            rig.Until(() => maker.Shows is { Plan.Fps: 240 });
+            Assert.Equal(new[] { 240, 120, 240, 240 }, maker.Rates);
+            Assert.Equal(1, slower.Closed);
+        }
+
+        /// <summary>An encoder takes the plan for 240 pictures a second and fails at
+        /// its work. What was new about it is the rate, so the same codec goes on at
+        /// 120. When that fails as well, the viewer does without HEVC, as after every
+        /// fault of HEVC's.</summary>
+        [Fact]
+        public void AnEncoderThatFailsAtAQuickRate_GoesOnAt120()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, hevc: true);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240 };
+            for (int made = 1; made <= 3; made++)
+            {
+                rig.Until(() => maker.Made.Count == made && maker.Shows != null);
+                if (made < 3) maker.Shows.Fault = "ProcessInput 0x80004005";
+            }
+            Assert.Equal(new[] { (PictureCodec.Hevc, 240), (PictureCodec.Hevc, 120), (PictureCodec.H264, 120) }, maker.Plans.Select(plan => (plan.Codec, plan.Fps)));
+            Assert.Empty(maker.Told);
+        }
+
+        /// <summary>An encoder for 240 pictures a second hung the card. The viewer
+        /// does without the rate and without HEVC from then on.</summary>
+        [Fact]
+        public void AHangAtAQuickRate_CostsTheRateAndHevc()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, hevc: true);
+            viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240 };
+            rig.Until(() => maker.Shows != null);
+            rig.Hang();
+            rig.Until(() => maker.Made.Count == 2 && maker.Shows != null);
+            Assert.Equal(new[] { (PictureCodec.Hevc, 240), (PictureCodec.H264, 120) }, maker.Plans.Select(plan => (plan.Codec, plan.Fps)));
+            Assert.DoesNotContain(true, maker.Tries);
+        }
+
+        /// <summary>An older card refuses a large picture in HEVC, and a quick rate
+        /// too. It is asked for less of each until it takes one.</summary>
+        [Fact]
+        public void ASizeAndARateTheCardRefuses_AreBothLess()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, hevc: true);
+            rig.Until(() => maker.Shows != null);
+            maker.Minds = plan => plan.Width > 4096 || plan.Fps > 172 ? new InvalidOperationException("SetOutputType 0xC00D36B4") : null;
+            rig.Widen(viewer);
+            viewer.Wish = viewer.Wish with { Fps = 240 };
+            rig.Until(() => maker.Made.Count == 2 && maker.Shows != null);
+            Assert.Equal(new[] { (640, 60), (5120, 240), (5120, 120), (4096, 240), (4096, 120) }, maker.Plans.Select(plan => (plan.Width, plan.Fps)));
+            Assert.All(maker.Codecs, codec => Assert.Equal(PictureCodec.Hevc, codec));
+            Assert.Empty((Queue<long>)Get(viewer, "_troubles"));
+        }
+
         /// <summary>The viewer's decoder has failed, so it takes H.264 alone. Later
         /// it takes HEVC again.</summary>
         [Fact]
@@ -1155,32 +1434,82 @@ namespace PadForge.Tests
             Assert.Equal((true, false), (began, early));
         }
 
-        /// <summary>An encoder that refuses a rate keeps the one it has. It is
-        /// asked again with every picture, and the log hears of it once.</summary>
+        /// <summary>An encoder that refuses a rate is asked for a tenth less with
+        /// each picture, and then for more again. So it stays close to the most it
+        /// takes, and has every lower rate at once. The log hears of it
+        /// once.</summary>
         [Fact]
-        public void ARefusedRate_IsAskedForAgain()
+        public void ARefusedRate_EndsCloseToTheMostItTakes()
         {
             using var encoder = new MadeUpCom();
             var asked = new List<(Guid, int, long)>();
-            int answer = unchecked((int)0x80070057);
+            long takes = 800_000_000;
             encoder.Has(9, (MadeUpCom.SetValue)((nint _, in Guid property, nint value) =>
             {
                 asked.Add((property, Marshal.ReadInt16(value), Marshal.ReadInt64(value + 8)));
-                return answer;
+                return asked[^1].Item3 <= takes ? 0 : unchecked((int)0xC00D6D76);
             }));
             var coder = RuntimeHelpers.GetUninitializedObject(typeof(HardwareEncoder));
             Set(coder, "_codec", encoder.At);
-            Set(coder, "_told", 8_100_000);
-            void Tell() => typeof(HardwareEncoder).GetMethod("TellRate", All).Invoke(coder, new object[] { 23_400_000 });
+            Set(coder, "_told", 50_000_000);
+            Set(coder, "_most", (double)int.MaxValue);
+            Set(coder, "<Plan>k__BackingField", new EncoderPlan(3840, 2160, 60, 1_000_000_000, "6400"));
+            int Tell(int rate)
+            {
+                typeof(HardwareEncoder).GetMethod("TellRate", All).Invoke(coder, new object[] { rate });
+                return (int)Get(coder, "_told");
+            }
             int Lines() => PadForge.Engine.SdlDiagLog.Snapshot().Split('\n').Count(line => line.Contains("REMOTE PLAY encoder: stays at"));
             int before = Lines();
-            Tell();
-            Tell();
-            Assert.Equal((8_100_000, before + 1), ((int)Get(coder, "_told"), Lines()));
-            answer = 0;
-            Tell();
-            Assert.Equal(23_400_000, Get(coder, "_told"));
-            Assert.Equal(Enumerable.Repeat((MediaFoundation.MeanBitRate, 19, 23_400_000L), 3), asked);
+            Assert.Equal(50_000_000, Tell(1_000_000_000));
+            Assert.Equal((MediaFoundation.MeanBitRate, 19, 1_000_000_000L), Assert.Single(asked));
+            for (int i = 0; i < 4; i++) Tell(1_000_000_000);
+            Assert.InRange(Tell(1_000_000_000), 700_000_000, 800_000_000);
+            for (int i = 0; i < 40; i++) Tell(1_000_000_000);
+            for (int i = 0; i < 100; i++) Assert.InRange(Tell(1_000_000_000), 770_000_000, 800_000_000);
+            Assert.Equal(20_000_000, Tell(20_000_000));
+            Tell(1_000_000_000);
+            Assert.InRange(Tell(1_000_000_000), 700_000_000, 800_000_000);
+            Assert.Equal(before + 1, Lines());
+
+            // One that refuses for a moment has the whole rate soon after, and a lower one that was refused holds none up.
+            takes = 30_000_000;
+            Assert.Equal(20_000_000, Tell(20_000_000));
+            for (int i = 0; i < 20; i++) Tell(60_000_000);
+            takes = int.MaxValue;
+            for (int i = 0; i < 200; i++) Tell(60_000_000);
+            int now = Tell(60_000_000);
+            Assert.InRange(now, 58_000_000, 60_000_000);
+            takes = 0;
+            Assert.Equal(now, Tell(1_000_000));
+            takes = int.MaxValue;
+            Assert.Equal(300_000_000, Tell(300_000_000));
+        }
+
+        /// <summary>No encoder is asked for more than its codec's highest level
+        /// has. NVIDIA's for HEVC says yes to 801 Mbit/s and stays at the rate it
+        /// had, for example when a game at 60 pictures a second has a plan of 240 in
+        /// 4K and each of its pictures gets four shares.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, 800_000_000L)]
+        [InlineData(PictureCodec.H264, 1_000_000_000L)]
+        public void NoEncoderIsAskedForMoreThanItsCodecHas(PictureCodec codec, long most)
+        {
+            using var encoder = new MadeUpCom();
+            var asked = new List<long>();
+            encoder.Has(9, (MadeUpCom.SetValue)((nint _, in Guid property, nint value) =>
+            {
+                asked.Add(Marshal.ReadInt64(value + 8));
+                return 0;
+            }));
+            var coder = RuntimeHelpers.GetUninitializedObject(typeof(HardwareEncoder));
+            Set(coder, "_codec", encoder.At);
+            Set(coder, "_told", 50_000_000);
+            Set(coder, "_most", (double)int.MaxValue);
+            Set(coder, "<Plan>k__BackingField", new EncoderPlan(3840, 2160, 240, 201_600_000, "6400", codec));
+            foreach (int rate in new[] { 1_612_800_000, int.MaxValue, 700_000_000 })
+                typeof(HardwareEncoder).GetMethod("TellRate", All).Invoke(coder, new object[] { rate });
+            Assert.Equal(new[] { most, 700_000_000 }, asked);
         }
 
         /// <summary>An encoder that is told each picture's coarseness hears the

@@ -60,6 +60,7 @@ namespace PadForge.Views
 
         private readonly Func<LinkWatch, WatchPlayer> _play;
         private readonly WatchCapture _capture;
+        private readonly WatchOutputs _outputs;
         /// <summary>Runs in full screen until the pointer has rested for so
         /// long.</summary>
         private readonly DispatcherTimer _rest = new() { Interval = TimeSpan.FromSeconds(3) };
@@ -81,11 +82,26 @@ namespace PadForge.Views
         /// <param name="play">Test seam: makes the player of a watch.</param>
         /// <param name="take">Test seam: makes what gives the keyboard and the
         /// mouse to the stream that runs.</param>
+        /// <param name="outputs">Test seam: how each output of this PC is
+        /// heard.</param>
         internal WatchWindow(string name, RemotePlayView view, int volume, Func<int, int, double, LinkWatch> watch,
-            Func<LinkWatch, WatchPlayer> play = null, Func<Func<PlayInputSender>, WatchCapture> take = null)
+            Func<LinkWatch, WatchPlayer> play = null, Func<Func<PlayInputSender>, WatchCapture> take = null, WatchOutputs outputs = null)
         {
             InitializeComponent();
-            Session = new WatchSession(name, view, volume, () => watch(Room().Width, Room().Height, Rate()), action => Dispatcher.BeginInvoke(action));
+            _outputs = outputs ?? WatchOutputs.Shared;
+            Session = new WatchSession(name, view, volume, () =>
+            {
+                var room = Room();
+                return watch(room.Width, room.Height, room.Rate);
+            }, action => Dispatcher.BeginInvoke(action))
+            {
+                OnScreen = () => _player?.Showing,
+                // A graphics card that cannot decode it leaves nothing to do about
+                // it, so nothing is said then.
+                HdrNow = () => _player is { Showing: not null } player && player.HdrHere == player.HdrDisplay ? (player.HdrHere, player.ShowsHdr) : null,
+                Output = new WatchOutput(_outputs),
+            };
+            Session.Output.Reshaped += () => _player?.Reshape();
             PlayInputSender To() => Session.Watch is { State: LinkWatchState.Watching } running ? running.Input : null;
             _capture = take?.Invoke(To) ?? new WatchCapture(To);
             _play = play ?? (OffLimitsForTest ? null : made => new WatchPlayer(made));
@@ -100,6 +116,7 @@ namespace PadForge.Views
             StateChanged += (_, _) => _player?.LookNow();
             Strip.FullScreenAsked += () => IsFullScreen = true;
             Bar.FullScreenAsked += () => IsFullScreen = false;
+            Bar.Needed += ShowBar;
             // In the middle of the top edge. From right to left, a target's
             // corner is its right one.
             FullScreenBar.CustomPopupPlacementCallback = (bar, stage, _) =>
@@ -221,6 +238,7 @@ namespace PadForge.Views
             FullScreenBar.IsOpen = false;
             _capture.Dispose();
             Session.End();
+            Session.Output.End();
             PutAway();
         }
 
@@ -237,9 +255,14 @@ namespace PadForge.Views
                 case nameof(WatchSession.Panel): TakePanel(); break;
                 case nameof(WatchSession.CanControl): if (!Session.CanControl) _capture.End(); break;
                 case nameof(WatchSession.Captured): ShowBar(); break;
-                case nameof(WatchSession.Sound) or nameof(WatchSession.Volume) or nameof(WatchSession.Fit): Tune(); break;
+                case nameof(WatchSession.Sound) or nameof(WatchSession.Volume) or nameof(WatchSession.Channels) or nameof(WatchSession.Fit) or nameof(WatchSession.Hdr):
+                    Tune();
+                    break;
                 case nameof(WatchSession.Displays): TakeShape(); break;
-                case nameof(WatchSession.Most): TellRoom(); break;
+                case nameof(WatchSession.Quality) or nameof(WatchSession.Resolution) or nameof(WatchSession.FrameRate) or nameof(WatchSession.Codec) or nameof(WatchSession.Most):
+                    Tune();
+                    TellRoom();
+                    break;
             }
         }
 
@@ -252,13 +275,24 @@ namespace PadForge.Views
             PutAway();
             if (Session.Watch is not { } watch || _play == null) return;
             Behind.Source = null;
-            _player = _play(watch);
-            _player.Shows += Session.PictureShows;
-            _player.Fails += Session.PictureFails;
-            _player.Moves += TellRoom;
-            _player.Lags += Session.PictureLags;
+            var player = _player = _play(watch);
+            player.Shows += Session.PictureShows;
+            player.Fails += Session.PictureFails;
+            player.Moves += TellRoom;
+            player.Lags += Session.PictureLags;
+            player.ShapeOf = _outputs.ShapeOf;
+            player.OutputChanged += () => Dispatcher.BeginInvoke(() => { if (player == _player) TakeOutput(); });
+            TakeOutput(); // the speaker has a thread of its own, and may have been first
             Tune();
-            Screen.Child = _player.Element;
+            Screen.Child = player.Element;
+        }
+
+        /// <summary>The speaker is open on another output, which has settings of
+        /// its own.</summary>
+        private void TakeOutput()
+        {
+            var (id, name, channels) = _player.Output;
+            Session.Output.Take(id, name, channels);
         }
 
         private void PutAway()
@@ -272,7 +306,10 @@ namespace PadForge.Views
             if (_player == null) return;
             _player.Sound = Session.Sound;
             _player.Volume = Session.Volume / 100.0;
+            _player.Channels = Session.Channels;
+            _player.Hdr = Session.Hdr;
             _player.Fill = Session.Fit == RemotePlayFit.Fill;
+            _player.Takes = Session.Takes;
         }
 
         private void TakePanel()
@@ -295,12 +332,17 @@ namespace PadForge.Views
             });
         }
 
-        /// <summary>The room for the picture, in the display's pixels, or less
-        /// when this PC does not keep up with that.</summary>
-        private (int Width, int Height) Room()
+        /// <summary>The room for the picture, in the pixels and at the refresh rate
+        /// of the display, or what the user's picks and this PC make of
+        /// that.</summary>
+        private WatchRoom Room()
         {
+            // The strip above the picture can still be on the display that the
+            // window comes from.
+            GetWindowRect(Screen.Child is HwndHost { Handle: not 0 } picture ? picture.Handle : Handle, out RECT at);
+            Session.Hertz = TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Right - at.Left, at.Bottom - at.Top);
             var dpi = VisualTreeHelper.GetDpi(this);
-            return (Math.Min(Session.Most.Width, (int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX)), Math.Min(Session.Most.Height, (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY)));
+            return Session.Room((int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX), (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY));
         }
 
         /// <summary>The other PC sends its picture for this room. A minimized
@@ -308,15 +350,8 @@ namespace PadForge.Views
         private void TellRoom()
         {
             if (WindowState == WindowState.Minimized) return;
-            Session.Watch?.Resize(Room().Width, Room().Height, Rate());
-        }
-
-        private double Rate()
-        {
-            // The strip above the picture can still be on the display that the
-            // window comes from.
-            GetWindowRect(Screen.Child is HwndHost { Handle: not 0 } picture ? picture.Handle : Handle, out RECT at);
-            return Math.Min(Session.Most.Rate, TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Right - at.Left, at.Bottom - at.Top));
+            var room = Room();
+            Session.Watch?.Resize(room.Width, room.Height, room.Rate);
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -366,6 +401,7 @@ namespace PadForge.Views
             base.OnDeactivated(e);
             _capture.End();
             BarShows = false;
+            if (Strip.Flyout is { IsOpen: true } open) open.IsOpen = false;
         }
 
         protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)

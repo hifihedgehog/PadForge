@@ -4933,7 +4933,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK kitaplığının dayandığı Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ve DependencyInjection.Abstractions, Microsoft tarafından.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Uzaktan Oynama referansları</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uzaktan Oynama'nın görüntüyü ve sesi nasıl gönderdiği, girişi nasıl aldığı ve nasıl bağlandığı, Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ve onun nICEr kitaplığı (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ve ZeroTier (MPL-2.0) kaynaklarından okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uzaktan Oynama'nın görüntüyü ve sesi nasıl gönderdiği, girişi nasıl aldığı ve nasıl bağlandığı, AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ve onun nICEr kitaplığı (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ve ZeroTier (MPL-2.0) kaynaklarından okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Cihaz başına klavye ve fare girişi. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Dosyadan içe aktar…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Parametrik EQ'yu içe aktar</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq'nun indirdiği .txt dosyasını seçin. Kullanılacak seçenek budur: autoeq.app size kopyalanabilir metin yerine bir dosya verir.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kulaklığınıza uygun bir düzeltme için: autoeq.app adresini açın, modelinizi seçin, Custom Parametric Eq seçeneğini belirleyip indirin, ardından Dosyadan içe aktar'ı kullanın. Graphic Eq indirmesinde filtre satırları yoktur ve içe aktarılamaz.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kulaklığınıza uygun bir düzeltme için: autoeq.app adresini açın, modelinizi seçin, Custom Parametric Eq seçeneğini belirleyip indirin, ardından Dosyadan içe aktar'ı kullanın.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} kaynağından {0} bant ve {1:0.#} dB ön amfi içe aktarıldı.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2} kaynağından {0} bant ve {1:0.#} dB ön amfi içe aktarıldı.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Bu profilde filtre satırı yok. AutoEq'nun Graphic Eq dışa aktarımı burada okunamaz. Bunun yerine Custom Parametric Eq olanı indirin. Geçerli EQ değişmedi.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Bu profilde filtre satırı yok. Geçerli EQ değişmedi.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>İçe aktarılacak bir şey yok. Geçerli EQ değişmedi.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Dosya okunamadı: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>pano</value></data>
@@ -7640,13 +7640,29 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ekran {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ses</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ses düzeyi</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ses ayarları</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanallar</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Şunun ayarları: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Ses çalarken burada daha fazla ayar görünür.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Kulaklıkla dinlenen stereo ses içindir. Hoparlörlerin iki kulağa da ulaşması gibi, her kanalın bir kısmını diğerine karıştırır.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Sesi tavanın altında tutar, böylece güçlendirilen bir bant bozulmaya yol açmaz.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Görüntü ayarları</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kalite</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>En az gecikme</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Dengeli</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>En iyi görüntü</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Özel</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Bu bilgisayar yetişemedi, bu yüzden {0} ona daha azını gönderiyor. Tam görüntüyü yeniden denemek için bir kalite seçin.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Çözünürlük</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>FPS</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bit hızı (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Şu an: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Bu bilgisayarın ekranı şu anda HDR göstermiyor.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} şu anda HDR göndermiyor. Ekranının HDR göstermesi ve codec’in HEVC olması gerekir.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ekran</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Görüntü</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tamamı</value></data>

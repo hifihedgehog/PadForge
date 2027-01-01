@@ -1542,14 +1542,14 @@ namespace PadForge.Tests
                      {
                          "[]", "7", "\"best\"", "{}", """{"quality":3,"fit":true,"sound":"yes","pointer":"2","pad":5,"playOnOpen":null}""",
                          """{"quality":"huge","fit":"stretch","touch":"both","pad":"../x"}""", """{"pad":"custom:012345678901234567890123456789012345"}""",
-                         """{"key":"x","permission":"Always"}""",
+                         """{"key":"x","permission":"Always"}""", """{"custom":"yes","lines":"1080","frames":true,"kbit":null,"codec":5}""", """{"codec":"av1"}""",
                      })
                 Assert.Equal(Written(view), Written(view.With(Json(bad))));
 
             var all = view.With(Json("""
                 {"quality":"Fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":0.1,"fit":"fill","touch":"Off","pad":"custom:abc","padOpacity":7,"playOnOpen":false}
                 """));
-            Assert.Equal("""{"quality":"fastest","sound":false,"display":"\\\\.\\DISPLAY2","pointer":1,"fit":"fill","touch":"off","pad":"custom:abc","padOpacity":1,"playOnOpen":false}""", Written(all));
+            Assert.Equal("""{"quality":"fastest","custom":false,"lines":0,"frames":0,"kbit":0,"codec":"","sound":false,"display":"\\\\.\\DISPLAY2","pointer":1,"fit":"fill","touch":"off","pad":"custom:abc","padOpacity":1,"playOnOpen":false}""", Written(all));
             // The view it came from is another one.
             Assert.True(view.Sound);
             Assert.Equal("none", view.With(Json("""{"pad":"none"}""")).Pad);
@@ -1559,6 +1559,57 @@ namespace PadForge.Tests
             static (RemotePlayQuality, double, double) Of(RemotePlayView v) => (v.Quality, v.Pointer, v.PadOpacity);
             static string Written(RemotePlayView v)
                 => JsonSerializer.Serialize(v.ForPage(), new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        }
+
+        private static (bool, int, int, int, RemotePlayCodec) Picks(RemotePlayView v) => (v.Custom, v.Lines, v.Frames, v.Kbit, v.Codec);
+
+        /// <summary>A picture made by hand is kept as it was picked, and the page
+        /// hears the same back. The values stay while it is off, so they are there
+        /// when it is picked again.</summary>
+        [Fact]
+        public void ACustomPicture_IsKeptAsItWasPicked()
+        {
+            var view = new RemotePlayView().With(Json("""{"quality":"best","custom":true,"lines":1440,"frames":144,"kbit":300,"codec":"hevc"}"""));
+            Assert.Equal((true, 1440, 144, 300, RemotePlayCodec.Hevc), Picks(view));
+            var said = JsonSerializer.SerializeToElement(view.ForPage());
+            Assert.Equal(("best", true, 1440, 144, 300, "hevc"), (said.GetProperty("quality").GetString(), said.GetProperty("custom").GetBoolean(),
+                said.GetProperty("lines").GetInt32(), said.GetProperty("frames").GetInt32(), said.GetProperty("kbit").GetInt32(), said.GetProperty("codec").GetString()));
+            Assert.Equal(Picks(view), Picks(view.With(said)));
+            Assert.Equal(Picks(view), Picks(view.With(Json("""{"sound":false,"pointer":2}"""))));
+
+            var off = view.With(Json("""{"quality":"fastest","custom":false}"""));
+            Assert.Equal((RemotePlayQuality.Fastest, (false, 1440, 144, 300, RemotePlayCodec.Hevc)), (off.Quality, Picks(off)));
+            Assert.Equal((true, 1440, 144, 300, RemotePlayCodec.Hevc), Picks(off.With(Json("""{"custom":true}"""))));
+            Assert.Equal((true, 0, 144, 300, RemotePlayCodec.Automatic), Picks(view.With(Json("""{"lines":0,"codec":""}"""))));
+            Assert.Equal(RemotePlayCodec.H264, view.With(Json("""{"codec":"h264"}""")).Codec);
+        }
+
+        /// <summary>A page or a PC with PadForge 7.1.1 names a quality and knows
+        /// nothing of Custom. What is picked there counts.</summary>
+        [Fact]
+        public void AQualityFromAnOlderPadForge_EndsACustomPicture()
+        {
+            var view = new RemotePlayView().With(Json("""{"quality":"best","custom":true,"lines":720}""")).With(Json("""{"quality":"balanced"}"""));
+            Assert.Equal((RemotePlayQuality.Balanced, (false, 720, 0, 0, RemotePlayCodec.Automatic)), (view.Quality, Picks(view)));
+        }
+
+        /// <summary>Each value is automatic or inside its range. A number beyond it
+        /// goes to the nearest end, and one below zero is automatic.</summary>
+        [Theory]
+        [InlineData("lines", "1", 128)]
+        [InlineData("lines", "1080", 1080)]
+        [InlineData("lines", "100000", 8640)]
+        [InlineData("lines", "-5", 0)]
+        [InlineData("frames", "1", 5)]
+        [InlineData("frames", "59.94", 60)]
+        [InlineData("frames", "1e300", 1000)]
+        [InlineData("kbit", "1", 100)]
+        [InlineData("kbit", "2000000000", 1_000_000)]
+        [InlineData("kbit", "-1e300", 0)]
+        public void ACustomValue_StaysInsideItsRange(string name, string given, int kept)
+        {
+            var view = new RemotePlayView().With(Json($$"""{"{{name}}":{{given}}}"""));
+            Assert.Equal(name switch { "lines" => (kept, 0, 0), "frames" => (0, kept, 0), _ => (0, 0, kept) }, (view.Lines, view.Frames, view.Kbit));
         }
 
         // ─────────────────────────────────────────────
@@ -1646,7 +1697,7 @@ namespace PadForge.Tests
             var rig = new Rig();
             Assert.Null(rig.Store.Save());
             var line = rig.Allowed(remember: true);
-            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best","sound":false,"pad":"none"}""")));
+            rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best","custom":true,"lines":4320,"frames":480,"kbit":400000,"codec":"h264","sound":false,"pad":"none"}""")));
             rig.Store.Keep(null, "AB12", "Office PC", RemotePlayPermission.Never, null);
             Assert.True(rig.Store.SetInput(rig.Store.Devices[0].Id, true));
             string xml = Xml(rig.Store.Save());
@@ -1658,6 +1709,12 @@ namespace PadForge.Tests
             Assert.Equal(xml, Xml(store.Save()));
             Assert.Equal(rig.Store.Devices[0] with { View = null }, store.Find(rig.Key, null) with { View = null });
             Assert.Equal(RemotePlayQuality.Best, store.Find(rig.Key, null).View.Quality);
+            Assert.Equal((true, 4320, 480, 400_000, RemotePlayCodec.H264), Picks(store.Find(rig.Key, null).View));
+            // A file of PadForge 7.1.1 has none of it.
+            string older = System.Text.RegularExpressions.Regex.Replace(xml, " (Custom|Lines|Frames|Kbit|Codec)=\"[^\"]*\"", "");
+            Assert.NotEqual(xml, older);
+            store.Load(FromXml(older));
+            Assert.Equal((RemotePlayQuality.Best, (false, 0, 0, 0, RemotePlayCodec.Automatic)), (store.Find(rig.Key, null).View.Quality, Picks(store.Find(rig.Key, null).View)));
             Assert.Equal(RemotePlayPermission.Never, store.Find(null, "ab12").Permission);
             Assert.Equal((true, false), (store.Find(rig.Key, null).Input, store.Find(null, "ab12").Input));
             Assert.Null(store.Find(WebSecrets.New(), null));

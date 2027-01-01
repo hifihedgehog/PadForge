@@ -37,10 +37,22 @@ namespace PadForge.Services.RemotePlay.Picture
         [StructLayout(LayoutKind.Sequential)]
         private struct ShapeInfo { public int Type, Width, Height, Pitch, HotX, HotY; }
 
+        /// <summary>RECT, and DXGI_OUTDUPL_MOVE_RECT with the place that the
+        /// pixels came from in front of it.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Part
+        {
+            public int Left, Top, Right, Bottom;
+            public readonly long Pixels => (long)(Right - Left) * (Bottom - Top);
+        }
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MovedPart { public int FromX, FromY; public Part To; }
+
         private readonly int _turn;
         private readonly ScreenModeWatch _watch;
         private nint _duplication, _output, _factory;
         private bool _any;
+        private byte[] _parts = new byte[1024];
 
         /// <param name="reader">The device that does nothing else.</param>
         /// <param name="output">The display. This class keeps its own
@@ -79,6 +91,7 @@ namespace PadForge.Services.RemotePlay.Picture
                     if (texture == 0) return ScreenGrabResult.Lost;
                     try { pictures.Keep(texture, _turn, _watch.SdrWhite); }
                     finally { Release(ref texture); }
+                    pictures.Drew(Drawn(info.MetadataSize), (int)info.AccumulatedFrames);
                     changed = _any = true;
                 }
                 if (info.PointerShapeSize != 0) TakeShape(info.PointerShapeSize, pictures);
@@ -94,6 +107,24 @@ namespace PadForge.Services.RemotePlay.Picture
                 Release(ref resource);
                 ((delegate* unmanaged[Stdcall]<nint, int>)Slot(_duplication, 14))(_duplication); // ReleaseFrame
             }
+        }
+
+        /// <summary>How many pixels were drawn since the last frame, or moved to
+        /// another place, or -1 when Windows does not say.</summary>
+        private long Drawn(uint size)
+        {
+            if (size == 0) return -1;
+            if (_parts.Length < size) _parts = new byte[size];
+            long pixels = 0;
+            fixed (byte* p = _parts)
+            {
+                uint bytes;
+                if (((delegate* unmanaged[Stdcall]<nint, uint, void*, uint*, int>)Slot(_duplication, 10))(_duplication, size, p, &bytes) != 0) return -1; // GetFrameMoveRects
+                for (int i = 0; i < bytes / sizeof(MovedPart); i++) pixels += ((MovedPart*)p)[i].To.Pixels;
+                if (((delegate* unmanaged[Stdcall]<nint, uint, void*, uint*, int>)Slot(_duplication, 9))(_duplication, size, p, &bytes) != 0) return -1; // GetFrameDirtyRects
+                for (int i = 0; i < bytes / sizeof(Part); i++) pixels += ((Part*)p)[i].Pixels;
+            }
+            return pixels;
         }
 
         private void TakeShape(uint size, DisplayPictures pictures)

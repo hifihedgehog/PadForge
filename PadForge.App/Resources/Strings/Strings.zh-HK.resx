@@ -4933,7 +4933,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 以它們為基礎，由 Microsoft 開發。</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>遙控遊玩參考資料</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>遙控遊玩傳送畫面和聲音、接收輸入和建立連接的方式，參考自 Android(Apache-2.0)、AutoHotkey(GPL-2.0-or-later)、BoringSSL(Apache-2.0)、Chromium(BSD-3-Clause)、displayrecorder(MIT)、FFmpeg(LGPL-2.1-or-later)、FingerprintJS(MIT)、Firefox(MPL-2.0)及其 nICEr(BSD-3-Clause)、Input Leap(GPL-2.0)、Intel Media Driver(MIT)、libdatachannel(MPL-2.0)、libinput(MIT)、libjuice(MPL-2.0)、libpeer(MIT)、libsrtp(BSD-3-Clause)、libwebrtc(BSD-3-Clause)、Mesa(MIT)、Moonlight(GPL-3.0)、noVNC(MPL-2.0)、OBS Studio(GPL-2.0-or-later)、Pion Interceptor(MIT)、QEMU(GPL-2.0)、ReactOS(GPL-2.0)、Selkies(MPL-2.0)、SharpSRTP(MIT)、spice-gtk(LGPL-2.1-or-later)、Sunshine(GPL-3.0)、WebKit(BSD-2-Clause)和 ZeroTier(MPL-2.0)。只作參考文件，並無隨附任何程式碼。</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>遙控遊玩傳送畫面和聲音、接收輸入和建立連接的方式，參考自 AMF(MIT)、Android(Apache-2.0)、Audio EQ Cookbook(W3C-20150513)、AutoHotkey(GPL-2.0-or-later)、BoringSSL(Apache-2.0)、Chromium(BSD-3-Clause)、displayrecorder(MIT)、Equalizer APO(GPL-2.0-or-later)、FFmpeg(LGPL-2.1-or-later)、FingerprintJS(MIT)、Firefox(MPL-2.0)及其 nICEr(BSD-3-Clause)、Input Leap(GPL-2.0)、Intel Media Driver(MIT)、libdatachannel(MPL-2.0)、libinput(MIT)、libjuice(MPL-2.0)、libpeer(MIT)、libplacebo(LGPL-2.1-or-later)、libsrtp(BSD-3-Clause)、libwebrtc(BSD-3-Clause)、Mesa(MIT)、Moonlight(GPL-3.0)、mpv(LGPL-2.1-or-later)、noVNC(MPL-2.0)、OBS Studio(GPL-2.0-or-later)、Pion Interceptor(MIT)、QEMU(GPL-2.0)、ReactOS(GPL-2.0)、Selkies(MPL-2.0)、SharpSRTP(MIT)、spice-gtk(LGPL-2.1-or-later)、Sunshine(GPL-3.0)、vpl-gpu-rt(MIT)、WebKit(BSD-2-Clause)和 ZeroTier(MPL-2.0)。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>按裝置區分的鍵盤和滑鼠輸入。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>從檔案匯入…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>匯入參數等化器</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>選擇從 AutoEq 下載的 .txt 檔案。請使用這個方法：autoeq.app 提供的是檔案，而非可供複製的文字。</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>如要取得與你耳機相配的校正：開啟 autoeq.app，選擇你的型號，選取 Custom Parametric Eq 並下載，然後使用「從檔案匯入」。Graphic Eq 的下載檔沒有濾波器行，無法匯入。</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>如要取得與你耳機相配的校正：開啟 autoeq.app，選擇你的型號，選取 Custom Parametric Eq 並下載，然後使用「從檔案匯入」。</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>已從 {2} 匯入 {0} 個頻段，前置增益為 {1:0.#} dB。</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>已從 {2} 匯入 {0} 個頻段，前置增益為 {1:0.#} dB。</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>該設定檔沒有濾波器行。這裡無法讀取 AutoEq 的 Graphic Eq 匯出檔。請改為下載 Custom Parametric Eq 的版本。目前的 EQ 維持不變。</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>該設定檔沒有濾波器行。目前的 EQ 維持不變。</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>沒有可匯入的內容。目前的 EQ 維持不變。</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>無法讀取該檔案：{0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>剪貼簿</value></data>
@@ -7640,13 +7640,29 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Watch_Display_Format" xml:space="preserve"><value>顯示器 {0}（{1} x {2}）</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>聲音</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>聲音設定</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>聲道</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>立體聲</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} 的設定</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>播放聲音時，這裡會顯示更多設定。</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>適用於以耳機聆聽立體聲。把每個聲道的少量聲音混入另一個聲道，就像喇叭的聲音會同時傳到雙耳。</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>把聲音保持在上限以下，令提升了的頻段不會失真。</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>畫面設定</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>結束全熒幕</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>畫質</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>最低延遲</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>平衡</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>最佳畫質</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>自訂</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>這部電腦未能跟上，因此 {0} 減少了傳送的內容。選擇一個畫質即可再次嘗試完整畫面。</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>解像度</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>每秒幀數</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>位元率（Mbit/s）</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>編解碼器</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>自動</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>目前：{0} x {1}，{2} fps，{3}，{4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>這部電腦的顯示器目前沒有顯示 HDR。</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} 目前沒有傳送 HDR。它的顯示器必須顯示 HDR，而且編解碼器必須是 HEVC。</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>顯示器</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>畫面</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>完整顯示</value></data>

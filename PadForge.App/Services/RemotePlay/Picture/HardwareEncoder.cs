@@ -19,8 +19,12 @@ namespace PadForge.Services.RemotePlay.Picture
     /// viewer takes. HEVC has one alone that every decoder knows.</param>
     internal sealed record EncoderPlan(int Width, int Height, int Fps, int MostRate, string Profile, PictureCodec Codec = PictureCodec.H264)
     {
+        /// <summary>HEVC in 10 bits, for the colors of an HDR display: BT.2020
+        /// with the curve of SMPTE ST 2084.</summary>
+        public bool Hdr { get; init; }
+
         /// <summary>For the log.</summary>
-        public string Format => Codec == PictureCodec.Hevc ? "HEVC" : "H.264 " + Profile;
+        public string Format => Codec != PictureCodec.Hevc ? "H.264 " + Profile : Hdr ? "HEVC HDR" : "HEVC";
     }
 
     /// <summary>Takes one encoded picture, on the encoder's own thread. The
@@ -41,8 +45,8 @@ namespace PadForge.Services.RemotePlay.Picture
         /// there.</summary>
         bool Gone => true;
 
-        /// <summary>The NV12 texture the next picture is drawn into, or 0
-        /// while the encoder takes none.</summary>
+        /// <summary>The texture the next picture is drawn into, or 0 while the
+        /// encoder takes none. It is NV12, and P010 for HDR.</summary>
         nint Next(long now);
 
         /// <summary>Gives it the picture in <see cref="Next"/>'s
@@ -71,6 +75,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// Chromium ignores such a request too.</summary>
         private const int LeastRate = 100_000;
 
+        /// <summary>Every card's encoder opens at this rate. More comes with the
+        /// first pictures, so a picked rate never keeps one from opening.</summary>
+        private const int SureRate = 50_000_000;
+
         private const int NotImplemented = unchecked((int)0x80004001), NotAccepting = unchecked((int)0xC00D36B5),
             StreamChange = unchecked((int)0xC00D6D61), Shutdown = unchecked((int)0xC00D3E85);
 
@@ -88,6 +96,8 @@ namespace PadForge.Services.RemotePlay.Picture
         private int _rate, _told;
         /// <summary>It has refused a rate once.</summary>
         private bool _refused;
+        /// <summary>The most it is asked for.</summary>
+        private double _most;
         /// <summary>How coarse each picture becomes, for an encoder that is told
         /// so (<see cref="ModeOf"/>). Null for one that keeps the rate by
         /// itself.</summary>
@@ -139,8 +149,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 _codec = Com.Query(_transform, IID_ICodecAPI);
                 if (_codec == 0) throw new NotSupportedException("the encoder has no ICodecAPI");
                 SetUp(rate);
-                for (int i = 0; i < _textures.Length; i++)
-                    _textures[i] = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
+                for (int i = 0; i < _textures.Length; i++) _textures[i] = Surface(gpu, plan);
 
                 _events = Com.Query(_transform, IID_IMFMediaEventGenerator);
                 _feed = new PictureFeed(Take);
@@ -158,14 +167,49 @@ namespace PadForge.Services.RemotePlay.Picture
             }
         }
 
+        /// <summary>A texture to draw a picture into for the encoder. NVIDIA's
+        /// driver makes none in P010 that names an encoder as its reader, and its
+        /// encoder takes one that names none. Sunshine gives every encoder such
+        /// textures (src/platform/windows/display_vram.cpp).</summary>
+        private static nint Surface(StreamGpu gpu, EncoderPlan plan)
+        {
+            if (!plan.Hdr) return gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
+            try { return gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatP010, StreamGpu.ShaderDraws | StreamGpu.EncoderReads); }
+            catch (InvalidOperationException) { return gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatP010, StreamGpu.ShaderDraws); }
+        }
+
         /// <summary>The bytes the encoder may be ahead of its rate: the largest
         /// picture it is asked for (<see cref="PictureRate.MostShares"/>) at the
         /// highest rate this viewer can get. Under a plan of 120 those are four
         /// shares. With two, NVIDIA's gives a game at 30 pictures a second 20
         /// Mbit/s on a line of 50, and with four 41. For that the first picture
         /// of a new scene after a still screen has 159 kB in place of 105, which
-        /// is 159 ms on a line of 8 Mbit/s in place of 105.</summary>
-        internal static uint Buffer(EncoderPlan plan) => (uint)(plan.MostRate / 8.0 / plan.Fps * PictureRate.MostShares(plan.Fps));
+        /// is 159 ms on a line of 8 Mbit/s in place of 105.
+        ///
+        /// <para>A picked rate may be too low for thirty pictures a second of that
+        /// size. Then there are fewer of them (<see cref="PictureLines"/>), and the
+        /// buffer holds one of those. With a smaller one NVIDIA's makes each picture
+        /// up to 1.7 times as large as with this, far more than it was asked for: 17
+        /// kB and 10 for 1080 lines at 0.2 Mbit/s.</para></summary>
+        internal static uint Buffer(EncoderPlan plan)
+        {
+            double enough = plan.MostRate / PictureLines.Least((plan.Width, plan.Height), 1, plan.Codec);
+            return (uint)(plan.MostRate / 8.0 / Math.Min(plan.Fps / PictureRate.MostShares(plan.Fps), Math.Max(enough, PictureLines.Fewest)));
+        }
+
+        /// <summary>The finest a picture gets. The numbers of HDR reach up to
+        /// 10000 nits, so near ordinary white the same step is four times as much
+        /// light there. A still page of text in 10 bits comes to 45 dB and 75 bytes
+        /// a picture with 20, and to 52 dB and 79 bytes with 12. In 8 bits it has
+        /// 509.</summary>
+        internal static uint FinestQp(EncoderPlan plan) => plan.Hdr ? 12u : 20u;
+
+        /// <summary>Whether a card's driver may be given a picture in 10 bits.
+        /// AMD's can crash on one before 21.12.1, and the whole program with it, so
+        /// Sunshine has no HDR there (src/platform/windows/display_vram.cpp).
+        /// Windows calls that driver 30.0.14011.3017. Any other encoder that has no
+        /// 10 bits says so when it is opened.</summary>
+        internal static bool Takes10Bits((uint Maker, uint Model, Version Driver) card) => card.Maker != StreamGpu.Amd || card.Driver >= new Version(30, 0, 14011, 3017);
 
         /// <summary>A constant rate, or each picture as coarse as it is told.
         /// Before driver 32.0.101.5762 Intel's HEVC encoder at a constant rate
@@ -182,14 +226,15 @@ namespace PadForge.Services.RemotePlay.Picture
         private void SetUp(int rate)
         {
             if (ModeOf(Plan.Codec, _gpu.Card) == EachPictureItsOwn) _qp = new PictureQp(Plan.Width * Plan.Height, PictureQp.CoarsestHevc);
-            _rate = _told = Math.Clamp(rate, LeastRate, Plan.MostRate);
+            _most = MostOf(Plan.Codec);
+            _rate = _told = Math.Clamp(rate, LeastRate, Math.Min(Plan.MostRate, SureRate));
             SetProperties();
             TakeTypes(_transform, _outStream, _inStream, Plan, _qp == null ? _rate : 0);
         }
 
         private void SetProperties()
         {
-            const uint NoClock = uint.MaxValue, FinestQp = 20;
+            const uint NoClock = uint.MaxValue;
             string vendor = Text(_activate, Vendor);
             var refused = new List<string>();
             void Try(string name, int hr) { if (hr < 0) refused.Add($"{name} 0x{hr:X8}"); }
@@ -207,7 +252,7 @@ namespace PadForge.Services.RemotePlay.Picture
             Try("LowLatency", Tell(_codec, LowLatency, true));
             Try("QualityVsSpeed", Tell(_codec, QualityVsSpeed, 0u));
             // A still screen costs under 100 bytes a picture with this, and 24 kB without.
-            if (_qp == null) Try("MinQp", Tell(_codec, MinQp, FinestQp));
+            if (_qp == null) Try("MinQp", Tell(_codec, MinQp, FinestQp(Plan)));
             Try("BPictures", Tell(_codec, BPictures, 0u));
             // A picture builds on the one before it and on no other, so a decoder has little to keep.
             if (Plan.Codec == PictureCodec.Hevc) Try("References", Tell(_codec, MostReferences, 1u));
@@ -241,9 +286,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// decoder of the constrained one takes the plain one too, since the
         /// pictures here use nothing that it lacks. They are progressive
         /// (<see cref="MediaFoundation.TypeOf"/>) and none is a B picture. For
-        /// HEVC it is the Main profile (eAVEncH265VProfile).</summary>
+        /// HEVC it is the Main profile, and Main 10 for HDR
+        /// (eAVEncH265VProfile).</summary>
         private static uint[] Profiles(EncoderPlan plan)
-            => plan.Codec == PictureCodec.Hevc ? [1] : plan.Profile switch { "640c" => [257, 100], "6400" => [100], "4d00" => [77], _ => [256, 66] };
+            => plan.Codec == PictureCodec.Hevc ? [plan.Hdr ? 2u : 1u] : plan.Profile switch { "640c" => [257, 100], "6400" => [100], "4d00" => [77], _ => [256, 66] };
 
         // ─────────────────────────────────────────────
         //  In, on the capture's thread
@@ -273,7 +319,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 lock (_gate)
                 {
                     if (_qp != null) TellCoarseness(picture, sample);
-                    else if (Math.Abs(picture.Rate - _told) > _told / 50) TellRate(picture.Rate);
+                    else TellRate(picture.Rate);
                     if (picture.Key) Tell(_codec, ForceKeyFrame, 1u);
                     hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 24))(_transform, _inStream, sample, 0);
                 }
@@ -288,18 +334,31 @@ namespace PadForge.Services.RemotePlay.Picture
             }
         }
 
-        /// <summary>An encoder that refuses a rate stays at the one it has, and
-        /// is asked again with the next picture. The log has the first
-        /// refusal.</summary>
+        /// <summary>The most bits a second of each codec's highest level, 6.2:
+        /// HEVC in its high tier (H.265 table A.9) and H.264 in its high profile.
+        /// NVIDIA's encoder for HEVC says yes to more and stays at the rate that
+        /// it had.</summary>
+        internal static int MostOf(PictureCodec codec) => codec == PictureCodec.Hevc ? 800_000_000 : 1_000_000_000;
+
+        /// <summary>An encoder that refuses a rate stays at the one it has. When
+        /// that one is lower, it is asked for a tenth less with the next picture,
+        /// and for a little more with each one after that. So it comes close to
+        /// the most it takes. The log has the first refusal.</summary>
         private void TellRate(int rate)
         {
+            _most = Math.Min(1.02 * _most, MostOf(Plan.Codec));
+            rate = (int)Math.Min(rate, Math.Max(_most, _told));
+            if (Math.Abs(rate - _told) <= _told / 50) return;
             int hr = Tell(_codec, MeanBitRate, (uint)rate);
-            if (hr >= 0) _told = rate;
-            else if (!_refused)
+            if (hr >= 0)
             {
-                _refused = true;
-                SdlDiagLog.WriteLine($"REMOTE PLAY encoder: stays at {_told / 1e6:0.#} Mbit/s, {rate / 1e6:0.#} refused with 0x{hr:X8}");
+                _told = rate;
+                return;
             }
+            if (rate > _told) _most = 0.9 * rate;
+            if (_refused) return;
+            _refused = true;
+            SdlDiagLog.WriteLine($"REMOTE PLAY encoder: stays at {_told / 1e6:0.#} Mbit/s, {rate / 1e6:0.#} refused with 0x{hr:X8}");
         }
 
         /// <summary>The number goes to the encoder and with the picture, for the

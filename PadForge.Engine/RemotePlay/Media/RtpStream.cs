@@ -22,7 +22,7 @@ internal sealed class RtpStream
 
     public uint Ssrc { get; }
     public int HeaderLength { get; }
-    /// <summary>Whether the packets carry the number that counts the packets of all streams. The receiver reports those that do.</summary>
+    /// <summary>Whether the packets can carry the number that counts the packets of all streams. The receiver reports those that do.</summary>
     public bool Numbered => _extensions.Sequence != 0;
 
     public RtpStream(uint ssrc, int clockRate, RtpExtensions extensions)
@@ -71,7 +71,7 @@ internal sealed class RtpStream
     /// </summary>
     public int WriteRepair(Span<byte> packet, int payloadType, ReadOnlySpan<byte> lost)
     {
-        int header = lost[0] == 0x90 ? 16 + 4 * BinaryPrimitives.ReadUInt16BigEndian(lost[14..]) : 12;
+        int header = HeaderOf(lost);
         lost[..header].CopyTo(packet);
         packet[1] = (byte)(lost[1] & 0x80 | payloadType);
         BinaryPrimitives.WriteUInt16BigEndian(packet[2..], _sequence++);
@@ -82,8 +82,19 @@ internal sealed class RtpStream
         return lost.Length + 2;
     }
 
-    /// <summary>Writes the number that counts the packets of all streams into a packet of a stream that is <see cref="Numbered"/>.</summary>
-    public void Number(Span<byte> packet, ushort running) => BinaryPrimitives.WriteUInt16BigEndian(packet[SequenceAt..], running);
+    /// <summary>The sequence number of the packet that a repair brings again.</summary>
+    public static ushort Repaired(ReadOnlySpan<byte> repair) => BinaryPrimitives.ReadUInt16BigEndian(repair[HeaderOf(repair)..]);
+
+    private static int HeaderOf(ReadOnlySpan<byte> packet) => packet[0] == 0x90 ? 16 + 4 * BinaryPrimitives.ReadUInt16BigEndian(packet[14..]) : 12;
+
+    /// <summary>Writes the number that counts the packets of all streams into a packet of a stream that is <see cref="Numbered"/>, or takes its
+    /// place with padding when the packet gets none (RFC 8285 4.2: a zero byte between two elements).</summary>
+    public void Number(Span<byte> packet, ushort? running)
+    {
+        // draft-holmer-rmcat-transport-wide-cc-extensions-01 2
+        packet[SequenceAt - 1] = (byte)(running == null ? 0 : _extensions.Sequence << 4 | 2 - 1);
+        BinaryPrimitives.WriteUInt16BigEndian(packet[SequenceAt..], running ?? 0);
+    }
 
     private void Count(int payload) { _packets++; _octets += (uint)payload; }
 
@@ -92,12 +103,7 @@ internal sealed class RtpStream
         BinaryPrimitives.WriteUInt16BigEndian(packet[12..], 0xBEDE);
         BinaryPrimitives.WriteUInt16BigEndian(packet[14..], (ushort)((HeaderLength - 16) / 4));
         int o = 16;
-        if (_extensions.Sequence != 0)
-        {
-            // draft-holmer-rmcat-transport-wide-cc-extensions-01 2
-            packet[o] = (byte)(_extensions.Sequence << 4 | 2 - 1);
-            o += 3;
-        }
+        if (_extensions.Sequence != 0) o += 3;                         // Number writes it
         if (_extensions.PlayoutDelay != 0)
         {
             // 12 bits of least and 12 bits of most delay in units of 10 ms, both 0: show each picture as it

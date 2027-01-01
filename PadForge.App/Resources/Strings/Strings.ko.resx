@@ -5263,7 +5263,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK의 기반이 되는 Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions이며, Microsoft에서 제공합니다.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>리모트 플레이 참조</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>리모트 플레이가 화면과 소리를 보내고 입력을 받고 연결하는 방식은 Android(Apache-2.0), AutoHotkey(GPL-2.0-or-later), BoringSSL(Apache-2.0), Chromium(BSD-3-Clause), displayrecorder(MIT), FFmpeg(LGPL-2.1-or-later), FingerprintJS(MIT), Firefox(MPL-2.0)와 그 안의 nICEr(BSD-3-Clause), Input Leap(GPL-2.0), Intel Media Driver(MIT), libdatachannel(MPL-2.0), libinput(MIT), libjuice(MPL-2.0), libpeer(MIT), libsrtp(BSD-3-Clause), libwebrtc(BSD-3-Clause), Mesa(MIT), Moonlight(GPL-3.0), noVNC(MPL-2.0), OBS Studio(GPL-2.0-or-later), Pion Interceptor(MIT), QEMU(GPL-2.0), ReactOS(GPL-2.0), Selkies(MPL-2.0), SharpSRTP(MIT), spice-gtk(LGPL-2.1-or-later), Sunshine(GPL-3.0), WebKit(BSD-2-Clause), ZeroTier(MPL-2.0)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>리모트 플레이가 화면과 소리를 보내고 입력을 받고 연결하는 방식은 AMF(MIT), Android(Apache-2.0), Audio EQ Cookbook(W3C-20150513), AutoHotkey(GPL-2.0-or-later), BoringSSL(Apache-2.0), Chromium(BSD-3-Clause), displayrecorder(MIT), Equalizer APO(GPL-2.0-or-later), FFmpeg(LGPL-2.1-or-later), FingerprintJS(MIT), Firefox(MPL-2.0)와 그 안의 nICEr(BSD-3-Clause), Input Leap(GPL-2.0), Intel Media Driver(MIT), libdatachannel(MPL-2.0), libinput(MIT), libjuice(MPL-2.0), libpeer(MIT), libplacebo(LGPL-2.1-or-later), libsrtp(BSD-3-Clause), libwebrtc(BSD-3-Clause), Mesa(MIT), Moonlight(GPL-3.0), mpv(LGPL-2.1-or-later), noVNC(MPL-2.0), OBS Studio(GPL-2.0-or-later), Pion Interceptor(MIT), QEMU(GPL-2.0), ReactOS(GPL-2.0), Selkies(MPL-2.0), SharpSRTP(MIT), spice-gtk(LGPL-2.1-or-later), Sunshine(GPL-3.0), vpl-gpu-rt(MIT), WebKit(BSD-2-Clause), ZeroTier(MPL-2.0)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>장치별 키보드 및 마우스 입력. 문서로만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5766,10 +5766,10 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>파일에서 가져오기…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>파라메트릭 EQ 가져오기</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq가 내려받은 .txt를 선택합니다. autoeq.app은 복사할 수 있는 텍스트가 아니라 파일을 제공하므로 보통 이쪽을 사용합니다.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>헤드폰에 맞춘 보정을 적용하려면 autoeq.app을 열어 모델을 고르고 Custom Parametric Eq를 내려받은 다음 파일에서 가져오기를 실행합니다. Graphic Eq 내려받기에는 필터 줄이 없어 가져올 수 없습니다.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>헤드폰에 맞춘 보정을 적용하려면 autoeq.app을 열어 모델을 고르고 Custom Parametric Eq를 내려받은 다음 파일에서 가져오기를 실행합니다.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2}에서 밴드 {0}개와 프리앰프 {1:0.#} dB를 가져왔습니다.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2}에서 밴드 {0}개와 프리앰프 {1:0.#} dB를 가져왔습니다.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>해당 프로필에 필터 줄이 없습니다. AutoEq의 Graphic Eq 형식은 여기서 읽을 수 없습니다. 대신 Custom Parametric Eq를 내려받으세요. 현재 EQ는 변경되지 않았습니다.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>해당 프로필에 필터 줄이 없습니다. 현재 EQ는 변경되지 않았습니다.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>가져올 것이 없습니다. 현재 EQ는 변경되지 않았습니다.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>파일을 읽을 수 없습니다: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>클립보드</value></data>
@@ -7595,13 +7595,29 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Watch_Display_Format" xml:space="preserve"><value>디스플레이 {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>사운드</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>볼륨</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>사운드 설정</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>채널</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>스테레오</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} 설정</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>사운드가 재생되는 동안에는 더 많은 설정이 여기에 표시됩니다.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>헤드폰으로 듣는 스테레오용입니다. 스피커가 양쪽 귀에 도달하듯 각 채널을 반대쪽에 조금씩 섞습니다.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>부스트한 대역이 왜곡되지 않도록 사운드를 한계치 아래로 유지합니다.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>화면 설정</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>전체 화면 종료</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>품질</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>최소 지연</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>균형 조정</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>최고 화질</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>사용자 정의</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>이 PC가 따라가지 못해 {0}에서 화면을 줄여 보냅니다. 원래 화면으로 다시 시도하려면 품질을 선택하세요.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>해상도</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>초당 프레임</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>비트레이트 (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>코덱</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>자동</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>현재: {0} x {1}, {2}fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>지금 이 PC의 디스플레이는 HDR을 표시하지 않습니다.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>지금은 {0}에서 HDR을 보내지 않습니다. 해당 PC의 디스플레이가 HDR을 표시해야 하고 코덱은 HEVC여야 합니다.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>디스플레이</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>화면</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>전체</value></data>

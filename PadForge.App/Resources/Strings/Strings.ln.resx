@@ -3699,10 +3699,10 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_Audio_EqImport_Tooltip" xml:space="preserve"><value>Copier profil AutoEq mpo na casque na yo, sima fina. Ebongolaka ba bande mpe etiaka préampli. Soki eloko moko te ekoki kotangama na presse-papiers, EQ ya sikoyo etikalaka ndenge ezali.</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Kokotisa uta na fichier…</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Pona fichier .txt oyo AutoEq ekitisaki. Oyo nde ya kosalela: autoeq.app epesaka yo fichier, kasi texte oyo okoki kocopier te.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Mpo na correction oyo ekokani na casque na yo: fungola autoeq.app, pona modèle na yo, pona Custom Parametric Eq mpe kitisa yango, sima Kokotisa uta na fichier. Kokitisa Graphic Eq ezali na ba ligne ya filtre te mpe ekokotisama te.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Mpo na correction oyo ekokani na casque na yo: fungola autoeq.app, pona modèle na yo, pona Custom Parametric Eq mpe kitisa yango, sima Kokotisa uta na fichier.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Ba bande ekotisami: {0}, na préampli ya {1:0.#} dB uta na {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Bande ekotisami: {0}, na préampli ya {1:0.#} dB uta na {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ba ligne ya filtre ezali na profil wana te. Export Graphic Eq ya AutoEq ekoki kotangama awa te. Kitisa oyo ya Custom Parametric Eq na esika na yango. EQ ya sikoyo ebongwani te.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ba ligne ya filtre ezali na profil wana te. EQ ya sikoyo ebongwani te.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Eloko moko te ya kokotisa. Égaliseur ya sikoyo ebongwani te.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Fichier wana etangami te: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>presse-papiers</value></data>
@@ -5897,7 +5897,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mpe DependencyInjection.Abstractions, oyo MCP C# SDK etongami likolo na yango, na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ba référence ya Kosakana na mosika</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ndenge Kosakana na mosika etindaka image mpe son, ezwaka ba commande mpe ekanganaka, etangami uta na Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) mpe nICEr na yango (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) mpe ZeroTier (MPL-2.0). Documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ndenge Kosakana na mosika etindaka image mpe son, ezwaka ba commande mpe ekanganaka, etangami uta na AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) mpe nICEr na yango (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) mpe ZeroTier (MPL-2.0). Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Entrée ya clavier mpe ya souris mpo na appareil moko moko. Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6633,13 +6633,29 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Écran {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Son</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ba paramètre ya son</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Ba canal</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stéréo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ba paramètre mpo na {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Ba paramètre mosusu ekomonana awa ntango son ezali kobeta.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Mpo na stéréo na casque. Esangisaka moke ya canal moko na mosusu, ndenge ba haut-parleur ekomaka na matoi mibale.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Esimbaka son na nse ya plafond, mpo bande oyo etombolami ebebisa son te.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ba paramètre ya elili</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kobima na écran mobimba</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qualité</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Retard moke koleka</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Na katikati</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Elili ya malamu koleka</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personnalisé</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC oyo ekokaki kolanda te, yango wana {0} ezali kotindela yango moke. Pona qualité moko mpo na komeka lisusu elili mobimba.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Résolution</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Ba frame na segonde</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Yango moko</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Sikoyo: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Écran ya PC oyo ezali kolakisa HDR te sikoyo.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ezali kotinda HDR te sikoyo. Écran na yango esengeli kolakisa HDR, mpe codec esengeli kozala HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Écran</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Elili</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Mobimba</value></data>

@@ -152,6 +152,12 @@ namespace PadForge.Engine.Sound
 
         public void Reset() { _lo0 = _hi0 = _lo1 = _hi1 = 0f; }
 
+        /// <summary>Begins where the one before it stands.</summary>
+        internal void GoOnFrom(CrossfeedStage before)
+        {
+            if (before.Active) (_lo0, _hi0, _lo1, _hi1) = (before._lo0, before._hi0, before._lo1, before._hi1);
+        }
+
         public void Process(Span<float> buf, int frames)
         {
             if (!Active) return;

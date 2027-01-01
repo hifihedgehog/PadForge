@@ -196,10 +196,11 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         /// <summary>A display that takes a picture every 5 ms.</summary>
-        internal sealed class MadeUpDisplay(Func<StreamGpu> open, long card) : IWatchDisplay
+        internal sealed class MadeUpDisplay(Func<StreamGpu> open, long card, bool hdr = false) : IWatchDisplay
         {
             public volatile bool Left, On, Gone;
             public bool Holds(nint window) => !Left;
+            public bool Hdr => hdr;
             public long Card => card;
             public StreamGpu Open() => open();
             public void WaitForRefresh() => Thread.Sleep(5);
@@ -231,11 +232,13 @@ namespace PadForge.Tests
                 var (width, height) = pc.Size;
                 int number = (bytes[^2] & 0x7F) << 7 | bytes[^1] & 0x7F;
                 pc.Decoded.Enqueue((number, bytes[4] == (codec == PictureCodec.Hevc ? OtherPc.HevcKey : OtherPc.H264Key)));
-                nint planes = gpu.Texture(width, height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
+                bool hdr = pc.SendsHdr;
+                nint planes = gpu.Texture(width, height, hdr ? StreamGpu.FormatP010 : StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
                 Assert.Equal(0, gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
-                for (int y = 0; y < height * 3 / 2; y++) mapped.Row(y, width).Fill((byte)(y < height ? number : 128));
+                for (int y = 0; y < height * 3 / 2; y++) mapped.Row(y, hdr ? 2 * width : width).Fill((byte)(y < height ? number : 128));
                 gpu.Unmap(planes);
-                into.Fit(gpu, width, height, PictureColors.Bt709 with { Whole = true });
+                if (hdr) into.Fit(gpu, width, height, PictureColors.Bt2020 with { Pq = true }, true);
+                else into.Fit(gpu, width, height, PictureColors.Bt709 with { Whole = true });
                 gpu.Copy(planes, into.Texture);
                 Marshal.Release(planes);
                 return true;
@@ -257,6 +260,9 @@ namespace PadForge.Tests
             /// <summary>The made-up decoder fails from now on in HEVC, and does this
             /// before that.</summary>
             public volatile Action HevcBreaks;
+            /// <summary>The display that is looked for shows HDR, and the made-up
+            /// decoder gives pictures in HDR.</summary>
+            public volatile bool Hdr, SendsHdr;
             /// <summary>How many milliseconds the made-up decoder takes for a
             /// picture, and the size of it.</summary>
             public int Takes;
@@ -290,16 +296,18 @@ namespace PadForge.Tests
             /// of allowing it.</param>
             /// <param name="hevc">The largest picture in HEVC that the graphics
             /// card decodes. Nothing for one that decodes none.</param>
+            /// <param name="hdr">The first display shows HDR.</param>
             public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue,
-                bool linked = true, string answer = null, LinkCodec hevc = default)
+                bool linked = true, string answer = null, LinkCodec hevc = default, bool hdr = false)
             {
+                Hdr = hdr;
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
                 There = new OtherPc(there, answer);
                 Watch = new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return linked; }, 320, 180, 60) { StateChanged = States.Enqueue };
                 Player = new WatchPlayer(Watch, _ =>
                 {
-                    var display = new MadeUpDisplay(open, card?.Invoke() ?? 1);
+                    var display = new MadeUpDisplay(open, card?.Invoke() ?? 1, Hdr);
                     Displays.Enqueue(display);
                     return display;
                 }, decoder ?? ((gpu, codec, _) =>
@@ -569,6 +577,126 @@ namespace PadForge.Tests
                 return pc.Decoders.Count == 3;
             }, "no decoder was opened for H.264");
             Assert.Equal([2, 2, 1], pc.Decoders.Select(d => d.Said.Length));
+        });
+
+        /// <summary>The user picks H.264, and HEVC again later. The other PC hears of
+        /// each on the same line, and the picture goes on. A PC that did not keep up
+        /// says with both codecs what it takes now. What is on the screen is known all
+        /// the time, until the stream ends.</summary>
+        [Fact]
+        public void APickedCodec_IsTheOneThatComes() => OnSta(() =>
+        {
+            LinkCodec h264 = default(LinkStreamWish).Codecs[0], hevc = new(PictureCodec.Hevc, 4096, 2304);
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, hevc: hevc);
+            void Takes(WatchTakes takes, params LinkCodec[] codecs)
+            {
+                pc.Player.Takes = takes;
+                Until(() => pc.There.Heard.Select(said => LinkStreamWish.Read(JsonDocument.Parse(said).RootElement)).Last(wish => wish != null).Value.Codecs.SequenceEqual(codecs),
+                    "the other PC did not hear of it");
+            }
+            void Shows(int number, PictureCodec codec)
+            {
+                pc.See(number);
+                Until(() => pc.Player.Showing == new WatchShown(pc.Size.Width, pc.Size.Height, codec), "another picture is on the screen");
+            }
+            Assert.Null(pc.Player.Showing);
+            Shows(1, PictureCodec.Hevc);
+            Takes(new WatchTakes(WatchRoom.All, true), h264);
+            Shows(2, PictureCodec.H264);
+            Takes(new WatchTakes(new WatchRoom(1280, 720, 60), false), hevc with { Width = 1280, Height = 720, Rate = 60 }, h264 with { Width = 1280, Height = 720, Rate = 60 });
+            Shows(3, PictureCodec.Hevc);
+            Takes(new WatchTakes(WatchRoom.All, false), hevc, h264);
+            Assert.Equal((1, 0), (pc.There.Asks, pc.Fails.Count));
+            pc.There.Talk.End("""{"type":"ended","why":"stopped"}""");
+            Until(() => pc.Player.Showing == null, "the picture of a stream that ended counts as shown");
+        });
+
+        /// <summary>The other PC hears that HDR may come from the first request on,
+        /// while the window's display shows it, the graphics card decodes 10 bits and
+        /// the user wants it. It hears of each change on the same line. The window is
+        /// told as well, and knows then whether HDR could be seen here.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void Hdr_IsSaidWhileItCanBeSeen(bool decodes) => OnSta(() =>
+        {
+            LinkCodec h264 = default(LinkStreamWish).Codecs[0], hevc = new(PictureCodec.Hevc, 4096, 2304);
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, hevc: hevc with { Hdr = decodes }, hdr: true);
+            bool told = false;
+            pc.Player.Moves += () => told = pc.Player.HdrHere;
+            LinkStreamWish[] Wishes() => pc.There.Heard.Select(said => LinkStreamWish.Read(JsonDocument.Parse(said).RootElement)).OfType<LinkStreamWish>().ToArray();
+            void Says(bool hdr, bool here)
+            {
+                Until(() => Wishes().Last().Codecs.SequenceEqual([hevc with { Hdr = hdr && decodes }, h264]), "the other PC did not hear of it");
+                Until(() => (pc.Player.HdrHere, told) == (here && decodes, here && decodes), "the window was not told");
+                Until(() => pc.Player.HdrDisplay == here, "the display and the graphics card are one to the window");
+            }
+            void Goes(bool hdr)
+            {
+                var before = pc.Display;
+                pc.Hdr = hdr;
+                before.Left = true;
+                Until(() => pc.Display != before, "the display was not looked for");
+            }
+            pc.See(1);
+            Assert.Single(Wishes());
+            Says(true, true);
+            Goes(false);
+            Says(false, false);
+            Goes(true);
+            Says(true, true);
+            pc.Player.Hdr = false;
+            Says(false, true);
+            pc.Player.Hdr = true;
+            Says(true, true);
+            Assert.Equal((decodes ? 5 : 1, 1), (Wishes().Length, pc.There.Asks));
+        });
+
+        /// <summary>The other PC's screen stands still in HDR. The window goes to a
+        /// display that shows none and back, the user turns HDR off and on, and the
+        /// window goes to the display of another graphics card. The picture is drawn
+        /// again for each, because no new one comes. A window on a display in HDR shows
+        /// ordinary pictures as any other.</summary>
+        [Fact]
+        public void AnHdrPicture_IsDrawnForTheDisplayItIsOn() => OnSta(() =>
+        {
+            using var card = new Card();
+            long onCard = card.Gpu.Luid;
+            using var pc = new ThisPc(card.Gpu.Share, () => onCard, hdr: true);
+            void Takes(bool hdr) => Until(() => pc.Player.Glass.TakesHdr == hdr, $"the window does {(hdr ? "not " : "")}take HDR");
+            void Goes(bool hdr)
+            {
+                pc.Hdr = hdr;
+                pc.Display.Left = true;
+                Takes(hdr);
+            }
+            pc.See(1);
+            Assert.Equal((false, false), (pc.Player.ShowsHdr, pc.Player.Glass.TakesHdr));
+            pc.SendsHdr = true;
+            pc.There.Send(2);
+            Until(() => pc.Player.ShowsHdr && pc.Everything, "no picture came in HDR");
+            int decoded = pc.Decoded.Count;
+            Takes(true);
+            Goes(false);
+            Goes(true);
+            pc.Player.Hdr = false;
+            Takes(false);
+            pc.Player.Hdr = true;
+            Takes(true);
+            onCard++;
+            Goes(false);
+            Assert.Equal((decoded, true), (pc.Decoded.Count, pc.Player.ShowsHdr));
+
+            pc.SendsHdr = false;
+            pc.See(3);
+            Until(() => !pc.Player.ShowsHdr, "the ordinary picture counts as one in HDR");
+            pc.SendsHdr = true;
+            pc.There.Send(4);
+            Until(() => pc.Player.ShowsHdr, "no picture came in HDR");
+            pc.There.Talk.End("""{"type":"ended","why":"stopped"}""");
+            Until(() => !pc.Player.ShowsHdr, "the picture of a stream that ended counts as shown");
         });
 
         /// <summary>The user makes the window wider, or wants no black beside the

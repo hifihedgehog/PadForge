@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
+using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
@@ -275,13 +276,13 @@ namespace PadForge.Tests
                 PageRenderDump.Settle(dispatcher);
                 var order = new List<string>();
                 window.Bar.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
-                for (int i = 0; i < 6; i++)
+                for (int i = 0; i < 7; i++)
                 {
                     var at = (UIElement)FocusManager.GetFocusedElement(host);
                     order.Add(AutomationProperties.GetAutomationId(at));
                     at.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
                 }
-                Assert.Equal(new[] { "Watch_Sound", "Watch_Volume", "Watch_Settings", "Watch_LeaveFullScreen", "Watch_Stop", "Watch_Sound" }, order);
+                Assert.Equal(new[] { "Watch_Sound", "Watch_Volume", "Watch_SoundSettings", "Watch_Settings", "Watch_LeaveFullScreen", "Watch_Stop", "Watch_Sound" }, order);
                 Assert.True(window.Bar.IsKeyboardFocusWithin);
                 Assert.False(window.Press(Key.Tab));
                 window.Rests();
@@ -423,11 +424,13 @@ namespace PadForge.Tests
                 Assert.All(ids, id => Assert.StartsWith("Watch_", id));
                 Assert.Equal(ids.Distinct(), ids);
             }
-            Named(window.Root, 5);
-            Play(window);
             Named(window.Root, 6);
-            Named(window.Bar, 5);
-            Named(new WatchPictureSettings { DataContext = window.Session }, 7);
+            Play(window);
+            Named(window.Root, 7);
+            Named(window.Bar, 6);
+            Named(new WatchPictureSettings { DataContext = window.Session }, 9);
+            window.Session.Custom = true;
+            Named(new WatchPictureSettings { DataContext = window.Session }, 13);
         });
 
         /// <summary>This PC could not keep up, so it gets less. The flyout says
@@ -480,7 +483,91 @@ namespace PadForge.Tests
             Assert.Equal(2, window.Session.Display);
         });
 
-        /// <summary>The button of the settings makes its flyout, and the sound's
+        /// <summary>The fourth choice of the quality is a picture made by hand. Its
+        /// rows and the line of what comes are there as long as it is picked. What is
+        /// picked in them reaches the session, and stays picked when another display
+        /// takes some of the choices away.</summary>
+        [Fact]
+        public void APictureMadeByHand_HasItsRows() => Run((window, dispatcher) =>
+        {
+            Play(window);
+            var session = window.Session;
+            var flyout = new WatchPictureSettings { DataContext = session };
+            PageRenderDump.Settle(dispatcher);
+            ComboBox[] rows = [.. new[] { "Watch_Resolution", "Watch_Frames", "Watch_Bitrate", "Watch_Codec" }.Select(id => (ComboBox)Find(flyout, id))];
+            RadioButton[] qualities = [.. new[] { "LeastDelay", "Balanced", "Best", "Custom" }.Select(id => (RadioButton)Find(flyout, "Watch_Quality_" + id))];
+            void Pick(int quality) => ((ISelectionItemProvider)new RadioButtonAutomationPeer(qualities[quality])).Select();
+            void Are(int quality, params object[] picked)
+            {
+                PageRenderDump.Settle(dispatcher);
+                Assert.Equal([quality], Enumerable.Range(0, qualities.Length).Where(at => qualities[at].IsChecked == true));
+                Assert.Equal((quality == 3, quality == 3), (session.Custom, session.Quality == null));
+                Assert.All(rows.Append<FrameworkElement>(flyout.NowLine), row => Assert.Equal(quality == 3 ? Visibility.Visible : Visibility.Collapsed, row.Visibility));
+                if (picked.Length > 0) Assert.Equal(picked, rows.Select(row => row.SelectedItem));
+            }
+            Are(1);
+            Pick(3);
+            Are(3, "Automatic", "Automatic", "Automatic", "Automatic");
+            foreach (var (row, label) in rows.Zip(["1080p", "90", "1.5", "HEVC"])) row.SelectedItem = label;
+            Are(3, "1080p", "90", "1.5", "HEVC");
+            Assert.Equal((1080, 90, 1500, RemotePlayCodec.Hevc), (session.View.Lines, session.View.Frames, session.View.Kbit, session.View.Codec));
+            int before = rows[0].Items.Count;
+            session.Display = 2;
+            Are(3, "1080p", "90", "1.5", "HEVC");
+            Assert.True(rows[0].Items.Count < before);
+            Assert.Equal((1080, 90), (session.View.Lines, session.View.Frames));
+            Pick(2);
+            Are(2);
+            session.Custom = true;
+            Are(3, "1080p", "90", "1.5", "HEVC");
+        });
+
+        /// <summary>The flyout keeps its width when the rows of a picture made by
+        /// hand come. A display can have less room than all of it takes. Then it
+        /// scrolls, without another stop for the keyboard, and the choices of the
+        /// quality go on in a second line.</summary>
+        [Fact]
+        public void TheFlyout_FitsASmallDisplay() => Run((window, dispatcher) =>
+        {
+            const double Any = double.PositiveInfinity, Low = 300, Less = 100;
+            Play(window);
+            var flyout = new WatchPictureSettings { DataContext = window.Session };
+            Size Takes(double width, double height)
+            {
+                for (int i = 0; i < 2; i++) // rows come and go with the data, which is there only after a first layout
+                {
+                    flyout.Measure(new Size(width, height));
+                    flyout.Arrange(new Rect(flyout.DesiredSize));
+                    PageRenderDump.Settle(dispatcher);
+                }
+                return flyout.DesiredSize;
+            }
+            double width = Takes(Any, Any).Width;
+            window.Session.Custom = true;
+            var whole = Takes(Any, Any);
+            Assert.InRange(whole.Width, width - 1, width + 1); // the word that is picked is bold
+            Assert.Equal(0, flyout.Scroll.ScrollableHeight);
+            Assert.Equal((Low, false), (Takes(Any, Low).Height, flyout.Scroll.Focusable));
+            Assert.InRange(flyout.Scroll.ScrollableHeight, whole.Height - Low - 1, whole.Height - Low + 1);
+            var narrow = Takes(width - Less, Any);
+            Assert.True(narrow.Height > whole.Height);
+            Assert.All(Controls(flyout), control => Assert.InRange(control.TranslatePoint(new Point(control.ActualWidth, 0), flyout).X, 0, width - Less));
+        });
+
+        /// <summary>The session hears when the flyout opens and closes, since it
+        /// counts what comes only as long as somebody can read it.</summary>
+        [Fact]
+        public void TheFlyout_SaysThatItIsOpen() => Run((window, _) =>
+        {
+            const int Popup = unchecked((int)0x80000000); // WS_POPUP, without WS_VISIBLE
+            var flyout = new WatchPictureSettings { DataContext = window.Session };
+            Assert.False(window.Session.SettingsShow);
+            using (new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 600, Height = 500 }) { RootVisual = flyout })
+                Assert.True(window.Session.SettingsShow);
+            Assert.False(window.Session.SettingsShow);
+        });
+
+        /// <summary>The two buttons of settings make their flyouts, and the sound's
         /// button and slider are the session's.</summary>
         [Fact]
         public void TheStrip_IsTheSessions() => Run((window, dispatcher) =>
@@ -488,6 +575,7 @@ namespace PadForge.Tests
             Play(window);
             PageRenderDump.Settle(dispatcher);
             Click(window.Strip, "Watch_Settings");
+            Click(window.Strip, "Watch_SoundSettings");
             var sound = (ToggleButton)Find(window.Strip, "Watch_Sound");
             var volume = (Slider)Find(window.Strip, "Watch_Volume");
             Assert.Equal((true, 100.0, true), (sound.IsChecked, volume.Value, volume.IsEnabled));

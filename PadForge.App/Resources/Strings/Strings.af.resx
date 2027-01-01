@@ -4454,7 +4454,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions en DependencyInjection.Abstractions, waarop die MCP C# SDK gebou is, deur Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Afstandspelverwysings</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hoe Afstandspel die prent en die klank stuur, invoer ontvang en koppel, gelees uit Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) en sy nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) en ZeroTier (MPL-2.0). Slegs dokumentasie, geen kode word gelewer nie.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hoe Afstandspel die prent en die klank stuur, invoer ontvang en koppel, gelees uit AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) en sy nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) en ZeroTier (MPL-2.0). Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Per-toestel sleutelbord- en muisinvoer. Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5326,10 +5326,10 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Voer in vanuit lêer…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Voer parametriese EQ in</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Kies die .txt wat AutoEq afgelaai het. Dit is die een om te gebruik: autoeq.app gee jou 'n lêer eerder as teks wat jy kan kopieer.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Vir 'n regstelling wat by jou oorfone pas: maak autoeq.app oop, kies jou model, kies Custom Parametric Eq en laai dit af, en gebruik dan Voer in vanuit lêer. Die Graphic Eq-aflaai het geen filterreëls nie en sal nie invoer nie.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Vir 'n regstelling wat by jou oorfone pas: maak autoeq.app oop, kies jou model, kies Custom Parametric Eq en laai dit af, en gebruik dan Voer in vanuit lêer.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} bande met 'n {1:0.#} dB-voorversterker ingevoer uit {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{0} band met 'n {1:0.#} dB-voorversterker ingevoer uit {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Geen filterreëls in daardie profiel nie. AutoEq se Graphic Eq-uitvoer kan nie hier gelees word nie. Laai eerder die Custom Parametric Eq-een af. Die huidige EQ is onveranderd.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Geen filterreëls in daardie profiel nie. Die huidige EQ is onveranderd.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Niks om in te voer nie. Die huidige EQ is onveranderd.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Kon nie daardie lêer lees nie: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>die knipbord</value></data>
@@ -7321,13 +7321,29 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skerm {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Klank</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Klankinstellings</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanale</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Instellings vir {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Meer instellings verskyn hier terwyl klank speel.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Vir stereo oor oorfone. Meng 'n bietjie van elke kanaal in die ander, soos luidsprekers albei ore bereik.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Hou die klank onder die plafon, sodat 'n versterkte band nie vervorm nie.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Beeldinstellings</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Verlaat volskerm</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Gehalte</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minste vertraging</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Gebalanseerd</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Beste beeld</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Pasgemaak</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Hierdie rekenaar kon nie byhou nie, daarom stuur {0} vir hom minder. Kies 'n gehalte om weer die volle beeld te probeer.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolusie</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Rame per sekonde</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bistempo (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Outomaties</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Nou: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Hierdie rekenaar se skerm wys nie tans HDR nie.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} stuur tans geen HDR nie. Sy skerm moet HDR wys, en die kodek moet HEVC wees.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skerm</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Beeld</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Heel</value></data>

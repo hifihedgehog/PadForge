@@ -58,7 +58,8 @@ namespace PadForge.Services.RemotePlay.Picture
             Video = new("73646976-0000-0010-8000-00AA00389B71"),
             H264 = new("34363248-0000-0010-8000-00AA00389B71"),
             Hevc = new("43564548-0000-0010-8000-00AA00389B71"),
-            Nv12 = new("3231564E-0000-0010-8000-00AA00389B71");
+            Nv12 = new("3231564E-0000-0010-8000-00AA00389B71"),
+            P010 = new("30313050-0000-0010-8000-00AA00389B71");
 
         /// <summary>On an encoded picture: nothing before it is
         /// needed.</summary>
@@ -213,7 +214,7 @@ namespace PadForge.Services.RemotePlay.Picture
             int hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 16))(transform, output, type, 0);
             Release(ref type);
             if (hr < 0) return hr;
-            type = PictureType(Nv12, plan);
+            type = PictureType(plan.Hdr ? P010 : Nv12, plan);
             hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 15))(transform, input, type, 0);
             Release(ref type);
             return hr;

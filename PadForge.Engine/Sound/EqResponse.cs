@@ -14,18 +14,32 @@ namespace PadForge.Engine.Sound
         /// flat.</summary>
         public static double MagnitudeDb(IReadOnlyList<EqBand> bands, double freqHz, int sampleRate)
         {
-            if (bands == null || bands.Count == 0) return 0;
-            double total = 1.0;
-            foreach (var b in bands)
+            Span<double> db = stackalloc double[1];
+            MagnitudesDb(bands, [freqHz], db, sampleRate);
+            return db[0];
+        }
+
+        /// <summary>The same at every frequency of a drawing. The filters are
+        /// made once for all of them.</summary>
+        /// <param name="db">As long as <paramref name="freqHz"/>.</param>
+        public static void MagnitudesDb(IReadOnlyList<EqBand> bands, ReadOnlySpan<double> freqHz, Span<double> db, int sampleRate)
+        {
+            var filters = new List<Biquad>();
+            if (bands != null)
+                foreach (var b in bands)
+                    if (b is { Enabled: true }) filters.Add(Biquad.Of(b, sampleRate));
+            for (int i = 0; i < freqHz.Length; i++)
             {
-                if (b == null || !b.Enabled) continue;
-                total *= Magnitude(b, freqHz, sampleRate);
+                double place = Place(freqHz[i], sampleRate), total = 0;
+                foreach (var filter in filters) total += filter.Decibels(place);
+                db[i] = Math.Max(total, -120);
             }
-            return 20.0 * Math.Log10(Math.Max(total, 1e-6));
         }
 
         /// <summary>Linear magnitude of one band at one frequency.</summary>
         public static double Magnitude(EqBand b, double freqHz, int sampleRate)
-            => Biquad.Of(b, sampleRate).Magnitude(Math.Clamp(freqHz, 1.0, sampleRate * 0.5 - 1), sampleRate);
+            => Math.Pow(10, Biquad.Of(b, sampleRate).Decibels(Place(freqHz, sampleRate)) / 20);
+
+        private static double Place(double freqHz, int sampleRate) => Biquad.Place(Math.Clamp(freqHz, 1.0, sampleRate * 0.5 - 1), sampleRate);
     }
 }

@@ -133,6 +133,19 @@
         .empty-state span { max-width: 46ch; }
 
         @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+        /* A contrast theme makes every fill the window's color. What is
+           picked, on or held has the theme's own color for that. */
+        @media (forced-colors: active) {
+            .profile-list button[aria-current="true"] { color: Highlight; }
+            .tile.on { border-color: Highlight; background: Canvas; box-shadow: none; }
+            .tile.on::after { forced-color-adjust: none; background: Highlight; box-shadow: none; }
+            .tab[aria-selected="true"], .tile.down {
+                forced-color-adjust: none;
+                background: Highlight;
+                border-color: Highlight;
+                color: HighlightText;
+            }
+        }
     </style>
 </head>
 <body>

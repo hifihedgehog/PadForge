@@ -120,8 +120,10 @@ public sealed class PlayInputSender
 {
     /// <summary>What is new goes out again after these times, in case it got lost. An event goes on at the last of them until it was heard.</summary>
     private static readonly long[] s_again = [10 * MediaClock.Millisecond, 20 * MediaClock.Millisecond, 40 * MediaClock.Millisecond];
-    /// <summary>A mouse reports up to 8,000 times a second, and the picture shows less than 250 of them. A finger waits as long.</summary>
-    private const long BetweenMotions = 4 * MediaClock.Millisecond;
+    /// <summary>A mouse reports up to 8,000 times a second, and the picture shows less than 250 of them. A finger waits as long. With its headers a
+    /// message has 80 bytes, so 250 a second are 160 kbit/s. That may be more than a poor line carries, and a poor line is a far one: there it
+    /// is 60 a second, and the way takes many times the 12 ms.</summary>
+    private const long BetweenMotions = 4 * MediaClock.Millisecond, BetweenMotionsFar = 16 * MediaClock.Millisecond, Far = 60 * MediaClock.Millisecond;
     /// <summary>While something is held, the other PC hears that this one is there.</summary>
     private const long WhileHeld = 100 * MediaClock.Millisecond;
     /// <summary>With so many unheard events what the wheel turns is added up, and goes out as one event once there is room again, or
@@ -149,6 +151,7 @@ public sealed class PlayInputSender
     private bool _together, _waits;                                    // see Together
     private int _again = s_again.Length;
     private long _sentAt = long.MinValue / 2;
+    private bool _isFar;
     private int? _takenAway;                                           // how often, as the last answer said
     private bool _closed;
 
@@ -318,7 +321,7 @@ public sealed class PlayInputSender
         return fits;
     }
 
-    /// <summary>The mouse moved. Goes out at once when the last message is 4 ms old, and otherwise with the next event or tick. After
+    /// <summary>The mouse moved. Goes out at once when the last message is 4 ms old, or 16 on a far way, and otherwise with the next event or tick. After
     /// <see cref="Event"/> was false it moves nothing until the other PC hears again.</summary>
     /// <param name="x">The running total again, as for <see cref="Event"/>, and not the difference. The first call after
     /// <see cref="PlayInputKind.ReleaseAll"/> belongs to the next capture, so let none of the old one come late.</param>
@@ -338,11 +341,13 @@ public sealed class PlayInputSender
     private bool Holds => _held.Count > 0 || Array.Exists(_fingers, at => at != null);
 
     /// <summary>Every 5 ms: sends what waits, and repeats what was not heard.</summary>
-    internal void Tick(long now)
+    /// <param name="trip">The round trip, or -1 while it is unknown.</param>
+    internal void Tick(long now, long trip = -1)
     {
         lock (_gate)
         {
             if (_closed) return;
+            _isFar = trip > Far;
             if (WheelWaits && _unheard.Count < MostOfAWheel)
             {
                 AddWheel();
@@ -350,6 +355,7 @@ public sealed class PlayInputSender
                 return;
             }
             if (SendMotion(now)) return;
+            if (_moved) return;                                        // that goes out in a moment, and says the rest again
             long since = now - _sentAt;
             if ((_unheard.Count > 0 || _again < s_again.Length - 1) && since >= s_again[Math.Min(_again, s_again.Length - 1)])
             {
@@ -405,7 +411,7 @@ public sealed class PlayInputSender
 
     private bool SendMotion(long now)
     {
-        if (!_moved || now - _sentAt < BetweenMotions) return false;
+        if (!_moved || now - _sentAt < (_isFar ? BetweenMotionsFar : BetweenMotions)) return false;
         _again = 0;
         Send(now);
         return true;

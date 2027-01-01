@@ -231,15 +231,16 @@ namespace PadForge.Services.RemotePlay.Picture
         /// (E.2.1).</summary>
         public void ReadColors(SetBits bits)
         {
-            const uint OwnShape = 255, Pal = 5, Ntsc = 6;
+            const uint OwnShape = 255, Pal = 5, Ntsc = 6, Bt2020 = 9, Pq = 16;
             if (bits.Take(1) == 0) return;
             if (bits.Take(1) != 0 && bits.Take(8) == OwnShape) bits.Take(32);
             if (bits.Take(1) != 0) bits.Take(1);
             if (bits.Take(1) == 0) return;
             bits.Take(3);
             bool whole = bits.Take(1) != 0;
-            uint matrix = bits.Take(1) != 0 ? bits.Take(24) & 0xFF : 0;
-            Colors = (matrix is Pal or Ntsc ? PictureColors.Bt601 : PictureColors.Bt709) with { Whole = whole };
+            uint named = bits.Take(1) != 0 ? bits.Take(24) : 0; // the primaries, the curve and the matrix, a byte each
+            Colors = ((named & 0xFF) switch { Pal or Ntsc => PictureColors.Bt601, Bt2020 => PictureColors.Bt2020, _ => PictureColors.Bt709 })
+                with { Whole = whole, Pq = (named >> 8 & 0xFF) == Pq };
         }
 
         /// <summary>How much each frequency counts (7.3.4), in the order of

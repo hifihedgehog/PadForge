@@ -64,7 +64,8 @@ namespace PadForge.Services.RemotePlay
         internal static readonly IReadOnlySet<string> Files = new HashSet<string>(StringComparer.Ordinal)
         {
             "/css/pad_widgets.css", "/js/fullscreen.js", "/js/gamepad_map.js", "/js/pad_fit.js", "/js/pad_widgets.js",
-            "/js/play_client.js", "/js/play_input.js", "/js/play_keys.js", "/js/play_mouse.js", "/js/play_picture.js", "/js/play_touchpad.js",
+            "/js/play_client.js", "/js/play_equalizer.js", "/js/play_input.js", "/js/play_keys.js", "/js/play_mouse.js", "/js/play_picture.js", "/js/play_sound.js",
+            "/js/play_touchpad.js", "/js/sound_shape.js",
         };
 
         internal RemotePlayWeb(RemotePlaySessions sessions, RemotePlayHost host = null)

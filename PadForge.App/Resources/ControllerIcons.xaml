@@ -436,6 +436,19 @@
         </Setter>
     </Style>
 
+    <!-- What scrolls in a flyout that is higher than its display. The template
+         of WPF UI gives its presenter no name, and WPF's ScrollViewer looks for
+         it by that name when an arrow key goes down (ScrollViewer.OnKeyDown).
+         Without it the key only scrolls and never reaches the next control. -->
+    <ControlTemplate x:Key="FlyoutScroller" TargetType="ScrollViewer">
+        <Grid>
+            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"/>
+            <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right"
+                       Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+                       Value="{TemplateBinding VerticalOffset}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+        </Grid>
+    </ControlTemplate>
+
     <!-- ═══════════════════════════════════════════
          Fold parts (#574)
          ═══════════════════════════════════════════ -->

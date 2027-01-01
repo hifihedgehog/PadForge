@@ -1,7 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Threading;
 using PadForge.Common;
 
 namespace PadForge.Views
@@ -13,14 +15,17 @@ namespace PadForge.Views
         public static readonly DependencyProperty InFullScreenProperty =
             DependencyProperty.Register(nameof(InFullScreen), typeof(bool), typeof(WatchBar));
 
-        private Popup _settings;
-        private long _settingsClosedAt;
+        /// <summary>The room around a flyout's surface, for its shadow.</summary>
+        private const double Around = 10;
+
+        private FrameworkElement _closedUnder;
+        private long _closedAt;
 
         public WatchBar()
         {
             InitializeComponent();
-            // The flyout is a window of its own, and goes with its bar.
-            IsVisibleChanged += (_, _) => { if (!IsVisible && _settings != null) _settings.IsOpen = false; };
+            // A flyout is a window of its own, and goes with its bar.
+            IsVisibleChanged += (_, _) => { if (!IsVisible && Flyout != null) Flyout.IsOpen = false; };
         }
 
         /// <summary>The bar that comes in full screen, with the way out of
@@ -35,19 +40,54 @@ namespace PadForge.Views
         /// out.</summary>
         internal event Action FullScreenAsked;
 
+        /// <summary>The bar has something to show, and may be away.</summary>
+        internal event Action Needed;
+
+        /// <summary>The flyout that was opened last.</summary>
+        internal Popup Flyout { get; private set; }
+
         /// <summary>The user is at the bar. The keyboard counts only while it is
         /// what the user works with: a focus that a click left behind would hold
         /// the bar forever.</summary>
-        internal bool InUse => _settings?.IsOpen == true || IsMouseOver || (IsKeyboardFocusWithin && KeyboardPopup.FromKeyboard);
+        internal bool InUse => Flyout?.IsOpen == true || IsMouseOver || (IsKeyboardFocusWithin && KeyboardPopup.FromKeyboard);
 
         private void FullScreen_Click(object sender, RoutedEventArgs e) => FullScreenAsked?.Invoke();
 
-        private void Settings_Click(object sender, RoutedEventArgs e)
+        private void Settings_Click(object sender, RoutedEventArgs e) => Press(SettingsButton, () => Open(SettingsButton, new WatchPictureSettings(), AlongRight));
+
+        private void SoundSettings_Click(object sender, RoutedEventArgs e) => Press(SoundSettingsButton, () => OpenSound());
+
+        private WatchSoundSettings OpenSound()
         {
-            // A press on the button closes the open flyout first, and then its
-            // click comes here.
-            if (Environment.TickCount64 - _settingsClosedAt < 300) return;
-            var content = new Grid { Margin = new Thickness(10) };
+            var settings = new WatchSoundSettings();
+            // The window that asks for a file takes the focus from this one, and
+            // the flyout closes, with the bar in full screen.
+            settings.Asked += () =>
+            {
+                Needed?.Invoke();
+                Dispatcher.BeginInvoke(DispatcherPriority.Background, () =>
+                {
+                    var shown = Flyout.IsOpen || !IsVisible ? settings : OpenSound();
+                    Dispatcher.BeginInvoke(DispatcherPriority.Background, shown.ShowImport);
+                });
+            };
+            Open(SoundSettingsButton, settings, AlongLeft);
+            return settings;
+        }
+
+        /// <summary>A press on the button closes its open flyout first, and then
+        /// its click comes here.</summary>
+        private void Press(FrameworkElement button, Action open)
+        {
+            if (button != _closedUnder || Environment.TickCount64 - _closedAt >= 300) open();
+        }
+
+        /// <param name="along">Where its surface lies beside its button, from the
+        /// sizes of both.</param>
+        private void Open(FrameworkElement button, UserControl settings, Func<Size, Size, double> along)
+        {
+            settings.DataContext = DataContext;
+            var content = new Grid { Margin = new Thickness(Around) };
             // The shadow lies on a layer of its own under the surface, as in the
             // app's other flyouts.
             content.Children.Add(new Border
@@ -55,25 +95,36 @@ namespace PadForge.Views
                 Style = (Style)FindResource("FlyoutSurface"),
                 Effect = new DropShadowEffect { BlurRadius = 8, Opacity = 0.3, ShadowDepth = 2 },
             });
-            content.Children.Add(new WatchPictureSettings { DataContext = DataContext });
-            _settings = new Popup
+            content.Children.Add(settings);
+            var flyout = Flyout = new Popup
             {
                 Child = content,
                 FlowDirection = FlowDirection,
-                PlacementTarget = SettingsButton,
+                Language = Language,
+                PlacementTarget = button,
                 Placement = PlacementMode.Custom,
-                CustomPopupPlacementCallback = (popup, button, _) => [new(new Point(AlongRight(popup, button), button.Height), PopupPrimaryAxis.Horizontal)],
+                // The sizes come in the display's pixels and without the room
+                // around the surface, and the place is that of the room's corner.
+                CustomPopupPlacementCallback = (popup, under, _) =>
+                    [new(new Point(along(popup, under) - Around * VisualTreeHelper.GetDpi(button).DpiScaleX, under.Height), PopupPrimaryAxis.Horizontal)],
                 StaysOpen = false,
                 AllowsTransparency = true,
             };
-            _settings.Closed += (_, _) => _settingsClosedAt = Environment.TickCount64;
-            KeyboardPopup.Wire(_settings, SettingsButton, content);
-            _settings.IsOpen = !WatchWindow.OffLimitsForTest;
+            // It has no parent, so its keys and clicks never reach the window,
+            // where Escape ends full screen. What a part of the window inherits
+            // is given to it here.
+            TextDirection.SetWatch(flyout, TextDirection.GetWatch(this));
+            flyout.Closed += (_, _) => (_closedUnder, _closedAt) = (button, Environment.TickCount64);
+            KeyboardPopup.Wire(flyout, button, content);
+            flyout.IsOpen = !WatchWindow.OffLimitsForTest;
         }
 
         /// <summary>Under the button, with the outer edges in one line. From
         /// right to left, a target's corner is its right one, and the outer edge
         /// is the left one.</summary>
         private double AlongRight(Size popup, Size button) => FlowDirection == FlowDirection.RightToLeft ? -button.Width : button.Width - popup.Width;
+
+        /// <summary>The same for a button at the bar's other end.</summary>
+        private double AlongLeft(Size popup, Size button) => FlowDirection == FlowDirection.RightToLeft ? -popup.Width : 0;
     }
 }

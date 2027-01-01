@@ -100,6 +100,12 @@
 }
 .pf-chip:active { background: var(--card-lift); }
 .pf-chip.on { color: var(--ember); border-color: var(--ember); }
+/* A contrast theme takes that color away. The ring around what the Tab key
+   reached has the color of its words, also on a part that keeps its own. */
+@media (forced-colors: active) {
+    :root { --focus: CanvasText; }
+    .pf-chip.on, .pf-chip:active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}
 /* At a page's lower right corner, clear of its controls. */
 .pf-chip.pf-corner { position: fixed; right: 10px; bottom: 10px; z-index: 45; opacity: 0.9; }
 

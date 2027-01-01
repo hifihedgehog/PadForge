@@ -4011,7 +4011,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions fi DependencyInjection.Abstractions, kanneen MCP C# SDK irratti ijaarame, kan Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Wabiiwwan Tapha fagoo</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Akkaataa Taphni fagoo suuraa fi sagalee itti ergu, galtee itti fudhatuu fi itti walqunnamu, kanneen kana irraa dubbifame: Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) fi nICEr isaa (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) fi ZeroTier (MPL-2.0). Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Akkaataa Taphni fagoo suuraa fi sagalee itti ergu, galtee itti fudhatuu fi itti walqunnamu, kanneen kana irraa dubbifame: AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) fi nICEr isaa (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) fi ZeroTier (MPL-2.0). Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Galtee kiiboordii fi maawusii meeshaa tokkoon tokkoon. Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -4698,13 +4698,29 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Watch_Display_Format" xml:space="preserve"><value>Iskiriinii {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Sagalee</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Hamma sagalee</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Qindaa’ina sagalee</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Chaanaalota</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Isteeriyoo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Qindaa’ina {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Qindaa’inni dabalataa yeroo sagaleen taphatamu asitti mul’ata.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Sagalee isteeriyoo heedfooniidhaan dhaggeeffatamuuf. Sagalee chaanaalii tokkoo xiqqoo isaa isa kaanitti maka, akkuma sagaleen ispiikaroota irraa gurra lamaan gahu.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Sagalee daangaa olii jala tursa, kanaaf baandiin ol kaafame sagalee hin jeequ.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Qindaa'ina suuraa</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Iskiriinii guutuu keessaa ba'i</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qulqullina</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Turtii xiqqaa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Madaalawaa</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Suuraa hunda caalu</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Dhuunfaa</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC kun saffisa sana qaqqabuu hin dandeenye, kanaaf {0} xiqqeessee ergaaf. Suuraa guutuu irra deebi'ii yaaluuf qulqullina tokko filadhu.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Qulqullina suuraa</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Fireemii sekondiitti</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ofumaan</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Amma: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Iskiriiniin PC kanaa amma HDR hin agarsiisu.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} amma HDR hin ergu. Iskiriiniin isaa HDR agarsiisuu qaba, koodekiin immoo HEVC ta’uu qaba.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Iskiriinii</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Suuraa</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Guutuu</value></data>

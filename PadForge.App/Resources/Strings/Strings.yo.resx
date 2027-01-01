@@ -5077,7 +5077,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions àti DependencyInjection.Abstractions, tí a kọ́ MCP C# SDK lé lórí, láti ọwọ́ Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Bí Remote Play ṣe ń fi àwòrán àti ohùn ránṣẹ́, bí ó ṣe ń gba ìtẹ̀wọlé àti bí ó ṣe ń sopọ̀, tí a kà láti Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) àti nICEr rẹ̀ (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) àti ZeroTier (MPL-2.0). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Bí Remote Play ṣe ń fi àwòrán àti ohùn ránṣẹ́, bí ó ṣe ń gba ìtẹ̀wọlé àti bí ó ṣe ń sopọ̀, tí a kà láti AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) àti nICEr rẹ̀ (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) àti ZeroTier (MPL-2.0). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
   <data name="About_GlfwDesc" xml:space="preserve"><value>Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
@@ -5591,13 +5591,29 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ìbòjú {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ohùn</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ariwo</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ètò ohùn</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Àwọn ikanni</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ètò fún {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Àwọn ètò míì máa hàn níbí nígbà tí ohùn bá ń dún.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Fún stereo lórí headphone. Ó ń da díẹ̀ lára ikanni kọ̀ọ̀kan pọ̀ mọ́ èkejì, bí ohùn spíkà ṣe ń dé etí méjèèjì.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Ó ń mú kí ohùn wà lábẹ́ òpin òkè, kí báǹdì tí a fi kún má bàa ba ohùn jẹ́.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ètò àwòrán</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kúrò ní ìbòjú kíkún</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Dídára</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ìdádúró tó kéré jù</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Dọ́gba</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Àwòrán tó dára jù</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Àdáni</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC yìí kò lè bá a mu, nítorí náà {0} ń fi èyí tí ó kéré ránṣẹ́ sí i. Yan dídára kan láti tún gbìyànjú àwòrán kíkún.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Ìpinnu àwòrán</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Férémù ní ìṣẹ́jú àáyá</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Aládàáṣe</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Báyìí: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ìbòjú PC yìí kò fi HDR hàn báyìí.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} kò fi HDR ránṣẹ́ báyìí. Ìbòjú rẹ̀ gbọ́dọ̀ máa fi HDR hàn, codec sì gbọ́dọ̀ jẹ́ HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ìbòjú</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Àwòrán</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Gbogbo rẹ̀</value></data>

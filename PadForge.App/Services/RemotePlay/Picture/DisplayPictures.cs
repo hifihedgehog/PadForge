@@ -27,6 +27,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// most (ScreenCaptureWorker.FrameMs).</summary>
         private const long SmallEvery = MediaClock.Second / 30;
 
+        /// <summary>ITU-R BT.2408 puts ordinary white in an HDR picture there, in
+        /// nits.</summary>
+        private const float UsualWhite = 203;
+
         private static readonly Guid IID_IDXGIResource = new("035f3ab4-482e-4e50-b41f-8a7f8bd8960b"),
             IID_IDXGIKeyedMutex = new("9d8e1289-d7b3-465f-8126-250e349af85d");
 
@@ -51,7 +55,10 @@ namespace PadForge.Services.RemotePlay.Picture
         private nint _picture, _turns, _pictureThere, _turnsThere;
         private uint _width, _height, _format;
         private int _turn;
-        private float _white;
+        /// <summary>The SDR white in nits of the display that was in HDR last, and
+        /// whether the present one is in it.</summary>
+        private float _white = UsualWhite;
+        private bool _inHdr;
 
         // The pointer: its two images (PictureWork.Split) and its place.
         private nint _colors, _invert;
@@ -70,6 +77,16 @@ namespace PadForge.Services.RemotePlay.Picture
         public PictureWork Work { get; private set; }
 
         public bool HasPicture => _picture != 0 && !Gpu.Ended;
+
+        /// <summary>The display is in HDR and Windows hands its picture over that
+        /// way. It stays so while a game shows an ordinary picture on it, since a
+        /// viewer's display goes dark for a moment at each change.</summary>
+        public bool Hdr { get; private set; }
+
+        /// <summary>What an HDR stream says of the display's light
+        /// (<see cref="DisplayLight.Said"/>), that of the last display in
+        /// HDR.</summary>
+        public byte[] Light { get; private set; } = default(DisplayLight).Said();
 
         /// <summary>A capture was begun, or tried, since this was last put out.
         /// Each time the displays may be others than before.</summary>
@@ -95,6 +112,18 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>When the newest change was on the screen, on the media
         /// clock.</summary>
         public long Time { get; set; }
+
+        /// <summary>How much of the display is drawn anew.</summary>
+        public ScreenMotion Motion { get; } = new();
+
+        /// <summary>The display's refresh rate in hertz, or 0 when Windows does not
+        /// say. No viewer gets more pictures a second. Another rate is another mode,
+        /// which ends the capture.</summary>
+        public int Rate { get; private set; }
+
+        /// <summary>The most pictures a second that a viewer gets of them now, for
+        /// a capture that has to be told.</summary>
+        public int Fps { get; set; }
 
         /// <summary>Waits up to that long for a change. True when the picture
         /// or the pointer is another one now.</summary>
@@ -140,6 +169,7 @@ namespace PadForge.Services.RemotePlay.Picture
             {
                 FindOutput(_display, out adapter, out output, out var info, out factory);
                 Bare = 0;
+                Rate = RemotePlayDisplay.RateOf(info.Name);
                 Reads(info.Name, now);
                 if (Work == null || Gpu.Ended || _reader.Ended || Gpu.Luid != StreamGpu.LuidOf(adapter))
                 {
@@ -149,6 +179,10 @@ namespace PadForge.Services.RemotePlay.Picture
                     Work = new PictureWork(Gpu.Device, Gpu.Context);
                 }
                 _capture = Begin(output, factory, info, now);
+                var light = DisplayLight.Of(output);
+                _inHdr = light != null;
+                Hdr &= _inHdr;
+                if (light != null) Light = light.Value.Said();
                 _screen.Held = false;
                 Held = 0;
                 // A new capture names the pointer's place first of all, and says nothing of one that does not show.
@@ -231,10 +265,20 @@ namespace PadForge.Services.RemotePlay.Picture
             Take(_turnsThere);
             _reader.Copy(texture, _pictureThere);
             Give(_turnsThere);
-            (_turn, _white) = (turn, sdrWhite);
+            _turn = turn;
+            Hdr |= IsLight;
+            if ((IsLight || _inHdr) && sdrWhite > 0) _white = sdrWhite;
             _retry = FirstRetry;
             _fresh = true;
         }
+
+        /// <summary>What the picture that was just kept has new.</summary>
+        /// <param name="pixels">So many of them were drawn, or less than 0 where
+        /// Windows does not say. Then it counts as all of it.</param>
+        /// <param name="times">So many times the display was drawn since the last
+        /// one.</param>
+        public void Drew(long pixels, int times)
+            => Motion.Drew(pixels < 0 ? 1 : Math.Min(1, pixels / ((double)_width * _height)), Math.Max(times, 1), MediaClock.Now);
 
         /// <summary>The pointer's place in the display's pixels. True when the
         /// picture looks different for it.</summary>
@@ -295,18 +339,31 @@ namespace PadForge.Services.RemotePlay.Picture
         //  To a viewer
         // ─────────────────────────────────────────────
 
+        /// <summary>The kept picture holds light and not ordinary
+        /// color.</summary>
+        private bool IsLight => _format == FORMAT_R16G16B16A16_FLOAT;
+
         /// <summary>Draws the kept picture and the pointer over all of a
         /// viewer's texture.</summary>
         /// <param name="pointerSize">How many times its own size the pointer
         /// is.</param>
-        public void Paint(nint target, int width, int height, float pointerSize)
+        /// <param name="hdr">The texture is in scRGB. An ordinary picture may
+        /// go into it and one in HDR into an ordinary texture, because a viewer's
+        /// encoder goes on until the next one is open.</param>
+        public void Paint(nint target, int width, int height, float pointerSize, bool hdr = false)
         {
+            bool shrinks = width < Width || height < Height;
             Take(_turns);
-            try { Work.Scene(_picture, target, width, height, width < Width || height < Height, _turn, _format == FORMAT_R16G16B16A16_FLOAT ? _white : 0); }
+            try
+            {
+                if (hdr) Work.HdrScene(_picture, target, width, height, shrinks, _turn, IsLight ? 0 : _white);
+                else Work.Scene(_picture, target, width, height, shrinks, _turn, IsLight ? _white : 0);
+            }
             finally { Give(_turns); }
-            if (_seen && (_colors | _invert) != 0)
-                Work.Pointer(_colors, _invert, target, width, height,
-                    PictureWork.PointerPlace(_x, _y, _hotX, _hotY, _shapeWidth, _shapeHeight, (float)width / Width, pointerSize));
+            if (!_seen || (_colors | _invert) == 0) return;
+            var place = PictureWork.PointerPlace(_x, _y, _hotX, _hotY, _shapeWidth, _shapeHeight, (float)width / Width, pointerSize);
+            if (hdr) Work.HdrPointer(_colors, _invert, target, width, height, place, _white);
+            else Work.Pointer(_colors, _invert, target, width, height, place);
         }
 
         // ─────────────────────────────────────────────

@@ -2932,7 +2932,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a me DependencyInjection.Abstractions, kahi i kūkulu ʻia ai ka MCP C# SDK, na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Nā kūmole no Pāʻani mamao</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ke ʻano o ka hoʻouna ʻana o Pāʻani mamao i ke kiʻi a me ke kani, ka loaʻa ʻana o ka hoʻokomo a me ka hoʻopili ʻana, i heluhelu ʻia mai Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a me kāna nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a me ZeroTier (MPL-2.0). He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ke ʻano o ka hoʻouna ʻana o Pāʻani mamao i ke kiʻi a me ke kani, ka loaʻa ʻana o ka hoʻokomo a me ka hoʻopili ʻana, i heluhelu ʻia mai AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a me kāna nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) a me ZeroTier (MPL-2.0). He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Hoʻokomo papa pihi a me ʻiole no kēlā me kēia hāmeʻa. He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -3473,13 +3473,29 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Watch_Display_Format" xml:space="preserve"><value>Papakaumaka {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Kani</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Nui o ke kani</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Nā hoʻonohonoho kani</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Nā kānela</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Nā hoʻonohonoho no {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>E ʻike ʻia nā hoʻonohonoho hou aʻe ma ʻaneʻi i ka wā e kani ana.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>No ke kani stereo ma nā mea hoʻolohe pepeiao. Hoʻohui ʻia kahi hapa iki o kēlā me kēia kānela i loko o kekahi, e like me ka hiki ʻana o ke kani o nā pahu hoʻolele leo i nā pepeiao ʻelua.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Mālama i ke kani ma lalo o ka palena kiʻekiʻe, i ʻole e ʻino ke kani ke hoʻonui ʻia kekahi kāʻei.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Nā hoʻonohonoho kiʻi</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Haʻalele i ka pale piha</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kūlana kiʻi</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Lohi liʻiliʻi loa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Kaulike</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Kiʻi maikaʻi loa</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Hoʻopilikino</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ʻAʻole i hiki i kēia PC ke hahai i ka māmā o ke kiʻi, no laila ua hoʻēmi ʻo {0} i ka mea āna e hoʻouna mai ai. E koho i kekahi kūlana kiʻi e hoʻāʻo hou i ke kiʻi piha.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Nui o ke kiʻi</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Kiʻi i ke kekona</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ʻAkomi</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>I kēia manawa: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>ʻAʻole hōʻike ka papakaumaka o kēia kamepiula i ka HDR i kēia manawa.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>ʻAʻole hoʻouna ʻo {0} i ka HDR i kēia manawa. Pono kona papakaumaka e hōʻike i ka HDR, a pono ʻo HEVC ke codec.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Papakaumaka</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Kiʻi</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Holoʻokoʻa</value></data>

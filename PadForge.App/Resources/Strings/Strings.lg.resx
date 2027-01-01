@@ -2552,7 +2552,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, MCP C# SDK kw'ezimbiddwa, okuva eri Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ebyasomebwa ku Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Engeri Remote Play gy'esindikamu ekifaananyi n'eddoboozi, gy'efunamu ebiyingizibwa ne gy'eyungamu, yasomebwa okuva mu Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne nICEr yaayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0). Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Engeri Remote Play gy'esindikamu ekifaananyi n'eddoboozi, gy'efunamu ebiyingizibwa ne gy'eyungamu, yasomebwa okuva mu AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne nICEr yaayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0). Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Ebiyingizibwa bya kiibodi ne mouse ku buli kyuma. Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -3076,13 +3076,29 @@
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ssirini {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Eddoboozi</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Obunene bw'eddoboozi</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ensengeka z’eddoboozi</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Emikutu gy’eddoboozi</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ensengeka za {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Ensengeka endala zirabikira wano ng’eddoboozi livuga.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ya ddoboozi lya stereo eriwulirwa mu hedifooni. Etabula ekitono ku buli mukutu mu mulala, nga eddoboozi ly’emizindaalo bwe lituuka mu matu gombi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Ekuumira eddoboozi wansi w’ekkomo, bandi eyongezeddwa ereme kwonoona ddoboozi.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ensengeka z'ekifaananyi</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Fuluma mu ssirini yonna</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Omutindo</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Okulwawo okusinga obutono</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ogwa wakati</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Ekifaananyi ekisinga obulungi</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Nga bw’oyagala</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC eno tesobodde kugendera ku sipiidi, n'olwekyo {0} egisindikira bitono. Londa omutindo okugezaako nate ekifaananyi ekijjuvu.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Obunene bw’ekifaananyi</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Ebifaananyi buli sikonda</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Otomatiki</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Kati: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ssirini ya PC eno teraga HDR kati.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} teweereza HDR kati. Ssirini yaayo erina okulaga HDR, ne codec erina okuba HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ssirini</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Ekifaananyi</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kyonna</value></data>

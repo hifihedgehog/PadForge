@@ -636,18 +636,143 @@ namespace PadForge.Tests
             Assert.Equal((2 * (int)left, 2 * (int)top, 640 - 2 * (int)(left + right), 368 - 2 * (int)(top + bottom)), stream.Sequence.Shown);
         }
 
-        /// <summary>Ten bits, or a color for each pixel: the card's decoder is
-        /// opened for the main profile alone.</summary>
+        /// <param name="format">How many colors there are. 1 is one for two pixels
+        /// each way.</param>
+        /// <param name="light">So many bits the brightness has over 8, and the
+        /// colors have the other number.</param>
+        private static byte[] Deep(uint light, uint color, uint format = 1, HevcBits tools = null, string ending = "0 0")
+            => new HevcBits().Marks("0000 000 1").Add(Profile()).N(0, format, 640, 368).Marks("0").N(light, color, 0).Marks("1").N(1, 0, 0)
+                .Add(tools ?? UsualTools()).Marks(ending).Unit(SequenceSet);
+
+        /// <summary>Other bits for the brightness than for the colors, 12 bits, or
+        /// more colors: the card's decoder is opened for the main profile and for
+        /// the one with 10 bits alone.</summary>
         [Theory]
-        [InlineData(1, 2, 2)]
+        [InlineData(1, 2, 0)]
         [InlineData(1, 0, 2)]
+        [InlineData(1, 4, 4)]
         [InlineData(2, 0, 0)]
+        [InlineData(2, 2, 2)]
         [InlineData(0, 0, 0)]
         public void AnotherProfile_IsRefused(uint format, uint light, uint color)
+            => Assert.Throws<NotSupportedException>(() => Read(new HevcStream(), Deep(light, color, format), Pictures(), KeySlice()));
+
+        /// <summary>HDR comes in 10 bits. The card hears of them where the numbers
+        /// of both planes have their place, and the blocks without a transform say
+        /// their own. The quantizer begins 12 lower there than with 8 bits
+        /// (7.4.3.3.1), which still fits in its byte. The stream may go over to 8 bits
+        /// and back at each key picture.</summary>
+        [Fact]
+        public void TenBits_AreToldToTheCard()
         {
-            byte[] sequence = new HevcBits().Marks("0000 000 1").Add(Profile()).N(0, format, 640, 368).Marks("0").N(light, color, 0).Marks("1").N(1, 0, 0)
-                .Add(UsualTools()).Marks("0 0").Unit(SequenceSet);
-            Assert.Throws<NotSupportedException>(() => Read(new HevcStream(), sequence, Pictures(), KeySlice()));
+            const int LowestQuantizer = -26 - 12;
+            var unpacked = new HevcBits().N(0, 3, 0, 3, 1, 1).Marks("0 1 1").Marks("1").U(4, 9).U(4, 9).N(0, 2).Marks("1").N(1).N(1, 0).N(0).Marks("1").Marks("0 1 1");
+            byte[] coarse = new HevcBits().N(0, 0).Marks("0 0 000 0 0").N(0, 0).S(LowestQuantizer).Marks("0 0 0").S(0, 0).Marks("0 0 0 0 0 0").Marks("0 0 0 0").N(0).Marks("0 0").Unit(PictureSet);
+            var stream = new HevcStream();
+            foreach (bool ten in new[] { true, false, true })
+            {
+                Assert.True(ten ? Read(stream, Deep(2, 2, tools: unpacked), coarse, KeySlice()) : Read(stream, Deep(0, 0), Pictures(), KeySlice()));
+                byte[] told = Told(stream);
+                Assert.Equal(ten, stream.Ten);
+                Assert.Equal(ten ? 1 | 2 << 3 | 2 << 6 : 1, told[4] | told[5] << 8);
+                Assert.Equal(ten ? LowestQuantizer : 0, (sbyte)told[18]);
+                Assert.Equal(ten ? 9 | 9 << 4 : 0, told[24] >> 4 | (told[25] & 15) << 4);
+            }
+        }
+
+        /// <summary>The header of an HDR stream says 9, 16 and 9: the colors of
+        /// BT.2020, and a curve that stands for light. Ordinary pictures in 10 bits
+        /// say what those in 8 do.</summary>
+        [Theory]
+        [InlineData("00001001 00010000 00001001", true)]
+        [InlineData("00000001 00000001 00000001", false)]
+        public void TheHeader_SaysThatItIsHdr(string named, bool hdr)
+        {
+            var stream = new HevcStream();
+            Assert.True(Read(stream, Deep(2, 2, ending: $"1 0 0 1 101 0 1 {named} 0 0 0 0 0 0 0 0"), Pictures(), KeySlice()));
+            Assert.Equal(hdr ? PictureColors.Bt2020 with { Pq = true } : PictureColors.Bt709, stream.Sequence.Colors);
+        }
+
+        /// <summary>A unit of messages: the number of each, how many bytes it has,
+        /// and those.</summary>
+        private static byte[] Messages(params (int Type, byte[] Bytes)[] messages)
+        {
+            var bits = new HevcBits();
+            void Number(int value)
+            {
+                for (; value >= 255; value -= 255) bits.U(8, 255);
+                bits.U(8, (uint)value);
+            }
+            foreach (var (type, bytes) in messages)
+            {
+                Number(type);
+                Number(bytes.Length);
+                foreach (byte b in bytes) bits.U(8, b);
+            }
+            return bits.Unit(39);
+        }
+
+        /// <summary>Numbers of two bytes each, the higher one first.</summary>
+        private static byte[] Pairs(params int[] numbers) => numbers.SelectMany(n => new[] { (byte)(n >> 8), (byte)n }).ToArray();
+
+        /// <summary>An HDR stream names the display it was made on, green ahead of
+        /// blue and red, and how bright its pictures get. Windows takes the same
+        /// numbers in another order, and the brightest light in nits. A 0 in them is
+        /// followed by another one, where the stream has a 3 that does not count. The
+        /// messages may stand in one unit or in two, among others, of which one is
+        /// longer than what is read.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheLight_IsReadInWindowsOrder(bool together)
+        {
+            (int, byte[]) display = (137, Pairs(8500, 39850, 6550, 2300, 35400, 14600, 15635, 16450, 10_000_000 >> 16, 10_000_000 & 0xFFFF, 0, 1)), content = (144, Pairs(1000, 400)),
+                other = (5, Enumerable.Repeat((byte)0, 20).ToArray()), longer = (4, Enumerable.Repeat((byte)0xB5, 300).ToArray());
+            var stream = new HevcStream();
+            byte[][] messages = together ? [Messages(other, display, content, longer)] : [Messages(longer), Messages(content), Messages(display)];
+            Assert.True(Read(stream, [Deep(2, 2), Pictures(), .. messages, KeySlice()]));
+            var light = stream.Light;
+            var expected = new PictureLight
+            {
+                RedX = 35400, RedY = 14600, GreenX = 8500, GreenY = 39850, BlueX = 6550, BlueY = 2300, WhiteX = 15635, WhiteY = 16450,
+                Brightest = 1000, Darkest = 1, MostInPixel = 1000, MostInPicture = 400,
+            };
+            Assert.Equal(expected, light);
+            // The places that Windows' dxgi1_5.h gives the fields of DXGI_HDR_METADATA_HDR10.
+            byte[] windows = MemoryMarshal.AsBytes(new ReadOnlySpan<PictureLight>(in light)).ToArray();
+            Assert.Equal(28, windows.Length);
+            Assert.Equal([35400, 14600, 8500, 39850, 6550, 2300, 15635, 16450], Enumerable.Range(0, 8).Select(i => (int)BinaryPrimitives.ReadUInt16LittleEndian(windows.AsSpan(2 * i))));
+            Assert.Equal((1000u, 1u), (BinaryPrimitives.ReadUInt32LittleEndian(windows.AsSpan(16)), BinaryPrimitives.ReadUInt32LittleEndian(windows.AsSpan(20))));
+            Assert.Equal((1000, 400), (BinaryPrimitives.ReadUInt16LittleEndian(windows.AsSpan(24)), BinaryPrimitives.ReadUInt16LittleEndian(windows.AsSpan(26))));
+
+            // It goes for the pictures that follow, and not past the next key picture.
+            Assert.True(Read(stream, Then(1, new HevcBits().Marks("1"))));
+            Assert.Equal(expected, stream.Light);
+            Assert.True(Read(stream, KeySlice()));
+            Assert.Equal(default, stream.Light);
+        }
+
+        /// <summary>A message that ends too soon says nothing, and the picture is
+        /// decoded all the same. How bright the pictures get then is taken from what
+        /// is there.</summary>
+        [Fact]
+        public void ABrokenMessage_HarmsNothing()
+        {
+            byte[] whole = Messages((137, Pairs(8500, 39850, 6550, 2300, 35400, 14600, 15635, 16450, 600 * 10000 >> 16, 600 * 10000 & 0xFFFF, 0, 50)));
+            for (int length = 3; length < whole.Length - 1; length++)
+            {
+                var stream = new HevcStream();
+                Assert.True(Read(stream, Deep(2, 2), Pictures(), whole[..length], KeySlice()));
+                Assert.Equal((default(PictureLight), 1000f), (stream.Light, stream.Light.Peak));
+            }
+            var light = new PictureLight();
+            light.Read(Messages((144, Pairs(450, 0))));
+            Assert.Equal((450, false), (light.Peak, light.HasDisplay));
+            light = default;
+            light.Read(whole);
+            Assert.Equal((600, true), (light.Peak, light.HasDisplay));
+            light.Read(Messages((144, Pairs(450, 0))));
+            Assert.Equal(450, light.Peak);
         }
 
         /// <summary>All slices of a picture go to the card, however many there
@@ -689,14 +814,18 @@ namespace PadForge.Tests
             private delegate int BeginFrame(nint self, nint decoder, nint view, uint length, nint key);
 
             private static readonly Guid s_main = new("5b11d51b-2f4c-4452-bcc3-09f2a1160cc0"); // DXVA_ModeHEVC_VLD_Main
+            private static readonly Guid s_main10 = new("107af0e0-ef1a-4d19-aba8-67a163073d13"); // DXVA_ModeHEVC_VLD_Main10
             private static readonly Guid s_videoContext = new("61F21C45-3C0E-4a74-9CEA-67100D9AD5E4"); // IID_ID3D11VideoContext
             private readonly RemotePlayViewerTests.MadeUpCom _device = new(), _video = new(), _context = new(), _videoContext = new();
             private readonly StreamGpu _gpu = (StreamGpu)RuntimeHelpers.GetUninitializedObject(typeof(StreamGpu));
 
             /// <summary>What it says to its profile for HEVC and to NV12.</summary>
             public bool Hevc = true, Nv12 = true;
-            /// <summary>The largest picture, by its width and its height.</summary>
-            public (int Width, int Height) Takes = (8192, 8192);
+            /// <summary>The same in 10 bits.</summary>
+            public bool Hevc10, P010 = true;
+            /// <summary>The largest picture, by its width and its height, and the
+            /// largest one in 10 bits.</summary>
+            public (int Width, int Height) Takes = (8192, 8192), Takes10 = (8192, 8192);
             /// <summary>The ways to decode (D3D11_VIDEO_DECODER_CONFIG).</summary>
             public byte[][] Ways = [new byte[HevcDecoder.ConfigSize]];
             /// <summary>How often it was asked for its video device.</summary>
@@ -722,20 +851,21 @@ namespace PadForge.Tests
                     if (video) _video.Held++;
                     return video ? 0 : unchecked((int)0x80004002);
                 }));
-                _video.Has(11, (RemotePlayViewerTests.MadeUpCom.Counts)(_ => 2));
+                _video.Has(11, (RemotePlayViewerTests.MadeUpCom.Counts)(_ => 3));
                 _video.Has(12, (ProfileAt)((nint _, uint index, out Guid profile) =>
                 {
-                    profile = index == 1 && Hevc ? s_main : new Guid((int)index + 1, 0, 0, new byte[8]);
+                    profile = index == 1 && Hevc ? s_main : index == 2 && Hevc10 ? s_main10 : new Guid((int)index + 1, 0, 0, new byte[8]);
                     return 0;
                 }));
                 _video.Has(13, (Knows)((nint _, in Guid profile, uint format, out int knows) =>
                 {
-                    knows = Nv12 && profile == s_main && format == StreamGpu.FormatNv12 ? 1 : 0;
+                    knows = Nv12 && profile == s_main && format == 103 || P010 && profile == s_main10 && format == 104 ? 1 : 0; // DXGI_FORMAT_NV12 and DXGI_FORMAT_P010
                     return 0;
                 }));
                 _video.Has(14, (CountWays)((nint _, in DecoderDesc desc, out uint count) =>
                 {
-                    count = desc.Profile == s_main && desc.Format == StreamGpu.FormatNv12 && desc.Width <= Takes.Width && desc.Height <= Takes.Height ? (uint)Ways.Length : 0;
+                    var (width, height) = desc.Profile == s_main && desc.Format == 103 ? Takes : desc.Profile == s_main10 && desc.Format == 104 ? Takes10 : default;
+                    count = desc.Width <= width && desc.Height <= height ? (uint)Ways.Length : 0;
                     return 0;
                 }));
                 _video.Has(15, (WayAt)((nint _, in DecoderDesc _, uint index, nint way) =>
@@ -792,6 +922,41 @@ namespace PadForge.Tests
             using var card = new DecodingCard { Takes = (width, height) };
             Assert.Equal(most > 0 ? new LinkCodec(PictureCodec.Hevc, most, lines) { AsIs = asIs } : default, HevcDecoder.Most(card.Gpu(Nvidia, 0x2C59, "32.0.15.6636")));
             Assert.Equal(1, card.Held);
+        }
+
+        /// <summary>HDR is possible when the card decodes 10 bits at the size that the
+        /// other PC hears of, and turned too where it may turn that. The card has a
+        /// profile and a format of its own for them.</summary>
+        [Theory]
+        [InlineData(8192, 8192, 8192, 8192, true, true, true)]
+        [InlineData(8192, 8192, 8192, 8192, true, false, false)]
+        [InlineData(8192, 8192, 8192, 8192, false, true, false)]
+        [InlineData(8192, 8192, 4096, 4096, true, true, false)]
+        [InlineData(4096, 4096, 4096, 2304, true, true, false)]
+        [InlineData(4096, 2304, 4096, 2304, true, true, true)]
+        [InlineData(4096, 2304, 8192, 8192, true, true, true)]
+        public void TenBits_AreTakenAtTheSizeThatIsSaid(int width, int height, int width10, int height10, bool profile, bool format, bool hdr)
+        {
+            using var card = new DecodingCard { Takes = (width, height), Takes10 = (width10, height10), Hevc10 = profile, P010 = format };
+            var most = HevcDecoder.Most(card.Gpu(Nvidia, 0x2C59, "32.0.15.6636"));
+            Assert.Equal((width, height, hdr), (most.Width, most.Height, most.Hdr));
+            Assert.Equal(1, card.Held);
+        }
+
+        /// <summary>An older card says that it decodes 10 bits, and its shaders do it,
+        /// which takes too long. HDR is not asked for there, and ordinary pictures are
+        /// as before.</summary>
+        [Theory]
+        [InlineData(Intel, 0x1912, false)] // HD Graphics 530
+        [InlineData(Intel, 0x5912, true)]  // HD Graphics 630
+        [InlineData(Nvidia, 0x13C0, false)] // GTX 980
+        [InlineData(Nvidia, 0x1401, true)]  // GTX 960
+        [InlineData(Amd, 0x1900, true)]
+        public void TenBitsFromShaders_AreNotSaid(uint maker, uint model, bool hdr)
+        {
+            using var card = new DecodingCard { Hevc10 = true };
+            var most = HevcDecoder.Most(card.Gpu(maker, model, "32.0.15.6636"));
+            Assert.Equal((8192, 8192, hdr), (most.Width, most.Height, most.Hdr));
         }
 
         /// <summary>A card without HEVC, or without it in the one format that is
@@ -877,19 +1042,20 @@ namespace PadForge.Tests
 
         /// <summary>A decoder that gets this in place of the card's own when it opens
         /// one.</summary>
-        private static HevcDecoder Decoder(DecodingCard card, Action<HevcDecoder, (int, int, int)> open)
+        private static HevcDecoder Decoder(DecodingCard card, Action<HevcDecoder, (int Width, int Height, int Surfaces, bool Ten)> open)
         {
             var decoder = (HevcDecoder)RuntimeHelpers.GetUninitializedObject(typeof(HevcDecoder));
-            Action<int, int, int> opens = (width, height, surfaces) => open(decoder, (width, height, surfaces));
+            Action<int, int, int, bool> opens = (width, height, surfaces, ten) => open(decoder, (width, height, surfaces, ten));
             typeof(HevcDecoder).GetConstructors().Single().Invoke(decoder, new object[] { card.Gpu(Nvidia, 0x2C59, "32.0.15.6636"), opens });
             return decoder;
         }
 
-        /// <summary>What opening makes for 1920 by 1088: the card's decoder, a texture,
-        /// and a view of it for each surface.</summary>
-        private static void Give(HevcDecoder decoder, RemotePlayViewerTests.MadeUpCom[] made)
+        /// <summary>What opening makes, for 1920 by 1088 unless something else is said:
+        /// the card's decoder, a texture, and a view of it for each
+        /// surface.</summary>
+        private static void Give(HevcDecoder decoder, RemotePlayViewerTests.MadeUpCom[] made, int width = 1920, int height = 1088, bool ten = false)
         {
-            foreach (var (name, value) in new (string, object)[] { ("_decoder", made[0].At), ("_textures", new[] { made[1].At }), ("_views", made[2..].Select(com => com.At).ToArray()), ("_size", (1920, 1088)) })
+            foreach (var (name, value) in new (string, object)[] { ("_decoder", made[0].At), ("_textures", new[] { made[1].At }), ("_views", made[2..].Select(com => com.At).ToArray()), ("_size", (width, height, ten)) })
                 typeof(HevcDecoder).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).SetValue(decoder, value);
         }
 
@@ -907,21 +1073,47 @@ namespace PadForge.Tests
             using var card = new DecodingCard();
             using var picture = new WatchPicture();
             var made = MadeUp(2 + 7);
-            var opened = new List<(int, int, int)>();
+            var opened = new List<(int, int, int, bool)>();
             var decoder = Decoder(card, (decoder, what) =>
             {
                 opened.Add(what);
                 if (opened.Count > 1) throw new NotSupportedException("none");
                 Give(decoder, made);
             });
-            Assert.Equal([(1920, 1088, 3)], opened);
+            Assert.Equal([(1920, 1088, 3, false)], opened);
             Assert.DoesNotContain(Named, SdlDiagLog.Snapshot());
             for (int n = 0; n < 2; n++) Assert.Throws<InvalidOperationException>(() => decoder.Decode(First, picture)); // this card begins no picture
             Assert.Equal((1, 2, made[3].At), (opened.Count, card.Begun.Count, card.Begun[0]));
             Assert.Equal(2, SdlDiagLog.Snapshot().Split(Named).Length);
 
             Assert.Throws<NotSupportedException>(() => decoder.Decode(Join(Small(Before(), beside: 1), Pictures(), KeySlice()), picture));
-            Assert.Equal([(1920, 1088, 3), (640, 368, 3)], opened);
+            Assert.Equal([(1920, 1088, 3, false), (640, 368, 3, false)], opened);
+            decoder.Dispose();
+            foreach (var com in made) com.Dispose();
+        }
+
+        /// <summary>The other PC's display goes into HDR, and its next key picture has
+        /// 10 bits at the same size, or 8 again when it leaves HDR. The card has
+        /// another decoder for each, and the pictures in between go on with the one
+        /// that is open.</summary>
+        [Fact]
+        public void OtherBits_OpenAnotherDecoder()
+        {
+            using var card = new DecodingCard();
+            using var picture = new WatchPicture();
+            var made = MadeUp(2 + 3);
+            var opened = new List<(int, int, int, bool)>();
+            var decoder = Decoder(card, (decoder, what) =>
+            {
+                opened.Add(what);
+                Give(decoder, made, what.Width, what.Height, what.Ten);
+            });
+            byte[] Key(uint deeper) => Join(Deep(deeper, deeper), Pictures(), KeySlice());
+            byte[] next = Join(new HevcBits().Marks("1").N(0, 1).U(4, 1).Marks("1").U(32, 0xA5A5A5A5).Unit(Next));
+            foreach (var bytes in new[] { Key(0), next, Key(2), next, Key(2), Key(0) }) Assert.Throws<InvalidOperationException>(() => decoder.Decode(bytes, picture)); // this card begins no picture
+            Assert.Equal([(1920, 1088, 3, false), (640, 368, 3, false), (640, 368, 3, true), (640, 368, 3, false)], opened);
+            Assert.Equal(6, card.Begun.Count);
+            foreach (var com in made) com.Held = 1000; // opening gave the same ones again and again
             decoder.Dispose();
             foreach (var com in made) com.Dispose();
         }
@@ -1001,11 +1193,12 @@ namespace PadForge.Tests
         /// <summary>The log says why a picture is not in HEVC. A newer driver may
         /// bring it back, and another card may have it.</summary>
         [Theory]
-        [InlineData("32.0.15.6636", 8192, 4352, "the graphics card takes HEVC up to 8192x4352")]
-        [InlineData("32.0.15.6636", 0, 0, "the graphics card takes no HEVC")]
-        [InlineData("26.21.14.4614", 0, 0, "the graphics card's driver 26.21.14.4614 crashes at HEVC, so it gets none")]
-        public void TheLog_SaysWhyThereIsNoHevc(string driver, int width, int height, string says)
-            => Assert.Equal(says, HevcDecoder.Takes((Nvidia, 0x1C03, Version.Parse(driver)), new LinkCodec(PictureCodec.Hevc, width, height)));
+        [InlineData("32.0.15.6636", 8192, 4352, false, "the graphics card takes HEVC up to 8192x4352")]
+        [InlineData("32.0.15.6636", 8192, 8192, true, "the graphics card takes HEVC up to 8192x8192, also in 10 bits")]
+        [InlineData("32.0.15.6636", 0, 0, false, "the graphics card takes no HEVC")]
+        [InlineData("26.21.14.4614", 0, 0, false, "the graphics card's driver 26.21.14.4614 crashes at HEVC, so it gets none")]
+        public void TheLog_SaysWhyThereIsNoHevc(string driver, int width, int height, bool ten, string says)
+            => Assert.Equal(says, HevcDecoder.Takes((Nvidia, 0x1C03, Version.Parse(driver)), new LinkCodec(PictureCodec.Hevc, width, height) { Hdr = ten }));
 
         [Theory]
         [InlineData(Intel, 0x7D55u, "32.0.101.6078", false)]

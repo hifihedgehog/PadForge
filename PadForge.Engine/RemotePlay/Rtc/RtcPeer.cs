@@ -44,6 +44,9 @@ public sealed class RtcPeer : IRtpPath, IDisposable
     public SdpAnswer Answer { get; }
     internal string Fragment => _ice.Fragment;
 
+    /// <summary>How long the way to the browser takes there and back, as far as the handshake showed it.</summary>
+    public long Way => _pipe.Way;
+
     /// <summary>Media can go. Called once, on the handshake's thread.</summary>
     public Action Connected;
     /// <summary>The session is over and why. Called once.</summary>
@@ -71,6 +74,7 @@ public sealed class RtcPeer : IRtpPath, IDisposable
     /// uses 1200 (media/base/media_constants.h, kVideoMtu).
     /// </summary>
     public int MaxPacket => 1200;
+    public bool ReportsAreShort => true;
 
     /// <summary>Reads the offer and makes the answer. Null when the offer is malformed or takes no H.264.</summary>
     public static RtcPeer Make(RtcSocket socket, DtlsIdentity identity, string offerText, int startMillis = StartMillis)

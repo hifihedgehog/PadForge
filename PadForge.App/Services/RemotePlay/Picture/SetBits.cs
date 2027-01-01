@@ -79,16 +79,18 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>That a sequence parameter set has a last part, and what that
         /// part begins with, which is the same in H.264 (E.1.1) and in H.265
         /// (E.2.1): the colors <see cref="PictureWork"/> makes.</summary>
-        public void PutColors()
+        /// <param name="hdr">Those of <see cref="PictureWork.ToP010"/>: BT.2020
+        /// with the curve of SMPTE ST 2084.</param>
+        public void PutColors(bool hdr = false)
         {
-            const int Unnamed = 5, Bt709 = 1;
+            const uint Unnamed = 5, Bt709 = 1, Bt2020 = 9, Pq = 16;
             Put(1, 1);
             Put(0, 2); // no shape of the pixels, no overscan
             Put(1, 1);
             Put(Unnamed, 3);
-            Put(0, 1); // 16 to 235
+            Put(0, 1); // 16 to 235, or 64 to 940 in 10 bits
             Put(1, 1);
-            Put(Bt709 << 16 | Bt709 << 8 | Bt709, 24);
+            Put(hdr ? Bt2020 << 16 | Pq << 8 | Bt2020 : Bt709 << 16 | Bt709 << 8 | Bt709, 24);
         }
 
         public byte[] ToSet()

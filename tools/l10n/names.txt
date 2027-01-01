@@ -38,6 +38,7 @@ alienfx-tools
 AlkaidLab
 Alt+F4
 American Truck Simulator
+AMF
 ams2
 AnalogKeys
 AnalogSense
@@ -61,6 +62,7 @@ Assetto Corsa
 Assetto Corsa Competizione
 assettocorsasharedmemory
 atan2
+Audio EQ Cookbook
 AudioEndPointLibrary
 AULA
 Aurebesh
@@ -158,6 +160,7 @@ Ed25519
 EDRefCard2
 Eldamo
 elgatosf/cli
+Equalizer APO
 ergodex-dx1-linux
 ets2-telemetry-udp
 Euro Truck Simulator 2
@@ -299,6 +302,7 @@ LGPL-2.1-or-later
 LGPL-3.0
 LGPL-3.0-or-later
 libp5glove
+libplacebo
 LibreHardwareMonitor
 libstdc++-6.dll
 libSteelBattalion
@@ -330,6 +334,7 @@ MOGA
 MogaSerial
 MouseWare
 MPL-2.0
+mpv
 MrHokss
 msvcp140.dll
 Multi-Function
@@ -539,6 +544,7 @@ VirtualDesktop-OpenXR
 VirtualizingWrapPanel
 vJoy
 vJoySerialFeeder
+vpl-gpu-rt
 VPN
 VRInsight-Xplane-Interface
 VRPN

@@ -279,18 +279,6 @@ namespace PadForge.Tests
             Assert.All(bands, b => Assert.True(b.Enabled));
         }
 
-        /// <summary>AutoEq's OTHER download. One line, no filter lines, and it
-        /// is the one a reasonable person grabs first, so the import has to
-        /// recognize that it found nothing rather than sit silent.</summary>
-        [Fact]
-        public void AutoEq_GraphicEqExport_ParsesToNothing()
-        {
-            var (bands, preamp) = AutoEqProfile.Parse(
-                "GraphicEQ: 20 -1.2; 21 -1.3; 22 -1.4; 23 -1.5; 24 -1.6");
-            Assert.Empty(bands);
-            Assert.Equal(0f, preamp);
-        }
-
         /// <summary>A file import applies the bands, the preamp and the
         /// enable, and reports what it did naming the file.</summary>
         [Fact]
@@ -313,9 +301,9 @@ namespace PadForge.Tests
             Assert.Contains("ParametricEQ.txt", vm.EqImportStatus);
         }
 
-        /// <summary>The Graphic Eq case end to end: the tuned EQ survives
-        /// untouched AND the user is told why nothing happened. The silent
-        /// no-op is what made the button read as broken.</summary>
+        /// <summary>A file with nothing readable in it, end to end: the tuned
+        /// EQ survives untouched AND the user is told why nothing happened. The
+        /// silent no-op is what made the button read as broken.</summary>
         [Fact]
         public void AutoEqImport_WithNoFilterLines_KeepsTheEqAndSaysSo()
         {
@@ -325,7 +313,7 @@ namespace PadForge.Tests
             Assert.Equal(3, vm.EqBands.Count);   // positive control: a real EQ is loaded
             string tuned = vm.DeviceConfig.AudioEqBands;
 
-            vm.ImportAutoEqTextForTest("GraphicEQ: 20 -1.2; 21 -1.3", "GraphicEQ.txt");
+            vm.ImportAutoEqTextForTest("frequency,raw,error\n20.00,-4.2,1.5", "Headphone.csv");
 
             Assert.Equal(3, vm.EqBands.Count);
             Assert.Equal(tuned, vm.DeviceConfig.AudioEqBands);

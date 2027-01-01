@@ -4524,7 +4524,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions dan DependencyInjection.Abstractions, yang menjadi asas MCP C# SDK, oleh Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Rujukan Main Jarak Jauh</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cara Main Jarak Jauh menghantar gambar dan bunyi, menerima input dan membuat sambungan, dibaca daripada Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) dan nICEr miliknya (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) dan ZeroTier (MPL-2.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cara Main Jarak Jauh menghantar gambar dan bunyi, menerima input dan membuat sambungan, dibaca daripada AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) dan nICEr miliknya (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) dan ZeroTier (MPL-2.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input papan kekunci dan tetikus mengikut peranti. Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5420,10 +5420,10 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Import dari fail…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Import EQ Parametrik</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Pilih .txt yang dimuat turun AutoEq. Inilah yang patut digunakan: autoeq.app memberi anda fail dan bukannya teks yang boleh disalin.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Untuk pembetulan yang sepadan dengan fon kepala anda: buka autoeq.app, pilih model anda, pilih Custom Parametric Eq dan muat turunnya, kemudian Import dari Fail. Muat turun Graphic Eq tiada baris penapis dan tidak akan diimport.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Untuk pembetulan yang sepadan dengan fon kepala anda: buka autoeq.app, pilih model anda, pilih Custom Parametric Eq dan muat turunnya, kemudian Import dari Fail.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Mengimport {0} jalur dengan prapenguat {1:0.#} dB daripada {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Mengimport {0} jalur dengan prapenguat {1:0.#} dB daripada {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tiada baris penapis dalam profil itu. Eksport Graphic Eq AutoEq tidak boleh dibaca di sini. Muat turun yang Custom Parametric Eq sebaliknya. EQ semasa tidak berubah.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tiada baris penapis dalam profil itu. EQ semasa tidak berubah.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Tiada apa-apa untuk diimport. EQ semasa tidak berubah.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Tidak dapat membaca fail itu: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>papan keratan</value></data>
@@ -7536,13 +7536,29 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Watch_Display_Format" xml:space="preserve"><value>Paparan {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Bunyi</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Kelantangan</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Tetapan Bunyi</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Saluran</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Tetapan untuk {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Lebih banyak tetapan dipaparkan di sini semasa bunyi dimainkan.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Untuk bunyi stereo pada fon kepala. Mencampurkan sedikit setiap saluran ke dalam saluran yang lain, seperti pembesar suara sampai ke kedua-dua telinga.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Menahan bunyi di bawah siling, supaya jalur yang dikuatkan tidak herot.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Tetapan Gambar</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Keluar dari Skrin Penuh</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kualiti</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kelewatan Paling Sedikit</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Seimbang</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Gambar Terbaik</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Tersuai</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ini tidak dapat mengikut rentak, jadi {0} mengurangkan apa yang dihantar kepadanya. Pilih kualiti untuk mencuba gambar penuh sekali lagi.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolusi</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Bingkai Sesaat</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Kadar Bit (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatik</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Sekarang: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Paparan PC ini tidak memaparkan HDR sekarang.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} tidak menghantar HDR sekarang. Paparannya perlu memaparkan HDR, dan kodek mestilah HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Paparan</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Gambar</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Keseluruhan</value></data>

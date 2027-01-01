@@ -34,6 +34,7 @@ namespace PadForge
             PadForge.Services.Catalog.LiveCatalog.AddProvider(page.CatalogItems);
 
             WatchStore.Shared.Changed += () => _settingsService?.MarkDirty();
+            WatchOutputs.Shared.Changed += id => { if (id != null) _settingsService?.MarkDirty(); };
             _watchWindows = new WatchWindows(() => _inputService?.Link, WatchStore.Shared);
             _viewModel.Settings.KnowsRemotePlay = fingerprint => _inputService?.Link?.KnowsRemotePlay(fingerprint) == true;
             _viewModel.Settings.PeerWatchRequested += _watchWindows.Show;

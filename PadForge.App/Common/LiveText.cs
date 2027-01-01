@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Threading;
 
@@ -72,10 +73,20 @@ namespace PadForge.Common
         internal static void Announce(TextBlock line)
         {
             if (string.IsNullOrEmpty(line.Text) || !line.IsVisible
-                || Window.GetWindow(line) is not { IsActive: true }
+                || WindowOf(line) is not { IsActive: true }
                 || !AutomationPeer.ListenerExists(AutomationEvents.LiveRegionChanged))
                 return;
             UIElementAutomationPeer.CreatePeerForElement(line)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+
+        /// <summary>The window that the user works with while the line shows. A
+        /// flyout made in code has no parent that its lines could have it from, and
+        /// belongs to the window it lies at.</summary>
+        internal static Window WindowOf(DependencyObject at)
+        {
+            if (Window.GetWindow(at) is { } window) return window;
+            while (at is not (null or Popup)) at = TreeWalk.Parent(at) ?? LogicalTreeHelper.GetParent(at);
+            return at is Popup { PlacementTarget: { } target } ? WindowOf(target) : null;
         }
     }
 }

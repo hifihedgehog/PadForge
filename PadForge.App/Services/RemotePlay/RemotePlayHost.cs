@@ -8,12 +8,26 @@ using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services.RemotePlay.Picture;
 using PadForge.Services.RemotePlay.Sound;
+using PadForge.Services.TouchController;
 
 namespace PadForge.Services.RemotePlay
 {
     /// <summary>One display of this PC, as a viewer can pick it.</summary>
     /// <param name="Id">Its Windows name (\\.\DISPLAY2).</param>
-    internal sealed record RemotePlayDisplay(string Id, int Width, int Height, bool Main);
+    /// <param name="Rate">Its refresh rate in hertz, or 0 when Windows does not
+    /// say.</param>
+    internal sealed record RemotePlayDisplay(string Id, int Width, int Height, bool Main, int Rate = 0)
+    {
+        /// <summary>How many pictures a second the display with that Windows name
+        /// draws, or 0 when Windows does not say.</summary>
+        public static int RateOf(string id) => Whole(TouchControllerOverlay.RefreshOf(id));
+
+        /// <summary>Windows cuts a rate to a whole number, so 29.97 is 29 there and
+        /// 59.94 is 59 (mpv, video/out/w32_common.c). Such a display goes by the
+        /// next one. A viewer that got no more than 29 a second would have pictures
+        /// late, and miss some.</summary>
+        internal static int Whole(int hertz) => (hertz + 1) % 6 == 0 ? hertz + 1 : hertz;
+    }
 
     /// <summary>
     /// Where the pictures and the sound of everyone who watches come from.
@@ -69,7 +83,7 @@ namespace PadForge.Services.RemotePlay
         private static IReadOnlyList<RemotePlayDisplay> Attached()
             => DisplayBounds.All().Where(d => d.Name.StartsWith(@"\\.\DISPLAY", StringComparison.OrdinalIgnoreCase))
                 .OrderBy(d => d.Name.Length).ThenBy(d => d.Name, StringComparer.Ordinal)
-                .Select(d => new RemotePlayDisplay(d.Name, d.Bounds.Width, d.Bounds.Height, d.Primary)).ToArray();
+                .Select(d => new RemotePlayDisplay(d.Name, d.Bounds.Width, d.Bounds.Height, d.Primary, RemotePlayDisplay.RateOf(d.Name))).ToArray();
 
         /// <summary>The display a pick stands for now: its own while that is
         /// attached, else the main one. Empty on a PC with none.</summary>
@@ -164,7 +178,7 @@ namespace PadForge.Services.RemotePlay
             }
             var stream = Make(line, peer, peer.Dispose, peer.Answer.Plan, peer.Answer.H264Profile, room);
             peer.RtcpArrived = stream.Hear;
-            peer.Connected = stream.Start;
+            peer.Connected = () => stream.Start(peer.Way);
             peer.Closed = why =>
             {
                 Close(local);

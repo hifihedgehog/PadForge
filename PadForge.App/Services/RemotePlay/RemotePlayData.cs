@@ -33,6 +33,18 @@ namespace PadForge.Services.RemotePlay
         Fastest = 2,
     }
 
+    /// <summary>What a picture made by hand is encoded in. Saved by
+    /// name.</summary>
+    public enum RemotePlayCodec
+    {
+        /// <summary>HEVC where this PC encodes it and the viewer decodes it
+        /// well, and H.264 else.</summary>
+        Automatic = 0,
+
+        Hevc = 1,
+        H264 = 2,
+    }
+
     /// <summary>How the picture sits on the viewer's screen. Saved by
     /// name.</summary>
     public enum RemotePlayFit
@@ -81,9 +93,39 @@ namespace PadForge.Services.RemotePlay
         /// <see cref="WebCustomLayoutStore"/>.</summary>
         public const string CustomPad = "custom:";
 
+        public const int LeastLines = 128, MostLines = 8640, LeastFrames = 5, MostFrames = 1000, LeastKbit = 100, MostKbit = 1_000_000;
+
         [XmlAttribute] public RemotePlayQuality Quality { get; set; }
 
+        /// <summary>The picture is made by the four values below in place of
+        /// <see cref="Quality"/>. That one is
+        /// <see cref="RemotePlayQuality.Best"/> then, which is what a PadForge
+        /// up to 7.1.1 makes of it. The values stay while this is
+        /// off.</summary>
+        [XmlAttribute] public bool Custom { get; set; }
+
+        /// <summary>The picture's shorter side in pixels, and its longer one
+        /// follows the display's shape. 0 is automatic, here and in the next
+        /// two.</summary>
+        [XmlAttribute] public int Lines { get; set; }
+
+        /// <summary>Pictures a second.</summary>
+        [XmlAttribute] public int Frames { get; set; }
+
+        /// <summary>Thousands of bits a second.</summary>
+        [XmlAttribute] public int Kbit { get; set; }
+
+        [XmlAttribute] public RemotePlayCodec Codec { get; set; }
+
         [XmlAttribute] public bool Sound { get; set; } = true;
+
+        /// <summary>The picture comes in HDR while both displays are in it. For
+        /// the watch window alone, like the next one.</summary>
+        [XmlAttribute] public bool Hdr { get; set; } = true;
+
+        /// <summary>The channels of the sound: 2, 6 or 8, or 0 for as many as the
+        /// output has.</summary>
+        [XmlAttribute] public int Channels { get; set; }
 
         /// <summary>The display shown, by its Windows name (\\.\DISPLAY2).
         /// Empty is the main display.</summary>
@@ -111,6 +153,11 @@ namespace PadForge.Services.RemotePlay
         internal RemotePlayView Normalize()
         {
             if (!Enum.IsDefined(Quality)) Quality = RemotePlayQuality.Balanced;
+            if (!Enum.IsDefined(Codec)) Codec = RemotePlayCodec.Automatic;
+            Lines = Picked(Lines, LeastLines, MostLines);
+            Frames = Picked(Frames, LeastFrames, MostFrames);
+            Kbit = Picked(Kbit, LeastKbit, MostKbit);
+            if (Channels is not (2 or 6 or 8)) Channels = 0;
             if (!Enum.IsDefined(Fit)) Fit = RemotePlayFit.Whole;
             if (!Enum.IsDefined(Touch)) Touch = RemotePlayTouch.Screen;
             Pointer = Within(Pointer, LeastPointer, MostPointer, LeastPointer);
@@ -127,7 +174,19 @@ namespace PadForge.Services.RemotePlay
         {
             var next = Clone();
             if (message.ValueKind != JsonValueKind.Object) return next;
-            if (Name(message, "quality") is { } quality && Enum.TryParse(quality, true, out RemotePlayQuality q)) next.Quality = q;
+            // Whoever names a quality and says nothing of Custom does not know it.
+            if (Name(message, "quality") is { } quality && Enum.TryParse(quality, true, out RemotePlayQuality q)) (next.Quality, next.Custom) = (q, false);
+            if (Flag(message, "custom") is { } custom) next.Custom = custom;
+            if (Number(message, "lines") is { } lines) next.Lines = Whole(lines);
+            if (Number(message, "frames") is { } frames) next.Frames = Whole(frames);
+            if (Number(message, "kbit") is { } kbit) next.Kbit = Whole(kbit);
+            next.Codec = Name(message, "codec") switch
+            {
+                "" => RemotePlayCodec.Automatic,
+                "hevc" => RemotePlayCodec.Hevc,
+                "h264" => RemotePlayCodec.H264,
+                _ => next.Codec,
+            };
             if (Name(message, "fit") is { } fit && Enum.TryParse(fit, true, out RemotePlayFit f)) next.Fit = f;
             if (Name(message, "touch") is { } touch && Enum.TryParse(touch, true, out RemotePlayTouch t)) next.Touch = t;
             if (Name(message, "display") is { } display) next.Display = display;
@@ -143,6 +202,11 @@ namespace PadForge.Services.RemotePlay
         internal object ForPage() => new
         {
             quality = Quality.ToString().ToLowerInvariant(),
+            custom = Custom,
+            lines = Lines,
+            frames = Frames,
+            kbit = Kbit,
+            codec = Codec == RemotePlayCodec.Automatic ? string.Empty : Codec.ToString().ToLowerInvariant(),
             sound = Sound,
             display = Display,
             pointer = Pointer,
@@ -165,6 +229,10 @@ namespace PadForge.Services.RemotePlay
 
         private static double? Number(JsonElement message, string name)
             => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out double d) ? d : null;
+
+        private static int Whole(double value) => (int)Math.Round(Math.Clamp(value, 0, int.MaxValue));
+
+        private static int Picked(int value, int least, int most) => value <= 0 ? 0 : Math.Clamp(value, least, most);
 
         private static double Within(double value, double least, double most, double otherwise)
             => double.IsFinite(value) ? Math.Clamp(value, least, most) : otherwise;

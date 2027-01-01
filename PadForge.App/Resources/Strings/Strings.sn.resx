@@ -2409,9 +2409,9 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_Audio_EqImport_Tooltip" xml:space="preserve"><value>Kopa purofaira ye-AutoEq yeheadphone dzako, wozodzvanya. Inotsiva mabhendi uye inoisa preamp. Kana pasina chinoverengeka muclipboard, EQ iripo haichinjwi.</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Pinza kubva mufaira…</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Sarudza faira re.txt rakadhaunirodhwa ne-AutoEq. Ndiro rekushandisa: autoeq.app inokupa faira, kwete mavara aunogona kukopa.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pakugadzirisa kwakaenzana neheadphone dzako: vhura autoeq.app, sarudza modhi yako, sarudza Custom Parametric Eq woidhaunirodha, wozoita Pinza kubva mufaira. Kudhaunirodha kweGraphic Eq hakuna mitsetse yefilter uye hakuzopinzwi.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pakugadzirisa kwakaenzana neheadphone dzako: vhura autoeq.app, sarudza modhi yako, sarudza Custom Parametric Eq woidhaunirodha, wozoita Pinza kubva mufaira.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Mabhendi akapinzwa: {0}, nepreamp ye{1:0.#} dB, kubva ku{2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Hapana mitsetse yefilter mupurofaira iyoyo. Graphic Eq export ye-AutoEq haigone kuverengwa pano. Dhaunirodha Custom Parametric Eq panzvimbo payo. EQ iripo haina kuchinjwa.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Hapana mitsetse yefilter mupurofaira iyoyo. EQ iripo haina kuchinjwa.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Hapana chekupinza. EQ iripo haina kuchinjwa.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Faira iri harina kuverengeka: {0}</value></data>
   <data name="Pad_Audio_Limiter_Tooltip" xml:space="preserve"><value>Inobata chiratidzo pasi pemuganhu. Zvakanaka kuisiya yakabatidzwa kana bhendi rawedzerwa, nekuti audio inoencodewa mushure meizvi uye kuclip encoder kunonzwika kwakashata kupfuura kunaka kwekuwedzera.</value></data>
@@ -3945,7 +3945,7 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions neDependencyInjection.Abstractions, izvo MCP C# SDK yakavakirwa pazviri, naMicrosoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Zvinyorwa zvakaverengwa zve-Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Matumirwo anoitwa mufananidzo nenzwi ne-Remote Play, magamuchirirwo ayo ezvinopinda uye mabatanirwo ayo, zvakaverengwa kubva ku-Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne-ZeroTier (MPL-2.0). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Matumirwo anoitwa mufananidzo nenzwi ne-Remote Play, magamuchirirwo ayo ezvinopinda uye mabatanirwo ayo, zvakaverengwa kubva ku-AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ne-ZeroTier (MPL-2.0). Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
   <data name="About_GlfwDesc" xml:space="preserve"><value>Zvinyorwa chete, hapana kodhi inotumirwa.</value></data>
@@ -4549,13 +4549,29 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Chiratidziri {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Inzwi</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Vhoriyamu</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Marongero enzwi</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Machannel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Marongero akagadzirirwa {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Mamwe marongero anooneka pano kana inzwi richiridzwa.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ndeyestereo inonzwikwa nemuheadphone. Inosanganisa zvishoma zvechannel imwe neimwe muimwe, sezvinosvika sipika munzeve mbiri.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Inobata inzwi pasi pemuganhu, kuti bhendi rawedzerwa risakanganise inzwi.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Marongero emufananidzo</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Buda pachidzitiro chizere</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Mhando yemufananidzo</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kunonoka kushoma</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Pakati nepakati</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Mufananidzo wakanakisa</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Kuzvisarudzira</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ino haina kugona kuenderana nekumhanya kwemufananidzo, saka {0} iri kuitumira zvishoma. Sarudza mhando yemufananidzo kuti uedze mufananidzo wakazara zvakare.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Ukuru hwemufananidzo</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Mafuremu pasekondi</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Otomatiki</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Iye zvino: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Chiratidziri chePC ino hachisi kuratidza HDR iye zvino.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} haisi kutumira HDR iye zvino. Chiratidziri chayo chinofanira kuratidza HDR, uye codec inofanira kuva HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Chiratidziri</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Mufananidzo</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Wese</value></data>

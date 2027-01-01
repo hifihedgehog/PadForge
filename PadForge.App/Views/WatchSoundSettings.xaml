@@ -1,0 +1,485 @@
+<UserControl xmlns:common="clr-namespace:PadForge.Common" common:Reach.Class="Free" x:Class="PadForge.Views.WatchSoundSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:controls="clr-namespace:PadForge.Controls"
+             xmlns:sound="clr-namespace:PadForge.Engine.Sound;assembly=PadForge.Engine"
+             xmlns:strings="clr-namespace:PadForge.Resources.Strings"
+             x:Name="Self" FontFamily="{DynamicResource BodyFontFamily}" FontSize="14"
+             Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="EqBandTypeValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="sound:EqBandType"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,24,0"/>
+            <Setter Property="MaxWidth" Value="200"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- The labels of the rows that come with a switch or a choice above
+             them. While they are away they still take their width, so the
+             controls beside all the others stay where they are. -->
+        <Style x:Key="SubLabel" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+            <Setter Property="Margin" Value="16,0,24,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="EqLabel" TargetType="TextBlock" BasedOn="{StaticResource SubLabel}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding EqEnabled}" Value="False">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Setter Property="Height" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CustomLabel" TargetType="TextBlock" BasedOn="{StaticResource SubLabel}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CrossfeedIsCustom}" Value="False">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Setter Property="Height" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="LimiterLabel" TargetType="TextBlock" BasedOn="{StaticResource SubLabel}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding LimiterEnabled}" Value="False">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                    <Setter Property="Height" Value="0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- What stands beside a label. Its sliders end in one line, and so do
+             its resets. -->
+        <Style x:Key="Row" TargetType="controls:SettingRow">
+            <Setter Property="Grid.Column" Value="1"/>
+            <Setter Property="MinHeight" Value="48"/>
+            <Setter Property="Grow" Value="True"/>
+            <Setter Property="ValueWidth" Value="80"/>
+        </Style>
+        <Style x:Key="Slide" TargetType="Slider" BasedOn="{StaticResource {x:Type Slider}}">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- A unit dims with its number while the row cannot be used. -->
+        <Style x:Key="Unit" TargetType="TextBlock" BasedOn="{StaticResource DzPercent}">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.45"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Quiet" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+        </Style>
+
+        <!-- The names over the columns of the bands. A flyout too narrow for
+             them in one line has the names over each field. -->
+        <Style x:Key="ColumnName" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="0,0,6,0"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
+        </Style>
+        <Style x:Key="FieldName" TargetType="TextBlock" BasedOn="{StaticResource ColumnName}">
+            <Setter Property="Margin" Value="0,4,0,0"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsNarrow, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Field" TargetType="controls:SettingRow">
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="Number" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="controls:SettingRow.Fills" Value="True"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Act" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- How another PC is heard here: how loud, with how many channels, and below
+         that what each output of this PC keeps for itself, in the words of a
+         controller's sound. -->
+    <Border Style="{StaticResource FlyoutSurface}">
+        <!-- A small display has less room than all of it takes. -->
+        <ScrollViewer x:Name="Scroll" Template="{StaticResource FlyoutScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <!-- It is as wide as the bands want to be, or as the display is. -->
+            <StackPanel Margin="16,8" MaxWidth="600" Grid.IsSharedSizeScope="True">
+                <FrameworkElement Width="600"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Style="{StaticResource Label}" Text="{Binding Watch_Volume, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Style="{StaticResource Row}" IsEnabled="{Binding Sound}">
+                        <Slider Style="{StaticResource Slide}" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="10"
+                                Value="{Binding Volume}"
+                                AutomationProperties.AutomationId="Watch_Sound_Volume"
+                                AutomationProperties.Name="{Binding Watch_Volume, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBox Style="{StaticResource DzValueEdit}" Text="{Binding Volume, UpdateSourceTrigger=LostFocus}"
+                                 AutomationProperties.AutomationId="Watch_Sound_VolumeNumber"
+                                 AutomationProperties.Name="{Binding Watch_Volume, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBlock Style="{StaticResource Unit}" Text="%"/>
+                        <!-- The room that the rows below have for their reset. -->
+                        <FrameworkElement DockPanel.Dock="Right" Width="32"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="{Binding Watch_Channels, Source={x:Static strings:Strings.Instance}}"/>
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left" Margin="0,6">
+                        <WrapPanel>
+                            <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Channels" Tag="0" Checked="Channels_Checked"
+                                         IsChecked="{Binding Channels, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=0}"
+                                         AutomationProperties.AutomationId="Watch_Channels_Automatic">
+                                <TextBlock Text="{Binding Watch_Automatic, Source={x:Static strings:Strings.Instance}}"/>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Channels" Tag="2" Checked="Channels_Checked"
+                                         IsChecked="{Binding Channels, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=2}"
+                                         AutomationProperties.AutomationId="Watch_Channels_Stereo">
+                                <TextBlock Text="{Binding Watch_Channels_Stereo, Source={x:Static strings:Strings.Instance}}"/>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Channels" Tag="6" Checked="Channels_Checked"
+                                         IsChecked="{Binding Channels, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=6}"
+                                         AutomationProperties.AutomationId="Watch_Channels_51">
+                                <TextBlock Text="5.1"/>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Channels" Tag="8" Checked="Channels_Checked"
+                                         IsChecked="{Binding Channels, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter=8}"
+                                         AutomationProperties.AutomationId="Watch_Channels_71">
+                                <TextBlock Text="7.1"/>
+                            </RadioButton>
+                        </WrapPanel>
+                    </Border>
+
+                    <!-- Each output keeps what stands below its name. -->
+                    <Border Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0" Padding="0,12,0,4" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource SteelLineBrush}">
+                        <TextBlock x:Name="OutputName" Text="{Binding Output.Title}" TextWrapping="Wrap" AutomationProperties.AutomationId="Watch_Sound_Output">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="AutomationProperties.HeadingLevel" Value="Level2"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Output.IsKnown}" Value="False">
+                                            <Setter Property="FontWeight" Value="Normal"/>
+                                            <Setter Property="FontSize" Value="13"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            <Setter Property="AutomationProperties.HeadingLevel" Value="None"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+                </Grid>
+
+                <Grid DataContext="{Binding Output.Shape}"
+                      Visibility="{Binding DataContext.Output.IsKnown, ElementName=Self, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Style="{StaticResource Label}" Text="{Binding Pad_Audio_Eq, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Style="{StaticResource Row}">
+                        <CheckBox Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding EqEnabled}"
+                                  AutomationProperties.AutomationId="Watch_Eq"
+                                  AutomationProperties.Name="{Binding Pad_Audio_Eq, Source={x:Static strings:Strings.Instance}}"/>
+                        <controls:SettingResetButton Command="{Binding ResetEqCommand}" SettingLabel="{Binding Pad_Audio_Eq, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Eq_Reset"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="1" Style="{StaticResource EqLabel}" Text="{Binding Pad_Audio_EqPreamp, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Pad_Audio_EqPreamp_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="1" Style="{StaticResource Row}" Visibility="{Binding EqEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                         ToolTip="{Binding Pad_Audio_EqPreamp_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <Slider Style="{StaticResource Slide}" Minimum="-30" Maximum="12" TickFrequency="0.1" IsSnapToTickEnabled="True" SmallChange="0.5" LargeChange="3"
+                                Value="{Binding EqPreampDb}"
+                                AutomationProperties.AutomationId="Watch_Eq_Preamp"
+                                AutomationProperties.Name="{Binding Pad_Audio_EqPreamp, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBox Style="{StaticResource DzValueEdit}" Text="{Binding EqPreampDb, UpdateSourceTrigger=LostFocus, StringFormat=0.#}"
+                                 AutomationProperties.AutomationId="Watch_Eq_PreampNumber"
+                                 AutomationProperties.Name="{Binding Pad_Audio_EqPreamp, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBlock Style="{StaticResource Unit}" Margin="4,0,0,0" Text="dB"/>
+                        <controls:SettingResetButton Command="{Binding ResetEqPreampCommand}" SettingLabel="{Binding Pad_Audio_EqPreamp, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Eq_Preamp_Reset"/>
+                    </controls:SettingRow>
+
+                    <StackPanel x:Name="Eq" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,8" Visibility="{Binding EqEnabled, Converter={StaticResource BoolToVisibilityConverter}}">
+                        <!-- The keyboard has the fields below for the same. -->
+                        <controls:EqCurveControl Bands="{Binding EqBands}" Height="190" Margin="0,0,0,8" KeyboardNavigation.IsTabStop="False"
+                                                 ToolTip="{Binding Pad_Audio_EqCurve_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                                 AutomationProperties.AutomationId="Watch_Eq_Curve"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsNarrow, ElementName=Self}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding EqBands.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <!-- As wide as the fields below. -->
+                            <TextBlock Width="80" Style="{StaticResource ColumnName}" Text="{Binding Pad_Audio_EqCol_On, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Width="150" Style="{StaticResource ColumnName}" Text="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Width="108" Style="{StaticResource ColumnName}" Text="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Width="100" Style="{StaticResource ColumnName}" Text="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Width="102" Style="{StaticResource ColumnName}" Text="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"/>
+                        </StackPanel>
+                        <ItemsControl x:Name="BandList" ItemsSource="{Binding EqBands}" Focusable="False" Margin="0,0,0,8"
+                                      AutomationProperties.Name="{Binding Pad_Audio_Eq, Source={x:Static strings:Strings.Instance}}">
+                            <ItemsControl.ItemContainerStyle>
+                                <!-- A screen reader says which band it is at. -->
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="AutomationProperties.Name">
+                                        <Setter.Value>
+                                            <MultiBinding StringFormat="{}{0} {1:0.##} {2}">
+                                                <Binding Path="Type" Converter="{StaticResource EqBandTypeNameConverter}"/>
+                                                <Binding Path="FrequencyHz"/>
+                                                <Binding Path="Common_Hz" Source="{x:Static strings:Strings.Instance}"/>
+                                            </MultiBinding>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <WrapPanel>
+                                        <!-- Two lines of one band stand closer to each other than to the next band's. -->
+                                        <WrapPanel.Style>
+                                            <Style TargetType="WrapPanel">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsNarrow, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                                                        <Setter Property="Margin" Value="0,0,0,12"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </WrapPanel.Style>
+                                        <StackPanel Width="80">
+                                            <TextBlock Style="{StaticResource FieldName}" Text="{Binding Pad_Audio_EqCol_On, Source={x:Static strings:Strings.Instance}}"/>
+                                            <controls:SettingRow Style="{StaticResource Field}">
+                                                <CheckBox VerticalAlignment="Center" IsChecked="{Binding Enabled}"
+                                                          AutomationProperties.AutomationId="Watch_Eq_Band_On"
+                                                          AutomationProperties.Name="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}"/>
+                                                <controls:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="Enabled"
+                                                                             SettingLabel="{Binding Common_Enabled, Source={x:Static strings:Strings.Instance}}"
+                                                                             AutomationProperties.AutomationId="Watch_Eq_Band_On_Reset"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                        <StackPanel Width="150">
+                                            <TextBlock Style="{StaticResource FieldName}" Text="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}"/>
+                                            <controls:SettingRow Style="{StaticResource Field}">
+                                                <ComboBox controls:SettingRow.Fills="True" VerticalAlignment="Center"
+                                                          ItemsSource="{Binding Source={StaticResource EqBandTypeValues}}" SelectedItem="{Binding Type}"
+                                                          AutomationProperties.AutomationId="Watch_Eq_Band_Type"
+                                                          AutomationProperties.Name="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding Converter={StaticResource EqBandTypeNameConverter}}"/>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                                <controls:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="Type"
+                                                                             SettingLabel="{Binding Pad_Audio_EqCol_Type, Source={x:Static strings:Strings.Instance}}"
+                                                                             AutomationProperties.AutomationId="Watch_Eq_Band_Type_Reset"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                        <StackPanel Width="108">
+                                            <TextBlock Style="{StaticResource FieldName}" Text="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"/>
+                                            <controls:SettingRow Style="{StaticResource Field}">
+                                                <TextBox Style="{StaticResource Number}" Text="{Binding FrequencyHz, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"
+                                                         AutomationProperties.AutomationId="Watch_Eq_Band_Frequency"
+                                                         AutomationProperties.Name="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"/>
+                                                <controls:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="FrequencyHz"
+                                                                             SettingLabel="{Binding Pad_Audio_EqCol_Freq, Source={x:Static strings:Strings.Instance}}"
+                                                                             AutomationProperties.AutomationId="Watch_Eq_Band_Frequency_Reset"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                        <StackPanel Width="100">
+                                            <TextBlock Style="{StaticResource FieldName}" Text="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"/>
+                                            <controls:SettingRow Style="{StaticResource Field}">
+                                                <TextBox Style="{StaticResource Number}" Text="{Binding GainDb, UpdateSourceTrigger=LostFocus, StringFormat=0.##}"
+                                                         AutomationProperties.AutomationId="Watch_Eq_Band_Gain"
+                                                         AutomationProperties.Name="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"/>
+                                                <controls:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="GainDb"
+                                                                             SettingLabel="{Binding Pad_Audio_EqCol_Gain, Source={x:Static strings:Strings.Instance}}"
+                                                                             AutomationProperties.AutomationId="Watch_Eq_Band_Gain_Reset"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                        <StackPanel Width="102">
+                                            <TextBlock Style="{StaticResource FieldName}" Text="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"/>
+                                            <controls:SettingRow Style="{StaticResource Field}">
+                                                <TextBox Style="{StaticResource Number}" Text="{Binding Q, UpdateSourceTrigger=LostFocus, StringFormat=0.###}"
+                                                         AutomationProperties.AutomationId="Watch_Eq_Band_Q"
+                                                         AutomationProperties.Name="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"/>
+                                                <controls:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="Q"
+                                                                             SettingLabel="{Binding Pad_Audio_EqCol_Q, Source={x:Static strings:Strings.Instance}}"
+                                                                             AutomationProperties.AutomationId="Watch_Eq_Band_Q_Reset"/>
+                                            </controls:SettingRow>
+                                        </StackPanel>
+                                        <ui:Button x:Name="Remove" Style="{StaticResource QuietButton}" Width="36" Padding="0" VerticalAlignment="Bottom" Margin="0,0,0,3"
+                                                   Click="Remove_Click"
+                                                   AutomationProperties.AutomationId="Watch_Eq_Band_Remove"
+                                                   AutomationProperties.Name="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}"
+                                                   ToolTip="{Binding Pad_Audio_EqRemove, Source={x:Static strings:Strings.Instance}}">
+                                            <controls:DecorativeSymbolIcon Symbol="Delete24"/>
+                                        </ui:Button>
+                                    </WrapPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <WrapPanel>
+                            <Button x:Name="AddBand" Style="{StaticResource Act}" Command="{Binding AddEqBandCommand}"
+                                    Content="{Binding Pad_Audio_EqAdd, Source={x:Static strings:Strings.Instance}}"
+                                    AutomationProperties.AutomationId="Watch_Eq_Add"/>
+                            <Button x:Name="ImportFile" Style="{StaticResource Act}" Click="ImportFile_Click"
+                                    Content="{Binding Pad_Audio_EqImportFile, Source={x:Static strings:Strings.Instance}}"
+                                    ToolTip="{Binding Pad_Audio_EqImportFile_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                    AutomationProperties.AutomationId="Watch_Eq_ImportFile"/>
+                            <Button Style="{StaticResource Act}" Command="{Binding ImportAutoEqCommand}"
+                                    Content="{Binding Pad_Audio_EqImport, Source={x:Static strings:Strings.Instance}}"
+                                    ToolTip="{Binding Pad_Audio_EqImport_Tooltip, Source={x:Static strings:Strings.Instance}}"
+                                    AutomationProperties.AutomationId="Watch_Eq_Import"/>
+                            <Button Style="{StaticResource Act}" Command="{Binding ClearEqBandsCommand}"
+                                    Content="{Binding Pad_Audio_EqClear, Source={x:Static strings:Strings.Instance}}"
+                                    AutomationProperties.AutomationId="Watch_Eq_Clear"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="ImportStatus" Style="{StaticResource Quiet}" Text="{Binding EqImportStatus}"
+                                   Visibility="{Binding HasEqImportStatus, Converter={StaticResource BoolToVisibilityConverter}}"
+                                   common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Eq_Status"/>
+                        <TextBlock Style="{StaticResource Quiet}" Margin="0,4,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                   Text="{Binding Pad_Audio_EqHowTo, Source={x:Static strings:Strings.Instance}}"/>
+                    </StackPanel>
+
+                    <!-- It is for two ears, so an output of more channels does
+                         without. The hover text says so. -->
+                    <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="{Binding Pad_Audio_Crossfeed, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Watch_Crossfeed_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="3" Style="{StaticResource Row}" IsEnabled="{Binding DataContext.Output.IsStereo, ElementName=Self}"
+                                         ToolTipService.ShowOnDisabled="True"
+                                         ToolTip="{Binding Watch_Crossfeed_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <ComboBox x:Name="Crossfeed" controls:SettingRow.Fills="True" MinHeight="34" MinWidth="120" MaxWidth="300" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  SelectedIndex="{Binding CrossfeedLevel}"
+                                  AutomationProperties.AutomationId="Watch_Crossfeed"
+                                  AutomationProperties.Name="{Binding Pad_Audio_Crossfeed, Source={x:Static strings:Strings.Instance}}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Name}"/>
+                                        <TextBlock Text="{Binding Values}" Margin="8,0,0,0" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                   Visibility="{Binding Values, Converter={StaticResource StringToVisibility}}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <controls:SettingResetButton Command="{Binding ResetCrossfeedCommand}" SettingLabel="{Binding Pad_Audio_Crossfeed, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Crossfeed_Reset"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="4" Style="{StaticResource CustomLabel}" Text="{Binding Pad_Audio_CrossfeedCut, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Pad_Audio_CrossfeedCut_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="4" Style="{StaticResource Row}" IsEnabled="{Binding DataContext.Output.IsStereo, ElementName=Self}"
+                                         Visibility="{Binding CrossfeedIsCustom, Converter={StaticResource BoolToVisibilityConverter}}"
+                                         ToolTip="{Binding Pad_Audio_CrossfeedCut_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <Slider Style="{StaticResource Slide}" Minimum="300" Maximum="2000" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="10" LargeChange="100"
+                                Value="{Binding CrossfeedCutHz}"
+                                AutomationProperties.AutomationId="Watch_Crossfeed_Cut"
+                                AutomationProperties.Name="{Binding Pad_Audio_CrossfeedCut, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBox Style="{StaticResource DzValueEdit}" Text="{Binding CrossfeedCutHz, UpdateSourceTrigger=LostFocus}"
+                                 AutomationProperties.AutomationId="Watch_Crossfeed_CutNumber"
+                                 AutomationProperties.Name="{Binding Pad_Audio_CrossfeedCut, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBlock Style="{StaticResource Unit}" Margin="4,0,0,0" Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}"/>
+                        <controls:SettingResetButton Command="{Binding ResetCrossfeedCutCommand}" SettingLabel="{Binding Pad_Audio_CrossfeedCut, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Crossfeed_Cut_Reset"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="5" Style="{StaticResource CustomLabel}" Text="{Binding Pad_Audio_CrossfeedFeed, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Pad_Audio_CrossfeedFeed_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="5" Style="{StaticResource Row}" IsEnabled="{Binding DataContext.Output.IsStereo, ElementName=Self}"
+                                         Visibility="{Binding CrossfeedIsCustom, Converter={StaticResource BoolToVisibilityConverter}}"
+                                         ToolTip="{Binding Pad_Audio_CrossfeedFeed_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <Slider Style="{StaticResource Slide}" Minimum="1" Maximum="15" TickFrequency="0.1" IsSnapToTickEnabled="True" SmallChange="0.1" LargeChange="1"
+                                Value="{Binding CrossfeedFeedDb}"
+                                AutomationProperties.AutomationId="Watch_Crossfeed_Feed"
+                                AutomationProperties.Name="{Binding Pad_Audio_CrossfeedFeed, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBox Style="{StaticResource DzValueEdit}" Text="{Binding CrossfeedFeedDb, UpdateSourceTrigger=LostFocus, StringFormat=0.0}"
+                                 AutomationProperties.AutomationId="Watch_Crossfeed_FeedNumber"
+                                 AutomationProperties.Name="{Binding Pad_Audio_CrossfeedFeed, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBlock Style="{StaticResource Unit}" Margin="4,0,0,0" Text="dB"/>
+                        <controls:SettingResetButton Command="{Binding ResetCrossfeedFeedCommand}" SettingLabel="{Binding Pad_Audio_CrossfeedFeed, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Crossfeed_Feed_Reset"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="6" Style="{StaticResource Label}" Text="{Binding Pad_Audio_Limiter, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Watch_Limiter_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="6" Style="{StaticResource Row}" ToolTip="{Binding Watch_Limiter_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <CheckBox Style="{StaticResource SwitchCheckBox}" IsChecked="{Binding LimiterEnabled}"
+                                  AutomationProperties.AutomationId="Watch_Limiter"
+                                  AutomationProperties.Name="{Binding Pad_Audio_Limiter, Source={x:Static strings:Strings.Instance}}"/>
+                        <controls:SettingResetButton Command="{Binding ResetLimiterCommand}" SettingLabel="{Binding Pad_Audio_Limiter, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Limiter_Reset"/>
+                    </controls:SettingRow>
+
+                    <TextBlock Grid.Row="7" Style="{StaticResource LimiterLabel}" Text="{Binding Pad_Audio_LimiterCeiling, Source={x:Static strings:Strings.Instance}}"
+                               ToolTip="{Binding Pad_Audio_LimiterCeiling_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                    <controls:SettingRow Grid.Row="7" Style="{StaticResource Row}" Visibility="{Binding LimiterEnabled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                         ToolTip="{Binding Pad_Audio_LimiterCeiling_Tooltip, Source={x:Static strings:Strings.Instance}}">
+                        <Slider Style="{StaticResource Slide}" Minimum="5" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="10"
+                                Value="{Binding LimiterCeiling}"
+                                AutomationProperties.AutomationId="Watch_Limiter_Ceiling"
+                                AutomationProperties.Name="{Binding Pad_Audio_LimiterCeiling, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBox Style="{StaticResource DzValueEdit}" Text="{Binding LimiterCeiling, UpdateSourceTrigger=LostFocus}"
+                                 AutomationProperties.AutomationId="Watch_Limiter_CeilingNumber"
+                                 AutomationProperties.Name="{Binding Pad_Audio_LimiterCeiling, Source={x:Static strings:Strings.Instance}}"/>
+                        <TextBlock Style="{StaticResource Unit}" Text="%"/>
+                        <controls:SettingResetButton Command="{Binding ResetLimiterCeilingCommand}" SettingLabel="{Binding Pad_Audio_LimiterCeiling, Source={x:Static strings:Strings.Instance}}"
+                                                     AutomationProperties.AutomationId="Watch_Limiter_Ceiling_Reset"/>
+                    </controls:SettingRow>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

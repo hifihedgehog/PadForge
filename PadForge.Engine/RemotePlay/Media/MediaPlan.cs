@@ -18,6 +18,11 @@ public sealed class MediaPlan
     /// and the picture can change from one to the other with any key frame.
     /// </summary>
     public int Hevc = -1, HevcRepair = -1;
+    /// <summary>
+    /// The payload types of 5.1 and 7.1 sound (Link.SoundLayout). -1 when the receiver takes stereo alone. All three go over the stream of
+    /// <see cref="Audio"/> with one row of numbers and one clock, so the kind of sound can change with any packet.
+    /// </summary>
+    public int Audio51 = -1, Audio71 = -1;
     public uint VideoSsrc = RtpStream.RandomSsrc(), RepairSsrc = RtpStream.RandomSsrc(), AudioSsrc = RtpStream.RandomSsrc();
     public RtpExtensions VideoExtensions, AudioExtensions;
 }

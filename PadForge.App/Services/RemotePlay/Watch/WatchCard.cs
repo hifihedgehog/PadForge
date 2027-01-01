@@ -25,7 +25,12 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchPicture _shown = new(), _next = new();
         private nint _signals, _chain, _back;
         private int _width, _height;
-        private (int, int) _drawn;
+        private (int, int, bool) _drawn;
+        /// <summary>The swap chain has the form for HDR, and it takes the numbers
+        /// of such a picture as they are.</summary>
+        private bool _hdr, _asIs;
+        /// <summary>What the display has heard of the stream's light.</summary>
+        private PictureLight _light;
 
         public StreamGpu Gpu { get; }
 
@@ -40,8 +45,20 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>The size of the picture that is on the screen.</summary>
         public (int Width, int Height) Size => (_shown.Width, _shown.Height);
 
+        /// <summary>The picture that is on the screen came in HDR.</summary>
+        public bool CameInHdr => _shown.Colors.Pq;
+
+        /// <summary>The display shows HDR, and the user wants it. A picture in HDR
+        /// goes there as it is then, and as an ordinary one otherwise. It counts
+        /// from the next <see cref="Draw"/> on.</summary>
+        public bool Hdr { get; set; }
+
         /// <summary>What the next <see cref="Present"/> shows.</summary>
         internal nint Back => _back;
+
+        /// <summary>The window takes the numbers of an HDR picture as they
+        /// are.</summary>
+        internal bool TakesHdr => _asIs;
 
         /// <summary>Where the picture was drawn last.</summary>
         internal (int X, int Y, int Width, int Height) At { get; private set; }
@@ -87,11 +104,12 @@ namespace PadForge.Services.RemotePlay.Watch
         public void Draw(int width, int height, bool fill)
         {
             const int Least = 8; // the least a swap chain takes, for a window that has no size yet
-            Fit(Math.Max(width, Least), Math.Max(height, Least));
-            if (_drawn != Size) _work.Forget(); // the pictures' textures are new ones
-            _drawn = Size;
+            Fit(Math.Max(width, Least), Math.Max(height, Least), Hdr && CameInHdr);
+            var drawn = (_shown.Width, _shown.Height, _shown.Ten);
+            if (_drawn != drawn) _work.Forget(); // the pictures' textures are new ones
+            _drawn = drawn;
             At = Place(_shown.Width, _shown.Height, _width, _height, fill);
-            _work.Watched(_shown.Texture, _shown.Width, _shown.Colors, _back, _width, _height, At);
+            _work.Watched(_shown, _asIs, _back, _width, _height, At);
         }
 
         public void Present() => Check(((delegate* unmanaged[Stdcall]<nint, uint, uint, int>)Slot(_chain, 8))(_chain, 0, 0), "Present");
@@ -109,8 +127,8 @@ namespace PadForge.Services.RemotePlay.Watch
             return ((width - w) / 2, (height - h) / 2, w, h);
         }
 
-        /// <summary>The picture on the screen in a smaller size, as BGRA. It
-        /// waits until the card has drawn it.</summary>
+        /// <summary>The picture on the screen in a smaller size, as BGRA and in
+        /// ordinary color. It waits until the card has drawn it.</summary>
         public (uint[] Pixels, int Width, int Height) Small(int widest)
         {
             const uint Staging = 3, ProcessorReads = 0x20000;
@@ -120,7 +138,7 @@ namespace PadForge.Services.RemotePlay.Watch
             {
                 small = Gpu.Texture(width, height, FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws);
                 copy = Gpu.Texture(width, height, FORMAT_B8G8R8A8_UNORM, 0, usage: Staging, access: ProcessorReads);
-                _work.Watched(_shown.Texture, _shown.Width, _shown.Colors, small, width, height, (0, 0, width, height));
+                _work.Watched(_shown, false, small, width, height, (0, 0, width, height));
                 Gpu.Copy(small, copy);
                 Check(Gpu.Map(copy, StreamGpu.MapRead, 0, out var mapped), "Map");
                 var pixels = new uint[width * height];
@@ -140,15 +158,25 @@ namespace PadForge.Services.RemotePlay.Watch
         //  The swap chain
         // ─────────────────────────────────────────────
 
-        private void Fit(int width, int height)
+        /// <param name="hdr">The form for HDR. The swap chain takes it on and
+        /// leaves it again with other buffers, and what the window shows stays
+        /// until the next <see cref="Present"/>.</param>
+        private void Fit(int width, int height, bool hdr)
         {
-            if ((width, height) == (_width, _height)) return;
-            if (_chain == 0) Make(width, height);
-            else
+            if ((width, height, hdr) == (_width, _height, _hdr))
+            {
+                if (_asIs && _light != _shown.Light) GlassForm.Tell(_chain, _light = _shown.Light);
+                return;
+            }
+            bool isNew = _chain == 0;
+            if (isNew) Make(width, height);
+            if (!isNew || hdr)
             {
                 LetGo();
-                Check(((delegate* unmanaged[Stdcall]<nint, uint, uint, uint, uint, uint, int>)Slot(_chain, 13))(_chain, 0, (uint)width, (uint)height, 0, 0), "ResizeBuffers");
+                uint format = hdr == _hdr ? 0 : hdr ? GlassForm.FormatHdr : FORMAT_B8G8R8A8_UNORM; // 0 keeps it
+                Check(((delegate* unmanaged[Stdcall]<nint, uint, uint, uint, uint, uint, int>)Slot(_chain, 13))(_chain, 0, (uint)width, (uint)height, format, 0), "ResizeBuffers");
             }
+            if (hdr != _hdr) (_hdr, _asIs) = (hdr, GlassForm.Set(_chain, hdr, _light = _shown.Light));
             Guid iid = IID_ID3D11Texture2D;
             nint back;
             Check(((delegate* unmanaged[Stdcall]<nint, uint, Guid*, nint*, int>)Slot(_chain, 9))(_chain, 0, &iid, &back), "GetBuffer");

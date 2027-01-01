@@ -6,12 +6,14 @@
              xmlns:strings="clr-namespace:PadForge.Resources.Strings"
              x:Name="Self" FontSize="13">
 
-    <!-- What a watching window has beside its picture: the sound, where the
-         keyboard and the mouse work, the picture's settings, full screen and
-         Stop. The window has it twice, as a strip over the picture and as the
-         bar that comes from the display's top edge in full screen. -->
+    <!-- What a watching window has beside its picture: the sound and its
+         settings, where the keyboard and the mouse work, the picture's settings,
+         full screen and Stop. The window has it twice, as a strip over the
+         picture and as the bar that comes from the display's top edge in full
+         screen. -->
     <Grid Height="48">
         <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="*"/>
@@ -37,26 +39,34 @@
                 </TextBlock.Style>
             </controls:GlyphText>
         </ToggleButton>
-        <Slider Grid.Column="1" Width="96" Margin="6,0,16,0" VerticalAlignment="Center"
+        <Slider Grid.Column="1" Width="96" Margin="6,0,8,0" VerticalAlignment="Center"
                 Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="5" LargeChange="10"
                 Value="{Binding Volume}" IsEnabled="{Binding Sound}"
                 AutomationProperties.AutomationId="Watch_Volume"
                 AutomationProperties.Name="{Binding Watch_Volume, Source={x:Static strings:Strings.Instance}}"/>
 
+        <ui:Button x:Name="SoundSettingsButton" Grid.Column="2" Style="{StaticResource QuietButton}" Width="36" Padding="0" Margin="0,0,16,0" VerticalAlignment="Center"
+                   Click="SoundSettings_Click"
+                   AutomationProperties.AutomationId="Watch_SoundSettings"
+                   AutomationProperties.Name="{Binding Watch_SoundSettings, Source={x:Static strings:Strings.Instance}}"
+                   ToolTip="{Binding Watch_SoundSettings, Source={x:Static strings:Strings.Instance}}">
+            <controls:GlyphText Text="&#xE9E9;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"/>
+        </ui:Button>
+
         <!-- Two lines at most. Hovering shows the rest. -->
-        <TextBlock Grid.Column="2" Text="{Binding Note}" ToolTip="{Binding Note}" VerticalAlignment="Center"
+        <TextBlock Grid.Column="3" Text="{Binding Note}" ToolTip="{Binding Note}" VerticalAlignment="Center"
                    TextWrapping="Wrap" TextTrimming="CharacterEllipsis" LineHeight="18" LineStackingStrategy="BlockLineHeight" MaxHeight="36"
                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                    common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Note"/>
 
-        <ui:Button x:Name="SettingsButton" Grid.Column="3" Style="{StaticResource QuietButton}" Width="36" Padding="0" Margin="12,0,0,0" VerticalAlignment="Center"
+        <ui:Button x:Name="SettingsButton" Grid.Column="4" Style="{StaticResource QuietButton}" Width="36" Padding="0" Margin="12,0,0,0" VerticalAlignment="Center"
                    Click="Settings_Click"
                    AutomationProperties.AutomationId="Watch_Settings"
                    AutomationProperties.Name="{Binding Watch_Settings, Source={x:Static strings:Strings.Instance}}"
                    ToolTip="{Binding Watch_Settings, Source={x:Static strings:Strings.Instance}}">
             <controls:GlyphText Text="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"/>
         </ui:Button>
-        <ui:Button Grid.Column="4" Style="{StaticResource QuietButton}" Width="36" Padding="0" Margin="4,0,0,0" VerticalAlignment="Center"
+        <ui:Button Grid.Column="5" Style="{StaticResource QuietButton}" Width="36" Padding="0" Margin="4,0,0,0" VerticalAlignment="Center"
                    Click="FullScreen_Click"
                    Visibility="{Binding InFullScreen, ElementName=Self, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"
                    AutomationProperties.AutomationId="Watch_FullScreen"
@@ -64,13 +74,13 @@
                    ToolTip="{Binding Main_FullScreen, Source={x:Static strings:Strings.Instance}}">
             <controls:GlyphText Text="&#xE740;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16"/>
         </ui:Button>
-        <ui:Button Grid.Column="4" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
+        <ui:Button Grid.Column="5" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
                    Click="FullScreen_Click"
                    Visibility="{Binding InFullScreen, ElementName=Self, Converter={StaticResource BoolToVisibilityConverter}}"
                    AutomationProperties.AutomationId="Watch_LeaveFullScreen"
                    Content="{Binding Watch_LeaveFullScreen, Source={x:Static strings:Strings.Instance}}"/>
         <!-- The panel has a button of its own for the same. -->
-        <ui:Button Grid.Column="5" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
+        <ui:Button Grid.Column="6" Style="{StaticResource QuietButton}" Padding="12,0" Margin="4,0,0,0" VerticalAlignment="Center"
                    Command="{Binding LeaveCommand}"
                    Visibility="{Binding Panel, Converter={StaticResource NullToCollapsedConverter}, ConverterParameter=Invert}"
                    AutomationProperties.AutomationId="Watch_Stop"

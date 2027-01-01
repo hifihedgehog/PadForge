@@ -5285,7 +5285,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions e DependencyInjection.Abstractions, su cui si basa MCP C# SDK, di Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Riferimenti per Riproduzione remota</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Il modo in cui Riproduzione remota invia l'immagine e il suono, riceve l'input e si connette, letto da Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) e il suo nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) e ZeroTier (MPL-2.0). Solo documentazione, nessun codice incluso.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Il modo in cui Riproduzione remota invia l'immagine e il suono, riceve l'input e si connette, letto da AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) e il suo nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) e ZeroTier (MPL-2.0). Solo documentazione, nessun codice incluso.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input per dispositivo di tastiera e mouse. Solo documentazione, nessun codice distribuito.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5788,10 +5788,10 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importa da file…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importa equalizzatore parametrico</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Scegliere il .txt scaricato da AutoEq. È questa l'opzione giusta: autoeq.app fornisce un file invece di testo copiabile.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Per una correzione adatta alle proprie cuffie: aprire autoeq.app, scegliere il modello, scaricare Custom Parametric Eq e poi usare Importa da file. Il download Graphic Eq non ha righe di filtro e non si può importare.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Per una correzione adatta alle proprie cuffie: aprire autoeq.app, scegliere il modello, scaricare Custom Parametric Eq e poi usare Importa da file.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Importate {0} bande con {1:0.#} dB di preamplificazione da {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Importata {0} banda con {1:0.#} dB di preamplificazione da {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Nessuna riga di filtro in quel profilo. L'esportazione Graphic Eq di AutoEq non è leggibile qui. Scaricare invece Custom Parametric Eq. L'equalizzatore attuale resta invariato.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Nessuna riga di filtro in quel profilo. L'equalizzatore attuale resta invariato.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Niente da importare. L'equalizzatore attuale resta invariato.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Impossibile leggere il file: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>gli appunti</value></data>
@@ -7617,13 +7617,29 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Watch_Display_Format" xml:space="preserve"><value>Monitor {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Audio</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Impostazioni audio</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Canali</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Impostazioni per {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Altre impostazioni compaiono qui durante la riproduzione dell’audio.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Per l’audio stereo in cuffia. Miscela un po’ di ogni canale nell’altro, come gli altoparlanti raggiungono entrambe le orecchie.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Mantiene l’audio sotto il tetto, così una banda esaltata non distorce.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Impostazioni immagine</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Esci da schermo intero</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qualità</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ritardo minimo</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Bilanciato</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Immagine migliore</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personalizzato</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Questo PC non riusciva a tenere il passo, quindi {0} gli invia meno. Scegli una qualità per riprovare l'immagine completa.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Risoluzione</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Fotogrammi al secondo</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatico</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Ora: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Il monitor di questo PC non mostra l’HDR al momento.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} non invia l’HDR al momento. Il suo monitor deve mostrare l’HDR e il codec deve essere HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Monitor</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Immagine</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Intera</value></data>

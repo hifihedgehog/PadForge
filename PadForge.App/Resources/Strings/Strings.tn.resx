@@ -4327,7 +4327,7 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tse MCP C# SDK e agilweng mo go tsone, ka Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ditshupetso tsa Motshameko wa kgakala</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka fa Motshameko wa kgakala o romelang setshwantsho le modumo ka teng, ka fa o amogelang ditseno ka teng le ka fa o golaganang ka teng, go badilwe go tswa mo Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yone (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Dikwalo fela, ga go na khoutu e e tsamayang.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka fa Motshameko wa kgakala o romelang setshwantsho le modumo ka teng, ka fa o amogelang ditseno ka teng le ka fa o golaganang ka teng, go badilwe go tswa mo AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yone (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Dikwalo fela, ga go na khoutu e e tsamayang.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Tsenyo ya keyboard le mouse ka sedirisiwa sengwe le sengwe. Dikwalo fela, ga go na khoutu e e tsamayang.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -4985,13 +4985,29 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Screen {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Modumo</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Dithulaganyo tsa modumo</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Dichannel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Dithulaganyo tsa {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Dithulaganyo tse dingwe di tla bonala fano fa modumo o ntse o tshameka.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ke ya stereo e e reediwang ka headphones. E tswakanya bonnye jwa channel nngwe le nngwe mo go e nngwe, jaaka modumo wa dispikara o fitlha mo ditsebeng tsoopedi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>E tshola modumo o le kwa tlase ga ceiling, gore band e e okeditsweng e se ka ya senya modumo.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Dithulaganyo tsa setshwantsho</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tswa mo sekirining sotlhe</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Boleng</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Tiego e nnye go gaisa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Bo bo lekalekaneng</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Setshwantsho se se gaisang</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Itlhophele</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC e ga e a kgona go tsamaisana le lebelo, ka jalo {0} e e romelela go le gonnye. Tlhopha boleng go leka setshwantsho se se feletseng gape.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolušene</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Diforeimi ka Motsotswana</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ka boyona</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Jaanong: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Screen sa PC e ga se bontshe HDR jaanong.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ga e romele HDR jaanong. Screen sa yona se tshwanetse go bontsha HDR, mme codec e tshwanetse go nna HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Screen</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Setshwantsho</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sotlhe</value></data>

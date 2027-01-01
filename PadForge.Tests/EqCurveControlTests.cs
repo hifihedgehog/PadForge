@@ -5,8 +5,12 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using PadForge.Common;
+using PadForge.Common.Themes;
 using PadForge.Controls;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests
@@ -16,6 +20,7 @@ namespace PadForge.Tests
     /// control's own scale and take the theme's text color as the theme
     /// changes.
     /// </summary>
+    [Collection("WpfApplicationSingleton")]
     public class EqCurveControlTests
     {
         private static void Sta(Action body)
@@ -81,6 +86,84 @@ namespace PadForge.Tests
                 host.UpdateLayout();
                 Assert.True(curve.Renders > before, "the curve did not draw again on the theme's new brush");
             });
+        }
+
+        private static Color Hex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
+
+        /// <summary>The grid is seen on its field and the ring of a band that is
+        /// off stands out from it in every theme, the theme is read again when
+        /// it changes, and the dark one looks as it always has. The curve drew
+        /// light lines and a white ring on any ground, so a light theme showed
+        /// neither.</summary>
+        [Fact]
+        public void EveryTheme_ShowsTheGridAndABandThatIsOff()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var (on, contrast) = (ThemeManager.HighContrastOn, EmberTheme.Contrast);
+                // The card the curve stands on, one band that is off at 1 kHz and +12 dB.
+                var curve = new EqCurveControl
+                {
+                    Bands = new() { new EqBandVm(new PadForge.Engine.Sound.EqBand { Enabled = false, FrequencyHz = 1000, GainDb = 12, Q = 1 }) },
+                };
+                var card = new Border { Width = 600, Height = 240, Child = curve };
+                card.SetResourceReference(Border.BackgroundProperty, "SteelPaneBrush");
+                // Loaded, so a change of theme reaches it as in the program.
+                var host = new Window
+                {
+                    Style = null, Content = card, WindowStyle = WindowStyle.None, SizeToContent = SizeToContent.WidthAndHeight,
+                    ShowActivated = false, ShowInTaskbar = false, Left = -10000, Top = -10000,
+                };
+                host.Show();
+
+                // The grid's line of 200 Hz and the ring's left edge, each against the field beside it.
+                (double Grid, double Ring, Color Line) Seen()
+                {
+                    dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    var picture = new RenderTargetBitmap(600, 240, 96, 96, PixelFormats.Pbgra32);
+                    picture.Render(card);
+                    Color At(double x, double y)
+                    {
+                        var pixel = new byte[4];
+                        picture.CopyPixels(new Int32Rect((int)x, (int)y, 1, 1), pixel, 4, 0);
+                        return Color.FromRgb(pixel[2], pixel[1], pixel[0]);
+                    }
+                    double line = 200, ring = Math.Log10(1000 / 20.0) / 3 * 600 - 6;
+                    return (ThemeColor.Contrast(At(line, 40), At(line + 4, 40)), ThemeColor.Contrast(At(ring, 60), At(ring - 8, 50)), At(line, 40));
+                }
+
+                try
+                {
+                    ThemeManager.Apply(2, null);
+                    var dark = Seen();
+                    Assert.True(dark.Grid > 1.15 && dark.Ring > 3, $"dark: grid {dark.Grid:0.00}, ring {dark.Ring:0.00}");
+                    var look = EqCurveControl.Look;
+                    Assert.Equal("#30000000 #38C8C8C8 #70C8C8C8 #FFFFFFFF",
+                        string.Join(" ", look.Field, look.Grid.Brush, look.Zero.Brush, look.Ring.Brush));
+
+                    ThemeManager.Apply(1, null);
+                    var light = Seen();
+                    Assert.True(light.Grid > 1.5 && light.Ring > 3, $"light: grid {light.Grid:0.00}, ring {light.Ring:0.00}");
+
+                    // Windows' Desert and Night Sky.
+                    foreach (var (window, text, gray, highlight) in new[] { ("#FFFAEF", "#3D3D3D", "#676767", "#903909"), ("#000000", "#FFFFFF", "#A6A6A6", "#D6B4FD") })
+                    {
+                        ThemeManager.HighContrastOn = () => true;
+                        EmberTheme.Contrast = () => new EmberTheme.ContrastColors(Hex(window), Hex(text), Hex(gray), Hex(highlight), Hex(window), Hex(text));
+                        ThemeManager.Apply(0, null);
+                        var seen = Seen();
+                        Assert.Equal(Hex(gray), seen.Line);
+                        Assert.True(seen.Ring > 3, $"{window}: ring {seen.Ring:0.00}");
+                        Assert.Equal(Hex(highlight), ((SolidColorBrush)EqCurveControl.Look.Curve.Brush).Color);
+                    }
+                }
+                finally
+                {
+                    (ThemeManager.HighContrastOn, EmberTheme.Contrast) = (on, contrast);
+                    ThemeManager.Apply(2, null);
+                    host.Close();
+                }
+            }, TimeSpan.FromMinutes(2), "The curve's themes timed out.");
         }
     }
 }

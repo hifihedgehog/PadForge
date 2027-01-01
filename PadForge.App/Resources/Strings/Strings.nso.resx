@@ -3588,7 +3588,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tšeo MCP C# SDK e agilwego godimo ga tšona, ka Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ditšhupetšo tša Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka moo Remote Play e romelago seswantšho le modumo, e amogelago ditsenyo le go kgokagana ka gona, go badilwe go tšwa go Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yona (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ka moo Remote Play e romelago seswantšho le modumo, e amogelago ditsenyo le go kgokagana ka gona, go badilwe go tšwa go AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yona (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
   <data name="About_GlfwDesc" xml:space="preserve"><value>Ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
@@ -4158,13 +4158,29 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Watch_Display_Format" xml:space="preserve"><value>Sekrini {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Modumo</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Bogolo bja modumo</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Dipeakanyo tša modumo</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Ditšhanele</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Seterio</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Dipeakanyo tša {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Dipeakanyo tše dingwe di tšwelela mo ge modumo o bapala.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ke ya modumo wa seterio ka dihedfoune. E hlakanya gannyane ga tšhanele ye nngwe le ye nngwe le ye nngwe, bjalo ka ge modumo wa dipikara o fihla ditsebeng ka bobedi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>E boloka modumo ka fase ga siling, gore bente ye e okeditšwego e se ke ya senya modumo.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Dipeakanyo tša seswantšho</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tšwa go Sekirini ka moka</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Boleng</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Tiego ye nnyane</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Go lekalekana</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Seswantšho se sekaone</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Ka boithatelo</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ye ga se ya kgona go sepela ka lebelo leo, ka gona {0} e e romela tše nnyane. Kgetha boleng go leka seswantšho ka botlalo gape.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolušene</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Diforeime ka motsotswana</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ka go itiragalela</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Bjale: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Sekrini sa PC ye ga se bontšhe HDR gona bjale.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ga e romele HDR gona bjale. Sekrini sa yona se swanetše go bontšha HDR, gomme codec e swanetše go ba HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Sekrini</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Seswantšho</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ka moka</value></data>

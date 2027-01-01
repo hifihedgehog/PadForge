@@ -4933,7 +4933,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, na których zbudowany jest MCP C# SDK, autorstwa Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Materiały źródłowe Gry zdalnej</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sposób, w jaki Gra zdalna przesyła obraz i dźwięk, przyjmuje sterowanie i nawiązuje połączenie, odczytany z Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i jego nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sposób, w jaki Gra zdalna przesyła obraz i dźwięk, przyjmuje sterowanie i nawiązuje połączenie, odczytany z AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i jego nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Wejście klawiatury i myszy osobno dla każdego urządzenia. Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importuj z pliku…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importuj korektor parametryczny</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Wybierz plik .txt pobrany z AutoEq. To właściwa opcja: autoeq.app daje plik, a nie tekst do skopiowania.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Aby uzyskać korekcję dopasowaną do słuchawek: otwórz autoeq.app, wybierz swój model, wybierz Custom Parametric Eq i pobierz plik, a następnie użyj opcji Importuj z pliku. Plik Graphic Eq nie zawiera linii filtrów i nie zostanie zaimportowany.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Aby uzyskać korekcję dopasowaną do słuchawek: otwórz autoeq.app, wybierz swój model, wybierz Custom Parametric Eq i pobierz plik, a następnie użyj opcji Importuj z pliku.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Zaimportowano pasma: {0} z przedwzmocnieniem {1:0.#} dB, źródło: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Zaimportowano pasma: {0} z przedwzmocnieniem {1:0.#} dB, źródło: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>W tym profilu nie ma linii filtrów. Eksportu Graphic Eq z AutoEq nie można tu odczytać. Pobierz zamiast niego plik Custom Parametric Eq. Bieżący korektor pozostaje bez zmian.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>W tym profilu nie ma linii filtrów. Bieżący korektor pozostaje bez zmian.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nie ma nic do zaimportowania. Bieżący korektor pozostaje bez zmian.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Nie udało się odczytać tego pliku: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>schowek</value></data>
@@ -7640,13 +7640,29 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Watch_Display_Format" xml:space="preserve"><value>Wyświetlacz {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Dźwięk</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Głośność</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ustawienia dźwięku</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanały</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Ustawienia dla urządzenia {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Więcej ustawień pojawi się tutaj podczas odtwarzania dźwięku.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Do stereo w słuchawkach. Domieszkowuje odrobinę każdego kanału do drugiego, tak jak dźwięk z głośników dociera do obojga uszu.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Utrzymuje dźwięk poniżej pułapu, więc podbite pasmo nie powoduje zniekształceń.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Ustawienia obrazu</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Zamknij pełny ekran</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Jakość</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Najmniejsze opóźnienie</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Zrównoważona</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Najlepszy obraz</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Niestandardowy</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ten komputer nie nadążał, więc {0} wysyła mu mniej. Wybierz jakość, aby ponownie spróbować pełnego obrazu.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Rozdzielczość</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Klatki na sekundę</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatycznie</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Teraz: {0} x {1}, {2} kl./s, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Wyświetlacz tego komputera nie pokazuje teraz HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} nie wysyła teraz HDR. Wyświetlacz tego komputera musi pokazywać HDR, a kodekiem musi być HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Wyświetlacz</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Obraz</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Cały</value></data>

@@ -19,14 +19,16 @@ namespace PadForge.Tests
     public class RemotePlayWatchSoundTests
     {
         /// <summary>A speaker that plays when the test asks for it.</summary>
-        internal sealed class MadeUpSpeaker(SpeakerTake take, Action changed) : ISpeaker
+        internal sealed class MadeUpSpeaker(SpeakerTake take, Action changed, int channels = RtpOpus.Channels, string id = "") : ISpeaker
         {
-            private volatile bool _changed;
+            private volatile bool _changed, _unplugged;
             public volatile bool Gone;
             /// <summary>What it played last.</summary>
-            public readonly float[] Block = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
+            public readonly float[] Block = new float[RtpOpus.FrameSamples * channels];
 
             public bool Changed => _changed;
+            public bool Unplugged => _unplugged;
+            public (string Id, string Name, int Channels) Output => (id, "", channels);
 
             /// <summary>What Windows does when the user picks another
             /// output.</summary>
@@ -34,6 +36,13 @@ namespace PadForge.Tests
             {
                 _changed = true;
                 changed();
+            }
+
+            /// <summary>Its plug is pulled.</summary>
+            public void Unplug()
+            {
+                _unplugged = true;
+                Leave();
             }
 
             /// <summary>Plays 10 ms. Returns the loudest sample.</summary>
@@ -170,6 +179,61 @@ namespace PadForge.Tests
                 return first.Gone;
             }, "the old output is still open");
             rig.Hears(Tone.Loud);
+        }
+
+        /// <summary>The output is unplugged, and Windows has no other one for a
+        /// moment. Nothing of the old one is heard any more, so it is closed at
+        /// once, and the next one is found as soon as it is there.</summary>
+        [Fact]
+        public void AnUnpluggedOutput_IsLeftAtOnce()
+        {
+            using var rig = new Rig();
+            TimeSpan Leaves(Action<MadeUpSpeaker> how)
+            {
+                rig.Hears(Tone.Loud);
+                // One that was open for a moment alone may be broken, and is not hurried away from.
+                for (var open = Stopwatch.StartNew(); open.Elapsed < TimeSpan.FromSeconds(1.1); Thread.Sleep(5)) rig.Next();
+                var (speaker, clock) = (rig.Last, Stopwatch.StartNew());
+                how(speaker);
+                Until(() => speaker.Gone, "the old output is still open");
+                return clock.Elapsed;
+            }
+
+            // Another program may hold this one up, so the quickest of five counts.
+            var least = TimeSpan.MaxValue;
+            for (int i = 0; i < 5 && least > TimeSpan.FromMilliseconds(100); i++)
+                if (Leaves(speaker => speaker.Unplug()) is var took && took < least) least = took;
+            Assert.True(least < TimeSpan.FromMilliseconds(100), $"it was open for {least.TotalMilliseconds} ms more");
+
+            // The user picks another one. The old one goes on until that is ready.
+            Assert.True(Leaves(speaker => speaker.Leave()) > TimeSpan.FromMilliseconds(190));
+
+            rig.Hears(Tone.Loud);
+            for (var open = Stopwatch.StartNew(); open.Elapsed < TimeSpan.FromSeconds(1.1); Thread.Sleep(5)) rig.Next();
+            var (last, looks) = (rig.Last, Stopwatch.StartNew());
+            rig.NoOutput = 4;
+            last.Unplug();
+            Until(() =>
+            {
+                rig.Next();
+                return rig.Last != last;
+            }, "no other output is opened");
+            Assert.True(looks.Elapsed < TimeSpan.FromSeconds(3.5), $"four looks took {looks.Elapsed}"); // once a second they take four
+            rig.Hears(Tone.Loud);
+        }
+
+        /// <summary>Windows stops a speaker when its output is unplugged, and also
+        /// when the output's format is changed, or some while the user picks
+        /// another one. Only the first is gone.</summary>
+        [Theory]
+        [InlineData(NAudio.CoreAudioApi.DeviceState.Active, false)]
+        [InlineData(NAudio.CoreAudioApi.DeviceState.NotPresent, true)]
+        [InlineData(NAudio.CoreAudioApi.DeviceState.Unplugged, true)]
+        [InlineData(NAudio.CoreAudioApi.DeviceState.Disabled, true)]
+        public void AStoppedOutput_IsGoneWhenWindowsSaysSo(NAudio.CoreAudioApi.DeviceState state, bool gone)
+        {
+            Assert.Equal(gone, Speaker.IsGone(() => state));
+            Assert.True(Speaker.IsGone(() => throw new InvalidOperationException("the device is not there")));
         }
 
         /// <summary>A PC without an output has the picture alone. An output that

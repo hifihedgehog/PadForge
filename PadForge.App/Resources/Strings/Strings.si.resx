@@ -4509,7 +4509,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK ගොඩනඟා ඇති Microsoft.Extensions.AI.Abstractions, Logging.Abstractions සහ DependencyInjection.Abstractions, Microsoft විසින්.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව සඳහා මූලාශ්‍ර</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව රූපය සහ ශබ්දය යවන, ආදානය ලබාගන්නා සහ සම්බන්ධ වන ආකාරය, Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) සහ එහි nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) සහ ZeroTier (MPL-2.0) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව රූපය සහ ශබ්දය යවන, ආදානය ලබාගන්නා සහ සම්බන්ධ වන ආකාරය, AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) සහ එහි nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) සහ ZeroTier (MPL-2.0) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>උපාංගයකට අනුව යතුරුපුවරු සහ මූසික ආදානය. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5401,10 +5401,10 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>ගොනුවෙන් ආයාත කරන්න…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>පරාමිතික EQ ආයාත කරන්න</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq වෙතින් බාගත කළ .txt ගොනුව තෝරන්න. භාවිත කළ යුත්තේ මෙයයි: autoeq.app ඔබට ලබා දෙන්නේ පිටපත් කළ හැකි පෙළක් නොව ගොනුවකි.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>ඔබේ හෙඩ්ෆෝනයට ගැළපෙන නිවැරදි කිරීමක් සඳහා: autoeq.app විවෘත කර, ඔබේ මාදිලිය තෝරා, Custom Parametric Eq තෝරා එය බාගත කර, පසුව "ගොනුවෙන් ආයාත කරන්න" ක්ලික් කරන්න. Graphic Eq බාගැනීමේ පෙරහන් පේළි නොමැති බැවින් එය ආයාත නොවේ.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>ඔබේ හෙඩ්ෆෝනයට ගැළපෙන නිවැරදි කිරීමක් සඳහා: autoeq.app විවෘත කර, ඔබේ මාදිලිය තෝරා, Custom Parametric Eq තෝරා එය බාගත කර, පසුව "ගොනුවෙන් ආයාත කරන්න" ක්ලික් කරන්න.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} වෙතින් {1:0.#} dB ප්‍රීඇම්ප් එකක් සමඟ කලාප {0}ක් ආයාත කරන ලදී.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2} වෙතින් {1:0.#} dB ප්‍රීඇම්ප් එකක් සමඟ කලාප {0}ක් ආයාත කරන ලදී.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>එම පැතිකඩෙහි පෙරහන් පේළි නොමැත. AutoEq හි Graphic Eq අපනයනය මෙහි කියවිය නොහැක. ඒ වෙනුවට Custom Parametric Eq එක බාගත කරන්න. වත්මන් EQ වෙනස් වී නැත.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>එම පැතිකඩෙහි පෙරහන් පේළි නොමැත. වත්මන් EQ වෙනස් වී නැත.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>ආයාත කිරීමට කිසිවක් නැත. වත්මන් EQ වෙනස් වී නැත.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>එම ගොනුව කියවිය නොහැකි විය: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ක්ලිප්බෝඩය</value></data>
@@ -7496,13 +7496,29 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Watch_Display_Format" xml:space="preserve"><value>සංදර්ශකය {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>ශබ්දය</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>හඬ පරිමාව</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>ශබ්ද සැකසීම්</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>නාලිකා</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>ස්ටීරියෝ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} සඳහා සැකසීම්</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ශබ්දය වාදනය වන විට තවත් සැකසීම් මෙහි පෙන්වයි.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>හෙඩ්ෆෝන් හරහා ඇසෙන ස්ටීරියෝ ශබ්දය සඳහාය. ස්පීකරවල ශබ්දය කන් දෙකටම ළඟා වන ආකාරයට, එක් එක් නාලිකාවෙන් මඳක් අනෙකට මිශ්‍ර කරයි.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>වර්ධනය කළ කලාපයක් නිසා ශබ්දය විකෘති නොවන ලෙස, ශබ්දය උපරිම සීමාවට පහළින් තබා ගනී.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>රූප සැකසීම්</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>සම්පූර්ණ තිරයෙන් ඉවත් වන්න</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>ගුණත්වය</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>අවම ප්‍රමාදය</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>සමබර</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>හොඳම රූපය</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>අභිරුචි</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>මෙම පරිගණකයට රූපයේ වේගයට සරිලන ලෙස ක්‍රියා කළ නොහැකි විය, එබැවින් {0} එයට අඩුවෙන් යවයි. සම්පූර්ණ රූපය නැවත උත්සාහ කිරීමට ගුණත්වයක් තෝරන්න.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>විභේදනය</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>තත්පරයට රාමු</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>බිට්රේට් (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>කෝඩෙක්</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ස්වයංක්‍රීය</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>දැන්: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>මෙම පරිගණකයේ සංදර්ශකය දැන් HDR පෙන්වන්නේ නැත.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} දැන් HDR යවන්නේ නැත. එහි සංදර්ශකය HDR පෙන්විය යුතු අතර, කෝඩෙක් එක HEVC විය යුතුය.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>සංදර්ශකය</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>රූපය</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>සම්පූර්ණයෙන්</value></data>

@@ -126,7 +126,7 @@ namespace PadForge.Tests
                 string html = await page.Content.ReadAsStringAsync();
                 Assert.Equal(ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "play.html"), html);
                 var links = Regex.Matches(html, "(?:href|src)=\"(/[^\"]+)\"").Select(m => m.Groups[1].Value).ToArray();
-                Assert.Equal(13, links.Length);
+                Assert.Equal(16, links.Length);
                 Assert.All(RemotePlayWeb.Files, f => Assert.Contains(f, links));
                 foreach (string link in links)
                     using (var file = await run.Get(link))
@@ -552,7 +552,7 @@ namespace PadForge.Tests
             await Say(page, """{"type":"ask","name":"Pixel 8","view":{"quality":"best","display":"\\\\.\\DISPLAY2","pointer":2}}""");
             Assert.Equal(JsonValueKind.Null, (await Hear(page)).GetProperty("displays").ValueKind);
             run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false);
-            Assert.Equal("""[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"main":false}]""",
+            Assert.Equal("""[{"id":"\\\\.\\DISPLAY1","width":2560,"height":1600,"main":true,"rate":240},{"id":"\\\\.\\DISPLAY2","width":1920,"height":1080,"main":false,"rate":0}]""",
                 (await Hear(page)).GetProperty("displays").GetRawText());
             Assert.Equal("choices", Text(await Hear(page), "type"));
 
@@ -955,7 +955,7 @@ namespace PadForge.Tests
         /// anything.</summary>
         private sealed class Run : IDisposable
         {
-            private static readonly RemotePlayDisplay[] s_displays = { new(@"\\.\DISPLAY1", 2560, 1600, true), new(@"\\.\DISPLAY2", 1920, 1080, false) };
+            private static readonly RemotePlayDisplay[] s_displays = { new(@"\\.\DISPLAY1", 2560, 1600, true, 240), new(@"\\.\DISPLAY2", 1920, 1080, false) };
             public readonly ConcurrentQueue<(string Display, StreamViewer Viewer)> Watched = new();
             public readonly RemotePlaySessions Sessions = new(new RemotePlayStore()) { On = true };
             public readonly ConcurrentQueue<WebControllerDevice> Connected = new(), Disconnected = new();

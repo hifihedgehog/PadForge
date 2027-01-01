@@ -4102,10 +4102,10 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importá for di archivo…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importá EQ paramétriko</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Skohe e archivo .txt ku bo a baha di AutoEq. Esaki ta esun pa usa: autoeq.app ta duna bo un archivo en bes di teksto ku bo por kopiá.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pa un korekshon adaptá na bo kòptelefon: habri autoeq.app, skohe bo modelo, skohe Custom Parametric Eq i deskarg'é, despues Importá for di archivo. E deskarga Graphic Eq no tin liña di filter i lo no importá.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pa un korekshon adaptá na bo kòptelefon: habri autoeq.app, skohe bo modelo, skohe Custom Parametric Eq i deskarg'é, despues Importá for di archivo.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} banda importá ku un preamp di {1:0.#} dB for di {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>A importá {0} banda ku un preamp di {1:0.#} dB for di {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>No tin liña di filter den e perfil ei. E eksportashon Graphic Eq di AutoEq no por wòrdu lesá aki. Deskargá esun Custom Parametric Eq na su lugá. E EQ aktual no a kambia.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>No tin liña di filter den e perfil ei. E EQ aktual no a kambia.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nada pa importá. E EQ aktual no a kambia.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>No por a lesa e archivo ei: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>e clipboard</value></data>
@@ -5961,7 +5961,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, riba kua e MCP C# SDK ta konstruí, dor di Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referensia di Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon Remote Play ta manda e imagen i e zonido, ta risibí input i ta konektá, lesá for di Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i su nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon Remote Play ta manda e imagen i e zonido, ta risibí input i ta konektá, lesá for di AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) i su nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input di teklado i mouse pa kada aparato. Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6629,13 +6629,29 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Watch_Display_Format" xml:space="preserve"><value>Pantaya {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Zonido</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volúmen</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Konfigurashon di zonido</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanalnan</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Konfigurashon pa {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Mas konfigurashon ta aparesé akinan ora tin zonido ta toka.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Pa zonido stereo riba kòptelefon. Ta mezkla un tiki di kada kanal den e otro, manera boks ta yega na tur dos oreha.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Ta tene e zonido bou di e plafòn, pa un banda oumentá no distorshoná.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Konfigurashon di imágen</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Sali for di pantaya kompleto</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kalidat</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ménos atraso</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balansá</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Mihó imágen</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personalisá</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>E PC aki no por a sigui e ritmo, p'esei {0} ta mand'é ménos. Skohe un kalidat pa purba e imágen kompleto atrobe.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolushon</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frame pa sekònde</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Outomátiko</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Awor: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>E pantaya di e PC akí no ta mustra HDR awor.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} no ta manda HDR awor. Su pantaya mester mustra HDR, i e codec mester ta HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Pantaya</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Imágen</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kompleto</value></data>

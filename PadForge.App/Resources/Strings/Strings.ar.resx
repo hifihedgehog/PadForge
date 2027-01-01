@@ -4525,7 +4525,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions وLogging.Abstractions وDependencyInjection.Abstractions، وهي التي يقوم عليها MCP C# SDK، من Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>مراجع اللعب عن بعد</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>طريقة «اللعب عن بعد» في إرسال الصورة والصوت واستقبال الإدخال والاتصال، تمت قراءتها من Android (Apache-2.0) وAutoHotkey (GPL-2.0-or-later) وBoringSSL (Apache-2.0) وChromium (BSD-3-Clause) وdisplayrecorder (MIT) وFFmpeg (LGPL-2.1-or-later) وFingerprintJS (MIT) وFirefox (MPL-2.0) وnICEr التابع له (BSD-3-Clause) وInput Leap (GPL-2.0) وIntel Media Driver (MIT) وlibdatachannel (MPL-2.0) وlibinput (MIT) وlibjuice (MPL-2.0) وlibpeer (MIT) وlibsrtp (BSD-3-Clause) وlibwebrtc (BSD-3-Clause) وMesa (MIT) وMoonlight (GPL-3.0) وnoVNC (MPL-2.0) وOBS Studio (GPL-2.0-or-later) وPion Interceptor (MIT) وQEMU (GPL-2.0) وReactOS (GPL-2.0) وSelkies (MPL-2.0) وSharpSRTP (MIT) وspice-gtk (LGPL-2.1-or-later) وSunshine (GPL-3.0) وWebKit (BSD-2-Clause) وZeroTier (MPL-2.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>طريقة «اللعب عن بعد» في إرسال الصورة والصوت واستقبال الإدخال والاتصال، تمت قراءتها من AMF (MIT) وAndroid (Apache-2.0) وAudio EQ Cookbook (W3C-20150513) وAutoHotkey (GPL-2.0-or-later) وBoringSSL (Apache-2.0) وChromium (BSD-3-Clause) وdisplayrecorder (MIT) وEqualizer APO (GPL-2.0-or-later) وFFmpeg (LGPL-2.1-or-later) وFingerprintJS (MIT) وFirefox (MPL-2.0) وnICEr التابع له (BSD-3-Clause) وInput Leap (GPL-2.0) وIntel Media Driver (MIT) وlibdatachannel (MPL-2.0) وlibinput (MIT) وlibjuice (MPL-2.0) وlibpeer (MIT) وlibplacebo (LGPL-2.1-or-later) وlibsrtp (BSD-3-Clause) وlibwebrtc (BSD-3-Clause) وMesa (MIT) وMoonlight (GPL-3.0) وmpv (LGPL-2.1-or-later) وnoVNC (MPL-2.0) وOBS Studio (GPL-2.0-or-later) وPion Interceptor (MIT) وQEMU (GPL-2.0) وReactOS (GPL-2.0) وSelkies (MPL-2.0) وSharpSRTP (MIT) وspice-gtk (LGPL-2.1-or-later) وSunshine (GPL-3.0) وvpl-gpu-rt (MIT) وWebKit (BSD-2-Clause) وZeroTier (MPL-2.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>إدخال لوحة المفاتيح والماوس لكل جهاز على حدة. للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5421,10 +5421,10 @@
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>استيراد من ملف…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>استيراد المعادل البارامتري</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>اختر ملف txt الذي نزّله AutoEq. هذا هو الخيار المناسب: autoeq.app يعطيك ملفا لا نصا يمكنك نسخه.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>للحصول على تصحيح مطابق لسماعات رأسك: افتح autoeq.app، واختر طرازك، ثم اختر Custom Parametric Eq ونزّله، ثم استخدم «استيراد من ملف». تنزيل Graphic Eq لا يحتوي على أسطر مرشحات ولن يتم استيراده.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>للحصول على تصحيح مطابق لسماعات رأسك: افتح autoeq.app، واختر طرازك، ثم اختر Custom Parametric Eq ونزّله، ثم استخدم «استيراد من ملف».</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>تم استيراد نطاقات عددها {0} بتضخيم أولي {1:0.#} dB من {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>تم استيراد نطاقات عددها {0} بتضخيم أولي {1:0.#} dB من {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>لا توجد أسطر مرشحات في ملف التعريف هذا. تصدير Graphic Eq من AutoEq لا يمكن قراءته هنا. نزّل تصدير Custom Parametric Eq بدلا منه. المعادل الحالي لم يتغير.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>لا توجد أسطر مرشحات في ملف التعريف هذا. المعادل الحالي لم يتغير.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>لا يوجد شيء للاستيراد. المعادل الحالي لم يتغير.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>تعذرت قراءة هذا الملف: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>الحافظة</value></data>
@@ -7524,13 +7524,29 @@
   <data name="Watch_Display_Format" xml:space="preserve"><value>الشاشة {0} ({1} × {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>الصوت</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>مستوى الصوت</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>إعدادات الصوت</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>القنوات</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>ستيريو</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>إعدادات {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>تظهر هنا إعدادات أكثر أثناء تشغيل الصوت.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>للصوت الستيريو عبر سماعات الرأس. يمزج قليلا من كل قناة في الأخرى، كما تصل مكبرات الصوت إلى الأذنين معا.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>يبقي الصوت تحت السقف، حتى لا يتشوه النطاق المعزز.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>إعدادات الصورة</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>الخروج من ملء الشاشة</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>الجودة</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>أقل تأخير</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>متوازن</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>أفضل صورة</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>مخصص</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>لم يتمكن هذا الكمبيوتر من المجاراة، لذا يرسل إليه {0} بيانات أقل. اختر جودة لتجربة الصورة الكاملة مرة أخرى.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>الدقة</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>الإطارات في الثانية</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>معدل البت (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>الكودك</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>الآن: {0} x {1}، {2} إطار/ثانية، {3}، {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>شاشة هذا الكمبيوتر لا تعرض HDR الآن.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>لا يرسل {0} إشارة HDR الآن. يجب أن تعرض شاشته HDR، وأن يكون الكودك HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>الشاشة</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>الصورة</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>كاملة</value></data>

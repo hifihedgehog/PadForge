@@ -62,6 +62,12 @@
         #statusBar:empty { display: none; }
         #statusBar.faded { opacity: 0; }
         #disconnect-message { display: none; position: fixed; inset: 0; z-index: 60; }
+        /* A contrast theme takes the grip's dots away, and a pressed
+           button's fill. */
+        @media (forced-colors: active) {
+            #barGrip { border: 3px double ButtonText; }
+            #toolbar button:active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+        }
     </style>
 </head>
 <body>

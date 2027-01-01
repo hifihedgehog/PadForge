@@ -34,7 +34,9 @@ public sealed class LinkPicture : IDisposable
     }
 }
 
-/// <summary>One Opus packet of 10 ms of another PC's sound.</summary>
-/// <param name="Sequence">Counts the packets, and wraps. A number that is left out is a packet that was lost.</param>
+/// <summary>10 ms of another PC's sound, as one Opus packet.</summary>
+/// <param name="Sequence">Counts them, and wraps. A number that is left out is one that was lost.</param>
 /// <param name="IsFirst">The first one of its stream that came. Each stream begins with a number of its own.</param>
-public readonly record struct LinkSound(ushort Sequence, byte[] Opus, bool IsFirst = false);
+/// <param name="Channels">2, or 6 or 8 for a packet with several streams (<see cref="SoundLayout"/>). Any packet may have another number than the one
+/// before.</param>
+public readonly record struct LinkSound(ushort Sequence, byte[] Opus, bool IsFirst = false, int Channels = RtpOpus.Channels);

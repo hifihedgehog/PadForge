@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Concentus;
+using Concentus.Enums;
+using Concentus.Structs;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
@@ -310,6 +312,10 @@ namespace PadForge.Tests
         [InlineData(100, 5)]
         [InlineData(100, 10)]
         [InlineData(120, 5)]
+        [InlineData(200, 5)]
+        [InlineData(300, 2)]
+        [InlineData(300, 5)]
+        [InlineData(400, 5)]
         public void ANetworkThatKeepsStandingStill_IsWaitedFor(int standsFor, int seconds)
         {
             var random = new Random(5);
@@ -324,9 +330,45 @@ namespace PadForge.Tests
             }.Run(60);
             var (empty, trimmed, blocks) = (way.Queue.Empty, way.Queue.Trimmed, way.Queue.Blocks);
             way.Run(300);
-            Assert.InRange((way.Queue.Empty - empty) / 5.0, 0, 5);
+            // Now and then half a minute has only one, and the next one is heard. That is a small part of what stood still.
+            double stoodStill = standsFor / 10.0 * 60 / seconds;
+            Assert.InRange((way.Queue.Empty - empty) / 5.0, 0, Math.Max(5, 0.04 * stoodStill));
             Assert.InRange((way.Queue.Trimmed - trimmed) / (double)(way.Queue.Blocks - blocks), 0, 0.3);
             Assert.InRange(way.Median, standsFor - 10, standsFor + 5);
+        }
+
+        /// <summary>A bad way stands still for 300 ms every five seconds, and the sound gets used to being late. Once the way is good the
+        /// delay goes away again, and a single standstill a minute later finds no more room than one always did.</summary>
+        [Fact]
+        public void TheRoomForABadNetwork_IsGivenBack()
+        {
+            double StandsStill(double t, double from) => t >= from && t < from + 300 ? from + 300 - t : 0.3;
+            var way = new Way { Takes = t => t < 62_000 ? StandsStill(t, Math.Floor(t / 5000) * 5000 + 2000) : t < 195_000 ? 0.3 : StandsStill(t, 200_000) }.Run(20);
+            int empty = way.Queue.Empty, dropped = way.Queue.Dropped;
+            way.Run(40);
+            Assert.InRange(way.Queue.Empty - empty, 0, 2);
+            Assert.Equal(dropped, way.Queue.Dropped);
+            Assert.InRange(way.Early[^1], 250, 310);
+            way.Run(130);
+            Assert.InRange(way.Early[^1], 1, 8);
+            Assert.Equal(dropped, way.Queue.Dropped);
+            way.Run(15);
+            Assert.InRange(way.Queue.Dropped - dropped, 10, 20);
+            Assert.InRange(way.Early.TakeLast(400).Max(), 100, 150);
+        }
+
+        /// <summary>Four packets come at once, as from one packet of the network that had all of them. That takes 30 ms and no piece out of the
+        /// sound, apart from the moment at which it begins.</summary>
+        [Fact]
+        public void FourAtOnce_TakeThirtyMilliseconds()
+        {
+            var way = new Way { Takes = t => t < 3000 ? 0.3 : 30.3 - t % 40 }.Run(10);
+            Assert.InRange(way.Queue.Empty, 1, 4);
+            int empty = way.Queue.Empty;
+            way.Run(60);
+            Assert.Equal((0, empty, 0), (way.Queue.Lost, way.Queue.Empty, way.Queue.Dropped));
+            Assert.InRange(way.Early.TakeLast(1000).Min(), 1, 8);
+            Assert.InRange(way.Early.TakeLast(1000).Max(), 30, 38);
         }
 
         /// <summary>The other PC falls silent and sends nothing. After 200 ms this one does nothing for it, and the next sound is heard at once.</summary>
@@ -518,6 +560,197 @@ namespace PadForge.Tests
             Assert.Equal((0, empty, 0), (queue.Lost, queue.Empty, queue.Dropped));
             Assert.InRange(empty, 0, block / Frame + 1);
             Assert.InRange(queue.Early / Ms, 1, 20);
+        }
+
+        // ─────────────────────────────────────────────
+        //  5.1 and 7.1
+        // ─────────────────────────────────────────────
+
+        /// <summary>Packets with so many channels, made as the other PC makes them.</summary>
+        private static byte[][] Packets(int channels, float[] pcm)
+        {
+            var packets = new List<byte[]>();
+            if (SoundLayout.Of(channels) is not { } layout)
+            {
+                new RtpOpus((packet, _) => packets.Add(packet.ToArray())).Push(pcm, 0);
+                return packets.ToArray();
+            }
+#pragma warning disable CS0618 // The factory that takes its place works out a mapping of its own, and this test needs the one both PCs know.
+            var encoder = OpusMSEncoder.Create(RtpOpus.SampleRate, channels, layout.Streams, layout.Pairs, layout.Mapping, OpusApplication.OPUS_APPLICATION_RESTRICTED_LOWDELAY);
+#pragma warning restore CS0618
+            encoder.Bitrate = 64_000 * channels;
+            var packet = new byte[1200];
+            for (int at = 0; at + Frame * channels <= pcm.Length; at += Frame * channels)
+                packets.Add(packet[..encoder.EncodeMultistream(pcm.AsSpan(at, Frame * channels), Frame, packet.AsSpan(), packet.Length)]);
+            return packets.ToArray();
+        }
+
+        /// <summary>A tone for each channel, or none where its frequency is 0.</summary>
+        private static float[] Tones(int from, int frames, double height, params double[] hertz)
+        {
+            var pcm = new float[frames * Frame * hertz.Length];
+            for (int i = 0; i < pcm.Length; i++)
+                pcm[i] = (float)(height * Math.Sin(2 * Math.PI * hertz[i % hertz.Length] * (from * Frame + i / hertz.Length) / RtpOpus.SampleRate));
+            return pcm;
+        }
+
+        /// <summary>How high a tone is in one channel.</summary>
+        private static double Height(float[] pcm, int channels, int channel, double hertz)
+        {
+            double a = 0, b = 0;
+            int count = pcm.Length / channels;
+            for (int i = 0; i < count; i++)
+            {
+                var (sin, cos) = Math.SinCos(2 * Math.PI * hertz * i / RtpOpus.SampleRate);
+                a += pcm[i * channels + channel] * sin;
+                b += pcm[i * channels + channel] * cos;
+            }
+            return 2 * Math.Sqrt(a * a + b * b) / count;
+        }
+
+        /// <summary>What an output with so many channels plays of these packets, which come on a good network.</summary>
+        private static float[] Heard(int outputs, IEnumerable<(int Channels, byte[] Opus)> packets)
+        {
+            var queue = new SoundQueue(outputs);
+            var output = new float[Frame * outputs];
+            var heard = new List<float>();
+            int n = 0;
+            foreach (var (channels, opus) in packets)
+            {
+                queue.Put((ushort)n, opus, n * 10 * Ms, false, channels);
+                queue.Take(output, n++ * 10 * Ms + 3 * Ms);
+                heard.AddRange(output);
+            }
+            Assert.Equal((0, 0, 0), (queue.Lost, queue.Empty, queue.Dropped));
+            return heard.ToArray();
+        }
+
+        private static readonly double[] s_tones = [300, 420, 540, 60, 700, 880, 1100, 1300];
+
+        /// <summary>Each channel has a tone of its own, and it comes out of its own speaker alone. The order is Windows': front left, front right,
+        /// center, low, back left, back right, side left, side right.</summary>
+        [Theory]
+        [InlineData(6)]
+        [InlineData(8)]
+        public void EachChannel_HasItsOwnSpeaker(int channels)
+        {
+            double[] tones = s_tones[..channels];
+            float[] heard = Heard(channels, Packets(channels, Tones(0, 150, 0.2, tones)).Select(p => (channels, p)))[^(50 * Frame * channels)..];
+            for (int speaker = 0; speaker < channels; speaker++)
+                for (int tone = 0; tone < channels; tone++)
+                    Assert.InRange(Height(heard, channels, speaker, tones[tone]), tone == speaker ? 0.19 : 0, tone == speaker ? 0.21 : 0.002);
+        }
+
+        /// <summary>A PadForge of another version packs and unpacks by these tables too, so they never change.</summary>
+        [Theory]
+        [InlineData(6, 4, 2, new byte[] { 0, 1, 4, 5, 2, 3 })]
+        [InlineData(8, 5, 3, new byte[] { 0, 1, 6, 7, 2, 3, 4, 5 })]
+        public void TheLayouts_StayAsTheyAre(int channels, int streams, int pairs, byte[] mapping)
+        {
+            var layout = SoundLayout.Of(channels);
+            Assert.Equal((channels, streams, pairs), (layout.Channels, layout.Streams, layout.Pairs));
+            Assert.Equal(mapping, layout.Mapping);
+        }
+
+        /// <summary>Where each channel goes on an output with another number of them. 71 is a little more than two thirds.</summary>
+        [Theory]
+        [InlineData(2, 2, "0:0 1:1")]
+        [InlineData(2, 6, "0:0 1:1")]
+        [InlineData(2, 8, "0:0 1:1")]
+        [InlineData(6, 2, "0:0 1:1 2:0*71 2:1*71 4:0*71 5:1*71")]
+        [InlineData(6, 6, "0:0 1:1 2:2 3:3 4:4 5:5")]
+        [InlineData(6, 8, "0:0 1:1 2:2 3:3 4:6 5:7")]
+        [InlineData(8, 2, "0:0 1:1 2:0*71 2:1*71 4:0*71 5:1*71 6:0*71 7:1*71")]
+        [InlineData(8, 6, "0:0 1:1 2:2 3:3 4:4*71 5:5*71 6:4*71 7:5*71")]
+        [InlineData(8, 8, "0:0 1:1 2:2 3:3 4:4 5:5 6:6 7:7")]
+        public void SoundForAnotherOutput_IsFolded(int channels, int outputs, string expected)
+        {
+            var goes = new List<string>();
+            for (int c = 0; c < channels; c++)
+            {
+                // The second moment of two, so that one that is out of step shows.
+                float[] from = new float[2 * channels], into = new float[2 * outputs];
+                from[channels + c] = 1;
+                Array.Fill(into, float.NaN);
+                SoundLayout.Fold(from, channels, into, outputs);
+                Assert.All(into[..outputs], s => Assert.Equal(0, s));
+                for (int o = 0; o < outputs; o++)
+                    if (into[outputs + o] is not 0 and var s) goes.Add($"{c}:{o}{(s == 1 ? "" : "*" + Math.Round(s * 100))}");
+            }
+            Assert.Equal(expected, string.Join(' ', goes));
+            // The same through the queue, for the last of them.
+            double tone = s_tones[channels - 1];
+            var tones = new double[channels];
+            tones[^1] = tone;
+            float[] heard = Heard(outputs, Packets(channels, Tones(0, 150, 0.2, tones)).Select(p => (channels, p)))[^(50 * Frame * outputs)..];
+            string last = expected[(expected.LastIndexOf(' ') + 1)..];
+            int at = last[2] - '0';
+            for (int o = 0; o < outputs; o++)
+            {
+                double height = o != at ? 0 : last.EndsWith("71") ? 0.1414 : 0.2;
+                Assert.InRange(Height(heard, outputs, o, tone), 0.95 * height, 1.05 * height + 0.002);
+            }
+        }
+
+        /// <summary>The kind of sound changes again and again in the middle of a tone, each time with a new encoder. Nothing cracks, and the tone
+        /// does not stop.</summary>
+        [Theory]
+        [InlineData(2)]
+        [InlineData(6)]
+        [InlineData(8)]
+        public void AnotherKindOfSound_CracksNothing(int outputs)
+        {
+            var packets = new List<(int, byte[])>();
+            foreach (int channels in new[] { 2, 8, 2, 6, 8, 6, 2, 8, 6, 2 })
+            {
+                var hertz = new double[channels];
+                hertz[0] = hertz[1] = 440;
+                packets.AddRange(Packets(channels, Tones(packets.Count, 30, 0.3, hertz)).Select(p => (channels, p)));
+            }
+            float[] heard = Heard(outputs, packets), left = heard.Where((_, i) => i % outputs == 0).ToArray()[(10 * Frame)..];
+            double bend = 0, least = 1;
+            for (int i = 2; i < left.Length; i++) bend = Math.Max(bend, Math.Abs(left[i] - 2 * left[i - 1] + left[i - 2]));
+            for (int at = 0; at + 240 <= left.Length; at += 60) least = Math.Min(least, left[at..(at + 240)].Max(Math.Abs));
+            Assert.InRange(bend, 0.0009, 0.004);                       // the tone alone has 0.001
+            Assert.InRange(least, 0.15, 0.31);
+        }
+
+        /// <summary>The bytes come from another PC, and so does the word how many channels they have.</summary>
+        [Theory]
+        [InlineData(2)]
+        [InlineData(6)]
+        [InlineData(8)]
+        public void DamagedPacketsOfEveryKind_StopNothing(int outputs)
+        {
+            var random = new Random(4);
+            int[] kinds = [2, 6, 8];
+            var whole = kinds.ToDictionary(k => k, k => Packets(k, Tones(0, 20, 0.3, s_tones[..k])));
+            var queue = new SoundQueue(outputs);
+            int number = 0, kind = 2;
+            long now = 0;
+            for (int i = 0; i < 3000; i++, now += 10 * Ms)
+            {
+                if (random.Next(5) == 0) kind = kinds[random.Next(3)];
+                byte[] packet = whole[random.Next(20) == 0 ? kinds[random.Next(3)] : kind][i % 20].ToArray();
+                if (random.Next(2) == 0) { packet = new byte[random.Next(1, 1201)]; random.NextBytes(packet); }
+                else for (int flips = random.Next(4); flips > 0; flips--) packet[random.Next(packet.Length)] = (byte)random.Next(256);
+                number += random.Next(50) == 0 ? random.Next(-70_000, 70_000) : random.Next(20) == 0 ? random.Next(-3, 4) : 1;
+                queue.Put((ushort)number, packet, now, false, random.Next(50) == 0 ? random.Next(-9, 300) : kind);
+                var output = new float[random.Next(4) == 0 ? random.Next(0, 3000) : Frame * outputs];
+                Array.Fill(output, float.NaN);
+                queue.Take(output, now);
+                Assert.DoesNotContain(output, s => !float.IsFinite(s));
+            }
+            // What follows is a sound stream, and is heard.
+            var after = new float[Frame * outputs];
+            bool heard = false;
+            for (int i = 0; i < 20; i++, now += 10 * Ms)
+            {
+                queue.Put((ushort)(number + 1000 + i), whole[8][i], now, false, 8);
+                queue.Take(after, now);
+                heard |= after.Any(s => Math.Abs(s) > 0.01f);
+            }
+            Assert.True(heard);
         }
     }
 }

@@ -61,7 +61,10 @@ namespace PadForge.Tests
             public readonly StreamReceiver Receiver;
             public readonly MediaSender Sender;
             public readonly MediaPlan Plan;
-            public int KeyFramesWanted, Requests, VideoPackets, Lost, Numbered;
+            public int KeyFramesWanted, Requests, VideoPackets, Lost, LostOfThePicture, Numbered;
+            /// <summary>After this time each packet of the picture goes out once more, as a repair that nobody asked for. 0 for never.</summary>
+            public long OnceMore;
+            private ushort _copies;
 
             private readonly PriorityQueue<Action, (long, long)> _events = new();
             private readonly Random _random;
@@ -144,6 +147,12 @@ namespace PadForge.Tests
                 {
                     VideoPackets++;
                     if ((packet[1] & 0x80) != 0) PictureTimes.Add(time);
+                    if (OnceMore > 0)
+                    {
+                        int body = 12 + ((packet[0] & 0x10) != 0 ? 4 + 4 * BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(14)) : 0);
+                        byte[] copy = Rtp(Plan.RepairSsrc, _copies++, time, (packet[1] & 0x80) != 0, [packet[2], packet[3], .. packet.AsSpan(body, length - body)], type: Plan.Repair);
+                        At(Now + OnceMore, () => Leaves(copy, false));
+                    }
                 }
                 else if (ssrc == Plan.AudioSsrc) SoundTimes.Add(time);
                 Numbered++;
@@ -167,7 +176,12 @@ namespace PadForge.Tests
             {
                 long leaves = Now;
                 if (!back) leaves = _free = Math.Max(_free, Now) + (long)((datagram.Length + 28) * Second / Speed);
-                if (_random.NextDouble() < Loss || Drops(Now, _plain)) { Lost++; return true; }
+                if (_random.NextDouble() < Loss || Drops(Now, _plain))
+                {
+                    Lost++;
+                    if (!back && BinaryPrimitives.ReadUInt32BigEndian(_plain.AsSpan(8)) == Plan.VideoSsrc) LostOfThePicture++;
+                    return true;
+                }
                 for (int copies = _random.NextDouble() < Twice ? 2 : 1; copies > 0; copies--)
                     At(leaves + Trip / 2 + (Jitter > 0 ? _random.NextInt64(Jitter) : 0), () => Arrive(datagram, back));
                 return true;
@@ -348,6 +362,50 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>On a far way that loses much, the sender sends each packet a second time, 30 ms after the first and unasked. The copies take
+        /// the place of the repairs, so no picture waits for a round trip unless both got lost. They say nothing about how long an answer
+        /// takes, and a copy of a packet that came counts as nothing.</summary>
+        [Fact]
+        public void ACopyThatNobodyAskedFor_IsNoAnswer()
+        {
+            foreach (var net in Runs(12, seed => new Net(seed) { Trip = 300 * Ms, Loss = 0.03, OnceMore = 30 * Ms, Size = (_, key) => key ? 15_000 : 4_000 }))
+            {
+                var numbers = net.Receiver.Numbers;
+                Assert.Equal((0, 0), (net.Missed(900 * Ms), net.KeyFramesWanted));
+                Assert.InRange(numbers.RoundTrip / (double)Ms, 295, 310);
+                Assert.InRange(net.LostOfThePicture, 50, 200);
+                Assert.InRange(numbers.Lost - net.LostOfThePicture, -3, 3);
+                Assert.InRange(numbers.Lost - numbers.Repaired, 0, 3);
+                // One packet in a thousand is lost twice. It is asked for, and some twenty pictures wait for it.
+                Assert.InRange(net.Took(0.75), 149, 185);
+            }
+        }
+
+        /// <summary>The copy of the last packet of a picture comes before any later packet, or before the one it was made from. It is
+        /// one lost packet that was repaired, and the other copies are nothing.</summary>
+        [Fact]
+        public void ACopyThatComesFirst_IsARepair()
+        {
+            var (receiver, pictures, said) = Alone();
+            void Packet(ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, 1, marker, payload), Second);
+            void Copy(ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Repair, (ushort)(500 + n), 1, marker, [(byte)(n >> 8), (byte)n, .. payload], type: 97), Second);
+            Packet(1, false, s_sps);
+            Packet(2, false, s_pps);
+            Copy(1, false, s_sps);
+            Copy(2, false, s_pps);
+            Assert.Equal((0, 0), (receiver.Numbers.Lost, receiver.Numbers.Repaired));
+            Copy(3, true, s_slice);
+            Assert.Single(pictures);
+            Assert.Equal((1, 1), (receiver.Numbers.Lost, receiver.Numbers.Repaired));
+            Copy(5, true, [0x61, 7]);                                  // and 4 is missing as well
+            Assert.Equal((3, 1 + 1), (receiver.Numbers.Lost, receiver.Numbers.Repaired));
+            Copy(4, true, [0x61, 6]);
+            Copy(4, true, [0x61, 6]);
+            Assert.Equal((3, 3), (receiver.Numbers.Lost, receiver.Numbers.Repaired));
+            Assert.Equal(3, pictures.Count);
+            Assert.Equal(-1, receiver.Numbers.RoundTrip);
+        }
+
         /// <summary>It stands still for longer. The picture goes on with a new key frame, one trip and one picture after the way is back.</summary>
         [Theory]
         [InlineData(400)]
@@ -504,7 +562,7 @@ namespace PadForge.Tests
         [Fact]
         public void APictureThatIsTooLarge_IsLeftOut()
         {
-            foreach (int size in new[] { 4_300_000, 5_500_000 })
+            foreach (int size in new[] { 17_000_000, 20_000_000 })
             {
                 var net = new Net(1) { Size = (i, key) => i == 60 ? size : key ? 150_000 : 40_000, Speed = 1e10, StartsAnew = i => i == 60 };
                 net.Run(3);
@@ -513,6 +571,15 @@ namespace PadForge.Tests
                 Assert.InRange(net.Missed(), 1, 25);
                 Assert.True(net.Out[^1].Index > 170);
             }
+        }
+
+        /// <summary>A key picture in 8K at 400 Mbit/s has 1.7 MB. One of 10 MB is more packets than the receiver begins with.</summary>
+        [Fact]
+        public void AVeryLargePicture_GoesThrough()
+        {
+            var net = new Net(1) { Size = (i, key) => i == 60 ? 10_000_000 : key ? 150_000 : 40_000, Speed = 1e10 }.Run(3);
+            Assert.Equal((0, 0), (net.Missed(250 * Ms), net.KeyFramesWanted));
+            Assert.Contains(net.Out, o => o.Index == 60);
         }
 
         /// <summary>Both numbers wrap, the picture's and the one that all streams share.</summary>
@@ -548,6 +615,24 @@ namespace PadForge.Tests
                 long first = lists[0].First(a => a.Received).Time, last = lists[^1].Last(a => a.Received).Time;
                 Assert.InRange((last - first) / 4000.0, 4.8, 5);
             }
+        }
+
+        /// <summary>On a poor connection the lists come less often, so that they take a twentieth of it, and never less than four times a
+        /// second.</summary>
+        [Theory]
+        [InlineData(4000, 16, 21)]                                      // 980 kbit/s
+        [InlineData(1000, 9, 11)]                                       // 245 kbit/s
+        [InlineData(500, 4.5, 6)]                                       // 125 kbit/s
+        [InlineData(50, 3.5, 4.1)]                                      // 17 kbit/s
+        public void AtALowBitrate_TheListsComeLessOften(int picture, double least, double most)
+        {
+            var net = new Net(1) { PicturesPerSecond = 30, Size = (_, _) => picture }.Run(11);
+            var lists = Enumerable.Range(0, net.Said.Count).Where(i => net.Said[i].Arrivals.Count > 0 && net.SaidAt[i].At > net.Start + Second).ToList();
+            Assert.InRange(lists.Count / 10.0, least, most);
+            for (int i = 1; i < lists.Count; i++) Assert.InRange(net.SaidAt[lists[i]].At - net.SaidAt[lists[i - 1]].At, 50 * Ms, 260 * Ms);
+            var all = net.Said.SelectMany(s => s.Arrivals).ToList();
+            Assert.Equal(all.Count, all.Select(a => a.Sequence).Distinct().Count());
+            Assert.InRange(all.Count, net.Numbered - 30, net.Numbered);
         }
 
         [Fact]
@@ -606,7 +691,7 @@ namespace PadForge.Tests
         {
             var net = new Net(4) { Loss = 0.05 };
             var random = new Random(4);
-            var opus = Enumerable.Range(0, 300).Select(i => { var b = new byte[random.Next(3, 400)]; random.NextBytes(b); return b; }).ToList();
+            var opus = Enumerable.Range(0, 300).Select(i => { var b = new byte[random.Next(3, 400)]; random.NextBytes(b); b[0] &= 0xFC; return b; }).ToList();   // of one frame each
             for (int i = 0; i < opus.Count; i++) { int n = i; net.At(net.Start + 10 * n * Ms, () => net.Sender.SendAudio(opus[n], net.Now)); }
             net.Run(3.2);
             Assert.InRange(net.Sounds.Count, 265, 299);
@@ -620,6 +705,152 @@ namespace PadForge.Tests
             }
             Assert.Equal(Enumerable.Range(0, opus.Count).Select(i => 480 * i), net.SoundTimes.Select(t => (int)(t - net.SoundTimes[0])));
             Assert.Equal(0, net.Missed());
+        }
+
+        /// <summary>The first byte of 10 ms in stereo: CELT over the whole band (RFC 6716 3.1). Its two low bits say how many frames follow.</summary>
+        private const byte TenMs = 30 << 3 | 4;
+
+        /// <summary>Several frames in one Opus packet, in each of the forms of RFC 6716 3.2.</summary>
+        private static byte[] Together(string form, params byte[][] frames)
+        {
+            static byte[] Length(byte[] f) => f.Length < 252 ? [(byte)f.Length] : [(byte)(252 + (f.Length & 3)), (byte)((f.Length - 252 - (f.Length & 3)) >> 2)];
+            byte[] all = frames.SelectMany(f => f).ToArray();
+            return form switch
+            {
+                "one" => [TenMs, .. all],
+                "two alike" => [TenMs | 1, .. all],
+                "two" => [TenMs | 2, .. Length(frames[0]), .. all],
+                "alike" => [TenMs | 3, (byte)frames.Length, .. all],
+                "padded" => [TenMs | 3, (byte)(0x40 | frames.Length), 3, .. all, 0, 0, 0],
+                _ => [TenMs | 3, (byte)(0x80 | frames.Length), .. frames.SkipLast(1).SelectMany(Length), .. all],
+            };
+        }
+
+        private static (StreamReceiver, List<LinkSound>) Listening()
+        {
+            var sounds = new List<LinkSound>();
+            return (new StreamReceiver(s_terms.Plan(), (_, _) => { }, 0) { SoundReady = sounds.Add }, sounds);
+        }
+
+        private static byte[] SoundOf(ushort packet, int frame, byte[] opus) => Rtp(s_terms.Audio, packet, unchecked(4_294_960_000u + 480 * (uint)frame), false, opus, type: 98);
+
+        /// <summary>Each frame comes out as a packet of its own that a decoder takes.</summary>
+        [Theory]
+        [InlineData("one", 70)]
+        [InlineData("two alike", 70, 70)]
+        [InlineData("two", 251, 70)]
+        [InlineData("two", 252, 3)]
+        [InlineData("two", 503, 300)]
+        [InlineData("alike", 50, 50, 50, 50)]
+        [InlineData("padded", 50, 50, 50, 50)]
+        [InlineData("several", 255, 0, 256, 1)]
+        [InlineData("several", 9, 8, 7, 6, 5, 4, 3, 2, 1, 2, 3, 4)]
+        public void SeveralFramesOfSound_ComeOneByOne(string form, params int[] lengths)
+        {
+            var random = new Random(5);
+            byte[][] frames = lengths.Select(n => { var b = new byte[n]; random.NextBytes(b); return b; }).ToArray();
+            var (receiver, sounds) = Listening();
+            receiver.OnPacket(SoundOf(65_534, 0, Together(form, frames)), Second);
+            receiver.OnPacket(SoundOf(65_535, frames.Length, Together("one", frames[0])), Second);
+            Assert.Equal(frames.Append(frames[0]).Select(f => Convert.ToHexString([TenMs, .. f])), sounds.Select(s => Convert.ToHexString(s.Opus)));
+            Assert.Equal(Enumerable.Range(0, frames.Length + 1).Select(i => unchecked((ushort)(65_534 + i))), sounds.Select(s => s.Sequence));
+            Assert.Equal(new[] { 0 }, sounds.Select((s, i) => (s, i)).Where(s => s.s.IsFirst).Select(s => s.i));
+        }
+
+        /// <summary>A packet of 5.1 or 7.1 sound comes out whole and with its channels, whatever its first byte says, which is about its first
+        /// stream. The numbers go on where the kind of sound changes, and where packets are lost there.</summary>
+        [Fact]
+        public void SurroundSound_ComesWhole()
+        {
+            byte[] one = Together("one", [5]), several = Together("several", [1], [2, 3]);
+            var (receiver, sounds) = Listening();
+            ushort number = 65_532;
+            int frame = 0;
+            foreach (var (type, opus, comes) in new[] { (98, one, true), (101, several, true), (102, several, true), (98, several, true), (101, one, false), (102, several, true), (102, one, true) })
+            {
+                if (comes) receiver.OnPacket(Rtp(s_terms.Audio, number, unchecked(4_294_960_000u + 480 * (uint)frame), false, opus, type: type), Second);
+                number++;
+                frame += type == 98 && opus == several ? 2 : 1;
+            }
+            string whole = Convert.ToHexString(several), single = Convert.ToHexString(one);
+            Assert.Equal([(65_532, 2, single), (65_533, 6, whole), (65_534, 8, whole), (65_535, 2, Convert.ToHexString([TenMs, 1])), (0, 2, Convert.ToHexString([TenMs, 2, 3])),
+                (2, 8, whole), (3, 8, single)], sounds.Select(s => ((int)s.Sequence, s.Channels, Convert.ToHexString(s.Opus))));
+        }
+
+        /// <summary>A stream changes between single frames and four in one packet, and its network loses packets, overtakes some and brings some
+        /// twice. Every frame that comes has its own number, as far behind the first one's as the frame is.</summary>
+        [Fact]
+        public void FramesOfSound_KeepTheirNumbers()
+        {
+            for (int seed = 1; seed <= 20; seed++)
+            {
+                var random = new Random(seed);
+                var (receiver, sounds) = Listening();
+                var packets = new List<(double At, byte[] Packet)>();
+                int frame = 0, together = 1;
+                ushort number = 65_000;
+                for (int i = 0; i < 1500; i++, number++)
+                {
+                    if (i % 100 == 99) together = random.Next(3) switch { 0 => 1, 1 => 2, _ => 4 };
+                    byte[][] frames = Enumerable.Range(frame, together).Select(n => { byte[] b = [0, 0, 0, 0, .. new byte[random.Next(60)]]; BinaryPrimitives.WriteInt32BigEndian(b, n); return b; }).ToArray();
+                    byte[] packet = SoundOf(number, frame, Together(together == 1 ? "one" : "several", frames));
+                    for (int copies = random.Next(20) == 0 ? 2 : 1; copies > 0; copies--)
+                        if (i == 0 || random.Next(8) != 0) packets.Add((i + (i > 0 && random.Next(10) == 0 ? 3 * random.NextDouble() : 0), packet));
+                    frame += together;
+                }
+                foreach (var (_, packet) in packets.OrderBy(p => p.At)) receiver.OnPacket(packet, Second);
+                Assert.InRange(sounds.Select(s => s.Sequence).Distinct().Count(), 0.8 * frame, 0.95 * frame);
+                int wrong = sounds.Count(s => unchecked((ushort)(65_000 + BinaryPrimitives.ReadInt32BigEndian(s.Opus.AsSpan(1)))) != s.Sequence);
+                Assert.Equal(0, wrong);
+            }
+        }
+
+        /// <summary>The sender sets its sound's time by its clock now and then, forward or back, and it is silent for a while. No sound is
+        /// missing there, so no number is.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(4)]
+        public void AJumpOfTheTime_LeavesNoNumberOut(int together)
+        {
+            var random = new Random(6);
+            var (receiver, sounds) = Listening();
+            int time = 0, frame = 0;
+            var expected = new List<ushort>();
+            for (int i = 0; i < 1000; i++, frame += together, time += 480 * together)
+            {
+                if (random.Next(10) == 0) time += random.Next(3) switch { 0 => 1000, 1 => -1000, _ => 480 * 500 };
+                byte[][] frames = Enumerable.Range(frame, together).Select(n => new[] { (byte)n, (byte)(n >> 8) }).ToArray();
+                if (i > 0 && random.Next(10) == 0) continue;
+                receiver.OnPacket(Rtp(s_terms.Audio, (ushort)i, (uint)time, false, Together(together == 1 ? "one" : "several", frames), type: 98), Second);
+                expected.AddRange(frames.Select(f => (ushort)(f[0] | f[1] << 8)));
+            }
+            Assert.Equal(expected, sounds.Select(s => s.Sequence));
+            Assert.Equal(expected, sounds.Select(s => (ushort)(s.Opus[1] | s.Opus[2] << 8)));
+        }
+
+        /// <summary>A packet that does not fit together is none, and the next one is heard.</summary>
+        [Fact]
+        public void SoundThatDoesNotFitTogether_IsLeftOut()
+        {
+            byte[][] bad =
+            [
+                [TenMs | 1, 1, 2, 3], [TenMs | 2], [TenMs | 2, 9, 1], [TenMs | 2, 252], [TenMs | 3], [TenMs | 3, 0], [TenMs | 3, 13, .. new byte[26]],
+                [TenMs | 3, 4, 1, 2, 3], [TenMs | 3, 0x84, 1, 1], [TenMs | 3, 0x84, 1, 1, 9, 1, 1, 1, 1], [TenMs | 3, 0x44, 200, 1, 2, 3, 4],
+            ];
+            var (receiver, sounds) = Listening();
+            foreach (byte[] packet in bad) receiver.OnPacket(SoundOf(7, 0, packet), Second);
+            Assert.Empty(sounds);
+            receiver.OnPacket(SoundOf(8, 0, Together("several", [1], [2, 3])), Second);
+            foreach (byte[] packet in bad) receiver.OnPacket(SoundOf(9, 2, packet), Second);
+            receiver.OnPacket(SoundOf(10, 4, Together("one", [4])), Second);
+            Assert.Equal([(8, true), (9, false), (12, false)], sounds.Select(s => ((int)s.Sequence, s.IsFirst)));
+            var random = new Random(7);
+            for (int i = 0; i < 20_000; i++)
+            {
+                var any = new byte[random.Next(1, 40)];
+                random.NextBytes(any);
+                receiver.OnPacket(SoundOf((ushort)random.Next(65536), random.Next(1000), any), Second);
+            }
         }
 
         // ─────────────────────────────────────────────
@@ -654,6 +885,89 @@ namespace PadForge.Tests
         }
 
         private static readonly byte[] s_sps = [0x67, 1, 2, 3], s_pps = [0x68, 4], s_slice = [0x65, 9, 9, 9, 9];
+
+        /// <summary>The receiver asks for the time so often, and each answer takes this long. At the end it knows the round trip well.</summary>
+        private static void LearnTheTrip(StreamReceiver receiver, List<byte[]> said, long trip, long until, int answers = 30)
+        {
+            var echo = new byte[64];
+            for (int i = answers; i > 0; i--)
+            {
+                long at = until - i * Second / 4;
+                said.Clear();
+                receiver.Tick(at);
+                var (from, clock) = said.SelectMany(s => RtcpReader.Read(s, at).Clocks).Last();
+                receiver.OnPacket(echo.AsSpan(0, RtcpWriter.ClockEcho(echo, s_terms.Video, from, clock)), at + trip);
+            }
+            said.Clear();
+        }
+
+        /// <summary>Ticks every 5 ms in between, and what was asked for from one time to the other: the number of a packet, or -1 for a key picture.</summary>
+        private static List<(long Ms, int What)> Asked(StreamReceiver receiver, List<byte[]> said, long from, long to)
+        {
+            var asked = new List<(long, int)>();
+            for (long ms = from; ms < to; ms += 5)
+            {
+                receiver.Tick(20 * Second + ms * Ms);
+                foreach (var feedback in said.Select(s => RtcpReader.Read(s, 0)))
+                {
+                    asked.AddRange(feedback.Lost.Select(l => (ms, (int)l.Sequence)));
+                    if (feedback.KeyFrame) asked.Add((ms, -1));
+                }
+                said.Clear();
+            }
+            return asked;
+        }
+
+        /// <summary>Nobody knows yet how long the way is. A missing packet is asked for less and less often, for two seconds, and nothing is asked
+        /// for that may only be on its way.</summary>
+        [Fact]
+        public void BeforeTheRoundTripIsKnown_ItAsksLessAndLessOften()
+        {
+            var (receiver, _, said) = Alone();
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, false, s_sps), 20 * Second);
+            receiver.OnPacket(Rtp(s_terms.Video, 3, 1, false, s_slice), 20 * Second);
+            var asked = Asked(receiver, said, 0, 2200);
+            Assert.Equal([(0, 2), (50, 2), (100, 2), (200, 2), (400, 2), (800, 2), (1600, 2), (2005, -1)], asked);
+        }
+
+        /// <summary>The packets of a picture come this far apart. What is on its way is not asked for, and the end that never comes is, as soon as
+        /// three packets could have come.</summary>
+        [Theory]
+        [InlineData(1, 5)]
+        [InlineData(5, 15)]
+        [InlineData(40, 120)]
+        [InlineData(65, 195)]
+        public void TheEndOfAPicture_IsAskedForAtThePaceOfTheLine(int apart, int asksAfter)
+        {
+            var (receiver, _, said) = Alone();
+            LearnTheTrip(receiver, said, 300 * Ms, 19 * Second);
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, false, s_sps), 20 * Second);
+            var asked = new List<(long Ms, int What)>();
+            long last = 0;
+            for (int n = 2; n <= 60; n++)
+            {
+                asked.AddRange(Asked(receiver, said, last, last + apart));
+                last += apart;
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)n, 1, false, [0x41, 1, 2]), 20 * Second + last * Ms);
+            }
+            Assert.Empty(asked);
+            asked = Asked(receiver, said, last, last + 290);
+            Assert.Equal([61, 62, 63], asked.Select(a => a.What));
+            Assert.All(asked, a => Assert.InRange(a.Ms - last, asksAfter, asksAfter + 5));
+        }
+
+        /// <summary>A line that carries 300 kbit/s, and a long way. Each picture comes in pieces 35 ms apart, and no packet is asked for.</summary>
+        [Theory]
+        [InlineData(800)]
+        [InlineData(60)]
+        public void OnAThinLine_NothingIsAskedForInVain(int trip)
+        {
+            foreach (var net in Runs(8, seed => new Net(seed) { Speed = 300_000 / 8, Trip = trip * Ms, PicturesPerSecond = 6, Size = (_, key) => key ? 9000 : 4500 }))
+            {
+                Assert.Equal((0, 0), (net.Requests, net.KeyFramesWanted));
+                Assert.Equal(0, net.Missed(Second));
+            }
+        }
 
         [Fact]
         public void EveryFormOfAPacket_IsRead()
@@ -944,6 +1258,7 @@ namespace PadForge.Tests
         public void AKeyPictureOnItsWay_IsNotAskedForAgain()
         {
             var (receiver, pictures, said) = Alone();
+            LearnTheTrip(receiver, said, 20 * Ms, Second, 4);
             void Packet(long ms, ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, 1, marker, payload), Second + ms * Ms);
             Packet(0, 1, false, s_sps);
             Packet(0, 2, true, s_slice);
@@ -967,7 +1282,7 @@ namespace PadForge.Tests
             receiver.OnPacket(Rtp(s_terms.Video, 1, 1, false, s_sps), Second);
             receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice), Second);
             ushort n = 4;                                              // 3 is missing
-            for (; n < 3 + 4096; n++) receiver.OnPacket(Rtp(s_terms.Video, n, 2, true, [0x41, 1]), 2 * Second);
+            for (; n < 3 + 32768; n++) receiver.OnPacket(Rtp(s_terms.Video, n, 2, true, [0x41, 1]), 2 * Second);
             Assert.DoesNotContain(said, s => RtcpReader.Read(s, 0).KeyFrame);
             receiver.OnPacket(Rtp(s_terms.Video, n++, 2, true, [0x41, 1]), 2 * Second);
             Assert.True(RtcpReader.Read(said[^1], 0).KeyFrame);
@@ -977,7 +1292,58 @@ namespace PadForge.Tests
             Assert.Equal(2, pictures.Count);
         }
 
-        /// <summary>The number that all packets share jumps. The lists tell of the last 4,096 and are not sent by the hundred.</summary>
+        /// <summary>A packet at 400 Mbit/s that comes as late as a wait lasts. All behind it was kept, and nothing of it is mixed up, in H.264 as in
+        /// pictures of 8K with 1,500 packets each.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(1500)]
+        public void AtFullSpeed_ALatePacketIsStillWaitedFor(int packetsOfAPicture)
+        {
+            var (receiver, pictures, said) = Alone();
+            receiver.OnPacket(Rtp(s_terms.Video, 1, 1, false, s_sps), Second);
+            receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice), Second);
+            byte[] Body(int n) => [0x41, (byte)(n >> 8 | 1), (byte)(n & 0xFE | 1), .. new byte[n % 50]];
+            const int Last = 3 + 10_500;
+            for (int n = 4; n < Last; n++)
+            {
+                long now = 2 * Second + (n - 4) * Second / 43_000;     // 244 ms in all
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)n, 2, (n - 2) % packetsOfAPicture == 0 || n == Last - 1, Body(n)), now);
+                if (n % 200 == 0) receiver.Tick(now);
+            }
+            Assert.Single(pictures);
+            receiver.OnPacket(Rtp(s_terms.Video, 3, 2, packetsOfAPicture == 1, Body(3)), 2 * Second + 245 * Ms);
+            Assert.DoesNotContain(said, s => RtcpReader.Read(s, 0).KeyFrame);
+            var sent = Enumerable.Range(3, Last - 3).SelectMany(n => new byte[] { 0, 0, 0, 1 }.Concat(Body(n)));
+            Assert.Equal(1 + (Last - 3 + packetsOfAPicture - 1) / packetsOfAPicture, pictures.Count);
+            Assert.True(sent.SequenceEqual(pictures.Skip(1).SelectMany(p => p)));
+        }
+
+        /// <summary>Repairs are asked for as long as they are fewer packets than a key picture has.</summary>
+        [Theory]
+        [InlineData(20, 512, 513)]
+        [InlineData(1500, 1500, 1501)]
+        [InlineData(6000, 4096, 4097)]
+        public void AGap_IsFilledUpToTheSizeOfAKeyPicture(int packets, int filled, int tooWide)
+        {
+            foreach (int gap in new[] { filled, tooWide })
+            {
+                var (receiver, pictures, said) = Alone();
+                int n = 1;
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)n, 1, false, s_sps), Second);
+                while (++n <= packets) receiver.OnPacket(Rtp(s_terms.Video, (ushort)n, 1, n == packets, [0x65, 1]), Second);
+                Assert.Single(pictures);
+                receiver.OnPacket(Rtp(s_terms.Video, (ushort)(n + gap), 2, true, [0x41, 1]), 2 * Second);
+                Assert.Equal(gap == tooWide, said.Any(s => RtcpReader.Read(s, 0).KeyFrame));
+                if (gap == tooWide) continue;
+                // All that is missing was asked for, in as many requests as that takes.
+                receiver.Tick(2 * Second);
+                Assert.Equal(Enumerable.Range(n, gap), said.SelectMany(s => RtcpReader.Read(s, 0).Lost).Select(l => (int)l.Sequence));
+                for (int i = 0; i < gap; i++) receiver.OnPacket(Rtp(s_terms.Video, (ushort)(n + i), 2, true, [0x41, 1]), 2 * Second + 5 * Ms);
+                Assert.Equal(2 + gap, pictures.Count);
+            }
+        }
+
+        /// <summary>The number that all packets share jumps. The lists tell of the last 8,192 and are not sent by the hundred.</summary>
         [Fact]
         public void AJumpOfTheSharedNumber_IsToldInPart()
         {
@@ -987,8 +1353,8 @@ namespace PadForge.Tests
             receiver.OnPacket(Rtp(s_terms.Video, 2, 1, true, s_slice, extension: Numbered(30_010)), Second);
             receiver.Tick(2 * Second);
             var lists = said.Select(s => RtcpReader.Read(s, 0).Arrivals).Where(a => a.Count > 0).ToList();
-            Assert.Equal(11, lists.Count);
-            Assert.Equal(4096, lists.Sum(l => l.Count));
+            Assert.Equal(21, lists.Count);
+            Assert.Equal(8192, lists.Sum(l => l.Count));
             Assert.Equal((30_010, true), (lists[^1][^1].Sequence, lists[^1][^1].Received));
         }
 
@@ -1102,6 +1468,25 @@ namespace PadForge.Tests
             Assert.Equal((99, 100), (plan.Hevc, plan.HevcRepair));
             Assert.Equal((terms.Video, terms.Repair, terms.Audio), (plan.VideoSsrc, plan.RepairSsrc, plan.AudioSsrc));
             Assert.Equal((new RtpExtensions(1, 0, 0, null), new RtpExtensions(1, 0, 0, null)), (plan.VideoExtensions, plan.AudioExtensions));
+            message["stream"] = (terms with { Rate = 240 }).Write();
+            Assert.Equal((120, 240), (read.Rate, LinkTerms.Read(Json(message.ToJsonString())).Value.Rate));
+        }
+
+        /// <summary>A PC that says nothing about its rate, as PadForge up to 7.1.1, or nothing that makes sense, gives 120 pictures a second.</summary>
+        [Theory]
+        [InlineData("", 120)]
+        [InlineData(",'rate':240", 240)]
+        [InlineData(",'rate':60", 60)]
+        [InlineData(",'rate':0", 120)]
+        [InlineData(",'rate':-60", 120)]
+        [InlineData(",'rate':143.9", 120)]
+        [InlineData(",'rate':99999999999", 120)]
+        [InlineData(",'rate':'240'", 120)]
+        [InlineData(",'rate':null", 120)]
+        public void TheRateOfTheTerms_IsReadWithCare(string rate, int expected)
+        {
+            string message = "{'stream':{'slot':1,'salt':'AAAAAAAAAAAAAAAAAAAAAA==','video':1,'repair':2,'audio':3" + rate + "}}";
+            Assert.Equal(expected, LinkTerms.Read(Json(message.Replace('\'', '"'))).Value.Rate);
         }
 
         [Theory]
@@ -1130,6 +1515,14 @@ namespace PadForge.Tests
             Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'type':'view','stream':{'width':800,'height':600}}"));
             Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'stream':{'width':800,'height':600,'rate':'60'}}"));
             Assert.Equal(new LinkStreamWish(0, 800, 600, 0), Read("{'stream':{'width':800,'height':600,'rate':-60}}"));
+            foreach (var (said, means) in new[] { ("4", 4), ("1", 1), ("12", 12), ("13", 12), ("0", 1), ("-4", 1), ("'4'", 1), ("4.5", 1), ("99999999999", 1), ("null", 1) })
+                Assert.Equal(means, Read("{'stream':{'width':800,'height':600,'soundFrames':" + said + "}}").Value.SoundFrames);
+            Assert.Equal(1, Read("{'stream':{'width':800,'height':600}}").Value.SoundFrames);
+            Assert.Equal(1, default(LinkStreamWish).SoundFrames);
+            foreach (var (said, means) in new[] { ("8", 8), ("6", 6), ("2", 2), ("7", 6), ("5", 2), ("1", 2), ("0", 2), ("-8", 2), ("16", 8), ("'8'", 2), ("7.1", 2), ("99999999999", 2), ("null", 2) })
+                Assert.Equal(means, Read("{'stream':{'width':800,'height':600,'channels':" + said + "}}").Value.Channels);
+            Assert.Equal(2, Read("{'stream':{'width':800,'height':600}}").Value.Channels);
+            Assert.Equal(2, default(LinkStreamWish).Channels);
             foreach (string bad in new[]
             {
                 "{}", "[]", "1", "{'type':'ask'}", "{'stream':null}", "{'stream':{}}", "{'stream':{'width':800}}", "{'stream':{'width':0,'height':600}}",
@@ -1139,12 +1532,17 @@ namespace PadForge.Tests
         }
 
         /// <summary>What a PC decodes: its favorite first, without names from a later version, without a codec twice, and H.264 for a PC that says nothing.</summary>
-        /// <param name="expected">"As it is" stands behind a size that the decoder does not take turned, which only a plain yes says.</param>
+        /// <param name="expected">"As it is" stands behind a size that the decoder does not take turned, which only a plain yes says. Behind that stand the
+        /// most pictures and the most bits a second, where they are said and make sense, and HDR, which a plain yes says too.</param>
         [Theory]
         [InlineData("[{'codec':'hevc','width':4096,'height':2304,'asIs':true},{'codec':'h264','width':1920,'height':1088,'asIs':false}]", "Hevc 4096x2304 as it is, H264 1920x1088")]
         [InlineData("[{'codec':'hevc','width':4096,'height':2304,'asIs':'true'},{'codec':'h264','width':1920,'height':1088,'asIs':1}]", "Hevc 4096x2304, H264 1920x1088")]
         [InlineData("[{'codec':'hevc','width':4096,'height':2176},{'codec':'h264','width':1920,'height':1088}]", "Hevc 4096x2176, H264 1920x1088")]
         [InlineData("[{'codec':'h264','width':1920,'height':1088},{'codec':'hevc','width':4096,'height':2176}]", "H264 1920x1088, Hevc 4096x2176")]
+        [InlineData("[{'codec':'hevc','width':3840,'height':2160,'rate':60,'bits':80000000},{'codec':'h264','width':1920,'height':1080,'rate':72,'bits':50000000}]", "Hevc 3840x2160 60 pictures 80000000 bits, H264 1920x1080 72 pictures 50000000 bits")]
+        [InlineData("[{'codec':'hevc','width':3840,'height':2160,'rate':-60,'bits':'80000000'},{'codec':'h264','width':1920,'height':1080,'rate':59.94,'bits':99999999999}]", "Hevc 3840x2160, H264 1920x1080")]
+        [InlineData("[{'codec':'hevc','width':3840,'height':2160,'hdr':true},{'codec':'h264','width':1920,'height':1080,'hdr':false}]", "Hevc 3840x2160 HDR, H264 1920x1080")]
+        [InlineData("[{'codec':'hevc','width':3840,'height':2160,'hdr':1},{'codec':'h264','width':1920,'height':1080,'hdr':'true'}]", "Hevc 3840x2160, H264 1920x1080")]
         [InlineData("[{'codec':'av1','width':7680,'height':4320},{'codec':'hevc','width':1920,'height':1080}]", "Hevc 1920x1080")]
         [InlineData("[{'codec':'hevc','width':1920,'height':1080},{'codec':'hevc','width':800,'height':600}]", "Hevc 1920x1080")]
         [InlineData("[{'codec':'hevc'},{'codec':'hevc','width':0,'height':9},{'codec':'hevc','width':9,'height':16385},{'codec':'h264','width':640,'height':480}]", "H264 640x480")]
@@ -1157,7 +1555,7 @@ namespace PadForge.Tests
         {
             string message = "{'stream':{'width':800,'height':600" + (codecs == null ? "" : ",'codecs':" + codecs) + "}}";
             var wish = LinkStreamWish.Read(Json(message.Replace('\'', '"'))).Value;
-            Assert.Equal(expected, string.Join(", ", wish.Codecs.Select(c => $"{c.Codec} {c.Width}x{c.Height}{(c.AsIs ? " as it is" : "")}")));
+            Assert.Equal(expected, string.Join(", ", wish.Codecs.Select(c => $"{c.Codec} {c.Width}x{c.Height}{(c.AsIs ? " as it is" : "")}{(c.Rate != 0 ? $" {c.Rate} pictures" : "")}{(c.Bits != 0 ? $" {c.Bits} bits" : "")}{(c.Hdr ? " HDR" : "")}")));
             Assert.Equal((800, 600), (wish.Width, wish.Height));
         }
 
@@ -1172,9 +1570,16 @@ namespace PadForge.Tests
             Assert.NotEqual(With(hevc, h264), With(h264, hevc));
             Assert.NotEqual(With(hevc, h264), With(hevc));
             Assert.NotEqual(With(hevc), With(hevc with { AsIs = true }));
+            Assert.NotEqual(With(hevc), With(hevc with { Rate = 60 }));
+            Assert.NotEqual(With(hevc), With(hevc with { Bits = 80_000_000 }));
+            Assert.NotEqual(With(hevc), With(hevc with { Hdr = true }));
             Assert.NotEqual(With(h264), new LinkStreamWish(1, 800, 600, 60));
             Assert.Equal(With(), new LinkStreamWish(1, 800, 600, 60));
             Assert.Equal(With(hevc) with { Slot = 9 }, new LinkStreamWish(9, 800, 600, 60) { Codecs = [hevc] });
+            Assert.NotEqual(With(hevc), With(hevc) with { SoundFrames = 4 });
+            Assert.Equal(With(hevc) with { SoundFrames = 4 }, With(hevc) with { SoundFrames = 4 });
+            Assert.NotEqual(With(hevc), With(hevc) with { Channels = 8 });
+            Assert.Equal(With(hevc) with { Channels = 8 }, With(hevc) with { Channels = 8 });
         }
 
         /// <summary>The report of the watching side, byte by byte.</summary>

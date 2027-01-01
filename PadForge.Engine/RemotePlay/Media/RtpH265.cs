@@ -18,11 +18,24 @@ internal static class RtpH265
     /// <summary>The type of the NAL unit that begins with this byte.</summary>
     public static int TypeOf(byte first) => first >> 1 & 63;
 
+    /// <summary>A message in front of a picture that tells the display it was made on, or how bright it gets (ITU-T H.265 D.2.28 and
+    /// D.2.35).</summary>
+    private static bool IsLight(ReadOnlySpan<byte> unit)
+    {
+        const int MessageAhead = 39, Display = 137, Content = 144;
+        return TypeOf(unit[0]) == MessageAhead && unit[2] is Display or Content;
+    }
+
     public static void Split(ReadOnlySpan<byte> picture, int maxPayload, RtpPayload send)
     {
-        // Slices, 0 to 31, and the three parameter sets, 32 to 34, travel. No receiver needs the rest to decode: delimiters, end markers, filler, SEI.
+        // Slices, 0 to 31, and the three parameter sets, 32 to 34, travel, and what an HDR picture says of its light. No receiver needs the
+        // rest to decode: delimiters, end markers, filler, any other SEI.
         var units = AnnexB.Units(picture);
-        for (int i = units.Count - 1; i >= 0; i--) if (units[i].Length < 3 || TypeOf(picture[units[i].Start]) > 34) units.RemoveAt(i);
+        for (int i = units.Count - 1; i >= 0; i--)
+        {
+            var unit = picture.Slice(units[i].Start, units[i].Length);
+            if (unit.Length < 3 || TypeOf(unit[0]) > 34 && !IsLight(unit)) units.RemoveAt(i);
+        }
 
         Span<byte> b = stackalloc byte[maxPayload];
         for (int i = 0; i < units.Count;)

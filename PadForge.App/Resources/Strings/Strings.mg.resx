@@ -3548,10 +3548,10 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_Audio_EqImport_Tooltip" xml:space="preserve"><value>Adikao ny profil AutoEq ho an'ny écouteur-nao, avy eo tsindrio. Soloiny ny band ary apetrany ny preamp. Raha tsy misy azo vakiana ao amin'ny presse-papiers, dia tsy ovaina ny EQ ankehitriny.</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Ampidiro avy amin'ny rakitra…</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Fidio ny .txt nosintonina tamin'ny AutoEq. Ity no tokony hampiasaina: rakitra no omen'ny autoeq.app anao fa tsy lahatsoratra azonao adika.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Ho an'ny fanitsiana mifanaraka amin'ny écouteur-nao: sokafy ny autoeq.app, fidio ny modelinao, fidio ny Custom Parametric Eq ary sintony, avy eo Ampidiro avy amin'ny rakitra. Tsy misy andalana filter ny fisintonana Graphic Eq ka tsy azo ampidirina.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Ho an'ny fanitsiana mifanaraka amin'ny écouteur-nao: sokafy ny autoeq.app, fidio ny modelinao, fidio ny Custom Parametric Eq ary sintony, avy eo Ampidiro avy amin'ny rakitra.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Nampidirina band {0} miaraka amin'ny preamp {1:0.#} dB avy amin'ny {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Nampidirina avy amin'ny {2} ny band {0} miaraka amin'ny preamp {1:0.#} dB.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tsy misy andalana filter ao amin'io profil io. Tsy azo vakiana eto ny export Graphic Eq an'ny AutoEq. Sintony kosa ny Custom Parametric Eq. Tsy niova ny EQ ankehitriny.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tsy misy andalana filter ao amin'io profil io. Tsy niova ny EQ ankehitriny.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Tsy misy hampidirina. Tsy niova ny EQ ankehitriny.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Tsy afaka namaky io rakitra io: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ny presse-papiers</value></data>
@@ -5705,7 +5705,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ary DependencyInjection.Abstractions, izay iorenan'ny MCP C# SDK, nataon'ny Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Loharano momba ny Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ny fomba andefasan'ny Remote Play ny sary sy ny feo, andraisany ny fampidirana ary ifandraisany, novakiana avy amin'ny Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) sy ny nICEr ao aminy (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ary ZeroTier (MPL-2.0). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ny fomba andefasan'ny Remote Play ny sary sy ny feo, andraisany ny fampidirana ary ifandraisany, novakiana avy amin'ny AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) sy ny nICEr ao aminy (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ary ZeroTier (MPL-2.0). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input fitendry sy totozy isaky ny fitaovana. Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6447,13 +6447,29 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Watch_Display_Format" xml:space="preserve"><value>Efijery {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Feo</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Hamafin'ny feo</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Fikirakirana ny feo</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Canal</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stéréo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Fikirakirana ho an’ny {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Hisy fikirakirana fanampiny hiseho eto rehefa misy feo mandeha.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ho an’ny stéréo amin’ny écouteur. Mampifangaro kely ny feon’ny canal tsirairay amin’ny an’ny ilany, tahaka ny feon’ny haut-parleur izay tonga any amin’ny sofina roa.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Mitazona ny feo ho ambanin’ny plafond, mba tsy hikorontana ny feo rehefa ampiakarina ny band iray.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Fikirakirana ny sary</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Hiala amin'ny efijery feno</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kalitao</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Fahatarana kely indrindra</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Voalanjalanja</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Sary tsara indrindra</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Manokana</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tsy nahazaka ny hafainganana ity PC ity, ka mandefa kely kokoa ho azy ny {0}. Misafidiana kalitao raha hanandrana indray ny sary feno.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Famaritana</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Sary isan-tsegondra</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ho azy</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Izao: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Tsy mampiseho HDR izao ny efijerin’ity PC ity.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Tsy mandefa HDR izao ny {0}. Tsy maintsy mampiseho HDR ny efijeriny, ary tsy maintsy HEVC ny codec.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Efijery</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Sary</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Manontolo</value></data>

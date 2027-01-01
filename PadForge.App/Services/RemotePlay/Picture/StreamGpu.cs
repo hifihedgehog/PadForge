@@ -30,7 +30,9 @@ namespace PadForge.Services.RemotePlay.Picture
     /// </summary>
     internal sealed unsafe class StreamGpu : IDisposable
     {
-        public const uint FormatNv12 = 103;
+        /// <summary>A picture with 8 bits for each number, and one with 10, which
+        /// stand in the upper bits of 16 (DXGI_FORMAT).</summary>
+        public const uint FormatNv12 = 103, FormatP010 = 104;
 
         /// <summary>Who uses a texture: a shader reads it, a shader draws into
         /// it, a decoder does, an encoder reads it (D3D11_BIND_FLAG).</summary>

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Engine.RemotePlay.Rtc;
@@ -48,11 +49,14 @@ public sealed class SdpAnswer
 
             bundled.Add(m.Mid);
             // HEVC in front, since the picture goes out in it where the PC has an encoder for it. H.264 stays in the answer
-            // for one that has none or whose encoder fails: a change needs no other answer.
-            int hevc = video ? m.Payloads.Find(p => IsMain(m, p)) : 0;
+            // for one that has none or whose encoder fails: a change needs no other answer. A browser that takes two kinds of
+            // HEVC names the one it wants first (RFC 3264 5.1), and the page puts 10 bits in front where it shows HDR.
+            int hevc = video ? m.Payloads.Find(p => IsHevc(m, p)) : 0;
             var codecs = new List<(int Type, int Repair)>();
             if (hevc > 0) codecs.Add((hevc, RepairOf(m, hevc)));
             codecs.Add((payload, video ? RepairOf(m, payload) : 0));
+            int surround51 = audio ? SurroundOf(m, SoundLayout.Surround51) : 0, surround71 = audio ? SurroundOf(m, SoundLayout.Surround71) : 0;
+            foreach (int surround in new[] { surround51, surround71 }) if (surround > 0) codecs.Add((surround, 0));
             bool repairs = codecs.Exists(c => c.Repair > 0);
             var extensions = new RtpExtensions(Extension(m, Sequence), video ? Extension(m, PlayoutDelay) : (byte)0,
                                                m.Mid.Length is > 0 and <= 16 ? Extension(m, Mid) : (byte)0, m.Mid);
@@ -70,7 +74,8 @@ public sealed class SdpAnswer
             foreach (var (type, repair) in codecs)
             {
                 lines.Add($"a=rtpmap:{type} {m.Formats[type]}");
-                if (audio) lines.Add($"a=fmtp:{type} minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1");
+                if (audio) lines.Add($"a=fmtp:{type} " + (type == surround51 ? Parameters(SoundLayout.Surround51) : type == surround71 ? Parameters(SoundLayout.Surround71)
+                                                        : "minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1"));
                 else
                 {
                     if (m.Parameters.TryGetValue(type, out var parameters)) lines.Add($"a=fmtp:{type} {parameters}");
@@ -91,6 +96,8 @@ public sealed class SdpAnswer
             else
             {
                 plan.Audio = payload;
+                if (surround51 > 0) plan.Audio51 = surround51;
+                if (surround71 > 0) plan.Audio71 = surround71;
                 plan.AudioExtensions = extensions;
             }
             if (extensions.Sequence != 0) lines.Add($"a=extmap:{extensions.Sequence} {Sequence}");
@@ -117,11 +124,28 @@ public sealed class SdpAnswer
 
     private static (int Type, int Repair) Numbers((int Type, int Repair) codec) => (codec.Type, codec.Repair > 0 ? codec.Repair : -1);
 
-    /// <summary>Whether that is HEVC's Main profile, which every decoder for it has, with all of a picture in one stream.
-    /// What is not named is just that (RFC 7798 7.1). The level that comes with it does not count: Safari names none, which
-    /// would mean 1280x720, and decodes far more. How large a picture may be comes with the page's list.</summary>
-    private static bool IsMain(SdpMedia m, int payload)
-        => m.IsCodec(payload, "H265") && (m.Parameter(payload, "profile-id") ?? "1") == "1"
+    /// <summary>
+    /// The payload type of a layout, or 0. More than two channels of Opus are "multiopus" in a browser. Chromium decodes it
+    /// and never offers it by itself, so the page writes it into its own offer where the device has the speakers. The
+    /// decoder is made from the numbers in that line (libwebrtc api/audio_codecs/opus/audio_decoder_multi_channel_opus.cc),
+    /// so a line with another order of channels does not count.
+    /// </summary>
+    private static int SurroundOf(SdpMedia m, SoundLayout layout)
+    {
+        var ours = Parameters(layout).Split(';').Take(3).Select(p => p.Split('=')).ToList();
+        return m.Payloads.Find(p => m.Formats.GetValueOrDefault(p) == $"multiopus/48000/{layout.Channels}" && ours.TrueForAll(o => m.Parameter(p, o[0]) == o[1]));
+    }
+
+    /// <summary>A layout in the words of "multiopus", the three that make the decoder in front.</summary>
+    private static string Parameters(SoundLayout layout)
+        => $"channel_mapping={string.Join(',', layout.Mapping)};num_streams={layout.Streams};coupled_streams={layout.Pairs};minptime=10;useinbandfec=1";
+
+    /// <summary>Whether that is HEVC as the PC sends it, with all of a picture in one stream: the Main profile, which every
+    /// decoder for it has, or Main 10, whose decoders take Main as well (ITU-T H.265 A.3.3). What is not named is Main in one
+    /// stream (RFC 7798 7.1). The level that comes with it does not count: Safari names none, which would mean 1280x720, and
+    /// decodes far more. How large a picture may be, and when it may have 10 bits, comes with the page's list.</summary>
+    private static bool IsHevc(SdpMedia m, int payload)
+        => m.IsCodec(payload, "H265") && (m.Parameter(payload, "profile-id") ?? "1") is "1" or "2"
             && string.Equals(m.Parameter(payload, "tx-mode") ?? "SRST", "SRST", StringComparison.OrdinalIgnoreCase);
 
     private int PickVideo(SdpMedia m)

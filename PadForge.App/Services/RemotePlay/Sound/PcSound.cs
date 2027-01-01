@@ -14,9 +14,13 @@ namespace PadForge.Services.RemotePlay.Sound
         /// programs play that PadForge started.</summary>
         bool WithoutPadForge { get; }
 
+        /// <summary>How many channels it hears: 2, 6 or 8.</summary>
+        int Channels => RtpOpus.Channels;
+
         /// <summary>Waits for sound, that many milliseconds at most, and takes
-        /// all there is: left and right by turns, at 48 kHz. Empty when none
-        /// came. It is good until the next call.</summary>
+        /// all there is: one channel after the other in the order of Windows, at
+        /// 48 kHz. Empty when none came. It is good until the next
+        /// call.</summary>
         ReadOnlySpan<float> Read(int millis);
 
         /// <summary>The moment right before the last <see cref="Read"/> took the
@@ -50,9 +54,15 @@ namespace PadForge.Services.RemotePlay.Sound
     }
 
     /// <summary>
-    /// The PC's sound for everyone who wants it. One capture and one encoder
-    /// serve them all. Their thread starts with the first listener and ends
-    /// with the last one.
+    /// The PC's sound for everyone who wants it. One capture serves them all,
+    /// and one encoder each kind of sound that somebody takes. Their thread
+    /// starts with the first listener and ends with the last one.
+    ///
+    /// <para>An output with more than two channels is heard with all of them.
+    /// Whoever plays as many gets them, and everybody else a mix. Stereo is
+    /// always the mix of <see cref="SoundMix"/> there, also while nobody takes
+    /// more, so that it is as loud before somebody does as after. The sound of an
+    /// output with two channels goes out as it is.</para>
     ///
     /// <para>While a window here plays another PC's sound and a linked PC
     /// listens, the capture leaves out PadForge's own sound. The linked PC may be
@@ -86,7 +96,17 @@ namespace PadForge.Services.RemotePlay.Sound
         /// may be opening another.</summary>
         private const int LongestHandover = 1000;
 
-        private static readonly float[] s_silence = new float[Samples(MostSilence)];
+        private static readonly float[] s_silence = new float[RtpOpus.FrameSamples * 8];
+
+        /// <summary>Somebody who listens.</summary>
+        private sealed class Listener(MediaSender viewer, bool linked)
+        {
+            internal readonly MediaSender Viewer = viewer;
+            internal readonly bool Linked = linked;
+            /// <summary>The kind it gets, or null before its first packet. The
+            /// sound's thread has it.</summary>
+            internal SoundKind? Gets;
+        }
 
         private readonly object _gate = new();
         /// <summary>Held by whoever brings another capture, so that they come one
@@ -94,7 +114,7 @@ namespace PadForge.Services.RemotePlay.Sound
         private readonly object _bringing = new();
         private readonly Func<ISoundCapture> _open, _openPast, _openWithout;
         private readonly PlayedHere _here;
-        private volatile (MediaSender Viewer, bool Linked)[] _listeners = [];
+        private volatile Listener[] _listeners = [];
         private bool _runs;
         /// <summary>The one that is to take the present one's
         /// place.</summary>
@@ -106,7 +126,15 @@ namespace PadForge.Services.RemotePlay.Sound
         // The thread's own. The others see which capture it has.
         private volatile ISoundCapture _capture;
         private Task _swap;
-        private RtpOpus _opus;
+        /// <summary>The encoders by <see cref="SoundKind"/>, null for a kind that
+        /// nobody takes.</summary>
+        private RtpOpus[] _opus;
+        private readonly SoundMix[] _mixes = [new(2), new(6), new(8)];
+        /// <summary>The channels of the last sound.</summary>
+        private int _channels = RtpOpus.Channels;
+        /// <summary>How many samples of each channel there were since a beat.
+        /// There is one every 10 ms. All packets begin and end on one.</summary>
+        private int _sinceBeat;
         private string _said;
         private bool _fills;
         /// <summary>The sound is not opened before that moment.</summary>
@@ -146,7 +174,7 @@ namespace PadForge.Services.RemotePlay.Sound
         {
             lock (_gate)
             {
-                _listeners = on ? [.. _listeners, (viewer, linked)] : [.. _listeners.Where(l => l.Viewer != viewer)];
+                _listeners = on ? [.. _listeners, new Listener(viewer, linked)] : [.. _listeners.Where(l => l.Viewer != viewer)];
                 if (_runs || _listeners.Length == 0) return;
                 _runs = true;
                 new Thread(Run) { IsBackground = true, Name = "Remote Play sound", Priority = ThreadPriority.Highest }.Start();
@@ -281,7 +309,7 @@ namespace PadForge.Services.RemotePlay.Sound
         private void Turn()
         {
             long now = MediaClock.Now;
-            if (_opus == null) (_opus, _until, _fills, _swap) = (new RtpOpus(Send), 0, false, null);
+            if (_opus == null) (_opus, _until, _fills, _swap, _sinceBeat) = (new RtpOpus[Enum.GetValues<SoundKind>().Length], 0, false, null, 0);
             if (_next != null)
             {
                 Close(0);
@@ -322,29 +350,83 @@ namespace PadForge.Services.RemotePlay.Sound
             }
             if (!sound.IsEmpty)
             {
+                _channels = _capture.Channels;
                 // After a stall some of it is from after that moment, but none is from after this one.
-                long length = Length(sound.Length), begin = Math.Max(_until, now - length);
+                long length = Length(sound.Length / _channels), begin = Math.Max(_until, now - length);
                 (_until, _fills) = (Math.Min(begin + length, MediaClock.Now), false);
-                _opus.Push(sound, begin);
+                Push(sound, begin);
             }
             else if (_until != 0 && now - _until >= (_fills ? Packet : Gap))
             {
                 long from = Math.Max(_until, now - MostSilence);
-                int samples = Samples(now - from);
-                _opus.Push(s_silence.AsSpan(0, samples), from);
+                int samples = (int)((now - from) * RtpOpus.SampleRate / MediaClock.Second);
+                for (int at = 0, n; at < samples; at += n)
+                {
+                    n = Math.Min(samples - at, RtpOpus.FrameSamples);
+                    Push(s_silence.AsSpan(0, n * _channels), from + Length(at));
+                }
                 (_until, _fills) = (from + Length(samples), true);
             }
         }
 
-        /// <summary>How many numbers so much time of sound has, in both
-        /// channels together.</summary>
-        private static int Samples(long time) => (int)(time * RtpOpus.SampleRate / MediaClock.Second) * RtpOpus.Channels;
+        /// <summary>How long so many samples of one channel are.</summary>
+        private static long Length(int samples) => samples * MediaClock.Second / RtpOpus.SampleRate;
 
-        private static long Length(int samples) => samples / RtpOpus.Channels * MediaClock.Second / RtpOpus.SampleRate;
-
-        private void Send(ReadOnlyMemory<byte> packet, long time)
+        /// <summary>Gives the sound to the encoder of each kind that somebody
+        /// takes, in that kind's own number of channels.</summary>
+        private void Push(ReadOnlySpan<float> sound, long time)
         {
-            foreach (var (viewer, _) in _listeners) viewer.SendAudio(packet, time);
+            while (!sound.IsEmpty)
+            {
+                if (_sinceBeat == 0) Choose();
+                int samples = Math.Min(sound.Length / _channels, RtpOpus.FrameSamples - _sinceBeat);
+                var piece = sound[..(samples * _channels)];
+                foreach (var mix in _mixes)
+                {
+                    ReadOnlySpan<float> mixed = default;
+                    for (int i = 0; i < _opus.Length; i++)
+                    {
+                        if (_opus[i] == null || RtpOpus.ChannelsOf((SoundKind)i) != mix.Channels) continue;
+                        if (mixed.IsEmpty) mixed = mix.Of(piece, _channels);
+                        _opus[i].Push(mixed, time);
+                    }
+                }
+                _sinceBeat = (_sinceBeat + samples) % RtpOpus.FrameSamples;
+                sound = sound[piece.Length..];
+                time += Length(samples);
+            }
+        }
+
+        /// <summary>Gives each viewer the kind it takes now. One that had another
+        /// goes over where a packet of both begins, so it misses nothing and
+        /// hears nothing twice. Where a packet has 40 ms, that may take three
+        /// more beats.</summary>
+        private void Choose()
+        {
+            int taken = 0;
+            foreach (var listener in _listeners)
+            {
+                var kind = listener.Viewer.SoundOf(_channels);
+                if (listener.Gets != kind && (listener.Gets is not { } former || _opus[(int)former] is not { IsBetween: false }) && _opus[(int)kind] is not { IsBetween: false })
+                {
+                    _opus[(int)kind]?.Renew();
+                    listener.Gets = kind;
+                }
+                if (listener.Gets is { } gets) taken |= 1 << (int)gets;
+            }
+            for (int i = 0; i < _opus.Length; i++)
+            {
+                var kind = (SoundKind)i;
+                if ((taken >> i & 1) == 0) _opus[i] = null;
+                else _opus[i] ??= new RtpOpus((packet, at) => Send(packet, at, kind), kind);
+            }
+        }
+
+        private void Send(ReadOnlyMemory<byte> packet, long time, SoundKind kind)
+        {
+            int samples = RtpOpus.SamplesIn(packet.Span), channels = RtpOpus.ChannelsOf(kind);
+            foreach (var listener in _listeners)
+                if (listener.Gets == kind) listener.Viewer.SendAudio(packet, time, samples, channels);
         }
     }
 }

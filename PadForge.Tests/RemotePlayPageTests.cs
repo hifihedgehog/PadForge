@@ -3,8 +3,10 @@ using System.Linq;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Jint;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services;
 using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Picture;
 
 namespace PadForge.Tests
 {
@@ -370,21 +372,104 @@ namespace PadForge.Tests
             page.Load().Run("for (var i = 0; i < 11; i++) { clock += 1000 / 120; frame(); }");
             page.Run("emit(0, 'open')").Hear(Allows).Run("advance(0)");
             Assert.Equal((rate, "h264"), (page.Number("sockets[0].sent[1].stream.rate"), page.Text(Codecs(1))));
-            if (can != null) Assert.Equal("[[1920,1080,120]]", page.Json("asked.filter(function (v) { return /H264/.test(v.contentType); }).map(function (v) { return [v.width, v.height, v.framerate]; })"));
+            if (can != null) Assert.Equal("[[1920,1080,120]]", page.Json("asked.filter(function (v) { return v.framerate > 60; }).map(function (v) { return [v.width, v.height, v.framerate]; })"));
+        }
+
+        /// <summary>A screen that draws more than 120 pictures a second gets as many,
+        /// up to 240, where the decoder says it keeps up with them. Where it says so
+        /// for 120 alone, the page asks for 120. A browser's rounded clock misses the
+        /// screen's own rate by one or two, and a screen that draws 240 would show
+        /// one of 239 pictures twice.</summary>
+        [Theory]
+        [InlineData(144, "{ smooth: true, powerEfficient: true }", 144, "[120,144]")]
+        [InlineData(165, "{ smooth: true, powerEfficient: true }", 165, "[120,165]")]
+        [InlineData(239.76, "{ smooth: true, powerEfficient: true }", 240, "[120,240]")]
+        [InlineData(239.2, "{ smooth: true, powerEfficient: true }", 240, "[120,240]")]
+        [InlineData(170, "{ smooth: true, powerEfficient: true }", 170, "[120,170]")]
+        [InlineData(360, "{ smooth: true, powerEfficient: true }", 240, "[120,240]")]
+        [InlineData(240, "{ smooth: what.video.framerate <= 120, powerEfficient: true }", 120, "[120,240]")]
+        [InlineData(240, "{ smooth: what.video.framerate <= 60, powerEfficient: true }", 60, "[120,240]")]
+        [InlineData(120, "{ smooth: true, powerEfficient: true }", 120, "[120]")]
+        [InlineData(90, "{ smooth: true, powerEfficient: true }", 60, "[]")]
+        public void AVeryFastScreen_GetsAsManyPicturesAsItDraws(double draws, string can, int rate, string asked)
+        {
+            var page = Decoding("/^video\\/H264;/.test(what.video.contentType) ? " + can + " : {}");
+            page.Load().Run($"for (var i = 0; i < 11; i++) {{ clock += 1000 / {draws.ToString(System.Globalization.CultureInfo.InvariantCulture)}; frame(); }}");
+            page.Run("emit(0, 'open')").Hear(Allows).Run("advance(0)");
+            Assert.Equal(rate, page.Number("sockets[0].sent[1].stream.rate"));
+            Assert.Equal(asked, page.Json("asked.filter(function (v) { return v.framerate > 60; }).map(function (v) { return v.framerate; })"));
+        }
+
+        /// <summary>A page that loads in a tab nobody looks at draws nothing, so its
+        /// screen is measured once it is seen.</summary>
+        [Fact]
+        public void AFastScreen_IsMeasuredOnceThePageIsSeen()
+        {
+            var page = new Page(before: "document.hidden = true; navigator.mediaCapabilities = { decodingInfo: function () { return Promise.resolve({ smooth: true, powerEfficient: true }); } };")
+                .Load().Run("advance(60000); hide(false); for (var i = 0; i < 11; i++) { clock += 1000 / 144; frame(); }");
+            page.Run("emit(0, 'open')").Hear(Allows).Run("advance(0)");
+            Assert.Equal(144, page.Number("sockets[0].sent[1].stream.rate"));
+            Assert.Equal(60, new Page(before: "document.hidden = true").Load().Run("advance(60000); hide(false); emit(0, 'open')").Hear(Allows).Run("advance(400)")
+                .Number("sockets[0].sent[1].stream.rate"));
+        }
+
+        /// <summary>The room is the screen's own pixels, whatever the browser's
+        /// zoom. Chromium has the zoom in the ratio of the pixels and not in the
+        /// screen's size, Firefox has it in both, and Safari in neither. Chromium on
+        /// Android lays a desktop's page out wider and shows all of it smaller, and
+        /// that is no zoom.</summary>
+        [Theory]
+        [InlineData("Google Inc.", 1920, 1080, 1, 1920, 1, 1920, "1920x1080")]
+        [InlineData("Google Inc.", 1920, 1080, 0.5, 3840, 1, 1920, "1920x1080")]
+        [InlineData("Google Inc.", 2560, 1440, 1.2, 1980, 1, 1600, "3840x2160")]
+        [InlineData("Google Inc.", 412, 915, 1.3125, 824, 1, 412, "2402x1082")]
+        [InlineData("Google Inc.", 412, 915, 2.625, 980, 0.42, 412, "2402x1082")]
+        [InlineData("Google Inc.", 1920, 1080, 1, 960, 1, 0, "1920x1080")]
+        [InlineData("", 3840, 2160, 0.5, 3840, 1, 3840, "1920x1080")]
+        [InlineData("Apple Computer, Inc.", 1512, 982, 2, 3024, 1, 1512, "3024x1964")]
+        public void TheRoom_IsTheScreensOwnPixelsAtAnyZoom(string vendor, int width, int height, double ratio, int inside, double pinch, int window, string room)
+        {
+            var page = new Page(before: FormattableString.Invariant($"screen = {{ width: {width}, height: {height} }}; window.devicePixelRatio = {ratio}; navigator.vendor = '{vendor}'; ")
+                + FormattableString.Invariant($"viewport.width = {inside}; viewport.scale = {pinch}; window.outerWidth = {window};"));
+            page.Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
+            Assert.Equal(room, page.Text("sockets[0].sent[1].stream.width + 'x' + sockets[0].sent[1].stream.height"));
+        }
+
+        /// <summary>A window that went to another display has another screen, and so
+        /// has a phone that was unfolded. The PC hears what that one takes and how
+        /// often it draws. A phone that is turned has the same one, whatever its
+        /// browser says on the way there, and so has a page whose zoom another
+        /// rounding comes with.</summary>
+        [Fact]
+        public void AnotherScreen_GetsAPictureOfItsOwnSize()
+        {
+            var page = new Page(width: 412, height: 915, before: "navigator.vendor = 'Google Inc.'; window.devicePixelRatio = 2; window.outerWidth = 412; "
+                + "navigator.mediaCapabilities = { decodingInfo: function () { return Promise.resolve({ smooth: true, powerEfficient: true }); } };");
+            string Told() => page.Text("sockets[0].sent.splice(0).filter(function (m) { return m.stream; }).map(function (m) { return m.type + ' ' + m.stream.width + 'x' + m.stream.height + ' at ' + m.stream.rate; }).join(', ')");
+            page.Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
+            Assert.Equal("offer 1830x824 at 60", Told());
+            page.Run("viewport.width = 915; fire(window, 'resize'); advance(100); window.outerWidth = 915; screen = { width: 915, height: 412 }; fire(window, 'resize'); advance(1000)");
+            page.Run("window.devicePixelRatio = 2.2; screen = { width: 832, height: 374 }; fire(window, 'resize'); advance(1000)");
+            Assert.Equal("", Told());
+            page.Run("window.devicePixelRatio = 2; screen = { width: 1088, height: 906 }; viewport.width = window.outerWidth = 1088; fire(window, 'resize'); advance(500)")
+                .Run("for (var i = 0; i < 11; i++) { clock += 1000 / 120; frame(); } advance(0)");
+            Assert.Equal("view 2176x1812 at 120", Told());
         }
 
         /// <summary>A browser that has just started may hold the page for seconds
         /// before it can say what it decodes. So the PC is asked first, and the
-        /// browser only then, once.</summary>
+        /// browser only then, once. It hears every question at the same time, so
+        /// the page waits no longer for many sizes than for one.</summary>
         [Fact]
         public void ThePcIsAsked_BeforeTheBrowserIs()
         {
             var page = Decoding("{ smooth: true, powerEfficient: true }").Load().Run("emit(0, 'open')");
             Assert.Equal(("ask", 0), (page.Text("sockets[0].sent[0].type"), page.Number("asked.length")));
-            page.Run("advance(400)");
-            Assert.Equal(6, page.Number("asked.length"));
+            double asked = page.Run("advance(400)").Number("asked.length");
+            Assert.NotEqual(0, asked);
             page.Run("emit(0, 'close'); advance(500); emit(1, 'open')").Run("advance(400)");
-            Assert.Equal(("ask", 6), (page.Text("sockets[1].sent[0].type"), page.Number("asked.length")));
+            Assert.Equal(("ask", asked), (page.Text("sockets[1].sent[0].type"), page.Number("asked.length")));
+            Assert.Equal(asked, Decoding("new Promise(function () { })").Load().Run("emit(0, 'open')").Run("advance(400)").Number("asked.length"));
         }
 
         private const string Allows = """{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{}}""";
@@ -398,29 +483,118 @@ namespace PadForge.Tests
         /// <summary>The codecs in a message to the PC.</summary>
         private static string Codecs(int message) => $"sockets[0].sent[{message}].stream.codecs.map(function (c) {{ return c.codec; }}).join(' ')";
 
-        /// <summary>HEVC comes first where the browser's graphics card decodes it
-        /// at the screen's size, or at one of the two sizes at which many cards and
-        /// phones end. The PC sends an upright display upright, so the page says
-        /// when the card takes that size sideways alone. Where the processor would
-        /// do it, or the browser cannot answer, it is H.264 alone.</summary>
+        /// <summary>The codecs in the last message that has any, each with the
+        /// largest picture the browser takes in it, and with the most pictures a
+        /// second where the page says it.</summary>
+        private const string Entries = "sockets[0].sent.filter(function (m) { return m.stream; }).pop().stream.codecs.map(function (c) { "
+            + "return c.codec + ' ' + c.width + 'x' + c.height + (c.asIs ? ' as it is' : '') + (c.rate ? ' at ' + c.rate : ''); }).join(', ')";
+
+        /// <summary>HEVC comes first where the browser's graphics card decodes it,
+        /// with the largest size that the card takes. It may be larger than the
+        /// screen, for a picture that the user wants sharper. The PC sends an
+        /// upright display upright, so the page says when the card takes that size
+        /// sideways alone. Where the processor would do it, or the browser cannot
+        /// answer, it is H.264 alone.</summary>
         [Theory]
-        [InlineData("{ smooth: true, powerEfficient: true }", 2532, 1170, "hevc 2532x1170, h264 2532x1170")]
+        [InlineData("{ smooth: true, powerEfficient: true }", 2532, 1170, "hevc 8192x4320, h264 2532x1170")]
         [InlineData("{ smooth: true, powerEfficient: false }", 2532, 1170, "h264 2532x1170")]
-        [InlineData("{ smooth: what.video.width <= 4096, powerEfficient: what.video.width <= 4096 }", 5120, 2880, "hevc 4096x2160, h264 5120x2880")]
-        [InlineData("{ smooth: true, powerEfficient: Math.min(what.video.width, what.video.height) <= 2176 }", 3840, 2400, "hevc 3840x2160, h264 3840x2400")]
-        [InlineData("{ smooth: true, powerEfficient: true }", 5120, 2880, "hevc 5120x2880, h264 5120x2880")]
+        [InlineData("{ smooth: what.video.width <= 4096, powerEfficient: what.video.width <= 4096 }", 5120, 2880, "hevc 4096x2304, h264 5120x2880")]
+        [InlineData("{ smooth: true, powerEfficient: Math.min(what.video.width, what.video.height) <= 2176 }", 3840, 2400, "hevc 4096x2160, h264 3840x2400")]
+        [InlineData("{ smooth: true, powerEfficient: Math.max(what.video.width, what.video.height) <= 7680 }", 2532, 1170, "hevc 7680x4320, h264 2532x1170")]
+        [InlineData("{ smooth: true, powerEfficient: Math.max(what.video.width, what.video.height) <= 6144 }", 6016, 3384, "hevc 6016x3384, h264 6016x3384")]
+        [InlineData("{ smooth: true, powerEfficient: Math.max(what.video.width, what.video.height) <= 3840 }", 2400, 1080, "hevc 3840x2160, h264 2400x1080")]
+        [InlineData("{ smooth: what.video.width <= 2400, powerEfficient: what.video.width <= 2400 }", 2400, 1080, "hevc 2400x1080, h264 2400x1080")]
         [InlineData("{ smooth: what.video.width <= 1920, powerEfficient: what.video.width <= 1920 }", 2400, 1080, "hevc 1920x1080, h264 2400x1080")]
-        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 2560, 1440, "hevc 2560x1440 as it is, h264 2560x1440")]
-        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 5120, 2880, "hevc 4096x2160 as it is, h264 5120x2880")]
-        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 1920, 1080, "hevc 1920x1080, h264 1920x1080")]
-        [InlineData("{ smooth: true, powerEfficient: what.video.width > what.video.height }", 2532, 1170, "hevc 2532x1170 as it is, h264 2532x1170")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 2560, 1440, "hevc 4096x2304 as it is, h264 2560x1440")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width > what.video.height }", 2532, 1170, "hevc 8192x4320 as it is, h264 2532x1170")]
         [InlineData("{ smooth: true, powerEfficient: what.video.width < what.video.height }", 2532, 1170, "h264 2532x1170")]
         [InlineData("Promise.reject(new TypeError('webrtc is no type'))", 2532, 1170, "h264 2532x1170")]
+        // Safari judges HEVC by the level that the question names, and by nothing else of it.
+        [InlineData("/level-id=(\\d+)/.exec(what.video.contentType)[1] <= 153 ? { smooth: true, powerEfficient: true } : {}", 2532, 1170, "hevc 4096x2160, h264 2532x1170")]
+        [InlineData("/level-id=(\\d+)/.exec(what.video.contentType)[1] <= 123 ? { smooth: true, powerEfficient: true } : {}", 2532, 1170, "hevc 1920x1080, h264 2532x1170")]
         public void WhereTheGraphicsCardDecodesHevc_ItComesFirst(string can, int width, int height, string codecs)
         {
-            var page = Decoding("what.type === 'webrtc' && what.video.contentType === 'video/H265' ? " + can + " : {}", (width, height));
+            var page = Decoding("what.type === 'webrtc' && /^video\\/H265/.test(what.video.contentType) ? " + can + " : {}", (width, height));
             page.Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
-            Assert.Equal(codecs, page.Text("sockets[0].sent[1].stream.codecs.map(function (c) { return c.codec + ' ' + c.width + 'x' + c.height + (c.asIs ? ' as it is' : ''); }).join(', ')"));
+            Assert.Equal(codecs, page.Text(Entries));
+        }
+
+        /// <summary>What Chromium lists where the graphics card decodes HEVC with 10
+        /// bits a color, and a display whose HDR a test turns on and off.</summary>
+        private const string TenBits = "{ mimeType: 'video/H264', sdpFmtpLine: 'packetization-mode=1;profile-level-id=64001f' }, { mimeType: 'video/H265', sdpFmtpLine: 'level-id=180;profile-id=1;tier-flag=0;tx-mode=SRST' }, "
+            + "{ mimeType: 'video/H265', sdpFmtpLine: 'level-id=180;profile-id=2;tier-flag=0;tx-mode=SRST' }";
+
+        private static Page Bright(string agent = "Windows NT 10.0; Win64; x64", string lists = TenBits, string tenBits = "true", bool now = true)
+            => new(agent: $"Mozilla/5.0 ({agent}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+                before: $"screen = {{ width: 2560, height: 1440 }}; window.devicePixelRatio = 1; var bright = {(now ? "true" : "false")}, turned = null; "
+                    + "window.matchMedia = function (what) { var is = { addEventListener: function (on, call) { turned = call; } }; Object.defineProperty(is, 'matches', { get: function () { return bright; } }); return is; }; "
+                    + "window.RTCRtpReceiver = { getCapabilities: function () { return { codecs: [" + lists + "] }; } }; "
+                    + "navigator.mediaCapabilities = { decodingInfo: function (what) { var ten = /profile-id=2/.test(what.video.contentType); "
+                    + "return Promise.resolve(what.video.width <= 4096 && (!ten || " + tenBits + ") ? { supported: true, smooth: true, powerEfficient: true } : {}); } };");
+
+        /// <summary>The codecs in the last message that has any, each with whether
+        /// the page asks for HDR in it.</summary>
+        private const string Lights = "sockets[0].sent.filter(function (m) { return m.stream; }).pop().stream.codecs.map(function (c) { return c.codec + (c.hdr === true ? ' hdr' : 'hdr' in c ? ' ?' : ''); }).join(', ')";
+
+        /// <summary>The page asks for HDR where the browser makes a picture in HDR of
+        /// it: Chromium on Windows, whose graphics card takes 10 bits at that size.
+        /// The offer names those first then. Safari and the phones make no HDR of
+        /// it, whatever their display can, so their list and their offer are what
+        /// they were.</summary>
+        [Theory]
+        [InlineData("Windows NT 10.0; Win64; x64", TenBits, "true", "hevc hdr, h264", "profile-id=2")]
+        [InlineData("Windows NT 10.0; Win64; x64", TenBits, "false", "hevc, h264", "profile-id=2")]
+        [InlineData("Windows NT 10.0; Win64; x64", "{ mimeType: 'video/H264', sdpFmtpLine: 'packetization-mode=1' }, { mimeType: 'video/H265', sdpFmtpLine: 'profile-id=1' }", "true", "hevc, h264", "")]
+        [InlineData("Linux; Android 16; Pixel 10", TenBits, "true", "hevc, h264", "")]
+        [InlineData("Macintosh; Intel Mac OS X 10_15_7", TenBits, "true", "hevc, h264", "")]
+        [InlineData("iPhone; CPU iPhone OS 19_1 like Mac OS X", "{ mimeType: 'video/H264', sdpFmtpLine: '' }, { mimeType: 'video/H265' }", "true", "hevc, h264", "")]
+        public void HdrIsAskedFor_WhereTheBrowserShowsIt(string agent, string lists, string tenBits, string codecs, string first)
+        {
+            var page = Bright(agent, lists, tenBits).Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
+            Assert.Equal(codecs, page.Text(Lights));
+            Assert.Equal(first, page.Text("peers[0].order ? /profile-id=\\d/.exec(peers[0].order[0].sdpFmtpLine)[0] : ''"));
+            if (first.Length > 0) Assert.Equal(3, page.Number("peers[0].order.length"));
+        }
+
+        /// <summary>A display goes into HDR and out of it while the page is open.
+        /// The PC hears it at once, on the same connection.</summary>
+        [Fact]
+        public void WhenTheDisplayGoesIntoHdr_ThePcHearsIt()
+        {
+            var page = Bright(now: false).Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400); reply(0, 1)");
+            Assert.Equal("hevc, h264", page.Text(Lights));
+            int sent = (int)page.Number("sockets[0].sent.length");
+            page.Run("turned(); advance(10)");
+            Assert.Equal(sent, page.Number("sockets[0].sent.length"));
+            foreach (var (now, codecs) in new[] { ("true", "hevc hdr, h264"), ("false", "hevc, h264") })
+            {
+                page.Run($"bright = {now}; turned(); advance(10)");
+                Assert.Equal((codecs, "view", ++sent, 1), (page.Text(Lights), page.Text("sockets[0].sent[sockets[0].sent.length - 1].type"), (int)page.Number("sockets[0].sent.length"), (int)page.Number("peers.length")));
+            }
+        }
+
+        /// <summary>H.264 goes to the screen's size in every browser, and no further
+        /// in the three qualities. In Custom it goes as far beyond that as the
+        /// browser says its graphics card does, up to 4096 by 2304, which is the most
+        /// that the PC sends in it. Sideways alone would be less than the screen has
+        /// for a display that is turned.</summary>
+        [Theory]
+        [InlineData("{ smooth: true, powerEfficient: true }", 2532, 1170, "h264 4096x2304")]
+        [InlineData("{ smooth: true, powerEfficient: true }", 5120, 2880, "h264 5120x2880")]
+        [InlineData("{ smooth: true, powerEfficient: true }", 3840, 2400, "h264 3840x2400")]
+        [InlineData("{ smooth: true, powerEfficient: Math.max(what.video.width, what.video.height) <= 3840 }", 2532, 1170, "h264 3840x2160")]
+        [InlineData("{ smooth: true, powerEfficient: Math.max(what.video.width, what.video.height) <= 1920 }", 1600, 720, "h264 1920x1080")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 1920, 1080, "h264 4096x2304 as it is")]
+        [InlineData("{}", 2532, 1170, "h264 2532x1170")]
+        // Firefox judges it by the level that the question names, and by the size where it names none.
+        [InlineData("/profile-level-id/.test(what.video.contentType) ? {} : { smooth: true, powerEfficient: true }", 2532, 1170, "h264 4096x2304")]
+        public void H264_GoesBeyondTheScreen_InCustom(string can, int width, int height, string codecs)
+        {
+            var page = Decoding("what.type === 'webrtc' && /^video\\/H264;/.test(what.video.contentType) ? " + can + " : {}", (width, height));
+            page.Load().Run("emit(0, 'open')").Hear(Has(new RemotePlayView())).Run("advance(400)");
+            Assert.Equal($"h264 {width}x{height}", page.Text(Entries));
+            Assert.Equal(codecs, page.Pick("quality", "custom").Text(Entries));
+            Assert.Equal($"h264 {width}x{height}", page.Pick("quality", "fastest").Text(Entries));
         }
 
         /// <summary>What the PC heard of the picture since the last look.</summary>
@@ -531,7 +705,7 @@ namespace PadForge.Tests
             string codecs = first ? "h264" : "hevc h264";
             Assert.Equal(($"[[\"view\",\"1152x720 at 60 in {codecs}\"]]", false), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
             page.Second(60, 60).Pick("quality", "best");
-            Assert.Equal($"[[\"view\",{{\"quality\":\"best\"}}],[\"view\",\"2532x1170 at 60 in {codecs}\"]]", page.Json(Rooms));
+            Assert.Equal($"[[\"view\",{{\"quality\":\"best\",\"custom\":false}}],[\"view\",\"2532x1170 at 60 in {codecs}\"]]", page.Json(Rooms));
         }
 
         /// <summary>A device whose decoder takes fewer pictures than arrive
@@ -564,7 +738,7 @@ namespace PadForge.Tests
             Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
             page.Run("reply(0, 2); nodes.picture.frame()").Run("nodes.picture.videoHeight = 1080").Second(60, 40, times: 7);
             page.Run("sockets[0].sent = []").Pick("quality", "best");
-            Assert.Equal("""[["view",{"quality":"best"}],["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
+            Assert.Equal("""[["view",{"quality":"best","custom":false}],["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
         }
 
         /// <summary>A device that asked for 120 pictures a second and is too slow
@@ -580,6 +754,23 @@ namespace PadForge.Tests
             Assert.Equal("""[["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
             page.Second(60, 50, times: 6);
             Assert.Equal("""[["view","864x540 at 60 in h264"]]""", page.Json(Rooms));
+        }
+
+        /// <summary>A device that asked for 240 pictures a second and is too slow
+        /// for them first gets 120, still in HEVC. From there on it goes as for a
+        /// device that asked for 120: H.264, then 60.</summary>
+        [Fact]
+        public void AVeryFastStream_ComesAt120First()
+        {
+            var page = Decoding("{ smooth: true, powerEfficient: true }").Load()
+                .Run("for (var i = 0; i < 11; i++) { clock += 1000 / 240; frame(); }").Run("emit(0, 'open')").Hear(Allows).Run("advance(400); reply(0, 1); nodes.picture.frame()");
+            Assert.EndsWith("""["offer","2532x1170 at 240 in hevc h264"]]""", page.Json(Rooms));
+            page.Run("coded = 'H265'; nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(230, 170, times: 7);
+            Assert.Equal("""[["view","2532x1170 at 120 in hevc h264"]]""", page.Json(Rooms));
+            page.Second(118, 90, times: 6);
+            Assert.Equal("""[["view","2532x1170 at 120 in h264"]]""", page.Json(Rooms));
+            page.Run("coded = 'H264'").Second(118, 90, times: 6);
+            Assert.Equal("""[["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
         }
 
         /// <summary>A device that keeps up keeps its picture. One or two
@@ -777,6 +968,118 @@ namespace PadForge.Tests
             Assert.Equal("", page.Click("sound").Note);
         }
 
+        /// <summary>What a browser needs for the sound's own way, with an
+        /// output for that many channels.</summary>
+        private static string WithSound(int outputs, string kept = "{}") => $$"""
+            localStorage.setItem("padforge_sound", JSON.stringify({{kept}}));
+            var contexts = [], refused = false;
+            function MediaStreamTrackProcessor() { }
+            function AudioContext() { this.state = "running"; this.destination = { maxChannelCount: {{outputs}} }; this.audioWorklet = { addModule: function () { return new Promise(function () { }); } }; contexts.push(this); }
+            AudioContext.prototype = { close: function () { this.state = "closed"; return Promise.resolve(); }, resume: function () { return Promise.resolve(); }, suspend: function () { return Promise.resolve(); } };
+            RTCPeerConnection.prototype.setLocalDescription = function (offer) {
+                if (refused && /multiopus/.test(offer.sdp)) return Promise.reject(new Error("no"));
+                this.localDescription = offer;
+                return Promise.resolve();
+            };
+            """;
+
+        /// <summary>A page whose output has more than two channels offers to
+        /// take them, and says in the "stream" how many it plays. A browser
+        /// that refuses such an offer gets one without, on a new
+        /// connection.</summary>
+        [Theory]
+        [InlineData(8, "{}", 8, true)]
+        [InlineData(6, "{}", 6, true)]
+        [InlineData(8, "{ crossfeed: 3 }", 0, true)]
+        [InlineData(2, "{}", 0, false)]
+        public void Surround_IsForAnOutputThatHasIt(int outputs, string kept, int channels, bool offers)
+        {
+            var page = Allow(new Page(before: WithSound(outputs, kept))).Run("advance(400)");
+            Assert.Equal((channels, offers), (page.Number("sockets[0].sent[1].stream.channels || 0"), page.Is("/ multiopus\\/48000\\/8\\r/.test(sockets[0].sent[1].sdp)")));
+            Assert.Equal(0, page.Number("contexts.filter(function (c) { return c.state === 'running'; }).length"));
+            if (!offers) return;
+
+            page = Allow(new Page(before: WithSound(outputs, kept) + "refused = true;")).Run("advance(400)");
+            Assert.Equal((2, 2, 0, false), (page.Number("peers.length"), page.Number("sockets[0].sent[1].turn"), page.Number("sockets[0].sent[1].stream.channels || 0"),
+                page.Is("/multiopus/.test(sockets[0].sent[1].sdp)")));
+        }
+
+        /// <summary>What is switched on for the sound takes its way with the
+        /// first touch, not before, and leaves it when the sound is off or the
+        /// picture ends. The element plays until that way is heard.</summary>
+        [Fact]
+        public void TheSoundsOwnWay_FollowsThePicture()
+        {
+            var page = Playing(new Page(before: WithSound(2, "{ eq: true, bands: 'PK:1000:6:1:1' }") + "nodes.picture.volume = 1;"));
+            page.Run("peers[0].stream.getAudioTracks = function () { return [{}]; }");
+            Assert.Equal((1, "closed"), (page.Number("contexts.length"), page.Text("contexts[0].state")));
+            page.Run("fire(document, 'touchend')");
+            Assert.Equal((2, false), (page.Number("contexts.length"), page.Is("nodes.picture.muted")));
+            page.Click("sound");
+            Assert.Equal((2, true), (page.Number("contexts.length"), page.Is("nodes.picture.muted")));
+            page.Click("sound").Click("act");
+            page.Run("advance(100)");
+            Assert.Equal((2, "idle"), (page.Number("contexts.length"), page.Card.State));
+        }
+
+        /// <summary>A sound that breaks off on its own way comes back by itself.
+        /// The element plays as long as the shaper says nothing, and after three
+        /// seconds of that another context begins. An output with a single
+        /// channel throws for every number of them, the one it has by itself
+        /// too.</summary>
+        [Fact]
+        public void TheSoundsOwnWay_ComesBackByItself()
+        {
+            var page = Playing(new Page(before: WithSound(1, "{ eq: true, bands: 'PK:1000:6:1:1' }") + """
+                nodes.picture.volume = 1;
+                var shapers = [];
+                function AudioWorkletNode() { this.port = { postMessage: function () { } }; shapers.push(this); }
+                AudioWorkletNode.prototype = { connect: function () { }, disconnect: function () { } };
+                AudioContext.prototype.createMediaStreamSource = function () { return { connect: function () { }, disconnect: function () { } }; };
+                AudioContext.prototype.createGain = function () {
+                    return { gain: { setValueAtTime: function () { }, linearRampToValueAtTime: function () { } }, connect: function () { }, disconnect: function () { } };
+                };
+                var Plain = AudioContext;
+                AudioContext = function () {
+                    Plain.call(this);
+                    this.audioWorklet = { addModule: function () { return Promise.resolve(); } };
+                    Object.defineProperty(this.destination, "channelCount", { get: function () { return 2; }, set: function () { throw new Error("IndexSizeError"); } });
+                };
+                AudioContext.prototype = Plain.prototype;
+                function plays(ms) { for (var t = 0; t < ms; t += 100) { says(true); advance(100); } }
+                function says(comes) { shapers[shapers.length - 1].port.onmessage({ data: { runs: comes } }); }
+                """));
+            (double Contexts, double Shapers, bool Muted) After(string js)
+            {
+                page.Run(js);
+                return (page.Number("contexts.length"), page.Number("shapers.length"), page.Is("nodes.picture.muted"));
+            }
+            page.Run("peers[0].stream.getAudioTracks = function () { return [{}]; }");
+            Assert.Equal((2, 1, false), After("fire(document, 'touchend'); advance(100)"));
+            Assert.Equal((2, 1, true), After("plays(4000)"));
+
+            // A gap that somebody hears: the element takes over, and gives way again.
+            Assert.Equal((2, 1, false), After("advance(700)"));
+            Assert.Equal(1, page.Number("nodes.picture.volume"));
+            Assert.Equal((2, 1, true), After("plays(300)"));
+
+            // Nothing more at all, and then a context that gives nothing either. The second one has twice as long.
+            Assert.Equal((3, 2, false), After("advance(3500)"));
+            Assert.Equal("closed", page.Text("contexts[1].state"));
+            Assert.Equal((3, 2, false), After("advance(4000)"));
+            Assert.Equal((4, 3, false), After("advance(2500)"));
+            Assert.Equal((4, 3, true), After("plays(400)"));
+
+            // A PC that is silent changes nothing, and neither does a phone that holds the sound for a call.
+            Assert.Equal((4, 3, true), After("for (var i = 0; i < 90; i++) { says(false); advance(100); }"));
+            Assert.Equal((4, 3, false), After("contexts[3].state = 'interrupted'; contexts[3].onstatechange(); advance(9000)"));
+            Assert.Equal((4, 3, true), After("contexts[3].state = 'running'; contexts[3].onstatechange(); plays(300)"));
+
+            // An output that does not begin again. Chromium needs no tap for another one.
+            Assert.Equal((5, 4, false), After("contexts[3].state = 'suspended'; contexts[3].onstatechange(); advance(3500)"));
+            Assert.Equal((5, 4, true), After("plays(300)"));
+        }
+
         /// <summary>The tap that the line asks for starts the sound and does
         /// nothing on the PC. The next one plays there, also when the first
         /// brought no sound, as an iPhone has it after a slide. Without the
@@ -897,7 +1200,7 @@ namespace PadForge.Tests
             page.Pick("quality", "best").Run("emit(0, 'open')");
             Assert.Equal(("best", 0.3, "whole"), (page.Text("sockets[0].sent[0].view.quality"),
                 page.Number("sockets[0].sent[0].view.padOpacity"), page.Text("sockets[0].sent[0].view.fit")));
-            page.Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{"quality":"balanced","sound":false,"padOpacity":0.8,"fit":"fill"}}""");
+            page.Hear("""{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{"quality":"balanced","custom":false,"sound":false,"padOpacity":0.8,"fit":"fill"}}""");
             Assert.Equal("""[{"type":"view","view":{"quality":"best"}}]""", page.Json("sockets[0].sent.slice(1)"));
             Assert.Equal(("best", "false", "80%", "fill"), (page.Checked("quality"), page.Text("nodes.sound.attributes['aria-checked']"),
                 page.Text("nodes.opacityValue.textContent"), page.Checked("fit")));
@@ -906,7 +1209,7 @@ namespace PadForge.Tests
             page.Run("nodes.opacity.value = '45'; fire(nodes.opacity, 'input')");
             Assert.Equal(0.45, page.Number("Number(nodes.pad.style.opacity)"));
             page.Run("fire(nodes.opacity, 'change'); nodes.pointer.value = '2.5'; fire(nodes.pointer, 'change')");
-            Assert.Equal("""[{"quality":"fastest"},{"sound":true},{"padOpacity":0.45},{"pointer":2.5}]""",
+            Assert.Equal("""[{"quality":"fastest","custom":false},{"sound":true},{"padOpacity":0.45},{"pointer":2.5}]""",
                 page.Json("sockets[0].sent.slice(2).map(function (m) { return m.view; })"));
             var kept = page.Read("JSON.parse(localStorage.getItem('padforge_play')).view");
             Assert.Equal(("fastest", true, 2.5), (kept.GetProperty("quality").GetString(), kept.GetProperty("sound").GetBoolean(), kept.GetProperty("pointer").GetDouble()));
@@ -923,7 +1226,7 @@ namespace PadForge.Tests
             var page = Playing().Pick("quality", "fastest");
             Assert.Equal("fastest", page.Text("sockets[0].sent[sockets[0].sent.length - 1].view.quality"));
             page.Run("emit(0, 'close'); advance(500); emit(1, 'open')");
-            string allowed = "emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: { quality: '" + has + "' } })";
+            string allowed = "emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: { quality: '" + has + "', custom: false } })";
             page.Run(allowed);
             Assert.Equal("fastest", page.Checked("quality"));
             Assert.Equal(again ? """[{"type":"view","view":{"quality":"fastest"}}]""" : "[]", page.Json(Views));
@@ -955,6 +1258,366 @@ namespace PadForge.Tests
             Assert.False(page.Is("nodes.pad.classList.contains('off')"));
             page.Click("act");
             Assert.EndsWith("/play/socket", page.Text("sockets[1].url"));
+        }
+
+        // ─────────────────────────────────────────────
+        //  A picture made by hand
+        // ─────────────────────────────────────────────
+
+        /// <summary>What a PC says that knows Custom: what this device picked,
+        /// and its displays.</summary>
+        private static string Has(RemotePlayView view, params object[] displays)
+            => JsonSerializer.Serialize(new { type = "allowed", pc = "STUDY", resume = "r1", pad = (string)null, view = view.ForPage(), displays });
+
+        private static object Display(int number, int width, int height, int rate, bool main = false)
+            => new { id = @"\\.\DISPLAY" + number, width, height, main, rate };
+
+        /// <summary>A page that plays from such a PC, whose display shows 120
+        /// pictures a second in 4K.</summary>
+        private static Page ByHand(RemotePlayView view, Page of = null)
+            => (of ?? new Page()).Load().Run("emit(0, 'open')").Hear(Has(view, Display(1, 3840, 2160, 120, true)))
+                .Run("advance(400); reply(0, 1); nodes.picture.frame()").Run("sockets[0].sent = []");
+
+        /// <summary>Custom is the best quality with four values of the user's
+        /// own. Their lists stand under it while it is picked, and each pick goes
+        /// out at once. The values are still there when Custom is picked the next
+        /// time.</summary>
+        [Fact]
+        public void Custom_HasFourValuesOfTheUsersOwn()
+        {
+            const string Lists = "[nodes.lines, nodes.frames, nodes.kbit, nodes.codec].map(function (l) { return l.value; }).join(' ')";
+            var page = ByHand(new RemotePlayView());
+            Assert.Equal(("balanced", true, true), (page.Checked("quality"), page.Is("nodes.custom.hidden"), page.Is("nodes.qualityNote.hidden")));
+            page.Pick("quality", "custom");
+            Assert.Equal("""[["view",{"quality":"best","custom":true}]]""", page.Json(Rooms));
+            Assert.Equal(("custom", false, false), (page.Checked("quality"), page.Is("nodes.custom.hidden"), page.Is("nodes.qualityNote.hidden")));
+            Assert.StartsWith("Automatic leaves", page.Text("nodes.qualityNote.textContent"));
+            Assert.Equal("0 0 0 ", page.Text(Lists));
+
+            page.Choose("lines", "1440").Choose("frames", "90").Choose("kbit", "750").Choose("codec", "h264").Choose("lines", "0").Choose("lines", "1440");
+            Assert.Equal("""[["view",{"lines":1440}],["view",{"frames":90}],["view",{"kbit":750}],["view",{"codec":"h264"}],["view",{"lines":0}],["view",{"lines":1440}]]""", page.Json(Rooms));
+            page.Pick("quality", "fastest");
+            Assert.Equal("""[["view",{"quality":"fastest","custom":false}]]""", page.Json(Rooms));
+            Assert.Equal(("fastest", true, true), (page.Checked("quality"), page.Is("nodes.custom.hidden"), page.Is("nodes.qualityNote.hidden")));
+            page.Pick("quality", "custom");
+            Assert.Equal(("custom", "1440 90 750 h264"), (page.Checked("quality"), page.Text(Lists)));
+
+            // This browser keeps it too, for the time before the PC has spoken.
+            page = new Page(kept: page.Text("localStorage.getItem('padforge_play')")).Load();
+            Assert.Equal(("custom", "1440 90 750 h264", false), (page.Checked("quality"), page.Text(Lists), page.Is("nodes.custom.hidden")));
+        }
+
+        /// <summary>A screen reader calls the buttons of a group radio buttons. So
+        /// the arrow keys go from one to the next there and pick it, and from the
+        /// last to the first. One that the page does not offer is left
+        /// out.</summary>
+        [Fact]
+        public void AGroupOfTheMenu_GoesByTheArrowKeys()
+        {
+            static string Press(Page page, string key)
+                => page.Run($"var pressed = fire(document.activeElement, 'keydown', {{ key: '{key}' }})").Checked("quality")
+                    + (page.Is("pressed.defaultPrevented") ? " " : " and the page moves, ") + page.Text("document.activeElement.attributes['data-value']");
+            var page = ByHand(new RemotePlayView()).Click("menuButton").Run("nodes.quality.children[1].focus()");
+            Assert.Equal(["best best", "custom custom", "fastest fastest", "custom custom", "best best", "best and the page moves, best"],
+                new[] { "ArrowRight", "ArrowDown", "ArrowRight", "ArrowLeft", "ArrowUp", "PageDown" }.Select(key => Press(page, key)));
+            page = Playing().Click("menuButton").Run("nodes.quality.children[2].focus()");
+            Assert.Equal("fastest fastest", Press(page, "ArrowRight"));
+        }
+
+        /// <summary>A page that is enlarged four times in a laptop's browser is lower
+        /// than the card, whose button is at its end. So the card scrolls there, as the
+        /// menu does, and a finger can move it.</summary>
+        [Theory]
+        [InlineData("#cover", "max-height: 100dvh;")]
+        [InlineData("#menu", "max-height: 62%;")]
+        public void WhatIsHigherThanTheWindow_Scrolls(string part, string height)
+        {
+            string rules = string.Concat(Regex.Matches(Html, @"(?<![\w\]""\-] )" + part + @" \{([^}]*)\}").Select(m => m.Groups[1].Value));
+            Assert.Contains(height, rules);
+            Assert.Contains("overflow-y: auto;", rules);
+            Assert.Contains("touch-action: pan-y;", rules);
+            Assert.Contains(part + " > * { flex: none; }", Html);
+        }
+
+        /// <summary>A screen reader hears what each part of the page is. The field
+        /// behind the phone's keyboard holds forty lines of filler, so it hears of
+        /// that only while the keyboard is open. What a slider says itself is not
+        /// read a second time.</summary>
+        [Fact]
+        public void AScreenReader_HearsOfWhatCounts()
+        {
+            Assert.Matches("<video [^>]*aria-label=\"The PC’s screen\"", Html);
+            Assert.Matches("<textarea id=\"typing\" [^>]*aria-hidden=\"true\"", Html);
+            Assert.All(Regex.Matches(Html, "<output [^>]*>"), m => Assert.Contains("aria-hidden=\"true\"", m.Value));
+            const string Hidden = "nodes.typing.attributes['aria-hidden']";
+            var page = Playing(new Page(width: 390, height: 844), input: true).Click("keyButton");
+            Assert.Equal("false", page.Text(Hidden));
+            Assert.Equal("true", page.Click("keyButton").Text(Hidden));
+        }
+
+        /// <summary>The page has the lists in its own script, and they are those
+        /// of the window that shows another PC: up to what the PC's display has,
+        /// and with what is picked. A PC with an older PadForge does not say how
+        /// many pictures its display shows.</summary>
+        [Theory]
+        [InlineData(2560, 1600, 240, 60, 0, 0, 0)]
+        [InlineData(1366, 768, 60, 60, 2160, 240, 1234)]
+        [InlineData(1440, 2560, 165, 90, 1080, 45, 1500)]
+        [InlineData(7680, 4320, 360, 240, 4320, 90, 80_000)]
+        [InlineData(1920, 1080, 0, 170, 0, 0, 0)]
+        public void TheLists_AreThoseOfTheWindow(int width, int height, int rate, int draws, int lines, int frames, int kbit)
+        {
+            var page = new Page().Load().Run($"for (var i = 0; i < 11; i++) {{ clock += 1000 / {draws}; frame(); }}").Run("emit(0, 'open')")
+                .Hear(Has(new RemotePlayView { Custom = true, Lines = lines, Frames = frames, Kbit = kbit }, Display(1, width, height, rate, true)));
+            void Same(int[] window, string list, int picked)
+            {
+                Assert.Equal(window.Prepend(0), page.Read($"nodes.{list}.children.map(function (o) {{ return Number(o.value); }})").EnumerateArray().Select(n => n.GetInt32()));
+                Assert.Equal(picked.ToString(), page.Text($"nodes.{list}.value"));
+            }
+            Same(PictureChoices.Lines(Math.Min(width, height), lines), "lines", lines);
+            Same(PictureChoices.Frames(rate, draws, frames), "frames", frames);
+            Same(PictureChoices.Kbit(kbit), "kbit", kbit);
+        }
+
+        /// <summary>What the lists are called, and what they call their values. The
+        /// codecs' own are the words the PC knows them by.</summary>
+        [Fact]
+        public void TheLists_NameTheirValues()
+        {
+            var page = new Page().Load().Run("emit(0, 'open')").Hear(Has(new RemotePlayView { Custom = true }, Display(1, 7680, 4320, 60, true)));
+            string Names(string list) => page.Text($"nodes.{list}.children.map(function (o) {{ return o.textContent; }}).join(', ')");
+            Assert.Equal(["Resolution: lines", "Frames per Second: frames", "Bitrate (Mbit/s): kbit", "Codec: codec"],
+                Regex.Matches(Html[Html.IndexOf("id=\"custom\"", StringComparison.Ordinal)..], @"<label class=""row"">([^<]+?)\s*<select id=""(\w+)"">").Take(4)
+                    .Select(m => m.Groups[1].Value + ": " + m.Groups[2].Value));
+            Assert.Equal("Automatic, 240p, 360p, 480p, 540p, 720p, 800p, 900p, 1080p, 1200p, 1440p, 1600p, 2160p (4K), 2880p (5K), 4320p (8K)", Names("lines"));
+            Assert.Equal("Automatic, 10, 15, 24, 30, 45, 60", Names("frames"));
+            Assert.StartsWith("Automatic, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 8, 10, 15, 20,", Names("kbit"));
+            Assert.Equal("Automatic, HEVC, H.264", Names("codec"));
+            Assert.Equal(Enum.GetValues<RemotePlayCodec>().Select(c => JsonSerializer.SerializeToElement(new RemotePlayView { Codec = c }.ForPage()).GetProperty("codec").GetString()),
+                page.Read("nodes.codec.children.map(function (o) { return o.value; })").EnumerateArray().Select(v => v.GetString()));
+        }
+
+        /// <summary>The lists end at the display that the PC shows: the one that
+        /// is picked while it is there, and else the main one.</summary>
+        [Fact]
+        public void TheLists_FollowTheDisplay()
+        {
+            const string Ends = "[nodes.lines, nodes.frames].map(function (l) { return l.children[l.children.length - 1].value; }).join(' at ')";
+            object small = Display(1, 1920, 1080, 60), large = Display(2, 5120, 2880, 120, main: true);
+            var page = new Page().Load().Run("emit(0, 'open')").Hear(Has(new RemotePlayView { Custom = true }, small, large));
+            Assert.Equal("2880 at 120", page.Text(Ends));
+            Assert.Equal("1080 at 60", page.Choose("display", @"\\.\DISPLAY1").Text(Ends));
+            var unplugged = new RemotePlayView { Custom = true, Display = @"\\.\DISPLAY1" };
+            Assert.Equal("1080 at 60", page.Hear(Has(unplugged, small, large)).Text(Ends));
+            Assert.Equal("2880 at 120", page.Hear(Has(unplugged, large)).Text(Ends));
+        }
+
+        /// <summary>A browser rounds the time of each picture, Chromium to a tenth
+        /// of a millisecond and others to a whole one. The list still ends at the
+        /// screen's own rate. A hitch while the page loads does not
+        /// count.</summary>
+        [Theory]
+        [InlineData(144, 0.1)]
+        [InlineData(165, 0.1)]
+        [InlineData(240, 0.1)]
+        [InlineData(360, 0.1)]
+        [InlineData(120, 1)]
+        public void AScreensRate_IsReadFromARoundedClock(int draws, double rounded)
+        {
+            var page = new Page().Load().Run(FormattableString.Invariant(
+                $"var from = clock, at = 0; for (var i = 0; i < 12; i++) {{ at += (i === 3 ? 4 : 1) * 1000 / {draws}; clock = from + Math.round(at / {rounded}) * {rounded}; frame(); }}"));
+            page.Run("emit(0, 'open')").Hear(Has(new RemotePlayView { Custom = true }, Display(1, 1920, 1080, 0, true)));
+            Assert.Equal(draws.ToString(), page.Text("nodes.frames.children[nodes.frames.children.length - 1].value"));
+        }
+
+        /// <summary>Custom that was picked on a line that was dead already is told
+        /// again where the PC has something else.</summary>
+        [Theory]
+        [InlineData("quality: 'balanced', custom: false, lines: 0", """[{"type":"view","view":{"quality":"best","custom":true,"lines":1080}}]""")]
+        [InlineData("quality: 'best', custom: true, lines: 1080", "[]")]
+        public void CustomThatWasPickedOnADeadLine_IsToldAgain(string has, string told)
+        {
+            var page = Playing().Pick("quality", "custom").Choose("lines", "1080").Run("emit(0, 'close'); advance(500); emit(1, 'open')");
+            page.Run("emit(1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: { " + has + " } })");
+            Assert.Equal(("custom", "1080", told), (page.Checked("quality"), page.Text("nodes.lines.value"), page.Json(Views)));
+        }
+
+        /// <summary>A page can show several PCs, and one of them may have a PadForge
+        /// up to 7.1.1, which does not know Custom. The page does not offer it there,
+        /// and the quality is the one that PC has. What was picked on a dead line is
+        /// told again without Custom's own words, which such a PC never says back. A
+        /// PC that knows Custom brings it back.</summary>
+        [Fact]
+        public void APcThatDoesNotKnowCustom_IsNotOfferedIt()
+        {
+            const string Old = "emit(sockets.length - 1, 'message', { type: 'allowed', pc: 'STUDY', resume: 'r1', pad: null, view: { quality: 'QUALITY', sound: true } })";
+            const string Again = "emit(sockets.length - 1, 'close'); advance(500); emit(sockets.length - 1, 'open')";
+            const string Told = "sockets[sockets.length - 1].sent.filter(function (m) { return m.view && m.type === 'view'; }).map(function (m) { return m.view; })";
+            (string, bool, bool) Shows(Page page) => (page.Checked("quality"), page.Is("nodes.quality.classList.contains('three')"), page.Is("nodes.custom.hidden"));
+
+            var kept = new Page(kept: """{"view":{"quality":"best","custom":true,"lines":1080}}""").Load();
+            Assert.Equal(("custom", false, false), Shows(kept));
+            Assert.Equal(("balanced", true, true), Shows(kept.Run("emit(0, 'open')").Run(Old.Replace("QUALITY", "balanced"))));
+            Assert.Equal("[]", kept.Json(Told));
+
+            // Picked before the PC answered, and on a line that was dead.
+            var early = new Page().Load().Pick("quality", "custom").Choose("lines", "1080").Run("emit(0, 'open')").Run(Old.Replace("QUALITY", "balanced"));
+            Assert.Equal(("best", true, true), Shows(early));
+            Assert.Equal("""[{"quality":"best"}]""", early.Json(Told));
+            early.Run(Again).Run(Old.Replace("QUALITY", "best"));
+            Assert.Equal(("best", "[]"), (early.Checked("quality"), early.Json(Told)));
+
+            early.Run(Again).Run($"emit(sockets.length - 1, 'message', {Has(new RemotePlayView { Quality = RemotePlayQuality.Best, Custom = true })})");
+            Assert.Equal(("custom", false, false), Shows(early));
+        }
+
+        /// <summary>H.264 that is picked is offered alone. HEVC that is picked comes
+        /// first wherever the browser takes it at all, and as large as it takes it,
+        /// also where it does not call that smooth or easy for the device.</summary>
+        [Theory]
+        [InlineData("{ supported: true, smooth: true, powerEfficient: true }", "hevc 8192x4320, h264 2532x1170", "hevc 8192x4320, h264 2532x1170")]
+        [InlineData("{ supported: true, smooth: true, powerEfficient: false }", "h264 2532x1170", "hevc 8192x4320, h264 2532x1170")]
+        [InlineData("{ supported: what.video.width <= 4096, smooth: what.video.width <= 1920, powerEfficient: true }", "hevc 1920x1080, h264 2532x1170", "hevc 4096x2304, h264 2532x1170")]
+        [InlineData("{ supported: what.video.height <= 2304, smooth: false, powerEfficient: true }", "h264 2532x1170", "hevc 4096x2304 as it is, h264 2532x1170")]
+        [InlineData("{ supported: false, smooth: false, powerEfficient: false }", "h264 2532x1170", "h264 2532x1170")]
+        public void TheCodecThatIsPicked_IsWhatThePageOffers(string can, string automatic, string hevc)
+        {
+            string Offers(RemotePlayCodec codec, bool custom = true) => Decoding("/^video\\/H265/.test(what.video.contentType) ? " + can + " : {}").Load().Run("emit(0, 'open')")
+                .Hear(Has(new RemotePlayView { Quality = RemotePlayQuality.Best, Custom = custom, Codec = codec })).Run("advance(400)").Text(Entries);
+            Assert.Equal((automatic, hevc, "h264 2532x1170"), (Offers(RemotePlayCodec.Automatic), Offers(RemotePlayCodec.Hevc), Offers(RemotePlayCodec.H264)));
+            Assert.Equal((automatic, automatic), (Offers(RemotePlayCodec.Hevc, custom: false), Offers(RemotePlayCodec.H264, custom: false)));
+        }
+
+        /// <summary>HEVC is in the list where this browser decodes it in any way,
+        /// and where it was picked before.</summary>
+        [Theory]
+        [InlineData("{ supported: true, smooth: false, powerEfficient: false }", RemotePlayCodec.Automatic, "|hevc|h264")]
+        [InlineData("{ supported: false }", RemotePlayCodec.Automatic, "|h264")]
+        [InlineData("{ supported: false }", RemotePlayCodec.Hevc, "|hevc|h264")]
+        public void TheListHasTheCodecs_ThatTheBrowserDecodes(string can, RemotePlayCodec picked, string list)
+        {
+            var page = ByHand(new RemotePlayView { Custom = true, Codec = picked }, Decoding("/^video\\/H265/.test(what.video.contentType) ? " + can + " : {}"));
+            Assert.Equal(list, page.Text("nodes.codec.children.map(function (o) { return o.value; }).join('|')"));
+        }
+
+        /// <summary>A device that is too slow for the HEVC that was picked keeps
+        /// it, and gets smaller pictures. One that shows nothing of it gets H.264.
+        /// Each goes as far as the next pick: a value that is picked brings back
+        /// all of the picture, and HEVC that is picked anew gets another
+        /// try.</summary>
+        [Fact]
+        public void HevcThatIsPicked_StaysAsLongAsItShowsAnything()
+        {
+            var page = ByHand(new RemotePlayView { Custom = true, Codec = RemotePlayCodec.Hevc }, Decoding("{ supported: true, smooth: true, powerEfficient: true }"))
+                .Run("coded = 'H265'; nodes.picture.videoWidth = 2560; nodes.picture.videoHeight = 1440").Second(60, 50, times: 7);
+            Assert.Equal(("""[["view","1920x1080 at 60 in hevc h264"]]""", false), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+            Assert.StartsWith("This device could not keep up,", page.Text("nodes.qualityNote.textContent"));
+            page.Second(5, 0, times: 2);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(5, 0);
+            Assert.Equal("""[["view","1920x1080 at 60 in h264"]]""", page.Json(Rooms));
+
+            page.Choose("kbit", "8000");
+            Assert.Equal("""[["view",{"kbit":8000}],["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
+            Assert.StartsWith("Automatic leaves", page.Text("nodes.qualityNote.textContent"));
+            page.Choose("codec", "h264").Choose("codec", "hevc");
+            Assert.Equal("""[["view",{"codec":"h264"}],["view",{"codec":"hevc"}],["view","2532x1170 at 60 in hevc h264"]]""", page.Json(Rooms));
+        }
+
+        /// <summary>What is picked counts beyond this device's own room, so the
+        /// less that a slow one gets stands with each of its codecs too, where the
+        /// PC always respects it. It holds for a display that is turned, also
+        /// where the browser takes a size sideways alone.</summary>
+        [Theory]
+        [InlineData("Math.max(what.video.width, what.video.height) <= 4096", "", 1440, 2560)]
+        [InlineData("what.video.width <= 4096 && what.video.height <= 2304", " as it is", 1296, 2304)]
+        public void ASlowDevice_GetsLessThanWasPicked(string takes, string asIs, int turnedWidth, int turnedHeight)
+        {
+            var view = new RemotePlayView { Quality = RemotePlayQuality.Best, Custom = true, Lines = 2160, Frames = 120, Codec = RemotePlayCodec.Hevc };
+            var page = ByHand(view, Decoding("{ supported: " + takes + ", smooth: true, powerEfficient: " + takes + " }")).Run("coded = 'H265'; nodes.picture.videoWidth = 3840; nodes.picture.videoHeight = 2160");
+            string Both(string size) => $"hevc {size}{asIs} at 60, h264 {size}{asIs} at 60";
+            Assert.Equal(Both("4096x2304"), page.Second(115, 80, times: 7).Text(Entries));
+            Assert.Equal(Both(asIs == "" ? "2560x1440" : "2560x2304"), page.Second(60, 40, times: 6).Text(Entries));
+
+            var wish = StreamWish.Of(view, LinkStreamWish.Read(page.Read("sockets[0].sent.pop()")).Value, true);
+            (int, int) Sent(int width, int height) => PictureSize.Fit(width, height, wish, int.MaxValue, wish.Hevc.Value);
+            Assert.Equal(((2560, 1440), (turnedWidth, turnedHeight)), (Sent(3840, 2160), Sent(2160, 3840)));
+        }
+
+        /// <summary>A device that is too slow for 8K does not fall to 1440 lines at
+        /// once.</summary>
+        [Fact]
+        public void ALargePicture_BecomesSmallerStepByStep()
+        {
+            var page = Playing().Run("nodes.picture.videoWidth = 7680; nodes.picture.videoHeight = 4320").Second(60, 50);
+            foreach (int lines in new[] { 2880, 2160, 1440, 1080 })
+            {
+                page.Second(60, 50, times: 6);
+                Assert.Equal($"[[\"view\",\"{lines * 16 / 9}x{lines} at 60 in h264\"]]", page.Json(Rooms));
+                page.Run($"nodes.picture.videoWidth = {lines * 16 / 9}; nodes.picture.videoHeight = {lines}");
+            }
+        }
+
+        /// <summary>Under the lists the menu says what arrives, measured over the
+        /// last second. It says nothing before there is one to measure, and nothing
+        /// of a picture that stands still behind a card. With the menu closed, or
+        /// without Custom, nobody reads it.</summary>
+        [Fact]
+        public void UnderTheLists_TheMenuSaysWhatArrives()
+        {
+            var page = ByHand(new RemotePlayView { Custom = true }).Click("menuButton")
+                .Run("coded = 'H265'; var counts = peers[0].counts; counts.frameWidth = 2560; counts.frameHeight = 1600");
+            string After(int frames, int bytes)
+                => page.Run($"counts.bytesReceived += {bytes - 20_000}; counts.headerBytesReceived += 20000").Second(frames, frames).Text("nodes.now.textContent");
+            Assert.Equal("", After(60, 5_250_000));
+            Assert.Equal("Now: 2560 x 1600, 60 fps, HEVC, 42 Mbit/s", After(60, 5_250_000));
+            Assert.Equal("Now: 2560 x 1600, 24 fps, HEVC, 8.0 Mbit/s", After(24, 1_000_000));
+            Assert.Equal("Now: 2560 x 1600, 240 fps, HEVC, 10 Mbit/s", After(240, 1_249_000));
+            page.Run("coded = 'H264'");
+            Assert.Equal("Now: 2560 x 1600, 5 fps, H.264, 0.2 Mbit/s", After(5, 25_000));
+            page.Run("coded = ''"); // the browser does not name it
+            Assert.Equal("Now: 2560 x 1600, 5 fps, 0.2 Mbit/s", After(5, 25_000));
+            Assert.Equal("", After(0, 20_000)); // the PC sends nothing of a screen on which nothing moves
+
+            foreach (var (away, back) in new[]
+                     {
+                         ("fire(nodes.scrim, 'click')", "fire(nodes.menuButton, 'click')"),
+                         ("emit(0, 'message', { type: 'held', on: true })", "emit(0, 'message', { type: 'held', on: false })"),
+                         ("fire(nodes.quality.children[2], 'click')", "fire(nodes.quality.children[3], 'click')"),
+                     })
+            {
+                Assert.Equal((away, ""), (away, page.Run(away).Text("nodes.now.textContent")));
+                Assert.Equal((away, ""), (away, After(60, 5_250_000)));
+                Assert.Equal((away, ""), (away, page.Run(back).Text("nodes.now.textContent")));
+                Assert.Equal((away, "Now: 2560 x 1600, 60 fps, 42 Mbit/s"), (away, After(60, 5_250_000)));
+            }
+        }
+
+        /// <summary>HDR comes over the same kind of HEVC as 8 bits do, so the
+        /// browser's report names both alike. The line asks the picture on the
+        /// screen, gives it back at once, and asks none of H.264.</summary>
+        [Fact]
+        public void APictureInHdr_IsCalledSo()
+        {
+            var page = ByHand(new RemotePlayView { Custom = true }).Click("menuButton")
+                .Run("coded = 'H265'; var counts = peers[0].counts, transfer = '', made = 0, open = 0; counts.frameWidth = 2560; counts.frameHeight = 1440").Second(60, 60);
+            string Now(string transfer) => page.Run($"transfer = '{transfer}'; counts.bytesReceived += 5250000").Second(60, 60).Text("nodes.now.textContent");
+            Assert.Equal("Now: 2560 x 1440, 60 fps, HEVC, 42 Mbit/s", Now("pq")); // this browser has nothing that tells
+            page.Run("""
+                function VideoFrame(of) {
+                    if (of !== nodes.picture || !transfer) throw new Error("There is no picture");
+                    made++; open++;
+                    this.colorSpace = { transfer: transfer };
+                }
+                VideoFrame.prototype.close = function () { open--; };
+                """);
+            Assert.Equal("Now: 2560 x 1440, 60 fps, HEVC HDR, 42 Mbit/s", Now("pq"));
+            Assert.Equal("Now: 2560 x 1440, 60 fps, HEVC, 42 Mbit/s", Now("bt709"));
+            Assert.Equal("Now: 2560 x 1440, 60 fps, HEVC HDR, 42 Mbit/s", Now("pq"));
+            Assert.Equal("Now: 2560 x 1440, 60 fps, HEVC, 42 Mbit/s", Now(""));
+            page.Run("coded = 'H264'");
+            Assert.Equal("Now: 2560 x 1440, 60 fps, H.264, 42 Mbit/s", Now("pq"));
+            Assert.Equal((3, 0), ((int)page.Number("made"), (int)page.Number("open")));
         }
 
         // ─────────────────────────────────────────────
@@ -1234,6 +1897,50 @@ namespace PadForge.Tests
             Assert.Matches(@"scale\(1\.11\d+\)$", page.Text("nodes.picture.style.transform"));
         }
 
+        /// <summary>On a far way a finger that moves says so 30 to 60 times a
+        /// second, with its newest place. Where it comes down and goes up is said
+        /// at once, and what waits goes in front of that. On a near way each move
+        /// goes at once.</summary>
+        [Theory]
+        [InlineData(0, "[[1,36044,26214],[1,39321,26214],[1,42598,26214]]", "[]")]
+        [InlineData(59, "[[1,36044,26214],[1,39321,26214],[1,42598,26214]]", "[]")]
+        [InlineData(90, "[[1,36044,26214]]", "[[1,42598,26214]]")]
+        [InlineData(600, "[[1,36044,26214]]", "[[1,42598,26214]]")]
+        public void OnAFarWay_AFingerSaysLess(int roundTrip, string first, string then)
+        {
+            var page = Playing(new Page(width: 800, height: 450), input: true).Run($"trip = {roundTrip}").Second(60, 60, times: 2);
+            page.Finger("touchstart", (1, 400, 180)).Run("advance(40)");
+            Assert.Equal("[[0,32768,26214]]", page.Said());
+            page.Finger("touchmove", (1, 440, 180)).Run("advance(1)").Finger("touchmove", (1, 480, 180)).Run("advance(1)").Finger("touchmove", (1, 520, 180));
+            Assert.Equal(first, page.Said());
+            page.Run($"advance({Math.Max(0, Math.Min(roundTrip / 6, 33) - 3)})");
+            Assert.Equal("[]", page.Said());
+            page.Run("advance(2)");
+            Assert.Equal(then, page.Said());
+
+            page.Finger("touchmove", (1, 560, 180)).Finger("touchend", (1, 560, 180));
+            Assert.Equal("[[1,45875,26214],[2,45875,26214]]", page.Said());
+            page.Run("advance(200)");
+            Assert.Equal("[]", page.Said());
+        }
+
+        /// <summary>Only the way that the picture takes counts. Firefox tells all
+        /// that it tried, in any order, and a second network may be far slower. One
+        /// without an entry for the transport marks the way it has picked.</summary>
+        [Theory]
+        [InlineData("[['P2', far], ['P1', pair], ['P3', far], ['T1', { type: 'transport', selectedCandidatePairId: 'P1' }]]", 20, 3)]
+        [InlineData("[['T1', { type: 'transport', selectedCandidatePairId: 'P1' }], ['P1', pair], ['P2', far]]", 20, 3)]
+        [InlineData("[['P2', far], ['P1', Object.assign({ selected: true }, pair)], ['P3', Object.assign({ selected: false }, far)]]", 20, 3)]
+        [InlineData("[['P2', far], ['P1', pair], ['T1', { type: 'transport', selectedCandidatePairId: 'P2' }]]", 20, 1)]
+        public void TheWayThePictureTakes_IsTheOneThatCounts(string ways, int trip, int said)
+        {
+            var page = Playing(new Page(width: 800, height: 450), input: true)
+                .Run("ways = function (pair) { var far = { type: 'candidate-pair', currentRoundTripTime: 0.6 }; return " + ways + $"; }}; trip = {trip}").Second(60, 60, times: 2);
+            page.Finger("touchstart", (1, 400, 180)).Run("advance(40)").Said();
+            page.Finger("touchmove", (1, 440, 180)).Run("advance(1)").Finger("touchmove", (1, 480, 180)).Run("advance(1)").Finger("touchmove", (1, 520, 180));
+            Assert.Equal(said, page.Read("sockets[0].sent").GetArrayLength());
+        }
+
         /// <summary>A device the user did not let control this PC sends no
         /// touches. Its page says once, after a tap, where that can be turned
         /// on: in this PC's list where it has the device, which it has of a
@@ -1369,6 +2076,21 @@ namespace PadForge.Tests
                 page = AComputer().Run("mouse('pointerdown', 0, 0, 1); sockets[0].sent = []; " + end + "; advance(1000)");
                 Assert.Equal((end, "letGo", 0), (end, page.Text("sockets[0].sent[0].type"), page.Number("sockets[0].sent.filter(function (m) { return m.type === 'hold'; }).length")));
             }
+        }
+
+        /// <summary>On a far way a mouse in a game and its wheel say how far they
+        /// went since the last word, and nothing of it is lost. A click takes that
+        /// along.</summary>
+        [Fact]
+        public void OnAFarWay_TheWayOfTheMouseAddsUp()
+        {
+            var page = AComputer().Run("mouse('pointermove', 9, 9, 0)").Hear("""{"type":"pointer","shown":false}""")
+                .Run("advance(200); mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0); fire(nodes.picture, 'click'); trip = 600").Second(60, 60);
+            page.Run("sockets[0].sent = []; function by(x, y) { fire(nodes.picture, 'pointerrawupdate', { pointerType: 'mouse', clientX: 9, clientY: 9, buttons: 0, movementX: x, movementY: y }); advance(5); }");
+            page.Run("by(3, 1); by(4, -2); by(5, 0); by(6, 7); advance(60)");
+            Assert.Equal("""[{"type":"mouse","dx":3,"dy":1},{"type":"mouse","dx":15,"dy":5}]""", page.Json("sockets[0].sent.splice(0)"));
+            page.Run("by(1, 1); by(2, 2); by(3, 3); mouse('pointerdown', 9, 9, 1)");
+            Assert.Equal("""[{"type":"mouse","dx":1,"dy":1},{"type":"mouse","dx":5,"dy":5},{"type":"button","button":0,"on":true}]""", page.Json("sockets[0].sent.splice(0)"));
         }
 
         /// <summary>A game hides the PC's pointer, and a click locks the mouse
@@ -1776,6 +2498,30 @@ namespace PadForge.Tests
             Assert.InRange(Pull(0.99), 1, 2000);
         }
 
+        /// <summary>On a far way a stick says its two axes together 30 to 60 times
+        /// a second. That it leaves the middle or gets back there is said at once,
+        /// and so is a trigger's tap, however short it is.</summary>
+        [Fact]
+        public void OnAFarWay_AStickSaysLess()
+        {
+            const string Sent = "sockets[1].sent.splice(0).map(function (m) { return m.code + ':' + Math.round(m.value / 655.35); }).join(' ')";
+            var page = Playing(pad: "d1").Run("trip = 600; emit(1, 'message', { type: 'ping', n: 1, l: 0, r: 0 })").Second(60, 60).Run("sockets[1].sent = []");
+            page.Touch(RightStick, "touchstart", 0.6, 0.4);
+            Assert.Equal("3:60 4:40", page.Text(Sent));
+            page.Touch(RightStick, "touchmove", 0.7, 0.4).Run("advance(10)").Touch(RightStick, "touchmove", 0.7, 0.3).Run("advance(10)").Touch(RightStick, "touchmove", 0.7, 0.2);
+            Assert.Equal("", page.Text(Sent));
+            page.Run("advance(14)");
+            Assert.Equal("3:70 4:20", page.Text(Sent));
+            page.Touch(RightStick, "touchmove", 0.8, 0.5).Touch(RightStick, "touchend", 0.8, 0.5);
+            Assert.Equal("3:80 4:50 3:50 4:50", page.Text(Sent));
+            page.Touch(RT, "touchstart", 0.5, 0.1).Touch(RT, "touchend", 0.5, 0.1).Run("advance(100)");
+            Assert.Equal("5:100 5:0", page.Text(Sent));
+
+            // The picture is over and the pad plays on. Nothing measures the way then, and the phone may be at home.
+            page.Click("playButton").Touch(RightStick, "touchstart", 0.6, 0.4).Touch(RightStick, "touchmove", 0.7, 0.4).Touch(RightStick, "touchmove", 0.8, 0.4);
+            Assert.Equal(("idle", "3:60 4:40 3:70 4:40 3:80 4:40"), (page.Card.State, page.Text(Sent)));
+        }
+
         /// <summary>The standard pad's small buttons carry signs, and the
         /// others their letters.</summary>
         [Fact]
@@ -1799,9 +2545,75 @@ namespace PadForge.Tests
             Assert.Contains("height: " + size.Groups[2].Value + "px;", rule);
             Assert.Contains($"id=\"pointer\" type=\"range\" min=\"{RemotePlayView.LeastPointer}\" max=\"{RemotePlayView.MostPointer}\"", Html);
             Assert.Contains($"id=\"opacity\" type=\"range\" min=\"{RemotePlayView.LeastOpacity * 100}\" max=\"{RemotePlayView.MostOpacity * 100}\"", Html);
-            Assert.Equal(Enum.GetNames<RemotePlayQuality>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("quality").OrderBy(v => v));
+            Assert.Equal(Enum.GetNames<RemotePlayQuality>().Select(n => n.ToLowerInvariant()).Append("custom").OrderBy(n => n), Values("quality").OrderBy(v => v));
             Assert.Equal(Enum.GetNames<RemotePlayFit>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("fit").OrderBy(v => v));
             Assert.Equal(Enum.GetNames<RemotePlayTouch>().Select(n => n.ToLowerInvariant()).OrderBy(n => n), Values("touch").OrderBy(v => v));
+        }
+
+        /// <summary>Safari draws a file field's own button at its full size,
+        /// however small the field is made. One that nobody sees takes no click,
+        /// so that the button beside it gets its own.</summary>
+        [Fact]
+        public void AFileFieldNobodySees_TakesNoClick()
+        {
+            var fields = new[] { "answer.html", "controller.html", "custom.html", "display.html", "gamepad.html", "index.html", "menus.html", "play.html", "touchpad.html" }
+                .Select(file => Web(file)).SelectMany(page => Regex.Matches(page, "<input id=\"([^\"]+)\" type=\"file\"").Select(m => Regex.Match(page, "#" + m.Groups[1].Value + @" \{[^}]*\}").Value)).ToArray();
+            Assert.NotEmpty(fields);
+            Assert.All(fields, rule => Assert.Contains("pointer-events: none;", rule));
+        }
+
+        /// <summary>One of Windows' contrast themes makes every fill the window's
+        /// color. What only a fill or a color says to be picked, on or held has the
+        /// theme's own colors there, and none of the page's is left on it. So it is
+        /// on each of the web controller's pages.</summary>
+        [Theory]
+        [InlineData("play.html", ".seg button[aria-checked=\"true\"]", "#pad .w-slider .fill")]  // how far a trigger is pulled
+        [InlineData("pad_widgets.css", ".w-button.pressed", ".w-slider .fill")]
+        [InlineData("padforge.css", ".pf-chip.on", ".pf-chip.on")]
+        [InlineData("index.html", ".lay[aria-pressed=\"true\"]", ".lay")]
+        [InlineData("answer.html", ".go:active", ".no:active")]                                  // what a finger or the mouse is on
+        [InlineData("custom.html", "#toolbar button:active", "#toolbar button:active")]
+        [InlineData("menus.html", ".tile.down", ".tile.on::after")]
+        [InlineData("touchpad.html", ".click-button.active", ".click-button.active")]
+        public void WhatIsPicked_ShowsUnderAContrastTheme(string file, string one, string other)
+        {
+            string style = file.EndsWith(".css") ? Web("css", file) : Web(file);
+            if (file.EndsWith(".html")) style = style[style.IndexOf("<style>", StringComparison.Ordinal)..style.IndexOf("</style>", StringComparison.Ordinal)];
+            // The theme's rules, which stand last in the file or end with the brace that closes them.
+            string[] parts = Regex.Replace(style, @"/\*.*?\*/", "", RegexOptions.Singleline).Split("@media (forced-colors: active)");
+            Assert.Equal(2, parts.Length);
+            int end = Regex.Match(parts[1], @"\}\s*\}").Index;
+            (string rest, string themes) = (parts[0] + parts[1][(end + 1)..], parts[1][..end]);
+            Assert.DoesNotContain("var(", themes);
+            var theme = Colors(themes + "}", "");
+            var picked = Colors(rest, "var(").Where(c => Regex.IsMatch(c.Key, @"\[aria-(checked|pressed|selected|current)=""true""\]|\.(kept|pressed|on|down|active)\b|:active")).ToArray();
+            Assert.Contains(one, picked.Select(c => c.Key));
+            Assert.Empty(picked.SelectMany(c => c.Except(theme[c.Key]).Select(what => c.Key + " keeps the page's " + what)));
+            Assert.Contains(other, theme.Select(c => c.Key));
+
+            // What each part of the page is colored in, by the rules whose value has a word in it.
+            static ILookup<string, string> Colors(string css, string word) => Regex.Matches(css, @"([^{};]+)\{([^{}]*)\}")
+                .SelectMany(rule => rule.Groups[1].Value.Split(',').SelectMany(part => rule.Groups[2].Value.Split(';')
+                    .Select(line => line.Split(':', 2)).Where(line => line.Length == 2 && line[1].Contains(word))
+                    .Select(line => (Part: part.Trim(), What: Regex.Replace(line[0].Trim(), "-color$", "")))))
+                .ToLookup(c => c.Part, c => c.What);
+        }
+
+        /// <summary>The ring around what the Tab key reached has the color of the
+        /// theme's words there, also on a part that keeps colors of its own. No page
+        /// says with such a ring what is picked, or a picked one would look the same
+        /// with the focus and without it.</summary>
+        [Fact]
+        public void TheFocusRing_ShowsUnderAContrastTheme()
+        {
+            static string Theme(string style) => Regex.Match(style, @"@media \(forced-colors: active\) \{.*?\}\s*\}", RegexOptions.Singleline).Value;
+            Assert.Contains(":root { --focus: CanvasText; }", Theme(Web("css", "padforge.css")));
+            foreach (string page in new[] { "play.html", "index.html", "custom.html", "answer.html", "menus.html", "touchpad.html" })
+            {
+                Assert.Contains("href=\"/css/padforge.css\"", Web(page));
+                Assert.NotEqual("", Theme(Web(page)));
+                Assert.DoesNotContain("outline:", Theme(Web(page)));
+            }
         }
 
         // ─────────────────────────────────────────────
@@ -1881,6 +2693,12 @@ namespace PadForge.Tests
             public Page Click(string id) => Run($"if (nodes.{id}.disabled) throw new Error('{id} is disabled'); fire(nodes.{id}, 'click')");
             public Page Pick(string group, string value)
                 => Run($"nodes.{group}.children.forEach(function (b) {{ if (b.attributes['data-value'] === '{value}') fire(b, 'click'); }})");
+
+            /// <summary>Picks a value that one of the menu's lists
+            /// offers.</summary>
+            public Page Choose(string list, string value)
+                => Run($"(function (list, value) {{ if (!list.children.some(function (o) {{ return o.value === value; }})) throw new Error('not in the list'); "
+                    + $"list.value = value; fire(list, 'change'); }})(nodes.{list}, {JsonSerializer.Serialize(value)})");
 
             /// <summary>A finger on a control of the pad, at shares of its
             /// width and height.</summary>
@@ -2006,6 +2824,9 @@ namespace PadForge.Tests
             // makes an empty one, ahead of time.
             var SDP = "v=0\r\nm=video 9 UDP/TLS/RTP/SAVPF 102\r\na=rtpmap:102 H264/90000\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=fmtp:111 minptime=10;useinbandfec=1\r\n";
             var peers = [], refuses = "", coded = "H264";      // coded: what the PC's stream is in, as far as the browser names it
+            var trip = 0;                                      // the round trip to the PC in milliseconds, 0 where the browser does not say it
+            // What a browser's report has of the ways to the PC that it found, and of the one in use.
+            var ways = function (pair) { return [["P1", pair], ["T1", { type: "transport", selectedCandidatePairId: "P1" }]]; };
             // A phone names its screen as it is held upright.
             var screen = { width: Math.min(WIDTH, HEIGHT), height: Math.max(WIDTH, HEIGHT) };
             window.devicePixelRatio = 3;
@@ -2016,10 +2837,10 @@ namespace PadForge.Tests
                 this.closed = false;
                 this.connectionState = "new";
                 this.line = { state: "new", onstatechange: null };
-                this.counts = { framesReceived: 0, framesDecoded: 0, nackCount: 0, packetsLost: 0 };
+                this.counts = { framesReceived: 0, framesDecoded: 0, nackCount: 0, packetsLost: 0, bytesReceived: 0, headerBytesReceived: 0 };
             }
             RTCPeerConnection.prototype = {
-                addTransceiver: function (kind, how) { if (!this.takes.length) peers.push(this); this.takes.push(kind + " " + how.direction); },
+                addTransceiver: function (kind, how) { if (!this.takes.length) peers.push(this); this.takes.push(kind + " " + how.direction); var it = this; return { setCodecPreferences: function (order) { it.order = order; } }; },
                 createOffer: function () { return Promise.resolve({ type: "offer", sdp: SDP }); },
                 setLocalDescription: function (offer) { this.localDescription = offer; return Promise.resolve(); },
                 setRemoteDescription: function (answer) {
@@ -2032,7 +2853,8 @@ namespace PadForge.Tests
                     var counts = this.counts;
                     return [{ transport: this.line, getStats: function () {
                         return Promise.resolve(new Map([["C1", { type: "codec", mimeType: "video/" + coded }],
-                            ["I1", Object.assign({ type: "inbound-rtp", timestamp: clock, codecId: coded ? "C1" : undefined }, counts)]]));
+                            ["I1", Object.assign({ type: "inbound-rtp", timestamp: clock, codecId: coded ? "C1" : undefined }, counts)]]
+                            .concat(ways({ type: "candidate-pair", currentRoundTripTime: trip ? trip / 1000 : undefined }))));
                     } }];
                 },
                 close: function () { this.closed = true; this.line.state = "closed"; }

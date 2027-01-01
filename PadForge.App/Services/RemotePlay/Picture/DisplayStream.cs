@@ -122,14 +122,16 @@ namespace PadForge.Services.RemotePlay.Picture
             foreach (var viewer in _now) due = Math.Min(due, viewer.Due);
             _wait.Until(due);
             long now = MediaClock.Now;
-            int wait = LongestLook;
+            int wait = LongestLook, quickest = 0;
             foreach (var viewer in _now)
             {
+                quickest = Math.Max(quickest, viewer.Fps);
                 if (viewer.Starting) wait = Math.Min(wait, LookWhileStarting);
                 long need = pictures.HasPicture ? viewer.Need(_change) : long.MaxValue;
                 if (need < now + LongestLook * MediaClock.Millisecond)
                     wait = Math.Min(wait, (int)Math.Max(0, (need - now + MediaClock.Millisecond - 1) / MediaClock.Millisecond));
             }
+            pictures.Fps = quickest;
             if (pictures.Look(wait)) _change++;
             if (pictures.Opened)
             {

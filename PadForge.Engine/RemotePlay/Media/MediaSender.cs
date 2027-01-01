@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+
 namespace PadForge.Engine.RemotePlay.Media;
 
 /// <summary>
@@ -19,12 +21,28 @@ public sealed class MediaSender : IDisposable
     /// control takes repairs out of the picture's share. Selkies does the same (crates/selkies-rtc/src/rtp/sender.rs).
     /// </summary>
     private const int RepairCopies = 2;
+    /// <summary>A packet that goes twice from the start (<see cref="RateControl.Copies"/>) goes again after this time. What took the first one,
+    /// like a radio that was gone for a moment, is mostly over by then. A packet of sound goes sooner, because it is needed sooner.</summary>
+    private const long CopyAfter = 30 * MediaClock.Millisecond, SoundCopyAfter = 20 * MediaClock.Millisecond;
+    /// <summary>Bytes on the wire that tell how fast a far way is. A first picture with fewer goes again until there are so many.</summary>
+    private const int Telling = 13_500;
+    /// <summary>Seconds of repairs that may wait. A new key picture is there sooner than more of them.</summary>
+    private const double MostRepairs = 0.5;
+    /// <summary>Below this rate the picture has better use for the bits of the full sound. Above the other one for so long it goes back to that.</summary>
+    private const int ThinBelow = 700_000, FullAbove = 1_500_000;
+    /// <summary>A line that carries less than this, the sound included, sends no packet of sound twice. The picture needs the bits more.</summary>
+    private const int SoundTwiceFrom = 300_000;
+    private const long FullAfter = 5 * MediaClock.Second;
     /// <summary>
     /// Between two sender reports. The 5 s of RFC 3550 6.2 are the usual least time, and RFC 4585 3.4 drops it for
     /// sessions with feedback. On a still screen without sound the reports are all that is sent, and a viewer that
     /// hears nothing for a second takes the way for broken.
     /// </summary>
     private const long ReportInterval = MediaClock.Second / 4;
+    /// <summary>So many packets get a number until a report comes. Then only every second one does, after as many again only every fourth, and so
+    /// on. A short report holds the numbers of 8,000 packets that way. At 1.5 Gbit/s so many leave in the 50 ms between a browser's
+    /// reports.</summary>
+    private const int Numbers = 256;
 
     private readonly IRtpPath _path;
     private readonly MediaPlan _plan;
@@ -34,25 +52,38 @@ public sealed class MediaSender : IDisposable
     private readonly MediaWait _wait = new();
     private readonly object _gate = new();
     private readonly byte[] _packet;
-    private long _nextReport, _lastKeyFrame = long.MinValue / 2, _roundTrip;
+    private readonly Queue<(long Due, ushort Sequence)> _copies = new();
+    private readonly Queue<(long Due, byte[] Packet)> _soundCopies = new();
+    private long _nextReport, _lastKeyFrame = long.MinValue / 2, _roundTrip, _fullSince;
     private uint _audioTimestamp;
-    private ushort _running;
-    private bool _audioRuns, _started;
+    private int _told;
+    private ushort _running, _firstPacket;
+    private int _numbered, _unnumbered;                                // since the last report, and since the last number
+    private bool _audioRuns, _started, _hears, _thinForNow, _pictureGoesOn;
+    private SoundKind _thin = SoundKind.Thin;
+    /// <summary>The most channels that the viewer plays, and how many the PC's sound has.</summary>
+    private int _plays = RtpOpus.Channels, _has = RtpOpus.Channels;
     private volatile bool _ended;
 
     /// <summary>The viewer needs a key frame. Called on the carrier's thread.</summary>
     public Action KeyFrameWanted;
+    /// <summary>For tests, whose networks have a clock of their own.</summary>
+    internal Func<long> Clock = () => MediaClock.Now;
 
     public RateControl Rate { get; }
 
-    /// <summary>Seconds of picture that still wait to leave.</summary>
-    public double Waiting => _line.Seconds;
+    /// <summary>Seconds for which a new picture would only wait, here or in a long queue on the way.</summary>
+    public double Waiting => _line.Seconds + Rate.Drains(Clock());
+
+    /// <summary>How the sound goes there now.</summary>
+    public SoundKind Sound { get; private set; }
 
     public MediaSender(IRtpPath path, MediaPlan plan, RateControl rate)
     {
         _path = path;
         _plan = plan;
         Rate = rate;
+        Rate.Sound = 0;                                                // until somebody hears it
         _packet = new byte[path.MaxPacket + IRtpPath.Tail];
         _line = new PacketLine(rate, _packet.Length, Leave);
         _video = new RtpStream(plan.VideoSsrc, 90000, plan.VideoExtensions);
@@ -61,8 +92,10 @@ public sealed class MediaSender : IDisposable
     }
 
     /// <summary>Starts the thread that sends what waits in the line, and the reports.</summary>
-    public void Start()
+    /// <param name="way">How long the way takes there and back, as far as the handshake showed it, or 0.</param>
+    public void Start(long way = 0)
     {
+        if (way > 0) Rate.Expect(way);
         _started = true;
         new Thread(Run) { IsBackground = true, Name = "Remote Play sending", Priority = ThreadPriority.AboveNormal }.Start();
     }
@@ -71,7 +104,7 @@ public sealed class MediaSender : IDisposable
     {
         while (!_ended)
         {
-            try { _wait.Until(Pump(MediaClock.Now)); }
+            try { _wait.Until(Pump(Clock())); }
             catch (Exception e)
             {
                 SdlDiagLog.WriteLine("REMOTE PLAY sending: " + e);
@@ -85,13 +118,42 @@ public sealed class MediaSender : IDisposable
     internal long Pump(long now)
     {
         Report(now);
-        return Math.Min(_line.Send(now), _nextReport);
+        SendCopies(now);
+        long next = Math.Min(_line.Send(now), _nextReport);
+        lock (_gate)
+        {
+            if (_copies.TryPeek(out var copy)) next = Math.Min(next, copy.Due);
+            if (_soundCopies.TryPeek(out var sound)) next = Math.Min(next, sound.Due);
+        }
+        return next;
+    }
+
+    /// <summary>Sends the packets again that are due for it. One that the receiver asked for meanwhile went already. And when both got lost, the
+    /// receiver asks before it can know of this one, so its request is not taken for answered.</summary>
+    private void SendCopies(long now)
+    {
+        lock (_gate)
+        {
+            while (_copies.TryPeek(out var copy) && copy.Due <= now)
+            {
+                _copies.Dequeue();
+                if (!_history.IsAnswered(copy.Sequence) && _history.TryFind(copy.Sequence, out var packet)) Repeat(copy.Sequence, packet, 1, false);
+            }
+            while (_soundCopies.TryPeek(out var sound) && sound.Due <= now)
+            {
+                _soundCopies.Dequeue();
+                sound.Packet.CopyTo(_packet, 0);
+                _path.SendRtp(_packet, sound.Packet.Length);           // the same bytes under the same number, as in Repeat
+            }
+        }
     }
 
     /// <summary>Puts one encoded picture in the line. The time is the moment it was on the PC's screen.</summary>
     /// <param name="codec">How it is encoded. HEVC goes only to a receiver whose plan has a type for it, and one that
     /// takes the place of the other begins with a key frame.</param>
-    public void SendVideo(ReadOnlySpan<byte> picture, long time, PictureCodec codec = PictureCodec.H264)
+    /// <param name="once">It shows nothing new, it only makes the last picture sharper. So its packets go once also where others go twice:
+    /// nobody sees that one came a round trip later.</param>
+    public void SendVideo(ReadOnlySpan<byte> picture, long time, PictureCodec codec = PictureCodec.H264, bool once = false)
     {
         bool hevc = codec == PictureCodec.Hevc;
         int type = hevc ? _plan.Hevc : _plan.Video;
@@ -101,27 +163,117 @@ public sealed class MediaSender : IDisposable
         RtpPayload send = (payload, last) =>
         {
             byte[] packet = _line.Rent();
-            lock (_gate) _line.Add(packet, _video.Write(packet, type, payload, last, timestamp), _video, false);
+            lock (_gate) _line.Add(packet, _video.Write(packet, type, payload, last, timestamp), _video, false, once);
         };
         if (hevc) RtpH265.Split(picture, most, send); else RtpH264.Split(picture, most, send);
         _wait.Wake();
     }
 
-    /// <summary>Sends one Opus packet, past the line. The time is the moment its first sample was heard on the PC.</summary>
-    public void SendAudio(ReadOnlyMemory<byte> opus, long time)
+    /// <summary>Whether the viewer hears the PC's sound now. It is said again when the viewer plays another number of channels. The same words
+    /// change nothing.</summary>
+    /// <param name="thin">The kind it takes on a thin line.</param>
+    /// <param name="channels">The most channels it plays.</param>
+    public void Hears(bool on, SoundKind thin = SoundKind.Thin, int channels = RtpOpus.Channels)
     {
-        if (_audio == null) return;
         lock (_gate)
         {
-            // Timestamps count samples. After a pause or a jump of more than 20 ms, they catch up with the clock.
+            if (on && _hears && (thin, channels) == (_thin, _plays)) return;
+            bool isThin = on && _hears ? Sound == _thin : (_thinForNow = on && Rate.Guesses) || Rate.Target < ThinBelow;
+            (_hears, _thin, _plays) = (on, thin, channels);
+            Take(isThin ? thin : on ? Best : SoundKind.Full);
+        }
+    }
+
+    /// <summary>The kind it takes now of a sound with so many channels.</summary>
+    public SoundKind SoundOf(int channels)
+    {
+        lock (_gate)
+        {
+            if (channels != _has)
+            {
+                _has = channels;
+                if (Sound != _thin) Take(Best);
+            }
+            return Sound;
+        }
+    }
+
+    /// <summary>Sends one Opus packet, past the line. The time is the moment its first sample was heard on the PC.</summary>
+    /// <param name="samples">How many samples of each channel it has.</param>
+    /// <param name="channels">2, 6 or 8. More than two go only to a receiver whose plan has a type for them.</param>
+    public void SendAudio(ReadOnlyMemory<byte> opus, long time, int samples = RtpOpus.FrameSamples, int channels = RtpOpus.Channels)
+    {
+        int type = channels switch { 6 => _plan.Audio51, 8 => _plan.Audio71, _ => _plan.Audio };
+        if (_audio == null || type < 0) return;
+        lock (_gate)
+        {
+            // Timestamps count samples. After a pause or a jump of more than 20 ms, they catch up with the clock. Each packet begins where the
+            // last one ended, also one of another kind. The clock is late now and then, and that is no reason to leave one out.
             uint expected = _audio.Timestamp(time);
             if (!_audioRuns || Math.Abs((int)(expected - _audioTimestamp)) > 2 * RtpOpus.FrameSamples) _audioTimestamp = expected;
             _audioRuns = true;
             _audio.Anchor(time, _audioTimestamp);
-            int length = _audio.Write(_packet, _plan.Audio, opus.Span, false, _audioTimestamp);
-            _audioTimestamp += RtpOpus.FrameSamples;
+            int length = _audio.Write(_packet, type, opus.Span, false, _audioTimestamp);
+            _audioTimestamp += (uint)samples;
             Leave(_packet, length, _audio);
+            if (_soundCopies.Count > 0) _wait.Wake();
+            ChooseSound(Clock());
         }
+    }
+
+    /// <summary>The full sound or the thin one. A thin line gets the full one back once it has carried enough for five seconds, and a far way that
+    /// has just shown how fast it is at once. Where more than two channels are too much, it is stereo as long as that leaves the picture
+    /// enough.</summary>
+    private void ChooseSound(long now)
+    {
+        if (!_hears) return;
+        int target = Rate.Target;
+        var sound = Sound;
+        if (_thinForNow)
+        {
+            if (Rate.Guesses) return;
+            _thinForNow = false;
+            sound = target < FullAbove ? _thin : Best;
+        }
+        else if (sound != _thin && target < ThinBelow)
+            sound = sound == SoundKind.Full || target + Rate.Sound - Share(SoundKind.Full) < ThinBelow ? _thin : SoundKind.Full;
+        if (target < FullAbove || sound == Best) _fullSince = now;
+        else if (now - _fullSince > FullAfter) sound = Best;
+        Take(sound);
+    }
+
+    /// <summary>The fullest kind for a line that is not thin: of what the PC plays as many channels as the viewer plays. More than two come once the
+    /// picture has enough beside them.</summary>
+    private SoundKind Best
+    {
+        get
+        {
+            var most = Math.Min(_plays, _has) switch
+            {
+                >= 8 when _plan.Audio71 >= 0 => SoundKind.Surround71,
+                >= 6 when _plan.Audio51 >= 0 => SoundKind.Surround51,
+                _ => SoundKind.Full,
+            };
+            bool has = RtpOpus.ChannelsOf(Sound) > RtpOpus.Channels;
+            return has || Rate.Target + Rate.Sound - Share(most) >= FullAbove ? most : SoundKind.Full;
+        }
+    }
+
+    private bool SoundGoesTwice => Rate.Copies && Rate.Carries + Rate.Sound >= SoundTwiceFrom;
+
+    /// <summary>What a kind takes out of the rate: the bits of its packets without what the network puts around them.</summary>
+    private int Share(SoundKind kind) => (SoundGoesTwice ? 2 : 1) * kind switch
+    {
+        SoundKind.Full => 150_000, SoundKind.Thin => 30_000, SoundKind.ThinJoined => 40_000, SoundKind.ThinSingle => 50_000,
+        SoundKind.Surround51 => 345_000, _ => 480_000,
+    };
+
+    /// <summary>Takes that sound, and its share out of the rate.</summary>
+    private void Take(SoundKind sound)
+    {
+        Sound = sound;
+        int share = _hears ? Share(sound) : 0;
+        if (Rate.Sound != share) Rate.Sound = share;
     }
 
     /// <summary>
@@ -130,30 +282,78 @@ public sealed class MediaSender : IDisposable
     /// earlier copy would hold another number than the packet that went out, and without a repair stream one sequence
     /// number would then carry two texts, which AES-GCM must never do.
     /// </summary>
-    private void Leave(byte[] packet, int length, RtpStream stream)
+    private void Leave(byte[] packet, int length, RtpStream stream, bool once = false)
     {
         lock (_gate)
         {
+            long now = Clock();
             // Firefox takes the number on the picture alone. A packet without it is never reported, so it does not count.
             if (stream.Numbered)
             {
-                stream.Number(packet, _running);
-                Rate.OnSent(_running++, length, stream == _repair, MediaClock.Now);
+                ushort? number = GetsNumber(stream == _video, (packet[1] & 0x80) != 0) ? _running++ : null;
+                stream.Number(packet, number);
+                Rate.OnSent(number, length, stream == _repair, now);
             }
-            if (stream == _video) _history.Keep(packet.AsSpan(0, length));
+            if (stream == _video)
+            {
+                ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(2));
+                _history.Keep(packet.AsSpan(0, length), now, _roundTrip);
+                if (Rate.Copies && !once && RepairOf(packet) >= 0) _copies.Enqueue((now + CopyAfter, sequence));
+                if (_told < Telling) Tell(sequence, length, (packet[1] & 0x80) != 0);
+            }
+            else if (stream == _repair) _history.Went(RtpStream.Repaired(packet), now);
+            else if (SoundGoesTwice) _soundCopies.Enqueue((now + SoundCopyAfter, packet.AsSpan(0, length).ToArray()));
             _path.SendRtp(packet, length);
         }
+    }
+
+    /// <summary>Whether the receiver is to report this packet. Where its reports are short, a packet stands for those without a number in front of
+    /// it. The first one of a picture always has its own, because it tells of a queue, and so has the last one, and each of the few that find out
+    /// whether the way there is open again.</summary>
+    private bool GetsNumber(bool picture, bool last)
+    {
+        bool edge = picture && (last || !_pictureGoesOn);
+        if (picture) _pictureGoesOn = !last;
+        if (_path.ReportsAreShort && !edge && !Rate.Unheard && ++_unnumbered < 1 << Math.Min(_numbered / Numbers, 12)) return false;
+        _unnumbered = 0;
+        _numbered++;
+        return true;
+    }
+
+    /// <summary>Counts the bytes of the first picture. When it has too few of them to show how fast a far way is, its packets go again behind it,
+    /// all at once.</summary>
+    private void Tell(ushort sequence, int length, bool last)
+    {
+        if (_told == 0) _firstPacket = sequence;
+        _told += length + RateControl.Wrapping;
+        if (!last) return;
+        for (ushort s = _firstPacket; _told < Telling && Rate.Guesses; s = s == sequence ? _firstPacket : (ushort)(s + 1))
+        {
+            if (!_history.TryFind(s, out var packet) || RepairOf(packet) < 0) break;
+            Repeat(s, packet, 1, false);
+            _told += packet.Length + RateControl.Wrapping;
+        }
+        _told = Telling;
     }
 
     /// <summary>Takes one plain compound RTCP packet from the viewer.</summary>
     public void OnRtcp(ReadOnlySpan<byte> compound)
     {
-        long now = MediaClock.Now;
+        long now = Clock();
         var said = RtcpReader.Read(compound, now);
         foreach (long trip in said.RoundTrips) if (trip >= 0) _roundTrip = trip;
-        if (said.Arrivals.Count > 0) Rate.OnArrivals(said.Arrivals, now);
+        if (said.Arrivals.Count > 0)
+        {
+            lock (_gate) _numbered = 0;
+            Rate.OnArrivals(said.Arrivals, now);
+            _wait.Wake();                                              // the line may go faster now
+        }
         foreach (var (ssrc, sequence) in said.Lost) if (ssrc == _plan.VideoSsrc) Resend(sequence, now);
-        if (said.Lost.Count > 0) _wait.Wake();
+        if (said.Lost.Count > 0)
+        {
+            if (_line.SecondsAgain > MostRepairs) Restart(now);
+            _wait.Wake();
+        }
         if (said.KeyFrame && now - _lastKeyFrame >= KeyFrameInterval)
         {
             _lastKeyFrame = now;
@@ -165,22 +365,49 @@ public sealed class MediaSender : IDisposable
 
     private void Resend(ushort sequence, long now)
     {
+        long least = Rate.LeastTrip;
         lock (_gate)
         {
-            if (!_history.TryTake(sequence, now, _roundTrip, out var lost)) return;
-            int type = (lost[1] & 127) == _plan.Hevc ? _plan.HevcRepair : _plan.Repair;
-            for (int copies = RepairCopies; copies > 0; copies--)
-            {
-                if (type >= 0)
-                {
-                    byte[] packet = _line.Rent();
-                    _line.Add(packet, _repair.WriteRepair(packet, type, lost), _repair, true);
-                    continue;
-                }
-                lost.CopyTo(_packet);                                  // the same bytes under the same number, so nothing in it may be written again
-                _path.SendRtp(_packet, lost.Length);
-            }
+            if (!_history.TryTake(sequence, now, Math.Max(_roundTrip, least), out var lost, least * 3 / 4)) return;
+            // A far way that nobody knows yet may be a thin one, and most requests are for what is still on its way then.
+            Repeat(sequence, lost, RepairOf(lost) >= 0 && (Rate.Copies || Rate.Guesses) ? 1 : RepairCopies, true);
         }
+    }
+
+    /// <summary>The type of the repairs for that packet's codec, or -1 when the receiver has none.</summary>
+    private int RepairOf(ReadOnlySpan<byte> packet) => (packet[1] & 127) == _plan.Hevc ? _plan.HevcRepair : _plan.Repair;
+
+    /// <summary>Sends a packet that is in the history once more, or twice.</summary>
+    /// <param name="asked">The receiver asked for it.</param>
+    private void Repeat(ushort sequence, ReadOnlySpan<byte> sent, int copies, bool asked)
+    {
+        int type = RepairOf(sent);
+        for (; copies > 0; copies--)
+        {
+            if (type >= 0)
+            {
+                byte[] packet = _line.Rent();
+                _line.Add(packet, _repair.WriteRepair(packet, type, sent), _repair, true);
+                if (asked) _history.Waits(sequence);
+                continue;
+            }
+            sent.CopyTo(_packet);                                      // the same bytes under the same number, so nothing in it may be written again
+            _path.SendRtp(_packet, sent.Length);
+        }
+    }
+
+    /// <summary>More repairs wait than are worth it. Everything that waits is thrown away, and a new key picture goes on.</summary>
+    private void Restart(long now)
+    {
+        lock (_gate)
+        {
+            Rate.Skipped(_line.Clear());
+            _history.Clear();
+            _copies.Clear();
+            _pictureGoesOn = false;
+        }
+        _lastKeyFrame = now;
+        KeyFrameWanted?.Invoke();
     }
 
     private void Report(long now)

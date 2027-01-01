@@ -35,10 +35,6 @@ namespace PadForge.Services.RemotePlay
     /// </summary>
     internal sealed class RemotePlayStream : IRemotePlayStream
     {
-        /// <summary>Bits a second at the start, until the network has shown
-        /// what it carries.</summary>
-        private const int FirstRate = 8_000_000;
-
         private readonly object _gate = new();
         private readonly RemotePlayHost _host;
         private readonly MediaSender _sender;
@@ -73,7 +69,7 @@ namespace PadForge.Services.RemotePlay
             OutputCause? cause = null)
         {
             (_host, _hangUp, _profile, _room, _linked) = (host, hangUp, profile, room, linked);
-            _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
+            _sender = new MediaSender(path, plan, new RateControl(RateControl.FirstRate, RateControl.FirstRate));
             (_hears, _hevc) = (plan.Audio >= 0, plan.Hevc >= 0);
             Input = new RemotePlayInput(host.Touches, host.Desktop, cause: cause);
         }
@@ -84,13 +80,15 @@ namespace PadForge.Services.RemotePlay
         internal void Hear(byte[] packet) => _sender.OnRtcp(packet);
 
         /// <summary>The connection is up.</summary>
-        internal void Start()
+        /// <param name="way">How long the way takes there and back, as far as it
+        /// is known.</param>
+        internal void Start(long way = 0)
         {
             lock (_gate)
             {
                 if (_ended || _connected) return;
                 _connected = true;
-                _sender.Start();
+                _sender.Start(way);
                 _viewer?.Connected();
                 Listen();
             }
@@ -122,14 +120,16 @@ namespace PadForge.Services.RemotePlay
             {
                 _room = room.Rate > 0 ? room : room with { Rate = _room.Rate };
                 if (_view != null) Look();
+                Listen();
             }
         }
 
         /// <summary>Takes the PC's sound while the device wants it and somebody
-        /// is at its page.</summary>
+        /// is at its page, in as many channels as the device plays.</summary>
         private void Listen()
         {
             bool on = _hears && _connected && !_resting && !_ended && _view is { Sound: true };
+            if (on || _listens) _sender.Hears(on, !_linked ? SoundKind.Thin : _room.SoundFrames >= 4 ? SoundKind.ThinJoined : SoundKind.ThinSingle, _room.Channels);
             if (on == _listens) return;
             _listens = on;
             _host.Listen(_sender, on, _linked);

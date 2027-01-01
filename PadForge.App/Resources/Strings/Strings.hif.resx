@@ -3415,9 +3415,9 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>File se import karo…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Parametric EQ import karo</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq jon .txt download kara, uske choose karo. Yahi wala use karo: autoeq.app tumke ek file dewe hai, copy kare wala text nai.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Apne headphone se match kara correction ke khatir: autoeq.app kholo, apna model choose karo, Custom Parametric Eq choose karke download karo, phir File se import karo. Graphic Eq download me koi filter line nai hai aur uu import nai hoe.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Apne headphone se match kara correction ke khatir: autoeq.app kholo, apna model choose karo, Custom Parametric Eq choose karke download karo, phir File se import karo.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} se {0} band aur {1:0.#} dB preamp import kara.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Uu profile me koi filter line nai hai. AutoEq ke Graphic Eq export yahan nai padha jaae sake. Uske jagah Custom Parametric Eq wala download karo. Abhi wala EQ nai badla.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Uu profile me koi filter line nai hai. Abhi wala EQ nai badla.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Import kare ke kuch nai hai. Abhi wala EQ nai badla.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Uu file ke nai padhe sakis: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>clipboard</value></data>
@@ -5955,7 +5955,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions aur DependencyInjection.Abstractions, jon pe MCP C# SDK banaa hai, Microsoft ke banaawa.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play reference</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play kaise picture aur awaaz bheje hai, input lewe hai aur connect kare hai, Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) aur uske nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) aur ZeroTier (MPL-2.0) se padha. Khaali documentation, koi code saath me nai jaata hai.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play kaise picture aur awaaz bheje hai, input lewe hai aur connect kare hai, AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) aur uske nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) aur ZeroTier (MPL-2.0) se padha. Khaali documentation, koi code saath me nai jaata hai.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Har device ke keyboard aur mouse input. Khaali documentation, koi code saath nai aawe hai.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6846,13 +6846,29 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Awaaz</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Awaaz ke setting</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Channels</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>{0} ke setting</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Jab awaaz baje tab aur setting hian dekhai.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Headphone pe stereo ke khatir. Har channel ke thoda sa dusra channel me milaawe hai, jaise speaker ke awaaz dono kaan tak pahunche hai.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Awaaz ke ceiling ke neeche rakhe hai, jisse badhaawa band ke awaaz kharaab nai hoe.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Picture ke setting</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Full screen band karo</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Quality</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Sab se kam deri</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balance</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Sab se achchha picture</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Custom</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ii PC picture ke saath nai chale sakis, isliye {0} kam bheje hai. Pura picture fir se try kare ke liye ek quality chuno.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolution</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>FPS</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Apne se</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Abhi: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ii PC ke display abhi HDR nai dekhae hai.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} abhi HDR nai bheje hai. Uske display ke HDR dekhae ke chaahi, aur codec HEVC hoe ke chaahi.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Picture</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Pura</value></data>

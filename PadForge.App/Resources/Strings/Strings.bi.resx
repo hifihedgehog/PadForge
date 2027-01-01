@@ -5890,7 +5890,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, we MCP C# SDK i bildim antap long olgeta, blong Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ol referens blong Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Fasin we Remote Play i sendem pikja mo saon, i tekem input mo i konek, we PadForge i ridim long Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) mo nICEr blong hem (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) mo ZeroTier (MPL-2.0). Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Fasin we Remote Play i sendem pikja mo saon, i tekem input mo i konek, we PadForge i ridim long AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) mo nICEr blong hem (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) mo ZeroTier (MPL-2.0). Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Kiboad mo maos input blong evri divaes. Dokumentesen nomo, i no gat kod i stap insaed.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6624,13 +6624,29 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skrin {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Saon</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Seting blong saon</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Ol janel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Seting blong {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Sam moa seting bambae oli kamaot long ples ia taem saon i stap plei.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Blong stereo long hedfon. Hem i miksim smol saon blong wanwan janel i go long narawan, olsem we saon blong ol spika i kasem tufala sora.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Hem i holem saon i stap aninit long siling, blong mekem se wan band we i laod moa i no spolem saon.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Seting blong pikja</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Aot long fulskrin</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kwaliti</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Wet i smol moa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Long medel</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Beswan pikja</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Yu mekem</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ia i slo tumas blong folem, taswe {0} i sendem smol nomo long hem. Jusum wan kwaliti blong traem fulwan pikja bakegen.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolusen</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frem long wan seken</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitret (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Naoia: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Skrin blong PC ia i no soem HDR naoia.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} i no sendem HDR naoia. Skrin blong hem i mas soem HDR, mo kodek i mas HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skrin</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Pikja</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Fulwan</value></data>

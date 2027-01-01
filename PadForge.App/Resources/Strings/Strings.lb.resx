@@ -4508,7 +4508,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions an DependencyInjection.Abstractions, op deenen d'MCP C# SDK opbaut, vu Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenze fir Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wéi Remote Play d'Bild an den Toun schéckt, Agaben unhëlt an d'Verbindung opbaut, gelies aus Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a sengem nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) an ZeroTier (MPL-2.0). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wéi Remote Play d'Bild an den Toun schéckt, Agaben unhëlt an d'Verbindung opbaut, gelies aus AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) a sengem nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) an ZeroTier (MPL-2.0). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Tastatur- a Mausagab pro Apparat. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5401,10 +5401,10 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Aus Fichier importéieren…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Parametreschen EQ importéieren</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Wielt de .txt-Fichier, deen Dir vun AutoEq erofgelueden hutt. Dat ass de richtege Wee: autoeq.app gëtt Iech e Fichier amplaz vun Text zum Kopéieren.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Fir eng Korrektur, déi op Äre Kopfhörer ofgestëmmt ass: maacht autoeq.app op, wielt Äre Modell, wielt Custom Parametric Eq a luet en erof, dann „Aus Fichier importéieren“. Den Download Graphic Eq huet keng Filterzeilen a léisst sech net importéieren.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Fir eng Korrektur, déi op Äre Kopfhörer ofgestëmmt ass: maacht autoeq.app op, wielt Äre Modell, wielt Custom Parametric Eq a luet en erof, dann „Aus Fichier importéieren“.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} Bänner mat {1:0.#} dB Virverstäerkung aus {2} importéiert.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{0} Band mat {1:0.#} dB Virverstäerkung aus {2} importéiert.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Keng Filterzeilen an dësem Profil. De Graphic-Eq-Export vun AutoEq kann hei net gelies ginn. Luet amplaz dee vu Custom Parametric Eq erof. Den aktuellen EQ bleift onverännert.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Keng Filterzeilen an dësem Profil. Den aktuellen EQ bleift onverännert.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Näischt z'importéieren. Den aktuellen EQ bleift onverännert.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>De Fichier konnt net gelies ginn: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>der Zwëschenoflag</value></data>
@@ -7492,13 +7492,29 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Watch_Display_Format" xml:space="preserve"><value>Bildschierm {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Toun</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Lautstäerkt</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Tounastellungen</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanäl</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Astellunge fir {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Weider Astellungen erschéngen hei, wärend den Toun leeft.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Fir Stereo iwwer Kopfhörer. Mëscht e bësse vun all Kanal an deen aneren, sou wéi Lautsprecher béid Oueren erreechen.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Hält den Toun ënner der Grenz, sou datt e verstäerkt Band net verzerrt.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Bildastellungen</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Vollbild verloossen</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qualitéit</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mannst Verspéidung</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ausgeglach</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Bescht Bild</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Benotzerdefinéiert</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dëse PC ass net nokomm, dofir schéckt {0} him manner. Wielt eng Qualitéit, fir dat vollt Bild nach eng Kéier ze probéieren.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Opléisung</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Biller pro Sekonn</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatesch</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Elo: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>De Bildschierm vun dësem PC weist grad keen HDR un.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} schéckt grad keen HDR. Säi Bildschierm muss HDR uweisen, an de Codec muss HEVC sinn.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Bildschierm</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Bild</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ganz</value></data>

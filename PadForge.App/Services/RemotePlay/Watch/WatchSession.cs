@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Resources.Strings;
 using PadForge.ViewModels;
 
@@ -21,13 +22,17 @@ namespace PadForge.Services.RemotePlay.Watch
     /// yet.</param>
     public sealed record WatchPanel(string Title, string Line, string Button, bool Busy = false, bool Again = false, bool CanPress = true);
 
+    /// <summary>A picture that is on the screen, with its size in
+    /// pixels.</summary>
+    internal sealed record WatchShown(int Width, int Height, PictureCodec Codec);
+
     /// <summary>
     /// A linked PC that is watched from here, without the window that shows
     /// it: where the request stands, the words and the next step for that, and
     /// what the user picked for the picture. Everything runs on the interface's
     /// thread. A watch speaks on other threads, so what it says is posted.
     /// </summary>
-    public sealed class WatchSession : FiniteObservableObject
+    public sealed partial class WatchSession : FiniteObservableObject
     {
         /// <summary>This PC's window has one place at the other PC. A request
         /// after a crash takes the place of the one before.</summary>
@@ -42,12 +47,14 @@ namespace PadForge.Services.RemotePlay.Watch
         /// dropped.</summary>
         private static readonly TimeSpan GivesUp = TimeSpan.FromMinutes(2);
 
+        private static readonly TimeSpan Second = TimeSpan.FromSeconds(1);
+
         private const int MostDisplays = 16;
 
         private readonly Func<LinkWatch> _make;
         private readonly Action<Action> _post;
         private readonly TimeProvider _time;
-        private readonly ITimer _clock;
+        private readonly ITimer _clock, _counts;
 
         // The watch's threads read these three.
         private volatile LinkWatch _watch;
@@ -62,10 +69,20 @@ namespace PadForge.Services.RemotePlay.Watch
         private string _why;
         private bool _held, _input, _captured, _missed, _canControl;
         private int _volume;
-        private (string Id, int Width, int Height, bool Main)[] _displays = [];
+        private (string Id, int Width, int Height, int Rate, bool Main)[] _displays = [];
+        /// <summary>What the user can pick from for a picture made by hand. A list
+        /// stays as it is while its own row is used.</summary>
+        private int[] _lines = [], _frames = [], _kbit;
+        private int _hertz;
         private WatchPanel _panel;
-        private string _note;
+        private string _note, _nowLine;
         private WatchRoom _most = WatchRoom.All;
+        /// <summary>The other PC reads in the view what is picked by hand. It says
+        /// its own view with each answer, and a PadForge up to 7.1.1 has no word of
+        /// that in it.</summary>
+        private bool _readsPicks;
+        private bool _settingsShow;
+        private WatchFlow _flow;
 
         /// <summary>On <see cref="Now"/>'s clock: since when the state is what
         /// it is, when the connection dropped, and when the time ends that the
@@ -84,6 +101,9 @@ namespace PadForge.Services.RemotePlay.Watch
             Name = ShownText.Clean(name);
             (_view, _volume, _make, _post, _time) = (view, volume, make, post, time ?? TimeProvider.System);
             _clock = _time.CreateTimer(_ => _post(Refresh), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _counts = _time.CreateTimer(_ => _post(Count), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _kbit = PictureChoices.Kbit(view.Kbit);
+            TakeChoices();
             PanelCommand = new RelayCommand(() =>
             {
                 if (Panel is not { CanPress: true } panel) return;
@@ -140,6 +160,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             Drop();
             _clock.Dispose();
+            _counts.Dispose();
         }
 
         private void Drop()
@@ -190,6 +211,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     _input = IsOn(message, "input");
                     _until = type == "waiting" ? Now + TimeSpan.FromSeconds(Whole(message, "seconds")) : null;
                     if (type == "allowed") Offer(message);
+                    Learn(message);
                     if (_told != _view) Tell();
                     break;
                 case "input": _input = IsOn(message, "on"); break;
@@ -277,9 +299,11 @@ namespace PadForge.Services.RemotePlay.Watch
         internal void RefreshText()
         {
             Refresh();
-            OnPropertyChanged(nameof(Displays));
-            OnPropertyChanged(nameof(Display));
-            OnPropertyChanged(nameof(LessNote));
+            // A list before its place, which the row loses when the list changes.
+            foreach (string name in (ReadOnlySpan<string>)[nameof(Displays), nameof(Display), nameof(Resolutions), nameof(Resolution), nameof(FrameRates), nameof(FrameRate),
+                nameof(Bitrates), nameof(Bitrate), nameof(Codecs), nameof(Codec), nameof(LessNote)]) OnPropertyChanged(name);
+            LookAtHdr();
+            Output?.RefreshText();
         }
 
         private TimeSpan Now => _time.GetElapsedTime(0);
@@ -378,19 +402,38 @@ namespace PadForge.Services.RemotePlay.Watch
 
         internal RemotePlayView View => _view;
 
-        public RemotePlayQuality Quality
+        /// <summary>One of the three that PadForge makes, or null while the picture
+        /// is made by hand.</summary>
+        public RemotePlayQuality? Quality
         {
-            get => _view.Quality;
+            get => _view.Custom ? null : _view.Quality;
             set
             {
-                if (value != _view.Quality) Most = WatchRoom.All;
-                Pick(nameof(Quality), value != _view.Quality, view => view.Quality = value);
+                if (value is { } quality && value != Quality) PickMaker(quality, false);
             }
         }
 
+        /// <summary>The picture is made by hand, with the values below. They are
+        /// kept while it is not.</summary>
+        public bool Custom
+        {
+            get => _view.Custom;
+            set
+            {
+                if (value != _view.Custom) PickMaker(RemotePlayQuality.Best, value);
+            }
+        }
+
+        private void PickMaker(RemotePlayQuality quality, bool custom)
+        {
+            PickPicture(nameof(Quality), true, view => (view.Quality, view.Custom) = (quality, custom));
+            OnPropertyChanged(nameof(Custom));
+            CountAnew();
+        }
+
         /// <summary>What this PC takes at most, once it could not keep up. It
-        /// lasts until the user picks a quality, also over another request, and
-        /// PadForge.xml does not keep it.</summary>
+        /// lasts until the user picks another picture, also over another request,
+        /// and PadForge.xml does not keep it.</summary>
         internal WatchRoom Most
         {
             get => _most;
@@ -403,6 +446,135 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>That the other PC sends less than the quality says, or
         /// null.</summary>
         public string LessNote => _most == WatchRoom.All ? null : F(Strings.Instance.Watch_Quality_Less_Format, Name);
+
+        /// <summary>The sizes to pick from, by the lines of the picture's shorter
+        /// side. The first one is "Automatic", here and in the next
+        /// three.</summary>
+        public IReadOnlyList<string> Resolutions => [Strings.Instance.Watch_Automatic, .. _lines.Select(lines => lines + "p" + lines switch
+        {
+            2160 => " (4K)",
+            2880 => " (5K)",
+            4320 => " (8K)",
+            _ => "",
+        })];
+
+        /// <summary>The place in <see cref="Resolutions"/>.</summary>
+        public int Resolution
+        {
+            get => PlaceOf(_lines, _view.Lines);
+            set => PickValue(nameof(Resolution), _lines, value, _view.Lines, (view, lines) => view.Lines = lines);
+        }
+
+        /// <summary>Pictures a second.</summary>
+        public IReadOnlyList<string> FrameRates => [Strings.Instance.Watch_Automatic, .. _frames.Select(frames => frames.ToString(CultureInfo.CurrentUICulture))];
+
+        /// <summary>The place in <see cref="FrameRates"/>.</summary>
+        public int FrameRate
+        {
+            get => PlaceOf(_frames, _view.Frames);
+            set => PickValue(nameof(FrameRate), _frames, value, _view.Frames, (view, frames) => view.Frames = frames);
+        }
+
+        /// <summary>Millions of bits a second, with the decimal mark of the user's
+        /// language.</summary>
+        public IReadOnlyList<string> Bitrates => [Strings.Instance.Watch_Automatic, .. _kbit.Select(kbit => (kbit / 1000.0).ToString("0.###", CultureInfo.CurrentUICulture))];
+
+        /// <summary>The place in <see cref="Bitrates"/>.</summary>
+        public int Bitrate
+        {
+            get => PlaceOf(_kbit, _view.Kbit);
+            set => PickValue(nameof(Bitrate), _kbit, value, _view.Kbit, (view, kbit) => view.Kbit = kbit);
+        }
+
+        /// <summary>In the order of <see cref="RemotePlayCodec"/>.</summary>
+        public IReadOnlyList<string> Codecs => [Strings.Instance.Watch_Automatic, NameOf(PictureCodec.Hevc), NameOf(PictureCodec.H264)];
+
+        /// <summary>The place in <see cref="Codecs"/>.</summary>
+        public int Codec
+        {
+            get => (int)_view.Codec;
+            set
+            {
+                if (Enum.IsDefined((RemotePlayCodec)value)) PickPicture(nameof(Codec), value != Codec, view => view.Codec = (RemotePlayCodec)value);
+            }
+        }
+
+        private static string NameOf(PictureCodec codec) => codec == PictureCodec.Hevc ? "HEVC" : "H.264";
+
+        private static int PlaceOf(int[] values, int picked) => 1 + Array.IndexOf(values, picked);
+
+        /// <summary>Takes the value at a place in a list. A list that is filled
+        /// anew first says that nothing is picked, which is no pick.</summary>
+        private void PickValue(string name, int[] values, int place, int picked, Action<RemotePlayView, int> change)
+        {
+            if (place < 0 || place > values.Length) return;
+            int value = place == 0 ? 0 : values[place - 1];
+            PickPicture(name, value != picked, view => change(view, value));
+        }
+
+        /// <summary>The refresh rate of the display that this window is
+        /// on.</summary>
+        internal int Hertz
+        {
+            get => _hertz;
+            set
+            {
+                if (value == _hertz) return;
+                _hertz = value;
+                TakeChoices();
+            }
+        }
+
+        /// <summary>Brings the sizes and the rates in line with the display that
+        /// shows here and with the one that this window is on.</summary>
+        private void TakeChoices()
+        {
+            void Take(ref int[] values, int[] now, string names, string name)
+            {
+                if (now.AsSpan().SequenceEqual(values)) return;
+                values = now;
+                OnPropertyChanged(names);
+                OnPropertyChanged(name);
+            }
+            var shown = ShownDisplay;
+            Take(ref _lines, PictureChoices.Lines(Math.Min(shown.Width, shown.Height), _view.Lines), nameof(Resolutions), nameof(Resolution));
+            Take(ref _frames, PictureChoices.Frames(shown.Rate, _hertz, _view.Frames), nameof(FrameRates), nameof(FrameRate));
+        }
+
+        /// <summary>The room for the picture that the other PC hears of: the
+        /// window's and its display's, or less when this PC does not keep up with
+        /// that. For a PadForge up to 7.1.1, and until an answer is there, what the
+        /// user picked stands in its place, because that one reads the size and the
+        /// rate here and nowhere else. The longer side has no end then, and follows
+        /// the shape of that PC's display.</summary>
+        /// <param name="width">What the window has, in pixels.</param>
+        internal WatchRoom Room(int width, int height)
+        {
+            var (lines, frames) = PicksInRoom ? (_view.Lines, _view.Frames) : default;
+            var room = new WatchRoom(width, height, frames > 0 ? frames : _hertz).Within(_most);
+            if (lines > 0) room = room with { Width = Math.Max(_most.Width, _most.Height), Height = Math.Min(lines, Math.Min(_most.Width, _most.Height)) };
+            return room;
+        }
+
+        /// <summary>What the player says of this PC's decoder. The codec that was
+        /// picked stands here as the size does in <see cref="Room"/>.</summary>
+        internal WatchTakes Takes => new(_most, PicksInRoom && _view.Codec == RemotePlayCodec.H264);
+
+        private bool PicksInRoom => _view.Custom && !_readsPicks;
+
+        /// <summary>Hears from an answer whether the other PC reads what is picked by
+        /// hand in the view. One that does gets the window's own room beside that, so
+        /// the view alone ends a picture made by hand. With the picks in the room too
+        /// that PC made the next picture in their size, and half a second later,
+        /// when the room followed (<see cref="LinkWatch.Resize"/>), another
+        /// one.</summary>
+        private void Learn(JsonElement message)
+        {
+            bool reads = message.TryGetProperty("view", out var view) && view.ValueKind == JsonValueKind.Object && view.TryGetProperty("custom", out _);
+            if (reads == _readsPicks) return;
+            _readsPicks = reads;
+            OnPropertyChanged(nameof(Most)); // the window says its room and what this PC takes again
+        }
 
         public RemotePlayFit Fit
         {
@@ -449,10 +621,16 @@ namespace PadForge.Services.RemotePlay.Watch
             get => 1 + Array.FindIndex(_displays, d => d.Id == _view.Display);
             set
             {
-                if (value >= 0 && value <= _displays.Length)
-                    Pick(nameof(Display), value != Display, view => view.Display = value == 0 ? "" : _displays[value - 1].Id);
+                if (value < 0 || value > _displays.Length) return;
+                Pick(nameof(Display), value != Display, view => view.Display = value == 0 ? "" : _displays[value - 1].Id);
+                TakeChoices();
             }
         }
+
+        /// <summary>The display that shows here, without a size until the other PC
+        /// has said it.</summary>
+        private (string Id, int Width, int Height, int Rate, bool Main) ShownDisplay
+            => Display is > 0 and var picked ? _displays[picked - 1] : _displays.FirstOrDefault(d => d.Main);
 
         /// <summary>The width of the display that shows here by its height, or
         /// null until the other PC has said it.</summary>
@@ -460,10 +638,23 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             get
             {
-                int picked = Display;
-                var shown = picked > 0 ? _displays[picked - 1] : _displays.FirstOrDefault(d => d.Main);
+                var shown = ShownDisplay;
                 return shown.Width > 0 && shown.Height > 0 ? (double)shown.Width / shown.Height : null;
             }
+        }
+
+        /// <summary>Picks something that makes another picture. This PC tries again
+        /// to keep up with that, and the other one hears of both
+        /// together.</summary>
+        private void PickPicture(string name, bool isNew, Action<RemotePlayView> change)
+        {
+            if (!isNew) return;
+            bool wasLess = _most != WatchRoom.All;
+            _most = WatchRoom.All;
+            Pick(name, true, change);
+            if (!wasLess) return;
+            OnPropertyChanged(nameof(Most));
+            OnPropertyChanged(nameof(LessNote));
         }
 
         private void Pick(string name, bool isNew, Action<RemotePlayView> change)
@@ -489,13 +680,73 @@ namespace PadForge.Services.RemotePlay.Watch
         private void Offer(JsonElement message)
         {
             if (!message.TryGetProperty("displays", out var all) || all.ValueKind != JsonValueKind.Array) return;
+            // A PadForge up to 7.1.1 does not say what a display shows a second. It sends 120 at most.
+            int unsaid = _watch?.MostRate ?? 0;
             _displays = all.EnumerateArray().Where(d => d.ValueKind == JsonValueKind.Object).Take(MostDisplays)
-                .Select(d => (Id: RemotePlayTalk.Text(d, "id"), Whole(d, "width"), Whole(d, "height"), IsOn(d, "main")))
+                .Select(d => (Id: RemotePlayTalk.Text(d, "id"), Whole(d, "width"), Whole(d, "height"), d.TryGetProperty("rate", out _) ? Whole(d, "rate") : unsaid, IsOn(d, "main")))
                 .Where(d => !string.IsNullOrEmpty(d.Id)).ToArray();
             OnPropertyChanged(nameof(Displays));
             OnPropertyChanged(nameof(Display));
             OnPropertyChanged(nameof(HasDisplays));
+            TakeChoices();
         }
+
+        // ─────────────────────────────────────────────
+        //  What comes now
+        // ─────────────────────────────────────────────
+
+        /// <summary>Tells the picture that is on the screen, or null while none is.
+        /// The window has the player, so it says this.</summary>
+        internal Func<WatchShown> OnScreen { get; set; }
+
+        /// <summary>The flyout is open, where <see cref="NowLine"/> can be
+        /// read.</summary>
+        internal bool SettingsShow
+        {
+            get => _settingsShow;
+            set
+            {
+                _settingsShow = value;
+                CountAnew();
+            }
+        }
+
+        /// <summary>What came in the last second, for the values that the user
+        /// picked. Null while no picture comes, and nothing is counted while nobody
+        /// can read it.</summary>
+        public string NowLine
+        {
+            get => _nowLine;
+            private set => SetProperty(ref _nowLine, value);
+        }
+
+        private bool Counts => _settingsShow && _view.Custom;
+
+        private void CountAnew()
+        {
+            var every = _settingsShow ? Second : Timeout.InfiniteTimeSpan;
+            _counts.Change(every, every);
+            _flow = default;
+            NowLine = null;
+            Count();
+        }
+
+        /// <summary>A second has passed, or the first one begins.</summary>
+        private void Count()
+        {
+            if (_settingsShow) LookAtHdr();
+            if (!Counts) return; // the flyout may have closed while this was on its way
+            NowLine = _flow.Look(Now, _watch?.Numbers ?? default) is { } flow && OnScreen?.Invoke() is { } shown
+                ? NowWords(shown, flow.Pictures, flow.Mbit, HdrNow?.Invoke() is { Shows: true }) : null;
+        }
+
+        /// <summary>"Now: 2560 x 1600, 240 fps, HEVC, 42 Mbit/s". A small stream has
+        /// one decimal more.</summary>
+        /// <param name="hdr">The picture came in HDR, which stands behind its
+        /// codec.</param>
+        internal static string NowWords(WatchShown shown, double pictures, double mbit, bool hdr = false)
+            => string.Format(CultureInfo.CurrentUICulture, Strings.Instance.Watch_Now_Format, shown.Width, shown.Height, Math.Round(pictures),
+                NameOf(shown.Codec) + (hdr ? " HDR" : ""), mbit.ToString(mbit < 9.95 ? "0.0" : "0", CultureInfo.CurrentUICulture));
 
         private static bool IsOn(JsonElement message, string name) => message.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.True;
 

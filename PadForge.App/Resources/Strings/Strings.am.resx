@@ -4501,7 +4501,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK የተገነባባቸው Microsoft.Extensions.AI.Abstractions፣ Logging.Abstractions እና DependencyInjection.Abstractions፣ በMicrosoft የተሰሩ።</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>የርቀት ጨዋታ ማጣቀሻዎች</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>የርቀት ጨዋታ ምስሉን እና ድምጹን የሚልክበት፣ ግቤትን የሚቀበልበት እና የሚገናኝበት መንገድ፣ ከAndroid (Apache-2.0)፣ AutoHotkey (GPL-2.0-or-later)፣ BoringSSL (Apache-2.0)፣ Chromium (BSD-3-Clause)፣ displayrecorder (MIT)፣ FFmpeg (LGPL-2.1-or-later)፣ FingerprintJS (MIT)፣ Firefox (MPL-2.0) እና የእሱ nICEr (BSD-3-Clause)፣ Input Leap (GPL-2.0)፣ Intel Media Driver (MIT)፣ libdatachannel (MPL-2.0)፣ libinput (MIT)፣ libjuice (MPL-2.0)፣ libpeer (MIT)፣ libsrtp (BSD-3-Clause)፣ libwebrtc (BSD-3-Clause)፣ Mesa (MIT)፣ Moonlight (GPL-3.0)፣ noVNC (MPL-2.0)፣ OBS Studio (GPL-2.0-or-later)፣ Pion Interceptor (MIT)፣ QEMU (GPL-2.0)፣ ReactOS (GPL-2.0)፣ Selkies (MPL-2.0)፣ SharpSRTP (MIT)፣ spice-gtk (LGPL-2.1-or-later)፣ Sunshine (GPL-3.0)፣ WebKit (BSD-2-Clause) እና ZeroTier (MPL-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>የርቀት ጨዋታ ምስሉን እና ድምጹን የሚልክበት፣ ግቤትን የሚቀበልበት እና የሚገናኝበት መንገድ፣ ከAMF (MIT)፣ Android (Apache-2.0)፣ Audio EQ Cookbook (W3C-20150513)፣ AutoHotkey (GPL-2.0-or-later)፣ BoringSSL (Apache-2.0)፣ Chromium (BSD-3-Clause)፣ displayrecorder (MIT)፣ Equalizer APO (GPL-2.0-or-later)፣ FFmpeg (LGPL-2.1-or-later)፣ FingerprintJS (MIT)፣ Firefox (MPL-2.0) እና የእሱ nICEr (BSD-3-Clause)፣ Input Leap (GPL-2.0)፣ Intel Media Driver (MIT)፣ libdatachannel (MPL-2.0)፣ libinput (MIT)፣ libjuice (MPL-2.0)፣ libpeer (MIT)፣ libplacebo (LGPL-2.1-or-later)፣ libsrtp (BSD-3-Clause)፣ libwebrtc (BSD-3-Clause)፣ Mesa (MIT)፣ Moonlight (GPL-3.0)፣ mpv (LGPL-2.1-or-later)፣ noVNC (MPL-2.0)፣ OBS Studio (GPL-2.0-or-later)፣ Pion Interceptor (MIT)፣ QEMU (GPL-2.0)፣ ReactOS (GPL-2.0)፣ Selkies (MPL-2.0)፣ SharpSRTP (MIT)፣ spice-gtk (LGPL-2.1-or-later)፣ Sunshine (GPL-3.0)፣ vpl-gpu-rt (MIT)፣ WebKit (BSD-2-Clause) እና ZeroTier (MPL-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>በየመሣሪያው የቁልፍ ሰሌዳ እና የመዳፊት ግብዓት። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5397,10 +5397,10 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>ከፋይል አስገባ…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>ፓራሜትሪክ EQ አስመጣ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>ከAutoEq የወረደውን .txt ፋይል ይምረጡ። መጠቀም ያለብዎት ይህንን ነው: autoeq.app የሚሰጥዎት ሊቀዱት የሚችሉት ጽሑፍ ሳይሆን ፋይል ነው።</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>ለጆሮ ማዳመጫዎ የተስማማ ማስተካከያ ለማግኘት: autoeq.app ይክፈቱ፣ ሞዴልዎን ይምረጡ፣ Custom Parametric Eq መርጠው ያውርዱት፣ ከዚያ «ከፋይል አስገባ» ይጫኑ። የGraphic Eq ማውረጃ የማጣሪያ መስመሮች የሉትም እና አይገባም።</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>ለጆሮ ማዳመጫዎ የተስማማ ማስተካከያ ለማግኘት: autoeq.app ይክፈቱ፣ ሞዴልዎን ይምረጡ፣ Custom Parametric Eq መርጠው ያውርዱት፣ ከዚያ «ከፋይል አስገባ» ይጫኑ።</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} ባንዶች ከ{1:0.#} dB ቅድመ-ማጉያ ጋር ከ{2} ገብተዋል።</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{0} ባንድ ከ{1:0.#} dB ቅድመ-ማጉያ ጋር ከ{2} ገብቷል።</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>በዚያ መገለጫ ውስጥ የማጣሪያ መስመሮች የሉም። የAutoEq Graphic Eq ፋይል እዚህ ሊነበብ አይችልም። በምትኩ Custom Parametric Eq ያውርዱ። የአሁኑ EQ አልተቀየረም።</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>በዚያ መገለጫ ውስጥ የማጣሪያ መስመሮች የሉም። የአሁኑ EQ አልተቀየረም።</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>የሚገባ ነገር የለም። የአሁኑ EQ አልተቀየረም።</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>ያንን ፋይል ማንበብ አልተቻለም: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ቅንጥብ ሰሌዳው</value></data>
@@ -7473,13 +7473,29 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Watch_Display_Format" xml:space="preserve"><value>ማሳያ {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>ድምጽ</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>የድምጽ መጠን</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>የድምጽ ቅንብሮች</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>ቻናሎች</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>ስቴሪዮ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>ቅንብሮች ለ፦ {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ድምጽ ሲጫወት ተጨማሪ ቅንብሮች እዚህ ይታያሉ።</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>በጆሮ ማዳመጫ ለሚሰማ ስቴሪዮ ድምጽ። ድምጽ ማጉያዎች ሁለቱንም ጆሮዎች እንደሚደርሱት፣ የእያንዳንዱን ቻናል ትንሽ ክፍል ወደ ሌላው ይቀላቅላል።</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>ድምጹን ከጣሪያው በታች ያቆያል፣ ስለዚህ የተጨመረ ባንድ ድምጹን አያዛባም።</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>የምስል ቅንብሮች</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>ከሙሉ ማያ ገጽ ውጣ</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>ጥራት</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>አነስተኛ መዘግየት</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>የተመጣጠነ</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>ምርጥ ምስል</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>ብጁ</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ይህ ፒሲ ከምስሉ ፍጥነት ጋር መሄድ አልቻለም፣ ስለዚህ {0} የሚልክለትን ቀንሷል። ሙሉውን ምስል እንደገና ለመሞከር ጥራት ይምረጡ።</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>ሪዞሉሽን</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>ፍሬሞች በሰከንድ</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>ቢትሬት (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>ኮዴክ</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>ራስ-ሰር</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>አሁን: {0} x {1}፣ {2} fps፣ {3}፣ {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>የዚህ ፒሲ ማሳያ አሁን HDR አያሳይም።</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} አሁን HDR አይልክም። ማሳያው HDR ማሳየት አለበት፣ ኮዴኩም HEVC መሆን አለበት።</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>ማሳያ</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>ምስል</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>ሙሉ</value></data>

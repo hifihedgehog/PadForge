@@ -6,6 +6,7 @@ using PadForge.Common.Input.ScreenColor;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
+using PadForge.Engine.Sound;
 using PadForge.Services.RemotePlay.Picture;
 using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
 
@@ -63,7 +64,9 @@ namespace PadForge.Services.RemotePlay.Watch
         private int _late;
         private bool _due;
         private TaskCompletionSource<(uint[] Pixels, int Width, int Height)> _still;
-        private volatile bool _fill, _over;
+        private volatile bool _fill, _over, _hdr = true, _hdrDisplay, _hdrHere, _showsHdr;
+        private volatile WatchTakes _takes = new(WatchRoom.All, false);
+        private volatile WatchShown _showing;
 
         // The rest belongs to the picture's thread.
         private LinkWatchState _state;
@@ -74,6 +77,13 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchPace _pace;
         private WatchLoad _load;
         private LinkCodec _hevc;
+        /// <summary>The <see cref="Takes"/> that the other PC has heard, and
+        /// whether it may send HDR.</summary>
+        private WatchTakes _heard;
+        private bool _heardHdr;
+        /// <summary>Of the picture in the decoder, and of the last one that came out
+        /// of it.</summary>
+        private PictureCodec _coming, _kept;
         private bool _begun, _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
         private long _nextTick, _nextLook, _nextTry, _decoded, _shown;
         private int _changes, _failures;
@@ -95,7 +105,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _decoder = new WatchDecoder(NeedKeyFrame, open, most);
             _wait = new MediaWait(_done);
             _host = new WatchHost(LookNow);
-            _sound = new WatchSound(speak);
+            _sound = new WatchSound(speak, ask: channels => watch.Channels = channels);
             (watch.PictureReady, watch.SoundReady) = (OnPicture, _sound.Put);
             watch.MessageArrived += _ => LookNow();
             new Thread(Run) { IsBackground = true, Name = "Remote Play watch", Priority = ThreadPriority.Highest }.Start();
@@ -122,6 +132,50 @@ namespace PadForge.Services.RemotePlay.Watch
             }
         }
 
+        /// <summary>What this PC takes of each codec, besides what its graphics card
+        /// says. The other PC hears of a change at once.</summary>
+        internal WatchTakes Takes
+        {
+            get => _takes;
+            set
+            {
+                if (value == _takes) return;
+                _takes = value;
+                LookNow();
+            }
+        }
+
+        /// <summary>Whether the user wants HDR. It comes when
+        /// <see cref="HdrHere"/> is true and the other PC's display shows it too.
+        /// The other PC hears of a change at once, and a picture that is in the
+        /// window is drawn again for it.</summary>
+        internal bool Hdr
+        {
+            get => _hdr;
+            set
+            {
+                if (value == _hdr) return;
+                _hdr = value;
+                LookNow();
+            }
+        }
+
+        /// <summary>This PC can show HDR now: the display that the window is on
+        /// does, and its graphics card decodes 10 bits. <see cref="Moves"/> tells
+        /// of a change.</summary>
+        internal bool HdrHere => _hdrHere;
+
+        /// <summary>The display that the window is on shows HDR now, whatever the
+        /// graphics card decodes.</summary>
+        internal bool HdrDisplay => _hdrDisplay;
+
+        /// <summary>The picture in <see cref="Element"/> came in HDR.</summary>
+        internal bool ShowsHdr => _showing != null && _showsHdr;
+
+        /// <summary>The picture in <see cref="Element"/>, or null until the stream
+        /// that runs has shown one.</summary>
+        internal WatchShown Showing => _showing;
+
         /// <summary>The first picture is in <see cref="Element"/>, after a start
         /// or after the watch was in another state than
         /// <see cref="LinkWatchState.Watching"/>. On the interface's
@@ -129,8 +183,8 @@ namespace PadForge.Services.RemotePlay.Watch
         internal event Action Shows;
 
         /// <summary>The picture is on another display now, or on its first one.
-        /// That may have another refresh rate. On the interface's
-        /// thread.</summary>
+        /// That may have another refresh rate. Or <see cref="HdrHere"/> has
+        /// changed. On the interface's thread.</summary>
         internal event Action Moves;
 
         /// <summary>This PC is slower than the stream, and what it takes instead.
@@ -152,6 +206,30 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>How loud it is, from 0 to 1, for this sound
         /// alone.</summary>
         internal double Volume { get => _sound.Volume; set => _sound.Volume = value; }
+
+        /// <summary>The channels of the sound that the user picked: 2, 6 or 8, or 0
+        /// for as many as the output has.</summary>
+        internal int Channels { get => _sound.Channels; set => _sound.Channels = value; }
+
+        /// <summary>How the user wants to hear the output with that ID. Asked on
+        /// the speaker's threads.</summary>
+        internal Func<string, SoundShape> ShapeOf { get => _sound.ShapeOf; set => _sound.ShapeOf = value; }
+
+        /// <summary><see cref="ShapeOf"/> says something else of the open output
+        /// now.</summary>
+        internal void Reshape() => _sound.Reshape();
+
+        /// <summary>The output it plays on, or the last one while the speaker is
+        /// closed. Empty before the first.</summary>
+        internal (string Id, string Name, int Channels) Output => _sound.Output;
+
+        /// <summary><see cref="Output"/> is another one, on the speaker's
+        /// thread.</summary>
+        internal event Action OutputChanged
+        {
+            add => _sound.OutputChanged += value;
+            remove => _sound.OutputChanged -= value;
+        }
 
         /// <summary>The last picture in a small size, for the interface's thread.
         /// It waits a tenth of a second at most, and is null when there is
@@ -257,7 +335,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _host.Dispatcher.InvokeAsync(_host.Dispose); // not before the swap chain has left the window
             _wait.Dispose();
             _done.Dispose();
-            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out, {_late} times too late, {_turns} turns");
+            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures given to the display, {_decoded - _shown} left out, {_late} times too late, {_turns} turns");
         }
 
         /// <summary>Everything of one device, which works or fails
@@ -326,15 +404,27 @@ namespace PadForge.Services.RemotePlay.Watch
         }
 
         /// <summary>The request says what this PC decodes, and the other PC hears
-        /// of a change at the watch's next Tick. HEVC comes first. Pictures in
-        /// H.264 may have any size, because the processor decodes those that the
-        /// card does not.</summary>
+        /// of a change at the watch's next Tick. HEVC comes first, unless the user
+        /// picked H.264. Pictures in H.264 may have any size, because the processor
+        /// decodes those that the card does not. A PC that did not keep up takes
+        /// less of both. HDR comes in HEVC alone, and only for a display that shows
+        /// it.</summary>
         private void SayCodecs()
         {
-            if (_decoder.Hevc == _hevc) return;
-            _hevc = _decoder.Hevc;
+            var takes = _takes;
+            bool here = (_hdrDisplay = _display is { Hdr: true }) && _decoder.Hevc.Hdr, hdr = here && _hdr;
+            if (here != _hdrHere)
+            {
+                _hdrHere = here;
+                SdlDiagLog.WriteLine("REMOTE PLAY watch: " + (here ? "the window's display shows HDR, and the graphics card decodes it" : "HDR can no longer be shown here"));
+                Tell(() => Moves?.Invoke());
+            }
+            if (_decoder.Hevc == _hevc && takes == _heard && hdr == _heardHdr) return;
+            (_hevc, _heard, _heardHdr) = (_decoder.Hevc, takes, hdr);
+            if (hdr) PictureWork.PrepareHdr();
             var h264 = default(LinkStreamWish).Codecs[0];
-            _watch.Codecs = _hevc.Width > 0 ? [_hevc, h264] : [h264];
+            LinkCodec[] codecs = _hevc.Width > 0 && !takes.H264Alone ? [_hevc with { Hdr = hdr }, h264] : [h264];
+            _watch.Codecs = [.. codecs.Select(takes.Most.Hold)];
         }
 
         /// <summary>Does what a state of the watch asks for.</summary>
@@ -356,7 +446,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 if (_minimized) _rests = false;
             }
             if (_minimized != _rests && _watch.Say(_minimized ? "{\"type\":\"rest\",\"on\":true}" : "{\"type\":\"rest\",\"on\":false}")) _rests = _minimized;
-            if (state is not (LinkWatchState.Watching or LinkWatchState.Interrupted)) _current = false;
+            if (state is not (LinkWatchState.Watching or LinkWatchState.Interrupted)) (_current, _showing) = (false, null);
             if (state != LinkWatchState.Watching) _told = false;
             else if (_current && !_told)
             {
@@ -418,17 +508,20 @@ namespace PadForge.Services.RemotePlay.Watch
         private void Play(bool done)
         {
             int changes = _host.Changes;
-            if (changes != _changes && Glass is { Shows: true } glass)
+            bool hdr = _hdr && _display.Hdr;
+            if ((changes != _changes || hdr != Glass.Hdr) && Glass is { Shows: true } glass)
             {
                 var (width, height) = _host.Size;
+                glass.Hdr = hdr;
                 glass.Draw(width, height, _fill);
                 glass.Present();
             }
-            _changes = changes;
+            (_changes, _card.Hdr) = (changes, hdr);
             if (done && _busy)
             {
                 _busy = false;
                 _card.Keep();
+                _kept = _coming;
                 if (_pace.Ready(MediaClock.Now)) Show();
             }
             if (_beat.Take() is not 0 and var at)
@@ -442,7 +535,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     if (_decoder.Decode(picture.Data.Span, picture.Codec, picture.IsKeyFrame, _card.Coming, MediaClock.Now))
                     {
                         _card.Signal(_done);
-                        _busy = true;
+                        (_busy, _coming) = (true, picture.Codec);
                         _decoded++;
                     }
                     else if (_decoder.Failed) Fail(NoDecoder);
@@ -459,6 +552,9 @@ namespace PadForge.Services.RemotePlay.Watch
             LetGo(ref _former); // a window has one swap chain at a time
             var (width, height) = _host.Size;
             _card.Show(width, height, _fill);
+            var (across, down) = _card.Size;
+            _showsHdr = _card.CameInHdr;
+            if (_showing is not { } shown || (shown.Width, shown.Height, shown.Codec) != (across, down, _kept)) _showing = new WatchShown(across, down, _kept);
             _current = true;
             _failures = 0;
             _shown++;

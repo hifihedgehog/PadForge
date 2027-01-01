@@ -32,6 +32,33 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>Pictures in 4K at 60 a second and smaller ones at 240 get 80
+        /// Mbit/s within four seconds on a gigabit network, and every one of them
+        /// arrives in time.</summary>
+        [Theory]
+        [InlineData(60)]
+        [InlineData(240)]
+        public void AGigabitNetwork_CarriesManyPixelsASecond(int pictures)
+        {
+            foreach (var net in Runs(20, seed => new Net(seed, 80_000_000) { Plan = pictures }))
+            {
+                Assert.InRange(net.Reaches(79, 0), 0, 5);
+                Assert.InRange(net.Rate(6, 20), 79.5, 80.1);
+                Assert.Equal((0, 0, 0), (net.Dropped, net.Skipped, net.Pauses));
+                Assert.InRange(Net.Share(net.WholeMs, 0.5), 0, 2.5);
+            }
+        }
+
+        /// <summary>A packet's report comes back a second after it left. At 80
+        /// Mbit/s 9,000 have left since, and the rate still knows each of
+        /// them.</summary>
+        [Fact]
+        public void AFarViewer_HasTheWholeRateToo()
+        {
+            foreach (var net in Runs(40, seed => new Net(seed, 80_000_000) { TripMs = 1000 }))
+                Assert.InRange(net.Rate(30, 40), 79.5, 80.1);
+        }
+
         /// <summary>A switch port at 100 Mbit/s holds 64 KB, and a picture at
         /// 50 Mbit/s has 104. Sent at once, its end is lost.</summary>
         [Fact]
@@ -289,8 +316,258 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
+        //  One rule at a time
+        // ─────────────────────────────────────────────
+
+        /// <summary>After a rest the first packet leaves in the very moment in which
+        /// a list is read. Seconds later the rate still knows a queue when it sees
+        /// one.</summary>
+        [Fact]
+        public void AListInTheMomentOfAPacket_IsNoTrouble()
+        {
+            var rate = new RateControl(20_000_000, 8_000_000);
+            long now = MediaClock.Second;
+            ushort number = 0;
+            List<PacketArrival> Send(double ms, double mbit = 30, double wait = 0)
+            {
+                now += (long)(ms * MediaClock.Millisecond);
+                var list = new List<PacketArrival>();
+                for (int i = 0; i < 20; i++)
+                {
+                    rate.OnSent(number, 1200, false, now);
+                    list.Add(new(number++, true, (uint)((now + (long)((5 + wait + i * 1258 * 8 / (mbit * 1000)) * MediaClock.Millisecond)) / 2500)));
+                }
+                return list;
+            }
+
+            var first = Send(0);
+            var second = Send(20);
+            rate.OnArrivals(first, now + 10 * MediaClock.Millisecond);
+            var third = Send(300);
+            rate.OnArrivals(second, now);
+            rate.OnArrivals(third, now + 10 * MediaClock.Millisecond);
+            for (int i = 0; i < 100; i++) rate.OnArrivals(Send(50), now + 10 * MediaClock.Millisecond);
+            Assert.InRange(rate.Target, 6_000_000, 20_000_000);
+            for (int i = 1; i <= 80; i++) rate.OnArrivals(Send(50, 2, Math.Min(50 * i, 2000)), now + 10 * MediaClock.Millisecond);
+            Assert.InRange(rate.Target, 0, 2_000_000);
+        }
+
+        /// <summary>A rate that hears of its packets. Twenty times a second as many
+        /// of them leave at once as it allows, or as the test says. They come one
+        /// after the other as fast as the line is, and wait on the way as long as the
+        /// test says. Only every so-and-so-many of them has a number, and the first
+        /// and the last one.</summary>
+        private sealed class Heard(RateControl rate, double way, int every = 1)
+        {
+            private const long Ms = MediaClock.Millisecond;
+            private ushort _number;
+            public long Now { get; private set; } = MediaClock.Second;
+
+            public void Send(double seconds, double mbit, Func<double> wait, int packets = 0, int lost = 0)
+            {
+                for (long end = Now + (long)(seconds * MediaClock.Second); Now < end; Now += 50 * Ms)
+                {
+                    var list = new List<PacketArrival>();
+                    double late = way / 2 + wait();
+                    int many = packets > 0 ? packets : rate.Target / 20 / 8 / 1178 + 1;
+                    for (int i = 0; i < many; i++)
+                    {
+                        bool told = i % every == 0 || i == many - 1;
+                        rate.OnSent(told ? _number : null, 1200, false, Now);
+                        if (told) list.Add(new(_number++, i >= lost, (uint)((Now + (long)((late + i * 1258 * 8 / (mbit * 1000)) * Ms)) / 2500)));
+                    }
+                    rate.OnArrivals(list, Now + (long)(way * Ms));
+                }
+            }
+        }
+
+        /// <summary>A packet with a number stands for those without one in front of
+        /// it. So the rate knows as much about the line from every sixteenth packet
+        /// as from all of them: its speed, what it may carry, and that it loses a
+        /// fifth.</summary>
+        [Fact]
+        public void APacketWithANumber_StandsForThoseWithout()
+        {
+            (double Speed, int Target, int Fallen) Hear(int every)
+            {
+                var rate = new RateControl(1_000_000_000, 8_000_000) { PictureTime = 50 };
+                var way = new Heard(rate, 2, every);
+                way.Send(6, 400, () => 0);
+                var (speed, target) = (rate.Speed, rate.Target);
+                way.Send(0.2, 400, () => 0, 1900, 380);
+                return (speed, target, rate.Target);
+            }
+            var (all, some) = (Hear(1), Hear(16));
+            Assert.InRange(all.Speed, 395e6, 405e6);
+            Assert.InRange(some.Speed, 0.97 * all.Speed, 1.03 * all.Speed);
+            Assert.InRange(all.Target, 340_000_000, 400_000_000);
+            Assert.InRange(some.Target, 0.97 * all.Target, 1.03 * all.Target);
+            Assert.InRange(all.Fallen, 0.3 * all.Target, 0.85 * all.Target);
+            Assert.InRange(some.Fallen, 0.9 * all.Fallen, 1.1 * all.Fallen);
+        }
+
+        /// <summary>A way of 60 ms and more begins with what 540 lines need,
+        /// because a wrong guess about it is heard of late. The first report says
+        /// more. A near way begins as a home network does.</summary>
+        [Fact]
+        public void AFarWay_BeginsWithLittle_UntilItsFirstReport()
+        {
+            RateControl near = new(50_000_000, RateControl.FirstRate), far = new(50_000_000, RateControl.FirstRate);
+            near.Expect(20 * MediaClock.Millisecond);
+            far.Expect(200 * MediaClock.Millisecond);
+            Assert.InRange(near.Target, 7_900_000, 8_000_000);
+            Assert.InRange(far.Target, 1_600_000, 1_700_000);
+            Assert.Equal((false, true), (near.Guesses, far.Guesses));
+            Assert.Equal((false, true), (near.IsFar, far.IsFar));
+            new Heard(far, 200).Send(0.05, 100, () => 0, 12);
+            Assert.Equal((true, false), (far.KnowsTheWay, far.Guesses));
+            Assert.InRange(far.Target, 7_900_000, 8_000_000);
+
+            // A thin one says that it is thin. Four fifths of it are used, and the sound takes its share first.
+            var thin = new RateControl(50_000_000, RateControl.FirstRate);
+            thin.Expect(200 * MediaClock.Millisecond);
+            new Heard(thin, 200).Send(0.05, 0.4, () => 0, 12);
+            Assert.InRange(thin.Target, 155_000, 170_000);
+        }
+
+        /// <summary>The sound's share comes out of the rate, and a most that was
+        /// picked by hand counts below the usual least too.</summary>
+        [Fact]
+        public void TheSoundAndThePickedMost_Count()
+        {
+            var rate = new RateControl(20_000_000, 500_000) { Sound = 0 };
+            int alone = rate.Target;
+            rate.Sound = 150_000;
+            Assert.InRange(alone - rate.Target, 140_000, 150_000);
+            rate.SetMost(20_000);
+            Assert.InRange(rate.Target, 9_000, 20_000);
+        }
+
+        /// <summary>While a queue stands on the way, packets leave more slowly than
+        /// the line carries them, so those that go again do not keep it full. From a
+        /// quarter second of queue on no new picture leaves until a tenth is left.
+        /// When it is gone, packets leave faster than the last ones
+        /// arrived.</summary>
+        [Fact]
+        public void WhileAQueueStands_NothingIsAddedToIt()
+        {
+            var rate = new RateControl(20_000_000, 8_000_000) { Sound = 0 };
+            var way = new Heard(rate, 20);
+            way.Send(3, 10, () => 0);
+            Assert.InRange(rate.Pace, 1.2 * rate.Speed, 1.3 * rate.Speed);
+            Assert.Equal(0, rate.Drains(way.Now));
+            way.Send(0.5, 4, () => 600);
+            Assert.InRange(rate.Pace, 1_000_000, 0.9 * 4_000_000);
+            Assert.InRange(rate.Drains(way.Now), 0.3, 1);
+            Assert.InRange(rate.Drains(way.Now + 300 * MediaClock.Millisecond), 0.05, 0.7);
+            Assert.Equal(0, rate.Drains(way.Now + 2 * MediaClock.Second));
+            way.Send(1, 10, () => 0);
+            Assert.Equal(0, rate.Drains(way.Now));
+            Assert.InRange(rate.Pace, 1.2 * rate.Speed, 1.3 * rate.Speed);
+        }
+
+        /// <summary>Packets wait behind somebody else's, and come as close together
+        /// as before. Then the line carries as much as before, and the rate stays.
+        /// It falls when they come more slowly too. A queue that stays although
+        /// nothing from here could still stand in it is somebody else's, so the rate
+        /// comes back and lives with it.</summary>
+        [Fact]
+        public void AQueueOfOthers_IsLivedWith()
+        {
+            var rate = new RateControl(20_000_000, 8_000_000);
+            var way = new Heard(rate, 20);
+            way.Send(5, 30, () => 0);
+            Assert.InRange(rate.Target, 19_000_000, 20_000_000);
+            way.Send(0.3, 30, () => 60);
+            Assert.InRange(rate.Target, 19_000_000, 20_000_000);
+            way.Send(0.5, 6, () => 60);
+            Assert.InRange(rate.Target, 0, 8_000_000);
+            way.Send(5, 30, () => 60);
+            Assert.InRange(rate.Target, 19_000_000, 20_000_000);
+        }
+
+        /// <summary>A mobile network hands its packets over now sooner and now
+        /// later, by 10 to 60 ms. What waits while the line has room for twice as
+        /// much is no queue. A real one still is, once it stands above
+        /// that.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        public void AnUnevenWay_IsNoQueue(int seed)
+        {
+            var random = new Random(seed);
+            var rate = new RateControl(8_000_000, 4_000_000);
+            var way = new Heard(rate, 40);
+            double wait = 0;
+            double Uneven() => wait = 0.5 * wait - 10 * Math.Log(1 - random.NextDouble());
+            way.Send(5, 30, Uneven);
+            for (int i = 0; i < 250; i++)
+            {
+                way.Send(0.1, 30, Uneven);
+                Assert.InRange(rate.Target, 5_000_000, 8_000_000);
+            }
+            double queue = 0;
+            way.Send(1, 7, () => Uneven() + (queue += 15));                           // the line carries less now, and the queue grows
+            Assert.InRange(rate.Target, 0, 0.9 * 7_000_000);
+        }
+
+        /// <summary>A screen that hardly changes sends next to nothing, and then one
+        /// large picture, which stands in the line for longer than any queue may.
+        /// What counts is how fast its packets come, and not what came on the whole
+        /// in that time. So the rate stays near what the line carries.</summary>
+        [Fact]
+        public void ALargePictureOfAQuietScreen_TellsWhatTheLineCarries()
+        {
+            var rate = new RateControl(20_000_000, 8_000_000) { Sound = 0 };
+            var way = new Heard(rate, 60);
+            way.Send(3, 1, () => 0, 4);
+            for (int i = 0; i < 5; i++)
+            {
+                way.Send(2, 1, () => 0, 1);
+                way.Send(0.05, 1, () => 0, 40);
+                double queue = 400;                                                       // that many ms 40 packets take
+                way.Send(0.4, 1, () => Math.Max(0, queue -= 50), 1);
+                Assert.InRange(rate.Target, 500_000, 950_000);
+            }
+            way.Send(1, 1, () => 0, 1);
+            Assert.InRange(rate.Target, 750_000, 950_000);
+        }
+
+        /// <summary>The rate does not go beyond the speed at which packets
+        /// arrive that left together. Over a far way it would be past that long
+        /// before the queue is heard of.</summary>
+        [Fact]
+        public void TheRate_StaysBelowTheSpeedOfTheLine()
+        {
+            var rate = new RateControl(50_000_000, 2_000_000) { Sound = 0 };
+            var way = new Heard(rate, 150);
+            way.Send(30, 6, () => 0, 25);                                             // the queue of each 25 packets is gone before the next ones leave
+            Assert.InRange(rate.Target, 4_000_000, 6_000_000);
+        }
+
+        // ─────────────────────────────────────────────
         //  The line
         // ─────────────────────────────────────────────
+
+        /// <summary>A line that is cleared has nothing left to send, and its
+        /// arrays are used again.</summary>
+        [Fact]
+        public void AClearedLine_SendsNothing()
+        {
+            int left = 0;
+            var line = new PacketLine(new RateControl(20_000_000, 8_000_000), 1232, (_, _, _, _) => left++);
+            byte[] first = line.Rent(), again = line.Rent();
+            line.Add(first, 1200, null, false);
+            Assert.Equal(0, line.SecondsAgain);
+            line.Add(again, 1200, null, true);
+            Assert.True(line.SecondsAgain > 0 && line.Seconds > line.SecondsAgain);
+            line.Clear();
+            Assert.Equal((0, 0), (line.Seconds, line.SecondsAgain));
+            Assert.Equal(long.MaxValue, line.Send(MediaClock.Second));
+            Assert.Equal(0, left);
+            Assert.Equal(new HashSet<byte[]> { first, again }, new HashSet<byte[]> { line.Rent(), line.Rent() });
+        }
 
         /// <summary>Packets leave 1.25 times as fast as the last ones arrived,
         /// those that go again before the others, and each array is used
@@ -301,7 +578,7 @@ namespace PadForge.Tests
             var rate = new RateControl(50_000_000, 20_000_000);
             var left = new List<(byte Name, long Time)>();
             long now = MediaClock.Second;
-            var line = new PacketLine(rate, 1232, (packet, _, _) => left.Add((packet[0], now)));
+            var line = new PacketLine(rate, 1232, (packet, _, _, _) => left.Add((packet[0], now)));
             Assert.Equal(long.MaxValue, line.Send(now));
             Assert.Equal(0, line.Seconds);
 
@@ -413,7 +690,7 @@ namespace PadForge.Tests
                 if (beside != null) (Mbit, Buffer, TripMs) = (beside.Mbit, beside.Buffer, beside.TripMs);
                 _random = new Random(seed);
                 _rate = new RateControl(Most = most, Start = start);
-                _line = new PacketLine(_rate, Packet, (packet, length, _) => Leave(packet, length));
+                _line = new PacketLine(_rate, Packet, (packet, length, _, _) => Leave(packet, length));
             }
 
             private long Time => _place.Now;

@@ -4497,7 +4497,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions եւ DependencyInjection.Abstractions, որոնց վրայ կառուցուած է MCP C# SDK-ն, Microsoft-էն։</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Հեռակայ խաղի աղբիւրներ</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ինչպէս Հեռակայ խաղը կը ղրկէ պատկերը եւ ձայնը, կը ստանայ մուտքը եւ կը կապուի, կարդացուած՝ Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) եւ անոր nICEr-ը (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) եւ ZeroTier (MPL-2.0)։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ինչպէս Հեռակայ խաղը կը ղրկէ պատկերը եւ ձայնը, կը ստանայ մուտքը եւ կը կապուի, կարդացուած՝ AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) եւ անոր nICEr-ը (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) եւ ZeroTier (MPL-2.0)։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Ստեղնաշարի եւ մուկի մուտք՝ իւրաքանչիւր սարքի համար առանձին։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5389,10 +5389,10 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Ներմուծել նիշքէն…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Ներածել պարամետրական EQ</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Ընտրեցէք AutoEq-էն ներբեռնած .txt նիշքը։ Ասիկա է գործածելիքը՝ autoeq.app նիշք մը կու տայ, ոչ թէ պատճէնելի գրութիւն։</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Ձեր ականջակալներուն յարմարեցուած ուղղման համար՝ բացէք autoeq.app, ընտրեցէք ձեր մոտելը, ընտրեցէք Custom Parametric Eq եւ ներբեռնեցէք զայն, ապա՝ «Ներմուծել նիշքէն»։ Graphic Eq ներբեռնումը զտիչի տողեր չունի եւ չի ներմուծուիր։</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Ձեր ականջակալներուն յարմարեցուած ուղղման համար՝ բացէք autoeq.app, ընտրեցէք ձեր մոտելը, ընտրեցէք Custom Parametric Eq եւ ներբեռնեցէք զայն, ապա՝ «Ներմուծել նիշքէն»։</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Ներմուծուեցաւ {0} գօտի՝ {1:0.#} dB նախաուժեղացումով։ Աղբիւր՝ {2}։</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Ներմուծուեցաւ {0} գօտի՝ {1:0.#} dB նախաուժեղացումով։ Աղբիւր՝ {2}։</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Այդ փրոֆիլին մէջ զտիչի տողեր չկան։ AutoEq-ի Graphic Eq արտահանումը հոս կարելի չէ կարդալ։ Փոխարէնը ներբեռնեցէք Custom Parametric Eq տարբերակը։ Ընթացիկ հաւասարարիչը անփոփոխ է։</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Այդ փրոֆիլին մէջ զտիչի տողեր չկան։ Ընթացիկ հաւասարարիչը անփոփոխ է։</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Ներմուծելիք բան չկայ։ Ընթացիկ հաւասարարիչը անփոփոխ է։</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Կարելի չեղաւ կարդալ այդ նիշքը՝ {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>սեղմատախտակ</value></data>
@@ -7470,13 +7470,29 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Watch_Display_Format" xml:space="preserve"><value>Պաստառ {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ձայն</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ձայնի ուժգնութիւն</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Ձայնի կարգաւորումներ</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Ալիքներ</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Սթերէօ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Կարգաւորումներ՝ {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Երբ ձայն հնչէ, հոս աւելի շատ կարգաւորումներ կ՚երեւին։</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ականջակալներով սթերէօ ձայնի համար։ Իւրաքանչիւր ալիքէն քիչ մը կը խառնէ միւսին մէջ, ինչպէս բարձրախօսներու ձայնը կը հասնի երկու ականջներուն։</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Ձայնը կը պահէ վերին սահմանէն վար, որպէսզի ուժեղացուած գօտի մը ձայնը չաղաւաղէ։</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Պատկերի կարգաւորումներ</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ելլել ամբողջ պաստառէն</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Որակ</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Նուազագոյն ուշացում</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Հաւասարակշռուած</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Լաւագոյն պատկեր</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Անհատական</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Այս համակարգիչը չկրցաւ հետեւիլ պատկերին արագութեան, ուստի {0} համակարգիչը անոր նուազ կը ղրկէ։ Որակ մը ընտրեցէք՝ ամբողջական պատկերը կրկին փորձելու համար։</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Լուծաչափ</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Կադր մէկ երկվայրկեանին</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Պիթրէյթ (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Քոտեք</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ինքնաշխատ</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Հիմա՝ {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Այս համակարգիչին պաստառը հիմա HDR ցոյց չի տար։</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} համակարգիչը հիմա HDR չի ղրկեր։ Անոր պաստառը պէտք է HDR ցոյց տայ, եւ քոտեքը պէտք է HEVC ըլլայ։</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Պաստառ</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Պատկեր</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ամբողջական</value></data>

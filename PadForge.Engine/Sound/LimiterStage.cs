@@ -40,6 +40,12 @@ namespace PadForge.Engine.Sound
 
         public void Reset() { _env = 0f; }
 
+        /// <summary>Begins where the one before it stands.</summary>
+        internal void GoOnFrom(LimiterStage before)
+        {
+            if (before.Active) _env = before._env;
+        }
+
         public void Process(Span<float> buf, int frames)
         {
             if (!_on) return;

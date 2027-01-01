@@ -1113,6 +1113,8 @@ namespace PadForge.Tests
             public bool Still;
             /// <summary>Does nothing when it hears "leave".</summary>
             public bool Forgets;
+            /// <summary>The most pictures a second it says it gives, or 0 for one that says nothing about it, as PadForge up to 7.1.1.</summary>
+            public int MostRate;
             private bool _wantsKey;
             private int _spoken;
 
@@ -1143,9 +1145,12 @@ namespace PadForge.Tests
                 var talk = Talk;
                 var wish = LinkStreamWish.Read(Asks[^1]).Value;
                 Stream = talk.OpenStream(wish.Slot);
-                var sender = new MediaSender(Stream, Stream.Plan, new RateControl(10_000_000, 10_000_000)) { KeyFrameWanted = () => { KeyFramesWanted++; _wantsKey = true; } };
+                var sender = new MediaSender(Stream, Stream.Plan, new RateControl(10_000_000, 10_000_000)) { KeyFrameWanted = () => { KeyFramesWanted++; _wantsKey = true; }, Clock = () => Pc.Now };
                 Stream.RtcpArrived = p => sender.OnRtcp(p);
-                var allowed = new JsonObject { ["type"] = "allowed", ["pc"] = "Living Room", ["resume"] = "token " + Asks.Count, ["pad"] = null, ["displays"] = new JsonArray(1, 2), ["stream"] = Stream.Terms };
+                if (MostRate > 0) Stream.MostRate = MostRate;
+                var terms = Stream.Terms;
+                if (MostRate == 0) terms.Remove("rate");
+                var allowed = new JsonObject { ["type"] = "allowed", ["pc"] = "Living Room", ["resume"] = "token " + Asks.Count, ["pad"] = null, ["displays"] = new JsonArray(1, 2), ["stream"] = terms };
                 Assert.True(talk.Say(allowed.ToJsonString(), () => { Sender = sender; Running++; _wantsKey = true; Step(sender); }));
             }
 
@@ -1372,7 +1377,7 @@ namespace PadForge.Tests
             var ask = Assert.Single(screen.Asks);
             Assert.Equal("Desk", ask.GetProperty("name").GetString());
             Assert.False(ask.TryGetProperty("resume", out _));
-            Assert.Equal(new LinkStreamWish(ask.GetProperty("stream").GetProperty("slot").GetInt32(), 1920, 1080, 60), LinkStreamWish.Read(ask));
+            Assert.Equal(new LinkStreamWish(ask.GetProperty("stream").GetProperty("slot").GetInt32(), 1920, 1080, 60) { SoundFrames = 4 }, LinkStreamWish.Read(ask));
             screen.Allow();
             wire.Turn(3);
             Assert.Equal([LinkWatchState.Asking, LinkWatchState.Waiting, LinkWatchState.Starting, LinkWatchState.Watching], watcher.Names);
@@ -1724,14 +1729,14 @@ namespace PadForge.Tests
             wire.Turn(0.6);
             Assert.Equal(["ask", "view"], screen.Heard.Select(Type));
             var view = JsonDocument.Parse(screen.Heard[1]).RootElement;
-            Assert.Equal(new LinkStreamWish(0, 1019, 700, 60), LinkStreamWish.Read(view));
+            Assert.Equal(new LinkStreamWish(0, 1019, 700, 60) { SoundFrames = 4 }, LinkStreamWish.Read(view));
             wire.LosesStream = _ => true;
             wire.Turn(3);
             Assert.Equal(1019, LinkStreamWish.Read(screen.Asks[1]).Value.Width);
             wire.LosesStream = _ => false;
             watcher.Watch.Resize(0, 1_000_000, double.NaN);            // a window rolled up, or nonsense
             wire.Turn(8);
-            Assert.Equal(new LinkStreamWish(0, 1, 16384, 0), LinkStreamWish.Read(JsonDocument.Parse(screen.Heard.Last(h => h[0] == '{')).RootElement));
+            Assert.Equal(new LinkStreamWish(0, 1, 16384, 0) { SoundFrames = 4 }, LinkStreamWish.Read(JsonDocument.Parse(screen.Heard.Last(h => h[0] == '{')).RootElement));
         }
 
         /// <summary>The window went to a display with another refresh rate and kept its size. The other PC hears of that as well, now and with a
@@ -1747,7 +1752,7 @@ namespace PadForge.Tests
             watcher.Watch.Resize(1920, 1080, 144);
             wire.Turn(1);
             Assert.Equal(["ask", "view"], screen.Heard.Select(Type));
-            Assert.Equal(new LinkStreamWish(0, 1920, 1080, 144), LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement));
+            Assert.Equal(new LinkStreamWish(0, 1920, 1080, 144) { SoundFrames = 4 }, LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement));
             wire.LosesStream = _ => true;
             wire.Turn(3);
             Assert.Equal(144, LinkStreamWish.Read(screen.Asks[1]).Value.Rate);
@@ -1758,7 +1763,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheCodecs_GoWithEachRequest()
         {
-            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176) { AsIs = true }, h264 = new(PictureCodec.H264, 1920, 1088);
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176) { AsIs = true }, h264 = new(PictureCodec.H264, 1920, 1088) { Rate = 72, Bits = 50_000_000 };
             var wire = new Wire();
             var screen = new Screen(wire, wire.B);
             var watcher = new Watcher(wire, wire.A, linked: false);
@@ -1769,12 +1774,13 @@ namespace PadForge.Tests
             wire.Turn(1);
             Assert.Equal(["ask"], screen.Heard.Select(Type));          // it was set before there was anybody to tell, so the request says it all
             Assert.Equal([hevc, h264], LinkStreamWish.Read(screen.Asks[0]).Value.Codecs);
-            Assert.Equal(["codec width height asIs", "codec width height"], screen.Asks[0].GetProperty("stream").GetProperty("codecs").EnumerateArray()
+            Assert.Equal(4, LinkStreamWish.Read(screen.Asks[0]).Value.SoundFrames);
+            Assert.Equal(["codec width height asIs", "codec width height rate bits"], screen.Asks[0].GetProperty("stream").GetProperty("codecs").EnumerateArray()
                 .Select(c => string.Join(' ', c.EnumerateObject().Select(p => p.Name))));
             watcher.Watch.Resize(800, 600, 60);
             wire.Turn(1);
             var view = LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement).Value;
-            Assert.Equal((800, 600), (view.Width, view.Height));
+            Assert.Equal((800, 600, 4), (view.Width, view.Height, view.SoundFrames));
             Assert.Equal([hevc, h264], view.Codecs);
             wire.LosesStream = _ => true;
             wire.Turn(3);
@@ -1799,26 +1805,73 @@ namespace PadForge.Tests
             Assert.Equal(before, screen.Heard.Count);
             watcher.Watch.Resize(1000, 700, 60);
             wire.Turn(0.1);
-            watcher.Watch.Codecs = [h264];
+            watcher.Watch.Codecs = [hevc with { Hdr = true }, h264];
             wire.Turn(0.1);
             Assert.Equal(before + 1, screen.Heard.Count);
             var view = LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[^1]).RootElement).Value;
-            Assert.Equal(new LinkStreamWish(0, 1000, 700, 60) { Codecs = [h264] }, view);
+            Assert.Equal(new LinkStreamWish(0, 1000, 700, 60) { Codecs = [hevc with { Hdr = true }, h264], SoundFrames = 4 }, view);
+            Assert.Equal("h264", JsonDocument.Parse(screen.Heard[^1]).RootElement.GetProperty("stream").GetProperty("codecs").EnumerateArray()
+                .Single(c => !c.TryGetProperty("hdr", out _)).GetProperty("codec").GetString());
             wire.Turn(2);
             Assert.Equal(before + 1, screen.Heard.Count);              // the size went along
             watcher.Watch.Codecs = null;
             wire.Turn(0.1);
             var stream = JsonDocument.Parse(screen.Heard[^1]).RootElement.GetProperty("stream");
-            Assert.Equal(["width", "height", "rate"], stream.EnumerateObject().Select(p => p.Name));
+            Assert.Equal(["width", "height", "rate", "soundFrames"], stream.EnumerateObject().Select(p => p.Name));
             Assert.Equal(before + 2, screen.Heard.Count);
         }
 
-        /// <summary>A list no reader would take is put right where it is set: sizes within what a message may say, and each codec once.</summary>
+        /// <summary>How many channels the sound output plays goes along with the request. Another output is said at once, and once. Stereo needs no
+        /// word.</summary>
+        [Fact]
+        public void TheChannelsOfAnotherOutput_AreSaidAtOnce()
+        {
+            var wire = new Wire();
+            var (screen, watcher) = (new Screen(wire, wire.B), new Watcher(wire, wire.A, linked: false));
+            Assert.Equal(2, watcher.Watch.Channels);
+            watcher.Watch.Channels = 8;
+            watcher.Linked = true;
+            wire.Turn(3);
+            Assert.Equal(["ask"], screen.Heard.Select(Type));
+            Assert.Equal(8, LinkStreamWish.Read(screen.Asks[0]).Value.Channels);
+            foreach (var (set, said) in new[] { (7, 6), (6, 0), (2, 2), (0, 0), (8, 8) })
+            {
+                int before = screen.Heard.Count;
+                watcher.Watch.Channels = set;
+                wire.Turn(0.1);
+                Assert.Equal(before + (said == 0 ? 0 : 1), screen.Heard.Count);
+                if (said == 0) continue;
+                var view = JsonDocument.Parse(screen.Heard[^1]).RootElement;
+                Assert.Equal(said, LinkStreamWish.Read(view).Value.Channels);
+                Assert.Equal(said != 2, view.GetProperty("stream").TryGetProperty("channels", out _));
+            }
+        }
+
+        /// <summary>How many pictures a second the other PC gives comes with each stream it allows. A PC that does not say gives 120.</summary>
+        [Fact]
+        public void TheMostPicturesOfThePc_ComeWithTheStream()
+        {
+            var (wire, watcher, screen) = Both();
+            screen.MostRate = 240;
+            Assert.Equal(0, watcher.Watch.MostRate);
+            wire.Turn(1);
+            Assert.Equal(240, watcher.Watch.MostRate);
+            wire.LosesStream = _ => true;
+            wire.Turn(1.5);
+            Assert.Equal(LinkWatchState.Interrupted, watcher.Watch.State);
+            Assert.Equal(240, watcher.Watch.MostRate);                 // nothing else is known yet
+            screen.MostRate = 0;
+            wire.Turn(1.5);
+            Assert.Equal(2, screen.Asks.Count);
+            Assert.Equal(120, watcher.Watch.MostRate);
+        }
+
+        /// <summary>A list no reader would take is put right where it is set: sizes within what a message may say, no number below zero, and each codec once.</summary>
         [Fact]
         public void ImpossibleCodecs_ArePutRight()
         {
             using var watch = new LinkWatch(() => null, "aa", 800, 600, 60);
-            watch.Codecs = [new(PictureCodec.Hevc, 0, 100_000), new(PictureCodec.Hevc, 5, 5), new(PictureCodec.H264, 640, -1)];
+            watch.Codecs = [new(PictureCodec.Hevc, 0, 100_000), new(PictureCodec.Hevc, 5, 5), new(PictureCodec.H264, 640, -1) { Rate = -1, Bits = -1 }];
             Assert.Equal([new LinkCodec(PictureCodec.Hevc, 1, 16384), new LinkCodec(PictureCodec.H264, 640, 1)], watch.Codecs);
             watch.Codecs = [];
             Assert.Equal([new LinkCodec(PictureCodec.H264, 16384, 16384)], watch.Codecs);
@@ -1940,7 +1993,7 @@ namespace PadForge.Tests
             for (int i = 0; i < 400; i++) { watch.Tick(wire.A.Now); wire.Turn(0.005); }
             Assert.Equal(LinkWatchState.Watching, watch.State);
             Assert.InRange(watch.Numbers.Pictures, 35, 40);
-            Assert.Equal(new LinkStreamWish(LinkStreamWish.Read(screen.Asks[0]).Value.Slot, 800, 600, 0), LinkStreamWish.Read(screen.Asks[0]));
+            Assert.Equal(new LinkStreamWish(LinkStreamWish.Read(screen.Asks[0]).Value.Slot, 800, 600, 0) { SoundFrames = 4 }, LinkStreamWish.Read(screen.Asks[0]));
         }
 
         /// <summary>No link server runs yet.</summary>

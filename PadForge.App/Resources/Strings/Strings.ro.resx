@@ -4933,7 +4933,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions și DependencyInjection.Abstractions, pe care este construit MCP C# SDK, de Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referințe pentru Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cum trimite Remote Play imaginea și sunetul, cum preia comenzile și cum se conectează, citit din Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) și nICEr al său (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) și ZeroTier (MPL-2.0). Doar documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cum trimite Remote Play imaginea și sunetul, cum preia comenzile și cum se conectează, citit din AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) și nICEr al său (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) și ZeroTier (MPL-2.0). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Intrare de la tastatură și mouse pentru fiecare dispozitiv. Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importare din fișier…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importare egalizator parametric</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Alegeți fișierul .txt descărcat de pe AutoEq. Aceasta este varianta recomandată: autoeq.app vă oferă un fișier, nu text pe care să-l puteți copia.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pentru o corecție potrivită căștilor dvs.: deschideți autoeq.app, alegeți modelul, selectați Custom Parametric Eq și descărcați-l, apoi folosiți Importare din fișier. Descărcarea Graphic Eq nu are linii de filtru și nu se va importa.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Pentru o corecție potrivită căștilor dvs.: deschideți autoeq.app, alegeți modelul, selectați Custom Parametric Eq și descărcați-l, apoi folosiți Importare din fișier.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>S-au importat {0} benzi cu o preamplificare de {1:0.#} dB din {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>S-a importat {0} bandă cu o preamplificare de {1:0.#} dB din {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Profilul nu conține linii de filtru. Exportul Graphic Eq din AutoEq nu poate fi citit aici. Descărcați în schimb varianta Custom Parametric Eq. Egalizatorul curent rămâne neschimbat.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Profilul nu conține linii de filtru. Egalizatorul curent rămâne neschimbat.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nimic de importat. Egalizatorul curent rămâne neschimbat.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Fișierul nu a putut fi citit: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>clipboard</value></data>
@@ -7640,13 +7640,29 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Watch_Display_Format" xml:space="preserve"><value>Afișaj {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Sunet</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Setări sunet</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Canale</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Setări pentru {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Mai multe setări apar aici în timpul redării sunetului.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Pentru sunet stereo în căști. Amestecă puțin din fiecare canal în celălalt, așa cum sunetul boxelor ajunge la ambele urechi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Menține sunetul sub plafon, astfel încât o bandă amplificată să nu producă distorsiuni.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Setări imagine</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ieșire din ecran complet</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Calitate</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Întârziere minimă</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Echilibrat</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Cea mai bună imagine</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personalizată</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Acest PC nu a putut ține pasul, așa că {0} îi trimite mai puțin. Alegeți o calitate pentru a încerca din nou imaginea completă.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Rezoluție</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Cadre pe secundă</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automat</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Acum: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Afișajul acestui PC nu afișează HDR acum.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} nu trimite HDR acum. Afișajul său trebuie să afișeze HDR, iar codecul trebuie să fie HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Afișaj</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Imagine</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Întreagă</value></data>

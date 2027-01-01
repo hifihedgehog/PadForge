@@ -105,7 +105,7 @@ bs2b
   https://github.com/kcat/openal-soft/blob/master/core/bs2b.cpp
   Copyright (c) 2005 Boris Mikhaylov. MIT License. Bauer
   stereophonic-to-binaural crossfeed. PadForge ports the filter to C# for
-  headphone output on the controller audio path.
+  headphones on a controller and in Remote Play.
 
 BthPS3 + BthPS3PSM
   https://github.com/nefarius/BthPS3
@@ -630,8 +630,8 @@ Protocol documentation references (no code from these projects ships)
   AudioEndPointLibrary (https://github.com/Belphemur/AudioEndPointLibrary,
   MIT): the layout of Windows' undocumented IPolicyConfig interface, which
   PadForge uses to re-enable a controller's audio endpoint.
-  AutoEq (https://github.com/jaakkopasanen/AutoEq, MIT): the parametric EQ
-  profile format a controller's Parametric EQ card imports.
+  AutoEq (https://github.com/jaakkopasanen/AutoEq, MIT): the profile formats
+  that the equalizers of a controller's sound and of Remote Play import.
   AutoHotkey (https://github.com/AutoHotkey/AutoHotkey, GPL-2.0-or-later):
   Unicode text typing through SendInput and its batch limit, the Win-key mask
   key, and tagged injected input, behind Text Block macros and the keyboard
@@ -1221,28 +1221,33 @@ Protocol documentation references (no code from these projects ships)
   overrun and a record with no key code are no key, and the On-Screen
   Keyboard sets the break bit on a make code.
   Remote Play references: how Remote Play sends the picture and the sound,
-  takes input and connects, read from Android
+  takes input and connects, read from AMF
+  (https://github.com/GPUOpen-LibrariesAndSDKs/AMF, MIT), Android
   (https://github.com/aosp-mirror/platform_frameworks_base, Apache-2.0),
-  AutoHotkey (https://github.com/AutoHotkey/AutoHotkey, GPL-2.0-or-later),
-  BoringSSL (https://github.com/google/boringssl, Apache-2.0, Copyright
-  2005-2016 The OpenSSL Project Authors), Chromium
+  Audio EQ Cookbook (https://github.com/WebAudio/Audio-EQ-Cookbook,
+  W3C-20150513), AutoHotkey (https://github.com/AutoHotkey/AutoHotkey,
+  GPL-2.0-or-later), BoringSSL (https://github.com/google/boringssl,
+  Apache-2.0, Copyright 2005-2016 The OpenSSL Project Authors), Chromium
   (https://github.com/chromium/chromium, BSD-3-Clause), displayrecorder
-  (https://github.com/robmikh/displayrecorder, MIT), FFmpeg
+  (https://github.com/robmikh/displayrecorder, MIT), Equalizer APO
+  (https://sourceforge.net/projects/equalizerapo, GPL-2.0-or-later), FFmpeg
   (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later), FingerprintJS
   (https://github.com/fingerprintjs/fingerprintjs, MIT, Copyright (c) 2025
   FingerprintJS, Inc), Firefox (https://github.com/mozilla-firefox/firefox,
   MPL-2.0) and its nICEr (BSD-3-Clause), Input Leap
-  (https://github.com/input-leap/input-leap, GPL-2.0, Copyright (c)
-  2021-2023 The InputLeap Developers), Intel Media Driver
+  (https://github.com/input-leap/input-leap, GPL-2.0, Copyright (c) 2021-2023
+  The InputLeap Developers), Intel Media Driver
   (https://github.com/intel/media-driver, MIT), libdatachannel
   (https://github.com/paullouisageneau/libdatachannel, MPL-2.0), libinput
   (https://gitlab.freedesktop.org/libinput/libinput, MIT), libjuice
   (https://github.com/paullouisageneau/libjuice, MPL-2.0), libpeer
-  (https://github.com/sepfy/libpeer, MIT), libsrtp
+  (https://github.com/sepfy/libpeer, MIT), libplacebo
+  (https://github.com/haasn/libplacebo, LGPL-2.1-or-later), libsrtp
   (https://github.com/cisco/libsrtp, BSD-3-Clause), libwebrtc
   (https://webrtc.googlesource.com/src, BSD-3-Clause), Mesa
   (https://gitlab.freedesktop.org/mesa/mesa, MIT), Moonlight
-  (https://github.com/moonlight-stream/moonlight-qt, GPL-3.0), noVNC
+  (https://github.com/moonlight-stream/moonlight-qt, GPL-3.0), mpv
+  (https://github.com/mpv-player/mpv, LGPL-2.1-or-later), noVNC
   (https://github.com/novnc/noVNC, MPL-2.0), OBS Studio
   (https://github.com/obsproject/obs-studio, GPL-2.0-or-later), Pion
   Interceptor (https://github.com/pion/interceptor, MIT), QEMU
@@ -1252,10 +1257,11 @@ Protocol documentation references (no code from these projects ships)
   SharpSRTP (https://github.com/jimm98y/SharpSRTP, MIT), spice-gtk
   (https://gitlab.freedesktop.org/spice/spice-gtk, LGPL-2.1-or-later,
   Copyright (C) 2010 Red Hat, Inc.), Sunshine
-  (https://github.com/LizardByte/Sunshine, GPL-3.0), WebKit
-  (https://github.com/WebKit/WebKit, BSD-2-Clause, its
-  RTCVideoDecoderH265.mm BSD-3-Clause) and ZeroTier
-  (https://github.com/zerotier/ZeroTierOne, MPL-2.0).
+  (https://github.com/LizardByte/Sunshine, GPL-3.0), vpl-gpu-rt
+  (https://github.com/intel/vpl-gpu-rt, MIT), WebKit
+  (https://github.com/WebKit/WebKit, BSD-2-Clause, its RTCVideoDecoderH265.mm
+  BSD-3-Clause) and ZeroTier (https://github.com/zerotier/ZeroTierOne,
+  MPL-2.0).
   RetroArch (https://github.com/libretro/RetroArch, GPL-3.0-or-later): a
   custom web pad keeping each cluster's distance from the nearer edge of a
   wider screen, as its overlays move their two halves, and the Touch

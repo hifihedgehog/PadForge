@@ -50,6 +50,8 @@ namespace PadForge.Tests
         {
             "is", "as", "was", "has", "does", "its", "this", "ms", "needs", "reads", "sets", "reaches",
             "exists", "goes", "sends", "shows", "peaks", "frees", "references", "switches", "keeps", "wants", "asks",
+            // "{2} fps": a unit, which is the same for one.
+            "fps",
             // "{0} of yours": a pronoun, not a plural noun (#600).
             "yours",
             // "{0} differs": the Pythons and programs a Scripts card line

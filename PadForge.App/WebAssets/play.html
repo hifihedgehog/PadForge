@@ -118,6 +118,12 @@
             background: var(--card);
             text-align: center;
         }
+        /* A page that is enlarged to read it can be lower than the card,
+           whose button is at its end. */
+        @media (max-height: 300px) {
+            #cover { max-height: 100dvh; overflow-y: auto; touch-action: pan-y; }
+            #cover > * { flex: none; }
+        }
         body[data-state="playing"] #cover { display: none; }
         #mark { position: relative; width: 46px; height: 46px; margin-bottom: 4px; }
         #mark img { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; object-fit: contain; }
@@ -266,6 +272,8 @@
             border-radius: 16px;
             background: var(--card);
             overflow-y: auto;
+            /* The ring around what the Tab key reaches is seen whole. */
+            scroll-padding: 8px 0;
             touch-action: pan-y;
         }
         @media (orientation: portrait) {
@@ -287,7 +295,11 @@
         }
         .row.tall { flex-direction: column; align-items: stretch; justify-content: center; gap: 8px; padding: 10px 0 12px; }
         .row .no { flex: 1 1 0; min-height: 42px; margin: 8px 0; }
-        #touchNote, #qualityNote { font-size: 13px; color: var(--text-2); }
+        #touchNote, #qualityNote, #now { font-size: 13px; color: var(--text-2); }
+        #qualityNote { text-wrap: pretty; }
+        /* What arrives now. It changes each second, and the rows below it do
+           not move when there is nothing to say. */
+        #now { min-height: 30px; font-variant-numeric: tabular-nums; }
         .row select {
             min-width: 0;
             max-width: 190px;
@@ -298,6 +310,9 @@
             background: var(--field);
             text-overflow: ellipsis;
         }
+        /* One width for the four, whichever of their words is the longest in
+           the phone's letters. */
+        #custom select { min-width: 116px; }
         .row input[type="range"] { flex: 0 1 150px; min-width: 0; height: 34px; accent-color: var(--ember); touch-action: none; }
         .slide { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .slide output { min-width: 38px; text-align: right; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
@@ -315,6 +330,13 @@
             white-space: nowrap;
         }
         .seg button[aria-checked="true"] { background: var(--ember); color: var(--ember-ink); }
+        /* Two by two in a narrow menu, as it is on a phone and on every
+           screen held sideways. */
+        #quality { display: grid; grid-template-columns: 1fr 1fr; }
+        @media (orientation: portrait) and (min-width: 460px) { #quality { grid-template-columns: repeat(4, 1fr); } }
+        /* A PC that does not know Custom has the other three. */
+        #quality.three { display: flex; }
+        #quality.three [data-value="custom"] { display: none; }
         .switch {
             position: relative;
             flex: none;
@@ -338,12 +360,147 @@
         }
         .switch[aria-checked="true"] { background: var(--ember); border-color: var(--ember); }
         .switch[aria-checked="true"]::after { transform: translateX(20px); background: var(--ember-ink); }
+        /* What is on for the sound, and the way to the page behind it. */
+        .more {
+            min-width: 0;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid var(--field-edge);
+            background: var(--raised);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .more:active { background: var(--card-lift); }
+        /* That page. It takes the menu's place, and its head stays in
+           sight. */
+        #menu.deep > :not(#shape) { display: none; }
+        #shape { display: flex; flex-direction: column; }
+        #shape .mhead { position: sticky; z-index: 2; top: -6px; margin-top: -6px; gap: 8px; background: var(--card); }
+        #shape .mhead button { flex: none; }
+        #shapeName { font-size: 17px; font-weight: 600; }
+        #shapeBack { width: 44px; padding: 0; }
+        #shapeBack svg { width: 20px; height: 20px; }
+        #shape .hint, #importNote { font-size: 13px; color: var(--text-2); text-wrap: pretty; }
+        #shape .hint { margin: 0 0 10px; }
+        #importNote:empty { display: none; }
+        @media (hover: none), (pointer: coarse) { #wheelHint { display: none; } }
+        #curve {
+            position: relative;
+            height: 200px;
+            margin-bottom: 8px;
+            border: 1px solid var(--field-edge);
+            border-radius: 12px;
+            background: var(--well);
+            overflow: hidden;
+        }
+        #curve svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+        #curve path { fill: none; stroke: var(--line-soft); }
+        #curve .zero { stroke: var(--dot-ring); }
+        #curve .line { stroke: var(--ember); stroke-width: 2; stroke-linejoin: round; }
+        #curve text { fill: var(--text-3); font-size: 10px; }
+        /* A band on the curve. What takes the finger is larger than what is
+           drawn. */
+        .dot { position: absolute; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; cursor: grab; touch-action: none; }
+        .dot span, .num {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--ember);
+            border-radius: 50%;
+            background: var(--ember);
+            color: var(--ember-ink);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .dot.unused span { border-color: var(--text-3); background: var(--well); color: var(--text-1); }
+        .dot:focus { z-index: 1; }
+        .dot:focus-visible { outline: none; }
+        .dot:focus-visible span { outline: 2px solid var(--focus); outline-offset: 2px; }
+        #eqParts.idle #curve { opacity: 0.6; }
+        .num { flex: none; border-color: var(--field-edge); background: transparent; color: var(--text-2); }
+        .band { padding: 10px 0 12px; border-top: 1px solid var(--line-soft); }
+        .bandTop, .bandLow { display: flex; align-items: center; gap: 10px; }
+        .bandLow { margin-top: 8px; }
+        .bandLow label { flex: 1 1 0; min-width: 0; font-size: 12px; color: var(--text-2); }
+        .band select, .band input, #importText {
+            width: 100%;
+            min-width: 0;
+            height: 38px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--field-edge);
+            background: var(--field);
+            color: var(--text-1);
+            font-size: 16px;      /* An iPhone zooms the page for smaller letters. */
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .band select { flex: 1 1 0; width: auto; }
+        .band input { display: block; margin-top: 4px; font-variant-numeric: tabular-nums; }
+        .band input:disabled { opacity: 0.45; }
+        .drop { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-2); }
+        .drop:active { background: var(--raised); }
+        #shape .row > label { flex: none; }
+        #shape summary { display: flex; align-items: center; justify-content: space-between; min-height: 50px; cursor: pointer; list-style: none; }
+        #shape summary::-webkit-details-marker { display: none; }
+        #shape summary svg { width: 18px; height: 18px; color: var(--text-2); transition: transform 0.15s; }
+        #shape [open] summary svg { transform: rotate(90deg); }
+        #shape details { border-top: 1px solid var(--line-soft); }
+        #importText { display: block; height: 92px; padding: 8px 10px; resize: none; font-size: 16px; touch-action: pan-y; }
+        #shape .pair { display: flex; gap: 10px; margin: 10px 0; }
+        #shape .pair .no { flex: 1 1 0; min-height: 42px; padding: 4px 10px; font-size: 14px; text-align: center; }
+        /* Safari draws the field's own button at its full size over what lies
+           beside it, so the field takes no click. Its label does. */
+        #importFile { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: clip; pointer-events: none; }
+        #importFile:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+        #shape .bar { border-top: 1px solid var(--line-soft); }
+        #cross { max-width: 220px; }
+        #shape .slide output { min-width: 56px; }
+        /* Beside the picture there is room for the curve's other half. */
+        @media (orientation: landscape) { #menu.deep { width: 420px; } }
+        @media (orientation: landscape) and (max-height: 480px) { #curve { height: 168px; } }
         #fsMount { display: flex; padding-top: 12px; border-top: 1px solid var(--line-soft); }
         #fsMount:empty { display: none; }
         #fsMount .pf-chip { flex: 1 1 auto; min-height: 42px; border-radius: 12px; font-size: 14px; }
         @media (prefers-reduced-motion: reduce) {
             #cover.busy #mark::after { animation-duration: 6s; }
-            #pad, .switch::after { transition: none; }
+            #pad, .switch::after, #shape summary svg { transition: none; }
+        }
+        /* One of Windows' contrast themes makes every fill the window's color,
+           and a fill is all that says here what is picked, on or held, and
+           how far a trigger is pulled. There it has the theme's own color for
+           that. */
+        @media (forced-colors: active) {
+            .go { border: 1px solid ButtonText; }
+            .go:active, .no:active, .more:active, .drop:active, .seg button[aria-checked="true"], .switch[aria-checked="true"], #bar [aria-pressed="true"] span,
+            #pad .w-button.pressed, #pad .w-slider .fill {
+                forced-color-adjust: none;
+                background: Highlight;
+                border-color: Highlight;
+                color: HighlightText;
+                outline-color: CanvasText;
+            }
+            .switch::after { forced-color-adjust: none; background: ButtonText; }
+            .switch[aria-checked="true"]::after { background: HighlightText; }
+            #curve path { stroke: CanvasText; stroke-opacity: 0.25; }
+            #curve .zero { stroke: CanvasText; stroke-opacity: 0.6; }
+            #curve .line { stroke: Highlight; stroke-opacity: 1; stroke-width: 3; }
+            #curve text { fill: CanvasText; }
+            .dot span { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+            .dot.unused span { border-color: CanvasText; background: Canvas; color: CanvasText; }
+            /* A cap would have a thick frame where its clear edge is. */
+            #keys button {
+                forced-color-adjust: none;
+                background-color: ButtonFace;
+                box-shadow: inset 0 0 0 1px ButtonText;
+                color: ButtonText;
+                outline-color: CanvasText;
+            }
+            #keys button[aria-pressed="true"] { background-color: ButtonFace; box-shadow: inset 0 0 0 3px Highlight; color: ButtonText; }
+            #keys button:active, #keys button.kept { background-color: Highlight; color: HighlightText; }
         }
     </style>
 </head>
@@ -354,7 +511,7 @@
      web controller page it is English, whatever the language PadForge
      shows. -->
 <div id="stage">
-    <video id="picture" playsinline muted disablepictureinpicture></video>
+    <video id="picture" playsinline muted disablepictureinpicture aria-label="The PC’s screen"></video>
     <div id="cover">
         <span id="mark"><img src="/img/Resources/PadForge-icon.png" alt="" width="30" height="30"></span>
         <!-- Read aloud when it changes. The line below it counts seconds. -->
@@ -376,7 +533,7 @@
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></span>
     </button>
 </div>
-<textarea id="typing" tabindex="-1" aria-label="Text for the PC" autocapitalize="off" spellcheck="false" writingsuggestions="false"></textarea>
+<textarea id="typing" tabindex="-1" aria-hidden="true" aria-label="Text for the PC" autocapitalize="off" spellcheck="false" writingsuggestions="false"></textarea>
 <div id="keys" role="toolbar" aria-label="Keys" hidden></div>
 <div id="scrim" hidden></div>
 <section id="menu" aria-label="Remote Play settings" hidden>
@@ -406,8 +563,24 @@
             <button type="button" role="radio" data-value="fastest">Least Delay</button>
             <button type="button" role="radio" data-value="balanced">Balanced</button>
             <button type="button" role="radio" data-value="best">Best Picture</button>
+            <button type="button" role="radio" data-value="custom">Custom</button>
         </div>
-        <div id="qualityNote" hidden>This device could not keep up, so the PC sends it less. Pick a quality to try the full picture again.</div>
+        <div id="qualityNote" hidden></div>
+    </div>
+    <div id="custom" role="group" aria-label="Custom" hidden>
+        <label class="row">Resolution
+            <select id="lines"></select>
+        </label>
+        <label class="row">Frames per Second
+            <select id="frames"></select>
+        </label>
+        <label class="row">Bitrate (Mbit/s)
+            <select id="kbit"></select>
+        </label>
+        <label class="row">Codec
+            <select id="codec"></select>
+        </label>
+        <div id="now"></div>
     </div>
     <label class="row" id="displayRow" hidden>Display
         <select id="display"></select>
@@ -421,16 +594,19 @@
     </div>
     <div class="row">
         <span id="soundName">Sound</span>
-        <button id="sound" class="switch" type="button" role="switch" aria-labelledby="soundName"></button>
+        <span class="slide">
+            <button id="shapeOpen" class="more" type="button">Equalizer</button>
+            <button id="sound" class="switch" type="button" role="switch" aria-labelledby="soundName"></button>
+        </span>
     </div>
     <label class="row">Pointer Size
-        <span class="slide"><input id="pointer" type="range" min="1" max="5" step="0.1"><output id="pointerValue"></output></span>
+        <span class="slide"><input id="pointer" type="range" min="1" max="5" step="0.1"><output id="pointerValue" aria-hidden="true"></output></span>
     </label>
     <label class="row">Pad
         <select id="padPick"></select>
     </label>
     <label class="row" id="opacityRow">Pad Visibility
-        <span class="slide"><input id="opacity" type="range" min="10" max="100" step="5"><output id="opacityValue"></output></span>
+        <span class="slide"><input id="opacity" type="range" min="10" max="100" step="5"><output id="opacityValue" aria-hidden="true"></output></span>
     </label>
     <div class="row">
         <span id="openName">Play When This Page Opens</span>
@@ -438,12 +614,74 @@
     </div>
     <!-- Fullscreen toggle mount (#402). -->
     <span id="fsMount"></span>
+    <!-- The page behind Sound. js/play_equalizer.js runs it. -->
+    <div id="shape" role="group" aria-labelledby="shapeName" hidden>
+        <div class="mhead">
+            <button id="shapeBack" class="no" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div id="shapeName">Sound</div>
+            <button id="shapeUndo" class="no" type="button" hidden>Undo</button>
+            <button id="shapeReset" class="no" type="button">Reset</button>
+        </div>
+        <div class="row">
+            <span id="eqName">Parametric EQ</span>
+            <button id="eq" class="switch" type="button" role="switch" aria-labelledby="eqName"></button>
+        </div>
+        <div id="eqParts" role="group" aria-labelledby="eqName">
+            <div id="curve"><svg aria-hidden="true"><g id="grid"></g><g id="curveLine"></g></svg></div>
+            <div class="hint">Drag a point to move its frequency and gain.<span id="wheelHint"> Roll the wheel over a point to widen or narrow it.</span></div>
+            <div id="bands"></div>
+            <div class="pair">
+                <button id="bandAdd" class="no" type="button">Add Band</button>
+                <button id="bandClear" class="no" type="button">Clear</button>
+            </div>
+            <label class="row">Preamp
+                <span class="slide"><input id="preamp" type="range" min="-30" max="12" step="0.1"><output id="preampValue" aria-hidden="true"></output></span>
+            </label>
+            <details>
+                <summary>Import AutoEq<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+                <div class="hint">For a correction matched to your headphones: open autoeq.app, choose your model, pick Custom Parametric Eq and download it, then Import from File. Or paste its text here. The Graphic Eq download works too.</div>
+                <textarea id="importText" aria-label="Parametric EQ text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Preamp: -6.0 dB&#10;Filter 1: ON PK Fc 105 Hz Gain 5.5 dB Q 0.70"></textarea>
+                <div class="pair">
+                    <button id="importGo" class="no" type="button">Import</button>
+                    <input id="importFile" type="file" accept=".txt,text/plain"><label class="no" for="importFile">Import from File…</label>
+                </div>
+            </details>
+            <div id="importNote" role="status"></div>
+        </div>
+        <label class="row">Crossfeed
+            <select id="cross"></select>
+        </label>
+        <div class="hint">Mixes a little of each channel into the other, the way speakers reach both ears. Eases hard-panned game audio over headphones.</div>
+        <div id="crossOwn" role="group" aria-label="Custom crossfeed" hidden>
+            <label class="row">Cutoff
+                <span class="slide"><input id="cut" type="range" min="300" max="2000" step="10"><output id="cutValue" aria-hidden="true"></output></span>
+            </label>
+            <div class="hint">Below it the channels blend toward mono, above it they stay separated, so a lower cutoff crossfeeds less.</div>
+            <label class="row">Feed
+                <span class="slide"><input id="feed" type="range" min="1" max="15" step="0.1"><output id="feedValue" aria-hidden="true"></output></span>
+            </label>
+            <div class="hint">How many dB below the direct sound the opposite channel arrives under the cutoff. A lower feed crossfeeds more.</div>
+        </div>
+        <div class="row">
+            <span id="limiterName">Limiter</span>
+            <button id="limiter" class="switch" type="button" role="switch" aria-labelledby="limiterName"></button>
+        </div>
+        <div id="ceilingPart">
+            <label class="row">Ceiling
+                <span class="slide"><input id="ceiling" type="range" min="5" max="100" step="1"><output id="ceilingValue" aria-hidden="true"></output></span>
+            </label>
+            <div class="hint">Highest level the limiter allows through, as a percent of full scale.</div>
+        </div>
+    </div>
 </section>
 <script src="/js/fullscreen.js"></script>
 <script src="/js/gamepad_map.js"></script>
 <script src="/js/pad_fit.js"></script>
 <script src="/js/pad_widgets.js"></script>
 <script src="/js/play_picture.js"></script>
+<script src="/js/sound_shape.js"></script>
+<script src="/js/play_sound.js"></script>
+<script src="/js/play_equalizer.js"></script>
 <script src="/js/play_touchpad.js"></script>
 <script src="/js/play_input.js"></script>
 <script src="/js/play_mouse.js"></script>

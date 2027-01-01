@@ -4408,7 +4408,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, MCP C# SDK yubakiyeho, byakozwe na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ibyifashishijwe kuri Gukinira kure</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uko Gukinira kure kohereza ishusho n'ijwi, uko kwakira ibyo ukoresha ukina n'uko kwihuza, byasomwe muri Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) na nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). Inyandiko gusa, nta code ishyirwamo.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uko Gukinira kure kohereza ishusho n'ijwi, uko kwakira ibyo ukoresha ukina n'uko kwihuza, byasomwe muri AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) na nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). Inyandiko gusa, nta code ishyirwamo.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Ibyinjizwa bya mwandikisho n'imbeba kuri buri gikoresho. Inyandiko gusa, nta code ishyirwamo.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -4909,13 +4909,29 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ecran {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ijwi</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ingano y'ijwi</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Igenamiterere ry’ijwi</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Imiyoboro y’ijwi</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Igenamiterere rya {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Irindi genamiterere rigaragara hano iyo ijwi ririmo kumvikana.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Ni iya stereo yumvirwa muri ekuteri. Ivanga bike bya buri muyoboro mu wundi, nk’uko ijwi ry’indangururamajwi rigera mu matwi yombi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Igumisha ijwi munsi y’igipimo ntarengwa, kugira ngo umurongo wongerewe utagoreka ijwi.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Igenamiterere ry'ishusho</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Sohoka muri ecran yuzuye</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Ubwiza</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Gutinda guke cyane</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Biringaniye</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Ishusho nziza cyane</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Byihariye</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Iyi PC ntiyashoboye kujyana n'umuvuduko, bityo {0} iyoherereza bike. Hitamo ubwiza kugira ngo wongere ugerageze ishusho yuzuye.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Rezolisiyo</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Amashusho ku isegonda</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Byikora</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Ubu: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ecran y’iyi PC ntiyerekana HDR ubu.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ntiyohereza HDR ubu. Ecran yayo igomba kwerekana HDR, kandi codec igomba kuba HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ecran</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Ishusho</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Yose</value></data>

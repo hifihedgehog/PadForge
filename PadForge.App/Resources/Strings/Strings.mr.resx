@@ -4523,7 +4523,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions आणि DependencyInjection.Abstractions, ज्यावर MCP C# SDK बनलेले आहे, Microsoft कडून.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>रिमोट प्ले संदर्भ</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>रिमोट प्ले चित्र आणि आवाज कसे पाठवते, इनपुट कसे घेते आणि कसे कनेक्ट होते, हे Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) आणि त्याचे nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) आणि ZeroTier (MPL-2.0) मधून वाचले. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>रिमोट प्ले चित्र आणि आवाज कसे पाठवते, इनपुट कसे घेते आणि कसे कनेक्ट होते, हे AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) आणि त्याचे nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) आणि ZeroTier (MPL-2.0) मधून वाचले. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>प्रति-डिव्हाइस कीबोर्ड आणि माउस इनपुट. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5419,10 +5419,10 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>फाइलवरून इम्पोर्ट करा…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>पॅरामेट्रिक EQ आयात करा</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>AutoEq ने डाउनलोड केलेली .txt फाइल निवडा. हीच वापरायची आहे: autoeq.app कॉपी करता येणारा मजकूर न देता फाइल देते.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>तुमच्या हेडफोनला जुळणाऱ्या सुधारणेसाठी: autoeq.app उघडा, तुमचे मॉडेल निवडा, Custom Parametric Eq निवडून ते डाउनलोड करा, मग फाइलवरून इम्पोर्ट करा. Graphic Eq डाउनलोडमध्ये फिल्टर ओळी नसतात आणि ते इम्पोर्ट होणार नाही.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>तुमच्या हेडफोनला जुळणाऱ्या सुधारणेसाठी: autoeq.app उघडा, तुमचे मॉडेल निवडा, Custom Parametric Eq निवडून ते डाउनलोड करा, मग फाइलवरून इम्पोर्ट करा.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{2} मधून {0} बँड आणि {1:0.#} dB प्रीॲम्प इम्पोर्ट केले.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{2} मधून {0} बँड आणि {1:0.#} dB प्रीॲम्प इम्पोर्ट केले.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>त्या प्रोफाइलमध्ये फिल्टर ओळी नाहीत. AutoEq चे Graphic Eq एक्सपोर्ट इथे वाचता येत नाही. त्याऐवजी Custom Parametric Eq डाउनलोड करा. सध्याचा EQ बदललेला नाही.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>त्या प्रोफाइलमध्ये फिल्टर ओळी नाहीत. सध्याचा EQ बदललेला नाही.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>इम्पोर्ट करण्यासारखे काही नाही. सध्याचा EQ बदललेला नाही.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>ती फाइल वाचता आली नाही: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>क्लिपबोर्ड</value></data>
@@ -7522,13 +7522,29 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Watch_Display_Format" xml:space="preserve"><value>डिस्प्ले {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>ध्वनी</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>आवाज</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>ध्वनी सेटिंग्ज</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>चॅनेल</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>स्टिरिओ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>सेटिंग्ज, डिव्हाइस: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>ध्वनी वाजत असताना इथे आणखी सेटिंग्ज दिसतात.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>हेडफोनवरील स्टिरिओ आवाजासाठी. प्रत्येक चॅनेलचा थोडा भाग दुसऱ्यात मिसळते, जसा स्पीकरचा आवाज दोन्ही कानांपर्यंत पोहोचतो.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>ध्वनी कमाल मर्यादेखाली ठेवते, त्यामुळे वाढवलेला बँड विकृत होत नाही.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>चित्र सेटिंग्ज</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>पूर्ण स्क्रीनमधून बाहेर पडा</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>गुणवत्ता</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>किमान विलंब</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>संतुलित</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>सर्वोत्तम चित्र</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>कस्टम</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>हा PC वेग राखू शकला नाही, म्हणून {0} त्याला कमी पाठवतो. पूर्ण चित्र पुन्हा वापरून पाहण्यासाठी एक गुणवत्ता निवडा.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>रिझोल्यूशन</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>फ्रेम प्रति सेकंद</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>बिटरेट (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>कोडेक</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>स्वयंचलित</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>आता: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>या PC चा डिस्प्ले सध्या HDR दाखवत नाही.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} कडून सध्या HDR पाठवले जात नाही. त्या PC च्या डिस्प्लेवर HDR दिसणे आणि कोडेक HEVC असणे आवश्यक आहे.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>डिस्प्ले</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>चित्र</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>संपूर्ण</value></data>

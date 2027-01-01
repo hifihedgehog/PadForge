@@ -18,6 +18,10 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <exception cref="NotSupportedException">The graphics card has no
         /// decoder for a picture of this size.</exception>
         bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into);
+
+        /// <summary>The picture that came last has 10 bits. A graphics card may
+        /// fail at those alone.</summary>
+        bool Ten => false;
     }
 
     /// <summary>Opens a decoder. When it cannot, it throws.</summary>

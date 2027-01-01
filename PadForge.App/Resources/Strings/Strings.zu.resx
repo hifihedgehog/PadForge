@@ -6015,7 +6015,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>I-Microsoft.Extensions.AI.Abstractions, i-Logging.Abstractions ne-DependencyInjection.Abstractions, okwakhelwe phezu kwazo i-MCP C# SDK, ngu-Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Izinkomba zokudlala ukude</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Indlela Ukudlala ukude okuthumela ngayo isithombe nomsindo, okwamukela ngayo okokufaka nokuxhuma ngayo, kufundwe ku-Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) naku-ZeroTier (MPL-2.0). Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Indlela Ukudlala ukude okuthumela ngayo isithombe nomsindo, okwamukela ngayo okokufaka nokuxhuma ngayo, kufundwe ku-AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) naku-ZeroTier (MPL-2.0). Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Okokufaka kwekhibhodi negundane ngedivayisi ngayinye. Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -6551,13 +6551,29 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Watch_Display_Format" xml:space="preserve"><value>Isikrini {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Umsindo</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Ivolumu</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Izilungiselelo zomsindo</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Iziteshi</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>I-stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Izilungiselelo: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Izilungiselelo ezengeziwe zivela lapha ngenkathi kudlala umsindo.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Okomsindo we-stereo kuma-headphone. Kuxuba ingxenye encane yesiteshi ngasinye kwesinye, njengoba umsindo wezipikha ufinyelela ezindlebeni zombili.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Kugcina umsindo ungaphansi komkhawulo, ukuze ibhendi ekhulisiwe ingawonakalisi umsindo.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Izilungiselelo zesithombe</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Phuma esikrinini esigcwele</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Ikhwalithi</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ukubambezeleka okuncane kakhulu</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Okulinganiselayo</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Isithombe esihle kakhulu</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Okwezifiso</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Le PC ayikwazanga ukuhambisana nesivinini, ngakho {0} iyithumelela okuncane. Khetha ikhwalithi ukuze uzame isithombe esigcwele futhi.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Ukucaca kwesithombe</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Amafreyimu ngomzuzwana</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Ibhithrethi (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Ikhodekhi</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Okuzenzakalelayo</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Manje: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Isikrini sale PC asiyibonisi i-HDR manje.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ayithumeli i-HDR manje. Isikrini sayo kufanele sibonise i-HDR, futhi ikhodekhi kufanele kube yi-HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Isikrini</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Isithombe</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sonke</value></data>

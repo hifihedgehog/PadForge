@@ -32,12 +32,13 @@ namespace PadForge.Tests
         }
 
         /// <summary>The two ends of one stream. What one sends lands in its list.</summary>
-        private static (LinkCarrier Streaming, LinkCarrier Watching, List<byte[]> FromStreaming, List<byte[]> FromWatching) Pair(long first = 0)
+        /// <param name="systems">Whether the streaming PC has the system's cipher. The watching one has the other then.</param>
+        private static (LinkCarrier Streaming, LinkCarrier Watching, List<byte[]> FromStreaming, List<byte[]> FromWatching) Pair(long first = 0, bool? systems = null)
         {
             byte[] key = Bytes(1, 32), salt = Bytes(2, 32);
             List<byte[]> a = new(), b = new();
-            return (new LinkCarrier(key, salt, true, 7, d => { a.Add(d.ToArray()); return true; }, first),
-                new LinkCarrier(key, salt, false, 9, d => { b.Add(d.ToArray()); return true; }), a, b);
+            return (new LinkCarrier(key, salt, true, 7, d => { a.Add(d.ToArray()); return true; }, first, systems),
+                new LinkCarrier(key, salt, false, 9, d => { b.Add(d.ToArray()); return true; }, 0, !systems), a, b);
         }
 
         [Fact]
@@ -70,15 +71,21 @@ namespace PadForge.Tests
             Assert.Equal(answer, opened.ToArray());
         }
 
-        [Fact]
-        public void EveryLengthOfAPacket_GoesThrough()
+        /// <summary>One side seals with the system's cipher and the other opens with BouncyCastle's, or the other way around.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void EveryLengthOfAPacket_GoesThrough(bool systems)
         {
-            var (streaming, watching, sent, _) = Pair();
+            var (streaming, watching, sent, back) = Pair(0, systems);
             for (int length = 1; length <= LinkCarrier.MaxPacket; length++)
             {
                 byte[] packet = Bytes(length, length);
                 Assert.True(streaming.Send(packet));
                 Assert.True(watching.Open(sent[^1], out var opened));
+                Assert.True(opened.SequenceEqual(packet));
+                Assert.True(watching.Send(packet));
+                Assert.True(streaming.Open(back[^1], out opened));
                 Assert.True(opened.SequenceEqual(packet));
             }
             Assert.Equal(1230, sent[^1].Length);
@@ -87,14 +94,34 @@ namespace PadForge.Tests
             Assert.Equal(LinkCarrier.MaxPacket, sent.Count);
         }
 
+        /// <summary>The system's cipher and BouncyCastle's make the same bytes of the same packet.</summary>
         [Fact]
-        public void OnlyTheOtherPcsDatagramsForThisStream_Open()
+        public void TheTwoCiphers_MakeTheSameBytes()
         {
-            var (streaming, watching, sent, back) = Pair();
+            Assert.True(LinkCipher.SystemHasOne);
+            byte[] key = Bytes(6, 32), beside = Bytes(8, 14);
+            LinkCipher systems = LinkCipher.New(key, true), other = LinkCipher.New(key, false);
+            Assert.NotEqual(systems.GetType(), other.GetType());
+            Assert.Equal(systems.GetType(), LinkCipher.New(key).GetType());           // the system's is taken where there is one
+            foreach (int length in new[] { 1, 15, 16, 17, 63, 64, 65, 1199, 1200 })
+            {
+                byte[] nonce = Bytes(length, 12), packet = Bytes(length, length), one = new byte[length + 16], two = new byte[length + 16];
+                systems.Seal(nonce, beside, packet, one);
+                other.Seal(nonce, beside, packet, two);
+                Assert.Equal(two, one);
+            }
+        }
+
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void OnlyTheOtherPcsDatagramsForThisStream_Open(bool systems)
+        {
+            var (streaming, watching, sent, back) = Pair(0, systems);
             streaming.Send(Bytes(3, 60));
             watching.Send(Bytes(4, 60));
             byte[] good = sent[0];
-            LinkCarrier Other(int key = 1, int salt = 2, bool streams = false) => new(Bytes(key, 32), Bytes(salt, 32), streams, 9, _ => true);
+            LinkCarrier Other(int key = 1, int salt = 2, bool streams = false) => new(Bytes(key, 32), Bytes(salt, 32), streams, 9, _ => true, 0, !systems);
 
             Assert.False(Other(key: 8).Open(good, out _));                            // another connection's key
             Assert.False(Other(salt: 8).Open(good, out _));                           // another talk, or its next stream
@@ -135,19 +162,19 @@ namespace PadForge.Tests
         {
             var window = new LinkCarrier.ReplayWindow();
             void Comes(uint n) { Assert.True(window.IsNew(n), n + " is new"); window.Mark(n); Assert.False(window.IsNew(n), n + " came"); }
-            Comes(5000);
-            Comes(5000 - 1023);                                                       // the last place in it
-            Assert.False(window.IsNew(5000 - 1024));
-            Comes(5001);
-            Assert.False(window.IsNew(5001 - 1024));                                  // it moved by one
-            Comes(4990);
-            Comes(5001 + 1023);
-            Assert.False(window.IsNew(5000));
-            Assert.False(window.IsNew(5001));                                         // still known
-            Comes(5002);                                                              // was never there, although its place was used before
+            Comes(50_000);
+            Comes(50_000 - 8191);                                                     // the last place in it
+            Assert.False(window.IsNew(50_000 - 8192));
+            Comes(50_001);
+            Assert.False(window.IsNew(50_001 - 8192));                                // it moved by one
+            Comes(49_990);
+            Comes(50_001 + 8191);
+            Assert.False(window.IsNew(50_000));
+            Assert.False(window.IsNew(50_001));                                       // still known
+            Comes(50_002);                                                            // was never there, although its place was used before
             Comes(1_000_000);
-            Assert.False(window.IsNew(5001 + 1023));
-            for (uint n = 1_000_000 - 1023; n < 1_000_000; n++) Comes(n);
+            Assert.False(window.IsNew(50_001 + 8191));
+            for (uint n = 1_000_000 - 8191; n < 1_000_000; n++) Comes(n);
             Comes(uint.MaxValue);
             Assert.False(window.IsNew(1_000_000));
 
@@ -160,12 +187,12 @@ namespace PadForge.Tests
             {
                 long n = random.Next(200) switch
                 {
-                    0 => highest + random.Next(1, 5000),
+                    0 => highest + random.Next(1, 40_000),
                     < 100 => highest + random.Next(1, 4),
-                    _ => highest - random.Next(0, 1200),
+                    _ => highest - random.Next(0, 9600),
                 };
                 if (n < 0) continue;
-                bool fresh = n > highest || highest - n < 1024 && !came.Contains((uint)n);
+                bool fresh = n > highest || highest - n < 8192 && !came.Contains((uint)n);
                 Assert.Equal(fresh, window.IsNew((uint)n));
                 if (!fresh) continue;
                 window.Mark((uint)n);

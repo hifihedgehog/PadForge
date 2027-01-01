@@ -59,6 +59,9 @@ public sealed class LinkWatch : IDisposable
     /// <summary>The other PC keeps its permission for so long.</summary>
     private const long MostTrouble = 120 * MediaClock.Second;
     private const long ResizeSettles = 500 * MediaClock.Millisecond;
+    /// <summary>The other PC may put so many frames of sound in one packet where the network carries little. Four take a quarter of the headers, and
+    /// 30 ms more.</summary>
+    private const int SoundFrames = 4;
     private const int MostPixels = 16384;
 
     private readonly FindTalks _find;
@@ -68,7 +71,8 @@ public sealed class LinkWatch : IDisposable
     private int _width, _height;
     private double _rate;
     private LinkCodec[] _codecs;                                       // null for H.264 alone, which needs no word
-    private bool _resized, _newCodecs;
+    private int _channels = RtpOpus.Channels, _mostRate;
+    private bool _resized, _newWish;                                   // the second is said at once
     private long _sayViewAt;
     private Request _request;
     private string _resume;
@@ -109,13 +113,31 @@ public sealed class LinkWatch : IDisposable
         get { lock (_gate) return _codecs ?? LinkCodec.H264Alone; }
         set
         {
-            var codecs = value?.Select(c => c with { Width = Math.Clamp(c.Width, 1, MostPixels), Height = Math.Clamp(c.Height, 1, MostPixels) })
-                .DistinctBy(c => c.Codec).ToArray();
+            var codecs = value?.Select(c => c with { Width = Math.Clamp(c.Width, 1, MostPixels), Height = Math.Clamp(c.Height, 1, MostPixels),
+                Rate = Math.Max(c.Rate, 0), Bits = Math.Max(c.Bits, 0) }).DistinctBy(c => c.Codec).ToArray();
             if (codecs is null or { Length: 0 } || codecs.AsSpan().SequenceEqual(LinkCodec.H264Alone)) codecs = null;
             lock (_gate)
             {
-                _newCodecs |= !_codecs.AsSpan().SequenceEqual(codecs);
+                _newWish |= !_codecs.AsSpan().SequenceEqual(codecs);
                 _codecs = codecs;
+            }
+        }
+    }
+
+    /// <summary>The most channels that this PC's sound output plays: 8 for 7.1, 6 for 5.1, or 2, which it is until the program says more. The other PC
+    /// sends no more than that, and fewer while its own output has fewer or the network carries little. Each packet says what it is
+    /// (<see cref="LinkSound.Channels"/>). It may be set again at any time, as when another output is picked. The other PC hears of it at the next
+    /// <see cref="Tick"/>, and packets of the old kind that were on their way still come.</summary>
+    public int Channels
+    {
+        get { lock (_gate) return _channels; }
+        set
+        {
+            int channels = SoundLayout.Fit(value);
+            lock (_gate)
+            {
+                _newWish |= channels != _channels;
+                _channels = channels;
             }
         }
     }
@@ -128,7 +150,7 @@ public sealed class LinkWatch : IDisposable
     /// decoder takes it. A program without room for it says <see cref="NeedKeyFrame"/> right here, because the pictures after it build on it.</summary>
     public Action<LinkPicture> PictureReady;
 
-    /// <summary>One packet of sound, as it came. Called like <see cref="PictureReady"/>.</summary>
+    /// <summary>10 ms of sound, as they came. Called like <see cref="PictureReady"/>.</summary>
     public Action<LinkSound> SoundReady;
 
     /// <summary>Each message of the other PC, after this class has read it, for what it does not use itself: displays, view, permissions.</summary>
@@ -145,6 +167,10 @@ public sealed class LinkWatch : IDisposable
 
     /// <summary>The "seconds" that came with it: how long to wait before asking again, or how long a pause lasts.</summary>
     public int Seconds { get { lock (_gate) return _end?.Seconds ?? 0; } }
+
+    /// <summary>The most pictures a second that the other PC gives, as it said with the last stream it allowed. 120 for a PC that did not say, and 0
+    /// before the first stream. A program with a faster display can ask for a whole part of its refresh rate then, with <see cref="Resize"/>.</summary>
+    public int MostRate { get { lock (_gate) return _mostRate; } }
 
     public LinkWatchNumbers Numbers => Current?.Receiver?.Numbers ?? new LinkWatchNumbers(-1, 0, 0, 0, 0, 0, 0);
 
@@ -179,9 +205,9 @@ public sealed class LinkWatch : IDisposable
             if (look) _nextLook = now + LookInterval;
             if (_resized) _sayViewAt = now + ResizeSettles;
             _resized = false;
-            if (_newCodecs || _sayViewAt != 0 && now >= _sayViewAt)
+            if (_newWish || _sayViewAt != 0 && now >= _sayViewAt)
             {
-                _newCodecs = false;
+                _newWish = false;
                 _sayViewAt = 0;
                 talk = request?.Talk;
                 view = new JsonObject { ["type"] = "view", ["stream"] = Wish() }.ToJsonString();
@@ -192,7 +218,7 @@ public sealed class LinkWatch : IDisposable
         talk?.Say(view);
         if (look) Look(now);
         request?.Receiver?.Tick(now);
-        request?.Input?.Tick(now);
+        request?.Input?.Tick(now, request.Receiver.Numbers.RoundTrip);
 
         LinkWatchState state;
         lock (_gate)
@@ -207,7 +233,8 @@ public sealed class LinkWatch : IDisposable
     /// <summary>The field "stream" of "view", and of "ask" with the slot besides. Called under the gate.</summary>
     private JsonObject Wish()
     {
-        var wish = new JsonObject { ["width"] = _width, ["height"] = _height, ["rate"] = _rate };
+        var wish = new JsonObject { ["width"] = _width, ["height"] = _height, ["rate"] = _rate, ["soundFrames"] = SoundFrames };
+        if (_channels != RtpOpus.Channels) wish["channels"] = _channels;
         if (_codecs != null) wish["codecs"] = new JsonArray(_codecs.Select(c => (JsonNode)c.Write()).ToArray());
         return wish;
     }
@@ -315,7 +342,11 @@ public sealed class LinkWatch : IDisposable
                 case "allowed":
                     OnAnswer(request, m, false);
                     if (request.Receiver != null) break;               // it says something new about the stream that runs
-                    if (LinkTerms.Read(m) is { } terms) request.Open(terms);
+                    if (LinkTerms.Read(m) is { } terms)
+                    {
+                        lock (_gate) if (request == _request) _mostRate = terms.Rate;
+                        request.Open(terms);
+                    }
                     else OnEnded(request, "failed", 0, Leave);         // nothing in it can be shown
                     break;
                 case "ended": OnEnded(request, Text(m, "why") ?? "failed", m.TryGetProperty("seconds", out var s) && s.ValueKind == JsonValueKind.Number && s.TryGetInt32(out int n) ? n : 0, null); break;

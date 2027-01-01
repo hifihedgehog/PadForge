@@ -4933,7 +4933,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions in DependencyInjection.Abstractions, na katerih temelji MCP C# SDK, avtor Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Reference za Igranje na daljavo</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kako Igranje na daljavo pošilja sliko in zvok, sprejema vnos in se povezuje, je prebrano iz Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) in njegovega nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) in ZeroTier (MPL-2.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kako Igranje na daljavo pošilja sliko in zvok, sprejema vnos in se povezuje, je prebrano iz AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) in njegovega nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) in ZeroTier (MPL-2.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Vnos tipkovnice in miške po posameznih napravah. Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Uvozi iz datoteke …</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Uvozi parametrični izenačevalnik</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Izberite datoteko .txt, ki ste jo prenesli iz AutoEq. To je pravi način, saj autoeq.app ponudi datoteko, ne besedila za kopiranje.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Za popravek, prilagojen vašim slušalkam: odprite autoeq.app, izberite svoj model, izberite Custom Parametric Eq in ga prenesite, nato izberite „Uvozi iz datoteke“. Prenos Graphic Eq nima vrstic filtrov in se ne bo uvozil.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Za popravek, prilagojen vašim slušalkam: odprite autoeq.app, izberite svoj model, izberite Custom Parametric Eq in ga prenesite, nato izberite „Uvozi iz datoteke“.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Uvoženi pasovi: {0}, predojačitev {1:0.#} dB, vir: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Uvoženi pasovi: {0}, predojačitev {1:0.#} dB, vir: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ta profil nima vrstic filtrov. Izvoza Graphic Eq iz AutoEq tu ni mogoče prebrati. Namesto tega prenesite Custom Parametric Eq. Trenutni izenačevalnik ostane nespremenjen.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Ta profil nima vrstic filtrov. Trenutni izenačevalnik ostane nespremenjen.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Ničesar ni za uvoz. Trenutni izenačevalnik ostane nespremenjen.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Datoteke ni bilo mogoče prebrati: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>odložišče</value></data>
@@ -7640,13 +7640,29 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Watch_Display_Format" xml:space="preserve"><value>Zaslon {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Zvok</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Glasnost</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Nastavitve zvoka</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanali</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Nastavitve za napravo {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Med predvajanjem zvoka se tukaj prikaže več nastavitev.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Za stereo v slušalkah. V vsak kanal primeša malo drugega, kot zvočniki dosežejo obe ušesi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Zvok drži pod zgornjo mejo, da ojačan pas ne povzroči popačenja.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Nastavitve slike</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Zapusti celozaslonski način</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kakovost</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Najmanjša zakasnitev</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Uravnoteženo</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Najboljša slika</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Po meri</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ta računalnik ni dohajal, zato mu računalnik {0} pošilja manj. Izberite kakovost, da znova poskusite s polno sliko.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Ločljivost</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Sličice na sekundo</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitna hitrost (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Samodejno</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Zdaj: {0} x {1}, {2} sličic/s, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Zaslon tega računalnika zdaj ne prikazuje HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Računalnik {0} zdaj ne pošilja HDR. Njegov zaslon mora prikazovati HDR, kodek pa mora biti HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Zaslon</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Slika</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Celotna</value></data>

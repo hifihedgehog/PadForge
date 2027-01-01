@@ -8,91 +8,158 @@
 
     <!-- How the picture of another PC comes and how it lies in the window, in
          the words of Remote Play's page in a browser. -->
-    <Border Style="{StaticResource FlyoutSurface}" Padding="16,8">
-        <Grid>
-            <Grid.Resources>
-                <Style x:Key="Label" TargetType="TextBlock">
-                    <Setter Property="Margin" Value="0,0,24,0"/>
-                    <Setter Property="VerticalAlignment" Value="Center"/>
-                </Style>
-            </Grid.Resources>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" MinHeight="48"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto" MinHeight="48"/>
-                <RowDefinition Height="Auto" MinHeight="48"/>
-            </Grid.RowDefinitions>
-
-            <TextBlock Style="{StaticResource Label}" Text="{Binding Watch_Quality, Source={x:Static strings:Strings.Instance}}"/>
-            <Border x:Name="QualityTrack" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Fastest}" Checked="Quality_Checked" Click="Quality_Click"
-                                 IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Fastest}}"
-                                 AutomationProperties.AutomationId="Watch_Quality_LeastDelay">
-                        <TextBlock Text="{Binding Watch_Quality_LeastDelay, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Balanced}" Checked="Quality_Checked" Click="Quality_Click"
-                                 IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Balanced}}"
-                                 AutomationProperties.AutomationId="Watch_Quality_Balanced">
-                        <TextBlock Text="{Binding Watch_Quality_Balanced, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Best}" Checked="Quality_Checked" Click="Quality_Click"
-                                 IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Best}}"
-                                 AutomationProperties.AutomationId="Watch_Quality_Best">
-                        <TextBlock Text="{Binding Watch_Quality_Best, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                </StackPanel>
-            </Border>
-
-            <!-- As wide as the choice above it, so the flyout keeps its width. -->
-            <TextBlock x:Name="QualityNote" Grid.Row="1" Grid.Column="1" Width="{Binding ActualWidth, ElementName=QualityTrack}" HorizontalAlignment="Left" Margin="0,0,0,8"
-                       Text="{Binding LessNote}" Visibility="{Binding LessNote, Converter={StaticResource StringToVisibility}}" FontSize="13" TextWrapping="Wrap"
-                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                       common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Quality_Note"/>
-
-            <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"
-                       Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"/>
-            <ComboBox Grid.Row="2" Grid.Column="1" MinHeight="34" Margin="0,7" VerticalAlignment="Center"
-                      ItemsSource="{Binding Displays}" SelectedIndex="{Binding Display}"
-                      Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"
-                      AutomationProperties.AutomationId="Watch_Display"
-                      AutomationProperties.Name="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"/>
-
-            <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="{Binding Watch_Fit, Source={x:Static strings:Strings.Instance}}"/>
-            <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
-                <StackPanel Orientation="Horizontal">
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Whole}" Checked="Fit_Checked"
-                                 IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Whole}}"
-                                 AutomationProperties.AutomationId="Watch_Fit_Whole">
-                        <TextBlock Text="{Binding Watch_Fit_Whole, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Fill}" Checked="Fit_Checked"
-                                 IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Fill}}"
-                                 AutomationProperties.AutomationId="Watch_Fit_Fill">
-                        <TextBlock Text="{Binding Watch_Fit_Fill, Source={x:Static strings:Strings.Instance}}"/>
-                    </RadioButton>
-                </StackPanel>
-            </Border>
-
-            <TextBlock Grid.Row="4" Style="{StaticResource Label}" Text="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
-            <Grid Grid.Row="4" Grid.Column="1">
+    <Border Style="{StaticResource FlyoutSurface}">
+        <!-- A small display has less room than all of it takes. -->
+        <ScrollViewer x:Name="Scroll" Template="{StaticResource FlyoutScroller}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <Grid Margin="16,8">
+                <Grid.Resources>
+                    <Style x:Key="Label" TargetType="TextBlock">
+                        <Setter Property="Margin" Value="0,0,24,0"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                    <Style x:Key="Choice" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                        <Setter Property="Grid.Column" Value="1"/>
+                        <Setter Property="MinHeight" Value="34"/>
+                        <Setter Property="Margin" Value="0,7"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                    <!-- The rows of a picture made by hand. While they are away their
+                         labels still take their width, so the flyout keeps its
+                         own. -->
+                    <Style x:Key="CustomLabel" TargetType="TextBlock" BasedOn="{StaticResource Label}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Custom}" Value="False">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Height" Value="0"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                    <Style x:Key="CustomChoice" TargetType="ComboBox" BasedOn="{StaticResource Choice}">
+                        <Setter Property="Visibility" Value="{Binding Custom, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    </Style>
+                </Grid.Resources>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <!-- The other PC hears a new size when the slider rests. -->
-                <Slider x:Name="PointerSlider" VerticalAlignment="Center" Minimum="1" Maximum="5" TickFrequency="0.1" IsSnapToTickEnabled="True" SmallChange="0.1" LargeChange="0.5"
-                        Value="{Binding Pointer, Delay=250}"
-                        AutomationProperties.AutomationId="Watch_Pointer"
-                        AutomationProperties.Name="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
-                <TextBlock Grid.Column="1" MinWidth="40" Margin="12,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Typography.NumeralAlignment="Tabular"
-                           Text="{Binding Value, ElementName=PointerSlider, StringFormat={}{0:0.0}×}"/>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" MinHeight="48"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto" MinHeight="48"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto" MinHeight="48"/>
+                    <RowDefinition Height="Auto" MinHeight="48"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Style="{StaticResource Label}" Text="{Binding Watch_Quality, Source={x:Static strings:Strings.Instance}}"/>
+                <!-- In one line, unless the display is narrower than that. -->
+                <Border x:Name="QualityTrack" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
+                    <WrapPanel>
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Fastest}" Checked="Quality_Checked" Click="Quality_Click"
+                                     IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Fastest}}"
+                                     AutomationProperties.AutomationId="Watch_Quality_LeastDelay">
+                            <TextBlock Text="{Binding Watch_Quality_LeastDelay, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Balanced}" Checked="Quality_Checked" Click="Quality_Click"
+                                     IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Balanced}}"
+                                     AutomationProperties.AutomationId="Watch_Quality_Balanced">
+                            <TextBlock Text="{Binding Watch_Quality_Balanced, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Best}" Checked="Quality_Checked" Click="Quality_Click"
+                                     IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Best}}"
+                                     AutomationProperties.AutomationId="Watch_Quality_Best">
+                            <TextBlock Text="{Binding Watch_Quality_Best, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Checked="Custom_Checked" Click="Quality_Click"
+                                     IsChecked="{Binding Custom, Mode=OneWay}"
+                                     AutomationProperties.AutomationId="Watch_Quality_Custom">
+                            <TextBlock Text="{Binding Watch_Quality_Custom, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                    </WrapPanel>
+                </Border>
+
+                <!-- As wide as the choice above it, so the flyout keeps its width. -->
+                <TextBlock x:Name="QualityNote" Grid.Row="1" Grid.Column="1" Width="{Binding ActualWidth, ElementName=QualityTrack}" HorizontalAlignment="Left" Margin="0,0,0,8"
+                           Text="{Binding LessNote}" Visibility="{Binding LessNote, Converter={StaticResource StringToVisibility}}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Quality_Note"/>
+
+                <TextBlock Grid.Row="2" Style="{StaticResource CustomLabel}" Text="{Binding Watch_Resolution, Source={x:Static strings:Strings.Instance}}"/>
+                <ComboBox Grid.Row="2" Style="{StaticResource CustomChoice}" ItemsSource="{Binding Resolutions}" SelectedIndex="{Binding Resolution}"
+                          AutomationProperties.AutomationId="Watch_Resolution"
+                          AutomationProperties.Name="{Binding Watch_Resolution, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Grid.Row="3" Style="{StaticResource CustomLabel}" Text="{Binding Watch_Frames, Source={x:Static strings:Strings.Instance}}"/>
+                <ComboBox Grid.Row="3" Style="{StaticResource CustomChoice}" ItemsSource="{Binding FrameRates}" SelectedIndex="{Binding FrameRate}"
+                          AutomationProperties.AutomationId="Watch_Frames"
+                          AutomationProperties.Name="{Binding Watch_Frames, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Grid.Row="4" Style="{StaticResource CustomLabel}" Text="{Binding Watch_Bitrate, Source={x:Static strings:Strings.Instance}}"/>
+                <ComboBox Grid.Row="4" Style="{StaticResource CustomChoice}" ItemsSource="{Binding Bitrates}" SelectedIndex="{Binding Bitrate}"
+                          AutomationProperties.AutomationId="Watch_Bitrate"
+                          AutomationProperties.Name="{Binding Watch_Bitrate, Source={x:Static strings:Strings.Instance}}"/>
+                <TextBlock Grid.Row="5" Style="{StaticResource CustomLabel}" Text="{Binding Watch_Codec, Source={x:Static strings:Strings.Instance}}"/>
+                <ComboBox Grid.Row="5" Style="{StaticResource CustomChoice}" ItemsSource="{Binding Codecs}" SelectedIndex="{Binding Codec}"
+                          AutomationProperties.AutomationId="Watch_Codec"
+                          AutomationProperties.Name="{Binding Watch_Codec, Source={x:Static strings:Strings.Instance}}"/>
+                <!-- It keeps its place while nothing comes, so the rows below stay
+                     where they are. It changes each second, so a screen reader
+                     reads it only when asked. -->
+                <TextBlock x:Name="NowLine" Grid.Row="6" Grid.Column="1" Width="{Binding ActualWidth, ElementName=QualityTrack}" HorizontalAlignment="Left" Margin="0,0,0,8"
+                           Text="{Binding NowLine}" Visibility="{Binding Custom, Converter={StaticResource BoolToVisibilityConverter}}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}" Typography.NumeralAlignment="Tabular"
+                           AutomationProperties.AutomationId="Watch_Now"/>
+
+                <TextBlock Grid.Row="7" Style="{StaticResource Label}" Text="HDR"/>
+                <CheckBox Grid.Row="7" Grid.Column="1" Style="{StaticResource SwitchCheckBox}" HorizontalAlignment="Left" IsChecked="{Binding Hdr}"
+                          AutomationProperties.AutomationId="Watch_Hdr" AutomationProperties.Name="HDR"/>
+                <TextBlock x:Name="HdrNote" Grid.Row="8" Grid.Column="1" Width="{Binding ActualWidth, ElementName=QualityTrack}" HorizontalAlignment="Left" Margin="0,0,0,8"
+                           Text="{Binding HdrNote}" Visibility="{Binding HdrNote, Converter={StaticResource StringToVisibility}}" FontSize="13" TextWrapping="Wrap"
+                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                           common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Hdr_Note"/>
+
+                <TextBlock Grid.Row="9" Style="{StaticResource Label}" Text="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"
+                           Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                <ComboBox Grid.Row="9" Style="{StaticResource Choice}" ItemsSource="{Binding Displays}" SelectedIndex="{Binding Display}"
+                          Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"
+                          AutomationProperties.AutomationId="Watch_Display"
+                          AutomationProperties.Name="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"/>
+
+                <TextBlock Grid.Row="10" Style="{StaticResource Label}" Text="{Binding Watch_Fit, Source={x:Static strings:Strings.Instance}}"/>
+                <Border Grid.Row="10" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Whole}" Checked="Fit_Checked"
+                                     IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Whole}}"
+                                     AutomationProperties.AutomationId="Watch_Fit_Whole">
+                            <TextBlock Text="{Binding Watch_Fit_Whole, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                        <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Fill}" Checked="Fit_Checked"
+                                     IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Fill}}"
+                                     AutomationProperties.AutomationId="Watch_Fit_Fill">
+                            <TextBlock Text="{Binding Watch_Fit_Fill, Source={x:Static strings:Strings.Instance}}"/>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Grid.Row="11" Style="{StaticResource Label}" Text="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
+                <Grid Grid.Row="11" Grid.Column="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- The other PC hears a new size when the slider rests. -->
+                    <Slider x:Name="PointerSlider" VerticalAlignment="Center" Minimum="1" Maximum="5" TickFrequency="0.1" IsSnapToTickEnabled="True" SmallChange="0.1" LargeChange="0.5"
+                            Value="{Binding Pointer, Delay=250}"
+                            AutomationProperties.AutomationId="Watch_Pointer"
+                            AutomationProperties.Name="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Grid.Column="1" MinWidth="40" Margin="12,0,0,0" VerticalAlignment="Center" TextAlignment="Right" Typography.NumeralAlignment="Tabular"
+                               Text="{Binding Value, ElementName=PointerSlider, StringFormat={}{0:0.0}×}"/>
+                </Grid>
             </Grid>
-        </Grid>
+        </ScrollViewer>
     </Border>
 </UserControl>

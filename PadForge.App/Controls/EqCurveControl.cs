@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using PadForge.Engine.Sound;
 using PadForge.ViewModels;
+using Wpf.Ui.Appearance;
 
 namespace PadForge.Controls
 {
@@ -54,33 +55,48 @@ namespace PadForge.Controls
         // the Atom x5-Z8350 perf floor is the reason these are not rebuilt
         // there: ten brushes and pens a frame is pure garbage for a drawing
         // that never changes color.
-        private static readonly Brush Bg = Frozen(new SolidColorBrush(Color.FromArgb(0x30, 0x00, 0x00, 0x00)));
-        private static readonly Pen GridPen = Frozen(new Pen(Frozen(new SolidColorBrush(Color.FromArgb(0x38, 0xC8, 0xC8, 0xC8))), 1));
-        private static readonly Pen ZeroPen = Frozen(new Pen(Frozen(new SolidColorBrush(Color.FromArgb(0x70, 0xC8, 0xC8, 0xC8))), 1));
         // The grid's labels take the theme's tertiary text where the app has
         // one (LabelBrush), and this frozen gray where it does not (a test's
         // bare host).
         private static readonly Brush LabelFallback = Frozen(new SolidColorBrush(Color.FromArgb(0x90, 0xC8, 0xC8, 0xC8)));
-        // The curve and its handles are in the look's own tones (#591). The
-        // pen is made once for a look and frozen, as the others are.
-        private static Pen s_curvePen;
-        private static int s_curvePenLook = -1;
-        private static Pen CurvePen
+
+        /// <summary>What one look draws the curve with: the field and its grid,
+        /// the line of 0 dB, the curve, and a handle with its ring. They are
+        /// made once for a look and frozen.</summary>
+        internal sealed record Tones(int Version, Brush Field, Pen Grid, Pen Zero, Pen Curve, Brush Handle, Brush HotHandle, Pen Ring);
+
+        private static Tones s_tones;
+
+        /// <summary>The tones of the look in force. A dark ground keeps a veil
+        /// over the card with light lines. They vanish on a light ground, and a
+        /// white ring around the empty handle of a band that is off does too, so
+        /// there the field, its lines and the ring take the theme's brushes. A
+        /// contrast theme gives those brushes its own colors, and the curve and
+        /// its handles its highlight. The curve is in the look's own tone
+        /// otherwise (#591).</summary>
+        internal static Tones Look
         {
             get
             {
-                int look = PadForge.Common.Themes.ThemeLook.Version;
-                if (s_curvePen == null || s_curvePenLook != look)
-                {
-                    s_curvePen = Frozen(new Pen(PadForge.Common.Themes.ThemeLook.CurveBrush, 2));
-                    s_curvePenLook = look;
-                }
-                return s_curvePen;
+                int version = PadForge.Common.Themes.ThemeLook.Version;
+                if (s_tones?.Version == version) return s_tones;
+                var theme = Application.Current == null ? ApplicationTheme.Dark : ApplicationThemeManager.GetAppTheme();
+                bool dark = theme == ApplicationTheme.Dark, contrast = theme == ApplicationTheme.HighContrast;
+                Brush curve = contrast ? Token("EmberBrush", Colors.White) : PadForge.Common.Themes.ThemeLook.CurveBrush;
+                return s_tones = new Tones(version,
+                    dark ? Solid(Color.FromArgb(0x30, 0x00, 0x00, 0x00)) : Token("SteelFieldBrush", Colors.White),
+                    Line(dark ? Solid(Color.FromArgb(0x38, 0xC8, 0xC8, 0xC8)) : Token("SteelMarkBrush", Colors.Gray), 1),
+                    Line(dark ? Solid(Color.FromArgb(0x70, 0xC8, 0xC8, 0xC8)) : Token("TextFillColorTertiaryBrush", Colors.DimGray), 1),
+                    Line(curve, 2),
+                    curve,
+                    contrast ? Token("TextFillColorPrimaryBrush", Colors.White) : PadForge.Common.Themes.ThemeLook.CurveHotBrush,
+                    Line(dark ? Solid(Colors.White) : Token("TextFillColorPrimaryBrush", Colors.Black), 1.5));
             }
         }
-        private static Brush HandleFill => PadForge.Common.Themes.ThemeLook.CurveBrush;
-        private static Brush HandleHot => PadForge.Common.Themes.ThemeLook.CurveHotBrush;
-        private static readonly Pen HandleRing = Frozen(new Pen(Frozen(new SolidColorBrush(Colors.White)), 1.5));
+
+        private static Brush Solid(Color color) => Frozen(new SolidColorBrush(color));
+        private static Brush Token(string key, Color fallback) => Solid(PadForge.Common.Themes.ThemeTokens.Of(key, fallback));
+        private static Pen Line(Brush brush, double thickness) => Frozen(new Pen(brush, thickness));
         // The labels at the 12 of a label, the frequency's above the floor.
         private const double LabelSize = 12;
         private static readonly double[] GridHz = { 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000 };
@@ -90,6 +106,7 @@ namespace PadForge.Controls
         // Reused across renders for the same reason: one list per frame of a
         // drag is one list too many.
         private readonly List<EqBand> _scratch = new();
+        private double[] _hz = [], _db = [];
 
         private EqBandVm _drag;
         private EqBandVm _hover;
@@ -180,13 +197,14 @@ namespace PadForge.Controls
             double w = ActualWidth, h = ActualHeight;
             if (w <= 1 || h <= 1) return;
 
-            dc.DrawRectangle(Bg, null, new Rect(0, 0, w, h));
+            var look = Look;
+            dc.DrawRectangle(look.Field, null, new Rect(0, 0, w, h));
 
             var labelBrush = LabelBrush;
             foreach (double hz in GridHz)
             {
                 double x = Math.Round(XOf(hz)) + 0.5;
-                dc.DrawLine(GridPen, new Point(x, 0), new Point(x, h));
+                dc.DrawLine(look.Grid, new Point(x, 0), new Point(x, h));
                 string t = hz >= 1000 ? (hz / 1000).ToString("0.#", CultureInfo.CurrentCulture) + "k"
                                       : hz.ToString("0", CultureInfo.CurrentCulture);
                 var label = Text(t, labelBrush, LabelSize);
@@ -195,7 +213,7 @@ namespace PadForge.Controls
             for (double db = -MaxDb; db <= MaxDb; db += 12)
             {
                 double y = Math.Round(YOf(db)) + 0.5;
-                dc.DrawLine(Math.Abs(db) < 0.01 ? ZeroPen : GridPen, new Point(0, y), new Point(w, y));
+                dc.DrawLine(Math.Abs(db) < 0.01 ? look.Zero : look.Grid, new Point(0, y), new Point(w, y));
                 if (Math.Abs(db) > 0.01)
                     dc.DrawText(Text((db > 0 ? "+" : "") + db.ToString("0", CultureInfo.CurrentCulture), labelBrush, LabelSize),
                                 new Point(3, y + 1));
@@ -208,29 +226,30 @@ namespace PadForge.Controls
             foreach (var v in src) bands.Add(v.ToBandPublic());
 
             // The response curve, one point per device pixel.
+            int steps = Math.Max(64, (int)w);
+            if (_hz.Length != steps + 1) (_hz, _db) = (new double[steps + 1], new double[steps + 1]);
+            for (int i = 0; i <= steps; i++) _hz[i] = HzOf(i * w / steps);
+            EqResponse.MagnitudesDb(bands, _hz, _db, Rate);
             var geo = new StreamGeometry();
             using (var g = geo.Open())
             {
                 bool started = false;
-                int steps = Math.Max(64, (int)w);
                 for (int i = 0; i <= steps; i++)
                 {
-                    double x = i * w / steps;
-                    double db = EqResponse.MagnitudeDb(bands, HzOf(x), Rate);
-                    var p = new Point(x, YOf(db));
+                    var p = new Point(i * w / steps, YOf(_db[i]));
                     if (!started) { g.BeginFigure(p, false, false); started = true; }
                     else g.LineTo(p, true, false);
                 }
             }
             geo.Freeze();
-            dc.DrawGeometry(null, CurvePen, geo);
+            dc.DrawGeometry(null, look.Curve, geo);
 
             // One handle per band, hollow when disabled.
             foreach (var vm in src)
             {
                 var c = new Point(XOf(vm.FrequencyHz), YOf(GainForHandle(vm)));
                 bool isHot = ReferenceEquals(vm, _hover) || ReferenceEquals(vm, _drag);
-                dc.DrawEllipse(vm.Enabled ? (isHot ? HandleHot : HandleFill) : null, HandleRing, c, HandleR, HandleR);
+                dc.DrawEllipse(vm.Enabled ? (isHot ? look.HotHandle : look.Handle) : null, look.Ring, c, HandleR, HandleR);
             }
         }
 

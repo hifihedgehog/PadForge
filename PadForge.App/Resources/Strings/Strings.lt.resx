@@ -4512,7 +4512,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ir DependencyInjection.Abstractions, kuriais remiasi MCP C# SDK, sukūrė Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Nuotolinio žaidimo šaltiniai</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kaip „Nuotolinis žaidimas“ siunčia vaizdą ir garsą, priima įvestį ir jungiasi, perskaityta iš Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) bei jos nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ir ZeroTier (MPL-2.0). Tik dokumentacija, joks kodas neįtraukiamas.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kaip „Nuotolinis žaidimas“ siunčia vaizdą ir garsą, priima įvestį ir jungiasi, perskaityta iš AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) bei jos nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ir ZeroTier (MPL-2.0). Tik dokumentacija, joks kodas neįtraukiamas.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Kiekvieno įrenginio atskira klaviatūros ir pelės įvestis. Tik dokumentacija, joks kodas neplatinamas.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5408,10 +5408,10 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importuoti iš failo…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importuoti parametrinį ekvalaizerį</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Pasirinkite AutoEq atsisiųstą .txt failą. Naudokite būtent jį: autoeq.app pateikia failą, o ne tekstą, kurį galima nukopijuoti.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Norėdami gauti korekciją, pritaikytą jūsų ausinėms: atidarykite autoeq.app, pasirinkite savo modelį, pasirinkite „Custom Parametric Eq“ ir atsisiųskite, tada spustelėkite „Importuoti iš failo“. Atsisiuntime „Graphic Eq“ nėra filtrų eilučių, todėl jo importuoti nepavyks.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Norėdami gauti korekciją, pritaikytą jūsų ausinėms: atidarykite autoeq.app, pasirinkite savo modelį, pasirinkite „Custom Parametric Eq“ ir atsisiųskite, tada spustelėkite „Importuoti iš failo“.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Importuota juostų: {0}, pirminis stiprinimas {1:0.#} dB, šaltinis: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Importuota juosta: {0}, pirminis stiprinimas {1:0.#} dB, šaltinis: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tame profilyje nėra filtrų eilučių. AutoEq „Graphic Eq“ eksporto čia perskaityti negalima. Vietoj jo atsisiųskite „Custom Parametric Eq“. Dabartinis ekvalaizeris nepakeistas.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Tame profilyje nėra filtrų eilučių. Dabartinis ekvalaizeris nepakeistas.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nėra ką importuoti. Dabartinis ekvalaizeris nepakeistas.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Nepavyko perskaityti to failo: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>mainų sritis</value></data>
@@ -7494,13 +7494,29 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ekranas {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Garsas</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Garsumas</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Garso nustatymai</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanalai</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Įrenginio {0} nustatymai</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Daugiau nustatymų čia atsiras, kai bus leidžiamas garsas.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Skirta stereo garsui per ausines. Įmaišo šiek tiek kiekvieno kanalo į kitą, kaip garsiakalbių garsas pasiekia abi ausis.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Išlaiko garsą žemiau viršutinės ribos, kad sustiprinta juosta jo neiškraipytų.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Vaizdo nustatymai</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Išeiti iš viso ekrano</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kokybė</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mažiausia delsa</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Subalansuota</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Geriausias vaizdas</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Pasirinktinė</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Šis kompiuteris nespėjo, todėl {0} siunčia jam mažiau. Pasirinkite kokybę, kad vėl išbandytumėte visą vaizdą.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Raiška</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Kadrai per sekundę</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitų sparta (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodekas</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatiškai</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Dabar: {0} x {1}, {2} kadr./s, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Šio kompiuterio ekranas dabar nerodo HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Kompiuteris {0} dabar nesiunčia HDR. Jo ekranas turi rodyti HDR, o kodekas turi būti HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ekranas</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Vaizdas</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Visas</value></data>

@@ -1,5 +1,6 @@
 using System.Linq;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Watch;
 using MediaClock = PadForge.Engine.RemotePlay.Media.MediaClock;
 
@@ -44,6 +45,8 @@ namespace PadForge.Tests
         /// seconds this PC takes the next smaller one, in the same shape. The
         /// next step has the same time. Below 540 lines there is none.</summary>
         [Theory]
+        [InlineData(7680, 4320, 5120, 2880)]
+        [InlineData(5120, 2880, 3840, 2160)]
         [InlineData(3840, 2160, 2560, 1440)]
         [InlineData(2560, 1440, 1920, 1080)]
         [InlineData(1920, 1080, 1280, 720)]
@@ -75,6 +78,22 @@ namespace PadForge.Tests
             Assert.Equal(WatchRoom.All with { Width = 1280, Height = 720 }, stream.Second(60, 50));
         }
 
+        /// <summary>Of a stream with more than 120 pictures a second this PC first
+        /// takes 120. What follows is as for a display of 120.</summary>
+        [Theory]
+        [InlineData(240, 180)]
+        [InlineData(144, 130)]
+        public void AVeryFastStream_ComesAt120First(int came, int decoded)
+        {
+            var stream = new Stream(1920, 1080);
+            Assert.All(Enumerable.Range(0, 6), _ => Assert.Null(stream.Second(came, decoded)));
+            Assert.Equal(WatchRoom.All with { Rate = 120 }, stream.Second(came, decoded));
+            Assert.All(Enumerable.Range(0, 5), _ => Assert.Null(stream.Second(120, 100)));
+            Assert.Equal(WatchRoom.All with { Rate = 60 }, stream.Second(120, 100));
+            Assert.All(Enumerable.Range(0, 5), _ => Assert.Null(stream.Second(60, 50)));
+            Assert.Equal(WatchRoom.All with { Width = 1280, Height = 720 }, stream.Second(60, 50));
+        }
+
         /// <summary>A PC that takes a tenth of a second for a picture throws all
         /// away that waited, again and again. What comes until the next key frame
         /// reaches no decoder and counts for nothing, so few come. It is too slow
@@ -102,6 +121,31 @@ namespace PadForge.Tests
             var stream = new Stream(1920, 1080);
             for (int i = 0; i < 10; i++)
                 foreach (var s in seconds.Split(", ").Select(s => s.Split(' ').Select(int.Parse).ToArray())) Assert.Null(stream.Second(s[0], s[1], s[2], s[3]));
+        }
+
+        /// <summary>What a PC that did not keep up says of a codec: no larger and no
+        /// quicker pictures than it takes now. The entry stands for pictures that lie
+        /// and for pictures that stand, so it is turned to the one that was too much.
+        /// A card that takes its size only as it is has no such choice.</summary>
+        /// <param name="room">Width, height and rate, 0 for no end.</param>
+        [Theory]
+        [InlineData("16384 16384 0", false, "0 0 0", "16384 16384 0")]
+        [InlineData("16384 16384 0", false, "5120 2880 0", "5120 2880 0")]
+        [InlineData("4096 2304 0", false, "5120 2880 0", "4096 2304 0")]
+        [InlineData("4096 2304 0", false, "1080 1920 0", "1080 1920 0")]
+        [InlineData("4096 2304 0", false, "2580 1440 0", "2580 1440 0")]
+        [InlineData("2304 1080 0", false, "1440 2560 0", "1080 2304 0")]
+        [InlineData("2304 1080 0", true, "1440 2560 0", "1440 1080 0")]
+        [InlineData("8192 8192 0", false, "0 0 60", "8192 8192 60")]
+        [InlineData("8192 8192 240", false, "0 0 120", "8192 8192 120")]
+        [InlineData("8192 8192 30", false, "0 0 60", "8192 8192 30")]
+        public void ACodec_IsHeldToWhatThisPcTakes(string codec, bool asIs, string room, string held)
+        {
+            static int[] Of(string numbers) => numbers.Split(' ').Select(int.Parse).ToArray();
+            static LinkCodec Codec(int[] n, bool asIs) => new(PictureCodec.Hevc, n[0], n[1]) { Rate = n[2], AsIs = asIs };
+            int[] most = Of(room);
+            var takes = new WatchRoom(most[0] > 0 ? most[0] : int.MaxValue, most[1] > 0 ? most[1] : int.MaxValue, most[2] > 0 ? most[2] : double.MaxValue);
+            Assert.Equal(Codec(Of(held), asIs), takes.Hold(Codec(Of(codec), asIs)));
         }
     }
 }

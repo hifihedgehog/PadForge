@@ -1173,6 +1173,36 @@ namespace PadForge.Tests
             Assert.Equal((x - 3, 7999), (pair.Notes.X, pair.Notes.Y));     // the first report said where the totals stood
         }
 
+        /// <summary>On a far way motion goes out 60 times a second, and a key still at once. None of it is lost, and when the way is short again
+        /// it goes out as often as before.</summary>
+        [Fact]
+        public void AFastMouse_OnAFarWay_SpeaksLessOften()
+        {
+            var pair = new Pair();
+            int x = 0;
+            void Move(int ms, long trip)
+            {
+                pair.Messages.Clear();
+                for (int i = 0; i < 8 * ms; i++)
+                {
+                    if (i % 40 == 0) pair.Sender.Tick(pair.Now, trip);
+                    pair.Now += Ms / 8;
+                    pair.Sender.Motion(x += 3, 0, pair.Now);
+                }
+            }
+            Move(1000, 61 * Ms);
+            Assert.InRange(pair.Messages.Count, 50, 64);
+            pair.Messages.Clear();
+            pair.Event(KeyDown('W'), x);
+            Assert.Single(pair.Messages);
+            Move(1000, 60 * Ms);
+            Assert.InRange(pair.Messages.Count, 200, 255);
+            Move(1000, -1);
+            Assert.InRange(pair.Messages.Count, 200, 255);
+            pair.Turn(20 * Ms);
+            Assert.Equal(x - 3, pair.Notes.X);
+        }
+
         /// <summary>The hand moves a little just after the last repeat went out, to the side or toward the user. The next tick sends that too.</summary>
         [Theory]
         [InlineData(1, 0)]

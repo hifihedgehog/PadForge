@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -239,6 +240,7 @@ namespace PadForge.Tests
         private sealed class MadeUpDecoder(Func<byte, bool> decode, Action closing = null) : IPictureDecoder
         {
             public bool Gone;
+            public bool Ten { get; init; }
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into) => decode(bytes[0]);
             public void Dispose()
             {
@@ -683,6 +685,36 @@ namespace PadForge.Tests
             decoder.Use(card.Gpu);
             decoder.Prepare(now + 24 * 3600 * MediaClock.Second);
             Assert.Equal((all, 6), (decoder.Hevc, looked));
+        }
+
+        /// <summary>A card that fails at 10 bits keeps HEVC, and the other PC is
+        /// asked for 8 bits when the minute is over. So it is too when the card has no
+        /// decoder for them after all. Another card begins anew. A stream that is
+        /// broken says nothing about the card.</summary>
+        [Theory]
+        [InlineData(true, null, true, false)]
+        [InlineData(true, "none", true, false)]
+        [InlineData(true, "broken", true, true)]
+        [InlineData(false, null, true, true)]
+        [InlineData(false, "none", false, false)]
+        public void ACardThatFailsInTenBits_IsAskedForEight(bool ten, string what, bool comesBack, bool inTen)
+        {
+            var most = s_hevc with { Hdr = true };
+            using var card = new Card();
+            using var other = new LostCard(card.Gpu, card.Gpu.Luid + 1);
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (_, codec, _) => new MadeUpDecoder(_ => codec == PictureCodec.H264 ? true
+                : throw (what switch { "none" => new NotSupportedException(what), "broken" => new InvalidDataException(what), _ => new InvalidOperationException("0x80070057") }))
+                { Ten = ten }, _ => most);
+            decoder.Use(card.Gpu);
+            Assert.Equal(most, decoder.Hevc);
+            for (int i = 0; i <= WatchDecoder.MostSilent && decoder.Hevc != default; i++) Assert.False(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
+            Assert.Equal(default, decoder.Hevc);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 2));
+            decoder.Prepare(1 + 60 * MediaClock.Second);
+            Assert.Equal(comesBack ? most with { Hdr = inTen } : default, decoder.Hevc);
+            decoder.Use(other.Gpu);
+            Assert.Equal(most, decoder.Hevc);
         }
 
         /// <summary>The minute is over while the driver starts again. The device that
@@ -1200,40 +1232,240 @@ namespace PadForge.Tests
         }
 
         /// <summary>The same screen comes out the same, whichever way the other
-        /// PC's encoder writes its colors.</summary>
+        /// PC's encoder writes its colors, and with how many bits.</summary>
         [Theory]
-        [InlineData(false, false)]
-        [InlineData(false, true)]
-        [InlineData(true, false)]
-        [InlineData(true, true)]
-        public void EveryWayToWriteColors_IsRead(bool bt601, bool whole)
+        [InlineData(false, false, false)]
+        [InlineData(false, true, false)]
+        [InlineData(true, false, false)]
+        [InlineData(true, true, false)]
+        [InlineData(false, false, true)]
+        [InlineData(true, true, true)]
+        public void EveryWayToWriteColors_IsRead(bool bt601, bool whole, bool ten)
         {
             const int w = 256, h = 128;
-            const uint Staging = 3, ProcessorWrites = 0x10000;
             var colors = (bt601 ? PictureColors.Bt601 : PictureColors.Bt709) with { Whole = whole };
             using var card = new Card();
             using var window = new Window();
             using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
-            nint planes = card.Gpu.Texture(w, h, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
+            Write(card, watch, w, h, colors, ten, default, (x, y) =>
+            {
+                uint color = s_colors[y * 4 / h * 8 + x * 8 / w];
+                return ((color >> 16) / 255.0, (color >> 8 & 0xFF) / 255.0, (color & 0xFF) / 255.0);
+            });
+            watch.Show(w, h, false);
+            uint[] got = Shown(card, watch, w, h);
+            for (int n = 0; n < s_colors.Length; n++) Assert.InRange(Apart(got[(n / 8 * 2 + 1) * h / 8 * w + (n % 8 * 2 + 1) * w / 16], s_colors[n]), 0, 3);
+        }
+
+        /// <summary>Has the next picture of a watch show colors from 0 to 1, in the
+        /// numbers that an encoder writes for them (ITU-T H.265, E.3.1).</summary>
+        private static void Write(Card card, WatchCard watch, int w, int h, PictureColors colors, bool ten, PictureLight light, Func<int, int, (double R, double G, double B)> color)
+        {
+            double step = ten ? 4 : 1, most = ten ? 1023 : 255;
+            Fill(card, watch, w, h, colors, ten, light, (x, y, beside) =>
+            {
+                var (r, g, b) = color(x, y);
+                double bright = colors.Red * r + (1 - colors.Red - colors.Blue) * g + colors.Blue * b;
+                double value = beside == 0 ? (colors.Whole ? most * bright : step * (16 + 219 * bright))
+                    : step * 128 + (colors.Whole ? most : step * 224) * (beside == 1 ? (b - bright) / (2 - 2 * colors.Blue) : (r - bright) / (2 - 2 * colors.Red));
+                return (int)Math.Clamp(Math.Round(value), 0, most);
+            });
+        }
+
+        /// <summary>Has the next picture of a watch be one of these numbers, as if it
+        /// had just been decoded.</summary>
+        /// <param name="number">Of a pixel, with 0 for its brightness, 1 for its blue
+        /// and 2 for its red.</param>
+        private static void Fill(Card card, WatchCard watch, int w, int h, PictureColors colors, bool ten, PictureLight light, Func<int, int, int, int> number)
+        {
+            const uint Staging = 3, ProcessorWrites = 0x10000;
+            nint planes = card.Gpu.Texture(w, h, ten ? StreamGpu.FormatP010 : StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
             Assert.Equal(0, card.Gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
             for (int y = 0; y < h * 3 / 2; y++)
                 for (int x = 0; x < w; x++)
                 {
-                    uint color = s_colors[(y < h ? y : (y - h) * 2) * 4 / h * 8 + x * 8 / w];
-                    double r = (color >> 16) / 255.0, g = (color >> 8 & 0xFF) / 255.0, b = (color & 0xFF) / 255.0;
-                    double light = colors.Red * r + (1 - colors.Red - colors.Blue) * g + colors.Blue * b;
-                    double value = y < h ? (whole ? 255 * light : 16 + 219 * light)
-                        : 128 + (whole ? 255 : 224) * (x % 2 == 0 ? (b - light) / (2 - 2 * colors.Blue) : (r - light) / (2 - 2 * colors.Red));
-                    mapped.Row(y, w)[x] = (byte)Math.Clamp(Math.Round(value), 0, 255);
+                    int value = y < h ? number(x, y, 0) : number(x & ~1, (y - h) * 2, 1 + x % 2);
+                    if (ten) MemoryMarshal.Cast<byte, ushort>(mapped.Row(y, w * 2))[x] = (ushort)(value << 6); // P010 has them in the upper bits
+                    else mapped.Row(y, w)[x] = (byte)value;
                 }
             card.Gpu.Unmap(planes);
-            watch.Coming.Fit(watch.Gpu, w, h, colors);
+            watch.Coming.Fit(watch.Gpu, w, h, colors, ten, light);
             card.Gpu.Copy(planes, watch.Coming.Texture);
             Marshal.Release(planes);
             watch.Keep();
+        }
+
+        // ─────────────────────────────────────────────
+        //  HDR
+        // ─────────────────────────────────────────────
+
+        /// <summary>How an HDR stream writes its colors.</summary>
+        private static readonly PictureColors s_hdr = PictureColors.Bt2020 with { Pq = true };
+
+        /// <summary>The number from 0 to 1 that stands for a light in nits (SMPTE ST
+        /// 2084).</summary>
+        private static double Pq(double nits)
+        {
+            double p = Math.Pow(nits / 10000, 2610 / 16384.0);
+            return Math.Pow((3424 / 4096.0 + 2413 / 128.0 * p) / (1 + 2392 / 128.0 * p), 2523 / 32.0);
+        }
+
+        /// <summary>Has the next picture of a watch be one in HDR, of patches beside
+        /// one another.</summary>
+        /// <param name="brightest">What the stream says of its light.</param>
+        /// <param name="patches">The light in nits of BT.709's red, green and
+        /// blue.</param>
+        private static void GiveHdr(Card card, WatchCard watch, int w, int h, uint brightest, params (double R, double G, double B)[] patches)
+            => Write(card, watch, w, h, s_hdr, true, new PictureLight { Brightest = brightest }, (x, _) =>
+            {
+                var (r, g, b) = patches[x * patches.Length / w];
+                // The same color by BT.2020's red, green and blue (ITU-R BT.2087).
+                return (Pq(0.6274 * r + 0.3293 * g + 0.0433 * b), Pq(0.0691 * r + 0.9195 * g + 0.0114 * b), Pq(0.0164 * r + 0.0880 * g + 0.8956 * b));
+            });
+
+        /// <summary>What is in the window in HDR: 10 bits of each color. Nothing but
+        /// zeros comes from a swap chain that has another form.</summary>
+        private static (int R, int G, int B)[] ShownHdr(Card card, WatchCard watch, int across, int down)
+        {
+            const uint Staging = 3, ProcessorReads = 0x20000, TenBits = 24; // DXGI_FORMAT_R10G10B10A2_UNORM
+            watch.Draw(across, down, false);
+            nint copy = card.Gpu.Texture(across, down, TenBits, 0, usage: Staging, access: ProcessorReads);
+            card.Gpu.Copy(watch.Back, copy);
+            Assert.Equal(0, card.Gpu.Map(copy, StreamGpu.MapRead, 0, out var mapped));
+            var numbers = new (int, int, int)[across * down];
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                uint v = MemoryMarshal.Cast<byte, uint>(mapped.Row(i / across, across * 4))[i % across];
+                numbers[i] = ((int)(v & 1023), (int)(v >> 10 & 1023), (int)(v >> 20 & 1023));
+            }
+            card.Gpu.Unmap(copy);
+            Marshal.Release(copy);
+            return numbers;
+        }
+
+        /// <summary>A display in HDR gets the numbers of the stream as they are, in
+        /// full range. Any other one gets an ordinary color, in which 203 nits are
+        /// white (ITU-R BT.2408) and the light above the curve's knee shares the room
+        /// that is left (ITU-R BT.2390). The knee lies at 88 nits for pictures made for
+        /// 1000, and at 40 for those made for 4000. The small picture for the window's
+        /// background is always an ordinary one.</summary>
+        /// <param name="number">The known one of that light in 10 bits and limited
+        /// range.</param>
+        [Theory]
+        [InlineData(1000, 80, 490, 168)]
+        [InlineData(1000, 203, 573, 229)]
+        [InlineData(1000, 1000, 723, 255)]
+        [InlineData(1000, 4000, 855, 255)]
+        [InlineData(4000, 80, 490, 162)]
+        [InlineData(4000, 203, 573, 208)]
+        [InlineData(4000, 1000, 723, 250)]
+        [InlineData(4000, 4000, 855, 255)]
+        [InlineData(0, 203, 573, 229)] // a stream that says nothing of its light
+        public void AKnownLight_IsRightOnEveryDisplay(uint brightest, double nits, int number, int ordinary)
+        {
+            const int w = 64, h = 32;
+            Assert.Equal(number, (int)Math.Round(64 + 876 * Pq(nits)));
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle) { Hdr = true };
+            GiveHdr(card, watch, w, h, brightest, (nits, nits, nits));
+            watch.Show(w, h, false);
+            var (r, g, b) = ShownHdr(card, watch, w, h)[h / 2 * w + w / 2];
+            foreach (int got in new[] { r, g, b }) Assert.InRange(got, (number - 64) * 1023 / 876.0 - 1, (number - 64) * 1023 / 876.0 + 1);
+            uint gray = 0xFF000000 | (uint)ordinary * 0x010101;
+            Assert.InRange(Apart(watch.Small(w).Pixels[h / 2 * w + w / 2], gray), 0, 1);
+
+            watch.Hdr = false;
+            Assert.InRange(Apart(Shown(card, watch, w, h)[h / 2 * w + w / 2], gray), 0, 1);
+        }
+
+        /// <summary>On an ordinary display a color of an HDR picture is the one it
+        /// would be there, and a color that is too bright for it keeps its
+        /// hue.</summary>
+        [Fact]
+        public void AnHdrColor_KeepsItsHueOnAnOrdinaryDisplay()
+        {
+            const int w = 512, h = 32;
+            ((double R, double G, double B) Nits, uint Color)[] patches =
+            [
+                ((0, 0, 0), 0x000000), ((80, 40, 20), 0xA87B58), ((20, 80, 40), 0x58A87B), ((203, 30, 30), 0xE56060),
+                ((30, 203, 30), 0x60E560), ((30, 30, 203), 0x6060E5), ((1000, 500, 250), 0xFFBC89), ((250, 250, 1000), 0x8989FF),
+            ];
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle);
+            GiveHdr(card, watch, w, h, 1000, [.. patches.Select(p => p.Nits)]);
             watch.Show(w, h, false);
             uint[] got = Shown(card, watch, w, h);
-            for (int n = 0; n < s_colors.Length; n++) Assert.InRange(Apart(got[(n / 8 * 2 + 1) * h / 8 * w + (n % 8 * 2 + 1) * w / 16], s_colors[n]), 0, 3);
+            for (int n = 0; n < patches.Length; n++) Assert.InRange(Apart(got[h / 2 * w + (2 * n + 1) * w / (2 * patches.Length)], patches[n].Color), 0, 4);
+        }
+
+        /// <summary>The colors of an HDR picture sit at the left pixel of each pair,
+        /// as in any other stream. A red that grows with each pixel comes out as it
+        /// was. Colors that were looked for in the middle of the pair would be 1.7 of
+        /// 1023 too low.</summary>
+        [Fact]
+        public void TheColorsOfAnHdrPicture_StayInTheirPlace()
+        {
+            const int w = 256, h = 64;
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle) { Hdr = true };
+            Fill(card, watch, w, h, s_hdr, true, default, (x, _, beside) => beside == 0 ? 500 : beside == 1 ? 512 : 256 + 2 * x);
+            watch.Show(w, h, false);
+            var row = ShownHdr(card, watch, w, h).Skip(h / 2 * w).Take(w - 1).ToArray(); // right of the last one there is no color any more
+            for (int x = 0; x < row.Length; x++) Assert.InRange(row[x].R - 1023 * ((500 - 64) / 876.0 + 1.4746 * (256 + 2 * x - 512) / 896), -1, 1);
+        }
+
+        /// <summary>The other PC's display goes into HDR and leaves it, which it says
+        /// with a key picture, at another size or the same one. The window here goes to
+        /// a display in HDR and to one that is not. Each picture is in the window as it
+        /// belongs there, the first one too, and the one that is there needs no new one
+        /// for another display.</summary>
+        [Fact]
+        public void HdrThatComesAndGoes_ShowsEveryPictureRight()
+        {
+            const double White = 203;
+            using var card = new Card();
+            using var window = new Window();
+            using var watch = new WatchCard(card.Gpu.Share(), window.Handle) { Hdr = true };
+            void Ordinary(int w, int h, int number)
+            {
+                Give(card, watch, Screen(w, h, number), w, h);
+                watch.Show(w, h, false);
+                uint[] got = Shown(card, watch, w, h);
+                Assert.InRange(Worst(got, w, watch.At, h), 0, 3);
+                Assert.Equal((number, false, false), (NumberOf(got, w, h, h), watch.CameInHdr, watch.TakesHdr));
+            }
+            void AsItIs(int w, int h, double left)
+            {
+                var got = ShownHdr(card, watch, w, h);
+                foreach (var (x, nits) in new[] { (w / 4, left), (w * 3 / 4, White) }) Assert.InRange(got[h / 2 * w + x].G, 1023 * Pq(nits) - 2, 1023 * Pq(nits) + 2);
+                Assert.Equal((true, true), (watch.CameInHdr, watch.TakesHdr));
+            }
+            void Hdr(int w, int h, double left, uint brightest = 1000)
+            {
+                GiveHdr(card, watch, w, h, brightest, (left, left, left), (White, White, White));
+                watch.Show(w, h, false);
+                AsItIs(w, h, left);
+            }
+            Hdr(256, 128, 600);
+            Ordinary(256, 128, 1);
+            Ordinary(256, 128, 2);
+            Hdr(256, 128, 500);
+            Hdr(256, 128, 400, 4000);
+            Hdr(320, 192, 300);
+            Ordinary(256, 128, 3);
+            Hdr(320, 192, 200);
+
+            watch.Hdr = false;
+            uint[] ordinary = Shown(card, watch, 320, 192);
+            Assert.InRange(Apart(ordinary[96 * 320 + 240], 0xFFE5E5E5), 0, 1);
+            Assert.Equal((true, false), (watch.CameInHdr, watch.TakesHdr));
+            Ordinary(320, 192, 4);
+            watch.Hdr = true;
+            Ordinary(320, 192, 5);
+            Hdr(320, 192, 100);
         }
 
         /// <summary>The last picture for a background: smaller, in its colors,
@@ -1414,6 +1646,25 @@ namespace PadForge.Tests
             Assert.InRange(waited[^1], 0, 3000 / hertz);
         }
 
+        /// <summary>Somebody picks more pictures a second than the display shows,
+        /// because each one that shows is newer then. It goes at once, so what the
+        /// display takes is the last one there was. One that waited for the next
+        /// refresh would be a refresh older.</summary>
+        [Theory]
+        [InlineData(90, 60)]
+        [InlineData(120, 60)]
+        [InlineData(360, 60)]
+        [InlineData(240, 144)]
+        public void MorePicturesThanRefreshes_ShowTheNewest(double perSecond, double hertz)
+        {
+            const double Jitter = 1, Takes = 0.65;
+            var random = new Random(3);
+            var (repeats, _, waited) = Display(hertz, Times(perSecond, 30, () => Jitter * random.NextDouble()));
+            Assert.Equal(0, repeats);
+            // After the first second, and without the last picture, which no newer one follows.
+            Assert.InRange(waited[(int)hertz..^1].Max(), 0, 1000 / perSecond + Jitter + Takes);
+        }
+
         /// <summary>A display that the test turns.</summary>
         private sealed class MadeUpDisplay : IWatchDisplay
         {
@@ -1421,6 +1672,7 @@ namespace PadForge.Tests
             public volatile int Waits;
             public volatile bool Gone;
             public bool Holds(nint window) => true;
+            public bool Hdr => false;
             public long Card => 0;
             public StreamGpu Open() => null;
             public void WaitForRefresh() { Waits++; Refreshes.Wait(); }

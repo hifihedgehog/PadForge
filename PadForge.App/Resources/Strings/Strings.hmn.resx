@@ -5218,7 +5218,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions thiab DependencyInjection.Abstractions, uas MCP C# SDK tsim rau saum, los ntawm Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play xa duab thiab suab, txais input thiab txuas li cas, nyeem los ntawm Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) thiab nws li nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) thiab ZeroTier (MPL-2.0). Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play xa duab thiab suab, txais input thiab txuas li cas, nyeem los ntawm AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) thiab nws li nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) thiab ZeroTier (MPL-2.0). Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Keyboard thiab mouse input ntawm txhua lub khoom siv. Tsuas nyeem ua cov ntaub ntawv qhia xwb, tsis muaj code xa nrog.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5949,13 +5949,29 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Watch_Display_Format" xml:space="preserve"><value>Vijtsam {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Suab</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Suab nrov</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Kev teeb tsa suab</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Cov channel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Kev teeb tsa rau {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Kev teeb tsa ntxiv yuav tshwm ntawm no thaum muaj suab tso.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Rau suab stereo hauv headphone. Muab me ntsis ntawm ib channel xyaw rau lwm channel, ib yam li suab ntawm speaker mus txog ob lub pob ntseg.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Tuav lub suab kom nyob hauv qab qib siab tshaj, kom band uas nce lawm tsis ua rau suab tawg.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Kev teeb tsa duab</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tawm ntawm puv vijtsam</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Qhov zoo ntawm duab</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ncua tsawg tshaj</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Sib npaug</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Duab zoo tshaj</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Kho tus kheej</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Lub PC no ua tsis tau raws li qhov ceev, yog li {0} xa tsawg dua rau nws. Xaiv ib qho ntawm cov kev xaiv no kom sim cov duab tag nrho dua.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolution</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frame ib vib nas this</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Tsis siv neeg</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Tam sim no: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Vijtsam ntawm lub PC no tsis qhia HDR tam sim no.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} tsis xa HDR tam sim no. Nws lub vijtsam yuav tsum qhia HDR, thiab codec yuav tsum yog HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Vijtsam</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Duab</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tag nrho</value></data>

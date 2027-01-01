@@ -4874,7 +4874,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions le DependencyInjection.Abstractions, tseo MCP C# SDK e ahilweng hodima tsona, ka Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ditshupiso tsa Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kamoo Remote Play e romelang setshwantsho le molumo, e amohelang input le ho hokahana ka teng, ho badilweng ho tswa ho Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yona (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Ditokomane feela, ha ho khoutu e romelwang.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kamoo Remote Play e romelang setshwantsho le molumo, e amohelang input le ho hokahana ka teng, ho badilweng ho tswa ho AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) le nICEr ya yona (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) le ZeroTier (MPL-2.0). Ditokomane feela, ha ho khoutu e romelwang.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input ya keyboard le mouse ka sesebediswa ka seng. Ditokomane feela, ha ho khoutu e romelwang.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5608,13 +5608,29 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skrini {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Molumo</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Di-setting tsa molumo</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Di-channel</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Di-setting tsa {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Di-setting tse ding di hlaha mona ha molumo o ntse o bapala.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Bakeng sa stereo ka di-headphone. E tswaka hanyane ha channel ka nngwe ho e nngwe, jwalo ka ha molumo wa dipikara o fihla ditsebeng ka bobedi.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>E boloka molumo o le ka tlasa siling, e le hore band e phahamisitsweng e se ke ya senya molumo.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Di-setting tsa setshwantsho</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tswa skrineng se felletseng</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Boleng</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Tieho e nyane haholo</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>E lekalekaneng</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Setshwantsho se setle haholo</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Ya hao</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ena ha e a kgona ho tsamaisana le lebelo, ka hona {0} e e romella data e nyane. Kgetha boleng ho leka setshwantsho se felletseng hape.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Resolushene</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Diforeimi ka motsotswana</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Ka boyona</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Hona jwale: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Skrini sa PC ena ha se bontshe HDR hona jwale.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} ha e romele HDR hona jwale. Skrini sa yona se tlameha ho bontsha HDR, mme codec e tlameha ho ba HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skrini</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Setshwantsho</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Se felletseng</value></data>

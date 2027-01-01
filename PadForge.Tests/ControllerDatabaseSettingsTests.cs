@@ -361,9 +361,9 @@ namespace PadForge.Tests
 
         /// <summary>Reset to Defaults is a fresh install's state, and a
         /// fresh install has allowed no program, no web assistant, no
-        /// device to answer and none to watch, and has watched no other PC:
-        /// none comes back with its switch turned on again, and the autosave
-        /// writes none.</summary>
+        /// device to answer and none to watch, has watched no other PC and
+        /// changed the sound of no output: none comes back with its switch
+        /// turned on again, and the autosave writes none.</summary>
         [Fact]
         public void ResetToDefaults_EmptiesAllowedPrograms_TheWebGrants_TheAnswerDevices_AndTheOnesThatWatch()
         {
@@ -371,6 +371,8 @@ namespace PadForge.Tests
             var savedPlay = play.Store.Save();
             var watched = PadForge.Services.RemotePlay.Watch.WatchStore.Shared;
             var savedWatched = watched.Save();
+            var outputs = PadForge.Services.RemotePlay.Watch.WatchOutputs.Shared;
+            var savedOutputs = outputs.Save();
             var consent = PadForge.Services.Automation.AutomationConsent.Shared;
             var web = PadForge.Services.Automation.Web.WebAccessStore.Shared;
             var answers = WebAnswer.Shared;
@@ -403,12 +405,14 @@ namespace PadForge.Tests
                 play.Store.Load(new[] { new PadForge.Services.RemotePlay.RemotePlayDeviceData { Id = "d2", Name = "Tablet", KeyHash = new string('d', 64), Added = Fetched } });
                 play.Pause(TimeSpan.FromHours(1));
                 watched.Load(new[] { new PadForge.Services.RemotePlay.Watch.WatchData { Peer = "AB12" } });
+                outputs.Keep("out", "Headphones", new());
                 // The positive control: each store holds its record.
                 Assert.NotEmpty(consent.Programs);
                 Assert.NotEmpty(web.Grants);
                 Assert.NotEmpty(answers.Devices);
                 Assert.NotEmpty(play.Store.Devices);
                 Assert.NotNull(watched.Find("AB12"));
+                Assert.NotNull(outputs.Save());
 
                 var (vm, settings) = Arrange();
                 vm.Dashboard.EnableRemotePlay = true;
@@ -433,6 +437,7 @@ namespace PadForge.Tests
                 Assert.Null(saved.AnswerDevices);
                 Assert.Null(saved.RemotePlayDevices);
                 Assert.Null(saved.RemotePlayPcs);
+                Assert.Null(saved.RemotePlayOutputs);
                 Assert.Equal((false, default), (saved.EnableRemotePlay, saved.RemotePlayPausedUntil));
                 Assert.Null(saved.WebAccess?.Assistants);
             }
@@ -444,6 +449,7 @@ namespace PadForge.Tests
                 play.Store.Load(savedPlay);
                 play.Resume();
                 watched.Load(savedWatched);
+                outputs.Load(savedOutputs);
             }
         }
 

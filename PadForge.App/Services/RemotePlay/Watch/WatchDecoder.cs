@@ -1,3 +1,4 @@
+using System.IO;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
@@ -57,6 +58,9 @@ namespace PadForge.Services.RemotePlay.Watch
         /// or long.MaxValue.</summary>
         private int _failed;
         private long _retryAt = long.MaxValue;
+        /// <summary>This card failed at a picture in 10 bits, and HEVC has 8 from
+        /// then on.</summary>
+        private bool _eightAlone;
         private bool _fresh, _new;
         /// <summary>When the card's decoder last had something to do on this
         /// device, or null when it had nothing.</summary>
@@ -93,7 +97,7 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             if (gpu.Luid != _card)
             {
-                (OnProcessor, _troubles, _failed, _retryAt, Hevc) = (false, 0, 0, long.MaxValue, _most(gpu));
+                (OnProcessor, _troubles, _failed, _retryAt, _eightAlone, Hevc) = (false, 0, 0, long.MaxValue, false, _most(gpu));
                 _card = gpu.Ended ? -1 : gpu.Luid; // one that ended meanwhile says nothing about the card
                 if (_card != -1) SdlDiagLog.WriteLine("REMOTE PLAY decoder: " + HevcDecoder.Takes(gpu.Card, Hevc));
             }
@@ -115,6 +119,7 @@ namespace PadForge.Services.RemotePlay.Watch
             if (now >= _retryAt && _gpu.Device != 0 && !_gpu.Ended) // else the next device is asked
             {
                 Hevc = _most(_gpu);
+                if (_eightAlone) Hevc = Hevc with { Hdr = false };
                 if (!_gpu.Ended) _retryAt = long.MaxValue;
                 if (Hevc.Width > 0) SdlDiagLog.WriteLine("REMOTE PLAY decoder: the other PC is asked for HEVC again");
             }
@@ -225,12 +230,15 @@ namespace PadForge.Services.RemotePlay.Watch
 
         /// <summary>The player tells the other PC, whose H.264 begins with a key
         /// frame. The decoder for that opens meanwhile. A card that does not decode
-        /// such pictures at all has nothing to try again. The same goes for the second
-        /// hang, for which Dispose has left HEVC by then.</summary>
+        /// such pictures at all has nothing to try again, unless they had 10 bits. The
+        /// same goes for the second hang, for which Dispose has left HEVC by
+        /// then.</summary>
         private void LeaveHevc(Exception why, long now)
         {
+            bool ten = _decoder is { Ten: true } && why is not InvalidDataException; // a broken stream is no fault of the card
+            _eightAlone |= ten;
             GoOn(PictureCodec.H264);
-            bool forGood = why is NotSupportedException || ++_failed == MostFailures || Hevc.Width == 0;
+            bool forGood = why is NotSupportedException && !ten || ++_failed == MostFailures || Hevc.Width == 0;
             DropHevc(why, forGood ? long.MaxValue : now + _failed * StreamViewer.FirstAway);
             _new = true;
         }

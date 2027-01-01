@@ -4933,7 +4933,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions és DependencyInjection.Abstractions, amelyekre az MCP C# SDK épül, készítette: Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Távoli játék-referenciák</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Az, ahogyan a Távoli játék a képet és a hangot küldi, a bevitelt fogadja és kapcsolódik, a következő projektek alapján kiolvasva: Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) és annak nICEr része (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) és ZeroTier (MPL-2.0). Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Az, ahogyan a Távoli játék a képet és a hangot küldi, a bevitelt fogadja és kapcsolódik, a következő projektek alapján kiolvasva: AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) és annak nICEr része (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) és ZeroTier (MPL-2.0). Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Eszközönkénti billentyűzet- és egérbemenet. Csak dokumentációként, a program nem tartalmaz belőle kódot.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importálás fájlból…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Parametrikus EQ importálása</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Válassza ki az AutoEq-ből letöltött .txt fájlt. Ezt érdemes használni: az autoeq.app fájlt ad, nem másolható szöveget.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>A fejhallgatójához illesztett korrekcióhoz nyissa meg az autoeq.app oldalt, válassza ki a modelljét, válassza a Custom Parametric Eq lehetőséget, és töltse le, majd használja az Importálás fájlból gombot. A Graphic Eq letöltés nem tartalmaz szűrősorokat, ezért nem importálható.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>A fejhallgatójához illesztett korrekcióhoz nyissa meg az autoeq.app oldalt, válassza ki a modelljét, válassza a Custom Parametric Eq lehetőséget, és töltse le, majd használja az Importálás fájlból gombot.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>{0} sáv importálva {1:0.#} dB-es előerősítéssel innen: {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>{0} sáv importálva {1:0.#} dB-es előerősítéssel innen: {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>A profil nem tartalmaz szűrősorokat. Az AutoEq Graphic Eq exportja itt nem olvasható. Töltse le helyette a Custom Parametric Eq változatot. A jelenlegi EQ változatlan.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>A profil nem tartalmaz szűrősorokat. A jelenlegi EQ változatlan.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Nincs mit importálni. A jelenlegi EQ változatlan.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Nem sikerült beolvasni a fájlt: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>a vágólap</value></data>
@@ -7640,13 +7640,29 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Watch_Display_Format" xml:space="preserve"><value>{0}. kijelző ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Hang</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Hangerő</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Hangbeállítások</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Csatornák</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Sztereó</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Beállítások ehhez: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>További beállítások jelennek meg itt, amíg hang szól.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Sztereó hanghoz fejhallgatón. Mindkét csatornából egy keveset a másikba kever, ahogyan a hangszórók hangja is mindkét fülhöz eljut.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>A hangot a plafon alatt tartja, így a kiemelt sáv nem torzít.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Képbeállítások</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kilépés a teljes képernyőből</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Minőség</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Legkisebb késleltetés</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Kiegyensúlyozott</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Legjobb kép</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Egyéni</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ez a számítógép nem bírta a tempót, ezért a(z) {0} kevesebbet küld neki. Válasszon minőséget a teljes kép újbóli kipróbálásához.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Felbontás</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Képkocka/mp</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitráta (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Kodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automatikus</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Most: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Ennek a számítógépnek a kijelzője most nem jelenít meg HDR tartalmat.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>A(z) {0} most nem küld HDR jelet. A kijelzőjének HDR módban kell lennie, a kodeknek pedig HEVC értéken.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Kijelző</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Kép</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Teljes</value></data>

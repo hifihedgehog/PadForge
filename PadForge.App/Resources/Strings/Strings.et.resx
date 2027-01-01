@@ -4521,7 +4521,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, millele MCP C# SDK tugineb, autor Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Kaugmängu viited</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kuidas Kaugmäng saadab pilti ja heli, võtab vastu sisendit ja loob ühenduse, loetud projektidest Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ja selle nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kuidas Kaugmäng saadab pilti ja heli, võtab vastu sisendit ja loob ühenduse, loetud projektidest AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) ja selle nICEr (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Seadmepõhine klaviatuuri- ja hiiresisend. Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5414,10 +5414,10 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Impordi failist…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Impordi parameetriline ekvalaiser</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Valige AutoEq-ist alla laaditud .txt-fail. Seda tulebki kasutada: autoeq.app annab teile faili, mitte kopeeritava teksti.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kõrvaklappidele sobitatud korrektsiooni jaoks: avage autoeq.app, valige oma mudel, valige Custom Parametric Eq ja laadige see alla, seejärel kasutage nuppu Impordi failist. Graphic Eq allalaadimises pole filtriridu ja seda ei saa importida.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Kõrvaklappidele sobitatud korrektsiooni jaoks: avage autoeq.app, valige oma mudel, valige Custom Parametric Eq ja laadige see alla, seejärel kasutage nuppu Impordi failist.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Imporditi {0} riba eelvõimendusega {1:0.#} dB (allikas: {2}).</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Imporditi {0} riba eelvõimendusega {1:0.#} dB (allikas: {2}).</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Selles profiilis pole filtriridu. AutoEq-i Graphic Eq eksporti ei saa siin lugeda. Laadige selle asemel alla Custom Parametric Eq. Praegune ekvalaiser jääb muutmata.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>Selles profiilis pole filtriridu. Praegune ekvalaiser jääb muutmata.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Pole midagi importida. Praegune ekvalaiser jääb muutmata.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Seda faili ei saanud lugeda: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>lõikelaud</value></data>
@@ -7528,13 +7528,29 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Watch_Display_Format" xml:space="preserve"><value>Ekraan {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Heli</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Helitugevus</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Heliseaded</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanalid</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Seaded: {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Heli esitamise ajal kuvatakse siin rohkem seadeid.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Stereoheli kuulamiseks kõrvaklappidega. Segab iga kanali veidi teise sisse, nii nagu kõlarite heli jõuab mõlema kõrvani.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Hoiab heli ülempiirist allpool, et võimendatud riba ei moonutaks.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Pildi seaded</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Välju täisekraanilt</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kvaliteet</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Väikseim viivitus</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Tasakaalustatud</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Parim pilt</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Kohandatud</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>See arvuti ei jõudnud järele, seega saadab arvuti {0} sellele vähem. Täispildi uuesti proovimiseks valige kvaliteet.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Eraldusvõime</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Kaadrit sekundis</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitikiirus (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Koodek</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Automaatne</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Praegu: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>Selle arvuti ekraan ei ole praegu HDR-režiimis.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>Arvuti {0} ei saada praegu HDR-pilti. Selle ekraan peab olema HDR-režiimis ja koodek peab olema HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Ekraan</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Pilt</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tervik</value></data>

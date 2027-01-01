@@ -111,6 +111,19 @@ namespace PadForge.Tests
                 return Window.Session.Panel == null && NumberOf(Player.Still()) == Pictures;
             }, "the other PC's screen is not to be seen");
 
+            /// <summary>Has the other PC send its screen again and again, a picture
+            /// every 20 ms, until something is true.</summary>
+            public void Send(Func<bool> done, string what)
+            {
+                var clock = Stopwatch.StartNew();
+                int sent = 0;
+                Until(() =>
+                {
+                    for (; sent * 20 < clock.ElapsedMilliseconds; sent++) There.Send(_screen[sent % Pictures]);
+                    return done();
+                }, what);
+            }
+
             public void Network(bool on) => _wire.Cut = !on;
 
             /// <summary>The other PC gives the right to control it, or takes it
@@ -246,6 +259,62 @@ namespace PadForge.Tests
             Hears(400, 225, 30);
             session.Quality = RemotePlayQuality.Best;
             Hears(size.Width, size.Height, whole);
+        });
+
+        /// <summary>The user makes the picture by hand. What is picked also goes into
+        /// what the window says of itself, because a PadForge up to 7.1.1 reads it
+        /// nowhere else. When this PC does not keep up, that holds with it. A quality
+        /// brings the window's own size, rate and codecs back.</summary>
+        [Fact]
+        public void APictureMadeByHand_ReachesAnOlderPadForgeToo() => Run(pc =>
+        {
+            pc.See();
+            var (session, size, own) = (pc.Window.Session, ((WatchHost)pc.Player.Element).Size, pc.Wish);
+            void Hears(int width, int height, double rate, params LinkCodec[] codecs) => Until(() => pc.Wish is var wish
+                && (wish.Width, wish.Height, wish.Rate) == (width, height, rate) && wish.Codecs.SequenceEqual(codecs), $"the other PC did not hear of {width} x {height}, {rate}");
+            session.Custom = true;
+            session.Resolution = session.Resolutions.ToList().IndexOf("2160p (4K)");
+            session.FrameRate = session.FrameRates.ToList().IndexOf("30");
+            Hears(16384, 2160, 30, own.Codecs);
+            session.Codec = (int)RemotePlayCodec.H264;
+            Hears(16384, 2160, 30, own.Codecs[^1]);
+            session.PictureLags(WatchRoom.All with { Width = 1280, Height = 720 });
+            Hears(1280, 720, 30, own.Codecs[^1] with { Width = 1280, Height = 720 });
+            session.Quality = RemotePlayQuality.Balanced;
+            Hears(size.Width, size.Height, own.Rate, own.Codecs);
+        });
+
+        /// <summary>A PadForge up to 7.1.1 does not say what its displays show a
+        /// second. The list goes as far as it sends pictures then, also on a quicker
+        /// display here.</summary>
+        [Fact]
+        public void ThePicturesOfAnOlderPadForge_EndWhereItsStreamDoes() => Run(pc =>
+        {
+            pc.See();
+            var session = pc.Window.Session;
+            pc.Talk.Say("""{"type":"allowed","displays":[{"id":"1","width":2560,"height":1440,"main":true}]}""");
+            Until(() => session.Displays.Count == 2, "the window did not hear of the display");
+            session.Hertz = 360;
+            Assert.Equal(("1440p", "120"), (session.Resolutions[^1], session.FrameRates[^1]));
+        });
+
+        /// <summary>The flyout is open on a picture made by hand, and says what comes:
+        /// the size and the codec on the screen, whether it came in HDR, and how
+        /// much it was in a second.</summary>
+        [Fact]
+        public void WhatComes_IsSaidWhileTheFlyoutIsOpen() => Run(pc =>
+        {
+            pc.See();
+            var session = pc.Window.Session;
+            session.Custom = true;
+            session.SettingsShow = true;
+            Assert.Null(session.NowLine); // one look is no second
+            pc.Send(() => session.NowLine != null, "nothing is said of what comes");
+            Assert.Matches(@"^Now: 640 x 360, \d+ fps, H\.264, \d+(\.\d)? Mbit/s$", session.NowLine);
+            session.HdrNow = () => (true, true);
+            pc.Send(() => session.NowLine?.Contains(", H.264 HDR, ") == true, "the line leaves out that the picture came in HDR");
+            session.SettingsShow = false;
+            Assert.Null(session.NowLine);
         });
 
         /// <summary>Somebody ends it on the other PC. The picture stays until the

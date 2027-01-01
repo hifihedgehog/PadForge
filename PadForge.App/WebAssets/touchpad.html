@@ -62,6 +62,10 @@
             border-color: var(--ember);
             color: var(--ember-ink);
         }
+        /* A contrast theme makes the fill the window's color. */
+        @media (forced-colors: active) {
+            .click-button.active { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+        }
     </style>
 </head>
 <body>

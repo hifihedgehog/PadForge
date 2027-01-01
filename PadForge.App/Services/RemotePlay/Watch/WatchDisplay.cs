@@ -10,8 +10,12 @@ namespace PadForge.Services.RemotePlay.Watch
     internal interface IWatchDisplay : IDisposable
     {
         /// <summary>False when the window is on another one by now, or when this
-        /// PC's displays have changed.</summary>
+        /// PC's displays have changed. HDR that was switched on or off is such a
+        /// change.</summary>
         bool Holds(nint window);
+
+        /// <summary>It shows HDR.</summary>
+        bool Hdr { get; }
 
         /// <summary>Names the graphics card that drives it.</summary>
         long Card { get; }
@@ -42,9 +46,12 @@ namespace PadForge.Services.RemotePlay.Watch
             var info = new MonitorInfo { Size = sizeof(MonitorInfo) };
             GetMonitorInfoW(_monitor, ref info);
             FindOutput(new string(info.Name), out _adapter, out _output, out _, out _factory);
+            Hdr = IsHdr(_output);
         }
 
         public bool Holds(nint window) => MonitorFromWindow(window, Nearest) == _monitor && IsCurrent(_factory);
+
+        public bool Hdr { get; }
 
         public long Card => StreamGpu.LuidOf(_adapter);
 

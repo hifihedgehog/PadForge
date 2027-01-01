@@ -4933,7 +4933,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions และ DependencyInjection.Abstractions ซึ่ง MCP C# SDK สร้างขึ้นบนพื้นฐานนี้ โดย Microsoft</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>แหล่งอ้างอิงการเล่นระยะไกล</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>วิธีที่การเล่นระยะไกลส่งภาพและเสียง รับอินพุต และเชื่อมต่อ อ่านจาก Android (Apache-2.0) AutoHotkey (GPL-2.0-or-later) BoringSSL (Apache-2.0) Chromium (BSD-3-Clause) displayrecorder (MIT) FFmpeg (LGPL-2.1-or-later) FingerprintJS (MIT) Firefox (MPL-2.0) และ nICEr ที่อยู่ใน Firefox (BSD-3-Clause) Input Leap (GPL-2.0) Intel Media Driver (MIT) libdatachannel (MPL-2.0) libinput (MIT) libjuice (MPL-2.0) libpeer (MIT) libsrtp (BSD-3-Clause) libwebrtc (BSD-3-Clause) Mesa (MIT) Moonlight (GPL-3.0) noVNC (MPL-2.0) OBS Studio (GPL-2.0-or-later) Pion Interceptor (MIT) QEMU (GPL-2.0) ReactOS (GPL-2.0) Selkies (MPL-2.0) SharpSRTP (MIT) spice-gtk (LGPL-2.1-or-later) Sunshine (GPL-3.0) WebKit (BSD-2-Clause) และ ZeroTier (MPL-2.0) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>วิธีที่การเล่นระยะไกลส่งภาพและเสียง รับอินพุต และเชื่อมต่อ อ่านจาก AMF (MIT) Android (Apache-2.0) Audio EQ Cookbook (W3C-20150513) AutoHotkey (GPL-2.0-or-later) BoringSSL (Apache-2.0) Chromium (BSD-3-Clause) displayrecorder (MIT) Equalizer APO (GPL-2.0-or-later) FFmpeg (LGPL-2.1-or-later) FingerprintJS (MIT) Firefox (MPL-2.0) และ nICEr ที่อยู่ใน Firefox (BSD-3-Clause) Input Leap (GPL-2.0) Intel Media Driver (MIT) libdatachannel (MPL-2.0) libinput (MIT) libjuice (MPL-2.0) libpeer (MIT) libplacebo (LGPL-2.1-or-later) libsrtp (BSD-3-Clause) libwebrtc (BSD-3-Clause) Mesa (MIT) Moonlight (GPL-3.0) mpv (LGPL-2.1-or-later) noVNC (MPL-2.0) OBS Studio (GPL-2.0-or-later) Pion Interceptor (MIT) QEMU (GPL-2.0) ReactOS (GPL-2.0) Selkies (MPL-2.0) SharpSRTP (MIT) spice-gtk (LGPL-2.1-or-later) Sunshine (GPL-3.0) vpl-gpu-rt (MIT) WebKit (BSD-2-Clause) และ ZeroTier (MPL-2.0) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>อินพุตคีย์บอร์ดและเมาส์แยกรายอุปกรณ์ ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5822,10 +5822,10 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>นำเข้าจากไฟล์…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>นำเข้า EQ แบบพาราเมตริก</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>เลือกไฟล์ .txt ที่ AutoEq ดาวน์โหลดมา ควรใช้วิธีนี้ เพราะ autoeq.app ให้เป็นไฟล์ ไม่ใช่ข้อความที่คัดลอกได้</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>สำหรับการปรับแก้ที่ตรงกับหูฟังของคุณ: เปิด autoeq.app เลือกรุ่นของคุณ เลือก Custom Parametric Eq แล้วดาวน์โหลด จากนั้นใช้ “นำเข้าจากไฟล์” ไฟล์ดาวน์โหลดแบบ Graphic Eq ไม่มีบรรทัดฟิลเตอร์และจะนำเข้าไม่ได้</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>สำหรับการปรับแก้ที่ตรงกับหูฟังของคุณ: เปิด autoeq.app เลือกรุ่นของคุณ เลือก Custom Parametric Eq แล้วดาวน์โหลด จากนั้นใช้ “นำเข้าจากไฟล์”</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>นำเข้า {0} แบนด์พร้อมปรีแอมป์ {1:0.#} dB จาก {2} แล้ว</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>นำเข้า {0} แบนด์พร้อมปรีแอมป์ {1:0.#} dB จาก {2} แล้ว</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>โปรไฟล์นั้นไม่มีบรรทัดฟิลเตอร์ ไฟล์ส่งออกแบบ Graphic Eq ของ AutoEq อ่านที่นี่ไม่ได้ ให้ดาวน์โหลดแบบ Custom Parametric Eq แทน EQ ปัจจุบันไม่เปลี่ยนแปลง</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>โปรไฟล์นั้นไม่มีบรรทัดฟิลเตอร์ EQ ปัจจุบันไม่เปลี่ยนแปลง</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>ไม่มีอะไรให้นำเข้า EQ ปัจจุบันไม่เปลี่ยนแปลง</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>อ่านไฟล์นั้นไม่ได้: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>คลิปบอร์ด</value></data>
@@ -7640,13 +7640,29 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Watch_Display_Format" xml:space="preserve"><value>จอภาพ {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>เสียง</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>ระดับเสียง</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>การตั้งค่าเสียง</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>แชนเนลเสียง</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>สเตอริโอ</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>การตั้งค่าสำหรับ {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>การตั้งค่าเพิ่มเติมจะปรากฏที่นี่ขณะที่มีเสียงเล่นอยู่</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>สำหรับเสียงสเตอริโอที่ฟังผ่านหูฟัง ผสมเสียงของแต่ละแชนเนลเข้าไปในอีกแชนเนลเล็กน้อย แบบเดียวกับที่เสียงจากลำโพงไปถึงหูทั้งสองข้าง</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>คงเสียงให้อยู่ใต้เพดาน เพื่อไม่ให้แบนด์ที่บูสต์ไว้ทำให้เสียงผิดเพี้ยน</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>การตั้งค่าภาพ</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>ออกจากเต็มหน้าจอ</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>คุณภาพ</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>หน่วงน้อยที่สุด</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>สมดุล</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>ภาพดีที่สุด</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>กำหนดเอง</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>พีซีเครื่องนี้ประมวลผลไม่ทัน {0} จึงส่งข้อมูลให้น้อยลง เลือกคุณภาพเพื่อลองภาพเต็มอีกครั้ง</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>ความละเอียด</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>เฟรมต่อวินาที</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>บิตเรต (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>ตัวแปลงสัญญาณ</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>อัตโนมัติ</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>ขณะนี้: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>ขณะนี้จอภาพของพีซีเครื่องนี้ไม่ได้แสดง HDR</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>ขณะนี้ {0} ไม่ได้ส่ง HDR จอภาพของเครื่องนั้นต้องแสดง HDR และตัวแปลงสัญญาณต้องเป็น HEVC</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>จอภาพ</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>ภาพ</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>ทั้งภาพ</value></data>

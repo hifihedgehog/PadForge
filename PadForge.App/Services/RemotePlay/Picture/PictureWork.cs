@@ -12,7 +12,11 @@ namespace PadForge.Services.RemotePlay.Picture
     /// 235.</param>
     internal readonly record struct PictureColors(float Red, float Blue, bool Whole)
     {
-        public static readonly PictureColors Bt709 = new(0.2126f, 0.0722f, false), Bt601 = new(0.299f, 0.114f, false);
+        public static readonly PictureColors Bt709 = new(0.2126f, 0.0722f, false), Bt601 = new(0.299f, 0.114f, false), Bt2020 = new(0.2627f, 0.0593f, false);
+
+        /// <summary>HDR: a number stands for so many nits (SMPTE ST 2084, PQ),
+        /// and not for a share of the display's white.</summary>
+        public bool Pq { get; init; }
     }
 
     /// <summary>
@@ -26,7 +30,7 @@ namespace PadForge.Services.RemotePlay.Picture
     /// which breaks small text, takes no HDR picture, and costs four times as
     /// much.</para>
     /// </summary>
-    internal sealed unsafe class PictureWork : IDisposable
+    internal sealed unsafe partial class PictureWork : IDisposable
     {
         private const string Shaders = """
             cbuffer Settings : register(b0)
@@ -167,10 +171,10 @@ namespace PadForge.Services.RemotePlay.Picture
             return com;
         }
 
-        private static byte[] Compile(string entry, string target)
+        private static byte[] Compile(string entry, string target, string shaders = Shaders)
         {
             const uint Optimized = 1 << 15; // D3DCOMPILE_OPTIMIZATION_LEVEL3
-            byte[] text = Encoding.ASCII.GetBytes(Shaders);
+            byte[] text = Encoding.ASCII.GetBytes(shaders);
             nint code, errors;
             int hr;
             fixed (byte* p = text) hr = D3DCompile(p, text.Length, 0, 0, 0, entry, target, Optimized, 0, out code, out errors);

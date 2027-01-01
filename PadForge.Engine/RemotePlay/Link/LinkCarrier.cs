@@ -1,11 +1,11 @@
 using System.Buffers.Binary;
+using System.Security.Cryptography;
 using System.Text;
 using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Parameters;
 using PadForge.Engine.RemoteLink;
 using PadForge.Engine.RemotePlay.Media;
-// The one the rest of Remote Link uses. The one in .NET needs Windows 11.
-using ChaCha20Poly1305 = Org.BouncyCastle.Crypto.Modes.ChaCha20Poly1305;
+using BcChaCha20Poly1305 = Org.BouncyCastle.Crypto.Modes.ChaCha20Poly1305;
 
 namespace PadForge.Engine.RemotePlay.Link;
 
@@ -40,18 +40,17 @@ internal sealed class LinkCarrier
 
     private static readonly byte[] KeyInfo = Encoding.ASCII.GetBytes("padforge-link v1 media");
 
-    private readonly KeyParameter _key;
     private readonly byte _number;
     private readonly LinkDatagram _send;
 
     private readonly object _gate = new();
-    private readonly ChaCha20Poly1305 _seal = new();
+    private readonly LinkCipher _seal;
     private readonly byte[] _sealNonce = new byte[PeerCrypto.NonceSize];
     private readonly byte[] _datagram = new byte[Overhead + MaxPacket];
     private long _counter;
     private bool _closed;
 
-    private readonly ChaCha20Poly1305 _open = new();
+    private readonly LinkCipher _open;
     private readonly byte[] _openNonce = new byte[PeerCrypto.NonceSize];
     private readonly byte[] _packet = new byte[MaxPacket];
     private readonly ReplayWindow _came = new();
@@ -61,10 +60,13 @@ internal sealed class LinkCarrier
     /// <param name="streams">This is the streaming PC. The two directions share the key and never a nonce.</param>
     /// <param name="number">The stream's number at the other PC.</param>
     /// <param name="first">The counter's start. A test begins near the end.</param>
-    public LinkCarrier(byte[] dataKey, byte[] salt, bool streams, byte number, LinkDatagram send, long first = 0)
+    /// <param name="systems">Whether the system's own cipher is taken. A test tries both.</param>
+    public LinkCarrier(byte[] dataKey, byte[] salt, bool streams, byte number, LinkDatagram send, long first = 0, bool? systems = null)
     {
         if (salt is not { Length: SaltSize }) throw new ArgumentException($"The salt has {SaltSize} bytes.", nameof(salt));
-        _key = new KeyParameter(PeerCrypto.DeriveKey(dataKey, salt, KeyInfo));
+        byte[] key = PeerCrypto.DeriveKey(dataKey, salt, KeyInfo);
+        _seal = LinkCipher.New(key, systems);
+        _open = LinkCipher.New(key, systems);
         _number = number;
         _send = send;
         _counter = first;
@@ -72,7 +74,7 @@ internal sealed class LinkCarrier
         BinaryPrimitives.WriteUInt32LittleEndian(_openNonce, streams ? 0u : 1u);
     }
 
-    /// <summary>The counter has been used up, after nine days at 50 Mbit/s. A new stream has a new key.</summary>
+    /// <summary>The counter has been used up, after nine days at 50 Mbit/s and one at 400. A new stream has a new key.</summary>
     public bool IsUsedUp => Interlocked.Read(ref _counter) > uint.MaxValue;
 
     /// <summary>
@@ -95,10 +97,7 @@ internal sealed class LinkCarrier
             BinaryPrimitives.WriteUInt32LittleEndian(header[2..], counter);
             BinaryPrimitives.WriteUInt64LittleEndian(header[6..], (ulong)MediaClock.Now / 10);
             BinaryPrimitives.WriteUInt64LittleEndian(_sealNonce.AsSpan(4), counter);
-            _seal.Init(true, new ParametersWithIV(_key, _sealNonce));
-            _seal.ProcessAadBytes(header);
-            int n = LinkSession.HeaderSize + _seal.ProcessBytes(packet, d[LinkSession.HeaderSize..]);
-            _seal.DoFinal(d[n..]);
+            _seal.Seal(_sealNonce, header, packet, d[LinkSession.HeaderSize..]);
             return _send(d);
         }
     }
@@ -117,14 +116,7 @@ internal sealed class LinkCarrier
         uint counter = BinaryPrimitives.ReadUInt32LittleEndian(datagram[2..]);
         if (!_came.IsNew(counter)) return false;
         BinaryPrimitives.WriteUInt64LittleEndian(_openNonce.AsSpan(4), counter);
-        try
-        {
-            _open.Init(false, new ParametersWithIV(_key, _openNonce));
-            _open.ProcessAadBytes(datagram[..LinkSession.HeaderSize]);
-            int n = _open.ProcessBytes(datagram[LinkSession.HeaderSize..], _packet);
-            _open.DoFinal(_packet.AsSpan(n));
-        }
-        catch (InvalidCipherTextException) { return false; }
+        if (!_open.TryOpen(_openNonce, datagram[..LinkSession.HeaderSize], datagram[LinkSession.HeaderSize..], _packet.AsSpan(0, length))) return false;
         // Only now, or invented counters would push the window past the real ones.
         _came.Mark(counter);
         packet = _packet.AsSpan(0, length);
@@ -135,14 +127,14 @@ internal sealed class LinkCarrier
     public void Close() { lock (_gate) _closed = true; }
 
     /// <summary>
-    /// Which of the last 1,024 datagrams have come, 190 ms at 50 Mbit/s. A
-    /// browser's SRTP keeps as many (libwebrtc pc/srtp_session.cc), and RFC
+    /// Which of the last 8,192 datagrams have come, 190 ms at 400 Mbit/s. A
+    /// browser's SRTP keeps 1,024 (libwebrtc pc/srtp_session.cc), and RFC
     /// 3711 3.3.2 asks for 64 at least. The counter never wraps here, so a
     /// plain comparison does.
     /// </summary>
     internal sealed class ReplayWindow
     {
-        public const int Size = 1024;
+        public const int Size = 8192;
 
         private readonly ulong[] _seen = new ulong[Size / 64];
         private long _next;                                            // one above the highest that came
@@ -156,6 +148,67 @@ internal sealed class LinkCarrier
                 _seen[skipped % Size / 64] &= ~(1UL << (int)(skipped % 64));
             _seen[counter % Size / 64] |= 1UL << (int)(counter % 64);
             _next = Math.Max(_next, counter + 1L);
+        }
+    }
+}
+
+/// <summary>
+/// ChaCha20-Poly1305 (RFC 8439) with one key, for one thread at a time. The
+/// system's own takes half the time or less. Windows has one since Windows 11,
+/// and Linux in OpenSSL. The other one is what the rest of Remote Link uses.
+/// Both make the same bytes, so each PC takes the best it has. Nothing here is
+/// disposed of, because a last datagram may still be read while a stream
+/// closes.
+/// </summary>
+internal abstract class LinkCipher
+{
+    public static bool SystemHasOne => ChaCha20Poly1305.IsSupported;
+
+    /// <param name="systems">Null takes the system's own where there is one.</param>
+    public static LinkCipher New(byte[] key, bool? systems = null) => systems ?? SystemHasOne ? new OfTheSystem(key) : new OfBouncyCastle(key);
+
+    /// <summary>Writes the sealed packet with its tag behind it.</summary>
+    /// <param name="beside">Bytes that go in the clear and count for the tag.</param>
+    public abstract void Seal(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> packet, Span<byte> into);
+
+    /// <summary>False when the bytes are not as the other side sealed them.</summary>
+    public abstract bool TryOpen(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> sealedPacket, Span<byte> into);
+
+    private sealed class OfTheSystem(byte[] key) : LinkCipher
+    {
+        private readonly ChaCha20Poly1305 _cipher = new(key);
+
+        public override void Seal(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> packet, Span<byte> into)
+            => _cipher.Encrypt(nonce, packet, into[..packet.Length], into[packet.Length..], beside);
+
+        public override bool TryOpen(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> sealedPacket, Span<byte> into)
+        {
+            try { _cipher.Decrypt(nonce, sealedPacket[..into.Length], sealedPacket[into.Length..], into, beside); }
+            catch (CryptographicException) { return false; }
+            return true;
+        }
+    }
+
+    private sealed class OfBouncyCastle(byte[] key) : LinkCipher
+    {
+        private readonly KeyParameter _key = new(key);
+        private readonly BcChaCha20Poly1305 _cipher = new();
+
+        public override void Seal(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> packet, Span<byte> into) => Run(true, nonce, beside, packet, into);
+
+        public override bool TryOpen(byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> sealedPacket, Span<byte> into)
+        {
+            try { Run(false, nonce, beside, sealedPacket, into); }
+            catch (InvalidCipherTextException) { return false; }
+            return true;
+        }
+
+        private void Run(bool seals, byte[] nonce, ReadOnlySpan<byte> beside, ReadOnlySpan<byte> from, Span<byte> into)
+        {
+            _cipher.Init(seals, new ParametersWithIV(_key, nonce));
+            _cipher.ProcessAadBytes(beside);
+            int n = _cipher.ProcessBytes(from, into);
+            _cipher.DoFinal(into[n..]);
         }
     }
 }

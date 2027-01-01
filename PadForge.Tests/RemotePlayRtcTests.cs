@@ -311,16 +311,86 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>The same with 5.1 and 7.1 behind the stereo sound, as the page
+        /// writes them into its own offer. A browser never offers them itself.</summary>
+        internal static string WithSurround(string offer)
+            => offer.Replace("SAVPF 111 63\r\n", "SAVPF 111 63 98 99\r\n").Replace("a=fmtp:63 111/111\r\n", "a=fmtp:63 111/111\r\n"
+                + "a=rtpmap:98 multiopus/48000/6\r\na=fmtp:98 channel_mapping=0,1,4,5,2,3;coupled_streams=2;minptime=10;num_streams=4;useinbandfec=1\r\n"
+                + "a=rtpmap:99 multiopus/48000/8\r\na=fmtp:99 channel_mapping=0,1,6,7,2,3,4,5;coupled_streams=3;minptime=10;num_streams=5;useinbandfec=1\r\n");
+
+        /// <summary>A browser that names 5.1 and 7.1 gets both behind the stereo
+        /// sound, with its own numbers, in the sound's one stream. One that does
+        /// not stays with stereo.</summary>
+        [Fact]
+        public void AnOfferWithSurround_GetsItBesideStereo()
+        {
+            string offer = EdgeOffer("D/dl", "11:22");
+            var answer = Answer(WithSurround(offer));
+            Assert.Equal((111, 98, 99), (answer.Plan.Audio, answer.Plan.Audio51, answer.Plan.Audio71));
+            var lines = answer.Text.Split("\r\n");
+            Assert.Contains("m=audio 8080 UDP/TLS/RTP/SAVPF 111 98 99", lines);
+            foreach (string line in new[]
+                     {
+                         "a=rtpmap:111 opus/48000/2", "a=fmtp:111 minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1", "a=rtcp-fb:111 transport-cc",
+                         "a=rtpmap:98 multiopus/48000/6", "a=fmtp:98 channel_mapping=0,1,4,5,2,3;num_streams=4;coupled_streams=2;minptime=10;useinbandfec=1", "a=rtcp-fb:98 transport-cc",
+                         "a=rtpmap:99 multiopus/48000/8", "a=fmtp:99 channel_mapping=0,1,6,7,2,3,4,5;num_streams=5;coupled_streams=3;minptime=10;useinbandfec=1", "a=rtcp-fb:99 transport-cc",
+                         $"a=ssrc:{answer.Plan.AudioSsrc} cname:{MediaPlan.Name}",
+                     })
+                Assert.Equal(1, lines.Count(l => l == line));
+
+            answer = Answer(offer);
+            Assert.Equal((111, -1, -1), (answer.Plan.Audio, answer.Plan.Audio51, answer.Plan.Audio71));
+            Assert.DoesNotContain("multiopus", answer.Text);
+        }
+
+        /// <summary>The decoder is made from the numbers in the offer, so an offer
+        /// with another order of channels, or without one, gets no surround.</summary>
+        [Theory]
+        [InlineData("channel_mapping=0,1,4,5,2,3", "channel_mapping=0,4,1,2,3,5")]
+        [InlineData("channel_mapping=0,1,4,5,2,3;", "")]
+        [InlineData("coupled_streams=2", "coupled_streams=1")]
+        [InlineData("num_streams=4", "num_streams=6")]
+        [InlineData("multiopus/48000/6", "multiopus/48000/4")]
+        [InlineData("multiopus/48000/6", "multiopus/48000")]
+        public void ALayoutOfAnotherKind_IsNotTaken(string text, string other)
+        {
+            var answer = Answer(WithSurround(EdgeOffer("D/dl", "11:22")).Replace(text, other));
+            Assert.Equal((111, -1, 99), (answer.Plan.Audio, answer.Plan.Audio51, answer.Plan.Audio71));
+            Assert.Contains("m=audio 8080 UDP/TLS/RTP/SAVPF 111 99", answer.Text.Split("\r\n"));
+        }
+
+        /// <summary>A browser may take two kinds of HEVC, with 8 bits a color and
+        /// with 10. The PC takes the one that stands first, and that one alone.
+        /// Chrome names 8 first, and the page puts 10 in front where the browser
+        /// shows HDR. Its decoder takes 8 as well, so the picture can change from
+        /// one to the other without another answer.</summary>
+        [Theory]
+        [InlineData("49 50 51 52", 49, 50, "1")]
+        [InlineData("51 52 49 50", 51, 52, "2")]
+        public void OfTwoKindsOfHevc_TheFirstIsTaken(string order, int type, int repair, string profile)
+        {
+            string offer = WithHevc(EdgeOffer("D/dl", "11:22")).Replace(" 118 119 49 50\r\n", $" {order} 118 119\r\n")
+                .Replace("a=fmtp:50 apt=49\r\n", "a=fmtp:50 apt=49\r\na=rtpmap:51 H265/90000\r\na=fmtp:51 level-id=180;profile-id=2;tier-flag=0;tx-mode=SRST\r\na=rtpmap:52 rtx/90000\r\na=fmtp:52 apt=51\r\n");
+            var answer = Answer(offer);
+            Assert.Equal((type, repair, 118, 119), (answer.Plan.Hevc, answer.Plan.HevcRepair, answer.Plan.Video, answer.Plan.Repair));
+            var lines = answer.Text.Split("\r\n");
+            Assert.Contains($"m=video 8080 UDP/TLS/RTP/SAVPF {type} {repair} 118 119", lines);
+            Assert.Contains($"a=fmtp:{type} level-id=180;profile-id={profile};tier-flag=0;tx-mode=SRST", lines);
+            Assert.Equal($"a=rtpmap:{type} H265/90000", Assert.Single(lines, l => l.Contains("H265", StringComparison.Ordinal)));
+        }
+
         /// <summary>The main profile with all of a picture in one stream counts,
         /// and a browser that names none of that means it (RFC 7798 7.1). Safari
-        /// names none.</summary>
+        /// names none. A decoder for 10 bits takes 8 as well, so that profile
+        /// counts too.</summary>
         [Theory]
         [InlineData("", true)]
         [InlineData("a=fmtp:49 level-id=93\r\n", true)]
         [InlineData("a=fmtp:49 profile-id=1;tx-mode=srst\r\n", true)]
-        [InlineData("a=fmtp:49 level-id=180;profile-id=2;tier-flag=0;tx-mode=SRST\r\n", false)]
+        [InlineData("a=fmtp:49 level-id=180;profile-id=2;tier-flag=0;tx-mode=SRST\r\n", true)]
+        [InlineData("a=fmtp:49 level-id=180;profile-id=4;tier-flag=0;tx-mode=SRST\r\n", false)]
         [InlineData("a=fmtp:49 level-id=180;profile-id=1;tier-flag=0;tx-mode=MRST\r\n", false)]
-        public void OnlyTheMainProfileOfHevc_Counts(string parameters, bool counts)
+        public void OnlyTheMainProfilesOfHevc_Count(string parameters, bool counts)
         {
             var answer = Answer(WithHevc(EdgeOffer("D/dl", "11:22"), parameters));
             Assert.Equal(counts ? (49, 50) : (-1, -1), (answer.Plan.Hevc, answer.Plan.HevcRepair));
@@ -371,7 +441,7 @@ namespace PadForge.Tests
         {
             Assert.Null(SdpOffer.Parse(null));
             Assert.Null(SdpOffer.Parse(""));
-            string offer = WithHevc(EdgeOffer("D/dl", "11:22"));
+            string offer = WithSurround(WithHevc(EdgeOffer("D/dl", "11:22")));
             var random = new Random(4);
             void Try(string text)
             {
@@ -456,6 +526,7 @@ namespace PadForge.Tests
             browser.Take(peer.Answer.Text);
             browser.Shake();
             Assert.True(connected.Wait(Soon));
+            Assert.InRange(peer.Way, 1, Soon.Ticks);
             sender.Start();
             byte[] unit = Enumerable.Range(0, 900).Select(i => (byte)(i % 250 + 2)).Prepend((byte)0x65).ToArray();
             sender.SendVideo(new byte[] { 0, 0, 0, 1 }.Concat(unit).ToArray(), MediaClock.Now);
@@ -639,6 +710,48 @@ namespace PadForge.Tests
             browser.Take(peer.Answer.Text);
             if (checks) Assert.True(browser.Check(nominate: true));
             Assert.Equal(why, Within(ends));
+        }
+
+        /// <summary>The time from the end of the PC's flight to the browser's
+        /// answer tells how far the browser is. A browser that hears nothing
+        /// sends its message again, Firefox after 50 ms, and over a far way that
+        /// one is there long before the answer. Neither side's repeats count, and
+        /// neither does the time in which the PC makes its key.</summary>
+        [Fact]
+        public void TheHandshake_TellsHowFarTheBrowserIs()
+        {
+            // A handshake message with its number (RFC 6347 4.2.2), and a record of another type or one that is protected.
+            static byte[] Message(int number) => [22, 0xfe, 0xfd, .. new byte[8], 0, 12, 1, 0, 0, 0, (byte)(number >> 8), (byte)number, .. new byte[6]];
+            static byte[] Record(int type, int epoch, int length) => [(byte)type, 0xfe, 0xfd, 0, (byte)epoch, .. new byte[6], 0, (byte)length, .. new byte[length]];
+            byte[] hello = Message(0), keys = Record(20, 0, 1), finished = Record(22, 1, 40), goodbye = Record(21, 1, 26);
+            long now = MediaClock.Second;
+            var pipe = new DtlsPipe(_ => { }) { Clock = () => now };
+            void After(int milliseconds) => now += milliseconds * MediaClock.Millisecond;
+
+            pipe.Arrived(hello);
+            for (int number = 0; number < 5; number++, After(15)) pipe.Send(Message(number));
+            After(35);
+            pipe.Arrived(hello);
+            Assert.Equal(0, pipe.Way);                                              // 50 ms, and the browser has heard nothing yet
+            for (int number = 0; number < 5; number++) pipe.Send(Message(number));
+            After(100);
+            pipe.Arrived(hello);
+            pipe.Arrived(Record(21, 0, 2));
+            Assert.Equal(0, pipe.Way);
+            After(150);
+            pipe.Arrived([.. Message(1), .. Message(2)]);
+            Assert.Equal(300 * MediaClock.Millisecond, pipe.Way);
+            pipe.Arrived([.. Message(3), .. keys, .. finished]);
+
+            pipe.Send(keys);
+            pipe.Send(finished);
+            After(7);
+            pipe.Arrived([.. Message(1), .. Message(2)]);                           // it has not heard the end yet
+            pipe.Arrived([.. Message(3), .. keys, .. finished]);
+            pipe.Send(keys);
+            pipe.Send(finished);
+            pipe.Arrived(goodbye);
+            Assert.Equal(300 * MediaClock.Millisecond, pipe.Way);
         }
 
         /// <summary>A browser's side of a session: checks, handshake, and

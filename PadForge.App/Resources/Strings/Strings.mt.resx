@@ -4496,7 +4496,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions u DependencyInjection.Abstractions, li fuqhom hu mibni l-MCP C# SDK, minn Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenzi tar-Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kif ir-Remote Play jibgħat l-istampa u l-ħoss, jirċievi l-input u jikkonnettja, moqri minn Android (Apache-2.0), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) u n-nICEr tiegħu (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) u ZeroTier (MPL-2.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kif ir-Remote Play jibgħat l-istampa u l-ħoss, jirċievi l-input u jikkonnettja, moqri minn AMF (MIT), Android (Apache-2.0), Audio EQ Cookbook (W3C-20150513), AutoHotkey (GPL-2.0-or-later), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), Equalizer APO (GPL-2.0-or-later), FFmpeg (LGPL-2.1-or-later), FingerprintJS (MIT), Firefox (MPL-2.0) u n-nICEr tiegħu (BSD-3-Clause), Input Leap (GPL-2.0), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libplacebo (LGPL-2.1-or-later), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), mpv (LGPL-2.1-or-later), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), ReactOS (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), vpl-gpu-rt (MIT), WebKit (BSD-2-Clause) u ZeroTier (MPL-2.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_RawInputDemo" xml:space="preserve"><value>RawInputDemo</value></data>
   <data name="About_RawInputDemoDesc" xml:space="preserve"><value>Input tat-tastiera u tal-maws għal kull apparat. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_Glfw" xml:space="preserve"><value>GLFW</value></data>
@@ -5390,10 +5390,10 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>Importa minn fajl…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>Importa EQ parametriku</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>Agħżel il-fajl .txt li niżżilt minn AutoEq. Dan huwa dak li għandek tuża: autoeq.app jagħtik fajl minflok test li tista' tikkopja.</value></data>
-  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Għal korrezzjoni mqabbla mal-headphones tiegħek: iftaħ autoeq.app, agħżel il-mudell tiegħek, agħżel Custom Parametric Eq u niżżlu, imbagħad Importa minn fajl. It-tniżżil Graphic Eq m'għandux linji tal-filtri u ma jistax jiġi importat.</value></data>
+  <data name="Pad_Audio_EqHowTo" xml:space="preserve"><value>Għal korrezzjoni mqabbla mal-headphones tiegħek: iftaħ autoeq.app, agħżel il-mudell tiegħek, agħżel Custom Parametric Eq u niżżlu, imbagħad Importa minn fajl.</value></data>
   <data name="Pad_Audio_EqImport_Ok_Format" xml:space="preserve"><value>Ġew importati {0} bandi b'preamp ta' {1:0.#} dB minn {2}.</value></data>
   <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Ġie importat {0} band b'preamp ta' {1:0.#} dB minn {2}.</value></data>
-  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>M'hemmx linji tal-filtri f'dak il-profil. L-esportazzjoni Graphic Eq ta' AutoEq ma tistax tinqara hawn. Niżżel dik Custom Parametric Eq minflok. L-EQ attwali ma nbidilx.</value></data>
+  <data name="Pad_Audio_EqImport_NoFilters" xml:space="preserve"><value>M'hemmx linji tal-filtri f'dak il-profil. L-EQ attwali ma nbidilx.</value></data>
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>M'hemm xejn x'jiġi importat. L-EQ attwali ma nbidilx.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Dak il-fajl ma setax jinqara: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>il-clipboard</value></data>
@@ -7468,13 +7468,29 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Watch_Display_Format" xml:space="preserve"><value>Skrin {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Ħoss</value></data>
   <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_SoundSettings" xml:space="preserve"><value>Settings tal-ħoss</value></data>
+  <data name="Watch_Channels" xml:space="preserve"><value>Kanali</value></data>
+  <data name="Watch_Channels_Stereo" xml:space="preserve"><value>Stereo</value></data>
+  <data name="Watch_Output_Format" xml:space="preserve"><value>Settings għal {0}</value></data>
+  <data name="Watch_Output_None" xml:space="preserve"><value>Aktar settings jidhru hawn waqt li jindaqq il-ħoss.</value></data>
+  <data name="Watch_Crossfeed_Tooltip" xml:space="preserve"><value>Għal stereo fuq il-headphones. Iħallat ftit minn kull kanal fl-ieħor, kif l-ispeakers jilħqu ż-żewġ widnejn.</value></data>
+  <data name="Watch_Limiter_Tooltip" xml:space="preserve"><value>Iżomm il-ħoss taħt is-saqaf, biex banda msaħħa ma toħloqx distorsjoni.</value></data>
   <data name="Watch_Settings" xml:space="preserve"><value>Settings tal-immaġni</value></data>
   <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Oħroġ minn skrin sħiħ</value></data>
   <data name="Watch_Quality" xml:space="preserve"><value>Kwalità</value></data>
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>L-inqas dewmien</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Bilanċjat</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>L-aħjar immaġni</value></data>
+  <data name="Watch_Quality_Custom" xml:space="preserve"><value>Personalizzat</value></data>
   <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dan il-PC ma laħħaqx, għalhekk {0} qed jibagħtlu inqas. Agħżel kwalità biex terġa' tipprova l-immaġni sħiħa.</value></data>
+  <data name="Watch_Resolution" xml:space="preserve"><value>Riżoluzzjoni</value></data>
+  <data name="Watch_Frames" xml:space="preserve"><value>Frejms kull sekonda</value></data>
+  <data name="Watch_Bitrate" xml:space="preserve"><value>Bitrate (Mbit/s)</value></data>
+  <data name="Watch_Codec" xml:space="preserve"><value>Codec</value></data>
+  <data name="Watch_Automatic" xml:space="preserve"><value>Awtomatiku</value></data>
+  <data name="Watch_Now_Format" xml:space="preserve"><value>Bħalissa: {0} x {1}, {2} fps, {3}, {4} Mbit/s</value></data>
+  <data name="Watch_Hdr_NotHere" xml:space="preserve"><value>L-iskrin ta’ dan il-PC bħalissa ma jurix HDR.</value></data>
+  <data name="Watch_Hdr_NotThere_Format" xml:space="preserve"><value>{0} bħalissa ma jibgħatx HDR. L-iskrin tiegħu jrid juri HDR, u l-codec irid ikun HEVC.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Skrin</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Immaġni</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sħiħa</value></data>

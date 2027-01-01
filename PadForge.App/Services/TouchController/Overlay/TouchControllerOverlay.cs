@@ -816,9 +816,15 @@ namespace PadForge.Services.TouchController
             var monitor = MonitorFromRect(ref rect, MONITOR_DEFAULTTONEAREST);
             var info = new MONITORINFOEX { cbSize = Marshal.SizeOf<MONITORINFOEX>() };
             if (monitor == IntPtr.Zero || !GetMonitorInfoEx(monitor, ref info)) return DefaultRefreshHz;
+            return RefreshOf(info.szDevice) is > 0 and var hertz ? hertz : DefaultRefreshHz;
+        }
+
+        /// <summary>The refresh rate of the display with that Windows name, in
+        /// hertz, or 0 when Windows does not say.</summary>
+        internal static int RefreshOf(string device)
+        {
             var mode = new DEVMODE { dmSize = (ushort)Marshal.SizeOf<DEVMODE>() };
-            if (!EnumDisplaySettings(info.szDevice, ENUM_CURRENT_SETTINGS, ref mode)) return DefaultRefreshHz;
-            return mode.dmDisplayFrequency > 1 ? (int)mode.dmDisplayFrequency : DefaultRefreshHz;
+            return EnumDisplaySettings(device, ENUM_CURRENT_SETTINGS, ref mode) && mode.dmDisplayFrequency > 1 ? (int)mode.dmDisplayFrequency : 0;
         }
 
         /// <summary>Test seam: the display's refresh rate in place of

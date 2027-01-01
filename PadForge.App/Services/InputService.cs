@@ -16540,8 +16540,9 @@ namespace PadForge.Services
         /// abnormal exit cannot leave a Steam Deck (or any pad) buzzing
         /// on the last command it received (discussion #179). A taken touchpad
         /// goes back to Windows here too, what a device holds down through Remote
-        /// Play goes up, and a PC that is mute for it has its sound again, each
-        /// within its own budget.</summary>
+        /// Play goes up, a PC that is mute for it has its sound again, and games
+        /// get a real wheel's own force feedback driver again, each within its
+        /// own budget.</summary>
         public void PanicQuiesceOutputs()
         {
             try { _inputManager?.QuiesceOutputs(); } catch { }
@@ -16558,6 +16559,7 @@ namespace PadForge.Services
             try { EndWatchersNow(); } catch { }
             try { _mute?.End(); } catch { }
             try { ReleaseTouchpadsNow(); } catch { }
+            try { ForceDriverKeys.Current.LetGo(); } catch { }
         }
 
         /// <summary>Clears every HidHide blacklist entry, exactly like the

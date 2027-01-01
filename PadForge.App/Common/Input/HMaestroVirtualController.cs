@@ -558,6 +558,13 @@ namespace PadForge.Common.Input
         /// they record around it.</summary>
         internal Func<HMProfile, string, HMController> CreateControllerSeam;
 
+        /// <summary>Test seam for the force driver keys, null in production,
+        /// where they are the user's own (<see cref="ForceDriverKeys.Current"/>).
+        /// The test host writes none.</summary>
+        internal ForceDriverKeys ForceDriversSeam;
+
+        private ForceDriverKeys ForceDrivers => ForceDriversSeam ?? (OffLimitsForTest ? null : ForceDriverKeys.Current);
+
         /// <summary>Test seam run once HIDMaestro has made the controller and
         /// before the rest of <see cref="Connect"/>, null in production. A
         /// test throws from it to fail Connect at the point where the device
@@ -601,6 +608,10 @@ namespace PadForge.Common.Input
             // exists, and retired if it never does.
             bool persona = _profile.RequiresUsbipBackend;
             if (persona) InputManager.NotePersonaLive(this, _profile.VendorId, _profile.ProductId, _profile.HidProductId);
+            // A maker's force feedback driver goes by the same ids and would
+            // take the game's forces from this controller.
+            if (DescriptorHasPidFfbBlock(_profile.DescriptorHex))
+                ForceDrivers?.Hold(this, _profile.VendorId, _profile.HidProductId);
             // The key makes the pad's paths durable across lives (HM#60);
             // a null key falls back to HIDMaestro's controller index.
             try
@@ -616,6 +627,7 @@ namespace PadForge.Common.Input
             catch
             {
                 if (persona) InputManager.NotePersonaRetired(this);
+                ForceDrivers?.Drop(this);
                 throw;
             }
 
@@ -658,6 +670,7 @@ namespace PadForge.Common.Input
             }
             catch { /* the Connect's own failure is the one to report */ }
             if (persona) InputManager.NotePersonaRetired(this);
+            ForceDrivers?.Drop(this);
         }
 
         /// <summary>The rest of <see cref="Connect"/>, once HIDMaestro has
@@ -803,6 +816,7 @@ namespace PadForge.Common.Input
             IsConnected = false;
             // The persona's device leaves the tree from here on.
             if (_profile.RequiresUsbipBackend) InputManager.NotePersonaRetired(this);
+            ForceDrivers?.Drop(this);
         }
 
         /// <summary>Registers a new controller's effects without starting output.</summary>

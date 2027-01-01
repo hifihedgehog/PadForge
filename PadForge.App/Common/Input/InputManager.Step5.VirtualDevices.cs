@@ -1498,6 +1498,10 @@ namespace PadForge.Common.Input
             // DirectInput registry claim, no device rebuild required.
             ApplyLiveOemOverrideUpdates();
 
+            // A real controller that was connected, hidden or shown decides
+            // whose force feedback driver games get for its ids.
+            ForceDriverKeys.Current.Look(Environment.TickCount64);
+
             // --- Pass 1: Handle type changes, destruction, and activity tracking ---
             bool anyNeedsCreate = false;
 

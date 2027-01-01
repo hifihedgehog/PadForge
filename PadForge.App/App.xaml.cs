@@ -452,6 +452,12 @@ namespace PadForge
             try { HIDMaestro.HMOemNameOverride.RecoverOrphans(); }
             catch { /* best effort — continue without recovery */ }
 
+            // The same for the force feedback driver of a virtual controller's
+            // ids. Until it is taken away, a real wheel of these ids would
+            // have no forces in games.
+            try { PadForge.Common.Input.ForceDriverKeys.Current.TakeAwayLeftovers(); }
+            catch { /* the next virtual controller of these ids takes it away */ }
+
             // Sweep any HIDMaestro virtual devices left over from a prior
             // session that didn't cleanly dispose (crash, force-kill,
             // power loss). Sweep runs on a background thread so startup returns

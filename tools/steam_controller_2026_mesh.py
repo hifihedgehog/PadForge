@@ -32,10 +32,10 @@ the surfaces really meet at an angle.
 Naming. Crease segmentation cuts the mesh into patches along sharp
 dihedrals, which are the real part boundaries in CAD output. Each patch
 is named by projecting it onto the front elevation of Valve's reference
-drawing and asking which control silhouette it lands in; the silhouettes
-come from the same code that builds the 2D asset, so both views share one
-authority. The bumpers, triggers and four rear buttons have no silhouette
-in a front view and are named by position.
+drawing and asking which control silhouette it lands in. The 2D art is
+drawn from the parts this names (steam_controller_2026_art.py), so both
+views share one authority. The bumpers, triggers and four rear buttons
+have no silhouette in a front view and are named by position.
 
 Axes. The drawing fixes the orientation. X is width. Z is height measured
 DOWNWARD, which is why the D-pad at Z 20 lands at the top of the sheet. Y
@@ -66,9 +66,9 @@ from OCP.BRep import BRep_Tool
 
 PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DST = os.path.join(PROJ_ROOT, "PadForge.App", "3DModels", "SteamController2")
-GEN = os.path.join(PROJ_ROOT, "tools")
-STEP = os.environ.get("SC2026_STEP", os.path.join(
-    os.path.dirname(PROJ_ROOT), "SteamControllerHardware", "SC_solid_stp_20260429.stp"))
+CAD = os.path.join(os.path.dirname(PROJ_ROOT), "SteamControllerHardware")
+STEP = os.environ.get("SC2026_STEP", os.path.join(CAD, "SC_solid_stp_20260429.stp"))
+PDF = os.path.join(CAD, "steam_controller_reference_20260429.pdf")
 
 # Mesh density. Linear deflection is the chord error in mm; angular is the
 # facet-to-facet bound in radians. 0.15 rad is 8.6 degrees, below what the
@@ -82,10 +82,9 @@ ANG_DEFL = 0.15
 # part boundaries.
 CREASE_DEG = 22.0
 
-# Front-elevation registration for the drawing, read off the STL's bounds
-# when the 2D asset was built. main() measures the STEP against the same
-# numbers and refuses to run if they drift, since every name depends on
-# this projection.
+# Front-elevation registration for the drawing, read off the STL's bounds.
+# main() measures the STEP against the same numbers and refuses to run if
+# they drift, since every name depends on this projection.
 PAD_PT, DPI, SS = 6.0, 468.0, 4
 BODY_PT_W, BODY_PT_H = 900.0, 627.9
 PX_PER_PT = DPI / 72.0 / SS
@@ -233,21 +232,186 @@ def patch_stats(verts, faces, lbl, ncomp):
 #  Naming
 # ----------------------------------------------------------------------
 
-def control_masks():
-    """The named control silhouettes, from the same code that builds the
-    2D asset, so the two never drift apart."""
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(
-        "overlay_positions", os.path.join(GEN, "overlay_positions.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+def drawing_outline():
+    """Render the front elevation from Valve's reference drawing.
 
-    gray = mod._sc2_outline()
-    lab, stats, cent, body, named, _ = mod._sc2_regions(gray)
+    The drawing carries three stroke passes and only one of them is art.
+    The heavy black 1.44pt pass is the real edge geometry. The 0.36pt
+    gray pass is CAD surface topology, and the dashed 2.88pt pass is
+    dimension annotation. Filtering on color, width and dash pattern
+    keeps the first and drops the other two, which leaves closed outlines
+    around every control.
+    """
+    import fitz
+    src = fitz.open(PDF)
+    sp = src[0]
+    # Measured extent of the black outline pass for the front view.
+    body = fitz.Rect(464.4, 511.8, 1364.4, 1139.7)
+    clip = fitz.Rect(body.x0 - PAD_PT, body.y0 - PAD_PT, body.x1 + PAD_PT, body.y1 + PAD_PT)
+
+    out = fitz.open()
+    page = out.new_page(width=clip.width, height=clip.height)
+    shift = fitz.Matrix(1, 0, 0, 1, -clip.x0, -clip.y0)
+
+    kept = 0
+    for dr in sp.get_drawings():
+        c = dr.get("color")
+        lw = dr.get("width") or 0
+        if c is None or max(c) > 0.15 or abs(lw - 1.44) > 0.2:
+            continue
+        if dr.get("dashes") not in (None, "", "[] 0"):
+            continue
+        r = dr["rect"]
+        if not (clip.x0 - 2 <= r.x0 and r.x1 <= clip.x1 + 2
+                and clip.y0 - 2 <= r.y0 and r.y1 <= clip.y1 + 2):
+            continue
+        if r.width > 900 or r.height > 900:
+            continue
+        sh = page.new_shape()
+        for it in dr["items"]:
+            op = it[0]
+            if op == "l":
+                sh.draw_line(it[1] * shift, it[2] * shift)
+            elif op == "c":
+                sh.draw_bezier(it[1] * shift, it[2] * shift, it[3] * shift, it[4] * shift)
+            elif op == "re":
+                sh.draw_rect(it[1] * shift)
+            elif op == "qu":
+                sh.draw_quad(it[1] * shift)
+        sh.finish(color=(0, 0, 0), width=1.44, closePath=False)
+        sh.commit()
+        kept += 1
+
+    pix = out[0].get_pixmap(dpi=int(DPI))
+    buf = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width, pix.n)
+    gray = cv2.cvtColor(buf[:, :, :3], cv2.COLOR_RGB2GRAY)
+    print(f"  outline: kept {kept} black 1.44pt paths, raster {pix.width}x{pix.height}")
+    return gray
+
+
+def drawing_regions(gray):
+    """Label the enclosed white areas of the outline and name each one by
+    its SHAPE and its position, never by a raw area threshold.
+
+    Every rule below is scale-free, so a re-render at a different DPI
+    lands on the same parts:
+
+    * the two largest enclosed regions are the trackpads,
+    * a stick reads as a CONCENTRIC PAIR, a thin ring around a filled
+      cap, which identifies both halves without measuring either,
+    * the D-pad is the largest region left once pads and sticks are out,
+    * a disc is round (aspect near one, box fill above a half) and the
+      five discs on the upper half are ABXY plus Steam, with Steam the
+      one nearest the body's center line and the other four resolved by
+      their diamond positions,
+    * a pill is wide (aspect above 1.8). The one below the body's middle
+      is Quick Access and the upper two are Back and Start by side.
+    """
+    white = (gray > 128).astype(np.uint8)
+    n, lab, stats, cent = cv2.connectedComponentsWithStats(white, 8)
+    h, w = gray.shape
+
+    edge = set(lab[0, :]) | set(lab[-1, :]) | set(lab[:, 0]) | set(lab[:, -1])
+    inner = [i for i in range(1, n) if i not in edge]
+    body = max(inner, key=lambda i: stats[i][4])
+    bx, by, bw, bh, barea = stats[body]
+    mid_x, mid_y = bx + bw / 2.0, by + bh / 2.0
+
+    def box(i):
+        x, y, ww, hh, a = stats[i]
+        return x, y, ww, hh, a
+
+    parts = [i for i in inner if i != body and stats[i][4] > barea * 0.0015]
+    named, used = {}, set()
+
+    def take(name, i):
+        named[name] = i
+        used.add(i)
+
+    left = [i for i in parts if i not in used]
+    pads = sorted(sorted(left, key=lambda i: -stats[i][4])[:2], key=lambda i: cent[i][0])
+    take("LeftTouchpadClick", pads[0])
+    take("RightTouchpadClick", pads[1])
+
+    # Concentric pairs: same center, one clearly larger box than the other.
+    pairs = []
+    rest = [i for i in parts if i not in used]
+    for a in rest:
+        for b in rest:
+            if a >= b:
+                continue
+            if abs(cent[a][0] - cent[b][0]) > 3 or abs(cent[a][1] - cent[b][1]) > 3:
+                continue
+            outer, inner_ = (a, b) if stats[a][2] > stats[b][2] else (b, a)
+            pairs.append((outer, inner_))
+    pairs.sort(key=lambda p: cent[p[0]][0])
+    for side, (ring, cap) in zip(["Left", "Right"], pairs[:2]):
+        take(side + "ThumbRing", ring)
+        take(side + "ThumbButton", cap)
+
+    rest = [i for i in parts if i not in used]
+    if rest:
+        take("DPad", max(rest, key=lambda i: stats[i][4]))
+
+    discs, pills = [], []
+    for i in [i for i in parts if i not in used]:
+        x, y, ww, hh, a = box(i)
+        aspect = ww / float(hh)
+        fill = a / float(ww * hh)
+        if 0.85 <= aspect <= 1.18 and fill > 0.5:
+            discs.append(i)
+        elif aspect >= 1.8:
+            pills.append(i)
+
+    upper = [i for i in discs if cent[i][1] < mid_y]
+    if upper:
+        guide = min(upper, key=lambda i: abs(cent[i][0] - mid_x))
+        take("ButtonGuide", guide)
+        letters = [i for i in upper if i != guide]
+        if len(letters) == 4:
+            take("ButtonY", min(letters, key=lambda i: cent[i][1]))
+            take("ButtonA", max(letters, key=lambda i: cent[i][1]))
+            mids = [i for i in letters if i not in used]
+            take("ButtonX", min(mids, key=lambda i: cent[i][0]))
+            take("ButtonB", max(mids, key=lambda i: cent[i][0]))
+
+    lower_pills = [i for i in pills if cent[i][1] > mid_y]
+    if lower_pills:
+        take("ButtonQuickAccess", max(lower_pills, key=lambda i: stats[i][4]))
+    top_pills = sorted([i for i in pills if i not in used], key=lambda i: cent[i][0])
+    if len(top_pills) >= 2:
+        take("ButtonBack", top_pills[0])
+        take("ButtonStart", top_pills[-1])
+
+    return lab, stats, cent, body, named, (bx, by, bw, bh)
+
+
+def dpad_quadrants(cross):
+    """Cut the D-pad cross into four arms by 45 degree sectors from its
+    center, one for each direction's mesh."""
+    ys, xs = np.nonzero(cross)
+    cy, cx = ys.mean(), xs.mean()
+    dy, dx = ys - cy, xs - cx
+    out = {}
+    for name, sel in [
+        ("DPadUp",    (dy <= -np.abs(dx))),
+        ("DPadDown",  (dy >= np.abs(dx))),
+        ("DPadLeft",  (dx <= -np.abs(dy))),
+        ("DPadRight", (dx >= np.abs(dy))),
+    ]:
+        m = np.zeros(cross.shape, bool)
+        m[ys[sel], xs[sel]] = True
+        out[name] = m
+    return out
+
+
+def control_masks():
+    """The named control silhouettes of the reference drawing."""
+    lab, _, _, _, named, _ = drawing_regions(drawing_outline())
     masks = {k: (lab == v) for k, v in named.items()}
     if "DPad" in named:
         masks.pop("DPad")
-        masks.update(mod._sc2_dpad_quadrants(lab == named["DPad"]))
+        masks.update(dpad_quadrants(lab == named["DPad"]))
     out = {}
     for k, m in masks.items():
         small = cv2.resize(m.astype(np.uint8), (m.shape[1] // SS, m.shape[0] // SS),

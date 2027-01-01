@@ -741,7 +741,8 @@
         var surface = null;
         for (var si = 0; si < layout.overlays.length; si++)
             if (layout.overlays[si].target === surfaceTarget) { surface = layout.overlays[si]; break; }
-        var ref = surface || ov;
+        var ref = surface ? padBox(surface) : ov;
+        var frame = surface && surface.frame;
         var gap = layout.baseHeight * 0.012;
 
         // Sizing follows the CONTROLLER's geometry, not arbitrary fractions
@@ -763,11 +764,28 @@
                 strip = { x: ov.x, y: ov.y, w: ov.w, h: stripH };
         }
 
+        // A canted pad's pills are laid out as if it stood upright and then
+        // turned with it, so they stay flush against its edges. This is the
+        // room one takes up after the turn.
+        function turned(c) {
+            if (!frame) return c;
+            var turn = frame.angle * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
+            var dx = c.x + c.w / 2 - frame.cx, dy = c.y + c.h / 2 - frame.cy;
+            var w = c.w * Math.abs(cos) + c.h * Math.abs(sin);
+            var h = c.w * Math.abs(sin) + c.h * Math.abs(cos);
+            return {
+                x: frame.cx + dx * cos - dy * sin - w / 2,
+                y: frame.cy + dx * sin + dy * cos - h / 2,
+                w: w, h: h
+            };
+        }
+
+        function onSurface(c) {
+            return surface
+                && c.x < ref.x + ref.w && c.x + c.w > ref.x
+                && c.y < ref.y + ref.h && c.y + c.h > ref.y;
+        }
         function collides(cx, cy, cw, ch) {
-            if (surface
-                && cx < surface.x + surface.w && cx + cw > surface.x
-                && cy < surface.y + surface.h && cy + ch > surface.y)
-                return true;
             for (var k = 0; k < layout.overlays.length; k++) {
                 var o = layout.overlays[k];
                 if (o === ov || o.target === surfaceTarget || o.target === ov.target) continue;
@@ -795,10 +813,12 @@
         else if (strip) candidates = [strip, above, below, left, right];
         else candidates = [above, below, left, right];
 
-        var chosen = candidates[0];
+        var chosen = candidates[0], room;
         for (var c = 0; c < candidates.length; c++) {
-            if (onCanvas(candidates[c].x, candidates[c].y, candidates[c].w, candidates[c].h)
-                && !collides(candidates[c].x, candidates[c].y, candidates[c].w, candidates[c].h)) {
+            room = turned(candidates[c]);
+            if (onCanvas(room.x, room.y, room.w, room.h)
+                && !onSurface(candidates[c])
+                && !collides(room.x, room.y, room.w, room.h)) {
                 chosen = candidates[c];
                 break;
             }
@@ -806,10 +826,13 @@
 
         var pill = document.createElement("div");
         pill.className = "touch-zone touchpad-click-pill";
-        pill.style.left = (chosen.x / layout.baseWidth * 100) + "%";
-        pill.style.top = (chosen.y / layout.baseHeight * 100) + "%";
+        room = turned(chosen);
+        pill.style.left = ((room.x + (room.w - chosen.w) / 2) / layout.baseWidth * 100) + "%";
+        pill.style.top = ((room.y + (room.h - chosen.h) / 2) / layout.baseHeight * 100) + "%";
         pill.style.width = (chosen.w / layout.baseWidth * 100) + "%";
         pill.style.height = (chosen.h / layout.baseHeight * 100) + "%";
+        // Its own property, since the pressed look sets the transform.
+        if (frame) pill.style.rotate = frame.angle + "deg";
         pill.style.zIndex = "16";
         bindTouchpadClickZone(pill, ov);
         touchLayer.appendChild(pill);
@@ -977,15 +1000,26 @@
         zone.addEventListener("mouseleave", up);
     }
 
+    // Where a pad lies before it is turned. A canted pad's entry has a frame:
+    // the pad's middle, its size along its own edges and its angle clockwise
+    // in degrees. An upright pad's entry is its box.
+    function padBox(ov) {
+        var f = ov.frame;
+        return f ? { x: f.cx - f.w / 2, y: f.cy - f.h / 2, w: f.w, h: f.h } : ov;
+    }
+
     // ── Touchpad: multi-touch zone for DS4 touchpad ──
     function setupTouchpadZone(ov, lay) {
         var zone = document.createElement("div");
         // The surface's outline and tint are css/controller.css's.
         zone.className = "touch-zone touchpad-zone";
-        zone.style.left = (ov.x / lay.baseWidth * 100) + "%";
-        zone.style.top = (ov.y / lay.baseHeight * 100) + "%";
-        zone.style.width = (ov.w / lay.baseWidth * 100) + "%";
-        zone.style.height = (ov.h / lay.baseHeight * 100) + "%";
+        var box = padBox(ov), frame = ov.frame;
+        zone.style.left = (box.x / lay.baseWidth * 100) + "%";
+        zone.style.top = (box.y / lay.baseHeight * 100) + "%";
+        zone.style.width = (box.w / lay.baseWidth * 100) + "%";
+        zone.style.height = (box.h / lay.baseHeight * 100) + "%";
+        // The dots lie in the zone and turn with it.
+        if (frame) zone.style.transform = "rotate(" + frame.angle + "deg)";
         touchLayer.appendChild(zone);
 
         // Finger preview dots
@@ -1000,11 +1034,23 @@
         var finger0Id = null, finger1Id = null;
 
         function normXY(touch) {
-            var rect = zone.getBoundingClientRect();
-            return {
-                x: Math.max(0, Math.min(1, (touch.clientX - rect.left) / rect.width)),
-                y: Math.max(0, Math.min(1, (touch.clientY - rect.top) / rect.height))
-            };
+            var rect, x, y;
+            if (frame) {
+                // A turned element's rectangle on the page is the upright one
+                // around it, so the touch goes back to the picture and from
+                // there through the pad's turn.
+                rect = touchLayer.getBoundingClientRect();
+                var dx = (touch.clientX - rect.left) / rect.width * lay.baseWidth - frame.cx;
+                var dy = (touch.clientY - rect.top) / rect.height * lay.baseHeight - frame.cy;
+                var turn = frame.angle * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
+                x = 0.5 + (dx * cos + dy * sin) / frame.w;
+                y = 0.5 + (dy * cos - dx * sin) / frame.h;
+            } else {
+                rect = zone.getBoundingClientRect();
+                x = (touch.clientX - rect.left) / rect.width;
+                y = (touch.clientY - rect.top) / rect.height;
+            }
+            return { x: Math.max(0, Math.min(1, x)), y: Math.max(0, Math.min(1, y)) };
         }
 
         function updateDot(dot, pos, show) {

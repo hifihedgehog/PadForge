@@ -125,6 +125,7 @@ namespace PadForge.Tests
             { "XboxOneS", XboxOneSLayout.Overlays },
             { "XboxSeriesX", XboxSeriesXLayout.Overlays },
             { "SwitchPro", SwitchProLayout.Overlays },
+            { "Switch2Pro", Switch2ProLayout.Overlays },
         };
 
         [Theory]

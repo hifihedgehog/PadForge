@@ -8,10 +8,10 @@
 // no part names, so unlike the 2015 pad there is nothing to read the
 // mapping off. tools/steam_controller_2026_mesh.py recovers the parts:
 // it splits the solid along its sharp edges, then names each piece by
-// projecting it onto the front elevation from Valve's reference drawing,
-// which is the same drawing the 2D art is built from. The bumpers, the
-// triggers and the four rear buttons have no silhouette in a front view
-// and are named by their position instead.
+// projecting it onto the front elevation from Valve's reference drawing.
+// The bumpers, the triggers and the four rear buttons have no silhouette
+// in a front view and are named by their position instead. The 2D art is
+// drawn from these same parts, by tools/steam_controller_2026_art.py.
 //
 // The CAD is the bare plastic. The printed signs and the letters engraved
 // in the bumpers and the triggers come from that drawing as well, through

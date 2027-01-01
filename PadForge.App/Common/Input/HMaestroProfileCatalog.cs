@@ -1186,9 +1186,10 @@ namespace PadForge.Common.Input
             // inert meshes, so nothing maps or flashes wrong.
             // The 3D mesh is shared (the Switch 2 Pro model serves both, the
             // same arrangement as Xbox One profiles riding the Series mesh),
-            // but the 2D sets are NOT. Switch 2 Pro art carries a C button and
-            // the GL / GR grip tiles; drawing those on an original Pro
-            // Controller would show three controls it does not have.
+            // but the 2D sets are NOT. The Switch 2 Pro's picture is drawn
+            // from its own body and carries a C button and the GL / GR
+            // buttons beside its grips. On an original Pro Controller it
+            // would show three controls that pad does not have.
             if (profileId.StartsWith("switch2-pro", StringComparison.OrdinalIgnoreCase))
                 return ("SWITCH2PRO", "Switch2Pro");
             if (profileId.StartsWith("switch-pro", StringComparison.OrdinalIgnoreCase))

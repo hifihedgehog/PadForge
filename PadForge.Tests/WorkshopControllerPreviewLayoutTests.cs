@@ -148,13 +148,12 @@ namespace PadForge.Tests
             Assert.Equal(OverlayElementType.StickClick, by["RightThumbButton"].ElementType);
         }
 
-        /// <summary>The Deck's four rear paddles have no front-facing
-        /// position, so they are drawn on the Compact overlay's dedicated
-        /// labeled tiles. The plain VSCView overlay parks them OFF canvas
-        /// (x=-149 and x=1879 on an 1860-wide body), which is why the
-        /// layout is built on the Compact/Alternative pair instead.</summary>
+        /// <summary>The Deck's four rear buttons cannot be seen from the
+        /// front, so they stand beside the body. They stand inside the
+        /// picture: one parked off the canvas could not be seen, and no
+        /// callout could point at it.</summary>
         [Fact]
-        public void DeckPaddlesAreOnTheBodyNotParkedOffCanvas()
+        public void DeckRearButtonsStandInsideThePicture()
         {
             var paddles = SteamDeckLayout.Overlays
                 .Where(o => o.TargetName.StartsWith("Paddle", StringComparison.Ordinal))

@@ -70,6 +70,10 @@ namespace PadForge.Controls
                 => new(box.X + (place.X + x) * across, box.Y + (place.Y + y) * down, place.Width * across, place.Height * down);
 
             var pose = Pose;
+            // Up on the stick is up on the picture.
+            Rect OnStick(LiveArt.Layer layer) => On(layer.Place,
+                (layer.Left ? pose.LeftX : pose.RightX) / 32767.0 * art.StickTravel,
+                -(layer.Left ? pose.LeftY : pose.RightY) / 32767.0 * art.StickTravel);
             bool Held(int bit) => bit >= 0 && (pose.Held & (1UL << bit)) != 0;
             dc.PushClip(new RectangleGeometry(box));
             foreach (var layer in art.Layers)
@@ -80,13 +84,8 @@ namespace PadForge.Controls
                         dc.DrawImage(layer.Picture, On(layer.Place));
                         break;
                     case LiveArt.Kind.Stick:
-                    {
-                        // Up on the stick is up on the picture.
-                        double x = (layer.Left ? pose.LeftX : pose.RightX) / 32767.0 * art.StickTravel;
-                        double y = -(layer.Left ? pose.LeftY : pose.RightY) / 32767.0 * art.StickTravel;
-                        dc.DrawImage(layer.Picture, On(layer.Place, x, y));
+                        dc.DrawImage(layer.Picture, OnStick(layer));
                         break;
-                    }
                     case LiveArt.Kind.Trigger:
                     {
                         // Filled from the bottom by the pull.
@@ -102,12 +101,13 @@ namespace PadForge.Controls
                         if (Held(layer.Bit)) dc.DrawImage(layer.Picture, On(layer.Place));
                         break;
                     case LiveArt.Kind.StickClick:
+                        // It lies on the cap, so it moves with it.
                         if (Held(layer.Bit))
-                            dc.DrawImage(layer.Picture, On(layer.Place));
+                            dc.DrawImage(layer.Picture, OnStick(layer));
                         else if (layer.Left ? pose.LeftTouch : pose.RightTouch)
                         {
                             dc.PushOpacity(ControllerModel2DView.StickTouchOpacity);
-                            dc.DrawImage(layer.Picture, On(layer.Place));
+                            dc.DrawImage(layer.Picture, OnStick(layer));
                             dc.Pop();
                         }
                         break;

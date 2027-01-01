@@ -578,6 +578,11 @@ namespace PadForge.Views
                 Panel.SetZIndex(highlight, 5);
                 _stickHighlights[ringTarget] = highlight;
                 ModelCanvas.Children.Add(highlight);
+
+                // The click art and the highlight lie on the cap, so they
+                // move with it.
+                if (_stickTransforms.TryGetValue(ringTarget, out var shift))
+                    _overlayImages[ov.TargetName].RenderTransform = highlight.RenderTransform = shift;
             }
 
             // Chips re-anchor against the new layout table. Queued (not
@@ -723,20 +728,33 @@ namespace PadForge.Views
                 return;
             }
             dot.Visibility = Visibility.Visible;
-            // Center the dot on the normalized touchpad coordinate, pulled
-            // onto the pad's own touch area. The layout entry is a bounding
-            // BOX, and a pad is only rarely a box: the 2015 pads are discs
-            // and the 2026 pads are rounded squares canted a few degrees,
-            // so a corner of the box is off the pad and a touch reported
-            // near the rim drew its dot in mid-air. The area is measured
-            // from the pad's own click art, which is why this needs no
-            // per-layout shape table.
-            if (_padAreas.TryGetValue(pad.TargetName, out var area) && area != null)
-                (normX, normY) = area.Clamp(normX, normY);
-            double cx = pad.X + normX * pad.Width;
-            double cy = pad.Y + normY * pad.Height;
-            Canvas.SetLeft(dot, cx - dot.Width / 2);
-            Canvas.SetTop(dot, cy - dot.Height / 2);
+            _padAreas.TryGetValue(pad.TargetName, out var area);
+            Point at = FingerPoint(pad, area, normX, normY);
+            Canvas.SetLeft(dot, at.X - dot.Width / 2);
+            Canvas.SetTop(dot, at.Y - dot.Height / 2);
+        }
+
+        /// <summary>The canvas point a finger's reading stands for on a
+        /// pad.</summary>
+        internal static Point FingerPoint(OverlayElement pad, PadTouchArea area, double normX, double normY)
+        {
+            // A reading runs along the pad's own edges. On a canted pad
+            // those are its frame's, not the box's.
+            if (pad.Frame is { } frame)
+            {
+                var (x, y) = frame.At(normX, normY);
+                normX = (x - pad.X) / pad.Width;
+                normY = (y - pad.Y) / pad.Height;
+            }
+            // Pulled onto the pad's own touch area. The layout entry is a
+            // bounding BOX, and a pad is only rarely a box: the 2015 pads are
+            // discs and the 2026 pads are rounded squares canted a few
+            // degrees, so a corner of the box is off the pad and a touch
+            // reported near the rim drew its dot in mid-air. The area is
+            // measured from the pad's own click art, which is why this needs
+            // no per-layout shape table.
+            if (area != null) (normX, normY) = area.Clamp(normX, normY);
+            return new Point(pad.X + normX * pad.Width, pad.Y + normY * pad.Height);
         }
 
         /// <summary>Builds the hit-zone clip from the generator's normalized

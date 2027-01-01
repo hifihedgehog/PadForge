@@ -157,7 +157,7 @@ def across(points, view):
 def strokes(page, box):
     """The black 1.44 pt lines inside a box, y counted upward. That pass is
     the real edge geometry. The thin gray one is surface topology and the
-    dashed one is dimensioning, as overlay_positions.py has it."""
+    dashed one is dimensioning, as steam_controller_2026_mesh.py has it."""
     top = page.rect.height
     out = []
     for d in page.get_drawings():

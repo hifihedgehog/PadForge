@@ -91,9 +91,23 @@ namespace PadForge.Views
             var body = Load(basePath, 0, 0, bodyW, bodyH);
             if (body != null)
             {
-                body.Opacity = 0.5;
-                Panel.SetZIndex(body, 1);
-                ModelCanvas.Children.Add(body);
+                // The base art has no sticks, and on most pads no triggers.
+                // They go in where the 2D view has them at rest: the triggers
+                // behind the body, the sticks and the printed marks over it.
+                // The pad is dimmed as one. Dimmed on its own, a stick would
+                // let the well under it show through.
+                var rest = new Canvas { Opacity = 0.5 };
+                void Add(params OverlayElementType[] kinds)
+                {
+                    foreach (var ov in overlays.Where(o => kinds.Contains(o.ElementType)))
+                        if (Load($"2DModels/{folder}/{ov.ImageFile}", ov.X, ov.Y, ov.Width, ov.Height) is { } part)
+                            rest.Children.Add(part);
+                }
+                Add(OverlayElementType.TriggerBase);
+                rest.Children.Add(body);
+                Add(OverlayElementType.StickRing, OverlayElementType.Decal);
+                Panel.SetZIndex(rest, 1);
+                ModelCanvas.Children.Add(rest);
             }
 
             // Elements that actually have a binding, ordered top-down so the
@@ -128,7 +142,7 @@ namespace PadForge.Views
         /// eye lands on the part. The leader's level run beside the pad and
         /// the tick are drawn over the art. Its run over the pad is drawn in
         /// the art, under the lit controls (z 5) and over the body (z 1): the
-        /// Deck's paddle tiles stand in the margin every leader on their side
+        /// Deck's rear buttons stand in the margin every leader on their side
         /// crosses to reach the pad, and a run drawn on top scribbles over
         /// them. That run is 1 wide at the size the pad is drawn at. Each line starts level with its control
         /// and walks down to clear the one above it, and a column too long

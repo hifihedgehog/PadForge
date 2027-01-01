@@ -66,7 +66,7 @@ namespace PadForge.Tests
             // Both Switch Pro generations share the Switch2Pro MESH, the
             // same arrangement as Xbox Series profiles riding the Xbox
             // One mesh. Their 2D sets do NOT merge: the Switch 2 art
-            // carries a C button and the GL / GR grip tiles, and drawing
+            // carries a C button and the GL / GR buttons, and drawing
             // those on an original Pro Controller would show it three
             // controls it does not have.
             var (name2D, name3D) = HMaestroProfileCatalog.ResolveAssetFolders(

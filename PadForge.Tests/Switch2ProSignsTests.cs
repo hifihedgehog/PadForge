@@ -516,7 +516,7 @@ namespace PadForge.Tests
             Assert.Equal(Black, ColorOf(print.Material));
 
             var logo = Triangles(print).Where(FacesFront).ToList();
-            LikeTheFlatPicture(Drawn(logo, 66), "2DModels/SWITCHPRO/NSwitchPro_base.png", 652.5, 112.1, 169.5, 181.0);
+            LikeTheFlatPicture(Drawn(logo, 66), "2DModels/SWITCHPRO/NSwitchPro_base.png", green => green > 130, 652.5, 112.1, 169.5, 181.0, 80);
             LiesOn(logo, Part(model.MainBody));
 
             var behind = Triangles(print, Behind).Where(FacesFront).ToList();
@@ -659,22 +659,55 @@ namespace PadForge.Tests
         }
 
         /// <summary>The flat picture shows the same logo as the model, not
-        /// the first Switch's. Cells on an edge may fall either way.</summary>
+        /// the first Switch's, and as black as it is there.</summary>
         [Fact]
         public void TheFlatPictureShowsTheSameLogo()
-            => LikeTheFlatPicture(Logo, "2DModels/SWITCH2PRO/NSwitchPro_base.png", 809.9, 125.0, 185.2, 168.0);
+        {
+            using var model = Load();
+            StandsInTheFlatPicture(Logo, Triangles(Rider(model, model.MainBody)).Where(FacesFront), green => green < 37, 80);
+        }
 
-        private static void LikeTheFlatPicture(string[] sign, string file, double left, double top, double wide, double high)
+        /// <summary>Its letters and arrows are the model's too, in light
+        /// gray.</summary>
+        [Theory]
+        [MemberData(nameof(PrintedButtons))]
+        public void TheFlatPictureShowsTheSameLettersAndArrows(string button)
+        {
+            using var model = Load();
+            var sign = Printed[button];
+            StandsInTheFlatPicture(sign, Triangles(Rider(model, model.ButtonMap[button][0])), green => green > 140, sign.Length * sign[0].Length / 20);
+        }
+
+        /// <summary>The picture is the model seen from the front, so a sign
+        /// stands in it where it lies on the model: the model's zero point is
+        /// at 918, 582, and a millimeter takes 9.6 pixels.</summary>
+        private static void StandsInTheFlatPicture(string[] sign, IEnumerable<Corner[]> part, Func<double, bool> printed, int either)
+        {
+            var at = part.SelectMany(t => t).Select(c => c.At).ToList();
+            double left = at.Min(p => p.X), right = at.Max(p => p.X), low = at.Min(p => p.Z), high = at.Max(p => p.Z);
+            LikeTheFlatPicture(sign, "2DModels/SWITCH2PRO/NSwitch2Pro_base.png", printed,
+                918 + 9.6 * left, 582 - 9.6 * high, 9.6 * (right - left), 9.6 * (high - low), either);
+        }
+
+        /// <summary>The picture's tone at the middle of each cell, blended
+        /// from the four pixels around it, is the sign's where the sign lies
+        /// and not beside it. Cells on an edge may fall either way, as many
+        /// as given.</summary>
+        private static void LikeTheFlatPicture(string[] sign, string file, Func<double, bool> printed,
+            double left, double top, double wide, double high, int either)
         {
             var picture = new FormatConvertedBitmap(EmbeddedBitmaps.Load(file), PixelFormats.Bgra32, null, 0);
-            var found = sign.Select((row, down) => string.Concat(row.Select((_, right) =>
+            double Green(double x, double y)
             {
-                var pixel = new byte[4];
-                picture.CopyPixels(new Int32Rect((int)(left + (right + 0.5) * wide / row.Length), (int)(top + (down + 0.5) * high / sign.Length), 1, 1), pixel, 4, 0);
-                return pixel[1] > 130 ? '#' : '.';
-            }))).ToArray();
+                var four = new byte[16];
+                picture.CopyPixels(new Int32Rect((int)x, (int)y, 2, 2), four, 8, 0);
+                double u = x % 1, v = y % 1;
+                return (four[1] * (1 - u) + four[5] * u) * (1 - v) + (four[9] * (1 - u) + four[13] * u) * v;
+            }
+            var found = sign.Select((row, down) => string.Concat(row.Select((_, right) =>
+                printed(Green(left + (right + 0.5) * wide / row.Length - 0.5, top + (down + 0.5) * high / sign.Length - 0.5)) ? '#' : '.'))).ToArray();
             int off = sign.Zip(found, (a, b) => a.Zip(b, (c, d) => c == d ? 0 : 1).Sum()).Sum();
-            Assert.True(off <= 80, $"{off} cells differ\nexpected\n" + string.Join("\n", sign) + "\nfound\n" + string.Join("\n", found));
+            Assert.True(off <= either, $"{off} cells differ\nexpected\n" + string.Join("\n", sign) + "\nfound\n" + string.Join("\n", found));
         }
 
         /// <summary>The old letters and arrows are gone from the picture, so

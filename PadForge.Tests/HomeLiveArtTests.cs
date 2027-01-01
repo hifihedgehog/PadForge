@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Windows;
@@ -22,6 +23,7 @@ namespace PadForge.Tests
     /// shows the 2D view: the card's picture is the 2D view at rest, made of
     /// the view's own layers, and while the controller forges the card draws
     /// those layers as the view moves them.</summary>
+    [Collection("WpfApplicationSingleton")]
     public class HomeLiveArtTests
     {
         private static void RunSta(Action body)
@@ -140,13 +142,14 @@ namespace PadForge.Tests
             }
             double travel = art.StickTravel * box.Width / art.Width;
 
-            void OnlyOn(StagePose pose, string role, double grow, string what)
+            void OnlyOn(StagePose pose, string role, double grow, string what, byte[] before = null, double right = 0)
             {
                 stage.Pose = pose;
                 byte[] moved = Draw(stage);
                 var own = Px(marks.First(m => m.Role == role).Box, grow);
+                own.Offset(right, 0);
                 int on = 0;
-                foreach (var (x, y) in Changed(rest, moved))
+                foreach (var (x, y) in Changed(before ?? rest, moved))
                 {
                     Assert.True(own.Contains(x + 0.5, y + 0.5), $"{what} changed a pixel at {x},{y}, off {role} at {own}");
                     on++;
@@ -160,6 +163,13 @@ namespace PadForge.Tests
             OnlyOn(new StagePose(0, 0, 0, 0, 0, 0, Bit("ButtonShare")), "ButtonShare", 2, "Share held");
             OnlyOn(new StagePose(0, 0, 0, 0, 0, 0, Bit("LeftThumbButton")), "LeftThumbButton", 2, "the left stick clicked");
             OnlyOn(new StagePose(0, 0, 0, 0, 0, 0, 0, LeftTouch: true), "LeftThumbButton", 2, "a finger on the left stick");
+
+            // A tilted stick shows its click and a finger on its cap, where
+            // the cap stands.
+            stage.Pose = new StagePose(short.MaxValue, 0, 0, 0, 0, 0);
+            byte[] tilted = Draw(stage);
+            OnlyOn(new StagePose(short.MaxValue, 0, 0, 0, 0, 0, Bit("LeftThumbButton")), "LeftThumbButton", 2, "the tilted left stick clicked", tilted, travel);
+            OnlyOn(new StagePose(short.MaxValue, 0, 0, 0, 0, 0, 0, LeftTouch: true), "LeftThumbButton", 2, "a finger on the tilted left stick", tilted, travel);
 
             // A trigger fills from the bottom: half a pull fills the lower
             // half of its art.
@@ -209,6 +219,37 @@ namespace PadForge.Tests
             var named = System.Text.RegularExpressions.Regex.Matches(body, @"Set(?:Overlay|StickCap)Visible\(""(\w+)""")
                 .Select(m => m.Groups[1].Value).ToList();
             Assert.Equal(ControllerModelView.ButtonRoles.OrderBy(r => r, StringComparer.Ordinal), named.OrderBy(r => r, StringComparer.Ordinal));
+        }
+
+        /// <summary>A stick's click, the touch of its top and the light of one
+        /// direction are drawn on its cap, so the 2D view moves them with the
+        /// cap. They stayed behind over the empty well.</summary>
+        [Fact]
+        public void The2DViewMovesAStickWithItsLights()
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var build = typeof(ControllerModel2DView).GetMethod("BuildCanvas", BindingFlags.NonPublic | BindingFlags.Instance)!;
+                foreach (string folder in Folders)
+                {
+                    var view = new ControllerModel2DView();
+                    build.Invoke(view, new object[] { folder });
+                    var pictures = ((Canvas)view.FindName("ModelCanvas")).Children.OfType<Image>().ToList();
+                    Transform[] Shifts(string target)
+                    {
+                        var part = StagePictures.LayoutOf(folder).Overlays.Single(o => o.TargetName == target);
+                        return pictures.Where(p => Canvas.GetLeft(p) == part.X && Canvas.GetTop(p) == part.Y && p.Width == part.Width && p.Height == part.Height)
+                            .Select(p => p.RenderTransform).ToArray();
+                    }
+                    foreach (string side in new[] { "Left", "Right" })
+                    {
+                        var cap = Assert.IsType<TranslateTransform>(Shifts(side + "ThumbRing")[0]);
+                        var lights = Shifts(side + "ThumbButton");
+                        Assert.True(lights.Length >= 2, $"{folder} draws {lights.Length} pictures on its {side} stick");
+                        Assert.All(lights, shift => Assert.Same(cap, shift));
+                    }
+                }
+            }, TimeSpan.FromMinutes(2), "the 2D stick test timed out");
         }
 
         /// <summary>A card given the 2D art shows it moving while the

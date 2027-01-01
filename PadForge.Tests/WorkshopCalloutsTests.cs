@@ -169,6 +169,35 @@ namespace PadForge.Tests
             }, TimeSpan.FromMinutes(2), "the Workshop callout test timed out");
         }
 
+        /// <summary>The pad is drawn whole. Its base art has no sticks, and on
+        /// most pads no triggers, so the preview showed empty wells, which on
+        /// the Deck are two light discs. The triggers at rest stand behind the
+        /// body and the sticks over it, where the 2D view has them.</summary>
+        [Theory]
+        [InlineData("controller_neptune", 0)]
+        [InlineData("controller_steamcontroller_gordon", 0)]
+        [InlineData("controller_triton", 0)]
+        [InlineData("controller_switch_pro", 2)]
+        [InlineData("controller_ps4", 2)]
+        public void ThePadIsDrawnWithItsSticksAndItsTriggersAtRest(string tag, int triggers)
+        {
+            PageRenderDumpPages.WithApp((app, dispatcher) =>
+            {
+                var (frame, preview) = Frame(app, tag, new[] { ("ButtonA", "Jump") });
+                Lay(frame, 618);
+                Picture(frame, $"workshop-callouts-rest-{tag}.png");
+                var model = (Canvas)preview.FindName("ModelCanvas");
+                var rest = Assert.Single(model.Children.OfType<Canvas>());
+                Assert.Equal(1, Panel.GetZIndex(rest));
+
+                var parts = rest.Children.OfType<Image>().ToList();
+                Assert.All(parts, p => Assert.NotNull(p.Source));
+                int body = parts.FindIndex(p => p.Width == model.Width && p.Height == model.Height);
+                Assert.Equal(triggers, body);
+                Assert.True(parts.Count >= body + 3, $"{tag}: {parts.Count - body - 1} parts are drawn over the body");
+            }, TimeSpan.FromMinutes(2), "the Workshop pad test timed out");
+        }
+
         /// <summary>The Deck's back paddles stand in the margin every leader
         /// on their side crosses to reach the pad. A leader runs under the
         /// lit controls, as it did before the callouts moved out of the

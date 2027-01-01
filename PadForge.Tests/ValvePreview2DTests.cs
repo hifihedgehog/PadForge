@@ -56,8 +56,8 @@ namespace PadForge.Tests
             return (r / n, g / n, b / n);
         }
 
-        /// <summary>The pack press blue, measured off SD_Face_Button.png and
-        /// SC2_ButtonA.png, which agree exactly.</summary>
+        /// <summary>The pack press blue, which every Valve layout lights in.
+        /// tools/flat_art.py has it as PRESS.</summary>
         private static void AssertPressBlue(string resourcePath)
         {
             var mean = MeanColor(resourcePath);
@@ -99,11 +99,12 @@ namespace PadForge.Tests
         /// rounded squares, so a touch near a box corner drew its dot on the
         /// body next to the pad.</summary>
         [Theory]
-        [InlineData("STEAMCONTROLLER", "SC_LeftTrackpad_Click.png")]
-        [InlineData("STEAMCONTROLLER", "SC_RightTrackpad_Click.png")]
+        [InlineData("STEAMCONTROLLER", "SC_LeftTouchpadClick.png")]
+        [InlineData("STEAMCONTROLLER", "SC_RightTouchpadClick.png")]
         [InlineData("STEAMCONTROLLER2", "SC2_LeftTouchpadClick.png")]
         [InlineData("STEAMCONTROLLER2", "SC2_RightTouchpadClick.png")]
-        [InlineData("STEAMDECK", "SD_Touchpad_Click.png")]
+        [InlineData("STEAMDECK", "SD_LeftTouchpadClick.png")]
+        [InlineData("STEAMDECK", "SD_RightTouchpadClick.png")]
         public void APadPullsAnOffPadTouchOntoItself(string folder, string file)
         {
             var area = PadTouchArea.Measure(
@@ -128,7 +129,7 @@ namespace PadForge.Tests
         public void APadLeavesAnOnPadTouchAlone()
         {
             var area = PadTouchArea.Measure(
-                EmbeddedBitmaps.Load("2DModels/STEAMCONTROLLER/SC_LeftTrackpad_Click.png"));
+                EmbeddedBitmaps.Load("2DModels/STEAMCONTROLLER/SC_LeftTouchpadClick.png"));
             Assert.NotNull(area);
             for (double u = 0.35; u <= 0.65; u += 0.1)
                 for (double v = 0.35; v <= 0.65; v += 0.1)
@@ -141,8 +142,9 @@ namespace PadForge.Tests
 
         /// <summary>The 2026 pads are CANTED, and the measured area says so on
         /// its own: its two top corners sit at visibly different heights,
-        /// which no bounding box and no circle can express. This is what a
-        /// rotation constant would have had to be hand-tuned to match.</summary>
+        /// which no bounding box and no circle can express. The pad's frame
+        /// has the same angle, taken from the mesh, and
+        /// SteamController2PictureTests holds the two together.</summary>
         [Fact]
         public void The2026PadAreaIsCanted()
         {
@@ -162,22 +164,26 @@ namespace PadForge.Tests
                 "the 2026 pad top edge is level, so the area is not canted");
         }
 
-        /// <summary>The Deck triggers light in the pack blue. The pack ships
-        /// one trigger PNG per side and it is the REST silhouette in body
-        /// gray, so a Deck trigger hovered or pulled filled gray while every
-        /// other control on the same layout lit blue.</summary>
+        /// <summary>The Deck triggers light in the pack blue. An older set
+        /// gave them their silhouette at rest, in body gray, so a Deck trigger
+        /// hovered or pulled filled gray while every other control on the same
+        /// layout lit blue.</summary>
         [Theory]
-        [InlineData("SD_L2-Active.png")]
-        [InlineData("SD_R2-Active.png")]
+        [InlineData("SD_LeftTrigger.png")]
+        [InlineData("SD_RightTrigger.png")]
         public void TheDeckTriggersLightInThePackBlue(string file)
             => AssertPressBlue("2DModels/STEAMDECK/" + file);
 
-        /// <summary>The Deck rear paddle tiles light in the same blue. They
-        /// were generated white, which is a color no other control on any
-        /// layout uses.</summary>
-        [Fact]
-        public void TheDeckPaddleTileLightsInThePackBlue()
-            => AssertPressBlue("2DModels/STEAMDECK/SD_CompactTile.png");
+        /// <summary>The Deck rear buttons light in the same blue. They once
+        /// lit white, which is a color no other control on any layout
+        /// uses.</summary>
+        [Theory]
+        [InlineData("SD_Paddle1.png")]
+        [InlineData("SD_Paddle2.png")]
+        [InlineData("SD_Paddle3.png")]
+        [InlineData("SD_Paddle4.png")]
+        public void TheDeckRearButtonsLightInThePackBlue(string file)
+            => AssertPressBlue("2DModels/STEAMDECK/" + file);
 
         /// <summary>Every Valve layout press sprite is the same blue, so no
         /// control on any of the three reads as a different kind of thing.
@@ -202,30 +208,43 @@ namespace PadForge.Tests
         }
 
         /// <summary>The 2026 carries its bumpers, its analog triggers and its
-        /// four rear grips. A front elevation shows none of them, and the flow
-        /// that builds this layout from Valve own drawing left all eight out,
-        /// so they could be bound on the 3D model and nowhere else. They ride
-        /// side tiles, the same answer the Deck rear paddles already
-        /// use.</summary>
+        /// four rear buttons. The set before this one was built from a front
+        /// drawing that shows none of them and left all eight out, so they
+        /// could be bound on the 3D model and nowhere else. The bumpers and
+        /// the triggers now stand on the controller's top edge. The rear
+        /// buttons cannot be seen from the front, so they lie beside the
+        /// grips, drawn at rest as well, and never on the body: there one
+        /// would claim touches from whatever it covered.</summary>
         [Theory]
-        [InlineData("LeftShoulder")]
-        [InlineData("RightShoulder")]
-        [InlineData("LeftTrigger")]
-        [InlineData("RightTrigger")]
-        [InlineData("Paddle1")]
-        [InlineData("Paddle2")]
-        [InlineData("Paddle3")]
-        [InlineData("Paddle4")]
-        public void The2026CarriesTheControlsItsDrawingCannotShow(string target)
+        [InlineData("LeftShoulder", false)]
+        [InlineData("RightShoulder", false)]
+        [InlineData("LeftTrigger", false)]
+        [InlineData("RightTrigger", false)]
+        [InlineData("Paddle1", true)]
+        [InlineData("Paddle2", true)]
+        [InlineData("Paddle3", true)]
+        [InlineData("Paddle4", true)]
+        public void The2026CarriesItsBumpersItsTriggersAndItsRearButtons(string target, bool behind)
         {
             var ov = Assert.Single(SteamController2Layout.Overlays, o => o.TargetName == target);
             Assert.False(string.IsNullOrEmpty(ov.ImageFile));
-            // Beside the body, never on it: a tile drawn over the shell would
-            // claim touches from whatever it covered.
-            bool leftColumn = ov.X + ov.Width <= 200;
-            bool rightColumn = ov.X >= SteamController2Layout.BaseWidth - 200;
-            Assert.True(leftColumn || rightColumn,
-                target + " is on the body, not in a side column");
+
+            var rest = new FormatConvertedBitmap(EmbeddedBitmaps.Load(SteamController2Layout.BasePath), PixelFormats.Bgra32, null, 0);
+            int w = rest.PixelWidth;
+            var px = new byte[w * rest.PixelHeight * 4];
+            rest.CopyPixels(px, w * 4, 0);
+            bool Drawn(double x, double y) => px[((int)y * w + (int)x) * 4 + 3] > 128;
+            Assert.True(Drawn(ov.X + ov.Width / 2, ov.Y + ov.Height / 2), target + " is not drawn at rest");
+
+            // The strip of the picture just inside of it, toward the
+            // controller's middle line.
+            bool onTheLeft = ov.X + ov.Width / 2 < w / 2;
+            double inside = onTheLeft ? ov.X + ov.Width + 2 : ov.X - 3;
+            bool clear = Enumerable.Range((int)ov.Y, (int)ov.Height).All(y => !Drawn(inside, y));
+            if (behind)
+                Assert.True(clear, target + " touches the body");
+            else
+                Assert.True(!clear && ov.Y + ov.Height < SteamController2Layout.BaseHeight / 5.0, target + " is not on the top edge");
         }
 
         /// <summary>A decal is a printed marking, so it never carries a hit
@@ -241,10 +260,10 @@ namespace PadForge.Tests
         }
 
         /// <summary>The 2015 prints what its front view cannot draw: the
-        /// boundaries of the four wedges cut out of the left pad, and the
-        /// outline of each rear grip. Without them a pad whose controls only
-        /// appear while pressed reads as having none, which is how the grips
-        /// looked on the web controller.</summary>
+        /// borders of the four directions on the left pad, and a thin line
+        /// along the edge of each rear grip, which stands beside the body. A
+        /// direction shows only while it is pressed, so without its borders
+        /// the pad reads as having none.</summary>
         [Theory]
         [InlineData("LeftPadZones")]
         [InlineData("LeftGripZone")]

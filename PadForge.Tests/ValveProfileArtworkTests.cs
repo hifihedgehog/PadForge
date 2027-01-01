@@ -20,10 +20,10 @@ namespace PadForge.Tests
     ///
     /// <para>What replaced the hold: the Steam Deck mesh from Handheld
     /// Companion, and both Steam Controller meshes converted from Valve's
-    /// own published CAD, plus a 2026 two-dimensional set built from Valve's
-    /// reference drawing. These tests assert the whole chain, from a profile
-    /// id to files that exist on disk, so a future rename cannot quietly put
-    /// an Xbox body back under a Valve profile.</para>
+    /// own published CAD, plus a 2026 two-dimensional set drawn from that
+    /// converted mesh. These tests assert the whole chain, from a profile id
+    /// to files that exist on disk, so a future rename cannot quietly put an
+    /// Xbox body back under a Valve profile.</para>
     /// </summary>
     public class ValveProfileArtworkTests
     {
@@ -176,9 +176,10 @@ namespace PadForge.Tests
         }
 
         /// <summary>The 2026 pad has TWO sticks. The generation before it
-        /// had one physical stick, and the layout was built by classifying
-        /// shapes in a drawing, so a classifier that paired them wrongly
-        /// would leave this pad one stick short.
+        /// had one physical stick, and the parts of the mesh the layout is
+        /// drawn from were named by classifying shapes in a drawing, so a
+        /// classifier that paired them wrongly would leave this pad one
+        /// stick short.
         ///
         /// <para>The 2015 pad also shows two, because its right trackpad IS
         /// its right stick and the layout stands a stand-in on it. One ring

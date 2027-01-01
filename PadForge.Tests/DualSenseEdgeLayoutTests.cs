@@ -10,8 +10,7 @@ namespace PadForge.Tests
     /// <summary>
     /// The DualSense Edge's own 2D asset set. Its four extras (the rear back
     /// buttons and the front Fn pair) are floating tiles in a side gutter,
-    /// the Steam Deck L4/L5/R4/R5 treatment the Switch 2 Pro's GL/GR already
-    /// follow, because none of the four is visible in this render: the back
+    /// because none of the four is visible in this render: the back
     /// pair is on the rear shell, and the Fn caps face down-forward under
     /// the body's front lip, below the pack render's silhouette (the mesh
     /// pins them at z=-19 on the housing underside; the one reference

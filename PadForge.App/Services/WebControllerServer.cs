@@ -2904,6 +2904,16 @@ namespace PadForge.Services
                       .Append(",\"w\":").Append(Num(ov.Width))
                       .Append(",\"h\":").Append(Num(ov.Height));
 
+                    // A canted pad's own frame. The page lays its touch
+                    // surface out by it, so a finger is read along the pad's
+                    // edges and not along the box's.
+                    if (ov.Frame is { } frame)
+                        sb.Append(",\"frame\":{\"cx\":").Append(Num(frame.CenterX))
+                          .Append(",\"cy\":").Append(Num(frame.CenterY))
+                          .Append(",\"w\":").Append(Num(frame.Width))
+                          .Append(",\"h\":").Append(Num(frame.Height))
+                          .Append(",\"angle\":").Append(Num(frame.Angle)).Append('}');
+
                     if (ResolveInput(def.TypeKey, ov.TargetName, out var input))
                     {
                         sb.Append(",\"inputKind\":\"").Append(input.kind).Append('"')

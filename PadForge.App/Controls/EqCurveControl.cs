@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
-using PadForge.Common.Input;
+using PadForge.Engine.Sound;
 using PadForge.ViewModels;
 
 namespace PadForge.Controls
@@ -32,10 +32,10 @@ namespace PadForge.Controls
         private const double MinHz = 20.0;
         private const double MaxHz = 20000.0;
         private const double MaxDb = 24.0;
-        // The chain's own rate, so the drawn curve is computed at the rate the
-        // filters are compiled at. A local copy is how the editor's clamp
-        // drifted away from the engine's.
-        private const int Rate = EqBand.MirrorSampleRate;
+        // The rate the editor clamps at, so the drawn curve is the one of the
+        // filters. A local copy is how the editor's clamp drifted away from
+        // the engine's.
+        private const int Rate = EqBand.EditorSampleRate;
         private const double HandleR = 6.0;
 
         public static readonly DependencyProperty BandsProperty =

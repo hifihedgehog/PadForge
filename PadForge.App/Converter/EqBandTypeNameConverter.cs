@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 using System.Windows.Data;
-using PadForge.Common.Input;
+using PadForge.Engine.Sound;
 using PadForge.Resources.Strings;
 
 namespace PadForge.Converters

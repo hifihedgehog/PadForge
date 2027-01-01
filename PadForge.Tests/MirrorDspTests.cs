@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Linq;
-using PadForge.Common.Input;
+using PadForge.Engine.Sound;
 using Xunit;
 
 namespace PadForge.Tests
@@ -334,6 +334,160 @@ namespace PadForge.Tests
             Assert.False(eq.Active);
         }
 
+        /// <summary>How many dB louder the stage plays a tone of that
+        /// frequency, from its answer to one single sample.</summary>
+        private static double PlayedDb(EqBand band, double hz)
+        {
+            var eq = new ParametricEqStage();
+            eq.SetBands(new[] { band }, Rate);
+            var buf = new float[Rate * 2];
+            buf[0] = buf[1] = 1f;
+            eq.Process(buf, Rate);
+            double re = 0, im = 0;
+            for (int i = 0; i < Rate; i++)
+            {
+                re += buf[i * 2] * Math.Cos(2 * Math.PI * hz * i / Rate);
+                im += buf[i * 2] * Math.Sin(2 * Math.PI * hz * i / Rate);
+            }
+            return 20 * Math.Log10(Math.Sqrt(re * re + im * im));
+        }
+
+        /// <summary>The Q of a shelf is the one of the file it came from and of
+        /// the curve on the page. It was taken for the cookbook's shelf slope,
+        /// so an AutoEq shelf of 5.5 dB with Q 0.7 played 0.4 dB beside its
+        /// curve, and one of 12 dB with Q 2 played 4 dB beside it.</summary>
+        [Theory]
+        [InlineData(EqBandType.LowShelf, 105f)]
+        [InlineData(EqBandType.HighShelf, 10000f)]
+        public void Eq_AShelfPlaysTheCurveThePageDraws(EqBandType type, float shelfHz)
+        {
+            foreach (float gain in new[] { -24f, -4.2f, 5.5f, 12f, 24f })
+                foreach (float q in new[] { 0.4f, 0.7f, 1.2f, 2f, 5f })
+                {
+                    var band = new EqBand { Type = type, FrequencyHz = shelfHz, GainDb = gain, Q = q };
+                    foreach (double times in new[] { 0.3, 0.6, 0.8, 1, 1.2, 1.9 })
+                    {
+                        double drawn = EqResponse.MagnitudeDb(new[] { band }, shelfHz * times, Rate), played = PlayedDb(band, shelfHz * times);
+                        Assert.True(Math.Abs(drawn - played) < 0.1, $"{type} {gain} dB Q {q} at {shelfHz * times} Hz: {played} dB played, {drawn} dB drawn");
+                    }
+                }
+        }
+
+        /// <summary>A narrow shelf with a high gain has no slope in the
+        /// cookbook: the root of a negative number made every number of the
+        /// filter NaN, and the controller was silent until somebody changed the
+        /// band.</summary>
+        [Theory]
+        [InlineData(5f, 12f)]
+        [InlineData(2f, 24f)]
+        [InlineData(EqBand.MaxQ, EqBand.MaxGainDb)]
+        public void Eq_ANarrowShelfWithAHighGainStillPlays(float q, float gainDb)
+        {
+            foreach (var type in new[] { EqBandType.LowShelf, EqBandType.HighShelf })
+                foreach (float gain in new[] { gainDb, -gainDb })
+                {
+                    var eq = new ParametricEqStage();
+                    eq.SetBands(new[] { new EqBand { Type = type, FrequencyHz = 1000f, GainDb = gain, Q = q } }, Rate);
+                    var buf = new float[4800 * 2];
+                    for (int i = 0; i < 4800; i++) buf[i * 2] = buf[i * 2 + 1] = (float)(0.3 * Math.Sin(2 * Math.PI * 440 * i / Rate));
+                    eq.Process(buf, 4800);
+                    Assert.All(buf, v => Assert.True(float.IsFinite(v)));
+                    Assert.Contains(buf, v => Math.Abs(v) > 0.001f);
+                }
+        }
+
+        /// <summary>How far a tone of 0.3 moves from one sample to the next
+        /// at most: before the bands are set a second time, in the 20 ms after
+        /// it, and when it is over.</summary>
+        private static (double Before, double There, double After) Steps(double hz, EqBand[] first, EqBand[] second)
+        {
+            const int n = 24000;
+            double before = 0, there = 0, after = 0;
+            // The second setting comes at several places of the wave.
+            for (int at = n / 2; at < n / 2 + 500; at += 41)
+            {
+                var buf = new float[n * 2];
+                for (int i = 0; i < n; i++) buf[i * 2] = buf[i * 2 + 1] = (float)(0.3 * Math.Sin(2 * Math.PI * hz * i / Rate));
+                var eq = new ParametricEqStage();
+                eq.SetBands(first, Rate);
+                eq.Process(buf.AsSpan(0, at * 2), at);
+                eq.SetBands(second, Rate);
+                eq.Process(buf.AsSpan(at * 2), n - at);
+                for (int i = n / 4; i < n; i++)
+                {
+                    double step = Math.Abs(buf[i * 2] - buf[i * 2 - 2]);
+                    if (i < at) before = Math.Max(before, step);
+                    else if (i < at + Rate / 50) there = Math.Max(there, step);
+                    else if (i > n - n / 5) after = Math.Max(after, step);
+                }
+            }
+            return (before, there, after);
+        }
+
+        private static EqBand[] Headphone(float shelfHz = 105f, float shelfDb = 6.4f, float peakHz = 1928f) => new[]
+        {
+            new EqBand { Type = EqBandType.LowShelf, FrequencyHz = shelfHz, GainDb = shelfDb, Q = 0.7f },
+            new EqBand { FrequencyHz = peakHz, GainDb = 3.5f, Q = 1.28f },
+            new EqBand { FrequencyHz = 176f, GainDb = -2f, Q = 0.58f },
+            new EqBand { Type = EqBandType.HighShelf, FrequencyHz = 10000f, GainDb = -4.2f, Q = 0.7f },
+        };
+
+        /// <summary>The worker of the controllers' sound hands a pad its
+        /// settings again every five seconds. Filters that have heard nothing
+        /// took the place of the running ones each time, and a tone of 50 Hz
+        /// jumped a hundred times as far as it ever moves from one sample to
+        /// the next.</summary>
+        [Theory]
+        [InlineData(50)]
+        [InlineData(100)]
+        [InlineData(440)]
+        [InlineData(3000)]
+        public void Eq_TheSameBandsAgain_ChangeNoSample(double hz)
+        {
+            var (before, there, _) = Steps(hz, Headphone(), Headphone());
+            Assert.True(there <= before * 1.0001, $"{hz} Hz: a step of {there} where {before} is the most");
+        }
+
+        /// <summary>The same for the whole chain of a pad: the preamp,
+        /// crossfeed and the limiter keep their state too.</summary>
+        [Fact]
+        public void TheChain_TheSameSettingsAgain_ChangeNoSample()
+        {
+            static void Configure(PadForge.Common.Input.MirrorChain chain) =>
+                chain.Configure(CrossfeedStage.Custom, false, Headphone(), -3f, true, 0.5f, Rate, 650f, 9.5f);
+            PadForge.Common.Input.MirrorChain once = new(), again = new();
+            Configure(once);
+            Configure(again);
+            var random = new Random(5);
+            for (int block = 0; block < 40; block++)
+            {
+                var a = new float[960];
+                for (int i = 0; i < a.Length; i++) a[i] = (float)(random.NextDouble() * 1.6 - 0.8);
+                var b = (float[])a.Clone();
+                once.Process(a, 480);
+                if (block % 3 == 1) Configure(again);
+                again.Process(b, 480);
+                Assert.Equal(a, b);
+            }
+        }
+
+        /// <summary>A band that is dragged on the curve is set at each move of
+        /// the mouse. The new filters go on from what the old ones
+        /// heard.</summary>
+        [Theory]
+        [InlineData(50)]
+        [InlineData(100)]
+        [InlineData(440)]
+        [InlineData(3000)]
+        public void Eq_ABandThatMoves_MakesNoJump(double hz)
+        {
+            foreach (var moved in new[] { Headphone(shelfHz: 115f), Headphone(shelfDb: 7.4f), Headphone(peakHz: 2100f), Headphone()[..3] })
+            {
+                var (before, there, after) = Steps(hz, Headphone(), moved);
+                Assert.True(there <= Math.Max(before, after) * 1.25, $"{hz} Hz: a step of {there} where {before} and {after} are the most");
+            }
+        }
+
         // ───────────────────────── limiter ─────────────────────────
 
         /// <summary>THE GUARANTEE. The ceiling is never exceeded, on any
@@ -401,7 +555,7 @@ namespace PadForge.Tests
         public void EveryStage_PreservesFrameCount()
         {
             const int n = 777;
-            var stages = new IMirrorStage[]
+            var stages = new ISoundStage[]
             {
                 Make(() => { var c = new CrossfeedStage(); c.SetParams(CrossfeedStage.HighEasy, Rate); return c; }),
                 Make(() => { var e = new ParametricEqStage(); e.SetBands(new[] { new EqBand { FrequencyHz = 800, GainDb = 6f } }, Rate); return e; }),
@@ -416,7 +570,7 @@ namespace PadForge.Tests
                 Assert.Equal(before, buf.Length);
                 Assert.All(buf, v => Assert.False(float.IsNaN(v) || float.IsInfinity(v)));
             }
-            static IMirrorStage Make(Func<IMirrorStage> f) => f();
+            static ISoundStage Make(Func<ISoundStage> f) => f();
         }
 
         // ───────────────────────── AutoEq import ─────────────────────────

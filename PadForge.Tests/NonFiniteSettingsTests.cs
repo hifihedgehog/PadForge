@@ -8,6 +8,7 @@ using System.Windows.Data;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine.Common.Mapping;
+using PadForge.Engine.Sound;
 using PadForge.Services;
 using PadForge.ViewModels;
 using PadForge.Views;

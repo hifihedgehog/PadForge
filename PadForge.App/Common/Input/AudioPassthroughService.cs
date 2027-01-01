@@ -8,6 +8,7 @@ using Concentus.Enums;
 using NAudio.CoreAudioApi;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
+using PadForge.Engine.Sound;
 
 namespace PadForge.Common.Input
 {
@@ -3536,7 +3537,7 @@ namespace PadForge.Common.Input
             foreach (var mixer in outputsGone) SoundMacroService.DropMixer(mixer);
             foreach (var s in toBuild)
             {
-                // The stream discontinuity IMirrorStage.Reset exists for
+                // The stream discontinuity ISoundStage.Reset exists for
                 // (#347). A rebuilt transport is a new stream on a sink that
                 // survived, so without this the filters ring the old
                 // transport's tail into the new one's first frames. Nothing
@@ -3544,9 +3545,8 @@ namespace PadForge.Common.Input
                 // documentation rather than behavior.
                 //
                 // HERE and not in DetachTransport_NoLock, which is where it
-                // reads more naturally: the EQ reset rebuilds its filter
-                // array, and this file's rule is that filter arrays are never
-                // built under _lock. Phase 3 is the unlocked half.
+                // reads more naturally, because that one runs under _lock.
+                // Phase 3 is the unlocked half.
                 s.Dsp.Reset();
                 if (!IsCurrentAudioWorker(worker)) return;
                 BuildTransportOnWorker(s, worker);

@@ -15,9 +15,9 @@ namespace PadForge.Common.Input
     /// 2026 (discussion #371), deliberately user-tunable because it is one
     /// unit's measurement, not a device specification. A game's own haptic
     /// samples are made for grips and do not pass here.
-    /// Same NAudio BiQuadFilter machinery MirrorDsp already uses, and the
-    /// same swap discipline: SetCutoff is only called from the reading
-    /// thread between reads.
+    /// NAudio's BiQuadFilter keeps what it heard, so each channel has its
+    /// own two, and SetCutoff is only called from the reading thread between
+    /// reads.
     /// </summary>
     internal sealed class TritonPcmLowPassProvider : ISampleProvider
     {

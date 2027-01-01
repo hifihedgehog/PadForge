@@ -15,7 +15,7 @@
              d:DesignHeight="700" d:DesignWidth="900"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              xmlns:common="clr-namespace:PadForge.Common"
-             xmlns:input="clr-namespace:PadForge.Common.Input"
+             xmlns:sound="clr-namespace:PadForge.Engine.Sound;assembly=PadForge.Engine"
              xmlns:reset="clr-namespace:PadForge.Controls">
 
     <UserControl.Resources>
@@ -24,7 +24,7 @@
              locale change rather than an index into a translated list. -->
         <ObjectDataProvider x:Key="EqBandTypeValues" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
             <ObjectDataProvider.MethodParameters>
-                <x:Type TypeName="input:EqBandType"/>
+                <x:Type TypeName="sound:EqBandType"/>
             </ObjectDataProvider.MethodParameters>
         </ObjectDataProvider>
 

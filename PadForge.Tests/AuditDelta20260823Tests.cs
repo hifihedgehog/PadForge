@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.RegularExpressions;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
+using PadForge.Engine.Sound;
 using PadForge.Services;
 using Xunit;
 
@@ -422,11 +423,10 @@ namespace PadForge.Tests
         ///
         /// <para>Two source-text locks in one, because both halves of this
         /// have no in-process seam. Nothing called MirrorChain.Reset at all,
-        /// which made IMirrorStage.Reset's contract documentation rather than
+        /// which made ISoundStage.Reset's contract documentation rather than
         /// behavior. And it belongs in phase 3 rather than in
-        /// DetachTransport_NoLock, where it reads more naturally, because the
-        /// EQ reset rebuilds a filter array and this file's own rule is that
-        /// filter arrays are never built under _lock.</para></summary>
+        /// DetachTransport_NoLock, where it reads more naturally, because that
+        /// one runs under _lock.</para></summary>
         [Fact]
         public void TransportRebuild_ResetsTheDspChain_OutsideTheLock()
         {

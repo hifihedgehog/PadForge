@@ -1375,7 +1375,7 @@ namespace PadForge.ViewModels
                 }
                 case nameof(Type):
                 {
-                    Type = PadForge.Common.Input.EqBandType.Peaking;
+                    Type = PadForge.Engine.Sound.EqBandType.Peaking;
                     break;
                 }
                 case nameof(FrequencyHz):

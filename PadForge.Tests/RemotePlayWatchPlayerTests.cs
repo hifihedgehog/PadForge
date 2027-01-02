@@ -180,6 +180,9 @@ namespace PadForge.Tests
             /// last two bytes, none of them 0.</summary>
             public bool Send(int number)
             {
+                // It wants a key frame before it is there to send. Read the other way
+                // round, a picture can leave as an ordinary one and nobody can decode it.
+                if (Volatile.Read(ref _sender) == null) return false;
                 bool key = WantsKey;
                 var codec = Codec;
                 byte[] sets = [], head = [key ? (byte)0x65 : (byte)0x41];

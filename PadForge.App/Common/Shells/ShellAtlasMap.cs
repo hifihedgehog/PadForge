@@ -56,6 +56,7 @@ namespace PadForge.Common.Shells
             // The DualShock 4's front and back are two meshes.
             ["DS4"] = new("DS4.JetBlack", "Body", new[] { "MainBody", "MainBodyBack" }, Array.Empty<string>()),
             ["DS3"] = new("DS3", "Body", new[] { "MainBody" }, new[] { "SonyLogo", "SpecialIcon", "Words", "Label" }, Printed: true),
+            ["SwitchPro"] = new("SwitchPro", "SwitchPro_Diffuse", new[] { "MainBody" }, new[] { "InnerLiner", "LED", "ChargeLamp", "Logo", "BackPrint" }),
             ["Switch2Pro"] = new("Switch2Pro", "Switch2Pro_Diffuse", new[] { "MainBody" }, new[] { "WellFill", "InnerLiner", "LED", "Logo" }),
             // Both motors are the lower ends of the grips there. The other
             // families' motors lie inside the closed body.

@@ -171,19 +171,19 @@ namespace PadForge.Tests
                 Assert.False(string.IsNullOrWhiteSpace(label));
                 Assert.NotEqual(part, label);
             }
-            Assert.Equal(4, ShellParts.LettersOf(family).Select(l => ShellParts.LetterLabel(family, l)).Distinct().Count());
+            Assert.Equal(4, ShellParts.Letters.Select(l => ShellParts.LetterLabel(family, l)).Distinct().Count());
             Assert.NotEqual(family, ShellParts.ControllerName(family) == "DualSense" ? string.Empty : ShellParts.ControllerName(family));
         }
 
         [Fact]
         public void TheLettersGoByPlace()
         {
-            Assert.Equal(new[] { "A", "B", "X", "Y" }, ShellParts.LettersOf("XboxSeries").Select(l => ShellParts.LetterLabel("XboxSeries", l)));
+            Assert.Equal(new[] { "A", "B", "X", "Y" }, ShellParts.Letters.Select(l => ShellParts.LetterLabel("XboxSeries", l)));
             // Nintendo's lowest button is B.
-            Assert.Equal(new[] { "B", "A", "Y", "X" }, ShellParts.LettersOf("Switch2Pro").Select(l => ShellParts.LetterLabel("Switch2Pro", l)));
+            Assert.Equal(new[] { "B", "A", "Y", "X" }, ShellParts.Letters.Select(l => ShellParts.LetterLabel("Switch2Pro", l)));
             var s = Strings.Instance;
             Assert.Equal(new[] { s.Btn_Cross, s.Btn_Circle, s.Btn_Square, s.Btn_Triangle },
-                ShellParts.LettersOf("DS4").Select(l => ShellParts.LetterLabel("DS4", l)));
+                ShellParts.Letters.Select(l => ShellParts.LetterLabel("DS4", l)));
         }
 
         /// <summary>Where the parts take a color each there is no layout to
@@ -255,6 +255,8 @@ namespace PadForge.Tests
         [InlineData("DualSenseEdge")]
         [InlineData("DS4")]
         [InlineData("DS3")]
+        [InlineData("SwitchPro")]
+        [InlineData("Switch2Pro")]
         public void AControllerWithALayoutHasATemplate(string family)
         {
             Assert.True(ShellParts.HasLayout(family));
@@ -479,7 +481,7 @@ namespace PadForge.Tests
             Assert.Equal(Red, draft.LetterShown(ShellRegions.LetterB));
             Assert.Null(draft.LetterShown(ShellRegions.LetterA));
             draft.SetColor(ShellRegions.Letters, Blue);
-            Assert.All(ShellParts.LettersOf("XboxSeries"), l => Assert.Equal(Blue, draft.LetterShown(l)));
+            Assert.All(ShellParts.Letters, l => Assert.Equal(Blue, draft.LetterShown(l)));
             draft.SetColor(ShellRegions.LetterY, Red);
             Assert.Equal(Red, draft.LetterShown(ShellRegions.LetterY));
             Assert.Equal(Blue, draft.LetterShown(ShellRegions.LetterA));
@@ -561,7 +563,7 @@ namespace PadForge.Tests
                 var lists = new TheoryData<string, string>();
                 foreach (string family in ShellRegions.Families) lists.Add(family, null);
                 foreach (string folder in Folders) lists.Add(Controller2DColorways.For(folder).FamilyKey, folder);
-                foreach (string family in new[] { "DS3", "Switch2Pro", "SteamController", "SteamController2", "SteamDeck" })
+                foreach (string family in new[] { "DS3", "SwitchPro", "Switch2Pro", "SteamController", "SteamController2", "SteamDeck" })
                     lists.Add(family, "no art of its own");
                 return lists;
             }

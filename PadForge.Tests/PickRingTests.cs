@@ -552,7 +552,7 @@ namespace PadForge.Tests
             foreach (string family in new[]
                      {
                          "XBOX360", "XboxSeries", "DS3", "DS4", "DualSense", "DualSenseEdge",
-                         "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
+                         "SwitchPro", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
                      })
                 yield return new object[] { family };
         }

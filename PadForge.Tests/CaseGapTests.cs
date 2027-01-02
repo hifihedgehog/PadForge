@@ -49,6 +49,17 @@ namespace PadForge.Tests
         [InlineData("SteamDeck", "-125,20,46", 60, 150, 10, 5)]
         // The speakers of the Steam Deck, seen along its front.
         [InlineData("SteamDeck", null, 0, 0, 80, 8)]
+        // The keys, the sticks and the seams of the first Switch Pro
+        // Controller, from the front, from behind and along its top edge.
+        // From an angle a speck or two of the border between front and back
+        // lies on the outline or in the gap beside ZL. From above that border
+        // runs along the outline at both ends.
+        [InlineData("SwitchPro", null, 0, 0, 0, 0)]
+        [InlineData("SwitchPro", null, 0, 35, 20, 3)]
+        [InlineData("SwitchPro", null, 0, -35, -20, 3)]
+        [InlineData("SwitchPro", null, 0, 180, 0, 0)]
+        [InlineData("SwitchPro", null, 0, 150, 25, 3)]
+        [InlineData("SwitchPro", "0,0,48", 130, 0, 65, 15)]
         public void TheOtherHalfDoesNotShowThroughAGap(string family, string place, double width, double turn, double down, int most)
             => ShellTests.RunSta(() =>
         {
@@ -90,6 +101,10 @@ namespace PadForge.Tests
         [InlineData("SteamController", "-42,25,-15", 60, 180, 0)]
         [InlineData("SteamController", "42,25,-15", 60, 180, 0)]
         [InlineData("SteamDeck", "-142,1,41", 14, -60, 10)]
+        [InlineData("SwitchPro", "0,-10,10", 160, 0, 0)]
+        [InlineData("SwitchPro", "0,0,40", 160, 0, 60)]
+        [InlineData("SwitchPro", "0,0,40", 160, 180, 50)]
+        [InlineData("SwitchPro", "0,0,-15", 160, 0, -60)]
         public void TheGroundDoesNotShowThroughTheModel(string family, string place, double width, double turn, double down) => ShellTests.RunSta(() =>
         {
             var ground = Picture(family, "#000000", "#000000", place, width, turn, down).Select(pixel => pixel >> 24 < 128).ToArray();

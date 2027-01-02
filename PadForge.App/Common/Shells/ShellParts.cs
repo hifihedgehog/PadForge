@@ -12,7 +12,9 @@ namespace PadForge.Common.Shells
     /// </summary>
     internal static class ShellParts
     {
-        private static readonly string[] Letters = { ShellRegions.LetterA, ShellRegions.LetterB, ShellRegions.LetterX, ShellRegions.LetterY };
+        /// <summary>The marks of the four face buttons, by the names a shell
+        /// gives them.</summary>
+        internal static readonly string[] Letters = { ShellRegions.LetterA, ShellRegions.LetterB, ShellRegions.LetterX, ShellRegions.LetterY };
 
         /// <summary>The parts of a family that take a color, in the order
         /// they are shown: the case, what lies in it, then the marks. The
@@ -20,6 +22,7 @@ namespace PadForge.Common.Shells
         internal static IReadOnlyList<string> Of(string family) => ShellRegions.FamilyKey(family) switch
         {
             "XboxSeries" or "Switch2Pro" => Case(ShellRegions.Grips, ShellRegions.Middle),
+            "SwitchPro" => Case(ShellRegions.Grips, ShellRegions.Middle, ShellRegions.Rings),
             "Xbox360" => Case(ShellRegions.Middle),
             "DS3" => Case(),
             // The DualShock 4's middle is the two round plates under the
@@ -85,7 +88,7 @@ namespace PadForge.Common.Shells
                 {
                     0 => s.Btn_Cross, 1 => s.Btn_Circle, 2 => s.Btn_Square, _ => s.Btn_Triangle,
                 },
-                "Switch2Pro" => at switch { 0 => "B", 1 => "A", 2 => "Y", _ => "X" },
+                "SwitchPro" or "Switch2Pro" => at switch { 0 => "B", 1 => "A", 2 => "Y", _ => "X" },
                 _ => at switch { 0 => "A", 1 => "B", 2 => "X", _ => "Y" },
             };
         }
@@ -109,7 +112,7 @@ namespace PadForge.Common.Shells
                 ShellRegions.Guide => ShellRegions.FamilyKey(family) switch
                 {
                     "DS3" or "DS4" or "DualSense" or "DualSenseEdge" => s.Btn_PS,
-                    "Switch2Pro" => s.Btn_Home,
+                    "SwitchPro" or "Switch2Pro" => s.Btn_Home,
                     "SteamController" or "SteamController2" or "SteamDeck" => s.Btn_Steam,
                     _ => s.Btn_Guide,
                 },
@@ -135,6 +138,7 @@ namespace PadForge.Common.Shells
             "DS4" => "DualShock 4",
             "DualSense" => "DualSense",
             "DualSenseEdge" => "DualSense Edge",
+            "SwitchPro" => "Switch Pro Controller",
             "Switch2Pro" => "Switch 2 Pro Controller",
             "SteamController" => "Steam Controller",
             "SteamController2" => "Steam Controller (2026)",

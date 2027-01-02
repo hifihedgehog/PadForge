@@ -825,7 +825,7 @@ namespace PadForge.Tests
         /// it, and how long each took to make.</summary>
         private static void DrawStills(string dir, Action<string> step)
         {
-            foreach (string family in new[] { "XBOX360", "XboxSeries", "DS3", "DS4", "DualSense", "DualSenseEdge", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2" })
+            foreach (string family in new[] { "XBOX360", "XboxSeries", "DS3", "DS4", "DualSense", "DualSenseEdge", "SwitchPro", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2" })
             {
                 var clock = System.Diagnostics.Stopwatch.StartNew();
                 string finish = PadForge.Models3D.ControllerStill.FinishFor(family, null);

@@ -147,6 +147,33 @@ def switch2_body(m):
     return out
 
 
+def fields_at(places):
+    """Region per triangle from the fields of the picture, each named by a point on it. A field without a name stays as it is."""
+    def f(m):
+        ch = charts(m); c = m.v.mean(1); out = np.zeros(len(m), np.uint8)
+        for p, r in places.items(): out[ch == ch[np.linalg.norm(c - p, axis=1).argmin()]] = r
+        return out
+    return f
+
+
+# The first Switch Pro Controller: the front plate is the shell, with the collars of the two sticks and the dips around minus and plus, and the rear is the back. Each has its half of the rolled edge at the top. Each grip has a field in front, one behind and a slope around its screw. The screws and what lies inside stay as they are.
+SWITCH_BODY = fields_at({(0, -21, 15): 1, (0, -16.9, 48.3): 1, (-29, -21.2, 21.1): 1, (33, -21.2, 0.1): 1, (-15, -21, 32.6): 1, (22.5, -21, 32.6): 1,
+                         (0, 15, 20): 2, (0, 16.4, 41.8): 2, (-60, -14, -10): 12, (60, -14, -10): 12, (-60, 24, -20): 12, (60, 24, -20): 12, (-65.8, 23.9, -47.8): 12, (67.2, 20.5, -49.5): 12})
+# Its top piece is the middle, with the strips between L and ZL and between R and ZR, the gaps beside ZL and ZR and the slopes behind them. The port in it stays.
+SWITCH_TOP = fields_at({(0, 6, 50): 3, (-12.4, -5, 50.9): 3, (-45, -3, 48.3): 3, (45, -3, 48.3): 3, (-40, 13.2, 43.5): 3, (40, 13.2, 43.5): 3,
+                        (-31.32, 2.66, 45.12): 3, (31.83, 3.88, 44.66): 3})
+
+
+def switch_opaque(L):
+    """The picture of the first Switch Pro Controller without what shows through its clear shell, because nothing shows through a color."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import switch_pro_through as through
+    im = rgb(f"{MODELS}/SwitchPro/SwitchPro_Diffuse.jpg").astype(np.float32); p = L["pos"]
+    for r, side in ((1, through.front), (2, through.back)):
+        s = (L["reg"] == r) & (L["part"] >= 0); im[s] /= side(p[s][:, 0], p[s][:, 2])[:, None]
+    return im
+
+
 def to_the_back(m):
     """Whether each triangle belongs to the back half. The creases of a body cut it into panels, and a panel belongs to one half as a whole: the half it looks to, or, when it looks to neither or to both, the one of the panels it borders on the most. A panel that looks both ways and is a tenth of the body or more is a body without a seam, which is divided where it turns."""
     from scipy.sparse import coo_matrix
@@ -177,6 +204,8 @@ def halves(m):
     return np.where(to_the_back(m), 2, 1).astype(np.uint8)
 
 
+# Nintendo has A on the right, B below, X on top and Y on the left, and the letters go by place.
+NINTENDO = {"B1-Symbol": LB, "B2-Symbol": LA, "B3-Symbol": LY, "B4-Symbol": LX}
 XBOX_LETTERS = {"B1": letters(LA), "B2": letters(LB), "B3": letters(LX), "B4": letters(LY)}
 KNURL = {"Decal-Joystick-*": 6, "Decal-L1": 7, "Decal-R1": 7, "Decal-Shoulder-*": 8}
 SYMBOLS = {"B1": LA, "B2": LB, "B3": LX, "B4": LY}
@@ -206,9 +235,12 @@ FAMILIES = {
                          "Special": "#D2D3D3", "SpecialLED": "#6FA02C", "SpecialRing": "#1C1D1F", "SpecialRingLit": "#35D050", "ShellSigns": "#A1A29F", "BackIcon": "#A1A29F", "StartIcon": "#A1A29F", "ButtonGaps": "#1C1D1F",
                          "B1": "#5E9C08", "B2": "#DC1A0A", "B3": "#1160CC", "B4": "#F79E08", "B1-Symbol": "#A8CF50", "B2-Symbol": "#FF7E5C", "B3-Symbol": "#70AEF2", "B4-Symbol": "#FFDC5A",
                          "B1Button": "#5E9C083C", "B2Button": "#DC1A0A3C", "B3Button": "#1160CC3C", "B4Button": "#F79E083C"}),
+    "SwitchPro": dict(dir="SwitchPro", atlas="SwitchPro_Diffuse.jpg",
+                      parts={**COMMON, "MainBody": SWITCH_BODY, "TopPiece": SWITCH_TOP, "StickRings": 13, "Capture": 10, "SyncButton": 10, "HomeRing": 0, "LampWindow": 0, "Logo": MARK, "BackPrint": BACK, **NINTENDO, "DPad*-Symbol": ARROW, "LED?": 0, "ChargeLamp": 0, "InnerLiner": 0},
+                      plain={"Logo": "#1A1A1B", "BackPrint": "#2B2C2E", "B?-Symbol": "#C6C8C9", "DPad*-Symbol": "#B4B7B9", "LED1": "#2196F3", "LED?": "#2C2D30", "ChargeLamp": "#2C2D30", "InnerLiner": "#08080A"}, detail={"*": ("SwitchPro/SwitchPro_Diffuse.jpg", None)}, ref_by_part=(6,), clean=switch_opaque),
     "Switch2Pro": dict(dir="Switch2Pro", atlas="Switch2Pro_Diffuse.jpg",
-                       parts={**COMMON, "MainBody": switch2_body, "CButton": 10, "Capture": 10, "GL": 10, "GR": 10, "Logo": MARK, "B1-Symbol": LA, "B2-Symbol": LB, "B3-Symbol": LX, "B4-Symbol": LY, "DPad*-Symbol": ARROW, "LED?": 0, "InnerLiner": 0, "WellFill": 0},
-                       plain={"Logo": "#070708", "B?-Symbol": "#C6C8C9", "DPad*-Symbol": "#B4B7B9", "LED1": "#2196F3", "LED?": "#5D6266", "InnerLiner": "#26272A", "WellFill": "#26272A"}, skip=["Motor*", "Logo-First"], detail={"*": ("Switch2Pro/Switch2Pro_Diffuse.jpg", None)}, ref_by_part=(6,)),
+                       parts={**COMMON, "MainBody": switch2_body, "CButton": 10, "Capture": 10, "GL": 10, "GR": 10, "Logo": MARK, **NINTENDO, "DPad*-Symbol": ARROW, "LED?": 0, "InnerLiner": 0, "WellFill": 0},
+                       plain={"Logo": "#070708", "B?-Symbol": "#C6C8C9", "DPad*-Symbol": "#B4B7B9", "LED1": "#2196F3", "LED?": "#5D6266", "InnerLiner": "#26272A", "WellFill": "#26272A"}, skip=["Motor*"], detail={"*": ("Switch2Pro/Switch2Pro_Diffuse.jpg", None)}, ref_by_part=(6,)),
     "SteamController": dict(dir="SteamController", part_colors=True, halves=["MainBody", "MainBody-Gloss"], stays=["MainBody-Gloss"], rear=["LeftGrip", "RightGrip"], skip=["Motor*"],
                             parts={**COMMON, "MainBody": halves, "MainBody-Gloss": halves, "MainBody-Inside": 0, **VALVE, "DPad*": 9, "SpecialIcon": 11, "SteamLogo": MARK},
                             own={"*": "#0E0F10", "Joystick-*": "#1A1B1D", "MainBody": "#202224", "MainBody-Gloss": "#0E0F10", "MainBody-Inside": "#202224", "Shoulder-*": "#26272A", "L1": "#26272A", "R1": "#26272A", "*Grip": "#202224", "*Pad*": "#3A3B3D", "LeftStickClick": "#2E2F31",

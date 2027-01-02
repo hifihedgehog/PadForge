@@ -31,7 +31,7 @@ def regions(fam):
     dst = f"{SHELL}/{F.get('shell', fam)}/Shell"; os.makedirs(dst, exist_ok=True); os.makedirs(f"{KIT}/{fam}", exist_ok=True)
     L = layout(fam); cov = L["part"] >= 0
     if "fix" in F: L["reg"] = F["fix"](L, L["reg"].copy())
-    reg, idx, k = widen(L["reg"], cov); clean = printed(fam, dst) if "printed" in F else None
+    reg, idx, k = widen(L["reg"], cov); clean = printed(fam, dst) if "printed" in F else F["clean"](L) if "clean" in F else None
     # ---- the fine shading
     vis = seen(fam); names = list(L["names"]); seen_tex = np.zeros(cov.shape, bool)
     for i, n in enumerate(names):

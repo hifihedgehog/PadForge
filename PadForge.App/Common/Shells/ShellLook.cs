@@ -187,7 +187,7 @@ namespace PadForge.Common.Shells
         /// is.</summary>
         internal Material For(string stem) => stem switch
         {
-            "Body" or "Switch2Pro_Diffuse" => _atlases[(int)ShellAtlas.Body],
+            "Body" or "SwitchPro_Diffuse" or "Switch2Pro_Diffuse" => _atlases[(int)ShellAtlas.Body],
             "Decal" => _atlases[(int)ShellAtlas.Signs],
             "Transparent" => _atlases[(int)ShellAtlas.Clear],
             "StickModule" => _atlases[(int)ShellAtlas.Sticks],

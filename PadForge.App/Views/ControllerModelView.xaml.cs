@@ -387,12 +387,12 @@ namespace PadForge.Views
             var (_, needed) = PadForge.Common.Input.HMaestroProfileCatalog.ResolveAssetFolders(
                 _vm.ProfileId, _vm.OutputType);
 
-            // Two meshes are shared by profiles that do not all have every
-            // control on them: the Series mesh serves Xbox One / Elite /
-            // Adaptive, and the Switch 2 Pro mesh serves both Switch
-            // generations. Wire the borrowed-but-absent controls into the
-            // hover / click-to-record / highlight maps ONLY for the profile
-            // that actually has them. The meshes draw either way.
+            // The Series mesh is shared by profiles that do not all have
+            // every control on it: it serves Xbox One / Elite / Adaptive too,
+            // which have no Share button. Wire the borrowed-but-absent
+            // control into the hover / click-to-record / highlight maps ONLY
+            // for the profile that actually has it. The mesh draws either
+            // way.
             bool wantExtraControls = ControllerModelBase.HasExtraControls(needed, _vm.ProfileId);
 
             // The pad's colorway, or the family's first when it has none or

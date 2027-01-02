@@ -18,9 +18,12 @@ their own. Each is cut out of the part it is printed on: the part's triangles
 are clipped to the outline and the pieces are raised 0.08 mm along the
 surface normals, so the print follows the surface and is shaded like it. The
 old letters and arrows are painted over in the picture. The sign of Nintendo
-and the type line on the back are black like the logo and share its mesh. The
-first Switch Pro Controller is drawn with this model too and has a mesh of its
-own for them: the logo without the 2, and its own type number.
+and the type line on the back are black like the logo and share its mesh.
+All of it is the Switch 2 Pro Controller's own: its logo has the 2 beside the
+console, and its type number is BEE-008. The first Switch Pro Controller has
+a model and signs of its own, which tools/switch_pro_model.py makes. That
+script takes the outlines of the letters, of the words NINTENDO SWITCH and of
+the sign of Nintendo from here, because both controllers carry the same.
 
 The C. The mesh has a thin C sunk into its button. It is leveled, and the
 bold round one of the real button is sunk into the same place, 0.2 mm deep.
@@ -138,20 +141,15 @@ C = ("M575 2850L528 2809C522 2817 517 2824 510 2831C431 2899 313 2798 375 2712C3
 W = "M-607 2908H-544L-489 2700L-429 2908H-378L-317 2699L-261 2908H-199L-280 2621H-350L-403 2810L-456 2621H-526Z"
 
 
-def halves(first):
-    """The two halves of the console and the 2. The first Switch has larger
-    halves in the middle, and no number beside them."""
-    if first:
-        left = slab(-6.03, 33.23, -0.12, 45.37, 3.09, 0.08).difference(
-            slab(-5.00, 34.29, -1.16, 44.31, 2.06, 0.01)).union(disc(-2.97, 41.71, 1.155))
-        return left, slab(0.95, 33.23, 6.13, 45.37, 0.08, 3.09).difference(disc(3.41, 38.70, 1.135))
+def halves():
+    """The two halves of the console and the 2."""
     left = slab(-9.81, 33.48, -4.86, 43.74, 2.62, 0.08).difference(
         slab(-8.98, 34.31, -5.69, 42.91, 1.79, 0.01)).union(disc(-7.245, 40.665, 0.965))
     right = slab(-3.84, 33.48, 0.45, 43.74, 0.08, 2.62).difference(disc(-1.805, 38.095, 1.035))
     return left, right, path(TWO)
 
 
-def logo(first=False):
+def logo():
     nintendo = [moved(path(N), x, 29.85) for x in (-8.92, -4.92, 2.38)] + [
         shapely.box(-6.41, 29.85, -6.07, 31.38),
         path("M-247 3138H-118V3106H-165V2985H-198V3106H-247Z"),
@@ -161,7 +159,7 @@ def logo(first=False):
         disc(8.24, 30.615, 0.81).difference(disc(8.24, 30.615, 0.475))]
     switch = [path(S), path(W), shapely.box(-1.28, 26.21, -0.64, 29.08), path("M6 2908H250V2847H160V2621H98V2847H6Z"),
               path(C), path("M640 2908H700V2794H834V2908H893V2621H834V2735H700V2621H640Z")]
-    return shapely.union_all([*halves(first), *nintendo, *switch])
+    return shapely.union_all([*halves(), *nintendo, *switch])
 
 
 # The sign on the back, seen from behind: Nintendo in its oval. The numbers
@@ -215,13 +213,12 @@ STROKES = {
 }
 TYPE_LINE = (("BEE-008", -15.68), ("INPUT", -11.03), ("/", -7.74), ("ENTR\u00c9E", -6.91), ("/", -2.94), ("ENTRADA", -2.18),
              (":", 2.95), ("5", 3.43), ("V", 4.24), ("=", 4.98), ("FCC", 6.53), ("ID:", 8.60), ("BKEBEE008", 10.22))
-FIRST_LINE = (("HAC-013", -15.49),)
 TYPE_LOW, TYPE_GAP = -4.25, 0.12
 
 
-def type_line(words=TYPE_LINE):
+def type_line():
     out = []
-    for word, x in words:
+    for word, x in TYPE_LINE:
         for c in word:
             wide, strokes = STROKES[c]
             out += [shapely.LineString(np.array(k) + (x, TYPE_LOW)).buffer(STROKE / 2, cap_style="flat", join_style="mitre")
@@ -575,11 +572,10 @@ def main():
     former = sys.argv[1]
 
     body = load(former, "MainBody.obj")
-    for name, first, words in (("Logo.obj", False, TYPE_LINE), ("Logo-First.obj", True, FIRST_LINE)):
-        count = save(name, np.concatenate([
-            printed(body, logo(first), FRONT, "the logo"), printed(body, oval(), BEHIND, "the oval"),
-            printed(body, type_line(words), BEHIND, "the type line")]), "Printed on the front and the back of MainBody.obj")
-        print(f"  {name} {count:,} triangles")
+    count = save("Logo.obj", np.concatenate([
+        printed(body, logo(), FRONT, "the logo"), printed(body, oval(), BEHIND, "the oval"),
+        printed(body, type_line(), BEHIND, "the type line")]), "Printed on the front and the back of MainBody.obj")
+    print(f"  Logo.obj {count:,} triangles")
     parts = {name: load(former, name + ".obj") for name in (*BUTTONS, *ARROWS)}
     for name, area in [(b, letter(b)) for b in BUTTONS] + [(d, arrow(d)) for d in ARROWS]:
         count = save(f"{name}-Symbol.obj", printed(parts[name], area, FRONT, name), f"Printed on {name}.obj")

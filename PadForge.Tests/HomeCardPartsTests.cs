@@ -683,7 +683,7 @@ namespace PadForge.Tests
             Assert.Equal("DeepEarthVolcanic", ControllerStill.FinishFor("DualSense", "DeepEarthVolcanic"));
             Assert.Equal(ControllerModelDS4.AppearanceIds[0], ControllerStill.FinishFor("DS4", string.Empty));
             static string Only(string family) => ShellCatalog.List(family).Count == 0 ? null : ControllerModelBase.FirstAppearance(family).Id;
-            foreach (string family in new[] { "XBOX360", "DS3", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2", "anything" })
+            foreach (string family in new[] { "XBOX360", "DS3", "SwitchPro", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2", "anything" })
                 Assert.Equal(Only(family), ControllerStill.FinishFor(family, "no-such-finish"));
 
             static void Own(string family, string[] ids, string[] names)
@@ -710,7 +710,7 @@ namespace PadForge.Tests
             Assert.Equal(("XBOX360", Only("XBOX360")), StagePictures.StillFor("a-new-xbox", VirtualControllerType.Xbox, None));
             Assert.Equal(("DualSense", "White"), StagePictures.StillFor("dualsense-composite", VirtualControllerType.PlayStation, null));
             Assert.Equal(("Switch2Pro", Only("Switch2Pro")), StagePictures.StillFor("switch2-pro", VirtualControllerType.Nintendo, None));
-            Assert.Equal(("SwitchPro", Only("Switch2Pro")), StagePictures.StillFor("switch-pro", VirtualControllerType.Nintendo, None));
+            Assert.Equal(("SwitchPro", Only("SwitchPro")), StagePictures.StillFor("switch-pro", VirtualControllerType.Nintendo, None));
             Assert.Equal(((string)null, (string)null), StagePictures.StillFor("joycon-pair", VirtualControllerType.Nintendo, None));
             Assert.Equal(("SteamDeck", Only("SteamDeck")), StagePictures.StillFor("steam-deck", VirtualControllerType.Extended, None));
             Assert.Equal(((string)null, (string)null), StagePictures.StillFor("a-flight-stick", VirtualControllerType.Extended, None));
@@ -765,24 +765,22 @@ namespace PadForge.Tests
             Assert.Equal(Color.FromRgb(0x5A, 0x32, 0x1C), ControllerStill.RimLight);
         });
 
-        /// <summary>A mesh can carry controls some of the presets drawn with
+        /// <summary>A mesh can carry a control some of the presets drawn with
         /// it lack: Share on the Xbox Series mesh, which the Xbox One, Elite
-        /// and Adaptive presets borrow, and C, GL and GR on the Switch 2 Pro
-        /// mesh, which the first Switch Pro preset borrows. A still marks
-        /// them all, and a card keeps their marks only for a preset that has
-        /// them, by the rule the controller page lights them by. Share went
-        /// dark on every Xbox Series card while Guide lit (owner,
-        /// 2026-11-16), because the still was drawn with them left out.</summary>
+        /// and Adaptive presets borrow. A still marks it, and a card keeps
+        /// its mark only for a preset that has it, by the rule the controller
+        /// page lights it by. Share went dark on every Xbox Series card while
+        /// Guide lit (owner, 2026-11-16), because the still was drawn with it
+        /// left out.</summary>
         [Fact]
-        public void AStillMarksTheBorrowedControls_AndACardKeepsThemForAPresetThatHasThem() => RunSta(() =>
+        public void AStillMarksTheBorrowedControl_AndACardKeepsItForAPresetThatHasIt() => RunSta(() =>
         {
             // The one rule, for the page and for a card.
             Assert.True(ControllerModelBase.HasExtraControls("XboxSeries", "xbox-series-xs"));
             Assert.False(ControllerModelBase.HasExtraControls("XboxSeries", "xbox-one-s"));
             Assert.False(ControllerModelBase.HasExtraControls("XboxSeries", null));
-            Assert.True(ControllerModelBase.HasExtraControls("Switch2Pro", "switch2-pro"));
-            Assert.False(ControllerModelBase.HasExtraControls("Switch2Pro", "switch-pro"));
             Assert.False(ControllerModelBase.HasExtraControls("DualSense", "dualsense"));
+            Assert.False(ControllerModelBase.HasExtraControls("Switch2Pro", "switch2-pro"));
             string view = ExtrasPageTests.RepoText("PadForge.App", "Views", "ControllerModelView.xaml.cs");
             At(view, "bool wantExtraControls = ControllerModelBase.HasExtraControls(needed, _vm.ProfileId);");
 
@@ -790,69 +788,82 @@ namespace PadForge.Tests
             try
             {
                 StagePictures.ForgetStills();
-                foreach (var (family, finish, has, lacks, extra) in new[]
-                {
-                    ("XboxSeries", "Carbon", "xbox-series-xs", "xbox-one-s", new[] { "ButtonShare" }),
-                    ("Switch2Pro", (string)null, "switch2-pro", "switch-pro", new[] { "ButtonC", "LeftPaddle", "RightPaddle" }),
-                })
-                {
-                    var still = ControllerStill.Render(family, finish);
-                    var roles = ControllerStill.MarksOf(still).Select(m => m.Role).ToList();
-                    Assert.Contains("ButtonGuide", roles);
-                    foreach (var role in extra)
-                    {
-                        Assert.Contains(role, roles);
-                        Assert.Contains(role, ControllerStill.ExtraRolesOf(still));
-                    }
+                const string family = "XboxSeries", finish = "Carbon", has = "xbox-series-xs", lacks = "xbox-one-s", extra = "ButtonShare";
+                var still = ControllerStill.Render(family, finish);
+                var roles = ControllerStill.MarksOf(still).Select(m => m.Role).ToList();
+                Assert.Contains("ButtonGuide", roles);
+                Assert.Contains(extra, roles);
+                Assert.Equal(new[] { extra }, ControllerStill.ExtraRolesOf(still));
 
-                    StagePictures.MakeStill(family, finish);
-                    var kept = StagePictures.StillMarksFor(family, finish, has).Select(m => m.Role).ToList();
-                    var dropped = StagePictures.StillMarksFor(family, finish, lacks).Select(m => m.Role).ToList();
-                    Assert.Contains("ButtonGuide", kept);
-                    Assert.Contains("ButtonGuide", dropped);
-                    foreach (var role in extra)
-                    {
-                        Assert.Contains(role, kept);
-                        Assert.DoesNotContain(role, dropped);
-                    }
-                    // A card is handed the same list each time it asks, so
-                    // a refresh is no change.
-                    Assert.Same(StagePictures.StillMarksFor(family, finish, has), StagePictures.StillMarksFor(family, finish, has));
-                    Assert.Same(StagePictures.StillMarksFor(family, finish, lacks), StagePictures.StillMarksFor(family, finish, lacks));
+                StagePictures.MakeStill(family, finish);
+                var kept = StagePictures.StillMarksFor(family, finish, has).Select(m => m.Role).ToList();
+                var dropped = StagePictures.StillMarksFor(family, finish, lacks).Select(m => m.Role).ToList();
+                Assert.Contains("ButtonGuide", kept);
+                Assert.Contains("ButtonGuide", dropped);
+                Assert.Contains(extra, kept);
+                Assert.DoesNotContain(extra, dropped);
+                // A card is handed the same list each time it asks, so
+                // a refresh is no change.
+                Assert.Same(StagePictures.StillMarksFor(family, finish, has), StagePictures.StillMarksFor(family, finish, has));
+                Assert.Same(StagePictures.StillMarksFor(family, finish, lacks), StagePictures.StillMarksFor(family, finish, lacks));
 
-                    // The cards themselves: held, each borrowed control
-                    // lights at full on a card whose preset has it, as Guide
-                    // does, and a card whose preset lacks it has nothing
-                    // there to light.
-                    StagePictures.TryGetStill(family, finish, out var color, out var gray);
-                    var type = family == "XboxSeries" ? VirtualControllerType.Xbox : VirtualControllerType.Nintendo;
-                    var pad = new PadViewModel(0) { ButtonGuide = true, ButtonShare = true, ButtonC = true, LeftPaddle = true, RightPaddle = true };
-                    var hasCard = new SlotSummary(0);
-                    hasCard.SetPicture(has, type, "", true, color, gray, false, StagePictures.StillMarksFor(family, finish, has));
-                    hasCard.ReadHeld(pad);
-                    var lacksCard = new SlotSummary(1);
-                    lacksCard.SetPicture(lacks, type, "", true, color, gray, false, StagePictures.StillMarksFor(family, finish, lacks));
-                    lacksCard.ReadHeld(pad);
-                    byte LevelOf(SlotSummary card, string role)
-                    {
-                        int at = card.PictureMarks.Select(m => m.Role).ToList().IndexOf(role);
-                        Assert.True(at >= 0, role + " has no mark");
-                        return card.HeldLevels[at];
-                    }
-                    Assert.Equal(StillMarks.Steps, LevelOf(hasCard, "ButtonGuide"));
-                    Assert.Equal(StillMarks.Steps, LevelOf(lacksCard, "ButtonGuide"));
-                    foreach (var role in extra)
-                    {
-                        Assert.Equal(StillMarks.Steps, LevelOf(hasCard, role));
-                        Assert.DoesNotContain(lacksCard.PictureMarks, m => m.Role == role);
-                    }
-                }
+                // The cards themselves: held, the borrowed control lights
+                // at full on a card whose preset has it, as Guide does, and
+                // a card whose preset lacks it has nothing there to light.
+                var hasCard = HeldCard(family, finish, has, VirtualControllerType.Xbox);
+                var lacksCard = HeldCard(family, finish, lacks, VirtualControllerType.Xbox);
+                Assert.Equal(StillMarks.Steps, LevelOf(hasCard, "ButtonGuide"));
+                Assert.Equal(StillMarks.Steps, LevelOf(lacksCard, "ButtonGuide"));
+                Assert.Equal(StillMarks.Steps, LevelOf(hasCard, extra));
+                Assert.DoesNotContain(lacksCard.PictureMarks, m => m.Role == extra);
             }
             finally
             {
                 StagePictures.DrawStill = draw;
                 StagePictures.ForgetStills();
             }
+        });
+
+        /// <summary>A card with a model's still whose controller has every
+        /// button held that this class asks for.</summary>
+        private static SlotSummary HeldCard(string family, string finish, string preset, VirtualControllerType type)
+        {
+            StagePictures.TryGetStill(family, finish, out var color, out var gray);
+            var card = new SlotSummary(0);
+            card.SetPicture(preset, type, "", true, color, gray, false, StagePictures.StillMarksFor(family, finish, preset));
+            card.ReadHeld(new PadViewModel(0) { ButtonGuide = true, ButtonShare = true, ButtonC = true, LeftPaddle = true, RightPaddle = true });
+            return card;
+        }
+
+        private static byte LevelOf(SlotSummary card, string role)
+        {
+            int at = card.PictureMarks.Select(m => m.Role).ToList().IndexOf(role);
+            Assert.True(at >= 0, role + " has no mark");
+            return card.HeldLevels[at];
+        }
+
+        /// <summary>C, GL and GR light on the card of a Switch 2 Pro
+        /// Controller. The first Switch Pro Controller has a still of its
+        /// own, which has no mark of theirs.</summary>
+        [Fact]
+        public void TheButtonsOfTheSwitch2ProLightOnItsCard_AndAreNotOnTheFirstOnes() => RunSta(() =>
+        {
+            string[] own = { "ButtonC", "LeftPaddle", "RightPaddle" };
+            try
+            {
+                StagePictures.ForgetStills();
+                foreach (string family in new[] { "SwitchPro", "Switch2Pro" }) StagePictures.MakeStill(family, null);
+                var first = HeldCard("SwitchPro", null, "switch-pro", VirtualControllerType.Nintendo);
+                var second = HeldCard("Switch2Pro", null, "switch2-pro", VirtualControllerType.Nintendo);
+                foreach (string role in new[] { "ButtonGuide", "ButtonShare" })
+                {
+                    Assert.Equal(StillMarks.Steps, LevelOf(first, role));
+                    Assert.Equal(StillMarks.Steps, LevelOf(second, role));
+                }
+                Assert.All(own, role => Assert.Equal(StillMarks.Steps, LevelOf(second, role)));
+                Assert.All(own, role => Assert.DoesNotContain(first.PictureMarks, m => m.Role == role));
+            }
+            finally { StagePictures.ForgetStills(); }
         });
 
         /// <summary>A still is made once for each model and finish, cut and

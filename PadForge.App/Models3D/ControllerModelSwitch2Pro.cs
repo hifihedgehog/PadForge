@@ -19,10 +19,9 @@ using PadForge.Common.Shells;
 namespace PadForge.Models3D
 {
     /// <summary>
-    /// Nintendo Switch 2 Pro Controller model. Serves every Nintendo slot
-    /// (both the switch-pro and switch2-pro profile families, the same
-    /// arrangement as Xbox One, Elite and Adaptive profiles riding the
-    /// Xbox Series mesh).
+    /// Nintendo Switch 2 Pro Controller model. The first Switch Pro
+    /// Controller has a model of its own
+    /// (<see cref="ControllerModelSwitchPro"/>).
     /// B1–B4 mesh files are assigned by NINTENDO LABEL, not position:
     /// the raw→preview bridge maps wire button 1 (physical A, right
     /// position) to "ButtonA", so B1.obj IS the right-position button.
@@ -37,13 +36,7 @@ namespace PadForge.Models3D
         private readonly Model3DGroup WellFill;
         private readonly Model3DGroup InnerLiner;
 
-        /// <param name="enableSwitch2Controls">Wire the C / GL / GR meshes
-        /// into the click-to-record + highlight maps. False on an original
-        /// Switch Pro profile, which renders this mesh but has no wire for
-        /// those three, so they draw and never respond. Same arrangement as
-        /// Xbox One / Elite / Adaptive borrowing the Series mesh and getting
-        /// an inert Share button.</param>
-        public ControllerModelSwitch2Pro(bool enableSwitch2Controls = true, ShellLook shell = null) : base("Switch2Pro", null, shell)
+        public ControllerModelSwitch2Pro(ShellLook shell = null) : base("Switch2Pro", null, shell)
         {
             // ── Textured material ───────────────────────
             // The split parts keep their UVs into the model's single
@@ -102,17 +95,13 @@ namespace PadForge.Models3D
             model3DGroup.Children.Add(Capture);
 
             // C, GL and GR are real inputs on the switch2-pro wire (buttons
-            // 20, 19 and 18 of its report 0x09 masks). On an ORIGINAL switch
-            // -pro profile the wire has no entry for them, so registering
-            // them there would make three dead meshes hoverable and
-            // clickable: a click-to-record target that can never record.
-            // The mesh still draws either way.
+            // 20, 19 and 18 of its report 0x09 masks).
             CButton = LoadModel("CButton.obj");
             GL      = LoadModel("GL.obj");
             GR      = LoadModel("GR.obj");
-            RegisterExtraButton("ButtonC", CButton, enableSwitch2Controls);
-            RegisterExtraButton("LeftPaddle", GL, enableSwitch2Controls);
-            RegisterExtraButton("RightPaddle", GR, enableSwitch2Controls);
+            RegisterButton("ButtonC", CButton);
+            RegisterButton("LeftPaddle", GL);
+            RegisterButton("RightPaddle", GR);
             model3DGroup.Children.Add(CButton);
             model3DGroup.Children.Add(GL);
             model3DGroup.Children.Add(GR);
@@ -208,10 +197,8 @@ namespace PadForge.Models3D
             // printed on. Each goes inside its part's group after the
             // material pass: a letter takes its button's clicks and leaves
             // with its color while the button is lit, and the black print
-            // belongs to the shell, which takes no click. An original Switch
-            // Pro profile has that controller's print: the logo without the
-            // 2, and its own type number.
-            AttachRiderDecal(MainBody, enableSwitch2Controls ? "Logo.obj" : "Logo-First.obj", Print("#070708"));
+            // belongs to the shell, which takes no click.
+            AttachRiderDecal(MainBody, "Logo.obj", Print("#070708"));
             var letter = Print("#C6C8C9");
             AttachRiderDecal(ButtonMap["ButtonA"][0], "B1-Symbol.obj", letter);
             AttachRiderDecal(ButtonMap["ButtonB"][0], "B2-Symbol.obj", letter);

@@ -978,6 +978,7 @@
   <data name="ColorwayStory_XboxSeries_X25" xml:space="preserve"><value>为纪念Xbox诞生25周年，于2026年10月20日推出。黑色和白色的肩部按钮让人想起初代Xbox控制器上的两个按钮，那款控制器被称为“公爵”。</value></data>
   <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>它于2007年11月11日在日本发售，2008年4月在北美发售。它在SIXAXIS控制器的体感功能之上增加了震动，并取代了后者。</value></data>
   <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005年11月22日随Xbox 360一同推出。中间的指南按钮可直达游戏、好友和音乐。</value></data>
+  <data name="ColorwayStory_SwitchPro_Standard" xml:space="preserve"><value>2017年3月3日随Nintendo Switch一同推出。Nintendo在右摇杆下面藏了一句对粉丝的感谢：THX2ALLGAMEFANS!</value></data>
   <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025年6月5日随Nintendo Switch 2一同推出。新增了用于GameChat的C按钮、背面的两个按钮和一个耳机接口。</value></data>
   <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valve于2015年11月10日推出了它，配有两个触控板，用于在客厅里玩PC游戏。头六个月售出超过50万个。</value></data>
   <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>它于2026年5月4日开售，半小时后便售罄。盒中的小圆盘接收器可让它无线连接，还能为它充电。</value></data>

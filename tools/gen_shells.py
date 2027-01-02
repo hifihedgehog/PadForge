@@ -30,7 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = os.path.join(ROOT, 'tools', 'shells')
 OUT = os.path.join(ROOT, 'PadForge.App', 'Resources', 'Shells')
 
-FAMILIES = ['XboxSeries', 'Xbox360', 'DS3', 'DS4', 'DualSense', 'DualSenseEdge', 'Switch2Pro',
+FAMILIES = ['XboxSeries', 'Xbox360', 'DS3', 'DS4', 'DualSense', 'DualSenseEdge', 'SwitchPro', 'Switch2Pro',
             'SteamController', 'SteamController2', 'SteamDeck']
 COLORS = ['shell', 'back', 'middle', 'buttons', 'dpad', 'sticks', 'bumpers', 'triggers', 'touchpad', 'small',
           'guide', 'grips', 'rings', 'signs', 'letters', 'letterA', 'letterB', 'letterX', 'letterY', 'mark',

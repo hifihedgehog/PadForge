@@ -19,7 +19,7 @@ namespace PadForge.Tests
         private static readonly string[] s_families =
         {
             "XBOX360", "XboxSeries", "DS3", "DS4", "DualSense", "DualSenseEdge",
-            "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
+            "SwitchPro", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
         };
 
         /// <summary>The middle of every part a target lights, across the

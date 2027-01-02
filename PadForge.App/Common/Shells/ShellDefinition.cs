@@ -135,7 +135,7 @@ namespace PadForge.Common.Shells
         /// slot's appearance is saved under.</summary>
         internal static readonly string[] Families =
         {
-            "XboxSeries", "Xbox360", "DS3", "DS4", "DualSense", "DualSenseEdge", "Switch2Pro",
+            "XboxSeries", "Xbox360", "DS3", "DS4", "DualSense", "DualSenseEdge", "SwitchPro", "Switch2Pro",
             "SteamController", "SteamController2", "SteamDeck",
         };
 

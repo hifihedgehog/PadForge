@@ -596,6 +596,65 @@ namespace PadForge.Tests
             }, "the colorway view test timed out");
         }
 
+        /// <summary>The two Switch Pro Controllers have a list each, in the
+        /// 3D view and in the 2D view. It names the controller's own look,
+        /// tells its story and shows its model. The first one's list told the
+        /// Switch 2 Pro Controller's story beside that one's picture as long
+        /// as it was drawn with that one's model.</summary>
+        [Theory]
+        [InlineData("switch-pro", "SwitchPro", typeof(ControllerModelSwitchPro), false)]
+        [InlineData("switch-pro", "SwitchPro", typeof(ControllerModelSwitchPro), true)]
+        [InlineData("switch-pro-usb", "SwitchPro", typeof(ControllerModelSwitchPro), true)]
+        [InlineData("switch2-pro-controller", "Switch2Pro", typeof(ControllerModelSwitch2Pro), false)]
+        [InlineData("switch2-pro-controller", "Switch2Pro", typeof(ControllerModelSwitch2Pro), true)]
+        public void EachSwitchProControllerHasItsOwnList(string preset, string family, Type model, bool flat)
+        {
+            With((_, dispatcher) =>
+            {
+                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Nintendo, ProfileId = preset };
+                FrameworkElement view;
+                if (flat)
+                {
+                    var drawn = new ControllerModel2DView();
+                    drawn.Bind(pad);
+                    view = drawn;
+                }
+                else
+                {
+                    var solid = new ControllerModelView();
+                    solid.Bind(pad);
+                    view = solid;
+                }
+                var menu = (ColorwayMenu)view.FindName("Colorways");
+                Assert.Equal(family, menu.Family);
+                var own = Assert.Single(menu.Choices);
+                Assert.Equal((true, S.Colorway_Standard), (own.IsOwn, own.Name));
+                string story = Strings.Get("ColorwayStory_" + family + "_Standard");
+                Assert.DoesNotContain("ColorwayStory_", story);
+                Assert.Equal(story, own.Tip);
+
+                var draw = ColorwayPictures.Draw;
+                Type shown = null;
+                try
+                {
+                    ColorwayPictures.Forget();
+                    ColorwayPictures.Draw = (controller, id) =>
+                    {
+                        using (var worn = ControllerModelBase.Create(controller, id, extraControls: true)) shown = worn.GetType();
+                        return ShellPictures.Read(ColorwayTests.Picture());
+                    };
+                    ColorwayPictures.Fill(menu.Family, menu.Choices, () => 0, dispatcher, CancellationToken.None);
+                    Until(dispatcher, () => own.Picture != null, "the picture did not come");
+                    Assert.Equal(model, shown);
+                }
+                finally
+                {
+                    ColorwayPictures.Draw = draw;
+                    ColorwayPictures.Forget();
+                }
+            }, "the list of the two Switch Pro Controllers timed out");
+        }
+
         /// <summary>The reset beside the picker goes back to the look the
         /// controller has without a choice, which is not the first line of
         /// a list that runs from A to Z.</summary>

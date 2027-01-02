@@ -1111,10 +1111,9 @@ namespace PadForge.Common.Input
         /// automatically falls through to the right family without code
         /// changes here. The two folders can differ: Xbox One, Elite and
         /// Adaptive profiles keep the Xbox One 2D layout but borrow the Xbox
-        /// Series 3D mesh, and an original Switch Pro keeps its own 2D set
-        /// but borrows the Switch 2 Pro mesh. Falls back to the existing DS4 /
-        /// XBOX360 assets for unrecognized PlayStation / Xbox profiles so
-        /// future HM additions degrade gracefully instead of going blank.
+        /// Series 3D mesh. Falls back to the existing DS4 / XBOX360 assets
+        /// for unrecognized PlayStation / Xbox profiles so future HM
+        /// additions degrade gracefully instead of going blank.
         /// </summary>
         public static (string Name2D, string Name3D) ResolveAssetFolders(
             string profileId, PadForge.Engine.VirtualControllerType slotType)
@@ -1178,22 +1177,15 @@ namespace PadForge.Common.Input
             if (profileId.StartsWith("xbox-360", StringComparison.OrdinalIgnoreCase))
                 return ("XBOX360", "XBOX360");
 
-            // Nintendo Switch Pro family. Both profile generations share
-            // the Switch 2 Pro mesh (purchased hado model, split per-part),
-            // the same arrangement as Xbox One profiles riding the Series
-            // mesh. On an original Switch Pro the S2-only cosmetic parts
-            // (C button, GL/GR, four player LEDs) render anyway; they are
-            // inert meshes, so nothing maps or flashes wrong.
-            // The 3D mesh is shared (the Switch 2 Pro model serves both, the
-            // same arrangement as Xbox One profiles riding the Series mesh),
-            // but the 2D sets are NOT. The Switch 2 Pro's picture is drawn
-            // from its own body and carries a C button and the GL / GR
-            // buttons beside its grips. On an original Pro Controller it
-            // would show three controls that pad does not have.
+            // Nintendo Switch Pro family. The two generations are two
+            // controllers, each with its own 2D set and its own 3D model.
+            // The Switch 2 Pro Controller has a C button and the GL / GR
+            // buttons beside its grips. On an original Pro Controller they
+            // would be three controls that pad does not have.
             if (profileId.StartsWith("switch2-pro", StringComparison.OrdinalIgnoreCase))
                 return ("SWITCH2PRO", "Switch2Pro");
             if (profileId.StartsWith("switch-pro", StringComparison.OrdinalIgnoreCase))
-                return ("SWITCHPRO", "Switch2Pro");
+                return ("SWITCHPRO", "SwitchPro");
 
             // Valve. The two controller generations get separate 2D and 3D
             // sets rather than sharing one, for the reason SWITCH2PRO was

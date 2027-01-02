@@ -43,7 +43,7 @@ namespace PadForge.Tests
             new object[] { "DS4", "JetBlack", false },
             new object[] { "DualSense", "White", false },
             new object[] { "DualSenseEdge", null, false },
-            new object[] { "Switch2Pro", null, true },
+            new object[] { "SwitchPro", null, false },
             new object[] { "Switch2Pro", null, false },
             new object[] { "SteamDeck", null, false },
             new object[] { "SteamController", null, false },

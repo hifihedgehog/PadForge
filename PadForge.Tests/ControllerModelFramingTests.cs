@@ -27,7 +27,7 @@ namespace PadForge.Tests
         private static readonly string[] s_families =
         {
             "XBOX360", "XboxSeries", "DS3", "DS4", "DualSense", "DualSenseEdge",
-            "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
+            "SwitchPro", "Switch2Pro", "SteamDeck", "SteamController", "SteamController2",
         };
 
         // The picture of the Buttons section in a window the size the owner

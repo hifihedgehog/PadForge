@@ -605,9 +605,9 @@ namespace PadForge.Models3D
         }
 
         /// <summary>The buttons of this mesh that some presets drawn with it
-        /// lack, by role: Share on the Xbox Series mesh, and C, GL and GR on
-        /// the Switch 2 Pro mesh. Listed whether or not this model wired
-        /// them (<see cref="RegisterExtraButton"/>).</summary>
+        /// lack, by role: Share on the Xbox Series mesh. Listed whether or
+        /// not this model wired them
+        /// (<see cref="RegisterExtraButton"/>).</summary>
         public HashSet<string> ExtraControlRoles { get; } = new(StringComparer.Ordinal);
 
         /// <summary>A button some presets drawn with this mesh lack: listed
@@ -621,20 +621,12 @@ namespace PadForge.Models3D
 
         /// <summary>Whether a preset drawn with a family's mesh has the mesh's
         /// extra controls (<see cref="ExtraControlRoles"/>): an Xbox Series
-        /// preset has Share and the Xbox One, Elite and Adaptive presets do
-        /// not, and a Switch 2 Pro preset has C, GL and GR and the first
-        /// Switch Pro preset does not. The controller page wires them by this
-        /// rule, and a Home card lights them by it.</summary>
-        internal static bool HasExtraControls(string family, string profileId) => family switch
-        {
-            "XboxSeries" => profileId != null && profileId.StartsWith(
-                "xbox-series-", StringComparison.OrdinalIgnoreCase),
-            // Asked of the canonical wire table rather than matched on the
-            // profile id: the mesh is a button exactly when the pad has the
-            // control, so the two cannot drift apart.
-            "Switch2Pro" => Models2D.NintendoPreviewMap.IndexOf(profileId, "ButtonC") >= 0,
-            _ => false,
-        };
+        /// preset has Share, and the Xbox One, Elite and Adaptive presets,
+        /// which borrow its mesh, do not. The controller page wires them by
+        /// this rule, and a Home card lights them by it.</summary>
+        internal static bool HasExtraControls(string family, string profileId)
+            => family == "XboxSeries" && profileId != null && profileId.StartsWith(
+                "xbox-series-", StringComparison.OrdinalIgnoreCase);
 
         // ─────────────────────────────────────────────
         //  Highlight generation
@@ -815,9 +807,6 @@ namespace PadForge.Models3D
         /// to make unrepeatable.</summary>
         public static ControllerModelBase Create(string family, string appearance, bool extraControls)
         {
-            // The first Switch Pro Controller wears the Switch 2 Pro's mesh
-            // with its own print.
-            if (family == "SwitchPro") (family, extraControls) = ("Switch2Pro", false);
             // A shell the model cannot wear leaves the family's first look.
             var shell = ShellLook.For(family, appearance);
             ControllerModelBase model = family switch
@@ -826,7 +815,8 @@ namespace PadForge.Models3D
                 "DS4" => new ControllerModelDS4(appearance ?? "JetBlack", shell),
                 "DualSense" => new ControllerModelDualSense(appearance ?? "White", shell),
                 "DualSenseEdge" => new ControllerModelDualSenseEdge(shell),
-                "Switch2Pro" => new ControllerModelSwitch2Pro(extraControls, shell),
+                "SwitchPro" => new ControllerModelSwitchPro(shell),
+                "Switch2Pro" => new ControllerModelSwitch2Pro(shell),
                 "XboxSeries" => new ControllerModelXboxSeries(appearance ?? "Carbon", extraControls, shell),
                 "SteamDeck" => new ControllerModelSteamDeck(shell),
                 "SteamController" => new ControllerModelSteamController(shell),
@@ -1176,8 +1166,8 @@ namespace PadForge.Models3D
             ("L5-Symbol", ShellRegions.Signs), ("R4-Symbol", ShellRegions.Signs), ("R5-Symbol", ShellRegions.Signs),
             ("Shoulder-Left-Trigger-Symbol", ShellRegions.Signs), ("Shoulder-Right-Trigger-Symbol", ShellRegions.Signs),
             ("ShellSigns", ShellRegions.Signs), ("ThreeDotsIcon", ShellRegions.Signs),
-            ("SonyLogo", ShellRegions.Signs), ("Words", ShellRegions.Signs), ("Decal-Back", ShellRegions.BackSigns),
-            ("Logo", ShellRegions.Mark), ("Logo-First", ShellRegions.Mark), ("SteamLogo", ShellRegions.Mark),
+            ("SonyLogo", ShellRegions.Signs), ("Words", ShellRegions.Signs), ("Decal-Back", ShellRegions.BackSigns), ("BackPrint", ShellRegions.BackSigns),
+            ("Logo", ShellRegions.Mark), ("SteamLogo", ShellRegions.Mark),
             ("B1", ShellRegions.Buttons), ("B2", ShellRegions.Buttons), ("B3", ShellRegions.Buttons), ("B4", ShellRegions.Buttons),
             ("B1Button", ShellRegions.Buttons), ("B2Button", ShellRegions.Buttons), ("B3Button", ShellRegions.Buttons), ("B4Button", ShellRegions.Buttons),
             ("DPad*", ShellRegions.DPad), ("Joystick-*", ShellRegions.Sticks), ("LeftStickClick", ShellRegions.Sticks), ("RightStickClick", ShellRegions.Sticks),
@@ -1207,6 +1197,16 @@ namespace PadForge.Models3D
             if (part == "ThreeDots") return ShellRegions.IndexOf(family == "SteamDeck" ? ShellRegions.Signs : ShellRegions.Small);
             if (part == "SpecialIcon" && (family == "SteamController2" || family == "DS3")) return ShellRegions.IndexOf(ShellRegions.Mark);
             if (family == "SteamController" && part.StartsWith("DPad", StringComparison.Ordinal)) return ShellRegions.IndexOf(ShellRegions.Touchpad);
+            // The letters go by place, and Nintendo has A on the right, B
+            // below, X on top and Y on the left.
+            if (family is "SwitchPro" or "Switch2Pro")
+                switch (part)
+                {
+                    case "B1-Symbol": return ShellRegions.IndexOf(ShellRegions.LetterB);
+                    case "B2-Symbol": return ShellRegions.IndexOf(ShellRegions.LetterA);
+                    case "B3-Symbol": return ShellRegions.IndexOf(ShellRegions.LetterY);
+                    case "B4-Symbol": return ShellRegions.IndexOf(ShellRegions.LetterX);
+                }
             foreach (var (name, region) in s_partRegions)
                 if (name.EndsWith('*') ? part.StartsWith(name.Substring(0, name.Length - 1), StringComparison.Ordinal) : part == name)
                     return ShellRegions.IndexOf(region);

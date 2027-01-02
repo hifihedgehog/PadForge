@@ -251,7 +251,8 @@
     <EmbeddedResource Include="Resources\HidHideArm64\HidHide_ARM64.zip" />
     <EmbeddedResource Include="Resources\HidHideArm64\nefconc.exe" />
     <!-- 3D controller model assets (adapted from Handheld Companion, CC BY-NC-SA 4.0;
-         Switch2Pro set split from the purchased hado CGTrader model) -->
+         Switch2Pro set split from the purchased hado CGTrader model;
+         SwitchPro set built by tools/switch_pro_model.py) -->
     <!-- Meshes and transparent atlases are packed by the EmbedPackedArt target
          below. The opaque atlases are JPEG, which is already compressed. -->
     <EmbeddedResource Include="3DModels\**\*.jpg" />

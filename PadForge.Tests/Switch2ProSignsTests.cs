@@ -173,27 +173,6 @@ namespace PadForge.Tests
             },
         };
 
-        /// <summary>The type line of the first Switch Pro Controller:
-        /// HAC-013.</summary>
-        private static readonly string[] FirstTypeLine =
-        {
-            ".........................................",
-            ".........#...............................",
-            ".........#........................#......",
-            "#...##...##.....###.......###....##..###.",
-            "#...##...##....##.#.......#.##..###..#.#.",
-            "#...##...##....#..........#..#..###....##",
-            "#...##..###...##.........##..#...##....##",
-            "#...##..#.##..##.........##..#...##....#.",
-            "######..#.##..##.........##..#...#######.",
-            "#...##..#..#..##.....###.##..#...##....##",
-            "#...##.#####..##.....###.##..#...##....##",
-            "#...##.######.##.........##..#...##.....#",
-            "#...##.#...##..#..........#.##...##....##",
-            "#...##.#....#..####.......####...##..###.",
-            "#...####....#....#.........##....##..##..",
-        };
-
         /// <summary>The letters that are sunk into the triggers, seen from
         /// above, and into the grip buttons, seen from behind: the lower left
         /// corner of the picture, what is brighter than the letter, and the
@@ -326,7 +305,7 @@ namespace PadForge.Tests
 
         /// <summary>The letters and the arrows as they look from the
         /// front.</summary>
-        private static readonly Dictionary<string, string[]> Printed = new()
+        internal static readonly Dictionary<string, string[]> Printed = new()
         {
             ["ButtonA"] = new[]
             {
@@ -459,8 +438,8 @@ namespace PadForge.Tests
         };
 
         private static readonly Color Black = Color.FromRgb(0x07, 0x07, 0x08);
-        private static readonly Color LetterGray = Color.FromRgb(0xC6, 0xC8, 0xC9);
-        private static readonly Color ArrowGray = Color.FromRgb(0xB4, 0xB7, 0xB9);
+        internal static readonly Color LetterGray = Color.FromRgb(0xC6, 0xC8, 0xC9);
+        internal static readonly Color ArrowGray = Color.FromRgb(0xB4, 0xB7, 0xB9);
 
         /// <summary>The middle of the directional pad, and how far the
         /// middle of each arrow's height lies from it. The old arrows were
@@ -499,30 +478,6 @@ namespace PadForge.Tests
             for (int i = 0; i < TypeLine.Length; i++)
                 Same(TypeLine[i], Drawn(line[i].ToList(), TypeLine[i][0].Length));
             LiesOn(print, Part(model.MainBody, Behind));
-        }
-
-        /// <summary>The first Switch Pro Controller is drawn with this model
-        /// too, on its page and on Home. It has that controller's own print:
-        /// the logo without the 2, as in its flat picture, and its type
-        /// number under the Nintendo sign.</summary>
-        [Theory]
-        [InlineData("Switch2Pro", false)]
-        [InlineData("SwitchPro", true)]
-        public void TheFirstSwitchProCarriesItsOwnPrint(string family, bool extraControls)
-        {
-            using var model = ControllerModelBase.Create(family, null, extraControls);
-            Assert.DoesNotContain("ButtonC", model.ButtonMap.Keys);
-            var print = Rider(model, model.MainBody);
-            Assert.Equal(Black, ColorOf(print.Material));
-
-            var logo = Triangles(print).Where(FacesFront).ToList();
-            LikeTheFlatPicture(Drawn(logo, 66), "2DModels/SWITCHPRO/NSwitchPro_base.png", green => green > 130, 652.5, 112.1, 169.5, 181.0, 80);
-            LiesOn(logo, Part(model.MainBody));
-
-            var behind = Triangles(print, Behind).Where(FacesFront).ToList();
-            Same(Nintendo, Drawn(behind.Where(t => t[0].At.Z > 10).ToList(), Nintendo[0].Length));
-            Same(FirstTypeLine, Drawn(behind.Where(t => t[0].At.Z < 10).ToList(), FirstTypeLine[0].Length));
-            LiesOn(behind, Part(model.MainBody, Behind));
         }
 
         /// <summary>A letter or an arrow is part of its own button's group,
@@ -693,7 +648,7 @@ namespace PadForge.Tests
         /// from the four pixels around it, is the sign's where the sign lies
         /// and not beside it. Cells on an edge may fall either way, as many
         /// as given.</summary>
-        private static void LikeTheFlatPicture(string[] sign, string file, Func<double, bool> printed,
+        internal static void LikeTheFlatPicture(string[] sign, string file, Func<double, bool> printed,
             double left, double top, double wide, double high, int either)
         {
             var picture = new FormatConvertedBitmap(EmbeddedBitmaps.Load(file), PixelFormats.Bgra32, null, 0);
@@ -728,25 +683,27 @@ namespace PadForge.Tests
         }
 
         // ── Reading a model ─────────────────────────────
+        // The signs of the first Switch Pro Controller are read the same way
+        // (SwitchProSignsTests).
 
-        private static GeometryModel3D Rider(ControllerModelBase model, Model3DGroup host)
+        internal static GeometryModel3D Rider(ControllerModelBase model, Model3DGroup host)
             => Assert.Single(host.Children.OfType<GeometryModel3D>(), model.RiderDecals.Contains);
 
         /// <summary>The part itself, without what is printed on it.</summary>
-        private static List<Corner[]> Part(Model3DGroup host, Func<Point3D, Point3D> seen = null) => Triangles((GeometryModel3D)host.Children[0], seen);
+        internal static List<Corner[]> Part(Model3DGroup host, Func<Point3D, Point3D> seen = null) => Triangles((GeometryModel3D)host.Children[0], seen);
 
         // What faces the front is what one sees. These turn the model so that
         // its back or its top edge does.
-        private static Point3D Behind(Point3D p) => new(-p.X, -p.Y, p.Z);
+        internal static Point3D Behind(Point3D p) => new(-p.X, -p.Y, p.Z);
         private static Point3D Above(Point3D p) => new(p.X, -p.Z, p.Y);
 
-        private static Color ColorOf(Material material) => ((SolidColorBrush)((DiffuseMaterial)material).Brush).Color;
+        internal static Color ColorOf(Material material) => ((SolidColorBrush)((DiffuseMaterial)material).Brush).Color;
 
-        private readonly record struct Corner(Point3D At, Point Place);
+        internal readonly record struct Corner(Point3D At, Point Place);
 
-        private static int Brightest(Color color) => Math.Max(color.R, Math.Max(color.G, color.B));
+        internal static int Brightest(Color color) => Math.Max(color.R, Math.Max(color.G, color.B));
 
-        private static List<Corner[]> Triangles(GeometryModel3D geometry, Func<Point3D, Point3D> seen = null)
+        internal static List<Corner[]> Triangles(GeometryModel3D geometry, Func<Point3D, Point3D> seen = null)
         {
             var mesh = (MeshGeometry3D)geometry.Geometry;
             var places = mesh.TextureCoordinates;
@@ -761,7 +718,7 @@ namespace PadForge.Tests
 
         /// <summary>The shares of a triangle's corners in a place on the
         /// front, or null when the place lies beside it.</summary>
-        private static double[] Shares(Corner[] t, double x, double z, double slack)
+        internal static double[] Shares(Corner[] t, double x, double z, double slack)
         {
             Point3D a = t[0].At, b = t[1].At, c = t[2].At;
             double size = (b.X - a.X) * (c.Z - a.Z) - (c.X - a.X) * (b.Z - a.Z);
@@ -806,7 +763,7 @@ namespace PadForge.Tests
 
         /// <summary>The color one sees at a place from above: the highest
         /// surface of the whole model there.</summary>
-        private static Color SeenFromAbove(ControllerModelBase model, double x, double y)
+        internal static Color SeenFromAbove(ControllerModelBase model, double x, double y)
         {
             var (t, s, _, material) = model.model3DGroup.Children.OfType<Model3DGroup>()
                 .SelectMany(part => part.Children.OfType<GeometryModel3D>())
@@ -824,7 +781,7 @@ namespace PadForge.Tests
 
         /// <summary>A sign as rows of cells, top row first: # where the
         /// middle of a cell is inside it.</summary>
-        private static string[] Drawn(List<Corner[]> sign, int across)
+        internal static string[] Drawn(List<Corner[]> sign, int across)
         {
             var all = sign.SelectMany(t => t).Select(c => c.At).ToList();
             double left = all.Min(p => p.X), right = all.Max(p => p.X), low = all.Min(p => p.Z), high = all.Max(p => p.Z);
@@ -837,13 +794,13 @@ namespace PadForge.Tests
             }))).ToArray();
         }
 
-        private static void Same(string[] expected, string[] actual)
+        internal static void Same(string[] expected, string[] actual)
             => Assert.True(expected.SequenceEqual(actual),
                 "expected\n" + string.Join("\n", expected) + "\nfound\n" + string.Join("\n", actual));
 
         /// <summary>Each piece of a sign faces the front and stands about
         /// 0.08 mm above the part behind it.</summary>
-        private static void LiesOn(List<Corner[]> sign, List<Corner[]> part)
+        internal static void LiesOn(List<Corner[]> sign, List<Corner[]> part)
         {
             Assert.All(sign, t => Assert.True(FacesFront(t), "a piece of the sign faces away"));
             var behind = part.Where(FacesFront).ToList();

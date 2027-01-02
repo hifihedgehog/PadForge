@@ -32,7 +32,8 @@ namespace PadForge.Tests
             new object[] { "dualshock-4-v2-composite", VirtualControllerType.PlayStation, "DS4" },
             new object[] { "dualsense-composite", VirtualControllerType.PlayStation, "DualSense" },
             new object[] { "dualsense-edge-composite", VirtualControllerType.PlayStation, "DualSenseEdge" },
-            new object[] { "switch-pro", VirtualControllerType.Nintendo, "Switch2Pro" },
+            new object[] { "switch-pro", VirtualControllerType.Nintendo, "SwitchPro" },
+            new object[] { "switch-pro-usb", VirtualControllerType.Nintendo, "SwitchPro" },
             new object[] { "switch2-pro", VirtualControllerType.Nintendo, "Switch2Pro" },
             new object[] { "steam-deck-composite", VirtualControllerType.Extended, "SteamDeck" },
             new object[] { "steam-controller", VirtualControllerType.Extended, "SteamController" },
@@ -57,9 +58,7 @@ namespace PadForge.Tests
         public void EveryProfileBuildsAModelWithGeometry(string profileId, VirtualControllerType type, string wantFamily)
         {
             var (_, needed) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
-            bool extra = needed == "Switch2Pro"
-                ? PadForge.Models2D.NintendoPreviewMap.IndexOf(profileId, "ButtonC") >= 0
-                : needed == "XboxSeries" && profileId.StartsWith("xbox-series-", StringComparison.OrdinalIgnoreCase);
+            bool extra = needed == "XboxSeries" && profileId.StartsWith("xbox-series-", StringComparison.OrdinalIgnoreCase);
 
             using var m = ControllerModelBase.Create(needed, null, extra);
             Assert.Equal(wantFamily, m.ModelFamily);

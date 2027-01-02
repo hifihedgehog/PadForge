@@ -94,7 +94,7 @@ namespace PadForge.Common
             if (SameController.TryGetValue((vendorId, productId), out string same))
             {
                 var (folder, family) = HMaestroProfileCatalog.ResolveAssetFolders(same, VirtualControllerType.Xbox, out bool own);
-                if (own) return (folder, StillFamily(family, same));
+                if (own) return (folder, family);
             }
             foreach (var preset in HMaestroProfileCatalog.AllProfiles)
             {
@@ -107,7 +107,7 @@ namespace PadForge.Common
                     continue;
                 }
                 var (folder, family) = HMaestroProfileCatalog.ResolveAssetFolders(preset.Id, VirtualControllerType.Xbox, out bool own);
-                if (own) return (folder, StillFamily(family, preset.Id));
+                if (own) return (folder, family);
             }
             return (null, null);
         }
@@ -142,15 +142,8 @@ namespace PadForge.Common
         {
             if (!HasBody(profileId, type)) return (null, null);
             var (_, family) = HMaestroProfileCatalog.ResolveAssetFolders(profileId, type);
-            string finish = ControllerStill.FinishFor(family, finishOf?.Invoke(family));
-            return (StillFamily(family, profileId), finish);
+            return (family, ControllerStill.FinishFor(family, finishOf?.Invoke(family)));
         }
-
-        /// <summary>The family a preset's still is kept under. The first
-        /// Switch Pro Controller wears the Switch 2 Pro's model with a print
-        /// of its own, so it has a still of its own.</summary>
-        private static string StillFamily(string family, string profileId)
-            => family == "Switch2Pro" && !ControllerModelBase.HasExtraControls(family, profileId) ? "SwitchPro" : family;
 
         /// <summary>A still, and the model it was drawn from. A model in a
         /// finish of its own is kept (<paramref name="Live"/>). One in a
@@ -221,9 +214,7 @@ namespace PadForge.Common
             BitmapSource fit = null;
             StillMark[] marks = StillMarks.None, withoutExtras = StillMarks.None;
             LiveModel live = null;
-            // The first Switch Pro Controller wears the Switch 2 Pro's shells.
-            string wears = family == "SwitchPro" ? "Switch2Pro" : family;
-            var file = Shells.ShellCatalog.IsUserId(finish) ? Shells.ShellCatalog.Find(wears, finish) : null;
+            var file = Shells.ShellCatalog.IsUserId(finish) ? Shells.ShellCatalog.Find(family, finish) : null;
             try
             {
                 BitmapSource drawn = DrawStill(family, finish);
@@ -245,7 +236,7 @@ namespace PadForge.Common
             }
             // The user saved the shell's file again while it was drawn. The
             // card asks again and gets the new one.
-            if (file != null && !ReferenceEquals(file, Shells.ShellCatalog.Find(wears, finish))) return null;
+            if (file != null && !ReferenceEquals(file, Shells.ShellCatalog.Find(family, finish))) return null;
             // A model that could be drawn once and now cannot leaves the card
             // its still.
             if (fit == null && stands.Color != null) s_stills[key] = stands with { Lent = null };

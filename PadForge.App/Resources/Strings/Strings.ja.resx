@@ -978,6 +978,7 @@
   <data name="ColorwayStory_XboxSeries_X25" xml:space="preserve"><value>Xboxの25周年を記念して、2026年10月20日に発売されました。黒と白のバンパーは、Dukeの名で知られた初代Xboxコントローラーの2つのボタンを思わせます。</value></data>
   <data name="ColorwayStory_DS3_Standard" xml:space="preserve"><value>2007年11月11日に日本で、2008年4月に北米で発売されました。後継元のSIXAXISコントローラーのモーションセンサーに、振動機能を加えています。</value></data>
   <data name="ColorwayStory_Xbox360_Standard" xml:space="preserve"><value>2005年11月22日にXbox 360とともに発売されました。中央のガイドボタンから、ゲーム、フレンド、音楽にすぐアクセスできました。</value></data>
+  <data name="ColorwayStory_SwitchPro_Standard" xml:space="preserve"><value>2017年3月3日にNintendo Switchとともに発売されました。Nintendoは右スティックの下に、ゲームファンへの感謝のメッセージを忍ばせました：THX2ALLGAMEFANS!</value></data>
   <data name="ColorwayStory_Switch2Pro_Standard" xml:space="preserve"><value>2025年6月5日にNintendo Switch 2とともに発売されました。GameChat用のCボタン、背面の2つのボタン、ヘッドホン端子が新たに加わりました。</value></data>
   <data name="ColorwayStory_SteamController_Standard" xml:space="preserve"><value>Valveが2015年11月10日に発売したもので、リビングでPCゲームを遊ぶための2つのトラックパッドを備えています。最初の6か月で50万台以上が売れました。</value></data>
   <data name="ColorwayStory_SteamController2_Standard" xml:space="preserve"><value>2026年5月4日に発売され、30分で売り切れました。同梱の小さなパックは、ケーブルなしでコントローラーを接続し、充電もします。</value></data>

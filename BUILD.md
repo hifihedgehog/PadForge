@@ -12,7 +12,7 @@ PadForge is a controller mapping utility (fork of [x360ce](https://github.com/x3
 - **[SDL3](https://github.com/libsdl-org/SDL)** (custom fork under `SDL3-build/SDL/` with HIDMaestro filtering) for all device input
 
 2D controller schematics from **[Gamepad-Asset-Pack](https://github.com/AL2009man/Gamepad-Asset-Pack)** by AL2009man (MIT). The Switch 2 Pro Controller's two-dimensional art is drawn from its own 3D model by `tools/switch_2_pro_art.py`.
-3D controller models adapted from **[Handheld Companion](https://github.com/Valkirie/HandheldCompanion)** (CC BY-NC-SA 4.0).
+3D controller models adapted from **[Handheld Companion](https://github.com/Valkirie/HandheldCompanion)** (CC BY-NC-SA 4.0). The 3D model of the first Switch Pro Controller is PadForge's own. `tools/switch_pro_model.py` builds it from numbers measured in Nintendo's patent drawings and in photos.
 Steam Controller hardware art derives from **Valve's own published CAD** (CC BY-NC-SA 4.0): the 2015 controller from the STEP file in its March 2016 release, the 2026 controller from the solid model and reference drawing shipped with the hardware. The Steam Deck body is Handheld Companion's own mesh, and `tools/steam_deck_art.py` draws the Deck's two-dimensional art from it. `tools/steam_controller_2015_mesh.py` and `tools/steam_controller_2026_mesh.py` do the conversion, and `tools/steam_controller_2015_art.py` and `tools/steam_controller_2026_art.py` draw the two-dimensional art from the converted models. The DualShock 3 model is a mesh bought on CGTrader from 3doverstock, split by `tools/dualshock3_mesh.py`, and `tools/dualshock3_art.py` draws its two-dimensional art in the DualShock 4 set's style from a measured front photograph.
 
 ## Solution Structure
@@ -92,12 +92,12 @@ PadForge.sln
 │   │   ├── ControllerModelBase.cs       Abstract base: OBJ loading, button map, materials
 │   │   ├── ControllerModelXbox360.cs    Xbox 360 mesh loading (31 OBJ files)
 │   │   ├── ControllerModelDS4.cs        DualShock 4 mesh loading (37 OBJ files)
-│   │   └── (eight more families, DualShock 3 to Xbox Series)
+│   │   └── (nine more families, DualShock 3 to Xbox Series)
 │   │
 │   ├── 3DModels/
 │   │   ├── DS4/                         DualShock 4 OBJ meshes, one folder per colorway
 │   │   ├── XBOX360/                     Xbox 360 OBJ meshes
-│   │   └── (eight more families)
+│   │   └── (nine more families)
 │   │
 │   ├── Models2D/
 │   │   ├── ControllerOverlayLayout.cs   Layout data for 2D overlays
@@ -332,7 +332,7 @@ String format: `"[I][H]{Type} {Index} [{Direction}]"`
 - The prefixes are the legacy form. A `MappingSource` stores `Invert` and `HalfAxis` as their own attributes, and `SourceCoercion.StripLegacyPrefix` still reads the prefixed strings older settings carry
 
 ### Controller Visualization
-- **3D View** (`ControllerModelView`): HelixToolkit.WPF viewport with per-part OBJ meshes for ten
+- **3D View** (`ControllerModelView`): HelixToolkit.WPF viewport with per-part OBJ meshes for eleven
   controller families (the `Models3D/` classes). Mouse/touch rotation, zoom, pan.
 - **2D View** (`ControllerModel2DView`): Canvas with PNG overlays from Gamepad-Asset-Pack.
   Button/stick/trigger state shown via opacity toggling on overlay images.

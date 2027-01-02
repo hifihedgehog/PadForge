@@ -84,7 +84,7 @@ namespace PadForge.Tests
 
         private static byte[] Json(string text) => Encoding.UTF8.GetBytes(text);
 
-        private static readonly string[] AtlasFamilies = { "XboxSeries", "DualSense", "DualSenseEdge", "DS4", "DS3", "Switch2Pro" };
+        private static readonly string[] AtlasFamilies = { "XboxSeries", "DualSense", "DualSenseEdge", "DS4", "DS3", "SwitchPro", "Switch2Pro" };
 
         // ── the file ───────────────────────────────────────────────────
 
@@ -588,7 +588,9 @@ namespace PadForge.Tests
             { "DualSenseEdge", "Decal-Back", "backsigns", 1 },
             { "DS3", "SonyLogo", "signs", 2 }, { "DS3", "SpecialIcon", "mark", 1 },
             { "DS3", "B1-Symbol", "letterA", 1 }, { "DS3", "B2-Symbol", "letterB", 1 }, { "DS3", "B3-Symbol", "letterX", 1 }, { "DS3", "B4-Symbol", "letterY", 1 },
-            { "Switch2Pro", "Logo", "mark", 1 }, { "Switch2Pro", "B1-Symbol", "letterA", 1 }, { "Switch2Pro", "B4-Symbol", "letterY", 1 }, { "Switch2Pro", "DPadUp-Symbol", "arrows", 4 },
+            // Nintendo has A on the right, B below, X on top and Y on the left.
+            { "SwitchPro", "Logo", "mark", 1 }, { "SwitchPro", "BackPrint", "backsigns", 1 }, { "SwitchPro", "B1-Symbol", "letterB", 1 }, { "SwitchPro", "B2-Symbol", "letterA", 1 }, { "SwitchPro", "B3-Symbol", "letterY", 1 }, { "SwitchPro", "B4-Symbol", "letterX", 1 }, { "SwitchPro", "DPadUp-Symbol", "arrows", 4 },
+            { "Switch2Pro", "Logo", "mark", 1 }, { "Switch2Pro", "B1-Symbol", "letterB", 1 }, { "Switch2Pro", "B2-Symbol", "letterA", 1 }, { "Switch2Pro", "B3-Symbol", "letterY", 1 }, { "Switch2Pro", "B4-Symbol", "letterX", 1 }, { "Switch2Pro", "DPadUp-Symbol", "arrows", 4 },
         };
 
         /// <summary>A family with an atlas has signs that are parts with a

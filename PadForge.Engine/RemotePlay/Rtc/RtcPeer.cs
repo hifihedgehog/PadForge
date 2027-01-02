@@ -75,6 +75,8 @@ public sealed class RtcPeer : IRtpPath, IDisposable
     /// </summary>
     public int MaxPacket => 1200;
     public bool ReportsAreShort => true;
+    /// <summary>Of libwebrtc, which all browsers use (video/rtp_video_stream_receiver2.cc, kPacketBufferMaxSize).</summary>
+    public int Keeps => 2048;
 
     /// <summary>Reads the offer and makes the answer. Null when the offer is malformed or takes no H.264.</summary>
     public static RtcPeer Make(RtcSocket socket, DtlsIdentity identity, string offerText, int startMillis = StartMillis)

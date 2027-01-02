@@ -406,6 +406,68 @@ namespace PadForge.Tests
             Assert.InRange(some.Fallen, 0.9 * all.Fallen, 1.1 * all.Fallen);
         }
 
+        /// <summary>While a way loses packets, a browser gets no more than it has
+        /// places for until the repair is in, and a picture leaves room for the
+        /// packets beside it. When none got lost for half a minute it has the whole
+        /// rate again, and the next time after a whole one. A linked PC has all of it
+        /// all the time.</summary>
+        [Theory]
+        [InlineData(2048)]
+        [InlineData(0)]
+        public void WhileTheWayLoses_ABrowserGetsWhatItHasPlacesFor(int places)
+        {
+            var rate = new RateControl(400_000_000, 8_000_000) { Keeps = places };
+            var way = new Heard(rate, 50);
+            void Is(double mbit, int picture)
+            {
+                Assert.InRange(rate.Target, 0.97e6 * (places > 0 ? mbit : 400), 1e6 * (places > 0 ? mbit : 400));
+                Assert.InRange(rate.MostPicture(way.Now), places > 0 ? 0.97 * picture : int.MaxValue, places > 0 ? picture : int.MaxValue);
+            }
+            way.Send(12, 900, () => 0);
+            Is(400, 1_850_000);
+            way.Send(0.05, 900, () => 0, lost: 1);
+            way.Send(29, 900, () => 0);
+            Is(179, 785_000);
+            way.Send(10, 900, () => 0);
+            Is(400, 1_850_000);
+
+            way.Send(0.05, 900, () => 0, lost: 1);
+            way.Send(59, 900, () => 0);
+            Is(179, 785_000);
+            way.Send(10, 900, () => 0);
+            Is(400, 1_850_000);
+        }
+
+        /// <summary>A packet that comes behind some that left after it may be missing
+        /// in one list and stand in the next one. It is not lost, so on a far way
+        /// none goes twice for it. One that never comes is.</summary>
+        [Theory]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        public void APacketThatComesInTheNextList_IsNotLost(bool comes, bool twice)
+        {
+            var rate = new RateControl(20_000_000, 20_000_000);
+            long now = MediaClock.Second;
+            ushort number = 0;
+            var next = new List<PacketArrival>();
+            for (int i = 0; i < 100; i++, now += 50 * MediaClock.Millisecond)
+            {
+                var list = next;
+                next = new();
+                for (int k = 0; k < 100; k++, number++)
+                {
+                    long left = now + k * MediaClock.Millisecond / 2;
+                    rate.OnSent(number, 1200, false, left);
+                    var came = new PacketArrival(number, true, (uint)((left + 50 * MediaClock.Millisecond) / 2500));
+                    bool late = k is 96 or 98;
+                    list.Add(late ? came with { Received = false } : came);
+                    if (late && comes) next.Add(came);
+                }
+                rate.OnArrivals(list, now + 150 * MediaClock.Millisecond);
+            }
+            Assert.Equal(twice, rate.Copies);
+        }
+
         /// <summary>A way of 60 ms and more begins with what 540 lines need,
         /// because a wrong guess about it is heard of late. The first report says
         /// more. A near way begins as a home network does.</summary>

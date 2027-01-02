@@ -1064,9 +1064,9 @@ namespace PadForge.Tests
                     void One(string state, FrameworkElement control, double width = double.NaN, double height = double.NaN)
                     {
                         (control.DataContext, control.VerticalAlignment) = (window.Session, VerticalAlignment.Top);
-                        // What the program gives the texts of a real window.
+                        // What the program gives a window (UiLanguage.Declare).
                         var ground = at.Ground(new Border { Padding = new Thickness(16), Child = new Border { Width = width, Height = height, Child = control } });
-                        (ground.FlowDirection, ground.Language) = (flow, System.Windows.Markup.XmlLanguage.GetLanguage(language));
+                        (ground.FlowDirection, ground.Language) = (flow, PadForge.Common.UiLanguage.Declared(System.Globalization.CultureInfo.GetCultureInfo(language)));
                         var frame = new Window { Content = new Border { Child = ground }, SizeToContent = SizeToContent.WidthAndHeight, WindowStyle = WindowStyle.None, FlowDirection = FlowDirection.LeftToRight };
                         TextDirection.SetWatch(frame, flow == FlowDirection.RightToLeft);
                         at.PictureWindow(frame, $"set-{theme}-{language}-{scale * 100}-{state}.png");
@@ -1090,7 +1090,7 @@ namespace PadForge.Tests
                     WatchSoundSettings Of(string id, string name, int channels, string import = null)
                     {
                         output.Take(id, name, channels);
-                        if (import != null) output.Shape.ImportText(import, "WH-1000XM5.txt");
+                        if (import != null) output.Shape.ImportText(import, "64 Audio U12t.txt");
                         return new WatchSoundSettings();
                     }
                 }
@@ -1120,6 +1120,67 @@ namespace PadForge.Tests
                     PageRenderDump.ApplyTheme(ApplicationTheme.Dark);
                     EmberTheme.ApplyAccent();
                     window.Close();
+                }
+            });
+        }
+
+        /// <summary>The equalizer on the controller's page, with a band that is
+        /// off, in the dark, the light and a contrast theme: its curve is the
+        /// one the window above has.</summary>
+        [Fact]
+        public void DrawTheControllersEqualizer()
+        {
+            Run("pad-equalizer", drawing =>
+            {
+                var (highContrast, contrast) = (ThemeManager.HighContrastOn, EmberTheme.Contrast);
+                void One(string theme)
+                {
+                    var vm = new PadViewModel(0);
+                    vm.DeviceConfig.AudioEqEnabled = true;
+                    vm.DeviceConfig.AudioEqBands = EqBandCodec.Encode(new[]
+                    {
+                        new EqBand { Type = EqBandType.LowShelf, FrequencyHz = 105, GainDb = 6.5f, Q = 0.7f },
+                        new EqBand { FrequencyHz = 2200, GainDb = -3.2f, Q = 1.4f },
+                        new EqBand { FrequencyHz = 5400, GainDb = 4, Q = 3.5f, Enabled = false },
+                    });
+                    vm.RefreshEqBands();
+                    var page = new PadPage { DataContext = vm };
+                    var ground = drawing.Ground(page);
+                    // The page opens on its mappings and makes a section's parts
+                    // with the section's first layout.
+                    void Lay()
+                    {
+                        ground.Measure(new Size(1200, 1200));
+                        ground.Arrange(new Rect(0, 0, 1200, 1200));
+                        PageRenderDump.Settle(Dispatcher.CurrentDispatcher);
+                    }
+                    Lay();
+                    vm.SelectedConfigTab = 7;
+                    Lay();
+                    var card = (Expander)page.FindName("ParametricEqFoldCard");
+                    drawing.Picture(ground, $"pad-equalizer-{theme}.png", 1200, 1200, () =>
+                    {
+                        card.Visibility = ((UIElement)page.FindName("TabAudio")).Visibility = Visibility.Visible;
+                        card.IsExpanded = true;
+                    });
+                    // A card's fold is the app's and outlives the page.
+                    card.IsExpanded = false;
+                }
+                try
+                {
+                    One("dark");
+                    ThemeManager.Apply(1, null);
+                    One("light");
+                    static Color Hex(string hex) => (Color)ColorConverter.ConvertFromString(hex);
+                    ThemeManager.HighContrastOn = () => true;
+                    EmberTheme.Contrast = () => new EmberTheme.ContrastColors(Hex("#FFFAEF"), Hex("#3D3D3D"), Hex("#676767"), Hex("#903909"), Hex("#FFF5E3"), Hex("#202020"));
+                    ThemeManager.Apply(0, null);
+                    One("contrast");
+                }
+                finally
+                {
+                    (ThemeManager.HighContrastOn, EmberTheme.Contrast) = (highContrast, contrast);
+                    ThemeManager.Apply(2, null);
                 }
             });
         }

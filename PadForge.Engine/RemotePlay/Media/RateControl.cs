@@ -41,11 +41,20 @@ public sealed class RateControl
     private const int MostUnheard = 30_000;
     /// <summary>Bits a second that leave then, 20 packets, until one of them is reported.</summary>
     private const double Trickle = 200_000;
+    /// <summary>A way counts as clean after so long without a lost packet.</summary>
+    private const long CleanLeast = 30 * MediaClock.Second, CleanMost = 480 * MediaClock.Second;
+    /// <summary>A packet that is missing behind one which left so much later is lost. Before that it may only be late.</summary>
+    private const long Overdue = 10 * MediaClock.Millisecond;
+    /// <summary>The most round trips more, and how long it takes until one of them is gone again.</summary>
+    private const int MostMore = 3;
+    private const long MoreLasts = 60 * MediaClock.Second;
+    /// <summary>For so many ms of the rate the largest picture has bits, which is a key picture or the first one of a new scene.</summary>
+    private const double Large = 1000 / 30.0;
     /// <summary>Bytes on the wire around a plain packet: its protection, UDP and IP.</summary>
     internal const int Wrapping = 58;
 
     /// <summary>A packet with a number, and with it those without one that left since the packet before it with one.</summary>
-    private struct Sent { public ushort Sequence; public int Bytes, Packets; public uint Count; public long Time, Before; }
+    private struct Sent { public ushort Sequence; public bool Missed; public int Bytes, Packets; public uint Count; public long Time, Before; }
     /// <summary>What one list told. It names <c>Numbers</c> packets, which stand for <c>Packets</c> together, and <c>Lost</c> of them got lost.
     /// <c>BytesTogether</c> left together with the packet before them, and took <c>Apart</c> ms to come.</summary>
     private struct Step { public double Left, Arrived, Apart; public int Bytes, BytesArrived, BytesTogether, Packets, Numbers, Lost; }
@@ -54,6 +63,8 @@ public sealed class RateControl
     private readonly Step[] _steps = new Step[16];
     private readonly double[] _speeds = new double[10];
     private readonly List<(uint Time, int Delay)> _delays = new();
+    // Packets that were missing in a list and may yet come.
+    private readonly List<(ushort Sequence, long Time)> _missed = new();
     private readonly int _leastAsked;
     private int _mostAsked;
     private double _sound = 150_000, _least, _most, _rate, _limit = QueueLeast;
@@ -106,6 +117,12 @@ public sealed class RateControl
     // When the last one got lost, and the seconds from one loss to the next.
     private long _lostAt;
     private double _lostApart;
+    // When a packet got lost last, and how long none may be until the way counts as clean.
+    private long _goneAt = long.MinValue / 2, _clean;
+    // So many round trips more than usual have room, and since when.
+    private double _more;
+    private long _moreAt;
+    private double _mostPicture;
     // Packets that went for the second time.
     private double _again;
     private long _againTime;
@@ -133,6 +150,76 @@ public sealed class RateControl
                 SetMost(_mostAsked);
             }
         }
+    }
+
+    /// <summary>For how many packets the viewer has places in which it puts pictures together, or 0 where that sets no limit.</summary>
+    internal int Keeps { private get; set; }
+
+    /// <summary>
+    /// The most the rate may be. While the way loses packets, a browser gets no more than it has places for. What comes behind a missing packet
+    /// waits there until the repair is in, a round trip later, beside the torn picture, which may be a large one. When more comes, nothing can be
+    /// shown any more before the next key picture (libwebrtc modules/video_coding/packet_buffer.cc and h26x_packet_buffer.cc). Edge showed 3 pictures
+    /// a second of 400 Mbit/s over a way of 50 ms there and back that lost one packet in 2,000. Where a key picture loses some of its own, there is
+    /// room for a second round trip, or none would ever get through. At 60 pictures a second that makes 187 Mbit/s over such a way, and 127 with the
+    /// second one. Where every packet goes twice the copies are the repairs, and only half of all packets take a place.
+    /// </summary>
+    private double Most(long now) => Math.Clamp(Holds(now), _least, _most);
+
+    private double Holds(long now)
+    {
+        if (IsClean(now)) return double.PositiveInfinity;
+        double large = Math.Max(Picture, Large), wait = Wait(now);
+        return Math.Max(Places / (wait + Picture + large), (Places - wait * Line) / large);
+    }
+
+    private bool IsClean(long now) => Keeps == 0 || now - _goneAt > _clean;
+
+    private double Places => (_copies ? 2 : 1) * Keeps * 1200 * 8000.0;
+
+    /// <summary>The ms until the repair is in. Edge asks within 5 ms for nine of ten that are missing.</summary>
+    private double Wait(long now) => (double.IsInfinity(_trip) ? NearTrip : _trip) * (1 + (_copies ? 0 : Math.Min(1, _losses * Large / 1000)) + More(now)) + 5;
+
+    /// <summary>What the line carries. On a near way that is the most that can come beside a large picture until the repair is in.</summary>
+    private double Line => _speed > 0 ? _speed : double.PositiveInfinity;
+
+    private double More(long now) => Math.Max(0, _more - (now - _moreAt) / (double)MoreLasts);
+
+    private double Picture => Math.Min(_pictureTime, NearTrip);
+
+    /// <summary>Bytes that one picture may have. A browser never puts one together that has more packets than it has places. Three quarters of them
+    /// leave room for others, and while the way loses packets it is what the others leave. An encoder has to open anew for another number, so this
+    /// one changes only by a good part.</summary>
+    internal int MostPicture(long now)
+    {
+        lock (_sent)
+        {
+            if (Keeps == 0) return int.MaxValue;
+            double places = Keeps * 1200, most = 0.75 * places;
+            if (!IsClean(now)) most = Math.Min(most, places - Math.Min(Holds(now) * (Wait(now) + Picture), Line * Wait(now)) / 8000 / (_copies ? 2 : 1));
+            if (most < 0.85 * _mostPicture || most > 1.5 * _mostPicture) _mostPicture = most;
+            return (int)_mostPicture;
+        }
+    }
+
+    /// <summary>The way loses packets, and the browser had no more places for what came behind one.</summary>
+    /// <param name="again">Nor for the key picture that went then. So there has to be room for one more round trip, for a minute.</param>
+    internal void RanOut(long now, bool again)
+    {
+        lock (_sent)
+        {
+            IsGone(now);
+            if (again) (_more, _moreAt) = (Math.Min(More(now) + 1, MostMore), now);
+            _rate = Math.Min(_rate, Most(now));
+        }
+    }
+
+    /// <summary>A packet got lost. The way counts as clean when none does for half a minute, and for twice as long each time that it was not, since
+    /// the first one on a fast line costs a browser the picture for a moment.</summary>
+    private void IsGone(long now)
+    {
+        if (now - _goneAt > 2 * CleanMost) _clean = CleanLeast;
+        else if (now - _goneAt > _clean) _clean = Math.Min(2 * _clean, CleanMost);
+        _goneAt = now;
     }
 
     /// <summary>How many ms lie between two pictures now. Only the first packet of each tells of a queue, since the others wait for one
@@ -169,6 +256,10 @@ public sealed class RateControl
 
     /// <summary>The same for a picture whose packets go once also where others go twice.</summary>
     public int TargetOnce { get { lock (_sent) return Left(_rate); } }
+
+    /// <summary>What pictures can have for good: half where all packets go twice. Behind a picture that was far larger than asked for, its
+    /// copies leave next to nothing of <see cref="Target"/> for a moment, though the network carries as much as before.</summary>
+    public int Steady { get { lock (_sent) return _copies ? (int)((Math.Max(_rate, _least) - _sound) / 2 / Headers) : Left(_rate); } }
 
     private int Left(double most)
     {
@@ -278,7 +369,7 @@ public sealed class RateControl
             var step = new Step();
             uint last = 0;
             long left = 0;
-            int gone = 0, goneOnTrial = 0;                                   // packets lost in a row
+            int gone = 0, goneOnTrial = 0, goneAt = 0;                       // packets lost in a row
             long goneFrom = 0, goneUntil = 0;
             for (int i = 0; i < arrivals.Count; i++)
             {
@@ -292,11 +383,19 @@ public sealed class RateControl
                 if (!a.Received)
                 {
                     step.Lost++;
-                    if (gone++ == 0) goneFrom = s.Time;
+                    if (gone++ == 0) (goneFrom, goneAt) = (s.Time, _missed.Count);
                     goneUntil = s.Time;
+                    if (!s.Missed) _missed.Add((a.Sequence, s.Time));
+                    s.Missed = true;
                     continue;
                 }
-                if (IsDropout(goneUntil - goneFrom, now)) { step.Lost -= gone; _trialLost -= goneOnTrial; }
+                if (IsDropout(goneUntil - goneFrom, now))
+                {
+                    step.Lost -= gone;
+                    _trialLost -= goneOnTrial;
+                    _missed.RemoveRange(goneAt, _missed.Count - goneAt);
+                    IsGone(now);
+                }
                 (gone, goneOnTrial, goneFrom, goneUntil) = (0, 0, 0, 0);
                 step.BytesArrived += s.Bytes;
                 int delay = (int)(a.Time - (uint)(s.Time / 2500));           // two clocks: only its changes mean something
@@ -326,6 +425,9 @@ public sealed class RateControl
                 s.Bytes = 0;
             }
             if (left == 0) return;
+            _missed.RemoveAll(m => _sent[m.Sequence & Slots - 1] is { Bytes: 0 } s && s.Sequence == m.Sequence);       // they came in this list
+            long overdue = left - Overdue;
+            int lost = _missed.RemoveAll(m => m.Time < overdue);
             Measure(now);
             Trip((now - left) / (double)MediaClock.Millisecond);
             double since = Math.Min((now - _lastFeedback) / (double)MediaClock.Second, 0.25);
@@ -346,6 +448,7 @@ public sealed class RateControl
             _noise += (Math.Min(Math.Abs(queue - _lastQueue), NoiseMost) - _noise) * NoiseShare;
             _lastQueue = queue;
             _limit = Math.Max(_limit, Unavoidable);
+            if (lost > 0 && queue <= _limit) IsGone(now);                    // else a full buffer threw them away, which a lower rate ends
 
             bool sudden = queue > 3 * _limit;                                // needs the newest numbers, a slow change the calmer ones
             var (_, sent, loss, share) = Sum(4);
@@ -369,8 +472,9 @@ public sealed class RateControl
             else
             {
                 Rise(queue, sent, loss, share, since, now);
-                if (now - _lastFall > 400 * MediaClock.Millisecond + Farther) Losses(step.Lost * (double)step.Packets / step.Numbers, since, now);
+                if (now - _lastFall > 400 * MediaClock.Millisecond + Farther) Losses(lost * (double)step.Packets / step.Numbers, since, now);
             }
+            _rate = Math.Min(_rate, Most(now));
         }
     }
 

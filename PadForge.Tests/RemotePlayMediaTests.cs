@@ -26,6 +26,7 @@ namespace PadForge.Tests
             internal readonly List<byte[]> Rtp = new(), Rtcp = new();
             public int MaxPacket => 1200;
             public bool ReportsAreShort { get; init; }
+            public int Keeps { get; init; }
             public void SendRtp(byte[] packet, int length) { lock (Rtp) Rtp.Add(packet[..length]); }
             public void SendRtcp(byte[] packet, int length) { lock (Rtp) Rtcp.Add(packet[..length]); }
         }
@@ -633,6 +634,51 @@ namespace PadForge.Tests
             sender.OnRtcp(Nack(0x01020304, Sequence(sent[0])));
             sender.Pump(now);
             Assert.Empty(carrier.Rtp);
+        }
+
+        /// <summary>A browser gives the places of a torn picture to newer packets
+        /// when 2,048 have come since its first one. A repair would come too late
+        /// then, so none goes. Who asks a second time has missed it for good and gets
+        /// a key picture, and the rate goes down to what there are places for.
+        /// Nothing that left before a key picture goes again, because a browser that
+        /// has emptied its places would put it where the key picture has to go. A
+        /// linked PC gets all it asks for.</summary>
+        [Theory]
+        [InlineData(2048)]
+        [InlineData(0)]
+        public void ABrowserWithoutAPlaceForTheRepair_GetsAKeyPicture(int places)
+        {
+            var carrier = new Carrier { Keeps = places };
+            long now = MediaClock.Second;
+            int wanted = 0, pictures = 0;
+            using var sender = new MediaSender(carrier, Plan(), new RateControl(500_000_000, 500_000_000)) { Clock = () => now, KeyFrameWanted = () => wanted++ };
+            void Send()
+            {
+                sender.SendVideo(Picture(1_100_000), now);
+                while (sender.Waiting > 0) sender.Pump(now += MediaClock.Millisecond / 2);
+                pictures++;
+            }
+            int Repairs(int asked)
+            {
+                var packet = carrier.Rtp.Where(p => Source(p) == 0x01020304).ElementAt(asked);
+                int before = carrier.Rtp.Count;
+                sender.OnRtcp(Nack(0x01020304, Sequence(packet)));
+                sender.Pump(now += 100 * MediaClock.Millisecond);
+                return carrier.Rtp.Count - before;
+            }
+            bool browser = places > 0;
+            while (pictures < 3) Send();                                            // of some 940 packets each
+            Assert.Equal(2, Repairs(950));
+            Assert.Equal((browser ? 0 : 2, 0), (Repairs(930), wanted));
+            Assert.InRange(sender.Rate.Target, 480_000_000, 500_000_000);
+            Assert.Equal((browser ? 0 : 2, browser ? 1 : 0), (Repairs(930), wanted));
+            Assert.InRange(sender.Rate.Target, browser ? 174_000_000 : 480_000_000, browser ? 179_000_000 : 500_000_000);
+
+            sender.OnRtcp(Hex("81ce0002 00000001 01020304"));
+            Assert.Equal(1, wanted);
+            Send();
+            Assert.Equal((browser ? 0 : 2, 1), (Repairs(2_000), wanted));
+            Assert.Equal(2, Repairs(3_000));
         }
 
         /// <summary>Half a picture has left when everything that waits is thrown

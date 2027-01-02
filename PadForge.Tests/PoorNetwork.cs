@@ -28,6 +28,8 @@ namespace PadForge.Tests
         /// <summary>The way there and back, by how much it is uneven, in how many ms that changes, and how often and for how long it stands
         /// still.</summary>
         public double Trip = 20, Jitter, Changes = 50, StallEvery, StallMs;
+        /// <summary>What the handshake took for the way there and back, where that is another time.</summary>
+        public double? FirstTrip;
         /// <summary>The share of the packets that get lost, and of what the viewer says where that is another one.</summary>
         public double Loss;
         public double? LossBack;
@@ -53,6 +55,12 @@ namespace PadForge.Tests
         public bool Redraws { get; set; }
         /// <summary>What the display says is new of it, where that is wrong.</summary>
         public double? Told { get; set; }
+        /// <summary>What an encoder made of the pictures behind a key picture, whatever it was asked for, in kbit at 1006 lines. The last 17 of them
+        /// come again and again.</summary>
+        public double[] Made { get; set; }
+        /// <summary>The fewest bits a pixel that an encoder makes of a picture in which all is new, and of a key picture, however little it is asked
+        /// for.</summary>
+        public (double Each, double Key) Dear { get; set; }
         /// <summary>The browser reports so often what came.</summary>
         public int ListMs = 50;
 
@@ -62,9 +70,11 @@ namespace PadForge.Tests
         {
             public long Time, Shown = -1;
             public bool Key, Ended;
-            public int Width, Height, Bits, Packets, Came;
+            public int Width, Height, Bits, Packets;
+            /// <summary>The number of its last packet, and whether a browser has put it together.</summary>
+            public long Last;
+            public bool Together;
             public int Lines => Math.Min(Width, Height);
-            public bool IsWhole => Ended && Came == Packets;
         }
 
         public readonly List<Picture> Pictures = new();
@@ -99,6 +109,7 @@ namespace PadForge.Tests
 
         public int MaxPacket => 1200;
         public bool ReportsAreShort => !IsPc;
+        public int Keeps => IsPc ? 0 : Places;
         public double Seconds => (_now - _start) / (double)Second;
 
         private void At(long time, Action what) => _events.Enqueue(what, (Math.Max(time, _now), _order++));
@@ -107,7 +118,7 @@ namespace PadForge.Tests
         {
             long end = _start + (long)(seconds * Second);
             _receiver = new StreamReceiver(_plan, (packet, length) => Back(packet.AsSpan(0, length).ToArray()), _now) { PictureReady = Came };
-            Sender.Rate.Expect((long)(Trip * Ms));
+            Sender.Rate.Expect((long)((FirstTrip ?? Trip) * Ms));
             Sender.Hears(true, !IsPc ? SoundKind.Thin : SoundFrames >= 4 ? SoundKind.ThinJoined : SoundKind.ThinSingle);
             At(_now, Serve);
             At(_now, Hear);
@@ -165,7 +176,9 @@ namespace PadForge.Tests
             (_lines.PickedLines, _lines.PickedOften) = (Picked.Lines > 0, Picked.Fps > 0);
             _lines.Follow(Sender.Rate, Math.Min(full.Width, full.Height), n => PictureLines.Least(Size(n), 1, Codec), wish.Fps, _encoder == null ? null : _asked, _screen, _now);
             var (width, height) = _lines.PickedLines ? full : Size(_lines.Most);
-            return new EncoderPlan(width, height, wish.Fps, most, "", Codec);
+            var plan = new EncoderPlan(width, height, wish.Fps, most, "", Codec);
+            int largest = Sender.MostPicture;
+            return HardwareEncoder.Buffer(plan) > largest ? plan with { MostPicture = largest } : plan;
         }
 
         private void Serve()
@@ -198,6 +211,7 @@ namespace PadForge.Tests
             bool key = _whole, isNew = _pace.IsNew(_change);
             _whole = false;
             double share = _asked.Ask(isNew ? Sender.Rate.Target : Sender.Rate.TargetOnce, fps, _lastGiven == 0 || key ? 0 : _now - _lastGiven, isNew ? often : Math.Min(often, PicturePace.Saving)) / (double)fps;
+            share = Math.Min(share, 8.0 * _encoder.MostPicture);
             _lastGiven = _now;
             // The coarsest picture still takes some bits for what is new, and a key picture more of them. What was coarse gets sharper with the next ones.
             double pixels = _encoder.Width * (double)_encoder.Height, coarsest = pixels * (Codec == PictureCodec.Hevc ? 0.012 : 0.02), least = Math.Max(_new * coarsest, 400);
@@ -205,6 +219,14 @@ namespace PadForge.Tests
             double sharp = 1.5 * pixels, chance = _random.NextDouble(), part = _new > 0.2 ? 0.7 + 0.6 * chance : chance > 0.97 ? 20 : 0.1 + 0.8 * chance;
             _owes = key ? sharp : Math.Min(_owes + _new * sharp, sharp);
             int bits = (int)(key ? Math.Clamp(4 * share, 6 * coarsest, pixels) : Math.Clamp(part * share, least, Math.Max(least, Math.Min(_owes, pixels / 2))));
+            bits = (int)Math.Max(bits, pixels * (key ? Dear.Key : _new * Dear.Each));
+            if (Made != null)
+            {
+                int at = Pictures.Count - 1 - Pictures.FindLastIndex(p => p.Key);
+                double made = key ? 23.9 : Made[at < Made.Length ? at : Made.Length - 17 + (at - Made.Length) % 17];
+                bits = (int)Math.Max(key ? 4 * share : 0, made * 1000 * pixels / (1788 * 1006));
+            }
+            bits = (int)Math.Min(bits, 8.0 * HardwareEncoder.Buffer(_encoder));
             (_owes, _new) = (Math.Max(0, _owes - bits), 0);
             Pictures.Add(new Picture { Time = _now, Key = key, Width = _encoder.Width, Height = _encoder.Height, Bits = bits });
             _pictureAt[(_now - _start) / Ms] = Pictures.Count - 1;
@@ -283,7 +305,7 @@ namespace PadForge.Tests
                 var picture = Pictures[_pictureAt[(time + Ms / 2) / Ms]];
                 full = Extend(ref _sent, number);
                 if (_pictureOf.TryAdd(full, picture)) picture.Packets++;
-                picture.Ended |= (packet[1] & 0x80) != 0;
+                if ((packet[1] & 0x80) != 0) (picture.Ended, picture.Last) = (true, full);
             }
             Leaves(packet.AsSpan(0, length).ToArray(), full);
         }
@@ -364,15 +386,13 @@ namespace PadForge.Tests
         //  A browser
         // ─────────────────────────────────────────────
 
-        private readonly Dictionary<ushort, long> _arrived = new();    // by the number all streams share
+        private readonly Dictionary<long, long> _arrived = new();      // when, by the number all streams share, for half a second
         private readonly HashSet<long> _got = new();
         private readonly SortedDictionary<long, (long Asked, int Times)> _missing = new();
         private readonly byte[] _out = new byte[1400];
         private double _trip = 100;                                    // what it takes for the round trip, with the queue in it
-        private long _came = -1, _seen, _lastReportAt, _keyAsked, _progress, _keyCame;
-        private ushort _listNext;
+        private long _came = -1, _running = -1, _listNext = long.MaxValue, _seen, _lastReportAt, _keyAsked, _progress, _keyCame;
         private uint _lastReport;
-        private bool _lists;
         private int _next;
 
         private void Browse(byte[] packet, bool sound, long left)
@@ -384,10 +404,10 @@ namespace PadForge.Tests
             }
             if (packet[16] != 0)                                       // behind the 12 bytes of the header and the 4 of the block's
             {
-                ushort running = BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(17));
-                if (!_lists) (_lists, _listNext) = (true, running);
-                // A second copy of a packet of sound has the number of the first, which may have been reported.
-                if ((short)(running - _listNext) >= 0) _arrived.TryAdd(running, _now);
+                // One that came late is in the next list, and what came behind it once more (transport_sequence_number_feedback_generator.cc). The
+                // second copy of a packet of sound has the number of the first and does not count.
+                long running = Extend(ref _running, BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(17)));
+                if (_arrived.TryAdd(running, _now)) _listNext = Math.Min(_listNext, running);
             }
             if (sound) return;
             _trip += ((_now - left) / (double)Ms + Trip / 2 - _trip) / 8;
@@ -396,12 +416,103 @@ namespace PadForge.Tests
             if (!_got.Add(n)) return;
             _missing.Remove(n);
             var picture = _pictureOf[n];
-            picture.Came++;
             if (picture.Key) _keyCame = _now;
             if (_seen == 0) _seen = Math.Min(n, _pictureOf.Keys.Min());
             for (; _seen <= n; _seen++) if (!_got.Contains(_seen)) _missing[_seen] = (0, 0);
+            Put(n);
             Show();
             Ask();
+        }
+
+        // ── Where a browser puts the packets of a picture together (libwebrtc modules/video_coding/packet_buffer.cc, h26x_packet_buffer.cc) ──
+
+        private const int Places = 2048;
+        private readonly long[] _place = new long[Places];             // the number of the packet that lies there, or 0
+        private readonly bool[] _joined = new bool[Places];            // whether all packets of its picture in front of it are there
+        private readonly SortedSet<long> _holes = new();
+        private long _first = -1, _newest = -1;
+        private bool _begun;
+
+        /// <summary>What comes behind a missing packet waits in the buffer until the repair is there. With H.264 a packet whose place is taken empties
+        /// it, gets lost with all the others, and a key picture is asked for. What still comes of the torn picture then lies in the way 2,049
+        /// packets later.</summary>
+        private void Put(long n)
+        {
+            if (Codec == PictureCodec.Hevc) { PutHevc(n); return; }
+            if (_first < 0) _first = n;
+            else if (n < _first)
+            {
+                if (_begun) return;
+                if (_first - n >= Places / 2) Empty();
+                _first = n;
+            }
+            long there = _place[n % Places];
+            if (there == n) return;
+            if (there != 0)
+            {
+                Empty();
+                AskForKey(0);
+                return;
+            }
+            (_place[n % Places], _joined[n % Places]) = (n, false);
+            if (_newest < 0) _newest = n;
+            if (n > _newest)
+            {
+                while (_holes.Count > 0 && _holes.Min < n - 1000) _holes.Remove(_holes.Min);
+                for (long hole = Math.Max(_newest + 1, n - 999); hole < n; hole++) _holes.Add(hole);
+                _newest = n;
+            }
+            else _holes.Remove(n);
+
+            for (; _place[n % Places] == n; n++)
+            {
+                var picture = _pictureOf[n];
+                bool begins = !_pictureOf.TryGetValue(n - 1, out var before) || before != picture;
+                if (!begins && !(_place[(n - 1) % Places] == n - 1 && _joined[(n - 1) % Places])) return;
+                _joined[n % Places] = true;
+                if (!picture.Ended || n != picture.Last) continue;
+                long from = n;
+                while (_place[(from - 1) % Places] == from - 1 && _pictureOf[from - 1] == picture) from--;
+                if (!picture.Key && _holes.Count > 0 && _holes.Min <= from) return;
+                for (long m = from; m <= n; m++) _place[m % Places] = 0;
+                while (_holes.Count > 0 && _holes.Min <= n) _holes.Remove(_holes.Min);
+                picture.Together = true;
+            }
+        }
+
+        /// <summary>With H.265 a packet takes the place of an older one, and a repair that comes behind that is thrown away. No picture is put
+        /// together then before the next key picture, and nobody asks for one.</summary>
+        private void PutHevc(long n)
+        {
+            if (_place[n % Places] >= n) return;
+            (_place[n % Places], _joined[n % Places]) = (n, false);
+            for (; _place[n % Places] == n; n++)
+            {
+                var picture = _pictureOf[n];
+                bool begins = picture.Key && (!_pictureOf.TryGetValue(n - 1, out var before) || before != picture);
+                if (!begins && !(_place[(n - 1) % Places] == n - 1 && _joined[(n - 1) % Places])) return;
+                _joined[n % Places] = true;
+                if (!picture.Ended || n != picture.Last) continue;
+                long from = n;
+                while (_place[(from - 1) % Places] == from - 1 && _pictureOf[from - 1] == picture) from--;
+                if (!(picture.Together = n - from + 1 == picture.Packets)) return;
+            }
+        }
+
+        private void Empty()
+        {
+            Array.Clear(_place);
+            _holes.Clear();
+            (_first, _newest, _begun) = (-1, -1, false);
+        }
+
+        /// <summary>Nothing in front of a picture that was decoded is waited for any more.</summary>
+        private void EmptyTo(long n)
+        {
+            if (Codec == PictureCodec.Hevc || _first < 0 || _first > n) return;
+            for (int i = 0; i < Places; i++) if (_place[i] <= n) _place[i] = 0;
+            while (_holes.Count > 0 && _holes.Min <= n) _holes.Remove(_holes.Min);
+            (_first, _begun) = (n + 1, true);
         }
 
         /// <summary>Shows the next pictures that are whole, and goes on with a whole key picture when they are not.</summary>
@@ -409,14 +520,15 @@ namespace PadForge.Tests
         {
             while (_next < Pictures.Count)
             {
-                if (!Pictures[_next].IsWhole)
+                if (!Pictures[_next].Together)
                 {
-                    int key = Pictures.FindIndex(_next, p => p.Key && p.IsWhole);
+                    int key = Pictures.FindIndex(_next, p => p.Key && p.Together);
                     if (key < 0) return;
                     // A number without a picture is that of a packet which the sender gave up before it left.
                     foreach (long n in _missing.Keys.Where(n => !_pictureOf.TryGetValue(n, out var of) || of.Time < Pictures[key].Time).ToArray()) _missing.Remove(n);
                     _next = key;
                 }
+                EmptyTo(Pictures[_next].Last);
                 Pictures[_next++].Shown = _progress = _now;
             }
         }
@@ -460,14 +572,10 @@ namespace PadForge.Tests
             Ask();
             if (_next == 0) { if (_came >= 0 && _now - _keyCame > 200 * Ms) AskForKey(200); }
             else if (_now - _progress > 3 * Second && _next < Pictures.Count) AskForKey(3000);
-            if (_arrived.Count == 0) return;
+            if (_listNext > _running) return;
             var list = new List<PacketArrival>();
-            for (int left = _arrived.Count; left > 0; _listNext++)
-            {
-                bool came = _arrived.Remove(_listNext, out long time);
-                if (came) left--;
-                list.Add(new PacketArrival(_listNext, came, (uint)(time / 2500)));
-            }
+            for (; _listNext <= _running; _listNext++) list.Add(new PacketArrival((ushort)_listNext, _arrived.TryGetValue(_listNext, out long time), (uint)(time / 2500)));
+            foreach (long old in _arrived.Where(a => _now - a.Value > Second / 2).Select(a => a.Key).ToArray()) _arrived.Remove(old);
             LongestList = Math.Max(LongestList, list.Count);
             if (list.Count > 1450) return;                             // it does not fit into a datagram, and the browser sends none (rtcp_sender.cc)
             uint since = (uint)((_now - _lastReportAt) * 65536 / Second);

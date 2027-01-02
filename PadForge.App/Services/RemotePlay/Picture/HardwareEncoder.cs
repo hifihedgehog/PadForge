@@ -23,6 +23,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// with the curve of SMPTE ST 2084.</summary>
         public bool Hdr { get; init; }
 
+        /// <summary>The bytes one picture may have, where that is less than the
+        /// highest rate would give it. A browser has places for so many packets
+        /// and shows no picture that has more.</summary>
+        public int MostPicture { get; init; } = int.MaxValue;
+
         /// <summary>For the log.</summary>
         public string Format => Codec != PictureCodec.Hevc ? "H.264 " + Profile : Hdr ? "HEVC HDR" : "HEVC";
     }
@@ -194,7 +199,7 @@ namespace PadForge.Services.RemotePlay.Picture
         internal static uint Buffer(EncoderPlan plan)
         {
             double enough = plan.MostRate / PictureLines.Least((plan.Width, plan.Height), 1, plan.Codec);
-            return (uint)(plan.MostRate / 8.0 / Math.Min(plan.Fps / PictureRate.MostShares(plan.Fps), Math.Max(enough, PictureLines.Fewest)));
+            return (uint)Math.Min(plan.MostPicture, plan.MostRate / 8.0 / Math.Min(plan.Fps / PictureRate.MostShares(plan.Fps), Math.Max(enough, PictureLines.Fewest)));
         }
 
         /// <summary>The finest a picture gets. The numbers of HDR reach up to

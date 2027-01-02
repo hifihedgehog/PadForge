@@ -145,6 +145,10 @@ namespace PadForge.Services.RemotePlay.Sound
         /// <summary>The moment up to which the viewers have sound, or 0 before
         /// there was any.</summary>
         private long _until;
+        /// <summary>How far the last pause's silence reached into the sound
+        /// after it, which is less than 10 ms. Both went out, so the viewers have
+        /// that much more than the time that passed.</summary>
+        private long _tooMuch;
 
         /// <param name="open">Test seam: what opens the PC's sound.</param>
         /// <param name="openPast">Test seam: what opens the sound that a mute
@@ -309,7 +313,7 @@ namespace PadForge.Services.RemotePlay.Sound
         private void Turn()
         {
             long now = MediaClock.Now;
-            if (_opus == null) (_opus, _until, _fills, _swap, _sinceBeat) = (new RtpOpus[Enum.GetValues<SoundKind>().Length], 0, false, null, 0);
+            if (_opus == null) (_opus, _until, _tooMuch, _fills, _swap, _sinceBeat) = (new RtpOpus[Enum.GetValues<SoundKind>().Length], 0, 0, false, null, 0);
             if (_next != null)
             {
                 Close(0);
@@ -352,13 +356,15 @@ namespace PadForge.Services.RemotePlay.Sound
             {
                 _channels = _capture.Channels;
                 // After a stall some of it is from after that moment, but none is from after this one.
-                long length = Length(sound.Length / _channels), begin = Math.Max(_until, now - length);
-                (_until, _fills) = (Math.Min(begin + length, MediaClock.Now), false);
+                long length = Length(sound.Length / _channels), begin = Math.Max(_until, now - length), end = Math.Min(begin + length, MediaClock.Now);
+                if (_fills) _tooMuch = begin + length - end;
+                (_until, _fills) = (end, false);
                 Push(sound, begin);
             }
             else if (_until != 0 && now - _until >= (_fills ? Packet : Gap))
             {
-                long from = Math.Max(_until, now - MostSilence);
+                // A new pause is shorter by what the last one had too much. Otherwise each would leave the sound later on a linked PC.
+                long from = Math.Max(_fills ? _until : _until + _tooMuch, now - MostSilence);
                 int samples = (int)((now - from) * RtpOpus.SampleRate / MediaClock.Second);
                 for (int at = 0, n; at < samples; at += n)
                 {

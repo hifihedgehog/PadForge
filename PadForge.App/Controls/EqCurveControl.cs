@@ -201,6 +201,7 @@ namespace PadForge.Controls
             dc.DrawRectangle(look.Field, null, new Rect(0, 0, w, h));
 
             var labelBrush = LabelBrush;
+            double taken = double.NegativeInfinity;
             foreach (double hz in GridHz)
             {
                 double x = Math.Round(XOf(hz)) + 0.5;
@@ -208,7 +209,12 @@ namespace PadForge.Controls
                 string t = hz >= 1000 ? (hz / 1000).ToString("0.#", CultureInfo.CurrentCulture) + "k"
                                       : hz.ToString("0", CultureInfo.CurrentCulture);
                 var label = Text(t, labelBrush, LabelSize);
-                dc.DrawText(label, new Point(Math.Min(x + 3, w - label.Width - 3), h - label.Height - 1));
+                // The last label stands before its line, the curve's edge, so a
+                // narrow curve has no room for it beside the one of 10 kHz.
+                double at = Math.Min(x + 3, w - label.Width - 3);
+                if (at < taken + 4) continue;
+                dc.DrawText(label, new Point(at, h - label.Height - 1));
+                taken = at + label.Width;
             }
             for (double db = -MaxDb; db <= MaxDb; db += 12)
             {

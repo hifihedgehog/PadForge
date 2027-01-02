@@ -180,6 +180,8 @@ namespace PadForge.Services.RemotePlay.Picture
                 }
                 _capture = Begin(output, factory, info, now);
                 var light = DisplayLight.Of(output);
+                if (light != null != _inHdr)
+                    SdlDiagLog.WriteLine("REMOTE PLAY picture: " + (light is { } seen ? $"the display is in HDR, up to {seen.Brightest:0} nits" : "the display is not in HDR any more"));
                 _inHdr = light != null;
                 Hdr &= _inHdr;
                 if (light != null) Light = light.Value.Said();

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Threading;
@@ -85,6 +87,32 @@ namespace PadForge.Tests
                 host.Resources["TextFillColorTertiaryBrush"] = Brushes.Blue;
                 host.UpdateLayout();
                 Assert.True(curve.Renders > before, "the curve did not draw again on the theme's new brush");
+            });
+        }
+
+        /// <summary>The labels of the frequencies never touch. In the sound
+        /// settings of a small window the last two stood in each other, and the
+        /// last one is left out there.</summary>
+        [Theory]
+        [InlineData(600, "20 50 100 200 500 1k 2k 5k 10k 20k")]
+        [InlineData(426, "20 50 100 200 500 1k 2k 5k 10k")]
+        public void TheLabelsOfTheFrequenciesStandApart(double width, string expected)
+        {
+            Sta(() =>
+            {
+                var curve = new EqCurveControl();
+                curve.Measure(new Size(width, 190));
+                curve.Arrange(new Rect(0, 0, width, 190));
+                static IEnumerable<GlyphRunDrawing> Glyphs(Drawing drawing) => drawing switch
+                {
+                    DrawingGroup group => group.Children.SelectMany(Glyphs),
+                    GlyphRunDrawing glyphs => new[] { glyphs },
+                    _ => Array.Empty<GlyphRunDrawing>(),
+                };
+                // The lowest row, without the one of -24 dB, which the curve's edge cuts off.
+                var labels = Glyphs(VisualTreeHelper.GetDrawing(curve)).Where(g => g.Bounds.Top is > 160 and < 190).OrderBy(g => g.Bounds.Left).ToList();
+                Assert.Equal(expected, string.Join(" ", labels.Select(g => string.Concat(g.GlyphRun.Characters))));
+                Assert.All(labels.Zip(labels.Skip(1)), pair => Assert.True(pair.First.Bounds.Right + 2 < pair.Second.Bounds.Left));
             });
         }
 

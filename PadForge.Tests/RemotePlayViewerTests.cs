@@ -155,14 +155,14 @@ namespace PadForge.Tests
                 s_part = Convert.FromHexString("00000001419A2470");
             private nint _texture = gpu.Texture(640, 360, plan.Hdr ? StreamGpu.FormatP010 : StreamGpu.FormatNv12, StreamGpu.ShaderDraws);
 
-            public int Took, Closed;
+            public int Took, Closed, Rate;
             public bool Gone => Closed > 0 && !maker.Lingers(this);
             private readonly bool _hevc = plan.Codec == PictureCodec.Hevc;
             public bool OnProcessor => processor;
             public EncoderPlan Plan { get; init; } = plan;
             public string Fault { get; set; }
             public nint Next(long now) => _texture;
-            public void SetRate(int rate) { }
+            public void SetRate(int rate) => Rate = rate;
 
             public void Submit(long number, bool key, bool fresh, long now)
             {
@@ -246,6 +246,7 @@ namespace PadForge.Tests
         {
             public readonly ConcurrentQueue<byte[]> Rtp = new();
             public int MaxPacket => 1200;
+            public int Keeps { get; init; }
             public void SendRtp(byte[] packet, int length) => Rtp.Enqueue(packet[..length]);
             public void SendRtcp(byte[] packet, int length) { }
         }
@@ -1054,6 +1055,33 @@ namespace PadForge.Tests
             viewer.Wish = viewer.Wish with { Quality = RemotePlayQuality.Best, Fps = 240, H264 = viewer.Wish.H264.Value with { Rate = rate, Bits = bits } };
             rig.Until(() => maker.Shows != null);
             Assert.Equal((fps, most), (maker.Shows.Plan.Fps, maker.Shows.Plan.MostRate));
+        }
+
+        /// <summary>A browser puts no picture together that has more than 2,048
+        /// packets. So its encoder has no room for a larger one and is asked for
+        /// none, which at 24 pictures a second leaves less than half of the 800
+        /// Mbit/s that were picked. A linked PC gets all of them.</summary>
+        /// <param name="most">Bits a second that the encoder is asked for at the
+        /// most.</param>
+        [Theory]
+        [InlineData(2048, 24, 1_843_200, 353_894_400)]
+        [InlineData(2048, 60, 1_843_200, 884_736_000)]
+        [InlineData(0, 24, 8_333_333, int.MaxValue)]
+        public void APictureForABrowser_FitsIntoItsPlaces(int places, int frames, int room, int most)
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker, path: new Packets { Keeps = places });
+            viewer.Wish = StreamWish.Of(new RemotePlayView { Custom = true, Frames = frames, Kbit = 800_000 }, new LinkStreamWish(0, 1920, 1080, 240), true);
+            rig.Until(() => maker.Shows?.Plan.MostRate == 800_000_000);
+            var encoder = maker.Shows;
+            Assert.Equal((frames, room), (encoder.Plan.Fps, (int)HardwareEncoder.Buffer(encoder.Plan)));
+
+            Set(((MediaSender)Get(viewer, "_sender")).Rate, "_rate", 1e9);
+            int took = encoder.Took;
+            viewer.WantWhole();
+            rig.Until(() => encoder.Took > took);
+            Assert.InRange(encoder.Rate, Math.Min(0.99 * most, 900e6), most);
         }
 
         /// <summary>Each codec has its own limits.</summary>

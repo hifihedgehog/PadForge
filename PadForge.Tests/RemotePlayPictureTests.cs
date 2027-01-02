@@ -418,6 +418,17 @@ namespace PadForge.Tests
             Assert.InRange(HardwareEncoder.Buffer(plan), largest - 1, largest + 1);
         }
 
+        /// <summary>A browser shows no picture that has more packets than it has
+        /// places. So there is no room for one in the encoder either.</summary>
+        [Fact]
+        public void TheEncodersBuffer_HoldsNoMoreThanTheViewerDoes()
+        {
+            var plan = new EncoderPlan(7680, 4320, 60, 800_000_000, "640c", PictureCodec.Hevc);
+            Assert.InRange(HardwareEncoder.Buffer(plan), 3_333_000u, 3_334_000u);
+            Assert.Equal(1_800_000u, HardwareEncoder.Buffer(plan with { MostPicture = 1_800_000 }));
+            Assert.Equal(HardwareEncoder.Buffer(plan), HardwareEncoder.Buffer(plan with { MostPicture = 4_000_000 }));
+        }
+
         /// <summary>Who picks many lines and few bits gets fewer pictures a second
         /// than thirty, and each has more bits. The encoder has room for one of
         /// those. With less room NVIDIA's sends far more than it was asked
@@ -440,7 +451,7 @@ namespace PadForge.Tests
         /// five seconds. A faster network brings back as many at once as it has
         /// enough for, after five seconds or, with plenty, after half of them. One
         /// that carries next to nothing takes two steps down at once. An encoder that
-        /// cannot send as little as it is asked for gets fewer lines too.</summary>
+        /// cannot send as little as the network carries gets fewer lines too.</summary>
         [Fact]
         public void TheLines_FollowTheNetwork()
         {
@@ -450,7 +461,7 @@ namespace PadForge.Tests
             int After(double seconds, double rate, bool moves = true, double over = 1)
             {
                 for (long end = now + (long)(seconds * Second); now < end; now += 100 * Millisecond)
-                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 1, PictureCodec.H264), rate, moves ? rate : rate / 10, over, 60, now);
+                    lines.Look(Full, l => PictureLines.Least((l * 16 / 9, l), 1, PictureCodec.H264), rate, moves ? rate : rate / 10, over, 60, now, costs: over > 1 ? over * rate / 60 : 0);
                 return Math.Min(lines.Most, Full);
             }
             Assert.Equal(1080, After(10, 8e6));
@@ -474,6 +485,37 @@ namespace PadForge.Tests
             Assert.Equal(1080, After(1, 8e6));
 
             Assert.Equal(720, After(1.5, 8e6, over: 1.3));
+        }
+
+        /// <summary>A size begins with a key picture, which takes eight times as much
+        /// as the ones behind it. So the encoder is asked for half for some seconds
+        /// and sends more than that. What counts is what the pictures behind it take.
+        /// Where the line has 29 kbit for each, a game that takes 24 keeps its size
+        /// for a minute, and one that takes more loses it within two seconds. The
+        /// next one is 540 lines, of which the line carries twice as many, and no
+        /// smaller one.</summary>
+        [Theory]
+        [InlineData(24, 60, 60, 720)]
+        [InlineData(30, 1.9, 2.1, 540)]
+        [InlineData(40, 1.6, 1.8, 540)]
+        [InlineData(60, 1.3, 1.5, 540)]
+        public void ASize_GoesByWhatComesBehindItsKeyPicture(int kbit, double soonest, double latest, int next)
+        {
+            const int Rate = 1_738_000;
+            static double Each(int lines) => PictureLines.Least((lines * 16 / 9, lines), 1, PictureCodec.Hevc);
+            var lines = new PictureLines();
+            var sent = new PictureRate();
+            lines.Guess(1080, Each, Rate, 60, Second);
+            Assert.Equal(720, lines.Most);
+            int i = 0;
+            for (; lines.Most == 720 && i < 3600; i++)
+            {
+                long now = Second + i * Second / 60;
+                sent.CameOut(i == 0 ? 197_000 : 1000 * kbit, sent.Ask(Rate, 60, Second / 60) / 60.0, now, whole: i == 0);
+                if (i % 6 == 0) lines.Look(1080, Each, Rate, sent.Lately(now), sent.Over, 60, now, costs: sent.Fresh);
+            }
+            Assert.InRange(i / 60.0, soonest, latest);
+            Assert.Equal(next, lines.Most);
         }
 
         private static double EachH264(int lines) => PictureLines.Least((lines * 16 / 9, lines), 1, PictureCodec.H264);
@@ -570,6 +612,38 @@ namespace PadForge.Tests
             Assert.InRange(less, 0.5, 9);
             Assert.InRange(more, 0.5, 9);
             Assert.InRange(After(i => (i % 2 == 0 ? 1.2 : 0.8) * times * told), 0.5, less + more);
+        }
+
+        /// <summary>The size at the start is a guess for a game, and a page of text
+        /// takes far less. So the first one after it comes the sooner the more the
+        /// line has for it, after 0.6 seconds at best. That holds only where the line
+        /// has enough for all lines, and for no size that was given up
+        /// later.</summary>
+        /// <param name="times">What the line carries, as a multiple of what all
+        /// lines take.</param>
+        [Theory]
+        [InlineData(20, 0.6, 0.9)]
+        [InlineData(1.25, 1, 1.3)]                                                    // 540 lines take a quarter of that
+        [InlineData(0.9, 2.5, 2.8)]
+        public void TheFirstSizeAfterTheGuess_ComesSooner(double times, double soonest, double latest)
+        {
+            const double Rate = 1_000_000;
+            var lines = new PictureLines();
+            long now = Second;
+            double UntilMore(double part)
+            {
+                long since = now;
+                for (int had = lines.Most; lines.Most == had && now < since + 60 * Second;) lines.Look(1080, EachH264, Rate, Rate / 10, 1, 17, now += 100 * Millisecond, part);
+                return (now - since) / (double)Second;
+            }
+            lines.Guess(1080, EachH264, Rate, 60, now);
+            Assert.Equal(360, lines.Most);
+            Assert.InRange(UntilMore(Rate / 1.1 / times / EachH264(1080) / 17), soonest, latest);
+            Assert.Equal(int.MaxValue, lines.Most);
+
+            for (long end = now + 20 * Second; now < end;) lines.Look(1080, EachH264, Rate, Rate, 1, 60, now += 100 * Millisecond);
+            Assert.Equal(360, lines.Most);
+            Assert.InRange(UntilMore(0.01), 2.5, 2.8);
         }
 
         /// <summary>A game draws its menu again and again although it stands still.
@@ -715,6 +789,24 @@ namespace PadForge.Tests
             Assert.False(lines.WaitsForTheWay(way, Second + 301 * Millisecond));
             Follow(Second + 301 * Millisecond);
             Assert.Equal(int.MaxValue, lines.Most);
+        }
+
+        /// <summary>A first picture of a few KB goes again to show how fast the way
+        /// is. That leaves less for the next one and tells nothing yet, so the size
+        /// stays until the report is here.</summary>
+        [Fact]
+        public void AFirstPictureThatGoesAgain_ChangesNoSize()
+        {
+            var way = new RateControl(50_000_000, RateControl.FirstRate);
+            way.Expect(300 * Millisecond);
+            var lines = new PictureLines();
+            void Follow(long at) => lines.Follow(way, 1080, n => PictureLines.Least((n * 16 / 9, n), 1, PictureCodec.Hevc), 60, null, new ScreenMotion(), at);
+            Follow(Second);
+            Assert.Equal(720, lines.Most);
+            lines.Went(Second);
+            for (ushort i = 0; i < 12; i++) way.OnSent(i, 1200, i >= 6, Second + i);
+            Follow(Second + 20 * Millisecond);
+            Assert.Equal(720, lines.Most);
         }
 
         /// <summary>A picture that comes late because few of them are made has all

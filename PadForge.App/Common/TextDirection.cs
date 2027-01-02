@@ -31,8 +31,9 @@ namespace PadForge.Common
     /// and Padding only, never the text.</para>
     ///
     /// <para>Text that mixes right-to-left letters with Latin bracketed
-    /// stretches keeps the window's direction and gets those stretches as
-    /// left-to-right Runs, as <see cref="BidiText"/> builds them. New Inlines
+    /// stretches, or with a name that begins with a number, keeps the window's
+    /// direction and gets those stretches as left-to-right Runs, as
+    /// <see cref="BidiText"/> builds them. New Inlines
     /// cost a TextBlock the binding on its Text: WPF dropped it once the block
     /// had been laid out, and the next value never arrived. So before it
     /// builds Runs, this class takes the text over. It copies the text's
@@ -130,10 +131,11 @@ namespace PadForge.Common
         /// switch from a right-to-left language, and text Apply would leave
         /// as it is. Apply flips text with no right-to-left letter that has a
         /// letter or a number sign and that the window's direction draws
-        /// differently, and takes over right-to-left text with a bracket.
+        /// differently, and takes over right-to-left text with a bracket or
+        /// with a name that begins with a number.
         /// So no letter and no number sign, letters with no bracket that the
         /// window's direction draws as they are, in a block that does not
-        /// trim, and right-to-left letters with no bracket cost nothing. A
+        /// trim, and right-to-left letters with neither cost nothing. A
         /// block this class changed is always looked at again.</summary>
         private static bool Interesting(TextBlock block, string text)
         {
@@ -146,7 +148,7 @@ namespace PadForge.Common
                 if (IsRightToLeftLetter(c)) rightToLeft = true;
                 else if (char.IsLetter(c)) leftToRight = true;
             }
-            if (rightToLeft) return text.IndexOfAny(Brackets) >= 0;
+            if (rightToLeft) return text.IndexOfAny(Brackets) >= 0 || BidiText.HoldsNumberedName(text);
             return (leftToRight || HasNumberSign(text)) && NeedsLeftToRight(block, text);
         }
 

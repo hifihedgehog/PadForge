@@ -16,9 +16,9 @@ namespace PadForge.Tests
     /// </summary>
     public class RemotePlayPoorNetworkTests
     {
-        private static PoorNetwork[] Watch(bool pc, Action<PoorNetwork> network, double seconds = 45, bool numberedSound = true)
+        private static PoorNetwork[] Watch(bool pc, Action<PoorNetwork> network, double seconds = 45, bool numberedSound = true, int dice = 3)
         {
-            var runs = Enumerable.Range(1, 3).Select(seed => new PoorNetwork(seed, numberedSound) { IsPc = pc }).ToArray();
+            var runs = Enumerable.Range(1, dice).Select(seed => new PoorNetwork(seed, numberedSound) { IsPc = pc }).ToArray();
             Parallel.ForEach(runs, run => { network(run); run.Run(seconds); });
             return runs;
         }
@@ -72,6 +72,20 @@ namespace PadForge.Tests
             Assert.InRange(Mid(runs.Select(r => 1 - r.Sounds.Count / (double)r.SoundsSent)), 0, 0.03);
         }
 
+        /// <summary>NVIDIA's encoder for HEVC makes about 24 kbit of each picture of
+        /// a game at 720 lines, and 200 of a key picture, however little it is asked
+        /// for. This line carries sixty of them a second. So the game keeps that size
+        /// for a minute once it has it, whatever the dice.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AGameThatTheLineCarries_KeepsItsSize(bool pc)
+        {
+            var runs = Watch(pc, n => (n.Codec, n.Dear, n.Kbit, n.Trip, n.Jitter, n.Loss, n.Buffer) = (PictureCodec.Hevc, (0.026, 0.215), _ => 5000, 120, 10, 0.01, 256_000), 65, dice: 12);
+            foreach (var run in runs)
+                Assert.Equal([720], run.Pictures.Where(p => p.Time - run.Pictures[0].Time > 5 * MediaClock.Second).Select(p => p.Lines).Distinct());
+        }
+
         /// <summary>A desktop in which a line of text grows has its full size within
         /// a few seconds on a thin line too, or the largest one whose key picture the
         /// line carries in about a second. Then it stays. Once nothing changes any
@@ -94,6 +108,22 @@ namespace PadForge.Tests
             Assert.InRange(Mid(runs.Select(r => r.From(15).Longest)), 0, 50_000);
         }
 
+        /// <summary>A page of text begins with the lines that the network would carry
+        /// of a game. It has all of them within three seconds, and stays
+        /// so.</summary>
+        [Theory]
+        [InlineData(false, 5000, 120, 0.01)]
+        [InlineData(true, 5000, 120, 0.01)]
+        [InlineData(false, 2000, 80, 0.02)]
+        [InlineData(true, 2000, 80, 0.02)]
+        [InlineData(false, 1000, 20, 0)]
+        [InlineData(true, 1000, 20, 0)]
+        public void APageOfText_HasAllItsLinesSoon(bool pc, double kbit, double trip, double loss)
+        {
+            var runs = Watch(pc, n => (n.Kbit, n.Trip, n.Jitter, n.Loss, n.Buffer, n.New) = (_ => kbit, trip, 10, loss, 128_000, _ => 0.01), 15);
+            Assert.InRange(Mid(runs.Select(r => (r.Pictures.Last(p => p.Lines < 1080).Time - r.Pictures[0].Time) / (double)MediaClock.Second)), 0, 3);
+        }
+
         /// <summary>A page that somebody scrolls for a moment now and then keeps its
         /// size too. A smaller one would make all of it coarse again, and the way
         /// back costs a whole picture.</summary>
@@ -108,6 +138,30 @@ namespace PadForge.Tests
             var after = runs.Select(r => r.Pictures.Where(p => p.Time - r.Pictures[0].Time > 15 * MediaClock.Second).Select(p => p.Lines).ToList()).ToArray();
             Assert.InRange(Mid(after.Select(sizes => (double)sizes.Zip(sizes.Skip(1)).Count(p => p.First != p.Second))), 0, 2);
             Assert.InRange(Mid(after.Select(sizes => (double)sizes.Order().ElementAt(sizes.Count / 2))), least, 1080);
+        }
+
+        /// <summary>What NVIDIA's encoder for HEVC made of a page in which a line of
+        /// text grows, in kbit, for each picture behind the key picture at 1006
+        /// lines. Until the page is sharp most are far larger than what was asked
+        /// for. Each new line brings the last 17 again.</summary>
+        private static readonly double[] s_textPage =
+        [
+            42.0, 17.7, 28.1, 1.9, 0.6, 0.6, 0.6, 0.6, 2.2, 12.7, 41.3, 19.4, 4.9, 1.8, 0.8, 0.9, 2.4, 26.0, 6.7, 35.5, 7.2, 39.4, 8.6, 40.7, 7.9, 0.7, 0.6, 0.6, 1.1, 0.7,
+            1.3, 3.3, 38.1, 10.7, 44.8, 11.5, 42.6, 12.9, 43.9, 11.8, 48.6, 15.8, 48.8, 15.8, 4.7, 1.6, 0.7,
+            0.8, 54.7, 11.5, 5.7, 2.7, 1.6, 1.0, 0.6, 0.8, 0.8, 1.0, 0.8, 0.8, 0.8, 0.7, 0.8, 0.5,
+        ];
+
+        /// <summary>A page of text that gets sharp stays at its size, also where
+        /// packets get lost and each of them goes twice. The copies of a large
+        /// picture are no sign of a slower line.</summary>
+        [Theory]
+        [InlineData(300, 100, 0)]
+        [InlineData(500, 300, 0.02)]
+        public void APageThatGetsSharp_KeepsItsSize(double kbit, double trip, double loss)
+        {
+            var runs = Watch(true, n => (n.Kbit, n.Trip, n.Jitter, n.Loss, n.Codec, n.New, n.Made) = (_ => kbit, trip, 20, loss, PictureCodec.Hevc, _ => 0.01, s_textPage));
+            Assert.Equal(1080, Mid(runs.Select(r => (double)r.Pictures[^1].Lines)));
+            Assert.InRange(Mid(runs.Select(r => (double)r.Pictures.Zip(r.Pictures.Skip(1)).Count(p => p.First.Lines != p.Second.Lines))), 1, 2);
         }
 
         /// <summary>A display may say that next to nothing of it is new while all of
@@ -220,6 +274,43 @@ namespace PadForge.Tests
             Assert.InRange(Mid(seen.Select(s => s.Delay.Half)), 0, late);
         }
 
+        private static PoorNetwork.Seen[] WatchIn8K(bool hevc, int mbit, double trip, double loss, double late = 0)
+            => Watch(false, n => (n.Codec, n.Width, n.Height, n.Picked, n.Kbit, n.Buffer, n.Trip, n.Loss, n.Late, n.LateMs) =
+                (hevc ? PictureCodec.Hevc : PictureCodec.H264, 7680, 4320, (0, 120, mbit * 1_000_000), _ => 940_000, 4_000_000, trip, loss, late, 3), 11).Select(r => r.From()).ToArray();
+
+        /// <summary>A browser has places for 2,048 packets behind one that is
+        /// missing. At 400 Mbit/s so many come within 50 ms, and once they have, no
+        /// picture is whole before the next key picture. So a line that loses a
+        /// packet now and then gets no more than there is room for until each repair
+        /// is in, and the picture keeps moving.</summary>
+        /// <param name="mbit">What was picked. The line carries 940.</param>
+        [Theory]
+        [InlineData(false, 400, 50, 0.0005)]
+        [InlineData(true, 400, 50, 0.0005)]
+        [InlineData(false, 400, 20, 0.005)]
+        [InlineData(true, 400, 50, 0.02)]
+        [InlineData(false, 800, 30, 0.0002)]
+        public void AFastLineThatLosesAFewPackets_KeepsMovingInABrowser(bool hevc, int mbit, double trip, double loss)
+        {
+            var seen = WatchIn8K(hevc, mbit, trip, loss);
+            Assert.InRange(Mid(seen.Select(s => s.Often)), 60, 125);
+            Assert.InRange(Mid(seen.Select(s => s.Longest)), 0, 200);
+        }
+
+        /// <summary>Without loss a browser has all of it, also where packets come
+        /// behind some that left after them. Those are no lost ones, so none goes
+        /// twice for them on a far way.</summary>
+        [Theory]
+        [InlineData(400, 50, 0)]
+        [InlineData(400, 50, 0.05)]
+        [InlineData(200, 100, 0.05)]
+        public void AFastLineWithoutLoss_IsUsedInABrowser(int mbit, double trip, double late)
+        {
+            var seen = WatchIn8K(true, mbit, trip, 0, late);
+            Assert.InRange(Mid(seen.Select(s => s.Kbit)), 950 * mbit, 1100 * mbit);
+            Assert.InRange(Mid(seen.Select(s => s.Often)), 115, 125);
+        }
+
         /// <summary>One packet in twenty comes behind some that left after it, as
         /// over two cables at once. The line is as fast as without that.</summary>
         [Theory]
@@ -242,6 +333,23 @@ namespace PadForge.Tests
         {
             var runs = Watch(pc, n => (n.Kbit, n.Trip, n.Jitter, n.Buffer) = (_ => kbit, trip, uneven, 1_000_000), 4);
             Assert.InRange(Mid(runs.Select(r => r.Rates.FindIndex(rate => rate > 40_000_000) / 10.0)), 0.3, 1.3);
+        }
+
+        /// <summary>A phone's Wi-Fi sleeps between two packets, and a busy PC answers
+        /// late, so a near way can look like a far one in the handshake. The first
+        /// report shows that it is none, and then the picture has all its
+        /// lines.</summary>
+        [Theory]
+        [InlineData(false, 940_000, 1, 0)]
+        [InlineData(true, 940_000, 1, 0)]
+        [InlineData(false, 60_000, 4, 0.01)]
+        [InlineData(true, 60_000, 4, 0.01)]
+        [InlineData(false, 12_000, 20, 0)]
+        [InlineData(true, 12_000, 20, 0)]
+        public void AHomeNetworkThatAnsweredLateAtFirst_HasAllItsLinesSoon(bool pc, double kbit, double trip, double loss)
+        {
+            var runs = Watch(pc, n => (n.Kbit, n.Trip, n.Jitter, n.Loss, n.Buffer, n.FirstTrip) = (_ => kbit, trip, 1, loss, 1_000_000, 150), 8);
+            Assert.InRange(Mid(runs.Select(r => (r.Pictures.Find(p => p.Lines == 1080).Time - r.Pictures[0].Time) / (double)MediaClock.Second)), 0, 0.6);
         }
 
         /// <summary>A gigabit network carries 8K at 60 pictures a second with 400

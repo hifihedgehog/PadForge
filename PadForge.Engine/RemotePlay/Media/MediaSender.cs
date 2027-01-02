@@ -54,11 +54,12 @@ public sealed class MediaSender : IDisposable
     private readonly byte[] _packet;
     private readonly Queue<(long Due, ushort Sequence)> _copies = new();
     private readonly Queue<(long Due, byte[] Packet)> _soundCopies = new();
-    private long _nextReport, _lastKeyFrame = long.MinValue / 2, _roundTrip, _fullSince;
+    private long _nextReport, _lastKeyFrame = long.MinValue / 2, _lastAsked = long.MinValue / 2, _roundTrip, _fullSince;
     private uint _audioTimestamp;
     private int _told;
-    private ushort _running, _firstPacket;
+    private ushort _running, _firstPacket, _pictureFrom, _newest;
     private int _numbered, _unnumbered;                                // since the last report, and since the last number
+    private long _sinceKey;                                            // packets of the picture that left since the last key picture was asked for
     private bool _audioRuns, _started, _hears, _thinForNow, _pictureGoesOn;
     private SoundKind _thin = SoundKind.Thin;
     /// <summary>The most channels that the viewer plays, and how many the PC's sound has.</summary>
@@ -75,6 +76,9 @@ public sealed class MediaSender : IDisposable
     /// <summary>Seconds for which a new picture would only wait, here or in a long queue on the way.</summary>
     public double Waiting => _line.Seconds + Rate.Drains(Clock());
 
+    /// <summary>Bytes that one encoded picture may have at the most.</summary>
+    public int MostPicture => Rate.MostPicture(Clock());
+
     /// <summary>How the sound goes there now.</summary>
     public SoundKind Sound { get; private set; }
 
@@ -84,6 +88,7 @@ public sealed class MediaSender : IDisposable
         _plan = plan;
         Rate = rate;
         Rate.Sound = 0;                                                // until somebody hears it
+        Rate.Keeps = path.Keeps;
         _packet = new byte[path.MaxPacket + IRtpPath.Tail];
         _line = new PacketLine(rate, _packet.Length, Leave);
         _video = new RtpStream(plan.VideoSsrc, 90000, plan.VideoExtensions);
@@ -287,19 +292,23 @@ public sealed class MediaSender : IDisposable
         lock (_gate)
         {
             long now = Clock();
+            bool picture = stream == _video, first = picture && !_pictureGoesOn, last = picture && (packet[1] & 0x80) != 0;
+            if (picture) _pictureGoesOn = !last;
             // Firefox takes the number on the picture alone. A packet without it is never reported, so it does not count.
             if (stream.Numbered)
             {
-                ushort? number = GetsNumber(stream == _video, (packet[1] & 0x80) != 0) ? _running++ : null;
+                ushort? number = GetsNumber(first || last) ? _running++ : null;
                 stream.Number(packet, number);
                 Rate.OnSent(number, length, stream == _repair, now);
             }
-            if (stream == _video)
+            if (picture)
             {
-                ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(2));
-                _history.Keep(packet.AsSpan(0, length), now, _roundTrip);
-                if (Rate.Copies && !once && RepairOf(packet) >= 0) _copies.Enqueue((now + CopyAfter, sequence));
-                if (_told < Telling) Tell(sequence, length, (packet[1] & 0x80) != 0);
+                _sinceKey++;
+                _newest = BinaryPrimitives.ReadUInt16BigEndian(packet.AsSpan(2));
+                if (first) _pictureFrom = _newest;
+                _history.Keep(packet.AsSpan(0, length), now, _roundTrip, _pictureFrom);
+                if (Rate.Copies && !once && RepairOf(packet) >= 0) _copies.Enqueue((now + CopyAfter, _newest));
+                if (_told < Telling) Tell(_newest, length, last);
             }
             else if (stream == _repair) _history.Went(RtpStream.Repaired(packet), now);
             else if (SoundGoesTwice) _soundCopies.Enqueue((now + SoundCopyAfter, packet.AsSpan(0, length).ToArray()));
@@ -310,10 +319,9 @@ public sealed class MediaSender : IDisposable
     /// <summary>Whether the receiver is to report this packet. Where its reports are short, a packet stands for those without a number in front of
     /// it. The first one of a picture always has its own, because it tells of a queue, and so has the last one, and each of the few that find out
     /// whether the way there is open again.</summary>
-    private bool GetsNumber(bool picture, bool last)
+    /// <param name="edge">It is the first or the last one of a picture.</param>
+    private bool GetsNumber(bool edge)
     {
-        bool edge = picture && (last || !_pictureGoesOn);
-        if (picture) _pictureGoesOn = !last;
         if (_path.ReportsAreShort && !edge && !Rate.Unheard && ++_unnumbered < 1 << Math.Min(_numbered / Numbers, 12)) return false;
         _unnumbered = 0;
         _numbered++;
@@ -348,29 +356,60 @@ public sealed class MediaSender : IDisposable
             Rate.OnArrivals(said.Arrivals, now);
             _wait.Wake();                                              // the line may go faster now
         }
-        foreach (var (ssrc, sequence) in said.Lost) if (ssrc == _plan.VideoSsrc) Resend(sequence, now);
+        bool past = false;
+        foreach (var (ssrc, sequence) in said.Lost) if (ssrc == _plan.VideoSsrc) past |= Resend(sequence, now);
         if (said.Lost.Count > 0)
         {
+            _lastAsked = now;
             if (_line.SecondsAgain > MostRepairs) Restart(now);
             _wait.Wake();
         }
-        if (said.KeyFrame && now - _lastKeyFrame >= KeyFrameInterval)
-        {
-            _lastKeyFrame = now;
-            KeyFrameWanted?.Invoke();
-        }
+        if (past || said.KeyFrame) Renew(past, now);
         foreach (var (receiver, clock) in said.Clocks)
             lock (_gate) _path.SendRtcp(_packet, RtcpWriter.ClockEcho(_packet, _plan.VideoSsrc, receiver, clock));
     }
 
-    private void Resend(ushort sequence, long now)
+    /// <summary>The viewer needs a key picture. A browser asks for one of H.264 when what came behind a missing packet has taken all its places.
+    /// With H.265 it does so after three seconds without a picture (libwebrtc video/video_receive_stream2.h, kMaxWaitForFrame).</summary>
+    /// <param name="past">It did not ask. But what it did ask for would come too late.</param>
+    private void Renew(bool past, long now)
+    {
+        long since = now - _lastKeyFrame;
+        if (_path.Keeps > 0)
+        {
+            lock (_gate)
+            {
+                long trip = Rate.LeastTrip, late = since - trip;
+                if (_sinceKey > _path.Keeps / 2 && (past || now - _lastAsked < MediaClock.Second + trip))
+                    Rate.RanOut(now, late > 30 * MediaClock.Millisecond && late < MediaClock.Second);
+                if (since >= KeyFrameInterval)
+                {
+                    // Nothing in front of the key picture is of use any more. In a browser that has emptied its places a late repair takes one of
+                    // them, and the packet that comes for the same place empties them once more, with the key picture in them (packet_buffer.cc,
+                    // InsertPacket).
+                    _sinceKey = 0;
+                    _history.Clear();
+                }
+            }
+        }
+        if (since < KeyFrameInterval) return;
+        _lastKeyFrame = now;
+        KeyFrameWanted?.Invoke();
+    }
+
+    /// <summary>Sends a packet again that the receiver asked for. Returns whether none of that helps any more, because a browser has no place left
+    /// for it. Then it goes no more. One that only came late is asked for once, so the second request counts, and a key picture helps if none is on
+    /// its way already.</summary>
+    private bool Resend(ushort sequence, long now)
     {
         long least = Rate.LeastTrip;
         lock (_gate)
         {
-            if (!_history.TryTake(sequence, now, Math.Max(_roundTrip, least), out var lost, least * 3 / 4)) return;
+            if (_path.Keeps > 0 && _history.IsPast(sequence, _newest, _path.Keeps, now, out bool twice)) return twice && (ushort)(_newest - sequence) < _sinceKey;
+            if (!_history.TryTake(sequence, now, Math.Max(_roundTrip, least), out var lost, least * 3 / 4)) return false;
             // A far way that nobody knows yet may be a thin one, and most requests are for what is still on its way then.
             Repeat(sequence, lost, RepairOf(lost) >= 0 && (Rate.Copies || Rate.Guesses) ? 1 : RepairCopies, true);
+            return false;
         }
     }
 
@@ -405,6 +444,7 @@ public sealed class MediaSender : IDisposable
             _history.Clear();
             _copies.Clear();
             _pictureGoesOn = false;
+            _sinceKey = 0;
         }
         _lastKeyFrame = now;
         KeyFrameWanted?.Invoke();

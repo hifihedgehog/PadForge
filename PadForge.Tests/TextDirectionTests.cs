@@ -259,6 +259,34 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A file's name that begins with a number stays in one piece
+        /// in an Arabic line, and so does the next one the binding sends. The
+        /// window declares the language the program declares.</summary>
+        [Fact]
+        public void AFilesNameInAnArabicLineStaysInOnePiece()
+        {
+            RunSta(() =>
+            {
+                var source = new Source { Value = Before + "360_Pad-2.txt" + After };
+                var block = new TextBlock();
+                block.SetBinding(TextBlock.TextProperty, new Binding(nameof(Source.Value)) { Source = source });
+                Window window = Show(block, watch: true);
+                try
+                {
+                    window.Language = UiLanguage.Declared(System.Globalization.CultureInfo.GetCultureInfo("ar"));
+                    foreach (string name in new[] { "360_Pad-2.txt", "64 Audio U12t.txt" })
+                    {
+                        source.Value = Before + name + After;
+                        Drain(window);
+                        Assert.Equal(source.Value, Shown(block));
+                        for (int i = Before.Length; i < Before.Length + name.Length - 1; i++)
+                            Assert.True(X(block, window, i) < X(block, window, i + 1), name + " is drawn in pieces at " + (i - Before.Length));
+                    }
+                }
+                finally { window.Close(); }
+            });
+        }
+
         /// <summary>Text a data template binds is taken over: the Runs follow
         /// the item from then on.</summary>
         [Fact]
@@ -410,10 +438,11 @@ namespace PadForge.Tests
 
         /// <summary>Text the class leaves as it is posts no dispatcher work: a
         /// trimmed line of right-to-left letters only, which Apply neither
-        /// flips nor takes over, and any text once Watch is off again, as
-        /// after a switch from Arabic to English. Latin text with a bracket
-        /// and Arabic text with a bracketed stretch are still looked at, the
-        /// positive controls.</summary>
+        /// flips nor takes over, one with numbers that keep its order, and any
+        /// text once Watch is off again, as after a switch from Arabic to
+        /// English. Latin text with a bracket and Arabic text with a bracketed
+        /// stretch or with a name that begins with a number are still looked
+        /// at, the positive controls.</summary>
         [Fact]
         public void TextThisClassLeavesAlone_PostsNoWork()
         {
@@ -439,10 +468,17 @@ namespace PadForge.Tests
                 mixed.Text = Before + "(2015)";
                 Assert.True(Pending(mixed), "watched Arabic text with a bracketed stretch is not looked at");
 
+                var named = new TextBlock();
+                TextDirection.SetWatch(named, true);
+                named.Text = Before + "360_Pad-2.txt";
+                Assert.True(Pending(named), "watched Arabic text with a name that begins with a number is not looked at");
+
                 var arabic = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis };
                 TextDirection.SetWatch(arabic, true);
                 arabic.Text = "وحدة تحكم طويلة الاسم";
                 Assert.False(Pending(arabic), "a trimmed line of right-to-left letters posted work Apply does nothing with");
+                arabic.Text = Before + "1920 x 1080, WH-1000XM5";
+                Assert.False(Pending(arabic), "an Arabic line with numbers posted work Apply does nothing with");
                 Drain();
 
                 TextDirection.SetWatch(latin, false);

@@ -172,6 +172,65 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A file's name in an Arabic or Hebrew line, in text declared
+        /// as the program declares it. One that begins with a number lost the
+        /// number to its other side, as the plain Text beside it still does.
+        /// One that begins with a letter holds together by itself and stays
+        /// plain Text.</summary>
+        [Theory]
+        [InlineData("ar", "360_Pad-2.txt", true)]
+        [InlineData("he", "360_Pad-2.txt", true)]
+        [InlineData("ar", "64 Audio U12t ParametricEQ.txt", true)]
+        [InlineData("he", "2027-01-01 My EQ.txt", true)]
+        [InlineData("ar", "WH-1000XM5.txt", false)]
+        [InlineData("he", "DualShock 4", false)]
+        [InlineData("ar", "8BitDo Pad 2.txt", false)]
+        public void AFilesNameStaysInOnePiece(string language, string name, bool wrapped)
+        {
+            RunSta(() =>
+            {
+                string text = language == "he" ? "\u05D0\u05D1\u05D2 " + name + " \u05D3\u05D4\u05D5" : Before + name + After;
+                int at = text.IndexOf(name, StringComparison.Ordinal);
+                bool InOnePiece(TextBlock block)
+                {
+                    block.Language = UiLanguage.Declared(System.Globalization.CultureInfo.GetCultureInfo(language));
+                    Lay(block);
+                    return Enumerable.Range(at, name.Length - 1).All(i => Edge(block, i) > Edge(block, i + 1));
+                }
+
+                var plain = RightToLeft();
+                plain.Text = text;
+                Assert.Equal(!wrapped, InOnePiece(plain));
+
+                var fixedBlock = RightToLeft();
+                BidiText.SetText(fixedBlock, text);
+                Assert.True(InOnePiece(fixedBlock), name + " does not read left to right");
+                Assert.Equal(wrapped ? new[] { name } : Array.Empty<string>(), Wrapped(text));
+            });
+        }
+
+        /// <summary>What goes into a Run without a bracket: a file's name with
+        /// its spaces, or one word. Numbers keep the line's order with their
+        /// units, and so does a number in a sentence before the one that names
+        /// a file.</summary>
+        [Theory]
+        [InlineData("7.1 Surround.txt.", "7.1 Surround.txt")]
+        [InlineData("1. Bass.txt", "1. Bass.txt")]
+        [InlineData("64-bit", "64-bit")]
+        [InlineData("3\u00B0/s.", "3\u00B0/s")]
+        [InlineData("2021 Jan Schmidt\u06D4 SDL3.dll", null)]
+        [InlineData("-6.5 dB", null)]
+        [InlineData("1920 x 1080, 60 fps", null)]
+        [InlineData("50-100Hz", null)]
+        [InlineData("192.168.1.20:41700", null)]
+        [InlineData("80%", null)]
+        public void OnlyANameThatBeginsWithANumberIsWrapped(string text, string name)
+        {
+            Assert.Equal(name == null ? Array.Empty<string>() : new[] { name }, Wrapped(Before + text + After));
+            // Latin text alone is turned as a whole by TextDirection.
+            Assert.Empty(Wrapped(text));
+        }
+
         [Fact]
         public void TextWithNothingToWrapStaysPlainText()
         {

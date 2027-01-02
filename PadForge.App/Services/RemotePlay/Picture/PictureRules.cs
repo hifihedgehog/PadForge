@@ -460,6 +460,12 @@ namespace PadForge.Services.RemotePlay.Picture
         /// much.</summary>
         private const double ShortMost = 0.6, Little = 0.15, SpareMost = 5;
 
+        /// <summary>The size at the start is a guess for a game, and a page of text
+        /// takes far less. So where the line has enough for all lines, the first size
+        /// after the guess comes the sooner the more there is, up to this many times
+        /// what it takes.</summary>
+        private const double Ample = 8;
+
         /// <summary>A game's menu may stand still while the game draws it again and
         /// again. Then more lines are a try. One that was too much within ten
         /// seconds makes the wait for the next one twice as long, up to a
@@ -522,6 +528,8 @@ namespace PadForge.Services.RemotePlay.Picture
         private double _dear;
         /// <summary>It has been decided what the way may begin with.</summary>
         private bool _begun;
+        /// <summary>The size now is a guess.</summary>
+        private bool _guessed;
 
         /// <summary>The most lines now.</summary>
         public int Most { get; private set; } = int.MaxValue;
@@ -553,11 +561,13 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <param name="screen">What the display draws.</param>
         public void Follow(RateControl way, int lines, Func<int, double> each, int fps, PictureRate sent, ScreenMotion screen, long now)
         {
-            int rate = way.Target;
+            int rate = way.Steady;
             if (!_begun && (way.IsFar || way.KnowsTheWay))
             {
                 _begun = way.KnowsTheWay || _firstAt != 0 && now - _firstAt >= LongestGuess;
-                if (way.IsFar || rate < Thin) Guess(lines, each, _begun && rate >= Plenty ? int.MaxValue : rate, Math.Min(fps, 60), now);
+                // Between the first picture and the first report nothing new is known, and the rate is lower only because that picture's packets go
+                // again. The report may show a near way whose handshake alone took long. That one has all its lines from then on.
+                if (_begun || _firstAt == 0) Guess(lines, each, _begun && rate >= (way.IsFar ? Plenty : Thin) ? int.MaxValue : rate, Math.Min(fps, 60), now);
             }
             else if (now >= _next && sent != null)
             {
@@ -590,7 +600,7 @@ namespace PadForge.Services.RemotePlay.Picture
         {
             if (PickedLines) { Slow(lines, each, rate, true, fps); return; }
             int most = rate >= Enough(lines, each, fps) ? int.MaxValue : Array.Find(s_steps, s => s < lines && rate >= Enough(s, each, fps)) is > 0 and var fits ? fits : s_steps[^1];
-            if (most != Most) Turn(most);
+            if (most != Most) { Turn(most); _guessed = true; }
             Slow(Math.Min(Most, lines), each, rate, true, fps);
         }
 
@@ -618,13 +628,14 @@ namespace PadForge.Services.RemotePlay.Picture
             bool moves = lately > 0.7 * rate || now - _heldAt < HeldFor;
             if (PickedLines) { Slow(lines, each, rate, moves, fps); return; }
             // In motion the encoder sends more than it was asked for only when it has no coarser setting left. On a screen that hardly changes a
-            // picture was large because it got sharper.
+            // picture was large because it got sharper. A size begins with a key picture, and for some seconds after it the encoder is asked for
+            // less. So it counts only where the pictures behind that one take more than the line carries.
             // The display may say that less is new than there is. Then the pictures cost more than that, and what they cost is what they need.
             // One that waited for the line shows several changes and costs more as well. So it takes twice as much to tell.
             double told = Enough(present, n => part * whole(n), fps), takes = Enough(present, n => Math.Min(costs, whole(n)), fps);
             double needs = Math.Max(Math.Max(told, takes), 1), missing = 1 - rate / needs;
-            bool costly = takes > 2 * told;
-            missing = over >= 1.15 && part * fps >= Fewest ? ShortMost : missing > Little ? missing * missing : Math.Min(missing, 0);
+            bool costly = takes > 2 * told, coarsest = over >= 1.15 && part * fps >= Fewest && Enough(present, _ => costs, fps) > rate;
+            missing = coarsest ? ShortMost : missing > Little ? missing * missing : Math.Min(missing, 0);
             double Sum(double sum, bool its) => !moves ? 0 : its || missing < 0 ? Math.Max(0, sum + missing * since) : sum;
             (_short, _dear) = (Sum(_short, !costly), Sum(_dear, costly));
             _shortFor = _short == 0 ? 0 : costly ? _shortFor : _shortFor + since;
@@ -632,8 +643,9 @@ namespace PadForge.Services.RemotePlay.Picture
             if ((dear || _short > ShortMost + StillMost * (1 - part)) && Array.Find(s_steps, s => s < present) is > 0 and var fewer)
             {
                 if (_tried != 0) (_wait, _tried) = (now - _tried < TryFor ? Math.Min(2 * _wait, TryMost) : SpareMost, 0);
-                // Where the network carried not half of what that takes, it goes on to the next one at once.
-                double carried = (1 - Math.Sqrt(_short / _shortFor)) * needs;
+                // Where the network carried not half of what that takes, it goes on to the next one at once. An encoder that has no coarser setting
+                // left adds the same to the sum whatever is missing. So the sum does not tell then, and the rate does.
+                double carried = coarsest ? rate : (1 - Math.Sqrt(_short / _shortFor)) * needs;
                 if (dear) _shown = Math.Min(1, most);
                 Turn(dear ? Array.Find(s_steps, s => s < present && rate >= Enough(s, each, fps)) is > 0 and var covered ? covered : s_steps[^1]
                     : carried < 0.5 * Enough(fewer, each, fps) && Array.Find(s_steps, s => s < fewer) is > 0 and var fewest ? fewest : fewer);
@@ -643,7 +655,7 @@ namespace PadForge.Services.RemotePlay.Picture
             double has = rate / 1.1;
             int more = Math.Min(Array.FindLast(s_steps, s => s > present) is > 0 and var next ? next : lines, lines);
             double covers = has / Math.Max(Enough(more, each, fps), 1);
-            _spare = Math.Max(0, (moves ? Math.Min(_spare, SpareMost) : _spare) + since * (covers >= 1 ? Math.Min(covers, 2) : !moves ? 1 : 4 * (covers - 1)));
+            _spare = Math.Max(0, (moves ? Math.Min(_spare, SpareMost) : _spare) + since * (covers >= 1 ? Math.Min(covers, _guessed && has >= Enough(lines, each, fps) ? Ample : 2) : !moves ? 1 : 4 * (covers - 1)));
             bool Goes(int n) => (!moves || has >= Enough(n, each, fps)) && (fits == null || fits(n));
             int to = Goes(lines) ? lines : Array.Find(s_steps, s => s < lines && Goes(s));
             if (to <= present) return;
@@ -665,6 +677,6 @@ namespace PadForge.Services.RemotePlay.Picture
             else if (!double.IsInfinity(_often)) _often = 1.1 * _often < fps ? 1.1 * _often : double.PositiveInfinity;
         }
 
-        private void Turn(int most) => (Most, _short, _shortFor, _dear, _spare) = (most, 0, 0, 0, 0);
+        private void Turn(int most) => (Most, _short, _shortFor, _dear, _spare, _guessed) = (most, 0, 0, 0, 0, false);
     }
 }

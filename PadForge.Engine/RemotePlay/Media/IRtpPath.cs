@@ -16,6 +16,9 @@ public interface IRtpPath
     /// packets does not fit, and the browser sends none at all then (libwebrtc modules/rtp_rtcp/source/rtcp_sender.cc, max_packet_size_).</summary>
     bool ReportsAreShort => false;
 
+    /// <summary>How many packets the receiver keeps behind a missing one until the repair is there, or 0 where that sets no limit.</summary>
+    int Keeps => 0;
+
     /// <summary>Free bytes every packet array has behind the packet, so a carrier can protect it in place.</summary>
     public const int Tail = 32;
 

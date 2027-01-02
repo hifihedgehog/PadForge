@@ -27,6 +27,13 @@ namespace PadForge.Common
     /// changes nothing, so the Inlines need no rebuilding when the window's
     /// direction flips. Text with nothing to wrap stays plain Text.</para>
     ///
+    /// <para>A name that begins with a number goes into such a Run too.
+    /// Unicode gives a number the direction of the Latin letters before it
+    /// (rule W7), and where none stand before it the number goes its own way:
+    /// "64 Audio U12t.txt" in an Arabic or Hebrew line was drawn
+    /// "Audio U12t.txt 64". A name that begins with a letter, such as
+    /// "WH-1000XM5.txt", holds together by itself.</para>
+    ///
     /// <para>Bind these in place of Text and ToolTip. New Inlines cost a
     /// laid-out TextBlock the binding on its Text, and the next value, such
     /// as the one a language switch sends, would never arrive. A binding on
@@ -96,13 +103,17 @@ namespace PadForge.Common
         /// belongs to a parenthetical holding right-to-left text, and the
         /// paragraph draws it correctly. A piece that then holds a bracket goes
         /// into the Run, from its first left-to-right letter, digit or opening
-        /// bracket to its last letter, digit or closing bracket.</summary>
+        /// bracket to its last letter, digit or closing bracket. In text with
+        /// right-to-left letters, a name that begins with a number goes into
+        /// one without a bracket. Latin text alone is turned as a whole by
+        /// <see cref="TextDirection"/>.</summary>
         internal static List<(string Text, bool LeftToRight)> Split(string text)
         {
             var pieces = new List<(string, bool)>();
             if (string.IsNullOrEmpty(text))
                 return pieces;
 
+            bool mixed = HasRightToLeftLetter(text);
             int done = 0;
             int i = 0;
             while (i < text.Length)
@@ -137,7 +148,7 @@ namespace PadForge.Common
                 int from = start;
                 foreach (int cut in cuts)
                 {
-                    Wrap(text, from, cut - 1, pieces, ref done);
+                    Wrap(text, from, cut - 1, mixed, pieces, ref done);
                     from = cut + 1;
                 }
             }
@@ -149,8 +160,10 @@ namespace PadForge.Common
         /// <summary>Adds text[first..last] as a left-to-right piece when it
         /// holds a bracket, narrowed to its first left-to-right letter, digit
         /// or opening bracket and its last letter, digit or closing bracket,
-        /// with the text before it as a plain piece.</summary>
-        private static void Wrap(string text, int first, int last, List<(string, bool)> pieces, ref int done)
+        /// with the text before it as a plain piece. Without a bracket it adds
+        /// the name that begins with a number, if the text is
+        /// <paramref name="mixed"/> with right-to-left letters.</summary>
+        private static void Wrap(string text, int first, int last, bool mixed, List<(string, bool)> pieces, ref int done)
         {
             while (first <= last && !IsLeftToRight(text[first]) && !IsOpening(text[first]))
                 first++;
@@ -159,12 +172,104 @@ namespace PadForge.Common
             bool bracket = false;
             for (int k = first; k <= last && !bracket; k++)
                 bracket = IsOpening(text[k]);
-            if (!bracket)
+            if (!bracket && !(mixed && FindNumberedName(text, ref first, ref last)))
                 return;
             if (first > done)
                 pieces.Add((text.Substring(done, first - done), false));
             pieces.Add((text.Substring(first, last - first + 1), true));
             done = last + 1;
+        }
+
+        /// <summary>Narrows text[first..last], which holds no bracket and no
+        /// right-to-left letter, to the name in it that the line would draw
+        /// with its number on the other side. The name is a file's, spaces and
+        /// all, where the words from the first number to the next comma or full
+        /// stop end in an extension, as in "64 Audio U12t.txt". Otherwise it is
+        /// the one word with the first letter, as in "64-bit". Numbers with
+        /// their units, such as "1920 x 1080", keep the line's order. False
+        /// when there is no such name.</summary>
+        private static bool FindNumberedName(string text, ref int first, ref int last)
+        {
+            while (first <= last && !IsLeftToRight(text[first]))
+                first++;
+            int letter = first;
+            while (letter <= last && !char.IsLetter(text[letter]))
+                letter++;
+            if (letter > last || letter == first)
+                return false;
+
+            int end = letter;
+            while (end < last && !(Stops.Contains(text[end]) && char.IsWhiteSpace(text[end + 1])))
+                end++;
+            while (!IsLeftToRight(text[end]))
+                end--;
+            if (!EndsInAnExtension(text, first, end))
+            {
+                int start = end = letter;
+                while (start > first && !char.IsWhiteSpace(text[start - 1]))
+                    start--;
+                while (end < last && !char.IsWhiteSpace(text[end + 1]))
+                    end++;
+                while (!IsLeftToRight(text[start]))
+                    start++;
+                while (!IsLeftToRight(text[end]))
+                    end--;
+                first = start;
+            }
+            last = end;
+
+            // A digit right before the letter stays with it, and so does one
+            // sign between two digits, as in "7.1" and "2027-01-01".
+            for (int k = first; k < letter; k++)
+            {
+                if (!char.IsDigit(text[k])
+                    && !("+-.,:/".Contains(text[k]) && char.IsDigit(text[k - 1]) && char.IsDigit(text[k + 1])))
+                    return true;
+            }
+            return false;
+        }
+
+        // The marks that end a part of a sentence, the Arabic comma, semicolon
+        // and question mark and the Urdu full stop among them.
+        private const string Stops = ".,;:!?\u060C\u061B\u061F\u06D4";
+
+        /// <summary>Whether text[first..last] ends in a file's extension: a
+        /// point inside a word, then one to five letters and digits with a
+        /// letter among them.</summary>
+        private static bool EndsInAnExtension(string text, int first, int last)
+        {
+            bool letter = false;
+            int dot = last;
+            for (; dot > first && char.IsLetterOrDigit(text[dot]); dot--)
+                letter |= char.IsLetter(text[dot]);
+            return letter && last - dot <= 5 && dot > first && text[dot] == '.' && !char.IsWhiteSpace(text[dot - 1]);
+        }
+
+        /// <summary>True when right-to-left text without a bracket holds a name
+        /// that <see cref="Split"/> puts into a Run. It makes nothing, so text
+        /// that changes many times a second can ask.</summary>
+        internal static bool HoldsNumberedName(string text)
+        {
+            for (int i = 0; i < text.Length; i++)
+            {
+                int first = i;
+                while (i < text.Length && !IsRightToLeftLetter(text[i]))
+                    i++;
+                int last = i - 1;
+                if (last >= first && FindNumberedName(text, ref first, ref last))
+                    return true;
+            }
+            return false;
+        }
+
+        private static bool HasRightToLeftLetter(string text)
+        {
+            foreach (char c in text)
+            {
+                if (IsRightToLeftLetter(c))
+                    return true;
+            }
+            return false;
         }
 
         private static bool IsOpening(char c) => c == '(' || c == '[' || c == '{';

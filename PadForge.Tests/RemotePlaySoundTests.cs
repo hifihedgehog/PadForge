@@ -294,6 +294,69 @@ namespace PadForge.Tests
             Assert.All(loudness.Take(20).Skip(2), l => Assert.InRange(l, 0.2, 0.4));
         }
 
+        /// <summary>An output with short sounds that hands over nothing between
+        /// them. Each begins at a moment of its own, and each 10 ms come when they
+        /// are over.</summary>
+        private sealed class ShortSounds : ISoundCapture
+        {
+            /// <summary>One every 97 ms, 30 ms long.</summary>
+            private const long Every = 97 * Millisecond, Long = 30 * Millisecond, Piece = 10 * Millisecond;
+            private readonly float[] _noise = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
+            private readonly long _began = MediaClock.Now;
+            private readonly MediaWait _wait = new();
+            private long _piece;
+            internal volatile bool Closed;
+
+            internal ShortSounds()
+            {
+                var random = new Random(1);
+                foreach (ref float sample in _noise.AsSpan()) sample = random.NextSingle() - 0.5f;
+            }
+
+            public bool Changed => false;
+            public bool WithoutPadForge => false;
+            public long TakenAt { get; private set; }
+
+            public ReadOnlySpan<float> Read(int millis)
+            {
+                const long Pieces = Long / Piece;
+                long ready = _began + _piece / Pieces * Every + (_piece % Pieces + 1) * Piece, until = MediaClock.Now + millis * Millisecond;
+                _wait.Until(Math.Min(ready, until));
+                TakenAt = MediaClock.Now;
+                if (TakenAt < ready) return default;
+                _piece++;
+                return _noise;
+            }
+
+            public void Dispose()
+            {
+                Closed = true;
+                _wait.Dispose();
+            }
+        }
+
+        /// <summary>The silence of a pause reaches into the first 10 ms of the
+        /// sound after it, and both go out. So the next pause is as much shorter.
+        /// Otherwise the viewers would get more sound than the time has: 5 ms with
+        /// each short sound, and a linked PC plays all it gets.</summary>
+        [Fact]
+        public void ShortSounds_LeaveTheSoundAsLateAsItWas()
+        {
+            var ear = new ShortSounds();
+            var sound = new PcSound(() => ear);
+            using var viewer = new Viewer();
+            sound.Listen(viewer.Sender, true);
+            viewer.Hears(400);
+            sound.Listen(viewer.Sender, false);
+            Until(() => ear.Closed);
+            AssertSteady(viewer);
+            var heard = viewer.Heard;
+            // Each packet has 10 ms, so there are as many as the time has. One that came on time stands for those that a busy PC sent late.
+            long Ahead(IEnumerable<int> packets) => packets.Max(i => i * 10 * Millisecond - (heard[i].At - heard[0].At));
+            long grew = Ahead(Enumerable.Range(heard.Count - 50, 50)) - Ahead(Enumerable.Range(0, 50));
+            Assert.InRange(grew / Millisecond, -100, 15);
+        }
+
         /// <summary>The packets follow the clock, one every 10 ms. A busy PC
         /// sends some of them late and then all of them at once, so one packet
         /// that came in time stands for those before it. One that starts eight

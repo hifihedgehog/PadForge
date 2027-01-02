@@ -261,6 +261,7 @@ namespace PadForge.Services.RemotePlay.Picture
             _sender.Rate.PictureTime = 1000 / often;
             bool fresh = _pace.IsNew(looks);
             int rate = e.Rate.Ask(fresh ? _sender.Rate.Target : _sender.Rate.TargetOnce, fps, e.Number == 0 ? 0 : now - e.LastGiven, fresh ? often : Math.Min(often, PicturePace.Saving));
+            rate = (int)Math.Min(rate, 8.0 * e.Encoder.Plan.MostPicture * fps);
             e.Encoder.SetRate(rate);
             var (width, height, hdr) = (e.Encoder.Plan.Width, e.Encoder.Plan.Height, e.Encoder.Plan.Hdr);
             pictures.Paint(e.Picture, width, height, _wish.Pointer, hdr);
@@ -405,10 +406,13 @@ namespace PadForge.Services.RemotePlay.Picture
             (_lines.PickedLines, _lines.PickedOften) = (wish.Picked.Lines > 0, wish.Picked.Fps > 0);
             _lines.Follow(_sender.Rate, Math.Min(full.Width, full.Height), Each, fps, _encoding?.Rate, pictures.Motion, now);
             var (width, height) = _lines.PickedLines ? full : Size(_lines.Most);
-            return new EncoderPlan(width, height, fps, most, _profile, codec.Codec)
+            var plan = new EncoderPlan(width, height, fps, most, _profile, codec.Codec)
             {
                 Hdr = codec is { Codec: PictureCodec.Hevc, Hdr: true } && pictures.Hdr && HardwareEncoder.Takes10Bits(pictures.Gpu.Card) && !_hdrLeft.On(pictures.Gpu, now),
             };
+            // Another number makes another encoder, so it stands there only where it counts.
+            int largest = _sender.MostPicture;
+            return HardwareEncoder.Buffer(plan) > largest ? plan with { MostPicture = largest } : plan;
         }
 
         /// <summary>An encoder was on a device that has ended, or was being opened

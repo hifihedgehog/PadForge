@@ -19,11 +19,12 @@ internal sealed class SendHistory
     /// <summary>In place of the time when a packet went again: it stands in the line and has yet to go.</summary>
     private const long InLine = long.MaxValue;
 
-    private struct Slot { public byte[] Packet; public int Length; public ushort Sequence; public long Kept, Resent; }
+    private struct Slot { public byte[] Packet; public int Length; public ushort Sequence, First; public long Kept, Resent; }
 
     private Slot[] _slots = new Slot[Size];
 
-    public void Keep(ReadOnlySpan<byte> packet, long now, long roundTrip = 0)
+    /// <param name="first">The number of the first packet of its picture.</param>
+    public void Keep(ReadOnlySpan<byte> packet, long now, long roundTrip = 0, ushort first = 0)
     {
         ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(packet[2..]);
         while (SlotOf(sequence) is { Length: > 0 } old && now - old.Kept < Math.Max(Life, 2 * roundTrip) && Grow()) { }
@@ -31,7 +32,7 @@ internal sealed class SendHistory
         if (s.Packet == null || s.Packet.Length < packet.Length) s.Packet = new byte[Math.Max(packet.Length, 1500)];
         packet.CopyTo(s.Packet);
         s.Length = packet.Length;
-        s.Sequence = sequence;
+        (s.Sequence, s.First) = (sequence, first);
         s.Kept = now;
         s.Resent = 0;
     }
@@ -66,6 +67,22 @@ internal sealed class SendHistory
         bool found = s.Length > 0 && s.Sequence == sequence;
         packet = found ? s.Packet.AsSpan(0, s.Length) : default;
         return found;
+    }
+
+    /// <summary>
+    /// Whether the repair would come too late, because the receiver has places for so many packets and gives those of the torn picture to newer
+    /// ones meanwhile.
+    /// </summary>
+    /// <param name="newest">The packet that left last.</param>
+    /// <param name="twice">Whether it was asked for before. One that left so long ago that it is no longer here was.</param>
+    public bool IsPast(ushort sequence, ushort newest, int places, long now, out bool twice)
+    {
+        ref var s = ref SlotOf(sequence);
+        bool here = TryFind(sequence, out _);
+        twice = !here || s.Resent != 0;
+        if ((ushort)(newest - (here ? s.First : sequence)) < places) return false;
+        if (here) s.Resent = now;
+        return true;
     }
 
     /// <summary>Whether a request for the packet has been answered, or soon will be.</summary>

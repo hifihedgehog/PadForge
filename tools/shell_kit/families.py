@@ -234,7 +234,7 @@ FAMILIES = {
     "Xbox360": dict(dir="XBOX360", part_colors=True, trans_parts=["B?Button"], halves=["MainBody", "MotorLeft", "MotorRight"],
                     parts={**COMMON, "MainBody": halves, "MotorLeft": halves, "MotorRight": halves, "MainBody-Charger": 3, "LeftShoulderBottom": 2, "RightShoulderBottom": 2, "B1-Symbol": LA, "B2-Symbol": LB, "B3-Symbol": LX, "B4-Symbol": LY, "B?Button": 4,
                            "SpecialRing": 13, "SpecialRingLit": STRIP, "SpecialLED": MARK, "ButtonGaps": 0, "ShellSigns": 14, "BackIcon": 14, "StartIcon": 14},
-                    own={"*": "#707477", "MainBody": "#E4E5E2", "MotorLeft": "#E4E5E2", "MotorRight": "#E4E5E2", "LeftShoulderBottom": "#E4E5E2", "RightShoulderBottom": "#E4E5E2", "L1": "#E4E5E2", "R1": "#E4E5E2", "Back": "#E4E5E2", "Start": "#E4E5E2",
+                    own={"*": "#6E7371", "Joystick-*-Ring": "#5C6260", "*StickClick": "#5C6260", "DPad*": "#707572", "Shoulder-*-Trigger": "#E4E5E2", "MainBody": "#E4E5E2", "MotorLeft": "#E4E5E2", "MotorRight": "#E4E5E2", "LeftShoulderBottom": "#E4E5E2", "RightShoulderBottom": "#E4E5E2", "L1": "#E4E5E2", "R1": "#E4E5E2", "Back": "#E4E5E2", "Start": "#E4E5E2",
                          "Special": "#D2D3D3", "SpecialLED": "#6FA02C", "SpecialRing": "#1C1D1F", "SpecialRingLit": "#35D050", "ShellSigns": "#A1A29F", "BackIcon": "#A1A29F", "StartIcon": "#A1A29F", "ButtonGaps": "#1C1D1F",
                          "B1": "#5E9C08", "B2": "#DC1A0A", "B3": "#1160CC", "B4": "#F79E08", "B1-Symbol": "#A8CF50", "B2-Symbol": "#FF7E5C", "B3-Symbol": "#70AEF2", "B4-Symbol": "#FFDC5A",
                          "B1Button": "#5E9C083C", "B2Button": "#DC1A0A3C", "B3Button": "#1160CC3C", "B4Button": "#F79E083C"}),

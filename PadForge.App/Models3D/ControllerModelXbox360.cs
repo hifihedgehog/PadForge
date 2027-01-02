@@ -65,11 +65,13 @@ namespace PadForge.Models3D
             model3DGroup.Children.Add(RightShoulderBottom);
 
             // ── Materials ───────────────────────────────
-            // The shell, the bumpers and the two small buttons are one
-            // white, and the triggers, the sticks, the directional pad and
-            // the lower part of the shell are one gray.
+            // The shell, the bumpers, the triggers and the two small buttons
+            // are one white. The sticks, the directional pad and the lower
+            // part of the shell are gray, the soft sticks a little darker.
             var white = Mat("#E4E5E2");
-            var gray = Mat("#707477");
+            var gray = Mat("#6E7371");
+            var padGray = Mat("#707572");
+            var stickGray = Mat("#5C6260");
             var black = Mat("#1C1D1F");
 
             // What is sunk into the white: this view casts no shadows, so
@@ -78,8 +80,12 @@ namespace PadForge.Models3D
 
             foreach (Model3DGroup child in model3DGroup.Children)
                 Paint(child, gray);
-            foreach (var part in new[] { MainBody, LeftMotor, RightMotor, LeftShoulderBottom, RightShoulderBottom })
+            foreach (var part in new[] { MainBody, LeftMotor, RightMotor, LeftShoulderBottom, RightShoulderBottom, LeftShoulderTrigger, RightShoulderTrigger })
                 Paint(part, white);
+            foreach (var part in new[] { LeftThumb, LeftThumbRing, RightThumb, RightThumbRing })
+                Paint(part, stickGray);
+            foreach (var target in new[] { "DPadUp", "DPadDown", "DPadLeft", "DPadRight" })
+                PaintTarget(target, padGray);
             foreach (var target in new[] { "LeftShoulder", "RightShoulder", "ButtonBack", "ButtonStart" })
                 PaintTarget(target, white);
 

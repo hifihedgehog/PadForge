@@ -433,15 +433,15 @@ namespace PadForge.Tests
             LiesOn(Corners(Triangles(lit)), Triangles(Ring(model)), 0.01, 0.1);
         }
 
-        /// <summary>The bumpers are as white as the shell, and the
-        /// directional pad and the triggers are not.</summary>
+        /// <summary>The bumpers and the triggers are as white as the shell.
+        /// The directional pad and the sticks are gray.</summary>
         [Fact]
-        public void TheBumpersAreWhiteLikeTheShell()
+        public void TheBumpersAndTheTriggersAreWhiteLikeTheShell()
         {
             using var model = Load();
-            foreach (var part in new[] { model.MainBody }.Concat(model.ButtonMap["LeftShoulder"]).Concat(model.ButtonMap["RightShoulder"]))
+            foreach (var part in new[] { model.MainBody, model.LeftShoulderTrigger, model.RightShoulderTrigger }.Concat(model.ButtonMap["LeftShoulder"]).Concat(model.ButtonMap["RightShoulder"]))
                 Assert.Equal(White, ColorOf(model, part));
-            foreach (var part in model.ButtonMap["DPadUp"].Append(model.LeftShoulderTrigger).Append(model.RightShoulderTrigger))
+            foreach (var part in model.ButtonMap["DPadUp"].Append(model.LeftThumb).Append(model.LeftThumbRing).Append(model.RightThumb).Append(model.RightThumbRing))
                 Assert.True(Light(ColorOf(model, part)) < 140);
         }
 

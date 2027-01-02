@@ -8,14 +8,74 @@ from PIL import ImageDraw, ImageFont
 import hidden
 
 RING=(11.7,15.6)                                                                                # the flat top of a stick's ring, in millimeters from the stick's middle
-SEAM=((-46,19.4),(-38,18.7),(-30,17.1),(-26,15.6),(-22,13.5),(-18,11),(-14,8),(-10,5),(-6,2.1),(-2,-0.4),(2,-2.8),(6,-4.8),(10,-6.1),(12,-6.3),(34,-6.3))      # the seam of a grip: how far back it runs at which height
+SEAM=((0,-6.3),(98,-6.3),(105,-6.0),(109.4,-4.9),(117.5,-0.5),(125,4.75),(133,10.1),(138,13.3),(143,15.9),(148,18.0),(152.5,19.4),(157,20.2),(161,20.5),(171,21.0),(180,21.0),
+      (193.75,20.25),(201,18.75),(208.75,15.0),(213.75,12.1),(220,8.6),(225.6,6.05),(232.5,4.1),(240,1.1),(247.5,-1.4),(255.5,-3.6),(262,-5.25),(269.5,-5.5))      # the seam between the two halves of the body: how far back it runs, by the millimeters along the outline from the middle of the upper edge, the same to both sides
 SMUDGE=(1335,95,1366,137)                                                                       # a dark piece of the atlas in the corner between the digit 4 and the shoulder
 
 
-def sides(reg,body,pos,nor):
-    """Front and back parted in the seam, texel by texel. What clearly looks to the front or to the back belongs there."""
-    at=np.array(SEAM,float); X,Y,Z=pos[:,:,0],pos[:,:,1],pos[:,:,2]; ny=nor[:,:,1]/np.maximum(np.linalg.norm(nor,axis=2),1e-6); grip=np.clip((np.abs(X)-37)/6,0,1); h=-6.3*(1-grip)+np.interp(Z,at[:,0],at[:,1])*grip
-    out=reg.copy(); k=body&((reg==1)|(reg==2)); out[k]=np.where(ny<-0.72,1,np.where(ny>0.72,2,np.where(Y>h,2,1)))[k]; return out
+class Outline:
+    """The body's outline seen from the front. Gives for places on the model how far along it they lie, from the middle of the upper edge to the right, and how far from it."""
+    Q=12.77                                                                                     # pixels to a millimeter
+    def __init__(self,m):
+        from scipy.spatial import cKDTree
+        v=m.v.reshape(-1,3); self.lo,self.hi=v.min(0),v.max(0); im=np.zeros((int((self.hi[2]-self.lo[2])*self.Q)+9,int((self.hi[0]-self.lo[0])*self.Q)+9),np.uint8)
+        for t in np.round(self.px(m.v)*16).astype(np.int32): cv2.fillConvexPoly(im,t,255,shift=4)
+        c=max(cv2.findContours(im,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0].astype(np.float64); d=np.r_[0,np.cumsum(np.hypot(*np.diff(np.r_[c,c[:1]],axis=0).T))]/self.Q
+        top=self.px(np.array([[0,0,self.hi[2]]]))[0]; self.length=d[-1]; self.s=(d[:-1]-d[:-1][np.argmin(np.hypot(c[:,0]-top[0],c[:,1]-top[1]))])%d[-1]; self.tree=cKDTree(c)
+    def px(self,p): return np.stack([(p[...,0]-self.lo[0])*self.Q+4,(self.hi[2]-p[...,2])*self.Q+4],-1)
+    def at(self,p): d,i=self.tree.query(self.px(p)); return self.s[i],d/self.Q
+
+
+def twice(m,N):
+    """Texels that two places of the body share: rows, columns, and of each texel the lower one of its two places"""
+    o=[]; u=m.uv.astype(np.float64)*N
+    for turn in (1,-1):
+        f=np.full((N,N),-1,np.int32); b=np.zeros((N,N,2),np.float32); raster_uv(u[::turn,:,0].copy(),u[::turn,:,1].copy(),f,b,N,N); o.append(interp(m.v[::turn],f,b)); cov=f>=0
+    y,x=np.nonzero(cov&(np.linalg.norm(o[0]-o[1],axis=2)>3)); a,b=o[0][y,x],o[1][y,x]; return y,x,np.where((a[:,2]<b[:,2])[:,None],a,b)
+
+
+def seam(reg,det,m,body,pos,nor):
+    """Parts front and back in the seam, texel by texel, and repairs the light map along it.
+    The table says about where the seam runs, and the thin dark line that the atlas has there gives the exact place. Where the line fades it is drawn on.
+    Below each stick the atlas has a dark ragged streak and two dark wedges, which no real controller has: the shade beside them goes on through them."""
+    o=Outline(m); at=np.array(SEAM,float); y,x=np.nonzero(body&((reg==1)|(reg==2))); p=pos[y,x]; flat=np.abs(nor[y,x,1]); s,d=o.at(p); P=o.length; light=det[y,x]
+    # the walls unrolled along the outline, four pixels to a millimeter, and the dark line in them
+    S=4; w=int(P*S)+1; k=(d<5)&(flat<0.86); r=np.round((p[:,1]+22)*S).astype(int); k&=(r>=0)&(r<54*S); I=np.zeros((54*S,w),np.float32); C=I.copy(); i=np.round(s*S).astype(int)%w; np.add.at(I,(r[k],i[k]),light[k]); np.add.at(C,(r[k],i[k]),1)
+    blur=lambda a:cv2.GaussianBlur(a,(0,0),0.7); D=blur(I)/np.maximum(blur(C),1e-3); D[blur(C)<0.02]=0; fine=D-cv2.medianBlur(D.astype(np.uint8),15).astype(np.float32); t=(np.arange(w)+0.5)/S; mm=np.minimum(t,P-t); g=np.interp(mm,at[:,0],at[:,1]); line=g.copy()
+    for c in range(w):
+        a=int((g[c]+20.6)*S); q=fine[a:int((g[c]+23.4)*S)+1,c]
+        if len(q) and q.min()<-7 and not 224.8<mm[c]<232 and not 136<mm[c]<150: line[c]=-22+(a+int(q.argmin())+0.5)/S
+    e=line-g; e=cv2.medianBlur(np.r_[e[-20:],e,e[:20]].astype(np.float32)[None],5); line=g+cv2.GaussianBlur(e,(0,0),5)[0][20:-20]; back=lambda s:np.interp(s,t,line,period=P)
+    h=back(s); wall=d<6; reg=reg.copy(); det=det.copy(); reg[y,x]=np.where(np.where(wall,p[:,1]<h,reg[y,x]==1),1,2)
+    # the streaks and the wedges
+    mm=np.minimum(s,P-s); streak=wall&(np.abs(mm-242.3)<3.2)&(p[:,1]>-19.5)&(p[:,1]<4.6)&(flat<0.5)&(light<118); wedge=wall&(mm>224.6)&(mm<231.5)&(p[:,1]>-19)&(p[:,1]<9)&(flat<0.5)&(light<112); beside=np.abs(p[:,1]-h)<0.3
+    M=np.zeros(reg.shape,np.uint8); k=(streak|wedge)&~beside; M[y[k],x[k]]=1; M=cv2.dilate(M,np.ones((3,3),np.uint8)); two=np.zeros(reg.shape,bool); two[y,x]=True; M[~two]=0; M[y[beside],x[beside]]=0
+    good=(two&(M==0)).astype(np.float32); even=cv2.GaussianBlur(det*good,(0,0),9)/np.maximum(cv2.GaussianBlur(good,(0,0),9),1e-3); det=np.where(M>0,np.clip(even,112,132),det)
+    # the line goes on where the atlas lets it fade
+    along=np.max([np.clip((mm-a)/2,0,1)*np.clip((b-mm)/2,0,1) for a,b in ((2,46),(67,107),(121,164))],0); v=along*np.exp(-((p[:,1]-h)/0.19)**2)*wall*(flat<0.6); dark=128*(1-0.6*v); k=(v>0.05)&(dark<det[y,x]-2); det[y[k],x[k]]=dark[k]
+    # under the sticks the atlas has faint spots of its own light and a ragged line: there the wall becomes even, and the seam has one width
+    by=np.clip((mm-221)/4,0,1)*np.clip((0.8-flat)/0.25,0,1)*wall; r=np.clip(np.round((p[:,1]+22)*S).astype(int),0,54*S-1); i=np.round(s*S).astype(int)%w; k=(by>0)&(np.abs(p[:,1]-h)>0.7)&(det[y,x]>112); I=np.zeros((54*S,w),np.float32); C=I.copy(); np.add.at(I,(r[k],i[k]),det[y[k],x[k]]); np.add.at(C,(r[k],i[k]),1)
+    I,C=[cv2.GaussianBlur(a,(0,0),6*S) for a in (I,C)]; e=np.clip((I/np.maximum(C,1e-4))[r,i],122,132)*(1-0.6*np.exp(-((p[:,1]-h)/0.19)**2)); det[y,x]=det[y,x]*(1-by)+e*by
+    # a stick's collar has its upper and its lower wall on the same texels: the lower one is seen
+    y,x,low=twice(m,len(reg)); k=(np.hypot(np.abs(low[:,0])-23.1,low[:,2]+11.1)<20)&two[y,x]; y,x,low=y[k],x[k],low[k]; reg[y,x]=np.where(low[:,1]<back(o.at(low)[0]),1,2); near=np.abs(low[:,1]-back(o.at(low)[0]))<0.7; det[y,x]=np.clip(det[y,x],np.where(near,104,122),132)
+    # in the crease between a collar and its handle the atlas is black
+    y,x=np.nonzero(body&(reg==1)); p=pos[y,x]; k=(np.abs(np.abs(p[:,0])-39.2)<1.8)&(np.abs(p[:,1]+16.6)<3.4)&(np.abs(p[:,2]+13.8)<2.4); y,x=y[k],x[k]; det[y,x]=np.clip(det[y,x],124,132)
+    return reg,det
+
+
+def port(reg,det):
+    """The walls of the recess around the USB port and the plate with the four lamps are plastic of the shell, in the shades of Sony's pictures of a white controller from behind.
+    Only the port itself stays as the atlas has it. Places in texels, measured in the atlas."""
+    x0,y0,x1,y1=1050,84,1346,200; q=8; W,H=(x1-x0)*q,(y1-y0)*q; P=lambda *p:np.round(np.array([[(x-x0)*q,(y-y0)*q] for x,y in p])).astype(np.int32); yy,xx=np.mgrid[0:H,0:W]/q; xx+=x0; yy+=y0
+    def field(p,r): m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[P(*p)],1); return cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*int(r*q)+1,)*2)).astype(np.float32)
+    l,t,r,b=1072,139.5,1144.5,176; recess=field(((1064,124.4),(1154.6,124.4),(1156.8,140),(1151.6,186.8),(1066.4,186.8),(1061.6,140)),4.5); hole=field(((l,t),(r,t),(r,b),(l,b)),3.5); tone=np.ones((H,W),np.float32); L,T,R,B=1056,118,1162,192
+    for k,p in ((.955,((L,T),(R,T),(r,t),(l,t))),(.90,((L,T),(l,t),(l,b),(L,B))),(.975,((R,T),(r,t),(r,b),(R,B))),(1.07,((L,B),(l,b),(r,b),(R,B)))): cv2.fillPoly(tone,[P(*p)],k)
+    s=1+(cv2.GaussianBlur(tone,(0,0),1.3*q)-1)*recess; f=cv2.GaussianBlur(field(((1191,88),(1333,88),(1333,133.5),(1191,133.5)),1),(0,0),1.2*q); plate=np.ones((H,W),np.float32)
+    for k,a,c in ((.90,(1194.6,91.6),(1328.6,91.6)),(.94,(1194.4,91.6),(1192.3,136)),(.94,(1328.6,91.6),(1331.6,136))): cv2.line(plate,*[tuple(int(v) for v in e) for e in P(a,c)],k,int(1.1*q),cv2.LINE_AA)
+    for c in (1205,1243.5,1281.4,1319.6): k=(np.abs(xx-c)<6.3)&(np.abs(yy-99.9)<5.8); plate[k]=(.13+.61*np.clip(.5-(xx-c)/15+(yy-99.7)/34,0,1))[k]
+    down=lambda a:cv2.resize(a.astype(np.float32),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA); d=det[y0:y1,x0:x1]; g=reg[y0:y1,x0:x1]; f=down(f); near=down(recess)>0
+    d=d*(1-f)+128*f; d=np.where(near,128,d)*down(s)*np.where(f>0,down(plate),1); on=(g==1)|(g==2); det[y0:y1,x0:x1]=np.where(on,d,det[y0:y1,x0:x1]); g[on&(down(hole)>0.5)]=0
+    return reg,det
 
 
 def make(OUT, printed):
@@ -30,7 +90,7 @@ def make(OUT, printed):
     X,Y,Z=pos[:,:,0],pos[:,:,1],pos[:,:,2]; ax=np.abs(X)
     well=body&(reg==1)&(((np.abs(ax-46.4)<7.05)&(np.abs(Z-12.0)<18.9))|((np.abs(ax-46.4)<19.7)&(np.abs(Z-12.0)<7.0)))&(Y<-8)
     seg=np.where(body,np.where(well,3,np.where(reg==1,1,2)),0); hold=np.zeros((N,N),bool)
-    for x0,y0,x1,y1 in ((1060,124,1160,190),(496,1504,826,1726)): hold[y0:y1,x0:x1]=True      # the USB port and the label on the rear stay as they are
+    for x0,y0,x1,y1 in ((1060,124,1160,190),(496,1504,826,1726)): hold[y0:y1,x0:x1]=True      # the label on the rear stays as it is, the recess of the USB port is drawn in port()
     hold&=body
     # ---- signs: the two blue words are backsigns, the USB sign and the digits go with SONY
     clean=printed("DS3",OUT); lum=clean.astype(np.float32).sum(2); lum=cv2.medianBlur(np.clip(lum/3,0,255).astype(np.uint8),3).astype(np.float32); lum=cv2.GaussianBlur(lum,(0,0),0.7)
@@ -102,6 +162,6 @@ def make(OUT, printed):
         v=lum[t]; ref=np.percentile(v,60); det[t]=np.clip(128*lum/max(ref,1),0,136 if n.endswith("StickClick") else 200)[t]          # the stem of a stick is no lighter than its cap
     t=reg==11; det[t]=np.clip(128+(det[t]-128)*0.30,96,146)                                     # the disc of the PS button is smooth
     x0,y0,x1,y1=SMUDGE; q=np.clip(det[y0:y1,x0:x1]+.5,0,255).astype(np.uint8); m=cv2.dilate((q<100).astype(np.uint8),np.ones((3,3),np.uint8)); det[y0:y1,x0:x1]=np.where(m>0,cv2.inpaint(q,m,4,cv2.INPAINT_TELEA),det[y0:y1,x0:x1])
-    reg=sides(reg,body,pos,nor); reg[hold]=0; reg2,idx,k=widen(reg,cov); det=np.where(k,det[idx[0],idx[1]],128); det=np.where(reg2==0,128,det); reg2,det=hidden.through("DS3",reg2,det)
+    reg,det=seam(reg,det,mesh["MainBody"],body,pos,nor); reg,det=port(reg,det); hold[:200]=False; reg[hold]=0; reg2,idx,k=widen(reg,cov); det=np.where(k,det[idx[0],idx[1]],128); det=np.where(reg2==0,128,det); reg2,det=hidden.through("DS3",reg2,det)
     Image.fromarray(reg2).save(OUT+"/Regions.png",optimize=True); Image.fromarray(np.clip(det+.5,0,255).astype(np.uint8)).save(OUT+"/Detail.jpg",quality=94,optimize=True)
     print({NAMES[r]:int((reg==r).sum()) for r in np.unique(reg)})

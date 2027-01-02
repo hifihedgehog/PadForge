@@ -915,7 +915,7 @@ namespace PadForge.Tests
             Near((0xD6, 0xD8, 0xDA), texels[3 * half / 4], 0, "beside it");
             // The lower edge has no color in this shell and keeps its own.
             var lower = worn.model3DGroup.Children.OfType<Model3DGroup>().Select(On).Where(p => p != null && p != dpad && p != BodyPicture(worn)).Distinct().ToArray();
-            Assert.Contains(lower, p => Parts(Texels(p)[3 * p.PixelWidth / 8]) == (0x70, 0x74, 0x77));
+            Assert.Contains(lower, p => Parts(Texels(p)[3 * p.PixelWidth / 8]) == (0x6E, 0x73, 0x71));
             Assert.Equal(PlainColors(plain).Count(c => c.A < 255), PlainColors(worn).Count(c => c.A < 255));
             Assert.Equal(2, PlainColors(worn).Count(c => c == Rgb("#202122")));
         });

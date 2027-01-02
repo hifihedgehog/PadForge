@@ -89,7 +89,7 @@ namespace PadForge.Common
                         if (stop.IsCancellationRequested) return;
                         Volatile.Write(ref s_used, 1);
                         using var device = folder == null ? SceneDevice.Open() : null;
-                        object shared = folder == null ? Shared(family) : null;
+                        object meshes = folder == null ? Meshes(family) : null;
                         while (wanted.Count > 0 && !stop.IsCancellationRequested)
                         {
                             int looked = at();
@@ -99,7 +99,7 @@ namespace PadForge.Common
                             var picture = Kept(family, folder, choice) ?? Make(family, folder, choice);
                             if (picture != null) tell.BeginInvoke(DispatcherPriority.Background, () => choice.Picture = picture);
                         }
-                        GC.KeepAlive(shared);
+                        GC.KeepAlive(meshes);
                     }
                     finally
                     {
@@ -149,17 +149,15 @@ namespace PadForge.Common
         private static ShellDefinition FileOf(string family, ColorwayChoice choice)
             => choice.IsFile ? ShellCatalog.Usable(family, choice.Id) : null;
 
-        /// <summary>What all the pictures of a family are made from: its
-        /// meshes, which a model holds, and the maps of its atlases. Both go
-        /// with the last thing that uses them. Without a hold on them they
-        /// were read again for each picture, which took up to three quarters
-        /// of its time.</summary>
-        private static object Shared(string family)
+        /// <summary>The meshes that all the pictures of a family show, in a
+        /// model that holds them. They go with the last one that does. Without
+        /// a hold on them each picture would read them again, which makes
+        /// 180 MB of arrays for an Xbox Series controller.</summary>
+        private static object Meshes(string family)
         {
             try
             {
-                return (ControllerModelBase.Create(family, null, extraControls: true),
-                    Enum.GetValues<ShellAtlas>().Select(atlas => ShellAtlasMap.For(family, atlas)).ToArray());
+                return ControllerModelBase.Create(family, null, extraControls: true);
             }
             catch (Exception error)
             {

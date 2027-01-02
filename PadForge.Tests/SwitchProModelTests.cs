@@ -297,7 +297,7 @@ namespace PadForge.Tests
 
             // The picture is laid out as this controller's own, and not as the
             // Switch 2 Pro Controller's.
-            var own = ShellAtlasMap.For(Family, ShellAtlas.Body);
+            using var own = ShellAtlasMap.Use(Family, ShellAtlas.Body);
             Assert.Equal((own.Width, own.Height), (picture.PixelWidth, picture.PixelHeight));
             var texels = new uint[own.Width * own.Height];
             new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0).CopyPixels(texels, own.Width * 4, 0);

@@ -129,9 +129,12 @@ namespace PadForge.Tests
             {
                 bool any = false;
                 foreach (ShellAtlas atlas in Enum.GetValues<ShellAtlas>())
-                    if (ShellAtlasMap.For(family, atlas) is { } map)
-                        foreach (byte region in map.Regions.Distinct())
-                            if (region > 0) any |= real.Add(ShellRegions.Names[region]);
+                {
+                    using var map = ShellAtlasMap.Use(family, atlas);
+                    if (map == null) continue;
+                    foreach (byte region in map.Regions.ToArray().Distinct())
+                        if (region > 0) any |= real.Add(ShellRegions.Names[region]);
+                }
                 // A family whose maps are not in PadForge has no menu.
                 if (!any)
                 {
@@ -220,7 +223,8 @@ namespace PadForge.Tests
             {
                 foreach (ShellAtlas atlas in Enum.GetValues<ShellAtlas>())
                 {
-                    if (ShellAtlasMap.For(family, atlas) is not { } map || ShellComposer.Compose(shell, atlas) is not { } picture) continue;
+                    using var map = ShellAtlasMap.Use(family, atlas);
+                    if (map == null || ShellComposer.Compose(shell, atlas) is not { } picture) continue;
                     var texels = new uint[picture.PixelWidth * picture.PixelHeight];
                     new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0).CopyPixels(texels, picture.PixelWidth * 4, 0);
                     for (int i = 0; i < texels.Length; i++)

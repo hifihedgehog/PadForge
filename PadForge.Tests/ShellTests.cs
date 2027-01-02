@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Text;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
@@ -242,12 +244,12 @@ namespace PadForge.Tests
             foreach (string family in AtlasFamilies)
                 foreach (var atlas in new[] { ShellAtlas.Body, ShellAtlas.Signs, ShellAtlas.Clear, ShellAtlas.Sticks })
                 {
-                    var map = ShellAtlasMap.For(family, atlas);
+                    using var map = ShellAtlasMap.Use(family, atlas);
                     if (atlas == ShellAtlas.Body) Assert.True(map != null, family + " has no map of its body");
                     // The signs printed into the DualShock 3's body are laid
                     // over it, and have a test of their own.
                     if (map == null || ShellAtlasMap.Of(family).Printed) continue;
-                    var there = map.Regions.Distinct().Where(r => r != 0).OrderBy(r => r).ToArray();
+                    var there = map.Regions.ToArray().Distinct().Where(r => r != 0).OrderBy(r => r).ToArray();
                     Assert.NotEmpty(there);
                     Assert.All(there, r => Assert.True(r < ShellRegions.Names.Length, $"{family} {atlas} has a region {r} that has no name"));
 
@@ -262,7 +264,7 @@ namespace PadForge.Tests
                     long wrong = 0;
                     for (int i = 0; i < texels.Length; i++)
                     {
-                        uint wanted = map.Base[i];
+                        uint wanted = map.Base.Pixels[i];
                         if (ShellRegions.ColorOf(shell, map.Regions[i]) is { } color)
                             wanted = wanted & 0xFF000000 | (uint)Shaded(color.R, map.Detail[i]) << 16 | (uint)Shaded(color.G, map.Detail[i]) << 8 | (uint)Shaded(color.B, map.Detail[i]);
                         if (opaque ? (texels[i] & 0xFFFFFF) != (wanted & 0xFFFFFF) : texels[i] != wanted) wrong++;
@@ -300,14 +302,14 @@ namespace PadForge.Tests
         {
             foreach (string family in new[] { "XboxSeries", "DS4" })
             {
-                var map = ShellAtlasMap.For(family, ShellAtlas.Body);
+                using var map = ShellAtlasMap.Use(family, ShellAtlas.Body);
                 // Red grows to the right and green downward.
                 byte[] ramp = Png(256, 256, (x, y) => 0xFF000000 | (uint)x << 16 | (uint)y << 8 | 0x40);
                 var shell = Shell(family);
                 shell.Front = new ShellPicture { Bytes = ramp, On = new[] { "shell" } };
                 shell.Back = new ShellPicture { Bytes = ramp, On = new[] { "back" } };
                 var texels = Texels(ShellComposer.Compose(shell));
-                var places = map.Places;
+                var places = map.Places.As<Vector2>();
                 int looked = 0;
                 double left = 1, right = 0;
                 for (int i = 0; i < texels.Length; i += 37)
@@ -331,7 +333,7 @@ namespace PadForge.Tests
         [Fact]
         public void APictureWithClearGroundLeavesTheColorBelow_AndTheLayoutLiesOnTop()
         {
-            var map = ShellAtlasMap.For("DualSense", ShellAtlas.Body);
+            using var map = ShellAtlasMap.Use("DualSense", ShellAtlas.Body);
             var shell = Shell("DualSense", ("shell", "#204060"));
             // Half clear white over the shell's color, then the fine shading.
             shell.Front = new ShellPicture { Bytes = Png(8, 8, (_, _) => 0x80FFFFFF), On = new[] { "shell" } };
@@ -349,7 +351,7 @@ namespace PadForge.Tests
                     Near((Shaded(255 * a + 0x20 * (1 - a), map.Detail[i]), Shaded(255 * a + 0x40 * (1 - a), map.Detail[i]), Shaded(255 * a + 0x60 * (1 - a), map.Detail[i])), texels[i], 1, "the picture");
                     below++;
                 }
-                else Assert.Equal(map.Base[i] & 0xFFFFFF, texels[i] & 0xFFFFFF);
+                else Assert.Equal(map.Base.Pixels[i] & 0xFFFFFF, texels[i] & 0xFFFFFF);
             }
             Assert.True(below > 1000);
         }
@@ -362,7 +364,7 @@ namespace PadForge.Tests
         {
             var shell = Shell("XboxSeries", ("shell", "#808080"));
             shell.Front = new ShellPicture { Bytes = Png(2, 1, (x, _) => x == 0 ? 0xFFFFFFFF : 0x00000000), On = new[] { "shell" } };
-            var map = ShellAtlasMap.For("XboxSeries", ShellAtlas.Body);
+            using var map = ShellAtlasMap.Use("XboxSeries", ShellAtlas.Body);
             var texels = Texels(ShellComposer.Compose(shell));
             for (int i = 0; i < texels.Length; i += 53)
                 if (map.Regions[i] == 1) Assert.True((int)(texels[i] >> 16 & 255) >= Shaded(0x80, map.Detail[i]) - 1, "a clear texel darkened the shell");
@@ -371,7 +373,7 @@ namespace PadForge.Tests
         [Fact]
         public void SignsKeepTheirAlpha_AndAShellMayBringItsOwn()
         {
-            var map = ShellAtlasMap.For("DualSense", ShellAtlas.Signs);
+            using var map = ShellAtlasMap.Use("DualSense", ShellAtlas.Signs);
             var shell = Shell("DualSense", ("signs", "#FF0000"));
             shell.SignsBytes = Png(map.Width, map.Height, (x, y) => (uint)(x + y) % 251 << 24 | 0x00102030);
             var texels = Texels(ShellComposer.Compose(shell, ShellAtlas.Signs));
@@ -392,8 +394,8 @@ namespace PadForge.Tests
         [Fact]
         public void SignsPrintedIntoTheBodyLieOverIt()
         {
-            var body = ShellAtlasMap.For("DS3", ShellAtlas.Body);
-            var signs = ShellAtlasMap.For("DS3", ShellAtlas.Signs);
+            using var body = ShellAtlasMap.Use("DS3", ShellAtlas.Body);
+            using var signs = ShellAtlasMap.Use("DS3", ShellAtlas.Signs);
             Assert.Equal((body.Width, body.Height), (signs.Width, signs.Height));
             Assert.Null(ShellComposer.Compose(Shell("DS3"), ShellAtlas.Signs));
             var plain = Texels(ShellComposer.Compose(Shell("DS3", ("shell", "#C00000"), ("back", "#C00000"))));
@@ -401,9 +403,10 @@ namespace PadForge.Tests
             int solid = 0, colored = 0;
             for (int i = 0; i < plain.Length; i++)
             {
-                if (signs.Base[i] >> 24 != 255) continue;
+                uint sign = signs.Base.Pixels[i];
+                if (sign >> 24 != 255) continue;
                 solid++;
-                Near(Parts(signs.Base[i]), plain[i], 0, "a printed sign without a color");
+                Near(Parts(sign), plain[i], 0, "a printed sign without a color");
                 if (signs.Regions[i] is not (ShellRegions.IndexOfSigns or ShellRegions.IndexOfBackSigns)) continue;
                 Near((0, Shaded(255, signs.Detail[i]), 0), green[i], 0, "a printed sign with one");
                 colored++;
@@ -429,11 +432,125 @@ namespace PadForge.Tests
         {
             foreach (string family in AtlasFamilies)
             {
-                var map = ShellAtlasMap.For(family, ShellAtlas.Body);
+                using var map = ShellAtlasMap.Use(family, ShellAtlas.Body);
                 var texels = Texels(ShellComposer.Template(family));
                 for (int i = 0; i < texels.Length; i += 101) Assert.Equal(map.Regions[i] != 0, texels[i] >> 24 == 255);
             }
             Assert.Null(ShellComposer.Template("SteamDeck"));
+        }
+
+        // ── the room it takes ──────────────────────────────────────────
+
+        /// <summary>A front, a back and a layout picture on a body, and the
+        /// body itself. No other atlas takes more.</summary>
+        private const long RoomOfAShell = 4L * 4 * ShellComposer.PictureSide * ShellComposer.PictureSide;
+
+        /// <summary>Waits until nothing that an earlier test began has a block
+        /// any more.</summary>
+        internal static bool NoBlockIsLeft() => SpinWait.SpinUntil(() =>
+        {
+            PixelStore.Forget();
+            return PixelBlock.All == 0;
+        }, 10_000);
+
+        /// <summary>What a shell is put together from stands in blocks that go
+        /// back at once. Many shells in a row take no more room than what is
+        /// kept for the next one, and a few that are being made at that
+        /// moment.</summary>
+        [Fact]
+        public void ManyShellsInARowTakeNoMoreRoom()
+        {
+            Assert.True(NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB before");
+            const int Hands = 3;
+            var shells = ShellCatalog.For("XboxSeries").Where(s => s.LayoutBytes != null).ToList();
+            Assert.True(shells.Count > 12, shells.Count + " shells with a layout");
+            long most = 0;
+            Parallel.ForEach(shells, new ParallelOptions { MaxDegreeOfParallelism = Hands }, shell =>
+            {
+                foreach (var atlas in new[] { ShellAtlas.Body, ShellAtlas.Signs })
+                {
+                    Assert.NotNull(ShellComposer.Compose(shell, atlas));
+                    lock (shells) most = Math.Max(most, PixelBlock.All);
+                }
+            });
+            Assert.True(most <= ShellComposer.Most + Hands * RoomOfAShell, $"{most >> 20} MB");
+            Assert.InRange(PixelBlock.All, 1, ShellComposer.Most);
+            Assert.True(NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB after");
+        }
+
+        /// <summary>The list beside the 3D view, drawn as the program draws
+        /// it: the maps of its controller stay from one picture to the next,
+        /// and the one shell it is at comes on top.</summary>
+        [Fact]
+        public void TheListBesideThe3DViewTakesNoMoreRoom() => RunSta(() =>
+        {
+            Assert.True(NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB before");
+            var choices = ColorwayChoices.For("XboxSeries").Where(c => ShellCatalog.IsShell("XboxSeries", c.Id)).Take(12).ToList();
+            long most = 0;
+            bool done = false;
+            var watch = new Thread(() =>
+            {
+                for (; !Volatile.Read(ref done); Thread.Sleep(1)) most = Math.Max(most, PixelBlock.All);
+            }) { IsBackground = true };
+            watch.Start();
+            try
+            {
+                ColorwayPictures.Forget();
+                ColorwayPictures.Fill("XboxSeries", choices, () => 0, Dispatcher.CurrentDispatcher, CancellationToken.None);
+                Until(() =>
+                {
+                    Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    return choices.All(c => c.Picture != null);
+                }, "the pictures did not come");
+            }
+            finally
+            {
+                Volatile.Write(ref done, true);
+                watch.Join();
+                ColorwayPictures.Forget();
+            }
+            Assert.InRange(most, 1, ShellComposer.Most + RoomOfAShell);
+            Assert.True(NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB after");
+        });
+
+        /// <summary>All the maps of a family wait for its next shell. One that
+        /// did not fit would be read again for each.</summary>
+        [Fact]
+        public void TheMapsOfEveryFamilyAreKept()
+        {
+            foreach (string family in AtlasFamilies)
+            {
+                Assert.True(NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB before {family}");
+                var shell = Shell(family, ("shell", "#204060"));
+                shell.Front = new ShellPicture { Bytes = Png(8, 8, (_, _) => 0xFF808080), On = new[] { "shell" } };
+                foreach (var atlas in Enum.GetValues<ShellAtlas>()) ShellComposer.Compose(shell, atlas);
+                long kept = PixelBlock.All, all = 0;
+                foreach (var atlas in Enum.GetValues<ShellAtlas>())
+                {
+                    using var map = ShellAtlasMap.Use(family, atlas);
+                    all += map?.Size ?? 0;
+                }
+                Assert.Equal((family, all), (family, kept));
+                Assert.InRange(all, 1, ShellComposer.Most);
+            }
+        }
+
+        /// <summary>A model keeps its textures for as long as it is shown:
+        /// they are copies, and the blocks they were made in go
+        /// back.</summary>
+        [Fact]
+        public void APictureStaysWhenItsBlockGoes()
+        {
+            BitmapSource picture;
+            using (var block = new PixelBlock(64 * 64))
+            {
+                block.Pixels.Fill(0xFF204060);
+                picture = block.Picture(64, 64, PixelFormats.Bgra32);
+                block.Pixels.Fill(0xFFFFFFFF);
+                Assert.All(Texels(picture), texel => Assert.Equal(0xFF204060, texel));
+            }
+            Assert.True(picture.IsFrozen);
+            Assert.All(Texels(picture), texel => Assert.Equal(0xFF204060, texel));
         }
 
         /// <summary>The frame of a front and a back picture is the body's

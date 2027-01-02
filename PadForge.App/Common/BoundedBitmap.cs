@@ -126,7 +126,7 @@ namespace PadForge.Common
             }
             catch (Exception ex) when (IsOfThePicture(ex))
             {
-                made?.Free();
+                made?.Dispose();
                 return null;
             }
         }

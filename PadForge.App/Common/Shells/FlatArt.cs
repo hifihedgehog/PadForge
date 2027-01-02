@@ -155,7 +155,7 @@ namespace PadForge.Common.Shells
 
             internal override void Free()
             {
-                foreach (var block in Blocks) block.Free();
+                foreach (var block in Blocks) block.Dispose();
             }
         }
 

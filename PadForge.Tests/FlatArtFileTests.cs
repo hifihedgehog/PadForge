@@ -115,7 +115,9 @@ namespace PadForge.Tests
                 string family = ColorwayChoices.FamilyOf(folder);
                 // What lies on the atlas of the body. The DualSense Edge has
                 // its sticks on another one.
-                var body = ShellAtlasMap.For(family, ShellAtlas.Body)?.Regions.ToHashSet();
+                using var atlas = ShellAtlasMap.Use(family, ShellAtlas.Body);
+                using var atlasOfSigns = ShellAtlasMap.Use(family, ShellAtlas.Signs);
+                var body = atlas?.Regions.ToArray().ToHashSet();
                 var colors = look.GetProperty("colors").EnumerateObject().Select(c => c.Name).ToList();
                 Assert.All(colors, name => Assert.True(ShellRegions.IndexOf(name) > 0, $"{folder}: there is no region {name}"));
                 foreach (var picture in look.GetProperty("pictures").EnumerateObject())
@@ -144,7 +146,7 @@ namespace PadForge.Tests
 
                         var at = new ushort[places.PixelWidth * places.PixelHeight * 3];
                         places.CopyPixels(at, places.PixelWidth * 6, 0);
-                        var regions = ending == Maps[1] ? null : ShellAtlasMap.For(family, ending == Maps[2] ? ShellAtlas.Body : ShellAtlas.Signs);
+                        var regions = ending == Maps[1] ? null : ending == Maps[2] ? atlas : atlasOfSigns;
                         int held = 0, other = 0;
                         for (int i = 0; i < at.Length; i += 3)
                         {

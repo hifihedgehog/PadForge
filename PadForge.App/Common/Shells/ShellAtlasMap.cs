@@ -22,12 +22,12 @@ namespace PadForge.Common.Shells
     /// model. All of it comes from the files in the program: the family's
     /// base folder and the folder Shell beside it.
     ///
-    /// <para>The arrays are large, some 58 MB for a body with its places, so
-    /// a map is kept only while something uses it or until the next
-    /// collection. Two shells of a family put together one after the other
-    /// share it, as the builder does at each change of a color.</para>
+    /// <para>A map is large, 56 MB for a body with its places. So it goes
+    /// back to Windows a while after its last use (<see cref="PixelStore"/>).
+    /// Two shells of a family put together one after the other share it, as
+    /// the builder does at each change of a color.</para>
     /// </summary>
-    internal sealed class ShellAtlasMap
+    internal sealed class ShellAtlasMap : PixelStock
     {
         /// <summary>Where a family's art lies: the folder of its base look,
         /// the name of its body atlas or null for a family that has a color
@@ -97,78 +97,107 @@ namespace PadForge.Common.Shells
 
         internal int Width, Height;
         /// <summary>The family's own picture, a texel as 0xAARRGGBB.</summary>
-        internal uint[] Base;
+        internal PixelBlock Base { get; private set; }
         /// <summary>The region of each texel, by its number. The islands
         /// reach 4 texels past the triangles that use them.</summary>
-        internal byte[] Regions;
+        internal ReadOnlySpan<byte> Regions => _regions.As<byte>();
         /// <summary>The fine shading: 128 leaves a color as it is.</summary>
-        internal byte[] Detail;
+        internal ReadOnlySpan<byte> Detail => _detail.As<byte>();
 
-        private string _family;
-        private Vector2[] _places;
-        private readonly object _placesGate = new();
+        private readonly string _family;
+        private readonly ShellAtlas _atlas;
+        private readonly object _gate = new();
+        private bool _isRead;
+        private PixelBlock _regions, _detail, _places;
 
-        private static readonly Dictionary<(string, ShellAtlas), WeakReference<ShellAtlasMap>> s_maps = new();
+        private ShellAtlasMap(string family, ShellAtlas atlas) => (_family, _atlas) = (family, atlas);
 
         /// <summary>The map of a family's atlas, or null when the family has
-        /// no such atlas or no recipe for it.</summary>
-        internal static ShellAtlasMap For(string family, ShellAtlas atlas)
+        /// no such atlas or no recipe for it. The caller disposes it when it is
+        /// done with it. Who asks for one while it is read waits for
+        /// it.</summary>
+        internal static ShellAtlasMap Use(string family, ShellAtlas atlas)
         {
-            var art = Of(family);
-            if (art?.Body == null) return null;
-            lock (s_maps)
-                if (s_maps.TryGetValue((family, atlas), out var held) && held.TryGetTarget(out var kept)) return kept;
+            if (Of(family)?.Body == null) return null;
+            var map = PixelStore.Use((family, atlas), static _ => true, () => new ShellAtlasMap(family, atlas));
+            bool isThere = false;
+            try { isThere = map.Read(); }
+            finally
+            {
+                if (!isThere) map.Dispose();
+            }
+            return isThere ? map : null;
+        }
 
-            var (picture, maps) = atlas switch
+        /// <summary>Whether a family has an atlas with a recipe.</summary>
+        internal static bool Has(string family, ShellAtlas atlas)
+        {
+            using var map = Use(family, atlas);
+            return map != null;
+        }
+
+        private IEnumerable<PixelBlock> Blocks => new[] { Base, _regions, _detail, _places }.Where(block => block != null);
+
+        internal override long Size => Blocks.Sum(block => block.Size);
+
+        internal override void Free()
+        {
+            foreach (var block in Blocks) block.Dispose();
+        }
+
+        /// <summary>Reads the files, once. False when one is not
+        /// there.</summary>
+        private bool Read()
+        {
+            lock (_gate)
             {
-                ShellAtlas.Signs => ("Decal", "Decal"),
-                ShellAtlas.Clear => ("Transparent", "Trans"),
-                ShellAtlas.Sticks => ("StickModule", "Stick"),
-                _ => (art.Body, string.Empty),
-            };
-            string shell = family + ".Shell";
-            byte[] regions = Gray(ControllerModelBase.Picture(shell, maps + "Regions"), out int width, out int height);
-            byte[] detail = Gray(ControllerModelBase.Picture(shell, maps + "Detail"), out int detailWidth, out int detailHeight);
-            // Signs that are printed into the body atlas lie in its layout.
-            var own = atlas == ShellAtlas.Signs && art.Printed
-                ? ControllerModelBase.Picture(shell, "Signs") : ControllerModelBase.Picture(art.Folder, picture);
-            if (regions == null || detail == null || own == null || detailWidth != width || detailHeight != height) return null;
-            var map = new ShellAtlasMap
-            {
-                _family = family,
-                Width = width,
-                Height = height,
-                Regions = regions,
-                Detail = detail,
-                Base = Texels(own, width, height),
-            };
-            return ControllerModelBase.KeepFirst(s_maps, s_maps, (family, atlas), map);
+                if (_isRead) return Base != null;
+                var art = Of(_family);
+                var (picture, maps) = _atlas switch
+                {
+                    ShellAtlas.Signs => ("Decal", "Decal"),
+                    ShellAtlas.Clear => ("Transparent", "Trans"),
+                    ShellAtlas.Sticks => ("StickModule", "Stick"),
+                    _ => (art.Body, string.Empty),
+                };
+                string shell = _family + ".Shell";
+                _regions = Gray(ControllerModelBase.Picture(shell, maps + "Regions"), out Width, out Height);
+                // Most families have no recipe for what is see-through and for
+                // the sticks.
+                if (_regions != null)
+                {
+                    _detail = Gray(ControllerModelBase.Picture(shell, maps + "Detail"), out int detailWidth, out int detailHeight);
+                    // Signs that are printed into the body atlas lie in its
+                    // layout.
+                    var own = _atlas == ShellAtlas.Signs && art.Printed
+                        ? ControllerModelBase.Picture(shell, "Signs") : ControllerModelBase.Picture(art.Folder, picture);
+                    if (_detail != null && own != null && detailWidth == Width && detailHeight == Height) Base = Texels(own, Width, Height);
+                }
+                _isRead = true;
+                return Base != null;
+            }
         }
 
         /// <summary>A picture of one byte a texel, or null for any
         /// other.</summary>
-        private static byte[] Gray(BitmapSource picture, out int width, out int height)
+        private static PixelBlock Gray(BitmapSource picture, out int width, out int height)
         {
             width = height = 0;
             if (picture == null || picture.Format.BitsPerPixel != 8) return null;
-            width = picture.PixelWidth;
-            height = picture.PixelHeight;
-            var bytes = new byte[width * height];
-            picture.CopyPixels(bytes, width, 0);
+            (width, height) = (picture.PixelWidth, picture.PixelHeight);
+            var bytes = new PixelBlock((width * height + 3) / 4);
+            bytes.TakeAsItIs(picture);
             return bytes;
         }
 
-        /// <summary>A picture's texels at a size, as 0xAARRGGBB, scaled when
-        /// its own is another.</summary>
-        internal static uint[] Texels(BitmapSource picture, int width, int height)
+        /// <summary>A picture's texels at a size, as 0xAARRGGBB. WPF's own
+        /// scaler reads from a texel's corner and not from its middle, which
+        /// moves a picture of half the size by half a texel.</summary>
+        private static PixelBlock Texels(BitmapSource picture, int width, int height)
         {
-            int ownWidth = picture.PixelWidth, ownHeight = picture.PixelHeight;
-            if (picture.Format != PixelFormats.Bgra32) picture = new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0);
-            var texels = new uint[ownWidth * ownHeight];
-            picture.CopyPixels(texels, ownWidth * 4, 0);
-            // WPF's own scaler reads from a texel's corner and not from its
-            // middle, which moves a picture of half the size by half a texel.
-            return ownWidth == width && ownHeight == height ? texels : ShellComposer.Scaled(texels, ownWidth, ownHeight, width, height);
+            var texels = new PixelBlock(picture.PixelWidth * picture.PixelHeight);
+            texels.Take(picture);
+            return ShellComposer.Scaled(texels, picture.PixelWidth, picture.PixelHeight, width, height);
         }
 
         // ─────────────────────────────────────────────
@@ -176,19 +205,20 @@ namespace PadForge.Common.Shells
         // ─────────────────────────────────────────────
 
         /// <summary>Where each texel of the body atlas lies on the model as
-        /// one looks straight at its front: X from the left edge of the body
-        /// to the right one and Y from the top to the bottom, 0 to 1. A part
-        /// that sticks out of the body's box lies past 0 or 1. Worked out on
-        /// first use, for a shell with a front or a back picture.</summary>
-        internal Vector2[] Places
+        /// one looks straight at its front, each a Vector2: X from the left
+        /// edge of the body to the right one and Y from the top to the bottom,
+        /// 0 to 1. A part that sticks out of the body's box lies past 0 or 1.
+        /// Worked out on first use, for a shell with a front or a back
+        /// picture.</summary>
+        internal PixelBlock Places
         {
             get
             {
-                lock (_placesGate) return _places ??= ReadPlaces();
+                lock (_gate) return _places ??= ReadPlaces();
             }
         }
 
-        private Vector2[] ReadPlaces()
+        private PixelBlock ReadPlaces()
         {
             var art = Of(_family);
             // The meshes of the body atlas in the order of their file names,
@@ -228,7 +258,7 @@ namespace PadForge.Common.Shells
                 }
             var t = corners.ToArray();
 
-            var places = new Vector2[Width * Height];
+            var places = new PixelBlock(Width * Height * 2);
             var covered = new bool[Width * Height];
             // Bands of rows, each on one thread, which takes the triangles
             // in order: the first one to cover a texel is the same whatever
@@ -241,8 +271,9 @@ namespace PadForge.Common.Shells
 
         /// <summary>Gives the texels of some rows the place of the triangle
         /// their middle lies in.</summary>
-        private void Cover(double[] t, Vector2[] places, bool[] covered, int from, int to)
+        private void Cover(double[] t, PixelBlock block, bool[] covered, int from, int to)
         {
+            var places = block.As<Vector2>();
             for (int i = 0; i < t.Length; i += 12)
             {
                 double y0 = t[i + 1], y1 = t[i + 5], y2 = t[i + 9];
@@ -275,7 +306,7 @@ namespace PadForge.Common.Shells
         /// <summary>Gives a texel of an island's widened edge, which no
         /// triangle covers, the place of the nearest one that is
         /// covered.</summary>
-        private void Widen(Vector2[] places, bool[] covered)
+        private void Widen(PixelBlock block, bool[] covered)
         {
             const int reach = 5;
             var around = (from dy in Enumerable.Range(-reach, 2 * reach + 1)
@@ -285,10 +316,12 @@ namespace PadForge.Common.Shells
                           select (dx, dy)).ToArray();
             Parallel.For(0, Height, y =>
             {
+                var places = block.As<Vector2>();
+                var regions = Regions;
                 for (int x = 0; x < Width; x++)
                 {
                     int at = y * Width + x;
-                    if (covered[at] || Regions[at] == 0) continue;
+                    if (covered[at] || regions[at] == 0) continue;
                     foreach (var (dx, dy) in around)
                     {
                         int nx = x + dx, ny = y + dy;

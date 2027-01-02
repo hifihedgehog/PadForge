@@ -14,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Common.Shells;
@@ -692,6 +693,44 @@ namespace PadForge.Tests
                 Pump(dispatcher);
                 Assert.Equal("XboxSeries", menu.Family);
             }, "the colorway view test timed out");
+        }
+
+        /// <summary>Of the colorways one goes through quickly the 3D view
+        /// shows the last one. The model before it stands until then, and the
+        /// colorways that were left again do not come afterward.</summary>
+        [Fact]
+        public void The3DViewEndsOnTheLastColorwayOneGoesThrough()
+        {
+            With((folder, dispatcher) =>
+            {
+                string Mine(string name) => UserShells.Register(ColorwayTests.Write(folder, name + ".pfshell", ColorwayTests.Mine(name)), out _).Id;
+                string red = Mine("Red"), green = Mine("Green"), blue = Mine("Blue");
+                var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox, ProfileId = "xbox-series-xs" };
+                var view = new ControllerModelView();
+                view.Bind(pad);
+                var model = (ModelVisual3D)view.FindName("ModelVisual3D");
+                var plain = model.Content;
+                Assert.NotNull(plain);
+                var before = plain;
+                var appearance = typeof(ControllerModelView).GetField("_currentModelAppearance", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+                var shown = new List<object>();
+                System.ComponentModel.DependencyPropertyDescriptor.FromProperty(ModelVisual3D.ContentProperty, typeof(ModelVisual3D))
+                    .AddValueChanged(model, (_, _) =>
+                    {
+                        // It is raised for a part that moves as well.
+                        if (ReferenceEquals(model.Content, before)) return;
+                        before = model.Content;
+                        shown.Add(appearance.GetValue(view));
+                    });
+
+                foreach (string id in new[] { red, green, red, blue }) pad.SetModelAppearance("XboxSeries", id);
+                Assert.Same(plain, model.Content);
+                Until(dispatcher, () => shown.Count > 0, "no colorway came");
+                // The others were begun before these, and are done with them.
+                foreach (string id in new[] { red, green }) Assert.NotNull(ShellLook.Prepare("XboxSeries", id).Result);
+                Pump(dispatcher);
+                Assert.Equal(new object[] { blue }, shown);
+            }, "the 3D view's colorway test timed out");
         }
 
         /// <summary>The two Switch Pro Controllers have a list each, in the

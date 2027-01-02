@@ -167,13 +167,7 @@ namespace PadForge.Tests
         [Fact]
         public void ManyColorwaysInARowTakeNoMoreRoom() => With(_ =>
         {
-            // What an earlier test still draws comes to an end.
-            static bool AllGone() => SpinWait.SpinUntil(() =>
-            {
-                FlatPicture.Forget();
-                return PixelBlock.All == 0;
-            }, 10_000);
-            Assert.True(AllGone(), $"{PixelBlock.All >> 20} MB before");
+            Assert.True(ShellTests.NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB before");
             const int Hands = 3;
             string family = ColorwayChoices.FamilyOf("XBOXSERIES"), file = StagePictures.BasePath("XBOXSERIES");
             var looks = ShellCatalog.For(family).Where(s => s.LayoutBytes != null).Select(s => s.Id).ToList();
@@ -188,7 +182,7 @@ namespace PadForge.Tests
             long one = 4L * 4 * ShellComposer.PictureSide * ShellComposer.PictureSide;
             Assert.True(most <= FlatPicture.Most + Hands * one, $"{most >> 20} MB");
             Assert.InRange(PixelBlock.All, 1, FlatPicture.Most);
-            Assert.True(AllGone(), $"{PixelBlock.All >> 20} MB after");
+            Assert.True(ShellTests.NoBlockIsLeft(), $"{PixelBlock.All >> 20} MB after");
         });
 
         /// <summary>A recipe can bring a picture that turns out to be none.

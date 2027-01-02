@@ -232,9 +232,19 @@ namespace PadForge.Tests
                 var block = BoundedBitmap.BlockFromBytes(file, 200, 200, 1000, out int width, out int height);
                 Assert.Equal((what, wanted.PixelWidth, wanted.PixelHeight), (what, width, height));
                 Assert.True(block.Pixels.SequenceEqual(pixels), what);
-                block.Free();
+                block.Dispose();
                 Assert.Equal((0, 0), (block.Size, block.Pixels.Length));
             }
+
+            // With 16 bits a channel a bitmap loses some of the color of what
+            // can be seen through. The block has the file's.
+            byte[] deep = Saved(120, 90, PixelFormats.Rgba64);
+            using var stream = new MemoryStream(deep);
+            var own = new FormatConvertedBitmap(BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames[0], PixelFormats.Bgra32, null, 0);
+            var colorsOfTheFile = new uint[120 * 90];
+            own.CopyPixels(colorsOfTheFile, 120 * 4, 0);
+            using var read = BoundedBitmap.BlockFromBytes(deep, 200, 200, 1000, out _, out _);
+            Assert.True(read.Pixels.SequenceEqual(colorsOfTheFile), "one of 16 bits a channel");
 
             Assert.Null(BoundedBitmap.BlockFromBytes(Png(300, 1), 200, 200, 250, out _, out _));
             Assert.Null(BoundedBitmap.BlockFromBytes(new byte[] { 1, 2, 3, 4 }, 200, 200, 1000, out _, out _));

@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.ExceptionServices;
-using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -42,9 +41,8 @@ namespace PadForge.Common.Shells
     ///
     /// <para>Any thread may call this. The work is spread over the
     /// processors, and the result is frozen. A picture stands in memory as
-    /// long as somebody shows it. What was used last is kept for
-    /// <see cref="Seconds"/> seconds, so that the next colorway and the next
-    /// picture of the same one are quick, and it takes no more room than
+    /// long as somebody shows it. What was used last stays a while for the
+    /// next one (<see cref="PixelStore"/>), with no more room than
     /// <see cref="Most"/>.</para>
     /// </summary>
     internal static class FlatPicture
@@ -77,7 +75,7 @@ namespace PadForge.Common.Shells
                     if ((picture = Compose(folder + "/" + name, 1, paints, shell)) == null) return null;
                     made.Take(picture, shell);
                 }
-                Recent.Keep(picture, 4L * picture.PixelWidth * picture.PixelHeight);
+                PixelStore.Keep(picture, 4L * picture.PixelWidth * picture.PixelHeight, Most);
                 return picture;
             }
         }
@@ -174,10 +172,6 @@ namespace PadForge.Common.Shells
         //  What is kept
         // ─────────────────────────────────────────────
 
-        /// <summary>How long what a picture is made of stays after its last
-        /// use, in seconds.</summary>
-        private const int Seconds = 20;
-
         /// <summary>The most room in bytes of what stays. The maps of any
         /// controller and a colorway with a picture on every side fit
         /// in.</summary>
@@ -204,81 +198,6 @@ namespace PadForge.Common.Shells
             }
         }
 
-        /// <summary>The maps and the colorways somebody uses, by the name of
-        /// a picture with the step of its pixels and by the family with the
-        /// look.</summary>
-        private static readonly Dictionary<object, PixelStock> s_stock = new();
-
-        /// <summary>What stands under a key and still fits, or a new one. The
-        /// caller uses it until it calls <see cref="Leave"/>.</summary>
-        private static T Use<T>(object key, Func<T, bool> fits, Func<T> make) where T : PixelStock
-        {
-            lock (s_stock)
-            {
-                if (!s_stock.TryGetValue(key, out var stock) || !fits((T)stock))
-                {
-                    s_stock[key] = stock = make();
-                    stock.Key = key;
-                }
-                stock.Users++;
-                return (T)stock;
-            }
-        }
-
-        private static void Leave(PixelStock stock)
-        {
-            lock (s_stock)
-            {
-                if (--stock.Users > 0) return;
-                if (s_stock.TryGetValue(stock.Key, out var standing) && ReferenceEquals(standing, stock)) s_stock.Remove(stock.Key);
-            }
-            stock.Free();
-        }
-
-        /// <summary>Lets go of everything that is kept for the next
-        /// picture.</summary>
-        internal static void Forget() => Recent.End();
-
-        /// <summary>Holds what was used last, up to <see cref="Most"/> bytes,
-        /// until <see cref="Seconds"/> seconds after the last use. Its clock
-        /// runs once after each use and not while nothing is asked
-        /// for.</summary>
-        private static class Recent
-        {
-            private static readonly LinkedList<(object What, long Size)> s_held = new();
-            private static readonly Timer s_end = new(static _ => End());
-
-            internal static void Keep(object what, long size)
-            {
-                lock (s_held)
-                {
-                    if (what is PixelStock stock)
-                        lock (s_stock) stock.Users++;
-                    long all = size;
-                    for (var node = s_held.First; node != null;)
-                    {
-                        var next = node.Next;
-                        if (ReferenceEquals(node.Value.What, what) || (all += node.Value.Size) > Most) Drop(node);
-                        node = next;
-                    }
-                    s_held.AddFirst((what, size));
-                    s_end.Change(Seconds * 1000, Timeout.Infinite);
-                }
-            }
-
-            internal static void End()
-            {
-                lock (s_held)
-                    while (s_held.First is { } node) Drop(node);
-            }
-
-            private static void Drop(LinkedListNode<(object What, long Size)> node)
-            {
-                s_held.Remove(node);
-                if (node.Value.What is PixelStock stock) Leave(stock);
-            }
-        }
-
         // ─────────────────────────────────────────────
         //  What a colorway brings
         // ─────────────────────────────────────────────
@@ -292,7 +211,7 @@ namespace PadForge.Common.Shells
             internal readonly ShellDefinition Shell;
             internal readonly Vector3?[] Colors = new Vector3?[ShellRegions.Names.Length], Lifted = new Vector3?[ShellRegions.Names.Length];
             internal readonly bool[] Gone = new bool[ShellRegions.Names.Length];
-            internal readonly Lazy<Side> Front, Back, Layout, Signs;
+            internal readonly Lazy<ShellComposer.Side> Front, Back, Layout, Signs;
 
             internal Dress(ShellDefinition shell)
             {
@@ -310,9 +229,8 @@ namespace PadForge.Common.Shells
                 Signs = Read(shell.SignsBytes);
             }
 
-            private static Lazy<Side> Read(byte[] bytes, bool mirrored = false)
-                => bytes == null ? null : new(() => BoundedBitmap.BlockFromBytes(bytes, ShellComposer.PictureSide, ShellComposer.PictureSide, ShellComposer.LongestSide,
-                    out int width, out int height) is { } texels ? new Side(texels, width, height, mirrored) : throw new FormatException("It brings a picture that is none."));
+            private static Lazy<ShellComposer.Side> Read(byte[] bytes, bool mirrored = false)
+                => bytes == null ? null : new(() => ShellComposer.Side.Read(bytes, mirrored) ?? throw new FormatException("It brings a picture that is none."));
 
             /// <summary>What was read.</summary>
             private IEnumerable<PixelBlock> Blocks => new[] { Front, Back, Layout, Signs }.Where(side => side is { IsValueCreated: true }).Select(side => side.Value.Texels);
@@ -321,15 +239,8 @@ namespace PadForge.Common.Shells
 
             internal override void Free()
             {
-                foreach (var block in Blocks) block.Free();
+                foreach (var block in Blocks) block.Dispose();
             }
-        }
-
-        /// <summary>One of a recipe's pictures. The back's runs from right to
-        /// left.</summary>
-        private sealed record Side(PixelBlock Texels, int Width, int Height, bool Mirrored)
-        {
-            internal Vector4 At(Vector2 place) => ShellComposer.Side.At(Texels.Pixels, Width, Height, Mirrored, place);
         }
 
         // ─────────────────────────────────────────────
@@ -357,8 +268,8 @@ namespace PadForge.Common.Shells
         /// of it cannot be read.</summary>
         private static BitmapSource Compose(string name, int every, FlatArt.Paint[] paints, ShellDefinition shell)
         {
-            var sheet = Use((name, every), static _ => true, () => new FlatArt.Sheet("2DModels/" + name, every));
-            var dress = Use((shell.Family, shell.Id), d => ReferenceEquals(d.Shell, shell), () => new Dress(shell));
+            using var sheet = PixelStore.Use((name, every), static _ => true, () => new FlatArt.Sheet("2DModels/" + name, every));
+            using var dress = PixelStore.Use((shell.Family, shell.Id), d => ReferenceEquals(d.Shell, shell), () => new Dress(shell));
             try
             {
                 var coats = new Coat[paints.Length];
@@ -404,8 +315,8 @@ namespace PadForge.Common.Shells
                 BitmapSource picture = null;
                 Paint(new Layers(sheet.Shares.Value, front || back ? sheet.Front.Value : null, layout ? sheet.Atlas.Value : null,
                     dress.Signs == null ? null : sheet.Signs.Value, dress, coats), made => picture = made);
-                Recent.Keep(dress, dress.Size);
-                Recent.Keep(sheet, sheet.Size);
+                PixelStore.Keep(dress, dress.Size, Most);
+                PixelStore.Keep(sheet, sheet.Size, Most);
                 return picture;
             }
             // A picture from a file can fail in the decoder in a dozen ways.
@@ -415,11 +326,6 @@ namespace PadForge.Common.Shells
                 Debug.WriteLine($"[{nameof(FlatPicture)}] {name} in {shell.Id}: {ex.Message}");
                 return null;
             }
-            finally
-            {
-                Leave(dress);
-                Leave(sheet);
-            }
         }
 
         /// <summary>What a picture is put together from: its maps, of which
@@ -427,25 +333,13 @@ namespace PadForge.Common.Shells
         /// colorway.</summary>
         private sealed record Layers(FlatArt.Map Shares, FlatArt.Map Front, FlatArt.Map Atlas, FlatArt.Map Signs, Dress Dress, Coat[] Coats);
 
-        private static unsafe void Paint(Layers layers, Action<BitmapSource> done)
+        private static void Paint(Layers layers, Action<BitmapSource> done)
         {
             int width = layers.Shares.Width, height = layers.Shares.Height;
-            // The picture takes a copy. What is transparent stays 0.
-            uint* made = (uint*)NativeMemory.AllocZeroed((nuint)width * (nuint)height, sizeof(uint));
-            try
-            {
-                Parallel.For(0, height, y => Row(layers, new Span<uint>(made + (long)y * width, width), y * width));
-                Together(new List<Action>
-                {
-                    () =>
-                    {
-                        var picture = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, (IntPtr)made, width * height * 4, width * 4);
-                        picture.Freeze();
-                        done(picture);
-                    },
-                });
-            }
-            finally { NativeMemory.Free(made); }
+            // What is transparent stays 0.
+            using var made = new PixelBlock(width * height);
+            Parallel.For(0, height, y => Row(layers, made.Pixels.Slice(y * width, width), y * width));
+            Together(new List<Action> { () => done(made.Picture(width, height, PixelFormats.Bgra32)) });
         }
 
         private static void Row(Layers layers, Span<uint> made, int from)

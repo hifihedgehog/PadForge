@@ -1,5 +1,4 @@
 using System;
-using System.Buffers;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -53,10 +52,16 @@ namespace PadForge.Common.Shells
     /// and the regions are widened in their own files.</para>
     ///
     /// <para>Any thread may call this. The work is spread over the
-    /// processors, and the result is frozen.</para>
+    /// processors, and the result is frozen and a copy. The family's maps stay
+    /// a while for the next shell (<see cref="PixelStore"/>), and the shell's
+    /// own pictures go with the atlas they lie on.</para>
     /// </summary>
     internal static class ShellComposer
     {
+        /// <summary>The most room in bytes of what stays for the next shell:
+        /// the maps of the DualSense Edge, which has the most.</summary>
+        internal const long Most = 128L << 20;
+
         /// <summary>The widest and tallest a picture of a shell is
         /// read.</summary>
         internal const int PictureSide = 2048;
@@ -82,31 +87,26 @@ namespace PadForge.Common.Shells
             if (shell == null || shell.Fault != ShellFault.None) return null;
             bool printed = ShellAtlasMap.Of(shell.Family) is { Printed: true };
             if (printed && atlas == ShellAtlas.Signs) return null;
-            var map = ShellAtlasMap.For(shell.Family, atlas);
-            if (map?.Base == null) return null;
+            using var map = ShellAtlasMap.Use(shell.Family, atlas);
+            if (map == null) return null;
 
-            var paint = new Paint(shell, map);
+            using var paint = new Paint(shell, map);
             if (atlas == ShellAtlas.Signs && !paint.TakeSigns(shell)) return null;
             if (atlas == ShellAtlas.Body && !paint.TakePictures(shell)) return null;
             if (atlas == ShellAtlas.Body && printed)
             {
-                if (ShellAtlasMap.For(shell.Family, ShellAtlas.Signs) is not { Base: not null } signsMap
-                    || signsMap.Width != map.Width || signsMap.Height != map.Height) return null;
-                var signs = new Paint(shell, signsMap);
+                using var signsMap = ShellAtlasMap.Use(shell.Family, ShellAtlas.Signs);
+                if (signsMap == null || signsMap.Width != map.Width || signsMap.Height != map.Height) return null;
+                using var signs = new Paint(shell, signsMap);
                 if (!signs.TakeSigns(shell)) return null;
-                paint.Printed = signs.Run(new uint[map.Width * map.Height]);
+                paint.TakePrinted(signs.Run());
             }
 
             // The view and the hover boxes take a texture with an alpha
             // channel for see-through, so the body's has none.
             var format = atlas == ShellAtlas.Body || atlas == ShellAtlas.Sticks ? PixelFormats.Bgr32 : PixelFormats.Bgra32;
-            // The picture takes a copy, so the next atlas is made in the same
-            // room.
-            uint[] made = paint.Run(ArrayPool<uint>.Shared.Rent(map.Width * map.Height));
-            var picture = BitmapSource.Create(map.Width, map.Height, 96, 96, format, null, made, map.Width * 4);
-            ArrayPool<uint>.Shared.Return(made);
-            picture.Freeze();
-            return picture;
+            using var made = paint.Run();
+            return made.Picture(map.Width, map.Height, format);
         }
 
         /// <summary>The picture of some parts of a family that has no atlas,
@@ -122,9 +122,9 @@ namespace PadForge.Common.Shells
         internal static BitmapSource ComposeHalves(ShellDefinition shell, int region = ShellRegions.IndexOfShell, Color? own = null)
         {
             if (shell == null || shell.Fault != ShellFault.None || ShellAtlasMap.Of(shell.Family) is not { Body: null } art) return null;
-            Side front = null, back = null;
-            if (shell.Front?.Bytes != null && (front = Side.Read(shell.Front.Bytes, mirrored: false))?.Texels == null) return null;
-            if (shell.Back?.Bytes != null && (back = Side.Read(shell.Back.Bytes, mirrored: true))?.Texels == null) return null;
+            using var front = Side.Read(shell.Front?.Bytes, mirrored: false);
+            using var back = Side.Read(shell.Back?.Bytes, mirrored: true);
+            if (front == null && shell.Front?.Bytes != null || back == null && shell.Back?.Bytes != null) return null;
 
             Vector3 Under(int half)
             {
@@ -143,10 +143,11 @@ namespace PadForge.Common.Shells
                 half = PictureSide / 2;
                 height = Math.Clamp((int)Math.Round(half * box.SizeZ / box.SizeX), 1, PictureSide);
             }
-            var made = new uint[2 * half * height];
+            using var made = new PixelBlock(2 * half * height);
             Parallel.For(0, height, y =>
             {
-                for (int x = 0; x < 2 * half; x++)
+                var row = made.Pixels.Slice(y * 2 * half, 2 * half);
+                for (int x = 0; x < row.Length; x++)
                 {
                     int side = x < half ? 0 : 1;
                     float across = (x - side * half + 0.5f) / half;
@@ -155,12 +156,10 @@ namespace PadForge.Common.Shells
                     Vector3 color = under[side];
                     if (fronts[side]) color = Paint.Over(front.At(place), color);
                     if (backs[side]) color = Paint.Over(back.At(place), color);
-                    made[y * 2 * half + x] = 0xFF000000 | Paint.Texel(color);
+                    row[x] = 0xFF000000 | Paint.Texel(color);
                 }
             });
-            var picture = BitmapSource.Create(2 * half, height, 96, 96, PixelFormats.Bgr32, null, made, 2 * half * 4);
-            picture.Freeze();
-            return picture;
+            return made.Picture(2 * half, height, PixelFormats.Bgr32);
         }
 
         /// <summary>What the inside of such a shell shows, frozen, for the
@@ -200,19 +199,22 @@ namespace PadForge.Common.Shells
             return false;
         }
 
-        /// <summary>A picture's texels at another size, read the way a side
-        /// picture is.</summary>
-        internal static uint[] Scaled(uint[] texels, int ownWidth, int ownHeight, int width, int height)
+        /// <summary>The same texels when they have the size asked for. Others
+        /// are read the way a side picture is, into a new block, and theirs is
+        /// disposed.</summary>
+        internal static PixelBlock Scaled(PixelBlock texels, int ownWidth, int ownHeight, int width, int height)
         {
-            var from = new Side { Texels = texels, Width = ownWidth, Height = ownHeight };
-            var made = new uint[width * height];
+            if (ownWidth == width && ownHeight == height) return texels;
+            using var from = new Side(texels, ownWidth, ownHeight, Mirrored: false);
+            var made = new PixelBlock(width * height);
             Parallel.For(0, height, y =>
             {
-                for (int x = 0; x < width; x++)
+                var row = made.Pixels.Slice(y * width, width);
+                for (int x = 0; x < row.Length; x++)
                 {
                     Vector4 weighed = from.At(new Vector2((x + 0.5f) / width, (y + 0.5f) / height));
                     if (weighed.W <= 0) continue;
-                    made[y * width + x] = (uint)Math.Clamp(weighed.W * 255 + 0.5f, 0f, 255f) << 24
+                    row[x] = (uint)Math.Clamp(weighed.W * 255 + 0.5f, 0f, 255f) << 24
                         | Paint.Texel(new Vector3(weighed.X, weighed.Y, weighed.Z) / weighed.W);
                 }
             });
@@ -220,38 +222,29 @@ namespace PadForge.Common.Shells
         }
 
         /// <summary>A side picture as it is read: straight colors are
-        /// multiplied by their alpha, so four texels can be mixed.</summary>
-        internal sealed class Side
+        /// multiplied by their alpha, so four texels can be mixed. The back's
+        /// is <paramref name="Mirrored"/>: it runs from right to
+        /// left.</summary>
+        internal sealed record Side(PixelBlock Texels, int Width, int Height, bool Mirrored) : IDisposable
         {
-            internal uint[] Texels;
-            internal int Width, Height;
-            /// <summary>Whether the back's: it runs from right to left.</summary>
-            internal bool Mirrored;
-
+            /// <summary>Null for no bytes and for a picture that is
+            /// none.</summary>
             internal static Side Read(byte[] bytes, bool mirrored)
-            {
-                var picture = BoundedBitmap.FromBytes(bytes, PictureSide, PictureSide, scaleUp: false, maxSide: LongestSide);
-                if (picture == null) return null;
-                return new Side
-                {
-                    Width = picture.PixelWidth,
-                    Height = picture.PixelHeight,
-                    Texels = ShellAtlasMap.Texels(picture, picture.PixelWidth, picture.PixelHeight),
-                    Mirrored = mirrored,
-                };
-            }
+                => BoundedBitmap.BlockFromBytes(bytes, PictureSide, PictureSide, LongestSide, out int width, out int height) is { } texels
+                    ? new Side(texels, width, height, mirrored) : null;
+
+            public void Dispose() => Texels.Dispose();
 
             /// <summary>The color at a place, red, green and blue already
             /// weighed by the alpha, which comes fourth, 0 to 1.</summary>
-            internal Vector4 At(Vector2 place) => At(Texels, Width, Height, Mirrored, place);
-
-            internal static Vector4 At(ReadOnlySpan<uint> texels, int width, int height, bool mirrored, Vector2 place)
+            internal Vector4 At(Vector2 place)
             {
-                float x = (mirrored ? 1 - place.X : place.X) * width - 0.5f, y = place.Y * height - 0.5f;
+                ReadOnlySpan<uint> texels = Texels.Pixels;
+                float x = (Mirrored ? 1 - place.X : place.X) * Width - 0.5f, y = place.Y * Height - 0.5f;
                 float left = MathF.Floor(x), top = MathF.Floor(y);
                 float fx = x - left, fy = y - top;
-                int xa = Math.Clamp((int)left, 0, width - 1), xb = Math.Clamp((int)left + 1, 0, width - 1);
-                int ya = Math.Clamp((int)top, 0, height - 1) * width, yb = Math.Clamp((int)top + 1, 0, height - 1) * width;
+                int xa = Math.Clamp((int)left, 0, Width - 1), xb = Math.Clamp((int)left + 1, 0, Width - 1);
+                int ya = Math.Clamp((int)top, 0, Height - 1) * Width, yb = Math.Clamp((int)top + 1, 0, Height - 1) * Width;
                 return (Weighed(texels[ya + xa]) * (1 - fx) + Weighed(texels[ya + xb]) * fx) * (1 - fy)
                      + (Weighed(texels[yb + xa]) * (1 - fx) + Weighed(texels[yb + xb]) * fx) * fy;
             }
@@ -263,10 +256,13 @@ namespace PadForge.Common.Shells
             }
         }
 
-        /// <summary>One atlas being put together.</summary>
-        private sealed class Paint
+        /// <summary>One atlas being put together. The shell's pictures go with
+        /// it.</summary>
+        private sealed class Paint : IDisposable
         {
             private readonly ShellAtlasMap _map;
+            /// <summary>What goes with the paint.</summary>
+            private readonly List<IDisposable> _own = new();
             /// <summary>By region: the color, and whether there is one.</summary>
             private readonly Vector3[] _color = new Vector3[256];
             private readonly bool[] _colored = new bool[256];
@@ -275,17 +271,16 @@ namespace PadForge.Common.Shells
             private readonly uint[][] _plain = new uint[256][];
             private readonly Side[] _front = new Side[256], _back = new Side[256];
             private bool _sides;
-            private uint[] _layout;
+            private PixelBlock _layout;
             /// <summary>Signs that lie over the finished body, or null.</summary>
-            internal uint[] Printed;
-            /// <summary>What the shell is laid on: the family's own picture,
-            /// or the shell's own signs in its place.</summary>
-            private uint[] _under;
+            private PixelBlock _printed;
+            /// <summary>What the shell is laid on in place of the family's own
+            /// picture: the shell's own signs, or null.</summary>
+            private PixelBlock _under;
 
             internal Paint(ShellDefinition shell, ShellAtlasMap map)
             {
                 _map = map;
-                _under = map.Base;
                 for (int r = 1; r < ShellRegions.Names.Length; r++)
                     if (ShellRegions.ColorOf(shell, r) is { } color)
                     {
@@ -301,27 +296,31 @@ namespace PadForge.Common.Shells
             internal bool TakePictures(ShellDefinition shell)
             {
                 if (!Take(shell.Front, _front, mirrored: false) || !Take(shell.Back, _back, mirrored: true)) return false;
-                if (shell.LayoutBytes == null) return true;
-                var picture = BoundedBitmap.FromBytes(shell.LayoutBytes, _map.Width, _map.Height, scaleUp: false, maxSide: LongestSide);
-                _layout = picture == null ? null : ShellAtlasMap.Texels(picture, _map.Width, _map.Height);
-                return _layout != null;
+                return shell.LayoutBytes == null || (_layout = Whole(shell.LayoutBytes)) != null;
             }
 
             /// <summary>Puts the shell's own picture of the signs in the
             /// place of the family's. False when it is no picture.</summary>
             internal bool TakeSigns(ShellDefinition shell)
+                => shell.SignsBytes == null || (_under = Whole(shell.SignsBytes)) != null;
+
+            internal void TakePrinted(PixelBlock signs) => _own.Add(_printed = signs);
+
+            /// <summary>A picture over the whole atlas, or null for one that is
+            /// none.</summary>
+            private PixelBlock Whole(byte[] bytes)
             {
-                if (shell.SignsBytes == null) return true;
-                var picture = BoundedBitmap.FromBytes(shell.SignsBytes, _map.Width, _map.Height, scaleUp: false, maxSide: LongestSide);
-                _under = picture == null ? null : ShellAtlasMap.Texels(picture, _map.Width, _map.Height);
-                return _under != null;
+                if (BoundedBitmap.BlockFromBytes(bytes, _map.Width, _map.Height, LongestSide, out int width, out int height) is not { } texels) return null;
+                texels = Scaled(texels, width, height, _map.Width, _map.Height);
+                _own.Add(texels);
+                return texels;
             }
 
             private bool Take(ShellPicture picture, Side[] by, bool mirrored)
             {
                 if (picture?.Bytes == null) return true;
-                var side = Side.Read(picture.Bytes, mirrored);
-                if (side?.Texels == null) return false;
+                if (Side.Read(picture.Bytes, mirrored) is not { } side) return false;
+                _own.Add(side);
                 foreach (string name in picture.On)
                     if (ShellRegions.IndexOf(name) is > 0 and int region)
                     {
@@ -331,24 +330,34 @@ namespace PadForge.Common.Shells
                 return true;
             }
 
-            /// <summary>Fills <paramref name="made"/>, which can be longer than
-            /// the atlas, with every texel of it.</summary>
-            internal uint[] Run(uint[] made)
+            /// <summary>Every texel of the atlas.</summary>
+            internal PixelBlock Run()
             {
-                Vector2[] places = _sides ? _map.Places : null;
-                Parallel.For(0, _map.Height, y => Row(made, places, y * _map.Width, (y + 1) * _map.Width));
+                var made = new PixelBlock(_map.Width * _map.Height);
+                var places = _sides ? _map.Places : null;
+                Parallel.For(0, _map.Height, y => Row(made, places, y * _map.Width));
+                PixelStore.Keep(_map, _map.Size, Most);
                 return made;
             }
 
-            private void Row(uint[] made, Vector2[] places, int from, int to)
+            public void Dispose()
             {
-                uint[] own = _under, signs = Printed;
-                byte[] regions = _map.Regions, detail = _map.Detail;
-                for (int i = from; i < to; i++)
+                foreach (var own in _own) own.Dispose();
+            }
+
+            private void Row(PixelBlock block, PixelBlock placesBlock, int from)
+            {
+                int width = _map.Width;
+                Span<uint> made = block.Pixels.Slice(from, width);
+                ReadOnlySpan<uint> own = (_under ?? _map.Base).Pixels.Slice(from, width);
+                ReadOnlySpan<uint> layout = _layout == null ? default : _layout.Pixels.Slice(from, width), signs = _printed == null ? default : _printed.Pixels.Slice(from, width);
+                ReadOnlySpan<byte> regions = _map.Regions.Slice(from, width), detail = _map.Detail.Slice(from, width);
+                ReadOnlySpan<Vector2> places = placesBlock == null ? default : placesBlock.As<Vector2>().Slice(from, width);
+                for (int i = 0; i < made.Length; i++)
                 {
                     uint under = own[i];
                     int region = regions[i];
-                    uint laid = _layout == null || region == 0 ? 0 : _layout[i], sign = signs == null ? 0 : signs[i];
+                    uint laid = layout.IsEmpty || region == 0 ? 0 : layout[i], sign = signs.IsEmpty ? 0 : signs[i];
                     bool above = laid >> 24 != 0 || sign >> 24 != 0;
                     if (region == 0 && !above)
                     {
@@ -396,25 +405,25 @@ namespace PadForge.Common.Shells
         /// atlas.</summary>
         internal static BitmapSource Template(string family)
         {
-            var map = ShellAtlasMap.For(family, ShellAtlas.Body);
+            using var map = ShellAtlasMap.Use(family, ShellAtlas.Body);
             if (map == null) return null;
             int width = map.Width, height = map.Height;
-            var made = new uint[width * height];
+            using var made = new PixelBlock(width * height);
             Parallel.For(0, height, y =>
             {
-                for (int x = 0; x < width; x++)
+                ReadOnlySpan<byte> regions = map.Regions, detail = map.Detail;
+                var row = made.Pixels.Slice(y * width, width);
+                for (int x = 0; x < row.Length; x++)
                 {
-                    int i = y * width + x, region = map.Regions[i];
+                    int i = y * width + x, region = regions[i];
                     if (region == 0) continue;
                     bool edge = x == 0 || y == 0 || x == width - 1 || y == height - 1
-                        || map.Regions[i - 1] != region || map.Regions[i + 1] != region
-                        || map.Regions[i - width] != region || map.Regions[i + width] != region;
-                    made[i] = edge ? 0xFF101418 : 0xFF000000 | TemplateColor(region, map.Detail[i]);
+                        || regions[i - 1] != region || regions[i + 1] != region
+                        || regions[i - width] != region || regions[i + width] != region;
+                    row[x] = edge ? 0xFF101418 : 0xFF000000 | TemplateColor(region, detail[i]);
                 }
             });
-            var picture = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, made, width * 4);
-            picture.Freeze();
-            return picture;
+            return made.Picture(width, height, PixelFormats.Bgra32);
         }
 
         /// <summary>A pale color per region, told apart by its hue, times

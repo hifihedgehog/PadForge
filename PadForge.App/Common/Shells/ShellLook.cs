@@ -156,7 +156,7 @@ namespace PadForge.Common.Shells
                 // The shell's own signs that are no picture. Another atlas
                 // that is not there keeps the family's.
                 else if (atlas == ShellAtlas.Signs && shell.SignsBytes != null && !ShellAtlasMap.Of(shell.Family).Printed
-                    && ShellAtlasMap.For(shell.Family, atlas) != null) return null;
+                    && ShellAtlasMap.Has(shell.Family, atlas)) return null;
             return look;
         }
 

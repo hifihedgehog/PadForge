@@ -269,6 +269,7 @@ namespace PadForge.Common
                 LiveModel live = null;
                 try
                 {
+                    using var device = SceneDevice.Open();
                     live = MakeStill(family, finish);
                 }
                 finally

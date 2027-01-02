@@ -2,15 +2,20 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
+using System.Runtime;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using PadForge.Common;
+using PadForge.Common.Shells;
+using PadForge.Controls;
 using PadForge.Services;
 using PadForge.ViewModels;
 using static PadForge.Tests.AnswerFromAnotherDeviceTests;
@@ -29,52 +34,215 @@ namespace PadForge.Tests
     [Collection("StagePictureStatics")]
     public class SceneDeviceTests
     {
-        /// <summary>While it is there, the first 3D picture on another thread
-        /// takes less than a millisecond. One that makes and tests a device
-        /// takes 25 and more. The shortest of ten counts, because the PC may be
-        /// busy.</summary>
+        /// <summary>The first 3D picture of a thread that has it takes less than
+        /// a millisecond. One that makes and tests a device takes 25 and more.
+        /// The shortest of ten counts, because the PC may be busy.</summary>
         [Fact]
-        public void APictureMakesNoDeviceOfItsOwn() => RunSta(dispatcher =>
+        public void APictureMakesNoDeviceOfItsOwn()
         {
             double shortest = double.MaxValue;
             for (int i = 0; i < 10; i++)
-            {
-                bool ready = false;
-                using var device = new SceneDevice(() => ready = true);
-                PumpUntil(dispatcher, () => ready);
-                shortest = Math.Min(shortest, OnAnotherThread(() => FirstPicture(Brushes.Red)));
-            }
+                shortest = Math.Min(shortest, OnAnotherThread(() =>
+                {
+                    using var device = new SceneDevice();
+                    return FirstPicture(Brushes.Red);
+                }));
             Assert.True(shortest < 10, $"the first picture took {shortest:0.0} ms");
+        }
+
+        /// <summary>WPF's drawing thread makes and tests the device, and the
+        /// thread that asked only waits. Its own work is then less than half of
+        /// what a picture costs that makes a device. The least of five counts on
+        /// both sides, in the processor's cycles of that one thread.</summary>
+        [Fact]
+        public void TheDrawingThreadMakesTheDevice()
+        {
+            double asking = double.MaxValue, making = double.MaxValue;
+            for (int i = 0; i < 5; i++)
+            {
+                LetUnusedDevicesGo();
+                asking = Math.Min(asking, OnAnotherThread(() =>
+                {
+                    FlatPicture();
+                    SceneDevice device = null;
+                    double cycles = CyclesOf(() => device = new SceneDevice());
+                    device.Dispose();
+                    return cycles;
+                }));
+                LetUnusedDevicesGo();
+                making = Math.Min(making, OnAnotherThread(() =>
+                {
+                    FlatPicture();
+                    return CyclesOf(() => FirstPicture(Brushes.Red));
+                }));
+            }
+            Assert.True(asking < making / 2, $"asking took {asking / 1e6:0.0} million cycles and making {making / 1e6:0.0}");
+        }
+
+        /// <summary>A change of the display takes the device from every window.
+        /// The next picture finds one that WPF's drawing thread made, as the first
+        /// one did. The window is taken away here, which takes the device too. The
+        /// least of five counts on both sides.</summary>
+        [Fact]
+        public void APictureMakesNoDeviceAfterTheWindowLostIt()
+        {
+            double drawing = double.MaxValue, making = double.MaxValue;
+            for (int i = 0; i < 5; i++)
+            {
+                LetUnusedDevicesGo();
+                OnAnotherThread(() =>
+                {
+                    FlatPicture();
+                    using var device = new SceneDevice();
+                    void LoseIt()
+                    {
+                        const BindingFlags inside = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+                        ((HwndSource)typeof(SceneDevice).GetField("_window", inside).GetValue(device)).Dispose();
+                        using var last = (HwndSource)typeof(SceneDevice).GetMethod("HiddenWindow", inside).Invoke(null, new object[] { 1, 1 });
+                        typeof(SceneDevice).GetMethod("DrawNow", inside).Invoke(null, new object[] { last, 2, 1 });
+                    }
+                    LoseIt();
+                    making = Math.Min(making, CyclesOf(() => FirstPicture(Brushes.Red)));
+                    drawing = Math.Min(drawing, CyclesOf(() => SceneDevice.Draw(Scene(Brushes.Red), 16, 16)));
+                    return 0;
+                });
+            }
+            Assert.True(drawing < making / 2, $"the picture took {drawing / 1e6:0.0} million cycles and one that makes a device {making / 1e6:0.0}");
+        }
+
+        /// <summary>A Home card that is dragged is drawn to a picture on the
+        /// window's own thread. While its model moves, the still under the model
+        /// is drawn in its place, so the picture makes no device. It is the one
+        /// of a card whose still shows and costs about the same, and the card
+        /// shows the model again after it. The least of five counts on both
+        /// sides.</summary>
+        [Fact]
+        public void ThePictureOfADraggedCardMakesNoDevice() => RunSta(_ =>
+        {
+            var capture = typeof(PadForge.Views.HomePage).GetMethod("CaptureCardVisual", BindingFlags.Static | BindingFlags.NonPublic);
+            byte[] Taken(Border card) => Pixels((BitmapSource)capture.Invoke(null, new object[] { card }));
+            static Style Shows(Type of, Visibility how) => new(of) { Setters = { new Setter(UIElement.VisibilityProperty, how) } };
+            try
+            {
+                StagePictures.ForgetStills();
+                StagePictures.MakeStill("XboxSeries", "Carbon");
+                Assert.True(StagePictures.TryGetStill("XboxSeries", "Carbon", out var color, out var _));
+                var live = StagePictures.LiveModelFor("XboxSeries", "Carbon");
+                Assert.NotNull(live);
+
+                // The still and the model as the card's template has them.
+                (Border Card, Image Still, LiveStage Stage) Card(bool moves)
+                {
+                    var still = new Image { Source = color, Style = Shows(typeof(Image), moves ? Visibility.Hidden : Visibility.Visible) };
+                    var stage = new LiveStage { Model = live, Picture = color, Style = Shows(typeof(LiveStage), moves ? Visibility.Visible : Visibility.Collapsed) };
+                    var card = new Border { Width = StagePictures.BoxWidth, Height = StagePictures.BoxHeight, Child = new Grid { Children = { still, stage } } };
+                    card.Measure(new Size(card.Width, card.Height));
+                    card.Arrange(new Rect(0, 0, card.Width, card.Height));
+                    card.UpdateLayout();
+                    return (card, still, stage);
+                }
+
+                double moving = double.MaxValue, resting = double.MaxValue;
+                byte[] ofMoving = null, ofResting = null;
+                for (int i = 0; i < 5; i++)
+                {
+                    LetUnusedDevicesGo();
+                    OnAnotherThread(() =>
+                    {
+                        var (rests, moves) = (Card(false), Card(true));
+                        Taken(rests.Card);
+                        resting = Math.Min(resting, CyclesOf(() => ofResting = Taken(rests.Card)));
+                        moving = Math.Min(moving, CyclesOf(() => ofMoving = Taken(moves.Card)));
+                        Assert.Equal((Visibility.Hidden, Visibility.Visible), (moves.Still.Visibility, moves.Stage.Visibility));
+                        return 0;
+                    });
+                }
+                Assert.True(moving < resting * 2, $"the picture of a card that moves took {moving / 1e6:0.0} million cycles and one of a card at rest {resting / 1e6:0.0}");
+                Assert.Equal(ofResting, ofMoving);
+                Assert.Contains(ofMoving, b => b != 0);
+            }
+            finally { StagePictures.ForgetStills(); }
         });
 
-        /// <summary>The service has it from before the first still until after
-        /// the last, and not longer.</summary>
+        /// <summary>A picture that fails, as while the display changes, is tried
+        /// again, 50 ms later each time. One that keeps failing says so, and the
+        /// next one is drawn.</summary>
         [Fact]
-        public void TheServiceHasItFromTheFirstStillToTheLast() => RunSta(dispatcher =>
+        public void APictureThatFailsIsTriedAgain() => OnAnotherThread(() =>
+        {
+            using var device = new SceneDevice();
+            long from = Stopwatch.GetTimestamp();
+            Assert.Throws<ArgumentNullException>(() => SceneDevice.Draw(null, 16, 16));
+            Assert.InRange(Stopwatch.GetElapsedTime(from).TotalMilliseconds, 190, 10000);
+            Assert.Contains(Pixels(SceneDevice.Draw(Scene(Brushes.Red), 16, 16)), b => b != 0);
+            return 0;
+        });
+
+        private static double CyclesOf(Action work)
+        {
+            QueryThreadCycleTime(GetCurrentThread(), out ulong from);
+            work();
+            QueryThreadCycleTime(GetCurrentThread(), out ulong to);
+            return to - from;
+        }
+
+        [DllImport("kernel32.dll")]
+        private static extern nint GetCurrentThread();
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool QueryThreadCycleTime(nint thread, out ulong cycles);
+
+        /// <summary>A picture drawn with it is the one that WPF draws by itself.
+        /// It is frozen, and its pixels stay when the device is gone.</summary>
+        [Fact]
+        public void APictureIsTheOneThatWpfDraws()
+        {
+            BitmapSource drawn = null, own = null;
+            OnAnotherThread(() =>
+            {
+                var scene = Scene(Brushes.Red);
+                drawn = SceneDevice.Draw(scene, 16, 16);
+                Assert.False(SceneDevice.IsOpenHere);
+                var bitmap = new RenderTargetBitmap(16, 16, 96, 96, PixelFormats.Pbgra32);
+                bitmap.Render(scene);
+                bitmap.Freeze();
+                own = bitmap;
+                return 0;
+            });
+            Assert.True(drawn.IsFrozen);
+            Assert.Equal(Pixels(own), Pixels(drawn));
+            Assert.Contains(Pixels(drawn), b => b != 0);
+
+            // No picture of a model goes around it.
+            Assert.DoesNotContain("new RenderTargetBitmap", ExtrasPageTests.RepoText("PadForge.App", "Models3D", "ControllerStill.cs"));
+        }
+
+        /// <summary>Every still that the service asks for is drawn on a thread
+        /// that has it.</summary>
+        [Fact]
+        public void EveryStillOfTheServiceIsDrawnWithIt() => RunSta(dispatcher =>
         {
             var draw = StagePictures.DrawStill;
             try
             {
                 StagePictures.ForgetStills();
                 using var service = new InputService(new MainViewModel());
-                var drawn = new List<(string Family, SceneDevice With)>();
+                var drawn = new List<(string Family, bool With)>();
                 StagePictures.DrawStill = (family, _) =>
                 {
-                    drawn.Add((family, Get<SceneDevice>(service, "_scenes")));
+                    drawn.Add((family, SceneDevice.IsOpenHere));
                     return null;
                 };
                 Call(service, "WantStill", "One", "A");
                 Call(service, "WantStill", "Two", "A");
-                PumpUntil(dispatcher, () => drawn.Count == 2 && Get<SceneDevice>(service, "_scenes") == null);
-                Assert.Equal(new[] { "One", "Two" }, drawn.Select(d => d.Family));
-                Assert.NotNull(drawn[0].With);
-                Assert.Same(drawn[0].With, drawn[1].With);
+                PumpUntil(dispatcher, () => drawn.Count == 2 && !Get<bool>(service, "_stillPosted"));
+                Assert.Equal(new[] { ("One", true), ("Two", true) }, drawn);
 
-                // One that is wanted later gets a new one.
+                // So is one that is wanted later.
                 Call(service, "WantStill", "Three", "A");
-                PumpUntil(dispatcher, () => drawn.Count == 3 && Get<SceneDevice>(service, "_scenes") == null);
-                Assert.NotNull(drawn[2].With);
-                Assert.NotSame(drawn[0].With, drawn[2].With);
+                PumpUntil(dispatcher, () => drawn.Count == 3 && !Get<bool>(service, "_stillPosted"));
+                Assert.Equal(("Three", true), drawn[2]);
             }
             finally
             {
@@ -84,7 +252,7 @@ namespace PadForge.Tests
         });
 
         /// <summary>A shell that was picked and left again before its turn
-        /// is not drawn, and the device made for it goes.</summary>
+        /// is not drawn.</summary>
         [Fact]
         public void TheServiceDrawsNoShellThatWasLeftAgain() => RunSta(dispatcher =>
         {
@@ -98,18 +266,17 @@ namespace PadForge.Tests
                 Call(service, "WantStill", "DS4", "file:left");
                 Call(service, "WantStill", "One", "A");
                 service.RefreshPictures();
-                PumpUntil(dispatcher, () => drawn.Count > 0 && Get<SceneDevice>(service, "_scenes") == null);
+                PumpUntil(dispatcher, () => drawn.Count > 0 && !Get<bool>(service, "_stillPosted"));
                 Assert.Equal(new[] { "A" }, drawn);
 
                 Call(service, "WantStill", "DS4", "file:left");
-                PumpUntil(dispatcher, () => Get<SceneDevice>(service, "_scenes") != null);
                 service.RefreshPictures();
-                PumpUntil(dispatcher, () => Get<SceneDevice>(service, "_scenes") == null);
+                PumpUntil(dispatcher, () => !Get<bool>(service, "_stillPosted"));
                 Assert.Equal(new[] { "A" }, drawn);
 
                 // The next one is drawn as ever.
                 Call(service, "WantStill", "Two", "B");
-                PumpUntil(dispatcher, () => drawn.Count == 2 && Get<SceneDevice>(service, "_scenes") == null);
+                PumpUntil(dispatcher, () => drawn.Count == 2 && !Get<bool>(service, "_stillPosted"));
                 Assert.Equal(new[] { "A", "B" }, drawn);
             }
             finally
@@ -119,13 +286,109 @@ namespace PadForge.Tests
             }
         });
 
-        /// <summary>The device goes with the last still, and so do its copies of
-        /// the textures, although no window is made or gets another size
-        /// afterwards. The texture is 4 MB of one color, so that the copy can be
-        /// found by its first pixels. The texture itself stays, as it does while a
-        /// card shows the model moving.</summary>
+        /// <summary>The thread that asked for a still can end while the still is
+        /// drawn, and its windows end with it. On 2027-01-01 the device went with
+        /// them in a test run. The still made and tested one of its own, and every
+        /// window stood still. The shortest of three counts.</summary>
         [Fact]
-        public void TheDeviceGoesWithTheLastStill() => RunSta(dispatcher =>
+        public void AStillWhoseAskerIsGoneMakesNoDeviceOfItsOwn()
+        {
+            var draw = StagePictures.DrawStill;
+            try
+            {
+                StagePictures.ForgetStills();
+                double shortest = double.MaxValue;
+                for (int i = 0; i < 3; i++)
+                {
+                    var (begun, gone, drawn) = (new ManualResetEventSlim(), new ManualResetEventSlim(), new ManualResetEventSlim());
+                    double took = double.MaxValue;
+                    string family = "One" + i;
+                    StagePictures.DrawStill = (_, _) =>
+                    {
+                        begun.Set();
+                        gone.Wait(TimeSpan.FromSeconds(30));
+                        try { took = FirstPicture(Brushes.Red); }
+                        finally { drawn.Set(); }
+                        return null;
+                    };
+                    RunSta(dispatcher =>
+                    {
+                        using var service = new InputService(new MainViewModel());
+                        Call(service, "WantStill", family, "A");
+                        PumpUntil(dispatcher, () => begun.IsSet);
+                    });
+                    LetUnusedDevicesGo();
+                    gone.Set();
+                    Assert.True(drawn.Wait(TimeSpan.FromSeconds(30)), "the still was not drawn");
+                    shortest = Math.Min(shortest, took);
+                }
+                Assert.True(shortest < 10, $"the still's picture took {shortest:0.0} ms");
+            }
+            finally
+            {
+                StagePictures.DrawStill = draw;
+                StagePictures.ForgetStills();
+            }
+        }
+
+        /// <summary>The pictures of the colorway list are drawn while windows,
+        /// menus and hover texts come and go. Their thread has the device before
+        /// it draws the first one. The shortest of three counts.</summary>
+        [Fact]
+        public void TheColorwayListMakesNoDeviceForItsPictures() => RunSta(dispatcher =>
+        {
+            var draw = ColorwayPictures.Draw;
+            try
+            {
+                var one = ColorwayChoices.For("DS4").Take(1).ToList();
+                double shortest = double.MaxValue;
+                for (int i = 0; i < 3; i++)
+                {
+                    double took = double.MaxValue;
+                    bool drawn = false;
+                    ColorwayPictures.Forget();
+                    ColorwayPictures.Draw = (_, _) =>
+                    {
+                        try { took = FirstPicture(Brushes.Red); }
+                        finally { Volatile.Write(ref drawn, true); }
+                        return null;
+                    };
+                    LetUnusedDevicesGo();
+                    ColorwayPictures.Fill("DS4", one, () => 0, dispatcher, CancellationToken.None);
+                    PumpUntil(dispatcher, () => Volatile.Read(ref drawn));
+                    shortest = Math.Min(shortest, took);
+                }
+                Assert.True(shortest < 10, $"the list's first picture took {shortest:0.0} ms");
+            }
+            finally
+            {
+                ColorwayPictures.Draw = draw;
+                ColorwayPictures.Forget();
+            }
+        });
+
+        /// <summary>Ends what older pictures still hold, and has WPF tell its
+        /// drawing thread which windows are gone, which takes one more window.
+        /// Nobody sees it: it is a child of the message window.</summary>
+        private static void LetUnusedDevicesGo()
+        {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            OnAnotherThread(() =>
+            {
+                new HwndSource(new HwndSourceParameters("PadForge test") { ParentWindow = -3, WindowStyle = 0x40000000, Width = 8, Height = 8 }).Dispose();
+                return 0;
+            });
+            Thread.Sleep(100);
+        }
+
+        /// <summary>The device goes when it is let go, and so do its copies of
+        /// the textures. That waits neither for the garbage collector nor for the
+        /// thread's next window or its end. The texture is 4 MB of one color, so
+        /// that the copy can be found by its first pixels. The texture itself
+        /// stays, as it does while a card shows the model moving.</summary>
+        [Fact]
+        public void TheDeviceGoesWhenItIsLetGo()
         {
             const uint color = 0xFFE95A3C;
             var pixels = new uint[1024 * 1024];
@@ -133,16 +396,28 @@ namespace PadForge.Tests
             var texture = new ImageBrush(BitmapSource.Create(1024, 1024, 96, 96, PixelFormats.Bgra32, null, pixels, 1024 * 4));
             texture.Freeze();
 
-            bool ready = false;
-            var device = new SceneDevice(() => ready = true);
-            PumpUntil(dispatcher, () => ready);
-            OnAnotherThread(() => FirstPicture(texture));
-            Assert.True(CopiesOf(color) > 0, "the device has no copy of the texture");
-
-            device.Dispose();
-            PumpUntil(dispatcher, () => CopiesOf(color) == 0);
+            LetUnusedDevicesGo();
+            Assert.True(GC.TryStartNoGCRegion(100 << 20));
+            try
+            {
+                OnAnotherThread(() =>
+                {
+                    using (new SceneDevice())
+                    {
+                        SceneDevice.Draw(Scene(texture), 16, 16);
+                        Assert.True(CopiesOf(color) > 0, "the device has no copy of the texture");
+                    }
+                    Assert.Equal(0, CopiesOf(color));
+                    return 0;
+                });
+                Assert.Equal(GCLatencyMode.NoGCRegion, GCSettings.LatencyMode);
+            }
+            finally
+            {
+                if (GCSettings.LatencyMode == GCLatencyMode.NoGCRegion) GC.EndNoGCRegion();
+            }
             GC.KeepAlive(texture);
-        });
+        }
 
         /// <summary>How many pieces of memory of 4 MB and more, asked of Windows
         /// one by one, begin with this color.</summary>
@@ -185,9 +460,31 @@ namespace PadForge.Tests
         /// new thread is there.</summary>
         private static double FirstPicture(Brush paint)
         {
-            var flat = new RenderTargetBitmap(16, 16, 96, 96, PixelFormats.Pbgra32);
-            flat.Render(new Border { Width = 16, Height = 16 });
+            FlatPicture();
+            var scene = Scene(paint);
+            var picture = new RenderTargetBitmap(16, 16, 96, 96, PixelFormats.Pbgra32);
+            long from = Stopwatch.GetTimestamp();
+            picture.Render(scene);
+            double took = Stopwatch.GetElapsedTime(from).TotalMilliseconds;
+            var pixel = new byte[4];
+            picture.CopyPixels(new Int32Rect(8, 8, 1, 1), pixel, 4, 0);
+            Assert.True(pixel[2] > 200, "the scene is not in the picture");
+            return took;
+        }
 
+        private static void FlatPicture()
+            => new RenderTargetBitmap(16, 16, 96, 96, PixelFormats.Pbgra32).Render(new Border { Width = 16, Height = 16 });
+
+        private static byte[] Pixels(BitmapSource picture)
+        {
+            var pixels = new byte[picture.PixelWidth * picture.PixelHeight * 4];
+            picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
+            return pixels;
+        }
+
+        /// <summary>A lit triangle, laid out at 16 by 16.</summary>
+        private static Viewport3D Scene(Brush paint)
+        {
             var triangle = new MeshGeometry3D
             {
                 Positions = { new Point3D(-1, -1, 0), new Point3D(1, -1, 0), new Point3D(0, 1, 0) },
@@ -206,14 +503,7 @@ namespace PadForge.Tests
             };
             scene.Measure(new Size(16, 16));
             scene.Arrange(new Rect(0, 0, 16, 16));
-            var picture = new RenderTargetBitmap(16, 16, 96, 96, PixelFormats.Pbgra32);
-            long from = Stopwatch.GetTimestamp();
-            picture.Render(scene);
-            double took = Stopwatch.GetElapsedTime(from).TotalMilliseconds;
-            var pixel = new byte[4];
-            picture.CopyPixels(new Int32Rect(8, 8, 1, 1), pixel, 4, 0);
-            Assert.True(pixel[2] > 200, "the scene is not in the picture");
-            return took;
+            return scene;
         }
 
         private static double OnAnotherThread(Func<double> body)

@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
+using PadForge.Common;
 using PadForge.Models3D;
 using PadForge.Views;
 using Xunit;
@@ -82,8 +83,8 @@ namespace PadForge.Tests
             view.Measure(new Size(wide, high));
             view.Arrange(new Rect(0, 0, wide, high));
             view.UpdateLayout();
-            var bitmap = new RenderTargetBitmap(wide, high, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(view);
+            // Other tests open windows at the same time.
+            var bitmap = SceneDevice.Draw(view, wide, high);
             shown.Content = null;
             var pixels = new uint[wide * high];
             bitmap.CopyPixels(pixels, wide * 4, 0);

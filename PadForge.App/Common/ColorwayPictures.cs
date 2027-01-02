@@ -73,6 +73,7 @@ namespace PadForge.Common
                     {
                         if (stop.IsCancellationRequested) return;
                         Volatile.Write(ref s_used, 1);
+                        using var device = SceneDevice.Open();
                         var shared = wanted.Select(w => ColorwayChoices.PicturedOn(family, w.Choice)).Distinct().Select(Shared).ToArray();
                         while (wanted.Count > 0 && !stop.IsCancellationRequested)
                         {

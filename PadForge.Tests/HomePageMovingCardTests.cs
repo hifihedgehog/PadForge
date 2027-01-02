@@ -37,8 +37,7 @@ namespace PadForge.Tests
 
         private static byte[] Shot(FrameworkElement ground)
         {
-            var bitmap = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(ground);
+            var bitmap = SceneDevice.Draw(ground, Width, Height);
             var pixels = new byte[Width * Height * 4];
             bitmap.CopyPixels(pixels, Width * 4, 0);
             return pixels;
@@ -187,6 +186,9 @@ namespace PadForge.Tests
                     var glows = Under<HeldGlow>(ground).ToList();
                     Assert.NotEmpty(glows);
                     Assert.All(glows, g => Assert.True(g.Visibility != Visibility.Visible, kind + ": the ember marks show over a moving picture"));
+                    // The picture of a dragged card shows the still in place of
+                    // the 3D model and finds it by this.
+                    if (stage is LiveStage model) Assert.Same(model.Picture, Assert.Single(under).Source);
                     Rect at = stage.TransformToAncestor(ground).TransformBounds(new Rect(stage.RenderSize));
 
                     // Each frame draws every line of text on the page anew:

@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using PadForge.Controls;
 using PadForge.Engine;
+using PadForge.Search;
 
 namespace PadForge.Views
 {
@@ -724,8 +727,6 @@ namespace PadForge.Views
             // Add 2 physical pixels of padding to prevent edge clipping at high DPI.
             int w = (int)Math.Ceiling(card.ActualWidth * dpi.DpiScaleX) + 4;
             int h = (int)Math.Ceiling(card.ActualHeight * dpi.DpiScaleY) + 4;
-            var rtb = new RenderTargetBitmap(w, h, dpi.PixelsPerInchX, dpi.PixelsPerInchY,
-                PixelFormats.Pbgra32);
             // Drawn through a VisualBrush at the origin.
             // RenderTargetBitmap.Render(card) would draw the card at its
             // offset inside its parent, which cuts the ghost.
@@ -735,7 +736,28 @@ namespace PadForge.Views
                 dc.DrawRectangle(new VisualBrush(card) { Stretch = Stretch.None },
                     null, new Rect(0, 0, card.ActualWidth, card.ActualHeight));
             }
-            rtb.Render(dv);
+            var rtb = new RenderTargetBitmap(w, h, dpi.PixelsPerInchX, dpi.PixelsPerInchY,
+                PixelFormats.Pbgra32);
+
+            // While the controller's model moves, the still that lies under it
+            // is drawn in its place. WPF needs a device of Direct3D for a 3D
+            // scene in a bitmap, and making one on this thread can stop every
+            // window for good (SceneDevice).
+            var parts = SearchLocator.VisualDescendants(card).ToList();
+            var model = parts.OfType<LiveStage>().FirstOrDefault(m => m.Visibility == Visibility.Visible);
+            var still = model == null ? null : parts.OfType<Image>().FirstOrDefault(i => i.Source == model.Picture);
+            try
+            {
+                if (model != null) model.Visibility = Visibility.Hidden;
+                if (still != null) still.Visibility = Visibility.Visible;
+                rtb.Render(dv);
+            }
+            finally
+            {
+                // The card's styles say again which of the two shows.
+                model?.ClearValue(VisibilityProperty);
+                still?.ClearValue(VisibilityProperty);
+            }
             return rtb;
         }
 

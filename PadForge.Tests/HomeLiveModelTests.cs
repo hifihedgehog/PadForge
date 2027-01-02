@@ -59,8 +59,9 @@ namespace PadForge.Tests
             host.Measure(new Size(W, H));
             host.Arrange(new Rect(0, 0, W, H));
             host.UpdateLayout();
-            var bitmap = new RenderTargetBitmap(W, H, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(host);
+            // Each picture has a device of its own. With one for several the same
+            // scene can come out otherwise in a few pixels.
+            var bitmap = SceneDevice.Draw(host, W, H);
             host.Children.Clear();
             var pixels = new byte[W * H * 4];
             bitmap.CopyPixels(pixels, W * 4, 0);
@@ -220,8 +221,7 @@ namespace PadForge.Tests
                     host.Measure(new Size(w, h));
                     host.Arrange(new Rect(0, 0, w, h));
                     host.UpdateLayout();
-                    var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-                    bitmap.Render(host);
+                    var bitmap = SceneDevice.Draw(host, w, h);
                     host.Children.Clear();
                     var pixels = new byte[w * h * 4];
                     bitmap.CopyPixels(pixels, w * 4, 0);

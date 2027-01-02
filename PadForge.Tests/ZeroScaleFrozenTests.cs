@@ -4,9 +4,9 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using System.Windows.Threading;
+using PadForge.Common;
 using Xunit;
 
 namespace PadForge.Tests
@@ -57,7 +57,8 @@ namespace PadForge.Tests
             viewport.Children.Add(hidden);
             viewport.Measure(new Size(64, 64));
             viewport.Arrange(new Rect(0, 0, 64, 64));
-            new RenderTargetBitmap(64, 64, 96, 96, PixelFormats.Pbgra32).Render(viewport);
+            // Other tests open windows at the same time.
+            SceneDevice.Draw(viewport, 64, 64);
         }
 
         private static void RunSta(Action body)

@@ -87,9 +87,7 @@ namespace PadForge.Models3D
             {
                 Matrix3D placement = ControllerModelFraming.Placement(model.model3DGroup.Bounds, model.ModelScale);
                 var viewport = Stage(model, placement, width, height, out var shown);
-                var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
-                bitmap.Render(viewport);
-                bitmap.Freeze();
+                var bitmap = Common.SceneDevice.Draw(viewport, width, height);
                 shown.Content = null;
                 return bitmap;
             }
@@ -103,9 +101,7 @@ namespace PadForge.Models3D
         {
             Matrix3D placement = ControllerModelFraming.Placement(model.model3DGroup.Bounds, model.ModelScale);
             var viewport = Stage(model, placement, DrawWidth, DrawHeight, out var shown);
-            var bitmap = new RenderTargetBitmap(DrawWidth, DrawHeight, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(viewport);
-            bitmap.Freeze();
+            var bitmap = Common.SceneDevice.Draw(viewport, DrawWidth, DrawHeight);
 
             // Where each control is drawn, as the page's view finds it:
             // the model's place, then the camera, then the viewport.

@@ -1095,8 +1095,7 @@ namespace PadForge.Tests
                     side.Measure(new Size(360, 240));
                     side.Arrange(new Rect(0, 0, 360, 240));
                     side.UpdateLayout();
-                    var picture = new RenderTargetBitmap(360, 240, 96, 96, PixelFormats.Pbgra32);
-                    picture.Render(side);
+                    var picture = SceneDevice.Draw(side, 360, 240);
                     var pixels = new byte[360 * 240 * 4];
                     picture.CopyPixels(pixels, 360 * 4, 0);
                     int red = 0, any = 0;
